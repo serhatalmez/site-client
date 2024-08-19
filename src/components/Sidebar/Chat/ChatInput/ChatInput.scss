@@ -1,0 +1,94 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-app-sidechat-chat-inputs {
+  background: $bgSecondaryColor;
+  width: 100%;
+  height: 132px;
+  flex: none;
+  padding: 12px 20px;
+  z-index: 1;
+
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+
+  button {
+    height: 36px;
+  }
+
+  .input-area {
+    background: $bgDarkColor2;
+    border: 1px solid $bgLightColor3;
+    border-radius: 4px;
+    height: 56px;
+    position: relative;
+
+    input {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 16px;
+      padding: 20px 24px;
+      padding-right: 55px;
+
+      &::placeholder {
+        color: #9999bb;
+        opacity: 1;
+      }
+      &:not(:focus) {
+        color: #fff;
+      }
+    }
+    .icon-emojis {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      transition: opacity 0.5s;
+      opacity: 1;
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+  }
+
+  .extras {
+    width: 100%;
+    height: 36px;
+    font-size: 11.5px;
+    color: $secondaryFontColor;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+
+    .online {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: #3cf3b115;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      div {
+        width: 6px;
+        height: 6px;
+        border-radius: 2px;
+        background: $green;
+      }
+    }
+
+    .counter {
+      color: $green;
+    }
+  }
+}

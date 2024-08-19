@@ -1,0 +1,31 @@
+<svg width="62" height="93" viewBox="0 0 62 93" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="62" height="93" rx="6" fill="#292828"/>
+<mask id="mask0_1_35618" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="4" y="4" width="54" height="85">
+<rect x="4" y="4" width="54" height="85" rx="6" fill="#2E2D47"/>
+</mask>
+<g mask="url(#mask0_1_35618)">
+<g opacity="0.08">
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 72.2021 74.4338)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 72.2021 19.7301)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 72.2021 -34.973)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 17.5439 74.4338)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 17.5439 19.7301)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 17.5439 -34.973)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 44.834 74.4338)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 44.834 19.7301)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 44.834 -34.973)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 -9.83496 74.4338)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 -9.83496 19.7301)" fill="#D9D9D9"/>
+<rect opacity="0.5" width="38.7171" height="38.7171" transform="matrix(-0.707107 0.707107 0.707107 0.707107 -9.83496 -34.973)" fill="#D9D9D9"/>
+</g>
+</g>
+<rect x="4.5" y="4.5" width="53" height="84" rx="5.5" stroke="#F6C358"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M44.1479 59.0859L31.0818 33L18.0156 59.0859H18.0167L31.0818 51.4781L44.1469 59.0859H44.1479Z" fill="#F6C358"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M31 51.5257L31.0818 51.4781L44 59.0003V58.7906L31.0818 33L31 33.1633V51.5257Z" fill="url(#paint0_linear_1_35618)"/>
+<defs>
+<linearGradient id="paint0_linear_1_35618" x1="37.5" y1="33" x2="37.5" y2="59.0004" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D9D9D9"/>
+<stop offset="1" stop-color="#D9D9D9" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

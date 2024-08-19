@@ -1,0 +1,171 @@
+
+.table-wrapper {
+
+}
+
+.fl-table {
+
+    font-size: 15px;
+    font-weight: normal;
+    border: none;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    border-collapse:separate;
+    border-spacing:0 8px;
+}
+
+.fl-table td,
+.fl-table th {
+    text-align: center;
+}
+
+.fl-table td {
+    //border-right: 1px solid #f8f8f8;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.fl-table thead {
+
+}
+
+
+.fl-table thead th {
+    //background-color: $bgPrimaryColor;
+    //background: $bgForthColor;
+    font-weight: bold;
+font-size: 10px;
+line-height: 10px;
+letter-spacing: 0.15em;
+
+color: #5F6489;
+}
+
+.fl-table thead th:not(:last-child) {
+
+}
+
+.fl-table tbody tr td:not(:last-child) {
+
+}
+
+.fl-table thead th:nth-child(odd) {
+
+
+}
+
+.fl-table tbody tr {
+    border-radius: 5px;
+    background: $bgSecondaryColor;
+    mix-blend-mode: normal;
+    border-radius: 5px;
+
+}
+
+.fl-table tbody tr td {
+    padding: 15px 24px;
+    font-size: 10px;
+line-height: 10px;
+text-align: center;
+letter-spacing: 0.15em;
+color: #FFFFFF;
+font-weight: bold;
+}
+
+.fl-table tbody tr:not(:last-child) {
+    margin-bottom: 8px;
+}
+
+
+
+/* Responsive */
+
+@media (max-width: 767px) {
+    .fl-table {
+        display: block;
+        width: 100%;
+    }
+    .table-wrapper:before {
+        //content: "Scroll horizontally >";
+        display: block;
+        text-align: right;
+        font-size: 11px;
+        color: white;
+        padding: 0 0 10px;
+    }
+    .fl-table thead,
+    .fl-table tbody,
+    .fl-table thead th {
+        display: block;
+    }
+    .fl-table thead th:last-child {
+        border-bottom: none;
+    }
+    .fl-table thead {
+        float: left;
+    }
+    .fl-table tbody {
+        width: auto;
+        position: relative;
+        overflow-x: auto;
+    }
+    .fl-table td,
+    .fl-table th {
+        padding: 20px 0.625em 0.625em 0.625em;
+        height: 60px;
+        vertical-align: middle;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        overflow-y: auto;
+        width: 120px;
+        font-size: 13px;
+        text-overflow: ellipsis;
+    }
+    .fl-table thead th {
+        text-align: left;
+        //border-bottom: 2px solid #0A1240;;
+    }
+    .fl-table tbody tr {
+        display: table-cell;
+    }
+    .fl-table tbody tr:nth-child(odd) {
+        background: $bgPrimaryColor;
+    }
+    //.fl-table tr:nth-child(even) {
+    //    background: #0A1240;
+    //}
+    //.fl-table tr td:nth-child(odd) {
+    //    background: #0A1240;
+    //    //border-right: 1px solid #e6e4e4;
+    //}
+    .fl-table tr td:nth-child(even) {
+        //border-right: 1px solid #e6e4e4;
+    }
+    .fl-table tbody td {
+        display: block;
+        text-align: center;
+    }
+}
+
+
+.table-multiplier {
+    font-weight: bold;
+font-size: 12px !important;
+line-height: 12px!important;
+text-align: center;
+letter-spacing: 0.15em!important;
+  }
+  .table-coin-amount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px!important;
+    line-height: 15px!important;
+    font-weight: 800 !important;
+
+    img {
+          margin-right: 8px;
+    }
+  }

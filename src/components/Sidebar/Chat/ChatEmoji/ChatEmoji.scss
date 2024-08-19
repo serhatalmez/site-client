@@ -1,0 +1,41 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-app-sidechat-chat-emojis {
+  position: relative;
+  transition: transform 0.5s;
+  //transform: translateY(125%);
+  //bottom: 132px;
+  left: 0;
+  right: 0;
+  padding: 10px 16px;
+  background: $bgSecondaryColor;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  display: flex;
+
+  &.active {
+    //display: block;
+    //transform: translateY(0%);
+  }
+  border-top: 2px solid $primaryColor;
+  &::after {
+    position: absolute;
+    content: " ";
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: linear-gradient(180deg, #16162310 0%, #16162380 100%);
+  }
+
+  img {
+    cursor: pointer;
+    width: 32px;
+    object-fit: contain;
+    transition: opacity 0.5s;
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+}

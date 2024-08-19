@@ -1,0 +1,17 @@
+@import "@/styles/_variables.scss";
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+  cursor: pointer;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: $primaryColor;
+
+  .logo-icon {
+    margin-right: 5px;
+  }
+}
