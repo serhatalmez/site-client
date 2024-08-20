@@ -6,8 +6,15 @@ import React, {
   ReactNode,
 } from "react";
 import { ICrashContextProps, ICrashRound } from "./types";
-import { ECrashStates } from "@/features/crash/types";
-import { placeBet, cashout } from "@/features/crash/domains";
+import {
+  ECrashStates,
+  ICrashRoundResponse,
+  ICrashBet,
+  IRoundPreparation,
+  ICrashSetMultiplier,
+  ICrashCashOut,
+} from "@/features/crash/types";
+import { placeBet, cashOutBet } from "@/features/crash/domains";
 import socket from "@/config/socket";
 
 const CrashContext = createContext<ICrashContextProps>({
@@ -18,13 +25,14 @@ const CrashContext = createContext<ICrashContextProps>({
     currentMultiplier: 1,
     bets: {},
   },
+  startingAt: 0,
   history: [],
   betAmount: 0,
   setBetAmount: () => {},
-  autoCashout: 0,
-  setAutoCashout: () => {},
+  autoCashOut: 0,
+  setAutoCashOut: () => {},
   placeBet: async () => {},
-  cashout: async () => {},
+  cashOut: async () => {},
 });
 
 export const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
@@ -39,111 +47,140 @@ export const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
   });
   const [history, setHistory] = useState<number[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
-  const [autoCashout, setAutoCashout] = useState<number>(0);
+  const [autoCashOut, setAutoCashOut] = useState<number>(0);
+  const [startingAt, setStartingAt] = useState<number>(0);
 
-  useEffect(() => {
-    socket.on("crash:info", handleCrashInfo);
-    socket.on("crash:preparation", handleRoundPreparation);
-    socket.on("crash:pushBet", handlePushBet);
-    socket.on("crash:startRolling", handleStartRolling);
-    socket.on("crash:draw", handleDraw);
-    socket.on("crash:playerCashedOut", handlePlayerCashedOut);
-    socket.on("crash:explode", handleExplode);
+  const handleLastRoundInfo = ({
+    roundId,
+    bets,
+    timestamp,
+    last10Multipliers,
+    isFinished,
+    currentMultiplier,
+  }: ICrashRoundResponse) => {
+    setHistory(history);
+    setStartingAt((timestamp + 15) * 1000);
 
-    socket.emit("crash:subscribe");
+    const currentTime = Date.now();
+    const timeElapsed = currentTime - startingAt;
 
-    return () => {
-      socket.off("crash:info", handleCrashInfo);
-      socket.off("crash:preparation", handleRoundPreparation);
-      socket.off("crash:pushBet", handlePushBet);
-      socket.off("crash:startRolling", handleStartRolling);
-      socket.off("crash:draw", handleDraw);
-      socket.off("crash:playerCashedOut", handlePlayerCashedOut);
-      socket.off("crash:explode", handleExplode);
-
-      socket.emit("crash:unsubscribe");
-    };
-  }, []);
-
-  const handleCrashInfo = (data: { round: ICrashRound; history: number[] }) => {
-    setRound(data.round);
-    setHistory(data.history);
-  };
-
-  const handleRoundPreparation = (data: { roundId: number }) => {
     setRound((prev) => ({
       ...prev,
-      id: data.roundId,
+      id: roundId,
+      bets,
+      currentMultiplier,
+      state: timeElapsed > 0 ? ECrashStates.PREPARATION : ECrashStates.ROLLING,
+    }));
+
+    if (isFinished) {
+      setRound((prev) => ({
+        ...prev,
+        state: ECrashStates.CRASHED,
+        result: last10Multipliers[0],
+      }));
+    }
+  };
+
+  const handleRoundPreparation = ({
+    roundId,
+    startingAt,
+  }: IRoundPreparation) => {
+    setStartingAt(startingAt * 1000);
+
+    setRound((prev) => ({
+      ...prev,
+      id: roundId,
       state: ECrashStates.PREPARATION,
       bets: {},
     }));
   };
 
-  const handlePushBet = (data: ICrashRound["bets"][string]) => {
+  const handlePushBet = (bet: ICrashBet) => {
     setRound((prev) => ({
       ...prev,
       bets: {
         ...prev.bets,
-        [data.user.id]: data,
+        [bet.user.id]: bet,
       },
     }));
   };
 
-  const handleStartRolling = () => {
+  const handleSetMultiplier = ({
+    roundId,
+    currentMultiplier,
+  }: ICrashSetMultiplier) => {
     setRound((prev) => ({
       ...prev,
+      id: roundId,
       state: ECrashStates.ROLLING,
-      currentMultiplier: 1,
+      currentMultiplier: currentMultiplier,
     }));
   };
 
-  const handleDraw = (data: { currentMultiplier: number }) => {
-    setRound((prev) => ({
-      ...prev,
-      currentMultiplier: data.currentMultiplier,
-    }));
-  };
-
-  const handlePlayerCashedOut = (data: {
-    userId: string;
-    cashedOut: number;
-  }) => {
+  const handlePlayerCashedOut = ({ userId, multiplier }: ICrashCashOut) => {
     setRound((prev) => ({
       ...prev,
       bets: {
         ...prev.bets,
-        [data.userId]: {
-          ...prev.bets[data.userId],
-          cashedOut: data.cashedOut,
+        [userId]: {
+          ...prev.bets[userId],
+          cashedOutAt: multiplier,
         },
       },
     }));
   };
 
-  const handleExplode = (data: { multiplier: number }) => {
+  const handleEndRound = ({
+    roundId,
+    last10Multipliers,
+  }: ICrashRoundResponse) => {
     setRound((prev) => ({
       ...prev,
+      id: roundId,
       state: ECrashStates.CRASHED,
-      currentMultiplier: data.multiplier,
+      result: last10Multipliers[0],
+      currentMultiplier: last10Multipliers[0],
     }));
-    setHistory((prev) => [data.multiplier, ...prev.slice(0, 9)]);
+
+    setHistory(last10Multipliers);
   };
 
   const handlePlaceBet = async () => {
     try {
-      await placeBet(betAmount, autoCashout);
+      await placeBet(betAmount, autoCashOut);
     } catch (error) {
       console.error("Failed to place bet:", error);
     }
   };
 
-  const handleCashout = async () => {
+  const handleCashOut = async () => {
     try {
-      await cashout();
+      await cashOutBet();
     } catch (error) {
-      console.error("Failed to cashout:", error);
+      console.error("Failed to cashOut:", error);
     }
   };
+
+  useEffect(() => {
+    socket.on("game:crash:lastRoundInfo", handleLastRoundInfo);
+    socket.on("game:crash:preparation", handleRoundPreparation);
+    socket.on("game:crash:pushBet", handlePushBet);
+    socket.on("game:crash:setMultiplier", handleSetMultiplier);
+    socket.on("game:crash:cashOut", handlePlayerCashedOut);
+    socket.on("game:crash:endRound", handleEndRound);
+
+    socket.emit("crash:subscribe");
+
+    return () => {
+      socket.off("game:crash:lastRoundInfo", handleLastRoundInfo);
+      socket.off("game:crash:preparation", handleRoundPreparation);
+      socket.off("game:crash:pushBet", handlePushBet);
+      socket.off("game:crash:setMultiplier", handleSetMultiplier);
+      socket.off("game:crash:cashOut", handlePlayerCashedOut);
+      socket.off("game:crash:endRound", handleEndRound);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <CrashContext.Provider
@@ -152,10 +189,11 @@ export const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
         history,
         betAmount,
         setBetAmount,
-        autoCashout,
-        setAutoCashout,
+        autoCashOut,
+        setAutoCashOut,
+        startingAt,
         placeBet: handlePlaceBet,
-        cashout: handleCashout,
+        cashOut: handleCashOut,
       }}
     >
       {children}
