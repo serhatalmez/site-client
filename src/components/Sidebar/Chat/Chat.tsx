@@ -1,11 +1,9 @@
-import { useState } from "react";
-
+import { useState, useEffect, useRef } from "react";
 import { ChatInput } from "@/components/Sidebar/Chat/ChatInput";
 import { ChatMessage } from "@/components/Sidebar/Chat/ChatMessage/ChatMessage";
 import { ChatRain } from "@/components/Sidebar/Chat/ChatRain/ChatRain";
 import { ChatEmoji } from "@/components/Sidebar/Chat/ChatEmoji/ChatEmoji";
 import { IEmoji } from "@/types/emoji";
-
 import "@/components/Sidebar/Chat/Chat.scss";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 
@@ -24,37 +22,56 @@ interface Message {
 
 const Chat = () => {
   const [emojis, setEmojis] = useState<IEmoji[]>([]);
-
   const { messages, isEmojisOpen } = useChatContext();
+  const [isPaused, setIsPaused] = useState(false);
+  const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const onUserClick = (user: any) => {
     // Handle user click
   };
 
+  const scrollToBottom = () => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+    }
+  };
+
+  useEffect(() => {
+    if (!isPaused) {
+      scrollToBottom();
+    }
+  }, [messages]);
+
   return (
-    <div className="chat">
-      <div className="wrap">
-        <div className="chat-container">
-          <div id="chatMessages" className="messages px-3 py-3">
-            {messages.map((message, i) => (
-              <ChatMessage
-                key={`message-${i}`}
-                message={message}
-                onUserClick={onUserClick}
-              />
-            ))}
+      <div className="chat">
+        <div className="wrap">
+          <div className="chat-container">
+            <div
+                id="chatMessages"
+                className="messages px-3 py-3"
+                ref={chatContainerRef}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+            >
+              {messages.map((message, i) => (
+                  <ChatMessage
+                      key={`message-${i}`}
+                      message={message}
+                      onUserClick={onUserClick}
+                  />
+              ))}
+            </div>
+
+            <ChatRain />
+
+            {isEmojisOpen && <ChatEmoji />}
+
+            <ChatInput />
           </div>
 
-          <ChatRain />
-
-          {isEmojisOpen && <ChatEmoji />}
-
-          <ChatInput />
+          <div className="gradient"></div>
         </div>
-
-        <div className="gradient"></div>
       </div>
-    </div>
   );
 };
 
