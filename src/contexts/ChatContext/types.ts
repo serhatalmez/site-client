@@ -5,6 +5,7 @@ interface IChatContextProps {
   currentRoom: EChatRoom;
   isEmojisOpen: boolean;
   inputContent: string;
+  setCurrentRoom: (room: EChatRoom) => void;
   setInputContent: (content: string) => void;
   setIsEmojisOpen: (isOpen: boolean) => void;
   onSendMessage: (message: string) => void;

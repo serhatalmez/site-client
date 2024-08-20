@@ -15,6 +15,34 @@
   button {
     height: 36px;
     width: 100%;
+    overflow: auto;
+    position: relative;
+
+    .room-dropdown {
+      position: absolute;
+      bottom: 100%;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: start;
+      border: 1px solid $bgLightColor;
+      width: 100%;
+      border-radius: 4px;
+      background: $bgDarkColor2;
+
+      .room {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+
+        > img {
+          border-radius: 50%;
+        }
+      }
+    }
   }
 
   .input-area {
@@ -81,6 +109,18 @@
     justify-content: center;
     gap: 8px;
     align-items: center;
+
+    &.active {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    > svg {
+      transition: all 0.3s ease-in-out;
+      position: absolute;
+      right: 20px;
+    }
 
     .online {
       width: 12px;

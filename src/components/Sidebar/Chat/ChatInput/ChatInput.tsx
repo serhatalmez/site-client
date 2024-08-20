@@ -1,17 +1,23 @@
 import Image from "next/image";
-import React, { useState } from "react";
+import React, {useEffect, useState} from "react";
 
 import "@/components/Sidebar/Chat/ChatInput/ChatInput.scss";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
-import { EChatRoom } from "@/features/chat/types";
+import {useAppContext} from "@/contexts/AppContext/AppContext";
+import {useChatContext} from "@/contexts/ChatContext/ChatContext";
+import {EChatRoom} from "@/features/chat/types";
+import DropdownIcon from "@/assets/icons/dropdown.svg";
+import {Button} from "@/components/Button";
 
 const ChatInput = () => {
+  const [roomDropdownOpen, setRoomDropdownOpen] = useState(false);
+
   const {
     inputContent,
     setInputContent,
     isEmojisOpen,
     setIsEmojisOpen,
+    currentRoom,
+    setCurrentRoom,
     onSendMessage,
   } = useChatContext();
 
@@ -28,21 +34,52 @@ const ChatInput = () => {
     setIsEmojisOpen(!isEmojisOpen);
   };
 
+  const formatRoom = (room: string) => {
+    return room === "EN" ? "English" : room === "HR" ? "Hungarian" : room === "RU" ? "Russian" : room === "PR" ? "Portuguese" : room;
+  }
+
+  useEffect(() => {
+    console.log(currentRoom);
+  }, [currentRoom]);
+
   return (
     <div className="scoped-class-app-sidechat-chat-inputs">
-      <button className="button">
-        <div className="extras">
+      <button className="button" onClick={
+        () => setRoomDropdownOpen(!roomDropdownOpen)
+      }>
+
+        {roomDropdownOpen && (
+          <div className="room-dropdown">
+            {
+                Object.values(EChatRoom).map((room) => (
+                    <div
+                      key={room}
+                      className={`room ${currentRoom === room ? "active" : ""}`}
+                      onClick={() => {
+                          setCurrentRoom(EChatRoom[room as keyof typeof EChatRoom]);
+                          setRoomDropdownOpen(false);
+                      }}
+                    >
+                      <img src={`/assets/lang/${room.toLowerCase()}.svg`} alt={room} width={18}/>
+                      {formatRoom(room)}
+                    </div>
+                ))
+            }
+          </div>
+        )}
+        <div className={`extras ${roomDropdownOpen && 'active'}`}>
           <Image
             src="/assets/img/language/en.png"
             width={18}
             height={18}
             alt="English"
           />
-          <span>english</span>
+          <span>{formatRoom(currentRoom)}</span>
           <div className="online">
             <div></div>
           </div>
           <span className="counter">1,424</span>
+          <DropdownIcon />
         </div>
       </button>
       <div className="input-area">

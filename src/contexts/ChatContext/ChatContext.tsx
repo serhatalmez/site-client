@@ -13,6 +13,7 @@ const ChatContext = createContext<IChatContextProps>({
   currentRoom: EChatRoom.EN,
   isEmojisOpen: false,
   inputContent: "",
+  setCurrentRoom: () => {},
   setInputContent: () => {},
   setIsEmojisOpen: () => {},
   onSendMessage: () => {},
@@ -61,6 +62,7 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
         setInputContent,
         setIsEmojisOpen,
         onSendMessage,
+        setCurrentRoom,
       }}
     >
       {children}
