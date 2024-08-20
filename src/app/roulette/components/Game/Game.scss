@@ -1,0 +1,149 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-games-roulette-game {
+  margin-top: 27px;
+  width: 100%;
+
+  .spinner-container {
+    background: $bgDarkColor2;
+    height: 142px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        #f6c35840 50%,
+        transparent 100%
+      );
+    }
+
+    .faded-top-border,
+    .faded-bot-border {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+    }
+
+    .faded-top-border {
+      top: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(225, 169, 76, 0) 0%,
+        rgba(255, 229, 185, 0.32) 50%,
+        rgba(225, 169, 76, 0) 100%
+      );
+    }
+
+    .faded-bot-border {
+      bottom: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(225, 169, 76, 0) 0%,
+        rgba(255, 229, 185, 0.32) 50%,
+        rgba(225, 169, 76, 0) 100%
+      );
+    }
+
+    .items-replicator {
+      display: inline-block;
+    }
+
+    .gradient-left,
+    .gradient-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 40%;
+      background: linear-gradient(
+        90deg,
+        $bgDarkColor2 0%,
+        rgba(5, 12, 52, 0) 100%
+      );
+    }
+    .gradient-left {
+      left: 0;
+    }
+    .gradient-right {
+      right: 0;
+      transform: scaleX(-1);
+    }
+    .pointer {
+      height: 132px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        rgba(255, 255, 255, 0.1) 100%
+      );
+      backdrop-filter: blur(4px);
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 5px;
+      transform: translate(-50%, 0%);
+    }
+
+    .spinner-el-red,
+    .spinner-el-gold,
+    .spinner-el-black {
+      width: 94px;
+      height: 112px;
+      border-radius: 8px;
+      margin: 15px 7px;
+      display: inline-block;
+      position: relative;
+      img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      filter: brightness(0.9);
+      transition: transform 1.2s, filter 0.2s;
+      &.glow {
+        filter: brightness(1);
+      }
+
+      &.scaleup {
+        transform: scale(1.1);
+      }
+    }
+    .spinner-el-red {
+      background: conic-gradient(from -90deg, #ff3d3d 0% 0%, #ff1818 100% 100%);
+
+      img {
+      }
+    }
+    .spinner-el-gold {
+      background: conic-gradient(
+        from -90deg,
+        #d1ab48 5%,
+        #fede8c 50%,
+        #c99b28 90%
+      );
+      img {
+      }
+    }
+    .spinner-el-black {
+      background: conic-gradient(from -90deg, #2c2e3d 0%, #181b2b 100%);
+      img {
+      }
+    }
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-games-roulette-game {
+    padding: 0;
+  }
+}

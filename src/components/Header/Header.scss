@@ -367,7 +367,7 @@ header {
   }
 }
 
-@media (max-width: $screen-toggle-mobile + 200) {
+@media (max-width: $screen-toggle-mobile) {
   header {
     position: relative;
     left: 0;

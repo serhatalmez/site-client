@@ -1,0 +1,68 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-app-sidechat-chat-message {
+  margin: 15px 0;
+  display: flex;
+
+  .sys-avatar {
+    font-size: 42px;
+    color: $red;
+  }
+  .user-avatar img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid $red;
+  }
+
+  .message-content {
+    .user-name {
+      letter-spacing: 0.06em;
+      .user-badge {
+        margin-right: 5px;
+      }
+      .level-area::v-deep {
+        margin-right: 10px;
+        padding: 4px 8px;
+      }
+
+      font-size: 11px;
+      line-height: 9px;
+      display: flex;
+      align-items: center;
+      span {
+        color: $red;
+        font-weight: bold;
+      }
+    }
+
+    .saying-container {
+      margin-top: 8px;
+
+      border-radius: 8px;
+      background: $bgSecondaryColor;
+      overflow: hidden;
+
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 16px;
+      letter-spacing: 0.06em;
+
+      color: #9999bb;
+
+      .saying {
+        letter-spacing: 0.06em;
+        padding: 8px 12px;
+        border-style: solid;
+        border-width: 1px;
+        word-break: break-word;
+        border-image: linear-gradient(
+            0deg,
+            rgba(23, 34, 112, 0) 0%,
+            $bgLightColor3 100%
+          )
+          1;
+      }
+    }
+  }
+}

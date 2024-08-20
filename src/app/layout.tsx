@@ -3,7 +3,9 @@ import { Montserrat } from "next/font/google";
 import { Header } from "@/components/Header";
 
 import "@/styles/_base.scss";
+
 import Sidebar from "@/components/Sidebar/Sidebar";
+import { AppContextProvider } from "@/contexts/AppContext/AppContext";
 
 const montserrat = Montserrat({
   weight: ["400", "500"],
@@ -22,11 +24,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={montserrat.className}>
-        <Sidebar />
-        <Header />
-        {children}
-      </body>
+      <AppContextProvider>
+        <body className={montserrat.className}>
+          <Sidebar />
+          <Header />
+
+          <div className="router-content">{children}</div>
+        </body>
+      </AppContextProvider>
     </html>
   );
 }

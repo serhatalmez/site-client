@@ -1,0 +1,19 @@
+<svg
+  width="25"
+  height="25"
+  viewBox="0 0 25 25"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    d="M4 8.5L0.5 4L0 3.5H4L6 6L7.5 3.5H11L7.5 8.5L11 13H7.5L6 10.5L4 13H0.5L4 8.5Z"
+    fill="black"
+  />
+  <path
+    className="stroke-only"
+    d="M0.5 24C0.5 24 20.5 24 20.5 5"
+    stroke="black"
+    stroke-width="2"
+  />
+  <path d="M20.5 0L23.9641 6H17.0359L20.5 0Z" fill="black" />
+</svg>

@@ -1,0 +1,90 @@
+"use client";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+
+import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
+
+import "@/app/roulette/components/Header/Header.scss";
+import { ERouletteColors } from "@/contexts/RouletteContext/types";
+
+const Header = () => {
+  const { startingAt, history, counts } = useRouletteContext();
+
+  const [timeleft, setTimeleft] = useState<string>("0.00");
+  const [timerWidth, setTimerWidth] = useState<number>(0);
+
+  useEffect(() => {
+    const updateTimer = () => {
+      const currentTime = Date.now();
+
+      let diff = startingAt - currentTime;
+      if (diff < 0) diff = 0;
+
+      setTimeleft((diff / 1000).toFixed(2));
+      setTimerWidth(parseFloat(((diff / 15000) * 100).toFixed(2)));
+
+      if (diff <= 0) {
+        setTimeleft("0.00");
+        setTimerWidth(0);
+      }
+
+      requestAnimationFrame(updateTimer);
+    };
+
+    updateTimer();
+  }, [startingAt]);
+
+  const rollToColor = (roll: number): string => {
+    if (roll >= 1 && roll <= 7) return "red";
+    else if (roll >= 8 && roll <= 14) return "black";
+    else return "gold";
+  };
+
+  return (
+    <div className="scoped-class-games-roulette-header">
+      <div className="timer-area">
+        <h6 className="m-0 mb-2">{timeleft}s</h6>
+        <div className="timer-progress">
+          <div style={{ width: `${timerWidth}%` }}></div>
+        </div>
+        <span className="mb-2 pt-1">
+          {timeleft !== "0.00" ? "Spinning in..." : "ROLLING"}
+        </span>
+      </div>
+
+      <div className="history-area">
+        {history.map((entry, index) => (
+          <div
+            key={`entry-${index}`}
+            className={`roll ${index === 0 ? "bright" : ""}`}
+          >
+            <Image
+              width={20}
+              height={20}
+              src={`/assets/img/games/roulette/${rollToColor(
+                entry
+              ).toLowerCase()}-circle.png`}
+              alt={`${rollToColor(entry)} circle`}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="count-area">
+        {Object.values(ERouletteColors).map((color, index) => (
+          <div key={`count-${index}`} className="count-el">
+            <span>{counts[color]}</span>
+            <Image
+              width={20}
+              height={20}
+              src={`/assets/img/games/roulette/${color.toLowerCase()}-count.svg`}
+              alt={`${color.toLocaleLowerCase()} count`}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export { Header };

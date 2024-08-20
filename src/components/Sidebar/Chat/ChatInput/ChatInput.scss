@@ -14,6 +14,7 @@
 
   button {
     height: 36px;
+    width: 100%;
   }
 
   .input-area {
@@ -43,6 +44,11 @@
       &:not(:focus) {
         color: #fff;
       }
+
+      &:disabled {
+        cursor: inherit;
+        opacity: 0.5;
+      }
     }
     .icon-emojis {
       position: absolute;
@@ -55,6 +61,12 @@
       &:hover {
         opacity: 0.5;
       }
+    }
+
+    .disabled {
+      opacity: 0.5;
+      cursor: inherit;
+      user-select: none;
     }
   }
 

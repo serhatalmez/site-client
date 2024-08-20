@@ -2,10 +2,20 @@ import Image from "next/image";
 import React, { useState } from "react";
 
 import "@/components/Sidebar/Chat/ChatInput/ChatInput.scss";
+import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
+import { EChatRoom } from "@/features/chat/types";
 
-const ChatInput = ({ onSendMessage, onToggleEmojis }: ChatInputProps) => {
-  const [inputContent, setInputContent] = useState<string>("");
-  const [emojisActive, setEmojisActive] = useState<boolean>(false);
+const ChatInput = () => {
+  const {
+    inputContent,
+    setInputContent,
+    isEmojisOpen,
+    setIsEmojisOpen,
+    onSendMessage,
+  } = useChatContext();
+
+  const { me } = useAppContext();
 
   const handleSendMessage = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && inputContent.trim()) {
@@ -15,9 +25,7 @@ const ChatInput = ({ onSendMessage, onToggleEmojis }: ChatInputProps) => {
   };
 
   const handleToggleEmojis = () => {
-    const newState = !emojisActive;
-    setEmojisActive(newState);
-    onToggleEmojis(newState);
+    setIsEmojisOpen(!isEmojisOpen);
   };
 
   return (
@@ -25,7 +33,7 @@ const ChatInput = ({ onSendMessage, onToggleEmojis }: ChatInputProps) => {
       <button className="button">
         <div className="extras">
           <Image
-            src="/assets/img/language/uk.png"
+            src="/assets/img/language/en.png"
             width={18}
             height={18}
             alt="English"
@@ -43,15 +51,17 @@ const ChatInput = ({ onSendMessage, onToggleEmojis }: ChatInputProps) => {
           id="chatInputMessage"
           maxLength={180}
           type="text"
-          placeholder="Type here..."
+          placeholder={me ? "Type your message here..." : "Login to chat"}
           value={inputContent}
           onChange={(e) => setInputContent(e.target.value)}
           onKeyDown={handleSendMessage}
+          disabled={!me}
         />
+
         <Image
           src="/assets/img/app/sidebar/chat/emojis.svg"
-          className="icon-emojis"
-          onClick={handleToggleEmojis}
+          className={`icon-emojis ${!me ? "disabled" : ""}`}
+          onClick={() => me && handleToggleEmojis()}
           alt="Toggle Emojis"
           width={24}
           height={24}
@@ -60,10 +70,5 @@ const ChatInput = ({ onSendMessage, onToggleEmojis }: ChatInputProps) => {
     </div>
   );
 };
-
-interface ChatInputProps {
-  onSendMessage: (message: string) => void;
-  onToggleEmojis: (active: boolean) => void;
-}
 
 export { ChatInput };

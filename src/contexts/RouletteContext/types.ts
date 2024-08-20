@@ -1,0 +1,44 @@
+import { EChatRoom } from "@/features/chat/types";
+
+enum ERouletteColors {
+  RED = "RED",
+  BLACK = "BLACK",
+  GOLD = "GOLD",
+}
+
+enum ERouletteStates {
+  PREPARATION = "PREPARATION",
+  SPINNING = "SPINNING",
+  FINISHED = "FINISHED",
+}
+
+interface IRouletteBet {
+  id: string;
+  color: ERouletteColors;
+  amount: number;
+  avatar: string;
+  displayName: string;
+  xp: number;
+}
+
+interface IRouletteRound {
+  id: number;
+  result: number | null;
+  wobble: number;
+  bets: Record<ERouletteColors, Record<string, IRouletteBet>>;
+  state: ERouletteStates;
+}
+
+interface IRouletteContextProps {
+  round: IRouletteRound;
+  startingAt: number;
+  history: number[];
+  counts: Record<ERouletteColors, number>;
+  betAmount: number;
+  setBetAmount: (amount: number) => void;
+  placeBet: (color: ERouletteColors) => void;
+}
+
+export { ERouletteColors, ERouletteStates };
+
+export type { IRouletteContextProps, IRouletteRound, IRouletteBet };

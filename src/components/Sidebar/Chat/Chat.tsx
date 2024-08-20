@@ -4,9 +4,10 @@ import { ChatInput } from "@/components/Sidebar/Chat/ChatInput";
 import { ChatMessage } from "@/components/Sidebar/Chat/ChatMessage/ChatMessage";
 import { ChatRain } from "@/components/Sidebar/Chat/ChatRain/ChatRain";
 import { ChatEmoji } from "@/components/Sidebar/Chat/ChatEmoji/ChatEmoji";
-import { IEmoji } from "@/types/Emoji";
+import { IEmoji } from "@/types/emoji";
 
 import "@/components/Sidebar/Chat/Chat.scss";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 
 interface User {
   avatar: string;
@@ -22,21 +23,12 @@ interface Message {
 }
 
 const Chat = () => {
-  const [selectedChannel, setSelectedChannel] = useState<string>("");
-  const [emojisActive, setEmojisActive] = useState<boolean>(false);
-  const [channelMessages, setChannelMessages] = useState<Message[]>([]);
   const [emojis, setEmojis] = useState<IEmoji[]>([]);
+
+  const { messages, isEmojisOpen } = useChatContext();
 
   const onUserClick = (user: any) => {
     // Handle user click
-  };
-
-  const onRainActive = () => {
-    // Handle rain active
-  };
-
-  const insertMessageToInput = (message: string) => {
-    // Insert message to input
   };
 
   return (
@@ -44,7 +36,7 @@ const Chat = () => {
       <div className="wrap">
         <div className="chat-container">
           <div id="chatMessages" className="messages px-3 py-3">
-            {channelMessages.map((message, i) => (
+            {messages.map((message, i) => (
               <ChatMessage
                 key={`message-${i}`}
                 message={message}
@@ -55,18 +47,9 @@ const Chat = () => {
 
           <ChatRain />
 
-          {emojisActive && (
-            <ChatEmoji
-              emojis={emojis}
-              active={emojisActive}
-              insertEmoji={(emoji) => insertMessageToInput(`${emoji} `)}
-            />
-          )}
+          {isEmojisOpen && <ChatEmoji />}
 
-          <ChatInput
-            onSendMessage={(message) => insertMessageToInput(message)}
-            onToggleEmojis={setEmojisActive}
-          />
+          <ChatInput />
         </div>
 
         <div className="gradient"></div>

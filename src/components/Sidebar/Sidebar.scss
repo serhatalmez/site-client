@@ -64,7 +64,7 @@
 }
 
 // responsive design done by hxtnv.#2260
-@media (max-width: $screen-toggle-mobile + 200) {
+@media (max-width: $screen-toggle-mobile) {
   .open-sidebar,
   .overlay {
     display: block;

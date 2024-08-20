@@ -7,13 +7,13 @@ import { Chat } from "@/components/Sidebar/Chat";
 
 import "@/components/Sidebar/Sidebar.scss";
 
+import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
+
 const Sidebar: React.FC = () => {
-  //   const dispatch = useDispatch();
-  //   const showSidebar = useSelector((state: RootState) => state.chat.showSidebar);
+  const { showSidebar, setShowSidebar } = useAppContext();
 
-  const [showSidebar, setShowSidebar] = React.useState(false);
-
-  const handleSidebarToggle = () => {
+  const toggleSidebar = () => {
     setShowSidebar(!showSidebar);
   };
 
@@ -23,12 +23,14 @@ const Sidebar: React.FC = () => {
         <div className="header-area">
           <LogoArea />
         </div>
-        <Chat />
+        <ChatContextProvider>
+          <Chat />
+        </ChatContextProvider>
       </div>
-      <div className="open-sidebar" onClick={handleSidebarToggle}></div>
+      <div className="open-sidebar" onClick={toggleSidebar}></div>
       <div
         className={`overlay ${showSidebar ? "show" : ""}`}
-        onClick={handleSidebarToggle}
+        onClick={toggleSidebar}
       ></div>
     </div>
   );

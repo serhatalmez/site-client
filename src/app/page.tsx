@@ -1,8 +1,10 @@
-import Image from "next/image";
+"use client";
+
 import { useRouter, useSearchParams } from "next/navigation";
 
+import Roulette from "@/app/roulette/page";
+
 export default function Home() {
-  // check query params for a_tok and r_tok
   const router = useRouter();
 
   const searchParams = useSearchParams();
@@ -11,12 +13,11 @@ export default function Home() {
   const r_tok = searchParams.get("r_tok");
 
   if (a_tok && r_tok) {
-
     localStorage.setItem("a_token", a_tok);
     localStorage.setItem("r_token", r_tok);
 
     router.push("/");
   }
 
-  return <div />;
+  return <Roulette />;
 }

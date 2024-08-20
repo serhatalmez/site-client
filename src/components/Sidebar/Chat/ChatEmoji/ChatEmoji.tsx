@@ -1,17 +1,22 @@
 import Image from "next/image";
 
-import { IEmoji } from "@/types/Emoji";
+import { IEmoji } from "@/types/emoji";
 
 import "@/components/Sidebar/Chat/ChatEmoji/ChatEmoji.scss";
 
-const ChatEmoji = ({ active, emojis, insertEmoji }: ChatEmojiProps) => {
+const ChatEmoji = () => {
+  const Emojis = [
+    {
+      key: "smile",
+      path: "smile.svg",
+    },
+  ];
+
+  const insertEmoji = (emoji: string) => {};
+
   return (
-    <div
-      className={`scoped-class-app-sidechat-chat-emojis ${
-        active ? "active" : ""
-      }`}
-    >
-      {emojis.map((emoji, index) => (
+    <div className={`scoped-class-app-sidechat-chat-emojis active`}>
+      {Emojis.map((emoji, index) => (
         <Image
           src={`assets/img/app/sidebar/chat/emojis/${emoji.path}`}
           key={`emoji-${index}`}
@@ -24,11 +29,5 @@ const ChatEmoji = ({ active, emojis, insertEmoji }: ChatEmojiProps) => {
     </div>
   );
 };
-
-interface ChatEmojiProps {
-  active: boolean;
-  emojis: IEmoji[];
-  insertEmoji: (emoji: string) => void;
-}
 
 export { ChatEmoji };

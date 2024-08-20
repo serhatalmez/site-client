@@ -1,0 +1,109 @@
+@import "@/styles/_variables.scss";
+
+@keyframes anim-loader-show {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.scoped-class-components-games-roulette-betcontainer-loader {
+  position: relative;
+  $loaderSize: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: anim-loader-show 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+    margin-left: 8px;
+  }
+  .loader {
+    font-size: 10px;
+    text-indent: -9999em;
+    width: $loaderSize;
+    height: $loaderSize;
+    border-radius: 50%;
+    background: #ffffff;
+    background: -moz-linear-gradient(
+      left,
+      #ffffff 10%,
+      rgba(255, 255, 255, 0) 42%
+    );
+    background: -webkit-linear-gradient(
+      left,
+      #ffffff 10%,
+      rgba(255, 255, 255, 0) 42%
+    );
+    background: -o-linear-gradient(
+      left,
+      #ffffff 10%,
+      rgba(255, 255, 255, 0) 42%
+    );
+    background: -ms-linear-gradient(
+      left,
+      #ffffff 10%,
+      rgba(255, 255, 255, 0) 42%
+    );
+    background: linear-gradient(
+      to right,
+      $primaryColor 10%,
+      rgba($primaryColor, 0) 42%
+    );
+    position: relative;
+    -webkit-animation: load3 1.4s infinite linear;
+    animation: load3 1.4s infinite linear;
+    -webkit-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  .loader:before {
+    width: 50%;
+    height: 50%;
+    background: $primaryColor;
+    border-radius: 100% 0 0 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+  }
+  .loader:after {
+    background: #070b25;
+    width: 75%;
+    height: 75%;
+    border-radius: 50%;
+    content: "";
+    margin: auto;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  }
+  @-webkit-keyframes load3 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes load3 {
+    0% {
+      -webkit-transform: rotate(0deg);
+      transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,0 +1,13 @@
+@import "@/styles/_variables.scss";
+
+.level-area {
+    background: #392139;
+    border: 1px solid #d23d3d;
+    border-radius: 0px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $red;
+    box-sizing: border-box;
+    line-height: 15px;
+    padding: 4px;
+}

@@ -1,0 +1,22 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-games-roulette {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+
+  .bet-input-area {
+    width: 100%;
+    padding: 0 218px;
+    margin-top: 12px;
+    @include maxws {
+      padding: 0 50px;
+    }
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .bet-input-area {
+    padding: 0 !important;
+  }
+}
