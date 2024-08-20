@@ -8,7 +8,6 @@ import React, {
 import { ICrashContextProps, ICrashRound } from "./types";
 import { ECrashStates } from "@/features/crash/types";
 import { placeBet, cashout } from "@/features/crash/domains";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
 import socket from "@/config/socket";
 
 const CrashContext = createContext<ICrashContextProps>({
@@ -28,21 +27,19 @@ const CrashContext = createContext<ICrashContextProps>({
   cashout: async () => {},
 });
 
-interface CrashContextProviderProps {
-  children: ReactNode;
-}
-
-export const CrashContextProvider: React.FC<CrashContextProviderProps> = ({
+export const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const [round, setRound] = useState<ICrashRound>(CrashContext.round);
-  const [history, setHistory] = useState<number[]>(CrashContext.history);
-  const [betAmount, setBetAmount] = useState<number>(CrashContext.betAmount);
-  const [autoCashout, setAutoCashout] = useState<number>(
-    CrashContext.autoCashout
-  );
-
-  const { user } = useAppContext();
+  const [round, setRound] = useState<ICrashRound>({
+    id: 0,
+    state: ECrashStates.PREPARATION,
+    result: null,
+    currentMultiplier: 1,
+    bets: {},
+  });
+  const [history, setHistory] = useState<number[]>([]);
+  const [betAmount, setBetAmount] = useState<number>(0);
+  const [autoCashout, setAutoCashout] = useState<number>(0);
 
   useEffect(() => {
     socket.on("crash:info", handleCrashInfo);
