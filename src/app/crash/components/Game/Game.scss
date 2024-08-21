@@ -1,0 +1,22 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-pages-games-crash-game {
+  height: 100%;
+  width: 100%;
+  position: relative;
+
+  background: #11111C;
+  border: 1px solid #F6C35840;
+  border-radius: 12px;
+  &.gradient-border::after {
+    border-radius: 12px;
+  }
+  display: flex;
+  padding: 18px;
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-games-crash-game {
+    flex-direction: column;
+  }
+}

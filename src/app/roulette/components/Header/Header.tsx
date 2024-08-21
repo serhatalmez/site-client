@@ -10,7 +10,7 @@ import { ERouletteColors } from "@/contexts/RouletteContext/types";
 const Header = () => {
   const { startingAt, history, counts } = useRouletteContext();
 
-  const [timeleft, setTimeleft] = useState<string>("0.00");
+  const [timeLeft, setTimeLeft] = useState<string>("0.00");
   const [timerWidth, setTimerWidth] = useState<number>(0);
 
   useEffect(() => {
@@ -20,11 +20,11 @@ const Header = () => {
       let diff = startingAt - currentTime;
       if (diff < 0) diff = 0;
 
-      setTimeleft((diff / 1000).toFixed(2));
+      setTimeLeft((diff / 1000).toFixed(2));
       setTimerWidth(parseFloat(((diff / 15000) * 100).toFixed(2)));
 
       if (diff <= 0) {
-        setTimeleft("0.00");
+        setTimeLeft("0.00");
         setTimerWidth(0);
       }
 
@@ -43,12 +43,12 @@ const Header = () => {
   return (
     <div className="scoped-class-games-roulette-header">
       <div className="timer-area">
-        <h6 className="m-0 mb-2">{timeleft}s</h6>
+        <h6 className="m-0 mb-2">{timeLeft}s</h6>
         <div className="timer-progress">
           <div style={{ width: `${timerWidth}%` }}></div>
         </div>
         <span className="mb-2 pt-1">
-          {timeleft !== "0.00" ? "Spinning in..." : "ROLLING"}
+          {timeLeft !== "0.00" ? "Spinning in..." : "ROLLING"}
         </span>
       </div>
 

@@ -92,7 +92,7 @@ const BetContainer = () => {
                   </div>
                 </div>
                 <BetItem
-                  bet={round.bets[color][me.id]}
+                  bet={round.bets[color][me?.id || ""]}
                   finalized={round.state === ERouletteStates.FINISHED}
                   blink={round.state === ERouletteStates.FINISHED}
                   mine={true}

@@ -5,6 +5,7 @@ import "@/components/BetInput/BetInput.scss";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "../Button";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
+import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 
 const BetInput = ({
   type,
@@ -15,7 +16,7 @@ const BetInput = ({
   plinkoButtons = false,
   onlyButtons = false,
 }: BetInputProps) => {
-  const { betAmount, setBetAmount } = useRouletteContext();
+  const { betAmount, setBetAmount } = useCrashContext();
 
   const [ticker, setTicker] = useState<number>(0);
 

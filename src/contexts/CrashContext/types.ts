@@ -10,13 +10,14 @@ interface ICrashRound {
 
 interface ICrashContextProps {
   round: ICrashRound;
+  startingAt: number;
   history: number[];
   betAmount: number;
   setBetAmount: (amount: number) => void;
-  autoCashout: number;
-  setAutoCashout: (amount: number) => void;
+  autoCashOut: number;
+  setAutoCashOut: (amount: number) => void;
   placeBet: () => Promise<void>;
-  cashout: () => Promise<void>;
+  cashOut: () => Promise<void>;
 }
 
 export type { ICrashRound, ICrashContextProps };

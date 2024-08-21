@@ -6,26 +6,24 @@ interface IBet {
 }
 
 interface ICrashRoundResponse {
-  timestamp: number;
-  roundId: number;
   isFinished: boolean;
-  last10Crashes: number[];
-  publicSeed: string;
-  serverSeed: string;
-  currentMultiplier: number;
   bets: Record<string, ICrashBet>;
+  roundId: number;
+  serverSeed: string;
+  publicSeed: string;
+  last10Multipliers: number[];
+  currentMultiplier: number;
+  timestamp: number;
 }
 
 interface ICrashBet {
   id: string;
+  displayName: string;
+  avatar: string;
+  xp: number;
   amount: number;
-  autoCashout: number;
-  cashedOut: number | null;
-  user: {
-    id: string;
-    avatar: string;
-    displayName: string;
-  };
+  autoCashOut: number;
+  cashedOutAt?: number;
 }
 
 interface IRoundPreparation {
@@ -33,11 +31,29 @@ interface IRoundPreparation {
   roundId: number;
 }
 
+interface ICrashSetMultiplier {
+  roundId: number;
+  multiplier: number;
+}
+
+interface ICrashCashOut {
+  userId: string;
+  multiplier: number;
+}
+
 enum ECrashStates {
   PREPARATION = "PREPARATION",
   ROLLING = "ROLLING",
   CRASHED = "CRASHED",
 }
+
 export { ECrashStates };
 
-export type { IBet, ICrashRoundResponse, ICrashBet, IRoundPreparation };
+export type {
+  IBet,
+  ICrashRoundResponse,
+  ICrashBet,
+  IRoundPreparation,
+  ICrashSetMultiplier,
+  ICrashCashOut,
+};
