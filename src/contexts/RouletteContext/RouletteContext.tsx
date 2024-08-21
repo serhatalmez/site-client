@@ -86,6 +86,8 @@ const RouletteContextProvider = ({
     setCounts(counts);
     setStartingAt((timestamp + 15) * 1000);
 
+    console.log('context', roundId)
+
     setRound((prev) => ({
       ...prev,
       id: roundId,
