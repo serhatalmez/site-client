@@ -23,6 +23,10 @@ const nextConfig = {
         source: "/",
         destination: "/roulette",
       },
+      {
+        source: "/crash",
+        destination: "/crash",
+      },
     ];
   },
 };

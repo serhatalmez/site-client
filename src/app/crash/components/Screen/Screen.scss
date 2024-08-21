@@ -1,0 +1,213 @@
+@import "@/styles/_variables.scss";
+
+
+@keyframes anim-scale-down {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+
+.scoped-class-pages-games-crash-game-screen {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  .bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    mix-blend-mode: luminosity;
+    opacity: 0.65;
+    background: url(../../../../../public/assets/img/games/crash/game-bg.png);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @keyframes anim-preparation-image {
+    from {
+      opacity: 1;
+      transform: scale(0.6) translateX(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateX(0px);
+    }
+  }
+
+  @keyframes anim-preparation-text {
+    from {
+      letter-spacing: 5px;
+      opacity: 0;
+    }
+    to {
+      letter-spacing: 1.5px;
+      opacity: 1;
+    }
+  }
+
+  .phase-preparation {
+    .preparation-animation-image {
+      animation: anim-preparation-image 1s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    }
+
+    .preparation-animation-text {
+      font-variant: tabular-nums;
+      color: white;
+      animation: anim-preparation-text 1s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    }
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    z-index: 555;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    img {
+      margin-bottom: 19px;
+      transform: rotate(-90deg) translateX(-50%);
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 36px;
+      line-height: 44px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .desc {
+      font-weight: 500;
+      font-size: 17px;
+      line-height: 21px;
+      text-align: center;
+      color: #5f6489;
+
+      .gradient-primary {
+        font-weight: 800;
+      }
+      .ffont {
+        font-family: Verdana, sans-serif;
+      }
+    }
+  }
+
+  ::v-deep canvas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    z-index: 55;
+  }
+
+  .phase-rolling {
+    display: flex;
+    flex-direction: column;
+
+    .multiplier {
+      font-weight: 600;
+      font-size: 130px;
+      line-height: 130px;
+      text-align: left;
+      color: #fff;
+      font-variant: tabular-nums;
+    }
+    .indicator {
+      font-weight: bold;
+      font-size: 17px;
+      line-height: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+
+      &.gradient-primary {
+        font-weight: 700;
+      }
+    }
+
+    .amount-wrap {
+      margin-top: 12px;
+      position: relative;
+      min-height: 36px;
+
+      .amount {
+        font-weight: bold;
+        font-size: 16px;
+        justify-content: center;
+        font-variant: tabular-nums;
+        //transform: scale(1);
+
+        display: flex;
+        align-items: center;
+        color: white;
+
+        &.gradient-primary {
+          font-weight: 700;
+        }
+        &.scale-down-anim {
+          //animation: anim-scale-down 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        img {
+          margin-left: 8px;
+        }
+      }
+    }
+    z-index: 99999 ;
+  }
+
+  $signalOpacity: 0.25;
+  .signal-cashout,
+  .signal-crash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    animation: anim-fade 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    z-index: 999999;
+  }
+  .signal-cashout {
+    background: linear-gradient(
+      180deg,
+      rgba(#f6c358, $signalOpacity) 0%,
+      rgba(#ffe2a6, $signalOpacity) 100%
+    );
+  }
+  .signal-crash {
+    background: linear-gradient(
+      180deg,
+      rgba(#f33c3c, $signalOpacity) 0%,
+      rgba(#ff9292, $signalOpacity) 100%
+    );
+  }
+
+  @media (max-width: $screen-toggle-mobile) {
+    .scoped-class-pages-games-crash-game-screen .phase-rolling {
+      transform: translateY(40px);
+    }
+
+    .multiplier {
+      font-size: 50px !important;
+    }
+  }
+}

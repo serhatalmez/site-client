@@ -1,0 +1,24 @@
+@import "@/styles/_variables.scss";
+
+.bg-crash {
+  &::after {
+    //background-image: url(~@/assets/img/games/crash/bg-page.png);
+  }
+}
+
+.scoped-class-pages-games-crash {
+  height: 100%;
+  padding: 52px 124px 132px 124px;
+
+  @include maxws {
+    padding: 26px 62px 132px 62px;
+  }
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-games-crash {
+    padding: 0 !important;
+  }
+}

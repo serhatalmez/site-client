@@ -1,3 +1,5 @@
+"use client";
+
 import React, {
   createContext,
   useContext,
@@ -35,7 +37,7 @@ const CrashContext = createContext<ICrashContextProps>({
   cashOut: async () => {},
 });
 
-export const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
+const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
   const [round, setRound] = useState<ICrashRound>({
@@ -201,14 +203,8 @@ export const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
   );
 };
 
-export const useCrashContext = () => {
-  const context = useContext(CrashContext);
-  if (context === undefined) {
-    throw new Error(
-      "useCrashContext must be used within a CrashContextProvider"
-    );
-  }
-  return context;
+const useCrashContext = () => {
+  return useContext(CrashContext) as Required<ICrashContextProps>;
 };
 
-export { CrashContext };
+export { CrashContext, CrashContextProvider, useCrashContext };
