@@ -62,8 +62,6 @@ const RouletteContextProvider = ({
       [ERouletteColors.GOLD]: {},
     },
   });
-  const { decreaseUserBalance } = useAppContext();
-
   const [startingAt, setStartingAt] = useState<number>(0);
   const [history, setHistory] = useState<number[]>([]);
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
@@ -202,12 +200,7 @@ const RouletteContextProvider = ({
   }, []);
 
   const placeBet = async (color: ERouletteColors) => {
-    const result = await placeRouletteBet(betAmount, color);
-
-    if (result.success) {
-      decreaseUserBalance(betAmount);
-      setBetAmount(0)
-    }
+    await placeRouletteBet(betAmount, color);
   };
 
   return (
