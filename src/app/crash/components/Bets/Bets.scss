@@ -40,7 +40,7 @@
       border-radius: 0px 8px 8px 8px;
     }
 
-    ::v-deep .scoped-class-common-input-betinput {
+    .scoped-class-common-input-betinput {
       margin-bottom: 24px;
       .buttons .general-button {
         width: auto;
@@ -139,7 +139,7 @@
       overflow: auto;
       margin-top: 12px;
 
-      ::v-deep .bet-item {
+      .bet-item {
         .avatar {
           width: 24px;
           height: 24px;

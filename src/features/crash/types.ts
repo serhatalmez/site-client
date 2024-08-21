@@ -17,12 +17,10 @@ interface ICrashRoundResponse {
 }
 
 interface ICrashBet {
-  user: {
-    id: string;
-    displayName: string;
-    avatar: string;
-    xp: number;
-  };
+  id: string;
+  displayName: string;
+  avatar: string;
+  xp: number;
   amount: number;
   autoCashOut: number;
   cashedOutAt?: number;
@@ -35,7 +33,7 @@ interface IRoundPreparation {
 
 interface ICrashSetMultiplier {
   roundId: number;
-  currentMultiplier: number;
+  multiplier: number;
 }
 
 interface ICrashCashOut {

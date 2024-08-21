@@ -7,9 +7,11 @@ import { ICrashRound } from "@/contexts/CrashContext/types";
 import { ICrashRoundResponse, ICrashBet } from "@/features/crash/types";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { commafy } from "@/utils/commafy";
 import * as NextImage from "next/image";
+import { CrashCanvas } from "@/app/crash/components/Screen/Canvas";
+
 import "@/app/crash/components/Screen/Screen.scss";
-import CrashCanvas from "@/app/crash/components/Screen/Canvas";
 
 interface GameData {
   x: number;
@@ -21,7 +23,7 @@ const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
   const { me } = useAppContext();
 
-  const [timeleft, setTimeleft] = useState<string>("10.00");
+  const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
   const [gameData, setGameData] = useState<GameData>({
     x: 0,
@@ -34,8 +36,10 @@ const CrashGameScreen = () => {
   });
   const [destroyed, setDestroyed] = useState(false);
 
-  const crashScreenRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<any>(null); // Adjust the type according to the ScreenCanvas ref
+  const crashScreenRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<{
+    renderCanvas: () => void;
+  }>(null);
 
   useEffect(() => {
     init();
@@ -43,7 +47,29 @@ const CrashGameScreen = () => {
       window.removeEventListener("resize", getScreenSizes);
       setDestroyed(true);
     };
-  }, []);
+  }, [round.currentMultiplier]);
+
+  useEffect(() => {
+    console.log(round.currentMultiplier);
+  }, [round.currentMultiplier]);
+
+  useEffect(() => {
+    const updateTimer = () => {
+      const currentTime = Date.now();
+
+      let diff = startingAt - currentTime;
+      if (diff < 0) diff = 0;
+
+      setTimeLeft((diff / 1000).toFixed(2));
+      if (diff <= 0) {
+        setTimeLeft("0.00");
+      }
+
+      requestAnimationFrame(updateTimer);
+    };
+
+    updateTimer();
+  }, [startingAt]);
 
   const init = () => {
     window.addEventListener("resize", getScreenSizes);
@@ -74,27 +100,7 @@ const CrashGameScreen = () => {
     setAnimation((prev) => ({ ...prev, rocketSprite }));
   };
 
-  const updateTimer = (roundId: number) => {
-    const nowUTC = new Date().getTime();
-    const endsAt = startingAt + 15000;
-    let diff = endsAt - nowUTC;
-    if (diff < 0) diff = 0;
-    setTimeleft((diff / 1000).toFixed(2));
-
-    if (round.id !== roundId || round.state !== "PREPARATION" || destroyed) {
-      setTimeleft("0.00");
-      return;
-    }
-
-    requestAnimationFrame(() => updateTimer(roundId));
-  };
-
-  const setGameVariables = (x: number, fromPacket?: boolean) => {
-    if (fromPacket) {
-      const delay = Math.abs(gameData.x - x);
-      if (delay < 750) return;
-      setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() }));
-    }
+  const setGameVariables = (x: number) => {
     setGameData({
       ...gameData,
       x,
@@ -117,19 +123,17 @@ const CrashGameScreen = () => {
     getScreenSizes();
     initCashedOutBets(elapsed);
     setGameVariables(elapsed || 0);
+
     setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() + 100 }));
-    if (canvasRef.current) {
-      canvasRef.current.resetExplosion();
+
+    if (canvasRef && canvasRef.current) {
+      canvasRef.current.renderCanvas();
     }
+
     renderer(roundId);
   };
 
-  const pushCashedOut = (bet: any) => {
-    const userImage = new Image();
-    userImage.src = bet.user.avatar;
-    if (canvasRef.current) {
-      canvasRef.current.userAvatars[bet.me.id] = userImage;
-    }
+  const pushCashedOut = (bet: ICrashBet) => {
     setGameData((prev) => ({
       ...prev,
       betsCashedOut: [...prev.betsCashedOut, bet],
@@ -149,7 +153,7 @@ const CrashGameScreen = () => {
 
     try {
       if (canvasRef.current) {
-        canvasRef.current.render();
+        canvasRef.current.renderCanvas();
       }
     } catch (error) {
       console.error("Error rendering canvas:", error);
@@ -165,10 +169,6 @@ const CrashGameScreen = () => {
 
   const growthFunc = (x: number) => {
     return Math.pow(Math.E, 0.00006 * x);
-  };
-
-  const commafy = (num: number) => {
-    return num.toLocaleString();
   };
 
   const multiplierWidth = () => {
@@ -206,18 +206,16 @@ const CrashGameScreen = () => {
         rocketSprite={animation.rocketSprite}
         width={screenSizes.width}
         height={screenSizes.height}
-        round={round}
-        ref={canvasRef}
       />
 
       <div
-        className={`'phasePreparation' ${
+        className={`phase-preparation ${
           round.state !== "PREPARATION" ? "invisible" : ""
         }`}
       >
         <NextImage.default
-          width={30}
-          height={30}
+          width={64}
+          height={64}
           className={
             round.state === "PREPARATION" ? "preparation-animation-image" : ""
           }
@@ -226,12 +224,12 @@ const CrashGameScreen = () => {
         />
         <span className="title">
           <span className="gradient-primary ffont">STARTING IN</span>
-          <span className="ffont">{timeleft}s</span>
+          <span className="ffont">{timeLeft}s</span>
         </span>
       </div>
 
       <div
-        className="phaseRolling"
+        className="phase-rolling"
         style={{
           display:
             round.state === "ROLLING" || round.state === "CRASHED"
@@ -243,11 +241,7 @@ const CrashGameScreen = () => {
           onClick={renderCanvas}
           className={`multiplier ${round.state === "CRASHED" ? "red-bet" : ""}`}
         >
-          x
-          {(round.state !== "CRASHED"
-            ? gameData.y
-            : round.currentMultiplier
-          ).toFixed(2)}
+          x{round.currentMultiplier.toFixed(2)}
         </span>
 
         <span
@@ -268,9 +262,9 @@ const CrashGameScreen = () => {
             src="/assets/img/app/chips.svg"
             alt="Chips"
           />
-          <div className="amountWrap">
+          <div className="amount-wrap">
             <div
-              className={`amount gradientPrimary ${
+              className={`amount gradient-primary ${
                 getUserBet()?.cashedOutAt
                   ? "gradient-green"
                   : round.state === "CRASHED" && !getUserBet()?.cashedOutAt
@@ -317,4 +311,4 @@ const CrashGameScreen = () => {
 };
 
 export type { GameData };
-export default CrashGameScreen;
+export { CrashGameScreen };

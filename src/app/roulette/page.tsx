@@ -8,8 +8,14 @@ import { BetInput } from "@/components/BetInput";
 import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 
 import "@/app/roulette/page.scss";
+import { useEffect } from "react";
+import socket from "@/config/socket";
 
 const Roulette = () => {
+  useEffect(() => {
+    socket.emit("game:roulette:getLastRoundInfo");
+  }, []);
+
   return (
     <RouletteContextProvider>
       <div className="scoped-class-games-roulette">

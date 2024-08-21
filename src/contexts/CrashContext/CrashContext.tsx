@@ -37,9 +37,7 @@ const CrashContext = createContext<ICrashContextProps>({
   cashOut: async () => {},
 });
 
-const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
-  children,
-}) => {
+const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [round, setRound] = useState<ICrashRound>({
     id: 0,
     state: ECrashStates.PREPARATION,
@@ -47,6 +45,7 @@ const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
     currentMultiplier: 1,
     bets: {},
   });
+
   const [history, setHistory] = useState<number[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
   const [autoCashOut, setAutoCashOut] = useState<number>(0);
@@ -60,7 +59,7 @@ const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
     isFinished,
     currentMultiplier,
   }: ICrashRoundResponse) => {
-    setHistory(history);
+    setHistory(last10Multipliers);
     setStartingAt((timestamp + 15) * 1000);
 
     const currentTime = Date.now();
@@ -93,6 +92,7 @@ const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
       ...prev,
       id: roundId,
       state: ECrashStates.PREPARATION,
+      currentMultiplier: 1,
       bets: {},
     }));
   };
@@ -102,20 +102,20 @@ const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
       ...prev,
       bets: {
         ...prev.bets,
-        [bet.user.id]: bet,
+        [bet.id]: bet,
       },
     }));
   };
 
   const handleSetMultiplier = ({
     roundId,
-    currentMultiplier,
+    multiplier,
   }: ICrashSetMultiplier) => {
     setRound((prev) => ({
       ...prev,
       id: roundId,
       state: ECrashStates.ROLLING,
-      currentMultiplier: currentMultiplier,
+      currentMultiplier: multiplier,
     }));
   };
 
@@ -138,7 +138,6 @@ const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
   }: ICrashRoundResponse) => {
     setRound((prev) => ({
       ...prev,
-      id: roundId,
       state: ECrashStates.CRASHED,
       result: last10Multipliers[0],
       currentMultiplier: last10Multipliers[0],
@@ -170,8 +169,6 @@ const CrashContextProvider: React.FC<{ children: ReactNode }> = ({
     socket.on("game:crash:setMultiplier", handleSetMultiplier);
     socket.on("game:crash:cashOut", handlePlayerCashedOut);
     socket.on("game:crash:endRound", handleEndRound);
-
-    socket.emit("crash:subscribe");
 
     return () => {
       socket.off("game:crash:lastRoundInfo", handleLastRoundInfo);

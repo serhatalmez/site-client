@@ -1,15 +1,24 @@
-import React, { useEffect, useState, useRef } from "react";
-import Game from "@/app/crash/components/Game/Game";
-import CrashHistory from "@/app/crash/components/History/History";
+"use client";
 
+import React, { useEffect, useState, useRef } from "react";
+import { CrashGame } from "@/app/crash/components/Game";
+import { CrashHistory } from "@/app/crash/components/History";
+import { CrashContextProvider } from "@/contexts/CrashContext/CrashContext";
 import "@/app/crash/page.scss";
+import socket from "@/config/socket";
 
 const CrashPage = () => {
+  useEffect(() => {
+    socket.emit("game:crash:getLastRoundInfo");
+  }, []);
+
   return (
-    <div className="scoped-class-pages-games-crash">
-      <Game />
-      <CrashHistory />
-    </div>
+    <CrashContextProvider>
+      <div className="scoped-class-pages-games-crash">
+        <CrashGame />
+        <CrashHistory />
+      </div>
+    </CrashContextProvider>
   );
 };
 

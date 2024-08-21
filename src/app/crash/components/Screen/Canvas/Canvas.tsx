@@ -1,30 +1,32 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, {
+  useRef,
+  useEffect,
+  useState,
+  forwardRef,
+  useImperativeHandle,
+} from "react";
 import SpriteSheet from "@/libraries/SpriteSheet";
 
 import { commafy } from "@/utils/commafy";
-import "@/app/crash/components/Screen/Canvas.scss";
 import { GameData } from "@/app/crash/components/Screen/Screen";
 import { ICrashRound } from "@/contexts/CrashContext/types";
+import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
+
+import "@/app/crash/components/Screen/Canvas/Canvas.scss";
 
 interface CrashCanvasProps {
   width: number;
   height: number;
   gameData: GameData;
   rocketSprite: { loading: boolean };
-  round: ICrashRound;
-  ref: any;
 }
 
-const CrashCanvas: React.FC<CrashCanvasProps> = ({
-  width,
-  height,
-  gameData,
-  rocketSprite,
-  round,
-  ref,
-}) => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(ref);
-  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+const CrashCanvas = forwardRef(function CrashCanvas(
+  { width, height, gameData, rocketSprite }: CrashCanvasProps,
+  _ref: any
+) {
+  const { round } = useCrashContext();
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const sprites = useRef<{ coin: HTMLImageElement | null }>({
     coin: null,
@@ -53,7 +55,10 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
 
   const lastPoint = useRef({ x: 0, y: 0 }).current;
   const [lastAngle, setLastAngle] = useState(0);
-  const userAvatars = useRef<{ [key: string]: HTMLImageElement }>({}).current;
+
+  useImperativeHandle(_ref, () => ({
+    renderCanvas,
+  }));
 
   useEffect(() => {
     init();
@@ -61,14 +66,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   }, [width, height]);
 
   const init = () => {
-    loadCanvas();
     loadSprites();
-  };
-
-  const loadCanvas = () => {
-    if (canvasRef.current) {
-      ctxRef.current = canvasRef.current.getContext("2d");
-    }
   };
 
   const loadSprites = () => {
@@ -111,7 +109,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const drawYAxes = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
     let yValues = stepValues(gameData.y);
@@ -133,7 +131,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const drawXAxes = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
     if (round.currentMultiplier <= 1.03) return;
@@ -197,7 +195,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const drawGraph = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
     const currentTime = gameData.x;
@@ -260,7 +258,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const drawRocket = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
     const angle = lastAngle;
@@ -293,7 +291,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const drawExplosion = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
     if (round.state !== "CRASHED" || spriteSheets.rocketExplosion.completedOnce)
@@ -339,7 +337,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const drawPlayersCashedOut = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
     for (const bet of gameData.betsCashedOut) {
@@ -366,13 +364,10 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
         ctx.stroke();
         ctx.clip();
 
-        ctx.drawImage(
-          userAvatars[bet.user.id],
-          drawX,
-          drawY,
-          imageSize,
-          imageSize
-        );
+        const avatar = new Image();
+        avatar.src = bet.avatar;
+
+        ctx.drawImage(avatar, drawX, drawY, imageSize, imageSize);
         ctx.restore();
 
         ctx.font = "600 15px Montserrat";
@@ -421,7 +416,7 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   const clear = () => {
-    const ctx = ctxRef.current;
+    const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
   };
@@ -431,8 +426,8 @@ const CrashCanvas: React.FC<CrashCanvasProps> = ({
   };
 
   return (
-    <canvas id="canvas" ref={canvasRef} width={width} height={height}></canvas>
+    <canvas id="canvas" width={width} height={height} ref={canvasRef}></canvas>
   );
-};
+});
 
-export default CrashCanvas;
+export { CrashCanvas };

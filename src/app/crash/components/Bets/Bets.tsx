@@ -12,15 +12,8 @@ import "@/app/crash/components/Bets/Bets.scss";
 import Image from "next/image";
 
 const CrashGameBets = () => {
-  const { round } = useCrashContext();
+  const { round, betAmount, autoCashOut } = useCrashContext();
   const { me } = useAppContext();
-
-  const [input, setInput] = useState<{
-    betAmount: number;
-    autoCashOut?: number;
-  }>({
-    betAmount: 1000,
-  });
 
   const bets = Object.keys(round.bets)
     .reduce((arr: any[], key: string) => {
@@ -47,29 +40,8 @@ const CrashGameBets = () => {
     return me ? round.bets[me.id] : undefined;
   };
 
-  const handleBetTypeChange = (tab: string) => {
-    setInput((prev) => ({ ...prev, betType: tab }));
-  };
-
-  const handleBetAmountChange = (value: number) => {
-    setInput((prev) => ({ ...prev, betAmount: value }));
-  };
-
-  const handleAutoCashoutChange = (
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setInput((prev) => ({
-      ...prev,
-      autoCashOut: parseFloat(event.target.value),
-    }));
-  };
-
   const bet = async () => {
-    const betAmount = parseInt(input.betAmount as any, 10);
-    if (!betAmount) return;
-    if (!me || me.wallet.balance < betAmount) return;
-
-    await placeBet(input.betAmount, input.autoCashOut);
+    await placeBet(betAmount, autoCashOut);
   };
 
   const cashOut = async () => {
@@ -94,12 +66,12 @@ const CrashGameBets = () => {
           <BetInput type="label" disableExtraButtons={true} />
         </div>
 
-        <div
+        {/* <div
           className={`${
             round.state !== "PREPARATION" && userHasBet()
               ? "disable-clicks"
               : ""
-          } auto-cashout input-group gradient-border`}
+          } auto-cashout input-group gradient-border mt-4`}
         >
           <label className="gradient-border">Auto-Cashout</label>
           <div className={`icon`}>X</div>
@@ -117,11 +89,11 @@ const CrashGameBets = () => {
               CLEAR
             </Button>
           </div>
-        </div>
+        </div> */}
 
         {round.state !== "ROLLING" || !userHasBet() ? (
-          <div style={{ height: "52px" }}>
-            <Button onClick={bet}>
+          <div style={{ height: "52px", width: "100%" }}>
+            <Button onClick={() => bet()} className="100%">
               <span>PLACE BET</span>
             </Button>
           </div>
@@ -168,9 +140,9 @@ const CrashGameBets = () => {
         <div className={`bets`}>
           {bets.map((bet: any, index: number) => (
             <BetItem
-              key={`bet-${bet.me.id}-${index}`}
+              key={`bet-${bet.id}-${index}`}
               bet={bet}
-              mine={me?.id === bet.me.id}
+              mine={me?.id === bet.id}
               disableLevels={true}
               finalized={round.state === "CRASHED" || bet.cashedOut}
               won={bet.cashedOut}
@@ -184,4 +156,4 @@ const CrashGameBets = () => {
   );
 };
 
-export default CrashGameBets;
+export { CrashGameBets };
