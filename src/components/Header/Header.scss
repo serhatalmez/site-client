@@ -23,6 +23,7 @@
     line-height: 18px;
     letter-spacing: 0.5px;
   }
+
   img {
     margin-right: 9px;
   }
@@ -35,7 +36,7 @@ header {
   right: 0;
   height: $headerHeight;
   background: $bgSecondaryColor;
-  z-index: 9999999999;
+  z-index: 9999;
 
   .header-container {
     width: 100%;
@@ -83,22 +84,27 @@ header {
             margin-right: 10px;
             //background-color: #6271da;
             transition: background-color 0.45s;
+
             svg path {
               transition: fill 0.45s, stroke 0.45s;
             }
+
             svg path:not(.stroke-only),
             svg rect {
               fill: $secondaryFontColor;
             }
+
             svg path.stroke-only {
               stroke: $secondaryFontColor;
             }
           }
+
           img {
             //filter: invert(42%) sepia(42%) saturate(1671%) hue-rotate(208deg) brightness(95%) contrast(80%);
             margin-right: 10px;
             //transition: filter 0.3s;
           }
+
           span {
             font-weight: bold;
             font-size: 13.5px;
@@ -108,6 +114,7 @@ header {
             text-transform: uppercase;
             transition: color 0.45s;
           }
+
           &:not(:last-child) {
             margin-right: 32px;
           }
@@ -116,19 +123,23 @@ header {
         .gamemode:hover,
         .gamemode-active {
           .gamemode-icon {
+
             svg path:not(.stroke-only),
             svg rect {
               fill: $primaryColor;
             }
+
             svg path.stroke-only {
               stroke: $primaryColor;
             }
+
             //background-color: $primaryColor;
           }
+
           img {
-            filter: invert(94%) sepia(72%) saturate(1882%) hue-rotate(314deg)
-              brightness(101%) contrast(93%);
+            filter: invert(94%) sepia(72%) saturate(1882%) hue-rotate(314deg) brightness(101%) contrast(93%);
           }
+
           span {
             color: $primaryColor;
           }
@@ -193,7 +204,7 @@ header {
             }
           }
 
-          > div {
+          >div {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
@@ -233,17 +244,21 @@ header {
         .deposit-btn,
         .withdraw-btn {
           cursor: pointer;
+
           img,
           span {
             z-index: 99;
             letter-spacing: 0.15em !important;
           }
+
           img {
             margin-right: 8.52px;
           }
+
           span {
             text-transform: uppercase;
           }
+
           &::before {
             content: " ";
             position: absolute;
@@ -260,11 +275,13 @@ header {
           $bgColor: #0b2744;
           background: $bgColor;
           transition: background 0.4s;
+
           span {
             color: $green;
           }
 
           $topGradientColor: #122e4a;
+
           &::before {
             transition: background 0.4s;
             background: $topGradientColor;
@@ -272,6 +289,7 @@ header {
 
           &:hover {
             background: lighten($bgColor, 5%);
+
             &::before {
               background: lighten($topGradientColor, 5%);
             }
@@ -284,11 +302,13 @@ header {
           $bgColor: #242339;
           background: $bgColor;
           transition: background 0.4s;
+
           span {
             color: $primaryColor;
           }
 
           $topGradientColor: #2d2c40;
+
           &::before {
             transition: background 0.4s;
             background: $topGradientColor;
@@ -296,6 +316,7 @@ header {
 
           &:hover {
             background: lighten($bgColor, 5%);
+
             &::before {
               background: lighten($topGradientColor, 5%);
             }
@@ -313,13 +334,16 @@ header {
       background: $bgPrimaryColor;
       padding: 14px 36px;
       border-radius: 0px 0px 0px 8px;
+
       .nav {
         display: flex;
         align-items: center;
         justify-content: flex-start;
+
         a:not(:last-child) {
           margin-right: 28px;
         }
+
         li {
           color: $secondaryFontColor;
           font-weight: 600;
@@ -357,6 +381,7 @@ header {
 
       .online {
         display: flex;
+
         span {
           font-weight: 700;
           font-size: 11.5px;
@@ -403,7 +428,7 @@ header {
       padding: 12px 32px;
       background: $bgSecondaryColor;
 
-      > svg:last-child {
+      >svg:last-child {
         width: 22px;
         color: $secondaryFontColor;
         fill: $secondaryFontColor;
@@ -477,8 +502,7 @@ header {
   }
 
   .cashier-area,
-  .balance {
-  }
+  .balance {}
 
   .top-area {
     display: block !important;
@@ -513,6 +537,7 @@ header {
     0% {
       height: 0 !important;
     }
+
     100% {
       height: 339px !important;
     }
@@ -526,7 +551,7 @@ header {
     position: relative;
 
     .logo {
-      > img {
+      >img {
         width: 56px;
         height: 56px;
       }
@@ -546,8 +571,7 @@ header {
     }
   }
 
-  .mobile-only img {
-  }
+  .mobile-only img {}
 
   .mobile-only img.textt {
     height: 17px;
@@ -624,7 +648,7 @@ header {
       flex-direction: column;
       width: 100% !important;
 
-      > a {
+      >a {
         width: 100% !important;
         text-align: left;
       }

@@ -4,18 +4,26 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
 
-import { IUser } from "@/features/user/types";
-import { getMe } from "@/features/user/domain";
+import { ISetSettings, IUser } from "@/features/user/types";
+import {
+  getMe,
+  setSettinngs,
+  logout as logoutDomain,
+} from "@/features/user/domain";
 import socket from "@/config/socket";
 import { isBrowser } from "@/utils/isBrowser";
 
 const AppContext = createContext<IAppContextProps>({
   me: null,
   showSidebar: false,
+  openedModals: {},
+  isSiteLoading: true,
   setShowSidebar: () => {},
   setMe: () => {},
+  setUserSettings: async () => {},
   logout: () => {},
   setAccessToken: () => {},
+  toggleModal: () => {},
 });
 
 const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -24,19 +32,61 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [accessToken, setAccessToken] = useState<string | null>(
     isBrowser() ? localStorage.getItem("a_token") : null
   );
+  const [openedModals, setOpenedModals] = useState<Record<string, boolean>>({});
+  const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
+
+  const setUserSettings = async (settings: ISetSettings) => {
+    if (!me) return;
+
+    const updatedUser = await setSettinngs(settings);
+
+    setMe({
+      ...updatedUser.data,
+      wallet: me.wallet,
+    });
+  };
+
+  const toggleModal = (name: string, action?: "open" | "close") => {
+    const currentModal = openedModals[name] === true;
+
+    if (action === "open") {
+      setOpenedModals({
+        ...openedModals,
+        [name]: true,
+      });
+    } else if (action === "close") {
+      setOpenedModals({
+        ...openedModals,
+        [name]: false,
+      });
+    } else {
+      setOpenedModals({
+        ...openedModals,
+        [name]: !currentModal,
+      });
+    }
+  };
 
   const logout = () => {
-    localStorage.removeItem("a_token");
-    localStorage.removeItem("r_token");
+    logoutDomain().then(() => {
+      localStorage.removeItem("a_token");
+      localStorage.removeItem("r_token");
 
-    setMe(null);
+      setMe(null);
+    });
   };
 
   useEffect(() => {
     if (accessToken) {
       getMe().then(({ data }) => {
         setMe(data);
+
+        setTimeout(() => {
+          setIsSiteLoading(false);
+        }, 5000);
       });
+    } else {
+      setIsSiteLoading(false);
     }
   }, [accessToken]);
 
@@ -60,10 +110,14 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
       value={{
         me,
         showSidebar,
+        openedModals,
+        isSiteLoading,
         setShowSidebar,
+        setUserSettings,
         setMe,
         logout,
         setAccessToken,
+        toggleModal,
       }}
     >
       {children}

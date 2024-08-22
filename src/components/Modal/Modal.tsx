@@ -13,10 +13,16 @@ const Modal = ({
   disableXButton,
   children,
   title,
+  className,
 }: ModalProps) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
-      <Dialog as="div" className="m-modal-wrap" onClose={onClose} open={isOpen}>
+      <Dialog
+        as="div"
+        className={`m-modal-wrap ${className ? className : ""}`}
+        onClose={onClose}
+        open={isOpen}
+      >
         <div className="alpha" onClick={onClickOutsideFunction}>
           <DialogPanel className="m-modal-container gradient-border">
             <div className="wrap">
@@ -62,6 +68,7 @@ interface ModalProps {
   disableXButton?: boolean;
   title?: string;
   children: React.ReactNode;
+  className?: string;
 }
 
 export { Modal };

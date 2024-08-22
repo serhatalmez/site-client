@@ -18,7 +18,7 @@ import "@/components/Header/Header.scss";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, showSidebar, setShowSidebar } = useAppContext();
+  const { me, showSidebar, setShowSidebar, toggleModal } = useAppContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -240,7 +240,7 @@ const Header = () => {
                 <div
                   className="user"
                   onClick={() => {
-                    // Handle modal logic to show the player profile
+                    toggleModal("PROFILE", "open");
                   }}
                 >
                   <div>
