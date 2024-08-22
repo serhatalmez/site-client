@@ -20,7 +20,9 @@ const AppContext = createContext<IAppContextProps>({
 const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
-  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [accessToken, setAccessToken] = useState<string | null>(
+    localStorage.getItem("a_token")
+  );
 
   const logout = () => {
     if (typeof window === "undefined") return;
