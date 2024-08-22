@@ -72,8 +72,8 @@ const BetContainer = () => {
             >
               <div className="color">
                 <Image
-                  width={20}
-                  height={20}
+                  width={26}
+                  height={26}
                   src={`/assets/img/games/roulette/${color}-icon.svg`}
                   alt={`${color} icon`}
                 />

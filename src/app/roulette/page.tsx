@@ -27,7 +27,7 @@ const Roulette = () => {
 
       <Game />
 
-      <div className="bet-input-area">
+      <div className="bet-input-area mt-12">
         <BetInput
           betAmount={betAmount}
           onBetAmountChange={setBetAmount}

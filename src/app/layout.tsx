@@ -8,7 +8,8 @@ import Sidebar from "@/components/Sidebar/Sidebar";
 import { AppContextProvider } from "@/contexts/AppContext/AppContext";
 
 const montserrat = Montserrat({
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
+
   subsets: ["latin-ext"],
 });
 
