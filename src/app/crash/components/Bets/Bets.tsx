@@ -12,7 +12,7 @@ import "@/app/crash/components/Bets/Bets.scss";
 import Image from "next/image";
 
 const CrashGameBets = () => {
-  const { round, betAmount, autoCashOut } = useCrashContext();
+  const { round, betAmount, setBetAmount, autoCashOut } = useCrashContext();
   const { me } = useAppContext();
 
   const bets = Object.keys(round.bets)
@@ -63,7 +63,12 @@ const CrashGameBets = () => {
               : ""
           }
         >
-          <BetInput type="label" disableExtraButtons={true} />
+          <BetInput
+            betAmount={betAmount}
+            onBetAmountChange={setBetAmount}
+            type="label"
+            disableExtraButtons={true}
+          />
         </div>
 
         {/* <div

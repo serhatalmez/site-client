@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect } from "react";
 import { CrashGame } from "@/app/crash/components/Game";
 import { CrashHistory } from "@/app/crash/components/History";
 import { CrashContextProvider } from "@/contexts/CrashContext/CrashContext";
-import "@/app/crash/page.scss";
 import socket from "@/config/socket";
+
+import "@/app/crash/page.scss";
 
 const CrashPage = () => {
   useEffect(() => {

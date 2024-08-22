@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { useState } from "react";
 
-import "@/components/BetInput/BetInput.scss";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "../Button";
-import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
-import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
+
+import "@/components/BetInput/BetInput.scss";
+import { toaster } from "@/utils/toaster";
 
 const BetInput = ({
   type,
@@ -15,9 +15,9 @@ const BetInput = ({
   onlyClear = false,
   plinkoButtons = false,
   onlyButtons = false,
+  betAmount,
+  onBetAmountChange,
 }: BetInputProps) => {
-  const { betAmount, setBetAmount } = useCrashContext();
-
   const [ticker, setTicker] = useState<number>(0);
 
   const { me } = useAppContext();
@@ -27,14 +27,15 @@ const BetInput = ({
   const displaybetAmount = betAmount.toString();
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setBetAmount(parseFloat(e.target.value));
+    onBetAmountChange(parseFloat(e.target.value));
   };
 
   const clear = () => {
-    setBetAmount(0);
+    onBetAmountChange(0);
   };
 
   const doEmitButton = () => {
+    toaster.success("Bet amount changed");
     console.log("betAmount changed:", betAmount);
   };
 
@@ -76,10 +77,10 @@ const BetInput = ({
             <div className="splitter"></div>
             {[0.1, 0.5, 1, 5, 10].map((amount) => (
               <Button
-                key={amount}
+                key={amount.toString()}
                 className="button-margin"
                 onClick={() => {
-                  setBetAmount(betAmount + amount);
+                  onBetAmountChange(betAmount + amount);
                   doEmitButton();
                 }}
               >
@@ -94,7 +95,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(halfAmount);
+                onBetAmountChange(halfAmount);
                 doEmitButton();
               }}
             >
@@ -102,7 +103,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                setBetAmount(betAmount * 2);
+                onBetAmountChange(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -110,7 +111,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                setBetAmount(balance < maxAmount ? balance : maxAmount);
+                onBetAmountChange(balance < maxAmount ? balance : maxAmount);
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -132,9 +133,9 @@ const BetInput = ({
             <div className="splitter"></div>
             {[1, 10].map((amount) => (
               <Button
-                key={amount}
+                key={amount.toString()}
                 onClick={() => {
-                  setBetAmount(betAmount + amount);
+                  onBetAmountChange(betAmount + amount);
                   doEmitButton();
                 }}
               >
@@ -143,7 +144,7 @@ const BetInput = ({
             ))}
             <Button
               onClick={() => {
-                setBetAmount(halfAmount);
+                onBetAmountChange(halfAmount);
                 doEmitButton();
               }}
             >
@@ -151,7 +152,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                setBetAmount(betAmount * 2);
+                onBetAmountChange(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -159,7 +160,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                setBetAmount(balance < maxAmount ? balance : maxAmount);
+                onBetAmountChange(balance < maxAmount ? balance : maxAmount);
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -171,9 +172,9 @@ const BetInput = ({
           <div className="plinko-bet-options">
             {[1, 10].map((amount) => (
               <Button
-                key={amount}
+                key={amount.toString()}
                 onClick={() => {
-                  setBetAmount(betAmount + amount);
+                  onBetAmountChange(betAmount + amount);
                   doEmitButton();
                 }}
               >
@@ -183,7 +184,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(betAmount / 2);
+                onBetAmountChange(betAmount / 2);
                 doEmitButton();
               }}
             >
@@ -192,7 +193,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(betAmount * 2);
+                onBetAmountChange(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -201,7 +202,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(balance);
+                onBetAmountChange(balance);
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -214,7 +215,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(betAmount / 2);
+                onBetAmountChange(betAmount / 2);
                 doEmitButton();
               }}
             >
@@ -223,7 +224,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(betAmount * 2);
+                onBetAmountChange(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -232,7 +233,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setBetAmount(balance);
+                onBetAmountChange(balance);
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -254,6 +255,8 @@ interface BetInputProps {
   plinkoButtons?: boolean;
   onlyButtons?: boolean;
   maxAmount?: number;
+  betAmount: number;
+  onBetAmountChange: (amount: number) => void;
 }
 
 export { BetInput };

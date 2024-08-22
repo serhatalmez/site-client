@@ -1,36 +1,53 @@
 "use client";
+import { useEffect } from "react";
 
 import { Header } from "@/app/roulette/components/Header";
 import { Game } from "@/app/roulette/components/Game";
 import { BetContainer } from "@/app/roulette/components/BetContainer";
 import { BetInput } from "@/components/BetInput";
 
-import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
+import {
+  RouletteContextProvider,
+  useRouletteContext,
+} from "@/contexts/RouletteContext/RouletteContext";
 
-import "@/app/roulette/page.scss";
-import { useEffect } from "react";
 import socket from "@/config/socket";
+import "@/app/roulette/page.scss";
 
 const Roulette = () => {
+  const { betAmount, setBetAmount } = useRouletteContext();
+
   useEffect(() => {
     socket.emit("game:roulette:getLastRoundInfo");
   }, []);
 
   return (
-    <RouletteContextProvider>
-      <div className="scoped-class-games-roulette">
-        <Header />
+    <div className="scoped-class-games-roulette">
+      <Header />
 
-        <Game />
+      <Game />
 
-        <div className="bet-input-area">
-          <BetInput onlyClear={false} type="label" maxAmount={1000} />
-        </div>
-
-        <BetContainer />
+      <div className="bet-input-area">
+        <BetInput
+          betAmount={betAmount}
+          onBetAmountChange={setBetAmount}
+          onlyClear={false}
+          type="label"
+          maxAmount={1000}
+        />
       </div>
+
+      <BetContainer />
+    </div>
+  );
+};
+
+const Wrapper = () => {
+  return (
+    <RouletteContextProvider>
+      <Roulette />
     </RouletteContextProvider>
   );
 };
 
-export default Roulette;
+export default Wrapper;
