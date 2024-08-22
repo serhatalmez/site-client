@@ -1,0 +1,5 @@
+@import "@/styles/_variables.scss";
+
+#canvas {
+  mask-image: linear-gradient(to right, transparent 5%, black 15%);
+}

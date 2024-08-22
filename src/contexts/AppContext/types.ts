@@ -6,8 +6,6 @@ interface IAppContextProps {
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   logout: () => void;
-  increaseUserBalance: (amount: number) => void
-  decreaseUserBalance: (amount: number) => void
 }
 
 export type { IAppContextProps };
