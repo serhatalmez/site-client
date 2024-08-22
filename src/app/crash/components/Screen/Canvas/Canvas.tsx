@@ -4,11 +4,11 @@ import React, {
   useState,
   forwardRef,
   useImperativeHandle,
+  useMemo,
 } from "react";
 import SpriteSheet from "@/libraries/SpriteSheet";
 
 import { commafy } from "@/utils/commafy";
-import { ICrashRound } from "@/contexts/CrashContext/types";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 
 import "@/app/crash/components/Screen/Canvas/Canvas.scss";
@@ -25,9 +25,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 ) {
   const { round, startingAt } = useCrashContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const sprites = useRef<{ coin: HTMLImageElement | null }>({
-    coin: null,
-  }).current;
   const [explosionCompleted, setExplosionCompleted] = useState(false);
 
   const spriteSheets = useRef<{
@@ -53,7 +50,11 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
   const lastPoint = useRef({ x: 0, y: 0 }).current;
   const [lastAngle, setLastAngle] = useState(0);
-
+  const getTimeElapsed = (startingAt: number) => {
+    let timeElapsed = Date.now() - startingAt;
+    console.log(timeElapsed);
+    return timeElapsed;
+  };
   useImperativeHandle(_ref, () => ({
     renderCanvas,
   }));
@@ -68,9 +69,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const loadSprites = () => {
-    sprites.coin = new Image();
-    sprites.coin.src = "/assets/img/app/chips.svg";
-
     spriteSheets.rocket = new SpriteSheet(
       "/assets/img/games/crash/rocket-sprite.png",
       1000 / 60,
@@ -79,67 +77,87 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     spriteSheets.rocketExplosion = new SpriteSheet(
       "/assets/img/games/crash/rocket-explosion-sprite.png",
       1000 / 60,
-      61
+      121
     );
   };
 
   const calculateDefs = () => {
     defs.origin = { x: defs.gap, y: height - defs.gap };
     defs.borders = {
-      x: defs.origin.x + width - defs.gap,
+      x: width - defs.gap,
       y: defs.gap,
     };
 
     const currentTime = getTimeElapsed(startingAt);
     const currentMultiplier = growthFunc(currentTime);
 
-    defs.axisPlotValue.x = Math.max(defs.axisXMaxValue, currentTime) / 1000; // Now in milliseconds
-    defs.axisPlotValue.y = Math.max(
-      defs.axisYMultiplier,
-      Math.ceil(currentMultiplier)
-    );
+    defs.axisPlotValue.x = Math.max(defs.axisXMaxValue, currentTime) / 1000; // Now in seconds
+    defs.axisPlotValue.y = Math.max(defs.axisYMultiplier, currentMultiplier);
 
-    defs.plotSize.width = width - 3 * defs.gap;
-    defs.plotSize.height = height - 4 * defs.gap;
+    defs.plotSize.width = width - 2 * defs.gap;
+    defs.plotSize.height = height - 2 * defs.gap;
 
-    defs.increment.width = defs.plotSize.width / defs.axisPlotValue.x; // Now correct for milliseconds
+    defs.increment.width = defs.plotSize.width / defs.axisPlotValue.x;
     defs.increment.height = defs.plotSize.height / (defs.axisPlotValue.y - 1);
 
-    defs.currentX = currentTime * defs.increment.width; // Now correct for milliseconds
-
-    console.log("Calculated defs:", {
-      originX: defs.origin.x,
-      originY: defs.origin.y,
-      axisPlotValueX: defs.axisPlotValue.x,
-      axisPlotValueY: defs.axisPlotValue.y,
-      incrementWidth: defs.increment.width,
-      incrementHeight: defs.increment.height,
-      currentX: defs.currentX,
-      currentTime: currentTime,
-      currentMultiplier: currentMultiplier,
-    });
+    defs.currentX = (currentTime * defs.increment.width) / 1000; // Now correct for seconds
   };
 
   const drawYAxes = () => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
-    let yValues = stepValues(round.currentMultiplier - 1);
-    yValues = Math.max(1, yValues);
-
     ctx.lineWidth = 1;
-    ctx.strokeStyle = "White";
-    ctx.font = "16px Montserrat-600";
-    ctx.fillStyle = "#F6C358";
-    ctx.textAlign = "center";
+    ctx.font = "12px Montserrat-500";
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "right";
 
-    for (let y = yValues, i = 0; y < defs.axisPlotValue.y; y += yValues, i++) {
-      const drawY =
-        defs.plotSize.height - y * defs.increment.height + defs.extraY;
-      ctx.fillText("x" + (y + 1), defs.borders.x - defs.gap / 2, drawY);
+    const currentMultiplier = round.currentMultiplier;
+    const maxY = Math.max(currentMultiplier, 5); // Ensure we always show at least up to 5x
 
-      if (i > 100) break;
+    // Define label points
+    const labelPoints = [1, 2, 3, 4, 5]; // Always include 1x through 5x
+    if (maxY > 5) {
+      if (maxY <= 10) {
+        labelPoints.push(Math.ceil(maxY));
+      } else if (maxY <= 100) {
+        labelPoints.push(10, 25, 50, Math.ceil(maxY));
+      } else {
+        labelPoints.push(10, 50, 100, Math.ceil(maxY));
+      }
     }
+
+    // Remove duplicates and sort
+    const uniqueLabelPoints = [...new Set(labelPoints)].sort((a, b) => a - b);
+
+    // Create gradient for horizontal lines
+    const lineGradient = ctx.createLinearGradient(
+      defs.origin.x,
+      0,
+      defs.borders.x,
+      0
+    );
+    lineGradient.addColorStop(0, "rgba(246, 195, 88, 0.2)"); // 20% opacity
+    lineGradient.addColorStop(1, "rgba(246, 195, 88, 0.2)"); // 20% opacity
+
+    // Draw labels and horizontal lines
+    uniqueLabelPoints.forEach((value) => {
+      const y =
+        defs.origin.y -
+        ((value - 1) / (defs.axisPlotValue.y - 1)) * defs.plotSize.height;
+
+      // Draw label on the right side
+      ctx.fillText(value + "x", defs.borders.x - 10, y + 4);
+
+      // Draw horizontal dotted line with gradient color and low opacity
+      ctx.beginPath();
+      ctx.strokeStyle = lineGradient;
+      ctx.setLineDash([5, 5]); // Set line to dotted
+      ctx.moveTo(defs.origin.x, y);
+      ctx.lineTo(defs.borders.x, y);
+      ctx.stroke();
+      ctx.setLineDash([]); // Reset line dash
+    });
   };
 
   const drawXAxes = () => {
@@ -160,21 +178,10 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
 
-    // Always show 0s and 1s, then use intervals
-    const labelsToShow = [0, 1];
-    for (
-      let sec = secondInterval;
-      sec <= totalTimeInSeconds;
-      sec += secondInterval
-    ) {
-      if (sec > 1) {
-        labelsToShow.push(sec);
-      }
-    }
-
-    labelsToShow.forEach((sec) => {
+    // Show only integer values
+    for (let sec = 0; sec <= totalTimeInSeconds; sec += secondInterval) {
       const x =
-        (sec / totalTimeInSeconds) * defs.plotSize.width + defs.origin.x;
+        (sec / defs.axisPlotValue.x) * defs.plotSize.width + defs.origin.x;
       const y = defs.origin.y + defs.gap / 2;
 
       // Draw label
@@ -193,17 +200,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       ctx.beginPath();
       ctx.moveTo(x, defs.origin.y);
       ctx.lineTo(x, defs.origin.y - 5);
-      ctx.stroke();
-    });
-
-    // Draw smaller tick marks for each second
-    for (let sec = 0; sec <= totalTimeInSeconds; sec++) {
-      const x =
-        (sec / totalTimeInSeconds) * defs.plotSize.width + defs.origin.x;
-
-      ctx.beginPath();
-      ctx.moveTo(x, defs.origin.y);
-      ctx.lineTo(x, defs.origin.y - (labelsToShow.includes(sec) ? 5 : 2));
       ctx.stroke();
     }
   };
@@ -225,9 +221,10 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
     for (let t = 0; t <= currentTime; t += tIncrement) {
       const currentT = Math.min(t, currentTime);
-      const multiplier = growthFunc(currentT * 1000) - 1; // Convert back to ms for growth function
+      const multiplier = growthFunc(currentT * 1000);
       const y =
-        defs.plotSize.height - multiplier * defs.increment.height + defs.extraY;
+        defs.origin.y -
+        ((multiplier - 1) / (defs.axisPlotValue.y - 1)) * defs.plotSize.height;
       const x = currentT * defs.increment.width + defs.origin.x;
 
       if (isFinite(x) && isFinite(y)) {
@@ -289,34 +286,36 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   const drawRocket = () => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
+    if (round.state !== "PREPARATION") {
+      const angle = lastAngle;
 
-    const angle = lastAngle;
+      const width = spriteSheets.rocket.image.width;
+      const height = 98;
 
-    const width = spriteSheets.rocket.image.width;
-    const height = 98;
+      spriteSheets.rocket.update();
+      const frameY = spriteSheets.rocket.frameIndex * height;
 
-    spriteSheets.rocket.update();
-    const frameY = spriteSheets.rocket.frameIndex * height;
+      const gap = 20;
+      const drawX = lastPoint.x + gap * Math.cos(angle);
+      const drawY = lastPoint.y + gap * Math.sin(angle);
 
-    const gap = 20;
-    const drawX = lastPoint.x + gap * Math.cos(angle);
-    const drawY = lastPoint.y + gap * Math.sin(angle);
-
-    ctx.translate(drawX, drawY);
-    ctx.rotate(angle);
-    ctx.drawImage(
-      spriteSheets.rocket.image,
-      0,
-      frameY,
-      width,
-      height,
-      -width / 2,
-      -height / 2,
-      width,
-      height
-    );
-    ctx.rotate(-angle);
-    ctx.translate(-drawX, -drawY);
+      ctx.translate(drawX, drawY);
+      ctx.rotate(angle);
+      ctx.drawImage(
+        spriteSheets.rocket.image,
+        0,
+        frameY,
+        width,
+        height,
+        -width / 2,
+        -height / 2,
+        width,
+        height
+      );
+      ctx.rotate(-angle);
+      ctx.translate(-drawX, -drawY);
+    }
+    return;
   };
 
   const drawExplosion = () => {
@@ -413,17 +412,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
             const winningsDrawY = middleY - imageSize - 15;
             ctx.fillStyle = "#3CF3B1";
             ctx.fillText(winnings, winningsDrawX, winningsDrawY);
-
-            // Draw coin sprite
-            if (sprites.coin) {
-              ctx.drawImage(
-                sprites.coin,
-                winningsDrawX + ctx.measureText(winnings).width / 2 + 8,
-                winningsDrawY - 15,
-                16,
-                16
-              );
-            }
           };
         } else {
           ctx.restore();
@@ -431,6 +419,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       }
     }
   };
+
   const renderCanvas = () => {
     calculateDefs();
     clear();
@@ -453,10 +442,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     ctx.clearRect(0, 0, width, height);
   };
 
-  const calculateTimeElapsed = () => {
-    return Date.now() - startingAt;
-  };
-
   const growthFunc = (tMs: number) => {
     return Math.pow(Math.E, 0.00006 * tMs);
   };
@@ -474,11 +459,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     }
   };
 
-  const getTimeElapsed = (startingAt: number) => {
-    let timeElapsed = Date.now() - startingAt;
-    console.log(timeElapsed);
-    return timeElapsed;
-  };
   useEffect(() => {
     renderCanvas();
   }, [round.currentMultiplier, round.state, width, height]);
