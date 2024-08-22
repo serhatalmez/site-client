@@ -2,9 +2,9 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 
-import Roulette from "@/app/roulette/page";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { useEffect } from "react";
+
+import Roulette from "@/app/roulette/page";
 
 export default function Home() {
   const router = useRouter();
@@ -17,11 +17,10 @@ export default function Home() {
 
   if (a_tok && r_tok) {
     localStorage.setItem("a_token", a_tok);
+    localStorage.setItem("r_token", r_tok);
     setAccessToken(a_tok);
 
-    localStorage.setItem("r_token", r_tok);
-
-    router.push("/");
+    router.replace("/");
   }
 
   return <Roulette />;
