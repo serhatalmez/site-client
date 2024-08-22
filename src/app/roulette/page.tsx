@@ -32,7 +32,7 @@ const Roulette = () => {
           betAmount={betAmount}
           onBetAmountChange={setBetAmount}
           onlyClear={false}
-          type="label"
+          type="inside_label"
           maxAmount={1000}
         />
       </div>

@@ -52,14 +52,15 @@ const BetInput = ({
           </div>
           <div className="bet-input">
             <Image
-              width={20}
-              height={20}
+              width={16 }
+              height={16}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />
             <input
               type="text"
               onChange={handleInput}
+ 
               value={displaybetAmount}
               placeholder="Amount"
             />
