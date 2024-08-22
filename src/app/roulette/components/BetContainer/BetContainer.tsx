@@ -68,7 +68,7 @@ const BetContainer = () => {
           >
             <Button
               onClick={() => placeBet(color)}
-              className={`roulette roulette-${color}`}
+              className={`roulette roulette-${color.toLowerCase()}`}
             >
               <div className="color">
                 <Image

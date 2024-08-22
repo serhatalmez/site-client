@@ -2,8 +2,8 @@ import { EChatRoom } from "@/features/chat/types";
 
 enum ERouletteColors {
   RED = "RED",
-  BLACK = "BLACK",
   GOLD = "GOLD",
+  BLACK = "BLACK",
 }
 
 enum ERouletteStates {
