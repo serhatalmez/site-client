@@ -38,15 +38,16 @@ const Game = () => {
       transition: {
         duration: remainingDuration,
         ease: [0, 0, 0.28, 1],
+        onComplete: () => {
+          controls.start({ x: -distance,
+            onComplete: () => {
+              setTimeout(() => {
+                const resetPos = (15 * 108) + resultIndex * 108 + 54;
+                controls.set({ x: -resetPos });
+              }, 1000);
+          }});
+        }
       },
-      onComplete: () => {
-        controls.start({ x: -distance, onComplete: () => {
-            setTimeout(() => {
-              const resetPos = (15 * 108) + resultIndex * 108 + 54;
-              controls.set({ x: -resetPos });
-            }, 1000);
-        }});
-      }
     });
   };
 

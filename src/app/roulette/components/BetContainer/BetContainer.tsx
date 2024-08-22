@@ -82,7 +82,7 @@ const BetContainer = () => {
               <div className="multiplier">
                 x{rouletteColors[color].multiplier}
               </div>
-              <div className={`bet-all bet-${color}`}></div>
+              <div className={`bet-all bet-${color.toLowerCase()}`}></div>
             </Button>
             {round.bets[color][me?.id || ""] && (
               <div key={`mybet-${color}`}>
