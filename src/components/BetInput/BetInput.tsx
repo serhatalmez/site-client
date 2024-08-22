@@ -5,7 +5,6 @@ import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "../Button";
 
 import "@/components/BetInput/BetInput.scss";
-import { toaster } from "@/utils/toaster";
 
 const BetInput = ({
   type,
@@ -35,7 +34,6 @@ const BetInput = ({
   };
 
   const doEmitButton = () => {
-    toaster.success("Bet amount changed");
     console.log("betAmount changed:", betAmount);
   };
 
