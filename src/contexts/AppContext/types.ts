@@ -6,6 +6,11 @@ interface IAppContextProps {
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   logout: () => void;
+  setAccessToken: (accessToken: string) => void;
 }
 
-export type { IAppContextProps };
+interface INewBalance {
+  balance: number;
+}
+
+export type { IAppContextProps, INewBalance };

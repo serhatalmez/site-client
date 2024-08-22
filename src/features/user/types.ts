@@ -17,8 +17,16 @@ interface IUser {
   };
 }
 
+interface IRefreshToken {
+  success: boolean;
+  data: {
+    accessToken: string;
+    expiresAt: number;
+  };
+}
+
 type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
 
-export type { IUser, IMinUser };
+export type { IUser, IMinUser, IRefreshToken };

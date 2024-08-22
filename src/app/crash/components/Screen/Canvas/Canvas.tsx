@@ -198,65 +198,19 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
-    const currentTime = gameData.x;
-
-    ctx.lineWidth = 6;
     ctx.beginPath();
-    let x = 0;
-    let y = 0;
-    lastPoint.x = defs.origin.x;
-    lastPoint.y = defs.plotSize.height + defs.extraY;
-    setLastAngle(0);
-    const tIncrement = currentTime / 90;
-    for (let t = 0, i = 0; t <= currentTime; t += tIncrement, i++) {
-      if (t + tIncrement >= currentTime) t = currentTime;
+    ctx.moveTo(defs.origin.x, defs.origin.y);
 
-      const multiplier = growthFunc(t) - 1;
-      y =
-        defs.plotSize.height - multiplier * defs.increment.height + defs.extraY;
-      x = t * defs.increment.width + defs.origin.x;
+    for (let t = 0; t <= gameData.x; t += gameData.x / 100) {
+      const x = defs.origin.x + t * defs.increment.width;
+      const y = defs.origin.y - (growthFunc(t) - 1) * defs.increment.height;
       ctx.lineTo(x, y);
-
-      if (t + 10 >= currentTime)
-        setLastAngle(Math.atan2(y - lastPoint.y, x - lastPoint.x));
-      lastPoint.x = x;
-      lastPoint.y = y;
-
-      if (i > 50000) break;
     }
 
-    if (gameData.y < 1.02) return;
-
-    const lineGradient = ctx.createLinearGradient(
-      defs.origin.x,
-      defs.origin.y,
-      x,
-      y
-    );
-    lineGradient.addColorStop(0, "rgba(246, 195, 88, 0)");
-    lineGradient.addColorStop(1, "#F6C358");
-    ctx.strokeStyle = lineGradient;
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 2;
     ctx.stroke();
-
-    const cutX = x;
-    const cutY = y;
-
-    ctx.lineTo(cutX, cutY);
-    ctx.lineTo(cutX, defs.origin.y);
-    ctx.lineTo(defs.origin.x, defs.origin.y);
-
-    ctx.save();
-    ctx.clip();
-
-    const areaGradient = ctx.createLinearGradient(0, 0, 0, defs.origin.y);
-    areaGradient.addColorStop(0, "rgba(246, 195, 88, 0.4)");
-    areaGradient.addColorStop(1, "rgba(246, 195, 88, 0.00)");
-
-    ctx.fillStyle = areaGradient;
-    ctx.fillRect(0, 0, defs.borders.x, defs.origin.y);
-    ctx.restore();
   };
-
   const drawRocket = () => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
