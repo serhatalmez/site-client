@@ -28,8 +28,14 @@ html {
 body {
   background: transparent;
   font-weight: 600;
+}
 
+* {
+  outline: none !important;
+}
 
+.w-full {
+  width: 100%;
 }
 
 #app {

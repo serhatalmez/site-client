@@ -2,11 +2,9 @@
 
 .button {
   border-radius: 4px;
-  background: conic-gradient(
-    from -90deg at 90% 50%,
-    $bgLightColor2 0% 0%,
-    $bgLightColor 100% 100%
-  );
+  background: conic-gradient(from -90deg at 90% 50%,
+      $bgLightColor2 0% 0%,
+      $bgLightColor 100% 100%);
   overflow: hidden;
   gap: 6px;
   display: flex;
@@ -25,12 +23,11 @@
 
   &.primary {
     color: $bgPrimaryColor;
-    background-image: conic-gradient(
-      from -90deg at 90% 50%,
-      $primaryColor2 0% 0%,
-      $primaryColor 100% 100%
-    );
+    background-image: conic-gradient(from -90deg at 90% 50%,
+        $primaryColor2 0% 0%,
+        $primaryColor 100% 100%);
   }
+
   background-size: 100% 100%;
   transition: all 0.2s ease-in-out;
 
@@ -84,9 +81,10 @@
   background-size: 100% 100%;
   transition: all 0.2s ease-in-out;
 
-  > div {
+  >div {
     z-index: 1;
   }
+
   &:hover {
     background-size: 200% 200%;
   }
@@ -124,13 +122,13 @@
       justify-content: center;
       gap: 15px;
 
-      > img {
+      >img {
         width: 40px;
         height: 45px;
         margin-right: 0px !important;
       }
 
-      > span {
+      >span {
         font-size: 12px !important;
       }
     }
