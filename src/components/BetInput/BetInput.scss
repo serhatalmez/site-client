@@ -45,7 +45,7 @@
     justify-content: center;
     gap: 1px;
 
-    > img {
+    >img {
       margin-left: 12px;
     }
   }
@@ -68,10 +68,10 @@
   align-items: center;
 
   input {
-    font-size: 16px;
-    font-weight: 700;
-    padding: 16px 8px;
-    color: $primaryColor;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    padding: 16px 8px !important;
+    color: $primaryColor !important;
   }
 
   .buttons {
@@ -92,6 +92,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
+
     @include maxws {
       display: none;
     }
@@ -122,8 +123,7 @@
     margin: 0 8px;
   }
 
-  .button-margin {
-  }
+  .button-margin {}
 
   @media screen and (max-width: 600px) {
     .bet-label {

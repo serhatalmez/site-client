@@ -1,12 +1,16 @@
-import { IUser } from "@/features/user/types";
+import { ISetSettings, IUser } from "@/features/user/types";
 
 interface IAppContextProps {
   me: IUser | null;
   showSidebar: boolean;
+  openedModals: Record<string, boolean>;
+  isSiteLoading: boolean;
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
+  setUserSettings: (settings: ISetSettings) => Promise<void>;
   logout: () => void;
   setAccessToken: (accessToken: string) => void;
+  toggleModal: (name: string, action?: "open" | "close") => void;
 }
 
 interface INewBalance {

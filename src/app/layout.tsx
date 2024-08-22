@@ -4,11 +4,14 @@ import { Header } from "@/components/Header";
 
 import "@/styles/_base.scss";
 
-import Sidebar from "@/components/Sidebar/Sidebar";
-import { AppContextProvider } from "@/contexts/AppContext/AppContext";
+import { Sidebar } from "@/components/Sidebar";
+import { AppContextProvider } from "@/contexts/AppContext";
+import { Modals } from "@/components/Modals";
+import { SiteLoader } from "@/components/SiteLoader/";
 
 const montserrat = Montserrat({
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
+
   subsets: ["latin-ext"],
 });
 
@@ -26,6 +29,8 @@ export default function RootLayout({
     <html lang="en">
       <AppContextProvider>
         <body className={montserrat.className}>
+          <SiteLoader />
+          <Modals />
           <Sidebar />
           <Header />
 

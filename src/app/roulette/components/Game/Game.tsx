@@ -10,23 +10,27 @@ const Game = () => {
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
+  const [initalPosition, setInitialPosition] = useState<number>(0);
+
   const controls = useAnimation();
   const duration = 8; // Duration in seconds
 
   const spin = (roll: number) => {
+    setInitialPosition( (15 * 108) + spinnerIndexes.indexOf(history[0]) * 108 + 54)
     const resultIndex = spinnerIndexes.indexOf(roll);
-    const distance = (60 * 108) + (resultIndex * 108) + 54;
+    const distance = (75 * 108) + (resultIndex * 108) + 54;
     const elapsedTime = (Date.now() - startingAt) / 1000;
 
     const progress = Math.min(elapsedTime / duration, 1);
 
-    const initialX = -distance * progress;
+    const initialX = -(distance * progress) - (15 * 108);
     const randomOffset = Math.floor(Math.random() * 108) - 54;
-    console.log(randomOffset)
 
     // Set initial position before animation starts
-    controls.set({ x: initialX });
+    controls.set({ x: initialX  });
     const remainingDuration = Math.max(duration - elapsedTime, 0);
+
+    console.log(elapsedTime)
 
     // Start animation
     controls.start({
@@ -34,18 +38,22 @@ const Game = () => {
       transition: {
         duration: remainingDuration,
         ease: [0, 0, 0.28, 1],
+        onComplete: () => {
+          controls.start({ x: -distance,
+            onComplete: () => {
+              setTimeout(() => {
+                const resetPos = (15 * 108) + resultIndex * 108 + 54;
+                controls.set({ x: -resetPos });
+              }, 1000);
+          }});
+        }
       },
-      onComplete: () => {
-        controls.start({ x: -distance, onComplete: () => {
-            setTimeout(() => {
-              const resetPos = (15 * 108) + resultIndex * 108 + 54;
-              controls.set({ x: -resetPos });
-            }, 1000);
-        }});
-      }
     });
   };
 
+  useEffect(() => {
+    console.log(initalPosition)
+  }, [initalPosition]);
 
   useEffect(() => {
     if (round.result) {
@@ -55,10 +63,10 @@ const Game = () => {
   }, [round.result]);
 
   useEffect(() => {
+
       const offset = (15 * 108) + (spinnerIndexes.indexOf(history[0]) * 108) + 54;
       if (round.state === 'PREPARATION') {
         controls.set({ x: -offset });
-        console.log(offset)
       }
   }, [history[0]]);
 
@@ -77,6 +85,7 @@ const Game = () => {
             <motion.div
                 className="spinner-holder"
                 animate={controls}
+                initial={{ x: -initalPosition }}
             >
               {[...Array(10)].map((_, replicator) => (
                 <div className="items-replicator" key={replicator}>

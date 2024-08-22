@@ -15,6 +15,7 @@ interface IUser {
     id: string;
     balance: number;
   };
+  tradeUrl: string;
 }
 
 interface IRefreshToken {
@@ -25,8 +26,16 @@ interface IRefreshToken {
   };
 }
 
+interface ITradeURLForm {
+  tradeUrl: string;
+}
+
+interface ISetSettings {
+  tradeUrl: string;
+}
+
 type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
 
-export type { IUser, IMinUser, IRefreshToken };
+export type { ITradeURLForm, IUser, IMinUser, IRefreshToken, ISetSettings };

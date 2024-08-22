@@ -68,12 +68,12 @@ const BetContainer = () => {
           >
             <Button
               onClick={() => placeBet(color)}
-              className={`roulette roulette-${color}`}
+              className={`roulette roulette-${color.toLowerCase()}`}
             >
               <div className="color">
                 <Image
-                  width={20}
-                  height={20}
+                  width={26}
+                  height={26}
                   src={`/assets/img/games/roulette/${color}-icon.svg`}
                   alt={`${color} icon`}
                 />
@@ -82,7 +82,7 @@ const BetContainer = () => {
               <div className="multiplier">
                 x{rouletteColors[color].multiplier}
               </div>
-              <div className={`bet-all bet-${color}`}></div>
+              <div className={`bet-all bet-${color.toLowerCase()}`}></div>
             </Button>
             {round.bets[color][me?.id || ""] && (
               <div key={`mybet-${color}`}>

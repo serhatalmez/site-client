@@ -1,5 +1,9 @@
+import { commafy } from "@/utils/commafy";
+
+import "@/components/BetAnimatedNumber/BetAnimatedNumber.scss";
+
 const BetAnimatedNumber = ({ value }: BetAnimatedNumberProps) => {
-  return <em>{value}</em>;
+  return <em>{commafy(value)}</em>;
 };
 
 interface BetAnimatedNumberProps {
