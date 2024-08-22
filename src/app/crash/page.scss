@@ -2,7 +2,7 @@
 
 .bg-crash {
   &::after {
-    //background-image: url(~@/assets/img/games/crash/bg-page.png);
+    // background-image: url(~@/assets/img/games/crash/bg-page.png);
   }
 }
 
@@ -13,6 +13,7 @@
   @include maxws {
     padding: 26px 62px 132px 62px;
   }
+
   display: flex;
   flex-direction: column;
 }

@@ -1,6 +1,6 @@
 import { api } from "@/config/api";
 
-import { IUser } from "@/features/user/types";
+import { ISetSettings, IUser } from "@/features/user/types";
 
 import { APIResponse } from "@/types/api";
 
@@ -8,4 +8,13 @@ const getMe = async () => {
   return (await api.get<APIResponse<IUser>>("user/me")).data;
 };
 
-export { getMe };
+const logout = async () => {
+  return (await api.post<APIResponse<null>>("auth/logout")).data;
+};
+
+const setSettinngs = async (settings: ISetSettings) => {
+  return (await api.patch<APIResponse<IUser>>("user/me/settings", settings))
+    .data;
+};
+
+export { getMe, logout, setSettinngs };

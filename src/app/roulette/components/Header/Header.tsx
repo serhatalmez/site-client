@@ -53,17 +53,17 @@ const Header = () => {
       </div>
 
       <div className="history-area">
-        {history.map((entry, index) => (
+        {[...history].reverse().map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll ${index === 0 ? "bright" : ""}`}
+            className={`roll roll-${rollToColor(entry)} ${index === history.length - 1 ? "bright" : ""}`}
           >
             <Image
-              width={20}
-              height={20}
+              width={16}
+              height={16}
               src={`/assets/img/games/roulette/${rollToColor(
                 entry
-              ).toLowerCase()}-circle.png`}
+              ).toLowerCase()}-inner.svg`}
               alt={`${rollToColor(entry)} circle`}
             />
           </div>

@@ -1,0 +1,54 @@
+@import "@/styles/_variables.scss";
+
+.site-loader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999999;
+
+
+    &.hide {
+        animation: hide 0.4s forwards;
+        pointer-events: none;
+    }
+
+    .loading-icon {
+        animation: scale-up 2s infinite;
+    }
+
+    @keyframes hide {
+        0% {
+            opacity: 1;
+            scale: 1;
+        }
+
+        100% {
+            opacity: 0;
+            scale: 4;
+        }
+    }
+
+    @keyframes scale-up {
+        0% {
+            transform: scale(1);
+            opacity: 0.8;
+        }
+
+        50% {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 0.8;
+        }
+    }
+}

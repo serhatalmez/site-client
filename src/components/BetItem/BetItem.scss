@@ -4,9 +4,11 @@
   0% {
     background: #ffffff10; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
   }
+
   50% {
     background: $green;
   }
+
   100% {
     background: #ffffff10; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
   }
@@ -34,6 +36,7 @@
   .user-info {
     display: flex;
     align-items: center;
+
     .avatar {
       border-radius: 4px;
       margin-right: 12px;
@@ -61,6 +64,7 @@
       @include maxws {
         max-width: 70px;
       }
+
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
@@ -70,6 +74,7 @@
   .amount {
     display: flex;
     align-items: center;
+
     span {
       font-weight: 800;
       font-size: 15px;
@@ -77,6 +82,7 @@
       margin-right: 8px;
     }
   }
+
   img {
     height: 20px;
   }

@@ -25,6 +25,7 @@
       font-size: 17px;
       line-height: 17px;
     }
+
     span {
       font-weight: 500;
       font-size: 13px;
@@ -38,6 +39,7 @@
       width: 175px;
       height: 2px;
       position: relative;
+
       div {
         position: absolute;
         top: 0;
@@ -57,14 +59,32 @@
   }
 
   .history-area {
-    img {
-      margin: 0 7px;
-      filter: brightness(0.5);
+    display: flex;
+    gap: 14px;
+
+    .roll {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      filter: brightness(0.6);
+    }
+
+    .roll-red {
+      background: linear-gradient(to top, #FF1818 0%, #FF4646 100%);
+    }
+    .roll-black {
+      background: linear-gradient(to top, #1B1D2D 0%, #30334E 100%);
+    }
+    .roll-gold {
+      background: linear-gradient(180deg, #f6c358 0%, #f6c358 100%);
     }
   }
 
-  .bright img {
-    filter: brightness(1);
+  .bright {
+    filter: brightness(1) !important;
   }
 
   .count-area {
@@ -72,6 +92,7 @@
       display: flex;
       align-items: center;
       font-weight: bold;
+
       &:not(:last-child) {
         margin-right: 16px;
       }
