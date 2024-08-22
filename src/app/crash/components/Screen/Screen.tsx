@@ -48,6 +48,7 @@ const CrashGameScreen = () => {
       setDestroyed(true);
     };
   }, [round.id]);
+  
 
   useEffect(() => {
     const updateTimer = () => {
@@ -66,6 +67,15 @@ const CrashGameScreen = () => {
 
     updateTimer();
   }, [startingAt]);
+
+  useEffect(() => {
+    // Update gameData when round.currentMultiplier changes
+    setGameData((prevData) => ({
+      ...prevData,
+      x: round.currentMultiplier,
+      y: growthFunc(round.currentMultiplier),
+    }));
+  }, [round.currentMultiplier]);
 
   const init = () => {
     window.addEventListener("resize", getScreenSizes);
@@ -97,16 +107,16 @@ const CrashGameScreen = () => {
   };
 
   const setGameVariables = (x: number) => {
-    setGameData({
-      ...gameData,
+    setGameData((prevData) => ({
+      ...prevData,
       x,
       y: growthFunc(x),
-    });
+    }));
   };
 
   const initCashedOutBets = (elapsed: number) => {
     if (!elapsed) {
-      setGameData({ ...gameData, betsCashedOut: [] });
+      setGameData((prevData) => ({ ...prevData, betsCashedOut: [] }));
       return;
     }
     Object.keys(round.bets).forEach((userId) => {
@@ -142,7 +152,7 @@ const CrashGameScreen = () => {
     setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() }));
 
     if (round.state !== "CRASHED") {
-      setGameVariables(gameData.x + elapsed);
+      setGameVariables(round.currentMultiplier);
     }
 
     if (round.id !== roundId || destroyed) return;
@@ -277,8 +287,8 @@ const CrashGameScreen = () => {
                 Math.floor(
                   (getUserBet()?.amount ?? 0) *
                     (getUserBet()?.cashedOutAt || round.state === "CRASHED"
-                      ? gameData.y
-                      : gameData.y)
+                      ? round.currentMultiplier
+                      : round.currentMultiplier)
                 )
               )}
             </div>
