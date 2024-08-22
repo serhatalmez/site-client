@@ -47,11 +47,7 @@ const CrashGameScreen = () => {
       window.removeEventListener("resize", getScreenSizes);
       setDestroyed(true);
     };
-  }, [round.currentMultiplier]);
-
-  useEffect(() => {
-    console.log(round.currentMultiplier);
-  }, [round.currentMultiplier]);
+  }, [round.id]);
 
   useEffect(() => {
     const updateTimer = () => {
@@ -202,6 +198,7 @@ const CrashGameScreen = () => {
       <div className="bg"></div>
 
       <CrashCanvas
+        ref={canvasRef}
         gameData={gameData}
         rocketSprite={animation.rocketSprite}
         width={screenSizes.width}

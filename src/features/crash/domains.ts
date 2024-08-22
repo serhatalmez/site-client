@@ -1,4 +1,4 @@
-import api from "@/config/api";
+import { api } from "@/config/api";
 import { APIResponse } from "@/types/api";
 import { IBet } from "@/features/crash/types";
 

@@ -68,23 +68,18 @@ const ChatInput = () => {
           </div>
         )}
         <div className={`extras ${roomDropdownOpen && 'active'}`}>
-          <Image
-            src="/assets/img/language/en.png"
-            width={18}
-            height={18}
-            alt="English"
-          />
+          <img className="flag" src={`/assets/lang/${currentRoom.toLowerCase()}.svg`} alt={currentRoom} width={18}/>
           <span>{formatRoom(currentRoom)}</span>
           <div className="online">
             <div></div>
           </div>
           <span className="counter">1,424</span>
-          <DropdownIcon />
+          <DropdownIcon/>
         </div>
       </button>
       <div className="input-area">
         <input
-          autoComplete="off"
+            autoComplete="off"
           id="chatInputMessage"
           maxLength={180}
           type="text"

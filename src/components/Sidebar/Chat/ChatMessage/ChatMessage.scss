@@ -1,7 +1,8 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-app-sidechat-chat-message {
-  margin: 15px 0;
+  //margin: 15px 0;
+  padding: 16px 0px 8px 0px;
   display: flex;
 
   .sys-avatar {
@@ -37,11 +38,7 @@
     }
 
     .saying-container {
-      margin-top: 8px;
 
-      border-radius: 8px;
-      background: $bgSecondaryColor;
-      overflow: hidden;
 
       font-weight: 500;
       font-size: 14px;
@@ -53,15 +50,8 @@
       .saying {
         letter-spacing: 0.06em;
         padding: 8px 12px;
-        border-style: solid;
-        border-width: 1px;
         word-break: break-word;
-        border-image: linear-gradient(
-            0deg,
-            rgba(23, 34, 112, 0) 0%,
-            $bgLightColor3 100%
-          )
-          1;
+
       }
     }
   }

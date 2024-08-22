@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -18,7 +18,15 @@ import "@/components/Header/Header.scss";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, showSidebar, setShowSidebar } = useAppContext();
+  const { me, showSidebar, setShowSidebar, setAccessToken } = useAppContext();
+
+  useEffect(() => {
+    const accessToken = localStorage.getItem("a_token");
+
+    if (accessToken) {
+      setAccessToken(accessToken);
+    }
+  }, []);
 
   const router = useRouter();
   const pathname = usePathname();

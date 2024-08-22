@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { IAppContextProps } from "@/contexts/AppContext/types";
+import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
 
 import { IUser } from "@/features/user/types";
 import { getMe } from "@/features/user/domain";
@@ -14,19 +14,20 @@ const AppContext = createContext<IAppContextProps>({
   setShowSidebar: () => {},
   setMe: () => {},
   logout: () => {},
+  setAccessToken: () => {},
 });
 
 const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
-
-  const accessToken = localStorage.getItem("a_token");
+  const [accessToken, setAccessToken] = useState<string | null>(null);
 
   const logout = () => {
     if (typeof window === "undefined") return;
 
     localStorage.removeItem("a_token");
     localStorage.removeItem("r_token");
+
     setMe(null);
   };
 
@@ -38,24 +39,20 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
     }
   }, [accessToken]);
 
-  const handleNewBalance = ({ balance }: { balance: number }) => {
-    if (me) {
-      const updatedMe = { ...me };
-
-      updatedMe.wallet.balance = balance;
-
-      setMe(updatedMe);
-    }
-  };
-
   useEffect(() => {
+    const handleNewBalance = ({ balance }: INewBalance) => {
+      if (me) {
+        setMe({ ...me, wallet: { ...me.wallet, balance } });
+      }
+    };
+
     socket.on("user:notify:newBalance", handleNewBalance);
 
     return () => {
       socket.off("user:notify:newBalance");
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [me]);
 
   return (
     <AppContext.Provider
@@ -65,6 +62,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         setShowSidebar,
         setMe,
         logout,
+        setAccessToken,
       }}
     >
       {children}

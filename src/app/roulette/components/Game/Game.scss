@@ -27,6 +27,20 @@
       );
     }
 
+    .spinner-items {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .spinner-holder {
+        display: flex;
+        align-items: center;
+        width: 0px;
+        height: 100%;
+        transform: translateX(-1674px);
+      }
+    }
+
     .faded-top-border,
     .faded-bot-border {
       position: absolute;
@@ -102,10 +116,12 @@
       margin: 15px 7px;
       display: inline-block;
       position: relative;
+
       img {
         position: absolute;
         top: 50%;
         left: 50%;
+        width: 48px;
         transform: translate(-50%, -50%);
       }
       filter: brightness(0.9);

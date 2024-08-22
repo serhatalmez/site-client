@@ -1,4 +1,4 @@
-import api from "@/config/api";
+import { api } from "@/config/api";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 
 import { IBet } from "@/features/roulette/types";

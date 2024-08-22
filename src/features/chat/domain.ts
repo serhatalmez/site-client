@@ -1,4 +1,4 @@
-import api from "@/config/api";
+import { api } from "@/config/api";
 
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
 

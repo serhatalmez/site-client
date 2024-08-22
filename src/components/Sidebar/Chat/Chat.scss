@@ -57,6 +57,12 @@
       background: transparent;
       text-align: left;
       overflow: auto;
+
+      > div {
+        border-bottom: 1px solid #2E2E44;
+
+      }
+
     }
   }
 }
