@@ -81,9 +81,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
       getMe().then(({ data }) => {
         setMe(data);
 
-        setTimeout(() => {
-          setIsSiteLoading(false);
-        }, 5000);
+        setIsSiteLoading(false);
       });
     } else {
       setIsSiteLoading(false);
