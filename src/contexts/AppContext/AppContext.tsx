@@ -7,6 +7,7 @@ import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
 import { IUser } from "@/features/user/types";
 import { getMe } from "@/features/user/domain";
 import socket from "@/config/socket";
+import { isBrowser } from "@/utils/isBrowser";
 
 const AppContext = createContext<IAppContextProps>({
   me: null,
@@ -21,12 +22,10 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
   const [accessToken, setAccessToken] = useState<string | null>(
-    localStorage.getItem("a_token")
+    isBrowser() ? localStorage.getItem("a_token") : null
   );
 
   const logout = () => {
-    if (typeof window === "undefined") return;
-
     localStorage.removeItem("a_token");
     localStorage.removeItem("r_token");
 
