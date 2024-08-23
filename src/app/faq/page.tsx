@@ -6,11 +6,17 @@ import { questions } from "@/app/faq/constants/questions";
 
 import "@/app/faq/page.scss";
 import { Button } from "@/components/Button";
+import Head from "next/head";
+
 
 function FAQ() {
   return (
     <div className="scoped-class-pages-faq">
       <h5>FREQUENTLY ASKED QUESTIONS</h5>
+
+      <Head>
+        <title>CSGOLD | FAQ</title>
+      </Head>
 
       {questions.map((question, tindex) => (
         <div

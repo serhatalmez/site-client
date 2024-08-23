@@ -7,6 +7,7 @@ import { CrashContextProvider } from "@/contexts/CrashContext/CrashContext";
 import socket from "@/config/socket";
 
 import "@/app/crash/page.scss";
+import Head from "next/head";
 
 const CrashPage = () => {
   useEffect(() => {
@@ -15,6 +16,9 @@ const CrashPage = () => {
 
   return (
     <CrashContextProvider>
+      <Head>
+        <title>CSGOLD | Crash</title>
+      </Head>
       <div className="scoped-class-pages-games-crash">
         <CrashGame />
         <CrashHistory />

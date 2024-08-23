@@ -1,5 +1,5 @@
-"use client";
 import { useEffect } from "react";
+import Head from "next/head";
 
 import { Header } from "@/app/roulette/components/Header";
 import { Game } from "@/app/roulette/components/Game";
@@ -23,6 +23,10 @@ const Roulette = () => {
 
   return (
     <div className="scoped-class-games-roulette">
+      <Head>
+        <title>CSGOLD | Roulette</title>
+      </Head>
+
       <Header />
 
       <Game />
