@@ -1,0 +1,21 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-games-upgrader-game-progress-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  .arrow {
+    position: absolute;
+    transition: opacity 0.1s;
+    //transition: transform 1s;
+    &.starter {
+      opacity: 1 !important;
+      //transition: transform 1s, top 1s, left 1s !important;
+      left: 50% !important;
+      top: 0 !important;
+      transform: translate(-50%, 0%) !important;
+    }
+  }
+}
