@@ -4,7 +4,6 @@ import React, {
   useState,
   forwardRef,
   useImperativeHandle,
-  useMemo,
 } from "react";
 import SpriteSheet from "@/libraries/SpriteSheet";
 
@@ -25,8 +24,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 ) {
   const { round, startingAt } = useCrashContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [explosionCompleted, setExplosionCompleted] = useState(false);
-
   const spriteSheets = useRef<{
     rocket: any;
     rocketExplosion: any;
@@ -74,11 +71,13 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       1000 / 60,
       121
     );
+
     spriteSheets.rocketExplosion = new SpriteSheet(
       "/assets/img/games/crash/rocket-explosion-sprite.png",
       1000 / 60,
       121
     );
+    console.log(spriteSheets.rocketExplosion);
   };
 
   const calculateDefs = () => {
@@ -205,6 +204,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawGraph = () => {
+    console.log(round.state);
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
 
@@ -320,44 +320,65 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
   const drawExplosion = () => {
     const ctx = canvasRef.current?.getContext("2d");
-    if (!ctx || round.state !== "CRASHED" || explosionCompleted) return;
+    if (!ctx) return;
 
-    const angle = lastAngle;
+    if (round.state === "CRASHED") {
+      ctx.save();
 
-    const width = spriteSheets.rocketExplosion.image.width;
-    const height = 157;
+      const spriteSheet = spriteSheets.rocketExplosion;
+      if (spriteSheet.image.complete) {
+        spriteSheet.update(); // This should update the frame
 
-    spriteSheets.rocketExplosion.update();
-    const frameY = spriteSheets.rocketExplosion.frameIndex * height;
+        const spriteWidth = 180;
+        const frameHeight = 157;
+        const frameY = spriteSheet.frameIndex * frameHeight;
 
-    const gap = 20;
-    const drawX = lastPoint.x + gap * Math.cos(angle);
-    const drawY = lastPoint.y + gap * Math.sin(angle);
+        console.log(
+          `Current frame: ${spriteSheet.frameIndex}, Y position: ${frameY}`
+        );
 
-    ctx.translate(drawX, drawY);
-    ctx.drawImage(
-      spriteSheets.rocketExplosion.image,
-      0,
-      frameY,
-      width,
-      height,
-      -width / 2,
-      -height / 2,
-      width,
-      height
-    );
-    ctx.translate(-drawX, -drawY);
+        const angle = lastAngle;
+        const gap = 20;
+        const drawX = lastPoint.x + gap * Math.cos(angle);
+        const drawY = lastPoint.y + gap * Math.sin(angle);
 
-    // Check if the explosion animation has completed
-    if (spriteSheets.rocketExplosion.completedOnce) {
-      setExplosionCompleted(true);
+        ctx.translate(drawX, drawY);
+        ctx.rotate(angle);
+
+        ctx.drawImage(
+          spriteSheet.image,
+          0,
+          frameY,
+          spriteWidth,
+          frameHeight,
+          -spriteWidth / 2,
+          -frameHeight / 2,
+          spriteWidth,
+          frameHeight
+        );
+
+        console.log(
+          `Drawing explosion at: ${drawX}, ${drawY}, Width: ${spriteWidth}, Height: ${frameHeight}`
+        );
+
+        ctx.rotate(-angle);
+        ctx.translate(-drawX, -drawY);
+
+        // Force a redraw if we're still animating
+        if (spriteSheet.frameIndex < spriteSheet.numberOfFrames - 1) {
+          requestAnimationFrame(() => renderCanvas());
+        }
+      } else {
+        console.warn("Explosion sprite sheet not yet loaded");
+      }
+
+      ctx.restore();
     }
   };
 
   const drawPlayersCashedOut = () => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx) return;
-
     for (const userId in round.bets) {
       const bet = round.bets[userId];
       if (bet.cashedOutAt !== undefined && bet.cashedOutAt !== null) {
@@ -420,17 +441,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     }
   };
 
-  const renderCanvas = () => {
-    calculateDefs();
-    clear();
-    drawAxes();
-    drawGraph();
-
-    drawPlayersCashedOut();
-    if (round.state !== "CRASHED") drawRocket();
-    drawExplosion();
-  };
-
   const drawAxes = () => {
     drawYAxes();
     drawXAxes();
@@ -457,6 +467,16 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       c *= 2;
       r *= 5;
     }
+  };
+
+  const renderCanvas = () => {
+    calculateDefs();
+    clear();
+    drawAxes();
+    drawGraph();
+    drawPlayersCashedOut();
+    if (round.state !== "CRASHED") drawRocket();
+    drawExplosion();
   };
 
   useEffect(() => {
