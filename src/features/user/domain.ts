@@ -17,4 +17,12 @@ const setSettinngs = async (settings: ISetSettings) => {
     .data;
 };
 
-export { getMe, logout, setSettinngs };
+const useAffiliate = async (code: string) => {
+  return (
+    await api.post<APIResponse<boolean>>("affiliate/use", {
+      code,
+    })
+  ).data;
+};
+
+export { getMe, logout, setSettinngs, useAffiliate };

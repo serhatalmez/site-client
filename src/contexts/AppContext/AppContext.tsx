@@ -9,8 +9,11 @@ import {
   getMe,
   setSettinngs,
   logout as logoutDomain,
+  useAffiliate as useAffiliateDomain,
 } from "@/features/user/domain";
+
 import socket from "@/config/socket";
+
 import { isBrowser } from "@/utils/isBrowser";
 
 const AppContext = createContext<IAppContextProps>({
@@ -19,12 +22,15 @@ const AppContext = createContext<IAppContextProps>({
   openedModals: {},
   isSiteLoading: true,
   sumsubToken: null,
+  affiliateCode: null,
+  setAffiliateCode: () => {},
   setShowSidebar: () => {},
   setMe: () => {},
   setUserSettings: async () => {},
   logout: () => {},
   setAccessToken: () => {},
   toggleModal: () => {},
+  useAffiliate: async () => {},
 });
 
 const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -33,6 +39,8 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [accessToken, setAccessToken] = useState<string | null>(
     isBrowser() ? localStorage.getItem("a_token") : null
   );
+  const [affiliateCode, setAffiliateCode] = useState<string | null>(null);
+
   const [openedModals, setOpenedModals] = useState<Record<string, boolean>>({});
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
   const [sumsubToken, setSumsubToken] = useState<string | null>(null);
@@ -78,6 +86,10 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
+  const useAffiliate = async (code: string) => {
+    await useAffiliateDomain(code);
+  };
+
   useEffect(() => {
     if (accessToken) {
       getMe().then(({ data }) => {
@@ -120,12 +132,15 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         openedModals,
         isSiteLoading,
         sumsubToken,
+        affiliateCode,
+        setAffiliateCode,
         setShowSidebar,
         setUserSettings,
         setMe,
         logout,
         setAccessToken,
         toggleModal,
+        useAffiliate,
       }}
     >
       {children}

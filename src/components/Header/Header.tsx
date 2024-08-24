@@ -130,7 +130,7 @@ const Header = () => {
             </Link>
             <a
               onClick={() => {
-                setShowTopMenu(false);
+                toggleModal("REEDEM_AFFILIATE", "open");
               }}
             >
               <li className="color-green">REDEEM CODE</li>

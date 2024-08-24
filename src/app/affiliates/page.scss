@@ -1,0 +1,41 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-pages-player-affiliates {
+  padding: 48px 24px 0 24px;
+
+  @include maxws {
+    padding: 24px 32px 0 32px;
+  }
+
+  text-align: left;
+  max-width: 1300px;
+  margin: 0 auto;
+
+  h4 {
+    font-weight: bold;
+    font-size: 28px;
+    line-height: 28px;
+    color: #ffffff;
+    margin-bottom: 32px;
+  }
+
+  .affiliate-data {
+    margin-right: 0px !important;
+  }
+
+  .overview {
+    padding-left: 50px !important;
+
+    @include maxlp {
+      padding-left: 0 !important;
+      margin-top: 50px !important;
+    }
+
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-player-affiliates {
+    padding: 0 !important;
+  }
+}

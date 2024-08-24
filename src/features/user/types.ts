@@ -30,6 +30,10 @@ interface ITradeURLForm {
   tradeUrl: string;
 }
 
+interface IReedemCodeForm {
+  code: string;
+}
+
 interface ISetSettings {
   tradeUrl: string;
 }
@@ -38,4 +42,11 @@ type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
 
-export type { ITradeURLForm, IUser, IMinUser, IRefreshToken, ISetSettings };
+export type {
+  ITradeURLForm,
+  IUser,
+  IMinUser,
+  IRefreshToken,
+  IReedemCodeForm,
+  ISetSettings,
+};
