@@ -1,0 +1,61 @@
+.scoped-class-pages-games-battles {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 0px 12px;
+
+  > div {
+    width: 100%;
+    max-width: 1279px;
+  }
+
+  .top-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 32px;
+
+    .active-battles {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid #4f484f;
+      background: linear-gradient(to right, #24233920, #4f484f);
+      width: 219px;
+      height: 52px;
+      border-radius: 4px;
+
+      > span {
+        font-size: 20px;
+        font-weight: 900 !important;
+        font-family: "Montserrat", "Arial Black";
+      }
+    }
+
+    .right {
+      display: flex;
+      gap: 24px;
+      height: 52px;
+
+      .scoped-dropdown-class {
+        height: 52px;
+
+        button {
+          height: 52px;
+        }
+      }
+    }
+  }
+  .seperator {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(to right, transparent, #ffe5b9, transparent);
+    opacity: 0.32;
+    margin: 24px 0px;
+  }
+
+  .battles-list {
+  }
+}
