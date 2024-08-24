@@ -37,6 +37,11 @@ function SpriteSheet(src, timePerFrame, numberOfFrames, endAtLast = false) {
         }
         */
   };
+  this.reset = function () {
+    this.frameIndex = 0;
+    this.startedAt = 0;
+    this.completedOnce = false;
+  };
 }
 
 export default SpriteSheet;

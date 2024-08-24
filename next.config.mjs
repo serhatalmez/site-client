@@ -27,6 +27,10 @@ const nextConfig = {
         source: "/crash",
         destination: "/crash",
       },
+      {
+        source: "/upgrader",
+        destination: "/upgrader",
+      },
     ];
   },
 };

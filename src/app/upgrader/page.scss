@@ -1,0 +1,137 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-games-upgrader-game {
+  margin-top: 56px;
+  padding-left: 72px;
+  padding-right: 72px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+  width: 100%;
+
+  .upgrade-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 38px;
+    width: 100%;
+    height: 32px;
+
+    > button {
+      width: 50% !important;
+      max-width: 432px !important;
+      height: 52px !important;
+    }
+  }
+
+  .container-holder {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+
+    .box-container {
+      flex: 1;
+      position: relative;
+      align-items: center;
+      background: $bgLightColor3;
+
+      width: 649px;
+      height: 426px;
+      position: relative;
+      border-radius: 24px 0px 0px 24px;
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        77.5% 20%,
+        77.5% 80%,
+        100% 100%,
+        0% 100%
+      );
+    }
+
+    .box-el {
+      position: relative;
+      left: 1.5px;
+      top: 1.5px;
+      background: $bgSecondaryColor;
+      height: 423px;
+      position: relative;
+      border-radius: 24px 0px 0px 24px;
+      clip-path: polygon(0% 0%, 99% 0%, 77% 19.5%, 77% 80.5%, 99% 100%, 0% 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+
+  .output-item {
+    transform: scaleX(-1);
+    margin-left: 197.45px;
+    .box-el .wrap {
+      transform: scaleX(-1);
+    }
+  }
+
+  .hexagon-progress-container {
+    position: absolute;
+    height: 426px;
+
+  }
+}
+
+@media (max-width: $screen-toggle-mobile-upgrader2) {
+  .scoped-class-games-upgrader-game {
+    display: flex !important;
+    padding: 0 !important;
+    margin-top: 0px;
+  }
+
+  .container-holder {
+    justify-content: center !important;
+    scale: 0.9;
+    order: 1 !important;
+  }
+
+  .upgrade-button {
+    order: 0 !important;
+    margin-top: 0px !important;
+  }
+
+  .box-container {
+    width: 100% !important;
+    height: 350px !important;
+    display: block !important;
+    float: left;
+    clip-path: none !important;
+    margin: 0 !important;
+    background: #0000 !important;
+  }
+
+  .hexagon-progress-container {
+    position: relative !important;
+    width: 100% !important;
+    float: left;
+    top: unset !important;
+    left: unset !important;
+    right: unset !important;
+    bottom: unset !important;
+    transform: scale(0.95);
+
+  }
+
+  .box-el {
+    clip-path: none !important;
+    top: 0 !important;
+    left: 0 !important;
+    height: 350px !important;
+    //border-radius: 24px !important;
+  }
+
+  .box-el.out {
+    //transform: translateY(423px) !important;
+  }
+}
