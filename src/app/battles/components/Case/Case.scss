@@ -1,0 +1,39 @@
+@import "@/styles/_variables.scss";
+
+.scoped-case {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 92px;
+  position: relative;
+  overflow: hidden;
+  background: $bgSecondaryColor;
+  z-index: 1;
+
+  .case-image {
+    height: 72px;
+    position: absolute;
+  }
+
+  &.active {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom, $bgSecondaryColor, #373237);
+    z-index: 1;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0px;
+      border: 1px solid transparent;
+      border-image: linear-gradient(to bottom, #FFE5B9, #E1A94C) 1;
+      border-radius: 4px;
+      opacity: 0.28;
+    }
+
+    svg path {
+      fill: #827250;
+    }
+  }
+}
