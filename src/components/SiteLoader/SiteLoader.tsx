@@ -14,10 +14,10 @@ const SiteLoader = () => {
       <div className={`site-loader ${!isSiteLoading && "hide"}`}>
         <div className="loading-icon">
           <Image
-            src="/assets/logo.svg"
+            src="/assets/img/app/logo-icon.gif"
             alt="Loading"
-            width={500}
-            height={300}
+            width={200}
+            height={200}
           />
         </div>
       </div>

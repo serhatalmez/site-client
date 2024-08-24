@@ -18,6 +18,7 @@ const AppContext = createContext<IAppContextProps>({
   showSidebar: false,
   openedModals: {},
   isSiteLoading: true,
+  sumsubToken: null,
   setShowSidebar: () => {},
   setMe: () => {},
   setUserSettings: async () => {},
@@ -34,6 +35,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   );
   const [openedModals, setOpenedModals] = useState<Record<string, boolean>>({});
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
+  const [sumsubToken, setSumsubToken] = useState<string | null>(null);
 
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
@@ -95,10 +97,17 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
       }
     };
 
+    const handleKycRequired = ({ token }: { token: string }) => {
+      setSumsubToken(token);
+      toggleModal("KYC", "open");
+    };
+
     socket.on("user:notify:newBalance", handleNewBalance);
+    socket.on("user:kyc:required", handleKycRequired);
 
     return () => {
       socket.off("user:notify:newBalance");
+      socket.off("user:kyc:required");
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me]);
@@ -110,6 +119,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         showSidebar,
         openedModals,
         isSiteLoading,
+        sumsubToken,
         setShowSidebar,
         setUserSettings,
         setMe,

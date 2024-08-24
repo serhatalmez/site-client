@@ -5,6 +5,7 @@ interface IAppContextProps {
   showSidebar: boolean;
   openedModals: Record<string, boolean>;
   isSiteLoading: boolean;
+  sumsubToken: string | null;
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
