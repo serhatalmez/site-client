@@ -48,7 +48,6 @@ const CrashGameScreen = () => {
       setDestroyed(true);
     };
   }, [round.id]);
-  
 
   useEffect(() => {
     const updateTimer = () => {
@@ -246,7 +245,9 @@ const CrashGameScreen = () => {
       >
         <span
           onClick={renderCanvas}
-          className={`multiplier ${round.state === "CRASHED" ? "red-bet" : ""}`}
+          className={`multiplier ${
+            round.state === "CRASHED" ? "red-bet" : ""
+          } ${getUserBet()?.cashedOutAt ? "cashed-out" : ""}`}
         >
           x{round.currentMultiplier.toFixed(2)}
         </span>
@@ -255,11 +256,7 @@ const CrashGameScreen = () => {
           className="indicator primary-bet"
           style={{
             display:
-              round.state === "ROLLING" &&
-              userHasBet() &&
-              getUserBet()?.cashedOutAt
-                ? "flex"
-                : "none",
+              round.state === "ROLLING" && userHasBet() ? "flex" : "none",
           }}
         >
           PLAYING
@@ -271,12 +268,12 @@ const CrashGameScreen = () => {
           />
           <div className="amount-wrap">
             <div
-              className={`amount gradient-primary ${
+              className={`amount ${
                 getUserBet()?.cashedOutAt
-                  ? "gradient-green"
+                  ? "gradient-green cashed-out"
                   : round.state === "CRASHED" && !getUserBet()?.cashedOutAt
                   ? "gradient-red"
-                  : ""
+                  : "gradient-primary"
               } ${
                 getUserBet()?.cashedOutAt || round.state === "CRASHED"
                   ? "scale-down-anim"
@@ -286,9 +283,7 @@ const CrashGameScreen = () => {
               {commafy(
                 Math.floor(
                   (getUserBet()?.amount ?? 0) *
-                    (getUserBet()?.cashedOutAt || round.state === "CRASHED"
-                      ? round.currentMultiplier
-                      : round.currentMultiplier)
+                    (getUserBet()?.cashedOutAt || round.currentMultiplier)
                 )
               )}
             </div>

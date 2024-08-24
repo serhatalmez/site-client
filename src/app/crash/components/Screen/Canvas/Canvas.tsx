@@ -113,7 +113,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     if (!ctx) return;
 
     ctx.lineWidth = 1;
-    ctx.font = "12px Montserrat-500";
+    ctx.font = "12px Montserrat-600";
     ctx.fillStyle = "#F6C358";
     ctx.textAlign = "right";
 
@@ -293,7 +293,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     if (!ctx) return;
     if (round.state !== "PREPARATION") {
       const angle = lastAngle;
-
+      console.log("Drawing rocket:");
       const width = spriteSheets.rocket.image.width;
       const height = 98;
 
@@ -303,7 +303,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       const gap = -40;
       const drawX = lastPoint.x + gap * Math.cos(angle);
       const drawY = lastPoint.y + gap * Math.sin(angle);
-
+      ctx.save();
       ctx.translate(drawX, drawY);
       ctx.rotate(angle);
       ctx.drawImage(
@@ -319,6 +319,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       );
       ctx.rotate(-angle);
       ctx.translate(-drawX, -drawY);
+      ctx.restore();
     }
     return;
   };
@@ -496,12 +497,13 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const renderCanvas = () => {
+    console.log("Round state:", round.state);
     calculateDefs();
     clear();
     drawAxes();
     drawGraph();
-    drawPlayersCashedOut();
     if (round.state !== "CRASHED") drawRocket();
+    drawPlayersCashedOut();
     drawExplosion();
   };
 
