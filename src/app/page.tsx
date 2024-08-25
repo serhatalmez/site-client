@@ -5,8 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 
 import Roulette from "@/app/roulette/page";
+import { Suspense } from "react";
 
-export default function Home() {
+const CheckAuth = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
   const { setAccessToken } = useAppContext();
 
@@ -23,5 +24,17 @@ export default function Home() {
     router.replace("/");
   }
 
-  return <Roulette />;
+  return children;
+};
+
+export default function Home() {
+  return (
+    <>
+      <Suspense fallback={<div>Loading...</div>}>
+        <CheckAuth>
+          <Roulette />
+        </CheckAuth>
+      </Suspense>
+    </>
+  );
 }
