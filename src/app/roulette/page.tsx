@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+"use client";
 import Head from "next/head";
+import { useEffect } from "react";
 
 import { Header } from "@/app/roulette/components/Header";
 import { Game } from "@/app/roulette/components/Game";

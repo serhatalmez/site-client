@@ -208,6 +208,7 @@ const CrashGameScreen = () => {
 
       <CrashCanvas
         ref={canvasRef}
+        // @ts-ignore
         gameData={gameData}
         rocketSprite={animation.rocketSprite}
         width={screenSizes.width}

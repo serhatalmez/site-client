@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import Image from "next/image";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
@@ -16,21 +16,23 @@ const Game = () => {
   const duration = 8; // Duration in seconds
 
   const spin = (roll: number) => {
-    setInitialPosition( (15 * 108) + spinnerIndexes.indexOf(history[0]) * 108 + 54)
+    setInitialPosition(
+      15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54
+    );
     const resultIndex = spinnerIndexes.indexOf(roll);
-    const distance = (75 * 108) + (resultIndex * 108) + 54;
+    const distance = 75 * 108 + resultIndex * 108 + 54;
     const elapsedTime = (Date.now() - startingAt) / 1000;
 
     const progress = Math.min(elapsedTime / duration, 1);
 
-    const initialX = -(distance * progress) - (15 * 108);
+    const initialX = -(distance * progress) - 15 * 108;
     const randomOffset = Math.floor(Math.random() * 108) - 54;
 
     // Set initial position before animation starts
-    controls.set({ x: initialX  });
+    controls.set({ x: initialX });
     const remainingDuration = Math.max(duration - elapsedTime, 0);
 
-    console.log(elapsedTime)
+    console.log(elapsedTime);
 
     // Start animation
     controls.start({
@@ -39,20 +41,23 @@ const Game = () => {
         duration: remainingDuration,
         ease: [0, 0, 0.28, 1],
         onComplete: () => {
-          controls.start({ x: -distance,
+          controls.start({
+            x: -distance,
+            // @ts-ignore
             onComplete: () => {
               setTimeout(() => {
-                const resetPos = (15 * 108) + resultIndex * 108 + 54;
+                const resetPos = 15 * 108 + resultIndex * 108 + 54;
                 controls.set({ x: -resetPos });
               }, 1000);
-          }});
-        }
+            },
+          });
+        },
       },
     });
   };
 
   useEffect(() => {
-    console.log(initalPosition)
+    console.log(initalPosition);
   }, [initalPosition]);
 
   useEffect(() => {
@@ -63,11 +68,10 @@ const Game = () => {
   }, [round.result]);
 
   useEffect(() => {
-
-      const offset = (15 * 108) + (spinnerIndexes.indexOf(history[0]) * 108) + 54;
-      if (round.state === 'PREPARATION') {
-        controls.set({ x: -offset });
-      }
+    const offset = 15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54;
+    if (round.state === "PREPARATION") {
+      controls.set({ x: -offset });
+    }
   }, [history[0]]);
 
   const numberToColor = (num: number): string => {
@@ -77,43 +81,45 @@ const Game = () => {
   };
 
   return (
-      <div className="scoped-class-games-roulette-game">
-        <div className="spinner-container">
-          <div className="spinner-items" id="spinner">
-            <div className="faded-top-border"></div>
-            <div className="faded-bot-border"></div>
-            <motion.div
-                className="spinner-holder"
-                animate={controls}
-                initial={{ x: -initalPosition }}
-            >
-              {[...Array(10)].map((_, replicator) => (
-                <div className="items-replicator" key={replicator}>
-                  {spinnerIndexes.map((number) => (
-                    <div
-                        key={`spinner-el${number}`}
-                        className={`spinner-item spinner-el-${numberToColor(number)}`}
-                    >
-                      <Image
-                          width={94}
-                          height={94}
-                          src={`/assets/img/games/roulette/${numberToColor(
-                              number
-                          )}-inner.svg`}
-                          alt={`${numberToColor(number)} inner`}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </motion.div>
-          </div>
-
-          <div className="gradient-left"></div>
-          <div className="gradient-right"></div>
-          <div className="pointer"></div>
+    <div className="scoped-class-games-roulette-game">
+      <div className="spinner-container">
+        <div className="spinner-items" id="spinner">
+          <div className="faded-top-border"></div>
+          <div className="faded-bot-border"></div>
+          <motion.div
+            className="spinner-holder"
+            animate={controls}
+            initial={{ x: -initalPosition }}
+          >
+            {[...Array(10)].map((_, replicator) => (
+              <div className="items-replicator" key={replicator}>
+                {spinnerIndexes.map((number) => (
+                  <div
+                    key={`spinner-el${number}`}
+                    className={`spinner-item spinner-el-${numberToColor(
+                      number
+                    )}`}
+                  >
+                    <Image
+                      width={94}
+                      height={94}
+                      src={`/assets/img/games/roulette/${numberToColor(
+                        number
+                      )}-inner.svg`}
+                      alt={`${numberToColor(number)} inner`}
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </motion.div>
         </div>
+
+        <div className="gradient-left"></div>
+        <div className="gradient-right"></div>
+        <div className="pointer"></div>
       </div>
+    </div>
   );
 };
 
