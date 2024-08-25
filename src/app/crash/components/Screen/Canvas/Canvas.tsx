@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import React, {
   useRef,
   useEffect,
@@ -11,6 +12,7 @@ import { commafy } from "@/utils/commafy";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 
 import "@/app/crash/components/Screen/Canvas/Canvas.scss";
+import { isBrowser } from "framer-motion";
 
 interface CrashCanvasProps {
   width: number;
@@ -22,9 +24,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   { width, height, rocketSprite }: CrashCanvasProps,
   _ref: any
 ) {
-  const chipImage = new Image();
-  chipImage.src = "/assets/img/app/chips.svg";
-
   const { round, startingAt } = useCrashContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const spriteSheets = useRef<{
@@ -49,6 +48,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     crashedAt: 0,
   }).current;
 
+  const smoothedTime = useRef(0);
+
   const lastPoint = useRef({ x: 0, y: 0 }).current;
   const [lastAngle, setLastAngle] = useState(0);
 
@@ -71,6 +72,24 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   const init = () => {
     loadSprites();
   };
+
+  useEffect(() => {
+    if (round.state === "PREPARATION") {
+      spriteSheets.rocketExplosion.reset(); // Reset the explosion animation
+      spriteSheets.rocket.reset();
+      defs.crashedAt = 0;
+      smoothedTime.current = 0;
+    }
+    if (round.state === "CRASHED" && !defs.crashedAt) {
+      defs.crashedAt = getTimeElapsed(startingAt);
+    }
+    renderCanvas();
+  }, [round.currentMultiplier, round.state, width, height]);
+
+  if (!isBrowser) return null;
+
+  const chipImage = new Image();
+  chipImage.src = "/assets/img/app/chips.svg";
 
   const loadSprites = () => {
     spriteSheets.rocket = new SpriteSheet(
@@ -196,7 +215,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       ctx.stroke();
     }
   };
-  const smoothedTime = useRef(0);
 
   const getSmoothedTimeElapsed = (startingAt: number) => {
     const rawTimeElapsed = Date.now() - startingAt;
@@ -507,18 +525,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     drawExplosion();
   };
 
-  useEffect(() => {
-    if (round.state === "PREPARATION") {
-      spriteSheets.rocketExplosion.reset(); // Reset the explosion animation
-      spriteSheets.rocket.reset();
-      defs.crashedAt = 0;
-      smoothedTime.current = 0;
-    }
-    if (round.state === "CRASHED" && !defs.crashedAt) {
-      defs.crashedAt = getTimeElapsed(startingAt);
-    }
-    renderCanvas();
-  }, [round.currentMultiplier, round.state, width, height]);
   return (
     <canvas id="canvas" width={width} height={height} ref={canvasRef}></canvas>
   );

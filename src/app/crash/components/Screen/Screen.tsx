@@ -8,7 +8,7 @@ import { ICrashRoundResponse, ICrashBet } from "@/features/crash/types";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { commafy } from "@/utils/commafy";
-import * as NextImage from "next/image";
+import Image from "next/image";
 import { CrashCanvas } from "@/app/crash/components/Screen/Canvas";
 
 import "@/app/crash/components/Screen/Screen.scss";
@@ -220,7 +220,7 @@ const CrashGameScreen = () => {
           round.state !== "PREPARATION" ? "invisible" : ""
         }`}
       >
-        <NextImage.default
+        <Image
           width={64}
           height={64}
           className={
@@ -261,7 +261,7 @@ const CrashGameScreen = () => {
           }}
         >
           PLAYING
-          <NextImage.default
+          <Image
             width={30}
             height={30}
             src="/assets/img/app/chips.svg"
