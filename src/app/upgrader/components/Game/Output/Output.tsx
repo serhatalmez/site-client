@@ -6,6 +6,8 @@ import { useUpgraderContext } from "@/contexts/UpgraderContext/UpgraderContext";
 import { EUpgraderStates } from "@/contexts/UpgraderContext/types";
 
 import "@/app/upgrader/components/Game/Output/Output.scss";
+import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
+import { getFullNameFormattedWithLowerCaseAndDash } from "@/utils/getFullNameFormattedWithLowerCaseAndDash";
 
 const UpgraderGameOutput = () => {
   const { round, setRound } = useUpgraderContext();
@@ -19,7 +21,7 @@ const UpgraderGameOutput = () => {
 
   return (
     <div
-      className={`upgrader-game-output ${
+      className={`scoped-class-games-upgrader-game-output mirror ${
         round.state !== EUpgraderStates.PREPARATION ? "disable-clicks" : ""
       }`}
     >
@@ -42,21 +44,23 @@ const UpgraderGameOutput = () => {
             <>
               <div className="item-image">
                 <Image
-                  src={`https://steamcommunity-a.akamaihd.net/economy/image/${showItem.name}`}
+                  src={`https://test.jf.je/img/${getFullNameFormattedWithLowerCaseAndDash(
+                    showItem.name
+                  )}.png`}
                   alt="Selected Item"
-                  width={118}
-                  height={118}
+                  width={96}
+                  height={96}
                 />
               </div>
               <div className="amount">
                 <Image
-                  src="/assets/img/app/single-coin.png"
+                  src="/assets/img/games/upgrader/input-chips.png"
                   alt="Coin"
-                  width={16}
-                  height={16}
+                  width={20}
+                  height={20}
                 />
                 <span className="total-amount gradient-primary">
-                  {round.targetPrice.toLocaleString()}
+                  {round.targetPrice.toFixed(2)}
                 </span>
               </div>
               {selectedItemsCount > 1 && (
