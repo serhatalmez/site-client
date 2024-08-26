@@ -30,6 +30,7 @@ interface IBattleGame {
     state: string;
     mode: IBattleVersus;
     versus: string;
+    slots: number;
 }
 
 type IBattleVersus = '1v1' | '1v1v1' | '1v1v1v1' | '2v2';

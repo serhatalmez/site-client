@@ -109,7 +109,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawYAxes = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
 
     ctx.lineWidth = 1;
@@ -154,7 +155,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawXAxes = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
     if (!ctx) return;
 
     if (round.currentMultiplier <= 1.03) return;
@@ -212,7 +213,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     return smoothedTime.current;
   };
   const drawGraph = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
 
     const currentTime = getSmoothedTimeElapsed(startingAt) / 1000; // Convert to seconds
@@ -289,7 +291,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawRocket = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
     if (round.state !== "PREPARATION") {
       const angle = lastAngle;
@@ -325,7 +328,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawExplosion = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
 
     if (round.state === "CRASHED") {
@@ -375,7 +379,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawPlayersCashedOut = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx || round.state === "PREPARATION") return;
 
     for (const userId in round.bets) {
@@ -474,7 +479,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const clear = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
   };

@@ -130,10 +130,11 @@ const Battle = () => {
             },
         ],
         mode: 'normal',
-        versus: '1v1v1',
+        versus: '1v1',
         joinCost: 100,
         currentCase: 0,
         total_rounds: 3,
+
     });
 
     // Format versus for grid layout
@@ -177,6 +178,7 @@ const Battle = () => {
                 crate={battle.cases[0] as IBattleCase}
                 state={state}
                 mode={battle.versus as IBattleVersus}
+                slots={slots}
             />
             <div className={`drops-container drops-${battle.versus}`}>
                 {

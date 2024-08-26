@@ -5,7 +5,7 @@ import './Game.scss';
 import React, {useEffect, useState} from "react";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 
-const Game: React.FC<IBattleGame> = ({ id, users, crate, state, mode }) => {
+const Game: React.FC<IBattleGame> = ({ id, users, crate, state, mode, slots }) => {
     const [userItems, setUserItems] = useState<{ [key: string]: IBattleItems[] }>({});
 
     useEffect(() => {
@@ -30,15 +30,19 @@ const Game: React.FC<IBattleGame> = ({ id, users, crate, state, mode }) => {
     return (
         <div className={`battle-game mode-${mode}`}>
             {
-                users && users.map((user, index) => (
-                    <React.Fragment key={`spinner-${index}`}>
-                        <Spinner
-                            items={userItems[user.display_name]}
-                            winning_item={user.winning_item as IBattleItems}
-                            user={user} total_won={user.total_won as number}
-                        />
-                    </React.Fragment>
-                ))
+                users && Array.from({ length: slots }, (_, index) => {
+                    const user = users[index] ? users[index] : undefined;
+
+                    return (
+                        <React.Fragment key={`spinner-${index}`}>
+                            <Spinner
+                                items={userItems[user?.display_name] as IBattleItems[]}
+                                winning_item={user?.winning_item as IBattleItems}
+                                user={user as IBattleUser} total_won={user?.total_won as number}
+                            />
+                        </React.Fragment>
+                    )
+                })
             }
             <img src="/assets/img/games/battles/spinner-seperator-3.png" alt="Seperator" className="spinner-seperator"/>
         </div>
