@@ -1,17 +1,13 @@
 "use client";
 
-import Spinner from "@/app/battles/components/Spinner/Spinner";
 import {IBattleCase, IBattleItems, IBattleUser, IBattleVersus} from "@/features/battles/types";
 import React, {useEffect, useState} from "react";
 import Game from "@/app/battles/components/Game/Game";
 import './page.scss';
 import {Button} from "@/components/Button";
 import Cases from "@/app/battles/components/Cases/Cases";
-import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import Drops from "@/app/battles/components/Drops/Drops";
-
-// const battle = {
-// }
+import Link from "next/link";
 
 const Battle = () => {
     const [state, setState] = useState<string>('PREPARATION');
@@ -140,6 +136,7 @@ const Battle = () => {
         total_rounds: 3,
     });
 
+    // Format versus for grid layout
     useEffect(() => {
         const newSlots = battle.versus === '1v1v1' ? 3 : battle.versus === '1v1' ? 2 : battle.versus === '1v1v1v1' || battle.versus === '2v2' ? 4 : 2;
         setSlots(newSlots);
@@ -149,12 +146,18 @@ const Battle = () => {
         <div className="battle">
             <div className="header">
                 <div className="left">
-                    <Button>BACK TO BATTLES</Button>
+                    <Link href={'/battles'}>
+                        <Button
+
+                        >
+                            BACK TO BATTLES
+                        </Button>
+                    </Link>
                     <div className="cost">
-                            <span>
-                        <img src={'/assets/img/app/chips.svg'}/>
-                        <span className="gradient-primary">{battle.joinCost}</span>
-                    </span>
+                        <span>
+                            <img src={'/assets/img/app/chips.svg'}/>
+                            <span className="gradient-primary">{battle.joinCost}</span>
+                        </span>
                         <span>join cost</span>
                     </div>
                 </div>

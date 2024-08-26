@@ -10,148 +10,9 @@ import { motion, useAnimation } from "framer-motion";
 
 const Battles: React.FC = () => {
     const [sortOption, setSortOption] = useState<string>("Latest");
-
-    const activeBattles: ({
-        date: string;
-        cases: ({ image: string; amount: number; id: string } | { image: string; amount: number; id: string } | {
-            image: string;
-            amount: number;
-            id: string
-        })[];
-        currentCase: number;
-        id: number;
-        type: string;
-        joinCost: number;
-        users: ({ xp: number; avatar: string; display_name: string } | {
-            xp: number;
-            avatar: string;
-            display_name: string
-        } | { xp: number; avatar: string; display_name: string })[]
-    } | {
-        date: string;
-        cases: any[];
-        currentCase: number;
-        id: number;
-        joinCost: number;
-        type: string;
-        users: ({ xp: number; avatar: string; display_name: string } | {
-            xp: number;
-            avatar: string;
-            display_name: string
-        })[]
-    } | {
-        date: string;
-        cases: any[];
-        currentCase: number;
-        id: number;
-        type: string;
-        joinCost: number;
-        users: ({ xp: number; avatar: string; display_name: string } | {
-            xp: number;
-            avatar: string;
-            display_name: string
-        } | { xp: number; avatar: string; display_name: string } | {
-            xp: number;
-            avatar: string;
-            display_name: string
-        })[]
-    })[] = [
-        {
-            id: 1, // Assuming id should be a number, so converting "1" to 1
-            type: "normal",
-            joinCost: 1000,
-            cases: [
-                {
-                    id: "test-case-1", // Assuming a unique ID string for each case
-                    image: "https://cdn.discordapp.com/attachments/1269619353750339615/1272968105668247634/spearmint.png?ex=66ca166e&is=66c8c4ee&hm=6e9089955dfc647233bcda48349e3dde47528b07e733ceaa1b7196f4069e103d&",
-                    amount: 2,
-                },
-                {
-                    id: "test-case-2", // Assuming a unique ID string for each case
-                    image: "https://cdn.discordapp.com/attachments/1269619353750339615/1272968106360176670/sphinx.png?ex=66ca166f&is=66c8c4ef&hm=cf34e2801ca3fc7d4fb00601983229cc77389ceb1aef1a8c00190efca4cebf4a&",
-                    amount: 2,
-                },
-                {
-                    id: "test-case-1", // Assuming a unique ID string for each case
-                    image: "https://cdn.discordapp.com/attachments/1269619353750339615/1272968106964291624/stealth.png?ex=66ca166f&is=66c8c4ef&hm=364e249dd892b75180c33ba9921d4db479bb5a341f86c3c9589cbc7426826180&",
-                    amount: 2,
-                },
-            ],
-            users: [
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "", // Assuming display_name and xp should be provided
-                    xp: 0,
-                },
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-            ],
-            date: '2022-01-01T00:00:00.000Z',
-            currentCase: 0,
-        },
-        {
-            id: 2, // Assuming id should be a number
-            joinCost: 124,
-            type: "normal",
-            cases: [],
-            users: [
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-            ],
-            currentCase: 0,
-            date: '2024-04-01T00:00:00.000Z',
-        },
-        {
-            id: 3, // Assuming id should be a number
-            type: "cursed",
-            cases: [],
-            joinCost: 24214,
-            users: [
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-                {
-                    avatar: "https://via.placeholder.com/150",
-                    display_name: "",
-                    xp: 0,
-                },
-            ],
-            currentCase: 0,
-            date: '2022-01-01T00:00'
-        },
-    ];
-
     const sortBy = ["Latest", "Price Desc", "Price Asc", "Oldest"];
 
-    // Memoize the sorted battles to avoid unnecessary recalculations
+    // Battle list sorting
     const sortedBattles = useMemo(() => {
         const sortFunctions = {
             "Latest": (a, b) => new Date(b.date) - new Date(a.date),
@@ -165,6 +26,7 @@ const Battles: React.FC = () => {
 
     return (
         <div className="scoped-class-pages-games-battles">
+            {/* Battles top panel */}
             <div className="top-panel">
                 <div className="active-battles">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -181,6 +43,7 @@ const Battles: React.FC = () => {
                     </svg>
 
                     <span className="gradient-primary">
+                        {/* Amount of active battles */}
                         {activeBattles.length} {activeBattles.length === 1 ? "BATTLE" : "BATTLES"}
                     </span>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -196,6 +59,7 @@ const Battles: React.FC = () => {
                         </defs>
                     </svg>
                 </div>
+                {/* Buttons on right side */}
                 <div className="right">
                     <DropDown
                         options={sortBy}
@@ -207,6 +71,7 @@ const Battles: React.FC = () => {
                 </div>
             </div>
             <div className="seperator"></div>
+            {/* Battles List */}
             <div className="battles-list">
                 {sortedBattles.map((battle, index) => (
                     <motion.div
@@ -221,5 +86,145 @@ const Battles: React.FC = () => {
         </div>
     );
 };
+
+// DUMMY DATA
+const activeBattles: ({
+    date: string;
+    cases: ({ image: string; amount: number; id: string } | { image: string; amount: number; id: string } | {
+        image: string;
+        amount: number;
+        id: string
+    })[];
+    currentCase: number;
+    id: number;
+    type: string;
+    joinCost: number;
+    users: ({ xp: number; avatar: string; display_name: string } | {
+        xp: number;
+        avatar: string;
+        display_name: string
+    } | { xp: number; avatar: string; display_name: string })[]
+} | {
+    date: string;
+    cases: any[];
+    currentCase: number;
+    id: number;
+    joinCost: number;
+    type: string;
+    users: ({ xp: number; avatar: string; display_name: string } | {
+        xp: number;
+        avatar: string;
+        display_name: string
+    })[]
+} | {
+    date: string;
+    cases: any[];
+    currentCase: number;
+    id: number;
+    type: string;
+    joinCost: number;
+    users: ({ xp: number; avatar: string; display_name: string } | {
+        xp: number;
+        avatar: string;
+        display_name: string
+    } | { xp: number; avatar: string; display_name: string } | {
+        xp: number;
+        avatar: string;
+        display_name: string
+    })[]
+})[] = [
+    {
+        id: 1, // Assuming id should be a number, so converting "1" to 1
+        type: "normal",
+        joinCost: 1000,
+        cases: [
+            {
+                id: "test-case-1", // Assuming a unique ID string for each case
+                image: "https://cdn.discordapp.com/attachments/1269619353750339615/1272968105668247634/spearmint.png?ex=66ca166e&is=66c8c4ee&hm=6e9089955dfc647233bcda48349e3dde47528b07e733ceaa1b7196f4069e103d&",
+                amount: 2,
+            },
+            {
+                id: "test-case-2", // Assuming a unique ID string for each case
+                image: "https://cdn.discordapp.com/attachments/1269619353750339615/1272968106360176670/sphinx.png?ex=66ca166f&is=66c8c4ef&hm=cf34e2801ca3fc7d4fb00601983229cc77389ceb1aef1a8c00190efca4cebf4a&",
+                amount: 2,
+            },
+            {
+                id: "test-case-1", // Assuming a unique ID string for each case
+                image: "https://cdn.discordapp.com/attachments/1269619353750339615/1272968106964291624/stealth.png?ex=66ca166f&is=66c8c4ef&hm=364e249dd892b75180c33ba9921d4db479bb5a341f86c3c9589cbc7426826180&",
+                amount: 2,
+            },
+        ],
+        users: [
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "", // Assuming display_name and xp should be provided
+                xp: 0,
+            },
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+        ],
+        date: '2022-01-01T00:00:00.000Z',
+        currentCase: 0,
+    },
+    {
+        id: 2, // Assuming id should be a number
+        joinCost: 124,
+        type: "normal",
+        cases: [],
+        users: [
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+        ],
+        currentCase: 0,
+        date: '2024-04-01T00:00:00.000Z',
+    },
+    {
+        id: 3, // Assuming id should be a number
+        type: "cursed",
+        cases: [],
+        joinCost: 24214,
+        users: [
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+            {
+                avatar: "https://via.placeholder.com/150",
+                display_name: "",
+                xp: 0,
+            },
+        ],
+        currentCase: 0,
+        date: '2022-01-01T00:00'
+    },
+];
+
 
 export default Battles;
