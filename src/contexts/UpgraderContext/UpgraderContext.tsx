@@ -5,11 +5,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 import { playUpgrader } from "@/features/upgrader/domains";
 
-import { useAppContext } from "@/contexts/AppContext/AppContext";
-
 import {
   EUpgraderStates,
-  ISelectedSkin,
   IUpgraderContextProps,
   IUpgraderRound,
 } from "@/contexts/UpgraderContext/types";
@@ -65,16 +62,23 @@ const UpgraderContextProvider = ({
       0
     );
 
-    const multiplier = targetPrice / betAmount;
-    const chance = calculateChance(betAmount, targetPrice);
+    console.log(betAmount);
+    console.log(targetPrice);
 
+    const multiplier = targetPrice / betAmount;
+    const chance =
+      targetPrice === 0 || betAmount === 0
+        ? 0
+        : calculateChance(betAmount, targetPrice);
+
+    console.log(chance);
     setRound((prev) => ({
       ...prev,
       multiplier,
       chance,
       targetPrice,
     }));
-  }, [betAmount, round]);
+  }, [betAmount, round.skins]);
 
   const handleLastRoundsInfo = (upgraderRounds: IUpgraderRoundResponse[]) => {
     setHistory(upgraderRounds);

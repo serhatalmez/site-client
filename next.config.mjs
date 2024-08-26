@@ -11,7 +11,7 @@ const nextConfig = {
   },
   reactStrictMode: true,
   images: {
-    domains: ["avatars.steamstatic.com"],
+    domains: ["avatars.steamstatic.com", "test.jf.je"],
   },
   rewrites: async () => {
     return [

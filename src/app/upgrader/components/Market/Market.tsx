@@ -1,40 +1,43 @@
+"use client";
+
+import { useUpgraderContext } from "@/contexts/UpgraderContext/UpgraderContext";
+import { getPaginatedSkins } from "@/features/skin/domains";
+import { ISkin } from "@/features/skin/types";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { getFullNameFormattedWithLowerCaseAndDash } from "@/utils/getFullNameFormattedWithLowerCaseAndDash";
+import "@/app/upgrader/components/Market/Market.scss";
 
-// Define types for items
-interface Item {
-  id: string;
-  name: string;
-  price: number;
-  image: string;
-}
+const InventoryPage = () => {
+  const { round, setRound } = useUpgraderContext();
 
-const InventoryPage: React.FC = () => {
-  // States for items, search, and selected items
-  const [items, setItems] = useState<Item[]>([]);
-  const [filteredItems, setFilteredItems] = useState<Item[]>([]);
-  const [selectedItems, setSelectedItems] = useState<Item[]>([]);
-  const [searchInput, setSearchInput] = useState("");
-  const [minPrice, setMinPrice] = useState<number | "">("");
-  const [orderByDescending, setOrderByDescending] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [items, setItems] = useState<ISkin[]>([]);
+
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<"asc" | "desc">("desc");
+  const [lessThan, setLessThan] = useState<number | null>(null);
+  const [moreThan, setMoreThan] = useState<number | null>(null);
+
   const [loading, setLoading] = useState(false);
 
-  // Fetch items from the database with pagination
   useEffect(() => {
     const fetchItems = async () => {
       setLoading(true);
       try {
-        const response = await axios.get("/api/items", {
-          params: {
-            page: currentPage,
-            search: searchInput,
-            minPrice,
-            order: orderByDescending ? "desc" : "asc",
-          },
-        });
-        setItems(response.data.items);
-        setFilteredItems(response.data.items); // Initially set filtered items to all fetched items
+        const query = {
+          page: page.toString(),
+          sort,
+          search,
+          lessThan: lessThan ? lessThan.toString() : "",
+          moreThan: moreThan ? moreThan.toString() : "",
+        };
+
+        const response = await getPaginatedSkins(query);
+
+        if (response.success) {
+          setItems(response.data);
+        }
       } catch (error) {
         console.error("Error fetching items:", error);
       } finally {
@@ -43,68 +46,51 @@ const InventoryPage: React.FC = () => {
     };
 
     fetchItems();
-  }, [currentPage, searchInput, minPrice, orderByDescending]);
+  }, [page, sort, lessThan, moreThan, search]);
 
-  // Handle item selection
-  const handleSelectItem = (item: Item) => {
-    setSelectedItems((prevSelected) => [...prevSelected, item]);
+  const handleSelectSkin = (skin: ISkin) => {
+    setRound((prev) => ({
+      ...prev,
+      skins: [...prev.skins, skin],
+    }));
   };
 
-  // Handle item deselection
-  const handleDeselectItem = (itemId: string) => {
-    setSelectedItems((prevSelected) =>
-      prevSelected.filter((selectedItem) => selectedItem.id !== itemId)
-    );
+  const handleDeselectSkin = (skinId: number) => {
+    setRound((prev) => ({
+      ...prev,
+      skins: prev.skins.filter((currentSkin) => currentSkin.id !== skinId),
+    }));
   };
 
-  // Handle filtering of items
-  const handleFilterItems = () => {
-    let updatedItems = [...items];
-
-    if (minPrice !== "") {
-      updatedItems = updatedItems.filter((item) => item.price >= minPrice);
-    }
-
-    if (searchInput) {
-      updatedItems = updatedItems.filter((item) =>
-        item.name.toLowerCase().includes(searchInput.toLowerCase())
-      );
-    }
-
-    if (orderByDescending) {
-      updatedItems.sort((a, b) => b.price - a.price);
-    } else {
-      updatedItems.sort((a, b) => a.price - b.price);
-    }
-
-    setFilteredItems(updatedItems);
-  };
-
-  // Apply filters when input changes
-  useEffect(() => {
-    handleFilterItems();
-  }, [searchInput, minPrice, orderByDescending, items]);
-
-  // Render component
   return (
-    <div className="inventory-page">
+    <div className="scoped-class-games-upgrader-market">
       <div className="search-bar">
         <input
           type="text"
           placeholder="Search for items..."
-          value={searchInput}
-          onChange={(e) => setSearchInput(e.target.value)}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
         />
         <input
           type="number"
           placeholder="Min Price"
-          value={minPrice}
+          value={moreThan ?? 0}
           onChange={(e) =>
-            setMinPrice(e.target.value ? parseInt(e.target.value, 10) : "")
+            setMoreThan(e.target.value ? parseInt(e.target.value) : null)
           }
         />
-        <button onClick={() => setOrderByDescending(!orderByDescending)}>
-          {orderByDescending ? "Descending" : "Ascending"}
+        <input
+          type="number"
+          placeholder="Max Price"
+          value={lessThan ?? 10000}
+          onChange={(e) =>
+            setLessThan(e.target.value ? parseInt(e.target.value) : null)
+          }
+        />
+        <button
+          onClick={() => setSort((prev) => (prev === "asc" ? "desc" : "asc"))}
+        >
+          {sort === "asc" ? "ASCENDING" : "DESCENDING"}
         </button>
       </div>
 
@@ -112,25 +98,28 @@ const InventoryPage: React.FC = () => {
         {loading ? (
           <p>Loading...</p>
         ) : (
-          filteredItems.map((item) => (
+          items.map((item) => (
             <div
               key={item.id}
               className={`inventory-item ${
-                selectedItems.some(
-                  (selectedItem) => selectedItem.id === item.id
-                )
+                round.skins.some((selectedItem) => selectedItem.id === item.id)
                   ? "selected"
                   : ""
               }`}
               onClick={() =>
-                selectedItems.some(
-                  (selectedItem) => selectedItem.id === item.id
-                )
-                  ? handleDeselectItem(item.id)
-                  : handleSelectItem(item)
+                round.skins.some((selectedItem) => selectedItem.id === item.id)
+                  ? handleDeselectSkin(item.id)
+                  : handleSelectSkin(item)
               }
             >
-              <img src={item.image} alt={item.name} />
+              <Image
+                height={250}
+                width={250}
+                src={`https://test.jf.je/img/${getFullNameFormattedWithLowerCaseAndDash(
+                  item.name
+                )}.png`}
+                alt={item.name}
+              />
               <p>{item.name}</p>
               <p>${item.price.toFixed(2)}</p>
             </div>
@@ -139,24 +128,26 @@ const InventoryPage: React.FC = () => {
       </div>
 
       <div className="pagination-controls">
-        <button onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}>
+        <button onClick={() => setPage((prev) => Math.max(prev - 1, 1))}>
           Previous
         </button>
-        <button onClick={() => setCurrentPage((prev) => prev + 1)}>Next</button>
+        <button onClick={() => setPage((prev) => prev + 1)}>Next</button>
       </div>
 
-      <div className="selected-items">
+      {/* <div className="selected-items">
         <h3>Selected Items</h3>
-        <button onClick={() => setSelectedItems([])}>Deselect All</button>
-        {selectedItems.map((item) => (
-          <div key={item.id} className="selected-item">
-            <img src={item.image} alt={item.name} />
-            <p>{item.name}</p>
-            <p>${item.price.toFixed(2)}</p>
-            <button onClick={() => handleDeselectItem(item.id)}>Remove</button>
+        <button onClick={() => setRound((prev) => ({ ...prev, skins: [] }))}>
+          Deselect All
+        </button>
+        {round.skins.map((skin) => (
+          <div key={skin.id} className="selected-item">
+            <Image height={30} width={30} src={skin.name} alt={skin.name} />
+            <p>{skin.name}</p>
+            <p>${skin.price.toFixed(2)}</p>
+            <button onClick={() => handleDeselectSkin(skin.id)}>Remove</button>
           </div>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 };

@@ -1,9 +1,12 @@
+"use client";
+
 import React from "react";
 import { useUpgraderContext } from "@/contexts/UpgraderContext/UpgraderContext";
 import { commafy } from "@/utils/commafy";
 import Image from "next/image";
 
 import "@/app/upgrader/components/Feed/Feed.scss";
+import { getFullNameFormattedWithLowerCaseAndDash } from "@/utils/getFullNameFormattedWithLowerCaseAndDash";
 
 const UpgraderFeed = () => {
   const { history } = useUpgraderContext();
@@ -11,7 +14,7 @@ const UpgraderFeed = () => {
   return (
     <div className="scoped-class-games-upgrader-feed">
       {history.map((entry, index) => (
-        <div className={`$feed mr-3`} key={`feed-${index}`}>
+        <div className={`feed mr-3`} key={`feed-${index}`}>
           <div className="top-area">
             <div className="box-input">
               <div className="material-container">
@@ -30,9 +33,11 @@ const UpgraderFeed = () => {
             <div className="box-output">
               <div className="material-container">
                 <Image
-                  width={30}
-                  height={30}
-                  src={`https://steamcommunity-a.akamaihd.net/economy/image/${entry.targetItems[0]}`}
+                  width={250}
+                  height={250}
+                  src={`https://test.jf.je/img/${getFullNameFormattedWithLowerCaseAndDash(
+                    entry.targetItems[0]
+                  )}.png`}
                   alt="output item"
                 />
               </div>
