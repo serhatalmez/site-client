@@ -7,9 +7,9 @@ import { IGame } from "@/types/games";
 
 const games: IGame[] = [
   { name: "Roulette", icon: RouletteIcon, routes: ["/", "/roulette"] },
-  { name: "Blackjack", icon: BlackjackIcon, routes: ["/blackjack"] },
+  { name: "Upgrader", icon: BlackjackIcon, routes: ["/upgrader"] },
   { name: "Crash", icon: CrashIcon, routes: ["/crash"] },
-  { name: "Coinflip", icon: CoinflipIcon, routes: ["/coinflip"] },
+  { name: "Plinko", icon: CoinflipIcon, routes: ["/plinko"] },
 ];
 
 export { games };

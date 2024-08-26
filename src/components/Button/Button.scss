@@ -1,15 +1,5 @@
 @import "@/styles/_variables.scss";
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
 .button {
   border-radius: 4px;
   background: conic-gradient(from -90deg at 90% 50%,
@@ -31,7 +21,6 @@
   position: relative !important;
   transition: all 0.2s ease-in-out;
 
-
   &.primary {
     color: $bgPrimaryColor;
     background-image: conic-gradient(from -90deg at 90% 50%,
@@ -47,12 +36,6 @@
     background-size: 200% 200%;
   }
 
-  &.disabled {
-    cursor: inherit !important;
-    opacity: 0.7;
-    pointer-events: none;
-  }
-
   &.small {
     height: 28px !important;
     text-transform: uppercase;
@@ -66,17 +49,18 @@
     font-size: 13px;
     font-weight: bold;
     text-transform: uppercase;
+    letter-spacing: 10px;
   }
 
   &.bet-option,
   &.bet-option-plinko {
-    height: 35px;
-    color: #bec1d4;
+    height: 35px !important;
+    color: #bec1d4 !important;
   }
 
   &.bet-option-plinko {
-    font-size: 11.5px;
-    width: 31px;
+    font-size: 11px !important;
+    width: 34px !important;
   }
 
   &.faq {
@@ -87,33 +71,7 @@
     width: 36px;
     height: 36px;
   }
-
-  // loading with spinner
-
-  .loading {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    margin-left: 4px;
-    pointer-events: none;
-
-    &.active {
-      display: flex;
-    }
-
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.5);
-      border-top-color: rgba(255, 255, 255, 0.8);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-  }
-
 }
-
-
 
 .roulette {
   width: 100%;

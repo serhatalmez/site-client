@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { Button } from "../Button";
+import { Button } from "@/components/Button";
 
 import "@/components/BetInput/BetInput.scss";
 
@@ -16,6 +16,8 @@ const BetInput = ({
   onlyButtons = false,
   betAmount,
   onBetAmountChange,
+  risk,
+  onRiskChange,
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0);
 
@@ -52,7 +54,7 @@ const BetInput = ({
           </div>
           <div className="bet-input">
             <Image
-              width={16 }
+              width={16}
               height={16}
               src="/assets/img/app/chips.svg"
               alt="Chips"
@@ -60,7 +62,6 @@ const BetInput = ({
             <input
               type="text"
               onChange={handleInput}
- 
               value={displaybetAmount}
               placeholder="Amount"
             />
@@ -126,13 +127,14 @@ const BetInput = ({
           </div>
         ) : plinkoButtons ? (
           <div className="plinko-bet-options">
-            <Button className="clear-button" onClick={clear}>
+            <Button type="bet-option" className="clear-button" onClick={clear}>
               <span>CLEAR</span>
             </Button>
             <div className="splitter"></div>
             {[1, 10].map((amount) => (
               <Button
                 key={amount.toString()}
+                type="bet-option-plinko"
                 onClick={() => {
                   onBetAmountChange(betAmount + amount);
                   doEmitButton();
@@ -142,6 +144,7 @@ const BetInput = ({
               </Button>
             ))}
             <Button
+              type="bet-option-plinko"
               onClick={() => {
                 onBetAmountChange(halfAmount);
                 doEmitButton();
@@ -150,6 +153,7 @@ const BetInput = ({
               1/2
             </Button>
             <Button
+              type="bet-option-plinko"
               onClick={() => {
                 onBetAmountChange(betAmount * 2);
                 doEmitButton();
@@ -158,6 +162,7 @@ const BetInput = ({
               <span>X2</span>
             </Button>
             <Button
+              type="bet-option-plinko"
               onClick={() => {
                 onBetAmountChange(balance < maxAmount ? balance : maxAmount);
                 setTicker(ticker + 1);
@@ -256,6 +261,8 @@ interface BetInputProps {
   maxAmount?: number;
   betAmount: number;
   onBetAmountChange: (amount: number) => void;
+  risk?: "low" | "medium" | "high";
+  onRiskChange?: (risk: "low" | "medium" | "high") => void;
 }
 
 export { BetInput };
