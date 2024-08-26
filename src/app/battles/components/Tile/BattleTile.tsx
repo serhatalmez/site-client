@@ -1,9 +1,9 @@
 import React from 'react';
 
-import Case from "@/app/battles/components/Case/Case";
 import { Button } from "@/components/Button";
 import '@/app/battles/components/Tile/BattleTile.scss';
 import Avatar from "@/app/battles/components/Avatar/Avatar";
+import Cases from "@/app/battles/components/Cases/Cases";
 
 interface Battle {
     id: number;
@@ -41,21 +41,12 @@ const BattleTile: React.FC<BattleTileProps> = ({ battle }) => {
                 ))}
             </div>
             <div className="cases">
-                <div
-                    className="selector"
-                    style={{ transform: `translateX(${(84 + 1) * battle.currentCase}px)` }}
-                ></div>
-                {battle.cases.map((battleCase, index) => (
-                    <Case
-                        // key={`case-${index}`}
-                        image={battleCase.image}
-                        active={battle.currentCase === index}
-                    />
-                ))}
-                <div className="cases-amount">
-                    <span className="gradient-primary">{battle.currentCase }/{battle.cases.length}</span>
-                    <img src="/assets/img/games/battles/polygon.svg" />
-                </div>
+                {/*<div*/}
+                {/*    className="selector"*/}
+                {/*    style={{ transform: `translateX(${(84 + 1) * battle.currentCase}px)` }}*/}
+                {/*></div>*/}
+                <Cases battle={{ currentCase: battle.currentCase, cases: battle.cases}} selector={true}/>
+
             </div>
             <div className="cost">
                 <span>

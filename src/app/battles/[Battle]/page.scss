@@ -1,0 +1,103 @@
+@import "@/styles/_variables.scss";
+
+.battle {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  // format max game width
+  > div {
+    max-width: 1279px;
+    width: 100%;
+  }
+
+  .header {
+    display: grid;
+    grid-template-columns: auto 430px auto;
+    align-items: center;
+    margin-top: 27px;
+
+    > div {
+      display: flex;
+      align-items: center;
+    }
+
+    .left {
+      gap: 32px;
+
+      > button {
+        height: 52px;
+        text-transform: uppercase;
+        color: $mainFontColor;
+        font-size: 15px;
+        font-weight: 700;
+      }
+    }
+
+    .cost {
+      flex-direction: column;
+      justify-content: center;
+      text-transform: uppercase;
+
+      > span {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        gap: 8px;
+        text-align: left;
+        color: $secondaryFontColor;
+        font-weight: 700;
+        font-size: 14px;
+        width: 100px;
+
+        &:last-of-type {
+          letter-spacing: 2px;
+        }
+      }
+    }
+
+    .cases {
+      display: flex;
+      align-items: center;
+    }
+
+    .extras {
+      gap: 11px;
+      justify-content: end;
+      > span {
+        color: $primaryColor;
+      }
+
+      > button {
+        text-transform: uppercase;
+        color: #bec1d4;
+        font-size: 11.5px;
+        height: 36px;
+      }
+    }
+
+  }
+  .info {
+    margin: 24px 0px;
+  }
+  .drops-container {
+    margin-top: 16px;
+    display: grid;
+    gap: 32px;
+
+    &.drops-1v1v1v1, &.drops-2v2 {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    &.drops-1v1v1 {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    &.drops-1v1 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+  }
+
+  .game {}
+}

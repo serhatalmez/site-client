@@ -16,22 +16,37 @@ interface IBattleJoin {
 }
 
 interface IBattleCase {
-    id: string;
+    id?: string;
     image: string;
-    amount: number;
+    amount?: number;
+    items?: IBattleItems[];
+    active?: boolean;
 }
+
+interface IBattleGame {
+    id: string;
+    users: IBattleUser[];
+    crate?: IBattleCase;
+    state: string;
+    mode: IBattleVersus;
+    versus: string;
+}
+
+type IBattleVersus = '1v1' | '1v1v1' | '1v1v1v1' | '2v2';
 
 interface IBattleUser {
     avatar: string;
     display_name: string;
     xp: number;
-    total_won: number;
+    total_won?: number;
+    winning_item?: IBattleItems;
+    drops?: IBattleItems[];
 }
 
 interface IBattleItems {
-    name: string;
-    image: string;
-    price: number;
+    name?: string;
+    image?: string;
+    price?: number;
 }
 
-export { IBattle, IBattleJoin, IBattleCase, IBattleItems, IBattleUser };
+export { IBattle, IBattleJoin, IBattleCase, IBattleItems, IBattleUser, IBattleGame, IBattleVersus};

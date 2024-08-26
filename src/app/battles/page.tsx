@@ -11,7 +11,51 @@ import { motion, useAnimation } from "framer-motion";
 const Battles: React.FC = () => {
     const [sortOption, setSortOption] = useState<string>("Latest");
 
-    const activeBattles: IBattle[] = [
+    const activeBattles: ({
+        date: string;
+        cases: ({ image: string; amount: number; id: string } | { image: string; amount: number; id: string } | {
+            image: string;
+            amount: number;
+            id: string
+        })[];
+        currentCase: number;
+        id: number;
+        type: string;
+        joinCost: number;
+        users: ({ xp: number; avatar: string; display_name: string } | {
+            xp: number;
+            avatar: string;
+            display_name: string
+        } | { xp: number; avatar: string; display_name: string })[]
+    } | {
+        date: string;
+        cases: any[];
+        currentCase: number;
+        id: number;
+        joinCost: number;
+        type: string;
+        users: ({ xp: number; avatar: string; display_name: string } | {
+            xp: number;
+            avatar: string;
+            display_name: string
+        })[]
+    } | {
+        date: string;
+        cases: any[];
+        currentCase: number;
+        id: number;
+        type: string;
+        joinCost: number;
+        users: ({ xp: number; avatar: string; display_name: string } | {
+            xp: number;
+            avatar: string;
+            display_name: string
+        } | { xp: number; avatar: string; display_name: string } | {
+            xp: number;
+            avatar: string;
+            display_name: string
+        })[]
+    })[] = [
         {
             id: 1, // Assuming id should be a number, so converting "1" to 1
             type: "normal",

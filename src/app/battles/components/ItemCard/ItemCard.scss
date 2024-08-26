@@ -1,0 +1,105 @@
+@import '@/styles/variables.scss';
+
+.card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 312px;
+  height: 105px;
+  background: linear-gradient(-135deg, #827250, #1F1F32 20%);
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+  border-radius: 6px;
+  background-clip: padding-box;
+  overflow: hidden;
+
+  &:before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    z-index: -1;
+    border-radius: 6px;
+    background:
+            repeating-linear-gradient(
+                            45deg,
+                            #26253730  0px,
+                            #181726 1px,
+                            #181726 5px
+            ), #181726;
+  }
+
+  &:after {
+    content: '';
+    top: -25px;
+    right: -25px;
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    opacity: 0.32;
+    background: radial-gradient(at 50% 0%, #E1A94C 0%, #E1A94C00 100%);
+    filter: blur(20px);
+    border-radius: 100%;
+    z-index: 1;
+  }
+
+  .item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 17px;
+    width: 80px;
+
+    > span {
+      align-items: center;
+      color: $mainFontColor;
+      font-size: 14px;
+      font-weight: 700;
+      gap: 8px;
+      width: 80px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .name {
+      display: inline-block;
+    }
+
+    .price {
+      font-weight: 600 !important;
+    }
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 86px;
+    position: relative;
+
+    .item-img {
+      width: 72px;
+      z-index: 1;
+      margin-right: 18px;
+    }
+
+    .item-card-icon {
+      position: absolute;
+    }
+  }
+}
+
+.empty-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 105px;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #24233930, #242339);
+}
