@@ -23,6 +23,7 @@ const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
   const { me } = useAppContext();
 
+
   const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
   const [gameData, setGameData] = useState<GameData>({
@@ -91,7 +92,7 @@ const CrashGameScreen = () => {
 
   const getScreenSizes = () => {
     if (crashScreenRef.current) {
-      const rect = crashScreenRef.current.getBoundingClientRect();
+      const rect = crashScreenRef.current!.getBoundingClientRect();
       setScreenSizes({
         width: Math.floor(rect.width),
         height: Math.floor(rect.height),
@@ -208,7 +209,6 @@ const CrashGameScreen = () => {
 
       <CrashCanvas
         ref={canvasRef}
-        gameData={gameData}
         rocketSprite={animation.rocketSprite}
         width={screenSizes.width}
         height={screenSizes.height}
