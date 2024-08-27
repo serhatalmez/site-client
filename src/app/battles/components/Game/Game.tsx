@@ -38,13 +38,13 @@ const Game: React.FC<IBattleGame> = ({ id, users, crate, state, mode, slots }) =
                             <Spinner
                                 items={userItems[user?.display_name] as IBattleItems[]}
                                 winning_item={user?.winning_item as IBattleItems}
-                                user={user as IBattleUser} total_won={user?.total_won as number}
+                                user={user as IBattleUser} total_won={user?.total_won as string}
                             />
                         </React.Fragment>
                     )
                 })
             }
-            <img src="/assets/img/games/battles/spinner-seperator-3.png" alt="Seperator" className="spinner-seperator"/>
+            <img src={`/assets/img/games/battles/spinner-seperator-${mode === '2v2' ? 5 : slots}.png`} alt="Seperator" className="spinner-seperator"/>
         </div>
     );
 }

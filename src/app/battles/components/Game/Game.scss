@@ -8,7 +8,7 @@
   width: 100%;
   position: relative;
 
-  &.mode-1v1v1 {
+  &.mode-1v1v1, &.mode-1v1 {
     width: 100%;
 
     .spinner:last-of-type {
@@ -19,7 +19,15 @@
         transform: rotate(180deg);
 
       }
+      .avatar-holder {
+        left: 30%;
+      }
     }
+
+  }
+
+  &.mode-1v1 .spinner {
+    width: 100%;
   }
 
 

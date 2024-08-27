@@ -128,9 +128,9 @@ const Battle = () => {
                     }
                 ]
             },
-        ],
+        ] as IBattleUser[],
         mode: 'normal',
-        versus: '1v1',
+        versus: '1v1v1',
         joinCost: 100,
         currentCase: 0,
         total_rounds: 3,
@@ -139,7 +139,7 @@ const Battle = () => {
 
     // Format versus for grid layout
     useEffect(() => {
-        const newSlots = battle.versus === '1v1v1' ? 3 : battle.versus === '1v1' ? 2 : battle.versus === '1v1v1v1' || battle.versus === '2v2' ? 4 : 2;
+        const newSlots = battle.versus === '1v1v1' ? 3 : battle.versus === '1v1' ? 2 : battle.versus === '1v1v1v1' ? 4 : battle.versus === '2v2' ? 4 : 2;
         setSlots(newSlots);
     }, []);
 

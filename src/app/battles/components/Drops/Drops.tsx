@@ -9,9 +9,7 @@ const Drops = ({ user, total_rounds }: { user: IBattleUser, total_rounds: number
     return (
         <div className="drops-content">
             <div className="drops-header">
-                { user && (
-                    <Avatar avatar={user.avatar} display_name={user.display_name} won={user.total_won?.toString()} type="drops-header"/>
-                )}
+                <Avatar user={user} type="drops-header"/>
             </div>
             <div className='drops'>
                 {

@@ -9,7 +9,7 @@ type ISpinnerProps = {
     items?: IBattleItems[];
     winning_item?: IBattleItems;
     user?: IBattleUser;
-    total_won?: number;
+    total_won?: string;
 };
 
 const activateItems = 20;
@@ -79,11 +79,7 @@ const Spinner: React.FC<ISpinnerProps> = ({ items, winning_item, user }) => {
 
     return (
         <div className="spinner">
-            {
-                user && (
-                    <Avatar avatar={user.avatar} display_name={user.display_name} won={user.total_won?.toString() as string} />
-                )
-            }
+            <Avatar user={user as IBattleUser} />
             <div className="spinner-mask">
                 {
                     user && (

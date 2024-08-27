@@ -33,13 +33,14 @@ interface IBattleGame {
     slots: number;
 }
 
+
 type IBattleVersus = '1v1' | '1v1v1' | '1v1v1v1' | '2v2';
 
 interface IBattleUser {
-    avatar: string;
-    display_name: string;
-    xp: number;
-    total_won?: number;
+    avatar?: string;
+    display_name?: string;
+    xp?: number;
+    total_won?: string;
     winning_item?: IBattleItems;
     drops?: IBattleItems[];
 }
