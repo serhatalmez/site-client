@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { useForm } from "react-hook-form";
 
@@ -11,11 +11,14 @@ import { useAppContext } from "@/contexts/AppContext";
 import "@/components/Modals/UserProfile/UserProfile.scss";
 import { Button } from "@/components/Button";
 import { ITradeURLForm } from "@/features/user/types";
+import GameTransactionTable from "./GameTransactionsTable";
+import CashierTransactionTable from "./CashierTransactionsTable";
 
 const UserProfile = () => {
+  const [selectedTabIndex, setSelectedTabIndex] = useState(0);
+
   const { me, openedModals, toggleModal, logout, setUserSettings } =
     useAppContext();
-
   const {
     register,
     handleSubmit,
@@ -40,6 +43,24 @@ const UserProfile = () => {
       tradeUrl: data.tradeUrl,
     });
   };
+  
+  const tabs = [
+    { name: "DAILY CASES", component: () => <div>Daily Cases Content</div> },
+    { name: "STATISTICS", component: () => <div>Statistics Content</div> },
+    {
+      name: "TRANSACTIONS",
+      component: () => (
+        <CashierTransactionTable endpoint="/user/me/transactions/cashier" />
+      ),
+    },
+    {
+      name: "GAME BETS",
+      component: () => (
+        <GameTransactionTable endpoint="/user/me/transactions/games" />
+      ),
+    },
+    { name: "SETTINGS", component: () => <div>Settings Content</div> },
+  ];
 
   const findMyTradeUrl = () => {
     // open blank page to find trade url
@@ -50,9 +71,9 @@ const UserProfile = () => {
     );
   };
 
-  // const handleTabClick = (index: number) => {
-  //   setSelectedTabIndex(index);
-  // };
+  const handleTabClick = (index: number) => {
+    setSelectedTabIndex(index);
+  };
 
   return (
     <Modal
@@ -99,20 +120,18 @@ const UserProfile = () => {
       </div>
 
       <ul className="profile-tabs">
-        {/* {tabs.map((tab, index) => (
+        {tabs.map((tab, index) => (
           <li
-            key={"tab" + index}
+            key={`tab-${index}`}
             className={selectedTabIndex === index ? "selected" : ""}
             onClick={() => handleTabClick(index)}
           >
             {tab.name}
           </li>
-        ))} */}
+        ))}
       </ul>
 
-      <div className="splitter"></div>
-
-      {/* {React.createElement(tabs[selectedTabIndex].componentName)} */}
+      {tabs[selectedTabIndex].component()}
     </Modal>
   );
 };
