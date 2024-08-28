@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
+"use client"
 import React, {
   useRef,
   useEffect,
@@ -12,7 +12,6 @@ import { commafy } from "@/utils/commafy";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 
 import "@/app/crash/components/Screen/Canvas/Canvas.scss";
-import { isBrowser } from "framer-motion";
 
 interface CrashCanvasProps {
   width: number;
@@ -24,6 +23,9 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   { width, height, rocketSprite }: CrashCanvasProps,
   _ref: any
 ) {
+  const chipImage = new Image();
+  chipImage.src = "/assets/img/app/chips.svg";
+
   const { round, startingAt } = useCrashContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const spriteSheets = useRef<{
@@ -48,8 +50,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     crashedAt: 0,
   }).current;
 
-  const smoothedTime = useRef(0);
-
   const lastPoint = useRef({ x: 0, y: 0 }).current;
   const [lastAngle, setLastAngle] = useState(0);
 
@@ -72,24 +72,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   const init = () => {
     loadSprites();
   };
-
-  useEffect(() => {
-    if (round.state === "PREPARATION") {
-      spriteSheets.rocketExplosion.reset(); // Reset the explosion animation
-      spriteSheets.rocket.reset();
-      defs.crashedAt = 0;
-      smoothedTime.current = 0;
-    }
-    if (round.state === "CRASHED" && !defs.crashedAt) {
-      defs.crashedAt = getTimeElapsed(startingAt);
-    }
-    renderCanvas();
-  }, [round.currentMultiplier, round.state, width, height]);
-
-  if (!isBrowser) return null;
-
-  const chipImage = new Image();
-  chipImage.src = "/assets/img/app/chips.svg";
 
   const loadSprites = () => {
     spriteSheets.rocket = new SpriteSheet(
@@ -128,7 +110,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawYAxes = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
 
     ctx.lineWidth = 1;
@@ -173,7 +156,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawXAxes = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
     if (!ctx) return;
 
     if (round.currentMultiplier <= 1.03) return;
@@ -215,40 +198,63 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       ctx.stroke();
     }
   };
+  const smoothedTime = useRef(0);
 
   const getSmoothedTimeElapsed = (startingAt: number) => {
     const rawTimeElapsed = Date.now() - startingAt;
     const targetTime = defs.crashedAt
-      ? Math.min(rawTimeElapsed, defs.crashedAt)
-      : rawTimeElapsed;
+        ? Math.min(rawTimeElapsed, defs.crashedAt)
+        : rawTimeElapsed;
 
-    // Smoothing factor (adjust as needed)
-    const smoothingFactor = 1;
-
+    // Adjust the smoothing factor as needed
+    const smoothingFactor = 0.9;
     smoothedTime.current +=
-      (targetTime - smoothedTime.current) * smoothingFactor;
+        (targetTime - smoothedTime.current) * smoothingFactor;
     return smoothedTime.current;
   };
+
+
   const drawGraph = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
 
     const currentTime = getSmoothedTimeElapsed(startingAt) / 1000; // Convert to seconds
 
+    // Initialize the starting point
     ctx.beginPath();
     ctx.moveTo(defs.origin.x, defs.origin.y);
 
     let lastX = defs.origin.x;
     let lastY = defs.origin.y;
     let lastAngleTime = currentTime - 0.01; // 10ms in seconds
-    const tIncrement = Math.max(currentTime / 90, 0.01); // Ensure minimum 1ms increment
+    let tIncrement = Math.max(currentTime / 90, 0.01); // Ensure minimum 1ms increment
+
+    // Track maximum X value
+    const maxXValue = 920;
+
     for (let t = 0; t <= currentTime; t += tIncrement) {
       const currentT = Math.min(t, currentTime);
-      const multiplier = growthFunc(currentT * 1000);
+      const multiplier = growthFunc(currentT * 1000); // Convert to ms
       const y =
-        defs.origin.y -
-        ((multiplier - 1) / (defs.axisPlotValue.y - 1)) * defs.plotSize.height;
+          defs.origin.y -
+          ((multiplier - 1) / (defs.axisPlotValue.y - 1)) * defs.plotSize.height;
+
+      // Calculate X position
       const x = currentT * defs.increment.width + defs.origin.x;
+
+      // Stop updating increment if X exceeds maxXValue
+      if (x >= maxXValue) {
+        // Adjust x to not exceed maxXValue
+        tIncrement = 0; // Stop incrementing time
+        const excessX = x - maxXValue;
+        lastX = maxXValue;
+        lastY = y;
+        break;
+      } else {
+        lastX = x;
+        lastY = y;
+      }
 
       if (isFinite(x) && isFinite(y)) {
         ctx.lineTo(x, y);
@@ -260,23 +266,22 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
         lastX = x;
         lastY = y;
-        lastPoint.x = x;
-        lastPoint.y = y;
       }
     }
 
+    // Draw the gradient if the conditions are met
     if (
-      round.currentMultiplier >= 1.02 &&
-      isFinite(defs.origin.x) &&
-      isFinite(defs.origin.y) &&
-      isFinite(lastX) &&
-      isFinite(lastY)
+        round.currentMultiplier >= 1.02 &&
+        isFinite(defs.origin.x) &&
+        isFinite(defs.origin.y) &&
+        isFinite(lastX) &&
+        isFinite(lastY)
     ) {
       const lineGradient = ctx.createLinearGradient(
-        defs.origin.x,
-        defs.origin.y,
-        lastX,
-        lastY
+          defs.origin.x,
+          defs.origin.y,
+          lastX,
+          lastY
       );
       lineGradient.addColorStop(0, "rgba(246, 195, 88, 0)");
       lineGradient.addColorStop(1, "#F6C358");
@@ -307,11 +312,11 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawRocket = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
     if (round.state !== "PREPARATION") {
       const angle = lastAngle;
-      console.log("Drawing rocket:");
       const width = spriteSheets.rocket.image.width;
       const height = 98;
 
@@ -321,6 +326,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       const gap = -40;
       const drawX = lastPoint.x + gap * Math.cos(angle);
       const drawY = lastPoint.y + gap * Math.sin(angle);
+      // console.log("Drawing rocket:" + drawX + " " + drawY);
       ctx.save();
       ctx.translate(drawX, drawY);
       ctx.rotate(angle);
@@ -343,7 +349,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawExplosion = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
 
     if (round.state === "CRASHED") {
@@ -393,7 +400,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const drawPlayersCashedOut = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx || round.state === "PREPARATION") return;
 
     for (const userId in round.bets) {
@@ -492,7 +500,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const clear = () => {
-    const ctx = canvasRef.current?.getContext("2d");
+    const ctx = (canvasRef.current as HTMLCanvasElement)?.getContext("2d");
+
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
   };
@@ -514,16 +523,59 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     }
   };
 
+  let animationFrameId;
   const renderCanvas = () => {
-    console.log("Round state:", round.state);
-    calculateDefs();
     clear();
+    calculateDefs();
     drawAxes();
     drawGraph();
     if (round.state !== "CRASHED") drawRocket();
     drawPlayersCashedOut();
-    drawExplosion();
+    // drawExplosion();
+
+    // Schedule the next frame
+    animationFrameId = requestAnimationFrame(renderCanvas);
   };
+
+
+  useEffect(() => {
+    renderCanvas();
+      if (round.state === "PREPARATION") {
+        // Reset animations
+        spriteSheets.rocketExplosion.reset();
+        spriteSheets.rocket.reset();
+        defs.crashedAt = 0;
+        smoothedTime.current = 0;
+      }
+
+    // Cleanup on unmount or when dependencies change
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [round.currentMultiplier, round.state, width, height]);
+
+
+  // useEffect(() => {
+  //   if (round.state === "PREPARATION") {
+  //     // Reset animations
+  //     spriteSheets.rocketExplosion.reset();
+  //     spriteSheets.rocket.reset();
+  //     defs.crashedAt = 0;
+  //     smoothedTime.current = 0;
+  //   }
+  //
+  //   if (round.state === "CRASHED" && !defs.crashedAt) {
+  //     defs.crashedAt = getTimeElapsed(startingAt);
+  //   }
+  //
+  //   const animationId = requestAnimationFrame(renderCanvas);
+  //
+  //   // Cleanup on unmount or when dependencies change
+  //   return () => {
+  //     cancelAnimationFrame(animationId);
+  //   };
+  // }, [round.currentMultiplier, round.state, width, height]);
+
 
   return (
     <canvas id="canvas" width={width} height={height} ref={canvasRef}></canvas>

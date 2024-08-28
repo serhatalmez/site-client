@@ -29,12 +29,18 @@ export default function RootLayout({
     <html lang="en">
       <AppContextProvider>
         <body className={montserrat.className}>
-          <SiteLoader />
-          <Modals />
-          <Sidebar />
-          <Header />
+          <div className="layout-container">
+            <SiteLoader />
+            <Modals />
+            <Sidebar />
+            <Header />
+          </div>
 
-          <div className="router-content">{children}</div>
+
+
+          <div className="router-content">
+            {children}
+          </div>
         </body>
       </AppContextProvider>
     </html>

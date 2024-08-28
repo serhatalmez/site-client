@@ -8,7 +8,7 @@ import { ICrashRoundResponse, ICrashBet } from "@/features/crash/types";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { commafy } from "@/utils/commafy";
-import Image from "next/image";
+import * as NextImage from "next/image";
 import { CrashCanvas } from "@/app/crash/components/Screen/Canvas";
 
 import "@/app/crash/components/Screen/Screen.scss";
@@ -22,6 +22,7 @@ interface GameData {
 const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
   const { me } = useAppContext();
+
 
   const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
@@ -91,7 +92,7 @@ const CrashGameScreen = () => {
 
   const getScreenSizes = () => {
     if (crashScreenRef.current) {
-      const rect = crashScreenRef.current.getBoundingClientRect();
+      const rect = crashScreenRef.current!.getBoundingClientRect();
       setScreenSizes({
         width: Math.floor(rect.width),
         height: Math.floor(rect.height),
@@ -208,8 +209,6 @@ const CrashGameScreen = () => {
 
       <CrashCanvas
         ref={canvasRef}
-        // @ts-ignore
-        gameData={gameData}
         rocketSprite={animation.rocketSprite}
         width={screenSizes.width}
         height={screenSizes.height}
@@ -220,7 +219,7 @@ const CrashGameScreen = () => {
           round.state !== "PREPARATION" ? "invisible" : ""
         }`}
       >
-        <Image
+        <NextImage.default
           width={64}
           height={64}
           className={
@@ -261,7 +260,7 @@ const CrashGameScreen = () => {
           }}
         >
           PLAYING
-          <Image
+          <NextImage.default
             width={30}
             height={30}
             src="/assets/img/app/chips.svg"

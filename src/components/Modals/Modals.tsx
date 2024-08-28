@@ -1,13 +1,13 @@
 import { UserProfile } from "@/components/Modals/UserProfile";
 import { KYC } from "@/components/Modals/KYC";
-import { UseAffiliate } from "@/components/Modals/UseAffiliate";
+import {CaseSelector} from "@/components/Modals/CaseSelector";
 
 const Modals = () => {
   return (
     <>
+      <CaseSelector />
       <UserProfile />
       <KYC />
-      <UseAffiliate />
     </>
   );
 };

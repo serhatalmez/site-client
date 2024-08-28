@@ -93,6 +93,10 @@
       justify-content: center;
       gap: 12px;
       margin-bottom: 12px;
+
+      > span {
+        font-variant: tabular-nums;
+      }
     }
 
     .desc {

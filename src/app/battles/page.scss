@@ -1,3 +1,4 @@
+@import "@/styles/variables.scss";
 .scoped-class-pages-games-battles {
   display: flex;
   align-items: center;
@@ -42,10 +43,16 @@
       .scoped-dropdown-class {
         height: 52px;
 
+
         button {
           height: 52px;
         }
       }
+      a button {
+        height: 52px;
+        color: $mainFontColor;
+      }
+
     }
   }
   .seperator {

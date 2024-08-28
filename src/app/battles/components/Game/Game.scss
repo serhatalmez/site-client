@@ -1,0 +1,39 @@
+.battle-game {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+
+  &.mode-1v1v1, &.mode-1v1 {
+    width: 100%;
+
+    .spinner:last-of-type {
+      &:before {
+        transform: rotate(180deg);
+      }
+      .spinner-highlight {
+        transform: rotate(180deg);
+
+      }
+      .avatar-holder {
+        left: 30%;
+      }
+    }
+
+  }
+
+  &.mode-1v1 .spinner {
+    width: 100%;
+  }
+
+
+  .spinner-seperator {
+    position: absolute;
+    width: 327px;
+  }
+
+}

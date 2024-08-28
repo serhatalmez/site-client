@@ -6,15 +6,14 @@ interface IAppContextProps {
   openedModals: Record<string, boolean>;
   isSiteLoading: boolean;
   sumsubToken: string | null;
-  affiliateCode: string | null;
-  setAffiliateCode: (code: string) => void;
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
   logout: () => void;
   setAccessToken: (accessToken: string) => void;
-  toggleModal: (name: string, action?: "open" | "close") => void;
-  useAffiliate: (code: string) => Promise<void>;
+  toggleModal: (name: string, action?: "open" | "close", data?: any) => void;
+  modalData: any;
+  setModalData: (data: any) => void;
 }
 
 interface INewBalance {
