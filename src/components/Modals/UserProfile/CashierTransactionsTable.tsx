@@ -1,64 +1,24 @@
-import React, { useState, useEffect, useCallback } from "react";
-import { api } from "@/config/api";
-import { FaCoins, FaArrowUp, FaArrowDown } from "react-icons/fa";
+import React, { useState, useEffect } from "react";
+import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 import Image from "next/image";
+import { CashierTransaction } from "@/contexts/UserContext/types";
+import { useProfileContext } from "@/contexts/UserContext/UserContext";
 
-interface Transaction {
-  id: number;
-  type: string;
-  way: "INCOMING" | "OUTGOING";
-  amount: number;
-  status: string;
-  createdAt: string;
-}
-
-interface TransactionTableProps {
-  endpoint: string;
-}
-
-const CashierTransactionTable: React.FC<TransactionTableProps> = ({
-  endpoint,
-}) => {
-  const [allTransactions, setAllTransactions] = useState<Transaction[]>([]);
+const CashierTransactionTable: React.FC = () => {
+  const { cashierTransactions, loading, error } = useProfileContext();
   const [displayedTransactions, setDisplayedTransactions] = useState<
-    Transaction[]
+    CashierTransaction[]
   >([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalItems, setTotalItems] = useState(0);
 
   const ITEMS_PER_PAGE = 5;
-  const FETCH_LIMIT = 30;
-
-  const fetchTransactions = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await api.get(
-        `${endpoint}?way=OUTGOING&limit=${FETCH_LIMIT}&offset=0`
-      );
-      if (response.data.success) {
-        const fetchedTransactions = response.data.data;
-        setAllTransactions(fetchedTransactions);
-        setTotalItems(fetchedTransactions.length);
-        updateDisplayedTransactions(fetchedTransactions, 1);
-      } else {
-        setError("Failed to fetch transactions");
-      }
-    } catch (error) {
-      console.error("Error fetching transactions:", error);
-      setError("An error occurred while fetching transactions");
-    }
-    setLoading(false);
-  }, [endpoint]);
 
   useEffect(() => {
-    fetchTransactions();
-  }, [fetchTransactions]);
+    updateDisplayedTransactions(cashierTransactions, currentPage);
+  }, [cashierTransactions, currentPage]);
 
   const updateDisplayedTransactions = (
-    transactions: Transaction[],
+    transactions: CashierTransaction[],
     page: number
   ) => {
     const startIndex = (page - 1) * ITEMS_PER_PAGE;
@@ -68,34 +28,21 @@ const CashierTransactionTable: React.FC<TransactionTableProps> = ({
 
   const handlePrevious = () => {
     if (currentPage > 1) {
-      setCurrentPage((prev) => {
-        const newPage = prev - 1;
-        updateDisplayedTransactions(allTransactions, newPage);
-        return newPage;
-      });
+      setCurrentPage((prev) => prev - 1);
     }
   };
 
   const handleNext = () => {
-    const maxPage = Math.ceil(allTransactions.length / ITEMS_PER_PAGE);
+    const maxPage = Math.ceil(cashierTransactions.length / ITEMS_PER_PAGE);
     if (currentPage < maxPage) {
-      setCurrentPage((prev) => {
-        const newPage = prev + 1;
-        updateDisplayedTransactions(allTransactions, newPage);
-        return newPage;
-      });
+      setCurrentPage((prev) => prev + 1);
     }
   };
 
-  const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+  const totalPages = Math.ceil(cashierTransactions.length / ITEMS_PER_PAGE);
 
-  if (loading) {
-    return <div className="loading">Loading transactions...</div>;
-  }
-
-  if (error) {
-    return <div className="error">{error}</div>;
-  }
+  if (loading) return <div>Loading transactions...</div>;
+  if (error) return <div>Error: {error}</div>;
 
   return (
     <div className="transaction-table">
@@ -113,7 +60,7 @@ const CashierTransactionTable: React.FC<TransactionTableProps> = ({
         <tbody>
           {displayedTransactions.map((transaction) => (
             <tr key={transaction.id}>
-              <td>{transaction.type}</td>   
+              <td>{transaction.type}</td>
               <td>{transaction.id}</td>
               <td>
                 <span>

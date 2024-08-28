@@ -13,6 +13,8 @@ import { Button } from "@/components/Button";
 import { ITradeURLForm } from "@/features/user/types";
 import GameTransactionTable from "./GameTransactionsTable";
 import CashierTransactionTable from "./CashierTransactionsTable";
+import { ProfileContextProvider } from "@/contexts/UserContext/UserContext";
+import StatisticsContent from "./Statics";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
@@ -43,28 +45,21 @@ const UserProfile = () => {
       tradeUrl: data.tradeUrl,
     });
   };
-  
+
   const tabs = [
-    { name: "DAILY CASES", component: () => <div>Daily Cases Content</div> },
-    { name: "STATISTICS", component: () => <div>Statistics Content</div> },
+    { name: "STATISTICS", component: () => <StatisticsContent /> },
     {
       name: "TRANSACTIONS",
-      component: () => (
-        <CashierTransactionTable endpoint="/user/me/transactions/cashier" />
-      ),
+      component: () => <CashierTransactionTable />,
     },
     {
       name: "GAME BETS",
-      component: () => (
-        <GameTransactionTable endpoint="/user/me/transactions/games" />
-      ),
+      component: () => <GameTransactionTable />,
     },
     { name: "SETTINGS", component: () => <div>Settings Content</div> },
   ];
 
   const findMyTradeUrl = () => {
-    // open blank page to find trade url
-
     window.open(
       "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
       "_blank"
@@ -81,57 +76,59 @@ const UserProfile = () => {
       isOpen={openedModals["PROFILE"] === true}
       onClose={() => toggleModal("PROFILE", "close")}
     >
-      <div className="profile-header">
-        <div className="profile-userarea">
-          <UserArea userData={me} triggerable={false} />
-          <div className="logout" onClick={logout}>
-            <span>LOG OUT</span>
-            <MdLogout />
+      <ProfileContextProvider>
+        <div className="profile-header">
+          <div className="profile-userarea">
+            <UserArea userData={me} triggerable={false} />
+            <div className="logout" onClick={logout}>
+              <span>LOG OUT</span>
+              <MdLogout />
+            </div>
+          </div>
+
+          <div className="profile-header-content">
+            <h3>PROFILE</h3>
+
+            <div className="input-group gradient-border">
+              <label className="gradient-border">Your Trade URL</label>
+              <input
+                type="text"
+                placeholder="Enter your Steam Trade URL"
+                {...register("tradeUrl")}
+              />
+            </div>
+
+            <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
+              <Button onClick={findMyTradeUrl}>
+                <span>Find Trade URL Here</span>
+              </Button>
+
+              <Button
+                loading={isSubmitting}
+                buttonType="submit"
+                className={isSubmitting ? "" : "button-primary"}
+                disabled={isSubmitting}
+              >
+                Set Trade URL
+              </Button>
+            </form>
           </div>
         </div>
-
-        <div className="profile-header-content">
-          <h3>PROFILE</h3>
-
-          <div className="input-group gradient-border">
-            <label className="gradient-border">Your Trade URL</label>
-            <input
-              type="text"
-              placeholder="Enter your Steam Trade URL"
-              {...register("tradeUrl")}
-            />
-          </div>
-
-          <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
-            <Button onClick={findMyTradeUrl}>
-              <span>Find Trade URL Here</span>
-            </Button>
-
-            <Button
-              loading={isSubmitting}
-              buttonType="submit"
-              className={isSubmitting ? "" : "button-primary"}
-              disabled={isSubmitting}
+        <div className="Splitter"></div>
+        <ul className="profile-tabs">
+          {tabs.map((tab, index) => (
+            <li
+              key={`tab-${index}`}
+              className={selectedTabIndex === index ? "selected" : ""}
+              onClick={() => handleTabClick(index)}
             >
-              Set Trade URL
-            </Button>
-          </form>
-        </div>
-      </div>
+              {tab.name}
+            </li>
+          ))}
+        </ul>
 
-      <ul className="profile-tabs">
-        {tabs.map((tab, index) => (
-          <li
-            key={`tab-${index}`}
-            className={selectedTabIndex === index ? "selected" : ""}
-            onClick={() => handleTabClick(index)}
-          >
-            {tab.name}
-          </li>
-        ))}
-      </ul>
-
-      {tabs[selectedTabIndex].component()}
+        {tabs[selectedTabIndex].component()}
+      </ProfileContextProvider>
     </Modal>
   );
 };
