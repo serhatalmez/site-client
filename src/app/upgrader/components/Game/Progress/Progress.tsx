@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { UpgraderGameProgressSpinner } from "@/app/upgrader/components/Game/Spinner";
@@ -6,18 +8,21 @@ import { IRollType } from "@/features/upgrader/types";
 import { useUpgraderContext } from "@/contexts/UpgraderContext/UpgraderContext";
 import { EUpgraderStates } from "@/contexts/UpgraderContext/types";
 
+import "@/app/upgrader/components/Game/Progress/Progress.scss";
+
 const UpgraderGameProgress = () => {
   const { round, setRound } = useUpgraderContext();
-  const [arrowOffset, setArrowOffset] = useState(0);
-  const [arrowLoopCount, setArrowLoopCount] = useState(0);
 
-  const percentage = (() => {
-    const max = 2160;
-    return ((100 - round.chance) / 100) * max;
-  })();
+  const [percentage, setPercentage] = useState(0);
+
+  useEffect(() => {
+    const percent = 1 - round.chance;
+
+    setPercentage(round.chance === 0 ? 0 : percent * 2160);
+  }, [round]);
 
   return (
-    <div className="upgrader-game-progress">
+    <div className="scoped-class-games-upgrader-game-progress">
       {/* SVGs and visual elements */}
       <svg
         className="hexagonal-progress hexagonal-outer noselect"
@@ -106,9 +111,10 @@ const UpgraderGameProgress = () => {
       <UpgraderGameProgressSpinner />
 
       <div className="play-area">
+        <span className="chance-label win-chance">WIN CHANCE</span>
+
         <div className="chance">
-          <label className="chance-label">WIN CHANCE</label>
-          <span className="gradient-primary win-chance">{round.chance}%</span>
+          <span>{(round.chance * 100).toFixed(2)}%</span>
         </div>
         <div className="roll-types">
           {["UNDER", "OVER"].map((entry) => (
@@ -120,7 +126,9 @@ const UpgraderGameProgress = () => {
                 round.state === EUpgraderStates.PREPARATION &&
                 setRound((prev) => ({ ...prev, rollType: entry as IRollType }))
               }
-              className={entry === round.rollType ? "active" : ""}
+              className={`general-button button-dark-blue no-gradient-border ${
+                entry === round.rollType ? "active" : ""
+              }`}
             >
               <span>ROLL {entry}</span>
             </Button>
@@ -130,14 +138,17 @@ const UpgraderGameProgress = () => {
         <Button
           type="bet-option"
           size="small"
-          onClick={() =>
-            round.state === EUpgraderStates.PREPARATION &&
-            setRound((prev) => ({
-              ...prev,
-              fastAnimation: !prev.fastAnimation,
-            }))
-          }
-          className={`fast-anim-button ${round.fastAnimation ? "active" : ""}`}
+          onClick={() => {
+            if (round.state === EUpgraderStates.PREPARATION) {
+              setRound((prev) => ({
+                ...prev,
+                fastAnimation: !prev.fastAnimation,
+              }));
+            }
+          }}
+          className={`fast-anim-button general-button button-dark-blue no-gradient-border ${
+            round.fastAnimation ? "active" : ""
+          }`}
         >
           <span>FAST ANIMATION</span>
         </Button>

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/Button";
 
@@ -12,7 +14,7 @@ const UpgraderGame = () => {
   const { placeBet } = useUpgraderContext();
 
   return (
-    <div className="upgrader-game">
+    <div className="scoped-class-games-upgrader-game">
       <div className="hexagon-progress-container">
         <UpgraderGameProgress />
       </div>
@@ -36,7 +38,7 @@ const UpgraderGame = () => {
       </div>
 
       <div className="upgrade-button">
-        <Button onClick={placeBet}>UPGRADE</Button>
+        <Button onClick={() => placeBet()}>UPGRADE</Button>
       </div>
     </div>
   );

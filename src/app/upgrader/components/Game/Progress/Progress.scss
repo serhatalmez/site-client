@@ -116,6 +116,17 @@
       }
     }
 
+    .chance-label {
+      color: $primaryColor;
+      font-size: 12px;
+      top: -15px;
+      position: absolute;
+    }
+
+    .win-chance {
+      text-shadow: #f6c35890 0px 0px 12px;
+    }
+
     .fast-anim-button {
       width: 100%;
       margin-top: 8px;
@@ -135,16 +146,7 @@
       text-align: center;
       position: relative;
 
-      .win-chance {
-        text-shadow: #f6c35890 0px 0px 12px;
-      }
-
-      .chance-label {
-        color: $primaryColor;
-        font-size: 12px;
-        top: -30px;
-        position: absolute;
-      }
+      color: $primaryColor
     }
 
     .upgrade-button {
