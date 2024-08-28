@@ -11,7 +11,9 @@ interface IAppContextProps {
   setUserSettings: (settings: ISetSettings) => Promise<void>;
   logout: () => void;
   setAccessToken: (accessToken: string) => void;
-  toggleModal: (name: string, action?: "open" | "close") => void;
+  toggleModal: (name: string, action?: "open" | "close", data?: any) => void;
+  modalData: any;
+  setModalData: (data: any) => void;
 }
 
 interface INewBalance {

@@ -56,10 +56,14 @@ const BattleTile: React.FC<BattleTileProps> = ({ battle }) => {
                 <span>join cost</span>
             </div>
             <div className="buttons">
-                <Button type="primary">JOIN</Button>
-                <Button>
-                    <img src={'/assets/img/app/eye.svg'} />
-                </Button>
+                <Link href={`/battles/${battle.id}`}>
+                    <Button type="primary">JOIN</Button>
+                </Link>
+                <Link href={`/battles/${battle.id}`}>
+                    <Button>
+                        <img src={'/assets/img/app/eye.svg'} />
+                    </Button>
+                </Link>
             </div>
             <div className="type">
                 <img src="/assets/img/games/battles/swords.svg" />

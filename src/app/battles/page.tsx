@@ -7,6 +7,7 @@ import './page.scss';
 import {IBattle} from '@/features/battles/types';
 import DropDown from "@/components/DropDown/DropDown";
 import { motion, useAnimation } from "framer-motion";
+import Link from "next/link";
 
 const Battles: React.FC = () => {
     const [sortOption, setSortOption] = useState<string>("Latest");
@@ -61,13 +62,16 @@ const Battles: React.FC = () => {
                 </div>
                 {/* Buttons on right side */}
                 <div className="right">
+
                     <DropDown
                         options={sortBy}
                         placeholder="Sort By"
                         children={sortOption}
                         onOptionSelected={(option) => setSortOption(option)}  // New prop to handle selection
                     />
-                    <Button>CREATE BATTLE</Button>
+                    <Link href="/battles/create">
+                        <Button>CREATE BATTLE</Button>
+                    </Link>
                 </div>
             </div>
             <div className="seperator"></div>

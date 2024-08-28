@@ -134,7 +134,6 @@ const Battle = () => {
         joinCost: 100,
         currentCase: 0,
         total_rounds: 3,
-
     });
 
     // Format versus for grid layout
@@ -147,9 +146,8 @@ const Battle = () => {
         <div className="battle">
             <div className="header">
                 <div className="left">
-                    <Link href={'/battles'}>
+                    <Link href={'/battles/'}>
                         <Button
-
                         >
                             BACK TO BATTLES
                         </Button>

@@ -101,27 +101,54 @@
       width: 100%;
     }
 
-    .button {
-      font-weight: 600;
-      font-family: "Montserrat", sans-serif;
-      font-size: 15px;
-      > img {
-        width: 62px;
-      }
+    a {
+      display: flex;
+      align-items: center;
+      width: 100%;
 
-      &:first-child {
-        width: 100%;
-        max-width: 136px;
+      .button {
+        font-weight: 600;
+        font-family: "Montserrat", sans-serif;
+        font-size: 15px;
+
+        > img {
+          width: 62px;
+        }
+
+        //&:first-child {
+        //  width: 100%;
+        //  max-width: 136px;
+        //}
+        height: 42px;
+        width: 48px;
+
+        //&:last-child {
+        //  background: conic-gradient(from -90deg at 50% 50%, #393851, #2E2D47);
+        //
+        //  :hover {
+        //    background: conic-gradient(from -90deg at 50% 50%, #393851, #2E2D47);
+        //
+        //  }
+        //}
       }
-      height: 42px;
-      width: 48px;
+    }
+
+    a {
+      &:first-child {
+        .button {
+          width: 100%;
+          max-width: 136px;
+        }
+      }
 
       &:last-child {
-        background: conic-gradient(from -90deg at 50% 50%, #393851, #2E2D47);
-
-        :hover {
+        .button {
           background: conic-gradient(from -90deg at 50% 50%, #393851, #2E2D47);
 
+          :hover {
+            background: conic-gradient(from -90deg at 50% 50%, #393851, #2E2D47);
+
+          }
         }
       }
     }

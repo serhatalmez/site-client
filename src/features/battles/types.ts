@@ -19,8 +19,10 @@ interface IBattleCase {
     id?: string;
     image: string;
     amount?: number;
+    name?: string;
     items?: IBattleItems[];
     active?: boolean;
+    price?: number;
 }
 
 interface IBattleGame {
