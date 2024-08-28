@@ -61,98 +61,45 @@ const BetContainer = () => {
   return (
     <div className="scoped-class-games-roulette-bet-container">
       <div className="bet-container">
-        {Object.values(ERouletteColors).map((color) => (
-          <div
-            key={`bet-container-${color}`}
-            className={`${color} ${`betColor${color}`}`}
-          >
-            <Button
-              onClick={() => placeBet(color)}
-              className={`roulette roulette-${color.toLowerCase()}`}
-            >
-              <div className="color">
-                <Image
-                  width={26}
-                  height={26}
-                  src={`/assets/img/games/roulette/${color}-icon.svg`}
-                  alt={`${color} icon`}
-                />
-                <span>PLACE BET</span>
-              </div>
-              <div className="multiplier">
-                x{rouletteColors[color].multiplier}
-              </div>
-              <div className={`bet-all bet-${color.toLowerCase()}`}></div>
-            </Button>
-            {round.bets[color][me?.id || ""] && (
-              <div key={`mybet-${color}`}>
-                <div className="miniTitle">
-                  <div className="titleLabel">
-                    <span>MY BET</span>
-                  </div>
-                </div>
-                <BetItem
-                  bet={round.bets[color][me?.id || ""]}
-                  finalized={round.state === ERouletteStates.FINISHED}
-                  blink={round.state === ERouletteStates.FINISHED}
-                  mine={true}
-                  multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
-                  won={
-                    round.state === ERouletteStates.FINISHED
-                      ? rollToColor(round.result || 0) === color.toUpperCase()
-                      : false
-                  }
-                />
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-
-      <div className="bets-container">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 
           return (
-            <div key={`bets-container-${lowerColor}`}>
-              <div className="mini-title">
-                <div className="title-label">
+            <div
+              key={`bet-container-${color}`}
+              className={`${color} ${`betColor${color}`}`}
+            >
+              <Button
+                onClick={() => placeBet(color)}
+                className={`roulette roulette-${color.toLowerCase()}`}
+              >
+                <div className="color">
                   <Image
-                    width={20}
-                    height={20}
-                    src={`/assets/img/games/roulette/${lowerColor}-count.svg`}
-                    alt={`${lowerColor} count`}
+                    width={26}
+                    height={26}
+                    src={`/assets/img/games/roulette/${color}-icon.svg`}
+                    alt={`${color} icon`}
                   />
-                  <span className={`bet-color-${lowerColor}`}>
-                    {color} BETS
-                  </span>
+                  <span>PLACE BET</span>
                 </div>
-                <div className="amount">
-                  <span className="gradient-primary">
-                    <BetAnimatedNumber
-                      value={calculateColorTotalAmount(color)}
-                    />
-                  </span>
-                  <Image
-                    width={20}
-                    height={20}
-                    src="/assets/img/app/chips.svg"
-                    alt="Chips"
-                  />
+                <div className="multiplier">
+                  x{rouletteColors[color].multiplier}
                 </div>
-              </div>
+                <div className={`bet-all bet-${color.toLowerCase()}`}></div>
+              </Button>
 
-              <div className="bets">
-                {getBetsWithColor(color).length === 0 &&
-                  round.state === "PREPARATION" && <Loader />}
-
-                {getBetsWithColor(color).map((bet, index) => (
+              {round.bets[color][me?.id || ""] && (
+                <div key={`mybet-${color}`}>
+                  <div className="mini-title">
+                    <div className="title-label">
+                      <span>MY BET</span>
+                    </div>
+                  </div>
                   <BetItem
-                    key={`bet-${color}-${bet.id}`}
-                    bet={bet}
+                    bet={round.bets[color][me?.id || ""]}
                     finalized={round.state === ERouletteStates.FINISHED}
                     blink={round.state === ERouletteStates.FINISHED}
-                    mine={bet.id === me?.id}
+                    mine={true}
                     multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                     won={
                       round.state === ERouletteStates.FINISHED
@@ -160,7 +107,58 @@ const BetContainer = () => {
                         : false
                     }
                   />
-                ))}
+                </div>
+              )}
+
+              <div key={`bets-container-${lowerColor}`}>
+                <div className="mini-title">
+                  <div className="title-label">
+                    <Image
+                      width={20}
+                      height={20}
+                      src={`/assets/img/games/roulette/${lowerColor}-count.svg`}
+                      alt={`${lowerColor} count`}
+                    />
+                    <span className={`bet-color-${lowerColor}`}>
+                      {color} BETS
+                    </span>
+                  </div>
+                  <div className="amount">
+                    <span className="gradient-primary">
+                      <BetAnimatedNumber
+                        value={calculateColorTotalAmount(color)}
+                      />
+                    </span>
+                    <Image
+                      width={12}
+                      height={12}
+                      src="/assets/img/app/chips.svg"
+                      alt="Chips"
+                    />
+                  </div>
+                </div>
+
+                <div className="bets">
+                  {getBetsWithColor(color).length === 0 &&
+                    round.state === "PREPARATION" && <Loader />}
+
+                  {getBetsWithColor(color).map((bet) => (
+                    <BetItem
+                      key={`bet-${color}-${bet.id}`}
+                      bet={bet}
+                      finalized={round.state === ERouletteStates.FINISHED}
+                      blink={round.state === ERouletteStates.FINISHED}
+                      mine={bet.id === me?.id}
+                      multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
+                      won={
+                        round.state === ERouletteStates.FINISHED
+                          ? rollToColor(round.result || 0) ===
+                            color.toUpperCase()
+                          : false
+                      }
+                    />
+                  ))}
+                </div>
               </div>
             </div>
           );

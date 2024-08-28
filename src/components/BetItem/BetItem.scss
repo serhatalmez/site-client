@@ -2,7 +2,7 @@
 
 @keyframes anim-blink {
   0% {
-    background: #ffffff10; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+    background: #11111C; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
   }
 
   50% {
@@ -10,7 +10,7 @@
   }
 
   100% {
-    background: #ffffff10; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+    background: #11111C; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
   }
 }
 
@@ -19,7 +19,7 @@
     animation: anim-blink 0.3s ease-in forwards !important;
   }
 
-  background: #ffffff10; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
+  background: #11111C; //linear-gradient(270deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.04) 100%);
   backdrop-filter: blur(24px);
   border-radius: 4px;
   padding: 10px;
