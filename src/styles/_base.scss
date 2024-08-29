@@ -10,19 +10,19 @@ html {
   background: linear-gradient(180deg, $bgPrimaryColor 0%, $bgPrimaryColor 100%);
 
 
-  //&::after {
-  //  content: " ";
-  //  position: fixed;
-  //  top: 0;
-  //  left: 0;
-  //  right: 0;
-  //  bottom: 0;
-  //  background-image: url(~/public/assets/img/app/bg.png);
-  //  mix-blend-mode: luminosity;
-  //  background-size: cover;
-  //  pointer-events: none;
-  //  z-index: -999;
-  //}
+  &::after {
+    content: " ";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url(~/public/assets/img/app/bg.png);
+    mix-blend-mode: luminosity;
+    background-size: cover;
+    pointer-events: none;
+    z-index: -999;
+  }
 }
 
 
