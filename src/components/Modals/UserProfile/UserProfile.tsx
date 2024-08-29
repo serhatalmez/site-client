@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { useForm } from "react-hook-form";
 
@@ -11,11 +11,16 @@ import { useAppContext } from "@/contexts/AppContext";
 import "@/components/Modals/UserProfile/UserProfile.scss";
 import { Button } from "@/components/Button";
 import { ITradeURLForm } from "@/features/user/types";
+import GameTransactionTable from "./GameTransactionsTable";
+import CashierTransactionTable from "./CashierTransactionsTable";
+import { ProfileContextProvider } from "@/contexts/UserContext/UserContext";
+import StatisticsContent from "./Statics";
 
 const UserProfile = () => {
+  const [selectedTabIndex, setSelectedTabIndex] = useState(0);
+
   const { me, openedModals, toggleModal, logout, setUserSettings } =
     useAppContext();
-
   const {
     register,
     handleSubmit,
@@ -41,18 +46,29 @@ const UserProfile = () => {
     });
   };
 
-  const findMyTradeUrl = () => {
-    // open blank page to find trade url
+  const tabs = [
+    { name: "STATISTICS", component: () => <StatisticsContent /> },
+    {
+      name: "TRANSACTIONS",
+      component: () => <CashierTransactionTable />,
+    },
+    {
+      name: "GAME BETS",
+      component: () => <GameTransactionTable />,
+    },
+    { name: "SETTINGS", component: () => <div>Settings Content</div> },
+  ];
 
+  const findMyTradeUrl = () => {
     window.open(
       "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
       "_blank"
     );
   };
 
-  // const handleTabClick = (index: number) => {
-  //   setSelectedTabIndex(index);
-  // };
+  const handleTabClick = (index: number) => {
+    setSelectedTabIndex(index);
+  };
 
   return (
     <Modal
@@ -60,59 +76,59 @@ const UserProfile = () => {
       isOpen={openedModals["PROFILE"] === true}
       onClose={() => toggleModal("PROFILE", "close")}
     >
-      <div className="profile-header">
-        <div className="profile-userarea">
-          <UserArea userData={me} triggerable={false} />
-          <div className="logout" onClick={logout}>
-            <span>LOG OUT</span>
-            <MdLogout />
+      <ProfileContextProvider>
+        <div className="profile-header">
+          <div className="profile-userarea">
+            <UserArea userData={me} triggerable={false} />
+            <div className="logout" onClick={logout}>
+              <span>LOG OUT</span>
+              <MdLogout />
+            </div>
+          </div>
+
+          <div className="profile-header-content">
+            <h3>PROFILE</h3>
+
+            <div className="input-group gradient-border">
+              <label className="gradient-border">Your Trade URL</label>
+              <input
+                type="text"
+                placeholder="Enter your Steam Trade URL"
+                {...register("tradeUrl")}
+              />
+            </div>
+
+            <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
+              <Button onClick={findMyTradeUrl}>
+                <span>Find Trade URL Here</span>
+              </Button>
+
+              <Button
+                loading={isSubmitting}
+                buttonType="submit"
+                className={isSubmitting ? "" : "button-primary"}
+                disabled={isSubmitting}
+              >
+                Set Trade URL
+              </Button>
+            </form>
           </div>
         </div>
-
-        <div className="profile-header-content">
-          <h3>PROFILE</h3>
-
-          <div className="input-group gradient-border">
-            <label className="gradient-border">Your Trade URL</label>
-            <input
-              type="text"
-              placeholder="Enter your Steam Trade URL"
-              {...register("tradeUrl")}
-            />
-          </div>
-
-          <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
-            <Button onClick={findMyTradeUrl}>
-              <span>Find Trade URL Here</span>
-            </Button>
-
-            <Button
-              loading={isSubmitting}
-              buttonType="submit"
-              className={isSubmitting ? "" : "button-primary"}
-              disabled={isSubmitting}
+        <div className="Splitter"></div>
+        <ul className="profile-tabs">
+          {tabs.map((tab, index) => (
+            <li
+              key={`tab-${index}`}
+              className={selectedTabIndex === index ? "selected" : ""}
+              onClick={() => handleTabClick(index)}
             >
-              Set Trade URL
-            </Button>
-          </form>
-        </div>
-      </div>
+              {tab.name}
+            </li>
+          ))}
+        </ul>
 
-      <ul className="profile-tabs">
-        {/* {tabs.map((tab, index) => (
-          <li
-            key={"tab" + index}
-            className={selectedTabIndex === index ? "selected" : ""}
-            onClick={() => handleTabClick(index)}
-          >
-            {tab.name}
-          </li>
-        ))} */}
-      </ul>
-
-      <div className="splitter"></div>
-
-      {/* {React.createElement(tabs[selectedTabIndex].componentName)} */}
+        {tabs[selectedTabIndex].component()}
+      </ProfileContextProvider>
     </Modal>
   );
 };
