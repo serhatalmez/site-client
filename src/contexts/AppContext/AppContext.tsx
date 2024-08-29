@@ -5,12 +5,16 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
 
 import { ISetSettings, IUser } from "@/features/user/types";
+
 import {
   getMe,
   setSettinngs,
   logout as logoutDomain,
+  useAffiliate as useAffiliateDomain,
 } from "@/features/user/domain";
+
 import socket from "@/config/socket";
+
 import { isBrowser } from "@/utils/isBrowser";
 
 const AppContext = createContext<IAppContextProps>({
@@ -19,6 +23,8 @@ const AppContext = createContext<IAppContextProps>({
   openedModals: {},
   isSiteLoading: true,
   sumsubToken: null,
+  affiliateCode: null,
+  setAffiliateCode: () => {},
   setShowSidebar: () => {},
   setMe: () => {},
   setUserSettings: async () => {},
@@ -27,6 +33,7 @@ const AppContext = createContext<IAppContextProps>({
   toggleModal: () => {},
   modalData: null,
   setModalData: () => {},
+  useAffiliate: async () => {},
 });
 
 const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -39,6 +46,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
   const [sumsubToken, setSumsubToken] = useState<string | null>(null);
   const [modalData, setModalData] = useState<any>(null);
+  const [affiliateCode, setAffiliateCode] = useState<string | null>(null);
 
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
@@ -54,7 +62,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const toggleModal = (name: string, action?: "open" | "close", data?: any) => {
     const currentModal = openedModals[name] === true;
 
-    setModalData(data)
+    setModalData(data);
 
     if (action === "open") {
       setOpenedModals({
@@ -62,7 +70,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         [name]: true,
       });
     } else if (action === "close") {
-      setModalData(null)
+      setModalData(null);
       setOpenedModals({
         ...openedModals,
         [name]: false,
@@ -73,6 +81,10 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         [name]: !currentModal,
       });
     }
+  };
+
+  const useAffiliate = async (code: string) => {
+    await useAffiliateDomain(code);
   };
 
   const logout = () => {
@@ -126,6 +138,8 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         openedModals,
         isSiteLoading,
         sumsubToken,
+        affiliateCode,
+        setAffiliateCode,
         setShowSidebar,
         setUserSettings,
         setMe,
@@ -134,6 +148,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         toggleModal,
         modalData,
         setModalData,
+        useAffiliate,
       }}
     >
       {children}
