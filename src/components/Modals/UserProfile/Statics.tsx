@@ -28,7 +28,12 @@ const StatisticsContent: React.FC = () => {
     .reduce((sum, transaction) => sum + transaction.amount, 0);
 
   // Placeholder values for rewards claimed and affiliate revenue
-  const rewardsClaimed = 1243.32;
+  const rewardsClaimed = cashierTransactions
+    .filter(
+      (transaction) =>
+        transaction.way === "INCOMING" && transaction.type === "BONUS"
+    )
+    .reduce((sum, transaction) => sum + transaction.amount, 0);
   const affiliateRevenue = 1243.32;
 
   return (

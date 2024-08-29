@@ -10,9 +10,7 @@ const UserArea = ({
   userData,
   hideName = false,
 }: UserAreaProps) => {
-  const handleUserClick = () => {
-      
-  };
+  const handleUserClick = () => {};
 
   // change this when we handle user levels
   const levelProgressPercent = 50;
