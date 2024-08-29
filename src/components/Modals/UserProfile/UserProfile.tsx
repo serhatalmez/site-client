@@ -18,9 +18,10 @@ import { Statistics } from "@/components/Modals/UserProfile/Statistics";
 import GameTransactionTable from "./GameTransactionsTable";
 import CashierTransactionTable from "./CashierTransactionsTable";
 
-import { getLevelFromXP } from "@/utils/level";
+import { getLevelFromXP, getProgressPercentage } from "@/utils/level";
 
 import "@/components/Modals/UserProfile/UserProfile.scss";
+import { LevelBar } from "@/components/LevelBar/LevelBar";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
@@ -38,7 +39,8 @@ const UserProfile = () => {
     },
   });
 
-  const level = getLevelFromXP(me?.xp || 0);
+  const level = getLevelFromXP(me?.xp || 1);
+  const progress = getProgressPercentage(me?.xp || 1);
 
   useEffect(() => {
     if (!me) return;
@@ -107,7 +109,7 @@ const UserProfile = () => {
 
           <div className="profile-header-content">
             <h3>PROFILE</h3>
-
+            <LevelBar progress={progress} rank={level} currentxp={me.xp}/>
             <div className="input-group gradient-border">
               <label className="gradient-border">Your Trade URL</label>
               <input
