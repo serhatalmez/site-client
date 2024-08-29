@@ -1,0 +1,22 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-pages-affiliates-stats {
+    position: relative;
+    background-color: $bgDarkColor2;
+    padding: 16px;
+
+    &.gradient-border::after {
+        border-radius: 8px;
+        padding: 1px;
+        background: linear-gradient(180deg, #ffe5b9 0%, #e1a94c 100%);
+        opacity: 0.33;
+    }
+
+    .stats-header {
+
+        p {
+            font-size: 12px;
+            color: #BEC1D4;
+        }
+    }
+}

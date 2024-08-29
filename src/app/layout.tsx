@@ -11,7 +11,7 @@ import { SiteLoader } from "@/components/SiteLoader/";
 
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700"],
-
+  variable: "--font-family",
   subsets: ["latin-ext"],
 });
 
@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <AppContextProvider>
-        <body className={montserrat.className}>
+        <body className={montserrat.variable}>
           <div className="layout-container">
             <SiteLoader />
             <Modals />
@@ -36,11 +36,7 @@ export default function RootLayout({
             <Header />
           </div>
 
-
-
-          <div className="router-content">
-            {children}
-          </div>
+          <div className="router-content">{children}</div>
         </body>
       </AppContextProvider>
     </html>

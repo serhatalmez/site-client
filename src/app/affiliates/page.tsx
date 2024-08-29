@@ -8,6 +8,7 @@ import {
 import { CodeData } from "@/app/affiliates/components/CodeData";
 import { LevelData } from "@/app/affiliates/components/LevelData";
 import { Overview } from "@/app/affiliates/components/Overview";
+import { Stats } from "@/app/affiliates/components/Stats";
 
 import "@/app/affiliates/page.scss";
 
@@ -37,7 +38,7 @@ const AffiliatesPage = () => {
         {/* {loading && <UtilsLoader />} */}
       </div>
 
-      {/* {!loading && <AffiliatesStats charts={charts} />} */}
+      <Stats />
     </div>
   );
 };

@@ -14,6 +14,8 @@ const getProgressPercentage = (experience: number) => {
   const currentLevel = getLevelFromXP(experience);
   const currentLevelData = levels[currentLevel - 1];
 
+  if (!currentLevelData) return 0;
+
   if (currentLevel === levels.length) return 100;
 
   const nextLevel = levels[currentLevel];
