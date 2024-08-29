@@ -1,20 +1,26 @@
 "use client";
 
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { useForm } from "react-hook-form";
 
-import { Modal } from "@/components/Modal";
-import { UserArea } from "@/components/UserArea";
+import { ProfileContextProvider } from "@/contexts/UserContext/UserContext";
 import { useAppContext } from "@/contexts/AppContext";
 
-import "@/components/Modals/UserProfile/UserProfile.scss";
+import { Modal } from "@/components/Modal";
+
 import { Button } from "@/components/Button";
 import { ITradeURLForm } from "@/features/user/types";
+import { LevelArea } from "@/components/LevelArea";
+import { Statistics } from "@/components/Modals/UserProfile/Statistics";
+
 import GameTransactionTable from "./GameTransactionsTable";
 import CashierTransactionTable from "./CashierTransactionsTable";
-import { ProfileContextProvider } from "@/contexts/UserContext/UserContext";
-import StatisticsContent from "./Statics";
+
+import { getLevelFromXP } from "@/utils/level";
+
+import "@/components/Modals/UserProfile/UserProfile.scss";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
@@ -32,6 +38,8 @@ const UserProfile = () => {
     },
   });
 
+  const level = getLevelFromXP(me?.xp || 0);
+
   useEffect(() => {
     if (!me) return;
 
@@ -47,7 +55,7 @@ const UserProfile = () => {
   };
 
   const tabs = [
-    { name: "STATISTICS", component: () => <StatisticsContent /> },
+    { name: "STATISTICS", component: () => <Statistics /> },
     {
       name: "TRANSACTIONS",
       component: () => <CashierTransactionTable />,
@@ -79,7 +87,18 @@ const UserProfile = () => {
       <ProfileContextProvider>
         <div className="profile-header">
           <div className="profile-userarea">
-            <UserArea userData={me} triggerable={false} />
+            <div className="user-pp">
+              <Image
+                width={100}
+                height={100}
+                src={me.avatar}
+                alt="User Avatar"
+              />
+            </div>
+            <div className="user-name-with-level">
+              <span>{me.displayName}</span>
+              <LevelArea level={level} />
+            </div>
             <div className="logout" onClick={logout}>
               <span>LOG OUT</span>
               <MdLogout />

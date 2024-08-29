@@ -4,16 +4,17 @@ import React from "react";
 import { IMinUser, IUser } from "@/features/user/types";
 
 import "@/components/UserArea/UserArea.scss";
+import { getProgressPercentage } from "@/utils/level";
 
 const UserArea = ({
   triggerable,
   userData,
   hideName = false,
+  
 }: UserAreaProps) => {
   const handleUserClick = () => {};
 
-  // change this when we handle user levels
-  const levelProgressPercent = 50;
+  const levelProgressPercent = getProgressPercentage(userData.xp);
 
   return (
     <div className={`user-area ${triggerable ? "hover-eff" : ""}`}>

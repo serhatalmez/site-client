@@ -8,10 +8,7 @@ import { EUserRoles } from "@/features/user/types";
 import "@/components/Sidebar/Chat/ChatMessage/ChatMessage.scss";
 import { roleToColor } from "@/utils/roleToColor";
 import { LevelArea } from "@/components/LevelArea";
-
-const getLevelByExp = (xp: number) => {
-  return Math.floor(xp / 100);
-};
+import { getLevelFromXP } from "@/utils/level";
 
 const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
   const handleUserClick = () => {
@@ -55,7 +52,7 @@ const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
                   alt="User Badge"
                 />
               ) : (
-                <LevelArea level={getLevelByExp(message.user.xp)} />
+                <LevelArea level={getLevelFromXP(message.user.xp)} />
               )}
               <span style={{ color: roleToColor(message.user.role) }}>
                 {message.user.displayName}

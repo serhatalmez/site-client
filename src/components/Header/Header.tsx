@@ -13,6 +13,7 @@ import { games } from "@/constants/games";
 import { IGame } from "@/types/games";
 
 import { commafy } from "@/utils/commafy";
+import { getLevelFromXP } from "@/utils/level";
 
 import "@/components/Header/Header.scss";
 
@@ -245,9 +246,7 @@ const Header = () => {
                 >
                   <div>
                     <span className="display-name">{me.displayName}</span>
-                    <span className="level">
-                      LEVEL {Math.floor(me.xp / 100)}
-                    </span>
+                    <span className="level">LEVEL {getLevelFromXP(me.xp)}</span>
                   </div>
                   <div className="avatar">
                     <Image

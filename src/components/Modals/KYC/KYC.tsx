@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 
 import { Modal } from "@/components/Modal";
 
 import { useAppContext } from "@/contexts/AppContext";
 import SumsubWebSdk from "@sumsub/websdk-react";
 
-import "@/components/Modals/KYC/KYC.scss";
-
 const KYC = () => {
   const { openedModals, toggleModal, sumsubToken } = useAppContext();
-  
+
   if (!sumsubToken) {
     return null;
   }

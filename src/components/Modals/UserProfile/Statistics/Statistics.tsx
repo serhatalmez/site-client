@@ -1,9 +1,11 @@
 import React from "react";
 import Image from "next/image";
-import "@/components/Modals/UserProfile/UserProfile.scss";
+
 import { useProfileContext } from "@/contexts/UserContext/UserContext";
 
-const StatisticsContent: React.FC = () => {
+import "@/components/Modals/UserProfile/Statistics/Statistics.scss";
+
+const Statistics = () => {
   const { cashierTransactions, gameTransactions, loading, error } =
     useProfileContext();
 
@@ -43,8 +45,8 @@ const StatisticsContent: React.FC = () => {
           <span className="stat-label">Rewards Claimed</span>
           <span className="stat-value">
             <Image
-              width={30}
-              height={30}
+              width={14}
+              height={14}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />{" "}
@@ -59,8 +61,8 @@ const StatisticsContent: React.FC = () => {
           <span className="stat-label">Affiliate Revenue</span>
           <span className="stat-value">
             <Image
-              width={30}
-              height={30}
+              width={14}
+              height={14}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />{" "}
@@ -73,8 +75,8 @@ const StatisticsContent: React.FC = () => {
           <span className="stat-label">Deposited</span>
           <span className="stat-value">
             <Image
-              width={30}
-              height={30}
+              width={14}
+              height={14}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />{" "}
@@ -85,8 +87,8 @@ const StatisticsContent: React.FC = () => {
           <span className="stat-label">Biggest Win</span>
           <span className="stat-value">
             <Image
-              width={30}
-              height={30}
+              width={14}
+              height={14}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />{" "}
@@ -97,8 +99,8 @@ const StatisticsContent: React.FC = () => {
           <span className="stat-label">Wagered</span>
           <span className="stat-value">
             <Image
-              width={30}
-              height={30}
+              width={14}
+              height={14}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />{" "}
@@ -109,8 +111,8 @@ const StatisticsContent: React.FC = () => {
           <span className="stat-label">Affiliate Revenue</span>
           <span className="stat-value">
             <Image
-              width={30}
-              height={30}
+              width={14}
+              height={14}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />{" "}
@@ -122,4 +124,4 @@ const StatisticsContent: React.FC = () => {
   );
 };
 
-export default StatisticsContent;
+export { Statistics };
