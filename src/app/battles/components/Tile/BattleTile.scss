@@ -47,10 +47,14 @@
     font-weight: 800;
     font-family: "Montserrat", sans-serif;
     text-transform: capitalize;
-    letter-spacing: 3px;
 
-    > img {
-       width: 13px;
+    svg {
+      width: 12px;
+      height: 12px;
+      path {
+        fill: $primaryColor;
+        transform: scale(0.5);
+      }
     }
   }
 
@@ -111,16 +115,12 @@
         font-family: "Montserrat", sans-serif;
         font-size: 15px;
 
-        > img {
-          width: 62px;
-        }
 
         //&:first-child {
         //  width: 100%;
         //  max-width: 136px;
         //}
         height: 42px;
-        width: 48px;
 
         //&:last-child {
         //  background: conic-gradient(from -90deg at 50% 50%, #393851, #2E2D47);

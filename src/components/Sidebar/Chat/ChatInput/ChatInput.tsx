@@ -80,11 +80,12 @@ const ChatInput = () => {
           </div>
         )}
         <div className={`extras ${roomDropdownOpen && "active"}`}>
-          <img
+          <Image
             className="flag"
             src={`/assets/lang/${currentRoom.toLowerCase()}.svg`}
             alt={currentRoom}
             width={18}
+            height={18}
           />
           <span>{formatRoom(currentRoom)}</span>
           <div className="online">

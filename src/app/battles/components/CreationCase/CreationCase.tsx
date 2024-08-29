@@ -11,15 +11,15 @@ import PlusIcon from "@/assets/icons/plus.svg";
 import "./CreationCase.scss";
  import {useEffect} from "react";
 
-const CreationCase: React.FC<IBattleCase & { updateAmount: (newAmount: number) => void, addCase: (newCrate: IBattleCase) => void,  removeCase: () => void, type?: string }> = ({ image, amount, price, name, updateAmount, removeCase, addCase, type }) => {
+const CreationCase: React.FC<IBattleCase & { updateAmount: (newAmount: number) => void, addCase: (newCrate: any) => void,  removeCase: () => void, type?: string }> = ({ image, amount, price, name, updateAmount, removeCase, addCase, type }) => {
 
     useEffect(() => {
         console.log(type)
     }, [type]);
     return (
-        <div className={`creation-case ${type && amount > 0 ? type : ''}`} >
+        <div className={`creation-case ${type && amount && amount > 0 ? type : ''}`} >
             {
-                amount > 0 && (
+                amount && amount > 0 && (
                     <Button
                         className="close-btn"
                         onClick={removeCase}
@@ -40,7 +40,7 @@ const CreationCase: React.FC<IBattleCase & { updateAmount: (newAmount: number) =
                     {price}
                 </span>
             </div>
-            <div className={`case-amount ${amount > 0 ? '' : 'add'}-case`}>
+            <div className={`case-amount ${amount && amount > 0 ? '' : 'add'}-case`}>
                 {
                      amount === undefined || amount <= 0 ? (
                         <Button

@@ -5,6 +5,10 @@ import '@/app/battles/components/Tile/BattleTile.scss';
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import Cases from "@/app/battles/components/Cases/Cases";
 import Link from "next/link";
+import Image from 'next/image';
+import ChipsIcon from '@/assets/icons/chips.svg';
+import EyeIcon from '@/assets/icons/eye.svg';
+import BattlesIcon from '@/assets/icons/battles.svg';
 
 interface Battle {
     id: number;
@@ -38,7 +42,7 @@ const BattleTile: React.FC<BattleTileProps> = ({ battle }) => {
                             </svg>
                         )}
                         <div className="scoped-avatar">
-                            <img src={user.avatar} alt="Avatar" className="avatar"/>
+                            <Image src={user.avatar} alt="Avatar" className="avatar" width={32} height={32}/>
                         </div>
 
                     </div>
@@ -50,7 +54,7 @@ const BattleTile: React.FC<BattleTileProps> = ({ battle }) => {
             </div>
             <div className="cost">
                 <span>
-                    <img src={'/assets/img/app/chips.svg'} />
+                    <ChipsIcon />
                     <span className="gradient-primary">{battle.joinCost}</span>
                 </span>
                 <span>join cost</span>
@@ -61,12 +65,12 @@ const BattleTile: React.FC<BattleTileProps> = ({ battle }) => {
                 </Link>
                 <Link href={`/battles/${battle.id}`}>
                     <Button>
-                        <img src={'/assets/img/app/eye.svg'} />
+                        <EyeIcon />
                     </Button>
                 </Link>
             </div>
             <div className="type">
-                <img src="/assets/img/games/battles/swords.svg" />
+                <BattlesIcon />
                 {battle.type}
             </div>
         </div>

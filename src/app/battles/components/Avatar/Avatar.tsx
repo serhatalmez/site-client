@@ -1,6 +1,8 @@
 import React from 'react';
 import './Avatar.scss';
 import {IBattleUser} from "@/features/battles/types";
+import Image from 'next/image';
+import ChipsIcon from '@/assets/icons/chips.svg';
 
 interface AvatarProps {
     user?: IBattleUser;
@@ -16,14 +18,14 @@ const Avatar: React.FC<AvatarProps> = ({ user, type }) => {
                     <>
                         <div>
                             <div className="scoped-avatar">
-                                <img src={user.avatar} alt="Avatar" className="avatar" />
+                                <Image src={user.avatar ? user.avatar : ''} alt="Avatar" className="avatar" width={32} height={32}/>
                             </div>
                             <div className="info">
                                 <span>{user.display_name}</span>
                                 {
                                     type !== 'drops-header' && (
                                         <span className="gradient-primary price">
-                                            <img src="/assets/img/app/chips.svg" alt="Chips" />
+                                            <ChipsIcon />
                                             {user.total_won}
                                         </span>
                                     )
@@ -33,7 +35,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, type }) => {
                         {
                             type === 'drops-header' && (
                                 <span className="gradient-primary price">
-                                    <img src="/assets/img/app/chips.svg" alt="Chips" />
+                                    <ChipsIcon />
                                     {user.total_won}
                                 </span>
                             )
@@ -49,7 +51,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, type }) => {
                             {
                                 type !== 'drops-header' && (
                                     <span className="price gradient-primary">
-                                        <img src="/assets/img/app/chips.svg" alt="Chips"/>
+                                        <ChipsIcon />
                                         0.00
                                     </span>
                                 )

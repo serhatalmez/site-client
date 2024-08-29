@@ -38,8 +38,8 @@ const CreateBattle = () => {
     const [draggedCase, setDraggedCase] = useState<IBattleCase | null>(null);
 
     useEffect(() => {
-        setTotalRounds(cases.reduce((acc, curr) => acc + curr.amount, 0));
-        setTotalCost(cases.reduce((acc, curr) => acc + curr.price * curr.amount, 0));
+        setTotalRounds(cases.reduce((acc, curr) => acc + (curr.amount ? curr.amount : 0), 0));
+        setTotalCost(cases.reduce((acc, curr) => acc + (curr.amount && curr.price ? curr.price * curr.amount : 0), 0));
     }, [cases]);
 
     useEffect(() => {
@@ -205,6 +205,7 @@ const CreateBattle = () => {
                             type={battleCase.id === draggedCase?.id ? 'dragged' : ''}
                             updateAmount={(newAmount) => updateAmount(index, newAmount)}
                             removeCase={() => updateAmount(index, 0)}
+                            addCase={addCase}
                         />
                     </div>
                 ))}

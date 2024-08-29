@@ -4,27 +4,37 @@ import React, {useMemo, useState} from 'react';
 import { Button } from '@/components/Button/Button';
 import BattleTile from '@/app/battles/components/Tile/BattleTile';
 import './page.scss';
-import {IBattle} from '@/features/battles/types';
 import DropDown from "@/components/DropDown/DropDown";
-import { motion, useAnimation } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
+
+interface Battle {
+    date: string; // or Date if you use Date objects directly
+    joinCost: number;
+}
+
+// Define the sort options
+type SortOption = 'Latest' | 'Oldest' | 'Price Desc' | 'Price Asc';
 
 const Battles: React.FC = () => {
     const [sortOption, setSortOption] = useState<string>("Latest");
     const sortBy = ["Latest", "Price Desc", "Price Asc", "Oldest"];
 
     // Battle list sorting
+    const sortFunctions: Record<SortOption, (a: Battle, b: Battle) => number> = {
+        "Latest": (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+        "Oldest": (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+        "Price Desc": (a, b) => b.joinCost - a.joinCost,
+        "Price Asc": (a, b) => a.joinCost - b.joinCost,
+    };
+    
+    // Ensure that sortOption is a valid key in sortFunctions
     const sortedBattles = useMemo(() => {
-        const sortFunctions = {
-            "Latest": (a, b) => new Date(b.date) - new Date(a.date),
-            "Oldest": (a, b) => new Date(a.date) - new Date(b.date),
-            "Price Desc": (a, b) => b.joinCost - a.joinCost,
-            "Price Asc": (a, b) => a.joinCost - b.joinCost,
-        };
-
-        return [...activeBattles].sort(sortFunctions[sortOption] || (() => 0));
+        // Type assertion ensures `sortOption` is one of the valid keys
+        const sortFunction = sortFunctions[sortOption as SortOption] || (() => 0);
+    
+        return [...activeBattles].sort(sortFunction);
     }, [sortOption, activeBattles]);
-
     return (
         <div className="scoped-class-pages-games-battles">
             {/* Battles top panel */}

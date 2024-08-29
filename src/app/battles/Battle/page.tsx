@@ -8,6 +8,7 @@ import {Button} from "@/components/Button";
 import Cases from "@/app/battles/components/Cases/Cases";
 import Drops from "@/app/battles/components/Drops/Drops";
 import Link from "next/link";
+import Image from "next/image";
 
 const Battle = () => {
     const [state, setState] = useState<string>('PREPARATION');
@@ -59,8 +60,8 @@ const Battle = () => {
         ],
         users: [
             {
-                avatar: "https://avatars.akamai.steamstatic.com/341cf901df802910ed5fefc955e1dde543239c1b_full.jpg",
-                display_name: "Loopy", // Assuming display_name and xp should be provided
+                avatar: "",
+                display_name: "Loopy",
                 xp: 0,
                 winning_item: {
                     name: "Chrome Cannon",
@@ -82,7 +83,7 @@ const Battle = () => {
                 ]
             },
             {
-                avatar: "https://avatars.akamai.steamstatic.com/341cf901df802910ed5fefc955e1dde543239c1b_full.jpg",
+                avatar: "",
                 display_name: "Dogu",
                 xp: 0,
                 winning_item: {
@@ -103,10 +104,9 @@ const Battle = () => {
                         price: 1234,
                     }
                 ]
-
             },
             {
-                avatar: "https://avatars.akamai.steamstatic.com/341cf901df802910ed5fefc955e1dde543239c1b_full.jpg",
+                avatar: "",
                 display_name: "Caesar",
                 xp: 0,
                 winning_item: {
@@ -128,7 +128,7 @@ const Battle = () => {
                     }
                 ]
             },
-        ] as IBattleUser[],
+        ] as unknown as IBattleUser[],
         mode: 'normal',
         versus: '1v1v1',
         joinCost: 100,
@@ -154,7 +154,7 @@ const Battle = () => {
                     </Link>
                     <div className="cost">
                         <span>
-                            <img src={'/assets/img/app/chips.svg'}/>
+                            <Image src={'/assets/img/app/chips.svg'} width={16} height={16} alt="coins"/>
                             <span className="gradient-primary">{battle.joinCost}</span>
                         </span>
                         <span>join cost</span>
@@ -165,8 +165,8 @@ const Battle = () => {
                 </div>
                 <div className="extras">
                     <span>BATTLE - {battle.id}</span>
-                    <Button><img src="/assets/img/app/share.svg"/>Share</Button>
-                    <Button><img src="/assets/img/app/info.svg"/>Info</Button>
+                    <Button><Image src="/assets/img/app/share.svg" width={20} height={20} alt="share"/>Share</Button>
+                    <Button><Image src="/assets/img/app/info.svg" width={20} height={20} alt="info"/>Info</Button>
                 </div>
             </div>
             <div className="info"></div>
@@ -177,6 +177,7 @@ const Battle = () => {
                 state={state}
                 mode={battle.versus as IBattleVersus}
                 slots={slots}
+                versus={battle.versus}
             />
             <div className={`drops-container drops-${battle.versus}`}>
                 {

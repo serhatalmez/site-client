@@ -4,6 +4,8 @@ import { IBattleItems, IBattleUser } from "@/features/battles/types";
 import "@/app/battles/components/Spinner/Spinner.scss";
 import { motion, useAnimation } from "framer-motion";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
+import Image from "next/image";
+import ChipsIcon from "@/assets/icons/chips.svg";
 
 type ISpinnerProps = {
     items?: IBattleItems[];
@@ -17,20 +19,20 @@ const gap = 24;
 
 const Spinner: React.FC<ISpinnerProps> = ({ items, winning_item, user }) => {
     const controls = useAnimation();
-    const [currentTile, setCurrentTile] = useState<number | null>(null);
-    const [lastTile, setLastTile] = useState<number | null>(null);
+    const [currentTile, setCurrentTile] = useState<number>(0);
+    const [lastTile, setLastTile] = useState<number>(0);
     const [winningItem, setWinningItem] = useState<IBattleItems | null>(null);
 
 
-    const spin = (result) => {
+    const spin = (result: any) => {
+        console.log('Spinning...'), result;
         controls.start({
             x: -(((172 + gap) * 35) + 86 + Math.floor(Math.random() * (172 + gap)) - (86 + gap)),
             transition: {
                 duration: 6,
                 ease: [.17,.67,.49,.94],
-                onUpdate: (update) => {
-                    const newTile = Math.floor(Math.abs(update.toString().replace('-', '')) / (172 + gap));
-
+                onUpdate: (update: number) => {
+                    const newTile = Math.floor(Math.abs(update) / (172 + gap));
                     if (newTile !== currentTile) {
                         // Update the current and last tiles
                         if (currentTile > activateItems) {
@@ -99,8 +101,8 @@ const Spinner: React.FC<ISpinnerProps> = ({ items, winning_item, user }) => {
                                             ${winningItem && index === 35 ? 'winning-item' : ''}
                                         `}
                                     >
-                                        <img src={item.image} alt={item.name} className="item-img"/>
-                                        <img src="/assets/img/games/battles/icon.svg" alt={item.name} className="icon"/>
+                                        <Image src={item.image ? item.image : ""} alt="skin" className="item-img" width={172} height={110}/>
+                                        <Image src="/assets/img/games/battles/icon.svg" alt="icon" className="icon" width={72} height={72}/>
                                         {
                                             winningItem && index === 35 && (
                                                 <motion.div
@@ -109,7 +111,7 @@ const Spinner: React.FC<ISpinnerProps> = ({ items, winning_item, user }) => {
                                                     transition={{ delay: 0.1 }}
                                                 >
                                                     <span>{winningItem.name}</span>
-                                                    <span className="cost gradient-primary"><img src="/assets/img/app/chips.svg" />{winningItem.price}</span>
+                                                    <span className="cost gradient-primary"><ChipsIcon />{winningItem.price}</span>
                                                 </motion.div>
                                             )
                                         }
@@ -119,9 +121,7 @@ const Spinner: React.FC<ISpinnerProps> = ({ items, winning_item, user }) => {
                     )
                 }
             </div>
-            {/*<img src="/assets/img/games/battles/icon.svg" alt="Spinner Icon" className="icon" />*/}
-            <img src="/assets/img/games/battles/spinner-highlight.png" alt="Spinner Highlight" className="spinner-highlight" />
-
+            <Image src="/assets/img/games/battles/spinner-highlight.png" alt="Spinner Highlight" className="spinner-highlight" width={173} height={272}/>
         </div>
     );
 };

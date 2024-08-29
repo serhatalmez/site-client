@@ -77,13 +77,13 @@
 
 
                 &.scale-up {
-                    > img {
+                    img {
                         transform: scale(1.3); // Scale up the current tile
                     }
                 }
 
                 &.scale-down {
-                    > img {
+                    img {
                         transform: scale(1);
                     }
                 }
