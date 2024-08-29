@@ -12,6 +12,7 @@
   background: $bgSecondaryColor;
   padding: 12px 16px;
   border-radius: 8px;
+  transition: all 0.3s ease-in-out;
 
   > div {
     display: flex;
@@ -79,6 +80,7 @@
     padding: 0px 11px;
     border-radius: 4px;
     border: 1px solid $bgLightColor3;
+    white-space: nowrap;
 
     &.add-case {
       .button {
@@ -114,4 +116,23 @@
       padding: 0px !important;
     }
   }
+
+  &.modal {
+    background:
+
+    linear-gradient(to bottom, #82725000, #82725038), #32314F !important;
+  ;
+  }
+
+  &.dragged {
+    opacity: 0.2;
+    order: 1;
+    cursor: move;
+  }
+  .draggable-case {
+    transition: transform 0.3s ease;
+  }
+
+
+
 }
