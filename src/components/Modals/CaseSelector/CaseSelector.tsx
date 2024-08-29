@@ -166,8 +166,15 @@ const CaseSelector = () => {
                         </span>
                     </div>
                     <div className="buttons">
-                        <Button>CLEAR SELECTION</Button>
-                        <Button type="primary">CONFIRM</Button>
+                        <Button
+                            onClick={() => {
+                                setCases(cases.map(caseItem => ({ ...caseItem, amount: 0 })));
+                            }}
+                        >CLEAR SELECTION</Button>
+                        <Button
+                            type="primary"
+                            onClick={() => toggleModal("CaseSelector", "close")}
+                        >CONFIRM</Button>
                     </div>
                 </div>
             </div>

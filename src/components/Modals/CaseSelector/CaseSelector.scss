@@ -3,7 +3,7 @@
   background: $bgSecondaryColor !important;
   border-radius: 12px !important;
   width: 100% !important;
-  max-width: 952px !important;
+  max-width: 972px !important;
 
   .wrapper-top {
     justify-content: left;
@@ -43,6 +43,8 @@
     justify-content: center;
     align-items: center;
     padding: 0px 46px;
+    height: 630px;
+    overflow-y: auto;
 
 
     .creation-case {
