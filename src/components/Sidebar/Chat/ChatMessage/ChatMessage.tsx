@@ -30,8 +30,8 @@ const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
               message.user?.avatar || "/assets/img/app/sidebar/chat/avatar.png"
             }
             alt="User Avatar"
-            width={16}
-            height={16}
+            width={64}
+            height={64}
           />
         )}
       </div>
