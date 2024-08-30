@@ -1,51 +1,77 @@
+@import "@/styles/_variables.scss";
 .levelbar-container {
   position: relative;
   width: 100%;
-  padding: 20px 0px;
-  padding-bottom: 10px;
-  background-color: #1F1F32;
+  height: auto;
+  padding: 12px 16px;
+  font-family: "Montserrat", sans-serif;
+  border-radius: 6px;
+  background-color: #181726;
+  border: 1px solid #1f1f32;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.levelbar-container::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #f6c358 0%, transparent 100%);
+  opacity: 0.3;
+  filter: blur(15px);
+}
+
+.levelbar-container::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #f6c358 0%, transparent 9%),
+    linear-gradient(to right, #f6c358 0%, transparent 100%) top left / 60% 2px
+      no-repeat,
+    linear-gradient(to bottom, #f6c358 0%, transparent 100%) top left / 2px 60%
+      no-repeat;
+  border-top-left-radius: 6px;
+}
+.rank {
+  color: $mainFontColor;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 8px;
 }
 
 .levelbar {
   width: 100%;
-  height: 24px;
-  background-color: #2a2a2a;
-  border-radius: 12px;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
   overflow: hidden;
-  margin: 10px 0;
-}
-
-.rank {
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: #f3f3f3;
-  font-weight: bold;
-  font-size: 14px;
+  margin: 4px 0;
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #ffd700, #ffa500);
+  background: linear-gradient(90deg, $primaryColor, $primaryColor2);
   transition: width 0.3s ease;
 }
 
 .xp-info {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  color: #f3f3f3;
+  display: flex;
+  justify-content: space-between;
+  color: $secondaryFontColor;
   font-size: 12px;
+  margin-top: 4px;
 }
 
-.levelbar::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(to bottom,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0) 100%);
+.next-rank {
+  color: $secondaryFontColor;
+  font-size: 12px;
+  align-self: flex-end;
 }

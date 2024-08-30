@@ -3,6 +3,7 @@ import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 import Image from "next/image";
 import { CashierTransaction } from "@/contexts/UserContext/types";
 import { useProfileContext } from "@/contexts/UserContext/UserContext";
+import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
 
 const CashierTransactionTable: React.FC = () => {
   const { cashierTransactions, loading, error } = useProfileContext();

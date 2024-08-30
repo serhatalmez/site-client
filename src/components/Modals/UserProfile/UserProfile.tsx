@@ -15,8 +15,8 @@ import { ITradeURLForm } from "@/features/user/types";
 import { LevelArea } from "@/components/LevelArea";
 import { Statistics } from "@/components/Modals/UserProfile/Statistics";
 
-import GameTransactionTable from "./GameTransactionsTable";
-import CashierTransactionTable from "./CashierTransactionsTable";
+import GameTransactionTable from "./Tables/GameTransactionsTable";
+import CashierTransactionTable from "./Tables/CashierTransactionsTable";
 
 import { getLevelFromXP, getProgressPercentage } from "@/utils/level";
 
@@ -86,6 +86,9 @@ const UserProfile = () => {
       isOpen={openedModals["PROFILE"] === true}
       onClose={() => toggleModal("PROFILE", "close")}
     >
+      <h3>PROFILE</h3>
+      <div className="splitter"></div>
+
       <ProfileContextProvider>
         <div className="profile-header">
           <div className="profile-userarea">
@@ -108,8 +111,9 @@ const UserProfile = () => {
           </div>
 
           <div className="profile-header-content">
-            <h3>PROFILE</h3>
-            <LevelBar progress={progress} rank={level} currentxp={me.xp}/>
+            <div className="level-bar">
+              <LevelBar progress={progress} rank={level} currentxp={me.xp} />
+            </div>
             <div className="input-group gradient-border">
               <label className="gradient-border">Your Trade URL</label>
               <input
@@ -135,7 +139,7 @@ const UserProfile = () => {
             </form>
           </div>
         </div>
-        <div className="Splitter"></div>
+        <div className="splitter"></div>
         <ul className="profile-tabs">
           {tabs.map((tab, index) => (
             <li

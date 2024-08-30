@@ -1,0 +1,159 @@
+@import "@/styles/_variables.scss";
+
+.transaction-table {
+  width: 100%;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  padding: 0 35px;
+
+  .status {
+    text-transform: uppercase;
+    font-weight: bold;
+    &.completed {
+      color: $green;
+    }
+    &.pending {
+      color: $primaryColor;
+    }
+    &.failed {
+      color: $darkRed;
+    }
+  }
+  .incoming {
+    color: $green;
+  }
+
+  .outgoing {
+    color: $darkRed;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+
+    thead {
+      tr {
+        background-color: transparent;
+      }
+    }
+
+    th {
+      color: #bec1d4;
+      text-transform: uppercase;
+      font-size: 0.75em;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    tbody {
+      tr {
+        background-image: linear-gradient(to bottom, #1a1a2a, #151523);
+        td {
+          padding: 12px 0px;
+          text-align: center;
+          color: $mainFontColor;
+          font-size: 0.95em;
+          border-top: 1px solid #282843;
+          border-bottom: 1px solid #282843;
+
+          &:first-child {
+            svg {
+              color: $mainFontColor;
+              fill: $mainFontColor;
+            }
+            padding-left: 0px;
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            border-left: 1px solid #282843;
+          }
+
+          &:nth-child(3) {
+            background-image: linear-gradient(
+              to bottom,
+              $primaryColor,
+              $primaryColor2
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+          }
+
+          &:last-child {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+            border-right: 1px solid #282843;
+          }
+        }
+      }
+    }
+  }
+
+  .profit {
+    color: $green;
+  }
+
+  .Bet {
+    color: $darkRed;
+  }
+
+  .result {
+    &.win {
+      color: $green;
+    }
+    &.Bet {
+      color: $darkRed;
+    }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 15px;
+
+    button {
+      background-color: #1d1d30;
+      color: $mainFontColor;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+
+      &:hover {
+        opacity: 0.8;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    span {
+      color: #bec1d4;
+    }
+  }
+
+  .loading,
+  .error {
+    padding: 20px;
+    text-align: center;
+    font-weight: bold;
+    background-color: #1d1d30;
+    color: #ffffff;
+    border-radius: 8px;
+  }
+
+  .error {
+    color: $darkRed;
+  }
+
+  .coin-icon {
+    color: #ffd700;
+    margin-right: 5px;
+  }
+}
