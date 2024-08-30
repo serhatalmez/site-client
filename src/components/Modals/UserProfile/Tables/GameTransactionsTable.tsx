@@ -3,6 +3,7 @@ import { games } from "@/constants/games";
 import { GameTransaction } from "@/contexts/UserContext/types";
 import { useProfileContext } from "@/contexts/UserContext/UserContext";
 import Image from "next/image";
+import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
 
 const GameTransactionTable: React.FC = () => {
   const { gameTransactions, loading, error } = useProfileContext();
