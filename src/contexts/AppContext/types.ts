@@ -14,8 +14,6 @@ interface IAppContextProps {
   logout: () => void;
   setAccessToken: (accessToken: string) => void;
   toggleModal: (name: string, action?: "open" | "close", data?: any) => void;
-  modalData: any;
-  setModalData: (data: any) => void;
   useAffiliate: (code: string) => Promise<void>;
 }
 

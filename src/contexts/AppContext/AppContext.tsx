@@ -31,8 +31,6 @@ const AppContext = createContext<IAppContextProps>({
   logout: () => {},
   setAccessToken: () => {},
   toggleModal: () => {},
-  modalData: null,
-  setModalData: () => {},
   useAffiliate: async () => {},
 });
 
@@ -45,7 +43,6 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [openedModals, setOpenedModals] = useState<Record<string, boolean>>({});
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
   const [sumsubToken, setSumsubToken] = useState<string | null>(null);
-  const [modalData, setModalData] = useState<any>(null);
   const [affiliateCode, setAffiliateCode] = useState<string | null>(null);
 
   const setUserSettings = async (settings: ISetSettings) => {
@@ -62,15 +59,12 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const toggleModal = (name: string, action?: "open" | "close", data?: any) => {
     const currentModal = openedModals[name] === true;
 
-    setModalData(data);
-
     if (action === "open") {
       setOpenedModals({
         ...openedModals,
         [name]: true,
       });
     } else if (action === "close") {
-      setModalData(null);
       setOpenedModals({
         ...openedModals,
         [name]: false,
@@ -146,8 +140,6 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
         logout,
         setAccessToken,
         toggleModal,
-        modalData,
-        setModalData,
         useAffiliate,
       }}
     >

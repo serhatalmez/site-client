@@ -1,56 +1,51 @@
-interface IBattle {
-    id: number;
-    users: { avatar: string, display_name: string, xp: number }[];
-    currentCase: number;
-    cases: IBattleCase[];
-    joinCost: number;
-    type: string;
-    date: string;
+import { ISkin } from "@/features/skin/types";
+
+interface ICaseSkin {
+  id: number;
+  odds: number;
+  ticketStart: number;
+  ticketEnd: number;
+  skin: ISkin;
 }
 
-interface IBattleJoin {
-    success: boolean;
-    data: {
-        id: number;
-    };
+interface ICase {
+  id: number;
+  name: string;
+  description: string;
+  imageUrl: string;
+  price: number;
+  type: string;
+  createdAt: string;
+  updatedAt: string;
+  skins: ICaseSkin[];
+  amount?: number;
 }
 
-interface IBattleCase {
-    id?: string;
-    image: string;
-    amount?: number;
-    name?: string;
-    items?: IBattleItems[];
-    active?: boolean;
-    price?: number;
+interface ICreateBattleCase {
+  id: number;
+  amount: number;
 }
 
-interface IBattleGame {
-    id: string;
-    users: IBattleUser[];
-    crate?: IBattleCase;
-    state: string;
-    mode: IBattleVersus;
-    versus: string;
-    slots: number;
+interface IBattleTeam {
+  id: string;
+  displayName: string;
+  avatar: string;
+  xp: number;
 }
 
-
-type IBattleVersus = '1v1' | '1v1v1' | '1v1v1v1' | '2v2';
-
-interface IBattleUser {
-    avatar?: string;
-    display_name?: string;
-    xp?: number;
-    total_won?: string;
-    winning_item?: IBattleItems;
-    drops?: IBattleItems[];
+interface ICaseBattle {
+  id: number;
+  createdBy: string;
+  gameId: number;
+  playerMode: string;
+  mode: string;
+  teams: IBattleTeam[];
+  cases: ICase[];
+  state: string;
+  currentRound: number;
+  joinCost: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
-interface IBattleItems {
-    name?: string;
-    image?: string;
-    price?: number;
-}
-
-export { IBattle, IBattleJoin, IBattleCase, IBattleItems, IBattleUser, IBattleGame, IBattleVersus};
+export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleTeam };

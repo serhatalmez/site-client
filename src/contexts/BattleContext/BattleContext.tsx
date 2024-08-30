@@ -1,0 +1,72 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+
+import { IBattleContextProps } from "@/contexts/BattleContext/types";
+
+import {
+  getCases as getCasesDomain,
+  createBattle as createBattleDomain,
+  getActiveBattles as getActiveBattlesDomain,
+} from "@/features/battles/domain";
+
+import { ICase, ICreateBattleCase } from "@/features/battles/types";
+
+import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+
+const BattleContext = createContext<IBattleContextProps>({
+  selectedCases: [],
+  setSelectedCases: () => {},
+  getCases: async () => {
+    return [];
+  },
+  createBattle: async () => {},
+  getActiveBattles: async () => {
+    return [];
+  },
+});
+
+const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const [selectedCases, setSelectedCases] = useState<ICase[]>([]);
+
+  const getCases = async () => {
+    const res = await getCasesDomain();
+
+    return res.data.map((item) => ({ ...item, amount: 0 }));
+  };
+
+  const getActiveBattles = async () => {
+    const res = await getActiveBattlesDomain();
+
+    return res.data;
+  };
+
+  const createBattle = async (
+    selectedCases: ICreateBattleCase[],
+    playerMode: EBattlePlayerMode,
+    mode: EBattleMode
+  ) => {
+    createBattleDomain(selectedCases, playerMode, mode);
+  };
+
+  return (
+    <BattleContext.Provider
+      value={{
+        selectedCases,
+        setSelectedCases,
+        getCases,
+        createBattle,
+        getActiveBattles,
+      }}
+    >
+      {children}
+    </BattleContext.Provider>
+  );
+};
+
+const useBattleContext = () => {
+  return useContext(BattleContext) as Required<IBattleContextProps>;
+};
+
+export { BattleContext, BattleContextProvider, useBattleContext };

@@ -1,6 +1,6 @@
 import { UserProfile } from "@/components/Modals/UserProfile";
 import { KYC } from "@/components/Modals/KYC";
-import { CaseSelector } from "@/components/Modals/CaseSelector";
+import { CaseSelector } from "@/app/battles/create/components/CaseSelector";
 import { UseAffiliate } from "@/components/Modals/UseAffiliate";
 
 const Modals = () => {
