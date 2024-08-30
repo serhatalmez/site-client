@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { IBattleItems, IBattleUser } from "@/features/battles/types";
+import { IBattleItems, IBattleUser, ICaseSkin } from "@/features/battles/types";
 import "@/app/battles/components/Spinner/Spinner.scss";
 import { motion, useAnimation } from "framer-motion";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
@@ -9,7 +9,7 @@ import ChipsIcon from "@/assets/icons/chips.svg";
 
 type ISpinnerProps = {
     items?: IBattleItems[];
-    winning_item?: IBattleItems;
+    winning_item?: ICaseSkin;
     user?: IBattleUser;
     total_won?: string;
 };
