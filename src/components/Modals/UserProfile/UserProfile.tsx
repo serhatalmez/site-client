@@ -86,6 +86,7 @@ const UserProfile = () => {
       isOpen={openedModals["PROFILE"] === true}
       onClose={() => toggleModal("PROFILE", "close")}
     >
+      <h3>PROFILE</h3>
       <ProfileContextProvider>
         <div className="profile-header">
           <div className="profile-userarea">
@@ -108,8 +109,7 @@ const UserProfile = () => {
           </div>
 
           <div className="profile-header-content">
-            <h3>PROFILE</h3>
-            <LevelBar progress={progress} rank={level} currentxp={me.xp}/>
+            <LevelBar progress={progress} rank={level} currentxp={me.xp} />
             <div className="input-group gradient-border">
               <label className="gradient-border">Your Trade URL</label>
               <input
