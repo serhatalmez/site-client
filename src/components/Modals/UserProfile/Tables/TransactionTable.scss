@@ -2,23 +2,26 @@
 
 .transaction-table {
   width: 100%;
-  font-family: "Montserrat", sans-serif;
   font-weight: 700;
   padding: 0 35px;
 
   .status {
     text-transform: uppercase;
     font-weight: bold;
+
     &.completed {
       color: $green;
     }
+
     &.pending {
       color: $primaryColor;
     }
+
     &.failed {
       color: $darkRed;
     }
   }
+
   .incoming {
     color: $green;
   }
@@ -49,6 +52,7 @@
     tbody {
       tr {
         background-image: linear-gradient(to bottom, #1a1a2a, #151523);
+
         td {
           padding: 12px 0px;
           text-align: center;
@@ -62,6 +66,7 @@
               color: $mainFontColor;
               fill: $mainFontColor;
             }
+
             padding-left: 0px;
             border-top-left-radius: 8px;
             border-bottom-left-radius: 8px;
@@ -69,11 +74,9 @@
           }
 
           &:nth-child(3) {
-            background-image: linear-gradient(
-              to bottom,
-              $primaryColor,
-              $primaryColor2
-            );
+            background-image: linear-gradient(to bottom,
+                $primaryColor,
+                $primaryColor2 );
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -101,6 +104,7 @@
     &.win {
       color: $green;
     }
+
     &.Bet {
       color: $darkRed;
     }
@@ -120,7 +124,6 @@
       padding: 10px 20px;
       cursor: pointer;
       border-radius: 4px;
-      font-family: "Montserrat", sans-serif;
       font-weight: 700;
 
       &:hover {

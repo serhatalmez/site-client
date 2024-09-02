@@ -3,7 +3,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-import { useAppContext } from "@/contexts/AppContext";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 import { useBattleContext } from "@/contexts/BattleContext";
 
 import { Modal } from "@/components/Modal";
@@ -19,7 +20,7 @@ const CaseSelector = () => {
   const [cases, setCases] = useState<ICase[]>([]);
 
   const { getCases, selectedCases, setSelectedCases } = useBattleContext();
-  const { openedModals, toggleModal } = useAppContext();
+  const { openedModals, toggleModal } = useModalContext();
 
   const [totalCost, setTotalCost] = useState(0);
   const [totalRounds, setTotalRounds] = useState(0);
@@ -64,8 +65,8 @@ const CaseSelector = () => {
   return (
     <Modal
       className="case-selector-modal"
-      isOpen={openedModals["CaseSelector"] === true}
-      onClose={() => toggleModal("CaseSelector", "close")}
+      isOpen={openedModals.CASE_SELECTOR === true}
+      onClose={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
       title={"Select your cases"}
     >
       <div className="create-battle-modal">

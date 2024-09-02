@@ -5,7 +5,7 @@ import "@/components/Button/Button.scss";
 const Button = ({
   type,
   size,
-
+  icon,
   loading,
   className,
   onClick,
@@ -21,6 +21,7 @@ const Button = ({
       }${className ? ` ${className}` : ""}`}
       onClick={onClick ? onClick : () => {}}
     >
+      {icon && icon}
       {children}
 
       {loading && (
@@ -34,6 +35,7 @@ const Button = ({
 
 interface ButtonProps {
   disabled?: boolean;
+  icon?: ReactNode;
   type?: string;
   size?: string;
   loading?: boolean;

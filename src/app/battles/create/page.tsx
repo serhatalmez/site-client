@@ -8,7 +8,8 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 
 import Toggle from "@/components/Toggle/Toggle";
-import { useAppContext } from "@/contexts/AppContext";
+
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 import PlusIcon from "@/assets/icons/plus.svg";
 
@@ -28,9 +29,10 @@ import {
 
 import "@/app/battles/create/page.scss";
 
+
 const CreateBattle = () => {
   const { selectedCases, setSelectedCases, createBattle } = useBattleContext();
-  const { toggleModal } = useAppContext();
+  const { toggleModal } = useModalContext();
 
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [selectedVersus, setSelectedVersus] = useState<EBattlePlayerMode>(

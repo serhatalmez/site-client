@@ -13,12 +13,17 @@ import { useAppContext } from "@/contexts/AppContext";
 import { Button } from "@/components/Button";
 import { IReedemCodeForm } from "@/features/user/types";
 
-import "@/components/Modals/UseAffiliate/UseAffiliate.scss";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
-const UseAffiliate = () => {
-  const { openedModals, toggleModal } = useAppContext();
+import "@/components/Modals/RedeemAffiliate/RedeemAffiliate.scss";
 
-  const { useAffiliate, affiliateCode } = useAppContext();
+const RedeemAffiliate = () => {
+  const { openedModals, toggleModal, data } = useModalContext();
+
+  const affiliateCode = data?.REDEEM_AFFILIATE.code;
+
+  const { useAffiliate } = useAppContext();
 
   const {
     register,
@@ -27,7 +32,7 @@ const UseAffiliate = () => {
     formState: { isSubmitting },
   } = useForm<IReedemCodeForm>({
     defaultValues: {
-      code: affiliateCode?.toUpperCase() || "",
+      code: affiliateCode.toUpperCase() || "",
     },
   });
 
@@ -42,8 +47,8 @@ const UseAffiliate = () => {
   return (
     <Modal
       className="scoped-class-modal-affiliates-redeem"
-      isOpen={openedModals["REEDEM_AFFILIATE"] === true}
-      onClose={() => toggleModal("REEDEM_AFFILIATE", "close")}
+      isOpen={openedModals.REDEEM_AFFILIATE === true}
+      onClose={() => toggleModal(EModalType.REDEEM_AFFILIATE, "close")}
     >
       {/* Slot content replacement in React */}
       <div className="container">
@@ -93,4 +98,4 @@ const UseAffiliate = () => {
   );
 };
 
-export { UseAffiliate };
+export { RedeemAffiliate };
