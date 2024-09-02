@@ -12,8 +12,10 @@ import "@/app/crash/components/Bets/Bets.scss";
 import Image from "next/image";
 
 const CrashGameBets = () => {
-  const { round, betAmount, setBetAmount, autoCashOut } = useCrashContext();
+  const { round, betAmount, setBetAmount, autoCashOut, setAutoCashOut } =
+    useCrashContext();
   const { me } = useAppContext();
+  const [autoCashOutText, setAutoCashOutText] = useState("");
 
   const bets = Object.keys(round.bets)
     .reduce((arr: any[], key: string) => {
@@ -49,12 +51,6 @@ const CrashGameBets = () => {
   };
   return (
     <div className="scoped-class-pages-games-crash-game-bets">
-      <div className="bet-type-tabs">
-        <div key={`bet-type-manual`} className={`bet-type-tab`}>
-          MANUAL BETS
-        </div>
-      </div>
-
       <div className={`betting-container`}>
         <div
           className={
@@ -71,7 +67,7 @@ const CrashGameBets = () => {
           />
         </div>
 
-        {/* <div
+        <div
           className={`${
             round.state !== "PREPARATION" && userHasBet()
               ? "disable-clicks"
@@ -82,28 +78,37 @@ const CrashGameBets = () => {
           <div className={`icon`}>X</div>
           <input
             type="text"
-            value={input.autoCashOut}
-            onChange={handleAutoCashoutChange}
+            value={autoCashOutText}
+            onChange={(e) => {
+              const amount = e.target.value;
+
+              if (!amount || amount.match(/^[1-9]\d*(\.\d{0,2})?$/)) {
+                setAutoCashOutText(amount);
+              }
+            }}
+            onBlur={() => {
+              const parsedAmount = parseFloat(autoCashOutText);
+              setAutoCashOut(isNaN(parsedAmount) ? 0 : parsedAmount);
+            }}
           />
           <div className={`general-button`}>
             <Button
-              onClick={() =>
-                setInput((prev) => ({ ...prev, autoCashOut: undefined }))
-              }
+              onClick={() => {
+                setAutoCashOutText("");
+                setAutoCashOut(0);
+              }}
             >
               CLEAR
             </Button>
           </div>
-        </div> */}
+        </div>
 
         {round.state !== "ROLLING" || !userHasBet() ? (
-          <div style={{ height: "52px", width: "100%" }}>
-            <Button onClick={() => bet()} className="100%">
-              <span>PLACE BET</span>
-            </Button>
-          </div>
+          <Button className={`bet-place-cash-button`} onClick={() => bet()}>
+            <span>PLACE BET</span>
+          </Button>
         ) : (
-          <Button onClick={cashOut} className={`cashout-button`}>
+          <Button onClick={cashOut} className={`bet-place-cash-button`}>
             {!round.bets[me?.id || ""].cashedOutAt ? (
               <span className="gradient-primary ffont">
                 CASH OUT

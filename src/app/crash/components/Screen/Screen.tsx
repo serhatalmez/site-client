@@ -23,7 +23,6 @@ const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
   const { me } = useAppContext();
 
-
   const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
   const [gameData, setGameData] = useState<GameData>({
@@ -102,7 +101,7 @@ const CrashGameScreen = () => {
 
   const loadGif = () => {
     const rocketSprite = GIF(); // Assuming GIF is a utility function/class
-    rocketSprite.load("/assets/img/games/crash/rocket.gif");
+    rocketSprite.load("/assets/img/games/crash/rocket-csgold.gif");
     setAnimation((prev) => ({ ...prev, rocketSprite }));
   };
 
@@ -220,12 +219,12 @@ const CrashGameScreen = () => {
         }`}
       >
         <NextImage.default
-          width={64}
-          height={64}
+          width={338}
+          height={198}
           className={
             round.state === "PREPARATION" ? "preparation-animation-image" : ""
           }
-          src="/assets/img/games/crash/_rocket.png"
+          src="/assets/img/games/crash/rocket-csgold.gif"
           alt="Rocket"
         />
         <span className="title">
