@@ -1,54 +1,80 @@
-"use client"
+"use client";
 
-import {IBattleGame, IBattleItems, IBattleUser} from "@/features/battles/types";
-import './Game.scss';
-import React, {useEffect, useState} from "react";
-import Spinner from "@/app/battles/components/Spinner/Spinner";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 
-const Game: React.FC<IBattleGame> = ({ id, users, crate, state, mode, slots }) => {
-    const [userItems, setUserItems] = useState<{ [key: string]: IBattleItems[] }>({});
+import Spinner from "@/app/battles/components/Spinner/Spinner";
 
-    useEffect(() => {
-        const generateItemsForUsers = () => {
-            const itemsForUsers: { [key: string]: IBattleItems[] } = {};
+import "@/app/battles/components/Game/Game.scss";
+import { IBattleTeam, ICase, ICaseSkin } from "@/features/battles/types";
 
-            // Check if crate and crate.items exist before accessing length
-            if (crate?.items?.length) {
-                users.forEach(user => {
-                    if (user.display_name)
-                    itemsForUsers[user.display_name] = Array.from({ length: 40 }, () => (
-                        crate.items![Math.floor(Math.random() * crate.items!.length)]
-                    ));
-                });
-            }
+const Game = ({ id, users, crate, state, mode, slots }: IGameProps) => {
+  const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>(
+    {}
+  );
 
-            setUserItems(itemsForUsers);
-        };
+  useEffect(() => {
+    const generateItemsForUsers = () => {
+      const itemsForUsers: { [key: string]: ICaseSkin[] } = {};
 
-        generateItemsForUsers();
-    }, [users, crate]);
+      if (crate?.skins?.length) {
+        users.forEach((user) => {
+          if (user.displayName)
+            itemsForUsers[user.displayName] = Array.from(
+              { length: 40 },
+              () =>
+                crate.skins![Math.floor(Math.random() * crate.skins!.length)]
+            );
+        });
+      }
 
-    return (
-        <div className={`battle-game mode-${mode}`}>
-            {
-                users && Array.from({ length: slots }, (_, index) => {
-                    const user = users[index] ? users[index] : undefined;
+      setUserItems(itemsForUsers);
+    };
 
-                    return (
-                        <React.Fragment key={`spinner-${index}`}>
-                            <Spinner
-                                items={user?.display_name ? userItems[user?.display_name] as IBattleItems[] : []}
-                                winning_item={user?.winning_item as IBattleItems}
-                                user={user as IBattleUser} total_won={user?.total_won as string}
-                            />
-                        </React.Fragment>
-                    )
-                })
-            }
-            <Image src={`/assets/img/games/battles/spinner-seperator-${mode === '2v2' ? 5 : slots}.png`} alt="Seperator" className="spinner-seperator" width={327} height={327}/>
-        </div>
-    );
+    generateItemsForUsers();
+  }, [users, crate]);
+
+  return (
+    <div className={`battle-game mode-${mode}`}>
+      {users &&
+        Array.from({ length: slots }, (_, index) => {
+          const user = users[index] ? users[index] : undefined;
+
+          return (
+            <React.Fragment key={`spinner-${index}`}>
+              <Spinner
+                items={
+                  user?.displayName
+                    ? (userItems[user?.id] as ICaseSkin[])
+                    : []
+                }
+                winning_item={user?.winning_item as ICaseSkin}
+                user={user as IBattleTeam}
+                total_won={user?.total_won as string}
+              />
+            </React.Fragment>
+          );
+        })}
+      <Image
+        src={`/assets/img/games/battles/spinner-seperator-${
+          mode === "2v2" ? 5 : slots
+        }.png`}
+        alt="Seperator"
+        className="spinner-seperator"
+        width={327}
+        height={327}
+      />
+    </div>
+  );
+};
+
+interface IGameProps {
+  id: string;
+  users: IBattleTeam[];
+  crate: ICase;
+  state: string;
+  mode: string;
+  slots: number;
 }
 
-export default Game;
+export { Game };

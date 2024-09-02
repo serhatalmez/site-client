@@ -11,8 +11,6 @@
   margin-bottom: 12px;
   position: relative;
 
-
-
   &:before {
     content: '';
     position: absolute;
@@ -26,7 +24,7 @@
     border-radius: 8px;
   }
 
-  > div  {
+  >div {
     z-index: 1;
   }
 
@@ -45,12 +43,13 @@
     color: $mainFontColor;
     font-size: 14px;
     font-weight: 800;
-    font-family: "Montserrat", sans-serif;
+
     text-transform: capitalize;
 
     svg {
       width: 12px;
       height: 12px;
+
       path {
         fill: $primaryColor;
         transform: scale(0.5);
@@ -74,20 +73,25 @@
       .swords {
         width: 16px;
         height: 16px;
+
         path {
           fill: #E9B956;
         }
       }
     }
   }
+
   .scoped-avatar {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #E9B956;
     border-radius: 50%;
     width: 48px;
     height: 48px;
+
+    &.avatar-border {
+      border: 1px solid #E9B956;
+    }
 
     .avatar {
       width: 40px;
@@ -95,13 +99,15 @@
       border-radius: 50%;
       overflow: hidden;
     }
+
+
   }
 
   .buttons {
     display: flex;
     gap: 12px;
 
-    > div {
+    >div {
       width: 100%;
     }
 
@@ -112,7 +118,6 @@
 
       .button {
         font-weight: 600;
-        font-family: "Montserrat", sans-serif;
         font-size: 15px;
 
 
@@ -168,7 +173,7 @@
     width: 100%;
     gap: 8px;
 
-    > span {
+    >span {
       display: flex;
       align-items: center;
       justify-content: start;
@@ -177,9 +182,9 @@
       text-align: left;
       color: $secondaryFontColor;
       font-size: 13.5px;
-      font-family: "Montserrat", sans-serif;
 
-      > img {
+
+      >img {
         margin-bottom: 3px;
       }
 

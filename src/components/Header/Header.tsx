@@ -6,6 +6,8 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { Button } from "@/components/Button";
 
@@ -19,7 +21,8 @@ import "@/components/Header/Header.scss";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, showSidebar, setShowSidebar, toggleModal } = useAppContext();
+  const { me, showSidebar, setShowSidebar } = useAppContext();
+  const { toggleModal } = useModalContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -131,7 +134,7 @@ const Header = () => {
             </Link>
             <a
               onClick={() => {
-                toggleModal("REEDEM_AFFILIATE", "open");
+                toggleModal(EModalType.REDEEM_AFFILIATE, "open");
               }}
             >
               <li className="color-green">REDEEM CODE</li>
@@ -241,7 +244,7 @@ const Header = () => {
                 <div
                   className="user"
                   onClick={() => {
-                    toggleModal("PROFILE", "open");
+                    toggleModal(EModalType.PROFILE, "open");
                   }}
                 >
                   <div>

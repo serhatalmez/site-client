@@ -20,19 +20,12 @@ import { isBrowser } from "@/utils/isBrowser";
 const AppContext = createContext<IAppContextProps>({
   me: null,
   showSidebar: false,
-  openedModals: {},
   isSiteLoading: true,
-  sumsubToken: null,
-  affiliateCode: null,
-  setAffiliateCode: () => {},
   setShowSidebar: () => {},
   setMe: () => {},
   setUserSettings: async () => {},
   logout: () => {},
   setAccessToken: () => {},
-  toggleModal: () => {},
-  modalData: null,
-  setModalData: () => {},
   useAffiliate: async () => {},
 });
 
@@ -42,11 +35,7 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [accessToken, setAccessToken] = useState<string | null>(
     isBrowser() ? localStorage.getItem("a_token") : null
   );
-  const [openedModals, setOpenedModals] = useState<Record<string, boolean>>({});
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
-  const [sumsubToken, setSumsubToken] = useState<string | null>(null);
-  const [modalData, setModalData] = useState<any>(null);
-  const [affiliateCode, setAffiliateCode] = useState<string | null>(null);
 
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
@@ -57,30 +46,6 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
       ...updatedUser.data,
       wallet: me.wallet,
     });
-  };
-
-  const toggleModal = (name: string, action?: "open" | "close", data?: any) => {
-    const currentModal = openedModals[name] === true;
-
-    setModalData(data);
-
-    if (action === "open") {
-      setOpenedModals({
-        ...openedModals,
-        [name]: true,
-      });
-    } else if (action === "close") {
-      setModalData(null);
-      setOpenedModals({
-        ...openedModals,
-        [name]: false,
-      });
-    } else {
-      setOpenedModals({
-        ...openedModals,
-        [name]: !currentModal,
-      });
-    }
   };
 
   const useAffiliate = async (code: string) => {
@@ -115,17 +80,17 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
       }
     };
 
-    const handleKycRequired = ({ token }: { token: string }) => {
-      setSumsubToken(token);
-      toggleModal("KYC", "open");
-    };
+    // const handleKycRequired = ({ token }: { token: string }) => {
+
+    //   toggleModal("KYC", "open");
+    // };
 
     socket.on("user:notify:newBalance", handleNewBalance);
-    socket.on("user:kyc:required", handleKycRequired);
+    // socket.on("user:kyc:required", handleKycRequired);
 
     return () => {
       socket.off("user:notify:newBalance");
-      socket.off("user:kyc:required");
+      // socket.off("user:kyc:required");
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me]);
@@ -135,19 +100,12 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
       value={{
         me,
         showSidebar,
-        openedModals,
         isSiteLoading,
-        sumsubToken,
-        affiliateCode,
-        setAffiliateCode,
         setShowSidebar,
         setUserSettings,
         setMe,
         logout,
         setAccessToken,
-        toggleModal,
-        modalData,
-        setModalData,
         useAffiliate,
       }}
     >

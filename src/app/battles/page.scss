@@ -6,7 +6,7 @@
   flex-direction: column;
   padding: 0px 12px;
 
-  > div {
+  >div {
     width: 100%;
     max-width: 1279px;
   }
@@ -29,10 +29,9 @@
       height: 52px;
       border-radius: 4px;
 
-      > span {
+      >span {
         font-size: 20px;
         font-weight: 900 !important;
-        font-family: "Montserrat", sans-serif;
       }
     }
 
@@ -44,16 +43,20 @@
       .scoped-dropdown-class {
         height: 52px;
 
+
         button {
           height: 52px;
         }
       }
+
       a button {
         height: 52px;
         color: $mainFontColor;
       }
+
     }
   }
+
   .seperator {
     height: 1px;
     width: 100%;
@@ -62,6 +65,5 @@
     margin: 24px 0px;
   }
 
-  .battles-list {
-  }
+  .battles-list {}
 }

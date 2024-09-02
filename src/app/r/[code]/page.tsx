@@ -4,18 +4,19 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { useAppContext } from "@/contexts/AppContext";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 const AffiliateCodePage = () => {
   const { code } = useParams<{ code: string }>();
   const router = useRouter();
 
-  const { toggleModal, setAffiliateCode } = useAppContext();
+  const { toggleModal } = useModalContext();
 
   useEffect(() => {
-    setAffiliateCode(code);
-
-    toggleModal("REEDEM_AFFILIATE", "open");
+    toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
+      code,
+    });
 
     router.push("/");
   }, [code]);

@@ -1,7 +1,7 @@
 import { UserProfile } from "@/components/Modals/UserProfile";
 import { KYC } from "@/components/Modals/KYC";
-import { CaseSelector } from "@/components/Modals/CaseSelector";
-import { UseAffiliate } from "@/components/Modals/UseAffiliate";
+import { CaseSelector } from "@/app/battles/create/components/CaseSelector";
+import { RedeemAffiliate } from "@/components/Modals/RedeemAffiliate";
 
 const Modals = () => {
   return (
@@ -9,7 +9,7 @@ const Modals = () => {
       <CaseSelector />
       <UserProfile />
       <KYC />
-      <UseAffiliate />
+      <RedeemAffiliate />
     </>
   );
 };

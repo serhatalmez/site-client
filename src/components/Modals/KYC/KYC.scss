@@ -1,5 +1,4 @@
 @import "@/styles/_variables.scss";
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap");
 
 @keyframes anim-popup-comp {
     0% {
@@ -164,7 +163,6 @@
     }
 
     .statistics-content {
-        font-family: "Montserrat", sans-serif;
         font-weight: 700;
         color: #ffffff;
         padding: 20px;
@@ -232,7 +230,6 @@
     // New styles for TransactionTable
     .transaction-table {
         width: 100%;
-        font-family: "Montserrat", sans-serif;
         font-weight: 700;
         padding: 0 35px; // Horizontal padding
 
@@ -295,7 +292,6 @@
                 padding: 10px 20px;
                 cursor: pointer;
                 border-radius: 4px;
-                font-family: "Montserrat";
                 font-weight: 700;
 
                 &:hover {

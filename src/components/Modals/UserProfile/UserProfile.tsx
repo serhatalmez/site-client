@@ -10,6 +10,10 @@ import { useAppContext } from "@/contexts/AppContext";
 
 import { Modal } from "@/components/Modal";
 
+import { Settings } from "@/components/Modals/UserProfile/Settings";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+
 import { Button } from "@/components/Button";
 import { ITradeURLForm } from "@/features/user/types";
 import { LevelArea } from "@/components/LevelArea";
@@ -32,8 +36,10 @@ import { LevelBarCard } from "@/components/LevelBar/LevelBar";
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
 
-  const { me, openedModals, toggleModal, logout, setUserSettings } =
-    useAppContext();
+  const { me, logout, setUserSettings } = useAppContext();
+
+  const { openedModals, toggleModal } = useModalContext();
+
   const {
     register,
     handleSubmit,
@@ -75,7 +81,7 @@ const UserProfile = () => {
       name: "GAME BETS",
       component: () => <GameTransactionTable />,
     },
-    { name: "SETTINGS", component: () => <div>Settings Content</div> },
+    { name: "SETTINGS", component: () => <Settings /> },
   ];
 
   const findMyTradeUrl = () => {
@@ -92,8 +98,9 @@ const UserProfile = () => {
   return (
     <Modal
       className="scoped-class-modal-player-profile"
-      isOpen={openedModals["PROFILE"] === true}
-      onClose={() => toggleModal("PROFILE", "close")}
+      isOpen={openedModals.PROFILE === true}
+      onClose={() => toggleModal(EModalType.PROFILE, "close")}
+      title={"Profile"}
     >
       <h3 style={{ marginLeft: "20px" }}>PROFILE</h3>
 
