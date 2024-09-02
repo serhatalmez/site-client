@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 import Image from "next/image";
-import { CashierTransaction } from "@/contexts/UserContext/types";
-import { useProfileContext } from "@/contexts/UserContext/UserContext";
+import { CashierTransaction } from "@/contexts/ProfileContext/types";
+import { useProfileContext } from "@/contexts/ProfileContext";
 import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
 
 const CashierTransactionTable: React.FC = () => {

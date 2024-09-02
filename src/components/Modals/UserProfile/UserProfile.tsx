@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { useForm } from "react-hook-form";
 
-import { ProfileContextProvider } from "@/contexts/UserContext/UserContext";
+import { ProfileContextProvider } from "@/contexts/ProfileContext";
 import { useAppContext } from "@/contexts/AppContext";
 
 import { Modal } from "@/components/Modal";
@@ -102,10 +102,6 @@ const UserProfile = () => {
       onClose={() => toggleModal(EModalType.PROFILE, "close")}
       title={"Profile"}
     >
-      <h3 style={{ marginLeft: "20px" }}>PROFILE</h3>
-
-      <div className="splitter"></div>
-
       <ProfileContextProvider>
         <div className="profile-header">
           <div className="profile-userarea">

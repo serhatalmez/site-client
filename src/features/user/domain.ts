@@ -4,6 +4,7 @@ import { ISetSettings, IUser } from "@/features/user/types";
 
 import { APIResponse } from "@/types/api";
 
+
 const getMe = async () => {
   return (await api.get<APIResponse<IUser>>("user/me")).data;
 };
@@ -24,5 +25,6 @@ const useAffiliate = async (code: string) => {
     })
   ).data;
 };
+
 
 export { getMe, logout, setSettinngs, useAffiliate };

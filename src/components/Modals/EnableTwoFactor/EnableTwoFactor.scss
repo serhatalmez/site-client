@@ -1,0 +1,16 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-modal-enable-two-factor {
+    .m-modal-container {
+        width: 400px;
+        background: $bgPrimaryColor !important;
+        transform: translateX(-50%);
+        top: 50%;
+        height: 80%;
+
+        &::after {
+            background: $secondaryFontColor !important;
+        }
+    }
+
+}

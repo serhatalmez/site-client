@@ -19,7 +19,7 @@
     width: 730px;
     background: $bgPrimaryColor !important;
     transform: translateX(-50%);
-    top: 100px;
+    top: 40px;
 
     @include minmd {
       animation: anim-popup-comp 0.25s linear forwards !important;
@@ -102,7 +102,7 @@
         display: flex;
         justify-content: space-between;
 
-        > button {
+        >button {
           height: 30px;
         }
       }

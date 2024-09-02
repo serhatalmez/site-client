@@ -11,49 +11,55 @@ const ModalContext = createContext<IModalContextProps>({
     [EModalType.PROFILE]: false,
     [EModalType.CASE_SELECTOR]: false,
     [EModalType.KYC]: false,
+    [EModalType.ENABLE_TWO_FACTOR]: false,
   },
   toggleModal: () => {},
   data: {
     [EModalType.REDEEM_AFFILIATE]: {
       code: "",
     },
+    [EModalType.KYC]: {
+      token: "",
+    },
   },
 });
 
 const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const [openedModals, setOpenedModals] = useState<Record<EModalType, boolean>>(
-    {
-      [EModalType.REDEEM_AFFILIATE]: false,
-      [EModalType.PROFILE]: false,
-      [EModalType.CASE_SELECTOR]: false,
-      [EModalType.KYC]: false,
-    }
-  );
+  const initalOpenedModals = {
+    [EModalType.REDEEM_AFFILIATE]: false,
+    [EModalType.PROFILE]: false,
+    [EModalType.CASE_SELECTOR]: false,
+    [EModalType.KYC]: false,
+    [EModalType.ENABLE_TWO_FACTOR]: false,
+  };
+
+  const [openedModals, setOpenedModals] =
+    useState<Record<EModalType, boolean>>(initalOpenedModals);
 
   const [data, setData] = useState<IModalData>({
     [EModalType.REDEEM_AFFILIATE]: {
       code: "",
+    },
+    [EModalType.KYC]: {
+      token: "",
     },
   });
 
   const toggleModal = (
     key: EModalType,
     action?: "open" | "close",
-    data?: any
+    _data?: any
   ) => {
     const currentModal = openedModals[key] === true;
     let state =
       action === "open" ? true : action === "close" ? false : !currentModal;
 
-    setOpenedModals({
-      ...openedModals,
-      [key]: state,
-    });
+    setOpenedModals({ ...initalOpenedModals, [key]: state });
 
-    if (data) {
+    if (_data) {
       setData({
         ...data,
-        [key]: data,
+        [key]: _data,
       });
     }
   };

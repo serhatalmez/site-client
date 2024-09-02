@@ -3,9 +3,12 @@ import { api } from "@/config/api";
 import {
   CashierTransaction,
   GameTransaction,
-} from "@/contexts/UserContext/types";
+} from "@/contexts/ProfileContext/types";
 
 import { APIResponse } from "@/types/api";
+
+import { EKYCLevel } from "@/features/profile/constants";
+import { IKYCStatus } from "./types";
 
 const getGameTransactions = async () => {
   return (
@@ -21,4 +24,19 @@ const getCashierTransactions = async () => {
   ).data;
 };
 
-export { getGameTransactions, getCashierTransactions };
+const getSumsubToken = async (level: EKYCLevel) => {
+  return await api.get<APIResponse<string>>(
+    `/user/me/kyc-token?level=${level}`
+  );
+};
+
+const getKYCStatus = async () => {
+  return await api.get<APIResponse<IKYCStatus>>("/user/me/kyc-status");
+};
+
+export {
+  getGameTransactions,
+  getCashierTransactions,
+  getSumsubToken,
+  getKYCStatus,
+};

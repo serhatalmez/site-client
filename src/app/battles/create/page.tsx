@@ -7,7 +7,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/Button";
 
-import Toggle from "@/components/Toggle/Toggle";
+import { Toggle } from "@/components/Toggle";
 
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
@@ -28,7 +28,7 @@ import {
 } from "@/features/battles/constants";
 
 import "@/app/battles/create/page.scss";
-
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 const CreateBattle = () => {
   const { selectedCases, setSelectedCases, createBattle } = useBattleContext();
@@ -214,7 +214,7 @@ const CreateBattle = () => {
       <div className="battle-cases">
         <div
           className="add-case"
-          onClick={() => toggleModal("CaseSelector", "open")}
+          onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
         >
           <Button>
             <PlusIcon />

@@ -4,6 +4,9 @@ interface IModalData {
   [EModalType.REDEEM_AFFILIATE]: {
     code: string;
   };
+  [EModalType.KYC]: {
+    token: string;
+  };
 }
 
 interface IModalContextProps {
