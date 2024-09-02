@@ -82,7 +82,7 @@ const RedeemAffiliate = () => {
             />
             <span className="gradient-primary">0.5</span> for free.
           </p>
-          <p className="muted m-0 mb-1">Can only be redeemed once.</p>
+          <p className="muted m-0 mb-1 mt-2">Can only be redeemed once.</p>
         </div>
 
         <Button
