@@ -18,10 +18,16 @@ import { Statistics } from "@/components/Modals/UserProfile/Statistics";
 import GameTransactionTable from "./Tables/GameTransactionsTable";
 import CashierTransactionTable from "./Tables/CashierTransactionsTable";
 
-import { getLevelFromXP, getProgressPercentage } from "@/utils/level";
+import {
+  getCurrentRank,
+  getLevelFromXP,
+  getNextRank,
+  getProgressPercentage,
+  getNextTierXP,
+} from "@/utils/level";
 
 import "@/components/Modals/UserProfile/UserProfile.scss";
-import { LevelBar } from "@/components/LevelBar/LevelBar";
+import { LevelBarCard } from "@/components/LevelBar/LevelBar";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
@@ -39,9 +45,12 @@ const UserProfile = () => {
     },
   });
 
-  const level = getLevelFromXP(me?.xp || 1);
-  const progress = getProgressPercentage(me?.xp || 1);
-
+  const currentXP = me?.xp || 1;
+  const level = getLevelFromXP(currentXP);
+  const maxXP = getNextTierXP(currentXP);
+  const progress = getProgressPercentage(currentXP);
+  const currentRankname = getCurrentRank(currentXP) || "";
+  const nextRankname = getNextRank(currentXP) || "";
   useEffect(() => {
     if (!me) return;
 
@@ -86,7 +95,8 @@ const UserProfile = () => {
       isOpen={openedModals["PROFILE"] === true}
       onClose={() => toggleModal("PROFILE", "close")}
     >
-      <h3>PROFILE</h3>
+      <h3 style={{ marginLeft: "20px" }}>PROFILE</h3>
+
       <div className="splitter"></div>
 
       <ProfileContextProvider>
@@ -112,7 +122,14 @@ const UserProfile = () => {
 
           <div className="profile-header-content">
             <div className="level-bar">
-              <LevelBar progress={progress} rank={level} currentxp={me.xp} />
+              <LevelBarCard
+                progress={progress}
+                rank={level}
+                currentxp={me.xp}
+                currentRankname={currentRankname}
+                nextRankname={nextRankname}
+                maxXP={maxXP}
+              />
             </div>
             <div className="input-group gradient-border">
               <label className="gradient-border">Your Trade URL</label>
@@ -124,10 +141,6 @@ const UserProfile = () => {
             </div>
 
             <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
-              <Button onClick={findMyTradeUrl}>
-                <span>Find Trade URL Here</span>
-              </Button>
-
               <Button
                 loading={isSubmitting}
                 buttonType="submit"
@@ -135,6 +148,9 @@ const UserProfile = () => {
                 disabled={isSubmitting}
               >
                 Set Trade URL
+              </Button>
+              <Button onClick={findMyTradeUrl}>
+                <span>Find Trade URL Here</span>
               </Button>
             </form>
           </div>

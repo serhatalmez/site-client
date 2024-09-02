@@ -1,4 +1,5 @@
 @import "@/styles/_variables.scss";
+
 .levelbar-container {
   position: relative;
   width: 100%;
@@ -40,11 +41,18 @@
       no-repeat;
   border-top-left-radius: 6px;
 }
+
 .rank {
   color: $mainFontColor;
   font-weight: bold;
   font-size: 16px;
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+
+  .rank-text {
+    margin-left: 8px;
+  }
 }
 
 .levelbar {
@@ -62,16 +70,25 @@
   transition: width 0.3s ease;
 }
 
-.xp-info {
+.xp-info-container {
   display: flex;
-  justify-content: space-between;
-  color: $secondaryFontColor;
-  font-size: 12px;
+  align-items: center;
   margin-top: 4px;
 }
 
-.next-rank {
+.xp-info {
   color: $secondaryFontColor;
   font-size: 12px;
-  align-self: flex-end;
+  margin-right: 12px;
+}
+
+.next-rank {
+  display: flex;
+  align-items: center;
+  color: $secondaryFontColor;
+  font-size: 12px;
+
+  img {
+    margin-right: 4px;
+  }
 }

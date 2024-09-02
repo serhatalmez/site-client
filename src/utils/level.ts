@@ -27,4 +27,28 @@ const getProgressPercentage = (experience: number) => {
   );
 };
 
-export { getLevelFromXP, getProgressPercentage };
+const getCurrentRank = (experience: number) => {
+  const level = getLevelFromXP(experience);
+  return level > 0 ? levels[level - 1].Tier : null;
+};
+
+const getNextRank = (experience: number) => {
+  const level = getLevelFromXP(experience);
+  return level < levels.length ? levels[level].Tier : null;
+};
+
+const getNextTierXP = (experience: number): number => {
+  const currentLevel = getLevelFromXP(experience);
+
+  if (currentLevel === levels.length) {
+    return 0;
+  }
+  return levels[currentLevel].XP;
+};
+export {
+  getLevelFromXP,
+  getProgressPercentage,
+  getCurrentRank,
+  getNextRank,
+  getNextTierXP,
+};

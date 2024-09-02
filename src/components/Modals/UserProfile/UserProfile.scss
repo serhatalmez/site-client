@@ -13,15 +13,13 @@
     transform: translateX(-50%) scale(1);
   }
 }
-.h3 {
-  padding-left: 2 00px;
-}
+
 .scoped-class-modal-player-profile {
   .m-modal-container {
-    width: 1028px;
+    width: 730px;
     background: $bgPrimaryColor !important;
     transform: translateX(-50%);
-    top: 50px;
+    top: 100px;
 
     @include minmd {
       animation: anim-popup-comp 0.25s linear forwards !important;
@@ -33,7 +31,7 @@
   }
 
   .profile-header {
-    padding: 34px 78px;
+    padding: 22px 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -41,7 +39,7 @@
     .profile-userarea {
       display: flex;
       flex-direction: column;
-      margin-right: 60px;
+      margin-right: 22px;
 
       .user-pp {
         border-radius: 8px !important;
@@ -105,7 +103,7 @@
         justify-content: space-between;
 
         > button {
-          height: 42px;
+          height: 30px;
         }
       }
     }
