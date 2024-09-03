@@ -27,7 +27,7 @@ const createBattle = async (
   mode: EBattleMode
 ) => {
   return (
-    await api.post<APIResponse<ICase>>("/cases/create-battle", {
+    await api.post<APIResponse<ICase>>("/cases/battle/create", {
       cases,
       playerMode,
       mode,
@@ -37,9 +37,15 @@ const createBattle = async (
 
 const joinBattle = async (id: string, seat: number) => {
   return (
-    await api.post<APIResponse<ICaseBattle>>(`/cases/join-battle/${id}`, {
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join/${id}`, {
       seat,
     })
+  ).data;
+};
+
+const callBots = async (id: string) => {
+  return (
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots/${id}`)
   ).data;
 };
 
@@ -49,4 +55,5 @@ export {
   getBattleWithId,
   createBattle,
   joinBattle,
+  callBots,
 };

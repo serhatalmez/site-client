@@ -11,6 +11,7 @@ import {
   getActiveBattles as getActiveBattlesDomain,
   getBattleWithId,
   joinBattle as joinBattleDomain,
+  callBots as callBotsDomain,
 } from "@/features/battles/domain";
 
 import { ICase, ICreateBattleCase } from "@/features/battles/types";
@@ -31,6 +32,7 @@ const BattleContext = createContext<IBattleContextProps>({
     return null;
   },
   joinBattle: async () => {},
+  callBots: async () => {},
 });
 
 const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -66,16 +68,21 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     joinBattleDomain(id, seat);
   };
 
+  const callBots = async (id: string) => {
+    callBotsDomain(id);
+  };
+
   return (
     <BattleContext.Provider
       value={{
-        selectedCases,
+        selectedCases: selectedCases.filter((_case) => _case.amount),
         setSelectedCases,
         getCases,
         getBattle,
         createBattle,
         getActiveBattles,
         joinBattle,
+        callBots,
       }}
     >
       {children}

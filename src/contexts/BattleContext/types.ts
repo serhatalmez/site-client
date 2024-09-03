@@ -19,6 +19,7 @@ interface IBattleContextProps {
   getActiveBattles: () => Promise<ICaseBattle[]>;
   getBattle: (id: string) => Promise<ICaseBattle | null>;
   joinBattle: (id: string, seat: number) => Promise<void>;
+  callBots: (id: string) => Promise<void>;
 }
 
 export type { IBattleContextProps };

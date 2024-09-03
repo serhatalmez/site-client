@@ -38,7 +38,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [lastTile, setLastTile] = useState<number>(0);
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
 
-  const { joinBattle } = useBattleContext();
+  const { joinBattle, callBots } = useBattleContext();
 
   if (!user?.displayName) user = undefined;
 
@@ -46,7 +46,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const isRolling = state === "FINISHED";
 
   const onJoinOrCallBots = () => {
-    joinBattle(battleId, seat);
+    if (isSelf) {
+      callBots(battleId);
+    } else {
+      joinBattle(battleId, seat);
+    }
   };
 
   const spin = (result: any) => {

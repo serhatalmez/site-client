@@ -11,7 +11,7 @@ import EyeIcon from "@/assets/icons/eye.svg";
 import BattlesIcon from "@/assets/icons/battles.svg";
 import { ICaseBattle } from "@/features/battles/types";
 import { EBattlePlayerMode } from "@/features/battles/constants";
-import Loader from "@/app/battles/components/Loader/Loader"
+import Loader from "@/app/battles/components/Loader/Loader";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
   const users = battle.users.flat();
@@ -51,7 +51,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                   />
                 </svg>
               )}
-              <div className={`scoped-avatar ${user && 'avatar-border'}`}>
+              <div className={`scoped-avatar ${user && "avatar-border"}`}>
                 {user ? (
                   <Image
                     src={user.avatar}
@@ -61,7 +61,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                     height={32}
                   />
                 ) : (
-                  <Loader type="list"/>
+                  <Loader type="list" />
                 )}
               </div>
             </div>
@@ -70,7 +70,11 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       </div>
       <div className="cases">
         <Cases
-          battle={{ currentRound: battle.currentRound, cases: battle.cases }}
+          battle={{
+            currentRound:
+              battle.state === "PREPARING" ? 0 : battle.currentRound,
+            cases: battle.cases,
+          }}
           selector={true}
         />
       </div>
