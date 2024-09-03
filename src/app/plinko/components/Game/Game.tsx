@@ -5,7 +5,7 @@ import "@/app/roulette/components/Game/Game.scss";
 const Game = () => {
   return (
     <div className="scoped-class-pages-games-plinko-game">
-      <Screen />
+      <Screen />z
     </div>
   );
 };

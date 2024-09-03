@@ -9,7 +9,7 @@ const nextConfig = {
 
     return config;
   },
-  reactStrictMode: true,
+  reactStrictMode: false, // ENABLE FOR PRODUCTION
   images: {
     domains: [
       "avatars.steamstatic.com",

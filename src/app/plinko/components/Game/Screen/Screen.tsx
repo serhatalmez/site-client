@@ -1,329 +1,229 @@
-import React, { useEffect, useRef, useState } from "react";
+"use client";
 
-import { Bets } from "@/app/plinko/components/Game/Bets/Bets";
-
+import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import { Application, Assets, Graphics, GraphicsContext, Sprite } from "pixi.js";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
+import { Bets } from "@/app/plinko/components/Game/Bets";
 
-// Define the types for Ball, PegPosition, and PayoutPosition
-type Ball = {
-  x: number;
-  y: number;
-  speed: number;
-  targetPayoutIndex: number;
-  despawnTimer: number | null;
-  bouncing?: boolean;
-  targetX?: number;
-};
-
-type PegPosition = {
-  x: number;
-  y: number;
-};
-
-type PayoutPosition = {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  color: string;
-  textColor: string;
-  text: string;
-};
+const CANVAS_WIDTH = 1444;
+const CANVAS_HEIGHT = 1008;
+const PEG_SPACING_X = 80;
+const PEG_SPACING_Y = 56;
+const PEG_RADIUS = 8;
+const PEG_Y_OFFSET = 80;
+const PADDING = 0;
 
 const Screen: React.FC = () => {
-  const [canvasWidth] = useState<number>(2400);
-  const [canvasHeight] = useState<number>(1800);
-  const [payoutRowHeight] = useState<number>(38);
-  const [pegRadius] = useState<number>(12);
-  const [pegSpacing] = useState<number>(65);
-  const [ballRadius] = useState<number>(24);
-  const [ballBounceHeight] = useState<number>(40);
-  const [payouts] = useState<number[]>([
-    24, 12, 7, 2, 1.5, 1.12, 1.02, 0.52, 0.52, 0.52, 1.02, 1.12, 1.5, 2, 7, 12,
-    24,
-  ]);
-  const [balls, setBalls] = useState<Ball[]>([]);
-  const [latestDropped, setLatestDropped] = useState<number[]>([]);
-  const [ballSpeed] = useState<number>(5);
-  const [highlightedPayout, setHighlightedPayout] = useState<number | null>(
-    null
-  );
-  const [payoutPositions, setPayoutPositions] = useState<PayoutPosition[]>([]);
-  const [pegPositions, setPegPositions] = useState<PegPosition[]>([]);
+  const pixiContainerRef = useRef<HTMLDivElement>(null);
+  const appRef = useRef<Application | null>(null);
+  const [selectedMode, setSelectedMode] = useState("normal");
+  const [selectedRows, setSelectedRows] = useState(16);
 
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
+  const multiplier = useMemo(() => ({
+    cursed: {
+      8: [3, 0.225, 0.125, 0.05, 0],
+      10: [3, 0.35, 0.2, 0.2, 0.15, 0],
+      12: [3, 0.5, 0.2, 0.2, 0.2, 0.15, 0.1],
+      14: [3, 0.5, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1],
+      16: [3, 0.6, 0.35, 0.35, 0.25, 0.2, 0.15, 0.1, 0.1],
+    },
+    fiftyfifty: {
+      8: [1.8, 0, 2, 0, 2],
+      10: [1.79, 0, 2, 0, 2, 0],
+      12: [1.77, 0, 2, 0, 2, 0, 2],
+      14: [1.75, 0, 2, 0, 2, 0, 2, 0],
+      16: [1.73, 0, 2, 0, 2, 0, 2, 0, 2],
+    },
+    normal: {
+      8: [0.38, 0.67, 1.25, 2.88, 12.5],
+      10: [0.38, 0.58, 1.34, 1.92, 4.8, 21.1],
+      12: [0.29, 0.58, 1.06, 1.92, 3.84, 10.6, 31.7],
+      14: [0.19, 0.48, 0.96, 1.82, 3.84, 6.72, 14.4, 55.6],
+      16: [0.29, 0.48, 0.96, 1.44, 2.88, 4.8, 9.6, 39.3, 105.5],
+    },
+  }), []);
+
+  const payouts = useMemo(() => {
+    const modeMultipliers = multiplier[selectedMode][selectedRows];
+    return [...modeMultipliers.slice(1).reverse(), ...modeMultipliers];
+  }, [selectedMode, selectedRows, multiplier]);
+
+  const { scale, offsetX, offsetY, scaledPegSpacingX, scaledPegSpacingY, scaledPegRadius } = useMemo(() => {
+    const totalHeight = (selectedRows - 1) * PEG_SPACING_Y + PEG_Y_OFFSET - 64;
+    const maxRowWidth = (selectedRows + 1) * PEG_SPACING_X + 64;
+    const availableWidth = CANVAS_WIDTH - 2 * PADDING;
+    const availableHeight = CANVAS_HEIGHT - 2 * PADDING;
+    const scaleX = availableWidth / maxRowWidth;
+    const scaleY = availableHeight / totalHeight;
+    const scale = Math.min(scaleX, scaleY);
+
+    return {
+      scale,
+      offsetX: PADDING + (availableWidth - maxRowWidth * scale) / 2,
+      offsetY: PADDING + (availableHeight - totalHeight * scale) / 2,
+      scaledPegSpacingX: PEG_SPACING_X * scale,
+      scaledPegSpacingY: PEG_SPACING_Y * scale,
+      scaledPegRadius: PEG_RADIUS * scale,
+    };
+  }, [selectedRows]);
+
+  const renderPegs = useCallback(() => {
+    if (!appRef.current?.stage) return;
+
+    const pegContext = new GraphicsContext();
+    const pegs = [];
+
+    for (let i = selectedRows - 1; i >= 0; i--) {
+      const pegsInRow = selectedRows + 2 - i;
+      const rowWidth = (pegsInRow - 1) * scaledPegSpacingX;
+      const rowOffsetX = offsetX + (CANVAS_WIDTH - 2 * PADDING - rowWidth) / 2;
+      const yPos = offsetY + (selectedRows - 1 - i) * scaledPegSpacingY;
+
+      const row = [];
+      for (let j = 0; j < pegsInRow; j++) {
+        const xPos = rowOffsetX + j * scaledPegSpacingX;
+        pegContext.circle(xPos, yPos, scaledPegRadius).fill(0xffffff);
+        row.push({ x: xPos, y: yPos });
+      }
+      pegs.push(row);
+    }
+
+    appRef.current?.stage.addChild(new Graphics(pegContext));
+    return pegs;
+  }, [selectedRows, offsetX, offsetY, scaledPegSpacingX, scaledPegSpacingY, scaledPegRadius]);
+
+  const renderPayouts = useCallback(() => {
+    if (!appRef.current?.stage) return;
+
+    const payoutContext = new GraphicsContext();
+    const pegsInRow = selectedRows + 2;
+    const rowWidth = (pegsInRow - 1) * scaledPegSpacingX;
+    const rowOffsetX = offsetX + (CANVAS_WIDTH - 2 * PADDING - rowWidth) / 2;
+
+    payouts.forEach((payout, index) => {
+      payoutContext
+          .rect(
+              index * scaledPegSpacingX + rowOffsetX,
+              CANVAS_HEIGHT - 50,
+              scaledPegSpacingX - 1,
+              20
+          )
+          .fill(0xffffff);
+    });
+
+    appRef.current?.stage.addChild(new Graphics(payoutContext));
+  }, [payouts, selectedRows, offsetX, scaledPegSpacingX]);
+
+  const dropBall = useCallback(async (result: number) => {
+    if (!appRef.current?.stage) return;
+
+    const ballTexture = await Assets.load("/assets/img/games/plinko/ball.svg");
+    const ballSprite = new Sprite(ballTexture);
+
+    ballSprite.anchor.set(0.5);
+    ballSprite.x = CANVAS_WIDTH / 2;
+    ballSprite.y = 20;
+
+    appRef.current?.stage.addChild(ballSprite);
+
+    const path = [];
+    let animatedPath = []
+    let currentRow = 0;
+    // let currentIndex = result < selectedRows + 2 ? (result + (Math.random() < 0.5 ? 1 : 0)) : result - (Math.random() < 0.5 ? 1 : 0);
+    let currentIndex = result - (Math.random() < 0.5 ? 1 : 0);
+
+    while (currentRow < selectedRows) {
+      path.push({ row: currentRow, index: currentIndex });
+      const direction = Math.random() < 0.5 ? -1 : 0;
+      currentIndex = Math.max(0, Math.min(currentIndex + direction, selectedRows - currentRow));
+      currentRow++;
+    }
+
+    path.forEach(({ row, index }) => {
+      const pegsInRow = selectedRows + 2 - row;
+      const rowWidth = (pegsInRow - 1) * scaledPegSpacingX;
+      const rowOffsetX = (CANVAS_WIDTH - 2 * PADDING - rowWidth) / 2;
+      const yPos = offsetY + (selectedRows - 1 - row) * scaledPegSpacingY;
+      const xPos = rowOffsetX + index * scaledPegSpacingX;
+      animatedPath.push({ x: xPos, y: yPos });
+      // const dot = new GraphicsContext();
+      // dot.circle(xPos, yPos, scaledPegRadius).fill(0xff0000);
+      // appRef.current?.stage.addChild(new Graphics(dot));
+
+    });
+
+    
+
+
+
+    // use animatedPath and ticker to animate the ball falling on each peg
+
+    console.log("Calculated path:", animatedPath);
+    console.log("Result:", path);
+  }, [selectedRows, offsetY, scaledPegSpacingX, scaledPegSpacingY, scaledPegRadius]);
 
   useEffect(() => {
-    const ctx = canvasRef.current?.getContext("2d", {
-      premultipliedAlpha: false,
-    });
+    const initApp = async () => {
+      if (!pixiContainerRef.current) return;
 
-    if (ctx) {
-      // @ts-ignore: roundRect may not be available in all browsers
-      ctxRef.current = ctx;
-    }
+      const app = new Application();
+      await app.init({
+        resolution: window.devicePixelRatio || 1,
+        width: CANVAS_WIDTH,
+        height: CANVAS_HEIGHT,
+        backgroundColor: 0x11111c,
+      });
 
-    const container = containerRef.current;
-    if (container && ctxRef.current) {
-      ctxRef.current.canvas.style.transformOrigin = "0 0";
-      ctxRef.current.canvas.style.width = `${container.offsetWidth}px`;
-      ctxRef.current.canvas.style.height = `${container.offsetHeight}px`;
+      pixiContainerRef.current.appendChild(app.canvas);
+      appRef.current = app;
 
-      startGame();
-    }
+      renderPegs();
+      renderPayouts();
+      app.start();
+    };
+
+    initApp();
 
     return () => {
-      // Cleanup logic if needed
+      if (appRef.current) {
+        appRef.current?.destroy(true, { children: true, texture: true });
+        appRef.current = null;
+      }
     };
+  }, [renderPegs, renderPayouts]);
+
+  useEffect(() => {
+    if (appRef.current?.stage) {
+      appRef.current?.stage.removeChildren();
+      renderPegs();
+      renderPayouts();
+    }
+  }, [selectedRows, selectedMode, renderPegs, renderPayouts]);
+
+  const handleToggleMode = useCallback((mode: string) => {
+    setSelectedMode(mode);
   }, []);
 
-  const startGame = () => {
-    drawPegs();
-    drawPayouts();
-    animateBalls();
-  };
+  const handleToggleRows = useCallback((rows: number) => {
+    setSelectedRows(rows);
+  }, []);
 
-  const drawPegs = () => {
-    drawPayouts();
-    const numRows = 16;
-    const startingPegs = 3;
-    const totalWidth = (startingPegs + numRows - 1) * pegSpacing * 2;
-    const startX = (canvasWidth - totalWidth) / 2;
-
-    const newPegPositions: PegPosition[] = []; // Clear the array before redrawing pegs
-
-    for (let row = 0; row < numRows; row++) {
-      const pegs = startingPegs + row;
-      for (let col = 0; col < pegs; col++) {
-        const pegX =
-          startX + col * pegSpacing * 2 + (numRows - row) * pegSpacing;
-        const pegY = row * 90 + 240;
-
-        // Store the peg position in the array
-        newPegPositions.push({ x: pegX, y: pegY });
-
-        if (ctxRef.current) {
-          ctxRef.current.beginPath();
-          ctxRef.current.arc(pegX, pegY, pegRadius, 0, Math.PI * 2);
-          ctxRef.current.fillStyle = "#C4C4C4";
-
-          ctxRef.current.fill();
-          ctxRef.current.closePath();
-        }
-      }
-    }
-
-    setPegPositions(newPegPositions);
-  };
-
-  const drawPayouts = () => {
-    const payoutWidth = 124;
-    const payoutHeight = 64;
-    const payoutY = canvasHeight - payoutRowHeight / 2 - payoutHeight / 2 - 80;
-
-    const numRows = 16;
-    const startingPegs = 3;
-    const targetRow = numRows - 2;
-
-    const pegs = startingPegs + targetRow;
-    const pegSpacingComputed = (canvasWidth - (pegs - 1) * pegSpacing * 2) / 2;
-
-    if (ctxRef.current) {
-      ctxRef.current.font = "bold 32px Arial";
-      ctxRef.current.textAlign = "center";
-      ctxRef.current.textBaseline = "middle";
-
-      const newPayoutPositions: PayoutPosition[] = [];
-
-      for (let i = 0; i < payouts.length; i++) {
-        const payoutX = pegSpacingComputed + i * pegSpacing * 2;
-        const payoutColor = payoutsColor(payouts[i]);
-        const payoutTextColor = payoutsColor(payouts[i], true);
-        const payoutText = `x${payouts[i]}`;
-
-        ctxRef.current.fillStyle = payoutColor;
-        ctxRef.current.beginPath();
-        // @ts-ignore: roundRect may not be available in all browsers
-        ctxRef.current.roundRect(
-          payoutX - payoutWidth / 2,
-          payoutY,
-          payoutWidth,
-          payoutHeight,
-          8
-        );
-        ctxRef.current.fill();
-
-        ctxRef.current.fillStyle = payoutTextColor;
-        ctxRef.current.fillText(
-          payoutText,
-          payoutX,
-          payoutY + payoutHeight / 2
-        );
-
-        newPayoutPositions.push({
-          x: payoutX,
-          y: payoutY,
-          width: payoutWidth,
-          height: payoutHeight,
-          color: payoutColor,
-          textColor: payoutTextColor,
-          text: payoutText,
-        });
-      }
-
-      setPayoutPositions(newPayoutPositions);
-    }
-  };
-
-  const drawBall = (ball: Ball) => {
-    if (ctxRef.current) {
-      const gradient = ctxRef.current.createRadialGradient(
-        ball.x,
-        ball.y,
-        0,
-        ball.x,
-        ball.y,
-        ballRadius
-      );
-      gradient.addColorStop(0, "#F6C358");
-      gradient.addColorStop(1, "#C78700");
-
-      ctxRef.current.save();
-      ctxRef.current.beginPath();
-      ctxRef.current.arc(ball.x, ball.y, ballRadius, 0, Math.PI * 2);
-      ctxRef.current.fillStyle = gradient;
-      ctxRef.current.fill();
-      ctxRef.current.closePath();
-      ctxRef.current.restore();
-    }
-  };
-
-  const dropBall = () => {
-    const targetPayoutIndex = Math.floor(Math.random() * payouts.length);
-    setBalls((prevBalls) => [
-      ...prevBalls,
-      {
-        x: canvasWidth / 2,
-        y: -20,
-        speed: ballSpeed,
-        targetPayoutIndex: targetPayoutIndex,
-        despawnTimer: null,
-      },
-    ]);
-  };
-
-  const animateBalls = () => {
-    if (ctxRef.current) {
-      ctxRef.current.clearRect(0, 0, canvasWidth, canvasHeight);
-    }
-    drawPegs();
-
-    balls.forEach((ball, i) => {
-      ball.y += ball.speed;
-
-      // Check if the ball has reached the payout section
-      if (ball.y >= payoutPositions[0].y - ballRadius) {
-        const payoutIndex = Math.floor(
-          (ball.x - payoutPositions[0].x + pegSpacing) / (pegSpacing * 2)
-        );
-        if (payoutIndex >= 0 && payoutIndex < payouts.length) {
-          ball.targetPayoutIndex = payoutIndex;
-
-          // Check if the ball is within the payout section
-          if (
-            ball.y >= payoutPositions[0].y &&
-            ball.y <= payoutPositions[0].y + ballRadius
-          ) {
-            setHighlightedPayout(payoutIndex);
-
-            // Remove the ball from the balls array
-            setBalls((prevBalls) =>
-              prevBalls.filter((_, index) => index !== i)
-            );
-
-            // Update the latestDropped array
-            setLatestDropped((prevLatestDropped) => {
-              const updatedDropped = [
-                payouts[ball.targetPayoutIndex],
-                ...prevLatestDropped,
-              ];
-              return updatedDropped.length > 3
-                ? updatedDropped.slice(0, 3)
-                : updatedDropped;
-            });
-
-            return; // Skip the rest of the loop for this ball
-          }
-        }
-      }
-
-      // Check for collision with pegs
-      for (const peg of pegPositions) {
-        const dx = ball.x - peg.x;
-        const dy = ball.y - peg.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance <= ballRadius + pegRadius) {
-          // Collision detected, determine the bounce direction
-          const targetPayout = payoutPositions[ball.targetPayoutIndex];
-          const bounceDirection =
-            ball.x < targetPayout.x ? -1 : ball.x > targetPayout.x ? 1 : 0;
-
-          ball.x += bounceDirection * pegSpacing;
-          break;
-        }
-      }
-
-      // Check if the ball needs to bounce
-      if (ball.bouncing && ball.targetX !== undefined) {
-        ball.x += (ball.targetX - ball.x) / ballBounceHeight;
-        if (Math.abs(ball.targetX - ball.x) < 1) {
-          ball.bouncing = false;
-        }
-      }
-
-      drawBall(ball);
-    });
-
-    requestAnimationFrame(animateBalls);
-  };
-
-  const payoutsColor = (payout: number, text = false): string => {
-    if (payout >= 24) {
-      return text ? "#F6C358" : "#5E4A29";
-    }
-    if (payout >= 7) {
-      return text ? "#6BAA77" : "#2C4A2D";
-    }
-    if (payout >= 2) {
-      return text ? "#EC3E49" : "#77222A";
-    }
-    return text ? "#C4C4C4" : "#5C5C5C";
-  };
+  const handlePlaceBet = useCallback(() => {
+    const tempDropIndex = 7; // RESULT
+    dropBall(tempDropIndex);
+  }, [dropBall]);
 
   return (
-    <div className="scoped-class-pages-games-plinko-screen">
-      <div className="plinko-screen">
-        <div className="plinko-screen-container" ref={containerRef}>
-          <div className="latest-dropped">
-            {latestDropped.map((payout, index) => (
-              <div key={index} className="plinko-screen-payout">
-                {payout}
-              </div>
-            ))}
-          </div>
-          <canvas
-            ref={canvasRef}
-            width={canvasWidth}
-            height={canvasHeight}
-          ></canvas>
-        </div>
-
-        <Bets />
-      </div>
-    </div>
+      <>
+        <div ref={pixiContainerRef} className="screen"></div>
+        <Bets
+            placeBet={handlePlaceBet}
+            toggleMode={handleToggleMode}
+            toggleRows={handleToggleRows}
+            rows={selectedRows}
+            mode={selectedMode}
+        />
+      </>
   );
 };
 

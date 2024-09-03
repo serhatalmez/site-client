@@ -7,9 +7,9 @@ import { motion } from "framer-motion";
 
 interface DropDownProps {
   placeholder: string;
-  options: string[];
+  options: any[];
   children: React.ReactNode;
-  onOptionSelected: (option: string) => void; // New prop for handling selection
+  onOptionSelected: (option: any) => void; // New prop for handling selection
 }
 
 const DropDown: React.FC<DropDownProps> = ({

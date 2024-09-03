@@ -85,3 +85,11 @@
         color: #3cf3b1;
     }
 }
+
+
+.screen {
+    > canvas {
+        width: 722px;
+        height: 504px;
+    }
+}
