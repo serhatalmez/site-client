@@ -23,7 +23,7 @@ const CrashHistory = () => {
 
   return (
     <div className="scoped-class-pages-games-crash-history">
-      {history.map((entry, index) => (
+      {[...history].reverse().map((entry, index) => (
         <div className={"roll"} key={`entry${index}`}>
           <span className={`${getColor(entry)}-bet`}>x{entry.toFixed(2)}</span>
         </div>

@@ -148,7 +148,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const handlePlaceBet = async () => {
     try {
-      await placeBet(betAmount, autoCashOut);
+      await placeBet(betAmount, autoCashOut > 1.01 ? autoCashOut : undefined);
     } catch (error) {
       console.error("Failed to place bet:", error);
     }
