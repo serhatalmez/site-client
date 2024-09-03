@@ -206,12 +206,13 @@ const CrashGameScreen = () => {
     >
       <div className="bg"></div>
 
-      <CrashCanvas
-        ref={canvasRef}
-        rocketSprite={animation.rocketSprite}
-        width={screenSizes.width}
-        height={screenSizes.height}
-      />
+      {round.state && (
+        <CrashCanvas
+          ref={canvasRef}
+          width={screenSizes.width}
+          height={screenSizes.height}
+        />
+      )}
 
       <div
         className={`phase-preparation ${

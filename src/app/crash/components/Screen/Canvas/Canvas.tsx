@@ -18,11 +18,10 @@ import { ECrashStates } from "@/features/crash/types";
 interface CrashCanvasProps {
   width: number;
   height: number;
-  rocketSprite: { loading: boolean };
 }
 
 const CrashCanvas = forwardRef(function CrashCanvas(
-  { width, height, rocketSprite }: CrashCanvasProps,
+  { width, height }: CrashCanvasProps,
   _ref: any
 ) {
   const chipImage = new Image();
@@ -65,7 +64,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
             newVisibleImages[index] = true;
             return newVisibleImages;
           });
-        }, index * 1500);
+        }, index * 400);
       });
     }
 
@@ -463,20 +462,20 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
   const imageStyles = [
     {
-      left: `${lastPoint.x - 100}px`,
+      left: `${lastPoint.x - 105}px`,
       top: `${lastPoint.y - yOffset}px`,
       transform: `rotate(78deg)`,
       zIndex: 98,
     },
     {
-      left: `${lastPoint.x - 200}px`,
-      top: `${lastPoint.y - yOffset + 50}px`,
+      left: `${lastPoint.x - 189}px`,
+      top: `${lastPoint.y - yOffset + 68}px`,
       transform: `rotate(209deg)`,
       zIndex: 99,
     },
     {
-      left: `${lastPoint.x - 300}px`,
-      top: `${lastPoint.y - yOffset - 50}px`,
+      left: `${lastPoint.x - 328}px`,
+      top: `${lastPoint.y - yOffset - 74}px`,
       transform: `rotate(297deg)`,
       zIndex: 100,
     },
@@ -510,23 +509,25 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
       {round.state === ECrashStates.CRASHED && (
         <div>
-          {visibleImages.map((isVisible, index) => (
-            <div
-              key={`explosion${index + 1}`}
-              style={{
-                position: "absolute",
-                ...imageStyles[index], // Spread the dynamic styles for each image
-                visibility: isVisible ? "visible" : "hidden", // Control visibility with CSS
-              }}
-            >
-              <img
-                width={250}
-                height={250}
-                src="/assets/img/games/crash/explosion.gif"
-                alt={`Explosion${index + 1}`}
-              />
-            </div>
-          ))}
+          {visibleImages.map(
+            (isVisible, index) =>
+              isVisible && (
+                <div
+                  key={`explosion${index + 1}`}
+                  style={{
+                    position: "absolute",
+                    ...imageStyles[index], // Spread the dynamic styles for each image
+                  }}
+                >
+                  <img
+                    width={250}
+                    height={250}
+                    src="/assets/img/games/crash/explosion.gif"
+                    alt={`Explosion${index + 1}`}
+                  />
+                </div>
+              )
+          )}
         </div>
       )}
     </div>

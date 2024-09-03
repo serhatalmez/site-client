@@ -36,7 +36,11 @@ export default function RootLayout({
             <Header />
           </div>
 
-          <div className="router-content">{children}</div>
+
+
+          <div className="router-content">
+            {children}
+          </div>
         </body>
       </AppContextProvider>
     </html>

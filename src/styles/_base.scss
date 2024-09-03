@@ -114,33 +114,33 @@ body {
 }
 
 //// responsive design done by hxtnv.#2260
-//@media (max-width: $screen-toggle-mobile) {
-//  .router-content {
-//    left: 0;
-//    right: 0;
-//    top: 87px;
-//    padding: 20px;
-//    height: calc(100% - 87px);
-//    z-index: 100;
-//    user-select: all !important;
-//  }
-//
-//  .router-content::-webkit-scrollbar {
-//    width: 0;
-//  }
-//}
-//
-//@media (max-width: $screen-toggle-mobile-upgrader) {
-//  .router-content {
-//    right: 0;
-//    padding: 20px;
-//    z-index: 100;
-//  }
-//}
-//
-//@media (max-width: $screen-toggle-mobile) and (orientation: landscape) {
-//  .router-content {
-//    top: 0 !important;
-//    height: 100% !important;
-//  }
-//}
+@media (max-width: $screen-toggle-mobile) {
+  .router-content {
+    left: 0;
+    right: 0;
+    top: 87px;
+    padding: 20px;
+    height: calc(100% - 87px);
+    z-index: 100;
+    user-select: all !important;
+  }
+
+  .router-content::-webkit-scrollbar {
+    width: 0;
+  }
+}
+
+@media (max-width: $screen-toggle-mobile-upgrader) {
+  .router-content {
+    right: 0;
+    padding: 20px;
+    z-index: 100;
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) and (orientation: landscape) {
+  .router-content {
+    top: 0 !important;
+    height: 100% !important;
+  }
+}

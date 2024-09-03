@@ -6,6 +6,7 @@ import { ChatEmoji } from "@/components/Sidebar/Chat/ChatEmoji/ChatEmoji";
 import { IEmoji } from "@/types/emoji";
 import "@/components/Sidebar/Chat/Chat.scss";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
+import React from "react";
 
 interface User {
   avatar: string;
@@ -54,11 +55,12 @@ const Chat = () => {
                 onMouseLeave={() => setIsPaused(false)}
             >
               {messages.map((message, i) => (
-                  <ChatMessage
-                      key={`message-${i}`}
-                      message={message}
-                      onUserClick={onUserClick}
-                  />
+                  <React.Fragment key={`message-${i}`}>
+                    <ChatMessage
+                        message={message}
+                        onUserClick={onUserClick}
+                    />
+                  </React.Fragment>
               ))}
             </div>
 
