@@ -17,6 +17,10 @@ const getActiveBattles = async () => {
   return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles")).data;
 };
 
+const getBattleWithId = async (id: string) => {
+  return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`)).data;
+};
+
 const createBattle = async (
   cases: ICreateBattleCase[],
   playerMode: EBattlePlayerMode,
@@ -31,4 +35,18 @@ const createBattle = async (
   ).data;
 };
 
-export { getCases, getActiveBattles, createBattle };
+const joinBattle = async (id: string, seat: number) => {
+  return (
+    await api.post<APIResponse<ICaseBattle>>(`/cases/join-battle/${id}`, {
+      seat,
+    })
+  ).data;
+};
+
+export {
+  getCases,
+  getActiveBattles,
+  getBattleWithId,
+  createBattle,
+  joinBattle,
+};

@@ -4,21 +4,41 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import Game from "@/app/battles/components/Game/Game";
+import { Game } from "@/app/battles/components/Game";
 import { Button } from "@/components/Button";
 import { Cases } from "@/app/battles/components/Cases";
-import Drops from "@/app/battles/components/Drops/Drops";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
 import "@/app/battles/battle/page.scss";
 import { ICaseBattle } from "@/features/battles/types";
+import { useBattleContext } from "@/contexts/BattleContext";
+import Drops from "../components/Drops/Drops";
+import socket from "@/config/socket";
 
-const Battle = () => {
+const Battle = ({ id }: { id: string }) => {
   const [slots, setSlots] = useState<number>(0);
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
 
-  // Format versus for grid layout
+  const { getBattle } = useBattleContext();
+
+  const onBattleUpdate = (_battle: ICaseBattle) => {
+    if (_battle.id === parseInt(id)) {
+      setBattle(_battle);
+    }
+  };
+
+  useEffect(() => {
+    socket.on("battle:update", onBattleUpdate);
+
+    const getBattleAndSet = async (id: string) => {
+      const battle = await getBattle(id);
+      setBattle(battle);
+    };
+
+    getBattleAndSet(id);
+  }, []);
+
   useEffect(() => {
     if (!battle) return;
 
@@ -34,7 +54,7 @@ const Battle = () => {
         : 2;
 
     setSlots(newSlots);
-  }, []);
+  }, [battle]);
 
   if (!battle) return null;
 
@@ -88,21 +108,20 @@ const Battle = () => {
       </div>
       <div className="info"></div>
       <Game
-        id={battle.id}
-        users={battle.teams.flat()}
-        crate={battle.cases[0].crate}
+        id={battle.id.toString()}
+        users={battle.users.flat()}
+        crate={battle.cases[0]}
         state={battle.state}
         mode={battle.mode}
-        playerMode={battle.playerMode}
         slots={slots}
       />
-      <div className={`drops-container drops-${battle.versus}`}>
+      <div className={`drops-container drops-${slots}`}>
         {Array.from({ length: slots }).map((_, index) => {
           const user = battle.users[index];
 
           return (
             <React.Fragment key={`drop-section-${index}`}>
-              <Drops user={user} total_rounds={battle.total_rounds} />
+              <Drops user={user} total_rounds={battle.cases.length} />
             </React.Fragment>
           );
         })}

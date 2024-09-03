@@ -1,129 +1,209 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { IBattleItems, IBattleUser, ICaseSkin } from "@/features/battles/types";
+import { IBattleUser, ICaseSkin } from "@/features/battles/types";
 import "@/app/battles/components/Spinner/Spinner.scss";
 import { motion, useAnimation } from "framer-motion";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
+import { commafy } from "@/utils/commafy";
+import { Button } from "@/components/Button";
+import { useBattleContext } from "@/contexts/BattleContext";
 
 type ISpinnerProps = {
-    items?: IBattleItems[];
-    winning_item?: ICaseSkin;
-    user?: IBattleUser;
-    total_won?: string;
+  items?: ICaseSkin[];
+  winning_item?: ICaseSkin;
+  user?: IBattleUser;
+  total_won?: string;
+  state: string;
+  isSelf?: boolean;
+  seat: number;
+  battleId: string;
 };
 
 const activateItems = 20;
 const gap = 24;
 
-const Spinner: React.FC<ISpinnerProps> = ({ items, winning_item, user }) => {
-    const controls = useAnimation();
-    const [currentTile, setCurrentTile] = useState<number>(0);
-    const [lastTile, setLastTile] = useState<number>(0);
-    const [winningItem, setWinningItem] = useState<IBattleItems | null>(null);
+const Spinner: React.FC<ISpinnerProps> = ({
+  items,
+  winning_item,
+  user,
+  isSelf,
+  state,
+  seat,
+  battleId,
+}) => {
+  const controls = useAnimation();
+  const [currentTile, setCurrentTile] = useState<number>(0);
+  const [lastTile, setLastTile] = useState<number>(0);
+  const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
 
+  const { joinBattle } = useBattleContext();
 
-    const spin = (result: any) => {
-        console.log('Spinning...'), result;
-        controls.start({
-            x: -(((172 + gap) * 35) + 86 + Math.floor(Math.random() * (172 + gap)) - (86 + gap)),
+  if (!user?.displayName) user = undefined;
+
+  const isPreparing = state === "PREPARING";
+  const isRolling = state === "FINISHED";
+
+  const onJoinOrCallBots = () => {
+    joinBattle(battleId, seat);
+  };
+
+  const spin = (result: any) => {
+    console.log("Spinning..."), result;
+    controls.start({
+      x: -(
+        (172 + gap) * 35 +
+        86 +
+        Math.floor(Math.random() * (172 + gap)) -
+        (86 + gap)
+      ),
+      transition: {
+        duration: 6,
+        ease: [0.17, 0.67, 0.49, 0.94],
+        onUpdate: (update: number) => {
+          const newTile = Math.floor(Math.abs(update) / (172 + gap));
+          if (newTile !== currentTile) {
+            // Update the current and last tiles
+            if (currentTile > activateItems) {
+              setLastTile(currentTile);
+            }
+            setCurrentTile(newTile);
+          }
+        },
+        onComplete: () => {
+          // Make sure the last tile is set
+          setCurrentTile(35);
+
+          setTimeout(() => {
+            if (items) {
+              setWinningItem(items[35]);
+            }
+          }, 200);
+
+          controls.start({
+            x: -((172 + gap) * 35 + 86),
             transition: {
-                duration: 6,
-                ease: [.17,.67,.49,.94],
-                onUpdate: (update: number) => {
-                    const newTile = Math.floor(Math.abs(update) / (172 + gap));
-                    if (newTile !== currentTile) {
-                        // Update the current and last tiles
-                        if (currentTile > activateItems) {
-                            setLastTile(currentTile);
-                        }
-                        setCurrentTile(newTile);
-                    }
-                },
-                onComplete: () => {// Make sure the last tile is set
-                    setCurrentTile(35);
-
-
-                    setTimeout(() => {
-                        if (items) {
-                            setWinningItem(items[35]);
-                        }
-                    }, 200);
-
-                    controls.start({
-                        x: -(((172 + gap) * 35) + 86),
-                        transition: {
-                            duration: 0.3,
-                            type: 'spring',
-                            mass: 0.5,
-                            onComplete: () => {
-                                if (items) {
-                                    console.log('Winning Item:', items[35]);
-                                }
-                            }
-                        },
-                    });
-                },
-            },
-        });
-    };
-
-    useEffect(() => {
-        setTimeout(() => {
-            spin(winning_item);
-        }, 1000);
-    }, [items, winning_item]);
-
-    useEffect(() => {
-        console.log('Current Tile:', currentTile);
-    }, [currentTile]);
-
-    return (
-        <div className="spinner">
-            <Avatar user={user as IBattleUser} />
-            <div className="spinner-mask">
-                {
-                    user && (
-                        <motion.div
-                            className="spinner-tape"
-                            animate={controls}
-                            initial={{ x: -1806 }}
-                        >
-                            {items &&
-                                items.map((item, index) => (
-                                    <div
-                                        key={`spinner-item-${index}`}
-                                        className={`
-                                            spinner-item 
-                                            ${(currentTile === index && index > activateItems) ? 'scale-up' : ''}
-                                            ${(lastTile === index && index > activateItems) ? 'scale-down' : ''}
-                                            ${winningItem && index === 35 ? 'winning-item' : ''}
-                                        `}
-                                    >
-                                        <Image src={item.image ? item.image : ""} alt="skin" className="item-img" width={172} height={110}/>
-                                        <Image src="/assets/img/games/battles/icon.svg" alt="icon" className="icon" width={72} height={72}/>
-                                        {
-                                            winningItem && index === 35 && (
-                                                <motion.div
-                                                    initial={{ opacity: 0, scale: 1.2, y: 70 }}
-                                                    animate={{ opacity: 1, y: 60, scale: 1   }}
-                                                    transition={{ delay: 0.1 }}
-                                                >
-                                                    <span>{winningItem.name}</span>
-                                                    <span className="cost gradient-primary"><ChipsIcon />{winningItem.price}</span>
-                                                </motion.div>
-                                            )
-                                        }
-                                    </div>
-                                ))}
-                        </motion.div>
-                    )
+              duration: 0.3,
+              type: "spring",
+              mass: 0.5,
+              onComplete: () => {
+                if (items) {
+                  console.log("Winning Item:", items[35]);
                 }
+              },
+            },
+          });
+        },
+      },
+    });
+  };
+
+  useEffect(() => {
+    setTimeout(() => {
+      spin(winning_item);
+    }, 1000);
+  }, [items, winning_item]);
+
+  useEffect(() => {
+    console.log("Current Tile:", currentTile);
+  }, [currentTile]);
+
+  return (
+    <div className={`spinner ${user && "ready"}`}>
+      <Avatar user={user as IBattleUser} />
+      <div className="spinner-mask">
+        <div className="spinner-selector"></div>
+        <div className="spinner-selector flipped"></div>
+
+        {user && (
+          <motion.div
+            className="spinner-tape"
+            animate={controls}
+            initial={{ x: -1806 }}
+          >
+            {items &&
+              isRolling &&
+              items.map((item, index) => (
+                <div
+                  key={`spinner-item-${index}`}
+                  className={`
+                    spinner-item 
+                    ${
+                      currentTile === index && index > activateItems
+                        ? "scale-up"
+                        : ""
+                    }
+                    ${
+                      lastTile === index && index > activateItems
+                        ? "scale-down"
+                        : ""
+                    }
+                    ${winningItem && index === 35 ? "winning-item" : ""}
+                `}
+                >
+                  <Image
+                    src={item.imageUrl ? item.imageUrl : ""}
+                    alt="skin"
+                    className="item-img"
+                    width={172}
+                    height={110}
+                  />
+                  <Image
+                    src="/assets/img/games/battles/icon.svg"
+                    alt="icon"
+                    className="icon"
+                    width={72}
+                    height={72}
+                  />
+                  {winningItem && index === 35 && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 1.2, y: 70 }}
+                      animate={{ opacity: 1, y: 60, scale: 1 }}
+                      transition={{ delay: 0.1 }}
+                    >
+                      <span>{winningItem.name}</span>
+                      <span className="cost gradient-primary">
+                        <ChipsIcon />
+                        {winningItem.price}
+                      </span>
+                    </motion.div>
+                  )}
+                </div>
+              ))}
+          </motion.div>
+        )}
+      </div>
+      {isPreparing && (
+        <div className="spinner-preparing">
+          {(user && <p className="ready">Ready</p>) || (
+            <div className="join">
+              {!isSelf && (
+                <span className="cost">
+                  <ChipsIcon />
+                  <span>{commafy(500)}</span>
+                </span>
+              )}
+
+              <Button type="primary" onClick={onJoinOrCallBots}>
+                {isSelf ? "CALL BOTS" : "JOIN"}
+              </Button>
             </div>
-            <Image src="/assets/img/games/battles/spinner-highlight.png" alt="Spinner Highlight" className="spinner-highlight" width={173} height={272}/>
+          )}
         </div>
-    );
+      )}
+
+      <Image
+        src={`/assets/img/games/battles/${
+          user ? "spinner-highlight-ready.png" : "spinner-highlight.png"
+        }`}
+        alt="Spinner Highlight"
+        className="spinner-highlight"
+        width={173}
+        height={272}
+      />
+    </div>
+  );
 };
 
 export default Spinner;

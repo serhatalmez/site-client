@@ -14,7 +14,7 @@ import { EBattlePlayerMode } from "@/features/battles/constants";
 import Loader from "@/app/battles/components/Loader/Loader"
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
-  const users = battle.teams.flat();
+  const users = battle.users.flat();
 
   const newSlots =
     battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE

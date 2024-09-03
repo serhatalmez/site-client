@@ -14,6 +14,7 @@ import BattleTile from "@/app/battles/components/Tile/BattleTile";
 import "@/app/battles/page.scss";
 import { ICaseBattle } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
+import socket from "@/config/socket";
 
 // Define the sort options
 type SortOption = "Latest" | "Oldest" | "Price Desc" | "Price Asc";
@@ -25,7 +26,23 @@ const Battles = () => {
   const [sortOption, setSortOption] = useState<string>("Latest");
   const sortBy = ["Latest", "Price Desc", "Price Asc", "Oldest"];
 
+  const updateBattle = (battle: ICaseBattle) => {
+    setActiveBattles((battles) => {
+      const index = battles.findIndex((b) => b.id === battle.id);
+
+      if (index === -1) {
+        return [...battles, battle];
+      }
+
+      battles[index] = battle;
+
+      return [...battles];
+    });
+  };
+
   useEffect(() => {
+    socket.on("battle:update", updateBattle);
+
     getActiveBattles().then((battles) => {
       setActiveBattles(battles);
     });

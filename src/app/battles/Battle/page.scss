@@ -84,7 +84,7 @@
     display: grid;
     gap: 32px;
 
-    &.drops-1v1v1v1, &.drops-2v2 {
+    &.drops-4, &.drops-2v2 {
         grid-template-columns: 1fr 1fr 1fr 1fr;
 
         .drops-content .drops {
@@ -92,11 +92,11 @@
         }
     }
 
-    &.drops-1v1v1 {
+    &.drops-3 {
         grid-template-columns: 1fr 1fr 1fr;
     }
 
-    &.drops-1v1 {
+    &.drops-2 {
         grid-template-columns: 1fr 1fr;
     }
 

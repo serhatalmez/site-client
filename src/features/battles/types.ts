@@ -1,11 +1,13 @@
-import { ISkin } from "@/features/skin/types";
+import { EBattlePlayerMode } from "./constants";
 
 interface ICaseSkin {
   id: number;
   odds: number;
   ticketStart: number;
   ticketEnd: number;
-  skin: ISkin;
+  imageUrl: string;
+  name: string;
+  price: number;
 }
 
 interface ICase {
@@ -17,7 +19,7 @@ interface ICase {
   type: string;
   createdAt: string;
   updatedAt: string;
-  skins: ICaseSkin[];
+  items: ICaseSkin[];
   amount?: number;
 }
 
@@ -26,10 +28,11 @@ interface ICreateBattleCase {
   amount: number;
 }
 
-interface IBattleTeam {
+interface IBattleUser {
   id: string;
   displayName: string;
   avatar: string;
+  drops: string[];
   xp: number;
 }
 
@@ -37,9 +40,9 @@ interface ICaseBattle {
   id: number;
   createdBy: string;
   gameId: number;
-  playerMode: string;
+  playerMode: EBattlePlayerMode;
   mode: string;
-  teams: IBattleTeam[];
+  users: IBattleUser[];
   cases: ICase[];
   state: string;
   currentRound: number;
@@ -48,4 +51,4 @@ interface ICaseBattle {
   updatedAt: string;
 }
 
-export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleTeam };
+export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser };
