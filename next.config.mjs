@@ -19,6 +19,7 @@ const nextConfig = {
       "cdn.discordapp.com",
       "steamcommunity-a.akamaihd.net",
       "via.placeholder.com",
+      "community.cloudflare.steamstatic.com",
     ],
   },
   rewrites: async () => {
@@ -26,6 +27,10 @@ const nextConfig = {
       {
         source: "/api/:path*",
         destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/:path*`,
+      },
+      {
+        source: "/assets/:path*",
+        destination: `https://cdn.csgold.bet/assets/:path*`,
       },
       {
         source: "/",
