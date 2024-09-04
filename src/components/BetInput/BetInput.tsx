@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "@/components/Button";
@@ -21,94 +21,122 @@ const BetInput = ({
   risk,
   onRiskChange,
 }: BetInputProps) => {
-  const [ticker, setTicker] = useState<number>(0.00);
+  const [ticker, setTicker] = useState<number>(0.0);
 
   const { me } = useAppContext();
-  const balance = me?.wallet.balance || 0.00;
-  const [displayBetAmount , setDisplayBetAmount] = useState<string>("");
+  const balance = me?.wallet.balance || 0.0;
+  const [displayBetAmount, setDisplayBetAmount] = useState<string>("");
   // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";
- // Ensure two decimal places
+  // Ensure two decimal places
   const inputRef = useRef<HTMLInputElement>(null);
 
-const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-  const value = e.target.value;
-  const inputElement = e.target as HTMLInputElement;
+  useEffect(() => {
+    onBetAmountChange(parseFloat(displayBetAmount));
+  }, [displayBetAmount]);
 
-  // if (value.split(".")[1].length > 2) {
-  //   console.log('split')
-  // }
-  // Handle the case where the input is empty
-  if (value === "") {
-    setDisplayBetAmount("");
-    return;
-  }
+  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    const inputElement = e.target as HTMLInputElement;
 
-  
-  // Handle cases where the input is a number
-  let newValue = value;
-
-  // Append .00 if the number is valid and does not have decimal places
-  if (/^\d+$/.test(value)) {
-    newValue = value + ".00";
-  } else if (/^\d*\.\d*$/.test(value)) {
-    // Ensure there's no extra decimal places if value is valid
-    const parts = value.split(".");
-    if (parts[1]?.length > 2) {
-      newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
+    // if (value.split(".")[1].length > 2) {
+    //   console.log('split')
+    // }
+    // Handle the case where the input is empty
+    if (value === "") {
+      setDisplayBetAmount("");
+      return;
     }
-  }
 
-  // Validate input using regex and ensure it's within the maxAmount
-  if (/^\d*(\.\d{0,2})?$/.test(newValue) && (newValue === "" || parseFloat(newValue) <= maxAmount)) {
-    setDisplayBetAmount(newValue);
-    console.log("value:", newValue);
+    // Handle cases where the input is a number
+    let newValue = value;
 
-    // Adjust cursor position
-    setTimeout(() => {
-      if (inputElement.selectionStart !== null) {
-        console.log(e.target)
-          // Position cursor just before ".00" otherwise
-        inputElement.selectionStart = newValue.length - 3; // Position cursor just before ".00"
-        inputElement.selectionEnd = newValue.length - 3;   // Ensure cursor position is correct
+    // Append .00 if the number is valid and does not have decimal places
+    if (/^\d+$/.test(value)) {
+      newValue = value + ".00";
+    } else if (/^\d*\.\d*$/.test(value)) {
+      // Ensure there's no extra decimal places if value is valid
+      const parts = value.split(".");
+      if (parts[1]?.length > 2) {
+        newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
       }
-    }, 0);
-  }
-};
+    }
+
+    // Validate input using regex and ensure it's within the maxAmount
+    if (
+      /^\d*(\.\d{0,2})?$/.test(newValue) &&
+      (newValue === "" || parseFloat(newValue) <= maxAmount)
+    ) {
+      setDisplayBetAmount(newValue);
+
+      // Adjust cursor position
+      setTimeout(() => {
+        if (inputElement.selectionStart !== null) {
+          console.log(e.target);
+          // Position cursor just before ".00" otherwise
+          inputElement.selectionStart = newValue.length - 3; // Position cursor just before ".00"
+          inputElement.selectionEnd = newValue.length - 3; // Ensure cursor position is correct
+        }
+      }, 0);
+    }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     let inputElement = e.target as HTMLInputElement;
     const selectionStart = inputElement.selectionStart;
 
-
-    if (inputElement.value.split(".")[1]?.length > 2 && selectionStart && selectionStart >= inputElement.value.length - 2) {
-      console.log("inputElement.value.split('.'): ", inputElement.value.split("."));
+    if (
+      inputElement.value.split(".")[1]?.length > 2 &&
+      selectionStart &&
+      selectionStart >= inputElement.value.length - 2
+    ) {
+      console.log(
+        "inputElement.value.split('.'): ",
+        inputElement.value.split(".")
+      );
       e.preventDefault();
     }
 
     if (e.key === ".") {
       e.preventDefault();
-      inputRef.current?.setSelectionRange(inputElement.value.length - 2, inputElement.value.length - 2);
+      inputRef.current?.setSelectionRange(
+        inputElement.value.length - 2,
+        inputElement.value.length - 2
+      );
       console.log("inputElement:", inputElement);
-      console.log(e)
+      console.log(e);
     }
 
-    
-
     if (e.key === "Backspace" && inputElement.value.includes(".")) {
-      if (selectionStart === inputElement.value.length - 2){
+      if (selectionStart === inputElement.value.length - 2) {
         e.preventDefault();
-        inputElement.setSelectionRange(inputElement.value.length - 3, inputElement.value.length - 3);
-      } else if (selectionStart && selectionStart > inputElement.value.length - 2) {
+        inputElement.setSelectionRange(
+          inputElement.value.length - 3,
+          inputElement.value.length - 3
+        );
+      } else if (
+        selectionStart &&
+        selectionStart > inputElement.value.length - 2
+      ) {
         e.preventDefault();
         // replace the char to the left with 0 of selectionStart and move selectionStart to one left
-        inputElement.value = inputElement.value.slice(0, selectionStart - 1) + "0" + inputElement.value.slice(selectionStart);
+        inputElement.value =
+          inputElement.value.slice(0, selectionStart - 1) +
+          "0" +
+          inputElement.value.slice(selectionStart);
         inputElement.setSelectionRange(selectionStart - 1, selectionStart - 1);
       }
     }
-    if (/^[0-9]$/.test(e.key) && selectionStart && selectionStart >= inputElement.value.length - 2) {
+    if (
+      /^[0-9]$/.test(e.key) &&
+      selectionStart &&
+      selectionStart >= inputElement.value.length - 2
+    ) {
       e.preventDefault();
       // set one character to right of selectionStart to e.key and move selectionStart to one right
-      inputElement.value = inputElement.value.slice(0, selectionStart) + e.key + inputElement.value.slice(selectionStart + 1);
+      inputElement.value =
+        inputElement.value.slice(0, selectionStart) +
+        e.key +
+        inputElement.value.slice(selectionStart + 1);
       inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
     }
   };
@@ -129,7 +157,9 @@ const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     >
       {type !== "no-label" && (
         <div className="input-container">
-          <div className={`bet-label ${type === "label" ? "absolute-label" : ""}`}>
+          <div
+            className={`bet-label ${type === "label" ? "absolute-label" : ""}`}
+          >
             Bet Amount
           </div>
           <div className="bet-input">
