@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import { Application, Assets, Graphics, GraphicsContext, Sprite } from "pixi.js";
+import { Application, Assets, Graphics, GraphicsContext, Sprite, Ticker } from "pixi.js";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
 import { Bets } from "@/app/plinko/components/Game/Bets";
 
@@ -114,52 +114,95 @@ const Screen: React.FC = () => {
     appRef.current?.stage.addChild(new Graphics(payoutContext));
   }, [payouts, selectedRows, offsetX, scaledPegSpacingX]);
 
-  const dropBall = useCallback(async (result: number) => {
-    if (!appRef.current?.stage) return;
-
+  const dropBall = useCallback(async (result) => {
+    if (!appRef.current?.stage) {
+      console.log("Stage is not ready. Ball's debut postponed!");
+      return;
+    }
     const ballTexture = await Assets.load("/assets/img/games/plinko/ball.svg");
     const ballSprite = new Sprite(ballTexture);
+
+    ballSprite.width = 96;
+    ballSprite.height = 96;
 
     ballSprite.anchor.set(0.5);
     ballSprite.x = CANVAS_WIDTH / 2;
     ballSprite.y = 20;
 
+
     appRef.current?.stage.addChild(ballSprite);
 
-    const path = [];
-    let animatedPath = []
+    let path = [];
+    let animatedPath = [];
     let currentRow = 0;
-    // let currentIndex = result < selectedRows + 2 ? (result + (Math.random() < 0.5 ? 1 : 0)) : result - (Math.random() < 0.5 ? 1 : 0);
     let currentIndex = result - (Math.random() < 0.5 ? 1 : 0);
 
+
+
+    // Path calculation with a dash of unpredictability
     while (currentRow < selectedRows) {
       path.push({ row: currentRow, index: currentIndex });
       const direction = Math.random() < 0.5 ? -1 : 0;
-      currentIndex = Math.max(0, Math.min(currentIndex + direction, selectedRows - currentRow));
+      currentIndex = Math.max(0, Math.min(currentIndex + direction, selectedRows - currentRow / 2));
       currentRow++;
     }
 
-    path.forEach(({ row, index }) => {
+    const bounceFactor = 1; // The secret sauce for bounce
+
+    path.forEach(({ row, index }, pathIndex) => {
       const pegsInRow = selectedRows + 2 - row;
       const rowWidth = (pegsInRow - 1) * scaledPegSpacingX;
       const rowOffsetX = (CANVAS_WIDTH - 2 * PADDING - rowWidth) / 2;
       const yPos = offsetY + (selectedRows - 1 - row) * scaledPegSpacingY;
       const xPos = rowOffsetX + index * scaledPegSpacingX;
-      animatedPath.push({ x: xPos, y: yPos });
-      // const dot = new GraphicsContext();
-      // dot.circle(xPos, yPos, scaledPegRadius).fill(0xff0000);
-      // appRef.current?.stage.addChild(new Graphics(dot));
+      if (pathIndex > 0) {
+        const prevY = animatedPath[animatedPath.length - 1].y;
+        const bounceHeight = (prevY - yPos) * bounceFactor;
+        animatedPath.push({ x: xPos, y: yPos - bounceHeight }); // Up we go for the bounce
+      }
 
+      animatedPath.push({ x: xPos, y: yPos - 16 }); // And back down we come
+    });
+    animatedPath.push({ x: CANVAS_WIDTH / 2, y: 10 });
+    animatedPath = animatedPath.reverse();
+    const payoutIndex = result; // Assuming result directly correlates with payout index
+    const payoutX = (CANVAS_WIDTH - payouts.length * scaledPegSpacingX) / 2 + payoutIndex * scaledPegSpacingX;
+    animatedPath.push({ x: payoutX - scaledPegSpacingX / 2, y: CANVAS_HEIGHT - 50 }); // Position at the payout level
+    // Animation logic with fixed duration
+    const totalDuration = 6000; // 6 seconds of fame for our bouncing star
+    let startTime = null;
+    const frames = animatedPath.length;
+
+    const ticker = new Ticker();
+
+    ticker.add((delta) => {
+      if (!startTime) startTime = performance.now();
+
+      const elapsedTime = performance.now() - startTime;
+      const progress = Math.min(elapsedTime / totalDuration, 1);
+
+      const currentIndex = Math.floor(progress * (frames - 1));
+      const nextIndex = Math.min(currentIndex + 1, frames - 1);
+
+      const currentPos = animatedPath[currentIndex];
+      const nextPos = animatedPath[nextIndex];
+
+      // Smooth movement with lerp
+      const lerpProgress = (progress * (frames - 1)) % 1;
+      ballSprite.x = currentPos.x + (nextPos.x - currentPos.x) * lerpProgress;
+      ballSprite.y = currentPos.y + (nextPos.y - currentPos.y) * lerpProgress;
+
+      console.log(progress, lerpProgress, ballSprite.x, ballSprite.y);
+
+      if (progress >= 1) {
+        ticker.stop();
+        ballSprite.rotation = 0; // Stop spinning, we've landed!
+        console.log("Ball has reached its destination. Time for the afterparty!");
+      }
     });
 
-    
+    ticker.start();
 
-
-
-    // use animatedPath and ticker to animate the ball falling on each peg
-
-    console.log("Calculated path:", animatedPath);
-    console.log("Result:", path);
   }, [selectedRows, offsetY, scaledPegSpacingX, scaledPegSpacingY, scaledPegRadius]);
 
   useEffect(() => {

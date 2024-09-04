@@ -46,12 +46,13 @@ const Game = ({ id, users, crate, state, mode, slots }: IGameProps) => {
     };
 
     generateItemsForUsers();
+    console.log()
   }, [users, crate]);
 
 
   // GET ELAPSED TIME / number of cases * animation duration
   // Get current drop / case items to pass to spinner for animation along with elapsed time for that animation duration so that we can load mid spin
-  // Count up total for each user 
+  // Count up total for each user
   // at end add countup animation
 
   return (
