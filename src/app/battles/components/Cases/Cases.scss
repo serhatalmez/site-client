@@ -6,6 +6,8 @@
   gap: 2px;
   position: relative;
   width: 100%;
+  max-width: 500px;
+
 
   &:after {
     content: '';
@@ -17,6 +19,18 @@
     background: radial-gradient(at 50% 100%, #82725020 0%, #82725000 60%);
     z-index: 0;
   }
+
+  .cases-holder-wrapper {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+
+    .cases-holder {
+      display: flex;
+      gap: 2px;
+    }
+  }
+
 
   .selector {
     position: absolute;

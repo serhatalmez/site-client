@@ -49,6 +49,7 @@ interface ICaseBattle {
   joinCost: number;
   createdAt: string;
   updatedAt: string;
+  timestampCreatedAt: number;
 }
 
 export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser };

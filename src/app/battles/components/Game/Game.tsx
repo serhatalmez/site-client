@@ -9,8 +9,9 @@ import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 
 import "@/app/battles/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
+import seedrandom from "seedrandom";
 
-const Game = ({ id, users, crate, state, mode, slots }: IGameProps) => {
+const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate }: IGameProps) => {
   const { me } = useAppContext();
 
   const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>(
@@ -23,31 +24,37 @@ const Game = ({ id, users, crate, state, mode, slots }: IGameProps) => {
       (_, index) =>
         users[index] || {
           id: `empty-${index}`,
+
         }
     ),
-  ];
+  ] as IBattleUser[];
 
   useEffect(() => {
-    const generateItemsForUsers = () => {
+    if (isRolling && crate?.items?.length) {
+      setUserItems({});
       const itemsForUsers: { [key: string]: ICaseSkin[] } = {};
+      const seed = `${id}-${currentCrate}`; // Use a consistent seed for all players
+      const rng = seedrandom(seed);
 
-      if (crate?.items?.length) {
-        usersWithSlots.forEach((user) => {
-          if (user.id)
+      usersWithSlots.forEach((user) => {
+        if (user.id) {
+          const dropIndex = user.drops.findIndex((_, index) => index === currentCrate);
+          if (dropIndex !== -1) {
             itemsForUsers[user.id] = Array.from(
-              { length: 40 },
-              () =>
-                crate.items![Math.floor(Math.random() * crate.items!.length)]
+                { length: 40 },
+                () => crate.items![Math.floor(rng() * crate.items!.length)]
             );
-        });
-      }
+            itemsForUsers[user.id][35] = user.drops[dropIndex] as ICaseSkin;
+          }
+        }
+      });
 
       setUserItems(itemsForUsers);
-    };
 
-    generateItemsForUsers();
-    console.log()
-  }, [users, crate]);
+      console.log(crate.items);
+    }
+    console.log(isRolling);
+  }, [isRolling]);
 
 
   // GET ELAPSED TIME / number of cases * animation duration
@@ -64,7 +71,7 @@ const Game = ({ id, users, crate, state, mode, slots }: IGameProps) => {
             : undefined;
 
           return (
-            <React.Fragment key={`spinner-${index}`}>
+            <React.Fragment key={`spinner-${index}-${isRolling}`}>
               <Spinner
                 battleId={id}
                 items={user?.id ? (userItems[user?.id] as ICaseSkin[]) : []}
@@ -73,6 +80,8 @@ const Game = ({ id, users, crate, state, mode, slots }: IGameProps) => {
                 state={state}
                 isSelf={users[0]?.id === me?.id}
                 seat={index}
+                isRolling={isRolling}
+                currentCrate={currentCrate}
                 // total_won={user?.total_won as string}
               />
             </React.Fragment>
@@ -98,6 +107,8 @@ interface IGameProps {
   state: string;
   mode: string;
   slots: number;
+  isRolling: boolean;
+  currentCrate: number;
 }
 
 export { Game };

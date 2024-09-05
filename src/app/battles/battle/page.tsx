@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, {useEffect, useMemo, useRef, useState} from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -19,6 +19,16 @@ const Battle = ({ id }: { id: string }) => {
   const [slots, setSlots] = useState<number>(0);
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
+  const [isRolling, setIsRolling] = useState<boolean>(false);
+  const [totalRounds, setTotalRounds] = useState<number>(0);
+  const [currentCrate, setCurrentCrate] = useState<number>(-1);
+  const previousCrate = useRef<number>(-1);
+  const [ended, setEnded] = useState<boolean>(false);
+
+  const currentDrop = useMemo(() => {
+    console.log(currentCrate, totalRounds);
+    return ended ? totalRounds : currentCrate - 1;
+  }, [currentCrate, totalRounds, isRolling, ended]);
 
   const { getBattle } = useBattleContext();
 
@@ -52,9 +62,56 @@ const Battle = ({ id }: { id: string }) => {
         : battle.playerMode === EBattlePlayerMode.TWO_V_TWO
         ? 4
         : 2;
-
+    setTotalRounds(battle.cases.reduce((acc, curr) => acc + curr.amount, 0));
     setSlots(newSlots);
   }, [battle]);
+
+
+  useEffect(() => {
+    if (!battle || !battle.timestampCreatedAt) return;
+
+    const totalCaseAmount = battle.cases.reduce((acc, battleCase) => acc + (battleCase.amount ?? 0), 0);
+    const spinDuration = 7300; // duration of each roll in milliseconds
+    const totalDuration = totalCaseAmount * spinDuration;
+
+    const interval = setInterval(() => {
+      const elapsedTime = Date.now() - (battle.timestampCreatedAt * 1000);
+      let crateCount = 0;
+      let currentCrate = 0;
+
+      for (let i = 0; i < battle.cases.length; i++) {
+        const caseAmount = battle.cases[i].amount ?? 0;
+        const caseDuration = caseAmount * spinDuration;
+
+        if (elapsedTime < crateCount + caseDuration) {
+          currentCrate = i;
+          break;
+        }
+
+        crateCount += caseDuration;
+      }
+
+      if (elapsedTime >= totalDuration) {
+        clearInterval(interval);
+        setEnded(true);
+      } else {
+        console.log(currentCrate, previousCrate.current);
+        if (currentCrate !== previousCrate.current) {
+          setIsRolling(true);
+          setCurrentCrate((prevCrate) => {
+            if (prevCrate !== currentCrate) {
+              return currentCrate;
+            }
+            return prevCrate;
+          });
+          previousCrate.current = currentCrate;
+          setTimeout(() => setIsRolling(false), spinDuration - 300);
+        }
+      }
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, [battle?.timestampCreatedAt, battle?.cases]);
 
   if (!battle) return null;
 
@@ -81,6 +138,7 @@ const Battle = ({ id }: { id: string }) => {
         <div>
           <Cases
             battle={{ currentRound: battle.currentRound, cases: battle.cases }}
+            currentCrate={currentCrate}
             selector={false}
           />
         </div>
@@ -110,10 +168,12 @@ const Battle = ({ id }: { id: string }) => {
       <Game
         id={battle.id.toString()}
         users={battle.users.flat()}
-        crate={battle.cases[0]}
+        crate={battle.cases[currentCrate]}
         state={battle.state}
         mode={battle.mode}
+        isRolling={isRolling}
         slots={slots}
+        currentCrate={currentCrate}
       />
       <div className={`drops-container drops-${slots}`}>
         {Array.from({ length: slots }).map((_, index) => {
@@ -121,7 +181,7 @@ const Battle = ({ id }: { id: string }) => {
 
           return (
             <React.Fragment key={`drop-section-${index}`}>
-              <Drops user={user} total_rounds={battle.cases.length} />
+              <Drops user={user} total_rounds={totalRounds} currentCrate={currentDrop} />
             </React.Fragment>
           );
         })}

@@ -3,21 +3,27 @@ import { ICaseSkin } from "@/features/battles/types";
 import "./ItemCard.scss";
 import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
-
+import { motion } from "framer-motion";
 interface ItemCardProps {
   item?: ICaseSkin;
 }
 
 const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
-    <div className={item ? "card-content" : "empty-card"}>
+    <motion.div
+        className={item ? "card-content" : "empty-card"}
+        initial={{ scale: 0.9, y: 10 }}
+        animate={{ scale: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        key={item ? item.id : "empty"}
+    >
       {item ? (
         <>
           <div className="item-info">
             <span className="name">{item.name}</span>
             <span className="price">
               <ChipsIcon />
-              {item.price}
+              {item.price.toFixed(2)}
             </span>
           </div>
           <div className="item">
@@ -26,7 +32,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               alt="item"
               className="item-img"
               width={72}
-              height={72}
+              height={64}
             />
             <Image
               src="/assets/img/games/battles/item-card-icon.svg"
@@ -46,7 +52,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
           height={44}
         />
       )}
-    </div>
+    </motion.div>
   );
 };
 
