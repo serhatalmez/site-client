@@ -20,7 +20,7 @@ const Cases = ({ battle, selector }: ICasesProps) => {
       {battle.cases.map((battleCase, index) => (
         <div
           className={`scoped-case ${
-            battle.currentRound === index ? "active" : ""
+            battle.currentRound === index + 1 ? "active" : ""
           }`}
           key={`case-${index}`}
         >

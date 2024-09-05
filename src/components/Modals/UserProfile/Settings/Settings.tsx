@@ -1,12 +1,46 @@
-import React from "react";
+import React, { useState } from "react";
+import { MdVolumeUp } from "react-icons/md";
 
-import { MdShield, MdVolumeUp } from "react-icons/md";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+
+import { useProfileContext } from "@/contexts/ProfileContext";
+
+import { Button } from "@/components/Button";
+import { Toggle } from "@/components/Toggle";
 
 import "@/components/Modals/UserProfile/Settings/Settings.scss";
-import { Button } from "@/components/Button";
-import Toggle from "@/components/Toggle/Toggle";
+import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
 const Settings = () => {
+  const { toggleModal } = useModalContext();
+  const { getSumsubToken, kycStatus } = useProfileContext();
+  const [kycLoading, setKycLoading] = useState(false);
+
+  let level = EKYCLevel.LEVEL_1;
+
+  if (kycStatus?.status === EKYCStatus.APPROVED) {
+    if (kycStatus?.levelName === EKYCLevel.LEVEL_1) {
+      level = EKYCLevel.LEVEL_2;
+    }
+
+    if (kycStatus?.levelName === EKYCLevel.LEVEL_2) {
+      level = EKYCLevel.LEVEL_3;
+    }
+
+    if (kycStatus?.levelName === EKYCLevel.LEVEL_3) {
+      level = EKYCLevel.NONE;
+    }
+  }
+
+  const openKYCModal = async () => {
+    setKycLoading(true);
+    const token = await getSumsubToken(level);
+    setKycLoading(false);
+
+    toggleModal(EModalType.KYC, "open", { token });
+  };
+
   return (
     <div className="settings-content">
       <div className="setting">
@@ -41,10 +75,35 @@ const Settings = () => {
           <Button
             type="primary"
             className="setting-button"
-            onClick={() => console.log("Enable 2FA")}
-            icon={<MdShield size={16} />}
+            onClick={() => toggleModal(EModalType.ENABLE_TWO_FACTOR, "open")}
           >
             Enable 2FA
+          </Button>
+        </div>
+      </div>
+
+      <div className="setting">
+        <div className="setting-title">VERIFY KYC</div>
+        <div className="setting-value">
+          <Button
+            type="primary"
+            className="setting-button"
+            onClick={() => openKYCModal()}
+            loading={kycLoading}
+            disabled={level === EKYCLevel.NONE}
+          >
+            {(() => {
+              switch (level) {
+                case EKYCLevel.LEVEL_1:
+                  return "Verify Level 1";
+                case EKYCLevel.LEVEL_2:
+                  return "Verify Level 2";
+                case EKYCLevel.LEVEL_3:
+                  return "Verify Level 3";
+                default:
+                  return "Verified";
+              }
+            })()}
           </Button>
         </div>
       </div>

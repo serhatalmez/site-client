@@ -3,6 +3,7 @@ enum EModalType {
   "REDEEM_AFFILIATE" = "REDEEM_AFFILIATE",
   "KYC" = "KYC",
   "PROFILE" = "PROFILE",
+  "ENABLE_TWO_FACTOR" = "ENABLE_TWO_FACTOR",
 }
 
 export { EModalType };

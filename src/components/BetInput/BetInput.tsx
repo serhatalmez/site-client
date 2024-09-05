@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "@/components/Button";
@@ -8,7 +10,7 @@ import "@/components/BetInput/BetInput.scss";
 
 const BetInput = ({
   type,
-  maxAmount = 1000,
+  maxAmount = 100000,
   disableExtraButtons = false,
   upgraderButtons = false,
   onlyClear = false,
@@ -19,16 +21,124 @@ const BetInput = ({
   risk,
   onRiskChange,
 }: BetInputProps) => {
-  const [ticker, setTicker] = useState<number>(0);
+  const [ticker, setTicker] = useState<number>(0.0);
 
   const { me } = useAppContext();
+  const balance = me?.wallet.balance || 0.0;
+  const [displayBetAmount, setDisplayBetAmount] = useState<string>("");
+  // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";
+  // Ensure two decimal places
+  const inputRef = useRef<HTMLInputElement>(null);
 
-  const balance = me?.wallet.balance || 0;
-
-  const displaybetAmount = betAmount.toString();
+  useEffect(() => {
+    onBetAmountChange(parseFloat(displayBetAmount));
+  }, [displayBetAmount]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onBetAmountChange(parseFloat(e.target.value));
+    const value = e.target.value;
+    const inputElement = e.target as HTMLInputElement;
+
+    // if (value.split(".")[1].length > 2) {
+    //   console.log('split')
+    // }
+    // Handle the case where the input is empty
+    if (value === "") {
+      setDisplayBetAmount("");
+      return;
+    }
+
+    // Handle cases where the input is a number
+    let newValue = value;
+
+    // Append .00 if the number is valid and does not have decimal places
+    if (/^\d+$/.test(value)) {
+      newValue = value + ".00";
+    } else if (/^\d*\.\d*$/.test(value)) {
+      // Ensure there's no extra decimal places if value is valid
+      const parts = value.split(".");
+      if (parts[1]?.length > 2) {
+        newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
+      }
+    }
+
+    // Validate input using regex and ensure it's within the maxAmount
+    if (
+      /^\d*(\.\d{0,2})?$/.test(newValue) &&
+      (newValue === "" || parseFloat(newValue) <= maxAmount)
+    ) {
+      setDisplayBetAmount(newValue);
+
+      // Adjust cursor position
+      setTimeout(() => {
+        if (inputElement.selectionStart !== null) {
+          console.log(e.target);
+          // Position cursor just before ".00" otherwise
+          inputElement.selectionStart = newValue.length - 3; // Position cursor just before ".00"
+          inputElement.selectionEnd = newValue.length - 3; // Ensure cursor position is correct
+        }
+      }, 0);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    let inputElement = e.target as HTMLInputElement;
+    const selectionStart = inputElement.selectionStart;
+
+    if (
+      inputElement.value.split(".")[1]?.length > 2 &&
+      selectionStart &&
+      selectionStart >= inputElement.value.length - 2
+    ) {
+      console.log(
+        "inputElement.value.split('.'): ",
+        inputElement.value.split(".")
+      );
+      e.preventDefault();
+    }
+
+    if (e.key === ".") {
+      e.preventDefault();
+      inputRef.current?.setSelectionRange(
+        inputElement.value.length - 2,
+        inputElement.value.length - 2
+      );
+      console.log("inputElement:", inputElement);
+      console.log(e);
+    }
+
+    if (e.key === "Backspace" && inputElement.value.includes(".")) {
+      if (selectionStart === inputElement.value.length - 2) {
+        e.preventDefault();
+        inputElement.setSelectionRange(
+          inputElement.value.length - 3,
+          inputElement.value.length - 3
+        );
+      } else if (
+        selectionStart &&
+        selectionStart > inputElement.value.length - 2
+      ) {
+        e.preventDefault();
+        // replace the char to the left with 0 of selectionStart and move selectionStart to one left
+        inputElement.value =
+          inputElement.value.slice(0, selectionStart - 1) +
+          "0" +
+          inputElement.value.slice(selectionStart);
+        inputElement.setSelectionRange(selectionStart - 1, selectionStart - 1);
+      }
+    }
+    if (
+      /^[0-9]$/.test(e.key) &&
+      selectionStart &&
+      selectionStart >= inputElement.value.length - 2
+    ) {
+      e.preventDefault();
+      // set one character to right of selectionStart to e.key and move selectionStart to one right
+      inputElement.value =
+        inputElement.value.slice(0, selectionStart) +
+        e.key +
+        inputElement.value.slice(selectionStart + 1);
+      inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
+    }
   };
 
   const clear = () => {
@@ -62,7 +172,9 @@ const BetInput = ({
             <input
               type="text"
               onChange={handleInput}
-              value={displaybetAmount}
+              onKeyDown={handleKeyDown}
+              value={displayBetAmount} // Reflects the exact input string
+              ref={inputRef}
               placeholder="Amount"
             />
           </div>
@@ -80,7 +192,7 @@ const BetInput = ({
                 key={amount.toString()}
                 className="button-margin"
                 onClick={() => {
-                  onBetAmountChange(betAmount + amount);
+                  onBetAmountChange(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
                 }}
               >
@@ -111,7 +223,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                onBetAmountChange(balance < maxAmount ? balance : maxAmount);
+                onBetAmountChange(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -136,7 +248,7 @@ const BetInput = ({
                 key={amount.toString()}
                 type="bet-option-plinko"
                 onClick={() => {
-                  onBetAmountChange(betAmount + amount);
+                  onBetAmountChange(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
                 }}
               >
@@ -164,7 +276,7 @@ const BetInput = ({
             <Button
               type="bet-option-plinko"
               onClick={() => {
-                onBetAmountChange(balance < maxAmount ? balance : maxAmount);
+                onBetAmountChange(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -178,7 +290,7 @@ const BetInput = ({
               <Button
                 key={amount.toString()}
                 onClick={() => {
-                  onBetAmountChange(betAmount + amount);
+                  onBetAmountChange(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
                 }}
               >

@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 
-import { useProfileContext } from "@/contexts/UserContext/UserContext";
+import { useProfileContext } from "@/contexts/ProfileContext";
 
 import "@/components/Modals/UserProfile/Statistics/Statistics.scss";
 

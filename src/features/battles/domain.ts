@@ -17,13 +17,17 @@ const getActiveBattles = async () => {
   return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles")).data;
 };
 
+const getBattleWithId = async (id: string) => {
+  return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`)).data;
+};
+
 const createBattle = async (
   cases: ICreateBattleCase[],
   playerMode: EBattlePlayerMode,
   mode: EBattleMode
 ) => {
   return (
-    await api.post<APIResponse<ICase>>("/cases/create-battle", {
+    await api.post<APIResponse<ICase>>("/cases/battle/create", {
       cases,
       playerMode,
       mode,
@@ -31,4 +35,25 @@ const createBattle = async (
   ).data;
 };
 
-export { getCases, getActiveBattles, createBattle };
+const joinBattle = async (id: string, seat: number) => {
+  return (
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join/${id}`, {
+      seat,
+    })
+  ).data;
+};
+
+const callBots = async (id: string) => {
+  return (
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots/${id}`)
+  ).data;
+};
+
+export {
+  getCases,
+  getActiveBattles,
+  getBattleWithId,
+  createBattle,
+  joinBattle,
+  callBots,
+};

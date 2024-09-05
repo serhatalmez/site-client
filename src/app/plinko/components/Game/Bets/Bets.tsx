@@ -1,15 +1,25 @@
-import React, { useState } from "react";
+"use client";
 
+import React, { useEffect, useState } from "react";
 import { BetInput } from "@/components/BetInput";
 import { Button } from "@/components/Button";
 
-import "@/app/plinko/components/Game/Bets/Bets.scss";
+import { EPlinkoMode, PlinkoRows } from "@/features/plinko/constants";
 
-const Bets = () => {
+import "@/app/plinko/components/Game/Bets/Bets.scss";
+import { DropDown } from "@/components/DropDown";
+
+const Bets: React.FC<{
+  placeBet: (betAmount: number) => void;
+  toggleMode: (mode: string) => void;
+  toggleRows: (rows: number) => void;
+  mode?: string;
+  rows?: number;
+}> = ({ placeBet, toggleMode, toggleRows, rows, mode }) => {
   const [betAmount, setBetAmount] = useState<number>(0);
 
-  const placeBet = () => {
-    console.log("Bet placed with amount:", betAmount);
+  const onPlaceBet = () => {
+    placeBet(betAmount);
   };
 
   return (
@@ -22,9 +32,23 @@ const Bets = () => {
           disableExtraButtons={true}
           plinkoButtons={true}
         />
+        <DropDown
+          options={PlinkoRows}
+          placeholder="Rows"
+          onOptionSelected={(rows) => toggleRows(rows)} // New prop to handle selection
+        >
+          {rows}
+        </DropDown>
+        <DropDown
+          options={Object.values(EPlinkoMode)}
+          placeholder="Mode"
+          onOptionSelected={(mode) => toggleMode(mode)} // New prop to handle selection
+        >
+          {mode}
+        </DropDown>
       </div>
       <div className="scoped-class-plinko-bets-bottom">
-        <Button onClick={placeBet} type="roulette-black">
+        <Button onClick={onPlaceBet} type="roulette-black">
           PLACE BET
         </Button>
       </div>

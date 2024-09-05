@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { games } from "@/constants/games";
-import { GameTransaction } from "@/contexts/UserContext/types";
-import { useProfileContext } from "@/contexts/UserContext/UserContext";
+import { GameTransaction } from "@/contexts/ProfileContext/types";
+import { useProfileContext } from "@/contexts/ProfileContext";
 import Image from "next/image";
 import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
 
