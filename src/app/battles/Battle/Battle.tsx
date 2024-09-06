@@ -9,7 +9,7 @@ import { Button } from "@/components/Button";
 import { Cases } from "@/app/battles/components/Cases";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
-import "@/app/battles/battle/Battle.scss";
+import "@/app/battles/Battle/Battle.scss";
 import { ICaseBattle } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
 import Drops from "../components/Drops/Drops";
