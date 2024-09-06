@@ -77,7 +77,7 @@ const BetContainer = () => {
                   <Image
                     width={26}
                     height={26}
-                    src={`/assets/img/games/roulette/${color}-icon.svg`}
+                    src={`/assets/img/games/roulette/${color.toLowerCase()}-icon.svg`}
                     alt={`${color} icon`}
                   />
                   <span>PLACE BET</span>
