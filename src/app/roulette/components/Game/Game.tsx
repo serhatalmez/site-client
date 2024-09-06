@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 
 import "@/app/roulette/components/Game/Game.scss";
+import { useAppContext } from "@/contexts/AppContext";
 
 const Game = () => {
   const { round, history, startingAt } = useRouletteContext();
+  const { playSound } = useAppContext();
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
@@ -31,8 +33,7 @@ const Game = () => {
     // Set initial position before animation starts
     controls.set({ x: initialX });
     const remainingDuration = Math.max(duration - elapsedTime, 0);
-
-    console.log(elapsedTime);
+    let oldPosition: number = 0;
 
     // Start animation
     controls.start({
@@ -40,6 +41,17 @@ const Game = () => {
       transition: {
         duration: remainingDuration,
         ease: [0, 0, 0.28, 1],
+        onUpdate: (t: number) => {
+          if (oldPosition === 0) {
+            oldPosition = t;
+          }
+          const diff = Math.abs(oldPosition - t);
+
+          if (diff > 120) {
+            playSound("ROULETTE_TICK");
+            oldPosition = t;
+          }
+        },
         onComplete: () => {
           controls.start({
             x: -distance,

@@ -12,12 +12,15 @@ import {
   Assets,
   Graphics,
   GraphicsContext,
+  Text,
   Sprite,
+  Ticker,
 } from "pixi.js";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
 import { Bets } from "@/app/plinko/components/Game/Bets";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { EPlinkoMode } from "@/features/plinko/constants";
+import { useAppContext } from "@/contexts/AppContext";
 
 const CANVAS_WIDTH = 1444;
 const CANVAS_HEIGHT = 1008;
@@ -26,6 +29,16 @@ const PEG_SPACING_Y = 56;
 const PEG_RADIUS = 8;
 const PEG_Y_OFFSET = 80;
 const PADDING = 0;
+
+const payoutColors = (payout: number, id: number) => {
+  if (payout >= 2) {
+    return id === 1 ? "#f33c3c" : "#f33c3c16";
+  } else if (payout < 2 && payout >= 1) {
+    return id === 1 ? "#f6c45a" : "#f6c45a16";
+  } else {
+    return id === 1 ? "#3cf3b1" : "#3cf3b116";
+  }
+};
 
 const Screen: React.FC = () => {
   const pixiContainerRef = useRef<HTMLDivElement>(null);
@@ -36,6 +49,7 @@ const Screen: React.FC = () => {
   const [selectedRows, setSelectedRows] = useState(16);
 
   const { placeBet } = usePlinkoContext();
+  const { fontFamily } = useAppContext();
 
   const multiplier = useMemo(
     () => ({
@@ -131,26 +145,48 @@ const Screen: React.FC = () => {
     if (!appRef.current?.stage) return;
 
     const payoutContext = new GraphicsContext();
+
     const pegsInRow = selectedRows + 2;
     const rowWidth = (pegsInRow - 1) * scaledPegSpacingX;
     const rowOffsetX = offsetX + (CANVAS_WIDTH - 2 * PADDING - rowWidth) / 2;
 
-    payouts.forEach((payout, index) => {
+    payouts.forEach((payout: number, index: number) => {
+      const payoutColor = payoutColors(payout, 0);
+      const payoutTextColor = payoutColors(payout, 1);
+
+      const payoutText = new Text({
+        text: payout.toFixed(2) + "x",
+        style: {
+          fill: payoutTextColor,
+          fontSize: 20,
+          fontFamily,
+          fontWeight: "bold",
+        },
+      });
+
       payoutContext
-        .rect(
+        .roundRect(
           index * scaledPegSpacingX + rowOffsetX,
           CANVAS_HEIGHT - 50,
-          scaledPegSpacingX - 1,
-          20
+          scaledPegSpacingX - 5,
+          40,
+          4
         )
-        .fill(0xffffff);
+        .fill(payoutColor);
+
+      payoutText.anchor.set(0.52);
+      payoutText.y = CANVAS_HEIGHT - 30;
+      payoutText.x =
+        index * scaledPegSpacingX + rowOffsetX + scaledPegSpacingX / 2;
+
+      appRef.current?.stage.addChild(payoutText);
     });
 
     appRef.current?.stage.addChild(new Graphics(payoutContext));
-  }, [payouts, selectedRows, offsetX, scaledPegSpacingX]);
+  }, [selectedRows, scaledPegSpacingX, offsetX, payouts, fontFamily]);
 
   const dropBall = useCallback(
-    async (result) => {
+    async (result: number) => {
       if (!appRef.current?.stage) {
         console.log("Stage is not ready. Ball's debut postponed!");
         return;
@@ -213,7 +249,7 @@ const Screen: React.FC = () => {
       }); // Position at the payout level
       // Animation logic with fixed duration
       const totalDuration = 6000; // 6 seconds of fame for our bouncing star
-      let startTime = null;
+      let startTime: number | null = null;
       const frames = animatedPath.length;
 
       const ticker = new Ticker();
@@ -235,8 +271,6 @@ const Screen: React.FC = () => {
         ballSprite.x = currentPos.x + (nextPos.x - currentPos.x) * lerpProgress;
         ballSprite.y = currentPos.y + (nextPos.y - currentPos.y) * lerpProgress;
 
-        console.log(progress, lerpProgress, ballSprite.x, ballSprite.y);
-
         if (progress >= 1) {
           ticker.stop();
           ballSprite.rotation = 0; // Stop spinning, we've landed!
@@ -250,10 +284,10 @@ const Screen: React.FC = () => {
     },
     [
       selectedRows,
-      offsetY,
+      payouts.length,
       scaledPegSpacingX,
+      offsetY,
       scaledPegSpacingY,
-      scaledPegRadius,
     ]
   );
 
@@ -295,7 +329,7 @@ const Screen: React.FC = () => {
     }
   }, [selectedRows, selectedMode, renderPegs, renderPayouts]);
 
-  const handleToggleMode = useCallback((mode: string) => {
+  const handleToggleMode = useCallback((mode: EPlinkoMode) => {
     setSelectedMode(mode);
   }, []);
 
@@ -311,16 +345,23 @@ const Screen: React.FC = () => {
           selectedRows,
           selectedMode as EPlinkoMode
         );
+        console.log(result.ticket.multiplier);
 
-        console.log("Bet result:", result);
+        const resultsWithIndex = payouts
+          .map((payout, index) => ({ payout, index }))
+          .filter(({ payout }) => payout === result.ticket.multiplier);
 
-        // const tempDropIndex = 7; // RESULT
-        // dropBall(tempDropIndex);
+        console.log(resultsWithIndex, payouts);
+
+        const randomResult =
+          resultsWithIndex[Math.floor(Math.random() * resultsWithIndex.length)];
+
+        dropBall(randomResult.index);
       };
 
       onBet();
     },
-    [placeBet, selectedRows, selectedMode, dropBall]
+    [placeBet, selectedRows, selectedMode, payouts, dropBall]
   );
 
   return (

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MdVolumeUp } from "react-icons/md";
+import { useDebounce } from "use-debounce";
 
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -11,8 +12,12 @@ import { Toggle } from "@/components/Toggle";
 
 import "@/components/Modals/UserProfile/Settings/Settings.scss";
 import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
+import { useAppContext } from "@/contexts/AppContext";
 
 const Settings = () => {
+  const { volume, setVolume } = useAppContext();
+  const [settingsVolume, setSettingsVolume] = useState(volume);
+  const [debouncedVolume] = useDebounce(settingsVolume, 200);
   const { toggleModal } = useModalContext();
   const { getSumsubToken, kycStatus } = useProfileContext();
   const [kycLoading, setKycLoading] = useState(false);
@@ -41,6 +46,10 @@ const Settings = () => {
     toggleModal(EModalType.KYC, "open", { token });
   };
 
+  useEffect(() => {
+    setVolume(debouncedVolume);
+  }, [debouncedVolume, setVolume]);
+
   return (
     <div className="settings-content">
       <div className="setting">
@@ -48,7 +57,14 @@ const Settings = () => {
         <div className="setting-value">
           <MdVolumeUp size={24} />
 
-          <input type="range" min="0" max="100" className="slider" />
+          <input
+            type="range"
+            min="0"
+            max="100"
+            className="slider"
+            value={settingsVolume * 100}
+            onChange={(e) => setSettingsVolume(parseInt(e.target.value) / 100)}
+          />
         </div>
       </div>
       <div className="setting">

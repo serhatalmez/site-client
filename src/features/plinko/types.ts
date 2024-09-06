@@ -2,7 +2,7 @@ interface IBetResponse {
   ticket: {
     serverSeed: string;
     clientSeed: string;
-    value: number;
+    multiplier: number;
   };
   bet: {
     id: number;

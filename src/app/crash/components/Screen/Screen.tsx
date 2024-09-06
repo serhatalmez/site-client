@@ -21,7 +21,7 @@ interface GameData {
 
 const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
-  const { me } = useAppContext();
+  const { me, playSound } = useAppContext();
 
   const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
@@ -48,6 +48,12 @@ const CrashGameScreen = () => {
       setDestroyed(true);
     };
   }, [round.id]);
+
+  useEffect(() => {
+    if (round.state === "CRASHED") {
+      playSound("CRASH_EXPLOSION");
+    }
+  }, [round.state, playSound]);
 
   useEffect(() => {
     const updateTimer = () => {

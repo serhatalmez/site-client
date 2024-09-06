@@ -8,6 +8,7 @@ import { IPlinkoContextProps } from "@/contexts/PlinkoContext/types";
 import { IBetResponse } from "@/features/plinko/types";
 
 import { placeBet as placeBetDomain } from "@/features/plinko/domain";
+import { EPlinkoMode } from "@/features/plinko/constants";
 
 const PlinkoContext = createContext<IPlinkoContextProps>({
   placeBet: async () => ({} as IBetResponse),

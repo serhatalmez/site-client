@@ -28,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <AppContextProvider>
+      <AppContextProvider fontFamily={montserrat.style.fontFamily}>
         <ModalContextProvider>
           <body className={montserrat.variable}>
             <div className="layout-container">

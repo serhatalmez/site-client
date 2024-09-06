@@ -11,7 +11,7 @@ import { DropDown } from "@/components/DropDown";
 
 const Bets: React.FC<{
   placeBet: (betAmount: number) => void;
-  toggleMode: (mode: string) => void;
+  toggleMode: (mode: EPlinkoMode) => void;
   toggleRows: (rows: number) => void;
   mode?: string;
   rows?: number;
