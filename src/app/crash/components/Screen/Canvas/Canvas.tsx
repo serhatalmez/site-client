@@ -14,6 +14,7 @@ import * as NextImage from "next/image";
 
 import "@/app/crash/components/Screen/Canvas/Canvas.scss";
 import { ECrashStates } from "@/features/crash/types";
+import { isBrowser } from "@/utils/isBrowser";
 
 interface CrashCanvasProps {
   width: number;
@@ -24,9 +25,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   { width, height }: CrashCanvasProps,
   _ref: any
 ) {
-  const chipImage = new Image();
-  chipImage.src = "/assets/img/app/chips.svg";
-
   const { round, startingAt } = useCrashContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [visibleImages, setVisibleImages] = useState<boolean[]>([]);
@@ -83,6 +81,21 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   useImperativeHandle(_ref, () => ({
     renderCanvas,
   }));
+
+  const smoothedTime = useRef(0);
+
+  useEffect(() => {
+    renderCanvas();
+    if (round.state === "PREPARATION") {
+      defs.crashedAt = 0;
+      smoothedTime.current = 0;
+    }
+
+    // Cleanup on unmount or when dependencies change
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [round.currentMultiplier, round.state, width, height]);
 
   const calculateDefs = () => {
     defs.origin = { x: defs.gap, y: height - defs.gap };
@@ -195,7 +208,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       ctx.stroke();
     }
   };
-  const smoothedTime = useRef(0);
 
   const getSmoothedTimeElapsed = (startingAt: number) => {
     const rawTimeElapsed = Date.now() - startingAt;
@@ -339,7 +351,10 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
         // Draw avatar
         if (bet.avatar) {
+          if (!isBrowser) return null;
+
           const avatar = new Image();
+
           avatar.src = bet.avatar;
 
           ctx.drawImage(avatar, drawX, drawY, imageSize, imageSize);
@@ -374,6 +389,12 @@ const CrashCanvas = forwardRef(function CrashCanvas(
             chipSize -
             5;
           const chipY = winningsDrawY - chipSize / 2;
+
+          if (!isBrowser) return null;
+
+          const chipImage = new Image();
+          chipImage.src = "/assets/img/app/chips.svg";
+
           ctx.drawImage(chipImage, chipX, chipY, chipSize, chipSize);
 
           // Draw winnings text with "+" prefix
@@ -425,19 +446,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
     animationFrameId = requestAnimationFrame(renderCanvas);
   };
-
-  useEffect(() => {
-    renderCanvas();
-    if (round.state === "PREPARATION") {
-      defs.crashedAt = 0;
-      smoothedTime.current = 0;
-    }
-
-    // Cleanup on unmount or when dependencies change
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, [round.currentMultiplier, round.state, width, height]);
 
   // useEffect(() => {
   //   if (round.state === "PREPARATION") {

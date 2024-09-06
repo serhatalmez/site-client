@@ -11,7 +11,6 @@ import {
   LeaderboardContextType,
   LeaderboardEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import { APIResponse } from "@/types/api";
 
 const LeaderboardContext = createContext<LeaderboardContextType | undefined>(
   undefined
@@ -46,11 +45,11 @@ export const LeaderboardContextProvider: React.FC<
       console.log("Leaderboard response:", response);
       if (
         response &&
-        typeof response.lastUpdated === "string" &&
-        Array.isArray(response.entries) &&
-        response.entries.every(isValidLeaderboardEntry)
+        typeof response.data.lastUpdated === "string" &&
+        Array.isArray(response.data.entries) &&
+        response.data.entries.every(isValidLeaderboardEntry)
       ) {
-        setLeaderboard(response);
+        setLeaderboard(response.data);
       } else {
         throw new Error("Invalid response format");
       }

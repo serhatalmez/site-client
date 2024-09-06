@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useEffect, useMemo, useRef, useState} from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -9,7 +9,7 @@ import { Button } from "@/components/Button";
 import { Cases } from "@/app/battles/components/Cases";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
-import "@/app/battles/battle/page.scss";
+import "@/app/battles/battle/Battle.scss";
 import { ICaseBattle } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
 import Drops from "../components/Drops/Drops";
@@ -62,20 +62,24 @@ const Battle = ({ id }: { id: string }) => {
         : battle.playerMode === EBattlePlayerMode.TWO_V_TWO
         ? 4
         : 2;
-    setTotalRounds(battle.cases.reduce((acc, curr) => acc + curr.amount, 0));
+    setTotalRounds(
+      battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
+    );
     setSlots(newSlots);
   }, [battle]);
-
 
   useEffect(() => {
     if (!battle || !battle.timestampCreatedAt) return;
 
-    const totalCaseAmount = battle.cases.reduce((acc, battleCase) => acc + (battleCase.amount ?? 0), 0);
+    const totalCaseAmount = battle.cases.reduce(
+      (acc, battleCase) => acc + (battleCase.amount ?? 0),
+      0
+    );
     const spinDuration = 7300; // duration of each roll in milliseconds
     const totalDuration = totalCaseAmount * spinDuration;
 
     const interval = setInterval(() => {
-      const elapsedTime = Date.now() - (battle.timestampCreatedAt * 1000);
+      const elapsedTime = Date.now() - battle.timestampCreatedAt * 1000;
       let crateCount = 0;
       let currentCrate = 0;
 
@@ -181,7 +185,11 @@ const Battle = ({ id }: { id: string }) => {
 
           return (
             <React.Fragment key={`drop-section-${index}`}>
-              <Drops user={user} total_rounds={totalRounds} currentCrate={currentDrop} />
+              <Drops
+                user={user}
+                total_rounds={totalRounds}
+                currentCrate={currentDrop}
+              />
             </React.Fragment>
           );
         })}

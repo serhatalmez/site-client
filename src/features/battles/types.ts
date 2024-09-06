@@ -32,7 +32,7 @@ interface IBattleUser {
   id: string;
   displayName: string;
   avatar: string;
-  drops: string[];
+  drops: ICaseSkin[];
   xp: number;
 }
 

@@ -4,6 +4,7 @@
   width: 100%;
   margin-top: 32px;
   padding: 0 242px;
+
   @include maxws {
     padding: 0 50px;
   }
@@ -16,12 +17,14 @@
   .count-area {
     width: 163px;
   }
+
   .timer-area {
     display: flex;
     flex-direction: column;
     text-align: left;
 
     h6 {
+      font-variant: tabular-nums;
       font-size: 17px;
       line-height: 17px;
     }
@@ -75,9 +78,11 @@
     .roll-red {
       background: linear-gradient(to top, #FF1818 0%, #FF4646 100%);
     }
+
     .roll-black {
       background: linear-gradient(to top, #1B1D2D 0%, #30334E 100%);
     }
+
     .roll-gold {
       background: linear-gradient(180deg, #f6c358 0%, #f6c358 100%);
     }
@@ -96,12 +101,14 @@
       &:not(:last-child) {
         margin-right: 16px;
       }
+
       span {
         font-size: 13px;
         line-height: 16px;
         margin-right: 6px;
         color: #fff;
       }
+
       img {
         height: 15px;
       }
