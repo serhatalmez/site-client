@@ -179,6 +179,7 @@ const Page = ({ id }: { id: string }) => {
         slots={slots}
         currentCrate={currentCrate}
         joinPrice={battle.joinCost}
+        ended={ended}
       />
       <div className={`drops-container drops-${slots}`}>
         {Array.from({ length: slots }).map((_, index) => {
