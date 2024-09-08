@@ -28,7 +28,7 @@ const CreationCase = ({
     <div
       className={`creation-case ${type && amount && amount > 0 ? type : ""}`}
     >
-      {amount && amount > 0 && (
+      {amount > 0 && (
         <Button className="close-btn" onClick={removeCase}>
           <XIcon />
         </Button>

@@ -23,10 +23,13 @@
   .cases-holder-wrapper {
     display: flex;
     width: 100%;
+    height: 100%;
     overflow: hidden;
+    position: relative;
 
     .cases-holder {
       display: flex;
+      position: absolute;
       gap: 2px;
     }
   }
@@ -41,6 +44,7 @@
     background: linear-gradient(to bottom, #FFFFFF12, #FFFFFF36);
     transition: all 0.3s ease-in-out;
     z-index: 0;
+
   }
 
   .cases-amount {
@@ -77,9 +81,11 @@
     overflow: hidden;
     background: $bgSecondaryColor;
     z-index: 1;
+    transition: all 0.5s ease-in-out;
 
     .case-image {
-      height: 72px;
+      height: 64px;
+      width: 110px;
       position: absolute;
     }
 
@@ -103,6 +109,13 @@
       svg path {
         fill: #827250;
       }
+    }
+  }
+
+
+  @media screen and (max-width: 638px) {
+    .selector {
+      display: none;
     }
   }
 }

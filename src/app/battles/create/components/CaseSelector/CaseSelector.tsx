@@ -28,21 +28,23 @@ const CaseSelector = () => {
   useEffect(() => {
     getCases().then((cases) => {
       setCases(cases);
-
-      if (selectedCases.length > 0) {
-        setTotalCost(
-          selectedCases.reduce(
-            (acc, curr) => acc + curr.price * (curr.amount || 0),
-            0
-          )
-        );
-
-        setTotalRounds(
-          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
-        );
-      }
     });
   }, []);
+
+  useEffect(() => {
+    if (selectedCases.length > 0) {
+      setTotalCost(
+          selectedCases.reduce(
+              (acc, curr) => acc + curr.price * (curr.amount || 0),
+              0
+          )
+      );
+
+      setTotalRounds(
+          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
+      );
+    }
+  }, [selectedCases]);
 
   const updateAmount = (index: number, newAmount: number) => {
     setSelectedCases((prevCases) => {

@@ -26,6 +26,7 @@ const Drops = ({
     });
     return [wonacc.toFixed(2)];
   }, [currentCrate, user]);
+
   return (
     <div className="drops-content">
       <div className="drops-header">

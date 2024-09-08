@@ -9,13 +9,13 @@ import { Button } from "@/components/Button";
 import { Cases } from "@/app/battles/components/Cases";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
-import "@/app/battles/Battle/Battle.scss";
+import "@/app/battles/battle/page.scss";
 import { ICaseBattle } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
 import Drops from "../components/Drops/Drops";
 import socket from "@/config/socket";
 
-const Battle = ({ id }: { id: string }) => {
+const Page = ({ id }: { id: string }) => {
   const [slots, setSlots] = useState<number>(0);
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
@@ -178,6 +178,7 @@ const Battle = ({ id }: { id: string }) => {
         isRolling={isRolling}
         slots={slots}
         currentCrate={currentCrate}
+        joinPrice={battle.joinCost}
       />
       <div className={`drops-container drops-${slots}`}>
         {Array.from({ length: slots }).map((_, index) => {
@@ -198,4 +199,4 @@ const Battle = ({ id }: { id: string }) => {
   );
 };
 
-export default Battle;
+export default Page;

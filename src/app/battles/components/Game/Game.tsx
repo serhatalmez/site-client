@@ -11,7 +11,9 @@ import "@/app/battles/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
 import seedrandom from "seedrandom";
 
-const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate }: IGameProps) => {
+import { motion } from "framer-motion";
+
+const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, joinPrice }: IGameProps) => {
   const { me } = useAppContext();
 
   const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>(
@@ -64,29 +66,28 @@ const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate }:
 
   return (
     <div className={`battle-game mode-${slots}`}>
-      {users &&
-        Array.from({ length: slots }, (_, index) => {
-          const user = usersWithSlots[index]
-            ? usersWithSlots[index]
-            : undefined;
+    {users &&
+      Array.from({ length: slots }, (_, index) => {
+        const user = usersWithSlots[index]
+          ? usersWithSlots[index]
+          : undefined;
 
-          return (
-            <React.Fragment key={`spinner-${index}-${isRolling}`}>
-              <Spinner
-                battleId={id}
-                items={user?.id ? (userItems[user?.id] as ICaseSkin[]) : []}
-                // winning_item={user?.winning_item as ICaseSkin}
-                user={user}
-                state={state}
-                isSelf={users[0]?.id === me?.id}
-                seat={index}
-                isRolling={isRolling}
-                currentCrate={currentCrate}
-                // total_won={user?.total_won as string}
-              />
-            </React.Fragment>
-          );
-        })}
+        return (
+              <React.Fragment key={`spinner-${index}-${isRolling}`}>
+                <Spinner
+                  battleId={id}
+                  items={user?.id ? (userItems[user?.id] as ICaseSkin[]) : []}
+                  user={user}
+                  state={state}
+                  isSelf={users[0]?.id === me?.id}
+                  seat={index}
+                  isRolling={isRolling}
+                  currentCrate={currentCrate}
+                  joinPrice={joinPrice}
+                />
+              </React.Fragment>
+        );
+      })}
       <Image
         src={`/assets/img/games/battles/spinner-seperator-${
           mode === "2v2" ? 5 : slots
@@ -109,6 +110,7 @@ interface IGameProps {
   slots: number;
   isRolling: boolean;
   currentCrate: number;
+  joinPrice: number;
 }
 
 export { Game };

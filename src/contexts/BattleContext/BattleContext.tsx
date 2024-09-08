@@ -61,7 +61,9 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     playerMode: EBattlePlayerMode,
     mode: EBattleMode
   ) => {
-    createBattleDomain(selectedCases, playerMode, mode);
+    const res = await createBattleDomain(selectedCases, playerMode, mode);
+
+    return res.data;
   };
 
   const joinBattle = async (id: string, seat: number) => {

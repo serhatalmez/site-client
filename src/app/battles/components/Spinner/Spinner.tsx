@@ -21,6 +21,8 @@ type ISpinnerProps = {
   battleId: string;
   currentCrate: number;
   isRolling: boolean;
+  elapsed_time: number;
+  joinPrice: number;
 };
 
 const activateItems = 15;
@@ -36,6 +38,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
   battleId,
   isRolling,
   currentCrate,
+  elapsed_time,
+  joinPrice
 }) => {
   const controls = useAnimation();
   const [currentTile, setCurrentTile] = useState<number>(0);
@@ -113,15 +117,25 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
   }, [isRolling, items]);
 
+  // const won = useMemo(() => {
+  //   if (!user) return "0";
+  //   let wonacc = 0;
+  //   user.drops.forEach((drop, index) => {
+  //     if (index - 1 < currentCrate) {
+  //       wonacc += drop.price;
+  //     }
+  //   });
+  //   return wonacc.toFixed(2);
+  // }, [currentCrate, user]);
   const won = useMemo(() => {
-    if (!user) return "0";
+    if (!user) return [0];
     let wonacc = 0;
     user.drops.forEach((drop, index) => {
       if (index - 1 < currentCrate) {
         wonacc += drop.price;
       }
     });
-    return wonacc.toFixed(2);
+    return [wonacc.toFixed(2)];
   }, [currentCrate, user]);
 
   return (
@@ -196,7 +210,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               {!isSelf && (
                 <span className="cost">
                   <ChipsIcon />
-                  <span>{commafy(500)}</span>
+                  <span>{commafy(joinPrice)}</span>
                 </span>
               )}
 
