@@ -1,6 +1,6 @@
 import "@/app/battles/components/Loader/Loader.scss";
 
-const Loader: Reacet.FC<> = ({ type }) => {
+const Loader = ({ type }: { type?: string }) => {
   return (
     <div className={`loader-container ${type ? type : ""}`}>
       <div className="loader"></div>

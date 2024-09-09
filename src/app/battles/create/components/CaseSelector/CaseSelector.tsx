@@ -120,7 +120,7 @@ const CaseSelector = () => {
             </Button>
             <Button
               type="primary"
-              onClick={() => toggleModal("CaseSelector", "close")}
+              onClick={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
             >
               CONFIRM
             </Button>

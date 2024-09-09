@@ -75,6 +75,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
               battle.state === "PREPARING" ? 0 : battle.currentRound,
             cases: battle.cases,
           }}
+          currentCrate={0}
           selector={true}
         />
       </div>

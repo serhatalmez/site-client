@@ -27,16 +27,16 @@ const activateItems = 15;
 const gap = 24;
 
 const Spinner: React.FC<ISpinnerProps> = ({
-                                            items,
-                                            winning_item,
-                                            user,
-                                            isSelf,
-                                            state,
-                                            seat,
-                                            battleId,
-                                            isRolling,
-                                            currentCrate
-                                          }) => {
+  items,
+  winning_item,
+  user,
+  isSelf,
+  state,
+  seat,
+  battleId,
+  isRolling,
+  currentCrate,
+}) => {
   const controls = useAnimation();
   const [currentTile, setCurrentTile] = useState<number>(0);
   const [lastTile, setLastTile] = useState<number>(0);
@@ -60,10 +60,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
     console.log("Spinning...", result);
     controls.start({
       x: -(
-          (172 + gap) * 35 +
-          86 +
-          Math.floor(Math.random() * (172 + gap)) -
-          (86 + gap)
+        (172 + gap) * 35 +
+        86 +
+        Math.floor(Math.random() * (172 + gap)) -
+        (86 + gap)
       ),
       transition: {
         duration: 6,
@@ -114,110 +114,112 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [isRolling, items]);
 
   const won = useMemo(() => {
-    if (!user) return [0];
+    if (!user) return "0";
     let wonacc = 0;
     user.drops.forEach((drop, index) => {
       if (index - 1 < currentCrate) {
         wonacc += drop.price;
       }
     });
-    return [wonacc.toFixed(2)];
+    return wonacc.toFixed(2);
   }, [currentCrate, user]);
 
   return (
-      <div className={`spinner ${user && state !== "FINISHED" && "ready"}`}>
-        <Avatar user={user as IBattleUser} total_won={won} />
-        <div className="spinner-mask">
-          <div className="spinner-selector"></div>
-          <div className="spinner-selector flipped"></div>
+    <div className={`spinner ${user && state !== "FINISHED" && "ready"}`}>
+      <Avatar user={user as IBattleUser} total_won={won} />
+      <div className="spinner-mask">
+        <div className="spinner-selector"></div>
+        <div className="spinner-selector flipped"></div>
 
-          {user && (
-              <motion.div
-                  className="spinner-tape"
-                  animate={controls}
-                  initial={{ x: -1806 }}
-              >
-                {items &&
-                    isRolling &&
-                    items.map((item, index) => (
-                        <div
-                            key={`spinner-item-${index}`}
-                            className={`
+        {user && (
+          <motion.div
+            className="spinner-tape"
+            animate={controls}
+            initial={{ x: -1806 }}
+          >
+            {items &&
+              isRolling &&
+              items.map((item, index) => (
+                <div
+                  key={`spinner-item-${index}`}
+                  className={`
                     spinner-item 
                     ${
-                                currentTile === index && index > activateItems
-                                    ? "scale-up"
-                                    : ""
-                            }
+                      currentTile === index && index > activateItems
+                        ? "scale-up"
+                        : ""
+                    }
                     ${
-                                lastTile === index && index > activateItems
-                                    ? "scale-down"
-                                    : ""
-                            }
+                      lastTile === index && index > activateItems
+                        ? "scale-down"
+                        : ""
+                    }
                     ${winningItem && index === 35 ? "winning-item" : ""}
                 `}
-                        >
-                          <Image
-                              src={item.imageUrl ? item.imageUrl : ""}
-                              alt="skin"
-                              className="item-img"
-                              width={172}
-                              height={110}
-                          />
-                          <Image
-                              src="/assets/img/games/battles/icon.svg"
-                              alt="icon"
-                              className="icon"
-                              width={72}
-                              height={72}
-                          />
-                          {winningItem && index === 35 && (
-                              <motion.div
-                                  initial={{ opacity: 0, scale: 1.2, y: 70 }}
-                                  animate={{ opacity: 1, y: 60, scale: 1 }}
-                                  transition={{ delay: 0.1 }}
-                              >
-                                <span>{winningItem.name}</span>
-                                <span className="cost gradient-primary">
+                >
+                  <Image
+                    src={item.imageUrl ? item.imageUrl : ""}
+                    alt="skin"
+                    className="item-img"
+                    width={172}
+                    height={110}
+                  />
+                  <Image
+                    src="/assets/img/games/battles/icon.svg"
+                    alt="icon"
+                    className="icon"
+                    width={72}
+                    height={72}
+                  />
+                  {winningItem && index === 35 && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 1.2, y: 70 }}
+                      animate={{ opacity: 1, y: 60, scale: 1 }}
+                      transition={{ delay: 0.1 }}
+                    >
+                      <span>{winningItem.name}</span>
+                      <span className="cost gradient-primary">
                         <ChipsIcon />
-                                  {winningItem.price.toFixed(2)}
+                        {winningItem.price.toFixed(2)}
                       </span>
-                              </motion.div>
-                          )}
-                        </div>
-                    ))}
-              </motion.div>
-          )}
-        </div>
-        {isPreparing && (
-            <div className="spinner-preparing">
-              {(user && <p className="ready">Ready</p>) || (
-                  <div className="join">
-                    {!isSelf && (
-                        <span className="cost">
+                    </motion.div>
+                  )}
+                </div>
+              ))}
+          </motion.div>
+        )}
+      </div>
+      {isPreparing && (
+        <div className="spinner-preparing">
+          {(user && <p className="ready">Ready</p>) || (
+            <div className="join">
+              {!isSelf && (
+                <span className="cost">
                   <ChipsIcon />
                   <span>{commafy(500)}</span>
                 </span>
-                    )}
-
-                    <Button type="primary" onClick={onJoinOrCallBots}>
-                      {isSelf ? "CALL BOTS" : "JOIN"}
-                    </Button>
-                  </div>
               )}
-            </div>
-        )}
 
-        <Image
-            src={`/assets/img/games/battles/${
-                user && state !== "FINISHED" ? "spinner-highlight-ready.png" : "spinner-highlight.png"
-            }`}
-            alt="Spinner Highlight"
-            className="spinner-highlight"
-            width={173}
-            height={272}
-        />
-      </div>
+              <Button type="primary" onClick={onJoinOrCallBots}>
+                {isSelf ? "CALL BOTS" : "JOIN"}
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
+
+      <Image
+        src={`/assets/img/games/battles/${
+          user && state !== "FINISHED"
+            ? "spinner-highlight-ready.png"
+            : "spinner-highlight.png"
+        }`}
+        alt="Spinner Highlight"
+        className="spinner-highlight"
+        width={173}
+        height={272}
+      />
+    </div>
   );
 };
 

@@ -4,8 +4,9 @@ import Head from "next/head";
 import { History } from "@/app/plinko/components/History";
 import { Game } from "@/app/plinko/components/Game";
 
-import "@/app/Plinko/page.scss";
 import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
+
+import "@/app/plinko/page.scss";
 
 const Plinko = () => {
   return (

@@ -1,3 +1,4 @@
+import { EPlinkoMode } from "@/features/plinko/constants";
 import { IBetResponse } from "@/features/plinko/types";
 
 interface IPlinkoContextProps {

@@ -16,11 +16,11 @@ import socket from "@/config/socket";
 import "@/app/roulette/page.scss";
 
 const Roulette = () => {
-    const { betAmount, setBetAmount } = useRouletteContext();
+  const { betAmount, setBetAmount } = useRouletteContext();
 
-    useEffect(() => {
+  useEffect(() => {
     socket.emit("game:roulette:getLastRoundInfo");
-    }, []);
+  }, []);
 
   return (
     <div className="scoped-class-games-roulette">

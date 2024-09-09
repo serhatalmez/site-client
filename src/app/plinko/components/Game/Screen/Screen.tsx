@@ -51,7 +51,7 @@ const Screen: React.FC = () => {
   const { placeBet } = usePlinkoContext();
   const { fontFamily } = useAppContext();
 
-  const multiplier = useMemo(
+  const multiplier: Record<EPlinkoMode, Record<number, number[]>> = useMemo(
     () => ({
       [EPlinkoMode.EASY]: {
         8: [3, 0.225, 0.125, 0.05, 0],
@@ -206,7 +206,7 @@ const Screen: React.FC = () => {
       appRef.current?.stage.addChild(ballSprite);
 
       let path = [];
-      let animatedPath = [];
+      let animatedPath: any[] = [];
       let currentRow = 0;
       let currentIndex = result - (Math.random() < 0.5 ? 1 : 0);
 
