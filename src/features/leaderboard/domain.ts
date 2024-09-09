@@ -1,5 +1,5 @@
 import { api } from "@/config/api";
-import { Leaderboard } from "@/contexts/LeaderBoardContext/types";
+import { Leaderboard, LeaderboardRaffle } from "@/contexts/LeaderBoardContext/types";
 
 import { APIResponse } from "@/types/api";
 
@@ -7,4 +7,8 @@ const getLeaderboard = async () => {
   return (await api.get<APIResponse<Leaderboard>>("/leaderboard/top")).data;
 };
 
-export { getLeaderboard };
+const getRaffleBoard = async () => {
+  return (await api.get<APIResponse<LeaderboardRaffle>>("/raffle/leaderboard")).data;
+};
+
+export { getLeaderboard, getRaffleBoard };

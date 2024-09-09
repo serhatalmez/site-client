@@ -4,14 +4,17 @@
   align-items: center;
   gap: 35px;
   padding: 20px;
-  .tittle {
-    color: #ffffff;
-    font-size: 24px;
-    align-self: flex-start;
-    margin-top: -90x;
-    margin-left: 70px;
-    width: 100%;
+  .title-container {
+    .tittle {
+      color: #ffffff;
+      font-size: 24px;
+      align-self: flex-start;
+      margin-top: -90x;
+      margin-left: 70px;
+      width: 100%;
+    }
   }
+
   .loading,
   .error,
   .empty {
@@ -275,6 +278,36 @@
         font-size: 16px;
         margin-left: 20px;
         white-space: nowrap;
+      }
+    }
+  }
+  &.raffle {
+    .top-three {
+      .top-entry {
+        background-size: 100% 100%;
+        background-position: center;
+        width: 300px;
+        height: 300px;
+        .user-info {
+          .display-name {
+            position: relative;
+            top: 140px; // This moves the name significantly down in raffle mode
+          }
+        }
+        .wager-amount {
+          top: 130px;
+        }
+      }
+    }
+
+    .other-entries {
+      .leaderboard-entry {
+        .user-info {
+          .display-name {
+            position: relative;
+            bottom: 5px;
+          }
+        }
       }
     }
   }
