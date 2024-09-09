@@ -16,11 +16,13 @@ interface LeaderboardRaffleEntry {
 interface Leaderboard {
   lastUpdated: string;
   entries: LeaderboardEntry[];
+  endDate: string;
 }
 
 interface LeaderboardRaffle {
   lastUpdated: string;
   entries: LeaderboardRaffleEntry[];
+  endDate: string;
 }
 
 interface LeaderboardContextType {

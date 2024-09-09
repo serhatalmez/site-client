@@ -11,6 +11,7 @@ import {
   LeaderboardRaffle,
   LeaderboardContextType,
   LeaderboardEntry,
+  LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 
 const LeaderboardContext = createContext<LeaderboardContextType | undefined>(
@@ -48,22 +49,18 @@ export const LeaderboardContextProvider: React.FC<
       const response = isRaffle
         ? await getRaffleBoard()
         : await getLeaderboard();
-      console.log(
-        `${isRaffle ? "Raffle" : "Regular"} Leaderboard response:`,
-        response
-      );
 
       if (isRaffle) {
         if (isValidRaffleResponse(response)) {
           const formattedResponse: LeaderboardRaffle = {
-            lastUpdated: response.endDate,
+            lastUpdated: new Date().toISOString(), // Set lastUpdated to current time
+            endDate: response.endDate, // Set endDate from the response
             entries: response.entries.map((entry, index) => ({
               userId: entry.userId,
               displayName: entry.user.displayName,
               ticket: entry.tickets,
               rank: index + 1,
               avatar: entry.user.avatar,
-              level: entry.user.xp,
             })),
           };
           setLeaderboard(formattedResponse);
@@ -78,17 +75,17 @@ export const LeaderboardContextProvider: React.FC<
         }
       }
     } catch (error) {
-      console.error(
-        `Error fetching ${isRaffle ? "raffle" : "regular"} leaderboard:`,
-        error
-      );
       if (error instanceof Error) {
         setError(
-          `An error occurred while fetching the ${isRaffle ? "raffle" : "regular"} leaderboard: ${error.message}`
+          `An error occurred while fetching the ${
+            isRaffle ? "raffle" : "regular"
+          } leaderboard: ${error.message}`
         );
       } else {
         setError(
-          `An unknown error occurred while fetching the ${isRaffle ? "raffle" : "regular"} leaderboard`
+          `An unknown error occurred while fetching the ${
+            isRaffle ? "raffle" : "regular"
+          } leaderboard`
         );
       }
     } finally {
@@ -120,27 +117,47 @@ export const LeaderboardContextProvider: React.FC<
   );
 };
 
-// Helper function to validate LeaderboardResponse
 function isValidLeaderboardResponse(response: any): response is Leaderboard {
-  return (
-    typeof response.lastUpdated === "string" &&
-    Array.isArray(response.entries) &&
-    response.entries.every(isValidLeaderboardEntry)
-  );
+  if (typeof response !== "object" || response === null) {
+    return false;
+  }
+  if (typeof response.lastUpdated !== "string") {
+    return false;
+  }
+  if (typeof response.endDate !== "string") {
+    return false;
+  }
+  if (!Array.isArray(response.entries)) {
+    return false;
+  }
+  if (!response.entries.every(isValidLeaderboardEntry)) {
+    return false;
+  }
+  return true;
 }
 
-// Helper function to validate LeaderboardEntry
 function isValidLeaderboardEntry(entry: any): entry is LeaderboardEntry {
-  return (
-    typeof entry.userId === "string" &&
-    typeof entry.displayName === "string" &&
-    typeof entry.totalWager === "number" &&
-    typeof entry.rank === "number" &&
-    typeof entry.avatar === "string"
-  );
+  if (typeof entry !== "object" || entry === null) {
+    return false;
+  }
+  if (typeof entry.userId !== "string") {
+    return false;
+  }
+  if (typeof entry.displayName !== "string") {
+    return false;
+  }
+  if (typeof entry.totalWager !== "number") {
+    return false;
+  }
+  if (typeof entry.rank !== "number") {
+    return false;
+  }
+  if (typeof entry.avatar !== "string") {
+    return false;
+  }
+  return true;
 }
 
-// Updated helper function to validate RaffleResponse
 function isValidRaffleResponse(response: any): response is {
   endDate: string;
   entries: Array<{
@@ -154,18 +171,29 @@ function isValidRaffleResponse(response: any): response is {
     };
   }>;
 } {
-  return (
-    typeof response.endDate === "string" &&
-    Array.isArray(response.entries) &&
-    response.entries.every(
-      (entry: any) =>
-        typeof entry.userId === "string" &&
-        typeof entry.tickets === "number" &&
-        typeof entry.totalWageredDuring === "number" &&
-        typeof entry.user === "object" &&
-        typeof entry.user.displayName === "string" &&
-        typeof entry.user.avatar === "string" &&
-        typeof entry.user.xp === "number"
-    )
-  );
+  if (typeof response !== "object" || response === null) {
+    return false;
+  }
+  if (typeof response.endDate !== "string") {
+    return false;
+  }
+  if (!Array.isArray(response.entries)) {
+    return false;
+  }
+  if (!response.entries.every(isValidRaffleEntry)) {
+    return false;
+  }
+  return true;
+}
+
+function isValidRaffleEntry(entry: any): boolean {
+  if (typeof entry !== "object" || entry === null) return false;
+  if (typeof entry.userId !== "string") return false;
+  if (typeof entry.tickets !== "number") return false;
+  if (typeof entry.totalWageredDuring !== "number") return false;
+  if (typeof entry.user !== "object" || entry.user === null) return false;
+  if (typeof entry.user.displayName !== "string") return false;
+  if (typeof entry.user.avatar !== "string") return false;
+  if (typeof entry.user.xp !== "number") return false;
+  return true;
 }

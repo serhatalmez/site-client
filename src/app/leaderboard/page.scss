@@ -1,20 +1,70 @@
+@import "@/styles/_variables.scss";
+
 .leaderboard {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 35px;
-  padding: 20px;
+  padding-top: 150px;
+
   .title-container {
-    .tittle {
-      color: #ffffff;
-      font-size: 24px;
-      align-self: flex-start;
-      margin-top: -90x;
-      margin-left: 70px;
-      width: 100%;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    left: 200px;
+    right: 200px;
+    top: 40px;
+    z-index: 10;
+
+    .title-and-type {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .title {
+        font-size: 28px;
+        font-weight: bold;
+        text-transform: uppercase;
+      }
+
+      .switch-container {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        span {
+          white-space: nowrap;
+          font-size: 18px;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .end-date-timer {
+      background-color: #11111c;
+      border-radius: 4px;
+      padding: 4px 8px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #f6c358;
+      .weekly-label {
+        font-size: 12px;
+        font-weight: bold;
+        color: #f6c358;
+        text-transform: uppercase;
+      }
+
+      .timer {
+        font-size: 10px;
+        font-weight: bold;
+        color: #ffffff;
+        letter-spacing: 2px;
+      }
     }
   }
-
   .loading,
   .error,
   .empty {
@@ -25,6 +75,7 @@
   .top-three {
     display: flex;
     justify-content: center;
+
     .top-entry {
       display: flex;
       flex-direction: column;
@@ -291,7 +342,7 @@
         .user-info {
           .display-name {
             position: relative;
-            top: 140px; // This moves the name significantly down in raffle mode
+            top: 140px;
           }
         }
         .wager-amount {
