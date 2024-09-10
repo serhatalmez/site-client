@@ -1,236 +1,186 @@
+"use client";
+
 import React, { useEffect, useState } from "react";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import Switch from "@/components/Switch/Switch";
+import LeaderboardEntryComponent from "./components/LeaderboardEntryComponent";
+import TopThree from "./components/TopThree";
 import {
+  LeaderboardContextType,
   LeaderboardEntry,
   LeaderboardRaffleEntry,
-  Leaderboard,
-  LeaderboardRaffle,
-  LeaderboardContextType,
 } from "@/contexts/LeaderBoardContext/types";
+import LeaderboardTimer from "./components/LeaderBoardTimer";
+import Image from "next/image";
+import { Modal } from "@/components/Modal";
+import "./LeaderBoard.scss";
 
-const LeaderboardEntryComponent = ({
-  entry,
-  isRaffle,
-}: {
-  entry: LeaderboardEntry | LeaderboardRaffleEntry;
-  isRaffle: boolean;
-}) => (
-  <div
-    className={`leaderboard-entry rank-${entry.rank} ${isRaffle ? "raffle" : ""}`}
-  >
-    <div className="rank">{`#${entry.rank}`}</div>
-    <img
-      src={isRaffle ? (entry as LeaderboardRaffleEntry).avatar : entry.avatar}
-      alt={`${entry.displayName}'s avatar`}
-      className="avatar"
-    />
-    <div className="user-info">
-      <div className="display-name">
-        {isRaffle
-          ? (entry as LeaderboardRaffleEntry).displayName
-          : entry.displayName}
-      </div>
-    </div>
-    <div className="wager-info">
-      <div className="wager-amount">
-        <span className="wagered-text">{isRaffle ? "Tickets" : "Wagered"}</span>
-        {!isRaffle && (
-          <img
-            src="/assets/img/app/chips.svg"
-            alt="Coin"
-            className="coin-icon"
-          />
-        )}
-        {isRaffle
-          ? (entry as LeaderboardRaffleEntry).ticket
-          : (entry as LeaderboardEntry).totalWager?.toFixed(2)}
-      </div>
-    </div>
-    <div className="prize">1000 COINS</div>
-  </div>
-);
+export default function LeaderBoard() {
+  const {
+    leaderboard,
+    loading,
+    error,
+    fetchRegularLeaderboard,
+    fetchRaffleBoard,
+    fetchTicketInfo,
+    isTicketScreen,
+    toggleTicketScreen,
+    ticketInfo,
+    endDate,
+    isRaffle,
+  } = useLeaderboardContext() as LeaderboardContextType;
 
-const TopThree = ({
-  entries,
-  isRaffle,
-}: {
-  entries: (LeaderboardEntry | LeaderboardRaffleEntry)[];
-  isRaffle: boolean;
-}) => {
-  return (
-    <div className={`top-three ${isRaffle ? "raffle" : ""}`}>
-      {entries.map((entry) => (
-        <div
-          key={entry.userId}
-          className={`top-entry rank-${entry.rank} ${isRaffle ? "raffle" : ""}`}
-          style={{
-            backgroundImage: `url("/assets/img/${isRaffle ? "raffle" : "leaderboard"}/${entry.rank}.svg")`,
-          }}
-        >
-          {!isRaffle && (
-            <div className="avatar-container">
-              <div className={`avatar-border rank-${entry.rank}`}>
-                <img
-                  src={entry.avatar}
-                  alt={`${entry.displayName}'s avatar`}
-                  className="avatar-image"
-                />
-              </div>
-            </div>
-          )}
-          <div className="user-info">
-            <div className="display-name">
-              {isRaffle
-                ? (entry as LeaderboardRaffleEntry).displayName
-                : entry.displayName}
-            </div>
-            <div className="wager-amount">
-              {isRaffle ? "" : "WAGERED"}
-              {!isRaffle && (
-                <img
-                  src="/assets/img/app/chips.svg"
-                  alt="Coin"
-                  className="coin-icon"
-                />
-              )}
-              {isRaffle && (
-                <img
-                  src="/assets/img/raffle/tickets.svg"
-                  alt="Ticket"
-                  className="ticket-icon"
-                />
-              )}
-              <span>
-                {isRaffle
-                  ? (entry as LeaderboardRaffleEntry).ticket
-                  : (entry as LeaderboardEntry).totalWager?.toFixed(2)}
-              </span>
-            </div>
-          </div>
-          {!isRaffle && <div className="prize">1000 COINS</div>}
-        </div>
-      ))}
-    </div>
-  );
-};
-
-function LeaderBoard() {
-  const { leaderboard, loading, error, isRaffle, toggleLeaderboardType } =
-    useLeaderboardContext() as LeaderboardContextType;
   const [processedLeaderboard, setProcessedLeaderboard] = useState<
     (LeaderboardEntry | LeaderboardRaffleEntry)[]
   >([]);
-  const [timeLeft, setTimeLeft] = useState("00:00:00:00");
+  const [showTicketInfo, setShowTicketInfo] = useState(false);
+
+  useEffect(() => {
+    fetchRegularLeaderboard();
+  }, [fetchRegularLeaderboard]);
+
   useEffect(() => {
     if (leaderboard) {
-      let entries: (LeaderboardEntry | LeaderboardRaffleEntry)[];
-      if (isRaffle) {
-        entries = (leaderboard as LeaderboardRaffle).entries.map(
-          (entry, index) => ({
+      let entries = isRaffle
+        ? leaderboard.entries.map((entry, index) => ({
             ...entry,
             rank: index + 1,
-            displayName: entry.displayName,
-            avatar: entry.avatar,
-          })
-        );
-      } else {
-        entries = (leaderboard as Leaderboard).entries;
-      }
+          }))
+        : leaderboard.entries;
 
-      // Ensure we have at least 7 entries
+      entries.forEach((entry, index) => (entry.rank = index + 1));
+
       while (entries.length < 7) {
         const lastEntry = entries[entries.length - 1];
-        const newEntry = {
+        entries.push({
           ...lastEntry,
           userId: `${lastEntry.userId}-${entries.length}`,
           rank: entries.length + 1,
-        };
-        entries.push(newEntry);
+        });
       }
 
       setProcessedLeaderboard(entries);
     }
   }, [leaderboard, isRaffle]);
 
-  useEffect(() => {
-    const updateTimer = () => {
-      if (leaderboard?.endDate) {
-        const end = new Date(leaderboard.endDate).getTime();
-        const now = new Date().getTime();
-        const difference = end - now;
+  const handleShowTicketInfo = () => {
+    fetchTicketInfo();
+    setShowTicketInfo(true);
+  };
 
-        if (difference > 0) {
-          const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-          const hours = Math.floor(
-            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-          );
-          const minutes = Math.floor(
-            (difference % (1000 * 60 * 60)) / (1000 * 60)
-          );
-          const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+  const handleToggleTicketScreen = () => {
+    if (!isTicketScreen) {
+      fetchTicketInfo();
+    }
+    toggleTicketScreen();
+    setShowTicketInfo(false);
+  };
 
-          setTimeLeft(
-            `${days.toString().padStart(2, "0")}:${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`
-          );
-        } else {
-          setTimeLeft("00:00:00:00");
-        }
-      } else {
-        setTimeLeft("00:00:00:00");
-      }
-    };
+  const handleViewLastRaffle = () => {
+    fetchRaffleBoard();
+    if (isTicketScreen) toggleTicketScreen();
+  };
 
-    updateTimer();
-    const timer = setInterval(updateTimer, 1000);
-
-    return () => clearInterval(timer);
-  }, [leaderboard]);
-
-  if (loading) {
-    return <div className="loading">Loading leaderboard...</div>;
-  }
-
-  if (error) {
+  if (loading) return <div className="loading">Loading leaderboard...</div>;
+  if (error)
     return <div className="error">Error loading leaderboard data: {error}</div>;
-  }
-
-  if (processedLeaderboard.length === 0) {
+  if (processedLeaderboard.length === 0 && !isTicketScreen)
     return <div className="error">No leaderboard data available.</div>;
-  }
 
   const topThree = processedLeaderboard.slice(0, 3);
   const otherEntries = processedLeaderboard.slice(3);
 
   return (
-    <div className={`leaderboard ${isRaffle ? "raffle" : ""}`}>
+    <div
+      className={`leaderboard ${isRaffle ? "raffle" : ""} ${
+        isTicketScreen ? "ticket-screen" : ""
+      }`}
+    >
       <div className="title-container">
         <div className="title-and-type">
           <div className="title">
-            {isRaffle ? "RAFFLE LEADERBOARD" : "LEADERBOARD"}
+            {isTicketScreen
+              ? "RAFFLE LEADERBOARD"
+              : isRaffle
+                ? "RAFFLE LEADERBOARD"
+                : "LEADERBOARD"}
           </div>
-          <div className="switch-container">
-            <Switch checked={isRaffle} onChange={toggleLeaderboardType} />
-            <span>Raffle Leaderboard</span>
-          </div>
+          {!isRaffle && (
+            <div className="switch-container">
+              <Switch
+                checked={isTicketScreen}
+                onChange={handleToggleTicketScreen}
+              />
+              <span>RAFFLE LEADERBOARD</span>
+            </div>
+          )}
         </div>
-        <div className="end-date-timer">
-          <span className="weekly-label">WEEKLY</span>
-          <span className="timer">{timeLeft}</span>
+        <div className="timer-and-last-raffle">
+          <LeaderboardTimer endDate={endDate} />
+          {!isRaffle && isTicketScreen && (
+            <button
+              className="view-last-raffle custom-button"
+              onClick={handleViewLastRaffle}
+            >
+              {"VIEW LAST RAFFLE"}
+            </button>
+          )}
+          {isRaffle && (
+            <button className="custom-button" onClick={fetchRegularLeaderboard}>
+              GO BACK
+            </button>
+          )}
         </div>
       </div>
-      <TopThree entries={topThree} isRaffle={isRaffle} />
-      <div className="other-entries">
-        {otherEntries.map((entry) => (
-          <LeaderboardEntryComponent
-            key={entry.userId}
-            entry={entry}
-            isRaffle={isRaffle}
+      {isTicketScreen ? (
+        <div>
+          <Image
+            src="/assets/img/raffle/bk.png"
+            alt="BK"
+            width={434}
+            height={534}
+            className="bk-box"
           />
-        ))}
-      </div>
+          <div className="ticket-info-container">
+            <button className="view-ticket-info" onClick={handleShowTicketInfo}>
+              VIEW TICKET INFO
+            </button>
+          </div>
+          <Modal
+            isOpen={showTicketInfo}
+            onClose={() => setShowTicketInfo(false)}
+            title="Your Ticket Information"
+          >
+            <div className="ticket-info">
+              {ticketInfo ? (
+                <>
+                  <p>Tickets: {ticketInfo.tickets}</p>
+                  <p>Amount Wagered: {ticketInfo.amountWagered}</p>
+                  <p>
+                    Position:{" "}
+                    {ticketInfo.position !== null ? ticketInfo.position : "N/A"}
+                  </p>
+                </>
+              ) : (
+                <p>Loading ticket information...</p>
+              )}
+            </div>
+          </Modal>
+        </div>
+      ) : (
+        <>
+          <TopThree entries={topThree} isRaffle={isRaffle} />
+          <div className="other-entries">
+            {otherEntries.map((entry) => (
+              <LeaderboardEntryComponent
+                key={entry.userId}
+                entry={entry}
+                isRaffle={isRaffle}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
-
-export default LeaderBoard;

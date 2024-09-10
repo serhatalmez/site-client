@@ -27,17 +27,29 @@ interface LeaderboardRaffle {
 
 interface LeaderboardContextType {
   leaderboard: Leaderboard | LeaderboardRaffle | null;
+  fetchRegularLeaderboard: () => void;
+  fetchRaffleBoard: () => void;
+  fetchTicketInfo: () => void;
+  isRaffle: boolean;
+  isTicketScreen: boolean;
+  toggleTicketScreen: () => void;
+  ticketInfo: TicketInfo | null;
+  endDate: string;
   loading: boolean;
   error: string | null;
-  fetchLeaderboard: () => Promise<void>;
-  isRaffle: boolean;
-  toggleLeaderboardType: () => void;
 }
 
+interface TicketInfo {
+  tickets: number;
+  amountWagered: number;
+  position: number | null;
+  endDate: string;
+}
 export type {
   Leaderboard,
   LeaderboardEntry,
   LeaderboardContextType,
   LeaderboardRaffleEntry,
   LeaderboardRaffle,
+  TicketInfo,
 };
