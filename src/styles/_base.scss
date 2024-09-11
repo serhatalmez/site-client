@@ -141,7 +141,6 @@ body {
 
 @media (max-width: $screen-toggle-mobile) and (orientation: landscape) {
   .router-content {
-    top: 0 !important;
     height: 100% !important;
   }
 }

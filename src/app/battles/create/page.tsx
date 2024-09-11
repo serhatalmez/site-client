@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,8 +29,10 @@ import {
 
 import "@/app/battles/create/page.scss";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useRouter } from "next/navigation";
 
 const CreateBattle = () => {
+  const router = useRouter();
   const { selectedCases, setSelectedCases, createBattle } = useBattleContext();
   const { toggleModal } = useModalContext();
 
@@ -52,7 +54,12 @@ const CreateBattle = () => {
       amount: item.amount,
     })) as ICreateBattleCase[];
 
-    createBattle(battleCases, selectedVersus, selectedMode);
+    createBattle(battleCases, selectedVersus, selectedMode).then((res) => {
+      if (res && res.id) {
+        router.push(`/battles/${res.id}`);
+        console.log(res.id);
+      }
+    });
   };
 
   useEffect(() => {
@@ -135,9 +142,17 @@ const CreateBattle = () => {
   return (
     <div className="create-battle">
       <div className="header">
-        <Link href="/battles">
-          <Button>EXIT CREATION</Button>
-        </Link>
+        <div>
+          <Link href="/battles">
+            <Button>EXIT CREATION</Button>
+          </Link>
+          <div className="settings-cell mobile-cell">
+            <span className="tag">Private Battle</span>
+            <div>
+              <Toggle toggle={privateBattle} handleToggle={handleToggle} />
+            </div>
+          </div>
+        </div>
         <div>
           <span>
             <span className="gradient-primary">{totalRounds}</span>
@@ -161,55 +176,43 @@ const CreateBattle = () => {
         </div>
       </div>
       <div className="settings">
-        <table>
-          <tr className="tags">
-            <th>
-              <span>Players</span>
-            </th>
-            <th>
-              <span>Gamemode</span>
-            </th>
-            <th>
-              <span>Private Battle</span>
-            </th>
-          </tr>
-          <tr>
-            <th>
-              <div>
-                {Object.values(EBattlePlayerMode).map((option) => (
-                  <Button
-                    key={option}
-                    onClick={() => setSelectedVersus(option)}
-                    className={
-                      selectedVersus === option ? "selected-versus" : ""
-                    }
-                  >
-                    {BattlePlayerModeTexts[option]}
-                  </Button>
-                ))}
-              </div>
-            </th>
-            <th>
-              <div>
-                {Object.values(EBattleMode).map((option) => (
-                  <Button
-                    key={option}
-                    onClick={() => setSelectedMode(option)}
-                    className={selectedMode === option ? "selected-mode" : ""}
-                  >
-                    {BattleModeIcons[option]}
-                    {BattleModeTexts[option]}
-                  </Button>
-                ))}
-              </div>
-            </th>
-            <th>
-              <div>
-                <Toggle toggle={privateBattle} handleToggle={handleToggle} />
-              </div>
-            </th>
-          </tr>
-        </table>
+        <div className="settings-row">
+          <div className="settings-cell">
+            <span className="tag">Players</span>
+            <div>
+              {Object.values(EBattlePlayerMode).map((option) => (
+                <Button
+                  key={option.toString()}
+                  onClick={() => setSelectedVersus(option)}
+                  className={selectedVersus === option ? "selected-versus" : ""}
+                >
+                  {BattlePlayerModeTexts[option].replaceAll("v", " VS ")}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="settings-cell">
+            <span className="tag">Gamemode</span>
+            <div>
+              {Object.values(EBattleMode).map((option) => (
+                <Button
+                  key={option.toString()}
+                  onClick={() => setSelectedMode(option)}
+                  className={selectedMode === option ? "selected-mode" : ""}
+                >
+                  {BattleModeIcons[option]}
+                  {BattleModeTexts[option]}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="settings-cell">
+            <span className="tag">Private Battle</span>
+            <div>
+              <Toggle toggle={privateBattle} handleToggle={handleToggle} />
+            </div>
+          </div>
+        </div>
       </div>
       <div className="battle-cases">
         <div
@@ -245,5 +248,4 @@ const CreateBattle = () => {
     </div>
   );
 };
-
 export default CreateBattle;

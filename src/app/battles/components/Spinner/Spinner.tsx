@@ -21,6 +21,9 @@ type ISpinnerProps = {
   battleId: string;
   currentCrate: number;
   isRolling: boolean;
+  elapsed_time: number;
+  joinPrice: number;
+  ended: boolean;
 };
 
 const activateItems = 15;
@@ -36,6 +39,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
   battleId,
   isRolling,
   currentCrate,
+  elapsed_time,
+  joinPrice,
+  ended
 }) => {
   const controls = useAnimation();
   const [currentTile, setCurrentTile] = useState<number>(0);
@@ -114,19 +120,19 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [isRolling, items]);
 
   const won = useMemo(() => {
-    if (!user) return "0";
+    if (!user) return [0];
     let wonacc = 0;
     user.drops.forEach((drop, index) => {
-      if (index - 1 < currentCrate) {
+      if (index < currentCrate) {
         wonacc += drop.price;
       }
     });
-    return wonacc.toFixed(2);
-  }, [currentCrate, user]);
+    return !ended ? wonacc.toFixed(2) : (user.drops.reduce((acc, drop) => acc + drop.price, 0)).toFixed(2);
+  }, [currentCrate, user, ended]);
 
   return (
-    <div className={`spinner ${user && state !== "FINISHED" && "ready"}`}>
-      <Avatar user={user as IBattleUser} total_won={won} />
+    <div className={`spinner ${user && state !== "FINISHED" && "ready"} lost`}>
+      <Avatar user={user as IBattleUser} total_won={won.toString()}/>
       <div className="spinner-mask">
         <div className="spinner-selector"></div>
         <div className="spinner-selector flipped"></div>
@@ -196,7 +202,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               {!isSelf && (
                 <span className="cost">
                   <ChipsIcon />
-                  <span>{commafy(500)}</span>
+                  <span>{commafy(joinPrice)}</span>
                 </span>
               )}
 
@@ -207,6 +213,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
           )}
         </div>
       )}
+
+      {
+        ended && (
+            <div className="count-up">
+              <span className="gradient-primary">
+                <ChipsIcon />
+                { won }
+              </span>
+              <span>
+
+              </span>
+            </div>
+        )
+      }
 
       <Image
         src={`/assets/img/games/battles/${

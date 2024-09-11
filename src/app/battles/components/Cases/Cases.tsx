@@ -12,7 +12,7 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
                 <div
                     className="selector"
                     style={{
-                        transform: `translateX(${(84 + 1) * battle.currentRound}px)`,
+                        transform: `translateX(${(84 + 1) * currentCrate}px)`,
                     }}
                 ></div>
             )}
