@@ -11,7 +11,6 @@ interface IAppContextProps {
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
   logout: () => void;
-  setAccessToken: (accessToken: string) => void;
   useAffiliate: (code: string) => Promise<void>;
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;

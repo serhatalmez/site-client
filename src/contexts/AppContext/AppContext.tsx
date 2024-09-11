@@ -28,7 +28,6 @@ const AppContext = createContext<IAppContextProps>({
   setMe: () => {},
   setUserSettings: async () => {},
   logout: () => {},
-  setAccessToken: () => {},
   useAffiliate: async () => {},
   playSound: () => {},
   setVolume: () => {},
@@ -43,9 +42,6 @@ const AppContextProvider = ({
 }) => {
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
-  const [accessToken, setAccessToken] = useState<string | null>(
-    isBrowser() ? localStorage.getItem("a_token") : null
-  );
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
   const [sounds, setSounds] = useState<Record<string, HTMLAudioElement>>({});
   const [volume, setVolume] = useState<number>(
@@ -99,24 +95,17 @@ const AppContextProvider = ({
 
   const logout = () => {
     logoutDomain().then(() => {
-      localStorage.removeItem("a_token");
-      localStorage.removeItem("r_token");
-
       setMe(null);
     });
   };
 
   useEffect(() => {
-    if (accessToken) {
-      getMe().then(({ data }) => {
-        setMe(data);
+    getMe().then(({ data }) => {
+      setMe(data);
+    });
 
-        setIsSiteLoading(false);
-      });
-    } else {
-      setIsSiteLoading(false);
-    }
-  }, [accessToken]);
+    setIsSiteLoading(false);
+  }, []);
 
   useEffect(() => {
     const handleNewBalance = ({ balance, isWin }: INewBalance) => {
@@ -147,7 +136,6 @@ const AppContextProvider = ({
         setUserSettings,
         setMe,
         logout,
-        setAccessToken,
         useAffiliate,
         playSound,
         volume,

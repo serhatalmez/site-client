@@ -18,14 +18,6 @@ interface IUser {
   tradeUrl: string;
 }
 
-interface IRefreshToken {
-  success: boolean;
-  data: {
-    accessToken: string;
-    expiresAt: number;
-  };
-}
-
 interface ITradeURLForm {
   tradeUrl: string;
 }
@@ -42,11 +34,4 @@ type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
 
-export type {
-  ITradeURLForm,
-  IUser,
-  IMinUser,
-  IRefreshToken,
-  IReedemCodeForm,
-  ISetSettings,
-};
+export type { ITradeURLForm, IUser, IMinUser, IReedemCodeForm, ISetSettings };
