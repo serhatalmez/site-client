@@ -16,6 +16,8 @@ interface IUser {
     balance: number;
   };
   tradeUrl: string;
+  twoFactorEnabled: boolean;
+  twoFactorNeeded?: boolean;
 }
 
 interface ITradeURLForm {
@@ -30,8 +32,20 @@ interface ISetSettings {
   tradeUrl: string;
 }
 
+interface IEnableTwoFactor {
+  qrCode: string;
+  secret: string;
+}
+
 type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
 
-export type { ITradeURLForm, IUser, IMinUser, IReedemCodeForm, ISetSettings };
+export type {
+  ITradeURLForm,
+  IUser,
+  IMinUser,
+  IReedemCodeForm,
+  ISetSettings,
+  IEnableTwoFactor,
+};

@@ -20,6 +20,16 @@
   cursor: pointer;
   position: relative !important;
   transition: all 0.2s ease-in-out;
+  filter: grayscale(0);
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    color: $secondaryFontColor !important;
+    background: conic-gradient(from -90deg at 90% 50%,
+        $bgLightColor2 0% 0%,
+        $bgLightColor 100% 100%) !important;
+  }
 
   &.primary {
     color: $bgPrimaryColor;

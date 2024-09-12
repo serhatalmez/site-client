@@ -1,9 +1,8 @@
 import { api } from "@/config/api";
 
-import { ISetSettings, IUser } from "@/features/user/types";
+import { IEnableTwoFactor, ISetSettings, IUser } from "@/features/user/types";
 
 import { APIResponse } from "@/types/api";
-
 
 const getMe = async () => {
   return (await api.get<APIResponse<IUser>>("user/me")).data;
@@ -26,5 +25,24 @@ const useAffiliate = async (code: string) => {
   ).data;
 };
 
+const enableTwoFactor = async () => {
+  return (await api.get<APIResponse<IEnableTwoFactor>>("user/me/2fa/enable"))
+    .data;
+};
 
-export { getMe, logout, setSettinngs, useAffiliate };
+const verifyTwoFactor = async (otp: string) => {
+  return (
+    await api.post<APIResponse<boolean>>("user/me/2fa/verify", {
+      code: otp,
+    })
+  ).data;
+};
+
+export {
+  getMe,
+  logout,
+  setSettinngs,
+  useAffiliate,
+  enableTwoFactor,
+  verifyTwoFactor,
+};

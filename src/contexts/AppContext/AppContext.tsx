@@ -1,6 +1,12 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
 
@@ -11,27 +17,17 @@ import {
   setSettinngs,
   logout as logoutDomain,
   useAffiliate as useAffiliateDomain,
+  enableTwoFactor as enableTwoFactorDomain,
+  verifyTwoFactor as verifyTwoFactorDomain,
 } from "@/features/user/domain";
 
 import socket from "@/config/socket";
 
 import { isBrowser } from "@/utils/isBrowser";
 import { Sounds } from "./constants";
+import { useModalContext } from "../ModalContext/ModalContext";
 
-const AppContext = createContext<IAppContextProps>({
-  me: null,
-  showSidebar: false,
-  isSiteLoading: true,
-  volume: 1,
-  fontFamily: "",
-  setShowSidebar: () => {},
-  setMe: () => {},
-  setUserSettings: async () => {},
-  logout: () => {},
-  useAffiliate: async () => {},
-  playSound: () => {},
-  setVolume: () => {},
-});
+const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
 const AppContextProvider = ({
   children,
@@ -49,6 +45,8 @@ const AppContextProvider = ({
       ? parseFloat(localStorage.getItem("volume") || "1")
       : 1
   );
+
+  const { toggleModal } = useModalContext();
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {
@@ -72,11 +70,14 @@ const AppContextProvider = ({
     }
   }, [volume, sounds]);
 
-  const playSound = (sound: keyof typeof Sounds) => {
-    if (!sounds[sound]) return;
+  const playSound = useCallback(
+    (sound: keyof typeof Sounds) => {
+      if (!sounds[sound]) return;
 
-    sounds[sound].play();
-  };
+      sounds[sound].play();
+    },
+    [sounds]
+  );
 
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
@@ -87,6 +88,22 @@ const AppContextProvider = ({
       ...updatedUser.data,
       wallet: me.wallet,
     });
+  };
+
+  const enableTwoFactor = async () => {
+    if (!me) return;
+
+    const { data } = await enableTwoFactorDomain();
+
+    return data;
+  };
+
+  const verifyTwoFactor = async (otp: string) => {
+    if (!me) return false;
+
+    const { success } = await verifyTwoFactorDomain(otp);
+
+    return success;
   };
 
   const useAffiliate = async (code: string) => {
@@ -134,6 +151,8 @@ const AppContextProvider = ({
         setShowSidebar,
         fontFamily,
         setUserSettings,
+        enableTwoFactor,
+        verifyTwoFactor,
         setMe,
         logout,
         useAffiliate,
