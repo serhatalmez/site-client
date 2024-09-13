@@ -4,6 +4,7 @@ enum EModalType {
   "KYC" = "KYC",
   "PROFILE" = "PROFILE",
   "ENABLE_TWO_FACTOR" = "ENABLE_TWO_FACTOR",
+  "VERIFY_TWO_FACTOR" = "VERIFY_TWO_FACTOR",
 }
 
 export { EModalType };

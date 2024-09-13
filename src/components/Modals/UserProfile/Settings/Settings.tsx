@@ -15,7 +15,7 @@ import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import { useAppContext } from "@/contexts/AppContext";
 
 const Settings = () => {
-  const { volume, setVolume } = useAppContext();
+  const { volume, setVolume, me } = useAppContext();
   const [settingsVolume, setSettingsVolume] = useState(volume);
   const [debouncedVolume] = useDebounce(settingsVolume, 200);
   const { toggleModal } = useModalContext();
@@ -92,8 +92,9 @@ const Settings = () => {
             type="primary"
             className="setting-button"
             onClick={() => toggleModal(EModalType.ENABLE_TWO_FACTOR, "open")}
+            disabled={me?.twoFactorEnabled}
           >
-            Enable 2FA
+            {me?.twoFactorEnabled ? "Enabled" : "Enable 2FA"}
           </Button>
         </div>
       </div>

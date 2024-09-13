@@ -1,15 +1,67 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import { Modal } from "@/components/Modal";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
 import "@/components/Modals/EnableTwoFactor/EnableTwoFactor.scss";
+import { Button } from "@/components/Button";
+import { IEnableTwoFactor } from "@/features/user/types";
+import { useAppContext } from "@/contexts/AppContext";
+import Image from "next/image";
+import { OTPInput } from "@/components/OTPInput";
 
 const EnableTwoFactor = () => {
   const { openedModals, toggleModal } = useModalContext();
+  const { enableTwoFactor, verifyTwoFactor } = useAppContext();
+
+  const [otp, setOtp] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [data, setData] = useState<IEnableTwoFactor | null>(null);
+
+  useEffect(() => {
+    if (!openedModals.ENABLE_TWO_FACTOR) return;
+
+    const fetchData = async () => {
+      setIsLoading(true);
+      const data = await enableTwoFactor();
+
+      if (!data) {
+        setIsLoading(false);
+        return;
+      }
+
+      setData(data);
+      setIsLoading(false);
+    };
+
+    fetchData();
+  }, [enableTwoFactor, openedModals.ENABLE_TWO_FACTOR]);
+
+  const handleEnableTwoFactor = () => {
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+
+    verifyTwoFactor(otp)
+      .then((success) => {
+        if (success) {
+          toggleModal(EModalType.ENABLE_TWO_FACTOR, "close");
+        }
+
+        setIsSubmitting(false);
+
+        setOtp("");
+      })
+      .catch(() => {
+        setOtp("");
+
+        setIsSubmitting(false);
+      });
+  };
 
   return (
     <Modal
@@ -18,7 +70,38 @@ const EnableTwoFactor = () => {
       onClose={() => toggleModal(EModalType.ENABLE_TWO_FACTOR, "close")}
       showHeader={false}
     >
-      sa
+      <div className="enable-two-factor">
+        <h2 className="title">Setup Two Factor Authentication (2FA)</h2>
+
+        <div className="qr-code-container">
+          <div className="qr-code">
+            {!isLoading && data && (
+              <Image width={200} height={200} src={data.qrCode} alt="QR Code" />
+            )}
+          </div>
+          {!isLoading && data && (
+            <div className="secret-key">{data.secret}</div>
+          )}
+        </div>
+
+        <ol className="instructions">
+          <li>Install Authy or Google Authenticator</li>
+          <li>Scan the QR above or enter the secret key manually</li>
+          <li>Enter the 6-digit code below to verify & enable 2FA</li>
+        </ol>
+
+        <OTPInput onChange={setOtp} value={otp} />
+
+        <Button
+          type="primary"
+          className="enable-button"
+          disabled={otp.length !== 6}
+          loading={isSubmitting}
+          onClick={handleEnableTwoFactor}
+        >
+          ENABLE
+        </Button>
+      </div>
     </Modal>
   );
 };

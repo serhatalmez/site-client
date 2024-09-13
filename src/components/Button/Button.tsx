@@ -19,7 +19,7 @@ const Button = ({
       className={`button ${disabled ? "disabled" : ""} ${type ? type : ""} ${
         size ? size : ""
       }${className ? ` ${className}` : ""}`}
-      onClick={onClick ? onClick : () => {}}
+      onClick={onClick && !disabled ? onClick : undefined}
     >
       {icon && icon}
       {children}

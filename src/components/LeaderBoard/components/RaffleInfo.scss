@@ -1,0 +1,125 @@
+.leaderboard {
+  &.raffle {
+    .top-three {
+      .top-entry {
+        background-size: 100% 100%;
+        background-position: center;
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+
+        @media (min-width: 768px) {
+          width: 300px;
+          height: 300px;
+        }
+
+        .user-info {
+          .display-name {
+            position: relative;
+            top: 120px;
+
+            @media (min-width: 768px) {
+              top: 140px;
+            }
+          }
+        }
+        .wager-amount {
+          top: 110px;
+
+          @media (min-width: 768px) {
+            top: 130px;
+          }
+        }
+      }
+    }
+
+    .other-entries {
+      .leaderboard-entry {
+        .user-info {
+          .display-name {
+            position: relative;
+            bottom: 3px;
+
+            @media (min-width: 768px) {
+              bottom: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.raffle-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+
+    @media (min-width: 768px) {
+      font-size: 24px;
+    }
+  }
+
+  .raffle-box {
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 20px;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .view-ticket-info,
+  .fetch-raffle {
+    background: #f6c458af;
+    border: 1px solid #f6c358;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #11111c;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 20px;
+
+    @media (min-width: 768px) {
+      font-size: 16px;
+      padding: 10px 20px;
+    }
+
+    &:hover {
+      background: #f6c358;
+    }
+  }
+
+  .timer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    span {
+      font-size: 14px;
+      color: #ffffff;
+
+      @media (min-width: 768px) {
+        font-size: 16px;
+      }
+
+      &:nth-child(even) {
+        color: #f6c358;
+        margin-right: 10px;
+      }
+    }
+  }
+}

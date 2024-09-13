@@ -4,14 +4,19 @@ import React, {
   useState,
   useEffect,
   ReactNode,
+  useCallback,
 } from "react";
-import { getLeaderboard, getRaffleBoard } from "@/features/leaderboard/domain";
+import {
+  getLeaderboard,
+  getRaffleBoard,
+  getTicketInfo,
+} from "@/features/leaderboard/domain";
 import {
   Leaderboard,
   LeaderboardRaffle,
   LeaderboardContextType,
   LeaderboardEntry,
-  LeaderboardRaffleEntry,
+  TicketInfo,
 } from "@/contexts/LeaderBoardContext/types";
 
 const LeaderboardContext = createContext<LeaderboardContextType | undefined>(
@@ -38,76 +43,109 @@ export const LeaderboardContextProvider: React.FC<
   const [leaderboard, setLeaderboard] = useState<
     Leaderboard | LeaderboardRaffle | null
   >(null);
+  const [ticketInfo, setTicketInfo] = useState<TicketInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isRaffle, setIsRaffle] = useState(false);
+  const [isTicketScreen, setIsTicketScreen] = useState(false);
+  const [endDate, setEndDate] = useState<string>("");
 
-  const fetchLeaderboard = async () => {
+  const fetchTicketInfo = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const response = isRaffle
-        ? await getRaffleBoard()
-        : await getLeaderboard();
-
-      if (isRaffle) {
-        if (isValidRaffleResponse(response)) {
-          const formattedResponse: LeaderboardRaffle = {
-            lastUpdated: new Date().toISOString(), // Set lastUpdated to current time
-            endDate: response.endDate, // Set endDate from the response
-            entries: response.entries.map((entry, index) => ({
-              userId: entry.userId,
-              displayName: entry.user.displayName,
-              ticket: entry.tickets,
-              rank: index + 1,
-              avatar: entry.user.avatar,
-            })),
-          };
-          setLeaderboard(formattedResponse);
-        } else {
-          throw new Error("Invalid raffle response format");
-        }
+      const response = await getTicketInfo();
+      if (isValidTicketInfo(response)) {
+        setTicketInfo(response);
+        setEndDate(response.endDate);
       } else {
-        if (isValidLeaderboardResponse(response)) {
-          setLeaderboard(response);
-        } else {
-          throw new Error("Invalid regular leaderboard response format");
-        }
+        throw new Error("Invalid ticket info response format");
       }
     } catch (error) {
-      if (error instanceof Error) {
-        setError(
-          `An error occurred while fetching the ${
-            isRaffle ? "raffle" : "regular"
-          } leaderboard: ${error.message}`
-        );
-      } else {
-        setError(
-          `An unknown error occurred while fetching the ${
-            isRaffle ? "raffle" : "regular"
-          } leaderboard`
-        );
-      }
+      setError(
+        `An error occurred while fetching the ticket info: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }`
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  useEffect(() => {
-    fetchLeaderboard();
-  }, [isRaffle]);
+  const fetchRegularLeaderboard = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await getLeaderboard();
+      if (isValidLeaderboardResponse(response)) {
+        setLeaderboard(response);
+        setEndDate(response.endDate);
+        setIsRaffle(false);
+      } else {
+        throw new Error("Invalid regular leaderboard response format");
+      }
+    } catch (error) {
+      setError(
+        `An error occurred while fetching the regular leaderboard: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }`
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const toggleLeaderboardType = () => {
-    setIsRaffle((prev) => !prev);
-  };
+  const fetchRaffleBoard = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await getRaffleBoard();
+      if (isValidRaffleResponse(response)) {
+        const formattedResponse: LeaderboardRaffle = {
+          lastUpdated: new Date().toISOString(),
+          endDate: response.endDate,
+          entries: response.entries.map((entry, index) => ({
+            userId: entry.userId,
+            displayName: entry.user.displayName,
+            ticket: entry.tickets,
+            rank: index + 1,
+            avatar: entry.user.avatar,
+          })),
+        };
+        setLeaderboard(formattedResponse);
+        setEndDate(response.endDate);
+        setIsRaffle(true);
+      } else {
+        throw new Error("Invalid raffle response format");
+      }
+    } catch (error) {
+      setError(
+        `An error occurred while fetching the raffle board: ${
+          error instanceof Error ? error.message : "Unknown error"
+        }`
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const toggleTicketScreen = useCallback(() => {
+    setIsTicketScreen((prev) => !prev);
+  }, []);
 
   const value: LeaderboardContextType = {
     leaderboard,
     loading,
     error,
-    fetchLeaderboard,
+    fetchRegularLeaderboard,
     isRaffle,
-    toggleLeaderboardType,
+    fetchTicketInfo,
+    ticketInfo,
+    isTicketScreen,
+    toggleTicketScreen,
+    endDate,
+    fetchRaffleBoard,
+
   };
 
   return (
@@ -195,5 +233,23 @@ function isValidRaffleEntry(entry: any): boolean {
   if (typeof entry.user.displayName !== "string") return false;
   if (typeof entry.user.avatar !== "string") return false;
   if (typeof entry.user.xp !== "number") return false;
+  return true;
+}
+function isValidTicketInfo(ticketInfo: any): ticketInfo is TicketInfo {
+  if (typeof ticketInfo !== "object" || ticketInfo === null) {
+    return false;
+  }
+  if (typeof ticketInfo.tickets !== "number") {
+    return false;
+  }
+  if (typeof ticketInfo.amountWagered !== "number") {
+    return false;
+  }
+  if (ticketInfo.position !== null && typeof ticketInfo.position !== "number") {
+    return false;
+  }
+  if (typeof ticketInfo.endDate !== "string") {
+    return false;
+  }
   return true;
 }

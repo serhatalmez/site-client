@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 import { IModalContextProps, IModalData } from "@/contexts/ModalContext/types";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppContext } from "../AppContext";
 
 const ModalContext = createContext<IModalContextProps>({
   openedModals: {
@@ -12,6 +13,7 @@ const ModalContext = createContext<IModalContextProps>({
     [EModalType.CASE_SELECTOR]: false,
     [EModalType.KYC]: false,
     [EModalType.ENABLE_TWO_FACTOR]: false,
+    [EModalType.VERIFY_TWO_FACTOR]: false,
   },
   toggleModal: () => {},
   data: {
@@ -25,12 +27,15 @@ const ModalContext = createContext<IModalContextProps>({
 });
 
 const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { me } = useAppContext();
+
   const initalOpenedModals = {
     [EModalType.REDEEM_AFFILIATE]: false,
     [EModalType.PROFILE]: false,
     [EModalType.CASE_SELECTOR]: false,
     [EModalType.KYC]: false,
     [EModalType.ENABLE_TWO_FACTOR]: false,
+    [EModalType.VERIFY_TWO_FACTOR]: false,
   };
 
   const [openedModals, setOpenedModals] =
@@ -63,6 +68,12 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       });
     }
   };
+
+  useEffect(() => {
+    if (!me?.twoFactorNeeded) return;
+
+    toggleModal(EModalType.VERIFY_TWO_FACTOR, "open");
+  }, [me?.twoFactorNeeded]);
 
   return (
     <ModalContext.Provider

@@ -1,0 +1,180 @@
+@import "@/styles/_variables.scss";
+
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+
+  @media (min-width: 768px) {
+    padding-top: 150px;
+  }
+
+  .title-container {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 20px;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      left: 50px;
+      right: 50px;
+      top: 40px;
+    }
+
+    @media (min-width: 1024px) {
+      left: 200px;
+      right: 200px;
+    }
+
+    .title-and-type {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 10px;
+
+      @media (min-width: 768px) {
+        margin-bottom: 0;
+      }
+
+      .title {
+        font-size: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        text-align: center;
+
+        @media (min-width: 768px) {
+          font-size: 24px;
+          text-align: left;
+        }
+
+        @media (min-width: 1024px) {
+          font-size: 28px;
+        }
+      }
+
+      .switch-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        @media (min-width: 768px) {
+          justify-content: flex-start;
+        }
+
+        span {
+          white-space: nowrap;
+          font-size: 14px;
+          font-weight: 500;
+
+          @media (min-width: 768px) {
+            font-size: 16px;
+          }
+
+          @media (min-width: 1024px) {
+            font-size: 18px;
+          }
+        }
+      }
+    }
+
+    .timer-and-last-raffle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+
+      @media (min-width: 768px) {
+        flex-direction: row;
+      }
+    }
+  }
+
+  .loading,
+  .error,
+  .empty {
+    color: #ffffff;
+    font-size: 16px;
+    text-align: center;
+
+    @media (min-width: 768px) {
+      font-size: 18px;
+    }
+  }
+
+  .other-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 800px;
+    padding: 0 10px;
+
+    @media (min-width: 768px) {
+      padding: 0;
+    }
+  }
+
+  &.ticket-screen {
+    .bk-box {
+      width: 100%;
+      max-width: 434px;
+      height: auto;
+      aspect-ratio: 434 / 534;
+    }
+
+    .ticket-info-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+
+      .view-ticket-info {
+        background-color: #f6c358;
+        color: #11111c;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+
+        @media (min-width: 768px) {
+          padding: 12px 24px;
+          font-size: 18px;
+        }
+
+        &:hover {
+          background-color: darken(#f6c358, 10%);
+        }
+      }
+
+      .ticket-info {
+        background-color: rgba(17, 17, 28, 0.8);
+        padding: 20px;
+        border-radius: 10px;
+        color: white;
+        max-width: 400px;
+        width: 100%;
+
+        h2 {
+          color: #f6c358;
+          margin-bottom: 20px;
+        }
+
+        p {
+          margin-bottom: 10px;
+        }
+      }
+    }
+  }
+}

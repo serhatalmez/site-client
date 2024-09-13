@@ -1,4 +1,4 @@
-import { ISetSettings, IUser } from "@/features/user/types";
+import { IEnableTwoFactor, ISetSettings, IUser } from "@/features/user/types";
 import { Sounds } from "./constants";
 
 interface IAppContextProps {
@@ -10,8 +10,9 @@ interface IAppContextProps {
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
+  enableTwoFactor: () => Promise<IEnableTwoFactor | undefined>;
+  verifyTwoFactor: (otp: string) => Promise<boolean>;
   logout: () => void;
-  setAccessToken: (accessToken: string) => void;
   useAffiliate: (code: string) => Promise<void>;
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;

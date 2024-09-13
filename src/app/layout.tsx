@@ -31,13 +31,12 @@ export default function RootLayout({
       <AppContextProvider fontFamily={montserrat.style.fontFamily}>
         <ModalContextProvider>
           <body className={montserrat.variable}>
+            <Modals />
             <div className="layout-container">
               <SiteLoader />
-              <Modals />
               <Sidebar />
               <Header />
             </div>
-
             <div className="router-content">{children}</div>
           </body>
         </ModalContextProvider>

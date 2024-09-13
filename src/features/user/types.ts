@@ -16,14 +16,8 @@ interface IUser {
     balance: number;
   };
   tradeUrl: string;
-}
-
-interface IRefreshToken {
-  success: boolean;
-  data: {
-    accessToken: string;
-    expiresAt: number;
-  };
+  twoFactorEnabled: boolean;
+  twoFactorNeeded?: boolean;
 }
 
 interface ITradeURLForm {
@@ -38,6 +32,11 @@ interface ISetSettings {
   tradeUrl: string;
 }
 
+interface IEnableTwoFactor {
+  qrCode: string;
+  secret: string;
+}
+
 type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
@@ -46,7 +45,7 @@ export type {
   ITradeURLForm,
   IUser,
   IMinUser,
-  IRefreshToken,
   IReedemCodeForm,
   ISetSettings,
+  IEnableTwoFactor,
 };

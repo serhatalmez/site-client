@@ -13,7 +13,7 @@ import seedrandom from "seedrandom";
 
 import { motion } from "framer-motion";
 
-const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, joinPrice }: IGameProps) => {
+const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, joinPrice, ended }: IGameProps) => {
   const { me } = useAppContext();
 
   const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>(
@@ -84,6 +84,7 @@ const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, j
                   isRolling={isRolling}
                   currentCrate={currentCrate}
                   joinPrice={joinPrice}
+                  ended={ended}
                 />
               </React.Fragment>
         );
@@ -111,6 +112,7 @@ interface IGameProps {
   isRolling: boolean;
   currentCrate: number;
   joinPrice: number;
+  ended: boolean;
 }
 
 export { Game };

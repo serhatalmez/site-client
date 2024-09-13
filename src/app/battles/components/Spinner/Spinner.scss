@@ -50,6 +50,23 @@
         }
     }
 
+    .count-up {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        position: absolute;
+        z-index: 2;
+
+        > span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    }
+
     &:before {
         content: "";
         position: absolute;
@@ -203,8 +220,21 @@
         }
     }
 
-    &:last-of-type {
+    &.lost {
+        &:before {
+            background: radial-gradient(at 50% 0%, #2E2D47 0%, #2E2D4700 100%);
+        }
+        .count-up {
+            .gradient-primary {
+                filter: grayscale(1);
+            }
+        }
+        .spinner-highlight {
+            filter: grayscale(1);   
+        }
+    }
 
+    &:last-of-type {
         // background-color: red;
         .spinner-mask .spinner-selector {
             transform: rotate(180deg);
