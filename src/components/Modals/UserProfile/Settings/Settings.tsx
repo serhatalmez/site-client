@@ -15,7 +15,7 @@ import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import { useAppContext } from "@/contexts/AppContext";
 
 const Settings = () => {
-  const { volume, setVolume, me } = useAppContext();
+  const { volume, setVolume, me, setUserSettings } = useAppContext();
   const [settingsVolume, setSettingsVolume] = useState(volume);
   const [debouncedVolume] = useDebounce(settingsVolume, 200);
   const { toggleModal } = useModalContext();
@@ -46,6 +46,10 @@ const Settings = () => {
     toggleModal(EModalType.KYC, "open", { token });
   };
 
+  const updateIsAnon = async (isAnon: boolean) => {
+    setUserSettings({ isAnon });
+  };
+
   useEffect(() => {
     setVolume(debouncedVolume);
   }, [debouncedVolume, setVolume]);
@@ -71,17 +75,8 @@ const Settings = () => {
         <div className="setting-title">Anonymous Mode</div>
         <div className="setting-value">
           <Toggle
-            toggle={true}
-            handleToggle={() => console.log("Toggle Steam Profile Link")}
-          />
-        </div>
-      </div>
-      <div className="setting">
-        <div className="setting-title">Hide Steam Profile Link</div>
-        <div className="setting-value">
-          <Toggle
-            toggle={true}
-            handleToggle={() => console.log("Toggle Steam Profile Link")}
+            toggle={me?.isAnon || false}
+            handleToggle={() => updateIsAnon(!me?.isAnon)}
           />
         </div>
       </div>
