@@ -16,6 +16,7 @@ interface IUser {
     balance: number;
   };
   tradeUrl: string;
+  isAnon: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
 }
@@ -29,7 +30,8 @@ interface IReedemCodeForm {
 }
 
 interface ISetSettings {
-  tradeUrl: string;
+  tradeUrl?: string;
+  isAnon?: boolean;
 }
 
 interface IEnableTwoFactor {
