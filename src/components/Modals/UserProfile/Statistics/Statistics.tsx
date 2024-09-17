@@ -5,7 +5,11 @@ import { useProfileContext } from "@/contexts/ProfileContext";
 
 import "@/components/Modals/UserProfile/Statistics/Statistics.scss";
 
-const Statistics = () => {
+interface StatisticsProps {
+  currentRankname: string;
+}
+
+const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
   const { cashierTransactions, gameTransactions, loading, error } =
     useProfileContext();
 
@@ -55,7 +59,7 @@ const Statistics = () => {
         </div>
         <div className="stat-item">
           <span className="stat-label">XP Rank</span>
-          <span className="stat-value xp-rank">Stealth</span>
+          <span className="stat-value xp-rank">{currentRankname}</span>
         </div>
         <div className="stat-item">
           <span className="stat-label">Affiliate Revenue</span>

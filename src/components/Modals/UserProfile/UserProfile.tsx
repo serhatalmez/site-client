@@ -71,8 +71,17 @@ const UserProfile = () => {
     });
   };
 
+  const capitalizeFirstLetter = (string: string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  };
+
   const tabs = [
-    { name: "STATISTICS", component: () => <Statistics /> },
+    {
+      name: "STATISTICS",
+      component: () => (
+        <Statistics currentRankname={capitalizeFirstLetter(currentRankname)} />
+      ),
+    },
     {
       name: "TRANSACTIONS",
       component: () => <CashierTransactionTable />,

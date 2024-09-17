@@ -29,14 +29,21 @@ const getProgressPercentage = (experience: number) => {
 
 const getCurrentRank = (experience: number) => {
   const level = getLevelFromXP(experience);
-  return level > 0 ? levels[level - 1].Tier : null;
+  if (level > 0) {
+    const fullTier = levels[level - 1].Tier;
+    return fullTier.split(" ")[0].toLowerCase();
+  }
+  return null;
 };
 
 const getNextRank = (experience: number) => {
   const level = getLevelFromXP(experience);
-  return level < levels.length ? levels[level].Tier : null;
+  if (level < levels.length) {
+    const fullTier = levels[level].Tier;
+    return fullTier.split(" ")[0].toLowerCase();
+  }
+  return null;
 };
-
 const getNextTierXP = (experience: number): number => {
   const currentLevel = getLevelFromXP(experience);
 
