@@ -18,7 +18,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.KYC]: false,
     [EModalType.ENABLE_TWO_FACTOR]: false,
     [EModalType.VERIFY_TWO_FACTOR]: false,
-    [EModalType.OPEN_REWARD_CASE]: true,
+    [EModalType.OPEN_REWARD_CASE]: false,
   };
 
   const [openedModals, setOpenedModals] =
