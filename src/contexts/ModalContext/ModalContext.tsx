@@ -6,25 +6,7 @@ import { IModalContextProps, IModalData } from "@/contexts/ModalContext/types";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppContext } from "../AppContext";
 
-const ModalContext = createContext<IModalContextProps>({
-  openedModals: {
-    [EModalType.REDEEM_AFFILIATE]: false,
-    [EModalType.PROFILE]: false,
-    [EModalType.CASE_SELECTOR]: false,
-    [EModalType.KYC]: false,
-    [EModalType.ENABLE_TWO_FACTOR]: false,
-    [EModalType.VERIFY_TWO_FACTOR]: false,
-  },
-  toggleModal: () => {},
-  data: {
-    [EModalType.REDEEM_AFFILIATE]: {
-      code: "",
-    },
-    [EModalType.KYC]: {
-      token: "",
-    },
-  },
-});
+const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 
 const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { me } = useAppContext();
@@ -36,6 +18,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.KYC]: false,
     [EModalType.ENABLE_TWO_FACTOR]: false,
     [EModalType.VERIFY_TWO_FACTOR]: false,
+    [EModalType.OPEN_REWARD_CASE]: true,
   };
 
   const [openedModals, setOpenedModals] =

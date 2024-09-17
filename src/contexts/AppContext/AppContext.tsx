@@ -25,7 +25,6 @@ import socket from "@/config/socket";
 
 import { isBrowser } from "@/utils/isBrowser";
 import { Sounds } from "./constants";
-import { useModalContext } from "../ModalContext/ModalContext";
 
 const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
@@ -45,8 +44,6 @@ const AppContextProvider = ({
       ? parseFloat(localStorage.getItem("volume") || "1")
       : 1
   );
-
-  const { toggleModal } = useModalContext();
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {
