@@ -5,7 +5,11 @@ import { createContext, use, useContext, useEffect, useState } from "react";
 import { IChatContextProps } from "@/contexts/ChatContext/types";
 
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
-import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import {
+  getChatMessages,
+  joinRain,
+  sendChatMessage,
+} from "@/features/chat/domain";
 import socket from "@/config/socket";
 
 const ChatContext = createContext<IChatContextProps>({
@@ -17,6 +21,11 @@ const ChatContext = createContext<IChatContextProps>({
   setInputContent: () => {},
   setIsEmojisOpen: () => {},
   onSendMessage: () => {},
+  rain: {
+    prize: 0,
+    timer: 0,
+  },
+  onJoinRain: () => {},
 });
 
 const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -24,18 +33,24 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
+  const [rain, setRain] = useState({ prize: 0, timer: 0 });
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
       console.log(message);
-
       setMessages((prevMessages) => [...prevMessages, message]);
     };
 
+    const handleNewRain = (rainUpdate: { prize: number; timer: number }) => {
+      setRain(rainUpdate);
+    };
+
     socket.on("chat:newMessage", handleNewMessage);
+    socket.on("chat:rain:update", handleNewRain);
 
     return () => {
       socket.off("chat:newMessage", handleNewMessage);
+      socket.off("chat:rain:update", handleNewRain);
     };
   }, []);
 
@@ -52,6 +67,11 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
+  const onJoinRain = () => {
+    console.log("Joining Rain");
+    joinRain();
+  };
+
   return (
     <ChatContext.Provider
       value={{
@@ -63,6 +83,8 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
         setIsEmojisOpen,
         onSendMessage,
         setCurrentRoom,
+        rain,
+        onJoinRain,
       }}
     >
       {children}

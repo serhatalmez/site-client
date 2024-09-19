@@ -23,17 +23,17 @@ interface Message {
 
 const Chat = () => {
   const [emojis, setEmojis] = useState<IEmoji[]>([]);
-  const { messages, isEmojisOpen } = useChatContext();
+  const { messages, isEmojisOpen, rain, onJoinRain } = useChatContext();
   const [isPaused, setIsPaused] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
-
   const onUserClick = (user: any) => {
     // Handle user click
   };
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+      chatContainerRef.current.scrollTop =
+        chatContainerRef.current.scrollHeight;
     }
   };
 
@@ -44,36 +44,33 @@ const Chat = () => {
   }, [messages]);
 
   return (
-      <div className="chat">
-        <div className="wrap">
-          <div className="chat-container">
-            <div
-                id="chatMessages"
-                className="messages px-3 py-3"
-                ref={chatContainerRef}
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-            >
-              {messages.map((message, i) => (
-                  <React.Fragment key={`message-${i}`}>
-                    <ChatMessage
-                        message={message}
-                        onUserClick={onUserClick}
-                    />
-                  </React.Fragment>
-              ))}
-            </div>
-
-            <ChatRain />
-
-            {isEmojisOpen && <ChatEmoji />}
-
-            <ChatInput />
+    <div className="chat">
+      <div className="wrap">
+        <div className="chat-container">
+          <div
+            id="chatMessages"
+            className="messages px-3 py-3"
+            ref={chatContainerRef}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {messages.map((message, i) => (
+              <React.Fragment key={`message-${i}`}>
+                <ChatMessage message={message} onUserClick={onUserClick} />
+              </React.Fragment>
+            ))}
           </div>
 
-          <div className="gradient"></div>
+          <ChatRain rain={rain} onJoinRain={onJoinRain} />
+
+          {isEmojisOpen && <ChatEmoji />}
+
+          <ChatInput />
         </div>
+
+        <div className="gradient"></div>
       </div>
+    </div>
   );
 };
 
