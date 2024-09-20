@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 import "@/components/Sidebar/Chat/ChatRain/ChatRain.scss";
@@ -10,70 +10,65 @@ interface ChatRainProps {
 }
 
 const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain }) => {
-  const [active, setActive] = useState(true);
-  console.log("Rain", rain);
+  const [timeLeft, setTimeLeft] = useState<string>("");
+
+  useEffect(() => {
+    const calculateTimeLeft = () => {
+      const now = new Date();
+      const endDate = new Date(rain.updatedTimer);
+      const difference = endDate.getTime() - now.getTime();
+
+      if (difference > 0) {
+        const minutes = Math.floor((difference / 1000 / 60) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        return `${minutes}m ${seconds}s`;
+      }
+
+      return "Time's up!";
+    };
+
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [rain.updatedTimer]);
+
   return (
-    <div>
-      <div
-        className={`scoped-class-app-sidebar-chat-rain ${
-          active ? "active" : ""
-        }`}
-      >
-        <div className="wrapper gradient-border gradient-border-gold">
-          <div className="rain-icon">
+    <div className="scoped-class-app-sidebar-chat-rain">
+      <div className="wrapper gradient-border gradient-border-gold">
+        <div className="event-info">
+          <div className="image">
             <Image
-              width={40}
-              height={40}
-              src="/assets/img/app/sidebar/chat/rain-cloud.png"
-              alt="Rain Cloud"
+              width={32}
+              height={32}
+              src="/assets/img/app/chips.svg"
+              alt="Coin"
+              priority
             />
           </div>
-
-          <div className="event-info">
-            <span className="prize">
-              <Image
-                width={20}
-                height={20}
-                src="/assets/img/app/single-coin.png"
-                alt="Coin"
-              />
-              <span className="color-white">{rain.updatedPrize ?? "...."}</span>
-              &nbsp;RAIN INCOMING
-            </span>
-            <div className="remaining-time">
-              <span className="color-white"></span>
-              {(() => {
-                const now = new Date();
-                const updatedTime = new Date(rain.updatedTimer);
-                const timeDiff = updatedTime.getTime() - now.getTime();
-                if (isNaN(timeDiff) || timeDiff <= 0) {
-                  return ".....";
-                }
-                const minutes = Math.floor((timeDiff / 1000 / 60) % 60);
-                const seconds = Math.floor((timeDiff / 1000) % 60);
-                return `${minutes}m ${seconds}s left to enter...`;
-              })()}
-            </div>
+          <div className="prize-info">
+            <div className="text">{rain.updatedPrize ?? "Waiting.."}</div>
+            <div className="rain-pool-text">RAIN POOL</div>
+            <div style={{ color: "white" }}>{timeLeft || "Calculating..."}</div>
           </div>
-
-          <div
+        </div>
+        <div className="buttons">
+          <button
             className="general-button button-primary join-button"
-            onClick={() => onJoinRain()}
+            onClick={onJoinRain}
+            aria-label="Join Rain"
           >
-            <span>Join</span>
-          </div>
-
-          <div
-            className="close-button gradient-border gradient-border-gold"
-            onClick={() => setActive(false)}
+            JOIN
+          </button>
+          <button
+            className="general-button button-secondary tip-button"
+            onClick={() => console.log("Tip button clicked")}
+            aria-label="Tip"
           >
-            <Image
-              src="/assets/img/app/x.svg"
-              alt="Close"
-              width={24}
-              height={24}
-            />
-          </div>
+            TIP
+          </button>
         </div>
       </div>
     </div>
