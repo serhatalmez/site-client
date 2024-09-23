@@ -67,7 +67,9 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             />
           </div>
           <div className="prize-info">
-            <div className="text">{rain.updatedPrize ?? "Waiting.."}</div>
+            <div className="text">
+              {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
+            </div>
             <div className="rain-pool-text">RAIN POOL</div>
             <div style={{ color: "white" }}>{timeLeft || "Calculating..."}</div>
           </div>
