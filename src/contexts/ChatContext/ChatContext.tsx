@@ -27,7 +27,7 @@ const ChatContext = createContext<IChatContextProps>({
     timer: 0,
   },
   onJoinRain: () => {},
-  onTipRain: () => {},
+  onTipRain: (amount: number) => {},
 });
 
 const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -80,9 +80,9 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
     joinRain();
   };
 
-  const onTipRain = () => {
+  const onTipRain = (amount: number) => {
     console.log("Tipping Rain");
-    tipRain(1);
+    tipRain(amount);
   };
 
   return (
