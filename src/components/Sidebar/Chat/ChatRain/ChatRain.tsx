@@ -7,9 +7,10 @@ import { IRain } from "@/contexts/ChatContext/types";
 interface ChatRainProps {
   rain: IRain;
   onJoinRain: () => void;
+  onTipRain: () => void;
 }
 
-const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain }) => {
+const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [timeLeft, setTimeLeft] = useState<string>("");
 
   useEffect(() => {
@@ -64,7 +65,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain }) => {
           </button>
           <button
             className="general-button button-secondary tip-button"
-            onClick={() => console.log("Tip button clicked")}
+            onClick={onTipRain}
             aria-label="Tip"
           >
             TIP

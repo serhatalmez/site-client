@@ -9,6 +9,7 @@ import {
   getChatMessages,
   joinRain,
   sendChatMessage,
+  tipRain,
 } from "@/features/chat/domain";
 import socket from "@/config/socket";
 
@@ -26,6 +27,7 @@ const ChatContext = createContext<IChatContextProps>({
     timer: 0,
   },
   onJoinRain: () => {},
+  onTipRain: () => {},
 });
 
 const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -44,13 +46,19 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
     const handleNewRain = (rainUpdate: { prize: number; timer: number }) => {
       setRain(rainUpdate);
     };
+    const handleDrawRainWinners = (rainWinners: { winners: string[] }) => {
+      console.log("Drawing Rain Winners");
+      console.log(rainWinners);
+    };
 
+    socket.on("chat:rain:winners", handleDrawRainWinners);
     socket.on("chat:newMessage", handleNewMessage);
     socket.on("chat:rain:update", handleNewRain);
 
     return () => {
       socket.off("chat:newMessage", handleNewMessage);
       socket.off("chat:rain:update", handleNewRain);
+      socket.off("chat:rain:winners", handleDrawRainWinners);
     };
   }, []);
 
@@ -72,6 +80,11 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
     joinRain();
   };
 
+  const onTipRain = () => {
+    console.log("Tipping Rain");
+    tipRain(1);
+  };
+
   return (
     <ChatContext.Provider
       value={{
@@ -85,6 +98,7 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
         setCurrentRoom,
         rain,
         onJoinRain,
+        onTipRain,
       }}
     >
       {children}
