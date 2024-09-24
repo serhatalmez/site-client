@@ -1,309 +1,523 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-pages-rewards {
-    padding: 52px 132px 52px 132px;
+  padding: 52px 132px 52px 132px;
 
-    .header {
-        position: relative;
-        height: 180px;
+  @media (max-width: 768px) {
+    padding: 20px;
+  }
+
+  .header {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: $bgLightColor;
+    border: 1px solid #e1a84c57;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    @media (max-width: 768px) {
+      height: 150px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      font-weight: 800;
+      color: white;
+      margin-top: 12px;
+
+      @media (max-width: 768px) {
+        font-size: 16px;
+      }
+    }
+
+    .title {
+      background: linear-gradient(180deg, #f6c458 0%, #ffdd93 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: normal;
+      margin-top: -4px;
+
+      @media (max-width: 768px) {
+        font-size: 24px;
+      }
+    }
+
+    .gradient-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at bottom, #f6c45846, transparent);
+    }
+  }
+
+  .header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -32px;
+    width: 120%;
+    height: 120%;
+    background: url(https://cdn.csgold.bet/assets/img/rewards/rewards-background.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.2;
+  }
+
+  .rakeback {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+    height: 240px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(60, 243, 177, 0) 0%,
+      rgba(60, 243, 177, 0.12) 50%,
+      rgba(60, 243, 177, 0) 100%
+    );
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      height: auto;
+      padding: 20px 0;
+    }
+
+    .rakeback-char {
+      position: absolute;
+      right: 0;
+
+      @media (max-width: 768px) {
+        display: none;
+      }
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 500px;
+      z-index: 1;
+      margin-left: 32px;
+
+      @media (max-width: 768px) {
         width: 100%;
-        border-radius: 8px;
-        overflow: hidden;
-        background-color: $bgLightColor;
-        border: 1px solid #e1a84c57;
-        display: flex;
-        justify-content: center;
+        margin-left: 0;
         align-items: center;
-        flex-direction: column;
+        text-align: center;
+      }
 
-        .subtitle {
-            font-size: 20px;
-            font-weight: 800;
-            color: white;
-            margin-top: 12px;
+      .title {
+        font-size: 36px;
+        font-weight: 900;
+        color: #3cf3b1;
+
+        @media (max-width: 768px) {
+          font-size: 24px;
         }
+      }
 
-        .title {
-            background: linear-gradient(180deg, #f6c458 0%, #ffdd93 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-align: center;
-            font-size: 36px;
-            font-weight: 900;
-            line-height: normal;
-            margin-top: -4px;
-        }
+      .description {
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
 
-        .gradient-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(ellipse at bottom, #f6c45846, transparent);
-        }
-    }
-
-    .header::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -32px;
-        width: 120%;
-        height: 120%;
-        background: url(https://cdn.csgold.bet/assets/img/rewards/rewards-background.png);
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        pointer-events: none;
-        opacity: 0.2;
-    }
-
-    .rakeback {
-        position: relative;
+      .buttons {
         display: flex;
-        align-items: center;
-        margin-top: 40px;
-        height: 240px;
-        width: 100%;
-        background: linear-gradient(90deg, rgba(60, 243, 177, 0.00) 0%, rgba(60, 243, 177, 0.12) 50%, rgba(60, 243, 177, 0.00) 100%);
-
-        .rakeback-char {
-            position: absolute;
-            right: 0;
-        }
-
-        .content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            width: 500px;
-            z-index: 1;
-            margin-left: 32px;
-
-            .title {
-                font-size: 36px;
-                font-weight: 900;
-                color: #3CF3B1;
-
-            }
-
-            .description {
-                color: white;
-                font-size: 14px;
-                font-weight: 700;
-                margin-top: 8px;
-
-            }
-
-            .buttons {
-                display: flex;
-                margin-top: 24px;
-                gap: 12px;
-                height: 42px;
-            }
-
-            .primary-button {
-                width: 190px;
-            }
-
-            .timer {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                font-size: 14px;
-                border-radius: 4px;
-                border: 2px solid #FFF;
-                background: rgba(255, 255, 255, 0.05);
-                backdrop-filter: blur(2px);
-            }
-        }
-
-    }
-
-    .info-divider {
-        position: relative;
-        width: 100%;
+        margin-top: 24px;
+        gap: 12px;
         height: 42px;
-        background: $bgLightColor;
+
+        @media (max-width: 768px) {
+          flex-direction: column;
+          height: auto;
+        }
+      }
+
+      .primary-button {
+        width: 190px;
+
+        @media (max-width: 768px) {
+          width: 100%;
+        }
+      }
+
+      .timer {
         display: flex;
-        justify-content: center;
         align-items: center;
-        border-radius: 8px;
-        margin-top: 48px;
+        justify-content: center;
+        color: white;
+        font-size: 14px;
+        border-radius: 4px;
+        border: 2px solid #fff;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(2px);
+      }
+    }
+  }
 
-        p {
-            color: #FFF;
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 700;
-            line-height: normal;
-            margin: 0;
-            z-index: 1;
+  .info-divider {
+    position: relative;
+    width: 100%;
+    height: 42px;
+    background: $bgLightColor;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    margin-top: 48px;
 
-            .gold {
-                color: $primaryColor;
-            }
-        }
-
-        .gradient-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(ellipse at bottom, #f6c45846, transparent);
-        }
+    @media (max-width: 768px) {
+      height: auto;
+      padding: 10px;
     }
 
-    .reward {
-        position: relative;
-        display: flex;
-        align-items: center;
-        margin-top: 40px;
-        height: 240px;
+    p {
+      color: #fff;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: normal;
+      margin: 0;
+      z-index: 1;
+      text-align: center;
+
+      @media (max-width: 768px) {
+        font-size: 12px;
+      }
+
+      .gold {
+        color: $primaryColor;
+      }
+    }
+
+    .gradient-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at bottom, #f6c45846, transparent);
+    }
+  }
+
+  .reward {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+    height: 240px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(246, 195, 88, 0) 0%,
+      rgba(246, 195, 88, 0.12) 50%,
+      rgba(246, 195, 88, 0) 100%
+    );
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      height: auto;
+      padding: 20px 0;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 500px;
+      z-index: 1;
+      margin-left: 32px;
+
+      @media (max-width: 768px) {
         width: 100%;
-        background: linear-gradient(90deg, rgba(246, 195, 88, 0.00) 0%, rgba(246, 195, 88, 0.12) 50%, rgba(246, 195, 88, 0.00) 100%);
-
-
-        .content {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            width: 500px;
-            z-index: 1;
-            margin-left: 32px;
-
-            .title {
-                font-size: 36px;
-                font-weight: 900;
-                color: $primaryColor;
-
-            }
-
-            .description {
-                color: white;
-                font-size: 14px;
-                font-weight: 700;
-                margin-top: 8px;
-
-            }
-
-            .buttons {
-                display: flex;
-                margin-top: 24px;
-                gap: 12px;
-                height: 42px;
-            }
-
-            .primary-button {
-                width: 190px;
-            }
-
-            .timer {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                font-size: 14px;
-                border-radius: 4px;
-                border: 2px solid #FFF;
-                background: rgba(255, 255, 255, 0.05);
-                backdrop-filter: blur(2px);
-            }
-        }
-
-    }
-
-    .levels {
-        display: flex;
-        justify-content: center;
+        margin-left: 0;
         align-items: center;
-        margin-top: 40px;
-        gap: 8px;
+        text-align: center;
+      }
 
-        .level {
-            background: $bgLightColor;
-            padding: 16px 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            gap: 12px;
+      .title {
+        font-size: 36px;
+        font-weight: 900;
+        color: $primaryColor;
 
-            &.active {
-                border-color: $primaryColor;
-                background: linear-gradient(0deg, rgba(36, 35, 57, 1) 0%, rgba(246, 195, 88, 0.2) 50%, rgba(36, 35, 57, 1) 100%);
-            }
-
-            span {
-                color: $primaryColor;
-                text-align: center;
-                font-size: 12px;
-                font-weight: 900;
-                line-height: normal;
-            }
+        @media (max-width: 768px) {
+          font-size: 24px;
         }
-    }
+      }
 
-    .creator-program-footer {
-        margin-top: 52px;
+      .description {
+        color: white;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      .buttons {
         display: flex;
-        padding: 32px 15vw;
-        flex-direction: column;
-        justify-content: center;
+        margin-top: 24px;
+        gap: 12px;
+        height: 42px;
+
+        @media (max-width: 768px) {
+          flex-direction: column;
+          height: auto;
+        }
+      }
+
+      .primary-button {
+        width: 190px;
+
+        @media (max-width: 768px) {
+          width: 100%;
+        }
+      }
+
+      .timer {
+        display: flex;
         align-items: center;
-        width: 100%;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.00);
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0.00) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.00) 100%);
-
-        .title {
-            font-size: 32px;
-            font-weight: 900;
-            line-height: normal;
-            background: linear-gradient(180deg, #FFF 0%, #999 100%);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .description {
-            font-size: 14px;
-            font-weight: 700;
-            color: white;
-            text-align: center;
-        }
-
-        .socials {
-            display: flex;
-            gap: 12px;
-            margin-top: 24px;
-            align-items: center;
-            color: white;
-
-            p {
-                font-size: 14px;
-                font-weight: 500;
-                color: rgba(255, 255, 255, 0.38);
-                line-height: normal;
-                padding: 0 !important;
-                margin: 0 !important;
-                margin-right: 12px;
-            }
-        }
+        justify-content: center;
+        color: white;
+        font-size: 14px;
+        border-radius: 4px;
+        border: 2px solid #fff;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(2px);
+      }
     }
+  }
+
+  .levels {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+      gap: 4px;
+    }
+
+    .level {
+      background: $bgLightColor;
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      gap: 12px;
+
+      @media (max-width: 768px) {
+        padding: 8px 6px;
+      }
+
+      &.active {
+        border-color: $primaryColor;
+        background: linear-gradient(
+          0deg,
+          rgba(36, 35, 57, 1) 0%,
+          rgba(246, 195, 88, 0.2) 50%,
+          rgba(36, 35, 57, 1) 100%
+        );
+      }
+
+      span {
+        color: $primaryColor;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 900;
+        line-height: normal;
+
+        @media (max-width: 768px) {
+          font-size: 10px;
+        }
+      }
+    }
+  }
+
+  .creator-program-footer {
+    margin-top: 52px;
+    display: flex;
+    padding: 32px 15vw;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.12) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+
+    @media (max-width: 768px) {
+      padding: 20px 5vw;
+      margin-top: 30px;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: normal;
+      background: linear-gradient(180deg, #fff 0%, #999 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      @media (max-width: 768px) {
+        font-size: 24px;
+      }
+    }
+
+    .description {
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      text-align: center;
+
+      @media (max-width: 768px) {
+        font-size: 12px;
+      }
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      align-items: center;
+      color: white;
+
+      @media (max-width: 768px) {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      p {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.38);
+        line-height: normal;
+        padding: 0 !important;
+        margin: 0 !important;
+        margin-right: 12px;
+
+        @media (max-width: 768px) {
+          font-size: 12px;
+          margin-right: 0 !important;
+          width: 100%;
+          text-align: center;
+          margin-bottom: 8px !important;
+        }
+      }
+    }
+  }
+
+  .rank-progress {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    position: relative;
+  }
+
+  .rank-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+
+    @media (max-width: 768px) {
+      width: 32px;
+      height: 32px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  .progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .progress-bar {
+    flex-grow: 1;
+    height: 8px;
+    background-color: #1f2128;
+    border-radius: 4px;
+    overflow: visible;
+    position: relative;
+    margin: 0 10px;
+  }
+
+  .progress {
+    height: 100%;
+    background: linear-gradient(90deg, #f4b800 0%, #f4d300 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .rank-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #3e4255;
+    text-transform: uppercase;
+    margin-top: 10px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  .current-rank {
+    color: #9999bb;
+    font-weight: 900;
+    font-size: 12px;
+
+    @media (max-width: 768px) {
+      margin-bottom: 5px;
+    }
+  }
+
+  .xp-needed {
+    color: white;
+  }
+
+  .progress-indicator {
+    position: absolute;
+    top: -7px;
+    height: 22px;
+    width: 2px;
+    box-sizing: border-box;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      #ffffff 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    mix-blend-mode: normal;
+    transition: left 0.5s ease-in-out;
+  }
 }
-
-// @media (max-width: $screen-toggle-mobile) {
-//     .scoped-class-pages-faq {
-//         padding: 0 !important;
-//     }
-
-//     .scoped-class-pages-faq h5 {
-//         font-size: 18px !important;
-//     }
-
-//     .questions {
-//         grid-template-columns: 1fr !important;
-//     }
-// }

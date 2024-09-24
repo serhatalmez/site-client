@@ -1,20 +1,93 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import "@/app/rewards/page.scss";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { useTimer } from "@/hooks/useTimer";
 import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
+import { useAppContext } from "@/contexts/AppContext";
+import {
+  getCurrentRank,
+  getNextRank,
+  getNextTierXP,
+  getProgressPercentage,
+} from "@/utils/level";
 
 function Rewards() {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const [rankCaseOpened, setRankCaseOpened] = useState(false);
-
+  const { me } = useAppContext();
   const rakebackTimer = useTimer(89400);
   const rankCaseTimer = useTimer(89400);
 
+  const currentRank = getCurrentRank(me?.xp ?? 0) || "gladiator";
+  const nextRank = getNextRank(me?.xp ?? 0) || "archer";
+  const progressrank = getProgressPercentage(me?.xp ?? 0);
+  const nextTierXP = getNextTierXP(me?.xp ?? 0);
+  const levels = [
+    "gladiator",
+    "archer",
+    "centurion",
+    "senator",
+    "amethyst",
+    "emperor",
+  ];
+
+  interface ProgressBarProps {
+    progress: number;
+    currentRank: string;
+    nextRank: string;
+  }
+  const [selectedRank, setSelectedRank] = useState(currentRank);
+
+  // Use useEffect to update selectedRank if currentRank changes
+  useEffect(() => {
+    setSelectedRank(currentRank);
+  }, [currentRank]);
+
+  // Function to handle rank selection
+  const handleRankSelect = (rank: string) => {
+    setSelectedRank(rank);
+  };
+  const isSelectedRankHigher = (selected: string, current: string) => {
+    return (
+      levels.indexOf(selected.toLowerCase()) >
+      levels.indexOf(current.toLowerCase())
+    );
+  };
+  const ProgressBar: React.FC<ProgressBarProps> = ({
+    progress,
+    currentRank,
+    nextRank,
+  }) => (
+    <div className="progress-container">
+      <div className="rank-icon">
+        <Image
+          src={`/assets/img/ranks/${currentRank.toLowerCase()}.webp`}
+          alt={currentRank}
+          width={42}
+          height={42}
+        />
+      </div>
+      <div className="progress-bar">
+        <div className="progress" style={{ width: `${progress}%` }} />
+        <div
+          className="progress-indicator"
+          style={{ left: `calc(${progress}% - 1px)` }}
+        />
+      </div>
+      <div className="rank-icon">
+        <Image
+          src={`/assets/img/ranks/${nextRank.toLowerCase()}.webp`}
+          alt={nextRank}
+          width={42}
+          height={42}
+        />
+      </div>
+    </div>
+  );
   return (
     <div className="scoped-class-pages-rewards">
       <div className="header">
@@ -31,7 +104,7 @@ function Rewards() {
 
       <div className="rakeback">
         <Image
-          src="/assets/img/rewards/rakeback-case.png"
+          src="/assets/img/cases/rakeback-case.webp"
           alt="Rakeback Case"
           width={300}
           height={200}
@@ -41,7 +114,7 @@ function Rewards() {
           <h3 className="title">DAILY RAKEBACK CASE</h3>
           <p className="description">
             This case is openable for free every 24 hours. Make sure to visit
-            everyday so you don’t miss it.
+            everyday so you don't miss it.
           </p>
 
           <div className="buttons">
@@ -75,88 +148,74 @@ function Rewards() {
       </div>
 
       <div className="levels">
-        <div className="level active">
-          <Image
-            src="/assets/img/levels/gladiator.png"
-            alt="Archer"
-            width={80}
-            height={65}
-          />
-          <span className="level-text">GLADIATOR</span>
-        </div>
-        <div className="level">
-          <Image
-            src="/assets/img/levels/archer.png"
-            alt="Archer"
-            width={90}
-            height={65}
-          />
-          <span className="level-text">ARCHER</span>
-        </div>
-        <div className="level">
-          <Image
-            src="/assets/img/levels/centurion.png"
-            alt="Centurion"
-            width={90}
-            height={65}
-          />
-          <span className="level-text">CENTURION</span>
-        </div>
-        <div className="level">
-          <Image
-            src="/assets/img/levels/senator.png"
-            alt="Senator"
-            width={90}
-            height={65}
-          />
-          <span className="level-text">SENATOR</span>
-        </div>
-        <div className="level">
-          <Image
-            src="/assets/img/levels/amethyst.png"
-            alt="Amethyst"
-            width={90}
-            height={65}
-          />
-          <span className="level-text">AMETHYST</span>
-        </div>
-        <div className="level">
-          <Image
-            src="/assets/img/levels/emperor.png"
-            alt="Emperor"
-            width={90}
-            height={65}
-          />
-          <span className="level-text">EMPEROR</span>
-        </div>
+        {levels.map((level) => (
+          <div
+            key={level}
+            className={`level ${level === selectedRank.toLowerCase() ? "active" : ""}`}
+            onClick={() => handleRankSelect(level)}
+          >
+            <Image
+              src={`/assets/img/ranks/${level}.webp`}
+              alt={level}
+              width={80}
+              height={55}
+            />
+            <span className="level-text">{level.toUpperCase()}</span>
+          </div>
+        ))}
       </div>
 
       <div className="reward">
         <Image
-          src="/assets/img/rewards/rakeback-case.png"
-          alt="Rakeback Case"
+          src={`/assets/img/cases/${selectedRank.toLowerCase()}.webp`}
+          alt={`${selectedRank} Case`}
           width={300}
           height={200}
         />
 
         <div className="content">
-          <h3 className="title">DAILY RAKEBACK CASE</h3>
+          <h3 className="title">{selectedRank.toUpperCase()} CASE</h3>
           <p className="description">
             This case is openable for free every 24 hours. Make sure to visit
-            everyday so you don’t miss it.
+            everyday so you don't miss it.
           </p>
 
           <div className="buttons">
             {rankCaseOpened ? (
               <div className="timer primary-button">{`${rankCaseTimer.day}:${rankCaseTimer.hour}:${rankCaseTimer.minute}:${rankCaseTimer.second}`}</div>
             ) : (
-              <Button type="primary" className="primary-button">
+              <Button
+                type={
+                  isSelectedRankHigher(selectedRank, currentRank)
+                    ? "secondary"
+                    : "primary"
+                }
+                className="primary-button"
+              >
                 OPEN RANK CASE
               </Button>
             )}
 
             <Button type="secondary">VIEW CONTENTS</Button>
           </div>
+        </div>
+      </div>
+      <div className="rank-progress">
+        <ProgressBar
+          progress={progressrank}
+          currentRank={currentRank}
+          nextRank={nextRank}
+        />
+        <div className="rank-info">
+          <span className="current-rank">
+            CURRENT RANK:{" "}
+            <span style={{ color: "white" }}>{currentRank.toUpperCase()}</span>
+          </span>
+          <span className="xp-needed">
+            <span style={{ color: "#F6C358" }}>{nextTierXP} XP </span> MORE
+            UNTIL{" "}
+            <span style={{ color: "#3CF3B1" }}>{nextRank.toUpperCase()} </span>
+          </span>
         </div>
       </div>
 

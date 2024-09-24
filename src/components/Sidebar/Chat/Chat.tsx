@@ -23,7 +23,8 @@ interface Message {
 
 const Chat = () => {
   const [emojis, setEmojis] = useState<IEmoji[]>([]);
-  const { messages, isEmojisOpen, rain, onJoinRain } = useChatContext();
+  const { messages, isEmojisOpen, rain, onJoinRain, onTipRain } =
+    useChatContext();
   const [isPaused, setIsPaused] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const onUserClick = (user: any) => {
@@ -61,7 +62,7 @@ const Chat = () => {
             ))}
           </div>
 
-          <ChatRain rain={rain} onJoinRain={onJoinRain} />
+          <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
 
           {isEmojisOpen && <ChatEmoji />}
 

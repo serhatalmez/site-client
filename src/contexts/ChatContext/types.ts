@@ -16,6 +16,7 @@ interface IChatContextProps {
   setIsEmojisOpen: (isOpen: boolean) => void;
   onSendMessage: (message: string) => void;
   onJoinRain: () => void;
+  onTipRain: (amount: number) => void;
 }
 
 export type { IChatContextProps, IRain };
