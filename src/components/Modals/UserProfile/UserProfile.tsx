@@ -154,15 +154,20 @@ const UserProfile = () => {
 
             <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
               <Button
+                type="primary"
                 loading={isSubmitting}
                 buttonType="submit"
                 className={isSubmitting ? "" : "button-primary"}
                 disabled={isSubmitting}
               >
-                Set Trade URL
+                <span style={{ fontSize: "10px", fontWeight: 700 }}>
+                  SET TRADE URL
+                </span>
               </Button>
-              <Button onClick={findMyTradeUrl}>
-                <span>Find Trade URL Here</span>
+              <Button type="secondary" onClick={findMyTradeUrl}>
+                <span style={{ color: "white", fontSize: "10px" }}>
+                  FIND TRADE URL HERE
+                </span>
               </Button>
             </form>
           </div>

@@ -33,22 +33,28 @@
   left: -1px;
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #f6c358 0%, transparent 9%),
-    linear-gradient(to right, #f6c358 0%, transparent 100%) top left / 60% 2px no-repeat,
-    linear-gradient(to bottom, #f6c358 0%, transparent 100%) top left / 2px 60% no-repeat;
+  background:
+    linear-gradient(135deg, #f6c358 0%, transparent 9%),
+    linear-gradient(to right, #f6c358 0%, transparent 100%) top left / 60% 2px
+      no-repeat,
+    linear-gradient(to bottom, #f6c358 0%, transparent 100%) top left / 2px 60%
+      no-repeat;
   border-top-left-radius: 6px;
 }
 
 .rank {
-  color: $mainFontColor;
-  font-weight: bold;
-  font-size: 16px;
+  /* Rank 7 */
+
   margin-bottom: 8px;
   display: flex;
   align-items: center;
 
   .rank-text {
     margin-left: 8px;
+    color: $mainFontColor;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 16px;
   }
 }
 

@@ -64,15 +64,15 @@ const CashierTransactionTable: React.FC = () => {
               <td>{transaction.type}</td>
               <td>{transaction.id}</td>
               <td>
-                <span>
+                <div className="content-wrapper">
                   <Image
                     width={30}
                     height={30}
                     src="/assets/img/app/chips.svg"
                     alt="Chips"
                   />
-                </span>
-                {transaction.amount.toFixed(2)}
+                  <span>{transaction.amount.toFixed(2)}</span>
+                </div>
               </td>
               <td className={`status ${transaction.status.toLowerCase()}`}>
                 {transaction.status}
@@ -90,16 +90,18 @@ const CashierTransactionTable: React.FC = () => {
           ))}
         </tbody>
       </table>
-      <div className="pagination">
-        <button onClick={handlePrevious} disabled={currentPage === 1}>
-          PREVIOUS
-        </button>
-        <span>
-          PAGE {currentPage} / {totalPages}
-        </span>
-        <button onClick={handleNext} disabled={currentPage === totalPages}>
-          NEXT
-        </button>
+      <div className="pagination-container">
+        <div className="pagination">
+          <div className="page-info">
+            PAGE {currentPage} / {totalPages}
+          </div>
+          <button onClick={handleNext} disabled={currentPage === totalPages}>
+            NEXT
+          </button>
+          <button onClick={handlePrevious} disabled={currentPage === 1}>
+            PREVIOUS
+          </button>
+        </div>
       </div>
     </div>
   );

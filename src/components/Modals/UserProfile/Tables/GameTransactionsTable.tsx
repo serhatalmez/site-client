@@ -74,46 +74,54 @@ const GameTransactionTable: React.FC = () => {
               </td>
               <td>{transaction.gameId}</td>
               <td>
-                <Image
-                  width={30}
-                  height={30}
-                  src="/assets/img/app/chips.svg"
-                  alt="Chips"
-                />
-                {transaction.amount.toFixed(2)}
+                <div className="content-wrapper">
+                  <Image
+                    width={30}
+                    height={30}
+                    src="/assets/img/app/chips.svg"
+                    alt="Chips"
+                  />
+                  <span>{transaction.amount.toFixed(2)}</span>
+                </div>
               </td>
               <td
                 className={`result ${
-                  transaction.way === "INCOMING" ? "win" : "Bet"
+                  transaction.way.toLocaleUpperCase() === "INCOMING"
+                    ? "win"
+                    : "Bet"
                 }`}
               >
-                {transaction.way === "INCOMING" ? "Win" : "Bet"}
+                {transaction.way === "INCOMING" ? "WIN" : "BET"}
               </td>
               <td className={transaction.way === "INCOMING" ? "profit" : "Bet"}>
-                <Image
-                  width={30}
-                  height={30}
-                  src="/assets/img/app/chips.svg"
-                  alt="Chips"
-                />
-                {transaction.way === "INCOMING" ? "+" : "-"}
-                {transaction.amount.toFixed(2)}
+                <div className="content-wrapper">
+                  <Image
+                    width={30}
+                    height={30}
+                    src="/assets/img/app/chips.svg"
+                    alt="Chips"
+                  />
+                  {transaction.way === "INCOMING" ? "+" : "-"}
+                  {transaction.amount.toFixed(2)}
+                </div>
               </td>
               <td>{new Date(transaction.createdAt).toLocaleString()}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="pagination">
-        <button onClick={handlePrevious} disabled={currentPage === 1}>
-          PREVIOUS
-        </button>
-        <span>
-          PAGE {currentPage} / {totalPages}
-        </span>
-        <button onClick={handleNext} disabled={currentPage === totalPages}>
-          NEXT
-        </button>
+      <div className="pagination-container">
+        <div className="pagination">
+          <div className="page-info">
+            PAGE {currentPage} / {totalPages}
+          </div>
+          <button onClick={handleNext} disabled={currentPage === totalPages}>
+            NEXT
+          </button>
+          <button onClick={handlePrevious} disabled={currentPage === 1}>
+            PREVIOUS
+          </button>
+        </div>
       </div>
     </div>
   );
