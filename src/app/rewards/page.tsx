@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 import React, { useEffect, useState } from "react";
@@ -151,7 +152,9 @@ function Rewards() {
         {levels.map((level) => (
           <div
             key={level}
-            className={`level ${level === selectedRank.toLowerCase() ? "active" : ""}`}
+            className={`level ${
+              level === selectedRank.toLowerCase() ? "active" : ""
+            }`}
             onClick={() => handleRankSelect(level)}
           >
             <Image
