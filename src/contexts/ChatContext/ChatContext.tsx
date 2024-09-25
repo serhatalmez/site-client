@@ -23,8 +23,8 @@ const ChatContext = createContext<IChatContextProps>({
   setIsEmojisOpen: () => {},
   onSendMessage: () => {},
   rain: {
-    prize: 0,
-    timer: 0,
+    updatedPrize: 0,
+    updatedTimer: 0,
   },
   onJoinRain: () => {},
   onTipRain: (amount: number) => {},
@@ -35,7 +35,7 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
-  const [rain, setRain] = useState({ prize: 0, timer: 0 });
+  const [rain, setRain] = useState({ updatedPrize: 0, updatedTimer: 0 });
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
@@ -43,7 +43,10 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
       setMessages((prevMessages) => [...prevMessages, message]);
     };
 
-    const handleNewRain = (rainUpdate: { prize: number; timer: number }) => {
+    const handleNewRain = (rainUpdate: {
+      updatedPrize: number;
+      updatedTimer: number;
+    }) => {
       setRain(rainUpdate);
     };
     const handleDrawRainWinners = (rainWinners: { winners: string[] }) => {
