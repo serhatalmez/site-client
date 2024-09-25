@@ -27,7 +27,11 @@ const createBattle = async (
   mode: EBattleMode
 ) => {
   return (
-    await api.post<APIResponse<ICase>>("/cases/battle/create", {
+    await api.post<
+      APIResponse<{
+        id: string;
+      }>
+    >("/cases/battle/create", {
       cases,
       playerMode,
       mode,

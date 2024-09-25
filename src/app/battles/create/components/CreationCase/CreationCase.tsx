@@ -24,6 +24,8 @@ const CreationCase = ({
   type,
   ...props
 }: ICreationCaseProps) => {
+  amount = amount || 0;
+
   return (
     <div
       className={`creation-case ${type && amount && amount > 0 ? type : ""}`}

@@ -9,13 +9,13 @@ import { Button } from "@/components/Button";
 import { Cases } from "@/app/battles/components/Cases";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
-import "@/app/battles/battle/page.scss";
+import "@/app/battles/components/Battle/Battle.scss";
 import { ICaseBattle } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
-import Drops from "../components/Drops/Drops";
+import Drops from "../Drops/Drops";
 import socket from "@/config/socket";
 
-const Page = ({ id }: { id: string }) => {
+const Battle = ({ id }: { id: string }) => {
   const [slots, setSlots] = useState<number>(0);
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
@@ -200,4 +200,4 @@ const Page = ({ id }: { id: string }) => {
   );
 };
 
-export default Page;
+export { Battle };

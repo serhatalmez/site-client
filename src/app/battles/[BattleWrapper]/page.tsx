@@ -2,13 +2,13 @@
 
 // import {useEffect} from "react";
 import CreateBattle from "@/app/battles/create/page";
-import Page from "@/app/battles/battle/page";
+import { Battle } from "../components/Battle/Battle";
 
 const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {
   return params.BattleWrapper === "create" ? (
     <CreateBattle />
   ) : (
-    <Page id={params.BattleWrapper} />
+    <Battle id={params.BattleWrapper} />
   );
 };
 
