@@ -13,7 +13,7 @@ import {
 import LeaderboardTimer from "./components/LeaderBoardTimer";
 import Image from "next/image";
 import { Modal } from "@/components/Modal";
-import "./LeaderBoard.scss";
+import "@/components/LeaderBoard/LeaderBoard.scss";
 
 export default function LeaderBoard() {
   const {

@@ -1,5 +1,6 @@
 import React from "react";
-import "./RaffleInfo.scss";
+
+import "@/components/LeaderBoard/components/RaffleInfo.scss";
 
 interface RaffleInfoProps {
   onFetchRaffle: () => void;

@@ -3,7 +3,8 @@ import {
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import React from "react";
-import "./TopThree.scss";
+import "@/components/LeaderBoard/components/TopThree.scss";
+
 interface TopThreeProps {
   entries: (LeaderboardEntry | LeaderboardRaffleEntry)[];
   isRaffle: boolean;
