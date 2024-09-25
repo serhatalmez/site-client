@@ -13,7 +13,18 @@ import seedrandom from "seedrandom";
 
 import { motion } from "framer-motion";
 
-const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, joinPrice, ended }: IGameProps) => {
+const Game = ({
+  id,
+  users,
+  crate,
+  state,
+  mode,
+  slots,
+  isRolling,
+  currentCrate,
+  joinPrice,
+  ended,
+}: IGameProps) => {
   const { me } = useAppContext();
 
   const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>(
@@ -26,7 +37,6 @@ const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, j
       (_, index) =>
         users[index] || {
           id: `empty-${index}`,
-
         }
     ),
   ] as IBattleUser[];
@@ -40,11 +50,13 @@ const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, j
 
       usersWithSlots.forEach((user) => {
         if (user.id) {
-          const dropIndex = user.drops.findIndex((_, index) => index === currentCrate);
+          const dropIndex = user.drops.findIndex(
+            (_, index) => index === currentCrate
+          );
           if (dropIndex !== -1) {
             itemsForUsers[user.id] = Array.from(
-                { length: 40 },
-                () => crate.items![Math.floor(rng() * crate.items!.length)]
+              { length: 40 },
+              () => crate.items![Math.floor(rng() * crate.items!.length)]
             );
             itemsForUsers[user.id][35] = user.drops[dropIndex] as ICaseSkin;
           }
@@ -58,7 +70,6 @@ const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, j
     console.log(isRolling);
   }, [isRolling]);
 
-
   // GET ELAPSED TIME / number of cases * animation duration
   // Get current drop / case items to pass to spinner for animation along with elapsed time for that animation duration so that we can load mid spin
   // Count up total for each user
@@ -66,29 +77,30 @@ const Game = ({ id, users, crate, state, mode, slots, isRolling, currentCrate, j
 
   return (
     <div className={`battle-game mode-${slots}`}>
-    {users &&
-      Array.from({ length: slots }, (_, index) => {
-        const user = usersWithSlots[index]
-          ? usersWithSlots[index]
-          : undefined;
+      {users &&
+        Array.from({ length: slots }, (_, index) => {
+          const user = usersWithSlots[index]
+            ? usersWithSlots[index]
+            : undefined;
 
-        return (
-              <React.Fragment key={`spinner-${index}-${isRolling}`}>
-                <Spinner
-                  battleId={id}
-                  items={user?.id ? (userItems[user?.id] as ICaseSkin[]) : []}
-                  user={user}
-                  state={state}
-                  isSelf={users[0]?.id === me?.id}
-                  seat={index}
-                  isRolling={isRolling}
-                  currentCrate={currentCrate}
-                  joinPrice={joinPrice}
-                  ended={ended}
-                />
-              </React.Fragment>
-        );
-      })}
+          return (
+            <React.Fragment key={`spinner-${index}-${isRolling}`}>
+              <Spinner
+                battleId={id}
+                items={user?.id ? (userItems[user?.id] as ICaseSkin[]) : []}
+                user={user}
+                state={state}
+                isSelf={users[0]?.id === me?.id}
+                seat={index}
+                isRolling={isRolling}
+                currentCrate={currentCrate}
+                joinPrice={joinPrice}
+                ended={ended}
+                elapsed_time={0}
+              />
+            </React.Fragment>
+          );
+        })}
       <Image
         src={`/assets/img/games/battles/spinner-seperator-${
           mode === "2v2" ? 5 : slots
