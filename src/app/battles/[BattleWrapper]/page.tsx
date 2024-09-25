@@ -1,7 +1,7 @@
 "use client";
 
 // import {useEffect} from "react";
-import CreateBattle from "@/app/battles/create/page";
+import CreateBattle from "@/app/battles/Create/page";
 import { Battle } from "../components/Battle/Battle";
 
 const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {

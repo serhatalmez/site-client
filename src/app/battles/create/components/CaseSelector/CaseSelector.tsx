@@ -10,7 +10,7 @@ import { useBattleContext } from "@/contexts/BattleContext";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 
-import { CreationCase } from "@/app/battles/create/components/CreationCase";
+import { CreationCase } from "@/app/battles/Create/components/CreationCase";
 
 import { ICase } from "@/features/battles/types";
 

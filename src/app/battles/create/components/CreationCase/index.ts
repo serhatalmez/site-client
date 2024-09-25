@@ -1,1 +1,1 @@
-export * from "@/app/battles/create/components/CreationCase/CreationCase";
+export * from "@/app/battles/Create/components/CreationCase/CreationCase";
