@@ -1,0 +1,175 @@
+@import "@/styles/_variables.scss";
+
+.skin-card {
+  border-radius: 10px;
+  background-color: $bgSecondaryColor;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid;
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+}
+
+.skin-card-horizontal {
+  border-radius: 10px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  height: 75px;
+}
+
+.skin-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border-color: $primaryColor;
+}
+
+.skin-card-header {
+  margin-bottom: 5px;
+  position: relative;
+  width: 100%;
+  text-align: center;
+}
+
+.skin-card-header h3 {
+  font-size: 16px;
+  color: $mainFontColor;
+  margin: 0;
+}
+
+.wear-text {
+  font-size: 14px;
+  color: $secondaryFontColor;
+  display: flex;
+  justify-content: center;
+}
+
+#inspect-icon {
+  color: $secondaryFontColor;
+  z-index: 5;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+#inspect-icon:hover {
+  color: $primaryColor;
+}
+
+#skin {
+  -webkit-backdrop-filter: blur(15px) saturate(3);
+  backdrop-filter: blur(15px) saturate(3);
+
+  padding: 20px;
+  margin: -20px;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.skin-image-horizontal {
+  position: absolute;
+}
+
+.skin-image {
+  position: absolute;
+  transition: transform 0.4s;
+}
+
+.skin-image:first-child {
+  -webkit-filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+  filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+}
+
+.skin-image-horizontal:first-child {
+  -webkit-filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+  filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+}
+
+.glowing {  
+  width: 8rem;
+  height: 8rem;
+  flex-shrink: 0;
+  filter: blur(3rem);
+  opacity: 0.5;
+}
+
+
+.skin-card:hover .skin-image:first-child {
+  transform: rotate(5deg) scale(110%);
+}
+
+#skin-logo {
+  transform: translateY(-1000px);
+  z-index: 1;
+}
+
+.skin-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: $mainFontColor
+}
+
+.float-section {
+  flex: 1;
+  text-align: left;
+}
+
+.price-section {
+  flex: 1;
+  text-align: right;
+  font-weight: bold;
+  color: $primaryColor;
+  display: flex;
+}
+
+.price-section-horizontal {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  color: $primaryColor;
+}
+
+.pattern-section {
+  flex: 1;
+  text-align: right;
+}
+
+.stickers-section {
+  position: absolute;
+  left: 10px;
+  top: 80px;
+  display: block;
+}
+
+.sticker {
+  margin-top: 5px;
+}
+
+.sticker-image {
+  object-fit: cover;
+}
+
+@media screen and (max-width: 768px) {
+  .skin-card {
+    height: 250px;
+    width: 175px;
+
+  }
+  .skin-image {
+    width: 125px;
+    height: 125px;
+  }
+}

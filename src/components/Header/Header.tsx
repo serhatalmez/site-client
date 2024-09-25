@@ -207,7 +207,7 @@ const Header = () => {
               <Button
                 size="medium"
                 onClick={() => {
-                  router.push("/withdraw/skins");
+                  router.push("/skinsback");
                 }}
               >
                 <Image
