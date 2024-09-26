@@ -8,6 +8,7 @@ interface ICaseSkin {
   imageUrl: string;
   name: string;
   price: number;
+  rarity: string; // Add this line
 }
 
 interface ICase {
@@ -21,6 +22,7 @@ interface ICase {
   updatedAt: string;
   items: ICaseSkin[];
   amount?: number;
+  rarity?: string;
 }
 
 interface ICreateBattleCase {

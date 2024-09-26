@@ -48,16 +48,16 @@ const Battles = () => {
   }
 
   useEffect(() => {
-    socket.on("battle:update", updateBattle);
+    socket.on("game:battles:update", updateBattle);
       getActiveBattles().then((battles) => {
         setActiveBattles(battles);
       });
 
-    socket.on("battle:create", addBattle);
+    socket.on("game:battles:create", addBattle);
 
     return () => {
-        socket.off("battle:update", updateBattle);
-        socket.off("battle:create", addBattle);
+        socket.off("game:battles:update", updateBattle);
+        socket.off("game:battles:create", addBattle);
     }
   }, []);
 

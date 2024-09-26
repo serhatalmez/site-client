@@ -24,7 +24,8 @@ const getBattleWithId = async (id: string) => {
 const createBattle = async (
   cases: ICreateBattleCase[],
   playerMode: EBattlePlayerMode,
-  mode: EBattleMode
+  mode: EBattleMode,
+  goldenSpin: boolean
 ) => {
   return (
     await api.post<
@@ -35,6 +36,7 @@ const createBattle = async (
       cases,
       playerMode,
       mode,
+      goldenSpin
     })
   ).data;
 };

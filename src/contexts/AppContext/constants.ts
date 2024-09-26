@@ -3,6 +3,7 @@ const Sounds = {
   WIN: "general/win.wav",
   ROULETTE_TICK: "roulette/tick.wav",
   UPGRADER_WIN: "upgrader/win.wav",
+  BATTLE_TICK: "battle/tick.wav",
 };
 
 export { Sounds };

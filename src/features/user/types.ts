@@ -15,6 +15,7 @@ interface IUser {
     id: string;
     balance: number;
   };
+  steamId: string;
   tradeUrl: string;
   isAnon: boolean;
   twoFactorEnabled: boolean;

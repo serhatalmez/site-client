@@ -48,7 +48,7 @@ const Game = () => {
           const diff = Math.abs(oldPosition - t);
 
           if (diff > 120) {
-            playSound("ROULETTE_TICK");
+            playSound("ROULETTE_TICK")
             oldPosition = t;
           }
         },
