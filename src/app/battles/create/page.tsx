@@ -17,7 +17,7 @@ import { ICase, ICreateBattleCase } from "@/features/battles/types";
 
 import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
 
-import { CreationCase } from "@/app/battles/Create/components/CreationCase";
+import { CreationCase } from "@/app/battles/create/components/CreationCase";
 
 import {
   BattleModeIcons,
