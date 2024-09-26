@@ -12,6 +12,8 @@ import {
   makeSkinsbackDeposit,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
+import { useNotificationContext } from "../NotificationContext";
+import { useAppContext } from "../AppContext";
 
 const SkinsbackContext = createContext<ISkinsbackContextProps>({
   skins: [],
@@ -36,6 +38,8 @@ const SkinsbackContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const { me } = useAppContext();
+  const { setNewNotification } = useNotificationContext();
   const [skins, setSkins] = useState<SkinsbackSkin[]>([]);
   const [page, setPage] = useState(1);
   const [game, setGame] = useState<SkinsbackGame>("cs2");
@@ -89,6 +93,28 @@ const SkinsbackContextProvider = ({
   }, [game]);
 
   const makeWithdraw = async () => {
+    if (cart.skins.length === 0) {
+      setNewNotification({
+        message: "You need to select at least 1 item!",
+        type: "info",
+        timeoutMs: 3000,
+      });
+
+      return;
+    }
+
+    if (cart.totalPrice > (me?.wallet?.balance ?? 0)) {
+      setNewNotification({
+        message: "You don't have enough balance!",
+        type: "error",
+        timeoutMs: 3000,
+      });
+
+      return;
+    }
+
+    let sentSkins = 0;
+
     for (const skin of cart.skins) {
       const { success, data } = await makeSkinsbackWithdraw(
         game,
@@ -96,8 +122,16 @@ const SkinsbackContextProvider = ({
       );
 
       if (success) {
-        console.log(`${skin.name} was sent to you!`);
+        sentSkins++;
       }
+    }
+
+    if (sentSkins === cart.skins.length) {
+      setNewNotification({
+        message: "All items have been sent!",
+        type: "success",
+        timeoutMs: 5000,
+      });
     }
   };
 

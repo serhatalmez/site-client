@@ -7,8 +7,10 @@ import "@/styles/_base.scss";
 import { Sidebar } from "@/components/Sidebar";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { Modals } from "@/components/Modals";
-import { SiteLoader } from "@/components/SiteLoader/";
+import { SiteLoader } from "@/components/SiteLoader";
+import { Notification } from "@/components/Notification";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
+import { NotificationContextProvider } from "@/contexts/NotificationContext";
 
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -29,17 +31,20 @@ export default function RootLayout({
   return (
     <html lang="en">
       <AppContextProvider fontFamily={montserrat.style.fontFamily}>
-        <ModalContextProvider>
-          <body className={montserrat.variable}>
-            <Modals />
-            <div className="layout-container">
-              <SiteLoader />
-              <Sidebar />
-              <Header />
-            </div>
-            <div className="router-content">{children}</div>
-          </body>
-        </ModalContextProvider>
+        <NotificationContextProvider>
+          <ModalContextProvider>
+            <body className={montserrat.variable}>
+              <Notification />
+              <Modals />
+              <div className="layout-container">
+                <SiteLoader />
+                <Sidebar />
+                <Header />
+              </div>
+              <div className="router-content">{children}</div>
+            </body>
+          </ModalContextProvider>
+        </NotificationContextProvider>
       </AppContextProvider>
     </html>
   );
