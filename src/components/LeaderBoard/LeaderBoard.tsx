@@ -47,17 +47,7 @@ export default function LeaderBoard() {
             rank: index + 1,
           }))
         : leaderboard.entries;
-
       entries.forEach((entry, index) => (entry.rank = index + 1));
-
-      while (entries.length < 7) {
-        const lastEntry = entries[entries.length - 1];
-        entries.push({
-          ...lastEntry,
-          userId: `${lastEntry.userId}-${entries.length}`,
-          rank: entries.length + 1,
-        });
-      }
 
       setProcessedLeaderboard(entries);
     }
@@ -83,7 +73,7 @@ export default function LeaderBoard() {
 
   if (loading) return <div className="loading">Loading leaderboard...</div>;
   if (error)
-    return <div className="error">Error loading leaderboard data: {error}</div>;
+    return <div className="error">No Old RaffleBoard data available.</div>;
   if (processedLeaderboard.length === 0 && !isTicketScreen)
     return <div className="error">No leaderboard data available.</div>;
 
@@ -146,20 +136,48 @@ export default function LeaderBoard() {
               VIEW TICKET INFO
             </button>
           </div>
+
           <Modal
             isOpen={showTicketInfo}
             onClose={() => setShowTicketInfo(false)}
-            title="Your Ticket Information"
+            title="TICKET INFO"
+            className="ticket-info-modal"
           >
-            <div className="ticket-info">
+            <div className="ticket-info-content">
               {ticketInfo ? (
                 <>
-                  <p>Tickets: {ticketInfo.tickets}</p>
-                  <p>Amount Wagered: {ticketInfo.amountWagered}</p>
-                  <p>
-                    Position:{" "}
-                    {ticketInfo.position !== null ? ticketInfo.position : "N/A"}
-                  </p>
+                  <div className="ticket-info-item">
+                    <div className="ticket-stat-container">
+                      <p className="ticket-info-label">TICKETS CLAIMED</p>
+                      <p className="ticket-info-value">{ticketInfo.tickets}</p>
+                    </div>
+                  </div>
+                  <div className="ticket-info-item">
+                    <div className="ticket-stat-container">
+                      <p className="ticket-info-label">AMOUNT WAGERED</p>
+                      <p className="ticket-info-value">
+                        <Image
+                          src={"/assets/img/app/chips.svg"}
+                          width={16}
+                          height={16}
+                          alt="coins"
+                          className="coin-icon"
+                        />
+                        {ticketInfo.amountWagered}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="ticket-info-item">
+                    <div className="ticket-stat-container">
+                      <p className="ticket-info-label">RAFFLE POSITION</p>
+                      <p className="ticket-info-value">
+                        #
+                        {ticketInfo.position !== null
+                          ? ticketInfo.position
+                          : "N/A"}
+                      </p>
+                    </div>
+                  </div>
                 </>
               ) : (
                 <p>Loading ticket information...</p>

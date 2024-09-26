@@ -141,7 +141,7 @@
         background-color: #f6c358;
         color: #11111c;
         padding: 10px 20px;
-        font-size: 16px;
+        font-size: 16 px;
         font-weight: bold;
         border: none;
         border-radius: 4px;
@@ -176,5 +176,78 @@
         }
       }
     }
+  }
+}
+.ticket-info-modal {
+  .m-modal-container {
+    width: 100% !important;
+    max-width: 600px !important;
+    background: #1d1d30 !important;
+    box-shadow: 0px 11px 6.4px -7px rgba(0, 0, 0, 0.1) !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: white !important;
+    padding: 20px !important;
+  }
+
+  .wrapper-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 20px !important;
+    font-size: 20px !important;
+    font-weight: bold !important;
+    border-bottom: 1px dashed #232339 !important;
+  }
+
+  .close-button {
+    background: none !important;
+    border: none !important;
+    color: #bec1d4 !important;
+    font-size: 24px !important;
+    cursor: pointer !important;
+  }
+
+  .ticket-info-content {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+
+  .ticket-info-item {
+    flex: 1 !important;
+  }
+
+  .ticket-stat-container {
+    background: #181726 !important;
+    border: 0.8px solid #1f1f32 !important;
+    box-shadow: 0px 8px 4.3px -7px rgba(21, 21, 35, 0.1) !important;
+    border-radius: 6px !important;
+    padding: 12px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .ticket-info-label {
+    font-size: 12px !important;
+    color: #bec1d4 !important;
+    margin-bottom: 8px !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+  }
+
+  .ticket-info-value {
+    font-size: 18px !important;
+    font-weight: bold !important;
+    color: #ffffff !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
   }
 }
