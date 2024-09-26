@@ -8,7 +8,6 @@ import "@/app/faq/page.scss";
 import { Button } from "@/components/Button";
 import Head from "next/head";
 
-
 function FAQ() {
   return (
     <div className="scoped-class-pages-faq">

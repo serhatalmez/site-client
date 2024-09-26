@@ -38,6 +38,13 @@
         $primaryColor 100% 100%);
   }
 
+  &.white {
+    color: $bgPrimaryColor;
+    background-image: conic-gradient(from -90deg at 90% 50%,
+        #dbdbdb 0% 0%,
+        #E7E7E7 100% 100%);
+  }
+
   background-size: 100% 100%;
   transition: all 0.2s ease-in-out;
 

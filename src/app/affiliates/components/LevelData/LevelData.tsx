@@ -2,8 +2,6 @@ import React from "react";
 
 import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 
-import { commafy } from "@/utils/commafy";
-
 import "@/app/affiliates/components/LevelData/LevelData.scss";
 
 function LevelData() {
@@ -12,8 +10,6 @@ function LevelData() {
   if (!affiliate) return null;
 
   const trackProgress = "10%";
-
-  const nextLevelRequirement = 2;
 
   return (
     <div className="scoped-class-pages-affiliates-leveldata">
@@ -46,14 +42,6 @@ function LevelData() {
           </div>
         </div>
       </div>
-
-      {nextLevelRequirement > 0 && (
-        <p className="next-level-requirement">
-          Your code needs an amount of{" "}
-          <span className="color-primary">{commafy(nextLevelRequirement)}</span>{" "}
-          wager for next tier
-        </p>
-      )}
     </div>
   );
 }

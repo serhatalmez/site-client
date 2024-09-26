@@ -12,4 +12,12 @@ const sendChatMessage = async (room: EChatRoom, message: string) => {
   return await api.post<IChatMessage>(`/chat/${room}`, { message });
 };
 
-export { getChatMessages, sendChatMessage };
+const joinRain = async () => {
+  return await api.post("/chat/rain/join");
+};
+
+const tipRain = async (amount: number) => {
+  return await api.post("/chat/rain/tip", { amount });
+};
+
+export { getChatMessages, sendChatMessage, joinRain, tipRain };

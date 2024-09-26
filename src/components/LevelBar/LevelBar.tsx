@@ -14,6 +14,7 @@ const LevelBarCard = ({
     <div className="levelbar-container">
       <div className="rank">
         <Image
+        
           src={`/assets/img/levels/${currentRankname}.png`}
           alt=""
           width={24}
