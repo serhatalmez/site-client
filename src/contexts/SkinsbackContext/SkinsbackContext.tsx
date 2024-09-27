@@ -13,11 +13,11 @@ import {
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
 import { useNotificationContext } from "../NotificationContext";
-import { useAppContext } from "../AppContext";
+import { Axios, AxiosError } from "axios";
 
 const SkinsbackContext = createContext<ISkinsbackContextProps>({
   skins: [],
-  page: 1,
+  isLoading: false,
   game: "cs2",
   depositUrl: null,
   cart: {
@@ -38,10 +38,9 @@ const SkinsbackContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { me } = useAppContext();
   const { setNewNotification } = useNotificationContext();
   const [skins, setSkins] = useState<SkinsbackSkin[]>([]);
-  const [page, setPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
   const [game, setGame] = useState<SkinsbackGame>("cs2");
   const [depositUrl, setDepositUrl] = useState<string | null>(null);
   const [cart, setCart] = useState<ISkinsbackCart>({
@@ -55,8 +54,7 @@ const SkinsbackContextProvider = ({
     if (isInCart) {
       removeFromCart(skin);
     } else {
-      const newTotalPrice =
-        cart.totalPrice + parseFloat((skin.price * 1.64).toFixed(2));
+      const newTotalPrice = cart.totalPrice + skin.price;
 
       const newSkins = [...cart.skins, skin];
 
@@ -67,8 +65,7 @@ const SkinsbackContextProvider = ({
   const removeFromCart = (skin: SkinsbackSkin) => {
     const newSkins = cart.skins.filter((cartSkin) => cartSkin.id !== skin.id);
 
-    const newTotalPrice =
-      cart.totalPrice - parseFloat((skin.price * 1.64).toFixed(2));
+    const newTotalPrice = cart.totalPrice - skin.price;
 
     setCart({ skins: newSkins, totalPrice: newTotalPrice });
   };
@@ -93,6 +90,10 @@ const SkinsbackContextProvider = ({
   }, [game]);
 
   const makeWithdraw = async () => {
+    if (isLoading) {
+      return;
+    }
+
     if (cart.skins.length === 0) {
       setNewNotification({
         message: "You need to select at least 1 item!",
@@ -103,36 +104,61 @@ const SkinsbackContextProvider = ({
       return;
     }
 
-    if (cart.totalPrice > (me?.wallet?.balance ?? 0)) {
-      setNewNotification({
-        message: "You don't have enough balance!",
-        type: "error",
-        timeoutMs: 3000,
-      });
+    setIsLoading(true);
 
-      return;
-    }
-
-    let sentSkins = 0;
-
-    for (const skin of cart.skins) {
+    try {
       const { success, data } = await makeSkinsbackWithdraw(
         game,
-        Number(skin.id)
+        cart.skins.map((skin) => Number(skin.id))
       );
 
       if (success) {
-        sentSkins++;
+        if (data.skins.length === cart.skins.length) {
+          setNewNotification({
+            message: "All items have been sent!",
+            type: "success",
+            timeoutMs: 5000,
+          });
+        } else if (data.skins.length > 0) {
+          setNewNotification({
+            message: "Most of the items have been sent!",
+            type: "info",
+            timeoutMs: 5000,
+          });
+        } else {
+          setNewNotification({
+            message: "Something went wrong!",
+            type: "error",
+            timeoutMs: 3000,
+          });
+        }
+
+        removeAllFromCart();
+      }
+    } catch (e) {
+      if (
+        (
+          (e as AxiosError).response?.data as {
+            success: boolean;
+            message: string;
+          }
+        ).message === "wallet.error.wallet_insufficient_balance"
+      ) {
+        setNewNotification({
+          message: "You don't have enough balance!",
+          type: "error",
+          timeoutMs: 3000,
+        });
+      } else {
+        setNewNotification({
+          message: "Something went wrong!",
+          type: "error",
+          timeoutMs: 3000,
+        });
       }
     }
 
-    if (sentSkins === cart.skins.length) {
-      setNewNotification({
-        message: "All items have been sent!",
-        type: "success",
-        timeoutMs: 5000,
-      });
-    }
+    setIsLoading(false);
   };
 
   const fetchDepositUrl = async () => {
@@ -149,8 +175,8 @@ const SkinsbackContextProvider = ({
     <SkinsbackContext.Provider
       value={{
         skins,
-        page,
         game,
+        isLoading,
         depositUrl,
         cart,
         setGame,

@@ -31,11 +31,11 @@ const Market = () => {
       }
 
       if (minPrice !== null && minPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price * 1.64 >= minPrice);
+        filtered = filtered.filter((skin) => skin.price >= minPrice);
       }
 
       if (maxPrice !== null && maxPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price * 1.64 <= maxPrice);
+        filtered = filtered.filter((skin) => skin.price <= maxPrice);
       }
 
       filtered = filtered.sort((a, b) =>

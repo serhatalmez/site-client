@@ -39,6 +39,11 @@ interface SkinsbackGetWithdrawResponse {
   items: SkinsbackSkin[];
 }
 
+interface SkinsbackPostWithdrawResponse {
+  skins: SkinsbackSkin[];
+  balance_debited_sum: number;
+}
+
 type OfferStatus =
   | "creating_trade"
   | "waiting_accept"
@@ -48,14 +53,6 @@ type OfferStatus =
   | "invalid_trade_token"
   | "user_not_tradeable"
   | "trade_create_error";
-
-interface SkinsbackMakeWithdrawResponse {
-  status: string;
-  item: SkinsbackSkin;
-  buy_id: number;
-  offer_status: OfferStatus;
-  balance_debited_sum: number;
-}
 
 interface SkinsbackMakeDepositResponse {
   status: string;
@@ -67,6 +64,6 @@ export type {
   SkinsbackGame,
   SkinsbackSkin,
   SkinsbackGetWithdrawResponse,
-  SkinsbackMakeWithdrawResponse,
   SkinsbackMakeDepositResponse,
+  SkinsbackPostWithdrawResponse,
 };

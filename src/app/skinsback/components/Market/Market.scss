@@ -16,6 +16,7 @@
   top: 20px;
   z-index: 100;
   gap: 10px;
+  filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
 }
 
 .filter-section input[type="text"],
@@ -81,6 +82,7 @@ input::-webkit-inner-spin-button {
   .filter-section select {
     width: 100%;
     height: 50px;
+    text-align: center;
   }
 
   #search {

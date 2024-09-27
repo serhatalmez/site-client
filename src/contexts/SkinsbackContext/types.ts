@@ -7,7 +7,7 @@ interface ISkinsbackCart {
 
 interface ISkinsbackContextProps {
   skins: SkinsbackSkin[];
-  page: number;
+  isLoading: boolean;
   game: SkinsbackGame;
   depositUrl: string | null;
   cart: ISkinsbackCart;

@@ -4,8 +4,8 @@ import { APIResponse } from "@/types/api";
 import {
   SkinsbackGame,
   SkinsbackGetWithdrawResponse,
-  SkinsbackMakeWithdrawResponse,
   SkinsbackMakeDepositResponse,
+  SkinsbackPostWithdrawResponse,
 } from "@/features/skinsback/types";
 
 const getSkinsbackWithdraw = async (game: SkinsbackGame) => {
@@ -16,13 +16,16 @@ const getSkinsbackWithdraw = async (game: SkinsbackGame) => {
   ).data;
 };
 
-const makeSkinsbackWithdraw = async (game: SkinsbackGame, skinId: number) => {
+const makeSkinsbackWithdraw = async (
+  game: SkinsbackGame,
+  skinIds: number[]
+) => {
   return (
-    await api.post<APIResponse<SkinsbackMakeWithdrawResponse[]>>(
+    await api.post<APIResponse<SkinsbackPostWithdrawResponse>>(
       `/skinsback/withdraw`,
       {
         game,
-        skinId,
+        skinIds,
       }
     )
   ).data;

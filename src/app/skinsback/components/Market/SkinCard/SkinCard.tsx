@@ -1,10 +1,8 @@
 "use client";
 
-import { getSkinByName } from "@/features/skin/domains";
-import { ISkin } from "@/features/skin/types";
 import { SkinsbackSkin } from "@/features/skinsback/types";
 import Image from "next/image";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { FaEye } from "react-icons/fa";
 
 import "@/app/skinsback/components/Market/SkinCard/SkinCard.scss";
@@ -87,7 +85,7 @@ const SkinCard = ({
             height={16}
             style={{ marginRight: 5 }}
           />
-          {(skin.price * 1.64).toFixed(2)}
+          {skin.price.toFixed(2)}
         </div>
 
         <Button onClick={() => removeFromCart(skin)}>X</Button>
@@ -169,7 +167,7 @@ const SkinCard = ({
             height={16}
             style={{ marginRight: 5 }}
           />
-          {(skin.price * 1.64).toFixed(2)}
+          {skin.price.toFixed(2)}
         </div>
       </div>
 

@@ -66,9 +66,6 @@ const Notification = () => {
                       <path
                         d="M1.91992 4.25L3.91992 6.25L8.41992 1.75"
                         stroke="black"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
                       />
                     </svg>
                   )}
@@ -84,9 +81,6 @@ const Notification = () => {
                       <path
                         d="M1.16492 8.13V4.63M1.16492 1.13H1.17492"
                         stroke="black"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
                       />
                     </svg>
                   )}
@@ -102,9 +96,6 @@ const Notification = () => {
                       <path
                         d="M1.66992 1.92139L6.6699 6.92139M6.6699 1.92139L1.66992 6.92139"
                         stroke="black"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
                       />
                     </svg>
                   )}
