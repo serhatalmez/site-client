@@ -50,27 +50,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   const [lastAngle, setLastAngle] = useState(0);
   const [yOffset, setYOffset] = useState(0);
 
-  useEffect(() => {
-    if (round.state === ECrashStates.CRASHED) {
-      setVisibleImages(Array(3).fill(false));
-
-      // Loop to set timeouts for each image
-      visibleImages.forEach((_, index) => {
-        setTimeout(() => {
-          setVisibleImages((prev) => {
-            const newVisibleImages = [...prev];
-            newVisibleImages[index] = true;
-            return newVisibleImages;
-          });
-        }, index * 400);
-      });
-    }
-
-    if (round.state === ECrashStates.PREPARATION) {
-      setVisibleImages(Array(3).fill(false));
-    }
-  }, [round.state]);
-
   const getTimeElapsed = (startingAt: number) => {
     let timeElapsed = Date.now() - startingAt;
     if (defs.crashedAt && timeElapsed > defs.crashedAt) {
@@ -78,9 +57,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     }
     return timeElapsed;
   };
-  useImperativeHandle(_ref, () => ({
-    renderCanvas,
-  }));
 
   const smoothedTime = useRef(0);
 
@@ -91,7 +67,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       smoothedTime.current = 0;
     }
 
-    // Cleanup on unmount or when dependencies change
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
@@ -447,48 +422,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     animationFrameId = requestAnimationFrame(renderCanvas);
   };
 
-  // useEffect(() => {
-  //   if (round.state === "PREPARATION") {
-  //     // Reset animations
-  //     spriteSheets.rocketExplosion.reset();
-  //     spriteSheets.rocket.reset();
-  //     defs.crashedAt = 0;
-  //     smoothedTime.current = 0;
-  //   }
-  //
-  //   if (round.state === "CRASHED" && !defs.crashedAt) {
-  //     defs.crashedAt = getTimeElapsed(startingAt);
-  //   }
-  //
-  //   const animationId = requestAnimationFrame(renderCanvas);
-  //
-  //   // Cleanup on unmount or when dependencies change
-  //   return () => {
-  //     cancelAnimationFrame(animationId);
-  //   };
-  // }, [round.currentMultiplier, round.state, width, height]);
-
-  const imageStyles = [
-    {
-      left: `${lastPoint.x - 105}px`,
-      top: `${lastPoint.y - yOffset}px`,
-      transform: `rotate(78deg)`,
-      zIndex: 98,
-    },
-    {
-      left: `${lastPoint.x - 189}px`,
-      top: `${lastPoint.y - yOffset + 68}px`,
-      transform: `rotate(209deg)`,
-      zIndex: 99,
-    },
-    {
-      left: `${lastPoint.x - 328}px`,
-      top: `${lastPoint.y - yOffset - 74}px`,
-      transform: `rotate(297deg)`,
-      zIndex: 100,
-    },
-  ];
-
   return (
     <div>
       <canvas
@@ -501,8 +434,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       {round.state === ECrashStates.ROLLING &&
         round.currentMultiplier > 1.02 && (
           <NextImage.default
-            width={338}
-            height={198}
+            width={320}
+            height={180}
             style={{
               position: "absolute",
               left: `${lastPoint.x - 250}px`,
@@ -510,33 +443,25 @@ const CrashCanvas = forwardRef(function CrashCanvas(
               transform: `rotate(${-lastAngle}deg)`,
               zIndex: 100,
             }}
-            src="/assets/img/games/crash/rocket-csgold.gif"
+            src="/assets/img/games/crash/crash-rocket.gif"
             alt="Rocket"
           />
         )}
 
       {round.state === ECrashStates.CRASHED && (
-        <div>
-          {visibleImages.map(
-            (isVisible, index) =>
-              isVisible && (
-                <div
-                  key={`explosion${index + 1}`}
-                  style={{
-                    position: "absolute",
-                    ...imageStyles[index], // Spread the dynamic styles for each image
-                  }}
-                >
-                  <img
-                    width={250}
-                    height={250}
-                    src="/assets/img/games/crash/explosion.gif"
-                    alt={`Explosion${index + 1}`}
-                  />
-                </div>
-              )
-          )}
-        </div>
+        <NextImage.default
+          width={320}
+          height={180}
+          style={{
+            position: "absolute",
+            left: `${lastPoint.x - 250}px`,
+            top: `${lastPoint.y - yOffset}px`,
+            transform: `rotate(${-lastAngle}deg)`,
+            zIndex: 100,
+          }}
+          src="/assets/img/games/crash/crash-explosion.gif"
+          alt="Explosion"
+        />
       )}
     </div>
   );

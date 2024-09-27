@@ -43,17 +43,21 @@ const CrashGameScreen = () => {
 
   useEffect(() => {
     init();
+
     return () => {
       window.removeEventListener("resize", getScreenSizes);
       setDestroyed(true);
     };
-  }, [round.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
+    startIfRolling();
+
     if (round.state === "CRASHED") {
       playSound("CRASH_EXPLOSION");
     }
-  }, [round.state, playSound]);
+  }, [round.state]);
 
   useEffect(() => {
     const updateTimer = () => {
@@ -74,7 +78,6 @@ const CrashGameScreen = () => {
   }, [startingAt]);
 
   useEffect(() => {
-    // Update gameData when round.currentMultiplier changes
     setGameData((prevData) => ({
       ...prevData,
       x: round.currentMultiplier,
@@ -85,8 +88,6 @@ const CrashGameScreen = () => {
   const init = () => {
     window.addEventListener("resize", getScreenSizes);
     getScreenSizes();
-    loadGif();
-    startIfRolling();
   };
 
   const startIfRolling = () => {
@@ -103,12 +104,6 @@ const CrashGameScreen = () => {
         height: Math.floor(rect.height),
       });
     }
-  };
-
-  const loadGif = () => {
-    const rocketSprite = GIF(); // Assuming GIF is a utility function/class
-    rocketSprite.load("/assets/img/games/crash/rocket-csgold.gif");
-    setAnimation((prev) => ({ ...prev, rocketSprite }));
   };
 
   const setGameVariables = (x: number) => {
@@ -153,12 +148,7 @@ const CrashGameScreen = () => {
 
   const renderer = (roundId: number) => {
     getScreenSizes();
-    const elapsed = Date.now() - animation.lastAnimationFrame;
     setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() }));
-
-    if (round.state !== "CRASHED") {
-      setGameVariables(round.currentMultiplier);
-    }
 
     if (round.id !== roundId || destroyed) return;
 
@@ -174,22 +164,11 @@ const CrashGameScreen = () => {
   };
 
   const renderCanvas = () => {
-    setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() }));
     renderer(round.id);
   };
 
   const growthFunc = (x: number) => {
     return Math.pow(Math.E, 0.00006 * x);
-  };
-
-  const multiplierWidth = () => {
-    let width = 315;
-    if (gameData.y < 10) width = 315;
-    else if (gameData.y < 100) width = 400;
-    else if (gameData.y < 1000) width = 480;
-    else if (gameData.y < 10000) width = 560;
-    else width = 640;
-    return `${width}px`;
   };
 
   const userHasBet = () => {
