@@ -4,6 +4,7 @@ import Image from "next/image";
 import { CashierTransaction } from "@/contexts/ProfileContext/types";
 import { useProfileContext } from "@/contexts/ProfileContext";
 import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
+import { Button } from "@/components/Button";
 
 const CashierTransactionTable: React.FC = () => {
   const { cashierTransactions, loading, error } = useProfileContext();
@@ -66,8 +67,8 @@ const CashierTransactionTable: React.FC = () => {
               <td>
                 <div className="content-wrapper">
                   <Image
-                    width={30}
-                    height={30}
+                    width={16}
+                    height={16}
                     src="/assets/img/app/chips.svg"
                     alt="Chips"
                   />
@@ -95,12 +96,12 @@ const CashierTransactionTable: React.FC = () => {
           <div className="page-info">
             PAGE {currentPage} / {totalPages}
           </div>
-          <button onClick={handleNext} disabled={currentPage === totalPages}>
+          <Button onClick={handleNext} disabled={currentPage === totalPages}>
             NEXT
-          </button>
-          <button onClick={handlePrevious} disabled={currentPage === 1}>
+          </Button>
+          <Button onClick={handlePrevious} disabled={currentPage === 1}>
             PREVIOUS
-          </button>
+          </Button>
         </div>
       </div>
     </div>
