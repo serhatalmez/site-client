@@ -27,7 +27,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 ) {
   const { round, startingAt } = useCrashContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [visibleImages, setVisibleImages] = useState<boolean[]>([]);
 
   const defs = useRef<any>({
     gap: 60,
@@ -48,7 +47,6 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     y: 0,
   });
   const [lastAngle, setLastAngle] = useState(0);
-  const [yOffset, setYOffset] = useState(0);
 
   const getTimeElapsed = (startingAt: number) => {
     let timeElapsed = Date.now() - startingAt;
@@ -65,6 +63,10 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     if (round.state === "PREPARATION") {
       defs.crashedAt = 0;
       smoothedTime.current = 0;
+    }
+
+    if (round.state === "CRASHED") {
+      cancelAnimationFrame(animationFrameId);
     }
 
     return () => {
@@ -220,24 +222,15 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     // Calculate X position
     const x = currentT * defs.increment.width + defs.origin.x;
 
-    setLastAngle(90 * -(1 - growthFunc(currentT * 105)));
-    setYOffset(45 + (100 - 45) * Math.exp(-0.0252 * currentT));
-
-    // // Stop updating increment if X exceeds maxXValue
-    // if (x >= maxXValue) {
-    //   // Adjust x to not exceed maxXValue
-    //   tIncrement = 0; // Stop incrementing time
-    //   const excessX = x - maxXValue;
-    //   lastX = maxXValue;
-    //   lastY = y;
-    //   break;
-    // } else {
-    //   lastX = x;
-    //   lastY = y;
-    // }
-
     if (isFinite(x) && isFinite(y)) {
       ctx.lineTo(x, y);
+
+      let calc_angle = Math.atan2(y - lastY, x - lastX);
+      if (calc_angle < 0) {
+        calc_angle += Math.PI * 2;
+      }
+
+      setLastAngle(calc_angle * (180 / Math.PI));
 
       lastX = x;
       lastY = y;
@@ -438,9 +431,9 @@ const CrashCanvas = forwardRef(function CrashCanvas(
             height={180}
             style={{
               position: "absolute",
-              left: `${lastPoint.x - 250}px`,
-              top: `${lastPoint.y - yOffset}px`,
-              transform: `rotate(${-lastAngle}deg)`,
+              left: `${lastPoint.x - 180}px`,
+              top: `${lastPoint.y - 90}px`,
+              transform: `rotate(${lastAngle}deg)`,
               zIndex: 100,
             }}
             src="/assets/img/games/crash/crash-rocket.gif"
@@ -448,21 +441,22 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           />
         )}
 
-      {round.state === ECrashStates.CRASHED && (
-        <NextImage.default
-          width={320}
-          height={180}
-          style={{
-            position: "absolute",
-            left: `${lastPoint.x - 250}px`,
-            top: `${lastPoint.y - yOffset}px`,
-            transform: `rotate(${-lastAngle}deg)`,
-            zIndex: 100,
-          }}
-          src="/assets/img/games/crash/crash-explosion.gif"
-          alt="Explosion"
-        />
-      )}
+      {round.state === ECrashStates.CRASHED &&
+        round.currentMultiplier > 1.02 && (
+          <NextImage.default
+            width={320}
+            height={180}
+            style={{
+              position: "absolute",
+              left: `${lastPoint.x - 180}px`,
+              top: `${lastPoint.y - 90}px`,
+              transform: `rotate(${lastAngle}deg)`,
+              zIndex: 100,
+            }}
+            src="/assets/img/games/crash/crash-explosion.gif"
+            alt="Explosion"
+          />
+        )}
     </div>
   );
 });
