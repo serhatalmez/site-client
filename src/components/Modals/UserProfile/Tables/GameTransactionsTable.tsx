@@ -60,7 +60,7 @@ const GameTransactionTable: React.FC = () => {
           <tr>
             <th>GAME</th>
             <th>ID</th>
-            <th>Bet</th>
+            <th>BET</th>
             <th>RESULT</th>
             <th>PROFIT</th>
             <th>TIME</th>
