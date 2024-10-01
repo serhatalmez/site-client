@@ -1,10 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import GIF from "@/app/crash/components/Screen/GIF";
-import { ICrashRound } from "@/contexts/CrashContext/types";
-import { ICrashRoundResponse, ICrashBet } from "@/features/crash/types";
+import { ICrashBet } from "@/features/crash/types";
 import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { commafy } from "@/utils/commafy";
@@ -30,10 +27,7 @@ const CrashGameScreen = () => {
     y: 0,
     betsCashedOut: [],
   });
-  const [animation, setAnimation] = useState({
-    lastAnimationFrame: Date.now(),
-    rocketSprite: { loading: true },
-  });
+
   const [destroyed, setDestroyed] = useState(false);
 
   const crashScreenRef = useRef<HTMLDivElement | null>(null);
@@ -43,17 +37,21 @@ const CrashGameScreen = () => {
 
   useEffect(() => {
     init();
+
     return () => {
       window.removeEventListener("resize", getScreenSizes);
       setDestroyed(true);
     };
-  }, [round.id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
+    startIfRolling();
+
     if (round.state === "CRASHED") {
       playSound("CRASH_EXPLOSION");
     }
-  }, [round.state, playSound]);
+  }, [round.state]);
 
   useEffect(() => {
     const updateTimer = () => {
@@ -74,7 +72,6 @@ const CrashGameScreen = () => {
   }, [startingAt]);
 
   useEffect(() => {
-    // Update gameData when round.currentMultiplier changes
     setGameData((prevData) => ({
       ...prevData,
       x: round.currentMultiplier,
@@ -85,8 +82,6 @@ const CrashGameScreen = () => {
   const init = () => {
     window.addEventListener("resize", getScreenSizes);
     getScreenSizes();
-    loadGif();
-    startIfRolling();
   };
 
   const startIfRolling = () => {
@@ -103,12 +98,6 @@ const CrashGameScreen = () => {
         height: Math.floor(rect.height),
       });
     }
-  };
-
-  const loadGif = () => {
-    const rocketSprite = GIF(); // Assuming GIF is a utility function/class
-    rocketSprite.load("/assets/img/games/crash/rocket-csgold.gif");
-    setAnimation((prev) => ({ ...prev, rocketSprite }));
   };
 
   const setGameVariables = (x: number) => {
@@ -135,8 +124,6 @@ const CrashGameScreen = () => {
     initCashedOutBets(elapsed);
     setGameVariables(elapsed || 0);
 
-    setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() + 100 }));
-
     if (canvasRef && canvasRef.current) {
       canvasRef.current.renderCanvas();
     }
@@ -153,12 +140,6 @@ const CrashGameScreen = () => {
 
   const renderer = (roundId: number) => {
     getScreenSizes();
-    const elapsed = Date.now() - animation.lastAnimationFrame;
-    setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() }));
-
-    if (round.state !== "CRASHED") {
-      setGameVariables(round.currentMultiplier);
-    }
 
     if (round.id !== roundId || destroyed) return;
 
@@ -174,22 +155,11 @@ const CrashGameScreen = () => {
   };
 
   const renderCanvas = () => {
-    setAnimation((prev) => ({ ...prev, lastAnimationFrame: Date.now() }));
     renderer(round.id);
   };
 
   const growthFunc = (x: number) => {
     return Math.pow(Math.E, 0.00006 * x);
-  };
-
-  const multiplierWidth = () => {
-    let width = 315;
-    if (gameData.y < 10) width = 315;
-    else if (gameData.y < 100) width = 400;
-    else if (gameData.y < 1000) width = 480;
-    else if (gameData.y < 10000) width = 560;
-    else width = 640;
-    return `${width}px`;
   };
 
   const userHasBet = () => {
@@ -226,12 +196,12 @@ const CrashGameScreen = () => {
         }`}
       >
         <Image
-          width={338}
-          height={198}
+          width={320}
+          height={180}
           className={
             round.state === "PREPARATION" ? "preparation-animation-image" : ""
           }
-          src="/assets/img/games/crash/rocket-csgold.gif"
+          src="/assets/img/games/crash/crash-rocket.gif"
           alt="Rocket"
         />
         <span className="title">
@@ -265,7 +235,7 @@ const CrashGameScreen = () => {
               round.state === "ROLLING" && userHasBet() ? "flex" : "none",
           }}
         >
-          PLAYING
+          {getUserBet() && !getUserBet()?.cashedOutAt ? "PLAYING" : "WON"}
           <Image
             width={30}
             height={30}
@@ -286,12 +256,16 @@ const CrashGameScreen = () => {
                   : ""
               }`}
             >
-              {commafy(
-                Math.floor(
-                  (getUserBet()?.amount ?? 0) *
-                    (getUserBet()?.cashedOutAt || round.currentMultiplier)
-                )
-              )}
+              {getUserBet() && !getUserBet()?.cashedOutAt
+                ? commafy(
+                    Math.floor(
+                      (getUserBet()?.amount ?? 0) *
+                        (getUserBet()?.cashedOutAt || round.currentMultiplier)
+                    )
+                  )
+                : (getUserBet()?.amount ?? 0) *
+                  (getUserBet()?.cashedOutAt ?? 0)}
+              {}
             </div>
           </div>
         </span>
