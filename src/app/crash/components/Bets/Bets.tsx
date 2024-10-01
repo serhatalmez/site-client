@@ -12,13 +12,13 @@ import "@/app/crash/components/Bets/Bets.scss";
 import Image from "next/image";
 
 const CrashGameBets = () => {
-  const { round, betAmount, setBetAmount, autoCashOut, setAutoCashOut } =
+  const { round, betAmount, setBetAmount, placeBet, setAutoCashOut } =
     useCrashContext();
   const { me } = useAppContext();
   const [autoCashOutText, setAutoCashOutText] = useState("");
 
   const bets = Object.keys(round.bets)
-    .reduce((arr: any[], key: string) => {
+    .reduce((arr: ICrashBet[], key: string) => {
       arr.push(round.bets[key]);
       return arr;
     }, [])
@@ -40,10 +40,6 @@ const CrashGameBets = () => {
 
   const getUserBet = (): ICrashBet | undefined => {
     return me ? round.bets[me.id] : undefined;
-  };
-
-  const bet = async () => {
-    await placeBet(betAmount, autoCashOut);
   };
 
   const cashOut = async () => {
@@ -95,7 +91,7 @@ const CrashGameBets = () => {
             <Button
               onClick={() => {
                 setAutoCashOutText("");
-                setAutoCashOut(0);
+                setAutoCashOut(null);
               }}
             >
               CLEAR
@@ -104,12 +100,12 @@ const CrashGameBets = () => {
         </div>
 
         {round.state !== "ROLLING" || !userHasBet() ? (
-          <Button className={`bet-place-cash-button`} onClick={() => bet()}>
+          <Button className={`bet-place-cash-button`} onClick={placeBet}>
             <span>PLACE BET</span>
           </Button>
         ) : (
           <Button onClick={cashOut} className={`bet-place-cash-button`}>
-            {!round.bets[me?.id || ""].cashedOutAt ? (
+            {getUserBet() && !getUserBet()?.cashedOutAt ? (
               <span className="gradient-primary ffont">
                 CASH OUT
                 <Image
@@ -119,13 +115,13 @@ const CrashGameBets = () => {
                   alt="Chips"
                 />
                 <span>
-                  {Math.floor(
-                    round.bets[me?.id || ""].amount * round.currentMultiplier
-                  )}
+                  {(
+                    (getUserBet()?.amount ?? 0) * round.currentMultiplier
+                  ).toFixed(2)}
                 </span>
               </span>
             ) : (
-              <span>CASHED OUT AT {round.bets[me?.id || ""].cashedOutAt}x</span>
+              <span>CASHED OUT AT {getUserBet()?.cashedOutAt}x</span>
             )}
           </Button>
         )}
@@ -148,16 +144,18 @@ const CrashGameBets = () => {
         </div>
 
         <div className={`bets`}>
-          {bets.map((bet: any, index: number) => (
+          {bets.map((bet, index: number) => (
             <BetItem
               key={`bet-${bet.id}-${index}`}
               bet={bet}
               mine={me?.id === bet.id}
               disableLevels={true}
-              finalized={round.state === "CRASHED" || bet.cashedOut}
-              won={bet.cashedOut}
+              finalized={
+                round.state === "CRASHED" || bet.cashedOutAt ? true : false
+              }
+              won={bet.cashedOutAt ? true : false}
               blink={true}
-              multiplier={bet.cashedOut}
+              multiplier={bet.cashedOutAt ?? 0}
             />
           ))}
         </div>

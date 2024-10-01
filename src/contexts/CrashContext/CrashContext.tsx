@@ -31,7 +31,7 @@ const CrashContext = createContext<ICrashContextProps>({
   history: [],
   betAmount: 0,
   setBetAmount: () => {},
-  autoCashOut: 0,
+  autoCashOut: null,
   setAutoCashOut: () => {},
   placeBet: async () => {},
   cashOut: async () => {},
@@ -48,7 +48,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const [history, setHistory] = useState<number[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
-  const [autoCashOut, setAutoCashOut] = useState<number>(0);
+  const [autoCashOut, setAutoCashOut] = useState<number | null>(null);
   const [startingAt, setStartingAt] = useState<number>(0);
 
   const handleLastRoundInfo = ({
@@ -148,7 +148,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const handlePlaceBet = async () => {
     try {
-      await placeBet(betAmount, autoCashOut > 1.01 ? autoCashOut : undefined);
+      await placeBet(betAmount, autoCashOut ? autoCashOut : undefined);
     } catch (error) {
       console.error("Failed to place bet:", error);
     }
