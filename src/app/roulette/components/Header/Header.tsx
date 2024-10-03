@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
@@ -56,7 +57,9 @@ const Header = () => {
         {[...history].reverse().map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll roll-${rollToColor(entry)} ${index === history.length - 1 ? "bright" : ""}`}
+            className={`roll roll-${rollToColor(entry)} ${
+              index === history.length - 1 ? "bright" : ""
+            }`}
           >
             <Image
               width={16}
