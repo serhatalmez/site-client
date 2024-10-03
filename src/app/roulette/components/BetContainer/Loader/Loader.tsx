@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 
 import "@/app/roulette/components/BetContainer/Loader/Loader.scss";

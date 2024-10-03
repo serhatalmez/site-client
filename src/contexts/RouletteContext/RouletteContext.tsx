@@ -5,8 +5,6 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
 
-import { useAppContext } from "@/contexts/AppContext/AppContext";
-
 import {
   ERouletteColors,
   ERouletteStates,
@@ -84,8 +82,6 @@ const RouletteContextProvider = ({
     setCounts(counts);
     setStartingAt((timestamp + 15) * 1000);
 
-    console.log('context', roundId)
-
     setRound((prev) => ({
       ...prev,
       id: roundId,
@@ -93,7 +89,7 @@ const RouletteContextProvider = ({
     }));
 
     const currentTime = Date.now();
-    const timeElapsed = currentTime - startingAt;
+    const timeElapsed = currentTime - (timestamp + 15) * 1000;
 
     if (isFinished) {
       setRound((prev) => ({
@@ -102,8 +98,6 @@ const RouletteContextProvider = ({
         state: ERouletteStates.SPINNING,
         result: last10Rolls[0],
       }));
-
-      // $refs.game.spin(last10Rolls[0], wobble, timeElapsed);
 
       setTimeout(() => {
         setRound((prev) => ({
@@ -132,30 +126,17 @@ const RouletteContextProvider = ({
     }));
   };
 
-  const handlePushBet = ({
-    id,
-    color,
-    amount,
-    avatar,
-    displayName,
-    xp,
-  }: IRouletteBet) => {
-    const _round = { ...round };
-
-    if (!_round.bets[color][id]) {
-      _round.bets[color][id] = {
-        id,
-        color,
-        amount,
-        avatar,
-        displayName,
-        xp,
-      };
-    } else {
-      _round.bets[color][id].amount += amount;
-    }
-
-    setRound(_round);
+  const handlePushBet = (bet: IRouletteBet) => {
+    setRound((prev) => ({
+      ...prev,
+      bets: {
+        ...prev.bets,
+        [bet.color]: {
+          ...prev.bets[bet.color],
+          [bet.id]: bet,
+        },
+      },
+    }));
   };
 
   const handleEndRound = ({
@@ -171,8 +152,6 @@ const RouletteContextProvider = ({
       state: ERouletteStates.SPINNING,
       result: last10Rolls[0],
     }));
-
-    // this.$refs.game.spin(last10Rolls[0], wobble);
 
     setTimeout(() => {
       setHistory(last10Rolls);

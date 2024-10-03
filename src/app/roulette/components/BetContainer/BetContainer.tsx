@@ -1,4 +1,5 @@
-// components/RouletteBetContainer.tsx
+"use client";
+
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
@@ -18,12 +19,12 @@ import { rouletteColors } from "@/app/roulette/constants/colors";
 
 import "@/app/roulette/components/BetContainer/BetContainer.scss";
 import { BetItem } from "@/components/BetItem/BetItem";
+import { numberToColor } from "@/utils/numberToColor";
 
 const BetContainer = () => {
   const { me } = useAppContext();
   const { round, placeBet } = useRouletteContext();
 
-  const [ticker, setTicker] = useState<number>(0);
   const [winningColor, setWinningColor] = useState<string>("");
 
   const calculateColorTotalAmount = (color: ERouletteColors) => {
@@ -35,7 +36,7 @@ const BetContainer = () => {
 
     return round.state === ERouletteStates.FINISHED
       ? winningColor == color
-        ? Math.floor(amount * (color == "GOLD" ? 14 : 2))
+        ? amount * (color == "GOLD" ? 14 : 2)
         : 0
       : amount;
   };
@@ -43,12 +44,8 @@ const BetContainer = () => {
   useEffect(() => {
     if (!round.result) return;
 
-    setWinningColor(rollToColor(round.result));
+    setWinningColor(numberToColor(round.result).toUpperCase());
   }, [round.result]);
-
-  const rollToColor = (roll: number) => {
-    return roll > 50 ? "RED" : roll > 25 ? "BLACK" : "GOLD";
-  };
 
   const getBetsWithColor = (color: ERouletteColors) => {
     const bets = round.bets[color];
@@ -87,28 +84,6 @@ const BetContainer = () => {
                 </div>
                 <div className={`bet-all bet-${color.toLowerCase()}`}></div>
               </Button>
-
-              {round.bets[color][me?.id || ""] && (
-                <div key={`mybet-${color}`}>
-                  <div className="mini-title">
-                    <div className="title-label">
-                      <span>MY BET</span>
-                    </div>
-                  </div>
-                  <BetItem
-                    bet={round.bets[color][me?.id || ""]}
-                    finalized={round.state === ERouletteStates.FINISHED}
-                    blink={round.state === ERouletteStates.FINISHED}
-                    mine={true}
-                    multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
-                    won={
-                      round.state === ERouletteStates.FINISHED
-                        ? rollToColor(round.result || 0) === color.toUpperCase()
-                        : false
-                    }
-                  />
-                </div>
-              )}
 
               <div key={`bets-container-${lowerColor}`}>
                 <div className="mini-title">
@@ -152,7 +127,7 @@ const BetContainer = () => {
                       multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                       won={
                         round.state === ERouletteStates.FINISHED
-                          ? rollToColor(round.result || 0) ===
+                          ? numberToColor(round.result || 0).toUpperCase() ===
                             color.toUpperCase()
                           : false
                       }
