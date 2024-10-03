@@ -10,10 +10,19 @@ import { roleToColor } from "@/utils/roleToColor";
 import { LevelArea } from "@/components/LevelArea";
 import { getLevelFromXP } from "@/utils/level";
 
-const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
+const ChatMessage = ({
+  message,
+  onUserClick,
+  isMention,
+  currentUserId,
+}: ChatMessageProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
+  const isCurrentUser = message.user?.id === currentUserId;
+  const isActualMention = isMention && !isCurrentUser;
+
   const handleUserClick = (e: React.MouseEvent) => {
+    if (isCurrentUser) return;
     e.stopPropagation();
     setIsExpanded(!isExpanded);
   };
@@ -35,7 +44,7 @@ const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
 
   return (
     <div
-      className={`scoped-class-app-sidechat-chat-message ${isExpanded ? "selected" : ""}`}
+      className={`scoped-class-app-sidechat-chat-message ${isExpanded ? "selected" : ""} ${isActualMention ? "mention" : ""}`}
       onClick={handleUserClick}
     >
       <div className="user-avatar mr-3">
@@ -103,7 +112,9 @@ const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
 
 interface ChatMessageProps {
   message: IChatMessage;
+  isMention?: boolean;
   onUserClick?: (user: string) => void;
+  currentUserId: string;
 }
 
 export { ChatMessage };

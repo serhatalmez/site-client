@@ -7,6 +7,7 @@ import { IEmoji } from "@/types/emoji";
 import "@/components/Sidebar/Chat/Chat.scss";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import React from "react";
+import { useAppContext } from "@/contexts/AppContext";
 
 interface User {
   avatar: string;
@@ -30,7 +31,7 @@ const Chat = () => {
   const onUserClick = (user: any) => {
     // Handle user click
   };
-
+  const { me } = useAppContext();
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
       chatContainerRef.current.scrollTop =
@@ -55,11 +56,21 @@ const Chat = () => {
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            {messages.map((message, i) => (
-              <React.Fragment key={`message-${i}`}>
-                <ChatMessage message={message} onUserClick={onUserClick} />
-              </React.Fragment>
-            ))}
+            {messages.map((message, i) => {
+              const isMention = message.message.includes(
+                `@${me?.displayName || ""}`
+              );
+              return (
+                <React.Fragment key={`message-${i}`}>
+                  <ChatMessage
+                    message={message}
+                    onUserClick={onUserClick}
+                    isMention={isMention}
+                    currentUserId={me?.id || ""}
+                  />
+                </React.Fragment>
+              );
+            })}
           </div>
 
           <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />

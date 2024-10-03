@@ -1,13 +1,24 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-app-sidechat-chat-message {
-  padding: 16px 0px 8px 0px;
+  padding: 6px 0px 6px 0px;
   display: flex;
   transition: background-color 0.2s ease;
-
+  height: fit-content;
   &.selected {
-    background-color: rgba(255, 255, 255, 0.01); // Slightly lighter background
+    background-color: rgba(255, 255, 255, 0.01);
   }
+
+  &.mention {
+    .message-content {
+      .saying-container {
+        .saying {
+          color: $primaryColor2;
+        }
+      }
+    }
+  }
+
   .sys-avatar {
     font-size: 42px;
     color: $red;
@@ -15,17 +26,15 @@
 
   .user-avatar {
     img {
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 2px solid $red;
       cursor: pointer;
     }
   }
 
   .message-content {
     flex-grow: 1;
-
     .user-name {
       letter-spacing: 0.06em;
       cursor: pointer;
@@ -52,12 +61,14 @@
 
     .saying-container {
       font-weight: 500;
-      font-size: 14px;
-      line-height: 16px;
+      font-size: 12px;
+      line-height: 15px;
       letter-spacing: 0.06em;
       color: #9999bb;
 
       .saying {
+        font-weight: 500;
+        font-size: 12px;
         letter-spacing: 0.06em;
         padding: 8px 12px;
         word-break: break-word;
