@@ -6,10 +6,9 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
-  width: calc(100% - 32px);
-  max-width: 600px;
+  width: 335px;
+  height: 72px;
 
-  // Background pseudo-element
   &::before {
     content: "";
     position: absolute;
@@ -24,6 +23,7 @@
       rgba(20, 20, 33, 0) 100%
     );
     z-index: -1;
+    pointer-events: none; // Allow click-through
   }
 
   .wrapper {
@@ -62,9 +62,9 @@
       }
 
       .text {
-        font-size: 24px;
-        font-weight: bold;
+        font-size: 20px;
         color: #fff;
+        font-weight: 900;
       }
     }
   }
@@ -74,11 +74,17 @@
     gap: 8px;
 
     button {
+      width: 60px;
+      height: 32px;
       padding: 8px 16px;
       border-radius: 4px;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 12px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
     }
   }
 }
@@ -131,7 +137,7 @@
     flex-direction: column;
     gap: 8px;
     color: #ffffff00;
-    margin: 0 auto; // Center the input group
+    margin: 0 auto;
 
     label {
       font-weight: bold;
@@ -143,8 +149,13 @@
       border: 1px solid #ccc;
       border-radius: 4px;
     }
-  }
 
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
   .buttons {
     display: flex;
     justify-content: center; // Center the buttons

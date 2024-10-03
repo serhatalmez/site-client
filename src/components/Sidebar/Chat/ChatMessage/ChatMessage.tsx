@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 
 import { EMessageType, IChatMessage } from "@/features/chat/types";
@@ -11,15 +11,34 @@ import { LevelArea } from "@/components/LevelArea";
 import { getLevelFromXP } from "@/utils/level";
 
 const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
-  const handleUserClick = () => {
-    if (message.type === EMessageType.USER && message.user && onUserClick) {
-      // onUserClick(message.user.displayName);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleUserClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsExpanded(!isExpanded);
+  };
+
+  const handleOptionClick = (option: string) => {
+    switch (option) {
+      case "Block":
+        console.log("Block user");
+        break;
+      case "Mention":
+        console.log("Mention user");
+        break;
+      case "Tip":
+        console.log("Tip user");
+        break;
     }
+    setIsExpanded(false);
   };
 
   return (
-    <div className="scoped-class-app-sidechat-chat-message">
-      <div className="user-avatar mr-3" onClick={handleUserClick}>
+    <div
+      className={`scoped-class-app-sidechat-chat-message ${isExpanded ? "selected" : ""}`}
+      onClick={handleUserClick}
+    >
+      <div className="user-avatar mr-3">
         {message.type === EMessageType.SYSTEM ? (
           <span className="sys-avatar">
             <i className="fas fa-exclamation-circle"></i>
@@ -64,6 +83,19 @@ const ChatMessage = ({ message, onUserClick }: ChatMessageProps) => {
         <div className="saying-container">
           <div className="saying">{message.message}</div>
         </div>
+        {isExpanded && message.type === EMessageType.USER && (
+          <div className="user-options">
+            {["Block", "Mention", "Tip"].map((option) => (
+              <button
+                key={option}
+                className="user-option-button"
+                onClick={() => handleOptionClick(option)}
+              >
+                {option}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -111,18 +111,6 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             {totalWagered.toFixed(2)}
           </span>
         </div>
-        <div className="stat-item">
-          <span className="stat-label">Affiliate Revenue</span>
-          <span className="stat-value">
-            <Image
-              width={14}
-              height={14}
-              src="/assets/img/app/chips.svg"
-              alt="Chips"
-            />{" "}
-            {affiliateRevenue.toFixed(2)}
-          </span>
-        </div>
       </div>
     </div>
   );
