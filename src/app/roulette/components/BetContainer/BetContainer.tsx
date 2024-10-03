@@ -85,29 +85,6 @@ const BetContainer = () => {
                 <div className={`bet-all bet-${color.toLowerCase()}`}></div>
               </Button>
 
-              {round.bets[color][me?.id || ""] && (
-                <div key={`mybet-${color}`}>
-                  <div className="mini-title">
-                    <div className="title-label">
-                      <span>MY BET</span>
-                    </div>
-                  </div>
-                  <BetItem
-                    bet={round.bets[color][me?.id || ""]}
-                    finalized={round.state === ERouletteStates.FINISHED}
-                    blink={round.state === ERouletteStates.FINISHED}
-                    mine={true}
-                    multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
-                    won={
-                      round.state === ERouletteStates.FINISHED
-                        ? numberToColor(round.result || 0).toUpperCase() ===
-                          color.toUpperCase()
-                        : false
-                    }
-                  />
-                </div>
-              )}
-
               <div key={`bets-container-${lowerColor}`}>
                 <div className="mini-title">
                   <div className="title-label">
