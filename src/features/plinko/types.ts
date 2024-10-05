@@ -3,10 +3,23 @@ interface IBetResponse {
     serverSeed: string;
     clientSeed: string;
     multiplier: number;
+    path: ("L" | "R")[];
   };
   bet: {
     id: number;
   };
 }
 
-export type { IBetResponse };
+interface IRoundResponse {
+  amount: number;
+  multiplier: number;
+  avatar: string;
+}
+
+interface IGetRoundResponse {
+  gameId: number;
+  userId: string;
+  serverSeed: string;
+}
+
+export type { IBetResponse, IRoundResponse, IGetRoundResponse };

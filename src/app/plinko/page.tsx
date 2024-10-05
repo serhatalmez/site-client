@@ -7,15 +7,17 @@ import { Game } from "@/app/plinko/components/Game";
 import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
 
 import "@/app/plinko/page.scss";
+import { useEffect } from "react";
+import socket from "@/config/socket";
 
 const Plinko = () => {
+  useEffect(() => {
+    socket.emit("game:plinko:getLastRoundsInfo");
+  }, []);
+
   return (
     <PlinkoContextProvider>
       <div className="scoped-class-games-plinko">
-        <Head>
-          <title>CSGOLD | Plinko</title>
-        </Head>
-
         <div className="game">
           <Game />
           <History />
