@@ -1,24 +1,36 @@
 import React, { useState } from "react";
 import Image from "next/image";
-
 import { EMessageType, IChatMessage } from "@/features/chat/types";
-
 import { EUserRoles } from "@/features/user/types";
-
 import "@/components/Sidebar/Chat/ChatMessage/ChatMessage.scss";
 import { roleToColor } from "@/utils/roleToColor";
 import { LevelArea } from "@/components/LevelArea";
 import { getLevelFromXP } from "@/utils/level";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { TipUser } from "@/components/Sidebar/Chat/TipUser";
 
-const ChatMessage = ({
+interface ChatMessageProps {
+  message: IChatMessage;
+  isMention?: boolean;
+  onUserClick?: (user: string) => void;
+  currentUserId: string;
+  onMention: (username: string) => void;
+  onTipUser: (amount: number, userId: string) => void;
+}
+
+const ChatMessage: React.FC<ChatMessageProps> = ({
   message,
   onUserClick,
   isMention,
   currentUserId,
-}: ChatMessageProps) => {
+  onMention,
+  onTipUser,
+}) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const { toggleModal } = useModalContext();
 
-  const isCurrentUser = message.user?.id === currentUserId;
+  const isCurrentUser = false; //message.user?.id === currentUserId;
   const isActualMention = isMention && !isCurrentUser;
 
   const handleUserClick = (e: React.MouseEvent) => {
@@ -33,10 +45,12 @@ const ChatMessage = ({
         console.log("Block user");
         break;
       case "Mention":
-        console.log("Mention user");
+        if (message.user && message.user.displayName) {
+          onMention(message.user.displayName);
+        }
         break;
       case "Tip":
-        console.log("Tip user");
+        toggleModal(EModalType.TIP_USER, "open");
         break;
     }
     setIsExpanded(false);
@@ -106,15 +120,13 @@ const ChatMessage = ({
           </div>
         )}
       </div>
+      <TipUser
+        userName={message.user?.displayName || "User"}
+        userId={message.user?.id || ""}
+        onTipUser={onTipUser}
+      />
     </div>
   );
 };
-
-interface ChatMessageProps {
-  message: IChatMessage;
-  isMention?: boolean;
-  onUserClick?: (user: string) => void;
-  currentUserId: string;
-}
 
 export { ChatMessage };

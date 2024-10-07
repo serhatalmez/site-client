@@ -1,67 +1,36 @@
-"use client";
-
-import { createContext, use, useContext, useEffect, useState } from "react";
-
-import { IChatContextProps } from "@/contexts/ChatContext/types";
-
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useMemo,
+  useCallback,
+} from "react";
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
-import {
-  getChatMessages,
-  joinRain,
-  sendChatMessage,
-  tipRain,
-} from "@/features/chat/domain";
+import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import { tipUser } from "@/features/wallet/domain";
 import socket from "@/config/socket";
+import { IChatContextProps } from "./types";
 
-const ChatContext = createContext<IChatContextProps>({
-  messages: [],
-  currentRoom: EChatRoom.EN,
-  isEmojisOpen: false,
-  inputContent: "",
-  setCurrentRoom: () => {},
-  setInputContent: () => {},
-  setIsEmojisOpen: () => {},
-  onSendMessage: () => {},
-  rain: {
-    updatedPrize: 0,
-    updatedTimer: 0,
-  },
-  onJoinRain: () => {},
-  onTipRain: (amount: number) => {},
-});
+const ChatContext = createContext<IChatContextProps | null>(null);
 
-const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
+export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const [messages, setMessages] = useState<IChatMessage[]>([]);
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
-  const [rain, setRain] = useState({ updatedPrize: 0, updatedTimer: 0 });
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
-      console.log(message);
       setMessages((prevMessages) => [...prevMessages, message]);
     };
 
-    const handleNewRain = (rainUpdate: {
-      updatedPrize: number;
-      updatedTimer: number;
-    }) => {
-      setRain(rainUpdate);
-    };
-    const handleDrawRainWinners = (rainWinners: { winners: string[] }) => {
-      console.log("Drawing Rain Winners");
-      console.log(rainWinners);
-    };
-
-    socket.on("chat:rain:winners", handleDrawRainWinners);
     socket.on("chat:newMessage", handleNewMessage);
-    socket.on("chat:rain:update", handleNewRain);
 
     return () => {
       socket.off("chat:newMessage", handleNewMessage);
-      socket.off("chat:rain:update", handleNewRain);
-      socket.off("chat:rain:winners", handleDrawRainWinners);
     };
   }, []);
 
@@ -71,46 +40,50 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
     });
   }, [currentRoom]);
 
-  const onSendMessage = (message: string) => {
-    sendChatMessage(currentRoom, message).then(({ data }) => {
-      setInputContent("");
-      console.log(data);
-    });
-  };
-
-  const onJoinRain = () => {
-    console.log("Joining Rain");
-    joinRain();
-  };
-
-  const onTipRain = (amount: number) => {
-    console.log("Tipping Rain");
-    tipRain(amount);
-  };
-
-  return (
-    <ChatContext.Provider
-      value={{
-        messages,
-        currentRoom,
-        isEmojisOpen,
-        inputContent,
-        setInputContent,
-        setIsEmojisOpen,
-        onSendMessage,
-        setCurrentRoom,
-        rain,
-        onJoinRain,
-        onTipRain,
-      }}
-    >
-      {children}
-    </ChatContext.Provider>
+  const onSendMessage = useCallback(
+    (message: string) => {
+      sendChatMessage(currentRoom, message).then(({ data }) => {
+        setInputContent("");
+        console.log(data);
+      });
+    },
+    [currentRoom]
   );
+
+  const onTipUser = useCallback((amount: number, userId: string) => {
+    console.log("Tipping User");
+    tipUser(amount, userId);
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      messages,
+      currentRoom,
+      isEmojisOpen,
+      inputContent,
+      setCurrentRoom,
+      setInputContent,
+      setIsEmojisOpen,
+      onSendMessage,
+      onTipUser,
+    }),
+    [
+      messages,
+      currentRoom,
+      isEmojisOpen,
+      inputContent,
+      onSendMessage,
+      onTipUser,
+    ]
+  );
+
+  return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
 };
 
-const useChatContext = () => {
-  return useContext(ChatContext) as Required<IChatContextProps>;
+export const useChatContext = (): IChatContextProps => {
+  const context = useContext(ChatContext);
+  if (context === null) {
+    throw new Error("useChatContext must be used within a ChatContextProvider");
+  }
+  return context;
 };
-
-export { ChatContext, ChatContextProvider, useChatContext };

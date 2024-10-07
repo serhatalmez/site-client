@@ -1,0 +1,130 @@
+@import "@/styles/_variables.scss";
+
+.tip-modal {
+  background-color: #14142100;
+
+  .m-modal-container {
+    width: 480px;
+    height: 280px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(
+        446.48% 100% at 50% 100%,
+        rgba(130, 114, 80, 0.12) 0%,
+        rgba(130, 114, 80, 0) 100%
+      ),
+      #1d1d30;
+  }
+
+  .m-modal-header {
+    color: white;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+
+  .m-modal-content {
+    flex-grow: 1;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .tip-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .tip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .input-group {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #ffffff;
+
+    label {
+      font-weight: 700;
+      font-size: 8px;
+      background-color: rgba(255, 255, 255, 0);
+    }
+
+    input {
+      padding: 8px;
+      border-radius: 8px;
+      color: #ffffff;
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+    }
+  }
+
+  .tip-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    font-size: 16px;
+    margin-top: 16px;
+    background: linear-gradient(
+      90deg,
+      rgba(246, 195, 88, 0) 0%,
+      rgba(246, 195, 88, 0.16) 50%,
+      rgba(246, 195, 88, 0) 100%
+    );
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tip-info-span {
+    color: $primaryColor;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: auto;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.3s ease;
+
+      &:last-child {
+        background-color: #ffffff;
+        color: #141421;
+
+        &:hover {
+          background-color: darken(#ffffff, 10%);
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .tip-modal {
+    .m-modal-container {
+      width: 90%;
+      max-width: 400px;
+    }
+  }
+}

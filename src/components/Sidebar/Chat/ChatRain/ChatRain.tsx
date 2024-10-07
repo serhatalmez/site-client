@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import "@/components/Sidebar/Chat/ChatRain/ChatRain.scss";
-import { IRain } from "@/contexts/ChatContext/types";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
+import { IRain } from "@/contexts/RainContext/types";
 
 interface ChatRainProps {
   rain: IRain;
