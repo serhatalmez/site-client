@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
-import { Bets } from "@/app/plinko/components/Game/Bets";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
 import { Ball, Position } from "@/app/plinko/components/types/Ball";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
+import { Bets } from "@/app/plinko/components/Game/Bets";
 
 const multipliers = {
   [EPlinkoMode.EASY]: {
@@ -271,28 +271,6 @@ const Screen = () => {
     <div className="scoped-class-pages-games-plinko-screen">
       <div className="plinko-container">
         <div className="screen" ref={sceneRef}></div>
-
-        <svg className="payout-labels" width="100%" height="150">
-          {payouts.map((multiplier, index) => (
-            <text
-              key={index}
-              x={index * pegSpacing + pegSpacing / 2}
-              y={rows * pegSpacing + 95}
-              textAnchor="middle"
-              fontSize="16"
-              fill="white"
-              fontWeight="bold"
-            >
-              {multiplier}x
-            </text>
-          ))}
-        </svg>
-      </div>
-
-      <div>
-        {balls.map((ball) => {
-          return <div key={ball.id}>{ball.path.join(" - > ")}</div>;
-        })}
       </div>
 
       <Bets placeBet={placeBet} />

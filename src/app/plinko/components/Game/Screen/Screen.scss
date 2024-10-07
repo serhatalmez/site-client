@@ -1,36 +1,95 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-pages-games-plinko-screen {
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  position: relative;
-  align-items: center;
-  justify-content: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
 }
 
-.plinko-container {
-  width: 100%;
-  max-width: 722px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: $bgSecondaryColor;
+.plinko-screen {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 8px;
+
+    .plinko-screen-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 860px;
+        position: relative;
+
+        >canvas {
+            background: $bgDarkColor2;
+        }
+
+        .latest-dropped {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 2px;
+            transition: all 0.2s ease-in-out;
+            top: 0;
+            right: 0;
+
+            .plinko-screen-payout {
+                opacity: 0.5;
+            }
+
+            .plinko-screen-payout:first-of-type {
+                opacity: 1;
+            }
+        }
+    }
+
+    .plinko-screen-payouts {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 2px;
+        margin-left: 6px;
+    }
 }
+
+.plinko-screen-payout {
+    width: 44px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 3px;
+
+    &.red {
+        background: #f33c3c16;
+        color: #f33c3c;
+    }
+
+    &.yellow {
+        background: #f6c45a16;
+        color: #f6c45a;
+    }
+
+    &.green {
+        background: #3cf3b116;
+        color: #3cf3b1;
+    }
+}
+
 
 .screen {
-  position: relative;
-  align-items: center;
-  text-align: center;
-  display: flex;
-  justify-content: center;
-}
-
-.payout-labels {
-  position: absolute;
-  top: 0;
-  left: 0;
+    > canvas {
+        width: 722px;
+        height: 504px;
+    }
 }
