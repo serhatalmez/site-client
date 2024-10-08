@@ -13,10 +13,12 @@ import {
   useRouletteContext,
 } from "@/contexts/RouletteContext/RouletteContext";
 
-import socket from "@/config/socket";
 import "@/app/roulette/page.scss";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const Roulette = () => {
+  const { socket } = useSocketContext();
+
   const { betAmount, setBetAmount } = useRouletteContext();
 
   useEffect(() => {

@@ -11,7 +11,7 @@ import {
   sendChatMessage,
   tipRain,
 } from "@/features/chat/domain";
-import socket from "@/config/socket";
+import { useSocketContext } from "../SocketContext";
 
 const ChatContext = createContext<IChatContextProps>({
   messages: [],
@@ -31,6 +31,8 @@ const ChatContext = createContext<IChatContextProps>({
 });
 
 const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { socket } = useSocketContext();
+
   const [messages, setMessages] = useState<IChatMessage[]>([]);
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);

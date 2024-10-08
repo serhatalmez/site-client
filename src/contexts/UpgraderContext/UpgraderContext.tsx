@@ -13,8 +13,8 @@ import {
 
 import { IUpgraderRoundResponse } from "@/features/upgrader/types";
 
-import socket from "@/config/socket";
 import { calculateChance } from "@/utils/calculateChance";
+import { useSocketContext } from "../SocketContext";
 
 const UpgraderContext = createContext<IUpgraderContextProps>({
   round: {
@@ -41,6 +41,8 @@ const UpgraderContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const { socket } = useSocketContext();
+
   const [round, setRound] = useState<IUpgraderRound>({
     id: 0,
     chance: 0,
