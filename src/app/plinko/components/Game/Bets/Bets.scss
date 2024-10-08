@@ -9,7 +9,6 @@
     background: $bgSecondaryColor;
     padding: 12px 16px;
     gap: 16px;
-    //margin-right: 32px;
 
     .scoped-class-plinko-bets-top {
         display: flex;
@@ -19,7 +18,7 @@
         position: relative;
 
         .input-group {
-            width: 50%;
+            width: 100%;
         }
     }
 

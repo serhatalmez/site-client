@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 
 import "@/app/plinko/components/History/History.scss";

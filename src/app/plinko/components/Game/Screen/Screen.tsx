@@ -31,20 +31,45 @@ const multipliers = {
   },
 };
 
-const ratio = 1.5;
-
 const Screen = () => {
   const { placeBet, bet, rows, mode } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [balls, setBalls] = useState<Ball[]>([]);
   const [engine, setEngine] = useState<Matter.Engine>();
   const [payouts, setPayouts] = useState<number[]>([]);
-
-  const pegSpacing = 40 * ratio;
-  const pegRadius = 5 * ratio;
-  const ballRadius = 9 * ratio;
+  const [ratio, setRatio] = useState(1.5);
+  const [pegSpacing, setPegSpacing] = useState(0);
+  const [pegRadius, setPegRadius] = useState(0);
+  const [ballRadius, setBallRadius] = useState(0);
 
   const renderRef = useRef<Matter.Render | null>(null);
+
+  useEffect(() => {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    console.log(width);
+    console.log(height);
+    const updateCanvasSize = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      console.log(width);
+      console.log(height);
+
+      setRatio(1.5);
+    };
+
+    window.addEventListener("resize", updateCanvasSize);
+
+    return () => window.removeEventListener("resize", updateCanvasSize);
+  }, []);
+
+  useEffect(() => {
+    setPegSpacing(ratio * 40);
+    setPegRadius(ratio * 5);
+    setBallRadius(ratio * 9);
+  }, [ratio]);
 
   useEffect(() => {
     const Engine = Matter.Engine;
@@ -55,25 +80,34 @@ const Screen = () => {
 
     const engine = Engine.create();
 
+    const canvasWidth = (rows + 2) * pegSpacing;
+    const canvasHeight = rows * pegSpacing + pegSpacing;
+
     const render = Render.create({
       element: sceneRef.current!,
       engine: engine,
       options: {
-        width: (rows + 2) * pegSpacing,
-        height: rows * pegSpacing,
+        width: canvasWidth,
+        height: canvasHeight,
         wireframes: false,
+        background: "transparent",
+        hasBounds: true,
       },
     });
+
     renderRef.current = render;
 
     const pegs = [];
+    const marginX = (render.options.width! - canvasWidth) / 2;
+    const marginY = 50;
+
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col <= row + 2; col++) {
         const offsetX = (rows - row) * (pegSpacing / 2);
         pegs.push(
           Bodies.circle(
-            col * pegSpacing + offsetX,
-            row * pegSpacing,
+            col * pegSpacing + offsetX + marginX,
+            row * pegSpacing + marginY,
             pegRadius,
             {
               isStatic: true,
@@ -81,7 +115,7 @@ const Screen = () => {
               restitution: 1,
               friction: 0,
               label: `peg-${row}-${col}`,
-              render: { fillStyle: "#ffffff" },
+              render: { fillStyle: "#9999BB" },
               collisionFilter: {
                 mask: 1,
               },
@@ -93,14 +127,14 @@ const Screen = () => {
 
     const payoutBodies = payouts.map((multiplier, index) =>
       Bodies.rectangle(
-        index * pegSpacing + pegSpacing,
-        rows * pegSpacing,
+        index * pegSpacing + pegSpacing + marginX,
+        rows * pegSpacing + marginY,
         pegSpacing,
         20,
         {
           isStatic: true,
           label: `payout-${index}`,
-          render: { fillStyle: plinkoPayoutToColor(multiplier, 0) },
+          render: { fillStyle: plinkoPayoutToColor(multiplier, 1) },
         }
       )
     );
@@ -108,7 +142,6 @@ const Screen = () => {
     World.add(engine.world, [...pegs, ...payoutBodies]);
 
     const runner = Runner.create();
-
     Runner.run(runner, engine);
     Render.run(render);
 
@@ -123,7 +156,7 @@ const Screen = () => {
         renderRef.current.textures = {};
       }
     };
-  }, [rows, payouts, pegRadius, pegSpacing]);
+  }, [rows, payouts, pegRadius, pegSpacing, ratio]);
 
   useEffect(() => {
     setBalls([]);
@@ -150,6 +183,9 @@ const Screen = () => {
           friction: 0.6,
           frictionAir: 0.03,
           restitution: 0.4,
+          collisionFilter: {
+            group: -2,
+          },
         }
       );
 
@@ -164,7 +200,7 @@ const Screen = () => {
 
       const anchor = Matter.Bodies.circle(
         payoutTarget.position.x,
-        payoutTarget.position.y,
+        payoutTarget.position.y - pegSpacing / 2,
         3,
         {
           isStatic: true,
@@ -174,31 +210,6 @@ const Screen = () => {
           },
         }
       );
-
-      const applyAttraction = () => {
-        const deltaX = anchor.position.x - ballBody.position.x;
-        const deltaY = anchor.position.y - ballBody.position.y;
-        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-
-        if (distance > 0.01) {
-          const forceMagnitude = 0.0005;
-          const force = {
-            x: (deltaX / distance) * forceMagnitude,
-            y: (deltaY / distance) * forceMagnitude,
-          };
-
-          Matter.Body.applyForce(ballBody, ballBody.position, force);
-          Matter.Body.applyForce(
-            anchor,
-            anchor.position,
-            Matter.Vector.neg(force)
-          );
-        } else {
-          Matter.Events.off(engine, "beforeUpdate", applyAttraction);
-        }
-      };
-
-      Matter.Events.on(engine, "beforeUpdate", applyAttraction);
 
       Matter.World.add(engine.world, [anchor, ballBody]);
 
@@ -213,20 +224,105 @@ const Screen = () => {
       };
 
       setBalls((prevBalls) => [...prevBalls, newBall]);
-
-      return () => {
-        Matter.Events.off(engine, "beforeUpdate", applyAttraction);
-      };
     }
   }, [bet, rows, engine, ballRadius, pegSpacing]);
 
   useEffect(() => {
     if (engine) {
+      const applyForcesToBalls = () => {
+        balls.forEach((ball) => {
+          const ballBody = ball.body;
+          const anchor = ball.anchor;
+
+          const deltaX = anchor.position.x - ballBody.position.x;
+          const deltaY = anchor.position.y - ballBody.position.y;
+
+          const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+
+          if (distance > pegSpacing / 3) {
+            let forceMagnitude = 0.0005;
+
+            if (distance < (rows * pegSpacing) / 2) {
+              forceMagnitude += 0.0003;
+            }
+
+            const force = {
+              x: (deltaX / distance) * forceMagnitude,
+              y: (deltaY / distance) * forceMagnitude,
+            };
+
+            Matter.Body.applyForce(ballBody, ballBody.position, force);
+            Matter.Body.applyForce(
+              anchor,
+              anchor.position,
+              Matter.Vector.neg(force)
+            );
+          } else {
+          }
+        });
+      };
+
+      Matter.Events.on(engine, "beforeUpdate", applyForcesToBalls);
+
+      return () => {
+        Matter.Events.off(engine, "beforeUpdate", applyForcesToBalls);
+      };
+    }
+  }, [engine, balls, pegSpacing, rows]);
+
+  useEffect(() => {
+    if (engine) {
+      const animatingPegs = new Set();
+
       Matter.Events.on(engine, "collisionStart", (event) => {
         const pairs = event.pairs;
 
         pairs.forEach((pair) => {
-          const { bodyA, bodyB } = pair;
+          const { bodyA, bodyB, collision } = pair;
+
+          if (
+            bodyA.label.startsWith("peg-") ||
+            bodyB.label.startsWith("peg-")
+          ) {
+            const pegBody = bodyA.label.startsWith("peg-") ? bodyA : bodyB;
+
+            if (animatingPegs.has(pegBody.id)) return;
+            animatingPegs.add(pegBody.id);
+
+            const maxParticles = 5;
+            const collisionPoint = collision.supports[0];
+
+            for (let i = 0; i < maxParticles; i++) {
+              const particle = Matter.Bodies.circle(
+                collisionPoint.x,
+                collisionPoint.y,
+                2,
+                {
+                  isStatic: false,
+                  frictionAir: 0.05,
+                  render: {
+                    fillStyle: "#F6C358",
+                  },
+                  collisionFilter: {
+                    group: -1,
+                    category: 0x0004,
+                    mask: 0x0001,
+                  },
+                }
+              );
+
+              Matter.Body.setVelocity(particle, {
+                x: (Math.random() - 0.5) * 4,
+                y: (Math.random() - 0.5) * 4,
+              });
+
+              Matter.World.add(engine.world, particle);
+
+              setTimeout(() => {
+                Matter.World.remove(engine.world, particle);
+              }, 500);
+            }
+          }
 
           if (
             bodyA.label.startsWith("payout-") ||
@@ -237,9 +333,7 @@ const Screen = () => {
               : bodyB;
             const ballBody = payoutBody === bodyA ? bodyB : bodyA;
 
-            const [payoutIndex] = bodyA.label.startsWith("payout-")
-              ? bodyA.label.split("-").slice(1)
-              : bodyB.label.split("-").slice(1);
+            const [payoutIndex] = payoutBody.label.split("-").slice(1);
 
             const currentBall = balls.find((ball) => ball.body === ballBody);
 
@@ -269,9 +363,7 @@ const Screen = () => {
 
   return (
     <div className="scoped-class-pages-games-plinko-screen">
-      <div className="plinko-container">
-        <div className="screen" ref={sceneRef}></div>
-      </div>
+      <div className="plinko-screen-container" ref={sceneRef}></div>
 
       <Bets placeBet={placeBet} />
     </div>

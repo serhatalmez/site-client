@@ -59,7 +59,10 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const handleEndRound = (plinkoRound: IRoundResponse) => {
     setHistory((prevHistory) => {
       const newHistory = [...prevHistory];
-      newHistory.pop();
+
+      if (newHistory.length + 1 > 10) {
+        newHistory.pop();
+      }
 
       newHistory.unshift(plinkoRound);
 

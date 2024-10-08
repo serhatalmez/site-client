@@ -1,5 +1,4 @@
 "use client";
-import Head from "next/head";
 
 import { History } from "@/app/plinko/components/History";
 import { Game } from "@/app/plinko/components/Game";
