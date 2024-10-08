@@ -14,13 +14,15 @@ import "@/app/battles/components/Battle/Battle.scss";
 import { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
 import Drops from "../Drops/Drops";
-import socket from "@/config/socket";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for extra roll
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
 
 const Battle = ({ id }: { id: string }) => {
+  const { socket } = useSocketContext();
+
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
   const [currentRound, setCurrentRound] = useState<number>(-1);
   // const [isRollingSecond,setIsRollingSecond] = useState<boolean>(false);
