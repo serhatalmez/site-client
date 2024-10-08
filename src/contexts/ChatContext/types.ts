@@ -17,6 +17,7 @@ interface IChatContextProps {
   onSendMessage: (message: string) => void;
   onJoinRain: () => void;
   onTipRain: (amount: number) => void;
+  onlineCount: number;
 }
 
 export type { IChatContextProps, IRain };

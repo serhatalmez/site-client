@@ -28,6 +28,7 @@ const ChatContext = createContext<IChatContextProps>({
   },
   onJoinRain: () => {},
   onTipRain: (amount: number) => {},
+  onlineCount: 0,
 });
 
 const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
@@ -38,6 +39,7 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
   const [rain, setRain] = useState({ updatedPrize: 0, updatedTimer: 0 });
+  const [onlineCount, setOnlineCount] = useState(0);
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
@@ -51,19 +53,26 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
     }) => {
       setRain(rainUpdate);
     };
+
     const handleDrawRainWinners = (rainWinners: { winners: string[] }) => {
       console.log("Drawing Rain Winners");
       console.log(rainWinners);
     };
 
+    const handleOnlineCount = (count: number) => {
+      setOnlineCount(count);
+    };
+
     socket.on("chat:rain:winners", handleDrawRainWinners);
     socket.on("chat:newMessage", handleNewMessage);
     socket.on("chat:rain:update", handleNewRain);
+    socket.on("chat:onlineCount", handleOnlineCount);
 
     return () => {
       socket.off("chat:newMessage", handleNewMessage);
       socket.off("chat:rain:update", handleNewRain);
       socket.off("chat:rain:winners", handleDrawRainWinners);
+      socket.off("chat:onlineCount", handleOnlineCount);
     };
   }, []);
 
@@ -104,6 +113,7 @@ const ChatContextProvider = ({ children }: { children: React.ReactNode }) => {
         rain,
         onJoinRain,
         onTipRain,
+        onlineCount,
       }}
     >
       {children}

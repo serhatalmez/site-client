@@ -19,6 +19,7 @@ const ChatInput = () => {
     currentRoom,
     setCurrentRoom,
     onSendMessage,
+    onlineCount,
   } = useChatContext();
 
   const { me } = useAppContext();
@@ -72,7 +73,6 @@ const ChatInput = () => {
                   height={18}
                   src={`/assets/lang/${room.toLowerCase()}.svg`}
                   alt={room}
-              
                 />
                 {formatRoom(room)}
               </div>
@@ -91,7 +91,7 @@ const ChatInput = () => {
           <div className="online">
             <div></div>
           </div>
-          <span className="counter">1,424</span>
+          <span className="counter">{onlineCount}</span>
           <DropdownIcon />
         </div>
       </button>
