@@ -1,11 +1,7 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
-import React, {
-  useEffect,
-  useMemo,
-  useState,
-  useCallback,
-} from "react";
+import React, { useEffect, useMemo, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -15,7 +11,7 @@ import { Cases } from "@/app/battles/components/Cases";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
 import "@/app/battles/components/Battle/Battle.scss";
-import {ICase, ICaseBattle, ICaseSkin} from "@/features/battles/types";
+import { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
 import Drops from "../Drops/Drops";
 import socket from "@/config/socket";
@@ -48,7 +44,9 @@ const Battle = ({ id }: { id: string }) => {
     let finalDrops = battle.users.map((user) => {
       let userDrops = user.drops.map((dropId) => {
         for (let currentCase of battle.cases) {
-          let foundItem = currentCase.items.find((item) => item.id === dropId);
+          let foundItem = currentCase.items.find(
+            (item) => item.id === (dropId as unknown as number)
+          );
           if (foundItem) return foundItem;
         }
         return null;
@@ -99,7 +97,7 @@ const Battle = ({ id }: { id: string }) => {
 
   // Calculate Elapsed time since the battle started
   const elapsedTime = useCallback(() => {
-    if (!battle) return null;
+    if (!battle) return 0;
 
     const syncedDateNow = new Date().setMilliseconds(0); // Sync time from client
     const syncedDateStart = new Date(
@@ -118,7 +116,7 @@ const Battle = ({ id }: { id: string }) => {
 
   // Calculate the current round based on the elapsed time
   const useCurrentRound = useCallback(() => {
-    if (!useRoundTimings || !elapsedTime()) return;
+    if (!useRoundTimings || !elapsedTime()) return 0;
     const round = useRoundTimings.findIndex(
       (roundTime) => elapsedTime() < roundTime
     );
@@ -133,7 +131,12 @@ const Battle = ({ id }: { id: string }) => {
 
   const useRoundDuration = useMemo(() => {
     if (!battle || !useRoundTimings) return;
-    return useRoundTimings[currentRound] - (useRoundTimings[currentRound - 1] < 0 ? 0 : useRoundTimings[currentRound - 1]);
+    return (
+      useRoundTimings[currentRound] -
+      (useRoundTimings[currentRound - 1] < 0
+        ? 0
+        : useRoundTimings[currentRound - 1])
+    );
   }, [battle, currentRound]);
 
   // Calculate the current case since we are using amount of cases in object and return current case object
@@ -171,7 +174,11 @@ const Battle = ({ id }: { id: string }) => {
   // Battle update listener
   useEffect(() => {
     socket.on("game:battles:update", useUpdateBattle);
-    getBattle(id).then(useUpdateBattle);
+    getBattle(id).then((battle) => {
+      if (!battle) return;
+
+      useUpdateBattle(battle);
+    });
 
     return () => {
       socket.off("game:battles:update");
@@ -180,10 +187,10 @@ const Battle = ({ id }: { id: string }) => {
 
   // Update current round based on 1000ms interval
   useEffect(() => {
-    if (!useCurrentRound || !useRoundTimings) return;
+    if (!useCurrentRound || !useRoundTimings || !currentRound) return;
     const interval = setInterval(() => {
-      if (useCurrentRound !== currentRound) {
-        setCurrentRound(useCurrentRound);
+      if (useCurrentRound() !== currentRound) {
+        setCurrentRound(useCurrentRound());
       }
     }, 1000);
     return () => {
@@ -245,17 +252,17 @@ const Battle = ({ id }: { id: string }) => {
         <Game
           id={battle.id.toString()}
           users={battle.users.flat()}
-          crate={useCurrentCrate ? useCurrentCrate : {} as ICase}
+          crate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
           state={battle.state}
           mode={battle.mode}
           slots={useSlots}
-          currentCrate={useCurrentCrate ? useCurrentCrate : {} as ICase}
+          currentCrate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
           joinPrice={battle.joinCost}
-          useRoundElapseTime={useRoundElapseTime}
-          roundDuration={useRoundDuration}
-          drops={useFilledDrops as ICaseSkin[]}
+          useRoundElapseTime={useRoundElapseTime as number}
+          roundDuration={useRoundDuration as number}
+          drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
-          useIsEnded={useIsEnded}
+          useIsEnded={useIsEnded as boolean}
           MULTIPLIER={MULTIPLIER}
         />
       )}
@@ -270,7 +277,7 @@ const Battle = ({ id }: { id: string }) => {
                 drops={useFilledDrops[index] as ICaseSkin[]}
                 total_rounds={useTotalRounds}
                 currentCrate={currentRound - 1}
-                ended={useIsEnded}
+                ended={useIsEnded as boolean}
               />
             </React.Fragment>
           ))}
