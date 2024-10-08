@@ -8,9 +8,10 @@ import React, {
 } from "react";
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
-import { blockUser, tipUser } from "@/features/wallet/domain";
+import { tipUser } from "@/features/wallet/domain";
 import socket from "@/config/socket";
 import { IChatContextProps } from "./types";
+import { blockUser } from "@/features/user/domain";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 

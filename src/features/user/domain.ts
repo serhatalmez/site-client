@@ -37,6 +37,9 @@ const verifyTwoFactor = async (otp: string) => {
     })
   ).data;
 };
+const blockUser = async (userId: string) => {
+  return await api.post("user/me/blockUser", { userId });
+};
 
 export {
   getMe,
@@ -45,4 +48,5 @@ export {
   useAffiliate,
   enableTwoFactor,
   verifyTwoFactor,
+  blockUser,
 };
