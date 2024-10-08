@@ -16,7 +16,8 @@ import { useAppContext } from "@/contexts/AppContext";
 import { useRainContext } from "@/contexts/RainContext/ChatContext";
 
 const Chat = () => {
-  const { messages, isEmojisOpen, onSendMessage, onTipUser } = useChatContext();
+  const { messages, isEmojisOpen, onSendMessage, onTipUser, onBlockUser } =
+    useChatContext();
   const { rain, onJoinRain, onTipRain } = useRainContext();
   const [isPaused, setIsPaused] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
@@ -52,7 +53,6 @@ const Chat = () => {
     setMentionedUser(null);
   }, [inputContent, onSendMessage]);
 
-  // Memoize the ChatRain component
   const MemoizedChatRain = useMemo(
     () => (
       <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
@@ -79,11 +79,11 @@ const Chat = () => {
                 <React.Fragment key={`message-${i}`}>
                   <ChatMessage
                     message={message}
-                    onUserClick={() => {}}
                     isMention={isMention}
                     currentUserId={me?.id || ""}
                     onMention={handleMention}
                     onTipUser={onTipUser}
+                    onBlockUser={onBlockUser}
                   />
                 </React.Fragment>
               );

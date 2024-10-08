@@ -162,6 +162,7 @@ export default function LeaderBoard() {
                           height={16}
                           alt="coins"
                           className="coin-icon"
+                          style={{ paddingRight: "4px" }}
                         />
                         {ticketInfo.amountWagered}
                       </p>

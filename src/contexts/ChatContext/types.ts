@@ -10,6 +10,7 @@ interface IChatContextProps {
   setIsEmojisOpen: (isOpen: boolean) => void;
   onSendMessage: (message: string) => void;
   onTipUser: (amount: number, userId: string) => void;
+  onBlockUser: (userId: string) => void;
 }
 
 export type { IChatContextProps };

@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
-import { tipUser } from "@/features/wallet/domain";
+import { blockUser, tipUser } from "@/features/wallet/domain";
 import socket from "@/config/socket";
 import { IChatContextProps } from "./types";
 
@@ -55,6 +55,11 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
     tipUser(amount, userId);
   }, []);
 
+  const onBlockUser = useCallback((userId: string) => {
+    console.log("Blocking User");
+    blockUser(userId);
+  }, []);
+
   const value = useMemo(
     () => ({
       messages,
@@ -66,6 +71,7 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsEmojisOpen,
       onSendMessage,
       onTipUser,
+      onBlockUser,
     }),
     [
       messages,
@@ -74,6 +80,7 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       inputContent,
       onSendMessage,
       onTipUser,
+      onBlockUser,
     ]
   );
 

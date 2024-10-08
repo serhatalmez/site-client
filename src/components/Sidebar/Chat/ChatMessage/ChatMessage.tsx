@@ -13,19 +13,19 @@ import { TipUser } from "@/components/Sidebar/Chat/TipUser";
 interface ChatMessageProps {
   message: IChatMessage;
   isMention?: boolean;
-  onUserClick?: (user: string) => void;
   currentUserId: string;
   onMention: (username: string) => void;
   onTipUser: (amount: number, userId: string) => void;
+  onBlockUser: (userId: string) => void;
 }
 
 const ChatMessage: React.FC<ChatMessageProps> = ({
   message,
-  onUserClick,
   isMention,
   currentUserId,
   onMention,
   onTipUser,
+  onBlockUser,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const { toggleModal } = useModalContext();
@@ -38,11 +38,17 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     e.stopPropagation();
     setIsExpanded(!isExpanded);
   };
+  const handleBlockUser = () => {
+    if (message.user && message.user.id) {
+      onBlockUser(message.user.id);
+    }
+  };
 
   const handleOptionClick = (option: string) => {
     switch (option) {
       case "Block":
         console.log("Block user");
+        handleBlockUser();
         break;
       case "Mention":
         if (message.user && message.user.displayName) {
