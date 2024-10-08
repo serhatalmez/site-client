@@ -30,7 +30,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const { toggleModal } = useModalContext();
 
-  const isCurrentUser = false; //message.user?.id === currentUserId;
+  const isCurrentUser = message.user?.id === currentUserId;
   const isActualMention = isMention && !isCurrentUser;
 
   const handleUserClick = (e: React.MouseEvent) => {
@@ -99,12 +99,16 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                   height={16}
                   alt="User Badge"
                 />
-              ) : (
+              ) : null}
+              <span
+                className="displayname"
+                style={{ color: roleToColor(message.user.role) }}
+              >
+                {message.user.displayName.toUpperCase()}
+              </span>
+              {!["MODERATOR", "ADMIN"].includes(message.user.role) && (
                 <LevelArea level={getLevelFromXP(message.user.xp)} />
               )}
-              <span style={{ color: roleToColor(message.user.role) }}>
-                {message.user.displayName}
-              </span>
             </>
           )}
           {message.type === EMessageType.SYSTEM && <span>### System ###</span>}
