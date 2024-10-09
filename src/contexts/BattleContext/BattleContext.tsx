@@ -24,7 +24,11 @@ const BattleContext = createContext<IBattleContextProps>({
   getCases: async () => {
     return [];
   },
-  createBattle: async () => {},
+  createBattle: async () => {
+    return {
+      id: "",
+    };
+  },
   getActiveBattles: async () => {
     return [];
   },
@@ -59,9 +63,10 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
   const createBattle = async (
     selectedCases: ICreateBattleCase[],
     playerMode: EBattlePlayerMode,
-    mode: EBattleMode
+    mode: EBattleMode,
+    goldenSpin: boolean
   ) => {
-    const res = await createBattleDomain(selectedCases, playerMode, mode);
+    const res = await createBattleDomain(selectedCases, playerMode, mode, goldenSpin);
 
     return res.data;
   };

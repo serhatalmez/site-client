@@ -1,7 +1,8 @@
-import React from "react";
+import React, {useMemo} from "react";
 import Image from "next/image";
 import { ICase } from "@/features/battles/types";
 import "@/app/battles/components/Cases/Cases.scss";
+import { motion } from "framer-motion";
 
 const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
     let cumulativeIndex = 0;
@@ -16,8 +17,13 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
                     }}
                 ></div>
             )}
-            <div className="cases-holder-wrapper">
-                <div className="cases-holder">
+            <div className="cases-holder-wrapper" >
+                <motion.div
+                    initial={{ x: 0 }}
+                    animate={{ x: currentCrate > 2 ? -86 * (currentCrate - 2) : 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="cases-holder"
+                >
                     {battle.cases.map((battleCase, index) => {
                         const isActive = currentCrate >= cumulativeIndex && currentCrate < cumulativeIndex + (battleCase.amount ?? 0);
                         const caseElements = Array.from({ length: battleCase.amount ?? 0 }).map((_, subIndex) => (
@@ -55,7 +61,7 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
                         cumulativeIndex += battleCase.amount ?? 0;
                         return caseElements;
                     })}
-                </div>
+                </motion.div>
             </div>
             <div className="cases-amount">
                 <span className="gradient-primary">

@@ -8,6 +8,7 @@ import { LevelArea } from "@/components/LevelArea";
 import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 
 import { commafy } from "@/utils/commafy";
+import { ICrashBet } from "@/features/crash/types";
 
 const BetItem = ({
   bet,
@@ -51,7 +52,7 @@ const BetItem = ({
         ) : (
           <span className={won ? "color-green" : "color-red"}>
             {won ? "+" : "-"}
-            {commafy(won ? Math.floor(bet.amount * multiplier) : 0)}
+            {commafy(won ? bet.amount * multiplier : 0)}
           </span>
         )}
         <Image
@@ -66,7 +67,7 @@ const BetItem = ({
 };
 
 interface BetItemProps {
-  bet: IRouletteBet;
+  bet: IRouletteBet | ICrashBet;
   mine: boolean;
   finalized: boolean;
   won: boolean;

@@ -3,13 +3,19 @@
 import React, { useEffect } from "react";
 import { CrashGame } from "@/app/crash/components/Game";
 import { CrashHistory } from "@/app/crash/components/History";
-import { CrashContextProvider } from "@/contexts/CrashContext/CrashContext";
-import socket from "@/config/socket";
+import {
+  CrashContextProvider,
+  useCrashContext,
+} from "@/contexts/CrashContext/CrashContext";
 
 import "@/app/crash/page.scss";
 import Head from "next/head";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const CrashPage = () => {
+  const { socket } = useSocketContext();
+
+  const { round } = useCrashContext();
   useEffect(() => {
     socket.emit("game:crash:getLastRoundInfo");
   }, []);
@@ -20,7 +26,7 @@ const CrashPage = () => {
         <title>CSGOLD | Crash</title>
       </Head>
       <div className="scoped-class-pages-games-crash">
-        <CrashGame />
+        {round.state && <CrashGame />}
         <CrashHistory />
       </div>
     </CrashContextProvider>

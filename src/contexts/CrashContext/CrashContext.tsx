@@ -17,7 +17,7 @@ import {
   ICrashCashOut,
 } from "@/features/crash/types";
 import { placeBet, cashOutBet } from "@/features/crash/domains";
-import socket from "@/config/socket";
+import { useSocketContext } from "../SocketContext";
 
 const CrashContext = createContext<ICrashContextProps>({
   round: {
@@ -31,13 +31,15 @@ const CrashContext = createContext<ICrashContextProps>({
   history: [],
   betAmount: 0,
   setBetAmount: () => {},
-  autoCashOut: 0,
+  autoCashOut: null,
   setAutoCashOut: () => {},
   placeBet: async () => {},
   cashOut: async () => {},
 });
 
 const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { socket } = useSocketContext();
+
   const [round, setRound] = useState<ICrashRound>({
     id: 0,
     state: ECrashStates.PREPARATION,
@@ -48,7 +50,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const [history, setHistory] = useState<number[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
-  const [autoCashOut, setAutoCashOut] = useState<number>(0);
+  const [autoCashOut, setAutoCashOut] = useState<number | null>(null);
   const [startingAt, setStartingAt] = useState<number>(0);
 
   const handleLastRoundInfo = ({
@@ -148,7 +150,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const handlePlaceBet = async () => {
     try {
-      await placeBet(betAmount, autoCashOut > 1.01 ? autoCashOut : undefined);
+      await placeBet(betAmount, autoCashOut ? autoCashOut : undefined);
     } catch (error) {
       console.error("Failed to place bet:", error);
     }

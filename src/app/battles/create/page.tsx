@@ -47,6 +47,7 @@ const CreateBattle = () => {
   const [totalRounds, setTotalRounds] = useState(0);
   const [totalCost, setTotalCost] = useState(0);
   const [draggedCase, setDraggedCase] = useState<ICase | null>(null);
+  const [goldenSpin, setGoldenSpin] = useState(true); // attach to toggle
 
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({
@@ -54,12 +55,14 @@ const CreateBattle = () => {
       amount: item.amount,
     })) as ICreateBattleCase[];
 
-    createBattle(battleCases, selectedVersus, selectedMode).then((res) => {
-      if (res && res.id) {
-        router.push(`/battles/${res.id}`);
-        console.log(res.id);
+    createBattle(battleCases, selectedVersus, selectedMode, goldenSpin).then(
+      (res) => {
+        if (res && res.id) {
+          router.push(`/battles/${res.id}`);
+          console.log(res.id);
+        }
       }
-    });
+    );
   };
 
   useEffect(() => {

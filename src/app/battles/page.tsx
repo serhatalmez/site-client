@@ -14,12 +14,13 @@ import BattleTile from "@/app/battles/components/Tile/BattleTile";
 import "@/app/battles/page.scss";
 import { ICaseBattle } from "@/features/battles/types";
 import { useBattleContext } from "@/contexts/BattleContext";
-import socket from "@/config/socket";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 // Define the sort options
 type SortOption = "Latest" | "Oldest" | "Price Desc" | "Price Asc";
 
 const Battles = () => {
+  const { socket } = useSocketContext();
   const { getActiveBattles } = useBattleContext();
 
   const [activeBattles, setActiveBattles] = useState<ICaseBattle[]>([]);
@@ -27,7 +28,7 @@ const Battles = () => {
   const sortBy = ["Latest", "Price Desc", "Price Asc", "Oldest"];
 
   const updateBattle = (battle: ICaseBattle) => {
-    console.log(battle)
+    console.log(battle);
     setActiveBattles((battles) => {
       const index = battles.findIndex((b) => b.id === battle.id);
 
@@ -45,20 +46,20 @@ const Battles = () => {
     setActiveBattles((battles) => {
       return [...battles, battle];
     });
-  }
+  };
 
   useEffect(() => {
-    socket.on("battle:update", updateBattle);
-      getActiveBattles().then((battles) => {
-        setActiveBattles(battles);
-      });
+    socket.on("game:battles:update", updateBattle);
+    getActiveBattles().then((battles) => {
+      setActiveBattles(battles);
+    });
 
-    socket.on("battle:create", addBattle);
+    socket.on("game:battles:create", addBattle);
 
     return () => {
-        socket.off("battle:update", updateBattle);
-        socket.off("battle:create", addBattle);
-    }
+      socket.off("game:battles:update", updateBattle);
+      socket.off("game:battles:create", addBattle);
+    };
   }, []);
 
   // Battle list sorting
@@ -80,8 +81,6 @@ const Battles = () => {
 
     return [...activeBattles].sort(sortFunction);
   }, [sortOption, activeBattles]);
-
-
 
   return (
     <div className="scoped-class-pages-games-battles">

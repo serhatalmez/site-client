@@ -91,7 +91,9 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                                 </svg>
                             )}
                             <div className={`scoped-avatar ${user && "avatar-border"}`}>
-                                {user ? (
+                                {user ? user.id.includes('bot') ? (
+                                    <div>BOT</div>
+                                ) : (
                                     <Image
                                         src={user.avatar}
                                         alt="Avatar"

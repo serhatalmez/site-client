@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./LeaderboardTimer.scss";
+import "@/components/LeaderBoard/components/LeaderBoardTimer.scss";
 
 interface LeaderboardTimerProps {
   endDate: string | undefined;

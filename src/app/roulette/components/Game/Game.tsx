@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import Image from "next/image";
@@ -5,6 +7,7 @@ import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 
 import "@/app/roulette/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
+import { numberToColor } from "@/utils/numberToColor";
 
 const Game = () => {
   const { round, history, startingAt } = useRouletteContext();
@@ -12,7 +15,7 @@ const Game = () => {
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
-  const [initalPosition, setInitialPosition] = useState<number>(0);
+  const [initialPosition, setInitialPosition] = useState<number>(0);
 
   const controls = useAnimation();
   const duration = 8; // Duration in seconds
@@ -69,28 +72,18 @@ const Game = () => {
   };
 
   useEffect(() => {
-    console.log(initalPosition);
-  }, [initalPosition]);
-
-  useEffect(() => {
     if (round.result) {
       spin(round.result);
     }
-    console.log(startingAt, round, history);
   }, [round.result]);
 
   useEffect(() => {
     const offset = 15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54;
+
     if (round.state === "PREPARATION") {
       controls.set({ x: -offset });
     }
   }, [history[0]]);
-
-  const numberToColor = (num: number): string => {
-    if (num >= 1 && num <= 7) return "red";
-    else if (num >= 8 && num <= 14) return "black";
-    else return "gold";
-  };
 
   return (
     <div className="scoped-class-games-roulette-game">
@@ -101,7 +94,7 @@ const Game = () => {
           <motion.div
             className="spinner-holder"
             animate={controls}
-            initial={{ x: -initalPosition }}
+            initial={{ x: -initialPosition }}
           >
             {[...Array(10)].map((_, replicator) => (
               <div className="items-replicator" key={replicator}>

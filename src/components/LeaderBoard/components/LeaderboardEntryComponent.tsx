@@ -3,7 +3,7 @@ import {
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import React from "react";
-import "./LeaderboardEntryComponent.scss";
+import "@/components/LeaderBoard/components/LeaderboardEntryComponent.scss";
 
 interface LeaderboardEntryComponentProps {
   entry: LeaderboardEntry | LeaderboardRaffleEntry;

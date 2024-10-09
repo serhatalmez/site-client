@@ -2,24 +2,24 @@
 
 @keyframes anim-popup-comp {
   0% {
-    transform: translateX(-50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
-
   55% {
-    transform: translateX(-50%) scale(1.15);
+    transform: translate(-50%, -50%) scale(1.15);
   }
-
   100% {
-    transform: translateX(-50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
 .scoped-class-modal-player-profile {
   .m-modal-container {
-    width: 730px;
+    width: 100%;
+    max-width: 850px;
     background: $bgPrimaryColor !important;
-    transform: translateX(-50%);
-    top: 40px;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
 
     @include minmd {
       animation: anim-popup-comp 0.25s linear forwards !important;
@@ -31,27 +31,49 @@
   }
 
   .profile-header {
-    padding: 22px 22px;
+    padding: 15px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
+
+    @include minmd {
+      padding: 22px;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
 
     .profile-userarea {
       display: flex;
-      flex-direction: column;
-      margin-right: 22px;
+      flex-direction: row;
+      align-items: center;
+      margin-bottom: 20px;
+
+      @include minmd {
+        flex-direction: column;
+        margin-right: 22px;
+        margin-bottom: 0;
+      }
 
       .user-pp {
         border-radius: 8px !important;
         border: 4px solid #212136 !important;
         padding: 12px !important;
+        margin-right: 15px;
+
+        @include minmd {
+          margin-right: 0;
+        }
       }
 
       .user-name-with-level {
         display: flex;
         align-items: center;
-        margin-top: 30px;
         justify-content: center;
+
+        @include minmd {
+          margin-top: 30px;
+        }
 
         span {
           font-weight: bold;
@@ -72,9 +94,9 @@
         letter-spacing: 0.06em;
         color: $darkRed;
         cursor: pointer;
-        justify-content: center;
         display: flex;
         align-items: center;
+        justify-content: center;
 
         span {
           margin-right: 8px;
@@ -100,35 +122,58 @@
 
       .buttons {
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
 
-        >button {
+        @include minmd {
+          flex-direction: row;
+          justify-content: space-between;
+        }
+
+        > button {
+          width: auto;
           height: 30px;
+          margin-bottom: 10px;
+
+          @include minmd {
+            margin-bottom: 0;
+          }
         }
       }
     }
   }
 
   .profile-tabs {
+    color: #bec1d4;
     padding: 32px 0 18px 0;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     margin-bottom: 0;
     position: relative;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    @include minmd {
+      justify-content: center;
+    }
 
     li {
       cursor: pointer;
-      font-weight: 800;
-      font-size: 13px;
-      line-height: 16px;
-      letter-spacing: 0.15em;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 15px;
       color: $secondaryFontColor;
       text-transform: uppercase;
       position: relative;
       padding: 5px 10px;
+      white-space: nowrap;
 
       &:not(:last-child) {
-        margin-right: 42px;
+        margin-right: 20px;
+
+        @include minmd {
+          margin-right: 42px;
+        }
       }
     }
 
@@ -143,10 +188,12 @@
         transform: translateX(-50%);
         width: 100%;
         height: 2px;
-        background: linear-gradient(90deg,
-            rgba(225, 169, 76, 0) 0%,
-            rgba(255, 229, 185, 1) 50%,
-            rgba(225, 169, 76, 0) 100%);
+        background: linear-gradient(
+          90deg,
+          rgba(225, 169, 76, 0) 0%,
+          rgba(255, 229, 185, 1) 50%,
+          rgba(225, 169, 76, 0) 100%
+        );
         filter: blur(1px);
       }
     }
@@ -156,68 +203,55 @@
     width: 100%;
     height: 1px;
     border: none;
-    background-image: linear-gradient(to right,
-        $bgLightColor3 50%,
-        transparent 50%);
+    background-image: linear-gradient(
+      to right,
+      $bgLightColor3 50%,
+      transparent 50%
+    );
     background-size: 12px 2px;
     background-repeat: repeat-x;
     opacity: 0.7;
-    mask-image: linear-gradient(to right,
-        transparent,
-        black 10%,
-        black 90%,
-        transparent);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
     mask-size: 100% 100%;
-    -webkit-mask-image: linear-gradient(to right,
-        transparent,
-        black 10%,
-        black 90%,
-        transparent);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 10%,
+      black 90%,
+      transparent
+    );
     -webkit-mask-size: 100% 100%;
   }
 }
 
+// Mobile-specific styles
 @media (max-width: $screen-toggle-mobile) {
   .scoped-class-modal-player-profile {
     .m-modal-container {
       width: calc(100% - 40px) !important;
-      transform: translateY(-50%) !important;
       left: 20px !important;
       right: 20px !important;
-      top: 50% !important;
     }
-  }
 
-  .profile-header {
-    display: block !important;
-    padding: 15px !important;
-  }
+    .profile-tabs::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
 
-  .profile-userarea {
-    flex-direction: row !important;
-  }
+    .profile-tabs li {
+      line-height: 32px !important;
+      height: 32px !important;
+    }
 
-  .buttons {
-    display: block !important;
-  }
-
-  .buttons div,
-  .profile-tabs {
-    width: 100% !important;
-  }
-
-  .profile-tabs::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
-
-  .profile-tabs li {
-    line-height: 32px !important;
-    height: 32px !important;
-  }
-
-  .scoped-class-modal-player-profile h3,
-  .splitter {
-    display: none !important;
+    h3,
+    .splitter {
+      display: none !important;
+    }
   }
 }

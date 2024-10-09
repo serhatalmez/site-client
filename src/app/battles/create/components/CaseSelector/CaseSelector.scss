@@ -138,9 +138,10 @@
 
   @include md {
     .case-list {
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+      gap: 8px;
       > div {
-          width: 154px;
+          width: 144px;
           height: 228px;
 
           .creation-case {

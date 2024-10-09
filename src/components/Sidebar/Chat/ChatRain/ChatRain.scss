@@ -1,119 +1,173 @@
 @import "@/styles/_variables.scss";
 
-$gap: 25px;
 .scoped-class-app-sidebar-chat-rain {
-  position: relative;
-  transition: transform 0.5s;
-  //transform: translateY(125%);
-  //bottom: 132px;
-  padding: 10px 16px;
-  background: #090f37;
-  display: none;
-
-  /*
   position: absolute;
-  top: $gap;
-  left: $gap;
-  right: $gap;
-  */
-
-  height: 94px;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 5;
-  border-radius: 0px 12px;
+  width: calc(100% - 32px);
+  max-width: 600px;
 
-  //transform: translateX(-150%);
-  transition: transform 0.75s, height 0.35s;
+  // Background pseudo-element
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 40%;
+    transform: translateY(-20%) translateX(-50%);
+    height: 200%;
+    width: 120%;
+    background: linear-gradient(
+      180deg,
+      #141421 24.34%,
+      rgba(20, 20, 33, 0) 100%
+    );
+    z-index: -1;
+  }
 
-  &.active {
-    //transform: translateX(0);
-    display: block;
-  }
-  &.captcha-active {
-    height: 120px;
-  }
   .wrapper {
     position: relative;
-    padding: 10px 16px;
-    justify-content: center;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    height: 100%;
-    padding: 0 8px;
-    background: linear-gradient(
-      90deg,
-      rgba(246, 195, 88, 0) 0%,
-      rgba(246, 195, 88, 0.12) 100%
-    );
-  }
-
-  .rain-icon {
-    margin-right: 12px;
+    padding: 10px 16px;
+    background: radial-gradient(
+        50.04% 100% at 49.96% 100%,
+        rgba(130, 114, 80, 0.32) 0%,
+        rgba(130, 114, 80, 0) 100%
+      ),
+      #1d1d30;
+    overflow: hidden;
   }
 
   .event-info {
-    width: 100%;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    .prize {
+    align-items: center;
+
+    .image {
+      margin-right: 12px;
+    }
+
+    .prize-info {
       display: flex;
-      align-items: center;
-      img {
-        margin-right: 4px;
+      flex-direction: column;
+
+      .rain-pool-text {
+        font-size: 14px;
+        color: $primaryColor;
+        margin-bottom: 4px;
+        font-style: italic;
+        font-weight: 900;
       }
-      color: $primaryColor;
-      font-weight: bold;
-      font-size: 11.5px;
-      line-height: 14px;
-      margin-bottom: 8px;
-    }
-    .remaining-time {
-      font-weight: bold;
-      font-size: 12px;
-      line-height: 15px;
-      color: #4f526e;
+
+      .text {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+      }
     }
   }
-
-  .join-button {
-    width: 57px;
-    padding: 6px 0;
-    line-height: 11.5px;
-    span {
-      font-size: 11.5px !important;
-      line-height: 11.5px;
-    }
-    span {
-    }
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-  }
-
-  .close-button {
-    background: linear-gradient(
-      90deg,
-      rgba(246, 195, 88, 0) 0%,
-      rgba(246, 195, 88, 0.12) 100%
-    );
-    border-radius: 0px 12px;
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 32px;
-    height: 32px;
+  .buttons {
     display: flex;
     justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    img {
-      filter: invert(100%) sepia(5%) saturate(3970%) hue-rotate(181deg)
-        brightness(118%) contrast(100%);
+    gap: 8px;
+
+    button {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  }
+}
+
+// New Modal Styles
+.rain-tip-modal {
+  .m-modal-container {
+    width: 560px;
+    height: 270px;
+    background: url("/assets/img/image.webp") center center;
+    background-size: cover;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wrapper-top {
+    color: white;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #141421a6;
+  }
+
+  .m-modal-content {
+    flex-grow: 1;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .rain-tip-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .rain-tip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .input-group {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #ffffff1f;
+    margin: 0 auto;
+
+    label {
+      font-weight: bold;
+      color: #ffffff;
+      background-color: #14142188;
+    }
+
+    input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
     }
   }
 
-  .captcha-wrap {
-    width: 100%;
-    height: 78px;
+  .buttons {
+    display: flex;
+    justify-content: center; // Center the buttons
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .tip-info {
+    display: flex;
+    justify-content: center; // Center the tip info
+    align-items: center;
+    color: white;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rain-tip-modal {
+    .m-modal-container {
+      width: 90%;
+      height: 90%;
+      max-height: 500px;
+    }
   }
 }

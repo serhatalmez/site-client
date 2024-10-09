@@ -4,6 +4,7 @@ import "./ItemCard.scss";
 import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
 import { motion } from "framer-motion";
+import React from "react";
 interface ItemCardProps {
   item?: ICaseSkin;
 }
@@ -11,11 +12,11 @@ interface ItemCardProps {
 const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <motion.div
-        className={item ? "card-content" : "empty-card"}
-        initial={{ scale: 0.9, y: 10 }}
-        animate={{ scale: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        key={item ? item.id : "empty"}
+      className={item ? "card-content" : "empty-card"}
+      initial={{ scale: 0.9, y: 10 }}
+      animate={{ scale: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      key={item ? item.id : "empty"}
     >
       {item ? (
         <>

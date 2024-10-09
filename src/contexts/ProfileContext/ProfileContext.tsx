@@ -19,7 +19,7 @@ import {
 } from "@/features/profile/domain";
 import { EKYCLevel } from "@/features/profile/constants";
 import { IKYCStatus } from "@/features/profile/types";
-import socket from "@/config/socket";
+import { useSocketContext } from "../SocketContext";
 
 interface ProfileContextType {
   cashierTransactions: CashierTransaction[];
@@ -50,6 +50,8 @@ interface ProfileContextProviderProps {
 export const ProfileContextProvider: React.FC<ProfileContextProviderProps> = ({
   children,
 }) => {
+  const { socket } = useSocketContext();
+
   const [cashierTransactions, setCashierTransactions] = useState<
     CashierTransaction[]
   >([]);

@@ -13,7 +13,8 @@ import {
 import LeaderboardTimer from "./components/LeaderBoardTimer";
 import Image from "next/image";
 import { Modal } from "@/components/Modal";
-import "./LeaderBoard.scss";
+import "@/components/LeaderBoard/LeaderBoard.scss";
+import { Button } from "../Button";
 
 export default function LeaderBoard() {
   const {
@@ -47,17 +48,7 @@ export default function LeaderBoard() {
             rank: index + 1,
           }))
         : leaderboard.entries;
-
       entries.forEach((entry, index) => (entry.rank = index + 1));
-
-      while (entries.length < 7) {
-        const lastEntry = entries[entries.length - 1];
-        entries.push({
-          ...lastEntry,
-          userId: `${lastEntry.userId}-${entries.length}`,
-          rank: entries.length + 1,
-        });
-      }
 
       setProcessedLeaderboard(entries);
     }
@@ -81,9 +72,23 @@ export default function LeaderBoard() {
     if (isTicketScreen) toggleTicketScreen();
   };
 
-  if (loading) return <div className="loading">Loading leaderboard...</div>;
-  if (error)
-    return <div className="error">Error loading leaderboard data: {error}</div>;
+  if (loading) {
+    return (
+      <div className="loading">
+        <h2 className="title">Loading Leaderboard</h2>
+        <p className="info">Please wait while we fetch the latest data...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error">
+        <h2 className="title">Error</h2>
+        <p className="info">No Old RaffleBoard data available.</p>
+      </div>
+    );
+  }
   if (processedLeaderboard.length === 0 && !isTicketScreen)
     return <div className="error">No leaderboard data available.</div>;
 
@@ -118,12 +123,13 @@ export default function LeaderBoard() {
         <div className="timer-and-last-raffle">
           <LeaderboardTimer endDate={endDate} />
           {!isRaffle && isTicketScreen && (
-            <button
+            <Button
               className="view-last-raffle custom-button"
               onClick={handleViewLastRaffle}
+              disabled={true} // first month theres no data
             >
               {"VIEW LAST RAFFLE"}
-            </button>
+            </Button>
           )}
           {isRaffle && (
             <button className="custom-button" onClick={fetchRegularLeaderboard}>
@@ -137,8 +143,8 @@ export default function LeaderBoard() {
           <Image
             src="/assets/img/raffle/bk.png"
             alt="BK"
-            width={434}
-            height={534}
+            width={454}
+            height={380}
             className="bk-box"
           />
           <div className="ticket-info-container">
@@ -146,20 +152,48 @@ export default function LeaderBoard() {
               VIEW TICKET INFO
             </button>
           </div>
+
           <Modal
             isOpen={showTicketInfo}
             onClose={() => setShowTicketInfo(false)}
-            title="Your Ticket Information"
+            title="TICKET INFO"
+            className="ticket-info-modal"
           >
-            <div className="ticket-info">
+            <div className="ticket-info-content">
               {ticketInfo ? (
                 <>
-                  <p>Tickets: {ticketInfo.tickets}</p>
-                  <p>Amount Wagered: {ticketInfo.amountWagered}</p>
-                  <p>
-                    Position:{" "}
-                    {ticketInfo.position !== null ? ticketInfo.position : "N/A"}
-                  </p>
+                  <div className="ticket-info-item">
+                    <div className="ticket-stat-container">
+                      <p className="ticket-info-label">TICKETS CLAIMED</p>
+                      <p className="ticket-info-value">{ticketInfo.tickets}</p>
+                    </div>
+                  </div>
+                  <div className="ticket-info-item">
+                    <div className="ticket-stat-container">
+                      <p className="ticket-info-label">AMOUNT WAGERED</p>
+                      <p className="ticket-info-value">
+                        <Image
+                          src={"/assets/img/app/chips.svg"}
+                          width={16}
+                          height={16}
+                          alt="coins"
+                          className="coin-icon"
+                        />
+                        {ticketInfo.amountWagered}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="ticket-info-item">
+                    <div className="ticket-stat-container">
+                      <p className="ticket-info-label">RAFFLE POSITION</p>
+                      <p className="ticket-info-value">
+                        #
+                        {ticketInfo.position !== null
+                          ? ticketInfo.position
+                          : "N/A"}
+                      </p>
+                    </div>
+                  </div>
                 </>
               ) : (
                 <p>Loading ticket information...</p>

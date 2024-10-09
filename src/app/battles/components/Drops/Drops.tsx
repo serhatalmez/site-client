@@ -1,8 +1,8 @@
 "use client";
 
-import { IBattleUser } from "@/features/battles/types";
+import { IBattleUser, ICaseSkin } from "@/features/battles/types";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 
 import "./Drops.scss";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
@@ -11,21 +11,29 @@ const Drops = ({
   user,
   total_rounds,
   currentCrate,
+  drops,
+  ended
 }: {
   user: IBattleUser;
   total_rounds: number;
   currentCrate: number;
+  drops: ICaseSkin[] | undefined;
+  ended: boolean;
 }) => {
   const won = useMemo(() => {
-    if (!user) return [0];
+    if (!user || !drops ) return [0];
     let wonacc = 0;
-    user.drops.forEach((drop, index) => {
+    drops.forEach((drop, index) => {
       if (index - 1 < currentCrate) {
         wonacc += drop.price;
       }
     });
     return [wonacc.toFixed(2)];
   }, [currentCrate, user]);
+
+  useEffect(() => {
+    console.log(drops);
+  }, [drops]);
 
   return (
     <div className="drops-content">
@@ -39,7 +47,9 @@ const Drops = ({
       <div className="drops">
         {Array.from({ length: total_rounds }, (_, index) => {
           const drop =
-            user && index - 1 < currentCrate ? user.drops[index] : undefined;
+              user && drops && index - 1 < currentCrate ? drops[index] : ended && drops ? drops[index] : undefined;
+
+            // user && index - 1 < currentCrate ? drops[index] : undefined;
 
           return (
             <React.Fragment key={`item-card-${index}`}>

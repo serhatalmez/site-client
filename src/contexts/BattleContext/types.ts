@@ -14,8 +14,11 @@ interface IBattleContextProps {
   createBattle: (
     selectedCases: ICreateBattleCase[],
     playerMode: EBattlePlayerMode,
-    mode: EBattleMode
-  ) => Promise<void>;
+    mode: EBattleMode,
+    goldenSpin: boolean
+  ) => Promise<{
+    id: string;
+  }>;
   getActiveBattles: () => Promise<ICaseBattle[]>;
   getBattle: (id: string) => Promise<ICaseBattle | null>;
   joinBattle: (id: string, seat: number) => Promise<void>;
