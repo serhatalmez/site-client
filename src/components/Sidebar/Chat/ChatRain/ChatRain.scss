@@ -130,12 +130,13 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    color: #ffffff00;
-    margin: 0 auto; // Center the input group
+    color: #ffffff1f;
+    margin: 0 auto;
 
     label {
       font-weight: bold;
       color: #ffffff;
+      background-color: #14142188;
     }
 
     input {
