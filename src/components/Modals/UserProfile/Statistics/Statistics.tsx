@@ -46,7 +46,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
   const affiliateRevenue = cashierTransactions
     .filter(
       (transaction) =>
-        transaction.way === "INCOMING" && transaction.type === "AFFILIATE"
+        transaction.way === "INCOMING" && transaction.type === "AFFILIATE_CLAIM"
     )
     .reduce((sum, transaction) => sum + transaction.amount, 0);
 
