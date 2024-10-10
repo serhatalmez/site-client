@@ -8,7 +8,7 @@ import "@/components/Sidebar/Sidebar.scss";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
-import { RainProvider } from "@/contexts/RainContext/ChatContext";
+import { RainProvider } from "@/contexts/RainContext/RainContext";
 
 const Sidebar: React.FC = () => {
   const { showSidebar, setShowSidebar } = useAppContext();

@@ -13,7 +13,7 @@ import { IEmoji } from "@/types/emoji";
 import "@/components/Sidebar/Chat/Chat.scss";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useAppContext } from "@/contexts/AppContext";
-import { useRainContext } from "@/contexts/RainContext/ChatContext";
+import { useRainContext } from "@/contexts/RainContext/RainContext";
 
 const Chat = () => {
   const { messages, isEmojisOpen, onSendMessage, onTipUser, onBlockUser } =
