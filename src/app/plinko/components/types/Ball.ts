@@ -4,10 +4,17 @@ interface Position {
 }
 
 interface Ball {
-  body: Matter.Body;
-  path: ("L" | "R")[];
+  body?: Matter.Body;
+
   multiplier: number;
-  id: number;
+  animationFrameId?: number;
+  payoutIndex?: number;
+
+  dropPosition?: Position;
+  vx: number;
+  vy: number;
+
+  id: string;
 }
 
 export type { Ball, Position };

@@ -3,9 +3,10 @@ import Matter from "matter-js";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
-import { Ball } from "@/app/plinko/components/types/Ball";
+import { Ball, Position } from "@/app/plinko/components/types/Ball";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { Bets } from "@/app/plinko/components/Game/Bets";
+import { saveRound } from "@/features/plinko/domain";
 
 const multipliers = {
   [EPlinkoMode.EASY]: {
@@ -37,16 +38,16 @@ const pegSpacing = ratio * 40;
 const pegRadius = ratio * 5;
 const ballRadius = ratio * 9;
 
-const gravity = 0.1;
-const horizontalFriction = 0.8;
-const verticalFriction = 0.9;
+const gravity = 0.2;
+const horizontalFriction = 0.6;
+const verticalFriction = 0.8;
 
 const maxRows = 16;
 
 const Screen = () => {
-  const { placeBet, bet, rows, mode } = usePlinkoContext();
+  const { placeBet, bet, balls, setBalls, rows, mode } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
-  const [engine, setEngine] = useState<Matter.Engine>();
+  const [engine, setEngine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
 
   const [maxWidth, setMaxWidth] = useState(0);
@@ -68,13 +69,10 @@ const Screen = () => {
   }, []);
 
   useEffect(() => {
-    const Engine = Matter.Engine;
     const Render = Matter.Render;
     const World = Matter.World;
     const Bodies = Matter.Bodies;
     const Runner = Matter.Runner;
-
-    const engine = Engine.create();
 
     const maxCanvasWidth = (maxRows + 2) * pegSpacing;
     const maxCanvasHeight = maxRows * pegSpacing + pegSpacing * 1.5;
@@ -159,8 +157,6 @@ const Screen = () => {
     Runner.run(runner, engine);
     Render.run(render);
 
-    setEngine(engine);
-
     return () => {
       if (renderRef.current) {
         Matter.Render.stop(renderRef.current);
@@ -170,7 +166,7 @@ const Screen = () => {
         renderRef.current.textures = {};
       }
     };
-  }, [rows, payouts, maxWidth]);
+  }, [engine, rows, payouts, maxWidth]);
 
   useEffect(() => {
     const modeMultipliers = multipliers[mode][rows];
@@ -185,284 +181,183 @@ const Screen = () => {
 
   useEffect(() => {
     if (bet?.ticket.path && bet.ticket.path.length > 0 && engine) {
-      const ballBody = Matter.Bodies.circle(
-        ((rows + 2) * pegSpacing) / 2,
-        -pegSpacing / 2,
-        ballRadius,
-        {
-          label: "ball",
-          render: { fillStyle: "#F6C358" },
-          isStatic: true,
-          collisionFilter: {
-            group: -2,
-          },
-        }
-      );
-
-      Matter.World.add(engine.world, [ballBody]);
-
-      let vx = 0;
-      let vy = 0;
-      let animationFrameId: number;
-      let ballReachedPayout = false;
-
-      const pegs = Matter.Composite.allBodies(engine.world).filter((body) =>
-        body.label.startsWith("peg")
-      );
-      const payouts = Matter.Composite.allBodies(engine.world).filter((body) =>
-        body.label.startsWith("payout")
-      );
-
-      const dropBall = (startX: number, startY: number) => {
-        Matter.Body.setPosition(ballBody, { x: startX, y: startY });
-        vx = 0;
-        vy = 0;
-      };
-
-      dropBall(571, -30);
-
-      console.log(
-        `${((rows + 2) * pegSpacing) / 2 + pegSpacing / 2 + 1}-${
-          -pegSpacing / 2
-        }`
-      );
-
-      const updateBall = () => {
-        if (ballReachedPayout) return;
-
-        vy += gravity;
-
-        const nextX = ballBody.position.x + vx;
-        const nextY = ballBody.position.y + vy;
-
-        pegs.forEach((peg) => {
-          const dist = Math.hypot(
-            nextX - peg.position.x,
-            nextY - peg.position.y
-          );
-          if (dist < ballRadius + pegRadius) {
-            const angle = Math.atan2(
-              nextY - peg.position.y,
-              nextX - peg.position.x
-            );
-            const speed = Math.sqrt(vx * vx + vy * vy);
-            vx = Math.cos(angle) * speed * horizontalFriction;
-            vy = Math.sin(angle) * speed * verticalFriction;
+      const runBallAnimation = async (
+        startX: number,
+        startY: number,
+        xMaxBound: number,
+        yMinBound: number,
+        yMaxBound: number
+      ) => {
+        const ballBody = Matter.Bodies.circle(
+          ((rows + 2) * pegSpacing) / 2,
+          -pegSpacing / 2,
+          ballRadius,
+          {
+            label: "ball",
+            render: { fillStyle: "#F6C358" },
+            isStatic: true,
+            collisionFilter: {
+              group: -2,
+            },
           }
-        });
+        );
 
-        payouts.forEach((payout, index) => {
-          const payoutWidth = payout.bounds.max.x - payout.bounds.min.x;
-          const payoutHeight = payout.bounds.max.y - payout.bounds.min.y;
+        Matter.World.add(engine.world, [ballBody]);
+
+        let vx = 0;
+        let vy = 0;
+        let ballReachedPayout = false;
+        let payoutIndexFound = -1;
+        const stuckInPegCounter = new Map();
+
+        let animationFrameId: number;
+        const stuckThreshold = 30;
+
+        let flag = false;
+
+        const pegs = Matter.Composite.allBodies(engine.world).filter((body) =>
+          body.label.startsWith("peg")
+        );
+        const payouts = Matter.Composite.allBodies(engine.world).filter(
+          (body) => body.label.startsWith("payout")
+        );
+
+        const dropBall = (startX: number, startY: number) => {
+          Matter.Body.setPosition(ballBody, { x: startX, y: startY });
+          vx = 0;
+          vy = 0;
+        };
+
+        dropBall(startX, startY);
+
+        const updateBall = async () => {
+          if (ballReachedPayout && payoutIndexFound !== -1) {
+            flag = true;
+            return;
+          }
+
+          vy += gravity;
+
+          const nextX = ballBody.position.x + vx;
+          const nextY = ballBody.position.y + vy;
+
           if (
-            nextX > payout.position.x - payoutWidth / 2 &&
-            nextX < payout.position.x + payoutWidth / 2 &&
-            nextY + ballRadius > payout.position.y - payoutHeight / 2
+            nextX < 0 ||
+            nextX > xMaxBound ||
+            nextY < yMinBound ||
+            nextY > yMaxBound
           ) {
-            console.log("Ball reached payout:", index);
+            console.log(`Ball went out of bounds at (${startX}, ${startY})`);
             Matter.World.remove(engine.world, ballBody);
-            ballReachedPayout = true;
-
             if (animationFrameId) {
               cancelAnimationFrame(animationFrameId);
             }
+            flag = true;
+            return;
           }
-        });
 
-        Matter.Body.setPosition(ballBody, { x: nextX, y: nextY });
+          pegs.forEach((peg) => {
+            const dist = Math.hypot(
+              nextX - peg.position.x,
+              nextY - peg.position.y
+            );
+
+            if (dist < ballRadius + pegRadius) {
+              const angle = Math.atan2(
+                nextY - peg.position.y,
+                nextX - peg.position.x
+              );
+              const speed = Math.sqrt(vx * vx + vy * vy);
+              vx = Math.cos(angle) * speed * horizontalFriction;
+              vy = Math.sin(angle) * speed * verticalFriction;
+
+              const currentCount = stuckInPegCounter.get(peg.id) || 0;
+              stuckInPegCounter.set(peg.id, currentCount + 1);
+
+              if (currentCount >= stuckThreshold) {
+                console.log(`Ball was stuck in peg at (${startX}, ${startY})`);
+                Matter.World.remove(engine.world, ballBody);
+                if (animationFrameId) {
+                  cancelAnimationFrame(animationFrameId);
+                }
+                flag = true;
+                return;
+              }
+            } else {
+              stuckInPegCounter.set(peg.id, 0);
+            }
+          });
+
+          for (const payout of payouts) {
+            const payoutWidth = payout.bounds.max.x - payout.bounds.min.x;
+            const payoutHeight = payout.bounds.max.y - payout.bounds.min.y;
+            if (
+              nextX > payout.position.x - payoutWidth / 2 &&
+              nextX < payout.position.x + payoutWidth / 2 &&
+              nextY + ballRadius > payout.position.y - payoutHeight / 2
+            ) {
+              console.log("Ball reached payout:", payouts.indexOf(payout));
+
+              Matter.World.remove(engine.world, ballBody);
+              payoutIndexFound = payouts.indexOf(payout);
+              ballReachedPayout = true;
+
+              await saveRound(startX, startY, rows, payoutIndexFound);
+
+              if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+              }
+
+              flag = true;
+            }
+          }
+
+          Matter.Body.setPosition(ballBody, { x: nextX, y: nextY });
+        };
+
+        const updateLoop = () => {
+          if (!flag) {
+            updateBall();
+            animationFrameId = requestAnimationFrame(updateLoop);
+          }
+        };
+
+        updateLoop();
+
+        return () => {
+          Matter.World.remove(engine.world, ballBody);
+          if (animationFrameId) {
+            cancelAnimationFrame(animationFrameId);
+          }
+        };
       };
 
-      const updateLoop = () => {
-        updateBall();
-        animationFrameId = requestAnimationFrame(updateLoop);
-      };
+      const startSimulation = async () => {
+        const startXMin =
+          ((rows + 2) * pegSpacing) / 2 - pegSpacing - ballRadius;
+        const startXMax =
+          ((rows + 2) * pegSpacing) / 2 + pegSpacing + ballRadius;
+        const yRange = [-pegSpacing, pegSpacing]; // Range for starting y coordinates
+        const stepX = 5; // Step size for x-axis
+        const stepY = 5; // Step size for y-axis
 
-      updateLoop();
+        // X bounds and Y bounds based on your criteria
+        const xMaxBound = (16 + 2) * pegSpacing;
+        const yMinBound = -pegSpacing;
+        const yMaxBound = 16 * pegSpacing + pegSpacing * 1.5;
 
-      return () => {
-        Matter.World.remove(engine.world, ballBody);
-        if (animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
+        await runBallAnimation(539, -30, xMaxBound, yMinBound, yMaxBound);
+
+        for (let spawnX = startXMin; spawnX <= startXMax; spawnX += stepX) {
+          for (let spawnY = yRange[0]; spawnY <= yRange[1]; spawnY += stepY) {
+            // Simulate one ball at a time for each spawn point
+          }
         }
       };
+
+      startSimulation();
     }
   }, [bet, rows, engine]);
-
-  // useEffect(() => {
-  //   if (engine) {
-  //     const applyForcesToBalls = () => {
-  //       balls.forEach((ball) => {
-  //         const ballBody = ball.body;
-  //         const pullers = ball.pullers;
-
-  //         let activePullerIndex = ball.activePullerIndex;
-  //         let activePuller = pullers[activePullerIndex];
-
-  //         const nextPullerIndex = activePullerIndex + 1;
-  //         const nextPuller = pullers[nextPullerIndex] || null;
-
-  //         if (nextPuller && ballBody.position.y >= activePuller.position.y) {
-  //           ball.activePullerIndex = nextPullerIndex;
-  //           activePuller = pullers[nextPullerIndex];
-  //         }
-
-  //         const deltaX = activePuller.position.x - ballBody.position.x;
-  //         const deltaY = activePuller.position.y - ballBody.position.y;
-  //         const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-
-  //         let forceMagnitude = 0.001;
-
-  //         const force = {
-  //           x: (deltaX / distance) * forceMagnitude,
-  //           y: (deltaY / distance) * forceMagnitude,
-  //         };
-
-  //         Matter.Body.applyForce(ballBody, ballBody.position, force);
-  //         Matter.Body.applyForce(
-  //           activePuller,
-  //           activePuller.position,
-  //           Matter.Vector.neg(force)
-  //         );
-
-  //         if (distance < pegSpacing / 3) {
-  //           const dampingFactorX = 0.5;
-  //           const dampingFactorY = 0.9;
-
-  //           Matter.Body.setVelocity(ballBody, {
-  //             x: (ballBody.velocity.x *= dampingFactorX),
-  //             y: (ballBody.velocity.y *= dampingFactorY),
-  //           });
-  //         }
-  //       });
-  //     };
-
-  //     Matter.Events.on(engine, "beforeUpdate", applyForcesToBalls);
-
-  //     return () => {
-  //       Matter.Events.off(engine, "beforeUpdate", applyForcesToBalls);
-  //     };
-  //   }
-  // }, [engine, balls, rows]);
-
-  // useEffect(() => {
-  //   if (engine) {
-  //     Matter.Events.on(engine, "collisionStart", (event) => {
-  //       const pairs = event.pairs;
-
-  //       pairs.forEach((pair) => {
-  //         const { bodyA, bodyB } = pair;
-
-  //         if (
-  //           bodyA.label.startsWith("peg-") ||
-  //           bodyB.label.startsWith("peg-")
-  //         ) {
-  //           const pegBody = bodyA.label.startsWith("peg-") ? bodyA : bodyB;
-
-  //           const shadowPeg = Matter.Bodies.circle(
-  //             pegBody.position.x,
-  //             pegBody.position.y,
-  //             pegRadius,
-  //             {
-  //               isStatic: true,
-  //               isSensor: true, // Does not interfere with physics
-  //               render: {
-  //                 fillStyle: "#aaaaaa", // Darker color
-  //                 opacity: 0.5, // Semi-transparent
-  //               },
-  //             }
-  //           );
-
-  //           Matter.World.add(engine.world, shadowPeg);
-
-  //           let scale = 1;
-  //           const expandRate = 0.05; // Control the speed of the expansion
-  //           const scaleLimit = 1.3; // Max expansion size
-  //           const animationInterval = setInterval(() => {
-  //             if (scale < scaleLimit) {
-  //               scale += expandRate;
-  //               Matter.Body.scale(shadowPeg, scale, scale);
-  //             } else {
-  //               // Remove the shadow peg after the animation is done
-  //               clearInterval(animationInterval);
-  //               Matter.World.remove(engine.world, shadowPeg);
-  //             }
-  //           }, 25);
-  //         }
-
-  //         if (
-  //           bodyA.label.startsWith("payout-") ||
-  //           bodyB.label.startsWith("payout-")
-  //         ) {
-  //           const payoutBody = bodyA.label.startsWith("payout-")
-  //             ? bodyA
-  //             : bodyB;
-  //           const ballBody = payoutBody === bodyA ? bodyB : bodyA;
-
-  //           const [payoutIndex] = payoutBody.label.split("-").slice(1);
-  //           const currentBall = balls.find((ball) => ball.body === ballBody);
-
-  //           if (
-  //             payouts[Number(payoutIndex)] &&
-  //             currentBall &&
-  //             payouts[Number(payoutIndex)] === currentBall.multiplier
-  //           ) {
-  //             // Remove the ball and its pullers from the world
-  //             Matter.World.remove(engine.world, ballBody);
-  //             Matter.World.remove(engine.world, currentBall.pullers);
-
-  //             // Payout collection effect
-  //             let payoutScale = 1;
-  //             let payoutY = payoutBody.position.y;
-  //             const scaleDownRate = 0.1; // Faster scale down
-  //             const moveDownRate = 2; // Faster move down
-  //             const minScale = 0.7; // Limit the scale down
-
-  //             const collectionInterval = setInterval(() => {
-  //               if (payoutScale > minScale) {
-  //                 payoutScale -= scaleDownRate;
-  //                 payoutY += moveDownRate;
-
-  //                 // Move and scale the payout down
-  //                 Matter.Body.scale(payoutBody, payoutScale, payoutScale);
-  //                 Matter.Body.setPosition(payoutBody, {
-  //                   x: payoutBody.position.x,
-  //                   y: payoutY,
-  //                 });
-  //               } else {
-  //                 clearInterval(collectionInterval);
-
-  //                 // Return the payout to its original size and position after effect
-  //                 setTimeout(() => {
-  //                   Matter.Body.scale(
-  //                     payoutBody,
-  //                     1 / payoutScale,
-  //                     1 / payoutScale
-  //                   ); // Reset scale
-  //                   Matter.Body.setPosition(payoutBody, {
-  //                     x: payoutBody.position.x,
-  //                     y: payoutY - (payoutY - payoutBody.position.y), // Return to original y position
-  //                   });
-  //                 }, 300);
-  //               }
-  //             }, 30); // Faster collection animation
-
-  //             // Set the payout body color to indicate collection
-  //             payoutBody.render.fillStyle = "#F6C358";
-  //             setBalls(balls.filter((ball) => ball.id !== currentBall.id));
-
-  //             // Restore original payout color after 1 second
-  //             setTimeout(() => {
-  //               payoutBody.render.fillStyle = plinkoPayoutToColor(
-  //                 currentBall.multiplier,
-  //                 0
-  //               );
-  //             }, 1000);
-  //           }
-  //         }
-  //       });
-  //     });
-  //   }
-  // }, [engine, balls, payouts]);
 
   return (
     <div className="scoped-class-pages-games-plinko-screen">

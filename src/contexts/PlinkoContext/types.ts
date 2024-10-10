@@ -1,3 +1,4 @@
+import { Ball } from "@/app/plinko/components/types/Ball";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import { IBetResponse, IRoundResponse } from "@/features/plinko/types";
 
@@ -7,6 +8,8 @@ interface IPlinkoContextProps {
   bet: IBetResponse | null;
   hashedServerSeed: string;
   history: IRoundResponse[];
+  balls: Ball[];
+  setBalls: React.Dispatch<React.SetStateAction<Ball[]>>;
   betAmount: number;
   setBetAmount: (amount: number) => void;
   rows: RowCount;

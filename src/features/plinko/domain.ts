@@ -24,4 +24,20 @@ const getRound = async () => {
     .data;
 };
 
-export { placeBet, getRound };
+const saveRound = async (
+  x: number,
+  y: number,
+  rows: number,
+  payoutIndex: number
+) => {
+  return (
+    await api.post<APIResponse<{ yes: boolean }>>("plinko/save-round", {
+      x,
+      y,
+      rows,
+      payoutIndex,
+    })
+  ).data;
+};
+
+export { placeBet, getRound, saveRound };
