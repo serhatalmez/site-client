@@ -80,6 +80,24 @@ const BetInput = ({
     }
   };
 
+  const setAmount = (amount: number) => {
+    let value = amount.toString();
+    let newValue = value;
+    // Append .00 if the number is valid and does not have decimal places
+    if (/^\d+$/.test(value)) {
+      newValue = value + ".00";
+    } else if (/^\d*\.\d*$/.test(value)) {
+      // Ensure there's no extra decimal places if value is valid
+      const parts = value.split(".");
+      if (parts[1]?.length > 2) {
+        newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
+      }
+    }
+
+    setDisplayBetAmount(newValue);
+    onBetAmountChange(parseFloat(newValue));
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     let inputElement = e.target as HTMLInputElement;
     const selectionStart = inputElement.selectionStart;
@@ -142,7 +160,7 @@ const BetInput = ({
   };
 
   const clear = () => {
-    onBetAmountChange(0);
+    setAmount(0);
   };
 
   const doEmitButton = () => {
@@ -192,7 +210,7 @@ const BetInput = ({
                 key={amount.toString()}
                 className="button-margin"
                 onClick={() => {
-                  onBetAmountChange(parseFloat(betAmount.toFixed(2)) + amount);
+                  setAmount(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
                 }}
               >
@@ -207,7 +225,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(halfAmount);
+                setAmount(halfAmount);
                 doEmitButton();
               }}
             >
@@ -215,7 +233,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                onBetAmountChange(betAmount * 2);
+                setAmount(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -223,7 +241,7 @@ const BetInput = ({
             </Button>
             <Button
               onClick={() => {
-                onBetAmountChange(Math.min(balance, maxAmount));
+                setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -248,7 +266,7 @@ const BetInput = ({
                 key={amount.toString()}
                 type="bet-option-plinko"
                 onClick={() => {
-                  onBetAmountChange(parseFloat(betAmount.toFixed(2)) + amount);
+                  setAmount(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
                 }}
               >
@@ -258,7 +276,7 @@ const BetInput = ({
             <Button
               type="bet-option-plinko"
               onClick={() => {
-                onBetAmountChange(halfAmount);
+                setAmount(halfAmount);
                 doEmitButton();
               }}
             >
@@ -267,7 +285,7 @@ const BetInput = ({
             <Button
               type="bet-option-plinko"
               onClick={() => {
-                onBetAmountChange(betAmount * 2);
+                setAmount(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -276,7 +294,7 @@ const BetInput = ({
             <Button
               type="bet-option-plinko"
               onClick={() => {
-                onBetAmountChange(Math.min(balance, maxAmount));
+                setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -290,7 +308,7 @@ const BetInput = ({
               <Button
                 key={amount.toString()}
                 onClick={() => {
-                  onBetAmountChange(parseFloat(betAmount.toFixed(2)) + amount);
+                  setAmount(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
                 }}
               >
@@ -300,7 +318,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(betAmount / 2);
+                setAmount(betAmount / 2);
                 doEmitButton();
               }}
             >
@@ -309,7 +327,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(betAmount * 2);
+                setAmount(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -318,7 +336,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(balance);
+                setAmount(balance);
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -331,7 +349,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(betAmount / 2);
+                setAmount(betAmount / 2);
                 doEmitButton();
               }}
             >
@@ -340,7 +358,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(betAmount * 2);
+                setAmount(betAmount * 2);
                 doEmitButton();
               }}
             >
@@ -349,7 +367,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                onBetAmountChange(balance);
+                setAmount(balance);
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
