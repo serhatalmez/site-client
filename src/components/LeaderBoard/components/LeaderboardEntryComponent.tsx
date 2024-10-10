@@ -4,6 +4,7 @@ import {
 } from "@/contexts/LeaderBoardContext/types";
 import React from "react";
 import "@/components/LeaderBoard/components/LeaderboardEntryComponent.scss";
+import Image from "next/image";
 
 interface LeaderboardEntryComponentProps {
   entry: LeaderboardEntry | LeaderboardRaffleEntry;
@@ -18,10 +19,12 @@ const LeaderboardEntryComponent: React.FC<LeaderboardEntryComponentProps> = ({
     className={`leaderboard-entry rank-${entry.rank} ${isRaffle ? "raffle" : ""}`}
   >
     <div className="rank">{`#${entry.rank}`}</div>
-    <img
+    <Image
       src={isRaffle ? (entry as LeaderboardRaffleEntry).avatar : entry.avatar}
       alt={`${entry.displayName}'s avatar`}
       className="avatar"
+      width={20}
+      height={20}
     />
     <div className="user-info">
       <div className="display-name">
@@ -35,10 +38,12 @@ const LeaderboardEntryComponent: React.FC<LeaderboardEntryComponentProps> = ({
       <div className="wager-amount">
         <span className="wagered-text">{isRaffle ? "Tickets" : "Wagered"}</span>
         {!isRaffle && (
-          <img
+          <Image
             src="/assets/img/app/chips.svg"
             alt="Coin"
             className="coin-icon"
+            width={20}
+            height={20}
           />
         )}
         <span>
