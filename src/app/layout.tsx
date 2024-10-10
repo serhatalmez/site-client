@@ -9,6 +9,7 @@ import { AppContextProvider } from "@/contexts/AppContext";
 import { Modals } from "@/components/Modals";
 import { SiteLoader } from "@/components/SiteLoader/";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
+import { SocketContextProvider } from "@/contexts/SocketContext";
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 
 const montserrat = Montserrat({
@@ -23,26 +24,28 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-                                     children,
-                                   }: Readonly<{
+  children,
+}: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-      <html lang="en">
-      <AppContextProvider fontFamily={montserrat.style.fontFamily}>
-        <ModalContextProvider>
-          <body className={montserrat.variable}>
-          <Modals />
-          <div className="layout-container">
-            <SiteLoader />
-            <Sidebar />
-            <Header />
-          </div>
-          <div className="router-content">{children}</div>
-          <IntercomWrapper />
-          </body>
-        </ModalContextProvider>
-      </AppContextProvider>
-      </html>
+    <html lang="en">
+      <SocketContextProvider>
+        <AppContextProvider fontFamily={montserrat.style.fontFamily}>
+          <ModalContextProvider>
+            <body className={montserrat.variable}>
+              <Modals />
+              <div className="layout-container">
+                <SiteLoader />
+                <Sidebar />
+                <Header />
+              </div>
+              <div className="router-content">{children}</div>
+              <IntercomWrapper />
+            </body>
+          </ModalContextProvider>
+        </AppContextProvider>
+      </SocketContextProvider>
+    </html>
   );
 }

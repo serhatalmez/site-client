@@ -25,7 +25,9 @@ const BattleContext = createContext<IBattleContextProps>({
     return [];
   },
   createBattle: async () => {
-    return null;
+    return {
+      id: "",
+    };
   },
   getActiveBattles: async () => {
     return [];

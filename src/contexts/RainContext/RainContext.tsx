@@ -6,9 +6,9 @@ import React, {
   useMemo,
   useEffect,
 } from "react";
-import socket from "@/config/socket";
 import { joinRain, tipRain } from "@/features/chat/domain";
 import { IRainContext, IRain } from "./types";
+import { useSocketContext } from "@/contexts/SocketContext/SocketContext";
 
 const RainContext = createContext<IRainContext | null>(null);
 
@@ -16,6 +16,8 @@ export const RainContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [rain, setRain] = useState<IRain>({ updatedPrize: 0, updatedTimer: 0 });
+
+  const { socket } = useSocketContext();
 
   useEffect(() => {
     const handleNewRain = (rainUpdate: IRain) => {

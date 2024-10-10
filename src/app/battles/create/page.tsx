@@ -55,12 +55,14 @@ const CreateBattle = () => {
       amount: item.amount,
     })) as ICreateBattleCase[];
 
-    createBattle(battleCases, selectedVersus, selectedMode, goldenSpin).then((res) => {
-      if (res && res.id) {
-        router.push(`/battles/${res.id}`);
-        console.log(res.id);
+    createBattle(battleCases, selectedVersus, selectedMode, goldenSpin).then(
+      (res) => {
+        if (res && res.id) {
+          router.push(`/battles/${res.id}`);
+          console.log(res.id);
+        }
       }
-    });
+    );
   };
 
   useEffect(() => {

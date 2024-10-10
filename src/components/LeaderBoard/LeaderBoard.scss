@@ -1,5 +1,46 @@
 @import "@/styles/_variables.scss";
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
+  .title {
+    color: #ffffff34;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+
+  .info {
+    color: #bdc3c741;
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+.error {
+  .info {
+    color: #ecf0f1;
+  }
+}
+
+@media (min-width: 768px) {
+  .loading,
+  .error {
+    .title {
+      font-size: 1.75rem;
+    }
+
+    .info {
+      font-size: 1.125rem;
+    }
+  }
+}
 .leaderboard {
   display: flex;
   flex-direction: column;
@@ -95,18 +136,6 @@
       @media (min-width: 768px) {
         flex-direction: row;
       }
-    }
-  }
-
-  .loading,
-  .error,
-  .empty {
-    color: #ffffff;
-    font-size: 16px;
-    text-align: center;
-
-    @media (min-width: 768px) {
-      font-size: 18px;
     }
   }
 

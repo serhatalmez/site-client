@@ -4,7 +4,7 @@ import {
 } from "@/contexts/LeaderBoardContext/types";
 import React from "react";
 import "@/components/LeaderBoard/components/TopThree.scss";
-
+import Image from "next/image";
 interface TopThreeProps {
   entries: (LeaderboardEntry | LeaderboardRaffleEntry)[];
   isRaffle: boolean;
@@ -24,10 +24,12 @@ const TopThree: React.FC<TopThreeProps> = ({ entries, isRaffle }) => {
           {!isRaffle && (
             <div className="avatar-container">
               <div className={`avatar-border rank-${entry.rank}`}>
-                <img
+                <Image
                   src={entry.avatar}
                   alt={`${entry.displayName}'s avatar`}
                   className="avatar-image"
+                  width={100}
+                  height={100}
                 />
               </div>
             </div>
@@ -41,17 +43,21 @@ const TopThree: React.FC<TopThreeProps> = ({ entries, isRaffle }) => {
             <div className="wager-amount">
               {isRaffle ? "" : "WAGERED"}
               {!isRaffle && (
-                <img
+                <Image
                   src="/assets/img/app/chips.svg"
                   alt="Coin"
                   className="coin-icon"
+                  width={20}
+                  height={20}
                 />
               )}
               {isRaffle && (
-                <img
+                <Image
                   src="/assets/img/raffle/tickets.svg"
                   alt="Ticket"
                   className="ticket-icon"
+                  width={20}
+                  height={20}
                 />
               )}
               <span>

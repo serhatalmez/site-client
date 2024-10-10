@@ -18,7 +18,10 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
 
   // Calculate total deposited (sum of outgoing cashier transactions)
   const totalDeposited = cashierTransactions
-    .filter((transaction) => transaction.way === "OUTGOING")
+    .filter(
+      (transaction) =>
+        transaction.way === "OUTGOING" && transaction.type === "DEPOSIT"
+    )
     .reduce((sum, transaction) => sum + transaction.amount, 0);
 
   // Find biggest win (max amount from incoming game transactions)
@@ -40,7 +43,18 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
         transaction.way === "INCOMING" && transaction.type === "BONUS"
     )
     .reduce((sum, transaction) => sum + transaction.amount, 0);
-  const affiliateRevenue = 1243.32;
+  const affiliateClaims = cashierTransactions
+    .filter(
+      (transaction) =>
+        transaction.way === "INCOMING" && transaction.type === "AFFILIATE_CLAIM"
+    )
+    .reduce((sum, transaction) => sum + transaction.amount, 0);
+  const affiliateRevenue = cashierTransactions
+    .filter(
+      (transaction) =>
+        transaction.way === "INCOMING" && transaction.type === "AFFILIATE"
+    )
+    .reduce((sum, transaction) => sum + transaction.amount, 0);
 
   return (
     <div className="statistics-content">
@@ -109,6 +123,18 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
               alt="Chips"
             />{" "}
             {totalWagered.toFixed(2)}
+          </span>
+        </div>
+        <div className="stat-item">
+          <span className="stat-label">Affiliate Claims</span>
+          <span className="stat-value">
+            <Image
+              width={14}
+              height={14}
+              src="/assets/img/app/chips.svg"
+              alt="Chips"
+            />{" "}
+            {affiliateClaims.toFixed(2)}
           </span>
         </div>
       </div>

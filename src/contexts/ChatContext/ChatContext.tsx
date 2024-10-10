@@ -9,9 +9,9 @@ import React, {
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import { tipUser } from "@/features/wallet/domain";
-import socket from "@/config/socket";
 import { IChatContextProps } from "./types";
 import { blockUser } from "@/features/user/domain";
+import { useSocketContext } from "@/contexts/SocketContext/SocketContext";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 
@@ -22,16 +22,25 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
+  const [onlineCount, setOnlineCount] = useState(0);
+
+  const { socket } = useSocketContext();
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
       setMessages((prevMessages) => [...prevMessages, message]);
     };
 
+    const handleOnlineCount = (count: number) => {
+      setOnlineCount(count);
+    };
+
     socket.on("chat:newMessage", handleNewMessage);
+    socket.on("chat:onlineCount", handleOnlineCount);
 
     return () => {
       socket.off("chat:newMessage", handleNewMessage);
+      socket.off("chat:onlineCount", handleOnlineCount);
     };
   }, []);
 
@@ -61,31 +70,25 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
     blockUser(userId);
   }, []);
 
-  const value = useMemo(
-    () => ({
-      messages,
-      currentRoom,
-      isEmojisOpen,
-      inputContent,
-      setCurrentRoom,
-      setInputContent,
-      setIsEmojisOpen,
-      onSendMessage,
-      onTipUser,
-      onBlockUser,
-    }),
-    [
-      messages,
-      currentRoom,
-      isEmojisOpen,
-      inputContent,
-      onSendMessage,
-      onTipUser,
-      onBlockUser,
-    ]
+  return (
+    <ChatContext.Provider
+      value={{
+        messages,
+        currentRoom,
+        isEmojisOpen,
+        inputContent,
+        setCurrentRoom,
+        setInputContent,
+        setIsEmojisOpen,
+        onSendMessage,
+        onTipUser,
+        onBlockUser,
+        onlineCount,
+      }}
+    >
+      {children}
+    </ChatContext.Provider>
   );
-
-  return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
 };
 
 export const useChatContext = (): IChatContextProps => {

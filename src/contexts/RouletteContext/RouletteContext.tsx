@@ -17,8 +17,7 @@ import {
   IRouletteRoundResponse,
   IRoundPreparation,
 } from "@/features/roulette/types";
-
-import socket from "@/config/socket";
+import { useSocketContext } from "../SocketContext";
 
 const RouletteContext = createContext<IRouletteContextProps>({
   round: {
@@ -49,6 +48,8 @@ const RouletteContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const { socket } = useSocketContext();
+
   const [round, setRound] = useState<IRouletteRound>({
     id: 0,
     state: ERouletteStates.PREPARATION,

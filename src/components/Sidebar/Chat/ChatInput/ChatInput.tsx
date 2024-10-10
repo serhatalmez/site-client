@@ -24,8 +24,13 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
     const inputRef = useRef<HTMLInputElement>(null);
     const mentionAddedRef = useRef(false);
 
-    const { isEmojisOpen, setIsEmojisOpen, currentRoom, setCurrentRoom } =
-      useChatContext();
+    const {
+      isEmojisOpen,
+      setIsEmojisOpen,
+      currentRoom,
+      setCurrentRoom,
+      onlineCount,
+    } = useChatContext();
 
     const { me } = useAppContext();
 
