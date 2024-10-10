@@ -9,6 +9,7 @@ import { getLevelFromXP } from "@/utils/level";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { TipUser } from "@/components/Sidebar/Chat/TipUser";
+import { BlockUser } from "@/components/Sidebar/Chat/BlockUser";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -28,7 +29,6 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   onBlockUser,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const { toggleModal } = useModalContext();
 
   const isCurrentUser = message.user?.id === currentUserId;
   const isActualMention = isMention && !isCurrentUser;
@@ -38,17 +38,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     e.stopPropagation();
     setIsExpanded(!isExpanded);
   };
-  const handleBlockUser = () => {
-    if (message.user && message.user.id) {
-      onBlockUser(message.user.id);
-    }
-  };
 
   const handleOptionClick = (option: string) => {
     switch (option) {
       case "Block":
         console.log("Block user");
-        handleBlockUser();
+        toggleModal(EModalType.BLOCK_USER, "open");
         break;
       case "Mention":
         if (message.user && message.user.displayName) {
@@ -61,6 +56,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     }
     setIsExpanded(false);
   };
+  const { toggleModal } = useModalContext();
 
   return (
     <div
@@ -134,6 +130,11 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         userName={message.user?.displayName || "User"}
         userId={message.user?.id || ""}
         onTipUser={onTipUser}
+      />
+      <BlockUser
+        userName={message.user?.displayName || "User"}
+        userId={message.user?.id || ""}
+        onBlockUser={onBlockUser}
       />
     </div>
   );

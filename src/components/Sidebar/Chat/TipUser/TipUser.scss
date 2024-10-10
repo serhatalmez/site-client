@@ -1,7 +1,10 @@
 @import "@/styles/_variables.scss";
 
 .tip-modal {
-  background-color: #14142100;
+  .alpha {
+    background: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(5px);
+  }
 
   .m-modal-container {
     width: 90%;
@@ -20,7 +23,6 @@
         rgba(130, 114, 80, 0) 100%
       ),
       #1d1d30;
-    padding: 16px;
   }
 
   .m-modal-header {
@@ -33,7 +35,7 @@
 
   .m-modal-content {
     flex-grow: 1;
-    padding: 24px;
+    padding: 12px;
     overflow-y: auto;
   }
 

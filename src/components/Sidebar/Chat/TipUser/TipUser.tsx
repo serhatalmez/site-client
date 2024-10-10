@@ -59,7 +59,7 @@ const TipUser: React.FC<TipUserProps> = ({ userName, userId, onTipUser }) => {
           </div>
           <div className="buttons">
             <Button type="primary" onClick={handleSubmit}>
-              SUBMIT TIP
+              CONFIRM{" "}
             </Button>
           </div>
         </div>
