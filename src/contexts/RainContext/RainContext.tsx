@@ -12,7 +12,7 @@ import { IRainContext, IRain } from "./types";
 
 const RainContext = createContext<IRainContext | null>(null);
 
-export const RainProvider: React.FC<{ children: React.ReactNode }> = ({
+export const RainContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [rain, setRain] = useState<IRain>({ updatedPrize: 0, updatedTimer: 0 });

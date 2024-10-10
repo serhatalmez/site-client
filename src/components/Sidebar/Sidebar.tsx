@@ -8,7 +8,7 @@ import "@/components/Sidebar/Sidebar.scss";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
-import { RainProvider } from "@/contexts/RainContext/RainContext";
+import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 
 const Sidebar: React.FC = () => {
   const { showSidebar, setShowSidebar } = useAppContext();
@@ -24,9 +24,9 @@ const Sidebar: React.FC = () => {
           <LogoArea />
         </div>
         <ChatContextProvider>
-          <RainProvider>
+          <RainContextProvider>
             <Chat />
-          </RainProvider>
+          </RainContextProvider>
         </ChatContextProvider>
       </div>
       <div className="open-sidebar" onClick={toggleSidebar}></div>

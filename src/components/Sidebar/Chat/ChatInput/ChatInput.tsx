@@ -5,7 +5,6 @@ import "@/components/Sidebar/Chat/ChatInput/ChatInput.scss";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { EChatRoom } from "@/features/chat/types";
-import DropdownIcon from "@/assets/icons/dropdown.svg";
 
 interface ChatInputProps {
   inputContent: string;
@@ -15,7 +14,12 @@ interface ChatInputProps {
 }
 
 const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
-  ({ inputContent, onInputChange, onSendMessage, mentionedUser }, ref) => {
+  function ChatInput({
+    inputContent,
+    onInputChange,
+    onSendMessage,
+    mentionedUser,
+  }) {
     const [roomDropdownOpen, setRoomDropdownOpen] = React.useState(false);
     const inputRef = useRef<HTMLInputElement>(null);
     const mentionAddedRef = useRef(false);
@@ -58,15 +62,18 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
     };
 
     const formatRoom = (room: string) => {
-      return room === "EN"
-        ? "English"
-        : room === "HR"
-          ? "Hungarian"
-          : room === "RU"
-            ? "Russian"
-            : room === "PR"
-              ? "Portuguese"
-              : room;
+      switch (room) {
+        case "EN":
+          return "English";
+        case "HR":
+          return "Hungarian";
+        case "RU":
+          return "Russian";
+        case "PR":
+          return "Portuguese";
+        default:
+          return room;
+      }
     };
 
     return (
@@ -110,7 +117,6 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
               <div></div>
             </div>
             <span className="counter">1,424</span>
-            <DropdownIcon />
           </div>
         </button>
         <div className="input-area">
@@ -140,7 +146,5 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
     );
   }
 );
-
-ChatInput.displayName = "ChatInput";
 
 export { ChatInput };
