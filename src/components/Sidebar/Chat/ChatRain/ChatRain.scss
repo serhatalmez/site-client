@@ -6,10 +6,9 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
-  width: calc(100% - 32px);
-  max-width: 600px;
+  width: 335px;
+  height: 72px;
 
-  // Background pseudo-element
   &::before {
     content: "";
     position: absolute;
@@ -24,6 +23,24 @@
       rgba(20, 20, 33, 0) 100%
     );
     z-index: -1;
+    pointer-events: none; // Allow click-through
+  }
+  .tip-button {
+    background: #32304d;
+    border-radius: 4px;
+    color: white;
+
+    &:hover {
+      &::before {
+        transform: translateY(-100%);
+      }
+
+      span {
+        color: #000 !important;
+      }
+
+      background: darken(#32304d, 12.5%);
+    }
   }
 
   .wrapper {
@@ -60,25 +77,35 @@
         font-style: italic;
         font-weight: 900;
       }
-
+      .rain-pool-timer {
+        color: white;
+        font-size: 8px;
+      }
       .text {
-        font-size: 24px;
-        font-weight: bold;
+        font-size: 20px;
         color: #fff;
+        font-weight: 900;
       }
     }
   }
+
   .buttons {
     display: flex;
     justify-content: center;
     gap: 8px;
 
     button {
+      width: 60px;
+      height: 32px;
       padding: 8px 16px;
       border-radius: 4px;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 12px;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
     }
   }
 }
@@ -86,7 +113,7 @@
 // New Modal Styles
 .rain-tip-modal {
   .m-modal-container {
-    width: 560px;
+    width: 500px;
     height: 270px;
     background: url("/assets/img/image.webp") center center;
     background-size: cover;
@@ -130,22 +157,27 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    color: #ffffff1f;
+    color: #ffffff00;
     margin: 0 auto;
+    width: 200px;
 
     label {
       font-weight: bold;
       color: #ffffff;
-      background-color: #14142188;
+      background-color: #00000000;
     }
 
     input {
       padding: 8px;
-      border: 1px solid #ccc;
       border-radius: 4px;
     }
-  }
 
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
   .buttons {
     display: flex;
     justify-content: center; // Center the buttons
@@ -165,9 +197,8 @@
 @media (max-width: 600px) {
   .rain-tip-modal {
     .m-modal-container {
-      width: 90%;
-      height: 90%;
-      max-height: 500px;
+      width: 25%;
+      height: 25%;
     }
   }
 }
