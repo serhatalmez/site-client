@@ -25,6 +25,23 @@
     z-index: -1;
     pointer-events: none; // Allow click-through
   }
+  .tip-button {
+    background: #32304d;
+    border-radius: 4px;
+    color: white;
+
+    &:hover {
+      &::before {
+        transform: translateY(-100%);
+      }
+
+      span {
+        color: #000 !important;
+      }
+
+      background: darken(#32304d, 12.5%);
+    }
+  }
 
   .wrapper {
     position: relative;
@@ -92,7 +109,7 @@
 // New Modal Styles
 .rain-tip-modal {
   .m-modal-container {
-    width: 560px;
+    width: 500px;
     height: 270px;
     background: url("/assets/img/image.webp") center center;
     background-size: cover;
@@ -138,15 +155,16 @@
     gap: 8px;
     color: #ffffff00;
     margin: 0 auto;
+    width: 200px;
 
     label {
       font-weight: bold;
       color: #ffffff;
+      background-color: #00000000;
     }
 
     input {
       padding: 8px;
-      border: 1px solid #ccc;
       border-radius: 4px;
     }
 
@@ -175,9 +193,8 @@
 @media (max-width: 600px) {
   .rain-tip-modal {
     .m-modal-container {
-      width: 90%;
-      height: 90%;
-      max-height: 500px;
+      width: 25%;
+      height: 25%;
     }
   }
 }

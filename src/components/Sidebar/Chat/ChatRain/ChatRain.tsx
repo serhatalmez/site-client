@@ -97,7 +97,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             JOIN
           </button>
           <button
-            className="general-button button-secondary tip-button"
+            className="general-button button-primary tip-button"
             onClick={handleTipClick}
             aria-label="Tip"
           >
@@ -129,7 +129,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             </div>
             <div className="buttons">
               <Button type="primary" onClick={handleTipSubmit}>
-                Submit Tip
+                CONFIRM
               </Button>
             </div>
           </div>
