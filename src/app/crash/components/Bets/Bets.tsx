@@ -135,8 +135,8 @@ const CrashGameBets = () => {
                 : totalCashedOutAmount}
             </span>
             <Image
-              width={30}
-              height={30}
+              width={20}
+              height={20}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />

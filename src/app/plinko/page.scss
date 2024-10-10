@@ -11,42 +11,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  overflow: hidden;
+}
 
-  .game {
-    height: 100%;
-    width: 100%;
-    position: relative;
-    background: $bgDarkColor2;
-    border-radius: 12px !important;
-    padding: 16px;
-    display: flex;
-    gap: 16px;
-
-    &.gradient-border::after {
-      border-radius: 12px;
-    }
-
-    &::after {
-      pointer-events: none;
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      border-radius: 12px;
-      padding: 1px;
-      background: linear-gradient(#FFE5B9, #E1A94C);
-      opacity: 0.33;
-      -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-      -webkit-mask-composite: destination-out;
-      mask-composite: exclude;
-    }
-
-    display: flex;
-    padding: 18px;
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-games-plinko {
+    overflow: visible;
   }
 }

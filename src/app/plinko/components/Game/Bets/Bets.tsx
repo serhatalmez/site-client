@@ -22,22 +22,24 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           onBetAmountChange={setBetAmount}
           type="label"
           disableExtraButtons={true}
-          plinkoButtons={true}
+          // plinkoButtons={true}
         />
-        <DropDown
-          options={PlinkoRows}
-          placeholder="Rows"
-          onOptionSelected={(rows) => setRows(rows)} // New prop to handle selection
-        >
-          {rows}
-        </DropDown>
-        <DropDown
-          options={Object.values(EPlinkoMode)}
-          placeholder="Mode"
-          onOptionSelected={(mode) => setMode(mode)} // New prop to handle selection
-        >
-          {mode}
-        </DropDown>
+        <div className="row-mode">
+          <DropDown
+            options={PlinkoRows}
+            placeholder="Rows"
+            onOptionSelected={(rows) => setRows(rows)} // New prop to handle selection
+          >
+            {rows}
+          </DropDown>
+          <DropDown
+            options={Object.values(EPlinkoMode)}
+            placeholder="Mode"
+            onOptionSelected={(mode) => setMode(mode)} // New prop to handle selection
+          >
+            {mode}
+          </DropDown>
+        </div>
       </div>
       <div className="scoped-class-plinko-bets-bottom">
         <Button onClick={placeBet} type="roulette-black">

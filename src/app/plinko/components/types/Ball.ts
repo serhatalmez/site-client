@@ -6,10 +6,7 @@ interface Position {
 interface Ball {
   body: Matter.Body;
   path: ("L" | "R")[];
-  index: number;
-  lastRowHit: number;
   multiplier: number;
-  anchor: Matter.Body;
   id: number;
 }
 

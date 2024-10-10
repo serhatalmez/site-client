@@ -17,10 +17,8 @@ const Plinko = () => {
   return (
     <PlinkoContextProvider>
       <div className="scoped-class-games-plinko">
-        <div className="game">
-          <Game />
-          <History />
-        </div>
+        <Game />
+        <History />
       </div>
     </PlinkoContextProvider>
   );
