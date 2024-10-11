@@ -7,6 +7,8 @@ import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { Bets } from "@/app/plinko/components/Game/Bets";
 // import { saveRound } from "@/features/plinko/domain";
 import { useAppContext } from "@/contexts/AppContext";
+import { movePayoutDown } from "@/app/plinko/utils/movePayoutDown";
+import { lightUpPeg } from "@/app/plinko/utils/lightUpPeg";
 
 const multipliers = {
   [EPlinkoMode.EASY]: {
@@ -45,7 +47,7 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const { me, fontFamily } = useAppContext();
+  const { me, fontFamily, playSound } = useAppContext();
   const { placeBet, bet, rows, mode } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [engine, setEngine] = useState<Matter.Engine>(Matter.Engine.create());
@@ -222,44 +224,64 @@ const Screen = () => {
   useEffect(() => {
     if (bet?.ticket.position && engine) {
       const runBallAnimation = async () => {
-        function createCircularImageTexture(imageSrc: string, radius: number) {
-          return new Promise<string>((resolve, reject) => {
-            const canvas = document.createElement("canvas");
+        // function createCircularImageTexture(imageSrc: string, radius: number) {
+        //   return new Promise<string>((resolve, reject) => {
+        //     const canvas = document.createElement("canvas");
 
-            canvas.width = radius * 2;
-            canvas.height = radius * 2;
+        //     canvas.width = radius * 2;
+        //     canvas.height = radius * 2;
 
-            const ctx = canvas.getContext("2d");
+        //     const ctx = canvas.getContext("2d");
 
-            if (!ctx) {
-              reject("Canvas context not available");
-              return;
-            }
+        //     if (!ctx) {
+        //       reject("Canvas context not available");
+        //       return;
+        //     }
 
-            const image = new Image();
-            image.crossOrigin = "anonymous";
-            image.src = imageSrc;
+        //     const image = new Image();
+        //     image.crossOrigin = "anonymous";
+        //     image.src = imageSrc;
 
-            image.onload = () => {
-              ctx.beginPath();
-              ctx.arc(radius, radius, radius, 0, Math.PI * 2);
-              ctx.clip();
+        //     image.onload = () => {
+        //       const imageSize = 184; // Image size is 184x184
+        //       const scaleFactor = (radius * 2) / imageSize; // Scale factor to fit the image into the ball's diameter
+        //       const scaledSize = imageSize * scaleFactor; // New scaled image size
 
-              ctx.drawImage(image, 0, 0, radius * 2, radius * 2);
+        //       // Calculate the offset to center the image
+        //       const offsetX = (scaledSize - radius * 2) / 2;
+        //       const offsetY = (scaledSize - radius * 2) / 2;
 
-              resolve(canvas.toDataURL());
-            };
+        //       // Center and draw the image with scaling and cropping
+        //       ctx.drawImage(
+        //         image,
+        //         offsetX,
+        //         offsetY,
+        //         imageSize,
+        //         imageSize, // source x, y, width, height (from the image)
+        //         0,
+        //         0,
+        //         radius * 2,
+        //         radius * 2 // destination x, y, width, height (on the canvas)
+        //       );
 
-            image.onerror = (error) => {
-              reject(error);
-            };
-          });
-        }
+        //       ctx.globalCompositeOperation = "destination-in";
+        //       ctx.beginPath();
+        //       ctx.arc(radius, radius, radius, 0, 2 * Math.PI, true); // Draw the circle
+        //       ctx.fill();
 
-        const texture = await createCircularImageTexture(
-          me?.avatar ?? "",
-          ballRadius
-        );
+        //       resolve(canvas.toDataURL()); // Get the resulting data URL
+        //     };
+
+        //     image.onerror = (error) => {
+        //       reject(error);
+        //     };
+        //   });
+        // }
+
+        // const texture = await createCircularImageTexture(
+        //   me?.avatar ?? "",
+        //   ballRadius
+        // );
 
         const ballBody = Matter.Bodies.circle(
           ((rows + 2) * pegSpacing) / 2,
@@ -268,12 +290,12 @@ const Screen = () => {
           {
             label: "ball",
             render: {
-              // fillStyle: "#F6C358"
-              sprite: {
-                texture,
-                xScale: 1,
-                yScale: 1,
-              },
+              fillStyle: "#F6C358",
+              // sprite: {
+              //   texture,
+              //   xScale: 1,
+              //   yScale: 1,
+              // },
             },
             isStatic: true,
             collisionFilter: {
@@ -335,6 +357,8 @@ const Screen = () => {
               const currentCount = stuckInPegCounter.get(peg.id) || 0;
               stuckInPegCounter.set(peg.id, currentCount + 1);
 
+              lightUpPeg(peg, engine, pegRadius);
+
               if (currentCount >= stuckThreshold) {
                 console.log("Ball stuck in peg, abandoning...");
                 Matter.World.remove(engine.world, ballBody);
@@ -357,6 +381,9 @@ const Screen = () => {
               nextY + ballRadius > payout.position.y - payoutHeight / 2
             ) {
               console.log("Ball reached payout:", index);
+
+              playSound("PLINKO_PAYOUT");
+              movePayoutDown(payout, rows * pegSpacing + pegSpacing);
 
               Matter.World.remove(engine.world, ballBody);
               ballReachedPayout = true;
@@ -387,7 +414,7 @@ const Screen = () => {
 
       runBallAnimation();
     }
-  }, [bet, rows, engine, me]);
+  }, [bet, rows, engine, me, playSound]);
 
   // ! USED FOR SIMULATING BALLS EVERY X STEPS
   // useEffect(() => {
