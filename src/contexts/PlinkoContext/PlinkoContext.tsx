@@ -15,8 +15,6 @@ import { Ball } from "@/app/plinko/components/types/Ball";
 const PlinkoContext = createContext<IPlinkoContextProps>({
   bet: null,
   history: [],
-  balls: [],
-  setBalls: () => {},
   hashedServerSeed: "",
   betAmount: 0,
   setBetAmount: () => {},
@@ -34,19 +32,11 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [betAmount, setBetAmount] = useState(0);
   const [mode, setMode] = useState<EPlinkoMode>(EPlinkoMode.EASY);
   const [rows, setRows] = useState<RowCount>(16);
-  const [balls, setBalls] = useState<Ball[]>([]);
 
   const placeBet = async () => {
     const response = await placePlinkoBet(betAmount, rows, mode);
 
     if (response.success) {
-      const newBall: Ball = {
-        vx: 0,
-        vy: 0,
-        id: response.data.ticket.serverSeed,
-        multiplier: response.data.ticket.multiplier,
-      };
-      setBalls((prev) => [...prev, newBall]);
       setBet(response.data);
     }
 
@@ -95,8 +85,6 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
     <PlinkoContext.Provider
       value={{
         placeBet,
-        balls,
-        setBalls,
         bet,
         hashedServerSeed,
         history,

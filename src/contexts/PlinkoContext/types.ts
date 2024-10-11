@@ -8,8 +8,6 @@ interface IPlinkoContextProps {
   bet: IBetResponse | null;
   hashedServerSeed: string;
   history: IRoundResponse[];
-  balls: Ball[];
-  setBalls: React.Dispatch<React.SetStateAction<Ball[]>>;
   betAmount: number;
   setBetAmount: (amount: number) => void;
   rows: RowCount;

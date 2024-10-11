@@ -3,7 +3,7 @@ interface IBetResponse {
     serverSeed: string;
     clientSeed: string;
     multiplier: number;
-    path: ("L" | "R")[];
+    position: number;
   };
   bet: {
     id: number;
