@@ -7,6 +7,9 @@ interface IModalData {
   [EModalType.KYC]: {
     token: string;
   };
+  [EModalType.CASHIER]: {
+    type: "DEPOSIT" | "WITHDRAW";
+  };
 }
 
 interface IModalContextProps {

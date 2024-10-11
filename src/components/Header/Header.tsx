@@ -190,7 +190,7 @@ const Header = () => {
                 type="primary"
                 size="medium"
                 onClick={() => {
-                  router.push("/deposit");
+                  toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
                 }}
               >
                 <Image
@@ -207,7 +207,7 @@ const Header = () => {
               <Button
                 size="medium"
                 onClick={() => {
-                  router.push("/withdraw/skins");
+                  toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" });
                 }}
               >
                 <Image

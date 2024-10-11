@@ -21,6 +21,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.OPEN_REWARD_CASE]: false,
     [EModalType.TIP_USER]: false,
     [EModalType.BLOCK_USER]: false,
+    [EModalType.CASHIER]: false,
   };
 
   const [openedModals, setOpenedModals] =
@@ -32,6 +33,9 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     },
     [EModalType.KYC]: {
       token: "",
+    },
+    [EModalType.CASHIER]: {
+      type: "DEPOSIT",
     },
   });
 

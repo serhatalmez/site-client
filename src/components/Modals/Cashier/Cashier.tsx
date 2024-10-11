@@ -1,0 +1,184 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+
+import { Modal } from "@/components/Modal";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+
+import "@/components/Modals/Cashier/Cashier.scss";
+import { Button } from "@/components/Button";
+import { ICashier } from "@/features/user/types";
+import { useAppContext } from "@/contexts/AppContext";
+import Image from "next/image";
+import { OTPInput } from "@/components/OTPInput";
+import { ProviderCard } from "./Components";
+const Cashier = () => {
+  const { openedModals, toggleModal, data } = useModalContext();
+
+  const [otp, setOtp] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  console.log(data.CASHIER);
+  useEffect(() => {
+    if (!openedModals.CASHIER) return;
+
+    const fetchData = async () => {
+      setIsLoading(true);
+
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 1000); // Simulate loading
+    };
+
+    fetchData();
+  }, [openedModals.CASHIER]);
+
+  return (
+    <Modal
+      className="scoped-class-modal-enable-cashier"
+      isOpen={openedModals.CASHIER === true}
+      onClose={() => toggleModal(EModalType.CASHIER, "close")}
+      showHeader={false}
+    >
+      <div className="cashier-modal-content">
+        <div className="cashier-header">
+          <div className="icon-wrapper">
+            <Image
+              src="/assets/img/modal/cashier/wallet.png"
+              alt="Chips Icon"
+              width={22}
+              height={18}
+            />
+            <span>WALLET</span>
+          </div>
+          <div className="header-buttons">
+            <Button
+              className="cashier-button"
+              loading={isLoading}
+              onClick={() => toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" })}
+            >
+              <span
+                className={data.CASHIER?.type === "DEPOSIT" && "active" || ""}
+              >DEPOSIT</span>
+            </Button>
+            <Button
+              className="cashier-button"
+              loading={isLoading}
+              onClick={() => toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" })}
+            >
+              <span
+                className={data.CASHIER?.type === "WITHDRAW" && "active" || ""}
+              >WITHDRAW</span>
+            </Button>
+          </div>
+        </div>
+        <div className="providers-wrapper">
+          <div className="cashier-provider">
+            <span>STEAM SKINS</span>
+            <div className="provider-items">
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-csgo.svg"
+                name="CS2"
+                description="Skinsback"
+                multiplier={1}
+                color="#D38135"
+                disabled={false}
+              />
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-dota.svg"
+                name="DOTA"
+                description="Skinsback"
+                multiplier={1}
+                color="#BD3737"
+                disabled={true}
+              />
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-rust.svg"
+                name="RUST"
+                description="Skinsback"
+                multiplier={1}
+                color="#773227"
+                disabled={true}
+              />
+            </div>
+          </div>
+          <div className="cashier-provider">
+            <span>FIAT CURRENCY</span>
+            <div className="provider-items">
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-credit-card.svg"
+                name="Credit Card"
+                description=""
+                multiplier={1}
+                color="#D38135"
+                disabled={true}
+              />
+            </div>
+          </div>
+          <div className="cashier-provider">
+            <span>CRYPTOCURRENCIES</span>
+            <div className="provider-items">
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-bitcoin.svg"
+                name="BITCOIN"
+                description=""
+                multiplier={1}
+                color="#F7931A"
+                disabled={false}
+              />
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-ethereum.svg"
+                name="ETHEREUM"
+                description=""
+                multiplier={1}
+                color="#FFFFFF"
+                disabled={false}
+              />
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-litecoin.svg"
+                name="LITECOIN"
+                description=""
+                multiplier={1}
+                color="#9DDEFF"
+                disabled={false}
+              />
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-usdc.svg"
+                name="USDC"
+                description=""
+                multiplier={1}
+                color="#2775CA"
+                disabled={false}
+              />
+              <ProviderCard
+                logo="/assets/img/modal/cashier/provider-usdt.svg"
+                name="USDT"
+                description=""
+                multiplier={1}
+                color="#50AF95"
+                disabled={false}
+              />
+            </div>
+          </div>
+        </div>
+        {data.CASHIER?.type === "DEPOSIT" && (
+          <div className="cashier-input-wrapper">
+            <input
+              type="text"
+              placeholder="XXXX - XXXX - XXXX - XXXX"
+              color="#9999BB"
+            />
+            <Button
+              type="primary"
+              className="redeem-giftcard"
+            >
+              <span>REDEEM GIFTCARD</span>
+            </Button>
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+};
+
+export { Cashier };

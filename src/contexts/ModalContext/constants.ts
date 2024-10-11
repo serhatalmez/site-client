@@ -8,6 +8,7 @@ enum EModalType {
   "OPEN_REWARD_CASE" = "OPEN_REWARD_CASE",
   "TIP_USER" = "TIP_USER",
   "BLOCK_USER" = "BLOCK_USER",
+  "CASHIER" = "CASHIER",
 }
 
 export { EModalType };
