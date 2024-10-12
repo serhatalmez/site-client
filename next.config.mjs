@@ -20,6 +20,7 @@ const nextConfig = {
       "steamcommunity-a.akamaihd.net",
       "via.placeholder.com",
       "community.cloudflare.steamstatic.com",
+      "steamcdn-a.akamaihd.net",
     ],
   },
   rewrites: async () => {
@@ -43,6 +44,10 @@ const nextConfig = {
       {
         source: "/upgrader",
         destination: "/upgrader",
+      },
+      {
+        source: "/withdraw/skins",
+        destination: "/skinsback",
       },
     ];
   },
