@@ -7,11 +7,13 @@ import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import { ProviderCard } from "./Components";
+import { useRouter } from "next/navigation";
+
 import Image from "next/image";
 
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-
+  const router = useRouter();
   const [otp, setOtp] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   useEffect(() => {
@@ -31,6 +33,11 @@ const Cashier = () => {
   const handleCryptoProvider = (provider: string) => {
     toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, provider });
   };
+
+  const handleSkinsProvider = (provider: string) => {
+    toggleModal(EModalType.CASHIER, "close");
+    router.push(`/${data.CASHIER?.type.toLowerCase()}/skins`);
+  } 
 
   return (
     <Modal
@@ -80,6 +87,7 @@ const Cashier = () => {
                 multiplier={1}
                 color="#D38135"
                 disabled={false}
+                onClick={() => handleSkinsProvider("CS2")}
               />
               <ProviderCard
                 logo="/assets/img/modal/cashier/provider-dota.svg"
