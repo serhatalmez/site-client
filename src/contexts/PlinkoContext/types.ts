@@ -1,12 +1,20 @@
+import { Ball } from "@/app/plinko/components/types/Ball";
 import { EPlinkoMode } from "@/features/plinko/constants";
-import { IBetResponse } from "@/features/plinko/types";
+import { IBetResponse, IRoundResponse } from "@/features/plinko/types";
+
+type RowCount = 8 | 10 | 12 | 14 | 16;
 
 interface IPlinkoContextProps {
-  placeBet: (
-    amount: number,
-    rowCount: number,
-    mode: EPlinkoMode
-  ) => Promise<IBetResponse>;
+  bet: IBetResponse | null;
+  hashedServerSeed: string;
+  history: IRoundResponse[];
+  betAmount: number;
+  setBetAmount: (amount: number) => void;
+  rows: RowCount;
+  setRows: (row: RowCount) => void;
+  mode: EPlinkoMode;
+  setMode: (mode: EPlinkoMode) => void;
+  placeBet: () => Promise<IBetResponse>;
 }
 
-export type { IPlinkoContextProps };
+export type { IPlinkoContextProps, RowCount };

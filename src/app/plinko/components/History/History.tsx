@@ -1,46 +1,26 @@
-import React, { useState } from "react";
+"use client";
+
+import React from "react";
 
 import "@/app/plinko/components/History/History.scss";
+import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import { HistoryCard } from "@/app/plinko/components/History/HistoryCard";
 
 const History = () => {
-  const [selected, setSelected] = useState<"all" | "top">("all");
-  const [isFlipped, setIsFlipped] = useState(false);
-
-  const flipCard = (type: "all" | "top") => {
-    setIsFlipped(!isFlipped);
-
-    setTimeout(() => {
-      setSelected(type);
-    }, 300);
-  };
+  const { history } = usePlinkoContext();
 
   return (
     <div className="scoped-class-pages-games-plinko-history">
-      <div className="plinko-history-navigation">
-        <div
-          className={selected === "all" ? "selected" : ""}
-          onClick={() => flipCard("all")}
-        >
-          ALL BETS
-        </div>
-        <div
-          className={selected === "top" ? "selected" : ""}
-          onClick={() => flipCard("top")}
-        >
-          TOP BETS
-        </div>
-        <div className={`glider ${selected === "top" ? "right" : ""}`}></div>
-      </div>
-      <div className="plinko-history-container">
-        <div className={`plinko-history ${isFlipped ? "flip-card" : ""}`}>
-          <div className="plinko-history-front">
-            <div className="plinko-history-content"></div>
-          </div>
-          <div className="plinko-history-back">
-            <div className="plinko-history-content"></div>
-          </div>
-        </div>
-      </div>
+      {history.map((round, index) => {
+        return (
+          <HistoryCard
+            amount={round.amount}
+            avatar={round.avatar}
+            multiplier={round.multiplier}
+            key={`${index}-${Math.random()}`}
+          />
+        );
+      })}
     </div>
   );
 };
