@@ -10,6 +10,8 @@ import { Modals } from "@/components/Modals";
 import { SiteLoader } from "@/components/SiteLoader/";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
+import { Notification } from "@/components/Notification";
+import { NotificationContextProvider } from "@/contexts/NotificationContext";
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 
 const montserrat = Montserrat({
@@ -32,18 +34,21 @@ export default function RootLayout({
     <html lang="en">
       <SocketContextProvider>
         <AppContextProvider fontFamily={montserrat.style.fontFamily}>
-          <ModalContextProvider>
-            <body className={montserrat.variable}>
-              <Modals />
-              <div className="layout-container">
-                <SiteLoader />
-                <Sidebar />
-                <Header />
-              </div>
-              <div className="router-content">{children}</div>
-              <IntercomWrapper />
-            </body>
-          </ModalContextProvider>
+          <NotificationContextProvider>
+            <ModalContextProvider>
+              <body className={montserrat.variable}>
+                <Notification />
+                <Modals />
+                <div className="layout-container">
+                  <SiteLoader />
+                  <Sidebar />
+                  <Header />
+                </div>
+                <div className="router-content">{children}</div>
+                <IntercomWrapper />
+              </body>
+            </ModalContextProvider>
+          </NotificationContextProvider>
         </AppContextProvider>
       </SocketContextProvider>
     </html>
