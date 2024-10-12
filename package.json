@@ -18,6 +18,7 @@
     "chart.js": "^4.4.4",
     "deepmerge-ts": "^7.1.0",
     "framer-motion": "^11.3.29",
+    "matter-js": "^0.20.0",
     "next": "14.2.5",
     "pixi.js": "^8.3.4",
     "qrcode.react": "^4.0.1",
@@ -33,6 +34,7 @@
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
+    "@types/matter-js": "^0.19.7",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
