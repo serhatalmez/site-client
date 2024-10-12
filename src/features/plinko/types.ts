@@ -10,11 +10,20 @@ interface IBetResponse {
   };
 }
 
+interface IClaimPayout {
+  gameId: number;
+}
+
 interface IRoundResponse {
   amount: number;
   multiplier: number;
   avatar: string;
+  userId: string;
+  rowCount: number;
+  position: number;
 }
+
+type IUserLastRoundsResponse = { multiplier: number | null }[];
 
 interface IGetRoundResponse {
   gameId: number;
@@ -22,4 +31,10 @@ interface IGetRoundResponse {
   serverSeed: string;
 }
 
-export type { IBetResponse, IRoundResponse, IGetRoundResponse };
+export type {
+  IBetResponse,
+  IRoundResponse,
+  IGetRoundResponse,
+  IUserLastRoundsResponse,
+  IClaimPayout,
+};

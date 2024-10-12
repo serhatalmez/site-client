@@ -5,16 +5,30 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 import { IPlinkoContextProps, RowCount } from "@/contexts/PlinkoContext/types";
 
-import { IBetResponse, IRoundResponse } from "@/features/plinko/types";
+import {
+  IBetResponse,
+  IRoundResponse,
+  IUserLastRoundsResponse,
+} from "@/features/plinko/types";
 
-import { getRound, placeBet as placePlinkoBet } from "@/features/plinko/domain";
+import {
+  getLastRounds,
+  getRound,
+  placeBet as placePlinkoBet,
+} from "@/features/plinko/domain";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import socket from "@/config/socket";
-import { Ball } from "@/app/plinko/components/types/Ball";
+import { useAppContext } from "../AppContext";
 
 const PlinkoContext = createContext<IPlinkoContextProps>({
   bet: null,
+  socialBalls: true,
+  setSocialBalls: () => {},
+  updateUserHistory: () => {},
+  updateHistory: () => {},
   history: [],
+  userHistory: [],
+  socialBallRound: null,
   hashedServerSeed: "",
   betAmount: 0,
   setBetAmount: () => {},
@@ -26,12 +40,19 @@ const PlinkoContext = createContext<IPlinkoContextProps>({
 });
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { me, isSiteLoading } = useAppContext();
+
   const [bet, setBet] = useState<IBetResponse | null>(null);
+  const [socialBalls, setSocialBalls] = useState(true);
   const [hashedServerSeed, setHashedServerSeed] = useState("");
   const [history, setHistory] = useState<IRoundResponse[]>([]);
+  const [userHistory, setUserHistory] = useState<IUserLastRoundsResponse>([]);
   const [betAmount, setBetAmount] = useState(0);
   const [mode, setMode] = useState<EPlinkoMode>(EPlinkoMode.EASY);
   const [rows, setRows] = useState<RowCount>(16);
+  const [socialBallRound, setSocialBallRound] = useState<IRoundResponse | null>(
+    null
+  );
 
   const placeBet = async () => {
     const response = await placePlinkoBet(betAmount, rows, mode);
@@ -45,19 +66,43 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const fetchAndSet = async () => {
+      const response = await getLastRounds();
+
+      if (response.success) {
+        setUserHistory(response.data);
+      }
+    };
+
+    fetchAndSet();
+  }, []);
+
+  useEffect(() => {
+    const fetchAndSet = async () => {
       const response = await getRound();
 
-      setHashedServerSeed(response.data.serverSeed);
+      if (response.success) {
+        setHashedServerSeed(response.data.serverSeed);
+      }
     };
 
     fetchAndSet();
   }, [bet]);
 
-  const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
-    setHistory(plinkoRounds);
+  const updateUserHistory = (multiplier: number) => {
+    setUserHistory((prevHistory) => {
+      const newHistory = [...prevHistory];
+
+      if (newHistory.length + 1 > 10) {
+        newHistory.pop();
+      }
+
+      newHistory.unshift({ multiplier });
+
+      return newHistory;
+    });
   };
 
-  const handleEndRound = (plinkoRound: IRoundResponse) => {
+  const updateHistory = (plinkoRound: IRoundResponse) => {
     setHistory((prevHistory) => {
       const newHistory = [...prevHistory];
 
@@ -72,22 +117,42 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
-    socket.on("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
-    socket.on("game:plinko:endRound", handleEndRound);
+    if (isSiteLoading === false) {
+      socket.off("game:plinko:lastRoundsInfo");
+      socket.off("game:plinko:endRound");
 
-    return () => {
-      socket.off("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
+      const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
+        setHistory(plinkoRounds.filter((round) => round.userId !== me?.id));
+      };
+
+      const handleEndRound = (plinkoRound: IRoundResponse) => {
+        if (plinkoRound.userId !== me?.id) {
+          if (socialBalls && rows === plinkoRound.rowCount) {
+            setSocialBallRound(plinkoRound);
+          } else {
+            updateHistory(plinkoRound);
+          }
+        }
+      };
+
+      socket.on("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
       socket.on("game:plinko:endRound", handleEndRound);
-    };
-  }, []);
+    }
+  }, [isSiteLoading, me, socialBalls, rows]);
 
   return (
     <PlinkoContext.Provider
       value={{
         placeBet,
         bet,
+        socialBalls,
+        setSocialBalls,
+        socialBallRound,
+        updateUserHistory,
+        updateHistory,
         hashedServerSeed,
         history,
+        userHistory,
         betAmount,
         setBetAmount,
         mode,

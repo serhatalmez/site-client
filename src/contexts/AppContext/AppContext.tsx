@@ -71,7 +71,8 @@ const AppContextProvider = ({
     (sound: keyof typeof Sounds) => {
       if (!sounds[sound]) return;
 
-      sounds[sound].play();
+      const audio = new Audio(sounds[sound].src); // Create a new Audio instance
+      audio.play(); // Play new instance
     },
     [sounds]
   );
@@ -114,11 +115,20 @@ const AppContextProvider = ({
   };
 
   useEffect(() => {
-    getMe().then(({ data }) => {
-      setMe(data);
-    });
+    const fetchAndSet = async () => {
+      try {
+        const response = await getMe();
 
-    setIsSiteLoading(false);
+        if (response.success) {
+          setMe(response.data);
+        }
+      } catch {
+      } finally {
+        setIsSiteLoading(false);
+      }
+    };
+
+    fetchAndSet();
   }, []);
 
   useEffect(() => {
