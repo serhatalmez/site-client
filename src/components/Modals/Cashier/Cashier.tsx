@@ -1,24 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-
+import "@/components/Modals/Cashier/Cashier.scss";
+import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-
-import "@/components/Modals/Cashier/Cashier.scss";
 import { Button } from "@/components/Button";
-import { ICashier } from "@/features/user/types";
-import { useAppContext } from "@/contexts/AppContext";
-import Image from "next/image";
-import { OTPInput } from "@/components/OTPInput";
 import { ProviderCard } from "./Components";
+import Image from "next/image";
+
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
 
   const [otp, setOtp] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  console.log(data.CASHIER);
   useEffect(() => {
     if (!openedModals.CASHIER) return;
 
@@ -32,6 +27,10 @@ const Cashier = () => {
 
     fetchData();
   }, [openedModals.CASHIER]);
+
+  const handleCryptoProvider = (provider: string) => {
+    toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, provider });
+  };
 
   return (
     <Modal
@@ -54,7 +53,6 @@ const Cashier = () => {
           <div className="header-buttons">
             <Button
               className="cashier-button"
-              loading={isLoading}
               onClick={() => toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" })}
             >
               <span
@@ -63,7 +61,6 @@ const Cashier = () => {
             </Button>
             <Button
               className="cashier-button"
-              loading={isLoading}
               onClick={() => toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" })}
             >
               <span
@@ -125,6 +122,7 @@ const Cashier = () => {
                 multiplier={1}
                 color="#F7931A"
                 disabled={false}
+                onClick={() => handleCryptoProvider("BITCOIN")}
               />
               <ProviderCard
                 logo="/assets/img/modal/cashier/provider-ethereum.svg"
@@ -133,6 +131,7 @@ const Cashier = () => {
                 multiplier={1}
                 color="#FFFFFF"
                 disabled={false}
+                onClick={() => handleCryptoProvider("ETHEREUM")}
               />
               <ProviderCard
                 logo="/assets/img/modal/cashier/provider-litecoin.svg"
@@ -141,6 +140,7 @@ const Cashier = () => {
                 multiplier={1}
                 color="#9DDEFF"
                 disabled={false}
+                onClick={() => handleCryptoProvider("LITECOIN")}
               />
               <ProviderCard
                 logo="/assets/img/modal/cashier/provider-usdc.svg"
@@ -149,6 +149,7 @@ const Cashier = () => {
                 multiplier={1}
                 color="#2775CA"
                 disabled={false}
+                onClick={() => handleCryptoProvider("USDC")}
               />
               <ProviderCard
                 logo="/assets/img/modal/cashier/provider-usdt.svg"
@@ -157,6 +158,7 @@ const Cashier = () => {
                 multiplier={1}
                 color="#50AF95"
                 disabled={false}
+                onClick={() => handleCryptoProvider("USDT")}
               />
             </div>
           </div>

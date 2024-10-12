@@ -10,6 +10,10 @@ interface IModalData {
   [EModalType.CASHIER]: {
     type: "DEPOSIT" | "WITHDRAW";
   };
+  [EModalType.CRYPTO]: {
+    type: "DEPOSIT" | "WITHDRAW";
+    provider: string;
+  };
 }
 
 interface IModalContextProps {

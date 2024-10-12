@@ -22,6 +22,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.TIP_USER]: false,
     [EModalType.BLOCK_USER]: false,
     [EModalType.CASHIER]: false,
+    [EModalType.CRYPTO]: false,
   };
 
   const [openedModals, setOpenedModals] =
@@ -36,6 +37,10 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     },
     [EModalType.CASHIER]: {
       type: "DEPOSIT",
+    },
+    [EModalType.CRYPTO]: {
+      type: "DEPOSIT",
+      provider: "",
     },
   });
 

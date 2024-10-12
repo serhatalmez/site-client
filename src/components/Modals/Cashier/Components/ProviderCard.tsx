@@ -10,12 +10,15 @@ interface IProviderCardProps {
   multiplier: number;
   color: string;
   disabled?: boolean;
+  onClick?: () => void;
 }
 
-const ProviderCard = ({ logo, name, description, multiplier, color, disabled }: IProviderCardProps) => {
+const ProviderCard = ({ logo, name, description, multiplier, color, disabled, onClick }: IProviderCardProps) => {
 
   return (
-    <div className="provider-card" {...disabled ? { style: { opacity: .5, cursor: 'not-allowed' } } : { style: { cursor: 'pointer' } }}>
+    <div className="provider-card" {...disabled ? { style: { opacity: .5, cursor: 'not-allowed' } } : { style: { cursor: 'pointer' } }}
+      onClick={onClick}
+    >
       <div className="provider-card__logo" 
         {...!disabled && { style: { filter: `drop-shadow(0px 0px 8px ${color}3E)` } }}>
         <img src={logo} alt="provider-logo" width={48} />

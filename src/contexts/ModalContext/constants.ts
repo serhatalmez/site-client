@@ -9,6 +9,7 @@ enum EModalType {
   "TIP_USER" = "TIP_USER",
   "BLOCK_USER" = "BLOCK_USER",
   "CASHIER" = "CASHIER",
+  "CRYPTO" = "CRYPTO",
 }
 
 export { EModalType };

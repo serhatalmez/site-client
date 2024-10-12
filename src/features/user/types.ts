@@ -44,6 +44,11 @@ interface ICashier {
   type: "DEPOSIT" | "WITHDRAW";
 }
 
+interface ICryptoModal {
+  type: "DEPOSIT" | "WITHDRAW";
+  provider: string;
+}
+
 type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
@@ -56,4 +61,5 @@ export type {
   ISetSettings,
   IEnableTwoFactor,
   ICashier,
+  ICryptoModal,
 };
