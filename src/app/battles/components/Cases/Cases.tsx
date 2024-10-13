@@ -13,7 +13,7 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
                 <div
                     className="selector"
                     style={{
-                        transform: `translateX(${(84 + 1) * currentCrate}px)`,
+                        transform: `translateX(${(84 + 1) * battle.currentRound}px)`,
                     }}
                 ></div>
             )}
@@ -83,7 +83,7 @@ interface ICasesProps {
         currentRound: number;
         cases: ICase[];
     };
-    currentCrate: number;
+    // currentCrate: number;
     selector: boolean;
 }
 

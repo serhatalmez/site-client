@@ -47,7 +47,7 @@ const CreateBattle = () => {
   const [totalRounds, setTotalRounds] = useState(0);
   const [totalCost, setTotalCost] = useState(0);
   const [draggedCase, setDraggedCase] = useState<ICase | null>(null);
-  const [goldenSpin, setGoldenSpin] = useState(true); // attach to toggle
+  const [goldenSpin, setGoldenSpin] = useState(false); // attach to toggle
 
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({

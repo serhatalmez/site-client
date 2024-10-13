@@ -52,6 +52,7 @@ interface ICaseBattle {
   createdAt: string;
   updatedAt: string;
   timestampCreatedAt: number;
+  goldenSpin?: boolean;
 }
 
 export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser };

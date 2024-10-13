@@ -32,7 +32,7 @@ const Drops = ({
   }, [currentCrate, user]);
 
   useEffect(() => {
-    console.log(drops);
+    // console.log(drops);
   }, [drops]);
 
   return (
