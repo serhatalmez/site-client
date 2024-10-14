@@ -8,7 +8,7 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import { ProviderCard } from "./Components";
 import { useRouter } from "next/navigation";
-
+import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import Image from "next/image";
 
 const Cashier = () => {
@@ -16,15 +16,20 @@ const Cashier = () => {
   const router = useRouter();
   const [otp, setOtp] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [depositUrl, setDepositUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!openedModals.CASHIER) return;
 
     const fetchData = async () => {
       setIsLoading(true);
+      const { success, data } = await makeSkinsbackDeposit();
+      if (!success) {
+        // Handle error
+        return;
+      }
 
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1000); // Simulate loading
+      setDepositUrl(data.url);
+      setIsLoading(false);
     };
 
     fetchData();
@@ -36,7 +41,13 @@ const Cashier = () => {
 
   const handleSkinsProvider = (provider: string) => {
     toggleModal(EModalType.CASHIER, "close");
-    router.push(`/${data.CASHIER?.type.toLowerCase()}/skins`);
+    if (data.CASHIER?.type === "DEPOSIT") {
+      // redirecting to skinsback deposit page
+      if (!depositUrl) return;
+      window.open(depositUrl, "_blank");
+    } else {
+      router.push(`/withdraw/skins`);
+    }
   } 
 
   return (
