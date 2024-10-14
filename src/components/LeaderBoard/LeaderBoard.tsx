@@ -14,6 +14,7 @@ import LeaderboardTimer from "./components/LeaderBoardTimer";
 import Image from "next/image";
 import { Modal } from "@/components/Modal";
 import "@/components/LeaderBoard/LeaderBoard.scss";
+import { Button } from "../Button";
 
 export default function LeaderBoard() {
   const {
@@ -71,9 +72,23 @@ export default function LeaderBoard() {
     if (isTicketScreen) toggleTicketScreen();
   };
 
-  if (loading) return <div className="loading">Loading leaderboard...</div>;
-  if (error)
-    return <div className="error">No Old RaffleBoard data available.</div>;
+  if (loading) {
+    return (
+      <div className="loading">
+        <h2 className="title">Loading Leaderboard</h2>
+        <p className="info">Please wait while we fetch the latest data...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error">
+        <h2 className="title">Error</h2>
+        <p className="info">No Old RaffleBoard data available.</p>
+      </div>
+    );
+  }
   if (processedLeaderboard.length === 0 && !isTicketScreen)
     return <div className="error">No leaderboard data available.</div>;
 
@@ -108,12 +123,13 @@ export default function LeaderBoard() {
         <div className="timer-and-last-raffle">
           <LeaderboardTimer endDate={endDate} />
           {!isRaffle && isTicketScreen && (
-            <button
+            <Button
               className="view-last-raffle custom-button"
               onClick={handleViewLastRaffle}
+              disabled={true} // first month theres no data
             >
               {"VIEW LAST RAFFLE"}
-            </button>
+            </Button>
           )}
           {isRaffle && (
             <button className="custom-button" onClick={fetchRegularLeaderboard}>
@@ -127,8 +143,8 @@ export default function LeaderBoard() {
           <Image
             src="/assets/img/raffle/bk.png"
             alt="BK"
-            width={434}
-            height={534}
+            width={454}
+            height={380}
             className="bk-box"
           />
           <div className="ticket-info-container">
@@ -161,7 +177,7 @@ export default function LeaderBoard() {
                           width={16}
                           height={16}
                           alt="coins"
-                          className="coin-icon"
+                          className="coin-icon mr-2"
                         />
                         {ticketInfo.amountWagered}
                       </p>

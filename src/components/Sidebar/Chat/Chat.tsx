@@ -1,4 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+} from "react";
 import { ChatInput } from "@/components/Sidebar/Chat/ChatInput";
 import { ChatMessage } from "@/components/Sidebar/Chat/ChatMessage/ChatMessage";
 import { ChatRain } from "@/components/Sidebar/Chat/ChatRain/ChatRain";
@@ -6,30 +12,18 @@ import { ChatEmoji } from "@/components/Sidebar/Chat/ChatEmoji/ChatEmoji";
 import { IEmoji } from "@/types/emoji";
 import "@/components/Sidebar/Chat/Chat.scss";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
-import React from "react";
-
-interface User {
-  avatar: string;
-  role: string;
-  displayName: string;
-  xp?: number;
-}
-
-interface Message {
-  type: "USER" | "SYS";
-  user?: User;
-  content: string;
-}
+import { useAppContext } from "@/contexts/AppContext";
+import { useRainContext } from "@/contexts/RainContext/RainContext";
 
 const Chat = () => {
-  const [emojis, setEmojis] = useState<IEmoji[]>([]);
-  const { messages, isEmojisOpen, rain, onJoinRain, onTipRain } =
+  const { messages, isEmojisOpen, onSendMessage, onTipUser, onBlockUser } =
     useChatContext();
+  const { rain, onJoinRain, onTipRain } = useRainContext();
   const [isPaused, setIsPaused] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
-  const onUserClick = (user: any) => {
-    // Handle user click
-  };
+  const { me } = useAppContext();
+  const [inputContent, setInputContent] = useState("");
+  const [mentionedUser, setMentionedUser] = useState<string | null>(null);
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {
@@ -42,7 +36,33 @@ const Chat = () => {
     if (!isPaused) {
       scrollToBottom();
     }
-  }, [messages]);
+  }, [isPaused, messages]);
+
+  const handleMention = useCallback((username: string) => {
+    setMentionedUser(username);
+    setInputContent((prevContent) => `@${username} ${prevContent}`);
+  }, []);
+
+  const handleInputChange = useCallback((newContent: string) => {
+    setInputContent(newContent);
+  }, []);
+
+  const handleSendMessage = useCallback(() => {
+    onSendMessage(inputContent);
+    setInputContent("");
+    setMentionedUser(null);
+  }, [inputContent, onSendMessage]);
+
+  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
+  }, []);
+
+  const MemoizedChatRain = useMemo(
+    () => (
+      <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
+    ),
+    [rain, onJoinRain, onTipRain]
+  );
 
   return (
     <div className="chat">
@@ -55,18 +75,35 @@ const Chat = () => {
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            {messages.map((message, i) => (
-              <React.Fragment key={`message-${i}`}>
-                <ChatMessage message={message} onUserClick={onUserClick} />
-              </React.Fragment>
-            ))}
+            {messages.map((message, i) => {
+              const isMention = message.message.includes(
+                `@${me?.displayName || ""}`
+              );
+              return (
+                <React.Fragment key={`message-${i}`}>
+                  <ChatMessage
+                    message={message}
+                    isMention={isMention}
+                    currentUserId={me?.id || ""}
+                    onMention={handleMention}
+                    onTipUser={onTipUser}
+                    onBlockUser={onBlockUser}
+                  />
+                </React.Fragment>
+              );
+            })}
           </div>
 
-          <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
+          {MemoizedChatRain}
 
-          {isEmojisOpen && <ChatEmoji />}
+          {isEmojisOpen && <ChatEmoji insertEmoji={handleEmojiInsert} />}
 
-          <ChatInput />
+          <ChatInput
+            inputContent={inputContent}
+            onInputChange={handleInputChange}
+            onSendMessage={handleSendMessage}
+            mentionedUser={mentionedUser}
+          />
         </div>
 
         <div className="gradient"></div>

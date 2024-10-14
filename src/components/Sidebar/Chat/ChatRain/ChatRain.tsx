@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import "@/components/Sidebar/Chat/ChatRain/ChatRain.scss";
-import { IRain } from "@/contexts/ChatContext/types";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
+import { IRain } from "@/contexts/RainContext/types";
 
 interface ChatRainProps {
   rain: IRain;
@@ -14,7 +14,7 @@ interface ChatRainProps {
 const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [tipAmount, setTipAmount] = useState<number>(0);
+  const [tipAmount, setTipAmount] = useState<string>("");
 
   useEffect(() => {
     const calculateTimeLeft = () => {
@@ -45,12 +45,24 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   const handleModalClose = () => {
     setIsModalOpen(false);
-    setTipAmount(0);
+    setTipAmount("0");
   };
 
   const handleTipSubmit = () => {
-    onTipRain(tipAmount);
-    handleModalClose();
+    const amount = parseFloat(tipAmount);
+    if (!isNaN(amount) && amount > 0) {
+      onTipRain(amount);
+      handleModalClose();
+    } else {
+      // Handle invalid input (optional)
+      alert("Please enter a valid positive number");
+    }
+  };
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    if (value === "" || /^\d*\.?\d*$/.test(value)) {
+      setTipAmount(value);
+    }
   };
 
   return (
@@ -71,24 +83,24 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
             </div>
             <div className="rain-pool-text">RAIN POOL</div>
-            <div style={{ color: "white" }}>{timeLeft || "Calculating..."}</div>
+            <div className="rain-pool-timer">
+              {timeLeft || "Calculating..."}
+            </div>
           </div>
         </div>
         <div className="buttons">
-          <button
+          <Button
             className="general-button button-primary join-button"
             onClick={onJoinRain}
-            aria-label="Join Rain"
           >
             JOIN
-          </button>
-          <button
-            className="general-button button-secondary tip-button"
+          </Button>
+          <Button
+            className="general-button button-primary tip-button"
             onClick={handleTipClick}
-            aria-label="Tip"
           >
             TIP
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -103,11 +115,11 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             <div className="input-group">
               <label htmlFor="tipAmount">Enter tip amount:</label>
               <input
-                type="number"
+                type="text"
                 id="tipAmount"
                 value={tipAmount}
-                onChange={(e) => setTipAmount(Number(e.target.value))}
-                min="0"
+                onChange={handleInputChange}
+                inputMode="decimal"
               />
             </div>
             <div className="tip-info">
@@ -115,7 +127,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             </div>
             <div className="buttons">
               <Button type="primary" onClick={handleTipSubmit}>
-                Submit Tip
+                CONFIRM
               </Button>
             </div>
           </div>

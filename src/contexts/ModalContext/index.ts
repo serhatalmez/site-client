@@ -1,1 +1,1 @@
-export * from "@/contexts/AppContext/AppContext";
+export * from "@/contexts/ModalContext/ModalContext";

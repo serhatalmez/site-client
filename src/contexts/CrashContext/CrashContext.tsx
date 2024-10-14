@@ -17,7 +17,7 @@ import {
   ICrashCashOut,
 } from "@/features/crash/types";
 import { placeBet, cashOutBet } from "@/features/crash/domains";
-import socket from "@/config/socket";
+import { useSocketContext } from "../SocketContext";
 
 const CrashContext = createContext<ICrashContextProps>({
   round: {
@@ -38,6 +38,8 @@ const CrashContext = createContext<ICrashContextProps>({
 });
 
 const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { socket } = useSocketContext();
+
   const [round, setRound] = useState<ICrashRound>({
     id: 0,
     state: ECrashStates.PREPARATION,

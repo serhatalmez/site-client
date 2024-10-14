@@ -1,5 +1,46 @@
 @import "@/styles/_variables.scss";
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
+  .title {
+    color: #ffffff34;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+
+  .info {
+    color: #bdc3c741;
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+.error {
+  .info {
+    color: #ecf0f1;
+  }
+}
+
+@media (min-width: 768px) {
+  .loading,
+  .error {
+    .title {
+      font-size: 1.75rem;
+    }
+
+    .info {
+      font-size: 1.125rem;
+    }
+  }
+}
 .leaderboard {
   display: flex;
   flex-direction: column;
@@ -98,18 +139,6 @@
     }
   }
 
-  .loading,
-  .error,
-  .empty {
-    color: #ffffff;
-    font-size: 16px;
-    text-align: center;
-
-    @media (min-width: 768px) {
-      font-size: 18px;
-    }
-  }
-
   .other-entries {
     display: flex;
     flex-direction: column;
@@ -180,74 +209,77 @@
 }
 .ticket-info-modal {
   .m-modal-container {
-    width: 100% !important;
-    max-width: 600px !important;
-    background: #1d1d30 !important;
-    box-shadow: 0px 11px 6.4px -7px rgba(0, 0, 0, 0.1) !important;
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    color: white !important;
-    padding: 20px !important;
+    width: 100%;
+    max-width: 600px;
+    background: #1d1d30;
+    box-shadow: 0px 11px 6.4px -7px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    padding: 20px;
   }
 
   .wrapper-top {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    margin-bottom: 20px !important;
-    font-size: 20px !important;
-    font-weight: bold !important;
-    border-bottom: 1px dashed #232339 !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px dashed #232339;
   }
 
   .close-button {
-    background: none !important;
-    border: none !important;
-    color: #bec1d4 !important;
-    font-size: 24px !important;
-    cursor: pointer !important;
+    background: none;
+    border: none;
+    color: #bec1d4;
+    font-size: 24px;
+    cursor: pointer;
   }
 
   .ticket-info-content {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: stretch !important;
-    gap: 16px !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 16px;
   }
 
   .ticket-info-item {
-    flex: 1 !important;
+    flex: 1;
   }
 
   .ticket-stat-container {
-    background: #181726 !important;
-    border: 0.8px solid #1f1f32 !important;
-    box-shadow: 0px 8px 4.3px -7px rgba(21, 21, 35, 0.1) !important;
-    border-radius: 6px !important;
-    padding: 12px !important;
-    height: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
+    background: #181726;
+    border: 0.8px solid #1f1f32;
+    box-shadow: 0px 8px 4.3px -7px rgba(21, 21, 35, 0.1);
+    border-radius: 6px;
+    padding: 12px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .ticket-info-label {
-    font-size: 12px !important;
-    color: #bec1d4 !important;
-    margin-bottom: 8px !important;
-    text-transform: uppercase !important;
-    text-align: center !important;
+    font-size: 12px;
+    color: #bec1d4;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    text-align: center;
   }
-
   .ticket-info-value {
-    font-size: 18px !important;
-    font-weight: bold !important;
-    color: #ffffff !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin: 0 !important;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+
+    .coin-icon {
+      margin-right: 4px;
+    }
   }
 }

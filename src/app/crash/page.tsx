@@ -7,12 +7,14 @@ import {
   CrashContextProvider,
   useCrashContext,
 } from "@/contexts/CrashContext/CrashContext";
-import socket from "@/config/socket";
 
 import "@/app/crash/page.scss";
 import Head from "next/head";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const CrashPage = () => {
+  const { socket } = useSocketContext();
+
   const { round } = useCrashContext();
   useEffect(() => {
     socket.emit("game:crash:getLastRoundInfo");

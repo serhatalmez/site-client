@@ -17,8 +17,8 @@ import {
   placeBet as placePlinkoBet,
 } from "@/features/plinko/domain";
 import { EPlinkoMode } from "@/features/plinko/constants";
-import socket from "@/config/socket";
-import { useAppContext } from "../AppContext";
+import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppContext } from "@/contexts/AppContext";
 
 const PlinkoContext = createContext<IPlinkoContextProps>({
   bet: null,
@@ -40,6 +40,7 @@ const PlinkoContext = createContext<IPlinkoContextProps>({
 });
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { socket } = useSocketContext();
   const { me, isSiteLoading } = useAppContext();
 
   const [bet, setBet] = useState<IBetResponse | null>(null);

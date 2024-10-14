@@ -8,9 +8,11 @@ import { InventoryPage } from "@/app/upgrader/components/Market";
 
 import "@/app/upgrader/page.scss";
 import { UpgraderContextProvider } from "@/contexts/UpgraderContext/UpgraderContext";
-import socket from "@/config/socket";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const UpgraderPage: React.FC = () => {
+  const { socket } = useSocketContext();
+
   useEffect(() => {
     socket.emit("game:upgrader:getLastRoundsInfo");
   }, []);

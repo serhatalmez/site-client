@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useCallback, useEffect, useMemo, useState} from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
@@ -30,16 +30,18 @@ const Game = ({
   useRoundElapseTime,
 }: IGameProps) => {
   const { me } = useAppContext();
-  const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>({});
+  const [userItems, setUserItems] = useState<{ [key: string]: ICaseSkin[] }>(
+    {}
+  );
   const goldDummyItem: ICaseSkin = {
-      odds: 0,
-      ticketEnd: 0,
-      ticketStart: 0,
-      id: -1,
-      name: "Gold",
-      imageUrl: "/assets/img/games/cases/gold.png",
-      rarity: "rare",
-      price: 0,
+    odds: 0,
+    ticketEnd: 0,
+    ticketStart: 0,
+    id: -1,
+    name: "Gold",
+    imageUrl: "/assets/img/games/cases/gold.png",
+    rarity: "rare",
+    price: 0,
   };
 
   const usersWithSlots = Array.from(
@@ -49,14 +51,13 @@ const Game = ({
 
   const useIsRolling = useMemo(() => {
     let rolling: boolean;
-    console.log('round elapse time', useRoundElapseTime, roundDuration);
+    console.log("round elapse time", useRoundElapseTime, roundDuration);
     if (roundDuration === 20000) {
-      console.log('ROUND IS GOLDEN');
+      console.log("ROUND IS GOLDEN");
       if (useRoundElapseTime >= 10000) {
         rolling = true;
-      } else  {
+      } else {
         rolling = false;
-
       }
     } else {
       if (useRoundElapseTime >= 1000) {
@@ -65,7 +66,7 @@ const Game = ({
         rolling = false;
       }
     }
-    return rolling
+    return rolling;
   }, [currentRound, useRoundElapseTime, roundDuration]);
 
   // const generateItems = (seed: string, userIndex: number) => {
@@ -97,117 +98,125 @@ const Game = ({
   //         }));
   //     });
   // }, [currentRound]);
- //
- // useEffect(() => {
- //    console.log('userItems', userItems);
- //  }, [userItems]);
+  //
+  // useEffect(() => {
+  //    console.log('userItems', userItems);
+  //  }, [userItems]);
 
-    const generateItems = useMemo(() => {
-        const itemsForUsers: { [key: string]: ICaseSkin[] } = {};
-         const totalTickets = currentCrate.items.reduce(
-                (sum, item) => sum + (item.ticketEnd - item.ticketStart),
-                0
+  const generateItems = useMemo(() => {
+    const itemsForUsers: { [key: string]: ICaseSkin[] } = {};
+    const totalTickets = currentCrate.items.reduce(
+      (sum, item) => sum + (item.ticketEnd - item.ticketStart),
+      0
+    );
+
+    usersWithSlots.forEach((user, userIndex) => {
+      const seed = `${id}-${currentCrate}-${userIndex}`;
+      const rng = seedrandom(seed);
+      const randomWinningNumber = rng();
+
+      if (user.id && user.drops) {
+        const dropIndex = user.drops.findIndex(
+          (_, index) => index === currentRound
         );
 
-        usersWithSlots.forEach((user, userIndex) => {
-            const seed = `${id}-${currentCrate}-${userIndex}`;
-            const rng = seedrandom(seed);
-            const randomWinningNumber = rng();
+        if (dropIndex !== -1) {
+          itemsForUsers[user.id] = Array.from(
+            { length: numberOfItems },
+            (_, i) => {
+              let cumulativeWeight = 0;
+              const randomNumber =
+                i === winningTile ? randomWinningNumber : rng();
 
-            if (user.id && user.drops) {
-                const dropIndex = user.drops.findIndex((_, index) => index === currentRound);
+              for (const item of currentCrate.items) {
+                cumulativeWeight +=
+                  (item.ticketEnd - item.ticketStart) / totalTickets;
 
-                if (dropIndex !== -1) {
-                    itemsForUsers[user.id] = Array.from({ length: numberOfItems }, (_, i) => {
-                        let cumulativeWeight = 0;
-                        const randomNumber = i === winningTile ? randomWinningNumber : rng();
-
-                        for (const item of currentCrate.items) {
-                            cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
-
-                            if (randomNumber <= cumulativeWeight) {
-                                if (i === winningTile) {
-                                    return drops[userIndex][dropIndex].price > currentCrate.price * MULTIPLIER
-                                        ? goldDummyItem
-                                        : drops[userIndex][dropIndex];
-                                } else {
-                                    return item.price > currentCrate.price * MULTIPLIER ? goldDummyItem : item;
-                                }
-                            }
-                        }
-
-                        return currentCrate.items[0];
-                    });
+                if (randomNumber <= cumulativeWeight) {
+                  if (i === winningTile) {
+                    return drops[userIndex][dropIndex].price >
+                      currentCrate.price * MULTIPLIER
+                      ? goldDummyItem
+                      : drops[userIndex][dropIndex];
+                  } else {
+                    return item.price > currentCrate.price * MULTIPLIER
+                      ? goldDummyItem
+                      : item;
+                  }
                 }
-            }
-        });
+              }
 
-        return itemsForUsers;
-    }, [currentRound])
+              return currentCrate.items[0];
+            }
+          );
+        }
+      }
+    });
+
+    return itemsForUsers;
+  }, [currentRound]);
 
   useEffect(() => {
-      if (useIsEnded || !currentCrate || !useRoundElapseTime) return
-            // const itemsForUsers: { [key: string]: ICaseSkin[] } = {};
-            //  const totalTickets = currentCrate.items.reduce(
-            //         (sum, item) => sum + (item.ticketEnd - item.ticketStart),
-            //         0
-            // );
-            //
-            // usersWithSlots.forEach((user, userIndex) => {
-            //     const seed = `${id}-${currentCrate}-${userIndex}`;
-            //     const rng = seedrandom(seed);
-            //     const randomWinningNumber = rng();
-            //
-            //     if (user.id && user.drops) {
-            //         const dropIndex = user.drops.findIndex((_, index) => index === currentRound);
-            //
-            //         if (dropIndex !== -1) {
-            //             itemsForUsers[user.id] = Array.from({ length: numberOfItems }, (_, i) => {
-            //                 let cumulativeWeight = 0;
-            //                 const randomNumber = i === winningTile ? randomWinningNumber : rng();
-            //
-            //                 for (const item of currentCrate.items) {
-            //                     cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
-            //
-            //                     if (randomNumber <= cumulativeWeight) {
-            //                         if (i === winningTile) {
-            //                             return drops[userIndex][dropIndex].price > currentCrate.price * MULTIPLIER
-            //                                 ? goldDummyItem
-            //                                 : drops[userIndex][dropIndex];
-            //                         } else {
-            //                             return item.price > currentCrate.price * MULTIPLIER ? goldDummyItem : item;
-            //                         }
-            //                     }
-            //                 }
-            //
-            //                 return currentCrate.items[0];
-            //             });
-            //         }
-            //     }
-            // });
-            //
-            // setUserItems(itemsForUsers);
+    if (useIsEnded || !currentCrate || !useRoundElapseTime) return;
+    // const itemsForUsers: { [key: string]: ICaseSkin[] } = {};
+    //  const totalTickets = currentCrate.items.reduce(
+    //         (sum, item) => sum + (item.ticketEnd - item.ticketStart),
+    //         0
+    // );
+    //
+    // usersWithSlots.forEach((user, userIndex) => {
+    //     const seed = `${id}-${currentCrate}-${userIndex}`;
+    //     const rng = seedrandom(seed);
+    //     const randomWinningNumber = rng();
+    //
+    //     if (user.id && user.drops) {
+    //         const dropIndex = user.drops.findIndex((_, index) => index === currentRound);
+    //
+    //         if (dropIndex !== -1) {
+    //             itemsForUsers[user.id] = Array.from({ length: numberOfItems }, (_, i) => {
+    //                 let cumulativeWeight = 0;
+    //                 const randomNumber = i === winningTile ? randomWinningNumber : rng();
+    //
+    //                 for (const item of currentCrate.items) {
+    //                     cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
+    //
+    //                     if (randomNumber <= cumulativeWeight) {
+    //                         if (i === winningTile) {
+    //                             return drops[userIndex][dropIndex].price > currentCrate.price * MULTIPLIER
+    //                                 ? goldDummyItem
+    //                                 : drops[userIndex][dropIndex];
+    //                         } else {
+    //                             return item.price > currentCrate.price * MULTIPLIER ? goldDummyItem : item;
+    //                         }
+    //                     }
+    //                 }
+    //
+    //                 return currentCrate.items[0];
+    //             });
+    //         }
+    //     }
+    // });
+    //
+    // setUserItems(itemsForUsers);
 
-            // console.log('itemsForUsers', itemsForUsers);
-      // console.log(usersWithSlots);
-      // console.log(drops)
-      // console.log(currentCrate)
-      //
-      // console.log('itemsForUsers', itemsForUsers);
-      //
-
-
+    // console.log('itemsForUsers', itemsForUsers);
+    // console.log(usersWithSlots);
+    // console.log(drops)
+    // console.log(currentCrate)
+    //
+    // console.log('itemsForUsers', itemsForUsers);
+    //
 
     // console.log('regeneratedItems', regeneratedItems);
-      console.log('currentRound', currentRound);
-        console.log('currentCrate', currentCrate);
-        console.log('useIsEnded', useIsEnded);
-        setUserItems(generateItems);
+    console.log("currentRound", currentRound);
+    console.log("currentCrate", currentCrate);
+    console.log("useIsEnded", useIsEnded);
+    setUserItems(generateItems);
   }, [useIsRolling]);
 
   return (
     <div className={`battle-game mode-${slots}`}>
-      { usersWithSlots.map((user, index) => (
+      {usersWithSlots.map((user, index) => (
         <React.Fragment key={`spinner-${index}-${useIsRolling}`}>
           <Spinner
             battleId={id}
@@ -217,16 +226,18 @@ const Game = ({
             isSelf={users[0]?.id === me?.id}
             seat={index}
             isRolling={useIsRolling}
-            // currentCrate={currentCrate}
+            currentCrate={currentCrate.id}
             joinPrice={joinPrice}
             useIsEnded={useIsEnded}
             elapsed_time={useRoundElapseTime}
             winning_item={
-              drops[index] && useIsRolling ? drops[index][currentCrate] : undefined
+              drops[index] && useIsRolling
+                ? drops[index][currentCrate.id]
+                : undefined
             }
             winningTile={winningTile}
             numberOfItems={numberOfItems}
-            // isRollingSecond={elapsed_time >= SECOND_SPIN_DELAY}
+            isRollingSecond={0 >= SECOND_SPIN_DELAY}
           />
         </React.Fragment>
       ))}
@@ -253,7 +264,7 @@ interface IGameProps {
   currentCrate: ICase;
   joinPrice: number;
   useIsEnded: boolean;
-  drops: ICaseSkin[];
+  drops: ICaseSkin[][];
   MULTIPLIER: number;
   useRoundElapseTime: number;
   roundDuration: number;

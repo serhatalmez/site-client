@@ -21,10 +21,9 @@ import {
   verifyTwoFactor as verifyTwoFactorDomain,
 } from "@/features/user/domain";
 
-import socket from "@/config/socket";
-
 import { isBrowser } from "@/utils/isBrowser";
 import { Sounds } from "./constants";
+import { useSocketContext } from "../SocketContext";
 
 const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
@@ -35,6 +34,8 @@ const AppContextProvider = ({
   children: React.ReactNode;
   fontFamily: string;
 }) => {
+  const { socket } = useSocketContext();
+
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
