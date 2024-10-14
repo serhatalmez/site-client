@@ -12,6 +12,7 @@ import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { RestrictionPage } from "@/components/RestrictionPage";
+import { RegionalBan } from "@/components/RegionalBan/RegionalBan";
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-family",
@@ -33,6 +34,7 @@ export default function RootLayout({
       <SocketContextProvider>
         <AppContextProvider fontFamily={montserrat.style.fontFamily}>
           <RestrictionPage />
+          <RegionalBan />
           <ModalContextProvider>
             <body className={montserrat.variable}>
               <Modals />
