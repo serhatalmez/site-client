@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Image from "next/image";
 import { EMessageType, IChatMessage } from "@/features/chat/types";
 import { EUserRoles } from "@/features/user/types";
@@ -10,7 +10,7 @@ import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { TipUser } from "@/components/Sidebar/Chat/TipUser";
 import { BlockUser } from "@/components/Sidebar/Chat/BlockUser";
-
+import { emojis } from "@/constants/emojis";
 interface ChatMessageProps {
   message: IChatMessage;
   isMention?: boolean;
@@ -57,6 +57,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     setIsExpanded(false);
   };
   const { toggleModal } = useModalContext();
+
+  const messageWithEmojis = message.message.replace(
+    /:(\w+):/g,
+    (match: any, emojiKey: any) => {
+      const emoji = emojis.find((e) => e.key === emojiKey);
+      if (!emoji) return match;
+      return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
+    });
 
   return (
     <div
@@ -110,7 +118,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           {message.type === EMessageType.SYSTEM && <span>### System ###</span>}
         </div>
         <div className="saying-container">
-          <div className="saying">{message.message}</div>
+          <div className="saying" dangerouslySetInnerHTML={{ __html: messageWithEmojis }} />
         </div>
         {isExpanded && message.type === EMessageType.USER && (
           <div className="user-options">
