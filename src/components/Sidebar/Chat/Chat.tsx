@@ -53,6 +53,10 @@ const Chat = () => {
     setMentionedUser(null);
   }, [inputContent, onSendMessage]);
 
+  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
+  }, []);
+
   const MemoizedChatRain = useMemo(
     () => (
       <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
@@ -92,7 +96,7 @@ const Chat = () => {
 
           {MemoizedChatRain}
 
-          {isEmojisOpen && <ChatEmoji />}
+          {isEmojisOpen && <ChatEmoji insertEmoji={handleEmojiInsert} />}
 
           <ChatInput
             inputContent={inputContent}
