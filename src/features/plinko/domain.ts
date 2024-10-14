@@ -2,8 +2,14 @@ import { api } from "@/config/api";
 
 import { APIResponse } from "@/types/api";
 
-import { IBetResponse, IGetRoundResponse } from "@/features/plinko/types";
-import { EPlinkoMode } from "./constants";
+import {
+  IBetResponse,
+  IClaimPayout,
+  IGetRoundResponse,
+  IUserLastRoundsResponse,
+} from "@/features/plinko/types";
+
+import { EPlinkoMode } from "@/features/plinko/constants";
 
 const placeBet = async (
   amount: number,
@@ -24,20 +30,38 @@ const getRound = async () => {
     .data;
 };
 
-const saveRound = async (
-  x: number,
-  y: number,
-  rows: number,
-  payoutIndex: number
-) => {
+const getLastRounds = async () => {
   return (
-    await api.post<APIResponse<{ yes: boolean }>>("plinko/save-round", {
-      x,
-      y,
-      rows,
-      payoutIndex,
+    await api.get<APIResponse<IUserLastRoundsResponse>>(
+      "plinko/get-last-rounds"
+    )
+  ).data;
+};
+
+const claimPayout = async (serverSeed: string, publicSeed: string) => {
+  return (
+    await api.post<APIResponse<IClaimPayout>>("plinko/claim-payout", {
+      serverSeed,
+      publicSeed,
     })
   ).data;
 };
 
-export { placeBet, getRound, saveRound };
+// ! USED FOR SIMULATING SAVING SIMULATED BALLS
+// const saveRound = async (
+//   x: number,
+//   y: number,
+//   rows: number,
+//   payoutIndex: number
+// ) => {
+//   return (
+//     await api.post<APIResponse<{ yes: boolean }>>("plinko/save-round", {
+//       x,
+//       y,
+//       rows,
+//       payoutIndex,
+//     })
+//   ).data;
+// };
+
+export { placeBet, getRound, getLastRounds, claimPayout };
