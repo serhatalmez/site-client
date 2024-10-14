@@ -11,9 +11,9 @@ const verifiers: Verifier[] = [
 When a new round starts, our server creates a random seed. We immediately create a hash of this seed and share it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
 Next, we wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the roulette spin.<br /><br />
 In our roulette game:<br />
+• Number 0 is gold <br />
 • Numbers 1 to 7 are red<br />
-• Numbers 8 to 14 are black<br />
-• Number 15 is gold`,
+• Numbers 8 to 14 are black<br />`,
     iframe:
       '<iframe  scrolling="no" title="Untitled" src="https://codepen.io/zntj/embed/RwXKVNZ?default-tab=js%2Cresult&theme-id=dark" loading="lazy">\
 </iframe>',
