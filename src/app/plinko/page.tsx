@@ -7,12 +7,14 @@ import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
 
 import "@/app/plinko/page.scss";
 import { useEffect } from "react";
-import socket from "@/config/socket";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const Plinko = () => {
+  const { socket } = useSocketContext();
+
   useEffect(() => {
     socket.emit("game:plinko:getLastRoundsInfo");
-  }, []);
+  }, [socket]);
 
   return (
     <PlinkoContextProvider>

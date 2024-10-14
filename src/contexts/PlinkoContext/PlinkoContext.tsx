@@ -9,8 +9,8 @@ import { IBetResponse, IRoundResponse } from "@/features/plinko/types";
 
 import { getRound, placeBet as placePlinkoBet } from "@/features/plinko/domain";
 import { EPlinkoMode } from "@/features/plinko/constants";
-import socket from "@/config/socket";
 import { Ball } from "@/app/plinko/components/types/Ball";
+import { useSocketContext } from "../SocketContext";
 
 const PlinkoContext = createContext<IPlinkoContextProps>({
   bet: null,
@@ -26,6 +26,8 @@ const PlinkoContext = createContext<IPlinkoContextProps>({
 });
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { socket } = useSocketContext();
+
   const [bet, setBet] = useState<IBetResponse | null>(null);
   const [hashedServerSeed, setHashedServerSeed] = useState("");
   const [history, setHistory] = useState<IRoundResponse[]>([]);
@@ -79,7 +81,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.off("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
       socket.on("game:plinko:endRound", handleEndRound);
     };
-  }, []);
+  }, [socket]);
 
   return (
     <PlinkoContext.Provider
