@@ -215,17 +215,18 @@ const Battle = ({ id }: { id: string }) => {
                 height={16}
                 alt="coins"
               />
-              {/*<span className="gradient-primary">{battle.joinCost}</span>*/}
+              <span className="gradient-primary">{battle?.joinCost}</span>
             </span>
             <span>join cost</span>
           </div>
         </div>
         <div>
-          {/*<Cases*/}
-          {/*    battle={{currentRound: currentRound, cases: battle?.cases ? battle.cases : []}}*/}
-          {/*    currentCrate={currentRound}*/}
-          {/*    selector={false}*/}
-          {/*/>*/}
+          <Cases
+              battle={{currentRound: currentRound, cases: battle?.cases ? battle.cases : []}}
+              // currentCrate={currentRound}
+              currentRound={currentRound}
+              selector={false}
+          />
         </div>
         <div className="extras">
           <span>BATTLE - {battle?.id}</span>

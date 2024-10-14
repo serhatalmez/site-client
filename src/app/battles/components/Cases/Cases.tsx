@@ -4,8 +4,8 @@ import { ICase } from "@/features/battles/types";
 import "@/app/battles/components/Cases/Cases.scss";
 import { motion } from "framer-motion";
 
-const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
-    let cumulativeIndex = 0;
+const Cases = ({ battle, selector, currentRound }: ICasesProps) => {
+    let cumulativeIndex = 0
 
     return (
         <div className="cases">
@@ -13,19 +13,19 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
                 <div
                     className="selector"
                     style={{
-                        transform: `translateX(${(84 + 1) * currentCrate}px)`,
+                        transform: `translateX(${(84 + 1) * currentRound}px)`,
                     }}
                 ></div>
             )}
             <div className="cases-holder-wrapper" >
                 <motion.div
                     initial={{ x: 0 }}
-                    animate={{ x: currentCrate > 2 ? -86 * (currentCrate - 2) : 0 }}
+                    animate={{ x: currentRound > 2 ? -86 * (currentRound - 2) : 0 }}
                     transition={{ duration: 0.5 }}
                     className="cases-holder"
                 >
                     {battle.cases.map((battleCase, index) => {
-                        const isActive = currentCrate >= cumulativeIndex && currentCrate < cumulativeIndex + (battleCase.amount ?? 0);
+                        const isActive = currentRound >= cumulativeIndex && currentRound < cumulativeIndex + (battleCase.amount ?? 0);
                         const caseElements = Array.from({ length: battleCase.amount ?? 0 }).map((_, subIndex) => (
                             <div
                                 className={`scoped-case ${isActive ? "active" : ""}`}
@@ -65,7 +65,7 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
             </div>
             <div className="cases-amount">
                 <span className="gradient-primary">
-                    {currentCrate + 1}/{battle.cases.reduce((acc, curr) => acc + (curr.amount ?? 0), 0)}
+                    {currentRound + 1}/{battle.cases.reduce((acc, curr) => acc + (curr.amount ?? 0), 0)}
                 </span>
                 <Image
                     src="/assets/img/games/battles/polygon.svg"
@@ -79,11 +79,8 @@ const Cases = ({ battle, selector, currentCrate }: ICasesProps) => {
 };
 
 interface ICasesProps {
-    battle: {
-        currentRound: number;
-        cases: ICase[];
-    };
-    currentCrate: number;
+    cases: [];
+    currentRound: number;
     selector: boolean;
 }
 
