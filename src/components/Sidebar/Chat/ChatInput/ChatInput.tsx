@@ -121,7 +121,7 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
             <div className="online">
               <div></div>
             </div>
-            <span className="counter">1,424</span>
+            <span className="counter">{onlineCount}</span>
           </div>
         </button>
         <div className="input-area">

@@ -36,7 +36,7 @@ const Chat = () => {
     if (!isPaused) {
       scrollToBottom();
     }
-  }, [messages]);
+  }, [isPaused, messages]);
 
   const handleMention = useCallback((username: string) => {
     setMentionedUser(username);
