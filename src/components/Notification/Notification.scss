@@ -7,11 +7,13 @@
   display: flex;
   justify-content: flex-end;
   align-items: flex-end;
+  flex-direction: column;
+  bottom: 0;
   padding: 3rem;
   z-index: 5000;
+  gap: .5rem;
 
-  @media (min-width: 640px) {
-    justify-content: center;
+  @media (max-width: $screen-toggle-mobile) {
     margin: 0 auto;
   }
 }

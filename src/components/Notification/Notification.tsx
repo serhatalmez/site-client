@@ -5,37 +5,39 @@ import { useNotificationContext } from "@/contexts/NotificationContext";
 import "@/components/Notification/Notification.scss";
 import { Button } from "../Button";
 import { useEffect, useState } from "react";
+import type { Notification } from "@/contexts/NotificationContext/types";
 
 const Notification = () => {
-  const { clearNotification, notification } = useNotificationContext();
-  const [timerWidth, setTimerWidth] = useState<number>(0);
+  const { clearNotification, notifications } = useNotificationContext();
 
-  useEffect(() => {
-    const updateTimer = () => {
-      if (notification.expiresAtMs && notification.timeoutMs) {
-        const currentTime = Date.now();
+  const SingleNotification = ({ notification }: { notification: Notification }) => {
+    const [timerWidth, setTimerWidth] = useState<number>(0);
 
-        let diff = notification.expiresAtMs - currentTime;
-        if (diff < 0) diff = 0;
+    useEffect(() => {
+      const updateTimer = () => {
+        if (notification.expiresAtMs && notification.timeoutMs) {
+          const currentTime = Date.now();
 
-        setTimerWidth(
-          parseFloat(((diff / notification.timeoutMs) * 100).toFixed(2))
-        );
+          let diff = notification.expiresAtMs - currentTime;
+          if (diff < 0) diff = 0;
 
-        if (diff <= 0) {
-          setTimerWidth(0);
+          setTimerWidth(
+            parseFloat(((diff / notification.timeoutMs) * 100).toFixed(2))
+          );
+
+          if (diff <= 0) {
+            setTimerWidth(0);
+          }
+
+          requestAnimationFrame(updateTimer);
         }
+      };
 
-        requestAnimationFrame(updateTimer);
-      }
-    };
+      updateTimer();
+    }, [notification]);
 
-    updateTimer();
-  }, [notification]);
-
-  return (
-    notification.message && (
-      <div className="message-container">
+    return (
+      notification.message && (
         <div className="message-inner-container">
           <div
             className={`notification-overlay notification-message ${notification.type}`}
@@ -107,16 +109,23 @@ const Notification = () => {
                   </p>
                   <p className="message-body">{notification.message}</p>
                 </div>
-                <Button size="small" onClick={clearNotification}>
+                <Button size="small" onClick={() => clearNotification(notification)}>
                   X
                 </Button>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    )
-  );
+      ));
+  };
+
+  return (
+    <div className="message-container">
+      {notifications.map((notification) => (
+        <SingleNotification key={notification.message} notification={notification} />
+      ))}
+    </div>
+  )
 };
 
 export { Notification };

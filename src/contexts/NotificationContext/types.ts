@@ -5,13 +5,13 @@ interface SetNotification {
 }
 
 interface Notification extends SetNotification {
-  expiresAtMs?: number;
+  expiresAtMs: number;
 }
 
 interface INotificationContextProps {
-  notification: Notification;
+  notifications: Notification[];
   setNewNotification: (notification: SetNotification) => void;
-  clearNotification: () => void;
+  clearNotification: (notification?: Notification) => void;
 }
 
 export type { INotificationContextProps, SetNotification, Notification };

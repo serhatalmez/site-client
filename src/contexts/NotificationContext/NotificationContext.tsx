@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, use, useContext, useEffect, useState } from "react";
 
 import {
   INotificationContextProps,
@@ -8,10 +8,12 @@ import {
   SetNotification,
 } from "@/contexts/NotificationContext/types";
 
+import { useSocketContext } from "../SocketContext";
+
 const NotificationContext = createContext<INotificationContextProps>({
-  notification: { message: null, type: "success" },
-  setNewNotification: () => {},
-  clearNotification: () => {},
+  notifications: [],
+  setNewNotification: () => { },
+  clearNotification: () => { },
 });
 
 const NotificationContextProvider = ({
@@ -19,37 +21,63 @@ const NotificationContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const [notification, setNotification] = useState<Notification>({
-    message: null,
-    type: "success",
-    timeoutMs: 3000,
-  });
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const { socket } = useSocketContext();
+  useEffect(() => {
+    notifications.forEach((notification) => {
+      if (notification.message && notification.timeoutMs) {
+        setTimeout(() => {
+          clearNotification(notification);
+        }, notification.timeoutMs);
+      }
+    });
+  }, [notifications]);
 
   useEffect(() => {
-    if (notification.message && notification.timeoutMs) {
-      setTimeout(() => {
-        clearNotification();
-      }, notification.timeoutMs);
-    }
-  }, [notification]);
+    socket.on("system:notifications:send", setNewNotification);
+
+    setNewNotification({
+      message: "Welcome to the site!",
+      type: "info",
+      timeoutMs: 5000,
+    });
+
+    setNewNotification({
+      message: "Welcome to the site2!",
+      type: "info",
+      timeoutMs: 10000,
+    });
+
+    setNewNotification({
+      message: "Welcome to the site3!",
+      type: "info",
+      timeoutMs: 15000,
+    });
+  }, []);
 
   const setNewNotification = (notification: SetNotification) => {
-    setNotification({
+    setNotifications((notifications) => [...notifications, {
       ...notification,
-      expiresAtMs: notification.timeoutMs
-        ? Date.now() + notification.timeoutMs
-        : undefined,
-    });
+      expiresAtMs: Date.now() + (notification.timeoutMs || 0),
+    }]);
   };
 
-  const clearNotification = () => {
-    setNotification({ message: null, type: "success" });
-  };
+  const clearNotification = (notification?: Notification) => {
+    if (notification) {
+      setNotifications(notifications.filter((n) => n !== notification));
+    } else {
+      setNotifications([]);
+    }
+  }
+
+  useEffect(() => {
+    console.log(notifications);
+  }, [notifications]);
 
   return (
     <NotificationContext.Provider
       value={{
-        notification,
+        notifications,
         setNewNotification,
         clearNotification,
       }}
