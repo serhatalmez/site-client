@@ -222,8 +222,8 @@ const Battle = ({ id }: { id: string }) => {
         </div>
         <div>
           <Cases
-              battle={{currentRound: currentRound, cases: battle?.cases ? battle.cases : []}}
-              // currentCrate={currentRound}
+              battle={{ cases: battle?.cases ? battle.cases : []}}
+        
               currentRound={currentRound}
               selector={false}
           />
@@ -266,6 +266,7 @@ const Battle = ({ id }: { id: string }) => {
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
           useIsEnded={useIsEnded as boolean}
+          goldenSpin={false}
           MULTIPLIER={MULTIPLIER}
         />
       )}

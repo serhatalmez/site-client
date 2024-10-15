@@ -6,7 +6,7 @@ import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import "@/app/battles/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
-import {Simulate} from "react-dom/test-utils";
+import { Simulate } from "react-dom/test-utils";
 import drop = Simulate.drop;
 
 const Game = ({
@@ -22,18 +22,18 @@ const Game = ({
   roundDuration,
   currentRound,
   useRoundElapseTime,
-  goldenSpin
+  goldenSpin,
 }: IGameProps) => {
   const { me } = useAppContext();
 
   const userItems = useMemo(() => {
-    let currentRoundDrops = []
+    let currentRoundDrops: ICaseSkin[] = [];
     users.map((user, index) => {
-      currentRoundDrops.push(drops[index][currentRound])
-    })
+      currentRoundDrops.push(drops[index][currentRound]);
+    });
 
-    return currentRoundDrops
-  },  [drops, currentRound, users])
+    return currentRoundDrops;
+  }, [drops, currentRound, users]);
 
   const goldDummyItem: ICaseSkin = {
     odds: 0,
@@ -52,8 +52,8 @@ const Game = ({
   ) as IBattleUser[];
 
   const getDrops = (index: number) => {
-    return drops[index][currentRound]
-  }
+    return drops[index][currentRound];
+  };
 
   useEffect(() => {
     // console.log(userItems[2])
