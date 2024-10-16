@@ -19,30 +19,31 @@ import {
 import { EPlinkoMode } from "@/features/plinko/constants";
 import { useSocketContext } from "@/contexts/SocketContext";
 import { useAppContext } from "@/contexts/AppContext";
+import { errorsMap } from "@/utils/errorsMapper";
+import toast from "react-hot-toast";
 
 const PlinkoContext = createContext<IPlinkoContextProps>({
   bet: null,
   socialBalls: true,
-  setSocialBalls: () => {},
-  updateUserHistory: () => {},
-  updateHistory: () => {},
+  setSocialBalls: () => { },
+  updateUserHistory: () => { },
+  updateHistory: () => { },
   history: [],
   userHistory: [],
   socialBallRound: null,
   hashedServerSeed: "",
   betAmount: 0,
-  setBetAmount: () => {},
+  setBetAmount: () => { },
   mode: EPlinkoMode.EASY,
-  setMode: () => {},
+  setMode: () => { },
   rows: 16,
-  setRows: () => {},
+  setRows: () => { },
   placeBet: async () => ({} as IBetResponse),
 });
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { socket } = useSocketContext();
   const { me, isSiteLoading } = useAppContext();
-
   const [bet, setBet] = useState<IBetResponse | null>(null);
   const [socialBalls, setSocialBalls] = useState(true);
   const [hashedServerSeed, setHashedServerSeed] = useState("");
@@ -57,12 +58,11 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const placeBet = async () => {
     const response = await placePlinkoBet(betAmount, rows, mode);
-
     if (response.success) {
       setBet(response.data);
+      return response.data;
     }
-
-    return response.data;
+    return {} as IBetResponse;
   };
 
   useEffect(() => {

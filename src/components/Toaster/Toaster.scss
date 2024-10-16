@@ -1,28 +1,15 @@
 @import "@/styles/_variables.scss";
 
-.message-container {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  flex-direction: column;
-  bottom: 0;
-  padding: 3rem;
-  z-index: 5000;
-  gap: .5rem;
-
-  @media (max-width: $screen-toggle-mobile) {
-    margin: 0 auto;
-  }
+.notification-toaster {
+   pointer-events: none;
 }
+
 
 .message-inner-container {
   display: flex;
-  width: 100%;
   flex-direction: column;
   align-items: flex-end;
+  width: 24rem;
 }
 
 .notification-overlay {
