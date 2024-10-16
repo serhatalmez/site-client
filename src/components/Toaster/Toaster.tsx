@@ -21,13 +21,7 @@ const Toaster = () => {
       }}
     >
       {(t) => {
-        const duration = t.duration || 5000;
         const type = t.type === "blank" ? "info" : t.type;
-
-        if (t.duration) {
-          const timePassed = Date.now() - t.createdAt;
-          timerWidth = (timePassed / duration) * 10;
-        }
 
         return (
           <div className="message-inner-container">
