@@ -23,7 +23,7 @@ import { numberToColor } from "@/utils/numberToColor";
 
 const BetContainer = () => {
   const { me } = useAppContext();
-  const { round, placeBet } = useRouletteContext();
+  const { round, placeBet, betAmount } = useRouletteContext();
 
   const [winningColor, setWinningColor] = useState<string>("");
 
@@ -69,6 +69,7 @@ const BetContainer = () => {
               <Button
                 onClick={() => placeBet(color)}
                 className={`roulette roulette-${color.toLowerCase()}`}
+                disabled={round.state !== ERouletteStates.PREPARATION || !betAmount || betAmount <= 0}
               >
                 <div className="color">
                   <Image

@@ -42,7 +42,9 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         </div>
       </div>
       <div className="scoped-class-plinko-bets-bottom">
-        <Button onClick={placeBet} type="roulette-black">
+        <Button onClick={placeBet} type="roulette-black"
+          disabled={!betAmount || betAmount <= 0}
+        >
           PLACE BET
         </Button>
       </div>
