@@ -1,0 +1,81 @@
+"use client";
+
+import "@/components/Modals/SelfBan/SelfBan.scss";
+import { useEffect, useState } from "react";
+import { Modal } from "@/components/Modal";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { Button } from "@/components/Button";
+import Image from "next/image";
+
+const SelfBan = () => {
+  const { openedModals, toggleModal, data } = useModalContext();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [duration, setDuration] = useState<number>(0);
+  useEffect(() => {
+    if (!openedModals.SELFBAN) return;
+
+    const fetchData = async () => {
+      setIsLoading(true);
+
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 1000); // Simulate loading
+    };
+
+    fetchData();
+  }, [openedModals.SELFBAN]);
+
+  return (
+    <Modal
+      className="scoped-class-modal-enable-selfban"
+      isOpen={openedModals.SELFBAN === true}
+      onClose={() => toggleModal(EModalType.SELFBAN, "close")}
+      showHeader={false}
+    >
+      <div className="selfban-modal-content">
+        <div className="selfban-header">
+          <div className="icon-wrapper">
+            <span>TAKE A BREAK</span>
+          </div>
+          <div className="header-buttons">
+            <Button
+              className="close-mark"
+              onClick={() => toggleModal(EModalType.SELFBAN, "close")}
+            >
+              <Image
+                src="/assets/img/modal/cashier/crypto/close-mark.svg"
+                alt=""
+                width={14}
+                height={14}
+              />
+            </Button>
+          </div>
+        </div>
+        <div className="selfban-content">
+          <p className="selfban-description">You will still have access to all of our other features, including the marketplace and bonuses.</p>
+          <div className="selfban-input-wrapper">
+            <div className="input-group gradient-border">
+              <label className="gradient-border">Duration</label>
+              <input
+                type="number"
+                placeholder="Enter days"
+                value={duration}
+                onChange={(e) => {
+                  setDuration(parseInt(e.target.value));
+                }}
+              />
+            </div>
+          </div>
+          <div className="button-wrapper">
+            <Button type="primary" size="large" disabled={isLoading}>
+              {isLoading ? "Loading" : "Confirm"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export { SelfBan };
