@@ -18,6 +18,7 @@ import {
   IRoundPreparation,
 } from "@/features/roulette/types";
 import { useSocketContext } from "../SocketContext";
+import { errorsMap } from "@/utils/errorsMapper";
 
 const RouletteContext = createContext<IRouletteContextProps>({
   round: {
@@ -39,8 +40,8 @@ const RouletteContext = createContext<IRouletteContextProps>({
     [ERouletteColors.GOLD]: 0,
   },
   betAmount: 0,
-  setBetAmount: () => {},
-  placeBet: () => {},
+  setBetAmount: () => { },
+  placeBet: () => { },
 });
 
 const RouletteContextProvider = ({

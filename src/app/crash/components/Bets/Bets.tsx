@@ -100,7 +100,9 @@ const CrashGameBets = () => {
         </div>
 
         {round.state !== "ROLLING" || !userHasBet() ? (
-          <Button className={`bet-place-cash-button`} onClick={placeBet}>
+          <Button className={`bet-place-cash-button`} onClick={placeBet}
+            disabled={!betAmount || betAmount <= 0}
+          >
             <span>PLACE BET</span>
           </Button>
         ) : (
