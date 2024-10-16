@@ -2,13 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-import toast, { Toaster as ToasterHot, ToastBar, resolveValue } from 'react-hot-toast';
+import toast, {
+  Toaster as ToasterHot,
+  ToastBar,
+  resolveValue,
+} from "react-hot-toast";
 
 import "@/components/Toaster/Toaster.scss";
 import { Button } from "@/components/Button/Button";
 
 const Toaster = () => {
-
   return (
     <ToasterHot
       position="bottom-right"
@@ -20,7 +23,6 @@ const Toaster = () => {
       {(t) => {
         const duration = t.duration || 5000;
         const type = t.type === "blank" ? "info" : t.type;
-        let timerWidth = 100;
 
         if (t.duration) {
           const timePassed = Date.now() - t.createdAt;
@@ -32,9 +34,7 @@ const Toaster = () => {
             <div
               className={`notification-overlay notification-message ${type}`}
             >
-              <div
-                className={`background-${type} notification-glowing`}
-              ></div>
+              <div className={`background-${type} notification-glowing`}></div>
 
               <div className="message-content">
                 <div className="message-header">
@@ -98,11 +98,9 @@ const Toaster = () => {
               </div>
             </div>
           </div>
-        )
-
+        );
       }}
     </ToasterHot>
-
   );
 };
 
