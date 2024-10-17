@@ -29,7 +29,6 @@ import { Button } from "@/components/Button";
 import { useBattleContext } from "@/contexts/BattleContext";
 import seedrandom from "seedrandom";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
-import { onUpdated } from "vue";
 // import anime from "animejs";
 
 type ISpinnerProps = {
@@ -222,7 +221,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [currentRound, useSpinnerElapsedTime]);
 
   useEffect(() => {
-    if (currentRound === -1) return;
+    if (currentRound === -1 || !winning_item || useSpinnerElapsedTime <= 1000)
+      return;
     console.log(useSpinnerElapsedTime);
     const totalDistance =
       (172 + gap) * winningTile +
@@ -263,7 +263,24 @@ const Spinner: React.FC<ISpinnerProps> = ({
     ];
 
     //@ts-ignore
-    animate(sequence, { duration: useSpinnerElapsedTime / 1000 });
+    const animation = animate(sequence, {
+      duration:
+        useSpinnerElapsedTime / 1000 - 3 <= 0
+          ? 0
+          : useSpinnerElapsedTime / 1000 - 3,
+    });
+
+    animation.then(() => {
+    });
+    setTimeout(() => {
+      setWinningItem(winning_item)
+    },       useSpinnerElapsedTime - 3000 <= 0
+        ? 0
+        : useSpinnerElapsedTime - 3000,)
+
+    setTimeout(() => {
+      setWinningItem(null)
+    }, useSpinnerElapsedTime)
   }, [generatedItems, currentRound, winning_item]);
 
   const onUpdate = (latest: any) => {
@@ -346,16 +363,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
-                        className="icon"
-                        width={72}
-                        height={72}
+                        className="icon-gold"
+                        width={128}
+                        height={128}
                       />
                     </>
                   )}
                   {winningItem &&
                     index === winningTile &&
                     winningItem.id !== -1 && (
-                      <motion.div id={`winning-item-${seat}`}>
+                      <motion.div
+                          id={`winning-item-${seat}`}
+                          initial={{ y: 0, opacity: 0}}
+                          animate={{ y: 40, opacity: 1}}
+                      >
                         <span>{winningItem.name}</span>
                         <span className="cost gradient-primary">
                           <ChipsIcon />
