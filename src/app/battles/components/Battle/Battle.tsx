@@ -147,7 +147,9 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle || currentRound === -1) return null;
     let crateSequence = []
     for (let crate of battle.cases) {
-      for (let i = 0; i < crate.amount; i++) {
+      if (!crate.amount) continue;
+
+      for (let i = 0; i < crate?.amount; i++) {
         crateSequence.push(crate)
       }
     }
@@ -269,6 +271,7 @@ const Battle = ({ id }: { id: string }) => {
           useIsEnded={useIsEnded as boolean}
           goldenSpin={false}
           eosBlockId={battle ? battle.eosBlockId : null}
+          MULTIPLIER={MULTIPLIER}
         />
       )}
       <div className={`drops-container drops-${useSlots}`}>
