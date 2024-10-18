@@ -1,26 +1,15 @@
 @import "@/styles/_variables.scss";
 
-.message-container {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
-  padding: 3rem;
-  z-index: 5000;
-
-  @media (min-width: 640px) {
-    justify-content: center;
-    margin: 0 auto;
-  }
+.notification-toaster {
+   pointer-events: none;
 }
+
 
 .message-inner-container {
   display: flex;
-  width: 100%;
   flex-direction: column;
   align-items: flex-end;
+  width: 24rem;
 }
 
 .notification-overlay {

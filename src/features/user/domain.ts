@@ -37,8 +37,13 @@ const verifyTwoFactor = async (otp: string) => {
     })
   ).data;
 };
+
 const blockUser = async (userId: string) => {
   return await api.post<APIResponse<boolean>>("user/me/blockUser", { userId });
+};
+
+const selfBan = async (duration: number) => {
+  return await api.post<APIResponse<boolean>>("user/me/self-ban", { banDuration: duration });
 };
 
 export {
@@ -49,4 +54,5 @@ export {
   enableTwoFactor,
   verifyTwoFactor,
   blockUser,
+  selfBan
 };

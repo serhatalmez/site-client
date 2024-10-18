@@ -5,10 +5,12 @@ import { EPlinkoMode } from "@/features/plinko/constants";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { Bets } from "@/app/plinko/components/Game/Bets";
-// import { saveRound } from "@/features/plinko/domain";
 import { useAppContext } from "@/contexts/AppContext";
-import { movePayoutDown } from "@/app/plinko/utils/movePayoutDown";
-import { lightUpPeg } from "@/app/plinko/utils/lightUpPeg";
+import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
+import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
+import Image from "next/image";
+import { Button } from "@/components/Button";
+import { IBetResponse } from "@/features/plinko/types";
 
 const multipliers = {
   [EPlinkoMode.EASY]: {
@@ -47,14 +49,26 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const { me, fontFamily, playSound } = useAppContext();
-  const { placeBet, bet, rows, mode } = usePlinkoContext();
+  const { fontFamily, playSound } = useAppContext();
+  const {
+    placeBet,
+    bet,
+    rows,
+    mode,
+    userHistory,
+    updateUserHistory,
+    updateHistory,
+    socialBalls,
+    setSocialBalls,
+    socialBallRound,
+  } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [engine, setEngine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
 
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
+  const previousBetRef = useRef<IBetResponse | null>(null);
 
   useEffect(() => {
     const width = window.innerWidth;
@@ -142,36 +156,6 @@ const Screen = () => {
       const x = index * pegSpacing + pegSpacing;
       const y = rows * pegSpacing + pegSpacing;
 
-      function createPayoutTexture(
-        text: string,
-        width: number,
-        height: number,
-        textColor: string,
-        backgroundColor: string
-      ) {
-        const canvas = document.createElement("canvas");
-
-        canvas.width = width;
-        canvas.height = height;
-
-        const ctx = canvas.getContext("2d");
-
-        if (!ctx) {
-          return "";
-        }
-
-        ctx.fillStyle = backgroundColor;
-        ctx.fillRect(0, 0, width, height);
-
-        ctx.fillStyle = textColor;
-        ctx.font = "bold 20px " + fontFamily;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(text, width / 2, height / 2);
-
-        return canvas.toDataURL();
-      }
-
       return Bodies.rectangle(x, y, pegSpacing - 5, 40, {
         isStatic: true,
         label: `payout-${index}`,
@@ -182,7 +166,8 @@ const Screen = () => {
               pegSpacing - 5,
               40,
               plinkoPayoutToColor(multiplier, 1),
-              plinkoPayoutToColor(multiplier, 0)
+              plinkoPayoutToColor(multiplier, 0),
+              fontFamily
             ),
             xScale: 1,
             yScale: 1,
@@ -222,199 +207,47 @@ const Screen = () => {
   }, [rows, mode]);
 
   useEffect(() => {
-    if (bet?.ticket.position && engine) {
-      const runBallAnimation = async () => {
-        // function createCircularImageTexture(imageSrc: string, radius: number) {
-        //   return new Promise<string>((resolve, reject) => {
-        //     const canvas = document.createElement("canvas");
+    if (bet?.ticket.position && engine && previousBetRef.current !== bet) {
+      runBallAnimation(
+        true,
+        rows,
+        pegSpacing,
+        ballRadius,
+        pegRadius,
+        gravity,
+        horizontalFriction,
+        verticalFriction,
+        engine,
+        playSound,
+        updateUserHistory,
+        updateHistory,
+        bet
+      );
 
-        //     canvas.width = radius * 2;
-        //     canvas.height = radius * 2;
-
-        //     const ctx = canvas.getContext("2d");
-
-        //     if (!ctx) {
-        //       reject("Canvas context not available");
-        //       return;
-        //     }
-
-        //     const image = new Image();
-        //     image.crossOrigin = "anonymous";
-        //     image.src = imageSrc;
-
-        //     image.onload = () => {
-        //       const imageSize = 184; // Image size is 184x184
-        //       const scaleFactor = (radius * 2) / imageSize; // Scale factor to fit the image into the ball's diameter
-        //       const scaledSize = imageSize * scaleFactor; // New scaled image size
-
-        //       // Calculate the offset to center the image
-        //       const offsetX = (scaledSize - radius * 2) / 2;
-        //       const offsetY = (scaledSize - radius * 2) / 2;
-
-        //       // Center and draw the image with scaling and cropping
-        //       ctx.drawImage(
-        //         image,
-        //         offsetX,
-        //         offsetY,
-        //         imageSize,
-        //         imageSize, // source x, y, width, height (from the image)
-        //         0,
-        //         0,
-        //         radius * 2,
-        //         radius * 2 // destination x, y, width, height (on the canvas)
-        //       );
-
-        //       ctx.globalCompositeOperation = "destination-in";
-        //       ctx.beginPath();
-        //       ctx.arc(radius, radius, radius, 0, 2 * Math.PI, true); // Draw the circle
-        //       ctx.fill();
-
-        //       resolve(canvas.toDataURL()); // Get the resulting data URL
-        //     };
-
-        //     image.onerror = (error) => {
-        //       reject(error);
-        //     };
-        //   });
-        // }
-
-        // const texture = await createCircularImageTexture(
-        //   me?.avatar ?? "",
-        //   ballRadius
-        // );
-
-        const ballBody = Matter.Bodies.circle(
-          ((rows + 2) * pegSpacing) / 2,
-          -pegSpacing / 2,
-          ballRadius,
-          {
-            label: "ball",
-            render: {
-              fillStyle: "#F6C358",
-              // sprite: {
-              //   texture,
-              //   xScale: 1,
-              //   yScale: 1,
-              // },
-            },
-            isStatic: true,
-            collisionFilter: {
-              group: -2,
-            },
-          }
-        );
-
-        Matter.World.add(engine.world, [ballBody]);
-
-        let vx = 0;
-        let vy = 0;
-        let ballReachedPayout = false;
-        const stuckInPegCounter = new Map();
-
-        let animationFrameId: number;
-        const stuckThreshold = 30;
-
-        const pegs = Matter.Composite.allBodies(engine.world).filter((body) =>
-          body.label.startsWith("peg")
-        );
-        const payouts = Matter.Composite.allBodies(engine.world).filter(
-          (body) => body.label.startsWith("payout")
-        );
-
-        const dropBall = (startX: number, startY: number) => {
-          Matter.Body.setPosition(ballBody, { x: startX, y: startY });
-          vx = 0;
-          vy = 0;
-        };
-
-        dropBall(bet.ticket.position, -pegSpacing);
-
-        const updateBall = () => {
-          if (ballReachedPayout) {
-            return;
-          }
-
-          vy += gravity;
-
-          const nextX = ballBody.position.x + vx;
-          const nextY = ballBody.position.y + vy;
-
-          pegs.forEach((peg) => {
-            const dist = Math.hypot(
-              nextX - peg.position.x,
-              nextY - peg.position.y
-            );
-
-            if (dist < ballRadius + pegRadius) {
-              const angle = Math.atan2(
-                nextY - peg.position.y,
-                nextX - peg.position.x
-              );
-              const speed = Math.sqrt(vx * vx + vy * vy);
-              vx = Math.cos(angle) * speed * horizontalFriction;
-              vy = Math.sin(angle) * speed * verticalFriction;
-
-              const currentCount = stuckInPegCounter.get(peg.id) || 0;
-              stuckInPegCounter.set(peg.id, currentCount + 1);
-
-              lightUpPeg(peg, engine, pegRadius);
-
-              if (currentCount >= stuckThreshold) {
-                console.log("Ball stuck in peg, abandoning...");
-                Matter.World.remove(engine.world, ballBody);
-                if (animationFrameId) {
-                  cancelAnimationFrame(animationFrameId);
-                }
-                return;
-              }
-            } else {
-              stuckInPegCounter.set(peg.id, 0);
-            }
-          });
-
-          payouts.forEach((payout, index) => {
-            const payoutWidth = payout.bounds.max.x - payout.bounds.min.x;
-            const payoutHeight = payout.bounds.max.y - payout.bounds.min.y;
-            if (
-              nextX > payout.position.x - payoutWidth / 2 &&
-              nextX < payout.position.x + payoutWidth / 2 &&
-              nextY + ballRadius > payout.position.y - payoutHeight / 2
-            ) {
-              console.log("Ball reached payout:", index);
-
-              playSound("PLINKO_PAYOUT");
-              movePayoutDown(payout, rows * pegSpacing + pegSpacing);
-
-              Matter.World.remove(engine.world, ballBody);
-              ballReachedPayout = true;
-
-              if (animationFrameId) {
-                cancelAnimationFrame(animationFrameId);
-              }
-            }
-          });
-
-          Matter.Body.setPosition(ballBody, { x: nextX, y: nextY });
-        };
-
-        const updateLoop = () => {
-          updateBall();
-          animationFrameId = requestAnimationFrame(updateLoop);
-        };
-
-        updateLoop();
-
-        return () => {
-          Matter.World.remove(engine.world, ballBody);
-          if (animationFrameId) {
-            cancelAnimationFrame(animationFrameId);
-          }
-        };
-      };
-
-      runBallAnimation();
+      previousBetRef.current = bet;
     }
-  }, [bet, rows, engine, me, playSound]);
+  }, [bet, rows, engine]);
+
+  useEffect(() => {
+    if (socialBallRound) {
+      runBallAnimation(
+        false,
+        rows,
+        pegSpacing,
+        ballRadius,
+        pegRadius,
+        gravity,
+        horizontalFriction,
+        verticalFriction,
+        engine,
+        playSound,
+        updateUserHistory,
+        updateHistory,
+        undefined,
+        socialBallRound
+      );
+    }
+  }, [socialBallRound]);
 
   // ! USED FOR SIMULATING BALLS EVERY X STEPS
   // useEffect(() => {
@@ -606,6 +439,38 @@ const Screen = () => {
 
   return (
     <div className="scoped-class-pages-games-plinko-screen">
+      <div className="user-history">
+        {userHistory.map((round, index) => {
+          const texture = createPayoutTexture(
+            round.multiplier ? round.multiplier.toFixed(2) + "x" : "",
+            75,
+            37.5,
+            plinkoPayoutToColor(round.multiplier ?? 1, 1),
+            plinkoPayoutToColor(round.multiplier ?? 1, 0),
+            fontFamily
+          );
+
+          return (
+            <Image
+              width={75}
+              height={37.5}
+              key={index}
+              src={texture}
+              alt={`Payout: ${round.multiplier}`}
+            />
+          );
+        })}
+      </div>
+
+      <div className="toggle-social-balls">
+        <Button
+          type={`${socialBalls ? "primary" : "secondary"}`}
+          onClick={() => setSocialBalls((prev) => !prev)}
+        >
+          {socialBalls ? "Social Balls" : "Social Balls"}
+        </Button>
+      </div>
+
       <div ref={sceneRef}></div>
 
       <Bets placeBet={placeBet} />

@@ -52,7 +52,8 @@ interface ICaseBattle {
   createdAt: string;
   updatedAt: string;
   timestampCreatedAt: number;
-  goldenSpin?: boolean;
+  goldenSpin: boolean;
+  eosBlockId: number;
 }
 
 export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser };

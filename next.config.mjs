@@ -22,6 +22,8 @@ const nextConfig = {
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
     ],
+    loader: "custom",
+    loaderFile: "./src/utils/imageLoader.ts",
   },
   rewrites: async () => {
     return [

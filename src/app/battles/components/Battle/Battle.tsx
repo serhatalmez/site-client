@@ -24,7 +24,7 @@ const Battle = ({ id }: { id: string }) => {
   const { socket } = useSocketContext();
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
-  const [currentRound, setCurrentRound] = useState<number | undefined>(-1);
+  const [currentRound, setCurrentRound] = useState<number>(-1);
   // const [isRollingSecond,setIsRollingSecond] = useState<boolean>(false);
 
   const { getBattle } = useBattleContext();
@@ -64,35 +64,6 @@ const Battle = ({ id }: { id: string }) => {
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
-  const elapsedTime = useCallback(() => {
-    if (!battle) return null;
-
-    const syncedDateNow = new Date().setMilliseconds(0); // Sync time from client
-    const syncedDateStart = new Date(
-      battle.timestampCreatedAt * 1000
-    ).setMilliseconds(0); // Sync time from server
-
-    const elapsed = syncedDateNow - syncedDateStart; // Calculate elapsed time
-    return elapsed;
-  }, [battle]);
-
-  // Calculate the current case since we are using amount of cases in object and return current case object
-  const useCurrentCrate = useMemo(() => {
-    if (!battle) return null;
-
-    let currentCrate = 0;
-    let totalAmount = 0;
-    for (let crate of battle.cases) {
-      totalAmount += crate.amount || 0;
-      if (currentRound < totalAmount) {
-        break;
-      }
-      currentCrate++;
-    }
-
-    return battle.cases[currentCrate] as ICase;
-  }, [battle, currentRound]);
-
   // Calculate the timings for each round
   // This is used to determine the current round based on the elapsed time
   const useRoundTimings = useMemo(() => {
@@ -109,25 +80,37 @@ const Battle = ({ id }: { id: string }) => {
 
       // Loop through each user's drops
       for (let userIndex = 0; userIndex < useFilledDrops.length; userIndex++) {
-        const userDrops = drops[userIndex]; // Get the user's drops
+        // const userDrops = drops[userIndex]; // Get the user's drops
 
-        const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
+        // const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
 
-        if (drop && drop.price >= useCurrentCrate?.price * 2 && battle.goldenSpin) {
-          // If the drop exists and has a ticket range <= 10,000, set the flag to true
-          isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
-          break;
-        }
+        // if (drop && drop.ticketEnd - drop.ticketStart <= 10000 && battle.goldenSpin) {
+        //   // If the drop exists and has a ticket range <= 10,000, set the flag to true
+        //   isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
+        //   break; // No need to check more users for this round if we already found a valid drop
+        // }
       }
       // Set the round result to true if any drop in this round is valid
       previousRoundTime = isAnyDropInRange;
       roundResults[roundIndex] = isAnyDropInRange;
     }
+
+    console.log(roundResults)
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
   // Calculate Elapsed time since the battle started
+  const elapsedTime = useCallback(() => {
+    if (!battle) return 0;
 
+    const syncedDateNow = new Date().setMilliseconds(0); // Sync time from client
+    const syncedDateStart = new Date(
+      battle.timestampCreatedAt * 1000
+    ).setMilliseconds(0); // Sync time from server
+
+    const elapsed = syncedDateNow - syncedDateStart; // Calculate elapsed time
+    return elapsed;
+  }, [battle]);
 
   // Check if the battle has ended
   const useIsEnded = useMemo(() => {
@@ -136,11 +119,13 @@ const Battle = ({ id }: { id: string }) => {
   }, [currentRound, battle]);
 
   // Calculate the current round based on the elapsed time
-  // const useCurrentRound = useMemo(() => {
-  //   if (!useRoundTimings || !elapsedTime()) return;
-  //
-  //   return round;
-  // }, [battle, useRoundTimings, elapsedTime()]);
+  const useCurrentRound = useCallback(() => {
+    if (!useRoundTimings || !elapsedTime()) return 0;
+    const round = useRoundTimings.findIndex(
+      (roundTime) => elapsedTime() < roundTime
+    );
+    return round;
+  }, [battle, useRoundTimings, elapsedTime]);
 
   // Calculate Elapsed time for current round
   const useRoundElapseTime = useMemo(() => {
@@ -150,9 +135,32 @@ const Battle = ({ id }: { id: string }) => {
 
   const useRoundDuration = useMemo(() => {
     if (!battle || !useRoundTimings) return;
-    const newTimings = useRoundTimings[currentRound - 1] ? useRoundTimings[currentRound] - useRoundTimings[currentRound - 1] : useRoundTimings[currentRound]
-    return newTimings
-  }, [battle, currentRound, useRoundTimings]);
+    return (
+      useRoundTimings[currentRound] -
+      (useRoundTimings[currentRound - 1] < 0
+        ? 0
+        : useRoundTimings[currentRound - 1])
+    );
+  }, [battle, currentRound]);
+
+  const useCurrentCrate = useMemo(() => {
+    if (!battle || currentRound === -1) return null;
+    let crateSequence = []
+    for (let crate of battle.cases) {
+      if (!crate.amount) continue;
+
+      for (let i = 0; i < crate?.amount; i++) {
+        crateSequence.push(crate)
+      }
+    }
+    return crateSequence[currentRound];
+  }, [battle, currentRound]);3
+
+
+
+  useEffect(() => {
+    console.log('crate checker',useCurrentCrate, battle?.cases)
+  }, [useCurrentCrate]);
 
   // Calculate the number of slots based on the player mode
   const useSlots = useMemo(() => {
@@ -172,7 +180,11 @@ const Battle = ({ id }: { id: string }) => {
   // Battle update listener
   useEffect(() => {
     socket.on("game:battles:update", useUpdateBattle);
-    getBattle(id).then(useUpdateBattle);
+    getBattle(id).then((battle) => {
+      if (!battle) return;
+
+      useUpdateBattle(battle);
+    });
 
     return () => {
       socket.off("game:battles:update");
@@ -181,17 +193,11 @@ const Battle = ({ id }: { id: string }) => {
 
   // Update current round based on 1000ms interval
   useEffect(() => {
-    if ( !useRoundTimings) return;
-    let prevRound: number
+    if (!useCurrentRound || !useRoundTimings || !currentRound) return;
     const interval = setInterval(() => {
-      const useCurrentRound = useRoundTimings.findIndex(
-          (roundTime) => elapsedTime() < roundTime
-      );
-
-      if (prevRound !== useCurrentRound) {
-        setCurrentRound(useCurrentRound);
+      if (useCurrentRound() !== currentRound) {
+        setCurrentRound(useCurrentRound());
       }
-        prevRound = useCurrentRound
     }, 1000);
     return () => {
       clearInterval(interval);
@@ -213,17 +219,17 @@ const Battle = ({ id }: { id: string }) => {
                 height={16}
                 alt="coins"
               />
-              {/*<span className="gradient-primary">{battle.joinCost}</span>*/}
+              <span className="gradient-primary">{battle?.joinCost}</span>
             </span>
             <span>join cost</span>
           </div>
         </div>
         <div>
-          {/*<Cases*/}
-          {/*    battle={{currentRound: currentRound, cases: battle?.cases ? battle.cases : []}}*/}
-          {/*    currentCrate={currentRound}*/}
-          {/*    selector={false}*/}
-          {/*/>*/}
+          <Cases
+              cases={battle?.cases as ICase[]}
+              currentRound={currentRound}
+              selector={false}
+          />
         </div>
         <div className="extras">
           <span>BATTLE - {battle?.id}</span>
@@ -263,8 +269,9 @@ const Battle = ({ id }: { id: string }) => {
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
           useIsEnded={useIsEnded as boolean}
+          goldenSpin={false}
+          eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
-          goldenSpin={battle.goldenSpin as boolean}
         />
       )}
       <div className={`drops-container drops-${useSlots}`}>

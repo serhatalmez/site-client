@@ -187,11 +187,14 @@
     width: calc(100% - 40px) !important;
     height: 100% !important;
     max-height: 584px;
-    overflow: hidden !important;
     transform: translateY(-50%) !important;
     left: 20px !important;
     right: 20px !important;
     top: 50% !important;
+
+    .wrap {
+      overflow: scroll !important;
+    }
 
     .title {
       font-size: 16px !important;

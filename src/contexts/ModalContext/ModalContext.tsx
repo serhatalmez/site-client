@@ -23,6 +23,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.BLOCK_USER]: false,
     [EModalType.CASHIER]: false,
     [EModalType.CRYPTO]: false,
+    [EModalType.SELFBAN]: false,
   };
 
   const [openedModals, setOpenedModals] =

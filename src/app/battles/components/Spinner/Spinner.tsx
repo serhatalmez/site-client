@@ -18,7 +18,8 @@ import { animate } from "framer-motion/dom";
 import {
   AnimationSequence,
   cubicBezier,
-  motion, useAnimate,
+  motion,
+  useAnimate,
   useAnimationControls,
 } from "framer-motion";
 import Image from "next/image";
@@ -41,13 +42,12 @@ type ISpinnerProps = {
   battleId: string;
   currentCrate: ICase;
   currentRound: number;
-  isRolling: boolean;
   useRoundElapseTime: number;
   joinPrice: number;
   useIsEnded: boolean;
-  isRollingSecond: boolean;
   roundDuration: number;
   goldenSpin: boolean;
+  drops: ICaseSkin[];
 };
 
 const activateItems = 15;
@@ -55,25 +55,6 @@ const gap = 24;
 const totalTickets = 99000;
 const numberOfItems = 40;
 const winningTile = 35;
-
-const throttle = (func, limit) => {
-  let lastFunc;
-  let lastRan;
-  return function (...args) {
-    if (!lastRan) {
-      func(...args);
-      lastRan = Date.now();
-    } else {
-      clearTimeout(lastFunc);
-      lastFunc = setTimeout(function () {
-        if (Date.now() - lastRan >= limit) {
-          func(...args);
-          lastRan = Date.now();
-        }
-      }, limit - (Date.now() - lastRan));
-    }
-  };
-};
 
 const Spinner: React.FC<ISpinnerProps> = ({
   winning_item,
@@ -85,10 +66,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
   currentCrate,
   currentRound,
   useRoundElapseTime,
-  roundDuration,
   joinPrice,
-  useIsEnded,
-  goldenSpin
+  goldenSpin,
+  drops,
 }) => {
   const goldDummyItem: ICaseSkin = {
     odds: 0,
@@ -103,7 +83,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
   const [currentTile, setCurrentTile] = useState<number>(0);
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
-  const [generatedItems, setGeneratedItems] = useState([]);
+  const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
   // const throttleSetTile = useRef(
   //     throttle((newTile) => setCurrentTile(newTile), 100) // Throttling updates to 100ms
   // ).current;
@@ -161,7 +141,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             ? goldDummyItem
             : winning_item;
         }
-        return winning_item
+        return winning_item;
       }
 
       // Regular item selection with weighted probability
@@ -172,7 +152,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           if (goldenSpin) {
             return item.price > currentCrate.price * 2 ? goldDummyItem : item;
           }
-          return item
+          return item;
         }
       }
 
@@ -214,25 +194,25 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [battleId, currentCrate?.id, currentRound, seat]);
 
   const useRoundDuration = useMemo(() => {
-    if (goldenSpin) {
+    if (goldenSpin && winning_item) {
       return winning_item?.price >= currentCrate.price * 2 ? 20000 : 10000;
     }
-    return 10000
+    return 10000;
   }, [currentRound, winning_item, currentCrate]);
 
   const useSpinnerElapsedTime = useMemo(() => {
-    if (goldenSpin) {
+    if (goldenSpin && winning_item) {
       return winning_item?.price >= currentCrate.price * 2
-          ? useRoundElapseTime
-          : useRoundElapseTime - 10000 > 0
-              ? useRoundElapseTime - 10000
-              : 0;
+        ? useRoundElapseTime
+        : useRoundElapseTime - 10000 > 0
+        ? useRoundElapseTime - 10000
+        : 0;
     }
-    return useRoundElapseTime
+    return useRoundElapseTime;
   }, [useRoundDuration, currentRound]);
 
   useEffect(() => {
-    setGeneratedItems(useGenerateItems)
+    setGeneratedItems(useGenerateItems || []);
     // if (useRoundDuration === 20000 && useSpinnerElapsedTime <= 10000) {
     //   setGeneratedItems(useGenerateGoldItems);
     // } else {
@@ -241,14 +221,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [currentRound, useSpinnerElapsedTime]);
 
   useEffect(() => {
-    if (currentRound === -1) return
-    console.log('STARTING SPINNER')
-    console.log(useSpinnerElapsedTime, useRoundDuration, seat, currentRound)
-    // const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}-sequence`;
-    // const rng = seedrandom(seed);
-    //
-    // console.log((172 + gap) * winningTile);
-    //
+    if (currentRound === -1 || !winning_item || useSpinnerElapsedTime <= 1000)
+      return;
+    console.log(useSpinnerElapsedTime);
     const totalDistance =
       (172 + gap) * winningTile +
       86 +
@@ -285,77 +260,52 @@ const Spinner: React.FC<ISpinnerProps> = ({
           ease: "easeInOut",
         },
       ],
-      [
-        `#spinner-tape-${seat}`,
-        { background: '' },
-        {
-          delay: 2.4,
-          at: 7.6
-        },
-      ]
     ];
-    //
-    // const goldenSequence: AnimationSequence = [
-    //     ...sequence,
-    //   // Reset x position to -960 instantly (no duration)
-    //   [`#spinner-tape-${seat}`, { x: -960 }, { duration: 0, at: 10 }],
-    //   // Animate in the spinner from x=-960 to a visible starting point
-    //   [
-    //     `#spinner-tape-${seat}`,
-    //     { x: -768 },
-    //     { duration: 0.3, type: "spring", at: 10},
-    //   ],
-    //   // Animate the spinner tape to the calculated distance for the winning tile
-    //   [
-    //     `#spinner-tape-${seat}`,
-    //     { x: -totalDistance },
-    //     {
-    //       duration: 7,
-    //       at: 10.3,
-    //       ease: [0.28, 0.75, 0.38, 0.99],
-    //     },
-    //   ],
-    //   // Small bounce to land precisely on the winning tile
-    //   [
-    //     `#spinner-tape-${seat}`,
-    //     { x: -((172 + gap) * winningTile + 86) },
-    //     {
-    //       duration: 0.3,
-    //       at: 17.3,
-    //       type: "spring",
-    //       ease: "easeInOut",
-    //     },
-    //   ],
-    //   [
-    //     `#spinner-tape-${seat}`,
-    //     { background: '' },
-    //     {
-    //       duration: 2.4,
-    //       at: 17.6
-    //     },
-    //   ]
-    // ]
-    //
-    // console.log(winning_item?.price >= currentCrate.price * 2)
-    //
-    // winning_item?.price >= currentCrate.price * 2 ? goldenSequence :
-        animate(sequence, { duration: useSpinnerElapsedTime / 1000 });
-    //
 
+    //@ts-ignore
+    const animation = animate(sequence, {
+      duration:
+        useSpinnerElapsedTime / 1000 - 3 <= 0
+          ? 0
+          : useSpinnerElapsedTime / 1000 - 3,
+    });
+
+    animation.then(() => {
+    });
+    setTimeout(() => {
+      setWinningItem(winning_item)
+    },       useSpinnerElapsedTime - 3000 <= 0
+        ? 0
+        : useSpinnerElapsedTime - 3000,)
+
+    setTimeout(() => {
+      setWinningItem(null)
+    }, useSpinnerElapsedTime)
   }, [generatedItems, currentRound, winning_item]);
 
-  // useEffect(() => {
-  //   console.log('--------------')
-  //   console.log(currentCrate)
-  //   console.log(winning_item)
-  //   console.log('--------------')
-  // }, [currentCrate, winning_item])
+  const onUpdate = (latest: any) => {
+    // console.log(latest)
+    const newTile = Math.floor(Math.abs(latest.x) / (172 + gap));
 
+    if (currentTile !== newTile && newTile >= activateItems) {
+      setCurrentTile(newTile);
+    }
+  };
 
+  const won = useMemo(() => {
+    if (!user || !drops) return [0];
+    let wonacc = 0;
+    drops.forEach((drop, index) => {
+      if (index - 1 < currentRound - 1) {
+        wonacc += drop.price;
+      }
+    });
+    return [wonacc.toFixed(2)];
+  }, [currentRound, user]);
 
   return (
     <div className={`spinner ${user && state !== "FINISHED" && "ready"}`}>
-      <Avatar user={user as IBattleUser} total_won={(100).toString()} />
+      <Avatar user={user as IBattleUser} total_won={won.toString()} />
       {/*<div className={"gold-spin"}>*/}
       {/*  <div></div>*/}
       {/*</div>*/}
@@ -366,7 +316,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         {user && (
           <motion.div
             className="spinner-tape"
-            // ref={scope}
+            onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
           >
             {generatedItems &&
@@ -413,27 +363,26 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
-                        className="icon"
-                        width={72}
-                        height={72}
+                        className="icon-gold"
+                        width={128}
+                        height={128}
                       />
                     </>
                   )}
                   {winningItem &&
                     index === winningTile &&
                     winningItem.id !== -1 && (
-                      <div
+                      <motion.div
                           id={`winning-item-${seat}`}
-                      // initial={{ opacity: 0, scale: 1, y: 70 }}
-                      // animate={{ opacity: 1, y: 60, scale: 1 }}
-                      // transition={{ delay: 0.1 }}
+                          initial={{ y: 0, opacity: 0}}
+                          animate={{ y: 40, opacity: 1}}
                       >
                         <span>{winningItem.name}</span>
                         <span className="cost gradient-primary">
                           <ChipsIcon />
                           {winningItem.price.toFixed(2)}
                         </span>
-                      </div>
+                      </motion.div>
                     )}
                 </div>
               ))}

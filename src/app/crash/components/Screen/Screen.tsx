@@ -184,6 +184,7 @@ const CrashGameScreen = () => {
 
       {round.state && (
         <CrashCanvas
+          // @ts-ignore
           ref={canvasRef}
           width={screenSizes.width}
           height={screenSizes.height}
@@ -258,10 +259,8 @@ const CrashGameScreen = () => {
             >
               {getUserBet() && !getUserBet()?.cashedOutAt
                 ? commafy(
-                    Math.floor(
-                      (getUserBet()?.amount ?? 0) *
-                        (getUserBet()?.cashedOutAt || round.currentMultiplier)
-                    )
+                    (getUserBet()?.amount ?? 0) *
+                      (getUserBet()?.cashedOutAt || round.currentMultiplier)
                   )
                 : (getUserBet()?.amount ?? 0) *
                   (getUserBet()?.cashedOutAt ?? 0)}

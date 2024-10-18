@@ -19,6 +19,7 @@ import {
   useAffiliate as useAffiliateDomain,
   enableTwoFactor as enableTwoFactorDomain,
   verifyTwoFactor as verifyTwoFactorDomain,
+  selfBan as selfBanDomain,
 } from "@/features/user/domain";
 
 import { isBrowser } from "@/utils/isBrowser";
@@ -72,7 +73,8 @@ const AppContextProvider = ({
     (sound: keyof typeof Sounds) => {
       if (!sounds[sound]) return;
 
-      sounds[sound].play();
+      const audio = new Audio(sounds[sound].src); // Create a new Audio instance
+      audio.play(); // Play new instance
     },
     [sounds]
   );
@@ -104,6 +106,10 @@ const AppContextProvider = ({
     return success;
   };
 
+  const selfBan = async (duration: number) => {
+    await selfBanDomain(duration);
+  };
+
   const useAffiliate = async (code: string) => {
     await useAffiliateDomain(code);
   };
@@ -115,11 +121,20 @@ const AppContextProvider = ({
   };
 
   useEffect(() => {
-    getMe().then(({ data }) => {
-      setMe(data);
-    });
+    const fetchAndSet = async () => {
+      try {
+        const response = await getMe();
 
-    setIsSiteLoading(false);
+        if (response.success) {
+          setMe(response.data);
+        }
+      } catch {
+      } finally {
+        setIsSiteLoading(false);
+      }
+    };
+
+    fetchAndSet();
   }, []);
 
   useEffect(() => {
@@ -157,6 +172,7 @@ const AppContextProvider = ({
         playSound,
         volume,
         setVolume,
+        selfBan,
       }}
     >
       {children}

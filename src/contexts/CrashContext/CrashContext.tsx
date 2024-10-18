@@ -18,6 +18,8 @@ import {
 } from "@/features/crash/types";
 import { placeBet, cashOutBet } from "@/features/crash/domains";
 import { useSocketContext } from "../SocketContext";
+import { errorsMap } from "@/utils/errorsMapper";
+import toast from "react-hot-toast";
 
 const CrashContext = createContext<ICrashContextProps>({
   round: {
@@ -39,7 +41,6 @@ const CrashContext = createContext<ICrashContextProps>({
 
 const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { socket } = useSocketContext();
-
   const [round, setRound] = useState<ICrashRound>({
     id: 0,
     state: ECrashStates.PREPARATION,
@@ -149,19 +150,11 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const handlePlaceBet = async () => {
-    try {
-      await placeBet(betAmount, autoCashOut ? autoCashOut : undefined);
-    } catch (error) {
-      console.error("Failed to place bet:", error);
-    }
+    await placeBet(betAmount, autoCashOut ? autoCashOut : undefined);
   };
 
   const handleCashOut = async () => {
-    try {
-      await cashOutBet();
-    } catch (error) {
-      console.error("Failed to cashOut:", error);
-    }
+    await cashOutBet();
   };
 
   useEffect(() => {

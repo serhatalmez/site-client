@@ -6,8 +6,6 @@ import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import "@/app/battles/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
-import {Simulate} from "react-dom/test-utils";
-import drop = Simulate.drop;
 
 const Game = ({
   id,
@@ -22,18 +20,19 @@ const Game = ({
   roundDuration,
   currentRound,
   useRoundElapseTime,
-  goldenSpin
+  goldenSpin,
+  eosBlockId
 }: IGameProps) => {
   const { me } = useAppContext();
 
   const userItems = useMemo(() => {
-    let currentRoundDrops = []
+    let currentRoundDrops: ICaseSkin[] = [];
     users.map((user, index) => {
-      currentRoundDrops.push(drops[index][currentRound])
-    })
+      currentRoundDrops.push(drops[index][currentRound]);
+    });
 
-    return currentRoundDrops
-  },  [drops, currentRound, users])
+    return currentRoundDrops;
+  }, [drops, currentRound, users]);
 
   const goldDummyItem: ICaseSkin = {
     odds: 0,
@@ -52,12 +51,13 @@ const Game = ({
   ) as IBattleUser[];
 
   const getDrops = (index: number) => {
-    return drops[index][currentRound]
-  }
+    return drops[index][currentRound];
+  };
 
   useEffect(() => {
     // console.log(userItems[2])
     // console.log(currentRound)
+
   }, [userItems]);
   return (
     <div className={`battle-game mode-${slots}`}>
@@ -77,6 +77,7 @@ const Game = ({
             roundDuration={roundDuration}
             winning_item={userItems[index]}
             goldenSpin={goldenSpin}
+            drops={drops[index]}
           />
         </React.Fragment>
       ))}
@@ -89,6 +90,16 @@ const Game = ({
         width={327}
         height={327}
       />
+      {
+        eosBlockId !== null && currentRound === -1 && (
+          <div className="prompt-mask">
+            <div className="prompt">
+              <span>Awaiting EOS block:</span>
+              <span>{eosBlockId}</span>
+            </div>
+          </div>
+        )
+      }
     </div>
   );
 };
@@ -109,6 +120,7 @@ interface IGameProps {
   roundDuration: number;
   currentRound: any;
   goldenSpin: boolean;
+  eosBlockId: number | null;
 }
 
 export { Game };

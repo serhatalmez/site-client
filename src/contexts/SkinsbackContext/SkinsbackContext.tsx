@@ -12,8 +12,8 @@ import {
   makeSkinsbackDeposit,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
-import { useNotificationContext } from "../NotificationContext";
 import { Axios, AxiosError } from "axios";
+import toast from "react-hot-toast";
 
 const SkinsbackContext = createContext<ISkinsbackContextProps>({
   skins: [],
@@ -38,7 +38,6 @@ const SkinsbackContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { setNewNotification } = useNotificationContext();
   const [skins, setSkins] = useState<SkinsbackSkin[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [game, setGame] = useState<SkinsbackGame>("cs2");
@@ -95,11 +94,7 @@ const SkinsbackContextProvider = ({
     }
 
     if (cart.skins.length === 0) {
-      setNewNotification({
-        message: "You need to select at least 1 item!",
-        type: "info",
-        timeoutMs: 3000,
-      });
+      toast("You need to select at least 1 item!");
 
       return;
     }
@@ -114,23 +109,11 @@ const SkinsbackContextProvider = ({
 
       if (success) {
         if (data.skins.length === cart.skins.length) {
-          setNewNotification({
-            message: "All items have been sent!",
-            type: "success",
-            timeoutMs: 5000,
-          });
+          toast.success("All items have been sent!")
         } else if (data.skins.length > 0) {
-          setNewNotification({
-            message: "Most of the items have been sent!",
-            type: "info",
-            timeoutMs: 5000,
-          });
+          toast("Most of the items have been sent!")
         } else {
-          setNewNotification({
-            message: "Something went wrong!",
-            type: "error",
-            timeoutMs: 3000,
-          });
+          toast.error("Something went wrong!")
         }
 
         removeAllFromCart();
@@ -144,17 +127,9 @@ const SkinsbackContextProvider = ({
           }
         ).message === "wallet.error.wallet_insufficient_balance"
       ) {
-        setNewNotification({
-          message: "You don't have enough balance!",
-          type: "error",
-          timeoutMs: 3000,
-        });
+        toast.error("You don't have enough balance!");
       } else {
-        setNewNotification({
-          message: "Something went wrong!",
-          type: "error",
-          timeoutMs: 3000,
-        });
+        toast.error("Something went wrong!");
       }
     }
 

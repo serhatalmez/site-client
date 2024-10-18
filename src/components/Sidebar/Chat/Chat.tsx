@@ -36,7 +36,7 @@ const Chat = () => {
     if (!isPaused) {
       scrollToBottom();
     }
-  }, [messages]);
+  }, [isPaused, messages]);
 
   const handleMention = useCallback((username: string) => {
     setMentionedUser(username);
@@ -52,6 +52,10 @@ const Chat = () => {
     setInputContent("");
     setMentionedUser(null);
   }, [inputContent, onSendMessage]);
+
+  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
+  }, []);
 
   const MemoizedChatRain = useMemo(
     () => (
@@ -92,7 +96,7 @@ const Chat = () => {
 
           {MemoizedChatRain}
 
-          {isEmojisOpen && <ChatEmoji />}
+          {isEmojisOpen && <ChatEmoji insertEmoji={handleEmojiInsert} />}
 
           <ChatInput
             inputContent={inputContent}
