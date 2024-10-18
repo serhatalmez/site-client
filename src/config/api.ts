@@ -1,7 +1,7 @@
 "use client";
 
 import axios, { type AxiosRequestConfig } from "axios";
-import toast from "react-hot-toast"
+import toast from "react-hot-toast";
 import { isBrowser } from "@/utils/isBrowser";
 import { errorsMap } from "@/utils/errorsMapper";
 
@@ -12,20 +12,19 @@ const api = axios.create({
   withCredentials: true,
 });
 
-api.interceptors.response.use((response) => response, (error) => {
-  if (error.response) {
-    console.log("Error response", error.response);
-  }
-
-  if (!error.response.data.success) {
-    if (typeof error.response.data.error === "string") {
-      toast.error(errorsMap(error.response.data.error));
-    } else if (error.response.data.error.locale_key) {
-      toast.error(errorsMap(error.response.data.error.locale_key));
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (!error.response.data.success && error.response.data.notify !== false) {
+      if (typeof error.response.data.error === "string") {
+        toast.error(errorsMap(error.response.data.error));
+      } else if (error.response.data.error.locale_key) {
+        toast.error(errorsMap(error.response.data.error.locale_key));
+      }
     }
-  }
 
-  throw error;
-});
+    throw error;
+  }
+);
 
 export { api };
