@@ -116,9 +116,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       </div>
       <div className="cases">
         <Cases
-          battle={{
-            cases: battle.cases,
-          }}
+          cases={battle.cases}
           selector={true}
           currentRound={currentCrate}
         />
