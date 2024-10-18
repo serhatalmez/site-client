@@ -16,6 +16,7 @@ interface IAppContextProps {
   useAffiliate: (code: string) => Promise<void>;
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;
+  selfBan: (duration: number) => Promise<void>;
 }
 
 interface INewBalance {

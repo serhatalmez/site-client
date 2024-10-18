@@ -119,6 +119,21 @@ const Settings = () => {
           </Button>
         </div>
       </div>
+
+      <div className="setting">
+        <div className="setting-title">TAKE A BREAK</div>
+        <div className="setting-value">
+          <Button
+            type="primary"
+            className="setting-button"
+            onClick={() => toggleModal(EModalType.SELFBAN, "open")}
+            loading={kycLoading}
+            disabled={level === EKYCLevel.NONE}
+          >
+            APPLY
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };
