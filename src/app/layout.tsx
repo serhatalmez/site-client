@@ -10,6 +10,7 @@ import { Modals } from "@/components/Modals";
 import { SiteLoader } from "@/components/SiteLoader/";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
+import { Toaster } from "@/components/Toaster";
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { RegionalBan } from "@/components/RegionalBan/RegionalBan";
@@ -37,6 +38,7 @@ export default function RootLayout({
           <RegionalBan />
           <ModalContextProvider>
             <body className={montserrat.variable}>
+              <Toaster />
               <Modals />
               <div className="layout-container">
                 <SiteLoader />

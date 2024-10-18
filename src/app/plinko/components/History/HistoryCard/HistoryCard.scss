@@ -1,0 +1,46 @@
+@import "@/styles/_variables.scss";
+
+.card-horizontal {
+  min-width: 250px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  border-radius: 10px;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  height: 75px;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.card-image-horizontal {
+  position: absolute;
+}
+
+.card-image-horizontal:first-child {
+  -webkit-filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+  filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+}
+
+.glowing {  
+  width: 8rem;
+  height: 8rem;
+  flex-shrink: 0;
+  filter: blur(3rem);
+  opacity: 0.5;
+}
+
+.price-section-horizontal {
+  flex: 1;
+  text-align: center;
+  font-weight: bold;
+  color: $primaryColor;
+}

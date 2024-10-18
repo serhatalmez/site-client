@@ -80,20 +80,22 @@ const Battle = ({ id }: { id: string }) => {
 
       // Loop through each user's drops
       for (let userIndex = 0; userIndex < useFilledDrops.length; userIndex++) {
-        const userDrops = drops[userIndex]; // Get the user's drops
+        // const userDrops = drops[userIndex]; // Get the user's drops
 
-        const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
+        // const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
 
-        if (drop && drop.ticketEnd - drop.ticketStart <= 10000) {
-          // If the drop exists and has a ticket range <= 10,000, set the flag to true
-          isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
-          break; // No need to check more users for this round if we already found a valid drop
-        }
+        // if (drop && drop.ticketEnd - drop.ticketStart <= 10000 && battle.goldenSpin) {
+        //   // If the drop exists and has a ticket range <= 10,000, set the flag to true
+        //   isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
+        //   break; // No need to check more users for this round if we already found a valid drop
+        // }
       }
       // Set the round result to true if any drop in this round is valid
       previousRoundTime = isAnyDropInRange;
       roundResults[roundIndex] = isAnyDropInRange;
     }
+
+    console.log(roundResults)
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
@@ -141,22 +143,24 @@ const Battle = ({ id }: { id: string }) => {
     );
   }, [battle, currentRound]);
 
-  // Calculate the current case since we are using amount of cases in object and return current case object
   const useCurrentCrate = useMemo(() => {
-    if (!battle) return null;
-
-    /// since each object of the cases has an amount, we can use this to determine the current crate
-    let currentCrate = 0;
-    let totalAmount = 0;
+    if (!battle || currentRound === -1) return null;
+    let crateSequence = []
     for (let crate of battle.cases) {
-      totalAmount += crate.amount || 0;
-      if (elapsedTime() < totalAmount * SPIN_DURATION) {
-        break;
+      if (!crate.amount) continue;
+
+      for (let i = 0; i < crate?.amount; i++) {
+        crateSequence.push(crate)
       }
-      currentCrate++;
     }
-    return battle.cases[0] as ICase;
-  }, [battle, currentRound]);
+    return crateSequence[currentRound];
+  }, [battle, currentRound]);3
+
+
+
+  useEffect(() => {
+    console.log('crate checker',useCurrentCrate, battle?.cases)
+  }, [useCurrentCrate]);
 
   // Calculate the number of slots based on the player mode
   const useSlots = useMemo(() => {
@@ -215,17 +219,17 @@ const Battle = ({ id }: { id: string }) => {
                 height={16}
                 alt="coins"
               />
-              {/*<span className="gradient-primary">{battle.joinCost}</span>*/}
+              <span className="gradient-primary">{battle?.joinCost}</span>
             </span>
             <span>join cost</span>
           </div>
         </div>
         <div>
-          {/*<Cases*/}
-          {/*    battle={{currentRound: currentRound, cases: battle?.cases ? battle.cases : []}}*/}
-          {/*    currentCrate={currentRound}*/}
-          {/*    selector={false}*/}
-          {/*/>*/}
+          <Cases
+              cases={battle?.cases as ICase[]}
+              currentRound={currentRound}
+              selector={false}
+          />
         </div>
         <div className="extras">
           <span>BATTLE - {battle?.id}</span>
@@ -265,6 +269,8 @@ const Battle = ({ id }: { id: string }) => {
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
           useIsEnded={useIsEnded as boolean}
+          goldenSpin={false}
+          eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
         />
       )}

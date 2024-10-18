@@ -100,7 +100,9 @@ const CrashGameBets = () => {
         </div>
 
         {round.state !== "ROLLING" || !userHasBet() ? (
-          <Button className={`bet-place-cash-button`} onClick={placeBet}>
+          <Button className={`bet-place-cash-button`} onClick={placeBet}
+            disabled={!betAmount || betAmount <= 0}
+          >
             <span>PLACE BET</span>
           </Button>
         ) : (
@@ -135,8 +137,8 @@ const CrashGameBets = () => {
                 : totalCashedOutAmount}
             </span>
             <Image
-              width={30}
-              height={30}
+              width={20}
+              height={20}
               src="/assets/img/app/chips.svg"
               alt="Chips"
             />

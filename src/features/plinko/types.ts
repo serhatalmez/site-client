@@ -3,10 +3,38 @@ interface IBetResponse {
     serverSeed: string;
     clientSeed: string;
     multiplier: number;
+    position: number;
   };
   bet: {
     id: number;
   };
 }
 
-export type { IBetResponse };
+interface IClaimPayout {
+  gameId: number;
+}
+
+interface IRoundResponse {
+  amount: number;
+  multiplier: number;
+  avatar: string;
+  userId: string;
+  rowCount: number;
+  position: number;
+}
+
+type IUserLastRoundsResponse = { multiplier: number | null }[];
+
+interface IGetRoundResponse {
+  gameId: number;
+  userId: string;
+  serverSeed: string;
+}
+
+export type {
+  IBetResponse,
+  IRoundResponse,
+  IGetRoundResponse,
+  IUserLastRoundsResponse,
+  IClaimPayout,
+};
