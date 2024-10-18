@@ -1,41 +1,103 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-pages-player-affiliates {
-  padding: 32px 24px 0 24px;
-
-  @include maxws {
-    padding: 24px 32px 0 32px;
-  }
-
-  text-align: left;
-  max-width: 1300px;
+  padding: 16px 12px 0 12px;
+  text-align: center;
+  max-width: 100%;
   margin: 0 auto;
 
   h4 {
     font-weight: bold;
-    font-size: 28px;
-    line-height: 28px;
+    font-size: 20px;
+    line-height: 24px;
     color: #ffffff;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 
-  .affiliate-data {
-    margin-right: 0px !important;
+  .affiliate-data,
+  .overview {
+    width: 100%;
+    margin-bottom: 20px;
   }
 
   .overview {
-    padding-left: 50px !important;
+    padding-left: 0 !important;
+    margin-top: 20px !important;
+  }
 
-    @include maxlp {
-      padding-left: 0 !important;
-      margin-top: 50px !important;
+  .part-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .part-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
     }
 
+    .affiliate-data,
+    .overview {
+      height: 100%;
+      padding: 20px;
+    }
+
+    .affiliate-data {
+      margin-right: 20px;
+    }
+
+    .part-top+.scoped-class-pages-affiliates-stats {
+      margin-top: 80px;
+    }
+
+    .overview {
+      margin-top: 0 !important;
+    }
   }
 }
 
 @media (max-width: $screen-toggle-mobile) {
   .scoped-class-pages-player-affiliates {
-    padding: 0 !important;
+    padding: 0 10px !important;
+
+    h4 {
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .affiliate-data,
+    .overview {
+      width: 100%;
+      padding: 0 !important;
+      margin-bottom: 15px;
+    }
+  }
+
+  .overview .data-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex-direction: row;
+    margin-bottom: 10px;
+  }
+
+  .overview .data-entry .icon-area {
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .overview .data-entry .info {
+    flex-grow: 1;
+    text-align: right;
+  }
+
+  .part-top+.scoped-class-pages-affiliates-stats {
+    margin-top: 60px;
   }
 }
