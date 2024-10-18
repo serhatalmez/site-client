@@ -8,7 +8,6 @@
 
     .claim {
         background: linear-gradient(to right, #423C41, $bgLightColor) !important;
-
     }
 
     .ext {
@@ -119,5 +118,24 @@
 @media (max-width: $screen-toggle-mobile) {
     .scoped-class-pages-affiliates-overview {
         grid-template-columns: 1fr !important;
+        grid-gap: 10px;
+
+        .data-entry {
+            padding: 12px;
+            flex-direction: column;
+            align-items: flex-start;
+
+            .icon-area {
+                margin-bottom: 10px;
+            }
+
+            .info {
+                text-align: left;
+            }
+        }
+
+        .claim {
+            padding: 10px;
+        }
     }
 }
