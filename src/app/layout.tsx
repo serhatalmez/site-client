@@ -34,10 +34,9 @@ export default function RootLayout({
     <html lang="en">
       <SocketContextProvider>
         <AppContextProvider fontFamily={montserrat.style.fontFamily}>
-          <RestrictionPage />
-          <RegionalBan />
           <ModalContextProvider>
             <body className={montserrat.variable}>
+              <RestrictionPage />
               <Toaster />
               <Modals />
               <div className="layout-container">
