@@ -4,12 +4,15 @@ import "@/components/Modals/SelfBan/SelfBan.scss";
 import { useEffect, useState } from "react";
 import { Modal } from "@/components/Modal";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import Image from "next/image";
+import toast from "react-hot-toast";
 
 const SelfBan = () => {
   const { openedModals, toggleModal, data } = useModalContext();
+  const { selfBan } = useAppContext();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [duration, setDuration] = useState<number>(0);
   useEffect(() => {
@@ -25,6 +28,14 @@ const SelfBan = () => {
 
     fetchData();
   }, [openedModals.SELFBAN]);
+
+  const handleConfirm = async () => {
+    if (duration <= 0) return;
+
+    await selfBan(duration);
+    toggleModal(EModalType.SELFBAN, "close");
+    toast.success("You have been self-banned for " + duration + " days.");
+  };
 
   return (
     <Modal
@@ -68,7 +79,7 @@ const SelfBan = () => {
             </div>
           </div>
           <div className="button-wrapper">
-            <Button type="primary" size="large" disabled={isLoading}>
+            <Button type="primary" size="large" disabled={isLoading} onClick={handleConfirm}>
               {isLoading ? "Loading" : "Confirm"}
             </Button>
           </div>
