@@ -7,6 +7,8 @@ import { VerifyTwoFactor } from "@/components/Modals/VerifyTwoFactor";
 import { OpenRewardCase } from "./OpenRewardCase";
 import { SelfBan } from "./SelfBan/SelfBan";
 
+import { Cashier } from "./Cashier";
+import { Crypto } from "./Crypto";
 const Modals = () => {
   return (
     <>
@@ -18,6 +20,8 @@ const Modals = () => {
       <VerifyTwoFactor />
       <EnableTwoFactor />
       <OpenRewardCase />
+      <Cashier />
+      <Crypto />
     </>
   );
 };

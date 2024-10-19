@@ -45,6 +45,15 @@ interface IEnableTwoFactor {
   secret: string;
 }
 
+interface ICashier {
+  type: "DEPOSIT" | "WITHDRAW";
+}
+
+interface ICryptoModal {
+  type: "DEPOSIT" | "WITHDRAW";
+  provider: string;
+}
+
 type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
 
 export { EUserRoles };
@@ -56,4 +65,6 @@ export type {
   IReedemCodeForm,
   ISetSettings,
   IEnableTwoFactor,
+  ICashier,
+  ICryptoModal,
 };
