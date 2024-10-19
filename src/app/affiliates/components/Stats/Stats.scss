@@ -4,6 +4,7 @@
     position: relative;
     background-color: $bgDarkColor2;
     padding: 16px;
+    margin-top: 32px;
 
     &.gradient-border::after {
         border-radius: 8px;
