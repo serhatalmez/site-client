@@ -22,9 +22,35 @@ const Stats = () => {
         data: [12, 19, 3, 5],
         fill: false,
         backgroundColor: "rgb(255, 99, 132)",
-        borderColor: "rgba(255, 99, 132, 0.2)",
+        borderColor: "#F6C358",
+        borderWidth: 1,
+        pointBorderColor: "#F6C358",
+        pointBackgroundColor: "#F6C358",
       },
     ],
+  };
+
+  const options = {
+    scales: {
+      x: {
+        ticks: {
+          color: "#F6C358",
+          font: {
+            weight: "bold" as const,
+            size: 12,
+          },
+        },
+      },
+      y: {
+        ticks: {
+          color: "#F6C358",
+          font: {
+            weight: "bold" as const,
+            size: 12,
+          },
+        },
+      },
+    },
   };
 
   return (
@@ -32,7 +58,7 @@ const Stats = () => {
       <div className="stats-header">
         <p className="title">PERSONAL STATISTICS</p>
       </div>
-      <Line data={data} height={70} options={{}} />
+      <Line data={data} height={70} options={options} />
     </div>
   );
 };
