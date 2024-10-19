@@ -7,16 +7,30 @@ import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import Image from "next/image";
-
+import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-  const [conversionRate, setConversionRate] = useState<number>(0.0000164078);
-  const [conversionAmount, setConversionAmount] = useState<number>(1);
-  const [speed, setSpeed] = useState<string>("Normal");
+  const { makeCryptoWithdraw } = useWalletContext();
 
-  const handleConversion = (e: any) => {
-    console.log(e.target.value);
-    setConversionAmount(e.target.value);
+  const rate = data.CRYPTO?.method?.coinData?.coinPrice || 1;
+
+
+  const [coinAmount, setCoinAmount] = useState<number>(0);
+
+  const [withdrawAddress, setWithdrawAddress] = useState<string>("");
+
+
+  const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setCoinAmount(parseFloat(e.target.value));
+  }
+
+  const handleWithdraw = () => {
+    const method = data.CRYPTO?.method;
+    if (!method) return;
+    if (!withdrawAddress) return;
+    if (!coinAmount) return;
+
+    makeCryptoWithdraw(method, (coinAmount / rate), withdrawAddress);
   };
 
   return (
@@ -85,8 +99,8 @@ const Crypto = () => {
                   <input
                     type="number"
                     color="#9999BB"
-                    value={conversionAmount}
-                    onChange={handleConversion}
+                    value={coinAmount}
+                    onChange={onCoinAmountChange}
                   />
                 </div>
                 <span>=</span>
@@ -97,7 +111,7 @@ const Crypto = () => {
                     width={16}
                     height={16}
                   />
-                  <span>{conversionAmount * conversionRate}</span>
+                  <span>{coinAmount}</span>
                 </div>
               </div>
             </div>
@@ -111,11 +125,14 @@ const Crypto = () => {
                   <input
                     type="text"
                     placeholder="Paste BTC address to withdraw..."
+                    value={withdrawAddress}
+                    onChange={(e) => setWithdrawAddress(e.target.value)}
                   />
                 </div>
                 <Button
                   type="primary"
                   className="withdraw-button"
+                  onClick={handleWithdraw}
                 >
                   <span>WITHDRAW</span>
                 </Button>
@@ -137,8 +154,10 @@ const Crypto = () => {
                   <input
                     type="number"
                     color="#9999BB"
-                    value={conversionAmount}
-                    onChange={handleConversion}
+                    value={coinAmount}
+                    onChange={onCoinAmountChange}
+                    max={data.CRYPTO?.method?.maxAmount?.onWithdraw}
+                    min={data.CRYPTO?.method?.minAmount?.onWithdraw}
                   />
                 </div>
                 <span>=</span>
@@ -149,20 +168,14 @@ const Crypto = () => {
                     width={16}
                     height={16}
                   />
-                  <span>{conversionAmount * conversionRate}</span>
+                  <span>{coinAmount / rate}</span>
                 </div>
               </div>
-              <div className="withdraw-speeds-wrapper">
-                <div className="withdraw-speed" onClick={() => setSpeed("Slow")} {...(speed === "Slow" && { className: "withdraw-speed active" })}>
-                  <span>Slow</span>
+              {data.CRYPTO?.method?.coinData?.networkFee && (
+                <div className="withdraw-speeds-wrapper">
+                  <span>Est. Network Fee: ${data.CRYPTO?.method?.coinData?.networkFee || 0}</span>
                 </div>
-                <div className="withdraw-speed" onClick={() => setSpeed("Normal")} {...(speed === "Normal" && { className: "withdraw-speed active" })}>
-                  <span>Normal</span>
-                </div>
-                <div className="withdraw-speed" onClick={() => setSpeed("Fast")} {...(speed === "Fast" && { className: "withdraw-speed active" })}>
-                  <span>Fast</span>
-                </div>
-              </div>
+              )}
             </div>
           </div>
         )}

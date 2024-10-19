@@ -3,10 +3,15 @@ interface ICryptoAddress {
   qr_code: string;
 }
 
+interface IWithdrawCrypto {
+  success: boolean;
+}
+
 interface IWalletContextProps {
   methods: IWalletMethods[];
   getCryptoAddressForMethod: (method: IWalletMethods) => Promise<ICryptoAddress>;
   makeSkinsbackDeposit: () => Promise<{ success: boolean, data: { url: string } }>;
+  makeCryptoWithdraw: (method: IWalletMethods, amount: number, address: string) => Promise<{ success: boolean }>;
 }
 
 interface IWalletMethods {
@@ -20,15 +25,19 @@ interface IWalletMethods {
     onDeposit: number;
     onWithdraw: number;
   }
-  min_amount: {
+  minAmount: {
     onDeposit: number;
     onWithdraw: number;
   }
-  max_amount: {
+  maxAmount: {
     onDeposit: number;
     onWithdraw: number;
   }
+  coinData: {
+    networkFee: number;
+    coinPrice: number;
+  };
 }
 
 
-export type { IWalletMethods, IWalletContextProps, ICryptoAddress };
+export type { IWalletMethods, IWalletContextProps, ICryptoAddress, IWithdrawCrypto };

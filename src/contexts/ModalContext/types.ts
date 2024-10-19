@@ -14,7 +14,7 @@ interface IModalData {
   [EModalType.CRYPTO]: {
     type: "DEPOSIT" | "WITHDRAW";
     method: IWalletMethods | null;
-    cryptoAddress: {
+    cryptoAddress?: {
       address: string;
       qr_code: string;
     } | null;

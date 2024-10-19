@@ -20,23 +20,24 @@ const Cashier = () => {
 
   const handleCryptoProvider = async (method: IWalletMethods) => {
     const cryptoAddress = await getCryptoAddressForMethod(method);
-    toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, method, cryptoAddress });
+    if (data.CASHIER?.type === "DEPOSIT") {
+      toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, method, cryptoAddress });
+      return;
+    } else if (data.CASHIER?.type === "WITHDRAW") {
+      toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, method, cryptoAddress });
+      return;
+    }
   };
 
   const handleSkinsProvider = async (method: IWalletMethods) => {
     toggleModal(EModalType.CASHIER, "close");
     if (data.CASHIER?.type === "DEPOSIT") {
       const data = await makeSkinsbackDeposit();
-      console.log(data);
       window.open(data.data.url, "_blank");
     } else {
       router.push(`/withdraw/skins`);
     }
   }
-
-  useEffect(() => {
-    console.log(methods);
-  }, [methods]);
 
   return (
     <Modal
@@ -80,7 +81,6 @@ const Cashier = () => {
             <span>STEAM SKINS</span>
             <div className="provider-items">
               {methods.map((method) => {
-                console.log(method);
                 if (method.providerKey === "STEAM") {
                   return (
                     <ProviderCard
@@ -101,8 +101,7 @@ const Cashier = () => {
           <div className="cashier-provider">
             <span>FIAT CURRENCY</span>
             <div className="provider-items">
-            {methods.map((method) => {
-                console.log(method);
+              {methods.map((method) => {
                 if (method.providerKey === "FIAT") {
                   return (
                     <ProviderCard
@@ -123,8 +122,7 @@ const Cashier = () => {
           <div className="cashier-provider">
             <span>CRYPTOCURRENCIES</span>
             <div className="provider-items">
-            {methods.map((method) => {
-                console.log(method);
+              {methods.map((method) => {
                 if (method.providerKey === "CRYPTO") {
                   return (
                     <ProviderCard

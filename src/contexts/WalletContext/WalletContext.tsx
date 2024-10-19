@@ -3,14 +3,20 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { getMethods, getCryptoAddressForMethod as getCryptoAddressForMethodDomain } from "@/features/wallet/domain";
+import { 
+  getMethods, 
+  getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
+  makeCryptoWithdraw as makeCryptoWithdrawDomain,
+} from "@/features/wallet/domain";
 
 import {
   IWalletMethods,
   IWalletContextProps,
   ICryptoAddress
 } from "@/contexts/WalletContext/types";
-import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
+import { 
+  makeSkinsbackDeposit as makeSkinsbackDepositDomain,
+} from "@/features/skinsback/domains";
 
 const WalletContext = createContext<IWalletContextProps>({
   methods: [],
@@ -27,6 +33,11 @@ const WalletContext = createContext<IWalletContextProps>({
         url: "",
       },
     };
+  },
+  makeCryptoWithdraw: async () => {
+    return {
+      success: false,
+    }
   },
 });
 
@@ -51,7 +62,14 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
         url: response.data.url,
       },
     };
-  }
+  };
+
+  const makeCryptoWithdraw = async (method: IWalletMethods, amount: number, address: string) => {
+    const response = await makeCryptoWithdrawDomain(method, amount, address);
+    return {
+      success: response.success,
+    };
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -69,6 +87,7 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
         methods,
         getCryptoAddressForMethod,
         makeSkinsbackDeposit,
+        makeCryptoWithdraw,
       }}
     >
       {children}
