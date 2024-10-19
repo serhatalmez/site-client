@@ -1,4 +1,5 @@
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { IWalletMethods } from "../WalletContext/types";
 
 interface IModalData {
   [EModalType.REDEEM_AFFILIATE]: {
@@ -12,7 +13,11 @@ interface IModalData {
   };
   [EModalType.CRYPTO]: {
     type: "DEPOSIT" | "WITHDRAW";
-    provider: string;
+    method: IWalletMethods | null;
+    cryptoAddress: {
+      address: string;
+      qr_code: string;
+    } | null;
   };
 }
 

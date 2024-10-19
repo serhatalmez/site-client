@@ -1,13 +1,12 @@
 @import "@/styles/_variables.scss";
-
 .scoped-class-modal-enable-cashier {
+
   .m-modal-container {
     width: 550px;
     background: $modalBackground !important;
     transform: translateX(-50%);
     top: 50%;
     box-shadow: unset !important;
-
     &::after {
       border-radius: 12px !important;
       background: $modalBorderColor !important;
@@ -21,6 +20,13 @@
     }
   }
 
+  @media (max-width: $screen-toggle-mobile) {
+    .cashier-modal-content {
+      width: 100%;
+      padding: 6px 12px !important;
+    }
+  }
+  
   .cashier-modal-content {
     display: flex;
     flex-direction: column;
@@ -28,6 +34,7 @@
     width: 100%;
     align-items: flex-start;
     gap: 8px;
+
     .cashier-header {
       width: 100%;
       display: flex;
@@ -35,6 +42,7 @@
       align-items: center;
       padding-bottom: 12px;
       border-bottom: 2px dashed $modalBorderColor;
+
       .icon-wrapper {
         display: flex;
         align-items: center;
@@ -54,7 +62,7 @@
         background-color: #181726;
         border-radius: 4px;
         border: 1px solid #1F1F32;
-        
+
         .active {
           color: $primaryColor;
         }
@@ -66,16 +74,23 @@
       font-size: 14px;
       color: #FFF;
     }
-    
+
     .cashier-provider {
       padding-top: 8px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+
       .provider-items {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 16px;
+      }
+
+      @media (max-width: $screen-toggle-mobile) {
+        .provider-items {
+          grid-template-columns: repeat(2, 1fr);
+        }
       }
     }
 
@@ -109,14 +124,24 @@
         width: 70%;
         height: 100%;
       }
+
       ::placeholder {
         color: #9999BB;
       }
 
-      ::-ms-input-placeholder { /* Edge 12 -18 */
+      ::-ms-input-placeholder {
+        /* Edge 12 -18 */
         color: #9999BB;
       }
 
+      @media (max-width: $screen-toggle-mobile) {
+        .redeem-giftcard {
+          width: 30%;
+          font-size: 12px;
+          padding: 4px 0px !important;
+          white-space: unset !important;
+        }
+      }
       .redeem-giftcard {
         white-space: nowrap;
       }

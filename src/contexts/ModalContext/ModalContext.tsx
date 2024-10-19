@@ -41,7 +41,8 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     },
     [EModalType.CRYPTO]: {
       type: "DEPOSIT",
-      provider: "",
+      method: null,
+      cryptoAddress: null,
     },
   });
 

@@ -10,45 +10,33 @@ import { ProviderCard } from "./Components";
 import { useRouter } from "next/navigation";
 import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import Image from "next/image";
+import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+import { IWalletMethods } from "@/contexts/WalletContext/types";
 
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
+  const { methods, getCryptoAddressForMethod, makeSkinsbackDeposit } = useWalletContext();
   const router = useRouter();
-  const [otp, setOtp] = useState<string>("");
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [depositUrl, setDepositUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!openedModals.CASHIER) return;
 
-    const fetchData = async () => {
-      setIsLoading(true);
-      const { success, data } = await makeSkinsbackDeposit();
-      if (!success) {
-        // Handle error
-        return;
-      }
-
-      setDepositUrl(data.url);
-      setIsLoading(false);
-    };
-
-    fetchData();
-  }, [openedModals.CASHIER]);
-
-  const handleCryptoProvider = (provider: string) => {
-    toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, provider });
+  const handleCryptoProvider = async (method: IWalletMethods) => {
+    const cryptoAddress = await getCryptoAddressForMethod(method);
+    toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, method, cryptoAddress });
   };
 
-  const handleSkinsProvider = (provider: string) => {
+  const handleSkinsProvider = async (method: IWalletMethods) => {
     toggleModal(EModalType.CASHIER, "close");
     if (data.CASHIER?.type === "DEPOSIT") {
-      // redirecting to skinsback deposit page
-      if (!depositUrl) return;
-      window.open(depositUrl, "_blank");
+      const data = await makeSkinsbackDeposit();
+      console.log(data);
+      window.open(data.data.url, "_blank");
     } else {
       router.push(`/withdraw/skins`);
     }
-  } 
+  }
+
+  useEffect(() => {
+    console.log(methods);
+  }, [methods]);
 
   return (
     <Modal
@@ -91,94 +79,67 @@ const Cashier = () => {
           <div className="cashier-provider">
             <span>STEAM SKINS</span>
             <div className="provider-items">
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-csgo.svg"
-                name="CS2"
-                description="Skinsback"
-                multiplier={1}
-                color="#D38135"
-                disabled={false}
-                onClick={() => handleSkinsProvider("CS2")}
-              />
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-dota.svg"
-                name="DOTA"
-                description="Skinsback"
-                multiplier={1}
-                color="#BD3737"
-                disabled={true}
-              />
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-rust.svg"
-                name="RUST"
-                description="Skinsback"
-                multiplier={1}
-                color="#773227"
-                disabled={true}
-              />
+              {methods.map((method) => {
+                console.log(method);
+                if (method.providerKey === "STEAM") {
+                  return (
+                    <ProviderCard
+                      key={method.id}
+                      logo={method.icon}
+                      name={method.name}
+                      description={"Skinsback"}
+                      multiplier={1}
+                      color="#FFFFFF"
+                      disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
+                      onClick={() => handleSkinsProvider(method)}
+                    />
+                  );
+                }
+              })}
             </div>
           </div>
           <div className="cashier-provider">
             <span>FIAT CURRENCY</span>
             <div className="provider-items">
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-credit-card.svg"
-                name="Credit Card"
-                description=""
-                multiplier={1}
-                color="#D38135"
-                disabled={true}
-              />
+            {methods.map((method) => {
+                console.log(method);
+                if (method.providerKey === "FIAT") {
+                  return (
+                    <ProviderCard
+                      key={method.id}
+                      logo={method.icon}
+                      name={method.name}
+                      description=""
+                      multiplier={1}
+                      color="#FFFFFF"
+                      disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
+                      onClick={() => handleSkinsProvider(method)}
+                    />
+                  );
+                }
+              })}
             </div>
           </div>
           <div className="cashier-provider">
             <span>CRYPTOCURRENCIES</span>
             <div className="provider-items">
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-bitcoin.svg"
-                name="BITCOIN"
-                description=""
-                multiplier={1}
-                color="#F7931A"
-                disabled={false}
-                onClick={() => handleCryptoProvider("BITCOIN")}
-              />
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-ethereum.svg"
-                name="ETHEREUM"
-                description=""
-                multiplier={1}
-                color="#FFFFFF"
-                disabled={false}
-                onClick={() => handleCryptoProvider("ETHEREUM")}
-              />
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-litecoin.svg"
-                name="LITECOIN"
-                description=""
-                multiplier={1}
-                color="#9DDEFF"
-                disabled={false}
-                onClick={() => handleCryptoProvider("LITECOIN")}
-              />
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-usdc.svg"
-                name="USDC"
-                description=""
-                multiplier={1}
-                color="#2775CA"
-                disabled={false}
-                onClick={() => handleCryptoProvider("USDC")}
-              />
-              <ProviderCard
-                logo="/assets/img/modal/cashier/provider-usdt.svg"
-                name="USDT"
-                description=""
-                multiplier={1}
-                color="#50AF95"
-                disabled={false}
-                onClick={() => handleCryptoProvider("USDT")}
-              />
+            {methods.map((method) => {
+                console.log(method);
+                if (method.providerKey === "CRYPTO") {
+                  return (
+                    <ProviderCard
+                      key={method.id}
+                      logo={method.icon}
+                      name={method.name}
+                      description=""
+                      multiplier={1}
+                      color="#FFFFFF"
+                      disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
+                      onClick={() => handleCryptoProvider(method)}
+                    />
+                  );
+                }
+              })}
             </div>
           </div>
         </div>

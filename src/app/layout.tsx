@@ -14,6 +14,7 @@ import { Toaster } from "@/components/Toaster";
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { RegionalBan } from "@/components/RegionalBan/RegionalBan";
+import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-family",
@@ -34,20 +35,22 @@ export default function RootLayout({
     <html lang="en">
       <SocketContextProvider>
         <AppContextProvider fontFamily={montserrat.style.fontFamily}>
-          <ModalContextProvider>
-            <body className={montserrat.variable}>
-              <RestrictionPage />
-              <Toaster />
-              <Modals />
-              <div className="layout-container">
-                <SiteLoader />
-                <Sidebar />
-                <Header />
-              </div>
-              <div className="router-content">{children}</div>
-              <IntercomWrapper />
-            </body>
-          </ModalContextProvider>
+          <WalletContextProvider>
+            <ModalContextProvider>
+              <body className={montserrat.variable}>
+                <RestrictionPage />
+                <Toaster />
+                <Modals />
+                <div className="layout-container">
+                  <SiteLoader />
+                  <Sidebar />
+                  <Header />
+                </div>
+                <div className="router-content">{children}</div>
+                <IntercomWrapper />
+              </body>
+            </ModalContextProvider>
+          </WalletContextProvider>
         </AppContextProvider>
       </SocketContextProvider>
     </html>

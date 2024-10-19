@@ -10,23 +10,9 @@ import Image from "next/image";
 
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [conversionRate, setConversionRate] = useState<number>(0.0000164078);
   const [conversionAmount, setConversionAmount] = useState<number>(1);
   const [speed, setSpeed] = useState<string>("Normal");
-  useEffect(() => {
-    if (!openedModals.CRYPTO) return;
-
-    const fetchData = async () => {
-      setIsLoading(true);
-
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 1000); // Simulate loading
-    };
-
-    fetchData();
-  }, [openedModals.CRYPTO]);
 
   const handleConversion = (e: any) => {
     console.log(e.target.value);
@@ -44,12 +30,12 @@ const Crypto = () => {
         <div className="crypto-header">
           <div className="icon-wrapper">
             <Image
-              src={`/assets/img/modal/cashier/crypto/${(data.CRYPTO?.provider).toLowerCase()}.svg`}
+              src={data.CRYPTO?.method?.icon || "/assets/img/modal/cashier/wallet.png"}
               alt="Provider Icon"
               width={32}
               height={36}
             />
-            <span>{data.CRYPTO?.type} {data.CRYPTO?.provider}</span>
+            <span>{data.CRYPTO?.type} {data.CRYPTO?.method?.name}</span>
           </div>
           <div className="header-buttons">
             <Button
@@ -69,7 +55,7 @@ const Crypto = () => {
           <div className="crypto-deposit">
             <div className="crypto-qr-wrapper">
               <Image
-                src={`/assets/img/modal/cashier/crypto/qr_placeholder.png`}
+                src={data.CRYPTO?.cryptoAddress?.qr_code || "/assets/img/modal/cashier/crypto/qr-code.png"}
                 alt="QR Code"
                 width={150}
                 height={150}
@@ -78,11 +64,11 @@ const Crypto = () => {
             <div className="crypto-deposit-content">
               <div className="address-wrapper">
                 <div className="crypto-input-wrapper">
-                  <span>{isLoading ? "Loading..." : '3QE3etptCisaSrcoWcE8qfpBhZoffQ5p9R'}</span>
+                  <span className="crypto-address-text">{data.CRYPTO?.cryptoAddress?.address}</span>
                 </div>
                 <Button
                   className="copy-deposit-address"
-                  onClick={() => navigator.clipboard.writeText('3QE3etptCisaSrcoWcE8qfpBhZoffQ5p9R')}
+                  onClick={() => navigator.clipboard.writeText(data.CRYPTO?.cryptoAddress?.address || "")}
                 >
                   <span>COPY</span>
                 </Button>
@@ -106,7 +92,7 @@ const Crypto = () => {
                 <span>=</span>
                 <div className="conversion-chips">
                   <Image
-                    src={`/assets/img/modal/cashier/crypto/${(data.CRYPTO?.provider).toLowerCase()}.svg`}
+                    src={data.CRYPTO?.method?.icon || "/assets/img/modal/cashier/wallet.png"}
                     alt="Chips"
                     width={16}
                     height={16}
@@ -158,7 +144,7 @@ const Crypto = () => {
                 <span>=</span>
                 <div className="conversion-chips">
                   <Image
-                    src={`/assets/img/modal/cashier/crypto/${(data.CRYPTO?.provider).toLowerCase()}.svg`}
+                    src={data.CRYPTO?.method?.icon || "/assets/img/modal/cashier/wallet.png"}
                     alt="Chips"
                     width={16}
                     height={16}

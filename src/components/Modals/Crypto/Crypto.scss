@@ -21,6 +21,14 @@
     }
   }
 
+  @media (max-width: $screen-toggle-mobile) {
+    .crypto-modal-content {
+      padding: 12px 12px !important;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
   .crypto-modal-content {
     display: flex;
     flex-direction: column;
@@ -56,6 +64,33 @@
 
         .close-mark {
           padding: 10px;
+        }
+      }
+    }
+
+    @media (max-width: $screen-toggle-mobile) {
+
+      .crypto-deposit,
+      .crypto-withdraw {
+        flex-direction: column;
+        gap: 16px;
+        .crypto-qr-wrapper {
+          background-color: transparent !important;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .crypto-deposit-content {
+          .address-wrapper {
+            .crypto-input-wrapper {
+              width: 80% !important;
+
+              .crypto-address-text {
+                width: 50% !important;
+              }
+            }
+          }
         }
       }
     }
@@ -137,7 +172,7 @@
 
           .crypto-input-wrapper {
             background: #11111C;
-            width: 100%;
+            width: 295px;
             height: 40px;
             display: flex;
             align-items: center;
@@ -149,6 +184,15 @@
             color: #9999BB;
             font-size: 12px;
             border-radius: 6px;
+
+            .crypto-address-text {
+              width: 85%;
+              // ellipsis
+              text-align: left;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
 
             &::after {
               content: 'Deposit Address';
@@ -204,6 +248,7 @@
             color: #9999BB;
             font-size: 12px;
             border-radius: 6px;
+
             span {
               width: 85%;
               // ellipsis
@@ -241,6 +286,7 @@
           font-weight: 600;
           padding: 4px 4px;
         }
+
         .withdraw-speeds-wrapper {
           display: flex;
           width: 50%;
@@ -310,7 +356,7 @@
               color: #9999BB;
               font-size: 12px;
               font-weight: 600;
-              
+
               &::placeholder,
               &::-webkit-input-placeholder {
                 color: #9999BB;
