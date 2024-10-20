@@ -8,20 +8,28 @@ import Image from "next/image";
 
 interface LeaderboardEntryComponentProps {
   entry: LeaderboardEntry | LeaderboardRaffleEntry;
+  rank: number;
   isRaffle: boolean;
 }
 
 const LeaderboardEntryComponent: React.FC<LeaderboardEntryComponentProps> = ({
   entry,
+  rank,
   isRaffle,
 }) => (
-  <div
-    className={`leaderboard-entry rank-${entry.rank} ${isRaffle ? "raffle" : ""}`}
-  >
-    <div className="rank">{`#${entry.rank}`}</div>
+  <div className={`leaderboard-entry rank-${rank} ${isRaffle ? "raffle" : ""}`}>
+    <div className="rank">{`#${rank}`}</div>
     <Image
-      src={isRaffle ? (entry as LeaderboardRaffleEntry).avatar : entry.avatar}
-      alt={`${entry.displayName}'s avatar`}
+      src={
+        isRaffle
+          ? (entry as LeaderboardRaffleEntry).user.avatar
+          : (entry as LeaderboardEntry).avatar
+      }
+      alt={`${
+        isRaffle
+          ? (entry as LeaderboardRaffleEntry).user.displayName
+          : (entry as LeaderboardEntry).displayName
+      }'s avatar`}
       className="avatar"
       width={20}
       height={20}
@@ -29,10 +37,15 @@ const LeaderboardEntryComponent: React.FC<LeaderboardEntryComponentProps> = ({
     <div className="user-info">
       <div className="display-name">
         {isRaffle
-          ? (entry as LeaderboardRaffleEntry).displayName
-          : entry.displayName}
+          ? (entry as LeaderboardRaffleEntry).user.displayName
+          : (entry as LeaderboardEntry).displayName}
       </div>
-      <div className="level">Level {entry.rank}</div>
+      <div className="level">
+        Level{" "}
+        {isRaffle
+          ? (entry as LeaderboardRaffleEntry).user.currentLevel.Level
+          : (entry as LeaderboardEntry).currentLevel.Level}
+      </div>
     </div>
     <div className="wager-info">
       <div className="wager-amount">
@@ -48,7 +61,7 @@ const LeaderboardEntryComponent: React.FC<LeaderboardEntryComponentProps> = ({
         )}
         <span>
           {isRaffle
-            ? (entry as LeaderboardRaffleEntry).ticket
+            ? (entry as LeaderboardRaffleEntry).tickets
             : (entry as LeaderboardEntry).totalWager?.toFixed(2)}
         </span>
       </div>

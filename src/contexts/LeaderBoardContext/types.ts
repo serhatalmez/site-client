@@ -1,28 +1,41 @@
+import { LevelInfo } from "@/types/Level";
+
 interface LeaderboardEntry {
   userId: string;
   displayName: string;
-  totalWager: number;
-  rank: number;
   avatar: string;
+  xp: number | null;
+  totalWager: number;
+  currentLevel: LevelInfo;
+  isAnon: boolean;
 }
+
 interface LeaderboardRaffleEntry {
   userId: string;
-  displayName: string;
-  ticket: number;
-  rank: number;
-  avatar: string;
+  tickets: number;
+  totalWageredDuring: number;
+  user: {
+    displayName: string;
+    avatar: string;
+    xp: number;
+    currentLevel: LevelInfo;
+    isAnon: boolean;
+  };
 }
 
 interface Leaderboard {
   lastUpdated: string;
   entries: LeaderboardEntry[];
   endDate: string;
+  prize: number;
+  name: string;
 }
 
 interface LeaderboardRaffle {
   lastUpdated: string;
   entries: LeaderboardRaffleEntry[];
   endDate: string;
+  prize: number;
 }
 
 interface LeaderboardContextType {
@@ -36,15 +49,15 @@ interface LeaderboardContextType {
   ticketInfo: TicketInfo | null;
   endDate: string;
   loading: boolean;
-  error: string | null;
 }
 
 interface TicketInfo {
   tickets: number;
   amountWagered: number;
   position: number | null;
-  endDate: string;
+  endDate: string | undefined;
 }
+
 export type {
   Leaderboard,
   LeaderboardEntry,

@@ -1,1 +1,1 @@
-export * from "@/contexts/LeaderBoardContext/LeaderBoard";
+export * from "@/contexts/LeaderBoardContext/LeaderBoardContext";
