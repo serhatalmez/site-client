@@ -22,14 +22,6 @@ import { Statistics } from "@/components/Modals/UserProfile/Statistics";
 import GameTransactionTable from "./Tables/GameTransactionsTable";
 import CashierTransactionTable from "./Tables/CashierTransactionsTable";
 
-import {
-  getCurrentRank,
-  getLevelFromXP,
-  getNextRank,
-  getProgressPercentage,
-  getNextTierXP,
-} from "@/utils/level";
-
 import "@/components/Modals/UserProfile/UserProfile.scss";
 import { LevelBarCard } from "@/components/LevelBar/LevelBar";
 
@@ -51,12 +43,6 @@ const UserProfile = () => {
     },
   });
 
-  const currentXP = me?.xp || 1;
-  const level = getLevelFromXP(currentXP);
-  const maxXP = getNextTierXP(currentXP);
-  const progress = getProgressPercentage(currentXP);
-  const currentRankname = getCurrentRank(currentXP) || "";
-  const nextRankname = getNextRank(currentXP) || "";
   useEffect(() => {
     if (!me) return;
 
@@ -79,7 +65,9 @@ const UserProfile = () => {
     {
       name: "STATISTICS",
       component: () => (
-        <Statistics currentRankname={capitalizeFirstLetter(currentRankname)} />
+        <Statistics
+          currentRankname={capitalizeFirstLetter(me.currentLevel.Tier)}
+        />
       ),
     },
     {
@@ -124,7 +112,7 @@ const UserProfile = () => {
             </div>
             <div className="user-name-with-level">
               <span>{me.displayName}</span>
-              <LevelArea level={level} />
+              <LevelArea level={me.currentLevel.Level} />
             </div>
             <div className="logout" onClick={logout}>
               <span>LOG OUT</span>
@@ -135,12 +123,12 @@ const UserProfile = () => {
           <div className="profile-header-content">
             <div className="level-bar">
               <LevelBarCard
-                progress={progress}
-                rank={level}
+                progress={me.levelProgress}
+                rank={me.currentLevel.Level}
                 currentxp={me.xp}
-                currentRankname={currentRankname}
-                nextRankname={nextRankname}
-                maxXP={maxXP}
+                currentRankname={me.currentLevel.Tier.toLowerCase()}
+                nextRankname={me.nextLevel.Tier.toLowerCase()}
+                maxXP={me.nextLevel.XP}
               />
             </div>
             <div className="input-group gradient-border">

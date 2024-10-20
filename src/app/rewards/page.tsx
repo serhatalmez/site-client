@@ -9,24 +9,47 @@ import { Button } from "@/components/Button";
 import { useTimer } from "@/hooks/useTimer";
 import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
 import { useAppContext } from "@/contexts/AppContext";
-import {
-  getCurrentRank,
-  getNextRank,
-  getNextTierXP,
-  getProgressPercentage,
-} from "@/utils/level";
+
+const ProgressBar: React.FC<{
+  progress: number;
+  currentRank: string;
+  nextRank: string;
+}> = ({ progress, currentRank, nextRank }) => (
+  <div className="progress-container">
+    <div className="rank-icon">
+      <Image
+        src={`/assets/img/ranks/${currentRank.toLowerCase()}.webp`}
+        alt={currentRank}
+        width={42}
+        height={42}
+      />
+    </div>
+    <div className="progress-bar">
+      <div className="progress" style={{ width: `${progress}%` }} />
+      <div
+        className="progress-indicator"
+        style={{ left: `calc(${progress}% - 1px)` }}
+      />
+    </div>
+    <div className="rank-icon">
+      <Image
+        src={`/assets/img/ranks/${nextRank.toLowerCase()}.webp`}
+        alt={nextRank}
+        width={42}
+        height={42}
+      />
+    </div>
+  </div>
+);
 
 function Rewards() {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const [rankCaseOpened, setRankCaseOpened] = useState(false);
   const { me } = useAppContext();
+
   const rakebackTimer = useTimer(89400);
   const rankCaseTimer = useTimer(89400);
 
-  const currentRank = getCurrentRank(me?.xp ?? 0) || "gladiator";
-  const nextRank = getNextRank(me?.xp ?? 0) || "archer";
-  const progressrank = getProgressPercentage(me?.xp ?? 0);
-  const nextTierXP = getNextTierXP(me?.xp ?? 0);
   const levels = [
     "gladiator",
     "archer",
@@ -36,59 +59,36 @@ function Rewards() {
     "emperor",
   ];
 
-  interface ProgressBarProps {
-    progress: number;
-    currentRank: string;
-    nextRank: string;
-  }
-  const [selectedRank, setSelectedRank] = useState(currentRank);
+  const [selectedRank, setSelectedRank] = useState("gladiator");
+  const [currentRank, setCurrentRank] = useState("gladiator");
+  const [nextRank, setNextRank] = useState("archer");
+  const [progressRank, setProgressRank] = useState(0);
+  const [nextTierXp, setNextTierXp] = useState(0);
 
   // Use useEffect to update selectedRank if currentRank changes
   useEffect(() => {
-    setSelectedRank(currentRank);
-  }, [currentRank]);
+    if (me) {
+      setSelectedRank(me.currentLevel.Tier.toLowerCase());
+      setCurrentRank(me.currentLevel.Tier.toLowerCase());
+      setNextRank(me.nextTier.Tier.toLowerCase());
+      setProgressRank(parseFloat(((me.xp / me.nextTier.XP) * 100).toFixed(2)));
+
+      setNextTierXp(me.nextTier.XP - me.xp);
+    }
+  }, [me]);
 
   // Function to handle rank selection
   const handleRankSelect = (rank: string) => {
     setSelectedRank(rank);
   };
+
   const isSelectedRankHigher = (selected: string, current: string) => {
     return (
       levels.indexOf(selected.toLowerCase()) >
       levels.indexOf(current.toLowerCase())
     );
   };
-  const ProgressBar: React.FC<ProgressBarProps> = ({
-    progress,
-    currentRank,
-    nextRank,
-  }) => (
-    <div className="progress-container">
-      <div className="rank-icon">
-        <Image
-          src={`/assets/img/ranks/${currentRank.toLowerCase()}.webp`}
-          alt={currentRank}
-          width={42}
-          height={42}
-        />
-      </div>
-      <div className="progress-bar">
-        <div className="progress" style={{ width: `${progress}%` }} />
-        <div
-          className="progress-indicator"
-          style={{ left: `calc(${progress}% - 1px)` }}
-        />
-      </div>
-      <div className="rank-icon">
-        <Image
-          src={`/assets/img/ranks/${nextRank.toLowerCase()}.webp`}
-          alt={nextRank}
-          width={42}
-          height={42}
-        />
-      </div>
-    </div>
-  );
+
   return (
     <div className="scoped-class-pages-rewards">
       <div className="header">
@@ -205,7 +205,7 @@ function Rewards() {
       </div>
       <div className="rank-progress">
         <ProgressBar
-          progress={progressrank}
+          progress={progressRank}
           currentRank={currentRank}
           nextRank={nextRank}
         />
@@ -215,7 +215,7 @@ function Rewards() {
             <span style={{ color: "white" }}>{currentRank.toUpperCase()}</span>
           </span>
           <span className="xp-needed">
-            <span style={{ color: "#F6C358" }}>{nextTierXP} XP </span> MORE
+            <span style={{ color: "#F6C358" }}>{nextTierXp} XP </span> MORE
             UNTIL{" "}
             <span style={{ color: "#3CF3B1" }}>{nextRank.toUpperCase()} </span>
           </span>

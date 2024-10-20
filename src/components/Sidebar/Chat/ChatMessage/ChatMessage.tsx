@@ -5,7 +5,6 @@ import { EUserRoles } from "@/features/user/types";
 import "@/components/Sidebar/Chat/ChatMessage/ChatMessage.scss";
 import { roleToColor } from "@/utils/roleToColor";
 import { LevelArea } from "@/components/LevelArea";
-import { getLevelFromXP } from "@/utils/level";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { TipUser } from "@/components/Sidebar/Chat/TipUser";
@@ -64,11 +63,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
       const emoji = emojis.find((e) => e.key === emojiKey);
       if (!emoji) return match;
       return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
-    });
+    }
+  );
 
   return (
     <div
-      className={`scoped-class-app-sidechat-chat-message ${isExpanded ? "selected" : ""} ${isActualMention ? "mention" : ""}`}
+      className={`scoped-class-app-sidechat-chat-message ${
+        isExpanded ? "selected" : ""
+      } ${isActualMention ? "mention" : ""}`}
       onClick={handleUserClick}
     >
       <div className="user-avatar mr-3">
@@ -111,14 +113,17 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                 {message.user.displayName.toUpperCase()}
               </span>
               {!["MODERATOR", "ADMIN"].includes(message.user.role) && (
-                <LevelArea level={getLevelFromXP(message.user.xp)} />
+                <LevelArea level={message.user.currentLevel.Level} />
               )}
             </>
           )}
           {message.type === EMessageType.SYSTEM && <span>### System ###</span>}
         </div>
         <div className="saying-container">
-          <div className="saying" dangerouslySetInnerHTML={{ __html: messageWithEmojis }} />
+          <div
+            className="saying"
+            dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
+          />
         </div>
         {isExpanded && message.type === EMessageType.USER && (
           <div className="user-options">
