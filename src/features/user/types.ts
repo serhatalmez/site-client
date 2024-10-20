@@ -24,6 +24,7 @@ interface IUser {
   };
   currentLevel: LevelInfo;
   nextLevel: LevelInfo;
+  nextTier: LevelInfo;
   levelProgress: number;
   steamId: string;
   tradeUrl: string;
@@ -59,7 +60,10 @@ interface ICryptoModal {
   provider: string;
 }
 
-type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
+type IMinUser = Pick<
+  IUser,
+  "id" | "avatar" | "displayName" | "xp" | "role" | "isAnon" | "currentLevel"
+>;
 
 export { EUserRoles };
 

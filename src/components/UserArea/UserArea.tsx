@@ -4,17 +4,13 @@ import React from "react";
 import { IMinUser, IUser } from "@/features/user/types";
 
 import "@/components/UserArea/UserArea.scss";
-import { getProgressPercentage } from "@/utils/level";
 
 const UserArea = ({
   triggerable,
   userData,
   hideName = false,
-  
 }: UserAreaProps) => {
   const handleUserClick = () => {};
-
-  const levelProgressPercent = getProgressPercentage(userData.xp);
 
   return (
     <div className={`user-area ${triggerable ? "hover-eff" : ""}`}>
@@ -23,7 +19,7 @@ const UserArea = ({
           <svg viewBox="0 0 36 36" className="clip-fill">
             <path
               className="circle"
-              strokeDasharray={`${levelProgressPercent}, 100`}
+              strokeDasharray={`${(userData as IUser).levelProgress ?? 0}, 100`}
               d="
                 M18 2.0845
                 a 15.9155 15.9155 0 0 1 0 31.831
