@@ -30,7 +30,7 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
     const response = await getCryptoAddressForMethodDomain(method);
     return {
       address: response.data.address,
-      qr_code: response.data.qr_code,
+      qrCode: response.data.qrCode,
     };
   };
 
