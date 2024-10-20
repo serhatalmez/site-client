@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FaArrowUp, FaArrowDown } from "react-icons/fa";
 import Image from "next/image";
-import { CashierTransaction } from "@/contexts/ProfileContext/types";
+import { ICashierTransaction } from "@/contexts/ProfileContext/types";
 import { useProfileContext } from "@/contexts/ProfileContext";
 import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
 import { Button } from "@/components/Button";
@@ -9,7 +9,7 @@ import { Button } from "@/components/Button";
 const CashierTransactionTable: React.FC = () => {
   const { cashierTransactions, loading, error } = useProfileContext();
   const [displayedTransactions, setDisplayedTransactions] = useState<
-    CashierTransaction[]
+    ICashierTransaction[]
   >([]);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -20,7 +20,7 @@ const CashierTransactionTable: React.FC = () => {
   }, [cashierTransactions, currentPage]);
 
   const updateDisplayedTransactions = (
-    transactions: CashierTransaction[],
+    transactions: ICashierTransaction[],
     page: number
   ) => {
     const startIndex = (page - 1) * ITEMS_PER_PAGE;

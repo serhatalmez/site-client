@@ -1,8 +1,8 @@
 import { api } from "@/config/api";
 
 import {
-  CashierTransaction,
-  GameTransaction,
+  ICashierTransaction,
+  IGameTransaction,
 } from "@/contexts/ProfileContext/types";
 
 import { APIResponse } from "@/types/api";
@@ -12,13 +12,15 @@ import { IKYCStatus } from "./types";
 
 const getGameTransactions = async () => {
   return (
-    await api.get<APIResponse<GameTransaction[]>>("/user/me/transactions/games")
+    await api.get<APIResponse<IGameTransaction[]>>(
+      "/user/me/transactions/games"
+    )
   ).data;
 };
 
 const getCashierTransactions = async () => {
   return (
-    await api.get<APIResponse<CashierTransaction[]>>(
+    await api.get<APIResponse<ICashierTransaction[]>>(
       "/user/me/transactions/cashier"
     )
   ).data;
