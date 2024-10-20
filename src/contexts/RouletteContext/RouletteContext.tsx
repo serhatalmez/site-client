@@ -1,7 +1,7 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
 
@@ -17,32 +17,8 @@ import {
   IRouletteRoundResponse,
   IRoundPreparation,
 } from "@/features/roulette/types";
-import { useSocketContext } from "../SocketContext";
-import { errorsMap } from "@/utils/errorsMapper";
 
-const RouletteContext = createContext<IRouletteContextProps>({
-  round: {
-    id: 0,
-    state: ERouletteStates.PREPARATION,
-    result: null,
-    wobble: 0,
-    bets: {
-      [ERouletteColors.RED]: {},
-      [ERouletteColors.BLACK]: {},
-      [ERouletteColors.GOLD]: {},
-    },
-  },
-  startingAt: 0,
-  history: [],
-  counts: {
-    [ERouletteColors.RED]: 0,
-    [ERouletteColors.BLACK]: 0,
-    [ERouletteColors.GOLD]: 0,
-  },
-  betAmount: 0,
-  setBetAmount: () => { },
-  placeBet: () => { },
-});
+const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
 const RouletteContextProvider = ({
   children,
@@ -62,6 +38,7 @@ const RouletteContextProvider = ({
       [ERouletteColors.GOLD]: {},
     },
   });
+
   const [startingAt, setStartingAt] = useState<number>(0);
   const [history, setHistory] = useState<number[]>([]);
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
@@ -69,6 +46,7 @@ const RouletteContextProvider = ({
     [ERouletteColors.BLACK]: 0,
     [ERouletteColors.GOLD]: 0,
   });
+
   const [betAmount, setBetAmount] = useState<number>(0);
 
   const handleLastRoundInfo = ({
@@ -178,7 +156,7 @@ const RouletteContextProvider = ({
       socket.off("game:roulette:pushBet", handlePushBet);
       socket.off("game:roulette:endRound", handleEndRound);
     };
-  }, []);
+  }, [socket]);
 
   const placeBet = async (color: ERouletteColors) => {
     await placeRouletteBet(betAmount, color);

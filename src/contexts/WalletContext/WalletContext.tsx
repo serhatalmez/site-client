@@ -3,8 +3,8 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { 
-  getMethods, 
+import {
+  getMethods,
   getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
   makeCryptoWithdraw as makeCryptoWithdrawDomain,
 } from "@/features/wallet/domain";
@@ -12,41 +12,21 @@ import {
 import {
   IWalletMethods,
   IWalletContextProps,
-  ICryptoAddress
+  ICryptoAddress,
 } from "@/contexts/WalletContext/types";
-import { 
-  makeSkinsbackDeposit as makeSkinsbackDepositDomain,
-} from "@/features/skinsback/domains";
 
-const WalletContext = createContext<IWalletContextProps>({
-  methods: [],
-  getCryptoAddressForMethod: async () => {
-    return {
-      address: "",
-      qr_code: "",
-    };
-  },
-  makeSkinsbackDeposit: async () => {
-    return {
-      success: false,
-      data: {
-        url: "",
-      },
-    };
-  },
-  makeCryptoWithdraw: async () => {
-    return {
-      success: false,
-    }
-  },
-});
+import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
+
+const WalletContext = createContext<IWalletContextProps | null>(null);
 
 const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [methods, setMethods] = useState<IWalletMethods[]>([]);
 
-  const getCryptoAddressForMethod = async (method: IWalletMethods): Promise<ICryptoAddress> => {
+  const getCryptoAddressForMethod = async (
+    method: IWalletMethods
+  ): Promise<ICryptoAddress> => {
     const response = await getCryptoAddressForMethodDomain(method);
     return {
       address: response.data.address,
@@ -64,7 +44,11 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   };
 
-  const makeCryptoWithdraw = async (method: IWalletMethods, amount: number, address: string) => {
+  const makeCryptoWithdraw = async (
+    method: IWalletMethods,
+    amount: number,
+    address: string
+  ) => {
     const response = await makeCryptoWithdrawDomain(method, amount, address);
     return {
       success: response.success,
@@ -79,7 +63,6 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
     fetchData();
   }, []);
-
 
   return (
     <WalletContext.Provider

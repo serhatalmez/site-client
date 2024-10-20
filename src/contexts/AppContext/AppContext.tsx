@@ -153,7 +153,7 @@ const AppContextProvider = ({
     return () => {
       socket.off("user:notify:newBalance");
     };
-  }, [me, playSound]);
+  }, [me, playSound, socket]);
 
   return (
     <AppContext.Provider

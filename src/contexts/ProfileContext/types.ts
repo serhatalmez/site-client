@@ -1,4 +1,7 @@
-interface GameTransaction {
+import { EKYCLevel } from "@/features/profile/constants";
+import { IKYCStatus } from "@/features/profile/types";
+
+interface IGameTransaction {
   id: number;
   type: string;
   way: "INCOMING" | "OUTGOING";
@@ -10,7 +13,7 @@ interface GameTransaction {
   transactionGameType: string;
 }
 
-interface CashierTransaction {
+interface ICashierTransaction {
   id: number;
   type: string;
   way: "INCOMING" | "OUTGOING";
@@ -19,8 +22,23 @@ interface CashierTransaction {
   createdAt: string;
 }
 
-interface TransactionTableProps {
+interface ITransactionTableProps {
   endpoint: string;
 }
 
-export type { GameTransaction, CashierTransaction, TransactionTableProps };
+interface IProfileContextType {
+  cashierTransactions: ICashierTransaction[];
+  gameTransactions: IGameTransaction[];
+  loading: boolean;
+  error: string | null;
+  kycStatus: IKYCStatus | null;
+  fetchTransactions: () => Promise<void>;
+  getSumsubToken: (level: EKYCLevel) => Promise<string>;
+}
+
+export type {
+  IProfileContextType,
+  IGameTransaction,
+  ICashierTransaction,
+  ITransactionTableProps,
+};

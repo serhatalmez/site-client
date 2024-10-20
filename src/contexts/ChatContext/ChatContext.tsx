@@ -3,15 +3,18 @@ import React, {
   useContext,
   useEffect,
   useState,
-  useMemo,
   useCallback,
 } from "react";
+
+import { useSocketContext } from "@/contexts/SocketContext";
+
+import { IChatContextProps } from "@/contexts/ChatContext/types";
+
 import { EChatRoom, IChatMessage } from "@/features/chat/types";
-import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+
 import { tipUser } from "@/features/wallet/domain";
-import { IChatContextProps } from "./types";
+import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import { blockUser } from "@/features/user/domain";
-import { useSocketContext } from "@/contexts/SocketContext/SocketContext";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 
@@ -42,7 +45,7 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       socket.off("chat:newMessage", handleNewMessage);
       socket.off("chat:onlineCount", handleOnlineCount);
     };
-  }, []);
+  }, [socket]);
 
   useEffect(() => {
     getChatMessages(currentRoom).then(({ data }) => {

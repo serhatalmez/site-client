@@ -1,7 +1,11 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+
+import { useAppContext } from "@/contexts/AppContext";
+import { useSocketContext } from "@/contexts/SocketContext";
+
+import { EPlinkoMode } from "@/features/plinko/constants";
 
 import { IPlinkoContextProps, RowCount } from "@/contexts/PlinkoContext/types";
 
@@ -16,30 +20,8 @@ import {
   getRound,
   placeBet as placePlinkoBet,
 } from "@/features/plinko/domain";
-import { EPlinkoMode } from "@/features/plinko/constants";
-import { useSocketContext } from "@/contexts/SocketContext";
-import { useAppContext } from "@/contexts/AppContext";
-import { errorsMap } from "@/utils/errorsMapper";
-import toast from "react-hot-toast";
 
-const PlinkoContext = createContext<IPlinkoContextProps>({
-  bet: null,
-  socialBalls: true,
-  setSocialBalls: () => { },
-  updateUserHistory: () => { },
-  updateHistory: () => { },
-  history: [],
-  userHistory: [],
-  socialBallRound: null,
-  hashedServerSeed: "",
-  betAmount: 0,
-  setBetAmount: () => { },
-  mode: EPlinkoMode.EASY,
-  setMode: () => { },
-  rows: 16,
-  setRows: () => { },
-  placeBet: async () => ({} as IBetResponse),
-});
+const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { socket } = useSocketContext();
@@ -139,7 +121,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.on("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
       socket.on("game:plinko:endRound", handleEndRound);
     }
-  }, [isSiteLoading, me, socialBalls, rows]);
+  }, [isSiteLoading, me, socialBalls, rows, socket]);
 
   return (
     <PlinkoContext.Provider

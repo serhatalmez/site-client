@@ -3,9 +3,10 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { useAppContext } from "@/contexts/AppContext";
+
 import { IAffiliatesContextProps } from "@/contexts/AffiliatesContext/types";
 
-import { useAppContext } from "@/contexts/AppContext";
 import { IAffiliate } from "@/features/affiliates/types";
 
 import {
@@ -14,12 +15,7 @@ import {
   claimAffiliate as claimAffiliateDomain,
 } from "@/features/affiliates/domain";
 
-const AffiliatesContext = createContext<IAffiliatesContextProps>({
-  affiliate: null,
-  loading: true,
-  changeAffiliateCode: async () => {},
-  claimAffiliate: async () => {},
-});
+const AffiliatesContext = createContext<IAffiliatesContextProps | null>(null);
 
 const AffiliatesContextProvider = ({
   children,

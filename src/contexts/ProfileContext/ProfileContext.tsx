@@ -1,14 +1,11 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  ReactNode,
-} from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
+
+import { useSocketContext } from "@/contexts/SocketContext";
 
 import {
-  CashierTransaction,
-  GameTransaction,
+  IProfileContextType,
+  ICashierTransaction,
+  IGameTransaction,
 } from "@/contexts/ProfileContext/types";
 
 import {
@@ -17,47 +14,27 @@ import {
   getSumsubToken as getSumsubTokenDomain,
   getKYCStatus as getKYCStatusDomain,
 } from "@/features/profile/domain";
+
 import { EKYCLevel } from "@/features/profile/constants";
 import { IKYCStatus } from "@/features/profile/types";
-import { useSocketContext } from "../SocketContext";
 
-interface ProfileContextType {
-  cashierTransactions: CashierTransaction[];
-  gameTransactions: GameTransaction[];
-  loading: boolean;
-  error: string | null;
-  kycStatus: IKYCStatus | null;
-  fetchTransactions: () => Promise<void>;
-  getSumsubToken: (level: EKYCLevel) => Promise<string>;
-}
+const ProfileContext = createContext<IProfileContextType | null>(null);
 
-const ProfileContext = createContext<ProfileContextType | undefined>(undefined);
-
-export const useProfileContext = () => {
-  const context = useContext(ProfileContext);
-  if (!context) {
-    throw new Error(
-      "useProfileContext must be used within a ProfileContextProvider"
-    );
-  }
-  return context;
-};
-
-interface ProfileContextProviderProps {
-  children: ReactNode;
-}
-
-export const ProfileContextProvider: React.FC<ProfileContextProviderProps> = ({
+const ProfileContextProvider = ({
   children,
+}: {
+  children: React.ReactNode;
 }) => {
   const { socket } = useSocketContext();
 
   const [cashierTransactions, setCashierTransactions] = useState<
-    CashierTransaction[]
+    ICashierTransaction[]
   >([]);
-  const [gameTransactions, setGameTransactions] = useState<GameTransaction[]>(
+
+  const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
     []
   );
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -77,7 +54,7 @@ export const ProfileContextProvider: React.FC<ProfileContextProviderProps> = ({
     return () => {
       socket.off("refetch_kyc", getKYCStatus);
     };
-  }, []);
+  }, [socket]);
 
   const getSumsubToken = async (level: EKYCLevel) => {
     return (await getSumsubTokenDomain(level)).data.data;
@@ -125,3 +102,9 @@ export const ProfileContextProvider: React.FC<ProfileContextProviderProps> = ({
     </ProfileContext.Provider>
   );
 };
+
+const useProfileContext = () => {
+  return useContext(ProfileContext) as Required<IProfileContextType>;
+};
+
+export { ProfileContext, ProfileContextProvider, useProfileContext };
