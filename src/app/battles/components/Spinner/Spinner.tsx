@@ -213,45 +213,47 @@ const Spinner: React.FC<ISpinnerProps> = ({
       Math.floor(rng() * (172 + gap)) -
       (86 + gap);
 
-    const sequence: AnimationSequence = [
-      // Reset x position to -960 instantly (no duration)
-      [`#spinner-tape-${seat}`, { x: -960 }, { duration: 0, at: 0 }],
-      // Animate in the spinner from x=-960 to a visible starting point
+    // @ts-ignore
+    const animation = animate(
       [
-        `#spinner-tape-${seat}`,
-        { x: -768 },
-        { duration: 0.3, type: "spring", at: 0 },
+        // Reset x position to -960 instantly (no duration)
+        [`#spinner-tape-${seat}`, { x: -960 }, { duration: 0, at: 0 }],
+        // Animate in the spinner from x=-960 to a visible starting point
+        [
+          `#spinner-tape-${seat}`,
+          { x: -768 },
+          { duration: 0.3, type: "spring", at: 0 },
+        ],
+        // Animate the spinner tape to the calculated distance for the winning tile
+        [
+          `#spinner-tape-${seat}`,
+          { x: -totalDistance },
+          {
+            duration: 7,
+            at: 0.3,
+            ease: [0.28, 0.75, 0.38, 0.99],
+          },
+        ],
+        // Small bounce to land precisely on the winning tile
+        [
+          `#spinner-tape-${seat}`,
+          { x: -((172 + gap) * winningTile + 86) },
+          {
+            duration: 0.3,
+            at: 7.3,
+            type: "spring",
+            ease: "easeInOut",
+          },
+        ],
       ],
-      // Animate the spinner tape to the calculated distance for the winning tile
-      [
-        `#spinner-tape-${seat}`,
-        { x: -totalDistance },
-        {
-          duration: 7,
-          at: 0.3,
-          ease: [0.28, 0.75, 0.38, 0.99],
-        },
-      ],
-      // Small bounce to land precisely on the winning tile
-      [
-        `#spinner-tape-${seat}`,
-        { x: -((172 + gap) * winningTile + 86) },
-        {
-          duration: 0.3,
-          at: 7.3,
-          type: "spring",
-          ease: "easeInOut",
-        },
-      ],
-    ];
-
-    const animation = animate(sequence, {
-      // @ts-ignore
-      duration:
-        useSpinnerElapsedTime / 1000 - 3 <= 0
-          ? 0
-          : useSpinnerElapsedTime / 1000 - 3,
-    });
+      {
+        // @ts-ignore
+        duration:
+          useSpinnerElapsedTime / 1000 - 3 <= 0
+            ? 0
+            : useSpinnerElapsedTime / 1000 - 3,
+      }
+    );
 
     animation.then(() => {});
     setTimeout(
