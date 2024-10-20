@@ -1,6 +1,11 @@
 @import '@/styles/variables.scss';
 
 .drops-content {
+
+  &.dim {
+    opacity: 0.5;
+  }
+
   .drops-header {
     background: $bgSecondaryColor;
     height: 64px;

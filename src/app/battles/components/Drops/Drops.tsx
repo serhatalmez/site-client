@@ -12,13 +12,15 @@ const Drops = ({
   total_rounds,
   currentCrate,
   drops,
-  ended
+  ended,
+  amountWon
 }: {
   user: IBattleUser;
   total_rounds: number;
   currentCrate: number;
   drops: ICaseSkin[] | undefined;
   ended: boolean;
+  amountWon: (userId: string) => number;
 }) => {
   const won = useMemo(() => {
     if (!user || !drops ) return [0];
@@ -36,7 +38,9 @@ const Drops = ({
   }, [drops]);
 
   return (
-    <div className="drops-content">
+    <div className={`drops-content ${
+      ended && amountWon(user.id) === 0 && "dim"
+    }`}>
       <div className="drops-header">
         <Avatar
           user={user}
@@ -47,9 +51,12 @@ const Drops = ({
       <div className="drops">
         {Array.from({ length: total_rounds }, (_, index) => {
           const drop =
-              user && drops && index - 1 < currentCrate ? drops[index] : ended && drops ? drops[index] : undefined;
-
-            // user && index - 1 < currentCrate ? drops[index] : undefined;
+            user && drops && index - 1 < currentCrate
+              ? drops[index]
+              : ended && drops
+              ? drops[index]
+              : undefined;
+          // user && index - 1 < currentCrate ? drops[index] : undefined;
 
           return (
             <React.Fragment key={`item-card-${index}`}>

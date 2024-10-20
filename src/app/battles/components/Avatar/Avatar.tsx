@@ -41,7 +41,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, type, total_won }) => {
               {/*  height={32}*/}
               {/*/>*/}
             </div>
-            <div className="info">
+            <div className="avatar-info">
               <span>{user.displayName}</span>
               {type !== "drops-header" && (
                 <span className="gradient-primary price">

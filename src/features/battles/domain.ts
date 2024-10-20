@@ -43,15 +43,18 @@ const createBattle = async (
 
 const joinBattle = async (id: string, seat: number) => {
   return (
-    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join/${id}`, {
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join`, {
       seat,
+      id: id
     })
   ).data;
 };
 
 const callBots = async (id: string) => {
   return (
-    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots/${id}`)
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots`, {
+        id: id
+    })
   ).data;
 };
 
