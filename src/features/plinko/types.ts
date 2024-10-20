@@ -21,6 +21,7 @@ interface IRoundResponse {
   userId: string;
   rowCount: number;
   position: number;
+  isAnon: boolean;
 }
 
 type IUserLastRoundsResponse = { multiplier: number | null }[];

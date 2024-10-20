@@ -20,6 +20,7 @@ import { rouletteColors } from "@/app/roulette/constants/colors";
 import "@/app/roulette/components/BetContainer/BetContainer.scss";
 import { BetItem } from "@/components/BetItem/BetItem";
 import { numberToColor } from "@/utils/numberToColor";
+import { generateSha256Hash } from "@/utils/generateSha256Hash";
 
 const BetContainer = () => {
   const { me } = useAppContext();
@@ -69,7 +70,11 @@ const BetContainer = () => {
               <Button
                 onClick={() => placeBet(color)}
                 className={`roulette roulette-${color.toLowerCase()}`}
-                disabled={round.state !== ERouletteStates.PREPARATION || !betAmount || betAmount <= 0}
+                disabled={
+                  round.state !== ERouletteStates.PREPARATION ||
+                  !betAmount ||
+                  betAmount <= 0
+                }
               >
                 <div className="color">
                   <Image
@@ -124,7 +129,11 @@ const BetContainer = () => {
                       bet={bet}
                       finalized={round.state === ERouletteStates.FINISHED}
                       blink={round.state === ERouletteStates.FINISHED}
-                      mine={bet.id === me?.id}
+                      mine={
+                        bet.isAnon
+                          ? bet.id === generateSha256Hash(me?.id ?? "")
+                          : bet.id === me?.id
+                      }
                       multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                       won={
                         round.state === ERouletteStates.FINISHED

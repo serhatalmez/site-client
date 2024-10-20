@@ -10,6 +10,7 @@ import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { cashOutBet, placeBet } from "@/features/crash/domains";
 import "@/app/crash/components/Bets/Bets.scss";
 import Image from "next/image";
+import { generateSha256Hash } from "@/utils/generateSha256Hash";
 
 const CrashGameBets = () => {
   const { round, betAmount, setBetAmount, placeBet, setAutoCashOut } =
@@ -100,7 +101,9 @@ const CrashGameBets = () => {
         </div>
 
         {round.state !== "ROLLING" || !userHasBet() ? (
-          <Button className={`bet-place-cash-button`} onClick={placeBet}
+          <Button
+            className={`bet-place-cash-button`}
+            onClick={placeBet}
             disabled={!betAmount || betAmount <= 0}
           >
             <span>PLACE BET</span>
@@ -150,7 +153,11 @@ const CrashGameBets = () => {
             <BetItem
               key={`bet-${bet.id}-${index}`}
               bet={bet}
-              mine={me?.id === bet.id}
+              mine={
+                bet.isAnon
+                  ? bet.id === generateSha256Hash(me?.id ?? "")
+                  : bet.id === me?.id
+              }
               disableLevels={true}
               finalized={
                 round.state === "CRASHED" || bet.cashedOutAt ? true : false

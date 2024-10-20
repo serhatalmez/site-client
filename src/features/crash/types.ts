@@ -1,3 +1,5 @@
+import { LevelInfo } from "@/types/Level";
+
 interface IBet {
   success: boolean;
   data: {
@@ -21,7 +23,9 @@ interface ICrashBet {
   displayName: string;
   avatar: string;
   xp: number;
+  currentLevel: LevelInfo;
   amount: number;
+  isAnon: boolean;
   autoCashOut: number;
   cashedOutAt?: number;
 }
