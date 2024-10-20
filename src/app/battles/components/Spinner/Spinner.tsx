@@ -246,7 +246,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     ];
 
     const animation = animate(sequence, {
-      //@ts-ignore
+
       duration:
         useSpinnerElapsedTime / 1000 - 3 <= 0
           ? 0

@@ -184,7 +184,6 @@ const CrashGameScreen = () => {
 
       {round.state && (
         <CrashCanvas
-          // @ts-ignore
           ref={canvasRef}
           width={screenSizes.width}
           height={screenSizes.height}
