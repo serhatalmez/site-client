@@ -145,7 +145,6 @@ export const LeaderboardContextProvider: React.FC<
     toggleTicketScreen,
     endDate,
     fetchRaffleBoard,
-
   };
 
   return (

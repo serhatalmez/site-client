@@ -1,37 +1,23 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { AxiosError } from "axios";
+import toast from "react-hot-toast";
 
 import {
   ISkinsbackCart,
   ISkinsbackContextProps,
 } from "@/contexts/SkinsbackContext/types";
+
 import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
+
 import {
   getSkinsbackWithdraw,
   makeSkinsbackDeposit,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
-import { Axios, AxiosError } from "axios";
-import toast from "react-hot-toast";
 
-const SkinsbackContext = createContext<ISkinsbackContextProps>({
-  skins: [],
-  isLoading: false,
-  game: "cs2",
-  depositUrl: null,
-  cart: {
-    skins: [],
-    totalPrice: 0,
-  },
-  setGame: () => {},
-  fetchWithdraw: () => {},
-  makeWithdraw: () => {},
-  fetchDepositUrl: () => {},
-  addToCart: () => {},
-  removeFromCart: () => {},
-  removeAllFromCart: () => {},
-});
+const SkinsbackContext = createContext<ISkinsbackContextProps | null>(null);
 
 const SkinsbackContextProvider = ({
   children,
@@ -109,11 +95,11 @@ const SkinsbackContextProvider = ({
 
       if (success) {
         if (data.skins.length === cart.skins.length) {
-          toast.success("All items have been sent!")
+          toast.success("All items have been sent!");
         } else if (data.skins.length > 0) {
-          toast("Most of the items have been sent!")
+          toast("Most of the items have been sent!");
         } else {
-          toast.error("Something went wrong!")
+          toast.error("Something went wrong!");
         }
 
         removeAllFromCart();

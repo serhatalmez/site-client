@@ -6,15 +6,16 @@ import React, {
   useMemo,
   useEffect,
 } from "react";
-import { joinRain, tipRain } from "@/features/chat/domain";
-import { IRainContext, IRain } from "./types";
+
 import { useSocketContext } from "@/contexts/SocketContext/SocketContext";
+
+import { IRainContext, IRain } from "@/contexts/RainContext/types";
+
+import { joinRain, tipRain } from "@/features/rain/domain";
 
 const RainContext = createContext<IRainContext | null>(null);
 
-export const RainContextProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
+const RainContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [rain, setRain] = useState<IRain>({ updatedPrize: 0, updatedTimer: 0 });
 
   const { socket } = useSocketContext();
@@ -29,34 +30,31 @@ export const RainContextProvider: React.FC<{ children: React.ReactNode }> = ({
     return () => {
       socket.off("chat:rain:update", handleNewRain);
     };
-  }, []);
+  }, [socket]);
 
   const onJoinRain = useCallback(() => {
-    console.log("Joining Rain");
     joinRain();
   }, []);
 
   const onTipRain = useCallback((amount: number) => {
-    console.log("Tipping Rain");
     tipRain(amount);
   }, []);
 
-  const value = useMemo(
-    () => ({
-      rain,
-      onJoinRain,
-      onTipRain,
-    }),
-    [rain, onJoinRain, onTipRain]
+  return (
+    <RainContext.Provider
+      value={{
+        rain,
+        onJoinRain,
+        onTipRain,
+      }}
+    >
+      {children}
+    </RainContext.Provider>
   );
-
-  return <RainContext.Provider value={value}>{children}</RainContext.Provider>;
 };
 
-export const useRainContext = (): IRainContext => {
-  const context = useContext(RainContext);
-  if (context === null) {
-    throw new Error("useRainContext must be used within a RainProvider");
-  }
-  return context;
+const useRainContext = () => {
+  return useContext(RainContext) as Required<IRainContext>;
 };
+
+export { RainContext, RainContextProvider, useRainContext };

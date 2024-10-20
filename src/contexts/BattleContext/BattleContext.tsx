@@ -18,26 +18,7 @@ import { ICase, ICreateBattleCase } from "@/features/battles/types";
 
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 
-const BattleContext = createContext<IBattleContextProps>({
-  selectedCases: [],
-  setSelectedCases: () => {},
-  getCases: async () => {
-    return [];
-  },
-  createBattle: async () => {
-    return {
-      id: "",
-    };
-  },
-  getActiveBattles: async () => {
-    return [];
-  },
-  getBattle: async () => {
-    return null;
-  },
-  joinBattle: async () => {},
-  callBots: async () => {},
-});
+const BattleContext = createContext<IBattleContextProps | null>(null);
 
 const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [selectedCases, setSelectedCases] = useState<ICase[]>([]);
@@ -66,7 +47,12 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     mode: EBattleMode,
     goldenSpin: boolean
   ) => {
-    const res = await createBattleDomain(selectedCases, playerMode, mode, goldenSpin);
+    const res = await createBattleDomain(
+      selectedCases,
+      playerMode,
+      mode,
+      goldenSpin
+    );
 
     return res.data;
   };

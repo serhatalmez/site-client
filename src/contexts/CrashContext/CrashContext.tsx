@@ -1,13 +1,11 @@
 "use client";
 
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  ReactNode,
-} from "react";
-import { ICrashContextProps, ICrashRound } from "./types";
+import React, { createContext, useContext, useEffect, useState } from "react";
+
+import { useSocketContext } from "@/contexts/SocketContext";
+
+import { ICrashContextProps, ICrashRound } from "@/contexts/CrashContext/types";
+
 import {
   ECrashStates,
   ICrashRoundResponse,
@@ -16,28 +14,10 @@ import {
   ICrashSetMultiplier,
   ICrashCashOut,
 } from "@/features/crash/types";
-import { placeBet, cashOutBet } from "@/features/crash/domains";
-import { useSocketContext } from "../SocketContext";
-import { errorsMap } from "@/utils/errorsMapper";
-import toast from "react-hot-toast";
 
-const CrashContext = createContext<ICrashContextProps>({
-  round: {
-    id: 0,
-    state: ECrashStates.PREPARATION,
-    result: null,
-    currentMultiplier: 1,
-    bets: {},
-  },
-  startingAt: 0,
-  history: [],
-  betAmount: 0,
-  setBetAmount: () => {},
-  autoCashOut: null,
-  setAutoCashOut: () => {},
-  placeBet: async () => {},
-  cashOut: async () => {},
-});
+import { placeBet, cashOutBet } from "@/features/crash/domains";
+
+const CrashContext = createContext<ICrashContextProps | null>(null);
 
 const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { socket } = useSocketContext();

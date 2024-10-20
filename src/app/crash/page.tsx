@@ -14,14 +14,14 @@ import { useSocketContext } from "@/contexts/SocketContext";
 
 const CrashPage = () => {
   const { socket } = useSocketContext();
-
   const { round } = useCrashContext();
+
   useEffect(() => {
     socket.emit("game:crash:getLastRoundInfo");
-  }, []);
+  }, [socket]);
 
   return (
-    <CrashContextProvider>
+    <>
       <Head>
         <title>CSGOLD | Crash</title>
       </Head>
@@ -29,8 +29,16 @@ const CrashPage = () => {
         {round.state && <CrashGame />}
         <CrashHistory />
       </div>
+    </>
+  );
+};
+
+const WrappedCrashPage = () => {
+  return (
+    <CrashContextProvider>
+      <CrashPage />
     </CrashContextProvider>
   );
 };
 
-export default CrashPage;
+export default WrappedCrashPage;

@@ -3,6 +3,8 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { useSocketContext } from "@/contexts/SocketContext";
+
 import { playUpgrader } from "@/features/upgrader/domains";
 
 import {
@@ -14,27 +16,8 @@ import {
 import { IUpgraderRoundResponse } from "@/features/upgrader/types";
 
 import { calculateChance } from "@/utils/calculateChance";
-import { useSocketContext } from "../SocketContext";
 
-const UpgraderContext = createContext<IUpgraderContextProps>({
-  round: {
-    id: 0,
-    chance: 0,
-    multiplier: 0,
-    targetPrice: 0,
-    rollType: "UNDER",
-    rolled: 0,
-    fastAnimation: false,
-    result: false,
-    skins: [],
-    state: EUpgraderStates.PREPARATION,
-  },
-  history: [],
-  betAmount: 0,
-  setBetAmount: () => {},
-  placeBet: () => {},
-  setRound: () => {},
-});
+const UpgraderContext = createContext<IUpgraderContextProps | null>(null);
 
 const UpgraderContextProvider = ({
   children,
@@ -55,6 +38,7 @@ const UpgraderContextProvider = ({
     skins: [],
     state: EUpgraderStates.PREPARATION,
   });
+
   const [history, setHistory] = useState<IUpgraderRoundResponse[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
 
