@@ -20,6 +20,7 @@ import {
   getRound,
   placeBet as placePlinkoBet,
 } from "@/features/plinko/domain";
+import { generateSha256Hash } from "@/utils/generateSha256Hash";
 
 const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
 
@@ -105,11 +106,21 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.off("game:plinko:endRound");
 
       const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
-        setHistory(plinkoRounds.filter((round) => round.userId !== me?.id));
+        setHistory(
+          plinkoRounds.filter((round) =>
+            round.isAnon
+              ? round.userId !== generateSha256Hash(me?.id ?? "")
+              : round.userId !== me?.id
+          )
+        );
       };
 
       const handleEndRound = (plinkoRound: IRoundResponse) => {
-        if (plinkoRound.userId !== me?.id) {
+        if (
+          plinkoRound.isAnon
+            ? plinkoRound.userId !== generateSha256Hash(me?.id ?? "")
+            : plinkoRound.userId !== me?.id
+        ) {
           if (socialBalls && rows === plinkoRound.rowCount) {
             setSocialBallRound(plinkoRound);
           } else {

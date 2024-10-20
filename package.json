@@ -16,6 +16,7 @@
     "bootstrap": "^4.5.3",
     "bootstrap-vue": "^2.23.1",
     "chart.js": "^4.4.4",
+    "crypto-js": "^4.2.0",
     "deepmerge-ts": "^7.1.0",
     "framer-motion": "^11.3.29",
     "matter-js": "^0.20.0",
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
+    "@types/crypto-js": "^4.2.2",
     "@types/matter-js": "^0.19.7",
     "@types/node": "^20",
     "@types/react": "^18",

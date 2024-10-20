@@ -1,4 +1,5 @@
 import { EChatRoom } from "@/features/chat/types";
+import { LevelInfo } from "@/types/Level";
 
 enum ERouletteColors {
   RED = "RED",
@@ -18,6 +19,8 @@ interface IRouletteBet {
   amount: number;
   avatar: string;
   displayName: string;
+  currentLevel: LevelInfo;
+  isAnon: boolean;
   xp: number;
 }
 
