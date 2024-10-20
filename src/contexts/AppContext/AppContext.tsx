@@ -20,7 +20,7 @@ import {
   getMe,
   setSettinngs,
   logout as logoutDomain,
-  useAffiliate as useAffiliateDomain,
+  affiliateUse,
   enableTwoFactor as enableTwoFactorDomain,
   verifyTwoFactor as verifyTwoFactorDomain,
   selfBan as selfBanDomain,
@@ -115,7 +115,7 @@ const AppContextProvider = ({
   };
 
   const useAffiliate = async (code: string) => {
-    await useAffiliateDomain(code);
+    await affiliateUse(code);
   };
 
   const logout = () => {

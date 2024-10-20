@@ -16,7 +16,7 @@ const setSettinngs = async (settings: ISetSettings) => {
   return (await api.patch<APIResponse<IUser>>("user/settings", settings)).data;
 };
 
-const useAffiliate = async (code: string) => {
+const affiliateUse = async (code: string) => {
   return (
     await api.post<APIResponse<boolean>>("affiliate/use", {
       code,
@@ -50,7 +50,7 @@ export {
   getMe,
   logout,
   setSettinngs,
-  useAffiliate,
+  affiliateUse,
   enableTwoFactor,
   verifyTwoFactor,
   blockUser,

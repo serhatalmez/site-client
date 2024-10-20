@@ -5,6 +5,7 @@
   align-items: center;
   gap: 12px;
   color: $mainFontColor;
+  margin-top: 16px;
 
   > div {
     display: flex;
@@ -21,6 +22,7 @@
       width: 48px;
       height: 48px;
 
+
       .avatar {
         width: 40px;
         height: 40px;
@@ -29,7 +31,7 @@
       }
     }
 
-    .info {
+    .avatar-info {
       display: flex;
       flex-direction: column;
       gap: 8px;

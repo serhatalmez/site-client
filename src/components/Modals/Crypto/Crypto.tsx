@@ -69,7 +69,7 @@ const Crypto = () => {
           <div className="crypto-deposit">
             <div className="crypto-qr-wrapper">
               <Image
-                src={data.CRYPTO?.cryptoAddress?.qr_code || "/assets/img/modal/cashier/crypto/qr-code.png"}
+                src={data.CRYPTO?.cryptoAddress?.qrCode || "/assets/img/modal/cashier/crypto/qr-code.png"}
                 alt="QR Code"
                 width={150}
                 height={150}
