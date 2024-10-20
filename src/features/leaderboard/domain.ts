@@ -2,6 +2,7 @@ import { api } from "@/config/api";
 import {
   Leaderboard,
   LeaderboardRaffle,
+  TicketInfo,
 } from "@/contexts/LeaderBoardContext/types";
 
 import { APIResponse } from "@/types/api";
@@ -16,7 +17,7 @@ const getRaffleBoard = async () => {
 };
 
 const getTicketInfo = async () => {
-  return (await api.get<APIResponse<number>>("/raffle/ticket-info")).data;
+  return (await api.get<APIResponse<TicketInfo>>("/raffle/ticket-info")).data;
 };
 
 export { getLeaderboard, getRaffleBoard, getTicketInfo };

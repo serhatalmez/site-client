@@ -6,9 +6,8 @@ import Switch from "@/components/Switch/Switch";
 import LeaderboardEntryComponent from "./components/LeaderboardEntryComponent";
 import TopThree from "./components/TopThree";
 import {
+  Leaderboard,
   LeaderboardContextType,
-  LeaderboardEntry,
-  LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
 import Image from "next/image";
@@ -20,7 +19,6 @@ export default function LeaderBoard() {
   const {
     leaderboard,
     loading,
-    error,
     fetchRegularLeaderboard,
     fetchRaffleBoard,
     fetchTicketInfo,
@@ -31,31 +29,16 @@ export default function LeaderBoard() {
     isRaffle,
   } = useLeaderboardContext() as LeaderboardContextType;
 
-  const [processedLeaderboard, setProcessedLeaderboard] = useState<
-    (LeaderboardEntry | LeaderboardRaffleEntry)[]
-  >([]);
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   useEffect(() => {
     fetchRegularLeaderboard();
-  }, [fetchRegularLeaderboard]);
-
-  useEffect(() => {
-    if (leaderboard) {
-      let entries = isRaffle
-        ? leaderboard.entries.map((entry, index) => ({
-            ...entry,
-            rank: index + 1,
-          }))
-        : leaderboard.entries;
-      entries.forEach((entry, index) => (entry.rank = index + 1));
-
-      setProcessedLeaderboard(entries);
-    }
-  }, [leaderboard, isRaffle]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleShowTicketInfo = () => {
     fetchTicketInfo();
+
     setShowTicketInfo(true);
   };
 
@@ -63,12 +46,14 @@ export default function LeaderBoard() {
     if (!isTicketScreen) {
       fetchTicketInfo();
     }
+
     toggleTicketScreen();
     setShowTicketInfo(false);
   };
 
   const handleViewLastRaffle = () => {
     fetchRaffleBoard();
+
     if (isTicketScreen) toggleTicketScreen();
   };
 
@@ -81,19 +66,11 @@ export default function LeaderBoard() {
     );
   }
 
-  if (error) {
-    return (
-      <div className="error">
-        <h2 className="title">Error</h2>
-        <p className="info">No Old RaffleBoard data available.</p>
-      </div>
-    );
-  }
-  if (processedLeaderboard.length === 0 && !isTicketScreen)
+  if (leaderboard?.entries.length === 0 && !isTicketScreen)
     return <div className="error">No leaderboard data available.</div>;
 
-  const topThree = processedLeaderboard.slice(0, 3);
-  const otherEntries = processedLeaderboard.slice(3);
+  const topThree = leaderboard?.entries.slice(0, 3);
+  const otherEntries = leaderboard?.entries.slice(3);
 
   return (
     <div
@@ -107,8 +84,8 @@ export default function LeaderBoard() {
             {isTicketScreen
               ? "RAFFLE LEADERBOARD"
               : isRaffle
-                ? "RAFFLE LEADERBOARD"
-                : "LEADERBOARD"}
+              ? "RAFFLE LEADERBOARD"
+              : (leaderboard as Leaderboard).name.toUpperCase()}
           </div>
           {!isRaffle && (
             <div className="switch-container">
@@ -126,7 +103,7 @@ export default function LeaderBoard() {
             <Button
               className="view-last-raffle custom-button"
               onClick={handleViewLastRaffle}
-              disabled={true} // first month theres no data
+              disabled={true}
             >
               {"VIEW LAST RAFFLE"}
             </Button>
@@ -203,12 +180,13 @@ export default function LeaderBoard() {
         </div>
       ) : (
         <>
-          <TopThree entries={topThree} isRaffle={isRaffle} />
+          <TopThree />
           <div className="other-entries">
-            {otherEntries.map((entry) => (
+            {(otherEntries ?? []).map((entry, index) => (
               <LeaderboardEntryComponent
                 key={entry.userId}
                 entry={entry}
+                rank={index + 1}
                 isRaffle={isRaffle}
               />
             ))}

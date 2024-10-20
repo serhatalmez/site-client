@@ -1,32 +1,40 @@
 import {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
+  Leaderboard,
+  LeaderboardRaffle,
 } from "@/contexts/LeaderBoardContext/types";
 import React from "react";
 import "@/components/LeaderBoard/components/TopThree.scss";
 import Image from "next/image";
-interface TopThreeProps {
-  entries: (LeaderboardEntry | LeaderboardRaffleEntry)[];
-  isRaffle: boolean;
-}
+import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
+import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 
-const TopThree: React.FC<TopThreeProps> = ({ entries, isRaffle }) => {
+const TopThree = () => {
+  const { leaderboard, isRaffle } = useLeaderboardContext();
+
+  if (!leaderboard) {
+    return null;
+  }
+
   return (
     <div className={`top-three ${isRaffle ? "raffle" : ""}`}>
-      {entries.map((entry) => (
+      {leaderboard.entries.map((entry, index) => (
         <div
           key={entry.userId}
-          className={`top-entry rank-${entry.rank} ${isRaffle ? "raffle" : ""}`}
+          className={`top-entry rank-${index + 1} ${isRaffle ? "raffle" : ""}`}
           style={{
-            backgroundImage: `url("/assets/img/${isRaffle ? "raffle" : "leaderboard"}/${entry.rank}.svg")`,
+            backgroundImage: `url("/assets/img/${
+              isRaffle ? "raffle" : "leaderboard"
+            }/${index + 1}.svg")`,
           }}
         >
           {!isRaffle && (
             <div className="avatar-container">
-              <div className={`avatar-border rank-${entry.rank}`}>
+              <div className={`avatar-border rank-${index + 1}`}>
                 <Image
-                  src={entry.avatar}
-                  alt={`${entry.displayName}'s avatar`}
+                  src={(entry as LeaderboardEntry).avatar}
+                  alt={`${(entry as LeaderboardEntry).displayName}'s avatar`}
                   className="avatar-image"
                   width={100}
                   height={100}
@@ -37,8 +45,8 @@ const TopThree: React.FC<TopThreeProps> = ({ entries, isRaffle }) => {
           <div className="user-info">
             <div className="display-name">
               {isRaffle
-                ? (entry as LeaderboardRaffleEntry).displayName
-                : entry.displayName}
+                ? (entry as LeaderboardRaffleEntry).user.displayName
+                : (entry as LeaderboardEntry).displayName}
             </div>
             <div className="wager-amount">
               {isRaffle ? "" : "WAGERED"}
@@ -62,12 +70,17 @@ const TopThree: React.FC<TopThreeProps> = ({ entries, isRaffle }) => {
               )}
               <span>
                 {isRaffle
-                  ? (entry as LeaderboardRaffleEntry).ticket
+                  ? (entry as LeaderboardRaffleEntry).tickets
                   : (entry as LeaderboardEntry).totalWager?.toFixed(2)}
               </span>
             </div>
           </div>
-          {!isRaffle && <div className="prize">1000 COINS</div>}
+          {!isRaffle && (
+            <div className="prize">{`${getPrizeForPosition(
+              leaderboard.prize,
+              index
+            )} COINS`}</div>
+          )}
         </div>
       ))}
     </div>
