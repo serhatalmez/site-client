@@ -8,8 +8,8 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 
 import "@/components/Modals/OpenRewardCase/OpenRewardCase.scss";
 import Image from "next/image";
-import Spinner from "@/app/battles/components/Spinner/Spinner";
-import {Button} from "@/components/Button";
+// import Spinner from "@/app/battles/components/Spinner/Spinner";
+import { Button } from "@/components/Button";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 
 const OpenRewardCase = () => {
@@ -39,20 +39,17 @@ const OpenRewardCase = () => {
           <div className="gradient-bg" />
         </div>
         <div className="spinner">
-          <Spinner
+          {/* <Spinner
             type="normal"
-          />
-
+            state="SPINNING"
+          /> */}
         </div>
-        <Button
-          type="primary"
-        >
-          OPEN RANK CASE
-        </Button>
-        <span className="drops-info">You have a chance at unboxing one of the items listed below</span>
+        <Button type="primary">OPEN RANK CASE</Button>
+        <span className="drops-info">
+          You have a chance at unboxing one of the items listed below
+        </span>
         <div className="drops-holder">
           <ItemCard />
-
         </div>
       </div>
     </Modal>
