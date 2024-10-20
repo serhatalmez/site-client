@@ -1,3 +1,5 @@
+import { LevelInfo } from "@/types/Level";
+
 enum EUserRoles {
   USER = "USER",
   MODERATOR = "MODERATOR",
@@ -19,7 +21,10 @@ interface IUser {
     isRestricted: boolean;
     expiresAt: string;
     description: string;
-  }
+  };
+  currentLevel: LevelInfo;
+  nextLevel: LevelInfo;
+  levelProgress: number;
   steamId: string;
   tradeUrl: string;
   isAnon: boolean;
