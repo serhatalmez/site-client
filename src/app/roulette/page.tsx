@@ -23,7 +23,7 @@ const Roulette = () => {
 
   useEffect(() => {
     socket.emit("game:roulette:getLastRoundInfo");
-  }, []);
+  }, [socket]);
 
   return (
     <div className="scoped-class-games-roulette">

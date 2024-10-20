@@ -8,7 +8,11 @@ import {
   useState,
 } from "react";
 
-import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
+import {
+  IAppContextProps,
+  INewBalance,
+  INewXp,
+} from "@/contexts/AppContext/types";
 
 import { ISetSettings, IUser } from "@/features/user/types";
 
@@ -148,10 +152,23 @@ const AppContextProvider = ({
       }
     };
 
+    const handleNewXp = ({
+      xp,
+      currentLevel,
+      nextLevel,
+      levelProgress,
+    }: INewXp) => {
+      if (me) {
+        setMe({ ...me, xp, currentLevel, nextLevel, levelProgress });
+      }
+    };
+
     socket.on("user:notify:newBalance", handleNewBalance);
+    socket.on("user:notify:newXp", handleNewXp);
 
     return () => {
       socket.off("user:notify:newBalance");
+      socket.off("user:notify:newXp");
     };
   }, [me, playSound, socket]);
 

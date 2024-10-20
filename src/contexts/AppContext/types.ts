@@ -1,5 +1,6 @@
 import { IEnableTwoFactor, ISetSettings, IUser } from "@/features/user/types";
 import { Sounds } from "./constants";
+import { LevelInfo } from "@/types/Level";
 
 interface IAppContextProps {
   me: IUser | null;
@@ -24,4 +25,11 @@ interface INewBalance {
   isWin: boolean;
 }
 
-export type { IAppContextProps, INewBalance };
+interface INewXp {
+  xp: number;
+  currentLevel: LevelInfo;
+  nextLevel: LevelInfo;
+  levelProgress: number;
+}
+
+export type { IAppContextProps, INewBalance, INewXp };
