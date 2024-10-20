@@ -16,7 +16,7 @@ interface IModalData {
     method: IWalletMethods | null;
     cryptoAddress?: {
       address: string;
-      qr_code: string;
+      qrCode: string;
     } | null;
   };
 }

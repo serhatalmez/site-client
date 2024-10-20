@@ -1,6 +1,6 @@
 interface ICryptoAddress {
   address: string;
-  qr_code: string;
+  qrCode: string;
 }
 
 interface IWithdrawCrypto {
