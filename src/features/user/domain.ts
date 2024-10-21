@@ -5,7 +5,7 @@ import { IEnableTwoFactor, ISetSettings, IUser } from "@/features/user/types";
 import { APIResponse } from "@/types/api";
 
 const getMe = async () => {
-  return (await api.get<APIResponse<IUser>>("user/me")).data;
+  return (await api.get<APIResponse<IUser>>("user")).data;
 };
 
 const logout = async () => {
@@ -13,8 +13,7 @@ const logout = async () => {
 };
 
 const setSettinngs = async (settings: ISetSettings) => {
-  return (await api.patch<APIResponse<IUser>>("user/me/settings", settings))
-    .data;
+  return (await api.patch<APIResponse<IUser>>("user/settings", settings)).data;
 };
 
 const useAffiliate = async (code: string) => {
@@ -26,24 +25,25 @@ const useAffiliate = async (code: string) => {
 };
 
 const enableTwoFactor = async () => {
-  return (await api.get<APIResponse<IEnableTwoFactor>>("user/me/2fa/enable"))
-    .data;
+  return (await api.get<APIResponse<IEnableTwoFactor>>("user/2fa/enable")).data;
 };
 
 const verifyTwoFactor = async (otp: string) => {
   return (
-    await api.post<APIResponse<boolean>>("user/me/2fa/verify", {
+    await api.post<APIResponse<boolean>>("user/2fa/verify", {
       code: otp,
     })
   ).data;
 };
 
 const blockUser = async (userId: string) => {
-  return await api.post<APIResponse<boolean>>("user/me/blockUser", { userId });
+  return await api.post<APIResponse<boolean>>("user/blockUser", { userId });
 };
 
 const selfBan = async (duration: number) => {
-  return await api.post<APIResponse<boolean>>("user/me/self-ban", { banDuration: duration });
+  return await api.post<APIResponse<boolean>>("user/self-ban", {
+    banDuration: duration,
+  });
 };
 
 export {
@@ -54,5 +54,5 @@ export {
   enableTwoFactor,
   verifyTwoFactor,
   blockUser,
-  selfBan
+  selfBan,
 };
