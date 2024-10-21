@@ -68,9 +68,12 @@ export const LeaderboardContextProvider: React.FC<
       if (response.success) {
         setLeaderboard(response.data);
         setEndDate(response.data.endDate);
+      } else {
+        setLeaderboard(null);
       }
     } catch {
       console.log("Could not fetch regular leaderboard");
+      setLeaderboard(null);
     } finally {
       setIsRaffle(false);
       setLoading(false);
@@ -93,9 +96,12 @@ export const LeaderboardContextProvider: React.FC<
 
         setLeaderboard(formattedResponse);
         setEndDate(response.data.endDate);
+      } else {
+        setLeaderboard(null);
       }
     } catch {
       console.log("Could not fetch raffle leaderboard");
+      setLeaderboard(null);
     } finally {
       setIsRaffle(true);
       setLoading(false);
