@@ -172,8 +172,9 @@ const UserProfile = () => {
             </li>
           ))}
         </ul>
-
-        {tabs[selectedTabIndex].component()}
+        <div className="selected-tab-box">
+          {tabs[selectedTabIndex].component()}
+        </div>
       </ProfileContextProvider>
     </Modal>
   );

@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import Switch from "@/components/Switch/Switch";
 import { TopThree } from "@/components/LeaderBoard/components/TopThree";
+import { Switch } from "@/components/Switch";
+
 import {
   Leaderboard,
   LeaderboardContextType,

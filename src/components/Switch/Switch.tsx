@@ -1,6 +1,8 @@
 "use client";
-import "./Switch.scss";
+
 import React from "react";
+
+import "./Switch.scss";
 
 const Switch = ({
   checked,
@@ -17,4 +19,4 @@ const Switch = ({
   );
 };
 
-export default Switch;
+export { Switch };

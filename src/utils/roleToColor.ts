@@ -5,7 +5,7 @@ const roleToColor = (role: EUserRoles) => {
     case EUserRoles.USER:
       return "#fff";
     case EUserRoles.MODERATOR:
-      return "#3CF3B1";
+      return "#58F67B";
     case EUserRoles.ADMINISTRATOR:
       return "#FC8271";
     case EUserRoles.OWNER:

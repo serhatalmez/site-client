@@ -41,6 +41,10 @@ const AppContextProvider = ({
 }) => {
   const { socket } = useSocketContext();
 
+  const [width, setWidth] = useState<number>(
+    typeof window !== "undefined" ? window.innerWidth : 1920
+  );
+
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
@@ -54,6 +58,18 @@ const AppContextProvider = ({
   const isStaff =
     (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
     false;
+  const isMobile = width < 1200;
+
+  const handleWindowSizeChange = () => {
+    setWidth(window.innerWidth);
+  };
+
+  useEffect(() => {
+    window.addEventListener("resize", handleWindowSizeChange);
+    return () => {
+      window.removeEventListener("resize", handleWindowSizeChange);
+    };
+  }, []);
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {
@@ -216,6 +232,7 @@ const AppContextProvider = ({
         volume,
         setVolume,
         selfBan,
+        isMobile,
       }}
     >
       {children}

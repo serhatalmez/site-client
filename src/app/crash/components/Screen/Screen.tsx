@@ -257,12 +257,12 @@ const CrashGameScreen = () => {
               }`}
             >
               {getUserBet() && !getUserBet()?.cashedOutAt
-                ? commafy(
+                ? Number(commafy(
                     (getUserBet()?.amount ?? 0) *
                       (getUserBet()?.cashedOutAt || round.currentMultiplier)
-                  )
-                : (getUserBet()?.amount ?? 0) *
-                  (getUserBet()?.cashedOutAt ?? 0)}
+                  )).toFixed(2)
+                : Number((getUserBet()?.amount ?? 0) *
+                  (getUserBet()?.cashedOutAt ?? 0)).toFixed(2) || 0}
               {}
             </div>
           </div>

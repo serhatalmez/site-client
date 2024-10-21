@@ -1,40 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
+import Image from "next/image";
+
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
-import { EPlinkoMode } from "@/features/plinko/constants";
+import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
 import "@/app/plinko/components/Game/Screen/Screen.scss";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { Bets } from "@/app/plinko/components/Game/Bets";
 import { useAppContext } from "@/contexts/AppContext";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
 import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
-import Image from "next/image";
 import { Button } from "@/components/Button";
 import { IBetResponse } from "@/features/plinko/types";
-
-const multipliers = {
-  [EPlinkoMode.EASY]: {
-    8: [2.0, 1.5, 1.2, 1.0, 0.8],
-    10: [2.5, 1.8, 1.4, 1.2, 1.0, 0.8],
-    12: [3.0, 2.0, 1.6, 1.2, 1.0, 0.8, 0.6],
-    14: [3.5, 2.5, 1.8, 1.4, 1.2, 1.0, 0.8, 0.6],
-    16: [4.0, 3.0, 2.0, 1.6, 1.2, 1.0, 0.8, 0.6, 0.5],
-  },
-  [EPlinkoMode.MEDIUM]: {
-    8: [3.0, 2.0, 1.2, 0.8, 0.5],
-    10: [4.0, 2.5, 1.5, 1.0, 0.7, 0.5],
-    12: [5.0, 3.0, 2.0, 1.2, 0.8, 0.6, 0.4],
-    14: [6.0, 3.5, 2.5, 1.5, 1.0, 0.7, 0.5, 0.3],
-    16: [7.0, 4.0, 3.0, 2.0, 1.2, 0.8, 0.6, 0.4, 0.2],
-  },
-  [EPlinkoMode.HARD]: {
-    8: [5.0, 3.0, 1.5, 0.8, 0.4],
-    10: [7.0, 4.0, 2.0, 1.0, 0.5, 0.3],
-    12: [10.0, 5.0, 2.5, 1.2, 0.6, 0.4, 0.2],
-    14: [15.0, 7.0, 3.0, 1.5, 0.7, 0.5, 0.3, 0.1],
-    16: [20.0, 10.0, 5.0, 2.0, 1.0, 0.6, 0.4, 0.2, 0.1],
-  },
-};
+import { Switch } from "@/components/Switch";
 
 const ratio = 1.5;
 
@@ -463,12 +441,19 @@ const Screen = () => {
       </div>
 
       <div className="toggle-social-balls">
-        <Button
+        {/* <Button
           type={`${socialBalls ? "primary" : "secondary"}`}
           onClick={() => setSocialBalls((prev) => !prev)}
         >
           {socialBalls ? "Social Balls" : "Social Balls"}
-        </Button>
+        </Button> */}
+        <span
+          className="social-balls-label"
+        >Social Balls</span>
+        <Switch
+          checked={socialBalls}
+          onChange={() => setSocialBalls((prev) => !prev)}
+        />
       </div>
 
       <div ref={sceneRef}></div>

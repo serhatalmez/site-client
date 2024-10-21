@@ -125,10 +125,12 @@
 
   .button-margin {}
 
-  @media screen and (max-width: 600px) {
+  @media (max-width: $screen-toggle-mobile) {
     .bet-label {
       font-size: 8px;
+
       width: max-content;
+      margin-right: 0px;
     }
   }
 }

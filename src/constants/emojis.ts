@@ -2,134 +2,134 @@ import { IEmoji } from "@/types/emoji";
 
 const emojis: IEmoji[] = [
   {
-    key: "ROFL",
+    key: "rofl",
     path: "rofl.png",
   },
   {
-    key: "Face_With_Hand_Over_Month",
+    key: "face_hand",
     path: "face_with_hand_over_month.png",
   },
   {
-    key: "Face_With_Raised_Eyebrow",
+    key: "face_eyebrow",
     path: "face_with_raised_eyebrow.png",
   },
   {
-    key: "Cowboy_Hat_Face",
+    key: "cowboy",
     path: "cowboy_hat_face.png",
   },
   {
-    key: "Drooling_Face",
+    key: "drooling",
     path: "drooling_face.png",
   },
   {
-    key: "Exploding_Head",
+    key: "exploding_head",
     path: "exploding_head.png",
   },
   {
-    key: "Partying_Face",
+    key: "partying",
     path: "partying_face.png",
   },
   {
-    key: "Winking_Face",
+    key: "winking",
     path: "winking_face.png",
   },
   {
-    key: "Money_Mouth_Face",
+    key: "money_mouth",
     path: "money_mouth_face.png",
   },
   {
-    key: "Smiling_Face_With_Sunglasses",
+    key: "smiling_sunglasses",
     path: "smiley_with_sunglasses.png",
   },
   {
-    key: "Cold_Face",
+    key: "cold_face",
     path: "cold_face.png",
   },
   {
-    key: "Man_Cook",
+    key: "man_cook",
     path: "man_cook.png",
   },
   {
-    key: "Woman_Cook",
+    key: "woman_cook",
     path: "woman_cook.png",
   },
   {
-    key: "OK_Hand",
+    key: "ok",
     path: "ok_hand.png",
   },
   {
-    key: "Thumbs_Up",
+    key: "thumbs_up",
     path: "thumbs_up.png",
   },
   {
-    key: "Call_Me",
+    key: "call_me",
     path: "call_me_hand.png",
   },
   {
-    key: "Clapping_Hands",
+    key: "clap",
     path: "clapping_hands.png",
   },
   {
-    key: "Cap",
+    key: "cap",
     path: "billed_cap.png",
   },
   {
-    key: "Clinking_Beer_Mugs",
+    key: "cheers",
     path: "clinking_beer_mugs.png",
   },
 
   {
-    key: "Dollar_Banknote",
+    key: "dollar",
     path: "dollar_banknote.png",
   },
 
   {
-    key: "Eyes",
+    key: "eyes",
     path: "eyes.png",
   },
 
   {
-    key: "Fire",
+    key: "fire",
     path: "fire.png",
   },
   {
-    key: "Flexed_Biceps",
+    key: "biceps",
     path: "flexed_biceps.png",
   },
   {
-    key: "Folded_Hands",
+    key: "prayer",
     path: "folded_hands.png",
   },
   {
-    key: "Money_With_Wings",
+    key: "money",
     path: "money_with_wings.png",
   },
   {
-    key: "Nail_Polish",
+    key: "nail",
     path: "nail_polish.png",
   },
   {
-    key: "Slot_Machine",
+    key: "slot",
     path: "slot_machine.png",
   },
   {
-    key: "Red_Heart",
+    key: "red_heart",
     path: "red_heart.png",
   },
   {
-    key: "Black_Heart",
+    key: "black_heart",
     path: "black_heart.png",
   },
   {
-    key: "Yellow_Heart",
+    key: "yellow_heart",
     path: "yellow_heart.png",
   },
   {
-    key: "OMG_YES",
+    key: "omg",
     path: "omgyes.gif",
   },
   {
-    key: "200IQ",
+    key: "200iq",
     path: "200IQ.gif",
   },
 ];

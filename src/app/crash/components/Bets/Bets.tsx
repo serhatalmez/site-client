@@ -59,6 +59,7 @@ const CrashGameBets = () => {
           <BetInput
             betAmount={betAmount}
             onBetAmountChange={setBetAmount}
+            maxAmount={1500}
             type="label"
             disableExtraButtons={true}
           />
