@@ -9,6 +9,12 @@ import { APIResponse } from "@/types/api";
 const fetchDataFromUser = async (userId: string) => {
   return (await api.get<APIResponse<IUser>>(`admin/user/${userId}`)).data;
 };
+const fetchDataFromUserName = async (name: string): Promise<IUser[]> => {
+  return (
+    await api.get<APIResponse<IUser[]>>(`admin/user/all-by-names/${name}`)
+  ).data.data;
+};
+
 
 const fetchAllUsers = async (): Promise<IUser[]> => {
   return (await api.get<APIResponse<IUser[]>>("admin/user/all")).data.data;
@@ -87,7 +93,7 @@ const setMuteUser = async (
 const setLockWithdrawUser = async (
   userId: string,
   amount: number,
-  untilDate: Date,
+  minutes: number,
   isPermanent: boolean,
   description: string
 ) => {
@@ -95,7 +101,7 @@ const setLockWithdrawUser = async (
     await api.post<APIResponse<IUser>>("admin/user/lock-withdraw", {
       userId,
       amount,
-      untilDate,
+      minutes,
       isPermanent,
       description,
     })
@@ -128,4 +134,5 @@ export {
   creditPrizeRain,
   sendMessageAsSystem,
   fetchAllUsers,
+  fetchDataFromUserName,
 };

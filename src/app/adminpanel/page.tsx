@@ -3,12 +3,20 @@
 import "@/app/adminpanel/page.scss";
 import Dashboard from "./components/DashBoard/dashboard";
 import { useAppContext } from "@/contexts/AppContext";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const AdminPanelPage = () => {
-  const { isStaff } = useAppContext();
-  if (!isStaff) {
-    return null;
-  }
+  const { me, isStaff } = useAppContext();
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (me && !isStaff) {
+      router.push("/");
+    }
+  }, [isStaff, me]);
+
   return (
     <div className="scoped-class-pages-admin-panel">
       <div className="w-100 position-relative">
