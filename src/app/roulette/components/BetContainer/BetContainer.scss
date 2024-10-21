@@ -207,6 +207,7 @@
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
+    margin-top: 16px;
   }
 
   .bet-color {
@@ -271,6 +272,7 @@
 
   &:hover {
     background-size: 200% 200%;
+
     .bet-all {
       height: 0px;
     }
@@ -293,7 +295,7 @@
 
 .roulette-red {
   background-image: linear-gradient(79deg, #472b42 0%, #2e2d47 100%);
-  
+
   &.disabled {
     background-image: linear-gradient(79deg, #472b42 0%, #2e2d47 100%) !important;
   }

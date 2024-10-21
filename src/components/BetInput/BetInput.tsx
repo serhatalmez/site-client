@@ -23,7 +23,7 @@ const BetInput = ({
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
 
-  const { me } = useAppContext();
+  const { me, isMobile } = useAppContext();
   const balance = me?.wallet.balance || 0.0;
   const [displayBetAmount, setDisplayBetAmount] = useState<string>("");
   // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";
@@ -92,7 +92,7 @@ const BetInput = ({
         newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
       }
     }
-    
+
     if (isNaN(amount)) {
       newValue = "0.00";
     }
@@ -181,7 +181,7 @@ const BetInput = ({
           <div
             className={`bet-label ${type === "label" ? "absolute-label" : ""}`}
           >
-            Bet Amount
+            {isMobile && type === "inside_label" ? "Bet" : "Bet Amount"}
           </div>
           <div className="bet-input">
             <Image
@@ -213,7 +213,10 @@ const BetInput = ({
                 key={amount.toString()}
                 className="button-margin"
                 onClick={() => {
-                  setAmount((parseFloat((betAmount * 100).toFixed(2)) + (amount * 100)) / 100);
+                  setAmount(
+                    (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
+                      100
+                  );
                   doEmitButton();
                 }}
               >

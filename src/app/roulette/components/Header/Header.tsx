@@ -7,9 +7,15 @@ import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 
 import "@/app/roulette/components/Header/Header.scss";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { useAppContext } from "@/contexts/AppContext";
 
 const Header = () => {
+  const { isMobile } = useAppContext();
   const { startingAt, history, counts } = useRouletteContext();
+
+  const shownHistory = isMobile
+    ? [...history].reverse().slice(-5)
+    : [...history].reverse();
 
   const [timeLeft, setTimeLeft] = useState<string>("0.00");
   const [timerWidth, setTimerWidth] = useState<number>(0);
@@ -44,7 +50,7 @@ const Header = () => {
   return (
     <div className="scoped-class-games-roulette-header">
       <div className="timer-area">
-        <h6 className="m-0 mb-2">{timeLeft}s</h6>
+        <h6 className="m-0 mb-2 time-left">{timeLeft}s</h6>
         <div className="timer-progress">
           <div style={{ width: `${timerWidth}%` }}></div>
         </div>
@@ -54,7 +60,7 @@ const Header = () => {
       </div>
 
       <div className="history-area">
-        {[...history].reverse().map((entry, index) => (
+        {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
             className={`roll roll-${rollToColor(entry)} ${
@@ -62,8 +68,9 @@ const Header = () => {
             }`}
           >
             <Image
-              width={16}
-              height={16}
+              width={isMobile ? 10 : 16}
+              height={isMobile ? 10 : 16}
+              className="inner-image-roulette"
               src={`/assets/img/games/roulette/${rollToColor(
                 entry
               ).toLowerCase()}-inner.svg`}
