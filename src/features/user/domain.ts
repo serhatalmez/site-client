@@ -41,7 +41,7 @@ const blockUser = async (userId: string) => {
 };
 
 const selfBan = async (duration: number) => {
-  return await api.post<APIResponse<boolean>>("user/me/self-ban", {
+  return await api.post<APIResponse<boolean>>("user/self-ban", {
     banDuration: duration,
   });
 };
