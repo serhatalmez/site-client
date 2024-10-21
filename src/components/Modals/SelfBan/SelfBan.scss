@@ -1,6 +1,16 @@
 @import "@/styles/_variables.scss";
 
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-modal-enable-selfban {
+    .m-modal-container {
+      width: calc(95%) !important;
+      margin: 0 auto !important;
+    }
+  }
+}
+
 .scoped-class-modal-enable-selfban {
+
   .m-modal-container {
     width: 600px;
     background: $modalBackground !important;
@@ -8,6 +18,7 @@
     top: 50%;
     box-shadow: unset !important;
     overflow: scroll !important;
+
     &::after {
       border-radius: 12px !important;
       background: $modalBorderColor !important;
@@ -32,6 +43,8 @@
     width: 100%;
     align-items: flex-start;
     gap: 8px;
+    overflow: scroll;
+
 
     .selfban-header {
       width: 100%;
@@ -71,11 +84,13 @@
     gap: 16px;
     width: 100%;
     padding: 16px 0;
+
     .selfban-description {
       color: #9999BB;
       font-family: 500;
       font-size: 14px;
     }
+
     .button-wrapper {
       width: 100%;
       display: flex;
@@ -91,6 +106,7 @@
 
     .selfban-input-wrapper {
       position: relative;
+
       button {
         width: 100%;
       }

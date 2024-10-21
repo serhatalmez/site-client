@@ -77,7 +77,7 @@ const SelfBan = () => {
           </p>
           <div className="selfban-input-wrapper">
             <DropDown
-              options={[1, 3, 7, 14, 30, 60, 90]}
+              options={[1, 3, 7, 14, 30]}
               placeholder="Duration"
               onOptionSelected={(option: any) => setDuration(option)}
             >
