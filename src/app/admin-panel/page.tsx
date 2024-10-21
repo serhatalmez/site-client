@@ -1,6 +1,6 @@
 "use client";
 
-import "@/app/adminpanel/page.scss";
+import "@/app/admin-panel/page.scss";
 import Dashboard from "./components/dashboard/dashboard";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouter } from "next/navigation";
