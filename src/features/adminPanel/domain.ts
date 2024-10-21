@@ -15,11 +15,6 @@ const fetchDataFromUserName = async (name: string): Promise<IUser[]> => {
   ).data.data;
 };
 
-
-const fetchAllUsers = async (): Promise<IUser[]> => {
-  return (await api.get<APIResponse<IUser[]>>("admin/user/all")).data.data;
-};
-
 const fetchCashierTransactionsFromUser = async (
   userId: string
 ): Promise<ICashierTransaction[]> => {
@@ -133,6 +128,5 @@ export {
   setLockWithdrawUser,
   creditPrizeRain,
   sendMessageAsSystem,
-  fetchAllUsers,
   fetchDataFromUserName,
 };

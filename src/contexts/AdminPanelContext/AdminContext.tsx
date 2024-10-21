@@ -8,7 +8,6 @@ import { IAdminContextProps } from "@/contexts/AdminPanelContext/types";
 import {
   creditOrRemoveBalanceUser,
   creditPrizeRain,
-  fetchAllUsers,
   fetchCashierTransactionsFromUser,
   fetchDataFromUser,
   fetchDataFromUserName,
@@ -25,10 +24,6 @@ import { useRouter } from "next/navigation";
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
 const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const onFetchAllUsers = useCallback(async (): Promise<IUser[]> => {
-    return await fetchAllUsers();
-  }, []);
-
   const onFetchDataFromUser = useCallback((userId: string) => {
     fetchDataFromUser(userId);
   }, []);
@@ -113,7 +108,6 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <AdminContext.Provider
       value={{
-        onFetchAllUsers,
         onFetchDataFromUser,
         onFetchGameTransactionsFromUser,
         onFetchCashierTransactionsFromUser,
