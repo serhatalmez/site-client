@@ -15,7 +15,6 @@ import { games } from "@/constants/games";
 import { IGame } from "@/types/games";
 
 import { commafy } from "@/utils/commafy";
-import { getLevelFromXP } from "@/utils/level";
 
 import "@/components/Header/Header.scss";
 
@@ -108,13 +107,13 @@ const Header = () => {
 
       <div className="header-container">
         <div className="logo-mobile">
-          <Image
+          {/* <Image
             src="/assets/logo-mobile.svg"
             alt="Logo"
             className="logo"
             width={100}
             height={50}
-          />
+          /> */}
           <svg
             onClick={toggleMenu}
             xmlns="http://www.w3.org/2000/svg"
@@ -167,7 +166,10 @@ const Header = () => {
                 className={`gamemode ${
                   activeGame === game.name ? "gamemode-active" : ""
                 }`}
-                onClick={() => onSelectGame(game)}
+                onClick={() => {
+                  onSelectGame(game);
+                  setShowTopMenu(false);
+                }}
               >
                 <div
                   className="glow"
@@ -249,7 +251,7 @@ const Header = () => {
                 >
                   <div>
                     <span className="display-name">{me.displayName}</span>
-                    <span className="level">LEVEL {getLevelFromXP(me.xp)}</span>
+                    <span className="level">LEVEL {me.currentLevel.Level}</span>
                   </div>
                   <div className="avatar">
                     <Image

@@ -117,13 +117,37 @@
 }
 
 @media (max-width: $screen-toggle-mobile) {
-  .timer-progress {
-    max-width: 100%;
-  }
 
   .scoped-class-games-roulette-header {
+    margin-top: 4px;
     padding: 0;
-    //flex-wrap: wrap;
-    //gap: 24px;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .roll {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .timer-area {
+    text-align: center;
+    align-items: center;
+    gap: 2px;
+
+    h6 {
+      font-size: 32px !important;
+      line-height: 32px !important;
+    }
+
+    .timer-progress {
+      height: 4px !important;
+    }
+  }
+
+  .history-area {
+    padding: 0 20px;
   }
 }

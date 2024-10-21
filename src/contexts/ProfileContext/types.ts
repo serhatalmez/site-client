@@ -17,7 +17,7 @@ interface ICashierTransaction {
   id: number;
   type: string;
   way: "INCOMING" | "OUTGOING";
-  amount: number;
+  amount?: number;
   status: string;
   createdAt: string;
 }

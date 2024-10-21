@@ -3,6 +3,7 @@
   justify-content: center;
   flex-wrap: wrap;
   padding: 20px 10px;
+  margin-left: 7.5px;
 
   .top-entry {
     display: flex;
@@ -193,6 +194,10 @@
         width: 0.7rem;
         height: 0.7rem;
       }
+    }
+
+    .wager-amount img {
+      margin-left: 7.5px;
     }
   }
 

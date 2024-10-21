@@ -5,7 +5,6 @@ import { EUserRoles } from "@/features/user/types";
 import "@/components/Sidebar/Chat/ChatMessage/ChatMessage.scss";
 import { roleToColor } from "@/utils/roleToColor";
 import { LevelArea } from "@/components/LevelArea";
-import { getLevelFromXP } from "@/utils/level";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { TipUser } from "@/components/Sidebar/Chat/TipUser";
@@ -64,11 +63,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
       const emoji = emojis.find((e) => e.key === emojiKey);
       if (!emoji) return match;
       return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
-    });
+    }
+  );
 
   return (
     <div
-      className={`scoped-class-app-sidechat-chat-message ${isExpanded ? "selected" : ""} ${isActualMention ? "mention" : ""}`}
+      className={`scoped-class-app-sidechat-chat-message ${
+        isExpanded ? "selected" : ""
+      } ${isActualMention ? "mention" : ""}`}
       onClick={handleUserClick}
     >
       <div className="user-avatar mr-3">
@@ -84,6 +86,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             alt="User Avatar"
             width={64}
             height={64}
+            // if moderator, admin or owner, add a border to the avatar
+            style={
+              message.user?.role === EUserRoles.MODERATOR ||
+              message.user?.role === EUserRoles.ADMINISTRATOR ||
+              message.user?.role === EUserRoles.OWNER
+                ? { border: "2px solid " + roleToColor(message.user.role) }
+                : {}
+            }
           />
         )}
       </div>
@@ -91,13 +101,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         <div className="user-name" onClick={handleUserClick}>
           {message.type === EMessageType.USER && message.user && (
             <>
-              {["MODERATOR", "ADMIN"].includes(message.user.role) ? (
+              {["MODERATOR", "ADMIN", "OWNER"].includes(message.user.role) ? (
                 <Image
                   className="user-badge"
                   src={
                     message.user.role === EUserRoles.OWNER
-                      ? "/assets/img/app/sidebar/chat/icon-owner.png"
-                      : "/assets/img/app/sidebar/chat/icon-mod.png"
+                      ? "/assets/img/app/sidebar/chat/icon-staff.svg"
+                      : "/assets/img/app/sidebar/chat/icon-staff.svg"
                   }
                   width={16}
                   height={16}
@@ -110,15 +120,19 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               >
                 {message.user.displayName.toUpperCase()}
               </span>
-              {!["MODERATOR", "ADMIN"].includes(message.user.role) && (
-                <LevelArea level={getLevelFromXP(message.user.xp)} />
+
+              {!["MODERATOR", "ADMIN", "OWNER"].includes(message.user.role) && (
+                <LevelArea level={message.user.currentLevel.Level} />
               )}
             </>
           )}
           {message.type === EMessageType.SYSTEM && <span>### System ###</span>}
         </div>
         <div className="saying-container">
-          <div className="saying" dangerouslySetInnerHTML={{ __html: messageWithEmojis }} />
+          <div
+            className="saying"
+            dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
+          />
         </div>
         {isExpanded && message.type === EMessageType.USER && (
           <div className="user-options">

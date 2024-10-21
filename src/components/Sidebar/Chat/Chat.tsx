@@ -14,8 +14,11 @@ import "@/components/Sidebar/Chat/Chat.scss";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const Chat = () => {
+  const { socket } = useSocketContext();
+
   const { messages, isEmojisOpen, onSendMessage, onTipUser, onBlockUser } =
     useChatContext();
   const { rain, onJoinRain, onTipRain } = useRainContext();
@@ -24,6 +27,10 @@ const Chat = () => {
   const { me } = useAppContext();
   const [inputContent, setInputContent] = useState("");
   const [mentionedUser, setMentionedUser] = useState<string | null>(null);
+
+  useEffect(() => {
+    socket.emit("chat:rain:getLastInfo");
+  }, [socket]);
 
   const scrollToBottom = () => {
     if (chatContainerRef.current) {

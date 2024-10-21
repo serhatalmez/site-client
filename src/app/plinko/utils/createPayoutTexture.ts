@@ -25,7 +25,7 @@ const createPayoutTexture = (
   ctx.fillRect(0, 0, width, height);
 
   ctx.fillStyle = textColor;
-  ctx.font = "bold 20px " + fontFamily;
+  ctx.font = `bold ${width / 4}px ` + fontFamily;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, width / 2, height / 2);

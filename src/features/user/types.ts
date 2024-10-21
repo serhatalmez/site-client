@@ -1,3 +1,5 @@
+import { LevelInfo } from "@/types/Level";
+
 enum EUserRoles {
   USER = "USER",
   MODERATOR = "MODERATOR",
@@ -15,13 +17,18 @@ interface IUser {
     id: string;
     balance: number;
   };
-  generalRestriction: {
+  restrictions: {
     isRestricted: boolean;
     expiresAt: string;
     description: string;
-  }
+    locktype: string;
+  }[];
   steamId: string;
   tradeUrl: string;
+  currentLevel: LevelInfo;
+  nextLevel: LevelInfo;
+  nextTier: LevelInfo;
+  levelProgress: number;
   isAnon: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
@@ -54,7 +61,10 @@ interface ICryptoModal {
   provider: string;
 }
 
-type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
+type IMinUser = Pick<
+  IUser,
+  "id" | "avatar" | "displayName" | "xp" | "role" | "isAnon" | "currentLevel"
+>;
 
 export { EUserRoles };
 

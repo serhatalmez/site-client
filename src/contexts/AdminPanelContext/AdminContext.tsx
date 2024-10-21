@@ -1,3 +1,4 @@
+"use client";
 import React, { createContext, useContext, useCallback, useMemo } from "react";
 
 import { useAppContext } from "@/contexts/AppContext";
@@ -5,45 +6,100 @@ import { useAppContext } from "@/contexts/AppContext";
 import { IAdminContextProps } from "@/contexts/AdminPanelContext/types";
 
 import {
+  creditOrRemoveBalanceUser,
+  creditPrizeRain,
+  fetchAllUsers,
   fetchCashierTransactionsFromUser,
   fetchDataFromUser,
   fetchGameTransactionsFromUser,
+  sendMessageAsSystem,
+  setBanUser,
+  setLockWithdrawUser,
+  setMuteUser,
 } from "@/features/adminPanel/domain";
+import { IUser } from "@/features/user/types";
+import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
 
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
 const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const { me } = useAppContext();
+  const { isStaff } = useAppContext();
 
-  const isStaff =
-    me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role);
+  const onFetchAllUsers = useCallback(async (): Promise<IUser[]> => {
+    return await fetchAllUsers();
+  }, []);
 
-  const onFetchDataFromUser = useCallback(
-    (userId: string) => {
-      if (isStaff) {
-        fetchDataFromUser(userId);
-      }
-    },
-    [isStaff]
-  );
+  const onFetchDataFromUser = useCallback((userId: string) => {
+    fetchDataFromUser(userId);
+  }, []);
 
   const onFetchGameTransactionsFromUser = useCallback(
-    (userId: string) => {
-      if (isStaff) {
-        fetchGameTransactionsFromUser(userId);
-      }
+    async (userId: string): Promise<IGameTransaction[]> => {
+      return await fetchGameTransactionsFromUser(userId);
     },
-    [isStaff]
+    []
   );
 
   const onFetchCashierTransactionsFromUser = useCallback(
-    (userId: string) => {
-      if (isStaff) {
-        fetchCashierTransactionsFromUser(userId);
-      }
+    async (userId: string): Promise<ICashierTransaction[]> => {
+      return await fetchCashierTransactionsFromUser(userId);
     },
-    [isStaff]
+    []
   );
+
+  const onCreditOrRemoveBalanceUser = useCallback(
+    (userId: string, balance: number, isCredit: boolean) => {
+      creditOrRemoveBalanceUser(userId, balance, isCredit);
+    },
+    []
+  );
+
+  const onSetBanUser = useCallback(
+    (
+      userId: string,
+      isBan: boolean,
+      minutes: number,
+      isPermanent: boolean,
+      description: string
+    ) => {
+      setBanUser(userId, isBan, minutes, isPermanent, description);
+    },
+    []
+  );
+
+  const onSetMuteUser = useCallback(
+    (
+      userId: string,
+      isMute: boolean,
+      minutes: number,
+      isPermanent: boolean,
+      description: string
+    ) => {
+      setMuteUser(userId, isMute, minutes, isPermanent, description);
+    },
+    []
+  );
+
+  const onSetLockWithdrawUser = useCallback(
+    (
+      userId: string,
+      amount: number,
+      untilDate: Date,
+      isPermanent: boolean,
+      description: string
+    ) => {
+      setLockWithdrawUser(userId, amount, untilDate, isPermanent, description);
+    },
+    []
+  );
+
+  const onCreditPrizeRain = useCallback((balance: number) => {
+    creditPrizeRain(balance);
+  }, []);
+
+  const onSendMessageAsSystem = useCallback((message: string, room: string) => {
+    sendMessageAsSystem(message, room);
+  }, []);
 
   if (!isStaff) {
     return <>{children}</>;
@@ -52,9 +108,16 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
   return (
     <AdminContext.Provider
       value={{
+        onFetchAllUsers,
         onFetchDataFromUser,
         onFetchGameTransactionsFromUser,
         onFetchCashierTransactionsFromUser,
+        onCreditOrRemoveBalanceUser,
+        onSetBanUser,
+        onSetMuteUser,
+        onSetLockWithdrawUser,
+        onCreditPrizeRain,
+        onSendMessageAsSystem,
       }}
     >
       {children}

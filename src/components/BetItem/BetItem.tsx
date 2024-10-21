@@ -19,10 +19,6 @@ const BetItem = ({
   multiplier,
   disableLevels = false,
 }: BetItemProps) => {
-  const getLevelByExp = (xp: number): number => {
-    return Math.floor(xp / 1000);
-  };
-
   return (
     <div
       className={`bet-item ${mine ? "my-bet-item" : ""} ${
@@ -37,7 +33,7 @@ const BetItem = ({
           className="avatar"
           alt="User Avatar"
         />
-        {!disableLevels && <LevelArea level={getLevelByExp(bet.xp)} />}
+        {!disableLevels && <LevelArea level={bet.currentLevel.Level} />}
         <div className="name">{bet.displayName}</div>
       </div>
       <div className="amount">

@@ -15,7 +15,7 @@ const UpgraderPage: React.FC = () => {
 
   useEffect(() => {
     socket.emit("game:upgrader:getLastRoundsInfo");
-  }, []);
+  }, [socket]);
 
   return (
     <div className="scoped-class-games-upgrader-game">

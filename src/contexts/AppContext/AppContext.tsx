@@ -8,7 +8,11 @@ import {
   useState,
 } from "react";
 
-import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
+import {
+  IAppContextProps,
+  INewBalance,
+  INewXp,
+} from "@/contexts/AppContext/types";
 
 import { ISetSettings, IUser } from "@/features/user/types";
 
@@ -37,6 +41,10 @@ const AppContextProvider = ({
 }) => {
   const { socket } = useSocketContext();
 
+  const [width, setWidth] = useState<number>(
+    typeof window !== "undefined" ? window.innerWidth : 1920
+  );
+
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
@@ -46,6 +54,22 @@ const AppContextProvider = ({
       ? parseFloat(localStorage.getItem("volume") || "1")
       : 1
   );
+
+  const isStaff =
+    (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
+    false;
+  const isMobile = width < 1200;
+
+  const handleWindowSizeChange = () => {
+    setWidth(window.innerWidth);
+  };
+
+  useEffect(() => {
+    window.addEventListener("resize", handleWindowSizeChange);
+    return () => {
+      window.removeEventListener("resize", handleWindowSizeChange);
+    };
+  }, []);
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {
@@ -144,14 +168,48 @@ const AppContextProvider = ({
           playSound("WIN");
         }
 
-        setMe({ ...me, wallet: { ...me.wallet, balance } });
+        setMe((prev) => {
+          if (prev === null) {
+            return null;
+          }
+
+          return {
+            ...prev,
+            wallet: { ...prev.wallet, balance },
+          };
+        });
+      }
+    };
+
+    const handleNewXp = ({
+      xp,
+      currentLevel,
+      nextLevel,
+      levelProgress,
+    }: INewXp) => {
+      if (me) {
+        setMe((prev) => {
+          if (prev === null) {
+            return null;
+          }
+
+          return {
+            ...prev,
+            xp,
+            currentLevel,
+            nextLevel,
+            levelProgress,
+          };
+        });
       }
     };
 
     socket.on("user:notify:newBalance", handleNewBalance);
+    socket.on("user:notify:newXp", handleNewXp);
 
     return () => {
       socket.off("user:notify:newBalance");
+      socket.off("user:notify:newXp");
     };
   }, [me, playSound, socket]);
 
@@ -163,6 +221,7 @@ const AppContextProvider = ({
         isSiteLoading,
         setShowSidebar,
         fontFamily,
+        isStaff,
         setUserSettings,
         enableTwoFactor,
         verifyTwoFactor,
@@ -173,6 +232,7 @@ const AppContextProvider = ({
         volume,
         setVolume,
         selfBan,
+        isMobile,
       }}
     >
       {children}

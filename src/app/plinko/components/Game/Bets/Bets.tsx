@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { BetInput } from "@/components/BetInput";
 import { Button } from "@/components/Button";
 
-import { EPlinkoMode, PlinkoRows } from "@/features/plinko/constants";
+import { EPlinkoMode, PlinkoRows, multipliers } from "@/features/plinko/constants";
 
 import "@/app/plinko/components/Game/Bets/Bets.scss";
 import { DropDown } from "@/components/DropDown";
@@ -21,6 +21,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           betAmount={betAmount}
           onBetAmountChange={setBetAmount}
           type="label"
+          maxAmount={(3000 / (multipliers[mode][rows][0]))}
           disableExtraButtons={true}
           // plinkoButtons={true}
         />

@@ -2,25 +2,25 @@
 
 import React, { useEffect, useState } from "react";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import Switch from "@/components/Switch/Switch";
-import LeaderboardEntryComponent from "./components/LeaderboardEntryComponent";
-import TopThree from "./components/TopThree";
+import { TopThree } from "@/components/LeaderBoard/components/TopThree";
+import { Switch } from "@/components/Switch";
+
 import {
+  Leaderboard,
   LeaderboardContextType,
-  LeaderboardEntry,
-  LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
 import Image from "next/image";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/Button";
+import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
+
 import "@/components/LeaderBoard/LeaderBoard.scss";
-import { Button } from "../Button";
 
 export default function LeaderBoard() {
   const {
     leaderboard,
     loading,
-    error,
     fetchRegularLeaderboard,
     fetchRaffleBoard,
     fetchTicketInfo,
@@ -31,44 +31,27 @@ export default function LeaderBoard() {
     isRaffle,
   } = useLeaderboardContext() as LeaderboardContextType;
 
-  const [processedLeaderboard, setProcessedLeaderboard] = useState<
-    (LeaderboardEntry | LeaderboardRaffleEntry)[]
-  >([]);
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   useEffect(() => {
     fetchRegularLeaderboard();
-  }, [fetchRegularLeaderboard]);
-
-  useEffect(() => {
-    if (leaderboard) {
-      let entries = isRaffle
-        ? leaderboard.entries.map((entry, index) => ({
-            ...entry,
-            rank: index + 1,
-          }))
-        : leaderboard.entries;
-      entries.forEach((entry, index) => (entry.rank = index + 1));
-
-      setProcessedLeaderboard(entries);
-    }
-  }, [leaderboard, isRaffle]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleShowTicketInfo = () => {
     fetchTicketInfo();
+
     setShowTicketInfo(true);
   };
 
   const handleToggleTicketScreen = () => {
-    if (!isTicketScreen) {
-      fetchTicketInfo();
-    }
     toggleTicketScreen();
     setShowTicketInfo(false);
   };
 
   const handleViewLastRaffle = () => {
     fetchRaffleBoard();
+
     if (isTicketScreen) toggleTicketScreen();
   };
 
@@ -80,20 +63,6 @@ export default function LeaderBoard() {
       </div>
     );
   }
-
-  if (error) {
-    return (
-      <div className="error">
-        <h2 className="title">Error</h2>
-        <p className="info">No Old RaffleBoard data available.</p>
-      </div>
-    );
-  }
-  if (processedLeaderboard.length === 0 && !isTicketScreen)
-    return <div className="error">No leaderboard data available.</div>;
-
-  const topThree = processedLeaderboard.slice(0, 3);
-  const otherEntries = processedLeaderboard.slice(3);
 
   return (
     <div
@@ -107,8 +76,10 @@ export default function LeaderBoard() {
             {isTicketScreen
               ? "RAFFLE LEADERBOARD"
               : isRaffle
-                ? "RAFFLE LEADERBOARD"
-                : "LEADERBOARD"}
+              ? "RAFFLE LEADERBOARD"
+              : leaderboard
+              ? (leaderboard as Leaderboard).name.toUpperCase()
+              : "LEADERBOARD"}
           </div>
           {!isRaffle && (
             <div className="switch-container">
@@ -123,18 +94,12 @@ export default function LeaderBoard() {
         <div className="timer-and-last-raffle">
           <LeaderboardTimer endDate={endDate} />
           {!isRaffle && isTicketScreen && (
-            <Button
-              className="view-last-raffle custom-button"
-              onClick={handleViewLastRaffle}
-              disabled={true} // first month theres no data
-            >
-              {"VIEW LAST RAFFLE"}
+            <Button onClick={handleViewLastRaffle} disabled={false}>
+              VIEW LAST RAFFLE
             </Button>
           )}
           {isRaffle && (
-            <button className="custom-button" onClick={fetchRegularLeaderboard}>
-              GO BACK
-            </button>
+            <Button onClick={fetchRegularLeaderboard}>GO BACK</Button>
           )}
         </div>
       </div>
@@ -202,18 +167,13 @@ export default function LeaderBoard() {
           </Modal>
         </div>
       ) : (
-        <>
-          <TopThree entries={topThree} isRaffle={isRaffle} />
+        <div>
+          <TopThree />
+
           <div className="other-entries">
-            {otherEntries.map((entry) => (
-              <LeaderboardEntryComponent
-                key={entry.userId}
-                entry={entry}
-                isRaffle={isRaffle}
-              />
-            ))}
+            <OtherEntries />
           </div>
-        </>
+        </div>
       )}
     </div>
   );

@@ -9,27 +9,19 @@ import { Button } from "@/components/Button";
 import { useTimer } from "@/hooks/useTimer";
 import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
 import { useAppContext } from "@/contexts/AppContext";
-import {
-  getCurrentRank,
-  getNextRank,
-  getNextTierXP,
-  getProgressPercentage,
-} from "@/utils/level";
-import {EModalType} from "@/contexts/ModalContext/constants";
-import {useModalContext} from "@/contexts/ModalContext";
+
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext";
 
 function Rewards() {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const [rankCaseOpened, setRankCaseOpened] = useState(false);
   const { me } = useAppContext();
+
   const rakebackTimer = useTimer(89400);
   const rankCaseTimer = useTimer(89400);
   const { toggleModal } = useModalContext();
 
-  const currentRank = getCurrentRank(me?.xp ?? 0) || "gladiator";
-  const nextRank = getNextRank(me?.xp ?? 0) || "archer";
-  const progressrank = getProgressPercentage(me?.xp ?? 0);
-  const nextTierXP = getNextTierXP(me?.xp ?? 0);
   const levels = [
     "gladiator",
     "archer",
@@ -39,32 +31,43 @@ function Rewards() {
     "emperor",
   ];
 
-  interface ProgressBarProps {
-    progress: number;
-    currentRank: string;
-    nextRank: string;
-  }
-  const [selectedRank, setSelectedRank] = useState(currentRank);
+  const [selectedRank, setSelectedRank] = useState("gladiator");
+  const [currentRank, setCurrentRank] = useState("gladiator");
+  const [nextRank, setNextRank] = useState("archer");
+  const [progressRank, setProgressRank] = useState(0);
+  const [nextTierXp, setNextTierXp] = useState(0);
 
   // Use useEffect to update selectedRank if currentRank changes
   useEffect(() => {
-    setSelectedRank(currentRank);
-  }, [currentRank]);
+    if (me) {
+      setSelectedRank(me.currentLevel.Tier.toLowerCase());
+      setCurrentRank(me.currentLevel.Tier.toLowerCase());
+      setNextRank(me.nextTier.Tier.toLowerCase());
+      setProgressRank(parseFloat(((me.xp / me.nextTier.XP) * 100).toFixed(2)));
+
+      setNextTierXp(me.nextTier.XP - me.xp);
+    }
+  }, [me]);
 
   // Function to handle rank selection
   const handleRankSelect = (rank: string) => {
     setSelectedRank(rank);
   };
+
   const isSelectedRankHigher = (selected: string, current: string) => {
     return (
       levels.indexOf(selected.toLowerCase()) >
       levels.indexOf(current.toLowerCase())
     );
   };
-  const ProgressBar: React.FC<ProgressBarProps> = ({
+  const ProgressBar = ({
     progress,
     currentRank,
     nextRank,
+  }: {
+    progress: number;
+    currentRank: string;
+    nextRank: string;
   }) => (
     <div className="progress-container">
       <div className="rank-icon">
@@ -95,7 +98,7 @@ function Rewards() {
 
   useEffect(() => {
     console.log("Rewards page mounted");
-    console.log()
+    console.log();
   }, []);
 
   return (
@@ -131,12 +134,12 @@ function Rewards() {
             {rakebackOpened ? (
               <div className="timer primary-button">{`${rakebackTimer.day}:${rakebackTimer.hour}:${rakebackTimer.minute}:${rakebackTimer.second}`}</div>
             ) : (
-              <Button type="primary"
+              <Button
+                type="primary"
                 className="primary-button"
                 onClick={() => {
-                  toggleModal(EModalType.OPEN_REWARD_CASE, "open")
+                  toggleModal(EModalType.OPEN_REWARD_CASE, "open");
                 }}
-
               >
                 OPEN CASE
               </Button>
@@ -220,7 +223,7 @@ function Rewards() {
       </div>
       <div className="rank-progress">
         <ProgressBar
-          progress={progressrank}
+          progress={progressRank}
           currentRank={currentRank}
           nextRank={nextRank}
         />
@@ -230,7 +233,7 @@ function Rewards() {
             <span style={{ color: "white" }}>{currentRank.toUpperCase()}</span>
           </span>
           <span className="xp-needed">
-            <span style={{ color: "#F6C358" }}>{nextTierXP} XP </span> MORE
+            <span style={{ color: "#F6C358" }}>{nextTierXp} XP </span> MORE
             UNTIL{" "}
             <span style={{ color: "#3CF3B1" }}>{nextRank.toUpperCase()} </span>
           </span>
@@ -240,7 +243,8 @@ function Rewards() {
       <div className="creator-program-footer">
         <h3 className="title">CREATOR PROGRAM</h3>
         <p className="description">
-          Want to get rewarded for sharing clips of your funny moments or amazing wins? Learn more by joining our creator discord
+          Want to get rewarded for sharing clips of your funny moments or
+          amazing wins? Learn more by joining our creator discord
         </p>
 
         <Button type="white">JOIN NOW</Button>
