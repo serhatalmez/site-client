@@ -47,6 +47,10 @@ const AppContextProvider = ({
       : 1
   );
 
+  const isStaff =
+    (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
+    false;
+
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {
       if (!isBrowser()) return;
@@ -163,6 +167,7 @@ const AppContextProvider = ({
         isSiteLoading,
         setShowSidebar,
         fontFamily,
+        isStaff,
         setUserSettings,
         enableTwoFactor,
         verifyTwoFactor,

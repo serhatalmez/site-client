@@ -3,26 +3,113 @@ import {
   ICashierTransaction,
   IGameTransaction,
 } from "@/contexts/ProfileContext/types";
-
 import { IUser } from "@/features/user/types";
-
 import { APIResponse } from "@/types/api";
 
 const fetchDataFromUser = async (userId: string) => {
-  return (await api.get<APIResponse<IUser>>("admin/user")).data;
+  return (await api.get<APIResponse<IUser>>(`admin/user/${userId}`)).data;
+};
+
+const fetchAllUsers = async (): Promise<IUser[]> => {
+  return (await api.get<APIResponse<IUser[]>>("admin/user/all")).data.data;
 };
 
 const fetchCashierTransactionsFromUser = async (userId: string) => {
   return (
     await api.get<APIResponse<ICashierTransaction[]>>(
-      "admin/cashiertransactions"
+      `admin/user/wallet/cashier-transaction/${userId}`
     )
   ).data;
 };
 
 const fetchGameTransactionsFromUser = async (userId: string) => {
   return (
-    await api.get<APIResponse<IGameTransaction[]>>("admin/gametransactions")
+    await api.get<APIResponse<IGameTransaction[]>>(
+      `admin/user/wallet/game-transaction/${userId}`
+    )
+  ).data;
+};
+
+const creditOrRemoveBalanceUser = async (
+  userId: string,
+  balance: number,
+  isCredit: boolean
+) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/user/wallet/balance", {
+      userId,
+      balance,
+      isCredit,
+    })
+  ).data;
+};
+
+const setBanUser = async (
+  userId: string,
+  isBan: boolean,
+  untilDate: Date,
+  isPermanent: boolean,
+  description: string
+) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/user/ban", {
+      userId,
+      isBan,
+      untilDate,
+      isPermanent,
+      description,
+    })
+  ).data;
+};
+
+const setMuteUser = async (
+  userId: string,
+  isMute: boolean,
+  untilDate: Date,
+  isPermanent: boolean,
+  description: string
+) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/user/mute", {
+      userId,
+      isMute,
+      untilDate,
+      isPermanent,
+      description,
+    })
+  ).data;
+};
+
+const setLockWithdrawUser = async (
+  userId: string,
+  amount: number,
+  untilDate: Date,
+  isPermanent: boolean,
+  description: string
+) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/user/lock-withdraw", {
+      userId,
+      amount,
+      untilDate,
+      isPermanent,
+      description,
+    })
+  ).data;
+};
+
+const creditPrizeRain = async (balance: number) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/rain/increase-prize", { balance })
+  ).data;
+};
+
+const sendMessageAsSystem = async (message: string, room: string) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/message-system", {
+      message,
+      room,
+    })
   ).data;
 };
 
@@ -30,4 +117,11 @@ export {
   fetchDataFromUser,
   fetchCashierTransactionsFromUser,
   fetchGameTransactionsFromUser,
+  creditOrRemoveBalanceUser,
+  setBanUser,
+  setMuteUser,
+  setLockWithdrawUser,
+  creditPrizeRain,
+  sendMessageAsSystem,
+  fetchAllUsers,
 };
