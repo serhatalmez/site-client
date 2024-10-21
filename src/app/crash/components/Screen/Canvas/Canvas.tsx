@@ -27,7 +27,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   _ref: any
 ) {
   const { round, startingAt } = useCrashContext();
-  const { fontFamily } = useAppContext();
+  const { fontFamily, isMobile } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const defs = useRef<any>({
@@ -419,6 +419,14 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     animationFrameId = requestAnimationFrame(renderCanvas);
   };
 
+  let minusLeft = 240;
+  let minusTop = 90;
+  
+  if(isMobile) {
+    minusLeft = 240;
+    minusTop = 80;
+  }
+
   return (
     <div>
       <canvas
@@ -435,8 +443,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
             height={180}
             style={{
               position: "absolute",
-              left: `${lastPoint.x - 240}px`,
-              top: `${lastPoint.y - 90}px`,
+              left: `${lastPoint.x - minusLeft}px`,
+              top: `${lastPoint.y - minusTop}px`,
               transform: `rotate(${lastAngle}deg)`,
               zIndex: 100,
             }}

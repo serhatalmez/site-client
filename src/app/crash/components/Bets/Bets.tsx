@@ -11,11 +11,12 @@ import { cashOutBet, placeBet } from "@/features/crash/domains";
 import "@/app/crash/components/Bets/Bets.scss";
 import Image from "next/image";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
+import { CrashHistory } from "../History";
 
 const CrashGameBets = () => {
   const { round, betAmount, setBetAmount, placeBet, setAutoCashOut } =
     useCrashContext();
-  const { me } = useAppContext();
+  const { me, isMobile } = useAppContext();
   const [autoCashOutText, setAutoCashOutText] = useState("");
 
   const bets = Object.keys(round.bets)
@@ -48,6 +49,7 @@ const CrashGameBets = () => {
   };
   return (
     <div className="scoped-class-pages-games-crash-game-bets">
+      {isMobile && <CrashHistory />}
       <div className={`betting-container`}>
         <div
           className={

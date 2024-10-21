@@ -23,3 +23,13 @@
     margin-right: 24px;
   }
 }
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-games-crash-history {
+    padding: 0 32px !important;
+
+    .roll {
+      margin-right: 0 !important;
+    }
+  }
+}

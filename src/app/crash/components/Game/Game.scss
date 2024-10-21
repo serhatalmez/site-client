@@ -17,6 +17,12 @@
 @media (max-width: $screen-toggle-mobile) {
   .scoped-class-pages-games-crash-game {
     flex-direction: column;
-    padding: 4px;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+
+    &.gradient-border::after {
+      border-radius: 0 !important;
+    }
   }
 }

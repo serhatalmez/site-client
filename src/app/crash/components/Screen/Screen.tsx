@@ -18,7 +18,7 @@ interface GameData {
 
 const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
-  const { me, playSound } = useAppContext();
+  const { me, playSound, isMobile } = useAppContext();
 
   const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
