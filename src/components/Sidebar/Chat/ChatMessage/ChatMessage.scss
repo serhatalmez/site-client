@@ -3,10 +3,11 @@
 .scoped-class-app-sidechat-chat-message {
   padding: 6px 0px 6px 0px;
   cursor: pointer;
-
   display: flex;
   transition: background-color 0.2s ease;
   height: fit-content;
+  padding-top: 20px;
+  padding-bottom: 10px;
   &.selected {
     background-color: rgba(255, 255, 255, 0.01);
   }
@@ -36,6 +37,7 @@
 
   .message-content {
     flex-grow: 1;
+
     .user-name {
       letter-spacing: 0.06em;
       font-size: 11px;
@@ -48,9 +50,10 @@
       }
 
       .level-area {
-        margin-left: 10px;
-        padding: 4px 8px;
+        margin-left: 8px;
+        padding: 2px 4px;
       }
+
       .displayname {
         font-weight: 700;
         font-size: 11.5px;

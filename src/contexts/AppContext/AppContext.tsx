@@ -37,7 +37,9 @@ const AppContextProvider = ({
 }) => {
   const { socket } = useSocketContext();
 
-  const [width, setWidth] = useState<number>(window.innerWidth);
+  const [width, setWidth] = useState<number>(
+    typeof window !== "undefined" ? window.innerWidth : 1920
+  );
 
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);

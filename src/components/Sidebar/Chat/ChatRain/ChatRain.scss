@@ -9,22 +9,22 @@
   width: 335px;
   height: 72px;
 
-  &::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 40%;
-    transform: translateY(-20%) translateX(-50%);
-    height: 200%;
-    width: 120%;
-    background: linear-gradient(
-      180deg,
-      #141421 24.34%,
-      rgba(20, 20, 33, 0) 100%
-    );
-    z-index: -1;
-    pointer-events: none; // Allow click-through
-  }
+  // &::before {
+  //   content: "";
+  //   position: absolute;
+  //   top: 50%;
+  //   left: 40%;
+  //   transform: translateY(-20%) translateX(-50%);
+  //   height: 200%;
+  //   width: 120%;
+  //   background: linear-gradient(
+  //     180deg,
+  //     #141421 24.34%,
+  //     rgba(20, 20, 33, 0) 100%
+  //   );
+  //   z-index: -1;
+  //   pointer-events: none; // Allow click-through
+  // }
   .tip-button {
     background: #32304d;
     border-radius: 4px;

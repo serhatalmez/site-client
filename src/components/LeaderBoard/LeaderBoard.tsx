@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import Switch from "@/components/Switch/Switch";
+import { Switch } from "@/components/Switch";
 import LeaderboardEntryComponent from "./components/LeaderboardEntryComponent";
 import TopThree from "./components/TopThree";
 import {
