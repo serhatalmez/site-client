@@ -38,11 +38,9 @@ const Dashboard: React.FC = () => {
   const [activeTransactionTab, setActiveTransactionTab] = useState("game");
   const [searchTerm, setSearchTerm] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  useEffect(() => {
-    fetchUsers();
-  }, []);
-
-  const fetchUsers = async () => {
+  const [banDuration, setBanDuration] = useState(30);
+  const [muteDuration, setMuteDuration] = useState(30);
+  const fetchUsers = useCallback(async () => {
     setIsLoading(true);
     try {
       const fetchedUsers = await onFetchAllUsers();
@@ -52,7 +50,11 @@ const Dashboard: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [onFetchAllUsers]);
+
+  useEffect(() => {
+    fetchUsers();
+  }, [fetchUsers]);
 
   const filteredUsers = useMemo(() => {
     return users.filter(
@@ -67,29 +69,64 @@ const Dashboard: React.FC = () => {
     setIsDropdownOpen(true);
   };
 
-  const handleUserSelectFromDropdown = (user: IUser) => {
+  const handleUserSelectFromDropdown = async (user: IUser) => {
     setSelectedUser(user);
     setSearchTerm(user.displayName);
     setIsDropdownOpen(false);
     if (user) {
-      onFetchGameTransactionsFromUser(user.id).then(setGameTransactions);
-      onFetchCashierTransactionsFromUser(user.id).then(setCashierTransactions);
+      const fetchGameTransactions = async () => {
+        const transactions = await onFetchGameTransactionsFromUser(user.id);
+        setGameTransactions(transactions);
+      };
+      fetchGameTransactions();
+
+      const cashierTransactions = await onFetchCashierTransactionsFromUser(
+        user.id
+      );
+      setCashierTransactions(cashierTransactions);
     }
   };
   const handleBanUser = () => {
     if (selectedUser && banDescription) {
-      onSetBanUser(selectedUser.id, true, new Date(), false, banDescription);
+      onSetBanUser(selectedUser.id, true, banDuration, false, banDescription);
       setBanDescription("");
+      setBanDuration(30); // Reset to default after use
+    }
+  };
+  const handleUnBanUser = () => {
+    if (selectedUser && banDescription) {
+      onSetBanUser(selectedUser.id, false, banDuration, false, banDescription);
+      setBanDescription("");
+      setBanDuration(30); // Reset to default after use
     }
   };
 
   const handleMuteUser = () => {
     if (selectedUser && muteDescription) {
-      onSetMuteUser(selectedUser.id, true, new Date(), false, muteDescription);
+      onSetMuteUser(
+        selectedUser.id,
+        true,
+        muteDuration,
+        false,
+        muteDescription
+      );
       setMuteDescription("");
+      setMuteDuration(30); // Reset to default after use
     }
   };
-
+  const handleUnMuteUser = () => {
+    if (selectedUser && muteDescription) {
+      onSetMuteUser(
+        selectedUser.id,
+        false,
+        muteDuration,
+        false,
+        muteDescription
+      );
+      setMuteDescription("");
+      setMuteDuration(30);
+    }
+  };
   const handleAction = (action: () => void) => {
     if (selectedUser) {
       action();
@@ -126,7 +163,29 @@ const Dashboard: React.FC = () => {
       </table>
     </div>
   );
+  const renderRestrictions = (restrictions: any) => {
+    if (!restrictions) return "No restrictions";
+    console.log(restrictions);
 
+    const restrictionItems = Array.isArray(restrictions)
+      ? restrictions
+      : [restrictions];
+
+    return (
+      <ul>
+        {restrictionItems.map((restriction, index) => (
+          <li key={restriction.id || index}>
+            {restriction.description} ({restriction.lockType})
+            {restriction.isPermanent
+              ? " (Permanent)"
+              : restriction.isExpired
+                ? " (Expired)"
+                : ` (Expires at: ${new Date(restriction.expiresAt).toLocaleString()})`}
+          </li>
+        ))}
+      </ul>
+    );
+  };
   return (
     <div className="dashboard">
       <div className="dashboard-card">
@@ -220,6 +279,13 @@ const Dashboard: React.FC = () => {
                       <strong>Two Factor:</strong>{" "}
                       {selectedUser.twoFactorEnabled ? "Enabled" : "Disabled"}
                     </p>
+                    <p>
+                      <strong>Balance:</strong> {selectedUser.wallet.balance}
+                    </p>
+                    <p>
+                      <strong>Restrictions:</strong>
+                      {renderRestrictions(selectedUser.restrictions)}
+                    </p>
                   </div>
                 </div>
               )}
@@ -259,12 +325,26 @@ const Dashboard: React.FC = () => {
                         onChange={(e) => setBanDescription(e.target.value)}
                         className="input"
                       />
+                      <input
+                        type="number"
+                        placeholder="Ban Duration (days)"
+                        value={banDuration}
+                        onChange={(e) => setBanDuration(Number(e.target.value))}
+                        className="input"
+                      />
                       <button
                         onClick={handleBanUser}
                         className="button danger"
-                        disabled={!banDescription}
+                        disabled={!banDescription || banDuration <= 0}
                       >
                         Ban User
+                      </button>
+                      <button
+                        onClick={handleUnBanUser}
+                        className="button danger"
+                        disabled={!banDescription || banDuration <= 0}
+                      >
+                        UnBan User
                       </button>
                     </div>
                     <div className="action-input-group">
@@ -275,12 +355,28 @@ const Dashboard: React.FC = () => {
                         onChange={(e) => setMuteDescription(e.target.value)}
                         className="input"
                       />
+                      <input
+                        type="number"
+                        placeholder="Mute Duration (days)"
+                        value={muteDuration}
+                        onChange={(e) =>
+                          setMuteDuration(Number(e.target.value))
+                        }
+                        className="input"
+                      />
                       <button
                         onClick={handleMuteUser}
                         className="button warning"
-                        disabled={!muteDescription}
+                        disabled={!muteDescription || muteDuration <= 0}
                       >
                         Mute User
+                      </button>
+                      <button
+                        onClick={handleUnMuteUser}
+                        className="button warning"
+                        disabled={!muteDescription || muteDuration <= 0}
+                      >
+                        UnMute User
                       </button>
                     </div>
                   </div>
@@ -308,7 +404,7 @@ const Dashboard: React.FC = () => {
                           }
                           className="button"
                         >
-                          Credit Balance
+                          Remove Balance
                         </button>
                         <button
                           onClick={() =>
@@ -322,7 +418,7 @@ const Dashboard: React.FC = () => {
                           }
                           className="button"
                         >
-                          Remove Balance
+                          Credit Balance
                         </button>
                       </div>
                       <button

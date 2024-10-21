@@ -15,11 +15,12 @@ interface IUser {
     id: string;
     balance: number;
   };
-  generalRestriction: {
+  restrictions: {
     isRestricted: boolean;
     expiresAt: string;
     description: string;
-  }
+    locktype: string;
+  }[];
   steamId: string;
   tradeUrl: string;
   isAnon: boolean;

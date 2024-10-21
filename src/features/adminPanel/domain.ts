@@ -14,20 +14,24 @@ const fetchAllUsers = async (): Promise<IUser[]> => {
   return (await api.get<APIResponse<IUser[]>>("admin/user/all")).data.data;
 };
 
-const fetchCashierTransactionsFromUser = async (userId: string) => {
+const fetchCashierTransactionsFromUser = async (
+  userId: string
+): Promise<ICashierTransaction[]> => {
   return (
     await api.get<APIResponse<ICashierTransaction[]>>(
       `admin/user/wallet/cashier-transaction/${userId}`
     )
-  ).data;
+  ).data.data;
 };
 
-const fetchGameTransactionsFromUser = async (userId: string) => {
+const fetchGameTransactionsFromUser = async (
+  userId: string
+): Promise<IGameTransaction[]> => {
   return (
     await api.get<APIResponse<IGameTransaction[]>>(
       `admin/user/wallet/game-transaction/${userId}`
     )
-  ).data;
+  ).data.data;
 };
 
 const creditOrRemoveBalanceUser = async (
@@ -47,7 +51,7 @@ const creditOrRemoveBalanceUser = async (
 const setBanUser = async (
   userId: string,
   isBan: boolean,
-  untilDate: Date,
+  minutes: number,
   isPermanent: boolean,
   description: string
 ) => {
@@ -55,7 +59,7 @@ const setBanUser = async (
     await api.post<APIResponse<IUser>>("admin/user/ban", {
       userId,
       isBan,
-      untilDate,
+      minutes,
       isPermanent,
       description,
     })
@@ -65,7 +69,7 @@ const setBanUser = async (
 const setMuteUser = async (
   userId: string,
   isMute: boolean,
-  untilDate: Date,
+  minutes: number,
   isPermanent: boolean,
   description: string
 ) => {
@@ -73,7 +77,7 @@ const setMuteUser = async (
     await api.post<APIResponse<IUser>>("admin/user/mute", {
       userId,
       isMute,
-      untilDate,
+      minutes,
       isPermanent,
       description,
     })

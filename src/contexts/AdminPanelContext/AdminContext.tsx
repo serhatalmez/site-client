@@ -18,6 +18,7 @@ import {
   setMuteUser,
 } from "@/features/adminPanel/domain";
 import { IUser } from "@/features/user/types";
+import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
 
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
@@ -32,13 +33,19 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     fetchDataFromUser(userId);
   }, []);
 
-  const onFetchGameTransactionsFromUser = useCallback((userId: string) => {
-    fetchGameTransactionsFromUser(userId);
-  }, []);
+  const onFetchGameTransactionsFromUser = useCallback(
+    async (userId: string): Promise<IGameTransaction[]> => {
+      return await fetchGameTransactionsFromUser(userId);
+    },
+    []
+  );
 
-  const onFetchCashierTransactionsFromUser = useCallback((userId: string) => {
-    fetchCashierTransactionsFromUser(userId);
-  }, []);
+  const onFetchCashierTransactionsFromUser = useCallback(
+    async (userId: string): Promise<ICashierTransaction[]> => {
+      return await fetchCashierTransactionsFromUser(userId);
+    },
+    []
+  );
 
   const onCreditOrRemoveBalanceUser = useCallback(
     (userId: string, balance: number, isCredit: boolean) => {
@@ -51,11 +58,11 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     (
       userId: string,
       isBan: boolean,
-      untilDate: Date,
+      minutes: number,
       isPermanent: boolean,
       description: string
     ) => {
-      setBanUser(userId, isBan, untilDate, isPermanent, description);
+      setBanUser(userId, isBan, minutes, isPermanent, description);
     },
     []
   );
@@ -64,11 +71,11 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     (
       userId: string,
       isMute: boolean,
-      untilDate: Date,
+      minutes: number,
       isPermanent: boolean,
       description: string
     ) => {
-      setMuteUser(userId, isMute, untilDate, isPermanent, description);
+      setMuteUser(userId, isMute, minutes, isPermanent, description);
     },
     []
   );

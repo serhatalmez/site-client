@@ -1,8 +1,15 @@
+import { IUser } from "@/features/user/types";
+import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
+
 interface IAdminContextProps {
-  onFetchAllUsers: () => void;
+  onFetchAllUsers: () => Promise<IUser[]>;
   onFetchDataFromUser: (userId: string) => void;
-  onFetchGameTransactionsFromUser: (userId: string) => void;
-  onFetchCashierTransactionsFromUser: (userId: string) => void;
+  onFetchGameTransactionsFromUser: (
+    userId: string
+  ) => Promise<IGameTransaction[]>;
+  onFetchCashierTransactionsFromUser: (
+    userId: string
+  ) => Promise<ICashierTransaction[]>;
   onCreditOrRemoveBalanceUser: (
     userId: string,
     balance: number,
@@ -11,14 +18,14 @@ interface IAdminContextProps {
   onSetBanUser: (
     userId: string,
     isBan: boolean,
-    untilDate: Date,
+    minutes: number,
     isPermanent: boolean,
     description: string
   ) => void;
   onSetMuteUser: (
     userId: string,
     isMute: boolean,
-    untilDate: Date,
+    minutes: number,
     isPermanent: boolean,
     description: string
   ) => void;
