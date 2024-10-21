@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useAdminContext } from "@/contexts/AdminPanelContext";
-import "./Dashboard.scss";
+import "./dashboard.scss";
 import {
   ICashierTransaction,
   IGameTransaction,
