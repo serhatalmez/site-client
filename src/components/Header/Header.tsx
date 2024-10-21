@@ -108,13 +108,13 @@ const Header = () => {
 
       <div className="header-container">
         <div className="logo-mobile">
-          <Image
+          {/* <Image
             src="/assets/logo-mobile.svg"
             alt="Logo"
             className="logo"
             width={100}
             height={50}
-          />
+          /> */}
           <svg
             onClick={toggleMenu}
             xmlns="http://www.w3.org/2000/svg"
