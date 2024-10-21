@@ -2,7 +2,7 @@ import { IUser } from "@/features/user/types";
 import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
 
 interface IAdminContextProps {
-  onFetchAllUsers: () => Promise<IUser[]>;
+  onFetchDataFromUserName: (name: string) => Promise<IUser[]>;
   onFetchDataFromUser: (userId: string) => void;
   onFetchGameTransactionsFromUser: (
     userId: string
@@ -32,7 +32,7 @@ interface IAdminContextProps {
   onSetLockWithdrawUser: (
     userId: string,
     amount: number,
-    untilDate: Date,
+    minutes: number,
     isPermanent: boolean,
     description: string
   ) => void;

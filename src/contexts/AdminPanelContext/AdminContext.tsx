@@ -1,5 +1,5 @@
 "use client";
-import React, { createContext, useContext, useCallback, useMemo } from "react";
+import React, { createContext, useContext, useCallback } from "react";
 
 import { useAppContext } from "@/contexts/AppContext";
 
@@ -8,9 +8,9 @@ import { IAdminContextProps } from "@/contexts/AdminPanelContext/types";
 import {
   creditOrRemoveBalanceUser,
   creditPrizeRain,
-  fetchAllUsers,
   fetchCashierTransactionsFromUser,
   fetchDataFromUser,
+  fetchDataFromUserName,
   fetchGameTransactionsFromUser,
   sendMessageAsSystem,
   setBanUser,
@@ -19,19 +19,21 @@ import {
 } from "@/features/adminPanel/domain";
 import { IUser } from "@/features/user/types";
 import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
+import { useRouter } from "next/navigation";
 
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
 const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const { isStaff } = useAppContext();
-
-  const onFetchAllUsers = useCallback(async (): Promise<IUser[]> => {
-    return await fetchAllUsers();
-  }, []);
-
   const onFetchDataFromUser = useCallback((userId: string) => {
     fetchDataFromUser(userId);
   }, []);
+
+  const onFetchDataFromUserName = useCallback(
+    async (name: string): Promise<IUser[]> => {
+      return await fetchDataFromUserName(name);
+    },
+    []
+  );
 
   const onFetchGameTransactionsFromUser = useCallback(
     async (userId: string): Promise<IGameTransaction[]> => {
@@ -84,11 +86,11 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     (
       userId: string,
       amount: number,
-      untilDate: Date,
+      minutes: number,
       isPermanent: boolean,
       description: string
     ) => {
-      setLockWithdrawUser(userId, amount, untilDate, isPermanent, description);
+      setLockWithdrawUser(userId, amount, minutes, isPermanent, description);
     },
     []
   );
@@ -101,14 +103,11 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     sendMessageAsSystem(message, room);
   }, []);
 
-  if (!isStaff) {
-    return <>{children}</>;
-  }
+  const router = useRouter();
 
   return (
     <AdminContext.Provider
       value={{
-        onFetchAllUsers,
         onFetchDataFromUser,
         onFetchGameTransactionsFromUser,
         onFetchCashierTransactionsFromUser,
@@ -118,6 +117,7 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
         onSetLockWithdrawUser,
         onCreditPrizeRain,
         onSendMessageAsSystem,
+        onFetchDataFromUserName,
       }}
     >
       {children}

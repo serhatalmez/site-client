@@ -22,7 +22,6 @@
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
-
     .user-dropdown {
       flex-grow: 1;
       padding: 8px;
@@ -34,6 +33,10 @@
       option {
         background-color: $bgSecondaryColor;
       }
+    }
+    .user-search-input {
+      color: black !important;
+      background-color: white;
     }
 
     .refresh-button {
