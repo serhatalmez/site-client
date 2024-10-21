@@ -20,7 +20,7 @@ const Dashboard: React.FC = () => {
     onSendMessageAsSystem,
     onFetchDataFromUserName,
   } = useAdminContext();
-
+  const [rainPrize, setRainPrize] = useState(0);
   const [users, setUsers] = useState<IUser[]>([]);
   const [selectedUser, setSelectedUser] = useState<IUser | null>(null);
   const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
@@ -399,7 +399,7 @@ const Dashboard: React.FC = () => {
                           }
                           className="button"
                         >
-                          Remove Balance
+                          Credit Balance
                         </button>
                         <button
                           onClick={() =>
@@ -413,7 +413,7 @@ const Dashboard: React.FC = () => {
                           }
                           className="button"
                         >
-                          Credit Balance
+                          Remove Balance
                         </button>
                       </div>
                       Lock Withdraw Time (minutes)
@@ -478,6 +478,18 @@ const Dashboard: React.FC = () => {
                         Send System Message
                       </button>
                     </div>
+                    <input
+                      type="number"
+                      value={rainPrize}
+                      onChange={(e) => setRainPrize(Number(e.target.value))}
+                      className="input"
+                    />
+                    <button
+                      onClick={() => onCreditPrizeRain(rainPrize)}
+                      className="button full-width"
+                    >
+                      Increase Rain Prize
+                    </button>
                   </div>
                 </div>
               )}
