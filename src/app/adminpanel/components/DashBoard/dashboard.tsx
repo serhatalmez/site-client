@@ -1,13 +1,12 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useAdminContext } from "@/contexts/AdminPanelContext";
-import { Disclosure } from "@headlessui/react";
-import { Button } from "@/components/Button/Button";
 import "./Dashboard.scss";
-import { IUser } from "@/features/user/types";
 import {
   ICashierTransaction,
   IGameTransaction,
 } from "@/contexts/ProfileContext/types";
+import { IUser } from "@/features/user/types";
+import Image from "next/image";
 
 const Dashboard: React.FC = () => {
   const {
@@ -21,7 +20,6 @@ const Dashboard: React.FC = () => {
     onCreditPrizeRain,
     onSendMessageAsSystem,
   } = useAdminContext();
-
   const [users, setUsers] = useState<IUser[]>([]);
   const [selectedUser, setSelectedUser] = useState<IUser | null>(null);
   const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
@@ -30,11 +28,16 @@ const Dashboard: React.FC = () => {
   const [cashierTransactions, setCashierTransactions] = useState<
     ICashierTransaction[]
   >([]);
+  const [banDescription, setBanDescription] = useState("");
+  const [muteDescription, setMuteDescription] = useState("");
   const [balance, setBalance] = useState(0);
   const [message, setMessage] = useState("");
   const [room, setRoom] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
+  const [activeTab, setActiveTab] = useState("details");
+  const [activeTransactionTab, setActiveTransactionTab] = useState("game");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   useEffect(() => {
     fetchUsers();
   }, []);
@@ -51,325 +54,328 @@ const Dashboard: React.FC = () => {
     }
   };
 
-  const handleUserSelect = useCallback(
-    (userId: string) => {
-      const user = users.find((u) => u.id === userId);
-      setSelectedUser(user || null);
-      if (user) {
-        onFetchGameTransactionsFromUser(userId);
-        onFetchCashierTransactionsFromUser(userId);
-      }
-    },
-    [users, onFetchGameTransactionsFromUser, onFetchCashierTransactionsFromUser]
-  );
+  const filteredUsers = useMemo(() => {
+    return users.filter(
+      (user) =>
+        user.displayName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        user.id.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [users, searchTerm]);
 
-  // You would need to implement these functions to update the state when the data is fetched
-  const updateGameTransactions = useCallback(
-    (transactions: IGameTransaction[]) => {
-      setGameTransactions(transactions);
-    },
-    []
-  );
-
-  const updateCashierTransactions = useCallback(
-    (transactions: ICashierTransaction[]) => {
-      setCashierTransactions(transactions);
-    },
-    []
-  );
-
-  const handleCreditBalance = () => {
-    if (selectedUser) {
-      onCreditOrRemoveBalanceUser(selectedUser.id, balance, true);
-    }
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
+    setIsDropdownOpen(true);
   };
 
-  const handleRemoveBalance = () => {
-    if (selectedUser) {
-      onCreditOrRemoveBalanceUser(selectedUser.id, balance, false);
+  const handleUserSelectFromDropdown = (user: IUser) => {
+    setSelectedUser(user);
+    setSearchTerm(user.displayName);
+    setIsDropdownOpen(false);
+    if (user) {
+      onFetchGameTransactionsFromUser(user.id).then(setGameTransactions);
+      onFetchCashierTransactionsFromUser(user.id).then(setCashierTransactions);
     }
   };
-
   const handleBanUser = () => {
-    if (selectedUser) {
-      onSetBanUser(selectedUser.id, true, new Date(), false, "Banned by admin");
+    if (selectedUser && banDescription) {
+      onSetBanUser(selectedUser.id, true, new Date(), false, banDescription);
+      setBanDescription("");
     }
   };
 
   const handleMuteUser = () => {
-    if (selectedUser) {
-      onSetMuteUser(selectedUser.id, true, new Date(), false, "Muted by admin");
+    if (selectedUser && muteDescription) {
+      onSetMuteUser(selectedUser.id, true, new Date(), false, muteDescription);
+      setMuteDescription("");
     }
   };
 
-  const handleLockWithdraw = () => {
+  const handleAction = (action: () => void) => {
     if (selectedUser) {
-      onSetLockWithdrawUser(
-        selectedUser.id,
-        balance,
-        new Date(),
-        false,
-        "Withdraw locked by admin"
-      );
+      action();
     }
   };
 
-  const handleCreditPrizeRain = () => {
-    onCreditPrizeRain(balance);
-  };
-
-  const handleSendSystemMessage = () => {
-    onSendMessageAsSystem(message, room);
-  };
-  const renderTransactions = (transactions: IGameTransaction[]) => (
-    <table className="dashboard__table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Type</th>
-          <th>Way</th>
-          <th>Amount</th>
-          <th>Status</th>
-          <th>Created At</th>
-        </tr>
-      </thead>
-      <tbody>
-        {transactions.map((transaction) => (
-          <tr key={transaction.id}>
-            <td>{transaction.id}</td>
-            <td>{transaction.type}</td>
-            <td>{transaction.way}</td>
-            <td>{transaction.amount}</td>
-            <td>{transaction.status}</td>
-            <td>{new Date(transaction.createdAt).toLocaleString()}</td>
+  const renderTransactionsTable = (
+    transactions: Array<IGameTransaction | ICashierTransaction>
+  ) => (
+    <div className="table-container">
+      <table className="dashboard-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Way</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Created At</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {transactions.map((transaction) => (
+            <tr key={transaction.id}>
+              <td>{transaction.id}</td>
+              <td>{transaction.type}</td>
+              <td>{transaction.way}</td>
+              <td>{transaction.amount}</td>
+              <td>{transaction.status}</td>
+              <td>{new Date(transaction.createdAt).toLocaleString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 
   return (
     <div className="dashboard">
-      <h1 className="dashboard__title">Admin Dashboard</h1>
+      <div className="dashboard-card">
+        <h1 className="dashboard-title">Admin Dashboard</h1>
+        <div className="user-selection">
+          <div className="custom-select">
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={handleSearchChange}
+              onFocus={() => setIsDropdownOpen(true)}
+              placeholder="Search for a user..."
+              className="user-search-input"
+            />
+            {isDropdownOpen && (
+              <ul className="user-dropdown">
+                {filteredUsers.map((user) => (
+                  <li
+                    key={user.id}
+                    onClick={() => handleUserSelectFromDropdown(user)}
+                    className="user-dropdown-item"
+                  >
+                    {user.displayName} ({user.id})
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <button onClick={fetchUsers} className="refresh-button">
+            Refresh Users
+          </button>
+        </div>
 
-      <Disclosure>
-        {({ open }) => (
-          <>
-            <Disclosure.Button className="dashboard__disclosure-button">
-              <span>User Selection</span>
-              <span>{open ? "▼" : "▶"}</span>
-            </Disclosure.Button>
-            <Disclosure.Panel className="dashboard__disclosure-panel">
-              {isLoading ? (
-                <p>Loading users...</p>
-              ) : (
-                <select
-                  value={selectedUser?.id || ""}
-                  onChange={(e) => handleUserSelect(e.target.value)}
-                  className="dashboard__select"
-                >
-                  <option value="">Select a user</option>
-                  {users.map((user) => (
-                    <option key={user.id} value={user.id}>
-                      {user.displayName} ({user.id})
-                    </option>
-                  ))}
-                </select>
-              )}
-              <Button onClick={fetchUsers} className="dashboard__button">
-                Refresh User List
-              </Button>
-            </Disclosure.Panel>
-          </>
-        )}
-      </Disclosure>
+        {selectedUser && (
+          <div className="dashboard-content">
+            <div className="tab-list">
+              <button
+                className={`tab-button ${activeTab === "details" ? "active" : ""}`}
+                onClick={() => setActiveTab("details")}
+              >
+                User Details
+              </button>
+              <button
+                className={`tab-button ${activeTab === "transactions" ? "active" : ""}`}
+                onClick={() => setActiveTab("transactions")}
+              >
+                Transactions
+              </button>
+              <button
+                className={`tab-button ${activeTab === "actions" ? "active" : ""}`}
+                onClick={() => setActiveTab("actions")}
+              >
+                Actions
+              </button>
+            </div>
 
-      {selectedUser && (
-        <Disclosure>
-          {({ open }) => (
-            <>
-              <Disclosure.Button className="dashboard__disclosure-button">
-                <span>User Details</span>
-                <span>{open ? "▼" : "▶"}</span>
-              </Disclosure.Button>
-              <Disclosure.Panel className="dashboard__disclosure-panel">
-                <div>
-                  <p>Display Name: {selectedUser.displayName}</p>
-                  <p>ID: {selectedUser.id}</p>
-                </div>
-                <div>
-                  <p>
-                    Avatar: <img src={selectedUser.avatar} alt="avatar" />
-                  </p>
-                  <p>Role: {selectedUser.role}</p>
-                  <p>XP: {selectedUser.xp}</p>
-                  <p>Steam ID: {selectedUser.steamId}</p>
-                  <p>Trade URL: {selectedUser.tradeUrl}</p>
-                  <p>Anonymous: {selectedUser.isAnon ? "Yes" : "No"}</p>
-                  <p>
-                    Two Factor Enabled:{" "}
-                    {selectedUser.twoFactorEnabled ? "Yes" : "No"}
-                  </p>
-                  {selectedUser.twoFactorNeeded !== undefined && (
+            <div className="tab-content">
+              {activeTab === "details" && (
+                <div className="user-details">
+                  <div className="user-header">
+                    <Image
+                      src={selectedUser.avatar}
+                      alt={selectedUser.displayName}
+                      className="user-avatar"
+                      width={100}
+                      height={100}
+                    />
+                    <div>
+                      <h3>{selectedUser.displayName}</h3>
+                      <p>ID: {selectedUser.id}</p>
+                    </div>
+                  </div>
+                  <div className="user-info">
                     <p>
-                      Two Factor Needed:{" "}
-                      {selectedUser.twoFactorNeeded ? "Yes" : "No"}
+                      <strong>Role:</strong> {selectedUser.role}
                     </p>
-                  )}
+                    <p>
+                      <strong>XP:</strong> {selectedUser.xp}
+                    </p>
+                    <p>
+                      <strong>Steam ID:</strong> {selectedUser.steamId}
+                    </p>
+                    <p>
+                      <strong>Trade URL:</strong> {selectedUser.tradeUrl}
+                    </p>
+                    <p>
+                      <strong>Anonymous:</strong>{" "}
+                      {selectedUser.isAnon ? "Yes" : "No"}
+                    </p>
+                    <p>
+                      <strong>Two Factor:</strong>{" "}
+                      {selectedUser.twoFactorEnabled ? "Enabled" : "Disabled"}
+                    </p>
+                  </div>
                 </div>
-              </Disclosure.Panel>
-            </>
-          )}
-        </Disclosure>
-      )}
+              )}
 
-      {selectedUser && (
-        <Disclosure>
-          {({ open }) => (
-            <>
-              <Disclosure.Button className="dashboard__disclosure-button">
-                <span>Game Transactions</span>
-                <span>{open ? "▼" : "▶"}</span>
-              </Disclosure.Button>
-              <Disclosure.Panel className="dashboard__disclosure-panel">
-                {renderTransactions(gameTransactions)}
-              </Disclosure.Panel>
-            </>
-          )}
-        </Disclosure>
-      )}
+              {activeTab === "transactions" && (
+                <div className="transactions">
+                  <div className="tab-list">
+                    <button
+                      className={`tab-button ${activeTransactionTab === "game" ? "active" : ""}`}
+                      onClick={() => setActiveTransactionTab("game")}
+                    >
+                      Game Transactions
+                    </button>
+                    <button
+                      className={`tab-button ${activeTransactionTab === "cashier" ? "active" : ""}`}
+                      onClick={() => setActiveTransactionTab("cashier")}
+                    >
+                      Cashier Transactions
+                    </button>
+                  </div>
+                  {activeTransactionTab === "game" &&
+                    renderTransactionsTable(gameTransactions)}
+                  {activeTransactionTab === "cashier" &&
+                    renderTransactionsTable(cashierTransactions)}
+                </div>
+              )}
 
-      {/* Cashier Transactions Disclosure */}
-      {selectedUser && (
-        <Disclosure>
-          {({ open }) => (
-            <>
-              <Disclosure.Button className="dashboard__disclosure-button">
-                <span>Cashier Transactions</span>
-                <span>{open ? "▼" : "▶"}</span>
-              </Disclosure.Button>
-              <Disclosure.Panel className="dashboard__disclosure-panel">
-                {renderTransactions(cashierTransactions)}
-              </Disclosure.Panel>
-            </>
-          )}
-        </Disclosure>
-      )}
+              {activeTab === "actions" && (
+                <div className="actions">
+                  <div className="action-group">
+                    <h3>User Restrictions</h3>
+                    <div className="action-input-group">
+                      <input
+                        type="text"
+                        placeholder="Ban Description"
+                        value={banDescription}
+                        onChange={(e) => setBanDescription(e.target.value)}
+                        className="input"
+                      />
+                      <button
+                        onClick={handleBanUser}
+                        className="button danger"
+                        disabled={!banDescription}
+                      >
+                        Ban User
+                      </button>
+                    </div>
+                    <div className="action-input-group">
+                      <input
+                        type="text"
+                        placeholder="Mute Description"
+                        value={muteDescription}
+                        onChange={(e) => setMuteDescription(e.target.value)}
+                        className="input"
+                      />
+                      <button
+                        onClick={handleMuteUser}
+                        className="button warning"
+                        disabled={!muteDescription}
+                      >
+                        Mute User
+                      </button>
+                    </div>
+                  </div>
 
-      <Disclosure>
-        {({ open }) => (
-          <>
-            <Disclosure.Button className="dashboard__disclosure-button">
-              <span>User Actions</span>
-              <span>{open ? "▼" : "▶"}</span>
-            </Disclosure.Button>
-            <Disclosure.Panel className="dashboard__disclosure-panel">
-              <Button
-                onClick={handleBanUser}
-                className="dashboard__button"
-                type="danger"
-                disabled={!selectedUser}
-              >
-                Ban User
-              </Button>
-              <Button
-                onClick={handleMuteUser}
-                className="dashboard__button"
-                type="warning"
-                disabled={!selectedUser}
-              >
-                Mute User
-              </Button>
-            </Disclosure.Panel>
-          </>
+                  <div className="action-group">
+                    <h3>Balance Actions</h3>
+                    <div className="balance-actions">
+                      <input
+                        type="number"
+                        placeholder="Balance"
+                        value={balance}
+                        onChange={(e) => setBalance(Number(e.target.value))}
+                        className="input"
+                      />
+                      <div className="action-buttons">
+                        <button
+                          onClick={() =>
+                            handleAction(() =>
+                              onCreditOrRemoveBalanceUser(
+                                selectedUser.id,
+                                balance,
+                                true
+                              )
+                            )
+                          }
+                          className="button"
+                        >
+                          Credit Balance
+                        </button>
+                        <button
+                          onClick={() =>
+                            handleAction(() =>
+                              onCreditOrRemoveBalanceUser(
+                                selectedUser.id,
+                                balance,
+                                false
+                              )
+                            )
+                          }
+                          className="button"
+                        >
+                          Remove Balance
+                        </button>
+                      </div>
+                      <button
+                        onClick={() =>
+                          handleAction(() =>
+                            onSetLockWithdrawUser(
+                              selectedUser.id,
+                              balance,
+                              new Date(),
+                              false,
+                              "Withdraw locked by admin"
+                            )
+                          )
+                        }
+                        className="button full-width"
+                      >
+                        Lock Withdraw
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="action-group">
+                    <h3>System Message</h3>
+                    <div className="system-message">
+                      <input
+                        type="text"
+                        placeholder="Message"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        className="input"
+                      />
+                      <input
+                        type="text"
+                        placeholder="Room"
+                        value={room}
+                        onChange={(e) => setRoom(e.target.value)}
+                        className="input"
+                      />
+                      <button
+                        onClick={() => onSendMessageAsSystem(message, room)}
+                        className="button full-width"
+                      >
+                        Send System Message
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
         )}
-      </Disclosure>
-
-      <Disclosure as="div" className="dashboard__section">
-        {({ open }) => (
-          <>
-            <Disclosure.Button className="dashboard__disclosure-button">
-              <span>Balance Actions</span>
-              <span>{open ? "▼" : "▶"}</span>
-            </Disclosure.Button>
-            <Disclosure.Panel className="dashboard__disclosure-panel">
-              <input
-                type="number"
-                placeholder="Balance"
-                value={balance}
-                onChange={(e) => setBalance(Number(e.target.value))}
-                className="dashboard__input"
-              />
-              <Button
-                onClick={handleCreditBalance}
-                className="dashboard__button"
-                type="success"
-                disabled={!selectedUser}
-              >
-                Credit Balance
-              </Button>
-              <Button
-                onClick={handleRemoveBalance}
-                className="dashboard__button"
-                type="danger"
-                disabled={!selectedUser}
-              >
-                Remove Balance
-              </Button>
-              <Button
-                onClick={handleLockWithdraw}
-                className="dashboard__button"
-                type="warning"
-                disabled={!selectedUser}
-              >
-                Lock Withdraw
-              </Button>
-              <Button
-                onClick={handleCreditPrizeRain}
-                className="dashboard__button"
-              >
-                Credit Prize Rain
-              </Button>
-            </Disclosure.Panel>
-          </>
-        )}
-      </Disclosure>
-
-      <Disclosure as="div" className="dashboard__section">
-        {({ open }) => (
-          <>
-            <Disclosure.Button className="dashboard__disclosure-button">
-              <span>System Message</span>
-              <span>{open ? "▼" : "▶"}</span>
-            </Disclosure.Button>
-            <Disclosure.Panel className="dashboard__disclosure-panel">
-              <input
-                type="text"
-                placeholder="Message"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                className="dashboard__input"
-              />
-              <input
-                type="text"
-                placeholder="Room"
-                value={room}
-                onChange={(e) => setRoom(e.target.value)}
-                className="dashboard__input"
-              />
-              <Button
-                onClick={handleSendSystemMessage}
-                className="dashboard__button"
-                type="success"
-              >
-                Send System Message
-              </Button>
-            </Disclosure.Panel>
-          </>
-        )}
-      </Disclosure>
+      </div>
     </div>
   );
 };
-
 export default Dashboard;
