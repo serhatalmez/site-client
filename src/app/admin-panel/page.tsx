@@ -15,7 +15,7 @@ const AdminPanelPage = () => {
     if (me && !isStaff) {
       router.push("/");
     }
-  }, [isStaff, me]);
+  }, [isStaff, me, router]);
 
   return (
     <div className="scoped-class-pages-admin-panel">
