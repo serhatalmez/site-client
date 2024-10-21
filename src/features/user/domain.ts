@@ -37,6 +37,7 @@ const verifyTwoFactor = async (otp: string) => {
 };
 
 const blockUser = async (userId: string) => {
+  console.log(userId);
   return await api.post<APIResponse<boolean>>("user/block", { userId });
 };
 
