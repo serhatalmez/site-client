@@ -15,6 +15,8 @@ import {
   getNextTierXP,
   getProgressPercentage,
 } from "@/utils/level";
+import {EModalType} from "@/contexts/ModalContext/constants";
+import {useModalContext} from "@/contexts/ModalContext";
 
 function Rewards() {
   const [rakebackOpened, setRakebackOpened] = useState(false);
@@ -22,6 +24,7 @@ function Rewards() {
   const { me } = useAppContext();
   const rakebackTimer = useTimer(89400);
   const rankCaseTimer = useTimer(89400);
+  const { toggleModal } = useModalContext();
 
   const currentRank = getCurrentRank(me?.xp ?? 0) || "gladiator";
   const nextRank = getNextRank(me?.xp ?? 0) || "archer";
@@ -89,6 +92,12 @@ function Rewards() {
       </div>
     </div>
   );
+
+  useEffect(() => {
+    console.log("Rewards page mounted");
+    console.log()
+  }, []);
+
   return (
     <div className="scoped-class-pages-rewards">
       <div className="header">
@@ -122,7 +131,13 @@ function Rewards() {
             {rakebackOpened ? (
               <div className="timer primary-button">{`${rakebackTimer.day}:${rakebackTimer.hour}:${rakebackTimer.minute}:${rakebackTimer.second}`}</div>
             ) : (
-              <Button type="primary" className="primary-button">
+              <Button type="primary"
+                className="primary-button"
+                onClick={() => {
+                  toggleModal(EModalType.OPEN_REWARD_CASE, "open")
+                }}
+
+              >
                 OPEN CASE
               </Button>
             )}
@@ -225,9 +240,7 @@ function Rewards() {
       <div className="creator-program-footer">
         <h3 className="title">CREATOR PROGRAM</h3>
         <p className="description">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud
+          Want to get rewarded for sharing clips of your funny moments or amazing wins? Learn more by joining our creator discord
         </p>
 
         <Button type="white">JOIN NOW</Button>

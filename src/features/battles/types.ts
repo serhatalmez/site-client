@@ -54,6 +54,12 @@ interface ICaseBattle {
   timestampCreatedAt: number;
   goldenSpin: boolean;
   eosBlockId: number;
+  winners: ICaseBattleWinners;
 }
 
-export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser };
+interface ICaseBattleWinners {
+  amountPerPlayer: number;
+  winningTeamUsers: string[];
+}
+
+export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser, ICaseBattleWinners };

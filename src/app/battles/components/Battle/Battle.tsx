@@ -12,9 +12,10 @@ import { EBattlePlayerMode } from "@/features/battles/constants";
 
 import "@/app/battles/components/Battle/Battle.scss";
 import { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
-import { useBattleContext } from "@/contexts/BattleContext";
 import Drops from "../Drops/Drops";
+import { useBattleContext } from "@/contexts/BattleContext";
 import { useSocketContext } from "@/contexts/SocketContext";
+import { motion } from "framer-motion";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for extra roll
@@ -25,7 +26,7 @@ const Battle = ({ id }: { id: string }) => {
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
   const [currentRound, setCurrentRound] = useState<number>(-1);
-  // const [isRollingSecond,setIsRollingSecond] = useState<boolean>(false);
+  const [isEnded, setIsEnded] = useState<boolean>(false);
 
   const { getBattle } = useBattleContext();
 
@@ -39,7 +40,7 @@ const Battle = ({ id }: { id: string }) => {
     [id]
   );
 
-  // Get drops for each user with filled data
+  // Transforms id's to drops
   const useFilledDrops = useMemo(() => {
     if (!battle) return null;
 
@@ -59,13 +60,14 @@ const Battle = ({ id }: { id: string }) => {
     return finalDrops;
   }, [battle]);
 
+  // Returns total amount of rounds (used for gold spin)
   const useTotalRounds = useMemo(() => {
     if (!battle) return null;
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
   // Calculate the timings for each round
-  // This is used to determine the current round based on the elapsed time
+  // This is used to determine the current round based on the elapsed time (used for gold spin)
   const useRoundTimings = useMemo(() => {
     if (!battle || !useFilledDrops || !useTotalRounds) return;
 
@@ -81,9 +83,7 @@ const Battle = ({ id }: { id: string }) => {
       // Loop through each user's drops
       for (let userIndex = 0; userIndex < useFilledDrops.length; userIndex++) {
         // const userDrops = drops[userIndex]; // Get the user's drops
-
         // const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
-
         // if (drop && drop.ticketEnd - drop.ticketStart <= 10000 && battle.goldenSpin) {
         //   // If the drop exists and has a ticket range <= 10,000, set the flag to true
         //   isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
@@ -95,11 +95,11 @@ const Battle = ({ id }: { id: string }) => {
       roundResults[roundIndex] = isAnyDropInRange;
     }
 
-    console.log(roundResults)
+    console.log(roundResults);
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
-  // Calculate Elapsed time since the battle started
+  // Calculate Elapsed time since the battle started (THIS CALCULATES THE GLOBAL TIME ROUND ELAPSED IS FURTHER DOWN)
   const elapsedTime = useCallback(() => {
     if (!battle) return 0;
 
@@ -112,12 +112,6 @@ const Battle = ({ id }: { id: string }) => {
     return elapsed;
   }, [battle]);
 
-  // Check if the battle has ended
-  const useIsEnded = useMemo(() => {
-    if (!battle || !useRoundTimings) return;
-    return elapsedTime() > useRoundTimings[useRoundTimings.length - 1];
-  }, [currentRound, battle]);
-
   // Calculate the current round based on the elapsed time
   const useCurrentRound = useCallback(() => {
     if (!useRoundTimings || !elapsedTime()) return 0;
@@ -125,14 +119,15 @@ const Battle = ({ id }: { id: string }) => {
       (roundTime) => elapsedTime() < roundTime
     );
     return round;
-  }, [battle, useRoundTimings, elapsedTime]);
+  }, [useRoundTimings, elapsedTime]);
 
   // Calculate Elapsed time for current round
   const useRoundElapseTime = useMemo(() => {
     if (!battle || !useRoundTimings) return;
     return useRoundTimings[currentRound] - elapsedTime();
-  }, [battle, currentRound]);
+  }, [battle, currentRound, elapsedTime, useRoundTimings]);
 
+  // Returns round duration for current round (important for gold spin)
   const useRoundDuration = useMemo(() => {
     if (!battle || !useRoundTimings) return;
     return (
@@ -141,30 +136,26 @@ const Battle = ({ id }: { id: string }) => {
         ? 0
         : useRoundTimings[currentRound - 1])
     );
-  }, [battle, currentRound]);
+  }, [battle, currentRound, useRoundTimings]);
 
+  // Returns current crate based on round
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
-    let crateSequence = []
+    let crateSequence = [];
     for (let crate of battle.cases) {
       if (!crate.amount) continue;
-
-      for (let i = 0; i < crate?.amount; i++) {
-        crateSequence.push(crate)
+      for (let i = 0; i < crate.amount; i++) {
+        crateSequence.push(crate);
       }
     }
     return crateSequence[currentRound];
-  }, [battle, currentRound]);3
+  }, [battle, currentRound]);
+  3;
 
-
-
-  useEffect(() => {
-    console.log('crate checker',useCurrentCrate, battle?.cases)
-  }, [useCurrentCrate]);
-
-  // Calculate the number of slots based on the player mode
+  // Calculate the number of slots based on the player mode for placement adjustment
   const useSlots = useMemo(() => {
     if (!battle) return 0;
+
     switch (battle.playerMode) {
       case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
       case EBattlePlayerMode.TWO_V_TWO:
@@ -176,6 +167,23 @@ const Battle = ({ id }: { id: string }) => {
         return 2;
     }
   }, [battle]);
+
+  // Format player mode to text
+  const versus = () => {
+    if (!battle) return 0;
+
+    switch (battle.playerMode) {
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+        return "1vs1vs1vs1";
+      case EBattlePlayerMode.TWO_V_TWO:
+        return "2vs2";
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE:
+        return "1vs1vs1";
+      case EBattlePlayerMode.ONE_V_ONE:
+      default:
+        return "1vs1";
+    }
+  };
 
   // Battle update listener
   useEffect(() => {
@@ -189,23 +197,62 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       socket.off("game:battles:update");
     };
-  }, [id, getBattle, useUpdateBattle]);
+  }, [id, getBattle, useUpdateBattle, socket]);
 
-  // Update current round based on 1000ms interval
+  // Update current round and isEnded based on 1000ms interval
   useEffect(() => {
     if (!useCurrentRound || !useRoundTimings || !currentRound) return;
     const interval = setInterval(() => {
       if (useCurrentRound() !== currentRound) {
         setCurrentRound(useCurrentRound());
       }
+      if (battle?.timestampCreatedAt !== null) {
+        if (
+          isEnded !==
+            elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
+          (battle?.users[0].drops[0] !== undefined) !== isEnded
+        ) {
+          setIsEnded(
+            isEnded !==
+              elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
+              (battle?.users[0].drops[0] !== undefined) !== isEnded
+          );
+        }
+      }
     }, 1000);
+
     return () => {
       clearInterval(interval);
     };
-  }, [battle]);
+  }, [
+    battle,
+    currentRound,
+    elapsedTime,
+    isEnded,
+    useCurrentRound,
+    useRoundTimings,
+  ]);
+
+  useEffect(() => {
+    if (!battle) return;
+
+    console.log(battle);
+  }, [battle, isEnded]);
+
+  const amountWon = (id: string) => {
+    if (!battle || !battle.winners) return;
+    const amount = battle?.winners.winningTeamUsers.find(
+      (userId) => userId === id
+    )
+      ? battle?.winners.amountPerPlayer
+      : 0;
+
+    return amount as number;
+  };
 
   return (
     <div className="battle">
+      {/*Header */}
       <div className="header">
         <div className="left">
           <Link href={"/battles/"}>
@@ -224,11 +271,11 @@ const Battle = ({ id }: { id: string }) => {
             <span>join cost</span>
           </div>
         </div>
-        <div>
+        <div className={`${isEnded && "dimmed"}`}>
           <Cases
-              cases={battle?.cases as ICase[]}
-              currentRound={currentRound}
-              selector={false}
+            cases={battle?.cases as ICase[]}
+            currentRound={currentRound}
+            selector={false}
           />
         </div>
         <div className="extras">
@@ -253,7 +300,47 @@ const Battle = ({ id }: { id: string }) => {
           </Button>
         </div>
       </div>
+      {/*Seperator*/}
+      <div className="seperator"></div>
+      {/*Sub Header*/}
+      <div className="sub-header">
+        <span>{versus()}</span>
+        {useCurrentCrate ? (
+          <motion.div
+            key={battle?.cases[0].id + "currentCrate"}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            className="current-crate"
+          >
+            <Image
+              src={useCurrentCrate.imageUrl}
+              width={72}
+              height={72}
+              alt={""}
+            />
+            <span>
+              <span>{useCurrentCrate.name}</span>
+              <span className="gradient-primary">
+                <Image
+                  src={"/assets/img/app/chips.svg"}
+                  width={16}
+                  height={16}
+                  alt="coins"
+                />
+                {useCurrentCrate.price}
+              </span>
+            </span>
+          </motion.div>
+        ) : (
+          <div className="battle-info">
+            {isEnded ? "FINISHED" : "PREPARING"}
+          </div>
+        )}
+        <span>{battle?.mode}</span>
+      </div>
       <div className="info"></div>
+      {/*Game*/}
       {battle && (
         <Game
           id={battle.id.toString()}
@@ -268,12 +355,15 @@ const Battle = ({ id }: { id: string }) => {
           roundDuration={useRoundDuration as number}
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
-          useIsEnded={useIsEnded as boolean}
+          useIsEnded={isEnded as boolean}
           goldenSpin={false}
+          amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
+          winners={battle.winners}
         />
       )}
+      {/*Drops*/}
       <div className={`drops-container drops-${useSlots}`}>
         {useFilledDrops &&
           battle &&
@@ -285,7 +375,8 @@ const Battle = ({ id }: { id: string }) => {
                 drops={useFilledDrops[index] as ICaseSkin[]}
                 total_rounds={useTotalRounds}
                 currentCrate={currentRound - 1}
-                ended={useIsEnded as boolean}
+                ended={isEnded}
+                amountWon={amountWon}
               />
             </React.Fragment>
           ))}

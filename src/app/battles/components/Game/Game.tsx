@@ -3,7 +3,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
-import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
+import {
+  IBattleUser,
+  ICase,
+  ICaseBattleWinners,
+  ICaseSkin,
+} from "@/features/battles/types";
 import "@/app/battles/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
 
@@ -21,7 +26,8 @@ const Game = ({
   currentRound,
   useRoundElapseTime,
   goldenSpin,
-  eosBlockId
+  eosBlockId,
+  amountWon,
 }: IGameProps) => {
   const { me } = useAppContext();
 
@@ -57,8 +63,8 @@ const Game = ({
   useEffect(() => {
     // console.log(userItems[2])
     // console.log(currentRound)
-
-  }, [userItems]);
+    // console.log(battle)
+  }, []);
   return (
     <div className={`battle-game mode-${slots}`}>
       {usersWithSlots.map((user, index) => (
@@ -78,6 +84,8 @@ const Game = ({
             winning_item={userItems[index]}
             goldenSpin={goldenSpin}
             drops={drops[index]}
+            type={mode}
+            amountWon={amountWon}
           />
         </React.Fragment>
       ))}
@@ -90,16 +98,14 @@ const Game = ({
         width={327}
         height={327}
       />
-      {
-        eosBlockId !== null && currentRound === -1 && (
-          <div className="prompt-mask">
-            <div className="prompt">
-              <span>Awaiting EOS block:</span>
-              <span>{eosBlockId}</span>
-            </div>
+      {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
+        <div className="prompt-mask">
+          <div className="prompt">
+            <span>Awaiting EOS block:</span>
+            <span>{eosBlockId}</span>
           </div>
-        )
-      }
+        </div>
+      )}
     </div>
   );
 };
@@ -107,6 +113,7 @@ const Game = ({
 interface IGameProps {
   id: string;
   users: IBattleUser[];
+  winners: ICaseBattleWinners;
   crate: ICase;
   state: string;
   mode: string;
@@ -121,6 +128,7 @@ interface IGameProps {
   currentRound: any;
   goldenSpin: boolean;
   eosBlockId: number | null;
+  amountWon: (id: string) => number | undefined;
 }
 
 export { Game };

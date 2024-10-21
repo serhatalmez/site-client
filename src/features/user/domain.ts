@@ -17,7 +17,7 @@ const setSettinngs = async (settings: ISetSettings) => {
     .data;
 };
 
-const useAffiliate = async (code: string) => {
+const affiliateUse = async (code: string) => {
   return (
     await api.post<APIResponse<boolean>>("affiliate/use", {
       code,
@@ -43,16 +43,18 @@ const blockUser = async (userId: string) => {
 };
 
 const selfBan = async (duration: number) => {
-  return await api.post<APIResponse<boolean>>("user/me/self-ban", { banDuration: duration });
+  return await api.post<APIResponse<boolean>>("user/me/self-ban", {
+    banDuration: duration,
+  });
 };
 
 export {
   getMe,
   logout,
   setSettinngs,
-  useAffiliate,
+  affiliateUse,
   enableTwoFactor,
   verifyTwoFactor,
   blockUser,
-  selfBan
+  selfBan,
 };
