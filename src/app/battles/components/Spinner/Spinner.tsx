@@ -385,7 +385,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         animate={{ y: 40, opacity: 1 }}
                         className="item-prompt"
                       >
-                        <span class="item-name">{winningItem.name}</span>
+                        <span className="item-name">{winningItem.name}</span>
                         <span className="cost gradient-primary">
                           <ChipsIcon />
                           {winningItem.price.toFixed(2)}

@@ -292,7 +292,7 @@ const Battle = ({ id }: { id: string }) => {
       {/*Seperator*/}
       <div className="seperator"></div>
       {/*Sub Header*/}
-      <div class="sub-header">
+      <div className="sub-header">
         <span>{versus()}</span>
         {useCurrentCrate ? (
           <motion.div
@@ -300,7 +300,7 @@ const Battle = ({ id }: { id: string }) => {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -40 }}
-            class="current-crate"
+            className="current-crate"
           >
             <Image
               src={useCurrentCrate.imageUrl}
