@@ -185,3 +185,19 @@
     }
   }
 }
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-probfair {
+    .verifier {
+      height: auto !important;
+      
+      .iframe-container {
+        height: 40vh;
+        padding-bottom: 2vh !important;
+        iframe {
+          height: 100% !important;
+        }
+      }
+    }
+  }
+}

@@ -421,10 +421,13 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
   let minusLeft = 240;
   let minusTop = 90;
-  
+  let sizeX = 320;
+  let sizeY = 180;
   if(isMobile) {
-    minusLeft = 240;
-    minusTop = 80;
+    sizeX = 240;
+    sizeY = 135;
+    minusLeft = 180;
+    minusTop = 50;
   }
 
   return (
@@ -439,8 +442,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       {round.state === ECrashStates.ROLLING &&
         round.currentMultiplier > 1.02 && (
           <NextImage.default
-            width={320}
-            height={180}
+            width={sizeX}
+            height={sizeY}
             style={{
               position: "absolute",
               left: `${lastPoint.x - minusLeft}px`,
