@@ -6,13 +6,12 @@
   position: relative;
 
   background: #11111C;
-  border: 1px solid #F6C35840;
+  border: 1px solid #5c524777;
   border-radius: 12px;
   &.gradient-border::after {
     border-radius: 12px;
   }
   display: flex;
-  padding: 18px;
 }
 
 @media (max-width: $screen-toggle-mobile) {

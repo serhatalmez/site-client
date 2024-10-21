@@ -435,7 +435,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
             height={180}
             style={{
               position: "absolute",
-              left: `${lastPoint.x - 180}px`,
+              left: `${lastPoint.x - 240}px`,
               top: `${lastPoint.y - 90}px`,
               transform: `rotate(${lastAngle}deg)`,
               zIndex: 100,

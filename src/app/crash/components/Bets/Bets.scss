@@ -18,7 +18,7 @@
       font-size: 13px;
       line-height: 13px;
       color: $secondaryFontColor;
-      border-radius: 8px 8px 0px 0px;
+      border-radius: 8px 8px 8px 8px;
 
       &.active {
         background: #1d1d30;
@@ -33,11 +33,12 @@
     overflow: hidden;
     flex-direction: column;
     height: 100%;
+    margin: 16px;
     padding: 30px 16px 0 16px;
-    border-radius: 8px 0px 8px 8px;
+    border-radius: 8px 8px 8px 8px;
 
     &.left {
-      border-radius: 0px 8px 8px 8px;
+      border-radius: 8px 8px 8px 8px;
     }
 
     .scoped-class-common-input-betinput {
