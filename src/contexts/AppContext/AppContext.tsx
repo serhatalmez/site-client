@@ -37,6 +37,8 @@ const AppContextProvider = ({
 }) => {
   const { socket } = useSocketContext();
 
+  const [width, setWidth] = useState<number>(window.innerWidth);
+
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
@@ -46,6 +48,19 @@ const AppContextProvider = ({
       ? parseFloat(localStorage.getItem("volume") || "1")
       : 1
   );
+
+  const isMobile = width < 1200;
+
+  const handleWindowSizeChange = () => {
+    setWidth(window.innerWidth);
+  };
+
+  useEffect(() => {
+    window.addEventListener("resize", handleWindowSizeChange);
+    return () => {
+      window.removeEventListener("resize", handleWindowSizeChange);
+    };
+  }, []);
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {
@@ -173,6 +188,7 @@ const AppContextProvider = ({
         volume,
         setVolume,
         selfBan,
+        isMobile,
       }}
     >
       {children}
