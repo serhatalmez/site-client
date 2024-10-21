@@ -119,13 +119,13 @@ const Battle = ({ id }: { id: string }) => {
       (roundTime) => elapsedTime() < roundTime
     );
     return round;
-  }, [useRoundTimings, elapsedTime]);
+  }, [battle, useRoundTimings, elapsedTime]);
 
   // Calculate Elapsed time for current round
   const useRoundElapseTime = useMemo(() => {
     if (!battle || !useRoundTimings) return;
     return useRoundTimings[currentRound] - elapsedTime();
-  }, [battle, currentRound, elapsedTime, useRoundTimings]);
+  }, [battle, currentRound]);
 
   // Returns round duration for current round (important for gold spin)
   const useRoundDuration = useMemo(() => {
@@ -136,14 +136,14 @@ const Battle = ({ id }: { id: string }) => {
         ? 0
         : useRoundTimings[currentRound - 1])
     );
-  }, [battle, currentRound, useRoundTimings]);
+  }, [battle, currentRound]);
 
   // Returns current crate based on round
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
     let crateSequence = [];
     for (let crate of battle.cases) {
-      if (!crate.amount) continue;
+        if (!crate.amount) continue;
       for (let i = 0; i < crate.amount; i++) {
         crateSequence.push(crate);
       }
@@ -197,7 +197,7 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       socket.off("game:battles:update");
     };
-  }, [id, getBattle, useUpdateBattle, socket]);
+  }, [id, getBattle, useUpdateBattle]);
 
   // Update current round and isEnded based on 1000ms interval
   useEffect(() => {
@@ -224,31 +224,20 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       clearInterval(interval);
     };
-  }, [
-    battle,
-    currentRound,
-    elapsedTime,
-    isEnded,
-    useCurrentRound,
-    useRoundTimings,
-  ]);
+  }, [battle]);
 
   useEffect(() => {
     if (!battle) return;
 
     console.log(battle);
-  }, [battle, isEnded]);
+  }, [isEnded]);
 
-  const amountWon = (id: string) => {
+  const amountWon = ((id : string) => {
     if (!battle || !battle.winners) return;
-    const amount = battle?.winners.winningTeamUsers.find(
-      (userId) => userId === id
-    )
-      ? battle?.winners.amountPerPlayer
-      : 0;
+    const amount = battle?.winners.winningTeamUsers.find((userId) => userId === id) ? battle?.winners.amountPerPlayer : 0;
 
     return amount as number;
-  };
+  })
 
   return (
     <div className="battle">
@@ -303,7 +292,7 @@ const Battle = ({ id }: { id: string }) => {
       {/*Seperator*/}
       <div className="seperator"></div>
       {/*Sub Header*/}
-      <div className="sub-header">
+      <div class="sub-header">
         <span>{versus()}</span>
         {useCurrentCrate ? (
           <motion.div
@@ -311,13 +300,12 @@ const Battle = ({ id }: { id: string }) => {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -40 }}
-            className="current-crate"
+            class="current-crate"
           >
             <Image
               src={useCurrentCrate.imageUrl}
               width={72}
               height={72}
-              alt={""}
             />
             <span>
               <span>{useCurrentCrate.name}</span>
@@ -333,9 +321,7 @@ const Battle = ({ id }: { id: string }) => {
             </span>
           </motion.div>
         ) : (
-          <div className="battle-info">
-            {isEnded ? "FINISHED" : "PREPARING"}
-          </div>
+          <div className="battle-info">{isEnded ? "FINISHED" : "PREPARING"}</div>
         )}
         <span>{battle?.mode}</span>
       </div>
@@ -360,7 +346,6 @@ const Battle = ({ id }: { id: string }) => {
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
-          winners={battle.winners}
         />
       )}
       {/*Drops*/}

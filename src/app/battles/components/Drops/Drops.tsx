@@ -2,11 +2,10 @@
 
 import { IBattleUser, ICaseSkin } from "@/features/battles/types";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
-import React, { useMemo } from "react";
-
-import Avatar from "@/app/battles/components/Avatar/Avatar";
+import React, { useEffect, useMemo } from "react";
 
 import "./Drops.scss";
+import Avatar from "@/app/battles/components/Avatar/Avatar";
 
 const Drops = ({
   user,
@@ -14,17 +13,17 @@ const Drops = ({
   currentCrate,
   drops,
   ended,
-  amountWon,
+  amountWon
 }: {
   user: IBattleUser;
   total_rounds: number;
   currentCrate: number;
   drops: ICaseSkin[] | undefined;
   ended: boolean;
-  amountWon: (userId: string) => number | undefined;
+  amountWon: (userId: string) => number;
 }) => {
   const won = useMemo(() => {
-    if (!user || !drops) return [0];
+    if (!user || !drops ) return [0];
     let wonacc = 0;
     drops.forEach((drop, index) => {
       if (index - 1 < currentCrate) {
@@ -32,12 +31,16 @@ const Drops = ({
       }
     });
     return [wonacc.toFixed(2)];
-  }, [currentCrate, drops, user]);
+  }, [currentCrate, user]);
+
+  useEffect(() => {
+    // console.log(drops);
+  }, [drops]);
 
   return (
-    <div
-      className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}
-    >
+    <div className={`drops-content ${
+      ended && amountWon(user.id) === 0 && "dim"
+    }`}>
       <div className="drops-header">
         <Avatar
           user={user}

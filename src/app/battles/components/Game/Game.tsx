@@ -84,7 +84,6 @@ const Game = ({
             winning_item={userItems[index]}
             goldenSpin={goldenSpin}
             drops={drops[index]}
-            type={mode}
             amountWon={amountWon}
           />
         </React.Fragment>
@@ -128,7 +127,8 @@ interface IGameProps {
   currentRound: any;
   goldenSpin: boolean;
   eosBlockId: number | null;
-  amountWon: (id: string) => number | undefined;
+  amountWon: (id: string) => number;
+
 }
 
 export { Game };
