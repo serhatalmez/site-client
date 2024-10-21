@@ -3,8 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import Switch from "@/components/Switch/Switch";
-import LeaderboardEntryComponent from "./components/LeaderboardEntryComponent";
-import TopThree from "./components/TopThree";
+import { TopThree } from "@/components/LeaderBoard/components/TopThree";
 import {
   Leaderboard,
   LeaderboardContextType,
@@ -12,8 +11,10 @@ import {
 import LeaderboardTimer from "./components/LeaderBoardTimer";
 import Image from "next/image";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/Button";
+import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
+
 import "@/components/LeaderBoard/LeaderBoard.scss";
-import { Button } from "../Button";
 
 export default function LeaderBoard() {
   const {
@@ -43,10 +44,6 @@ export default function LeaderBoard() {
   };
 
   const handleToggleTicketScreen = () => {
-    if (!isTicketScreen) {
-      fetchTicketInfo();
-    }
-
     toggleTicketScreen();
     setShowTicketInfo(false);
   };
@@ -66,12 +63,6 @@ export default function LeaderBoard() {
     );
   }
 
-  if (leaderboard?.entries.length === 0 && !isTicketScreen)
-    return <div className="error">No leaderboard data available.</div>;
-
-  const topThree = leaderboard?.entries.slice(0, 3);
-  const otherEntries = leaderboard?.entries.slice(3);
-
   return (
     <div
       className={`leaderboard ${isRaffle ? "raffle" : ""} ${
@@ -85,7 +76,9 @@ export default function LeaderBoard() {
               ? "RAFFLE LEADERBOARD"
               : isRaffle
               ? "RAFFLE LEADERBOARD"
-              : (leaderboard as Leaderboard).name.toUpperCase()}
+              : leaderboard
+              ? (leaderboard as Leaderboard).name.toUpperCase()
+              : "LEADERBOARD"}
           </div>
           {!isRaffle && (
             <div className="switch-container">
@@ -100,18 +93,12 @@ export default function LeaderBoard() {
         <div className="timer-and-last-raffle">
           <LeaderboardTimer endDate={endDate} />
           {!isRaffle && isTicketScreen && (
-            <Button
-              className="view-last-raffle custom-button"
-              onClick={handleViewLastRaffle}
-              disabled={true}
-            >
-              {"VIEW LAST RAFFLE"}
+            <Button onClick={handleViewLastRaffle} disabled={false}>
+              VIEW LAST RAFFLE
             </Button>
           )}
           {isRaffle && (
-            <button className="custom-button" onClick={fetchRegularLeaderboard}>
-              GO BACK
-            </button>
+            <Button onClick={fetchRegularLeaderboard}>GO BACK</Button>
           )}
         </div>
       </div>
@@ -179,19 +166,13 @@ export default function LeaderBoard() {
           </Modal>
         </div>
       ) : (
-        <>
+        <div>
           <TopThree />
+
           <div className="other-entries">
-            {(otherEntries ?? []).map((entry, index) => (
-              <LeaderboardEntryComponent
-                key={entry.userId}
-                entry={entry}
-                rank={index + 1}
-                isRaffle={isRaffle}
-              />
-            ))}
+            <OtherEntries />
           </div>
-        </>
+        </div>
       )}
     </div>
   );

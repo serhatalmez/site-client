@@ -72,7 +72,7 @@ const CashierTransactionTable: React.FC = () => {
                     src="/assets/img/app/chips.svg"
                     alt="Chips"
                   />
-                  <span>{transaction.amount.toFixed(2)}</span>
+                  <span>{(transaction.amount ?? 0).toFixed(2)}</span>
                 </div>
               </td>
               <td className={`status ${transaction.status.toLowerCase()}`}>

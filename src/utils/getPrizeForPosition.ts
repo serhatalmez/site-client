@@ -9,7 +9,7 @@ const leaderboardRatio: Record<number, number> = {
 };
 
 const getPrizeForPosition = (totalPrize: number, position: number) => {
-  return totalPrize * (leaderboardRatio[position] ?? 0.002);
+  return totalPrize * (leaderboardRatio[position] ?? 0);
 };
 
 export { getPrizeForPosition };

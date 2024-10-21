@@ -48,7 +48,6 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({ endDate }) => {
 
   return (
     <div className="end-date-timer">
-      <span className="weekly-label">MONTHLY</span>
       <span className="timer">{timeLeft}</span>
     </div>
   );

@@ -31,9 +31,8 @@
   height: 17.7px;
   left: 1.86px;
   top: 1.57px;
-  background: rgba(0, 0, 0, 0.2);
-  box-shadow:
-    2px 0px 5.1px rgba(0, 0, 0, 0.25),
+  background: #9999bb;
+  box-shadow: 2px 0px 5.1px rgba(0, 0, 0, 0.25),
     0px 5px 5.1px -6px rgba(2, 2, 2, 0.44);
   backdrop-filter: blur(2px);
   border-radius: 50%;
@@ -50,7 +49,7 @@
   background: radial-gradient(
     50% 50% at 50% 50%,
     #ffffff 0%,
-    rgba(255, 179, 15, 0.21) 100%
+    rgba(246, 195, 88, 0.2) 100%
   );
   mix-blend-mode: plus-lighter;
   filter: blur(4.95px);
@@ -61,7 +60,7 @@
 
 input:checked + .slider:before {
   left: 22.24px;
-  background: #ffd700;
+  background: #f6c358;
 }
 
 input:checked + .slider:after {

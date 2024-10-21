@@ -148,7 +148,16 @@ const AppContextProvider = ({
           playSound("WIN");
         }
 
-        setMe({ ...me, wallet: { ...me.wallet, balance } });
+        setMe((prev) => {
+          if (prev === null) {
+            return null;
+          }
+
+          return {
+            ...prev,
+            wallet: { ...prev.wallet, balance },
+          };
+        });
       }
     };
 
@@ -159,7 +168,19 @@ const AppContextProvider = ({
       levelProgress,
     }: INewXp) => {
       if (me) {
-        setMe({ ...me, xp, currentLevel, nextLevel, levelProgress });
+        setMe((prev) => {
+          if (prev === null) {
+            return null;
+          }
+
+          return {
+            ...prev,
+            xp,
+            currentLevel,
+            nextLevel,
+            levelProgress,
+          };
+        });
       }
     };
 
