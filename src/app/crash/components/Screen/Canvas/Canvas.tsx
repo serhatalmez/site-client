@@ -15,6 +15,7 @@ import * as NextImage from "next/image";
 import "@/app/crash/components/Screen/Canvas/Canvas.scss";
 import { ECrashStates } from "@/features/crash/types";
 import { isBrowser } from "@/utils/isBrowser";
+import { useAppContext } from "@/contexts/AppContext";
 
 interface CrashCanvasProps {
   width: number;
@@ -26,6 +27,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   _ref: any
 ) {
   const { round, startingAt } = useCrashContext();
+  const { fontFamily } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const defs = useRef<any>({
@@ -102,7 +104,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     if (!ctx) return;
 
     ctx.lineWidth = 1;
-    ctx.font = "12px Montserrat-600";
+    ctx.font = `bold 12px ${fontFamily}`;
     ctx.fillStyle = "#F6C358";
     ctx.textAlign = "right";
 
@@ -156,7 +158,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
     ctx.lineWidth = 1;
     ctx.strokeStyle = "White";
-    ctx.font = "12px Montserrat-500";
+    ctx.font = `500 12px ${fontFamily}`;
+
     ctx.fillStyle = "#fff";
     ctx.textAlign = "center";
 
@@ -332,7 +335,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           ctx.textAlign = "center";
 
           // Draw multiplier text
-          ctx.font = "600 15px Montserrat";
+          ctx.font = `bold 15px ${fontFamily}`;
+
           ctx.fillStyle = "#fff";
           const multiplierDrawX = middleX;
           const multiplierDrawY = middleY - imageSize / 2 - 25;
@@ -343,7 +347,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           );
 
           // Draw cashed out amount text with chip sprite
-          ctx.font = "600 14px Montserrat";
+          ctx.font = `bold 14px ${fontFamily}`;
           const winnings = commafy(Math.floor(bet.amount * bet.cashedOutAt!));
           const winningsDrawX = middleX;
           const winningsDrawY = middleY - imageSize / 2 - 5;

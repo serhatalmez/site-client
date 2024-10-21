@@ -9,15 +9,11 @@
   right: 0;
   padding: 10px 16px;
   background: $bgSecondaryColor;
-  display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   display: flex;
-
-  &.active {
-    //display: block;
-    //transform: translateY(0%);
-  }
+  align-items: center;
+  justify-content: center;
   border-top: 2px solid $primaryColor;
   &::after {
     position: absolute;

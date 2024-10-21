@@ -9,6 +9,7 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import Image from "next/image";
 import toast from "react-hot-toast";
+import { DropDown } from "@/components/DropDown";
 
 const SelfBan = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -64,19 +65,24 @@ const SelfBan = () => {
           </div>
         </div>
         <div className="selfban-content">
-          <p className="selfban-description">You will still have access to all of our other features, including the marketplace and bonuses.</p>
+          <p className="selfban-description">
+            <span>
+              You will still have access to all of our other features, including the marketplace and bonuses.
+            </span>
+            <br />
+            <br />
+            <span>
+              If you wish to request permanent ban, please contact support.
+            </span>
+          </p>
           <div className="selfban-input-wrapper">
-            <div className="input-group gradient-border">
-              <label className="gradient-border">Duration</label>
-              <input
-                type="number"
-                placeholder="Enter days"
-                value={duration}
-                onChange={(e) => {
-                  setDuration(parseInt(e.target.value));
-                }}
-              />
-            </div>
+            <DropDown
+              options={[1, 3, 7, 14, 30, 60, 90]}
+              placeholder="Duration"
+              onOptionSelected={(option: any) => setDuration(option)}
+            >
+              {duration}
+            </DropDown>
           </div>
           <div className="button-wrapper">
             <Button type="primary" size="large" disabled={isLoading} onClick={handleConfirm}>

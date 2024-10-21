@@ -10,7 +10,7 @@ import "@/components/BetInput/BetInput.scss";
 
 const BetInput = ({
   type,
-  maxAmount = 100000,
+  maxAmount = 1000,
   disableExtraButtons = false,
   upgraderButtons = false,
   onlyClear = false,
@@ -29,7 +29,6 @@ const BetInput = ({
   // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";
   // Ensure two decimal places
   const inputRef = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     onBetAmountChange(parseFloat(displayBetAmount));
   }, [displayBetAmount]);
@@ -92,6 +91,10 @@ const BetInput = ({
       if (parts[1]?.length > 2) {
         newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
       }
+    }
+    
+    if (isNaN(amount)) {
+      newValue = "0.00";
     }
 
     setDisplayBetAmount(newValue);
@@ -210,7 +213,7 @@ const BetInput = ({
                 key={amount.toString()}
                 className="button-margin"
                 onClick={() => {
-                  setAmount(parseFloat(betAmount.toFixed(2)) + amount);
+                  setAmount((parseFloat((betAmount * 100).toFixed(2)) + (amount * 100)) / 100);
                   doEmitButton();
                 }}
               >
@@ -336,7 +339,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setAmount(balance);
+                setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
                 doEmitButton();
               }}
@@ -367,7 +370,7 @@ const BetInput = ({
             <Button
               className="button-margin"
               onClick={() => {
-                setAmount(balance);
+                setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
                 doEmitButton();
               }}

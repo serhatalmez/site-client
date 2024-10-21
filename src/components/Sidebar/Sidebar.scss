@@ -71,7 +71,7 @@
   }
 
   .sidebar {
-    width: $sidebarWidth;
+    width: 85vw;
     left: -$sidebarWidth;
     z-index: 99999999999;
     transition: left 300ms;

@@ -149,6 +149,7 @@ header {
       .user-container {
         display: flex;
         align-items: center;
+        padding: 0 10px;
       }
 
       .cashier-area {
@@ -426,7 +427,7 @@ header {
       justify-content: space-between;
       width: 100%;
       height: 92px;
-      padding: 12px 32px;
+      padding: 12px 16px;
       background: $bgSecondaryColor;
 
       >svg:last-child {

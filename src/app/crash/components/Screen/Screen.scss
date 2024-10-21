@@ -143,7 +143,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 100%;
+      text-align: center;
       gap: 8px;
+      color: #FFF;
 
       &.gradient-primary {
         font-weight: 700;

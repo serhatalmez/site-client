@@ -167,7 +167,10 @@ const Header = () => {
                 className={`gamemode ${
                   activeGame === game.name ? "gamemode-active" : ""
                 }`}
-                onClick={() => onSelectGame(game)}
+                onClick={() => {
+                  onSelectGame(game);
+                  setShowTopMenu(false);
+                }}
               >
                 <div
                   className="glow"
