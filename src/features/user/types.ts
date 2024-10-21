@@ -17,17 +17,18 @@ interface IUser {
     id: string;
     balance: number;
   };
-  generalRestriction: {
+  restrictions: {
     isRestricted: boolean;
     expiresAt: string;
     description: string;
-  };
+    locktype: string;
+  }[];
+  steamId: string;
+  tradeUrl: string;
   currentLevel: LevelInfo;
   nextLevel: LevelInfo;
   nextTier: LevelInfo;
   levelProgress: number;
-  steamId: string;
-  tradeUrl: string;
   isAnon: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;

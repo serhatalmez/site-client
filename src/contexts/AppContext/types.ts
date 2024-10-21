@@ -8,6 +8,7 @@ interface IAppContextProps {
   isSiteLoading: boolean;
   volume: number;
   fontFamily: string;
+  isStaff: boolean;
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
