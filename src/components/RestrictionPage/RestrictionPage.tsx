@@ -16,7 +16,7 @@ const RestrictionPage = () => {
       if (me) {
         if (me.generalRestriction && me.generalRestriction.isRestricted) {
           setIsRestricted(true);
-          if(me.generalRestriction.expiresAt) {
+          if (me.generalRestriction.expiresAt) {
             // expiresAt: 2024-10-18T20:05:06.970Z
             const banDate = new Date(me.generalRestriction.expiresAt);
             const currentDate = new Date();
@@ -53,12 +53,12 @@ const RestrictionPage = () => {
                     You are banned for <span>{banText}</span>.
                   </>
                 ) : (
-                  <>
-                    You have been permanently banned from csgold.bet
-                  </>
+                  <>You have been permanently banned from csgold.bet</>
                 )}
               </p>
-              <p className="restriction-reason"><span>Reason:</span> {me?.generalRestriction.description}</p>
+              <p className="restriction-reason">
+                <span>Reason:</span> {me?.generalRestriction.description}
+              </p>
             </div>
             <div className="restriction-button-box">
               <Button
@@ -76,6 +76,5 @@ const RestrictionPage = () => {
     </>
   );
 };
-
 
 export { RestrictionPage };

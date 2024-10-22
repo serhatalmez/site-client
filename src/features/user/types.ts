@@ -23,6 +23,11 @@ interface IUser {
     description: string;
     locktype: string;
   }[];
+  generalRestriction: {
+    isRestricted: false;
+    expiresAt?: string;
+    description: string;
+  };
   steamId: string;
   tradeUrl: string;
   currentLevel: LevelInfo;

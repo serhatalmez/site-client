@@ -14,7 +14,6 @@ import "@/app/battles/components/Spinner/Spinner.scss";
 //   useAnimation,
 //   useMotionValue,
 // } from "framer-motion";
-import { animate } from "framer-motion/dom";
 import {
   AnimationSequence,
   cubicBezier,
@@ -87,6 +86,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     price: 0,
   };
 
+  const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState<number>(0);
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
@@ -309,9 +309,19 @@ const Spinner: React.FC<ISpinnerProps> = ({
   };
 
   return (
-    <div className={`spinner ${user && state !== "FINISHED" && "ready"} ${useIsEnded && (user && amountWon(user.id) === 0 ? "lost-spinner" : "won-spinner")}`}>
+    <div
+      className={`spinner ${user && state !== "FINISHED" && "ready"} ${
+        useIsEnded &&
+        (user && amountWon(user.id) === 0 ? "lost-spinner" : "won-spinner")
+      }`}
+      ref={scope}
+    >
       {type !== "normal" && (
-        <div className={`${useIsEnded && ( user && amountWon(user.id) === 0 && "dim")}`}>
+        <div
+          className={`${
+            useIsEnded && user && amountWon(user.id) === 0 && "dim"
+          }`}
+        >
           <Avatar user={user as IBattleUser} total_won={won.toString()} />
         </div>
       )}
@@ -417,12 +427,23 @@ const Spinner: React.FC<ISpinnerProps> = ({
         </div>
       )}
       {useIsEnded && user && (
-        <div className={`count-up ${useIsEnded && amountWon(user.id) === 0 && "lost"}`}>
+        <div
+          className={`count-up ${
+            useIsEnded && amountWon(user.id) === 0 && "lost"
+          }`}
+        >
           <span className="gradient-primary price">
             <ChipsIcon />
-            <AnimatedCounter from={0} to={amountWon(user.id)} animationOptions={customAnimationOptions} decimalPlaces={2}/>
+            <AnimatedCounter
+              from={0}
+              to={amountWon(user.id) ?? 0}
+              animationOptions={customAnimationOptions}
+              decimalPlaces={2}
+            />
           </span>
-          <span className={``}>{useIsEnded && amountWon(user.id) > 0 ? "WON" : "LOST"}</span>
+          <span className={``}>
+            {useIsEnded && (amountWon(user.id) ?? 0) > 0 ? "WON" : "LOST"}
+          </span>
         </div>
       )}
       <Image
