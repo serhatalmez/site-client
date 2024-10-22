@@ -16,9 +16,49 @@ function TOS() {
       <h5>TERMS OF SERVICE</h5>
 
       <p>
-        Please read the terms & conditions of this site before accessing or
-        using the website. By accessing and using the website, you agree to be
-        bound and lawful to the following terms and conditions.
+        CSGOLD.bet is operated by Opuline LTD (Reg. Number: HE459095), located at Kalymnou 1,
+        Larnaca, Cyprus.
+      </p>
+
+      <p>
+        We appreciate you taking the time to review the Terms and Conditions of Use ("Terms of Use,"
+        "Terms," or "Agreement") presented by CSGOLD.bet ("We," "Us," or "Our"). Through our website
+        <a href="https://csgold.bet"> (https://csgold.bet/)</a>, mobile application ("App"), and additional services ("Services"), we offer you
+        ("You," "Your," "User," or "Users") access under the conditions of this Agreement. This document
+        outlines both what you can expect from us at CSGOLD.bet and what we expect from you as users.
+      </p>
+
+      <p>
+        By accessing or using the content, services, and tools provided on our site, you indicate your
+        acceptance of these terms without any reservations or limitations. These terms establish a binding
+        legal agreement governing your interaction with our site and services, and remain in effect even
+        after your use of the site has ended. If you do not agree with any part of these terms, we request that
+        you refrain from using our site.
+      </p>
+
+      <p>
+        We provide you access to the Website and permission to use our Services strictly for personal and
+        entertainment purposes. The main purpose of our Website and Services is to deliver gaming
+        experiences and/or provide access to various features available on the Website
+      </p>
+
+      <p>
+        We guarantee that all outcomes on our Site are generated through a system that is provably fair, and
+        rewards are distributed in line with those results. You accept that the system's decision is final, and
+        any interface errors do not entitle you to any items displayed on the Site.
+      </p>
+
+      <p>
+        Incorporated into this Agreement by reference is the CSGOLD.bet Privacy Policy, which outlines
+        how we collect and protect user data. <br />You can review our Privacy Policy at <a href="https://csgold.bet/
+          privacy-policy"> (https://csgold.bet/
+          privacy-policy)</a>.
+      </p>
+
+      <p>
+        Before creating a CSGOLD.bet account ("Account"), accessing the Website, or engaging with
+        CSGOLD.bet in any way, we encourage you to carefully read this Agreement. If you have any
+        questions regarding the Terms or the Privacy Policy, please contact us at support@csgold.bet.
       </p>
 
       {tosMatters.map((tosMatter, index) => (
