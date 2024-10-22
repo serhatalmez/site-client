@@ -15,6 +15,13 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tipAmount, setTipAmount] = useState<string>("");
+  const [playerJoined, setPlayerJoined] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (rain.entries.length > 0 && !playerJoined) {
+      console.log("entries", rain.entries);  
+    }
+  }, [rain.entries]);
 
   useEffect(() => {
     const calculateTimeLeft = () => {
@@ -80,7 +87,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
           </div>
           <div className="prize-info">
             <div className="text">
-              555{rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
+              {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
               <div className="timer-circle"/>
               <p>{timeLeft || "Calculating..."}</p>
             </div>
