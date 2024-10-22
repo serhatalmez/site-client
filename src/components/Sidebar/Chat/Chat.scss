@@ -47,7 +47,7 @@
     display: flex;
     flex-flow: column nowrap;
     height: 100%;
-    background: $bgDarkColor2;
+    background: #19192A;
     scroll-behavior: smooth;
     scrollbar-color: $bgLightColor transparent;
 
@@ -59,7 +59,7 @@
       overflow: auto;
 
       > div {
-        border-top: 1px solid #2e2e44;
+        border-top: 1px solid #1D1D30;
       }
     }
   }

@@ -10,6 +10,8 @@ interface DropDownProps {
   options: any[];
   children: React.ReactNode;
   onOptionSelected: (option: any) => void; // New prop for handling selection
+  showChevron?: boolean;
+  className?: string;
 }
 
 const DropDown: React.FC<DropDownProps> = ({
@@ -17,6 +19,8 @@ const DropDown: React.FC<DropDownProps> = ({
   options,
   children,
   onOptionSelected,
+  showChevron = false,
+  className,
 }) => {
   const [active, setActive] = useState(false);
 
@@ -26,7 +30,7 @@ const DropDown: React.FC<DropDownProps> = ({
   };
 
   return (
-    <div className={`scoped-dropdown-class ${active ? "active" : ""}`}>
+    <div className={`scoped-dropdown-class ${active ? "active" : ""} ${showChevron ? "chevron" : ""} ${className}`}>
       <span>{placeholder}</span>
       <Button onClick={() => setActive(!active)}>{children}</Button>
       {active && (

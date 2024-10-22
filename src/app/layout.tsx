@@ -19,6 +19,7 @@ import {
   AdminContext,
   AdminContextProvider,
 } from "@/contexts/AdminPanelContext";
+import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-family",
@@ -40,22 +41,24 @@ export default function RootLayout({
       <SocketContextProvider>
         <AppContextProvider fontFamily={montserrat.style.fontFamily}>
           <AdminContextProvider>
-            <WalletContextProvider>
-              <ModalContextProvider>
-                <body className={montserrat.variable}>
-                  <RestrictionPage />
-                  <Toaster />
-                  <Modals />
-                  <div className="layout-container">
-                    <SiteLoader />
-                    <Sidebar />
-                    <Header />
-                  </div>
-                  <div className="router-content">{children}</div>
-                  <IntercomWrapper />
-                </body>
-              </ModalContextProvider>
-            </WalletContextProvider>
+            <SkinsbackContextProvider>
+              <WalletContextProvider>
+                <ModalContextProvider>
+                  <body className={montserrat.variable}>
+                    <RestrictionPage />
+                    <Toaster />
+                    <Modals />
+                    <div className="layout-container">
+                      <SiteLoader />
+                      <Sidebar />
+                      <Header />
+                    </div>
+                    <div className="router-content">{children}</div>
+                    <IntercomWrapper />
+                  </body>
+                </ModalContextProvider>
+              </WalletContextProvider>
+            </SkinsbackContextProvider>
           </AdminContextProvider>
         </AppContextProvider>
       </SocketContextProvider>

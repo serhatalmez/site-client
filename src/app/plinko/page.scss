@@ -21,9 +21,35 @@
 @media (max-width: $screen-toggle-mobile) {
   .scoped-class-games-plinko {
     overflow: visible;
+    padding: 0 !important;
 
     .history {
       display: none;
+    }
+
+    .scoped-class-pages-games-plinko-screen {
+      border: none;
+      border-radius: 0;
+      background-color: transparent;
+      .scoped-class-plinko-bets {
+        gap: 40px;
+        background-color: transparent;
+        .scoped-class-plinko-bets-top {
+          gap: 16px;
+
+          .row-mode {
+            justify-content: space-between;
+            gap: 12px;
+            .scoped-dropdown-class {
+              width: 100%;
+
+              button {
+                width: 100%;
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

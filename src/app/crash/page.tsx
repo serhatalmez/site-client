@@ -11,11 +11,12 @@ import {
 import "@/app/crash/page.scss";
 import Head from "next/head";
 import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppContext } from "@/contexts/AppContext";
 
 const CrashPage = () => {
   const { socket } = useSocketContext();
   const { round } = useCrashContext();
-
+  const { isMobile } = useAppContext();
   useEffect(() => {
     socket.emit("game:crash:getLastRoundInfo");
   }, [socket]);
@@ -27,7 +28,7 @@ const CrashPage = () => {
       </Head>
       <div className="scoped-class-pages-games-crash">
         {round.state && <CrashGame />}
-        <CrashHistory />
+        {!isMobile && <CrashHistory />}
       </div>
     </>
   );

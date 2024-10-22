@@ -8,6 +8,7 @@ import { SelfBan } from "./SelfBan/SelfBan";
 
 import { Cashier } from "./Cashier";
 import { Crypto } from "./Crypto";
+import { MobileCart } from "./MobileCart";
 const Modals = () => {
   return (
     <>
@@ -20,6 +21,7 @@ const Modals = () => {
       <OpenRewardCase />
       <Cashier />
       <Crypto />
+      <MobileCart />
     </>
   );
 };

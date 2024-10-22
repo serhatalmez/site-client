@@ -81,12 +81,13 @@
       line-height: 15px;
       letter-spacing: 0.06em;
       color: #9999bb;
+      padding-top: 4px;
 
       .saying {
         font-weight: 500;
         font-size: 12px;
         letter-spacing: 0.06em;
-        padding: 8px 12px;
+        // padding: 8px 12px;
         word-break: break-word;
       }
     }

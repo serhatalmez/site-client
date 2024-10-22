@@ -146,7 +146,7 @@ const SkinCard = ({
       </div>
 
       <FaEye
-        id="inspect-icon"
+        id={`inspect-icon`}
         onClick={(e) => {
           e.stopPropagation();
           window.open(skin.link, "_blank");
@@ -163,8 +163,8 @@ const SkinCard = ({
           <Image
             src="/assets/img/app/chips.svg"
             alt="Chips"
-            width={16}
-            height={16}
+            width={12}
+            height={12}
             style={{ marginRight: 5 }}
           />
           {skin.price.toFixed(2)}

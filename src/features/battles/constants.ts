@@ -1,7 +1,3 @@
-import NormalIcon from "@/assets/icons/normal.svg";
-import CursedIcon from "@/assets/icons/cursed.svg";
-import GroupIcon from "@/assets/icons/group.svg";
-
 enum EBattlePlayerMode {
   "ONE_V_ONE" = "ONE_V_ONE",
   "ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE",
@@ -29,9 +25,9 @@ const BattleModeTexts = {
 };
 
 const BattleModeIcons = {
-  [EBattleMode.NORMAL]: NormalIcon,
-  [EBattleMode.CURSED]: CursedIcon,
-  [EBattleMode.GROUP]: GroupIcon,
+  [EBattleMode.NORMAL]: "/assets/img/games/battles/normal.svg",
+  [EBattleMode.CURSED]: "/assets/img/games/battles/cursed.svg",
+  [EBattleMode.GROUP]: "/assets/img/games/battles/group.svg",
 };
 
 export {

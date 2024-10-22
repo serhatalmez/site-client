@@ -26,7 +26,7 @@
     bottom: 0;
     mix-blend-mode: luminosity;
     opacity: 0.65;
-    //background: url(../../../../../public/assets/img/games/crash/game-bg.png);
+    background: url(https://s3.amazonaws.com/cdn.csgold.bet/assets/img/games/crash/game-bg.png), linear-gradient(180deg, #0d0d1a 0%, #0d0d1a 100%);
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -216,6 +216,10 @@
 
     .multiplier {
       font-size: 50px !important;
+    }
+
+    .title {
+      font-size: 20px !important;
     }
   }
 }
