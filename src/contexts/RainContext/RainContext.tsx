@@ -16,17 +16,17 @@ import { joinRain, tipRain } from "@/features/rain/domain";
 const RainContext = createContext<IRainContext | null>(null);
 
 const RainContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const [rain, setRain] = useState<IRain>({ updatedPrize: 0, updatedTimer: 0 });
+  const [rain, setRain] = useState<IRain>({ updatedPrize: 0, updatedTimer: 0, serverSeed: "", entries: [] });
 
   const { socket } = useSocketContext();
 
   useEffect(() => {
     const handleNewRain = (rainUpdate: IRain) => {
+      console.log("rain update", rainUpdate);
       setRain(rainUpdate);
     };
 
     socket.on("chat:rain:update", handleNewRain);
-
     return () => {
       socket.off("chat:rain:update", handleNewRain);
     };

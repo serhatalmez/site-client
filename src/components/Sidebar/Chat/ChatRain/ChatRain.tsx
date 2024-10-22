@@ -4,6 +4,7 @@ import "@/components/Sidebar/Chat/ChatRain/ChatRain.scss";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import { IRain } from "@/contexts/RainContext/types";
+import { useAppContext } from "@/contexts/AppContext";
 
 interface ChatRainProps {
   rain: IRain;
@@ -12,16 +13,20 @@ interface ChatRainProps {
 }
 
 const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
+  const { me } = useAppContext();
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tipAmount, setTipAmount] = useState<string>("");
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
 
   useEffect(() => {
-    if (rain.entries.length > 0 && !playerJoined) {
-      console.log("entries", rain.entries);  
+    if (rain.entries.length > 0 && !playerJoined && me) {
+      rain.entries.includes(me.id) && setPlayerJoined(true);
+
+    } else {
+      setPlayerJoined(false);
     }
-  }, [rain.entries]);
+  }, [me, rain]);
 
   useEffect(() => {
     const calculateTimeLeft = () => {
@@ -98,8 +103,9 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
           <Button
             className="general-button button-primary join-button"
             onClick={onJoinRain}
+            disabled={playerJoined}
           >
-            JOIN
+            {playerJoined ? "JOINED" : "JOIN"}
           </Button>
           <Button
             className="general-button button-primary tip-button"
