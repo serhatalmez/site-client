@@ -1,71 +1,71 @@
-import {createContext, useCallback, ReactNode, useContext} from "react";
-import { rakeCaseRedeem, rakeCaseRedeemableAmount, rankCaseCaseInfo, rankCaseRedeem } from "@/features/rewards/domain";
-import { IRewardsContext } from "@/contexts/RewardsContext/types";
-import {IRainContext} from "@/contexts/RainContext/types";
-import {RainContext} from "@/contexts/RainContext/RainContext";
+import React, { createContext, useContext, useState } from "react";
+import { IRewardContextType } from "./types";
+import {
+  fetchRakeCase,
+  fetchRankcase,
+  redeemRakeCase,
+  redeemRankCase,
+} from "@/features/reward/domains";
+import { APIResponse } from "@/types/api";
+import { IRakeCaseInfo, IRankCaseTimer } from "@/features/reward/types";
 
+const RewardContext = createContext<IRewardContextType | null>(null);
 
-// Create the context with a default value of undefined
-const RewardsContext = createContext<IRewardsContext | undefined>(undefined);
+const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const [loading, setLoading] = useState(false);
 
-const RewardsContextProvider = ({ children }: { children: ReactNode }) => {
-    // const onRakeCaseRedeem = (id: string) => {
-    //     rakeCaseRedeem(id).then(r => { console.log(r); });
-    // };
-    //
-    // const onRankCaseRedeem = (id: number) => {
-    //     rankCaseRedeem(id).then(r => { console.log(r); });
-    // };
-    //
-    // const onRakeCaseRedeemableAmount = (id: string) => {
-    //     rakeCaseRedeemableAmount(id).then(r => { console.log(r); });
-    // };
-    //
-    // const onRankCaseCaseInfo = (id: number) => {
-    //     rankCaseCaseInfo(id).then(r => { console.log(r); });
-    // };
+  const fetchRakeCaseForUser = async (): Promise<
+    APIResponse<IRakeCaseInfo>
+  > => {
+    setLoading(true);
+    try {
+      const response = await fetchRakeCase();
+      return response.data;
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    // const onRakeCaseRedeem = useCallback((id: string) => {
-    //     rakeCaseRedeem(id).then(r => { console.log(r); });
-    // }, []);
-    //
-    // const onRankCaseRedeem = useCallback((id: number) => {
-    //     rankCaseRedeem(id).then(r => { console.log(r); });
-    // }, []);
-    //
-    // const onRakeCaseRedeemableAmount = useCallback((id: string) => {
-    //     rakeCaseRedeemableAmount(id).then(r => { console.log(r); });
-    // }, []);
-    //
-    // const onRankCaseCaseInfo = useCallback((id: number) => {
-    //     rankCaseCaseInfo(id).then(r => { console.log(r); });
-    // }, []);
+  const redeemRakeCaseForUser = async () => {
+    setLoading(true);
+    redeemRakeCase();
+    setLoading(false);
+  };
 
+  const redeemRankCaseForUser = async (caseId: number) => {
+    setLoading(true);
+    redeemRankCase(caseId);
+    setLoading(false);
+  };
 
-    // const onRakeCaseRedeemableAmount = useCallback((id: string) => {
-    //     rakeCaseRedeemableAmount(id).then(r => { console.log(r); });
-    // });
-    const onRakeCaseRedeemableAmount = useCallback(() => {
-        rakeCaseRedeemableAmount().then(r => { return r; });
-    }, []);
+  const fetchRankcaseForUser = async (
+    caseId: number
+  ): Promise<APIResponse<IRankCaseTimer>> => {
+    setLoading(true);
+    try {
+      const response = await fetchRankcase(caseId);
+      return response.data;
+    } finally {
+      setLoading(false);
+    }
+  };
 
-    return (
-        <RewardsContext.Provider
-            value={{
-                // onRakeCaseRedeem,
-                // onRankCaseRedeem,
-                onRakeCaseRedeemableAmount,
-                // onRankCaseCaseInfo
-
-            }}
-        >
-            {children}
-        </RewardsContext.Provider>
-    );
+  return (
+    <RewardContext.Provider
+      value={{
+        fetchRakeCaseForUser,
+        redeemRakeCaseForUser,
+        redeemRankCaseForUser,
+        fetchRankcaseForUser,
+      }}
+    >
+      {children}
+    </RewardContext.Provider>
+  );
 };
 
-const useRewardsContext = () => {
-    return useContext(RewardsContext) as Required<IRewardsContext>;
+const useRewardContext = () => {
+  return useContext(RewardContext) as Required<IRewardContextType>;
 };
 
-export { RewardsContext, RewardsContextProvider, useRewardsContext };
+export { RewardContext, RewardContextProvider, useRewardContext };
