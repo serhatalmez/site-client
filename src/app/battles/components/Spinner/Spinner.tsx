@@ -50,7 +50,7 @@ type ISpinnerProps = {
   goldenSpin: boolean;
   drops: ICaseSkin[];
   type?: string
-  amountWon: (id: string) => number;
+  amountWon: (id: string | undefined) => number;
 };
 
 const activateItems = 15;
@@ -389,7 +389,7 @@ const onJoinOrCallBots = () => {
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
-                        className={`${item.name !== 'item-img'}`}
+                        className={`${item.name !== "GOLD" && 'item-img'}`}
                         width={item.name === "GOLD" ? 72 : 172}
                         height={item.name === "GOLD" ? 72 : 110}
                       />
@@ -473,7 +473,7 @@ const onJoinOrCallBots = () => {
         src={`/assets/img/games/battles/${
           user && state !== "FINISHED"
             ? "spinner-highlight-ready.png"
-            : "spinner-highlight.png"
+            : useIsEnded ? (amountWon(user?.id) === 0 ? "spinner-highlight-lost.png" : "spinner-highlight-ready.png") : "spinner-highlight.png"
         }`}
         alt="Spinner Highlight"
         className="spinner-highlight"

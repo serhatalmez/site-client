@@ -16,6 +16,8 @@
     align-items: center;
     margin-top: 27px;
 
+
+
     > div {
       display: flex;
       align-items: center;
@@ -146,8 +148,9 @@
     }
   }
 
-  .info {
+  .sub-header {
     margin: 24px 0px;
+    //display: flex;
   }
   .drops-container {
     margin-top: 16px;
@@ -173,4 +176,57 @@
   }
 
   .game {}
+
+
+  @media screen and (max-width: 1279px) {
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 0px;
+
+
+        display: flex !important;
+    }
+
+    > div {
+      > div {
+        width: 100%;
+        flex-direction: row;
+      }
+    }
+      .seperator {
+        display: none;
+      }
+
+    .extras, .left, .sub-header {
+      justify-content: space-between !important;
+    }
+
+    .sub-header {
+      margin: 12px 0px;
+    }
+
+    .battle-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0px;
+    }
+
+  }
+}
+
+@media screen and (max-width: 728px){
+  .drops-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .header {
+    .cases {
+      display: none !important;
+    }
+  }
 }
