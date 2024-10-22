@@ -1,6 +1,8 @@
 interface IRain {
   updatedPrize: number;
   updatedTimer: number;
+  serverSeed: string;
+  entries: string[];
 }
 
 interface IRainContext {

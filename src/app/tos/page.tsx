@@ -50,9 +50,7 @@ function TOS() {
 
       <p>
         Incorporated into this Agreement by reference is the CSGOLD.bet Privacy Policy, which outlines
-        how we collect and protect user data. <br />You can review our Privacy Policy at <a href="https://csgold.bet/
-          privacy-policy"> (https://csgold.bet/
-          privacy-policy)</a>.
+        how we collect and protect user data. <br />You can review our Privacy Policy at <a href="https://csgold.bet/privacy-policy"> (https://csgold.bet/privacy-policy)</a>.
       </p>
 
       <p>
