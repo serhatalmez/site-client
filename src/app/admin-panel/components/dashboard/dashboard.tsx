@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useAdminContext } from "@/contexts/AdminPanelContext";
-import "./Dashboard.scss";
+import "./dashboard.scss";
 import {
   ICashierTransaction,
   IGameTransaction,
@@ -10,7 +10,6 @@ import Image from "next/image";
 
 const Dashboard: React.FC = () => {
   const {
-    onFetchAllUsers,
     onFetchGameTransactionsFromUser,
     onFetchCashierTransactionsFromUser,
     onCreditOrRemoveBalanceUser,
@@ -19,7 +18,9 @@ const Dashboard: React.FC = () => {
     onSetLockWithdrawUser,
     onCreditPrizeRain,
     onSendMessageAsSystem,
+    onFetchDataFromUserName,
   } = useAdminContext();
+  const [rainPrize, setRainPrize] = useState(0);
   const [users, setUsers] = useState<IUser[]>([]);
   const [selectedUser, setSelectedUser] = useState<IUser | null>(null);
   const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
@@ -40,21 +41,8 @@ const Dashboard: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [banDuration, setBanDuration] = useState(30);
   const [muteDuration, setMuteDuration] = useState(30);
-  const fetchUsers = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const fetchedUsers = await onFetchAllUsers();
-      setUsers(fetchedUsers);
-    } catch (error) {
-      console.error("Failed to fetch users:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [onFetchAllUsers]);
-
-  useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+  const [lockWithdrawUserDuration, setLockWithdrawUser] = useState(30);
+  const [descriptionLock, setDescriptionLock] = useState("");
 
   const filteredUsers = useMemo(() => {
     return users.filter(
@@ -67,6 +55,13 @@ const Dashboard: React.FC = () => {
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
     setIsDropdownOpen(true);
+  };
+
+  const handleSearchUsersByName = async () => {
+    if (searchTerm) {
+      const fetchedUsers = await onFetchDataFromUserName(searchTerm);
+      setUsers(fetchedUsers);
+    }
   };
 
   const handleUserSelectFromDropdown = async (user: IUser) => {
@@ -214,8 +209,8 @@ const Dashboard: React.FC = () => {
               </ul>
             )}
           </div>
-          <button onClick={fetchUsers} className="refresh-button">
-            Refresh Users
+          <button onClick={handleSearchUsersByName} className="refresh-button">
+            Search Users
           </button>
         </div>
 
@@ -404,7 +399,7 @@ const Dashboard: React.FC = () => {
                           }
                           className="button"
                         >
-                          Remove Balance
+                          Credit Balance
                         </button>
                         <button
                           onClick={() =>
@@ -418,18 +413,37 @@ const Dashboard: React.FC = () => {
                           }
                           className="button"
                         >
-                          Credit Balance
+                          Remove Balance
                         </button>
                       </div>
+                      Lock Withdraw Time (minutes)
+                      <input
+                        type="number"
+                        placeholder="minutes"
+                        value={lockWithdrawUserDuration}
+                        onChange={(e) =>
+                          setLockWithdrawUser(Number(e.target.value))
+                        }
+                        className="input"
+                      />
+                      <input
+                        type="text"
+                        value={descriptionLock}
+                        onChange={(e) =>
+                          setDescriptionLock(String(e.target.value))
+                        }
+                        placeholder="Reason"
+                        className="input"
+                      />
                       <button
                         onClick={() =>
                           handleAction(() =>
                             onSetLockWithdrawUser(
                               selectedUser.id,
                               balance,
-                              new Date(),
+                              lockWithdrawUserDuration,
                               false,
-                              "Withdraw locked by admin"
+                              descriptionLock
                             )
                           )
                         }
@@ -464,6 +478,18 @@ const Dashboard: React.FC = () => {
                         Send System Message
                       </button>
                     </div>
+                    <input
+                      type="number"
+                      value={rainPrize}
+                      onChange={(e) => setRainPrize(Number(e.target.value))}
+                      className="input"
+                    />
+                    <button
+                      onClick={() => onCreditPrizeRain(rainPrize)}
+                      className="button full-width"
+                    >
+                      Increase Rain Prize
+                    </button>
                   </div>
                 </div>
               )}

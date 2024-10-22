@@ -49,7 +49,8 @@ type ISpinnerProps = {
   roundDuration: number;
   goldenSpin: boolean;
   drops: ICaseSkin[];
-  amountWon: (id: string) => number;
+  amountWon: (id: string) => number | undefined;
+  type: string;
 };
 
 const activateItems = 15;
@@ -262,8 +263,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       ],
     ];
 
-    //@ts-ignore
     const animation = animate(sequence, {
+      //@ts-ignore
       duration:
         useSpinnerElapsedTime / 1000 - 3 <= 0
           ? 0
@@ -385,7 +386,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         animate={{ y: 40, opacity: 1 }}
                         className="item-prompt"
                       >
-                        <span class="item-name">{winningItem.name}</span>
+                        <span className="item-name">{winningItem.name}</span>
                         <span className="cost gradient-primary">
                           <ChipsIcon />
                           {winningItem.price.toFixed(2)}
