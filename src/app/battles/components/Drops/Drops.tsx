@@ -20,7 +20,7 @@ const Drops = ({
   currentCrate: number;
   drops: ICaseSkin[] | undefined;
   ended: boolean;
-  amountWon: (userId: string) => number;
+  amountWon: (userId: string) => number | undefined;
 }) => {
   const won = useMemo(() => {
     if (!user || !drops ) return [0];

@@ -75,6 +75,11 @@
         }
     }
 
+    .chip-price {
+        position: absolute;
+        bottom: 16px;
+    }
+
     .count-up {
         display: flex;
         align-items: center;

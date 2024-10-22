@@ -49,6 +49,7 @@ type ISpinnerProps = {
   roundDuration: number;
   goldenSpin: boolean;
   drops: ICaseSkin[];
+  type?: string
   amountWon: (id: string) => number;
 };
 
@@ -101,19 +102,31 @@ const Spinner: React.FC<ISpinnerProps> = ({
   dropSound.volume = 0.1;
 
   // const controls = useAnimation();
-  const { joinBattle, callBots } = useBattleContext();
+
+let joinBattle: (arg0: string, arg1: number) => Promise<any>, callBots: (arg0: string) => Promise<any>;
+if (type !== "normal") {
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  ({ joinBattle, callBots } = useBattleContext());
+}
+
+const onJoinOrCallBots = () => {
+  if (type === "normal") {
+    return; // Disable the functionality for "normal" type
+  }
+
+  if (isSelf) {
+    callBots(battleId).then((r) => console.log(r));
+  } else {
+    joinBattle(battleId, seat).then((r) => console.log(r));
+  }
+};
+
 
   if (!user?.displayName) user = undefined;
 
   const isPreparing = state === "PREPARING";
 
-  const onJoinOrCallBots = () => {
-    if (isSelf) {
-      callBots(battleId).then((r) => console.log(r));
-    } else {
-      joinBattle(battleId, seat).then((r) => console.log(r));
-    }
-  };
 
   const useGenerateItems = useMemo(() => {
     if (currentRound === -1 || !currentCrate || !user || !winning_item) return;
@@ -262,7 +275,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
       ],
     ];
 
-    //@ts-ignore
     const animation = animate(sequence, {
       duration:
         useSpinnerElapsedTime / 1000 - 3 <= 0
@@ -270,7 +282,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           : useSpinnerElapsedTime / 1000 - 3,
     });
 
-    animation.then(() => {});
+    // animation.then(() => {});
     setTimeout(
       () => {
         setWinningItem(winning_item);
@@ -307,10 +319,25 @@ const Spinner: React.FC<ISpinnerProps> = ({
     ease: "easeInOut", // Smooth easing function
   };
 
+  useEffect(() => {
+    console.log(winning_item, 'winning_item');
+    console.log(user, 'user');
+
+  }, [winning_item, user]);
+
   return (
-    <div className={`spinner ${user && state !== "FINISHED" && "ready"} ${useIsEnded && (user && amountWon(user.id) === 0 ? "lost-spinner" : "won-spinner")}`}>
+    <div
+      className={`spinner ${user && state !== "FINISHED" && "ready"} ${
+        useIsEnded &&
+        (user && amountWon(user.id) === 0 ? "lost-spinner" : "won-spinner")
+      }`}
+    >
       {type !== "normal" && (
-        <div className={`${useIsEnded && ( user && amountWon(user.id) === 0 && "dim")}`}>
+        <div
+          className={`${
+            useIsEnded && user && amountWon(user.id) === 0 && "dim"
+          }`}
+        >
           <Avatar user={user as IBattleUser} total_won={won.toString()} />
         </div>
       )}
@@ -362,9 +389,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
-                        className="item-img"
-                        width={172}
-                        height={110}
+                        className={`${item.name !== 'item-img'}`}
+                        width={item.name === "GOLD" ? 72 : 172}
+                        height={item.name === "GOLD" ? 72 : 110}
                       />
                       <Image
                         src="/assets/img/games/battles/icon.svg"
@@ -385,13 +412,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         animate={{ y: 40, opacity: 1 }}
                         className="item-prompt"
                       >
-                        <span class="item-name">{winningItem.name}</span>
+                        <span className="item-name">{winningItem.name}</span>
                         <span className="cost gradient-primary">
                           <ChipsIcon />
                           {winningItem.price.toFixed(2)}
                         </span>
                       </motion.div>
                     )}
+                  {
+                    item.name === "GOLD" && item.id !== winningItem?.id && (
+                      <div className={"chip-price gradient-primary"}>
+                        {item.price}
+                      </div>
+                      )
+                  }
                 </div>
               ))}
           </motion.div>
@@ -416,12 +450,23 @@ const Spinner: React.FC<ISpinnerProps> = ({
         </div>
       )}
       {useIsEnded && user && (
-        <div className={`count-up ${useIsEnded && amountWon(user.id) === 0 && "lost"}`}>
+        <div
+          className={`count-up ${
+            useIsEnded && amountWon(user.id) === 0 && "lost"
+          }`}
+        >
           <span className="gradient-primary price">
             <ChipsIcon />
-            <AnimatedCounter from={0} to={amountWon(user.id)} animationOptions={customAnimationOptions} decimalPlaces={2}/>
+            <AnimatedCounter
+              from={0}
+              to={amountWon(user.id)}
+              animationOptions={customAnimationOptions}
+              decimalPlaces={2}
+            />
           </span>
-          <span className={``}>{useIsEnded && amountWon(user.id) > 0 ? "WON" : "LOST"}</span>
+          <span className={``}>
+            {useIsEnded && amountWon(user.id) > 0 ? "WON" : "LOST"}
+          </span>
         </div>
       )}
       <Image

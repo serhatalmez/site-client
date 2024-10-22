@@ -12,12 +12,14 @@ import { useAppContext } from "@/contexts/AppContext";
 
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext";
+import {RewardsContextProvider, useRewardsContext} from "@/contexts/RewardsContext/RewardsContext";
+// import {useRewardsContext} from "@/contexts/RewardsContext/RewardsContext";
 
 function Rewards() {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const [rankCaseOpened, setRankCaseOpened] = useState(false);
   const { me } = useAppContext();
-
+  // const { onRakeCaseRedeemableAmount } = useRewardsContext();
   const rakebackTimer = useTimer(89400);
   const rankCaseTimer = useTimer(89400);
   const { toggleModal } = useModalContext();
@@ -36,6 +38,10 @@ function Rewards() {
   const [nextRank, setNextRank] = useState("archer");
   const [progressRank, setProgressRank] = useState(0);
   const [nextTierXp, setNextTierXp] = useState(0);
+  // const { onRakeCaseRedeemableAmount } =
+
+  // const { onRakeCaseRedeemableAmount } = useAppContext();
+  const { onRakeCaseRedeemableAmount } = useRewardsContext();
 
   // Use useEffect to update selectedRank if currentRank changes
   useEffect(() => {
@@ -60,6 +66,15 @@ function Rewards() {
       levels.indexOf(current.toLowerCase())
     );
   };
+
+  const getDailyRakeback = () => {
+    if (!me) return
+    // const test = onRakeCaseRedeemableAmount();
+    // console.log('testing', test)
+    toggleModal(EModalType.OPEN_REWARD_CASE, "open");
+
+  }
+
   const ProgressBar = ({
     progress,
     currentRank,
@@ -96,10 +111,10 @@ function Rewards() {
     </div>
   );
 
-  useEffect(() => {
-    console.log("Rewards page mounted");
-    console.log();
-  }, []);
+  // useEffect(() => {
+  //   console.log("Rewards page mounted");
+  //   console.log();
+  // }, []);
 
   return (
     <div className="scoped-class-pages-rewards">
@@ -138,7 +153,7 @@ function Rewards() {
                 type="primary"
                 className="primary-button"
                 onClick={() => {
-                  toggleModal(EModalType.OPEN_REWARD_CASE, "open");
+                  getDailyRakeback();
                 }}
               >
                 OPEN CASE
@@ -200,7 +215,6 @@ function Rewards() {
             This case is openable for free every 24 hours. Make sure to visit
             everyday so you don't miss it.
           </p>
-
           <div className="buttons">
             {rankCaseOpened ? (
               <div className="timer primary-button">{`${rankCaseTimer.day}:${rankCaseTimer.hour}:${rankCaseTimer.minute}:${rankCaseTimer.second}`}</div>
@@ -261,4 +275,12 @@ function Rewards() {
   );
 }
 
-export default Rewards;
+const RewardsWrapper = () => {
+    return (
+        <RewardsContextProvider>
+            <Rewards />
+        </RewardsContextProvider>
+    )
+}
+
+export default RewardsWrapper;

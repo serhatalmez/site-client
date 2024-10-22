@@ -112,7 +112,7 @@ const Game = ({
 interface IGameProps {
   id: string;
   users: IBattleUser[];
-  winners: ICaseBattleWinners;
+  // winners: ICaseBattleWinners;
   crate: ICase;
   state: string;
   mode: string;

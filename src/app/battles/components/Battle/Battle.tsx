@@ -233,7 +233,7 @@ const Battle = ({ id }: { id: string }) => {
   }, [isEnded]);
 
   const amountWon = ((id : string) => {
-    if (!battle || !battle.winners) return;
+    if (!battle || !battle.winners) return 0 as number;
     const amount = battle?.winners.winningTeamUsers.find((userId) => userId === id) ? battle?.winners.amountPerPlayer : 0;
 
     return amount as number;
@@ -292,7 +292,7 @@ const Battle = ({ id }: { id: string }) => {
       {/*Seperator*/}
       <div className="seperator"></div>
       {/*Sub Header*/}
-      <div class="sub-header">
+      <div className="sub-header">
         <span>{versus()}</span>
         {useCurrentCrate ? (
           <motion.div
@@ -300,12 +300,13 @@ const Battle = ({ id }: { id: string }) => {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -40 }}
-            class="current-crate"
+            className="current-crate"
           >
             <Image
               src={useCurrentCrate.imageUrl}
               width={72}
               height={72}
+              alt="crate"
             />
             <span>
               <span>{useCurrentCrate.name}</span>
@@ -346,6 +347,7 @@ const Battle = ({ id }: { id: string }) => {
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
+
         />
       )}
       {/*Drops*/}
