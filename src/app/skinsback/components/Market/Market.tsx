@@ -7,9 +7,10 @@ import { DropDown } from "@/components/DropDown";
 import { FaCartArrowDown } from "react-icons/fa";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppContext } from "@/contexts/AppContext";
 const Market = () => {
   const { skins, addToCart, removeFromCart } = useSkinsbackContext();
-
+  const { isMobile } = useAppContext();
   const [filteredSkins, setFilteredSkins] = useState<SkinsbackSkin[]>([]);
   const [displayedSkins, setDisplayedSkins] = useState<SkinsbackSkin[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -131,13 +132,15 @@ const Market = () => {
 
   return (
     <div className="market-container">
-      <div className="market-mobile-only">
-        <div className="cart-button"
-          onClick={() => toggleModal(EModalType.MOBILECART, "open")}
-        >
-          <FaCartArrowDown size={20} color="#9999BB" />
+      {isMobile && (
+        <div className="market-mobile-only">
+          <div className="cart-button"
+            onClick={() => toggleModal(EModalType.MOBILECART, "open")}
+          >
+            <FaCartArrowDown size={20} color="#9999BB" />
+          </div>
         </div>
-      </div>
+      )}
       <div className="filter-section">
         {/* <input
           type="text"
