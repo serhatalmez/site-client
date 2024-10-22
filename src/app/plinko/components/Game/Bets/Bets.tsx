@@ -35,7 +35,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           </DropDown>
           <DropDown
             options={Object.values(EPlinkoMode)}
-            placeholder="Mode"
+            placeholder="Risk"
             onOptionSelected={(mode) => setMode(mode)} // New prop to handle selection
           >
             {mode}

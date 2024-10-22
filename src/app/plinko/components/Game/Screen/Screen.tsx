@@ -430,8 +430,8 @@ const Screen = () => {
 
           return (
             <Image
-              width={75}
-              height={37.5}
+              width={56.25}
+              height={28.125}
               key={index}
               src={texture}
               alt={`Payout: ${round.multiplier}`}
