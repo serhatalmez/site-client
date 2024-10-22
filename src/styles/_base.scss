@@ -129,6 +129,10 @@ body {
     &:has(.scoped-class-pages-games-crash) {
       padding: 0 !important;
     }
+
+    &:has(.scoped-class-pages-player-affiliates) {
+      padding: 20px 0 20px 0 !important;
+    }
   }
 
   .router-content::-webkit-scrollbar {

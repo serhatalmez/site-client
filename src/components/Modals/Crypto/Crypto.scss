@@ -1,5 +1,37 @@
 @import "@/styles/_variables.scss";
 
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-modal-enable-crypto {
+    background: rgba($color: $modalBackground, $alpha: 0.7);
+
+    .m-modal-container {
+      width: 100vw !important;
+      left: 0vw;
+      transform: unset !important;
+      top: 0 !important;
+      opacity: 1 !important;
+      border-radius: 0 !important;
+      padding: 12px 8px !important;
+      background-color: unset !important;
+      background: unset !important;
+
+      .crypto-modal-content {
+        width: 100% !important;
+        padding: 6px 12px !important;
+        padding-bottom: 18px !important;
+
+        .conversion-rate-wrapper {
+          width: 100% !important;
+        }
+      }
+    }
+
+    .gradient-border::after {
+      display: none;
+    }
+  }
+}
+
 .scoped-class-modal-enable-crypto {
   .m-modal-container {
     width: 600px;

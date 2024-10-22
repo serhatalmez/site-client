@@ -3,7 +3,10 @@ import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import { SkinsbackSkin } from "@/features/skinsback/types";
 import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
 import "@/app/skinsback/components/Market/Market.scss";
-
+import { DropDown } from "@/components/DropDown";
+import { FaCartArrowDown } from "react-icons/fa";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 const Market = () => {
   const { skins, addToCart, removeFromCart } = useSkinsbackContext();
 
@@ -15,8 +18,10 @@ const Market = () => {
   const [minPriceText, setMinPriceText] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [maxPriceText, setMaxPriceText] = useState<string>("");
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending">("Descending");
+  const [priceRange, setPriceRange] = useState<string>("All");
   const ITEMS_PER_PAGE = 20;
+  const { openedModals, toggleModal } = useModalContext();
 
   const observerRef = useRef<HTMLDivElement | null>(null);
 
@@ -39,7 +44,7 @@ const Market = () => {
       }
 
       filtered = filtered.sort((a, b) =>
-        sortOrder === "asc" ? a.price - b.price : b.price - a.price
+        sortOrder === "Ascending" ? a.price - b.price : b.price - a.price
       );
 
       setFilteredSkins(filtered);
@@ -48,6 +53,44 @@ const Market = () => {
 
     applyFilters();
   }, [skins, nameFilter, minPrice, maxPrice, sortOrder]);
+
+  const handlePriceRange = (range: string) => {
+    setPriceRange(range);
+    switch (range) {
+      case "All":
+        setMinPrice(null);
+        setMaxPrice(null);
+        break;
+      case "500.00+":
+        setMinPrice(500);
+        setMaxPrice(null);
+        break;
+      case "250.00 - 500.00":
+        setMinPrice(250);
+        setMaxPrice(500);
+        break;
+      case "100.00 - 250.00":
+        setMinPrice(100);
+        setMaxPrice(250);
+        break;
+      case "25.00 - 100.00":
+        setMinPrice(25);
+        setMaxPrice(100);
+        break;
+      case "10.00 - 25.00":
+        setMinPrice(10);
+        setMaxPrice(25);
+        break;
+      case "5.00 - 10.00":
+        setMinPrice(5);
+        setMaxPrice(10);
+        break;
+      case "0.50 - 5.00":
+        setMinPrice(0.5);
+        setMaxPrice(5);
+        break;
+    }
+  };
 
   const loadMore = () => {
     const nextPage = currentPage + 1;
@@ -88,15 +131,31 @@ const Market = () => {
 
   return (
     <div className="market-container">
+      <div className="market-mobile-only">
+        <div className="cart-button"
+          onClick={() => toggleModal(EModalType.MOBILECART, "open")}
+        >
+          <FaCartArrowDown size={20} color="#9999BB" />
+        </div>
+      </div>
       <div className="filter-section">
-        <input
+        {/* <input
           type="text"
           id="search"
           placeholder="Search for items..."
           value={nameFilter}
           onChange={(e) => setNameFilter(e.target.value)}
-        />
-        <input
+        /> */}
+        <div className="input-group gradient-border">
+          <label className="gradient-border">Item Name</label>
+          <input
+            type="text"
+            placeholder="Search for items..."
+            value={nameFilter}
+            onChange={(e) => setNameFilter(e.target.value)}
+          />
+        </div>
+        {/* <input
           type="text"
           className="text-number-input"
           placeholder=">"
@@ -129,14 +188,31 @@ const Market = () => {
             const parsedAmount = parseFloat(maxPriceText);
             setMaxPrice(isNaN(parsedAmount) ? 0 : parsedAmount);
           }}
-        />
-        <select
+        /> */}
+        {/* <select
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
         >
           <option value="asc">Ascending</option>
           <option value="desc">Descending</option>
-        </select>
+        </select> */}
+        <DropDown
+          options={["All", "500.00+", "250.00 - 500.00", "100.00 - 250.00", "25.00 - 100.00", "10.00 - 25.00", "5.00 - 10.00", "0.50 - 5.00"]}
+          placeholder="Price Range"
+          onOptionSelected={handlePriceRange}
+          showChevron={true}
+          className="price-range-dropdown"
+        >
+          {priceRange}
+        </DropDown>
+        <DropDown
+          options={["Ascending", "Descending"]}
+          placeholder="Rows"
+          onOptionSelected={(order) => setSortOrder(order as "Ascending" | "Descending")}
+          showChevron={true}
+        >
+          {sortOrder}
+        </DropDown>
       </div>
 
       {skins.length > 0 ? (

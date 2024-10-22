@@ -6,6 +6,10 @@
   flex-direction: column;
   box-sizing: border-box;
   position: relative;
+
+  .mobile-only {
+    display: none;
+  }
 }
 
 .filter-section {
@@ -25,10 +29,10 @@
   border-radius: 5px;
   background-color: $bgPrimaryColor;
   color: $mainFontColor;
-  border: 1px solid $primaryColor;
+  border: 1px solid rgb(33, 37, 41);
 }
 
-input[type=number]{
+input[type=number] {
   -moz-appearance: textfield;
 }
 
@@ -53,6 +57,75 @@ input::-webkit-inner-spin-button {
   width: 20%;
 }
 
+.filter-section .input-group {
+  width: 60%;
+
+  &::after {
+    display: none !important;
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .filter-section {
+    flex-direction: column;
+    gap: 16px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 40px !important;
+  }
+
+  .filter-section .input-group {
+    width: 100% !important;
+
+    text-align: left;
+  }
+
+  .filter-section .price-range-dropdown {
+    z-index: 1999;
+  }
+
+  .filter-section .scoped-dropdown-class {
+    width: 100% !important;
+  }
+  
+  .market-container {
+    .skins-list {
+      padding: 4px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .market-mobile-only {
+      display: block;
+
+      .cart-button {
+        position: fixed;
+        right: 0;
+        bottom: 10vh;
+        padding: 10px;
+        max-width: 40px;
+        max-height: 44px;
+        border-radius: 10px 0 0 10px;
+        background:#1D1D30;
+        z-index: 99999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #FFF;
+      }
+    }
+  }
+}
+
+.filter-section .scoped-dropdown-class {
+  width: 20%;
+}
+
+.filter-section .scoped-dropdown-class button {
+  height: 6vh !important;
+  width: 100%;
+}
+
 .skins-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -71,27 +144,4 @@ input::-webkit-inner-spin-button {
 
 .observer-div {
   height: 1px;
-}
-
-@media screen and (max-width: 768px) {
-  .filter-section {
-    flex-direction: column;
-  }
-
-  .filter-section input[type="text"],
-  .filter-section select {
-    width: 100%;
-    height: 50px;
-    text-align: center;
-  }
-
-  #search {
-    width: 100%;
-    height: 50px;
-  }
-
-  .skins-list {
-    padding: 4px;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  }
 }

@@ -59,6 +59,7 @@ const Header = () => {
             alt="Logo"
             width={100}
             height={50}
+            onClick={() => router.push("/")}
           />
         </div>
         {/* {me && (

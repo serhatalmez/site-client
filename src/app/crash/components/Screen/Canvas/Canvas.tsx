@@ -426,8 +426,8 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   if(isMobile) {
     sizeX = 240;
     sizeY = 135;
-    minusLeft = 180;
-    minusTop = 50;
+    minusLeft = 170;
+    minusTop = 90;
   }
 
   return (

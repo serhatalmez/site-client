@@ -80,6 +80,7 @@ const SelfBan = () => {
               options={[1, 3, 7, 14, 30]}
               placeholder="Duration"
               onOptionSelected={(option: any) => setDuration(option)}
+              showChevron={true}
             >
               {duration}
             </DropDown>

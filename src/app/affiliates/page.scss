@@ -65,20 +65,9 @@
   }
 
   @media (max-width: $screen-toggle-mobile) {
-    .scoped-class-pages-player-affiliates {
-      padding: 0 0 !important;
-
-      h4 {
-        font-size: 18px;
-        margin-bottom: 16px;
-      }
-
-      .affiliate-data,
-      .overview {
-        width: 100%;
-        padding: 0 !important;
-        margin-bottom: 15px;
-      }
+    .overview, .affiliate-data {
+      padding-left: 20px !important;
+      padding-right: 20px !important;
     }
 
     .overview .data-entry {
@@ -106,5 +95,11 @@
     .part-top+.scoped-class-pages-affiliates-stats {
       margin-top: 60px;
     }
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-player-affiliates {
+    padding: 0 !important;
   }
 }

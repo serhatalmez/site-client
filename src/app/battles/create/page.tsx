@@ -182,28 +182,28 @@ const CreateBattle = () => {
         <div className="settings-row">
           <div className="settings-cell">
             <span className="tag">Players</span>
-            <div>
+            <div className="settings-cell-group">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
                   key={option.toString()}
                   onClick={() => setSelectedVersus(option)}
                   className={selectedVersus === option ? "selected-versus" : ""}
                 >
-                  {BattlePlayerModeTexts[option].replaceAll("v", " VS ")}
+                  {BattlePlayerModeTexts[option]}
                 </Button>
               ))}
             </div>
           </div>
           <div className="settings-cell">
             <span className="tag">Gamemode</span>
-            <div>
+            <div className="settings-cell-group">
               {Object.values(EBattleMode).map((option) => (
                 <Button
                   key={option.toString()}
                   onClick={() => setSelectedMode(option)}
                   className={selectedMode === option ? "selected-mode" : ""}
                 >
-                  {BattleModeIcons[option]}
+                  {<Image src={BattleModeIcons[option]} alt="Battle Mode Icons" width={12} height={12} />}
                   {BattleModeTexts[option]}
                 </Button>
               ))}

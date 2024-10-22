@@ -12,6 +12,23 @@
   justify-content: space-between;
   flex-direction: column;
 
+  .extras {
+    &::after {
+      content: "\2303";
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 16px;
+      align-items: flex-end;
+      width: 100%;
+      height: 85%;
+      position: absolute;
+      top: 0;
+      z-index: 999;
+      color: #FFF;
+      pointer-events: none;
+    }
+  }
+
   button {
     height: 36px;
     width: 100%;
