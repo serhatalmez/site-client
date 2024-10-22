@@ -22,7 +22,6 @@ const RainContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const handleNewRain = (rainUpdate: IRain) => {
-      console.log("rain update", rainUpdate);
       setRain(rainUpdate);
     };
 
