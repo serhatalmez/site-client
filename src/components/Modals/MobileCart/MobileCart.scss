@@ -2,10 +2,10 @@
 
 @keyframes getInPlace {
   0% {
-    left: 100vw;
+    left: 100vw !important;
   }
   100% {
-    left: 20vw;
+    left: 20vw !important;
   }
 }
 
@@ -17,7 +17,7 @@
     .m-modal-container {
       width: 80vw !important;
       height: 100dvh !important;
-      left: 20vw;
+      left: 20vw !important;
       transform: unset !important;
       top: 0 !important;
       opacity: 1 !important;
