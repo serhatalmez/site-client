@@ -49,7 +49,8 @@ type ISpinnerProps = {
   roundDuration: number;
   goldenSpin: boolean;
   drops: ICaseSkin[];
-  amountWon: (id: string) => number;
+  amountWon: (id: string) => number | undefined;
+  type: string;
 };
 
 const activateItems = 15;
@@ -262,8 +263,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       ],
     ];
 
-    //@ts-ignore
     const animation = animate(sequence, {
+      //@ts-ignore
       duration:
         useSpinnerElapsedTime / 1000 - 3 <= 0
           ? 0

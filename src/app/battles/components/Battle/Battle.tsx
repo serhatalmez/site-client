@@ -306,6 +306,7 @@ const Battle = ({ id }: { id: string }) => {
               src={useCurrentCrate.imageUrl}
               width={72}
               height={72}
+              alt="crate"
             />
             <span>
               <span>{useCurrentCrate.name}</span>
@@ -346,6 +347,7 @@ const Battle = ({ id }: { id: string }) => {
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
+          winners={battle.winners}
         />
       )}
       {/*Drops*/}
