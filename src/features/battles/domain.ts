@@ -25,7 +25,8 @@ const createBattle = async (
   cases: ICreateBattleCase[],
   playerMode: EBattlePlayerMode,
   mode: EBattleMode,
-  goldenSpin: boolean
+  goldenSpin: boolean,
+  isPrivate: boolean
 ) => {
   return (
     await api.post<
@@ -36,7 +37,8 @@ const createBattle = async (
       cases,
       playerMode,
       mode,
-      goldenSpin
+      goldenSpin,
+      isPrivate,
     })
   ).data;
 };
@@ -45,7 +47,7 @@ const joinBattle = async (id: string, seat: number) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join`, {
       seat,
-      id: id
+      id: id,
     })
   ).data;
 };
@@ -53,7 +55,7 @@ const joinBattle = async (id: string, seat: number) => {
 const callBots = async (id: string) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots`, {
-        id: id
+      id: id,
     })
   ).data;
 };

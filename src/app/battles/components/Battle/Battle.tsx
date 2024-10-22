@@ -33,7 +33,7 @@ const Battle = ({ id }: { id: string }) => {
   // Update battle data callback
   const useUpdateBattle = useCallback(
     (updatedBattle: ICaseBattle) => {
-      if (updatedBattle.id === parseInt(id)) {
+      if (updatedBattle.id === id) {
         setBattle(updatedBattle);
       }
     },
@@ -143,7 +143,7 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle || currentRound === -1) return null;
     let crateSequence = [];
     for (let crate of battle.cases) {
-        if (!crate.amount) continue;
+      if (!crate.amount) continue;
       for (let i = 0; i < crate.amount; i++) {
         crateSequence.push(crate);
       }
@@ -232,12 +232,16 @@ const Battle = ({ id }: { id: string }) => {
     console.log(battle);
   }, [isEnded]);
 
-  const amountWon = ((id : string) => {
+  const amountWon = (id: string) => {
     if (!battle || !battle.winners) return;
-    const amount = battle?.winners.winningTeamUsers.find((userId) => userId === id) ? battle?.winners.amountPerPlayer : 0;
+    const amount = battle?.winners.winningTeamUsers.find(
+      (userId) => userId === id
+    )
+      ? battle?.winners.amountPerPlayer
+      : 0;
 
     return amount as number;
-  })
+  };
 
   return (
     <div className="battle">
@@ -322,7 +326,9 @@ const Battle = ({ id }: { id: string }) => {
             </span>
           </motion.div>
         ) : (
-          <div className="battle-info">{isEnded ? "FINISHED" : "PREPARING"}</div>
+          <div className="battle-info">
+            {isEnded ? "FINISHED" : "PREPARING"}
+          </div>
         )}
         <span>{battle?.mode}</span>
       </div>

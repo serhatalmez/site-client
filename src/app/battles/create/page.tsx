@@ -43,11 +43,11 @@ const CreateBattle = () => {
   const [selectedMode, setSelectedMode] = useState<EBattleMode>(
     EBattleMode.NORMAL
   );
-  const [privateBattle, setPrivateBattle] = useState(false);
   const [totalRounds, setTotalRounds] = useState(0);
   const [totalCost, setTotalCost] = useState(0);
   const [draggedCase, setDraggedCase] = useState<ICase | null>(null);
-  const [goldenSpin, setGoldenSpin] = useState(false); // attach to toggle
+  const [goldenSpin, setGoldenSpin] = useState(false);
+  const [isPrivate, setIsPrivate] = useState(false);
 
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({
@@ -55,14 +55,18 @@ const CreateBattle = () => {
       amount: item.amount,
     })) as ICreateBattleCase[];
 
-    createBattle(battleCases, selectedVersus, selectedMode, goldenSpin).then(
-      (res) => {
-        if (res && res.id) {
-          router.push(`/battles/${res.id}`);
-          console.log(res.id);
-        }
+    createBattle(
+      battleCases,
+      selectedVersus,
+      selectedMode,
+      goldenSpin,
+      isPrivate
+    ).then((res) => {
+      if (res && res.id) {
+        router.push(`/battles/${res.id}`);
+        console.log(res.id);
       }
-    );
+    });
   };
 
   useEffect(() => {
@@ -116,7 +120,7 @@ const CreateBattle = () => {
   };
 
   const handleToggle = () => {
-    setPrivateBattle(!privateBattle);
+    setIsPrivate((prev) => !prev);
   };
 
   const addCase = (newCrate: ICase) => {
@@ -152,7 +156,7 @@ const CreateBattle = () => {
           <div className="settings-cell mobile-cell">
             <span className="tag">Private Battle</span>
             <div>
-              <Toggle toggle={privateBattle} handleToggle={handleToggle} />
+              <Toggle toggle={isPrivate} handleToggle={handleToggle} />
             </div>
           </div>
         </div>
@@ -212,7 +216,7 @@ const CreateBattle = () => {
           <div className="settings-cell">
             <span className="tag">Private Battle</span>
             <div>
-              <Toggle toggle={privateBattle} handleToggle={handleToggle} />
+              <Toggle toggle={isPrivate} handleToggle={handleToggle} />
             </div>
           </div>
         </div>

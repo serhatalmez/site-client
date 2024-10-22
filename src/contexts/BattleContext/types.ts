@@ -15,7 +15,8 @@ interface IBattleContextProps {
     selectedCases: ICreateBattleCase[],
     playerMode: EBattlePlayerMode,
     mode: EBattleMode,
-    goldenSpin: boolean
+    goldenSpin: boolean,
+    isPrivate: boolean
   ) => Promise<{
     id: string;
   }>;
