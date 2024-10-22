@@ -197,20 +197,20 @@ function Rewards() {
           </p>
 
           <div className="buttons">
-            {rakebackOpened && timeLeftRake > 0 ? (
-              <div className="timer primary-button">{`${timeLeftRake}`}</div>
-            ) : (
-              <Button
-                type="primary"
-                className="primary-button"
-                onClick={() => {
-                  //toggleModal(EModalType.OPEN_REWARD_CASE, "open");
-                  handleRedeemRakeCase();
-                }}
-              >
-                OPEN CASE
-              </Button>
-            )}
+            {/* {rakebackOpened && timeLeftRake > 0 ? ( */}
+            <div className="timer primary-button">{`${timeLeftRake}`}</div>
+            {/* ) : ( */}
+            <Button
+              type="primary"
+              className="primary-button"
+              onClick={() => {
+                //toggleModal(EModalType.OPEN_REWARD_CASE, "open");
+                handleRedeemRakeCase();
+              }}
+            >
+              OPEN CASE
+            </Button>
+            {/* )} */}
 
             <Button type="secondary" onClick={handlefetchRakeCaseForUser}>
               VIEW CONTENTS{" "}
