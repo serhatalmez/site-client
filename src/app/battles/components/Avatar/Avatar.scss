@@ -1,11 +1,11 @@
 @import '@/styles/_variables.scss';
 
-.avatar-holder {
+.spinner-avatar-holder {
   display: flex;
   align-items: center;
   gap: 12px;
   color: $mainFontColor;
-  margin-top: 16px;
+  margin-top: 10px;
 
   > div {
     display: flex;

@@ -74,6 +74,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round.currentMultiplier, round.state, width, height]);
 
   const calculateDefs = () => {
@@ -423,7 +424,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   let minusTop = 90;
   let sizeX = 320;
   let sizeY = 180;
-  if(isMobile) {
+  if (isMobile) {
     sizeX = 240;
     sizeY = 135;
     minusLeft = 170;

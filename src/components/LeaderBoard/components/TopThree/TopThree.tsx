@@ -123,13 +123,7 @@ const TopThreeRaffle = () => {
           <div className="user-info">
             <div className="display-name">{entry.user.displayName}</div>
             <div className="wager-amount">
-              <Image
-                src="/assets/img/raffle/tickets.svg"
-                alt="Ticket"
-                className="ticket-icon"
-                width={20}
-                height={20}
-              />
+              TICKETS
               <span>{entry.tickets?.toString() ?? "0"}</span>
             </div>
           </div>

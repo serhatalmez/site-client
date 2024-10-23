@@ -1,5 +1,6 @@
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { IWalletMethods } from "../WalletContext/types";
+import { ICase } from "@/features/battles/types";
 
 interface IModalData {
   [EModalType.REDEEM_AFFILIATE]: {
@@ -18,6 +19,9 @@ interface IModalData {
       address: string;
       qrCode: string;
     } | null;
+  };
+  [EModalType.CASE_INSPECTOR]: {
+    crate?: ICase;
   };
 }
 

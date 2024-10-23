@@ -22,7 +22,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
       (transaction) =>
         transaction.way === "OUTGOING" && transaction.type === "DEPOSIT"
     )
-    .reduce((sum, transaction) => sum + transaction.amount, 0);
+    .reduce((sum, transaction) => sum + (transaction.amount ?? 0), 0);
 
   // Find biggest win (max amount from incoming game transactions)
   const biggestWin = Math.max(
@@ -42,19 +42,19 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
       (transaction) =>
         transaction.way === "INCOMING" && transaction.type === "BONUS"
     )
-    .reduce((sum, transaction) => sum + transaction.amount, 0);
+    .reduce((sum, transaction) => sum + (transaction.amount ?? 0), 0);
   const affiliateClaims = cashierTransactions
     .filter(
       (transaction) =>
         transaction.way === "INCOMING" && transaction.type === "AFFILIATE_CLAIM"
     )
-    .reduce((sum, transaction) => sum + transaction.amount, 0);
+    .reduce((sum, transaction) => sum + (transaction.amount ?? 0), 0);
   const affiliateRevenue = cashierTransactions
     .filter(
       (transaction) =>
         transaction.way === "INCOMING" && transaction.type === "AFFILIATE"
     )
-    .reduce((sum, transaction) => sum + transaction.amount, 0);
+    .reduce((sum, transaction) => sum + (transaction.amount ?? 0), 0);
 
   return (
     <div className="statistics-content">

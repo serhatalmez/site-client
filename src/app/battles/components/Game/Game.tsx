@@ -28,6 +28,7 @@ const Game = ({
   goldenSpin,
   eosBlockId,
   amountWon,
+  winners,
 }: IGameProps) => {
   const { me } = useAppContext();
 
@@ -113,7 +114,7 @@ const Game = ({
 interface IGameProps {
   id: string;
   users: IBattleUser[];
-  winners: ICaseBattleWinners;
+  // winners: ICaseBattleWinners;
   crate: ICase;
   state: string;
   mode: string;
@@ -129,7 +130,7 @@ interface IGameProps {
   goldenSpin: boolean;
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
-
+  winners: ICaseBattleWinners;
 }
 
 export { Game };

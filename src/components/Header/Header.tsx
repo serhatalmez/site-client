@@ -17,6 +17,7 @@ import { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
 import "@/components/Header/Header.scss";
+import { FaPlus } from "react-icons/fa";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
@@ -62,7 +63,7 @@ const Header = () => {
             onClick={() => router.push("/")}
           />
         </div>
-        {/* {me && (
+        {me && (
           <div className="balance">
             <Image
               src="/assets/img/app/chips.svg"
@@ -78,8 +79,15 @@ const Header = () => {
             >
               {commafy(me.wallet?.balance)}
             </span>
+            <div className="header-plus-button"
+              onClick={() => {
+                toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
+              }}
+            >
+              <FaPlus size={20} />
+            </div>
           </div>
-        )} */}
+        )}
         <div className="flex">
           <svg
             onClick={toggleMenu}
@@ -164,9 +172,8 @@ const Header = () => {
             {games.map((game, index) => (
               <div
                 key={`gamemode-${index}`}
-                className={`gamemode ${
-                  activeGame === game.name ? "gamemode-active" : ""
-                }`}
+                className={`gamemode ${activeGame === game.name ? "gamemode-active" : ""
+                  }`}
                 onClick={() => {
                   onSelectGame(game);
                   setShowTopMenu(false);

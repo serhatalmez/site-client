@@ -81,6 +81,7 @@ const Dashboard: React.FC = () => {
       setCashierTransactions(cashierTransactions);
     }
   };
+
   const handleBanUser = () => {
     if (selectedUser && banDescription) {
       onSetBanUser(selectedUser.id, true, banDuration, false, banDescription);
@@ -88,6 +89,7 @@ const Dashboard: React.FC = () => {
       setBanDuration(30); // Reset to default after use
     }
   };
+
   const handleUnBanUser = () => {
     if (selectedUser && banDescription) {
       onSetBanUser(selectedUser.id, false, banDuration, false, banDescription);
@@ -109,6 +111,7 @@ const Dashboard: React.FC = () => {
       setMuteDuration(30); // Reset to default after use
     }
   };
+
   const handleUnMuteUser = () => {
     if (selectedUser && muteDescription) {
       onSetMuteUser(
@@ -122,6 +125,7 @@ const Dashboard: React.FC = () => {
       setMuteDuration(30);
     }
   };
+
   const handleAction = (action: () => void) => {
     if (selectedUser) {
       action();
@@ -174,8 +178,10 @@ const Dashboard: React.FC = () => {
             {restriction.isPermanent
               ? " (Permanent)"
               : restriction.isExpired
-                ? " (Expired)"
-                : ` (Expires at: ${new Date(restriction.expiresAt).toLocaleString()})`}
+              ? " (Expired)"
+              : ` (Expires at: ${new Date(
+                  restriction.expiresAt
+                ).toLocaleString()})`}
           </li>
         ))}
       </ul>
@@ -218,19 +224,25 @@ const Dashboard: React.FC = () => {
           <div className="dashboard-content">
             <div className="tab-list">
               <button
-                className={`tab-button ${activeTab === "details" ? "active" : ""}`}
+                className={`tab-button ${
+                  activeTab === "details" ? "active" : ""
+                }`}
                 onClick={() => setActiveTab("details")}
               >
                 User Details
               </button>
               <button
-                className={`tab-button ${activeTab === "transactions" ? "active" : ""}`}
+                className={`tab-button ${
+                  activeTab === "transactions" ? "active" : ""
+                }`}
                 onClick={() => setActiveTab("transactions")}
               >
                 Transactions
               </button>
               <button
-                className={`tab-button ${activeTab === "actions" ? "active" : ""}`}
+                className={`tab-button ${
+                  activeTab === "actions" ? "active" : ""
+                }`}
                 onClick={() => setActiveTab("actions")}
               >
                 Actions
@@ -289,13 +301,17 @@ const Dashboard: React.FC = () => {
                 <div className="transactions">
                   <div className="tab-list">
                     <button
-                      className={`tab-button ${activeTransactionTab === "game" ? "active" : ""}`}
+                      className={`tab-button ${
+                        activeTransactionTab === "game" ? "active" : ""
+                      }`}
                       onClick={() => setActiveTransactionTab("game")}
                     >
                       Game Transactions
                     </button>
                     <button
-                      className={`tab-button ${activeTransactionTab === "cashier" ? "active" : ""}`}
+                      className={`tab-button ${
+                        activeTransactionTab === "cashier" ? "active" : ""
+                      }`}
                       onClick={() => setActiveTransactionTab("cashier")}
                     >
                       Cashier Transactions

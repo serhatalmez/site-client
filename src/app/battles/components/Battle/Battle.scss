@@ -78,14 +78,13 @@
         height: 36px;
       }
     }
-
   }
 
   .seperator {
     margin: 20px 0px;
     width: 100%;
     height: 1px;
-    background: linear-gradient(to right, #E1A94C00, #FFE5B9 ,#E1A94C00);
+    background: linear-gradient(to right, #e1a94c00, #ffe5b9, #e1a94c00);
     opacity: 0.32;
   }
 
@@ -95,7 +94,6 @@
     justify-content: space-between;
     color: $mainFontColor;
 
-
     .battle-info {
       color: $secondaryFontColor;
     }
@@ -103,8 +101,6 @@
       display: flex;
       align-items: center;
       //color: $secondaryFontColor;
-
-
 
       > img {
         height: 86px;
@@ -124,7 +120,7 @@
     }
 
     > span {
-      background: #2E2D47;
+      background: #2e2d47;
       position: relative;
       height: 28px;
       width: 108px;
@@ -139,36 +135,95 @@
         height: 100%;
         z-index: 1;
         position: absolute;
-        background: radial-gradient(at 50% 100%, #E1A94C40 0%, transparent 100%);
-       //background: radi-gradient(at 50% 100%, #ffffff 0%, #000000 100%)
+        background: radial-gradient(
+          at 50% 100%,
+          #e1a94c40 0%,
+          transparent 100%
+        );
+        //background: radi-gradient(at 50% 100%, #ffffff 0%, #000000 100%)
       }
-
     }
   }
 
-  .info {
+  .sub-header {
     margin: 24px 0px;
+    //display: flex;
   }
   .drops-container {
     margin-top: 16px;
     display: grid;
     gap: 32px;
 
-    &.drops-4, &.drops-2v2 {
-        grid-template-columns: 1fr 1fr 1fr 1fr;
+    &.drops-4,
+    &.drops-2v2 {
+      grid-template-columns: 1fr 1fr 1fr 1fr;
 
-        .drops-content .drops {
-          grid-template-columns: 1fr;
-        }
+      .drops-content .drops {
+        grid-template-columns: 1fr;
+      }
     }
 
     &.drops-3 {
-        grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
     }
 
     &.drops-2 {
-        grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .game {
+  }
+
+  @media screen and (max-width: 1279px) {
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 0px;
+
+      display: flex !important;
     }
 
+    > div {
+      > div {
+        width: 100%;
+        flex-direction: row;
+      }
+    }
+    .seperator {
+      display: none;
+    }
+
+    .extras,
+    .left,
+    .sub-header {
+      justify-content: space-between !important;
+    }
+
+    .sub-header {
+      margin: 12px 0px;
+    }
+
+    .battle-info {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0px;
+    }
+  }
+}
+
+@media screen and (max-width: 728px) {
+  .drops-container {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .header {
+    .cases {
+      display: none !important;
+    }
   }
 }

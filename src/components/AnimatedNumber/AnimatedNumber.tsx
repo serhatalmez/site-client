@@ -11,17 +11,12 @@ import { useRef } from "react";
 type AnimatedCounterProps = {
   from: number;
   to: number;
-  animationOptions?: {
-    duration?: number;
-    ease?: string;
-  };
   decimalPlaces?: number; // Optional prop to control decimal places
 };
 
 const AnimatedCounter = ({
   from,
   to,
-  animationOptions,
   decimalPlaces = 2, // Default is 2 decimal places
 }: AnimatedCounterProps) => {
   const ref = useRef<HTMLSpanElement | null>(null);
@@ -43,10 +38,8 @@ const AnimatedCounter = ({
     }
 
     const controls = animate(from, to, {
-      duration: 10,
-      // @ts-ignore
-      ease: "easeOut",
-      ...animationOptions,
+      duration: 3,
+      ease: "easeInOut",
       onUpdate(value) {
         element.textContent = value.toFixed(decimalPlaces); // Ensure decimal places are applied during update
       },

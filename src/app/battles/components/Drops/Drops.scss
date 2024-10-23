@@ -23,4 +23,10 @@
       grid-column: 1 / -1;
     }
   }
+
+  @media screen and (max-width: 400px) {
+    .drops {
+      grid-template-columns: 1fr;
+    }
+  }
 }

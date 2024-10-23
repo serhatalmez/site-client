@@ -45,13 +45,15 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     selectedCases: ICreateBattleCase[],
     playerMode: EBattlePlayerMode,
     mode: EBattleMode,
-    goldenSpin: boolean
+    goldenSpin: boolean,
+    isPrivate: boolean
   ) => {
     const res = await createBattleDomain(
       selectedCases,
       playerMode,
       mode,
-      goldenSpin
+      goldenSpin,
+      isPrivate
     );
 
     return res.data;

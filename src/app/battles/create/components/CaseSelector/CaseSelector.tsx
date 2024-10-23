@@ -29,6 +29,7 @@ const CaseSelector = () => {
     getCases().then((cases) => {
       setCases(cases);
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

@@ -2,19 +2,18 @@ import { EBattlePlayerMode } from "./constants";
 
 interface ICaseSkin {
   id: number;
-  odds: number;
   ticketStart: number;
   ticketEnd: number;
   imageUrl: string;
   name: string;
   price: number;
-  rarity: string; // Add this line
+  odds: number;
+  rarity: string;
 }
 
 interface ICase {
   id: number;
   name: string;
-  description: string;
   imageUrl: string;
   price: number;
   type: string;
@@ -36,10 +35,11 @@ interface IBattleUser {
   avatar: string;
   drops: ICaseSkin[];
   xp: number;
+  isBot: boolean;
 }
 
 interface ICaseBattle {
-  id: number;
+  id: string;
   createdBy: string;
   gameId: number;
   playerMode: EBattlePlayerMode;
@@ -47,7 +47,6 @@ interface ICaseBattle {
   users: IBattleUser[];
   cases: ICase[];
   state: string;
-  currentRound: number;
   joinCost: number;
   createdAt: string;
   updatedAt: string;
@@ -62,4 +61,11 @@ interface ICaseBattleWinners {
   winningTeamUsers: string[];
 }
 
-export type { ICase, ICaseSkin, ICreateBattleCase, ICaseBattle, IBattleUser, ICaseBattleWinners };
+export type {
+  ICase,
+  ICaseSkin,
+  ICreateBattleCase,
+  ICaseBattle,
+  IBattleUser,
+  ICaseBattleWinners,
+};

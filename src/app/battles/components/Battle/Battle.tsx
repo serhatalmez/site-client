@@ -33,7 +33,7 @@ const Battle = ({ id }: { id: string }) => {
   // Update battle data callback
   const useUpdateBattle = useCallback(
     (updatedBattle: ICaseBattle) => {
-      if (updatedBattle.id === parseInt(id)) {
+      if (updatedBattle.id === id) {
         setBattle(updatedBattle);
       }
     },
@@ -119,12 +119,14 @@ const Battle = ({ id }: { id: string }) => {
       (roundTime) => elapsedTime() < roundTime
     );
     return round;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, useRoundTimings, elapsedTime]);
 
   // Calculate Elapsed time for current round
   const useRoundElapseTime = useMemo(() => {
     if (!battle || !useRoundTimings) return;
     return useRoundTimings[currentRound] - elapsedTime();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
 
   // Returns round duration for current round (important for gold spin)
@@ -136,6 +138,7 @@ const Battle = ({ id }: { id: string }) => {
         ? 0
         : useRoundTimings[currentRound - 1])
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
 
   // Returns current crate based on round
@@ -143,7 +146,7 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle || currentRound === -1) return null;
     let crateSequence = [];
     for (let crate of battle.cases) {
-        if (!crate.amount) continue;
+      if (!crate.amount) continue;
       for (let i = 0; i < crate.amount; i++) {
         crateSequence.push(crate);
       }
@@ -197,6 +200,7 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       socket.off("game:battles:update");
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, getBattle, useUpdateBattle]);
 
   // Update current round and isEnded based on 1000ms interval
@@ -224,20 +228,26 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       clearInterval(interval);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle]);
 
   useEffect(() => {
     if (!battle) return;
 
     console.log(battle);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEnded]);
 
-  const amountWon = ((id : string) => {
+  const amountWon = (id: string) => {
     if (!battle || !battle.winners) return;
-    const amount = battle?.winners.winningTeamUsers.find((userId) => userId === id) ? battle?.winners.amountPerPlayer : 0;
+    const amount = battle?.winners.winningTeamUsers.find(
+      (userId) => userId === id
+    )
+      ? battle?.winners.amountPerPlayer
+      : 0;
 
     return amount as number;
-  })
+  };
 
   return (
     <div className="battle">
@@ -322,11 +332,13 @@ const Battle = ({ id }: { id: string }) => {
             </span>
           </motion.div>
         ) : (
-          <div className="battle-info">{isEnded ? "FINISHED" : "PREPARING"}</div>
+          <div className="battle-info">
+            {isEnded ? "FINISHED" : "PREPARING"}
+          </div>
         )}
         <span>{battle?.mode}</span>
       </div>
-      <div className="info"></div>
+      {/*<div className="info"></div>*/}
       {/*Game*/}
       {battle && (
         <Game

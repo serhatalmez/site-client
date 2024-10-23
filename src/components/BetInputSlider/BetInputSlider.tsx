@@ -28,6 +28,7 @@ const InputSlider: React.FC<InputSliderProps> = ({
 
   useEffect(() => {
     adjustSliderColors(value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
   const adjustSliderColors = useCallback(

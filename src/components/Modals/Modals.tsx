@@ -5,6 +5,7 @@ import { EnableTwoFactor } from "@/components/Modals/EnableTwoFactor";
 import { VerifyTwoFactor } from "@/components/Modals/VerifyTwoFactor";
 import { OpenRewardCase } from "./OpenRewardCase";
 import { SelfBan } from "./SelfBan/SelfBan";
+import { CaseInspector } from "./CaseInspector/CaseInspector";
 
 import { Cashier } from "./Cashier";
 import { Crypto } from "./Crypto";
@@ -22,6 +23,7 @@ const Modals = () => {
       <Cashier />
       <Crypto />
       <MobileCart />
+      <CaseInspector />
     </>
   );
 };

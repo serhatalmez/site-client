@@ -75,6 +75,7 @@ const Game = () => {
     if (round.result) {
       spin(round.result);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round.result]);
 
   useEffect(() => {
@@ -83,6 +84,7 @@ const Game = () => {
     if (round.state === "PREPARATION") {
       controls.set({ x: -offset });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [history[0]]);
 
   return (
