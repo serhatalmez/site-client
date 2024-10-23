@@ -14,8 +14,11 @@
 
 .balance {
   padding: 0 10px;
-  background: linear-gradient(270deg, #4f484f 0%, rgba(79, 72, 79, 0) 100%);
-  border: 1px solid #4f484f;
+  background: rgba(52, 51, 72, 0.2);
+  border: 1px solid #4B4B4B;
+  .header-plus-button {
+    display: none;
+  }
 
   span {
     font-weight: 800;
@@ -234,13 +237,15 @@ header {
           border-radius: 4px;
           font-weight: bold;
           font-size: 13.5px;
-          height: 42px;
+          height: 44px;
 
           display: flex;
           align-items: center;
           justify-content: center;
           position: relative;
           overflow: hidden;
+          
+
         }
 
         .deposit-btn,
@@ -567,13 +572,25 @@ header {
       align-items: center;
       justify-content: center;
       border-radius: 4px;
-      padding: 6px 10px;
+      padding: 10px 10px;
       font-weight: bold;
       white-space: nowrap;
+
+      .header-plus-button {
+        display: block;
+        margin-left: 8px;
+        background: $primaryColor;
+        background: linear-gradient(135deg, $primaryColor 0%, #ffdea1 100%);
+        border-radius: 2px;
+        cursor: pointer;
+        svg {
+          fill: #000000;
+          padding: 6px !important;
+          margin: 0 !important;
+        }
+      }
     }
   }
-
-  .mobile-only img {}
 
   .mobile-only img.textt {
     height: 17px;

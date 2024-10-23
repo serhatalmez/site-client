@@ -137,6 +137,10 @@ body {
     &:has(.scoped-class-games-plinko) {
       padding: 0 !important;
     }
+
+    &:has(.scoped-class-games-roulette) {
+      padding: 0px 20px 0px 20px !important;
+    }
   }
 
   .router-content::-webkit-scrollbar {

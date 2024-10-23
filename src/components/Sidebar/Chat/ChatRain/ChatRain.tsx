@@ -20,9 +20,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
 
   useEffect(() => {
-    if (rain.entries.length > 0 && !playerJoined && me) {
+    if(rain.entries && rain.entries.length > 0 && !playerJoined && me) {
       rain.entries.includes(me.id) && setPlayerJoined(true);
-
     } else {
       setPlayerJoined(false);
     }

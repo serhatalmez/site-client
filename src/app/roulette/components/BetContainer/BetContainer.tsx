@@ -21,9 +21,10 @@ import "@/app/roulette/components/BetContainer/BetContainer.scss";
 import { BetItem } from "@/components/BetItem/BetItem";
 import { numberToColor } from "@/utils/numberToColor";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
+import { Header } from "../Header";
 
 const BetContainer = () => {
-  const { me } = useAppContext();
+  const { me, isMobile } = useAppContext();
   const { round, placeBet, betAmount } = useRouletteContext();
 
   const [winningColor, setWinningColor] = useState<string>("");
@@ -91,6 +92,73 @@ const BetContainer = () => {
                 <div className={`bet-all bet-${color.toLowerCase()}`}></div>
               </Button>
 
+              {!isMobile && (
+                <div key={`bets-container-${lowerColor}`}>
+                  <div className="mini-title">
+                    <div className="title-label">
+                      <Image
+                        width={20}
+                        height={20}
+                        src={`/assets/img/games/roulette/${lowerColor}-count.svg`}
+                        alt={`${lowerColor} count`}
+                      />
+                      <span className={`bet-color-${lowerColor}`}>
+                        {color} BETS
+                      </span>
+                    </div>
+                    <div className="amount">
+                      <span className="gradient-primary">
+                        <BetAnimatedNumber
+                          value={calculateColorTotalAmount(color)}
+                        />
+                      </span>
+                      <Image
+                        width={12}
+                        height={12}
+                        src="/assets/img/app/chips.svg"
+                        alt="Chips"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="bets">
+                    {getBetsWithColor(color).length === 0 &&
+                      round.state === "PREPARATION" && <Loader />}
+
+                    {getBetsWithColor(color).map((bet) => (
+                      <BetItem
+                        key={`bet-${color}-${bet.id}`}
+                        bet={bet}
+                        finalized={round.state === ERouletteStates.FINISHED}
+                        blink={round.state === ERouletteStates.FINISHED}
+                        mine={
+                          bet.isAnon
+                            ? bet.id === generateSha256Hash(me?.id ?? "")
+                            : bet.id === me?.id
+                        }
+                        multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
+                        won={
+                          round.state === ERouletteStates.FINISHED
+                            ? numberToColor(round.result || 0).toUpperCase() ===
+                            color.toUpperCase()
+                            : false
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {isMobile && <Header />}
+      {isMobile && (
+        <div>
+          {Object.values(ERouletteColors).map((color) => {
+            const lowerColor = color.toLowerCase();
+
+            return (
               <div key={`bets-container-${lowerColor}`}>
                 <div className="mini-title">
                   <div className="title-label">
@@ -138,17 +206,17 @@ const BetContainer = () => {
                       won={
                         round.state === ERouletteStates.FINISHED
                           ? numberToColor(round.result || 0).toUpperCase() ===
-                            color.toUpperCase()
+                          color.toUpperCase()
                           : false
                       }
                     />
                   ))}
                 </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            )
+          })}
+        </div>
+      )}
     </div>
   );
 };

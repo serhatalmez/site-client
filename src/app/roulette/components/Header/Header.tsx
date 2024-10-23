@@ -63,9 +63,8 @@ const Header = () => {
         {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll roll-${rollToColor(entry)} ${
-              index === history.length - 1 ? "bright" : ""
-            }`}
+            className={`roll roll-${rollToColor(entry)} ${index === history.length - 1 ? "bright" : ""
+              }`}
           >
             <Image
               width={isMobile ? 10 : 16}
@@ -79,6 +78,7 @@ const Header = () => {
           </div>
         ))}
       </div>
+
 
       <div className="count-area">
         {Object.values(ERouletteColors).map((color, index) => (
