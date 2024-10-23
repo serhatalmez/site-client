@@ -7,6 +7,8 @@ interface ICaseSkin {
   imageUrl: string;
   name: string;
   price: number;
+  odds: number;
+  rarity: string;
 }
 
 interface ICase {

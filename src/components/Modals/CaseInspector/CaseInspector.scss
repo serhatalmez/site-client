@@ -1,0 +1,46 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-modal-case-inspector {
+  .m-modal-container {
+    max-width: 784px;
+
+    top: 50%;
+
+    background: $bgSecondaryColor;
+    background-size: contain;
+
+    .wrap {
+      overflow: initial;
+    }
+  }
+  .case-inspector-header {
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+
+    > img {
+      //margin-left: 16px;
+    }
+
+    .case-inspector-header-info {
+      display: flex;
+      gap: 8px;
+      color: $mainFontColor;
+      font-size: 18px;
+
+      .price {
+        font-weight: 700;
+        font-size: 16px;
+      }
+    }
+
+  }
+    .case-inspector-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      padding: 16px;
+      gap: 16px;
+      overflow-y: scroll;
+      max-height: 500px;
+    }
+}

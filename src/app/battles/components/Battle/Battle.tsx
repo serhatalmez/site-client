@@ -332,7 +332,7 @@ const Battle = ({ id }: { id: string }) => {
         )}
         <span>{battle?.mode}</span>
       </div>
-      <div className="info"></div>
+      {/*<div className="info"></div>*/}
       {/*Game*/}
       {battle && (
         <Game

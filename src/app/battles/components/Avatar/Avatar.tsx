@@ -15,7 +15,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, type, total_won }) => {
   total_won = total_won || "0.00";
 
   return (
-    <div className={`avatar-holder ${type}`}>
+    <div className={`spinner-avatar-holder ${type}`}>
       {user ? (
         <>
           <div>

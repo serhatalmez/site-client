@@ -48,8 +48,8 @@ type ISpinnerProps = {
   roundDuration: number;
   goldenSpin: boolean;
   drops: ICaseSkin[];
+  type?: string;
   amountWon: (id: string) => number | undefined;
-  type: string;
 };
 
 const activateItems = 15;
@@ -102,19 +102,29 @@ const Spinner: React.FC<ISpinnerProps> = ({
   dropSound.volume = 0.1;
 
   // const controls = useAnimation();
-  const { joinBattle, callBots } = useBattleContext();
 
-  if (!user?.displayName) user = undefined;
-
-  const isPreparing = state === "PREPARING";
+  let joinBattle: (arg0: string, arg1: number) => Promise<any>,
+    callBots: (arg0: string) => Promise<any>;
+  if (type !== "normal") {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    ({ joinBattle, callBots } = useBattleContext());
+  }
 
   const onJoinOrCallBots = () => {
+    if (type === "normal") {
+      return; // Disable the functionality for "normal" type
+    }
+
     if (isSelf) {
       callBots(battleId).then((r) => console.log(r));
     } else {
       joinBattle(battleId, seat).then((r) => console.log(r));
     }
   };
+
+  if (!user?.displayName) user = undefined;
+
+  const isPreparing = state === "PREPARING";
 
   const useGenerateItems = useMemo(() => {
     if (currentRound === -1 || !currentCrate || !user || !winning_item) return;
@@ -271,7 +281,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           : useSpinnerElapsedTime / 1000 - 3,
     });
 
-    animation.then(() => {});
+    // animation.then(() => {});
     setTimeout(
       () => {
         setWinningItem(winning_item);
@@ -307,6 +317,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
     duration: 3, // Animates over 5 seconds
     ease: "easeInOut", // Smooth easing function
   };
+
+  useEffect(() => {
+    console.log(winning_item, "winning_item");
+    console.log(user, "user");
+  }, [winning_item, user]);
 
   return (
     <div
@@ -373,9 +388,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
-                        className="item-img"
-                        width={172}
-                        height={110}
+                        className={`${item.name !== "GOLD" && "item-img"}`}
+                        width={item.name === "GOLD" ? 72 : 172}
+                        height={item.name === "GOLD" ? 72 : 110}
                       />
                       <Image
                         src="/assets/img/games/battles/icon.svg"
@@ -403,6 +418,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         </span>
                       </motion.div>
                     )}
+                  {item.name === "GOLD" && item.id !== winningItem?.id && (
+                    <div className={"chip-price gradient-primary"}>
+                      {item.price}
+                    </div>
+                  )}
                 </div>
               ))}
           </motion.div>
@@ -450,6 +470,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
         src={`/assets/img/games/battles/${
           user && state !== "FINISHED"
             ? "spinner-highlight-ready.png"
+            : useIsEnded
+            ? amountWon(user?.id ?? "") === 0
+              ? "spinner-highlight-lost.png"
+              : "spinner-highlight-ready.png"
             : "spinner-highlight.png"
         }`}
         alt="Spinner Highlight"

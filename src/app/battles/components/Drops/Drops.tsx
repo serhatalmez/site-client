@@ -25,13 +25,14 @@ const Drops = ({
   const won = useMemo(() => {
     if (!user || !drops ) return [0];
     let wonacc = 0;
+
     drops.forEach((drop, index) => {
-      if (index - 1 < currentCrate) {
+      if (index - 1 < (ended ? drops.length : currentCrate)) {
         wonacc += drop.price;
       }
     });
     return [wonacc.toFixed(2)];
-  }, [currentCrate, user]);
+  }, [currentCrate, user, ended]);
 
   useEffect(() => {
     // console.log(drops);
@@ -56,7 +57,6 @@ const Drops = ({
               : ended && drops
               ? drops[index]
               : undefined;
-          // user && index - 1 < currentCrate ? drops[index] : undefined;
 
           return (
             <React.Fragment key={`item-card-${index}`}>

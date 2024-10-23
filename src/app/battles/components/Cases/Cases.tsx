@@ -3,12 +3,22 @@ import Image from "next/image";
 import { ICase } from "@/features/battles/types";
 import "@/app/battles/components/Cases/Cases.scss";
 import { motion } from "framer-motion";
+import {EModalType} from "@/contexts/ModalContext/constants";
+import {useModalContext} from "@/contexts/ModalContext";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
+    const { toggleModal } = useModalContext();
+
     let cumulativeIndex = 0
     useEffect(() => {
         console.log(cases);
     }, [cases]);
+
+    const viewCase = (crate: ICase) => {
+        // console.log(crate);
+        toggleModal(EModalType.CASE_INSPECTOR, "open", { crate });
+    }
+
     return (
         <div className="cases">
             {selector && (
@@ -34,6 +44,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                                 <div
                                     className={`scoped-case ${isActive ? "active" : ""}`}
                                     key={`case-${index}-${subIndex}`}
+                                    onClick={() => viewCase(battleCase)}
                                 >
                                     <Image
                                         src={battleCase.imageUrl}
