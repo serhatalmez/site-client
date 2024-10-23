@@ -159,7 +159,6 @@ export {
   setLockWithdrawUser,
   creditPrizeRain,
   sendMessageAsSystem,
-  fetchAllUsers,
   getStaticsByTime,
   getAllStaticsByTime,
   fetchDataFromUserName,
