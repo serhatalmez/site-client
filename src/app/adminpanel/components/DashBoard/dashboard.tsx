@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useAdminContext } from "@/contexts/AdminPanelContext";
-import "./Dashboard.scss";
+import "@/app/adminpanel/components/DashBoard/dashboard.scss";
 import {
   ICashierTransaction,
   IGameTransaction,
 } from "@/contexts/ProfileContext/types";
 import { IUser } from "@/features/user/types";
 import Image from "next/image";
+import OwnerDashBoard from "../OwnerDashBoard/ownerdashboard";
 
 const Dashboard: React.FC = () => {
   const {
@@ -19,7 +20,9 @@ const Dashboard: React.FC = () => {
     onSetLockWithdrawUser,
     onCreditPrizeRain,
     onSendMessageAsSystem,
+    isOwner,
   } = useAdminContext();
+
   const [users, setUsers] = useState<IUser[]>([]);
   const [selectedUser, setSelectedUser] = useState<IUser | null>(null);
   const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
@@ -188,8 +191,14 @@ const Dashboard: React.FC = () => {
   };
   return (
     <div className="dashboard">
+      {isOwner && (
+        <div className="owner-dashboard">
+          <OwnerDashBoard />
+        </div>
+      )}
       <div className="dashboard-card">
         <h1 className="dashboard-title">Admin Dashboard</h1>
+
         <div className="user-selection">
           <div className="custom-select">
             <input

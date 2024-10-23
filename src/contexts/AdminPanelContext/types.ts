@@ -1,5 +1,10 @@
 import { IUser } from "@/features/user/types";
 import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
+import {
+  EActivityPeriod,
+  EActivitySubType,
+  EActivityType,
+} from "@/features/adminPanel/types";
 
 interface IAdminContextProps {
   onFetchAllUsers: () => Promise<IUser[]>;
@@ -38,6 +43,23 @@ interface IAdminContextProps {
   ) => void;
   onCreditPrizeRain: (amount: number) => void;
   onSendMessageAsSystem: (message: string, room: string) => void;
+  onFetchStaticsByTime: (
+    type: EActivityType,
+    timeKey: string,
+    period: EActivityPeriod,
+    subType?: EActivitySubType
+  ) => Promise<{
+    success: boolean;
+    data: {
+      type: string;
+      subType?: string;
+      timeKey: string;
+      period: string;
+      value: number;
+    };
+  }>;
+  onFetchAllStaticsByTime: (timeKey: string, period: EActivityPeriod) => void;
+  isOwner: boolean;
 }
 
 export type { IAdminContextProps };

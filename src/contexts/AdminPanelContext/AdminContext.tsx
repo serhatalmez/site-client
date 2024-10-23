@@ -12,6 +12,8 @@ import {
   fetchCashierTransactionsFromUser,
   fetchDataFromUser,
   fetchGameTransactionsFromUser,
+  getAllStaticsByTime,
+  getStaticsByTime,
   sendMessageAsSystem,
   setBanUser,
   setLockWithdrawUser,
@@ -19,11 +21,17 @@ import {
 } from "@/features/adminPanel/domain";
 import { IUser } from "@/features/user/types";
 import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
+import { get } from "http";
+import {
+  EActivityPeriod,
+  EActivitySubType,
+  EActivityType,
+} from "@/features/adminPanel/types";
 
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
 const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const { isStaff } = useAppContext();
+  const { isStaff, isOwner } = useAppContext();
 
   const onFetchAllUsers = useCallback(async (): Promise<IUser[]> => {
     return await fetchAllUsers();
@@ -101,10 +109,50 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     sendMessageAsSystem(message, room);
   }, []);
 
+  const onFetchStaticsByTime = useCallback(
+    async (
+      type: EActivityType,
+      timeKey: string,
+      period: EActivityPeriod,
+      subType?: EActivitySubType
+    ): Promise<{
+      success: boolean;
+      data: {
+        type: EActivityType;
+        subType?: string;
+        timeKey: string;
+        period: EActivityPeriod;
+        value: number;
+      };
+    }> => {
+      if (isOwner) {
+        return await getStaticsByTime(type, timeKey, period, subType);
+      }
+      return {
+        success: false,
+        data: {
+          type: EActivityType.GAMES,
+          timeKey: "",
+          period: EActivityPeriod.HOURLY,
+          value: 0,
+        },
+      };
+    },
+    [isOwner]
+  );
+
+  const onFetchAllStaticsByTime = (
+    timeKey: string,
+    period: EActivityPeriod
+  ) => {
+    if (isOwner) {
+      getAllStaticsByTime(timeKey, period);
+    }
+  };
+
   if (!isStaff) {
     return <>{children}</>;
   }
-
   return (
     <AdminContext.Provider
       value={{
@@ -118,6 +166,9 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
         onSetLockWithdrawUser,
         onCreditPrizeRain,
         onSendMessageAsSystem,
+        onFetchStaticsByTime,
+        onFetchAllStaticsByTime,
+        isOwner,
       }}
     >
       {children}
