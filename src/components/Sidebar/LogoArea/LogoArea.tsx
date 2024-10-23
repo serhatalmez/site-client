@@ -11,10 +11,14 @@ const LogoArea = () => {
   };
 
   return (
-    <div className="logo-area" onClick={goToHome}>
-      <Image src="/assets/logo.svg" alt="Logo" width={240} height={100} />
-    </div>
+      <div className="logo-area" onClick={goToHome}>
+        <div className="loading-icon">
+          <div className="sprite-animation">
+          </div>
+        </div>
+        <Image src="/assets/logo.svg" alt="Logo" width={240} height={100} />
+      </div>
   );
 };
 
-export { LogoArea };
+export {LogoArea};

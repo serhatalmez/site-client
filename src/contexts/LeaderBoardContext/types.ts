@@ -1,0 +1,68 @@
+import { LevelInfo } from "@/types/Level";
+
+interface LeaderboardEntry {
+  userId: string;
+  displayName: string;
+  avatar: string;
+  xp: number | null;
+  totalWager: number;
+  currentLevel: LevelInfo;
+  isAnon: boolean;
+}
+
+interface LeaderboardRaffleEntry {
+  userId: string;
+  tickets: number;
+  totalWageredDuring: number;
+  user: {
+    displayName: string;
+    avatar: string;
+    xp: number;
+    currentLevel: LevelInfo;
+    isAnon: boolean;
+  };
+}
+
+interface Leaderboard {
+  lastUpdated: string;
+  entries: LeaderboardEntry[];
+  endDate: string;
+  prize: number;
+  name: string;
+}
+
+interface LeaderboardRaffle {
+  lastUpdated: string;
+  entries: LeaderboardRaffleEntry[];
+  endDate: string;
+  prize: number;
+}
+
+interface LeaderboardContextType {
+  leaderboard: Leaderboard | LeaderboardRaffle | null;
+  fetchRegularLeaderboard: () => void;
+  fetchRaffleBoard: () => void;
+  fetchTicketInfo: () => void;
+  isRaffle: boolean;
+  isTicketScreen: boolean;
+  toggleTicketScreen: () => void;
+  ticketInfo: TicketInfo | null;
+  endDate: string;
+  loading: boolean;
+}
+
+interface TicketInfo {
+  tickets: number;
+  amountWagered: number;
+  position: number | null;
+  endDate: string | undefined;
+}
+
+export type {
+  Leaderboard,
+  LeaderboardEntry,
+  LeaderboardContextType,
+  LeaderboardRaffleEntry,
+  LeaderboardRaffle,
+  TicketInfo,
+};

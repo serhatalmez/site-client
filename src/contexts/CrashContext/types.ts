@@ -14,8 +14,8 @@ interface ICrashContextProps {
   history: number[];
   betAmount: number;
   setBetAmount: (amount: number) => void;
-  autoCashOut: number;
-  setAutoCashOut: (amount: number) => void;
+  autoCashOut: number | null;
+  setAutoCashOut: (amount: number | null) => void;
   placeBet: () => Promise<void>;
   cashOut: () => Promise<void>;
 }

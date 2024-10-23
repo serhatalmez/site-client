@@ -9,7 +9,7 @@ const getChatMessages = async (room: EChatRoom) => {
 };
 
 const sendChatMessage = async (room: EChatRoom, message: string) => {
-  return await api.post<IChatMessage>(`/chat/${room}`, { message });
+  return await api.post<IChatMessage>(`/chat`, { room, message });
 };
 
 export { getChatMessages, sendChatMessage };

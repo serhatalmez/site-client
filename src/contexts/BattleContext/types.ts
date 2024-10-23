@@ -1,0 +1,29 @@
+import {
+  ICase,
+  ICaseBattle,
+  ICreateBattleCase,
+} from "@/features/battles/types";
+import { Dispatch, SetStateAction } from "react";
+
+import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+
+interface IBattleContextProps {
+  selectedCases: ICase[];
+  setSelectedCases: Dispatch<SetStateAction<ICase[]>>;
+  getCases: () => Promise<ICase[]>;
+  createBattle: (
+    selectedCases: ICreateBattleCase[],
+    playerMode: EBattlePlayerMode,
+    mode: EBattleMode,
+    goldenSpin: boolean,
+    isPrivate: boolean
+  ) => Promise<{
+    id: string;
+  }>;
+  getActiveBattles: () => Promise<ICaseBattle[]>;
+  getBattle: (id: string) => Promise<ICaseBattle | null>;
+  joinBattle: (id: string, seat: number) => Promise<void>;
+  callBots: (id: string) => Promise<void>;
+}
+
+export type { IBattleContextProps };

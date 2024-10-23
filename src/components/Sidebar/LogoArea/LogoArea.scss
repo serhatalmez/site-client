@@ -3,7 +3,6 @@
 .logo-area {
   display: flex;
   align-items: center;
-  position: relative;
   z-index: 100;
   cursor: pointer;
   font-size: 40px;
@@ -13,5 +12,39 @@
 
   .logo-icon {
     margin-right: 5px;
+  }
+
+  > img {
+    width: 200px;
+    height: 40px;
+    margin-left: 52px;
+  }
+
+  .loading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: absolute;
+    left: 0;
+
+    .sprite-animation {
+      width: 160px;
+      height: 160px;
+      background-image: url("/assets/img/app/icon-sprite.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: play-sprite 5s steps(120) infinite;
+      transform: scale(0.5);
+    }
+  }
+
+  @keyframes play-sprite {
+    0% {
+      background-position-x: 0;
+    }
+    100% {
+      background-position-x: -17920px;
+    }
   }
 }

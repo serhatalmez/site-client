@@ -1,0 +1,13 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-pages-games-plinko-game {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-pages-games-plinko-game {
+    flex-direction: column;
+  }
+}

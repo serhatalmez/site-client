@@ -8,6 +8,7 @@ import { LevelArea } from "@/components/LevelArea";
 import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 
 import { commafy } from "@/utils/commafy";
+import { ICrashBet } from "@/features/crash/types";
 
 const BetItem = ({
   bet,
@@ -18,10 +19,6 @@ const BetItem = ({
   multiplier,
   disableLevels = false,
 }: BetItemProps) => {
-  const getLevelByExp = (xp: number): number => {
-    return Math.floor(xp / 1000);
-  };
-
   return (
     <div
       className={`bet-item ${mine ? "my-bet-item" : ""} ${
@@ -36,7 +33,7 @@ const BetItem = ({
           className="avatar"
           alt="User Avatar"
         />
-        {!disableLevels && <LevelArea level={getLevelByExp(bet.xp)} />}
+        {!disableLevels && <LevelArea level={bet.currentLevel.Level} />}
         <div className="name">{bet.displayName}</div>
       </div>
       <div className="amount">
@@ -51,7 +48,7 @@ const BetItem = ({
         ) : (
           <span className={won ? "color-green" : "color-red"}>
             {won ? "+" : "-"}
-            {commafy(won ? Math.floor(bet.amount * multiplier) : 0)}
+            {commafy(won ? bet.amount * multiplier : 0)}
           </span>
         )}
         <Image
@@ -66,7 +63,7 @@ const BetItem = ({
 };
 
 interface BetItemProps {
-  bet: IRouletteBet;
+  bet: IRouletteBet | ICrashBet;
   mine: boolean;
   finalized: boolean;
   won: boolean;

@@ -1,0 +1,87 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-pages-affiliates-leveldata {
+    margin-top: 27px;
+    width: 100%;
+
+    .next-level-requirement {
+        color: white;
+        width: 100%;
+        text-align: center;
+        font-weight: bold;
+        font-size: 11px;
+        margin-top: 16px;
+    }
+
+    .tiers {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 16px;
+
+        .tier-area {
+            width: 45px;
+            text-align: center;
+
+            span {
+                font-weight: 800;
+                font-size: 11px;
+                line-height: 11px;
+                color: $mainFontColor;
+            }
+        }
+    }
+
+    .progressbar {
+        width: 100%;
+        padding: 4px;
+        background: #03071B;
+        border-radius: 8px;
+        border: 1px solid $primaryColor;
+
+        &.gradient-border::after {
+            border-radius: 8px !important;
+        }
+
+        position: relative;
+
+        .track {
+            background: linear-gradient(270deg, #f6c358 0%, #ffe2a6 100%), #f6c358;
+            height: 2px;
+        }
+    }
+
+    .progressbar-ticks {
+        padding: 0px 1px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        .wrap {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tick {
+            width: 1px;
+            height: 100%;
+            position: relative;
+
+            .tick-indicator {
+                width: 1px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                background: #2E376B;
+                height: 26px;
+                transform: translateY(-50%);
+
+                &.selected {
+                    background: $primaryColor;
+                }
+            }
+        }
+    }
+}

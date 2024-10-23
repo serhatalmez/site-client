@@ -1,37 +1,71 @@
-interface IBattle {
-    id: number;
-    users: { avatar: string, display_name: string, xp: number }[];
-    currentCase: number;
-    cases: IBattleCase[];
-    joinCost: number;
-    type: string;
-    date: string;
+import { EBattlePlayerMode } from "./constants";
+
+interface ICaseSkin {
+  id: number;
+  ticketStart: number;
+  ticketEnd: number;
+  imageUrl: string;
+  name: string;
+  price: number;
+  odds: number;
+  rarity: string;
 }
 
-interface IBattleJoin {
-    success: boolean;
-    data: {
-        id: number;
-    };
+interface ICase {
+  id: number;
+  name: string;
+  imageUrl: string;
+  price: number;
+  type: string;
+  createdAt: string;
+  updatedAt: string;
+  items: ICaseSkin[];
+  amount?: number;
+  rarity?: string;
 }
 
-interface IBattleCase {
-    id: string;
-    image: string;
-    amount: number;
+interface ICreateBattleCase {
+  id: number;
+  amount: number;
 }
 
 interface IBattleUser {
-    avatar: string;
-    display_name: string;
-    xp: number;
-    total_won: number;
+  id: string;
+  displayName: string;
+  avatar: string;
+  drops: ICaseSkin[];
+  xp: number;
+  isBot: boolean;
 }
 
-interface IBattleItems {
-    name: string;
-    image: string;
-    price: number;
+interface ICaseBattle {
+  id: string;
+  createdBy: string;
+  gameId: number;
+  playerMode: EBattlePlayerMode;
+  mode: string;
+  users: IBattleUser[];
+  cases: ICase[];
+  state: string;
+  joinCost: number;
+  createdAt: string;
+  updatedAt: string;
+  timestampCreatedAt: number;
+  goldenSpin: boolean;
+  eosBlockId: number;
+  winners: ICaseBattleWinners;
 }
 
-export { IBattle, IBattleJoin, IBattleCase, IBattleItems, IBattleUser };
+interface ICaseBattleWinners {
+  amountPerPlayer: number;
+  winningTeamUsers: string[];
+}
+
+export type {
+  ICase,
+  ICaseSkin,
+  ICreateBattleCase,
+  ICaseBattle,
+  IBattleUser,
+  ICaseBattleWinners,
+};

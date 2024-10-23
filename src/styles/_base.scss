@@ -17,19 +17,30 @@ html {
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: url(~/public/assets/img/app/bg.png);
+    background-image: url(https://cdn.csgold.bet/assets/img/app/bg.png);
     mix-blend-mode: luminosity;
     background-size: cover;
     pointer-events: none;
     z-index: -999;
   }
+
+}
+
+
+.layout-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
 }
 
 body {
   background: transparent;
   font-weight: 600;
-
+  width: 100%;
+  height: 100%;
   overflow: hidden !important;
+  font-family: var(--font-family);
 }
 
 * {
@@ -41,11 +52,13 @@ body {
 }
 
 #app {
-  font-family: "Montserrat", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
 }
 
 .router-content {
@@ -101,7 +114,7 @@ body {
   //transform: translateY(50%);
 }
 
-// responsive design done by hxtnv.#2260
+//// responsive design done by hxtnv.#2260
 @media (max-width: $screen-toggle-mobile) {
   .router-content {
     left: 0;
@@ -111,6 +124,23 @@ body {
     height: calc(100% - 87px);
     z-index: 100;
     user-select: all !important;
+
+    // router-content that has children "scode" class
+    &:has(.scoped-class-pages-games-crash) {
+      padding: 0 !important;
+    }
+
+    &:has(.scoped-class-pages-player-affiliates) {
+      padding: 20px 0 20px 0 !important;
+    }
+
+    &:has(.scoped-class-games-plinko) {
+      padding: 0 !important;
+    }
+
+    &:has(.scoped-class-games-roulette) {
+      padding: 0px 20px 0px 20px !important;
+    }
   }
 
   .router-content::-webkit-scrollbar {
@@ -128,7 +158,69 @@ body {
 
 @media (max-width: $screen-toggle-mobile) and (orientation: landscape) {
   .router-content {
-    top: 0 !important;
     height: 100% !important;
   }
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  cursor: pointer;
+  outline: none;
+  border-radius: 15px;
+  height: 6px;
+  background: #F6C258;
+}
+
+.slider::-webkit-slider-thumb,
+.slider::-webkit-range-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 15px;
+  width: 15px;
+  background-color: #F6C258;
+  border-radius: 50%;
+  border: none;
+  transition: .2s ease-in-out;
+}
+
+
+.slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 10px #F6C2580F
+}
+
+.slider:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 13px #F6C25840
+}
+
+.slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 13px #F6C25840
+}
+
+.slider::-moz-range-thumb:hover {
+  box-shadow: 0 0 0 10px #F6C2580F
+}
+
+.slider:active::-moz-range-thumb {
+  box-shadow: 0 0 0 13px #F6C25840
+}
+
+.slider:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 13px #F6C25840
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 16px;
+  margin: 0;
+  border-radius: 16px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
 }

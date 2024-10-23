@@ -14,6 +14,7 @@ const Modal = ({
   children,
   title,
   className,
+  showHeader = true,
 }: ModalProps) => {
   return (
     <Transition appear show={isOpen} as={Fragment}>
@@ -26,29 +27,31 @@ const Modal = ({
         <div className="alpha" onClick={onClickOutsideFunction}>
           <DialogPanel className="m-modal-container gradient-border">
             <div className="wrap">
-              <div className="wrapper-top">
-                <span className="title">{title}</span>
-                {!disableXButton && (
-                  <Button
-                    type="button"
-                    className="btn-close"
-                    onClick={() => {
-                      if (!onClickOutsideFunction) {
-                        onClose();
-                      } else {
-                        onClickOutsideFunction();
-                      }
-                    }}
-                  >
-                    <Image
-                      width={16}
-                      height={16}
-                      src="/assets/img/app/x.svg"
-                      alt="Close"
-                    />
-                  </Button>
-                )}
-              </div>
+              {showHeader && (
+                <div className="wrapper-top">
+                  <span className="title">{title}</span>
+                  {!disableXButton && (
+                    <Button
+                      type="button"
+                      className="btn-close"
+                      onClick={() => {
+                        if (!onClickOutsideFunction) {
+                          onClose();
+                        } else {
+                          onClickOutsideFunction();
+                        }
+                      }}
+                    >
+                      <Image
+                        width={16}
+                        height={16}
+                        src="/assets/img/app/x.svg"
+                        alt="Close"
+                      />
+                    </Button>
+                  )}
+                </div>
+              )}
 
               <div id="modal-content" className="m-modal-content">
                 {children}
@@ -69,6 +72,7 @@ interface ModalProps {
   title?: string;
   children: React.ReactNode;
   className?: string;
+  showHeader?: boolean;
 }
 
 export { Modal };

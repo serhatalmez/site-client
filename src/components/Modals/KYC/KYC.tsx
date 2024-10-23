@@ -1,29 +1,28 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 
 import { Modal } from "@/components/Modal";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
-import { useAppContext } from "@/contexts/AppContext";
 import SumsubWebSdk from "@sumsub/websdk-react";
 
 import "@/components/Modals/KYC/KYC.scss";
 
 const KYC = () => {
-  const { openedModals, toggleModal, sumsubToken } = useAppContext();
-  
-  if (!sumsubToken) {
-    return null;
-  }
+  const { openedModals, toggleModal, data } = useModalContext();
 
   return (
     <Modal
-      className="scoped-class-modal-player-profile"
-      isOpen={openedModals["KYC"] === true}
-      onClose={() => toggleModal("KYC", "close")}
+      className="scoped-class-modal-verify-kyc"
+      isOpen={openedModals.KYC === true}
+      onClose={() => toggleModal(EModalType.KYC, "close")}
     >
       <SumsubWebSdk
-        accessToken={sumsubToken}
+        accessToken={data.KYC.token}
+        testEnv={true}
+        className="sumsub"
         expirationHandler={() => {
           console.log("Token expired");
         }}

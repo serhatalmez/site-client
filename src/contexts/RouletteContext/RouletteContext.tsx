@@ -1,11 +1,9 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
-
-import { useAppContext } from "@/contexts/AppContext/AppContext";
 
 import {
   ERouletteColors,
@@ -20,37 +18,15 @@ import {
   IRoundPreparation,
 } from "@/features/roulette/types";
 
-import socket from "@/config/socket";
-
-const RouletteContext = createContext<IRouletteContextProps>({
-  round: {
-    id: 0,
-    state: ERouletteStates.PREPARATION,
-    result: null,
-    wobble: 0,
-    bets: {
-      [ERouletteColors.RED]: {},
-      [ERouletteColors.BLACK]: {},
-      [ERouletteColors.GOLD]: {},
-    },
-  },
-  startingAt: 0,
-  history: [],
-  counts: {
-    [ERouletteColors.RED]: 0,
-    [ERouletteColors.BLACK]: 0,
-    [ERouletteColors.GOLD]: 0,
-  },
-  betAmount: 0,
-  setBetAmount: () => {},
-  placeBet: () => {},
-});
+const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
 const RouletteContextProvider = ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
+  const { socket } = useSocketContext();
+
   const [round, setRound] = useState<IRouletteRound>({
     id: 0,
     state: ERouletteStates.PREPARATION,
@@ -62,6 +38,7 @@ const RouletteContextProvider = ({
       [ERouletteColors.GOLD]: {},
     },
   });
+
   const [startingAt, setStartingAt] = useState<number>(0);
   const [history, setHistory] = useState<number[]>([]);
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
@@ -69,6 +46,7 @@ const RouletteContextProvider = ({
     [ERouletteColors.BLACK]: 0,
     [ERouletteColors.GOLD]: 0,
   });
+
   const [betAmount, setBetAmount] = useState<number>(0);
 
   const handleLastRoundInfo = ({
@@ -84,8 +62,6 @@ const RouletteContextProvider = ({
     setCounts(counts);
     setStartingAt((timestamp + 15) * 1000);
 
-    console.log('context', roundId)
-
     setRound((prev) => ({
       ...prev,
       id: roundId,
@@ -93,7 +69,7 @@ const RouletteContextProvider = ({
     }));
 
     const currentTime = Date.now();
-    const timeElapsed = currentTime - startingAt;
+    const timeElapsed = currentTime - (timestamp + 15) * 1000;
 
     if (isFinished) {
       setRound((prev) => ({
@@ -102,8 +78,6 @@ const RouletteContextProvider = ({
         state: ERouletteStates.SPINNING,
         result: last10Rolls[0],
       }));
-
-      // $refs.game.spin(last10Rolls[0], wobble, timeElapsed);
 
       setTimeout(() => {
         setRound((prev) => ({
@@ -132,30 +106,17 @@ const RouletteContextProvider = ({
     }));
   };
 
-  const handlePushBet = ({
-    id,
-    color,
-    amount,
-    avatar,
-    displayName,
-    xp,
-  }: IRouletteBet) => {
-    const _round = { ...round };
-
-    if (!_round.bets[color][id]) {
-      _round.bets[color][id] = {
-        id,
-        color,
-        amount,
-        avatar,
-        displayName,
-        xp,
-      };
-    } else {
-      _round.bets[color][id].amount += amount;
-    }
-
-    setRound(_round);
+  const handlePushBet = (bet: IRouletteBet) => {
+    setRound((prev) => ({
+      ...prev,
+      bets: {
+        ...prev.bets,
+        [bet.color]: {
+          ...prev.bets[bet.color],
+          [bet.id]: bet,
+        },
+      },
+    }));
   };
 
   const handleEndRound = ({
@@ -171,8 +132,6 @@ const RouletteContextProvider = ({
       state: ERouletteStates.SPINNING,
       result: last10Rolls[0],
     }));
-
-    // this.$refs.game.spin(last10Rolls[0], wobble);
 
     setTimeout(() => {
       setHistory(last10Rolls);
@@ -197,7 +156,7 @@ const RouletteContextProvider = ({
       socket.off("game:roulette:pushBet", handlePushBet);
       socket.off("game:roulette:endRound", handleEndRound);
     };
-  }, []);
+  }, [socket]);
 
   const placeBet = async (color: ERouletteColors) => {
     await placeRouletteBet(betAmount, color);

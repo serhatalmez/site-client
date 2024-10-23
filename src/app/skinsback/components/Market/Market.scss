@@ -1,0 +1,147 @@
+@import "@/styles/_variables.scss";
+
+.market-container {
+  width: 100%;
+  min-height: 100vh;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+
+  .mobile-only {
+    display: none;
+  }
+}
+
+.filter-section {
+  margin: 20px;
+  display: flex;
+  justify-content: space-between;
+  position: sticky;
+  top: 20px;
+  z-index: 100;
+  gap: 10px;
+  filter: drop-shadow(10px 10px 5px $bgPrimaryColor);
+}
+
+.filter-section input[type="text"],
+.filter-section input[type="number"],
+.filter-section select {
+  border-radius: 5px;
+  background-color: $bgPrimaryColor;
+  color: $mainFontColor;
+  border: 1px solid rgb(33, 37, 41);
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#search {
+  text-align: left;
+  width: 70%;
+  padding-left: 15px;
+}
+
+.text-number-input {
+  text-align: center;
+  width: 10%;
+}
+
+.filter-section input[type="select"] {
+  text-align: center;
+  width: 20%;
+}
+
+.filter-section .input-group {
+  width: 60%;
+
+  &::after {
+    display: none !important;
+  }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+  .filter-section {
+    flex-direction: column;
+    gap: 16px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 40px !important;
+  }
+
+  .filter-section .input-group {
+    width: 100% !important;
+
+    text-align: left;
+  }
+
+  .filter-section .price-range-dropdown {
+    z-index: 1999;
+  }
+
+  .filter-section .scoped-dropdown-class {
+    width: 100% !important;
+  }
+  
+  .market-container {
+    .skins-list {
+      padding: 4px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    .market-mobile-only {
+      display: block;
+
+      .cart-button {
+        position: fixed;
+        right: 0;
+        bottom: 10vh;
+        padding: 10px;
+        max-width: 40px;
+        max-height: 44px;
+        border-radius: 10px 0 0 10px;
+        background:#1D1D30;
+        z-index: 99999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #FFF;
+      }
+    }
+  }
+}
+
+.filter-section .scoped-dropdown-class {
+  width: 20%;
+}
+
+.filter-section .scoped-dropdown-class button {
+  height: 6vh !important;
+  width: 100%;
+}
+
+.skins-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.skins-list {
+  scrollbar-width: none;
+}
+
+.observer-div {
+  height: 1px;
+}

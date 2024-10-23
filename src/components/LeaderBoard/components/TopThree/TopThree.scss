@@ -1,0 +1,261 @@
+.top-three {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px 10px;
+  margin-left: 7.5px;
+
+  .top-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center;
+    width: 100%;
+    max-width: 440px;
+    height: 380px;
+    padding-bottom: 150px;
+    margin-bottom: 20px;
+
+    @media (min-width: 768px) {
+      width: 30%;
+      margin: 0 10px;
+    }
+
+    @media (min-width: 1024px) {
+      width: 440px;
+      height: 380px;
+    }
+
+    &.rank-1 {
+      order: 2;
+      transform: translateY(-30px) scale(1.1);
+      z-index: 3;
+
+      @media (max-width: 767px) {
+        transform: scale(1.05);
+        order: 1;
+      }
+    }
+    &.rank-2 {
+      order: 1;
+      transform: translateX(20px);
+      z-index: 2;
+
+      @media (max-width: 767px) {
+        transform: none;
+        order: 2;
+      }
+    }
+    &.rank-3 {
+      order: 3;
+      transform: translateX(-20px);
+      z-index: 1;
+
+      @media (max-width: 767px) {
+        transform: none;
+      }
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .avatar-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 5px;
+
+      @media (max-width: 767px) {
+        width: 100px;
+        height: 100px;
+      }
+
+      .avatar-border {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        clip-path: polygon(
+          50% 0%,
+          100% 25%,
+          100% 75%,
+          50% 100%,
+          0% 75%,
+          0% 25%
+        );
+        padding: 3px;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+
+        &.rank-1 {
+          background: linear-gradient(135deg, #ffd700, #ffaa00);
+        }
+        &.rank-2 {
+          background: #d9d9d9;
+        }
+        &.rank-3 {
+          background: #7e3106;
+        }
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: inherit;
+          filter: blur(5px);
+          z-index: -1;
+        }
+
+        .avatar-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          clip-path: polygon(
+            50% 0%,
+            100% 25%,
+            100% 75%,
+            50% 100%,
+            0% 75%,
+            0% 25%
+          );
+        }
+      }
+    }
+
+    .user-info {
+      text-align: center;
+      margin-bottom: 10px;
+
+      .display-name {
+        margin-bottom: 15px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+
+        @media (max-width: 767px) {
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .wager-amount {
+      margin-bottom: -10px;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 4px 4px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.7rem;
+      gap: 2px;
+      border: 1px solid rgba(35, 34, 46, 0.5);
+      border-top: 1px solid transparent;
+      background-image: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.05),
+        transparent
+      );
+      background-clip: padding-box;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      position: relative;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        right: -1px;
+        bottom: -1px;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.05),
+          transparent
+        );
+        border-radius: inherit;
+        z-index: -1;
+      }
+
+      .span {
+        font-weight: 600;
+        color: white;
+      }
+
+      .coin-icon {
+        width: 0.7rem;
+        height: 0.7rem;
+      }
+    }
+
+    .wager-amount img {
+      margin-left: 7.5px;
+    }
+  }
+
+  .prize {
+    color: #f6c358;
+    font-size: 20px;
+
+    @media (max-width: 767px) {
+      font-size: 18px;
+    }
+  }
+
+  // Raffle-specific styles
+  &.raffle {
+    .top-entry {
+      background-size: 100% 100%;
+      background-position: center;
+      width: 100%;
+      max-width: 300px;
+      height: 300px;
+      @media (min-width: 768px) {
+        width: 30%;
+      }
+
+      @media (min-width: 1024px) {
+        width: 300px;
+      }
+
+      .user-info {
+        .display-name {
+          position: relative;
+          top: 140px;
+
+          @media (max-width: 767px) {
+            top: 120px;
+          }
+        }
+      }
+      .wager-amount {
+        top: 130px;
+
+        @media (max-width: 767px) {
+          top: 110px;
+        }
+      }
+    }
+  }
+}
+
+.other-entries {
+  &.raffle {
+    .leaderboard-entry {
+      .user-info {
+        .display-name {
+          position: relative;
+          bottom: 5px;
+        }
+      }
+    }
+  }
+}

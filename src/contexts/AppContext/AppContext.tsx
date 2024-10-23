@@ -1,41 +1,107 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
-import { IAppContextProps, INewBalance } from "@/contexts/AppContext/types";
+import {
+  IAppContextProps,
+  INewBalance,
+  INewXp,
+} from "@/contexts/AppContext/types";
 
 import { ISetSettings, IUser } from "@/features/user/types";
+
 import {
   getMe,
   setSettinngs,
   logout as logoutDomain,
+  affiliateUse,
+  enableTwoFactor as enableTwoFactorDomain,
+  verifyTwoFactor as verifyTwoFactorDomain,
+  selfBan as selfBanDomain,
 } from "@/features/user/domain";
-import socket from "@/config/socket";
+
 import { isBrowser } from "@/utils/isBrowser";
+import { Sounds } from "./constants";
+import { useSocketContext } from "../SocketContext";
 
-const AppContext = createContext<IAppContextProps>({
-  me: null,
-  showSidebar: false,
-  openedModals: {},
-  isSiteLoading: true,
-  sumsubToken: null,
-  setShowSidebar: () => {},
-  setMe: () => {},
-  setUserSettings: async () => {},
-  logout: () => {},
-  setAccessToken: () => {},
-  toggleModal: () => {},
-});
+const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
-const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
+const AppContextProvider = ({
+  children,
+  fontFamily,
+}: {
+  children: React.ReactNode;
+  fontFamily: string;
+}) => {
+  const { socket } = useSocketContext();
+
+  const [width, setWidth] = useState<number>(
+    typeof window !== "undefined" ? window.innerWidth : 1920
+  );
+
   const [me, setMe] = useState<IUser | null>(null);
   const [showSidebar, setShowSidebar] = useState<boolean>(false);
-  const [accessToken, setAccessToken] = useState<string | null>(
-    isBrowser() ? localStorage.getItem("a_token") : null
-  );
-  const [openedModals, setOpenedModals] = useState<Record<string, boolean>>({});
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
-  const [sumsubToken, setSumsubToken] = useState<string | null>(null);
+  const [sounds, setSounds] = useState<Record<string, HTMLAudioElement>>({});
+  const [volume, setVolume] = useState<number>(
+    typeof window !== "undefined"
+      ? parseFloat(localStorage.getItem("volume") || "1")
+      : 1
+  );
+
+  const isStaff =
+    (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
+    false;
+  const isMobile = width < 1200;
+
+  const handleWindowSizeChange = () => {
+    setWidth(window.innerWidth);
+  };
+
+  useEffect(() => {
+    window.addEventListener("resize", handleWindowSizeChange);
+    return () => {
+      window.removeEventListener("resize", handleWindowSizeChange);
+    };
+  }, []);
+
+  useEffect(() => {
+    for (const [key, value] of Object.entries(Sounds)) {
+      if (!isBrowser()) return;
+
+      const sound = new Audio(`assets/sound/${value}`);
+
+      const initalVolume = parseFloat(localStorage.getItem("volume") || "1");
+
+      sound.volume = initalVolume;
+
+      setSounds((prev) => ({ ...prev, [key]: sound }));
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("volume", volume.toString());
+
+    for (const [, sound] of Object.entries(sounds)) {
+      sound.volume = volume;
+    }
+  }, [volume, sounds]);
+
+  const playSound = useCallback(
+    (sound: keyof typeof Sounds) => {
+      if (!sounds[sound]) return;
+
+      const audio = new Audio(sounds[sound].src); // Create a new Audio instance
+      audio.play(); // Play new instance
+    },
+    [sounds]
+  );
 
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
@@ -48,84 +114,125 @@ const AppContextProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  const toggleModal = (name: string, action?: "open" | "close") => {
-    const currentModal = openedModals[name] === true;
+  const enableTwoFactor = async () => {
+    if (!me) return;
 
-    if (action === "open") {
-      setOpenedModals({
-        ...openedModals,
-        [name]: true,
-      });
-    } else if (action === "close") {
-      setOpenedModals({
-        ...openedModals,
-        [name]: false,
-      });
-    } else {
-      setOpenedModals({
-        ...openedModals,
-        [name]: !currentModal,
-      });
-    }
+    const { data } = await enableTwoFactorDomain();
+
+    return data;
+  };
+
+  const verifyTwoFactor = async (otp: string) => {
+    if (!me) return false;
+
+    const { success } = await verifyTwoFactorDomain(otp);
+
+    return success;
+  };
+
+  const selfBan = async (duration: number) => {
+    await selfBanDomain(duration);
+  };
+
+  const useAffiliate = async (code: string) => {
+    await affiliateUse(code);
   };
 
   const logout = () => {
     logoutDomain().then(() => {
-      localStorage.removeItem("a_token");
-      localStorage.removeItem("r_token");
-
       setMe(null);
     });
   };
 
   useEffect(() => {
-    if (accessToken) {
-      getMe().then(({ data }) => {
-        setMe(data);
+    const fetchAndSet = async () => {
+      try {
+        const response = await getMe();
 
+        if (response.success) {
+          setMe(response.data);
+        }
+      } catch {
+      } finally {
         setIsSiteLoading(false);
-      });
-    } else {
-      setIsSiteLoading(false);
-    }
-  }, [accessToken]);
-
-  useEffect(() => {
-    const handleNewBalance = ({ balance }: INewBalance) => {
-      if (me) {
-        setMe({ ...me, wallet: { ...me.wallet, balance } });
       }
     };
 
-    const handleKycRequired = ({ token }: { token: string }) => {
-      setSumsubToken(token);
-      toggleModal("KYC", "open");
+    fetchAndSet();
+  }, []);
+
+  useEffect(() => {
+    const handleNewBalance = ({ balance, isWin }: INewBalance) => {
+      if (me) {
+        if (isWin) {
+          playSound("WIN");
+        }
+
+        setMe((prev) => {
+          if (prev === null) {
+            return null;
+          }
+
+          return {
+            ...prev,
+            wallet: { ...prev.wallet, balance },
+          };
+        });
+      }
+    };
+
+    const handleNewXp = ({
+      xp,
+      currentLevel,
+      nextLevel,
+      levelProgress,
+    }: INewXp) => {
+      if (me) {
+        setMe((prev) => {
+          if (prev === null) {
+            return null;
+          }
+
+          return {
+            ...prev,
+            xp,
+            currentLevel,
+            nextLevel,
+            levelProgress,
+          };
+        });
+      }
     };
 
     socket.on("user:notify:newBalance", handleNewBalance);
-    socket.on("user:kyc:required", handleKycRequired);
+    socket.on("user:notify:newXp", handleNewXp);
 
     return () => {
       socket.off("user:notify:newBalance");
-      socket.off("user:kyc:required");
+      socket.off("user:notify:newXp");
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [me]);
+  }, [me, playSound, socket]);
 
   return (
     <AppContext.Provider
       value={{
         me,
         showSidebar,
-        openedModals,
         isSiteLoading,
-        sumsubToken,
         setShowSidebar,
+        fontFamily,
+        isStaff,
         setUserSettings,
+        enableTwoFactor,
+        verifyTwoFactor,
         setMe,
         logout,
-        setAccessToken,
-        toggleModal,
+        useAffiliate,
+        playSound,
+        volume,
+        setVolume,
+        selfBan,
+        isMobile,
       }}
     >
       {children}

@@ -4,9 +4,18 @@ import { ISkin } from "@/features/skin/types";
 
 import { APIResponse } from "@/types/api";
 
-// TODO: Add query parameters
-const getPaginatedSkins = async () => {
-  return (await api.post<APIResponse<ISkin>>("skin/paginated-skins")).data;
+const getPaginatedSkins = async (query: Record<string, string>) => {
+  return (
+    await api.get<APIResponse<ISkin[]>>(
+      `skin/paginated-skins?${new URLSearchParams(query).toString()}`
+    )
+  ).data;
 };
 
-export { getPaginatedSkins };
+const getSkinByName = async (skinName: string) => {
+  return (
+    await api.get<APIResponse<ISkin>>(`skin/by-name?skinName=${skinName}`)
+  ).data;
+};
+
+export { getPaginatedSkins, getSkinByName };

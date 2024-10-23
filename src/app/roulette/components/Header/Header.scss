@@ -4,6 +4,7 @@
   width: 100%;
   margin-top: 32px;
   padding: 0 242px;
+
   @include maxws {
     padding: 0 50px;
   }
@@ -16,12 +17,14 @@
   .count-area {
     width: 163px;
   }
+
   .timer-area {
     display: flex;
     flex-direction: column;
     text-align: left;
 
     h6 {
+      font-variant: tabular-nums;
       font-size: 17px;
       line-height: 17px;
     }
@@ -75,9 +78,11 @@
     .roll-red {
       background: linear-gradient(to top, #FF1818 0%, #FF4646 100%);
     }
+
     .roll-black {
       background: linear-gradient(to top, #1B1D2D 0%, #30334E 100%);
     }
+
     .roll-gold {
       background: linear-gradient(180deg, #f6c358 0%, #f6c358 100%);
     }
@@ -96,12 +101,14 @@
       &:not(:last-child) {
         margin-right: 16px;
       }
+
       span {
         font-size: 13px;
         line-height: 16px;
         margin-right: 6px;
         color: #fff;
       }
+
       img {
         height: 15px;
       }
@@ -110,13 +117,48 @@
 }
 
 @media (max-width: $screen-toggle-mobile) {
-  .timer-progress {
-    max-width: 100%;
+  .scoped-class-games-roulette {
+    padding-top: 0 !important;
+    margin-top: 4px !important;
+  }
+  .scoped-class-games-roulette-header {
+    margin-top: 4px;
+    padding: 0 !important;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    position: relative;
   }
 
-  .scoped-class-games-roulette-header {
-    padding: 0;
-    //flex-wrap: wrap;
-    //gap: 24px;
+  .roll {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .timer-area {
+    width: 100% !important;
+    text-align: center;
+    align-items: flex-start;
+    gap: 2px;
+    position: absolute;
+
+    h6 {
+      font-size: 18px !important;
+      line-height: 1 !important;
+    }
+
+    span {
+      display: none;
+    }
+
+    .timer-progress {
+      width: 20% !important;
+      height: 4px !important;
+    }
+  }
+
+  .history-area {
+    padding: 0 20px;
   }
 }

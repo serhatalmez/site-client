@@ -3,14 +3,17 @@
 .userbet-enter-active {
   transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.6s;
 }
+
 .userbet-leave-active {
   position: absolute;
   display: none;
   width: 0;
 }
+
 .userbet-enter {
   opacity: 0;
 }
+
 .userbet-leave-to {
   position: absolute;
 }
@@ -18,16 +21,19 @@
 .userbet-fade-enter-active {
   transition: all cubic-bezier(0, 0, 0.28, 1) 2s;
 }
+
 .userbet-fade-leave-active {
   position: absolute;
   display: none;
   width: 0;
 }
+
 .userbet-fade-enter {
   transform: translateX(-25%);
   opacity: 0;
   max-height: 0;
 }
+
 .userbet-fade-leave-to {
   position: absolute;
 }
@@ -50,8 +56,8 @@
     grid-template-columns: 1fr 1fr 1fr;
     gap: 12px;
 
-    > div {
-      > div {
+    >div {
+      >div {
         display: flex;
         align-items: center;
         margin: 0px;
@@ -63,13 +69,14 @@
   @include maxws {
     padding: 0 50px;
   }
+
   .bet-color {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 32px;
 
-    > div {
+    >div {
       z-index: 1;
     }
   }
@@ -90,6 +97,7 @@
     img {
       margin-right: 12px;
     }
+
     span {
       font-weight: bold;
       font-size: 15px;
@@ -119,14 +127,18 @@
       font-weight: 700;
       display: flex;
       align-items: center;
+      color: #ffffff;
+
       img {
         margin-right: 6px;
         height: 15px;
       }
+
       span {
         text-transform: uppercase;
       }
     }
+
     margin-bottom: 11px;
   }
 
@@ -134,8 +146,8 @@
     color: #ff4242;
   }
 
-  .bet-color-gold {
-  }
+  .bet-color-gold {}
+
   .bet-color-gold .mini-title .title-label span {
     color: #f6c358;
   }
@@ -147,12 +159,14 @@
   .amount {
     display: flex;
     align-items: center;
+
     span {
       font-weight: 800;
       font-size: 11.5px;
       line-height: 14px;
       margin-right: 5px;
     }
+
     img {
       height: 15px;
     }
@@ -182,20 +196,10 @@
   transition: all 0.3s ease-in-out;
 }
 
-.roulette {
-  &:hover {
-    .bet-all {
-      height: 0px;
-    }
-  }
-}
-
 .bet-gold {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.16),
-    transparent
-  ) !important;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.16),
+      transparent) !important;
 }
 
 @media (max-width: $screen-toggle-mobile) {
@@ -203,6 +207,7 @@
     padding: 0;
     display: grid;
     grid-template-columns: 1fr;
+    margin-top: 16px;
   }
 
   .bet-color {
@@ -235,8 +240,7 @@
         border-radius: 4px;
       }
 
-      > div {
-      }
+      >div {}
     }
   }
 }
@@ -251,4 +255,91 @@
 
 .bet-color-black {
   color: $secondaryFontColor;
+}
+
+
+.roulette {
+  width: 100%;
+  height: 66px;
+  justify-content: space-between;
+  z-index: 0;
+  background-size: 100% 100%;
+  transition: all 0.2s ease-in-out;
+
+  >div {
+    z-index: 1;
+  }
+
+  &:hover {
+    background-size: 200% 200%;
+
+    .bet-all {
+      height: 0px;
+    }
+  }
+
+  margin-bottom: 16px;
+}
+
+.roulette-gold {
+  background-image: linear-gradient(79deg, #c6971f 0%, #ffdf8d 100%);
+
+  &.disabled {
+    background-image: linear-gradient(79deg, #c6971f 0%, #ffdf8d 100%) !important;
+  }
+
+  .multiplier {
+    color: #766027 !important;
+  }
+}
+
+.roulette-red {
+  background-image: linear-gradient(79deg, #472b42 0%, #2e2d47 100%);
+
+  &.disabled {
+    background-image: linear-gradient(79deg, #472b42 0%, #2e2d47 100%) !important;
+  }
+}
+
+.roulette-black {
+  position: relative;
+  background-image: linear-gradient(79deg, #3e3f5c 0%, #2e2d47 100%);
+
+  &.disabled {
+    background-image: linear-gradient(79deg, #3e3f5c 0%, #2e2d47 100%) !important;
+  }
+}
+
+@media screen and (max-width: $screen-md-min) {
+  .roulette {
+    height: 150px;
+    width: 100%;
+    min-width: 110px;
+    flex-direction: column;
+    border-radius: 6px;
+    padding: 16px;
+
+    .color {
+      flex-direction: column;
+      align-items: center !important;
+      justify-content: center;
+      gap: 15px;
+
+      >img {
+        width: 40px;
+        height: 45px;
+        margin-right: 0px !important;
+      }
+
+      >span {
+        font-size: 12px !important;
+      }
+    }
+  }
+
+  @media (max-width: $screen-xs-min) {
+    .roulette {
+      transform: scale(0.9);
+    }
+  }
 }

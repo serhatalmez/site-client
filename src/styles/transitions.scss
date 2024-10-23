@@ -16,6 +16,18 @@
   to { opacity: 0; }
 }
 
+@keyframes anim-popup-comp {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 
 .anim-fade-enter-active, .anim-fade-leave-active {
   transition: opacity cubic-bezier(0.4, 0, 0.2, 1) .5s;

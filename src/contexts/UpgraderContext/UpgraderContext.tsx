@@ -3,47 +3,29 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { playUpgrader } from "@/features/upgrader/domains";
+import { useSocketContext } from "@/contexts/SocketContext";
 
-import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { playUpgrader } from "@/features/upgrader/domains";
 
 import {
   EUpgraderStates,
-  ISelectedSkin,
   IUpgraderContextProps,
   IUpgraderRound,
 } from "@/contexts/UpgraderContext/types";
 
 import { IUpgraderRoundResponse } from "@/features/upgrader/types";
 
-import socket from "@/config/socket";
 import { calculateChance } from "@/utils/calculateChance";
 
-const UpgraderContext = createContext<IUpgraderContextProps>({
-  round: {
-    id: 0,
-    chance: 0,
-    multiplier: 0,
-    targetPrice: 0,
-    rollType: "UNDER",
-    rolled: 0,
-    fastAnimation: false,
-    result: false,
-    skins: [],
-    state: EUpgraderStates.PREPARATION,
-  },
-  history: [],
-  betAmount: 0,
-  setBetAmount: () => {},
-  placeBet: () => {},
-  setRound: () => {},
-});
+const UpgraderContext = createContext<IUpgraderContextProps | null>(null);
 
 const UpgraderContextProvider = ({
   children,
 }: {
   children: React.ReactNode;
 }) => {
+  const { socket } = useSocketContext();
+
   const [round, setRound] = useState<IUpgraderRound>({
     id: 0,
     chance: 0,
@@ -56,6 +38,7 @@ const UpgraderContextProvider = ({
     skins: [],
     state: EUpgraderStates.PREPARATION,
   });
+
   const [history, setHistory] = useState<IUpgraderRoundResponse[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
 
@@ -65,16 +48,23 @@ const UpgraderContextProvider = ({
       0
     );
 
-    const multiplier = targetPrice / betAmount;
-    const chance = calculateChance(betAmount, targetPrice);
+    console.log(betAmount);
+    console.log(targetPrice);
 
+    const multiplier = targetPrice / betAmount;
+    const chance =
+      targetPrice === 0 || betAmount === 0
+        ? 0
+        : calculateChance(betAmount, targetPrice);
+
+    console.log(chance);
     setRound((prev) => ({
       ...prev,
       multiplier,
       chance,
       targetPrice,
     }));
-  }, [betAmount, round]);
+  }, [betAmount, round.skins]);
 
   const handleLastRoundsInfo = (upgraderRounds: IUpgraderRoundResponse[]) => {
     setHistory(upgraderRounds);

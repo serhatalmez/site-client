@@ -1,0 +1,32 @@
+@import '@/styles/variables.scss';
+
+.drops-content {
+
+  &.dim {
+    opacity: 0.5;
+  }
+
+  .drops-header {
+    background: $bgSecondaryColor;
+    height: 64px;
+    width: 100%;
+    border-radius: 6px 6px 0px 0px;
+  }
+  .drops {
+    margin-top: 7px;
+    display: grid;
+    gap: 7px;
+    grid-template-columns: repeat(auto-fill, minmax(40%, 1fr));
+
+    // Make last child of drops if odd stretch to full width
+    & > *:nth-child(odd):last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media screen and (max-width: 400px) {
+    .drops {
+      grid-template-columns: 1fr;
+    }
+  }
+}

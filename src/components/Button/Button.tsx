@@ -1,12 +1,11 @@
-import React, {ReactNode} from "react";
+import React, { ReactNode } from "react";
 
 import "@/components/Button/Button.scss";
 
 const Button = ({
   type,
   size,
-  height,
-  width,
+  icon,
   loading,
   className,
   onClick,
@@ -20,24 +19,25 @@ const Button = ({
       className={`button ${disabled ? "disabled" : ""} ${type ? type : ""} ${
         size ? size : ""
       }${className ? ` ${className}` : ""}`}
-      style={{ height: `${height}px`, width: `${width}px` }}
-      onClick={onClick ? onClick : () => {}}
+      onClick={onClick && !disabled ? onClick : undefined}
     >
+      {icon && icon}
       {children}
 
-      <div className={`loading ${loading ? "active" : ""}`}>
-        <div className="spinner"></div>
-      </div>
+      {loading && (
+        <div className={`loading ${loading ? "active" : ""}`}>
+          <div className="spinner"></div>
+        </div>
+      )}
     </button>
   );
 };
 
 interface ButtonProps {
   disabled?: boolean;
+  icon?: ReactNode;
   type?: string;
   size?: string;
-  height?: number;
-  width?: number;
   loading?: boolean;
   className?: string;
   onClick?: () => void;
@@ -45,4 +45,4 @@ interface ButtonProps {
   buttonType?: "submit" | "button";
 }
 
-export {Button};
+export { Button };

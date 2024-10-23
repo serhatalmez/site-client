@@ -1,0 +1,118 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-modal-open-reward-case {
+    width: 100%;
+    height: 100%;
+
+    .m-modal-container {
+        width: 100%;
+        max-width: 1028px;
+        background: $bgPrimaryColor !important;
+        transform: translate(-50%, -50%);
+        top: 50%;
+        left: 50%;
+
+        @include minmd {
+            animation: anim-popup-comp 0.25s linear forwards !important;
+        }
+
+        &::after {
+            background: $secondaryFontColor !important;
+        }
+    }
+
+    .rewards-container {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+
+        .spinner {
+            width: 100%;
+            height: 164px;
+            z-index: 1;
+            background: $bgDarkColor2;
+        }
+    }
+
+    .button {
+        margin: 29px 0px;
+        font-size: 13px;
+        font-weight: 600;
+        height: 42px;
+    }
+
+    .header {
+        position: relative;
+        width: 100%;
+        height: 230px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 0px !important;
+        background: #1F1F30;
+        overflow: hidden;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -32px;
+            width: 182%;
+            height: 182%;
+            background: url(https://cdn.csgold.bet/assets/img/rewards/rewards-background.png);
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .gradient-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(246, 195, 88, 0.00) 0%, $bgPrimaryColor 40%, $bgPrimaryColor 60%, rgba(246, 195, 88, 0.00) 100%);
+        }
+
+        .ellipse {
+            position: absolute;
+            width: 100%;
+            height: 65%;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            top: 170px;
+            z-index: 1;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            padding: 30px 0 16px 0;
+
+            h2 {
+                font-size: 24px;
+                font-weight: 900;
+                color: $primaryColor;
+            }
+        }
+    }
+
+    .drops-info {
+        color: $mainFontColor;
+    }
+
+    .drops-holder {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        grid-gap: 20px;
+        margin: 20px 0px;
+
+        > div {
+            scale: 0.8;
+        }
+    }
+}

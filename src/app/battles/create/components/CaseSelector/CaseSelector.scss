@@ -1,0 +1,208 @@
+@import "@/styles/_variables.scss";
+
+.case-selector-modal {
+  .m-modal-container {
+    top: 50%;
+    background: $bgSecondaryColor !important;
+    border-radius: 12px !important;
+    width: 100%;
+    max-width: 972px !important;
+
+    .wrapper-top {
+      justify-content: left;
+      //filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
+      border-bottom: 1px solid #232339;
+      box-shadow: 0px 11px 6.4px -7px rgba(0, 0, 0, 0.1);
+
+      .title {
+        color: $primaryColor !important;
+        text-align: left;
+        text-transform: uppercase;
+        font-size: 24px;
+        letter-spacing: 10px;
+        font-weight: bold;
+        margin-left: 30px;
+      }
+    }
+  }
+
+  .m-modal-container.gradient-border::after {
+    background: #232339 !important;
+    border-radius: 12px !important;
+    opacity: 1 !important;
+  }
+}
+
+.create-battle-modal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .case-list {
+    width: 100%;
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 46px;
+    height: 630px;
+    overflow-y: auto;
+
+    .creation-case {
+      background: #28273f;
+    }
+  }
+
+  .wrapper-bottom {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 45px;
+    padding: 17px 46px;
+
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+
+      > span {
+        display: flex;
+        flex-direction: column;
+        color: $secondaryFontColor;
+
+        > span {
+          display: flex;
+          align-items: center;
+          text-align: center;
+          justify-content: center;
+          gap: 8px;
+        }
+      }
+
+      > button {
+        height: 52px;
+        text-transform: uppercase;
+      }
+    }
+
+    .buttons {
+      gap: 12px;
+    }
+
+    border-top: 1px solid #232339;
+    box-shadow: 0px -11px 6.4px -7px rgba(0, 0, 0, 0.1);
+  }
+
+  //@include
+  @media screen and (max-width: $screen-toggle-mobile) {
+    .case-list {
+      margin-top: 12px;
+      padding: 16px;
+      height: 386px;
+    }
+
+    .wrapper-bottom {
+      margin-top: 0px;
+      display: flex;
+      flex-direction: column;
+      align-items: start !important;
+      gap: 12px;
+
+      > div {
+        width: 100%;
+        justify-content: space-between !important;
+
+        > span {
+          font-size: 12px !important;
+        }
+      }
+
+      .buttons {
+        display: flex !important;
+        align-items: end !important;
+        justify-content: end !important;
+        gap: 24px;
+
+        button {
+          width: 100% !important;
+          height: 42px !important;
+          font-size: 12px !important;
+        }
+      }
+    }
+  }
+
+  @include md {
+    .case-list {
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+      gap: 8px;
+      > div {
+          width: 144px;
+          height: 228px;
+
+          .creation-case {
+            width: 100%;
+            height: 100%;
+
+            img {
+              scale: 0.8;
+            }
+
+            .case-amount {
+              .button {
+                width: 25px !important;
+                height: 25px !important;
+              }
+              .primary {
+                width: 100% !important;
+                height: 100% !important;
+              }
+            }
+          }
+      }
+
+
+    }
+  }
+}
+
+.case-selector-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  position: absolute;
+}
+
+@media screen and (max-width: $screen-toggle-mobile) {
+  .m-modal-container {
+    width: calc(100% - 40px) !important;
+    height: 100% !important;
+    max-height: 584px;
+    transform: translateY(-50%) !important;
+    left: 20px !important;
+    right: 20px !important;
+    top: 50% !important;
+
+    .wrap {
+      overflow: scroll !important;
+    }
+
+    .title {
+      font-size: 16px !important;
+      margin-left: 0px !important;
+    }
+
+    .btn-close {
+      top: 10px !important;
+    }
+  }
+}

@@ -8,10 +8,21 @@ import { Sidebar } from "@/components/Sidebar";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { Modals } from "@/components/Modals";
 import { SiteLoader } from "@/components/SiteLoader/";
-
+import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
+import { SocketContextProvider } from "@/contexts/SocketContext";
+import { Toaster } from "@/components/Toaster";
+import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
+import { RestrictionPage } from "@/components/RestrictionPage";
+import { RegionalBan } from "@/components/RegionalBan/RegionalBan";
+import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
+import {
+  AdminContext,
+  AdminContextProvider,
+} from "@/contexts/AdminPanelContext";
+import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 const montserrat = Montserrat({
-  weight: ["400", "500", "600", "700"],
-
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-family",
   subsets: ["latin-ext"],
 });
 
@@ -27,16 +38,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <AppContextProvider>
-        <body className={montserrat.className}>
-          <SiteLoader />
-          <Modals />
-          <Sidebar />
-          <Header />
-
-          <div className="router-content">{children}</div>
-        </body>
-      </AppContextProvider>
+      <SocketContextProvider>
+        <AppContextProvider fontFamily={montserrat.style.fontFamily}>
+          <AdminContextProvider>
+            <SkinsbackContextProvider>
+              <WalletContextProvider>
+                <ModalContextProvider>
+                  <body className={montserrat.variable}>
+                    <RestrictionPage />
+                    <Toaster />
+                    <Modals />
+                    <div className="layout-container">
+                      <SiteLoader />
+                      <Sidebar />
+                      <Header />
+                    </div>
+                    <div className="router-content">{children}</div>
+                    <IntercomWrapper />
+                  </body>
+                </ModalContextProvider>
+              </WalletContextProvider>
+            </SkinsbackContextProvider>
+          </AdminContextProvider>
+        </AppContextProvider>
+      </SocketContextProvider>
     </html>
   );
 }

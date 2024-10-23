@@ -1,0 +1,180 @@
+@import "@/styles/_variables.scss";
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-modal-enable-cashier {
+    // background: rgba($color: $modalBackground, $alpha: 0.7);
+
+    .m-modal-container {
+      width: 100vw !important;
+      left: 0vw;
+      transform: unset !important;
+      top: 0 !important;
+      opacity: 1 !important;
+      border-radius: 0 !important;
+      padding: 12px 8px !important;
+      background-color: unset !important;
+      background: unset !important;
+
+      .cashier-modal-content {
+        width: 100% !important;
+        padding: 6px 12px !important;
+        padding-bottom: 18px !important;
+      }
+    }
+
+    .gradient-border::after {
+      display: none;
+    }
+  }
+}
+
+.scoped-class-modal-enable-cashier {
+  .m-modal-container {
+    width: 550px;
+    background: $modalBackground !important;
+    transform: translateX(-50%);
+    top: 50%;
+    box-shadow: unset !important;
+
+    &::after {
+      border-radius: 12px !important;
+      background: $modalBorderColor;
+    }
+
+    .wrap {
+      padding: 0;
+      border-radius: 12px;
+      background: $modalBackground;
+      border: 1px solid $modalBorderColor;
+    }
+  }
+
+  @media (max-width: $screen-toggle-mobile) {
+    .cashier-modal-content {
+      width: 100%;
+      padding: 6px 12px !important;
+    }
+  }
+
+  .cashier-modal-content {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px;
+    width: 100%;
+    align-items: flex-start;
+    gap: 8px;
+
+    .cashier-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed $modalBorderColor;
+
+      .icon-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #FFF;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      .header-buttons {
+        display: flex;
+        gap: 4px;
+        padding: 6px;
+        background-color: #181726;
+        border-radius: 4px;
+        border: 1px solid #1F1F32;
+
+        .active {
+          color: $primaryColor;
+        }
+      }
+    }
+
+    .providers-wrapper {
+      width: 100%;
+      font-size: 14px;
+      color: #FFF;
+    }
+
+    .cashier-provider {
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .provider-items {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      @media (max-width: $screen-toggle-mobile) {
+        .provider-items {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    }
+
+    .cashier-input-wrapper {
+      background: #11111C;
+      width: 100%;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 16px;
+      padding: 0 12px;
+      border: 1px solid #2C2C40;
+      border-radius: 6px;
+
+      &::after {
+        content: 'Set Your Code';
+        position: absolute;
+        top: -12px;
+        left: 8px;
+        padding: 2px 6px;
+        width: fit-content;
+        border-radius: 4px;
+        font-size: 12px;
+        background: #2C2C40;
+        color: #FFF;
+      }
+
+      input {
+        width: 70%;
+        height: 100%;
+      }
+
+      ::placeholder {
+        color: #9999BB;
+      }
+
+      ::-ms-input-placeholder {
+        /* Edge 12 -18 */
+        color: #9999BB;
+      }
+
+      @media (max-width: $screen-toggle-mobile) {
+        .redeem-giftcard {
+          width: 30%;
+          font-size: 12px;
+          padding: 4px 0px !important;
+          white-space: unset !important;
+        }
+      }
+
+      .redeem-giftcard {
+        white-space: nowrap;
+      }
+    }
+  }
+}

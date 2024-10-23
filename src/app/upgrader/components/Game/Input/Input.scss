@@ -32,21 +32,19 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    background: $bgPrimaryColor
-      linear-gradient(
-        to top,
+    background: $bgPrimaryColor linear-gradient(to top,
         rgba(130, 114, 80, 0.35) 0%,
-        rgba(12, 20, 66, 0) 60%
-      );
+        rgba(12, 20, 66, 0) 60%);
     border-radius: 8px;
+
     &.gradient-border-gold::after {
       border-radius: 8px;
       padding: 1px;
+
       background: $primaryColor;
     }
 
-    .item-image img {
-    }
+    .item-image img {}
 
     .amount {
       display: flex;
@@ -69,7 +67,7 @@
     flex-direction: column;
     margin-top: 30px;
 
-    ::v-deep .scoped-class-common-input-betinput {
+    .scoped-class-common-input-betinput {
       .general-button {
         width: 45px;
       }

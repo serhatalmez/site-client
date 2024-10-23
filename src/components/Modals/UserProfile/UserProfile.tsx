@@ -1,20 +1,36 @@
 "use client";
 
-import React, { useEffect } from "react";
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import { MdLogout } from "react-icons/md";
 import { useForm } from "react-hook-form";
 
-import { Modal } from "@/components/Modal";
-import { UserArea } from "@/components/UserArea";
+import { ProfileContextProvider } from "@/contexts/ProfileContext";
 import { useAppContext } from "@/contexts/AppContext";
 
-import "@/components/Modals/UserProfile/UserProfile.scss";
+import { Modal } from "@/components/Modal";
+
+import { Settings } from "@/components/Modals/UserProfile/Settings";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+
 import { Button } from "@/components/Button";
 import { ITradeURLForm } from "@/features/user/types";
+import { LevelArea } from "@/components/LevelArea";
+import { Statistics } from "@/components/Modals/UserProfile/Statistics";
+
+import GameTransactionTable from "./Tables/GameTransactionsTable";
+import CashierTransactionTable from "./Tables/CashierTransactionsTable";
+
+import "@/components/Modals/UserProfile/UserProfile.scss";
+import { LevelBarCard } from "@/components/LevelBar/LevelBar";
 
 const UserProfile = () => {
-  const { me, openedModals, toggleModal, logout, setUserSettings } =
-    useAppContext();
+  const [selectedTabIndex, setSelectedTabIndex] = useState(0);
+
+  const { me, logout, setUserSettings } = useAppContext();
+
+  const { openedModals, toggleModal } = useModalContext();
 
   const {
     register,
@@ -41,78 +57,125 @@ const UserProfile = () => {
     });
   };
 
-  const findMyTradeUrl = () => {
-    // open blank page to find trade url
+  const capitalizeFirstLetter = (string: string) => {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+  };
 
+  const tabs = [
+    {
+      name: "STATISTICS",
+      component: () => (
+        <Statistics
+          currentRankname={capitalizeFirstLetter(me.currentLevel.Tier)}
+        />
+      ),
+    },
+    {
+      name: "TRANSACTIONS",
+      component: () => <CashierTransactionTable />,
+    },
+    {
+      name: "GAME BETS",
+      component: () => <GameTransactionTable />,
+    },
+    { name: "SETTINGS", component: () => <Settings /> },
+  ];
+
+  const findMyTradeUrl = () => {
     window.open(
       "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
       "_blank"
     );
   };
 
-  // const handleTabClick = (index: number) => {
-  //   setSelectedTabIndex(index);
-  // };
+  const handleTabClick = (index: number) => {
+    setSelectedTabIndex(index);
+  };
 
   return (
     <Modal
       className="scoped-class-modal-player-profile"
-      isOpen={openedModals["PROFILE"] === true}
-      onClose={() => toggleModal("PROFILE", "close")}
+      isOpen={openedModals.PROFILE === true}
+      onClose={() => toggleModal(EModalType.PROFILE, "close")}
+      title={"Profile"}
     >
-      <div className="profile-header">
-        <div className="profile-userarea">
-          <UserArea userData={me} triggerable={false} />
-          <div className="logout" onClick={logout}>
-            <span>LOG OUT</span>
-            <MdLogout />
+      <ProfileContextProvider>
+        <div className="profile-header">
+          <div className="profile-userarea">
+            <div className="user-pp">
+              <Image
+                width={100}
+                height={100}
+                src={me.avatar}
+                alt="User Avatar"
+              />
+            </div>
+            <div className="user-name-with-level">
+              <span>{me.displayName}</span>
+              <LevelArea level={me.currentLevel.Level} />
+            </div>
+            <div className="logout" onClick={logout}>
+              <span>LOG OUT</span>
+              <MdLogout />
+            </div>
+          </div>
+
+          <div className="profile-header-content">
+            <div className="level-bar">
+              <LevelBarCard
+                progress={me.levelProgress}
+                rank={me.currentLevel.Level}
+                currentxp={me.xp}
+                currentRankname={me.currentLevel.Tier.toLowerCase()}
+                nextRankname={me.nextLevel.Tier.toLowerCase()}
+                maxXP={me.nextLevel.XP}
+              />
+            </div>
+            <div className="input-group gradient-border">
+              <label className="gradient-border">Your Trade URL</label>
+              <input
+                type="text"
+                placeholder="Enter your Steam Trade URL"
+                {...register("tradeUrl")}
+              />
+            </div>
+
+            <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
+              <Button
+                type="primary"
+                loading={isSubmitting}
+                buttonType="submit"
+                className={isSubmitting ? "" : "button-primary"}
+                disabled={isSubmitting}
+              >
+                <span style={{ fontSize: "10px", fontWeight: 700 }}>
+                  SET TRADE URL
+                </span>
+              </Button>
+              <Button type="secondary" onClick={findMyTradeUrl}>
+                <span style={{ color: "white", fontSize: "10px" }}>
+                  FIND TRADE URL HERE
+                </span>
+              </Button>
+            </form>
           </div>
         </div>
-
-        <div className="profile-header-content">
-          <h3>PROFILE</h3>
-
-          <div className="input-group gradient-border">
-            <label className="gradient-border">Your Trade URL</label>
-            <input
-              type="text"
-              placeholder="Enter your Steam Trade URL"
-              {...register("tradeUrl")}
-            />
-          </div>
-
-          <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
-            <Button onClick={findMyTradeUrl}>
-              <span>Find Trade URL Here</span>
-            </Button>
-
-            <Button
-              loading={isSubmitting}
-              buttonType="submit"
-              className={isSubmitting ? "" : "button-primary"}
-              disabled={isSubmitting}
+        <div className="splitter"></div>
+        <ul className="profile-tabs">
+          {tabs.map((tab, index) => (
+            <li
+              key={`tab-${index}`}
+              className={selectedTabIndex === index ? "selected" : ""}
+              onClick={() => handleTabClick(index)}
             >
-              Set Trade URL
-            </Button>
-          </form>
+              {tab.name}
+            </li>
+          ))}
+        </ul>
+        <div className="selected-tab-box">
+          {tabs[selectedTabIndex].component()}
         </div>
-      </div>
-
-      <ul className="profile-tabs">
-        {/* {tabs.map((tab, index) => (
-          <li
-            key={"tab" + index}
-            className={selectedTabIndex === index ? "selected" : ""}
-            onClick={() => handleTabClick(index)}
-          >
-            {tab.name}
-          </li>
-        ))} */}
-      </ul>
-
-      <div className="splitter"></div>
-
-      {/* {React.createElement(tabs[selectedTabIndex].componentName)} */}
+      </ProfileContextProvider>
     </Modal>
   );
 };

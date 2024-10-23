@@ -1,3 +1,5 @@
+import { LevelInfo } from "@/types/Level";
+
 enum EUserRoles {
   USER = "USER",
   MODERATOR = "MODERATOR",
@@ -15,27 +17,69 @@ interface IUser {
     id: string;
     balance: number;
   };
-  tradeUrl: string;
-}
-
-interface IRefreshToken {
-  success: boolean;
-  data: {
-    accessToken: string;
-    expiresAt: number;
+  restrictions: {
+    isRestricted: boolean;
+    expiresAt: string;
+    description: string;
+    locktype: string;
+  }[];
+  generalRestriction: {
+    isRestricted: false;
+    expiresAt?: string;
+    description: string;
   };
+  steamId: string;
+  tradeUrl: string;
+  currentLevel: LevelInfo;
+  nextLevel: LevelInfo;
+  nextTier: LevelInfo;
+  levelProgress: number;
+  isAnon: boolean;
+  twoFactorEnabled: boolean;
+  twoFactorNeeded?: boolean;
 }
 
 interface ITradeURLForm {
   tradeUrl: string;
 }
 
-interface ISetSettings {
-  tradeUrl: string;
+interface IReedemCodeForm {
+  code: string;
 }
 
-type IMinUser = Pick<IUser, "id" | "avatar" | "displayName" | "xp" | "role">;
+interface ISetSettings {
+  tradeUrl?: string;
+  isAnon?: boolean;
+}
+
+interface IEnableTwoFactor {
+  qrCode: string;
+  secret: string;
+}
+
+interface ICashier {
+  type: "DEPOSIT" | "WITHDRAW";
+}
+
+interface ICryptoModal {
+  type: "DEPOSIT" | "WITHDRAW";
+  provider: string;
+}
+
+type IMinUser = Pick<
+  IUser,
+  "id" | "avatar" | "displayName" | "xp" | "role" | "isAnon" | "currentLevel"
+>;
 
 export { EUserRoles };
 
-export type { ITradeURLForm, IUser, IMinUser, IRefreshToken, ISetSettings };
+export type {
+  ITradeURLForm,
+  IUser,
+  IMinUser,
+  IReedemCodeForm,
+  ISetSettings,
+  IEnableTwoFactor,
+  ICashier,
+  ICryptoModal,
+};

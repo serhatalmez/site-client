@@ -6,6 +6,8 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { Button } from "@/components/Button";
 
@@ -15,10 +17,12 @@ import { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
 import "@/components/Header/Header.scss";
+import { FaPlus } from "react-icons/fa";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, showSidebar, setShowSidebar, toggleModal } = useAppContext();
+  const { me, showSidebar, setShowSidebar } = useAppContext();
+  const { toggleModal } = useModalContext();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -56,6 +60,7 @@ const Header = () => {
             alt="Logo"
             width={100}
             height={50}
+            onClick={() => router.push("/")}
           />
         </div>
         {me && (
@@ -74,6 +79,13 @@ const Header = () => {
             >
               {commafy(me.wallet?.balance)}
             </span>
+            <div className="header-plus-button"
+              onClick={() => {
+                toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
+              }}
+            >
+              <FaPlus size={20} />
+            </div>
           </div>
         )}
         <div className="flex">
@@ -84,7 +96,7 @@ const Header = () => {
           >
             <path d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z" />
           </svg>
-          <svg
+          {/* <svg
             onClick={toggleSidebar}
             stroke="currentColor"
             fill="currentColor"
@@ -96,7 +108,7 @@ const Header = () => {
           >
             <path d="M425.9 170.4H204.3c-21 0-38.1 17.1-38.1 38.1v154.3c0 21 17.1 38 38.1 38h126.8c2.8 0 5.6 1.2 7.6 3.2l63 58.1c3.5 3.4 9.3 2 9.3-2.9v-50.6c0-6 3.8-7.9 9.8-7.9h1c21 0 42.1-16.9 42.1-38V208.5c.1-21.1-17-38.1-38-38.1z" />
             <path d="M174.4 145.9h177.4V80.6c0-18-14.6-32.6-32.6-32.6H80.6C62.6 48 48 62.6 48 80.6v165.2c0 18 14.6 32.6 32.6 32.6h61.1v-99.9c.1-18 14.7-32.6 32.7-32.6z" />
-          </svg>
+          </svg> */}
         </div>
       </div>
 
@@ -104,13 +116,13 @@ const Header = () => {
 
       <div className="header-container">
         <div className="logo-mobile">
-          <Image
+          {/* <Image
             src="/assets/logo-mobile.svg"
             alt="Logo"
             className="logo"
             width={100}
             height={50}
-          />
+          /> */}
           <svg
             onClick={toggleMenu}
             xmlns="http://www.w3.org/2000/svg"
@@ -130,7 +142,7 @@ const Header = () => {
             </Link>
             <a
               onClick={() => {
-                setShowTopMenu(false);
+                toggleModal(EModalType.REDEEM_AFFILIATE, "open");
               }}
             >
               <li className="color-green">REDEEM CODE</li>
@@ -160,10 +172,12 @@ const Header = () => {
             {games.map((game, index) => (
               <div
                 key={`gamemode-${index}`}
-                className={`gamemode ${
-                  activeGame === game.name ? "gamemode-active" : ""
-                }`}
-                onClick={() => onSelectGame(game)}
+                className={`gamemode ${activeGame === game.name ? "gamemode-active" : ""
+                  }`}
+                onClick={() => {
+                  onSelectGame(game);
+                  setShowTopMenu(false);
+                }}
               >
                 <div
                   className="glow"
@@ -186,7 +200,7 @@ const Header = () => {
                 type="primary"
                 size="medium"
                 onClick={() => {
-                  router.push("/deposit");
+                  toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
                 }}
               >
                 <Image
@@ -203,7 +217,7 @@ const Header = () => {
               <Button
                 size="medium"
                 onClick={() => {
-                  router.push("/withdraw/skins");
+                  toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" });
                 }}
               >
                 <Image
@@ -240,14 +254,12 @@ const Header = () => {
                 <div
                   className="user"
                   onClick={() => {
-                    toggleModal("PROFILE", "open");
+                    toggleModal(EModalType.PROFILE, "open");
                   }}
                 >
                   <div>
                     <span className="display-name">{me.displayName}</span>
-                    <span className="level">
-                      LEVEL {Math.floor(me.xp / 100)}
-                    </span>
+                    <span className="level">LEVEL {me.currentLevel.Level}</span>
                   </div>
                   <div className="avatar">
                     <Image

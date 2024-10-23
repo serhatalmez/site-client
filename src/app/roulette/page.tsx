@@ -1,5 +1,7 @@
-import { useEffect } from "react";
+"use client";
+
 import Head from "next/head";
+import { useEffect } from "react";
 
 import { Header } from "@/app/roulette/components/Header";
 import { Game } from "@/app/roulette/components/Game";
@@ -11,15 +13,19 @@ import {
   useRouletteContext,
 } from "@/contexts/RouletteContext/RouletteContext";
 
-import socket from "@/config/socket";
 import "@/app/roulette/page.scss";
+import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppContext } from "@/contexts/AppContext";
 
 const Roulette = () => {
+  const { isMobile } = useAppContext();
+  const { socket } = useSocketContext();
+
   const { betAmount, setBetAmount } = useRouletteContext();
 
   useEffect(() => {
     socket.emit("game:roulette:getLastRoundInfo");
-  }, []);
+  }, [socket]);
 
   return (
     <div className="scoped-class-games-roulette">
@@ -27,7 +33,7 @@ const Roulette = () => {
         <title>CSGOLD | Roulette</title>
       </Head>
 
-      <Header />
+      {!isMobile && <Header />}
 
       <Game />
 

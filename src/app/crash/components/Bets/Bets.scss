@@ -18,7 +18,7 @@
       font-size: 13px;
       line-height: 13px;
       color: $secondaryFontColor;
-      border-radius: 8px 8px 0px 0px;
+      border-radius: 8px 8px 8px 8px;
 
       &.active {
         background: #1d1d30;
@@ -33,15 +33,16 @@
     overflow: hidden;
     flex-direction: column;
     height: 100%;
+    margin: 16px;
     padding: 30px 16px 0 16px;
-    border-radius: 8px 0px 8px 8px;
+    border-radius: 8px 8px 8px 8px;
 
     &.left {
-      border-radius: 0px 8px 8px 8px;
+      border-radius: 8px 8px 8px 8px;
     }
 
     .scoped-class-common-input-betinput {
-      margin-bottom: 24px;
+      margin-bottom: 8px;
       .buttons .general-button {
         width: auto;
         padding: 9px;
@@ -97,12 +98,13 @@
       }
     }
 
-    .cashout-button {
+    .bet-place-cash-button {
       font-variant: tabular-nums;
       display: flex;
       align-items: center;
       gap: 12px;
-
+      padding: 1.5vh 0;
+      font-size: 16px !important;
       &:after {
         width: 100%;
         height: 100%;
@@ -110,7 +112,6 @@
         z-index: 1;
         opacity: 0.12;
         position: absolute;
-        background: linear-gradient(90deg, #f6c358 0%, #f6c35800 100%);
       }
       span {
         display: flex;
@@ -167,5 +168,10 @@
 @media (max-width: $screen-toggle-mobile) {
   .scoped-class-pages-games-crash-game-bets {
     width: 100%;
+
+    .betting-container {
+      padding: 14px 12px 0 12px;
+      background-color: transparent !important;
+    }
   }
 }

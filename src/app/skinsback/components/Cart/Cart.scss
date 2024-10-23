@@ -1,0 +1,54 @@
+@import "@/styles/_variables.scss";
+
+.cart-container {
+  width: 400px;
+  background-color: $bgSecondaryColor;
+  color: $mainFontColor;
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  top: 20px;
+  height: 100%;
+  position: sticky;
+  margin: 20px;
+}
+
+.cart-header {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.cart-header .cart {
+  align-items: center;
+}
+
+.cart-button {
+  width: 90%;
+  margin-bottom: 10px;
+}
+
+.separator {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, $primaryColor, transparent);
+  opacity: 0.5;
+  margin-bottom: 10px;
+}
+
+.total-price {
+  text-align: center;
+  font-weight: bold;
+  color: $primaryColor;
+}
+
+// @media screen and (max-width: 768px) {
+//   .cart-container {
+//     display: none;
+//   }
+// }

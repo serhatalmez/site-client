@@ -1,13 +1,11 @@
 "use client";
 
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  ReactNode,
-} from "react";
-import { ICrashContextProps, ICrashRound } from "./types";
+import React, { createContext, useContext, useEffect, useState } from "react";
+
+import { useSocketContext } from "@/contexts/SocketContext";
+
+import { ICrashContextProps, ICrashRound } from "@/contexts/CrashContext/types";
+
 import {
   ECrashStates,
   ICrashRoundResponse,
@@ -16,28 +14,13 @@ import {
   ICrashSetMultiplier,
   ICrashCashOut,
 } from "@/features/crash/types";
-import { placeBet, cashOutBet } from "@/features/crash/domains";
-import socket from "@/config/socket";
 
-const CrashContext = createContext<ICrashContextProps>({
-  round: {
-    id: 0,
-    state: ECrashStates.PREPARATION,
-    result: null,
-    currentMultiplier: 1,
-    bets: {},
-  },
-  startingAt: 0,
-  history: [],
-  betAmount: 0,
-  setBetAmount: () => {},
-  autoCashOut: 0,
-  setAutoCashOut: () => {},
-  placeBet: async () => {},
-  cashOut: async () => {},
-});
+import { placeBet, cashOutBet } from "@/features/crash/domains";
+
+const CrashContext = createContext<ICrashContextProps | null>(null);
 
 const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
+  const { socket } = useSocketContext();
   const [round, setRound] = useState<ICrashRound>({
     id: 0,
     state: ECrashStates.PREPARATION,
@@ -48,7 +31,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const [history, setHistory] = useState<number[]>([]);
   const [betAmount, setBetAmount] = useState<number>(0);
-  const [autoCashOut, setAutoCashOut] = useState<number>(0);
+  const [autoCashOut, setAutoCashOut] = useState<number | null>(null);
   const [startingAt, setStartingAt] = useState<number>(0);
 
   const handleLastRoundInfo = ({
@@ -147,19 +130,11 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const handlePlaceBet = async () => {
-    try {
-      await placeBet(betAmount, autoCashOut);
-    } catch (error) {
-      console.error("Failed to place bet:", error);
-    }
+    await placeBet(betAmount, autoCashOut ? autoCashOut : undefined);
   };
 
   const handleCashOut = async () => {
-    try {
-      await cashOutBet();
-    } catch (error) {
-      console.error("Failed to cashOut:", error);
-    }
+    await cashOutBet();
   };
 
   useEffect(() => {

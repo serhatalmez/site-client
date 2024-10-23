@@ -1,3 +1,4 @@
+import { ISkin } from "@/features/skin/types";
 import { IRollType, IUpgraderRoundResponse } from "@/features/upgrader/types";
 import { Dispatch, SetStateAction } from "react";
 
@@ -5,11 +6,6 @@ enum EUpgraderStates {
   PREPARATION = "PREPARATION",
   ROLLING = "ROLLING",
   FINISHED = "FINISHED",
-}
-
-interface ISelectedSkin {
-  name: string;
-  price: number;
 }
 
 interface IUpgraderRound {
@@ -21,7 +17,7 @@ interface IUpgraderRound {
   rolled: number;
   rollType: IRollType;
   fastAnimation: boolean;
-  skins: ISelectedSkin[];
+  skins: ISkin[];
   state: EUpgraderStates;
 }
 
@@ -36,4 +32,4 @@ interface IUpgraderContextProps {
 
 export { EUpgraderStates };
 
-export type { ISelectedSkin, IUpgraderContextProps, IUpgraderRound };
+export type { IUpgraderContextProps, IUpgraderRound };
