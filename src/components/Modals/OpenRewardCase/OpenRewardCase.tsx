@@ -81,11 +81,18 @@ const OpenRewardCase = () => {
   const [caseId, setCaseId] = useState(1);
   const { me } = useAppContext();
   const [currentRound, setCurrentRound] = useState(-1);
-  const {
-    redeemRakeCaseForUser,
-    redeemRakeCaseForUserResponse,
-  } = redeemRakeCase();
-
+  // const {
+  //   redeemRakeCaseForUser,
+  //   redeemRakeCaseForUserResponse,
+  //
+  // } = redeemRakeCase();
+  const redeemRakeCaseForUser = async () => {
+    // setLoading(true);
+    redeemRakeCase().then((res) => {
+        console.log("Rakeback case opened", res);
+    })
+    // setLoading(false);
+  };
 
   const [winningItem, setWinningItem] = useState(  {});
   const [crate, setCrate] = useState<ICase>();
@@ -123,21 +130,26 @@ const OpenRewardCase = () => {
     // setWinningItem()
   }
 
-  const handleRedeemRakeCase = async () => {
-    // await redeemRakeCaseForUser.then((response) => {
-    //     if (response) {
-    //         console.log(response)
-    //     }
-    // })
-    await redeemRakeCaseForUser()
-  };
+  // const handleRedeemRakeCase = async () => {
+  //   await redeemRakeCaseForUser();
+  //   // setRakebackOpened(false);
+  // };
+
+  // const openRakebackCase = () => {
+  //   handleRedeemRakeCase().then(() => {
+  //     console.log("Rakeback case opened");
+  //   })
+  // }
+
+  // useEffect(() => {
+  //   console.log(redeemRakeCaseForUserResponse)
+  // }, [redeemRakeCaseForUserResponse]);
 
 
 
-  useEffect(() => {
-    console.log(crate)
-
-  }, [crate]);
+  // useEffect(() => {
+  //   console.log(crate)
+  // }, [crate]);
 
   return (
     <Modal
@@ -179,7 +191,7 @@ const OpenRewardCase = () => {
           useRoundElapseTime={10000}
         />
         <Button type="primary"
-                onClick={() => handleRedeemRakeCase()}
+                onClick={() => redeemRakeCaseForUser()}
         >OPEN RANK CASE</Button>
         <span className="drops-info">
           You have a chance at unboxing one of the items listed below

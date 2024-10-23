@@ -79,7 +79,9 @@ function Rewards() {
   };
 
   const handleRedeemRakeCase = async () => {
-    await redeemRakeCaseForUser();
+    await redeemRakeCaseForUser().then((res) => {
+      console.log(res)
+    });
     setRakebackOpened(false);
   };
 
