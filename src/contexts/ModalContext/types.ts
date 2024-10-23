@@ -21,8 +21,17 @@ interface IModalData {
     } | null;
   };
   [EModalType.CASE_INSPECTOR]: {
-    crate?: ICase;
+    crate: ICase;
   };
+  [EModalType.OPEN_REWARD_CASE]: {
+    response: {
+      data: {
+        isDecaying: boolean;
+        rakeCase: ICase;
+        time: number;
+      }
+    }
+  }
 }
 
 interface IModalContextProps {

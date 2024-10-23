@@ -14,6 +14,7 @@ import "@/app/battles/components/Spinner/Spinner.scss";
 //   useAnimation,
 //   useMotionValue,
 // } from "framer-motion";
+import { animate } from "framer-motion/dom";
 import {
   AnimationSequence,
   cubicBezier,
@@ -54,7 +55,7 @@ type ISpinnerProps = {
 
 const activateItems = 15;
 const gap = 24;
-const totalTickets = 99000;
+const totalTickets = 100000;
 const numberOfItems = 40;
 const winningTile = 35;
 
@@ -125,6 +126,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   if (!user?.displayName) user = undefined;
 
   const isPreparing = state === "PREPARING";
+
 
   const useGenerateItems = useMemo(() => {
     if (currentRound === -1 || !currentCrate || !user || !winning_item) return;
@@ -422,11 +424,13 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         </span>
                       </motion.div>
                     )}
-                  {item.name === "GOLD" && item.id !== winningItem?.id && (
-                    <div className={"chip-price gradient-primary"}>
-                      {item.price}
-                    </div>
-                  )}
+                  {
+                    item.name === "GOLD" && item.id !== winningItem?.id && (
+                      <div className={"chip-price gradient-primary"}>
+                        {commafy(item.price)}
+                      </div>
+                      )
+                  }
                 </div>
               ))}
           </motion.div>

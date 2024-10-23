@@ -18,7 +18,7 @@ interface IResultRankSkin {
 }
 
 interface IRakeCaseInfo {
-  redeemableAmount: number;
+  rakeCase: ICase;
   isDecaying: boolean;
   time: number;
 }

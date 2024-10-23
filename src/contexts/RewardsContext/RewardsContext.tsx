@@ -28,13 +28,13 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const redeemRakeCaseForUser = async () => {
     setLoading(true);
-    redeemRakeCase();
+    await redeemRakeCase();
     setLoading(false);
   };
 
   const redeemRankCaseForUser = async (caseId: number) => {
     setLoading(true);
-    redeemRankCase(caseId);
+    await redeemRankCase(caseId);
     setLoading(false);
   };
 

@@ -70,8 +70,8 @@ function Rewards() {
 
   const handlefetchRakeCaseForUser = async () => {
     const response = await fetchRakeCaseForUser();
-    console.log(response);
     if (response.success) {
+      console.log(response, 'response');
       const { time } = response.data;
       setRakebackOpened(true);
       setRakeBackTimerMS(time); // Set the timer from the API response
@@ -87,6 +87,11 @@ function Rewards() {
     setSelectedRank(rank);
   };
 
+  const handleViewRakeCase = async () => {
+    const response = await fetchRakeCaseForUser();
+    toggleModal(EModalType.OPEN_REWARD_CASE, "open", { response });
+  }
+
   const handlefetchRankCaseForUser = async (caseidstr: string) => {
     const caseid = Number(rankToNumber(caseidstr));
     const response = await fetchRankcaseForUser(caseid);
@@ -98,9 +103,9 @@ function Rewards() {
   };
 
   const handleRedeemRankCase = async (caseidstr: string) => {
-    const caseid = Number(rankToNumber(caseidstr));
-    await redeemRankCaseForUser(caseid);
-    setRankCaseOpened(false);
+    // const caseid = Number(rankToNumber(caseidstr));
+    // await redeemRankCaseForUser(caseid);
+    // setRankCaseOpened(false);
   };
 
   const isSelectedRankHigher = (selected: string, current: string) => {
@@ -214,7 +219,7 @@ function Rewards() {
             </Button>
             {/* )} */}
 
-            <Button type="secondary" onClick={handlefetchRakeCaseForUser}>
+            <Button type="secondary" onClick={handleViewRakeCase}>
               VIEW CONTENTS{" "}
             </Button>
           </div>

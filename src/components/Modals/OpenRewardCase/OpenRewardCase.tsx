@@ -14,6 +14,9 @@ import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { IBattleUser, ICase } from "@/features/battles/types";
 import { useAppContext } from "@/contexts/AppContext";
+import {redeemRakeCase} from "@/features/reward/domains";
+
+
 
 const chipsItems = [
   {
@@ -78,31 +81,21 @@ const OpenRewardCase = () => {
   const [caseId, setCaseId] = useState(1);
   const { me } = useAppContext();
   const [currentRound, setCurrentRound] = useState(-1);
+  const {
+    redeemRakeCaseForUser,
+    redeemRakeCaseForUserResponse,
+  } = redeemRakeCase();
 
-  const [winningItem, setWinningItem] = useState({
-    odds: 0,
-    ticketEnd: 0,
-    ticketStart: 0,
-    id: 4,
-    name: "GOLD",
-    imageUrl:
-      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
-    rarity: "rare",
-    price: 10,
-  });
-  const [crate, setCrate] = useState({
-    id: 1,
-    name: "Rakeback Case",
-    imageUrl: "/assets/img/rewards/rakeback-case.png",
-    price: 0.5,
-    items: chipsItems,
-  });
+
+  const [winningItem, setWinningItem] = useState(  {});
+  const [crate, setCrate] = useState<ICase>();
   // Maybe use this for switching between rakeback and rank cases
   const [type, setType] = useState("rakeback");
   //
   // const useFillDummyItems = useMemo(() => {
   //
   // })
+
 
   // const useCaseItems = useMemo(() => {
   // }, []);
@@ -116,13 +109,35 @@ const OpenRewardCase = () => {
   // }, []);
 
   useEffect(() => {
-    console.log(me);
-  }, [me]);
+
+    if (data[EModalType.OPEN_REWARD_CASE]) {
+      setCrate(data[EModalType.OPEN_REWARD_CASE].response.data.rakeCase)
+
+    }
+  }, [data]);
 
   const openRewardCase = (caseId: number) => {
     // open case here and update the data for the spinner
-    setCurrentRound(0);
+    setCurrentRound(0)
+
+    // setWinningItem()
+  }
+
+  const handleRedeemRakeCase = async () => {
+    // await redeemRakeCaseForUser.then((response) => {
+    //     if (response) {
+    //         console.log(response)
+    //     }
+    // })
+    await redeemRakeCaseForUser()
   };
+
+
+
+  useEffect(() => {
+    console.log(crate)
+
+  }, [crate]);
 
   return (
     <Modal
@@ -150,23 +165,33 @@ const OpenRewardCase = () => {
           state="FINISHED"
           seat={0}
           winning_item={winningItem}
+          user={{
+            id: "0",
+            displayName: "a",
+            avatar:
+              "",
+            xp: 1,
+            team: 0,
+            drops: [],
+          } as IBattleUser}
           currentCrate={crate as ICase}
           currentRound={currentRound}
           useRoundElapseTime={10000}
         />
-        <Button type="primary" onClick={() => openRewardCase(1)}>
-          OPEN RANK CASE
-        </Button>
+        <Button type="primary"
+                onClick={() => handleRedeemRakeCase()}
+        >OPEN RANK CASE</Button>
         <span className="drops-info">
           You have a chance at unboxing one of the items listed below
         </span>
         <div className="drops-holder">
-          {crate.items.map((item, index) => (
-            <React.Fragment key={index}>
-              <ItemCard item={item} />
-            </React.Fragment>
-          ))}
-          {/*<ItemCard />*/}
+          {
+            crate && crate.items.map((item, index) => (
+                <React.Fragment key={index}>
+                  <ItemCard item={item} />
+                </React.Fragment>
+            ))
+          }
         </div>
       </div>
     </Modal>
