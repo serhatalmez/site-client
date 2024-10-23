@@ -13,13 +13,19 @@ const HistoryCard = ({
   amount: number;
 }) => {
   return (
-    <div className="card-horizontal">
+    <div className="card-horizontal"
+      style={
+        {
+          background: `linear-gradient(270deg, ${plinkoPayoutToColor(multiplier, 1)}3b 0%,  ${plinkoPayoutToColor(multiplier, 1)}00 100%), linear-gradient(270deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.04) 100%)`,
+        }
+      }
+    >
       <div
         style={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          width: "100px",
+          width: "50px",
         }}
       >
         <Image
@@ -31,34 +37,38 @@ const HistoryCard = ({
           style={{
             objectFit: "scale-down",
             zIndex: 2,
+            borderRadius: "50%",
+            border: `2px solid ${plinkoPayoutToColor(multiplier, 1)}`,
           }}
         />
-
-        <span
-          style={{
-            backgroundColor: plinkoPayoutToColor(multiplier, 0),
-            zIndex: 0,
-          }}
-          className="history-image-horizontal glowing"
-        ></span>
       </div>
 
       <div
-        className="price-section-horizontal"
-        style={{ color: plinkoPayoutToColor(multiplier, 1) }}
+        className="multiplier-section-horizontal"
+        style={{
+          color: plinkoPayoutToColor(multiplier, 1)
+        }}
       >
-        {multiplier.toFixed(2)}X
+        <div className="multiplier-text"
+          style={
+            {
+              background: plinkoPayoutToColor(multiplier, 0),
+            }
+          }
+        >
+          {multiplier.toFixed(2)}X
+        </div>
       </div>
 
       <div className="price-section-horizontal">
+        {amount.toFixed(2)}
         <Image
           src="/assets/img/app/chips.svg"
-          alt="Chips"
+          alt=""
           width={16}
           height={16}
           style={{ marginRight: 5 }}
         />
-        {amount.toFixed(2)}
       </div>
     </div>
   );
