@@ -13,6 +13,7 @@ import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { Button } from "@/components/Button";
 import { IBetResponse } from "@/features/plinko/types";
 import { Switch } from "@/components/Switch";
+import { History } from "@/app/plinko/components/History";
 
 const ratio = 1.5;
 
@@ -417,48 +418,53 @@ const Screen = () => {
 
   return (
     <div className="scoped-class-pages-games-plinko-screen">
-      <div className="user-history">
-        {userHistory.map((round, index) => {
-          const texture = createPayoutTexture(
-            round.multiplier ? round.multiplier.toFixed(2) + "x" : "",
-            75,
-            37.5,
-            plinkoPayoutToColor(round.multiplier ?? 1, 1),
-            plinkoPayoutToColor(round.multiplier ?? 1, 0),
-            fontFamily
-          );
+      <div className="plinko-game-box">
+        <div className="user-history">
+          {userHistory.map((round, index) => {
+            const texture = createPayoutTexture(
+              round.multiplier ? round.multiplier.toFixed(2) + "x" : "",
+              75,
+              37.5,
+              plinkoPayoutToColor(round.multiplier ?? 1, 1),
+              plinkoPayoutToColor(round.multiplier ?? 1, 0),
+              fontFamily
+            );
 
-          return (
-            <Image
-              width={56.25}
-              height={28.125}
-              key={index}
-              src={texture}
-              alt={`Payout: ${round.multiplier}`}
-            />
-          );
-        })}
+            return (
+              <Image
+                width={56.25}
+                height={28.125}
+                key={index}
+                src={texture}
+                alt={`Payout: ${round.multiplier}`}
+              />
+            );
+          })}
+        </div>
+
+        <div className="toggle-social-balls">
+          {/* <Button
+            type={`${socialBalls ? "primary" : "secondary"}`}
+            onClick={() => setSocialBalls((prev) => !prev)}
+          >
+            {socialBalls ? "Social Balls" : "Social Balls"}
+          </Button> */}
+          <span
+            className="social-balls-label"
+          >Social Balls</span>
+          <Switch
+            checked={socialBalls}
+            onChange={() => setSocialBalls((prev) => !prev)}
+          />
+        </div>
+
+        <div ref={sceneRef}></div>
+
+        <Bets placeBet={placeBet} />
       </div>
-
-      <div className="toggle-social-balls">
-        {/* <Button
-          type={`${socialBalls ? "primary" : "secondary"}`}
-          onClick={() => setSocialBalls((prev) => !prev)}
-        >
-          {socialBalls ? "Social Balls" : "Social Balls"}
-        </Button> */}
-        <span
-          className="social-balls-label"
-        >Social Balls</span>
-        <Switch
-          checked={socialBalls}
-          onChange={() => setSocialBalls((prev) => !prev)}
-        />
+      <div className="history">
+        <History />
       </div>
-
-      <div ref={sceneRef}></div>
-
-      <Bets placeBet={placeBet} />
     </div>
   );
 };

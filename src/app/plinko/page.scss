@@ -2,35 +2,41 @@
 
 .scoped-class-games-plinko {
 
-  padding: 52px 124px 132px 124px;
+  // padding: 52px 124px 132px 124px;
 
-  @include maxws {
-    padding: 26px 62px 132px 62px;
-  }
-
+  // @include maxws {
+  //   padding: 26px 62px 132px 62px;
+  // }
+  padding-top: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 20px;
-
-  .history {
-    display: block;
-  }
 }
 
 @media (max-width: $screen-toggle-mobile) {
+  .router-content {
+    .history {
+      display: block;
+      width: 100%;
+      padding: 20px;
+      margin-top: -92px;
+    }
+  }
   .scoped-class-games-plinko {
     overflow: visible;
     padding: 0 !important;
 
-    .history {
-      display: none;
-    }
 
     .scoped-class-pages-games-plinko-screen {
       border: none;
       border-radius: 0;
       background-color: transparent;
+
+      .history {
+        display: none;
+      }
+
       .scoped-class-plinko-bets {
         gap: 40px;
         background-color: transparent;
