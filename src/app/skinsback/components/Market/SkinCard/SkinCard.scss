@@ -117,9 +117,14 @@
 
 .skin-details {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
+  align-items: center;
   font-size: 14px;
-  color: $mainFontColor
+  color: $mainFontColor;
+
+  &:has(.float-section) {
+    justify-content: space-between;
+  }
 }
 
 .float-section {
@@ -133,6 +138,8 @@
   font-weight: bold;
   color: $primaryColor;
   display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .price-section-horizontal {

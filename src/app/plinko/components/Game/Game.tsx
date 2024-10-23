@@ -1,5 +1,4 @@
 import { Screen } from "@/app/plinko/components/Game/Screen";
-
 import "@/app/roulette/components/Game/Game.scss";
 
 const Game = () => {

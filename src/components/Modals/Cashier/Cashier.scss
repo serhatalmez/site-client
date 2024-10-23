@@ -1,15 +1,44 @@
 @import "@/styles/_variables.scss";
-.scoped-class-modal-enable-cashier {
 
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-modal-enable-cashier {
+    // background: rgba($color: $modalBackground, $alpha: 0.7);
+
+    .m-modal-container {
+      width: 100vw !important;
+      left: 0vw;
+      transform: unset !important;
+      top: 0 !important;
+      opacity: 1 !important;
+      border-radius: 0 !important;
+      padding: 12px 8px !important;
+      background-color: unset !important;
+      background: unset !important;
+
+      .cashier-modal-content {
+        width: 100% !important;
+        padding: 6px 12px !important;
+        padding-bottom: 18px !important;
+      }
+    }
+
+    .gradient-border::after {
+      display: none;
+    }
+  }
+}
+
+.scoped-class-modal-enable-cashier {
   .m-modal-container {
     width: 550px;
     background: $modalBackground !important;
     transform: translateX(-50%);
     top: 50%;
     box-shadow: unset !important;
+
     &::after {
       border-radius: 12px !important;
-      background: $modalBorderColor !important;
+      background: $modalBorderColor;
     }
 
     .wrap {
@@ -26,7 +55,7 @@
       padding: 6px 12px !important;
     }
   }
-  
+
   .cashier-modal-content {
     display: flex;
     flex-direction: column;
@@ -142,6 +171,7 @@
           white-space: unset !important;
         }
       }
+
       .redeem-giftcard {
         white-space: nowrap;
       }

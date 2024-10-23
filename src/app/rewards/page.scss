@@ -31,7 +31,8 @@
       margin-top: 12px;
 
       @media (max-width: 768px) {
-        font-size: 16px;
+        font-size: 12px;
+        white-space: nowrap !important;
       }
     }
 
@@ -47,7 +48,7 @@
       margin-top: -4px;
 
       @media (max-width: 768px) {
-        font-size: 24px;
+        font-size: 20px;
       }
     }
 

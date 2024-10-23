@@ -27,7 +27,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   _ref: any
 ) {
   const { round, startingAt } = useCrashContext();
-  const { fontFamily } = useAppContext();
+  const { fontFamily, isMobile } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const defs = useRef<any>({
@@ -419,6 +419,17 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     animationFrameId = requestAnimationFrame(renderCanvas);
   };
 
+  let minusLeft = 240;
+  let minusTop = 90;
+  let sizeX = 320;
+  let sizeY = 180;
+  if(isMobile) {
+    sizeX = 240;
+    sizeY = 135;
+    minusLeft = 170;
+    minusTop = 90;
+  }
+
   return (
     <div>
       <canvas
@@ -431,12 +442,12 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       {round.state === ECrashStates.ROLLING &&
         round.currentMultiplier > 1.02 && (
           <NextImage.default
-            width={320}
-            height={180}
+            width={sizeX}
+            height={sizeY}
             style={{
               position: "absolute",
-              left: `${lastPoint.x - 180}px`,
-              top: `${lastPoint.y - 90}px`,
+              left: `${lastPoint.x - minusLeft}px`,
+              top: `${lastPoint.y - minusTop}px`,
               transform: `rotate(${lastAngle}deg)`,
               zIndex: 100,
             }}

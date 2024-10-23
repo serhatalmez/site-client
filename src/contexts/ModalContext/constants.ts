@@ -11,6 +11,7 @@ enum EModalType {
   "CASHIER" = "CASHIER",
   "CRYPTO" = "CRYPTO",
   "SELFBAN" = "SELFBAN",
+  "MOBILECART" = "MOBILECART",
 }
 
 export { EModalType };

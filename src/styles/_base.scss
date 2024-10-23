@@ -124,6 +124,19 @@ body {
     height: calc(100% - 87px);
     z-index: 100;
     user-select: all !important;
+
+    // router-content that has children "scode" class
+    &:has(.scoped-class-pages-games-crash) {
+      padding: 0 !important;
+    }
+
+    &:has(.scoped-class-pages-player-affiliates) {
+      padding: 20px 0 20px 0 !important;
+    }
+
+    &:has(.scoped-class-games-plinko) {
+      padding: 0 !important;
+    }
   }
 
   .router-content::-webkit-scrollbar {

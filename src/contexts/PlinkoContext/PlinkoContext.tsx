@@ -106,13 +106,16 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.off("game:plinko:endRound");
 
       const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
+        console.log("rounds coming", plinkoRounds);
         setHistory(
-          plinkoRounds.filter((round) =>
-            round.isAnon
-              ? round.userId !== generateSha256Hash(me?.id ?? "")
-              : round.userId !== me?.id
-          )
+          plinkoRounds
+          // .filter((round) =>
+          //   round.isAnon
+          //     ? round.userId !== generateSha256Hash(me?.id ?? "")
+          //     : round.userId !== me?.id
+          // )
         );
+        console.log("history", history);
       };
 
       const handleEndRound = (plinkoRound: IRoundResponse) => {
@@ -133,6 +136,10 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.on("game:plinko:endRound", handleEndRound);
     }
   }, [isSiteLoading, me, socialBalls, rows, socket]);
+
+  useEffect(() => {
+    console.log("History updated", history);
+  }, [history]);
 
   return (
     <PlinkoContext.Provider
