@@ -119,12 +119,14 @@ const Battle = ({ id }: { id: string }) => {
       (roundTime) => elapsedTime() < roundTime
     );
     return round;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, useRoundTimings, elapsedTime]);
 
   // Calculate Elapsed time for current round
   const useRoundElapseTime = useMemo(() => {
     if (!battle || !useRoundTimings) return;
     return useRoundTimings[currentRound] - elapsedTime();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
 
   // Returns round duration for current round (important for gold spin)
@@ -136,6 +138,7 @@ const Battle = ({ id }: { id: string }) => {
         ? 0
         : useRoundTimings[currentRound - 1])
     );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
 
   // Returns current crate based on round
@@ -197,6 +200,7 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       socket.off("game:battles:update");
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, getBattle, useUpdateBattle]);
 
   // Update current round and isEnded based on 1000ms interval
@@ -224,12 +228,14 @@ const Battle = ({ id }: { id: string }) => {
     return () => {
       clearInterval(interval);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle]);
 
   useEffect(() => {
     if (!battle) return;
 
     console.log(battle);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEnded]);
 
   const amountWon = (id: string) => {

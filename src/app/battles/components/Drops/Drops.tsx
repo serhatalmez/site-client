@@ -13,7 +13,7 @@ const Drops = ({
   currentCrate,
   drops,
   ended,
-  amountWon
+  amountWon,
 }: {
   user: IBattleUser;
   total_rounds: number;
@@ -23,7 +23,7 @@ const Drops = ({
   amountWon: (userId: string) => number | undefined;
 }) => {
   const won = useMemo(() => {
-    if (!user || !drops ) return [0];
+    if (!user || !drops) return [0];
     let wonacc = 0;
 
     drops.forEach((drop, index) => {
@@ -32,6 +32,7 @@ const Drops = ({
       }
     });
     return [wonacc.toFixed(2)];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCrate, user, ended]);
 
   useEffect(() => {
@@ -39,9 +40,9 @@ const Drops = ({
   }, [drops]);
 
   return (
-    <div className={`drops-content ${
-      ended && amountWon(user.id) === 0 && "dim"
-    }`}>
+    <div
+      className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}
+    >
       <div className="drops-header">
         <Avatar
           user={user}

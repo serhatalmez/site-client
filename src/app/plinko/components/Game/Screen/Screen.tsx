@@ -205,6 +205,7 @@ const Screen = () => {
 
       previousBetRef.current = bet;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bet, rows, engine]);
 
   useEffect(() => {
@@ -226,6 +227,7 @@ const Screen = () => {
         socialBallRound
       );
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [socialBallRound]);
 
   // ! USED FOR SIMULATING BALLS EVERY X STEPS
@@ -449,9 +451,7 @@ const Screen = () => {
           >
             {socialBalls ? "Social Balls" : "Social Balls"}
           </Button> */}
-          <span
-            className="social-balls-label"
-          >Social Balls</span>
+          <span className="social-balls-label">Social Balls</span>
           <Switch
             checked={socialBalls}
             onChange={() => setSocialBalls((prev) => !prev)}

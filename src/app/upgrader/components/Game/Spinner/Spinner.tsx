@@ -55,6 +55,7 @@ const UpgraderGameProgressSpinner = () => {
     if (round.state === EUpgraderStates.ROLLING) {
       startSpin();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round]);
 
   const startSpin = async () => {

@@ -135,6 +135,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.on("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
       socket.on("game:plinko:endRound", handleEndRound);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSiteLoading, me, socialBalls, rows, socket]);
 
   useEffect(() => {

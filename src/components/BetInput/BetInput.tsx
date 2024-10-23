@@ -31,6 +31,7 @@ const BetInput = ({
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     onBetAmountChange(parseFloat(displayBetAmount));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [displayBetAmount]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {

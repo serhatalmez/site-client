@@ -51,6 +51,7 @@ const CrashGameScreen = () => {
     if (round.state === "CRASHED") {
       playSound("CRASH_EXPLOSION");
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round.state]);
 
   useEffect(() => {
@@ -257,12 +258,16 @@ const CrashGameScreen = () => {
               }`}
             >
               {getUserBet() && !getUserBet()?.cashedOutAt
-                ? Number(commafy(
+                ? Number(
+                    commafy(
+                      (getUserBet()?.amount ?? 0) *
+                        (getUserBet()?.cashedOutAt || round.currentMultiplier)
+                    )
+                  ).toFixed(2)
+                : Number(
                     (getUserBet()?.amount ?? 0) *
-                      (getUserBet()?.cashedOutAt || round.currentMultiplier)
-                  )).toFixed(2)
-                : Number((getUserBet()?.amount ?? 0) *
-                  (getUserBet()?.cashedOutAt ?? 0)).toFixed(2) || 0}
+                      (getUserBet()?.cashedOutAt ?? 0)
+                  ).toFixed(2) || 0}
               {}
             </div>
           </div>

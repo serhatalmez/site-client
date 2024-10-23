@@ -20,11 +20,12 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
 
   useEffect(() => {
-    if(rain.entries && rain.entries.length > 0 && !playerJoined && me) {
+    if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
       rain.entries.includes(me.id) && setPlayerJoined(true);
     } else {
       setPlayerJoined(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me, rain]);
 
   useEffect(() => {
@@ -92,7 +93,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
           <div className="prize-info">
             <div className="text">
               {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
-              <div className="timer-circle"/>
+              <div className="timer-circle" />
               <p>{timeLeft || "Calculating..."}</p>
             </div>
             <div className="rain-pool-text">RAIN POOL</div>

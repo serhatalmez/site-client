@@ -1,6 +1,6 @@
 "use client";
 
-import React, {useEffect, useMemo, useState} from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { Modal } from "@/components/Modal";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
@@ -12,9 +12,8 @@ import Image from "next/image";
 import { Button } from "@/components/Button";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
-import {IBattleUser, ICase} from "@/features/battles/types";
-import {useAppContext} from "@/contexts/AppContext";
-
+import { IBattleUser, ICase } from "@/features/battles/types";
+import { useAppContext } from "@/contexts/AppContext";
 
 const chipsItems = [
   {
@@ -23,7 +22,8 @@ const chipsItems = [
     ticketStart: 0,
     id: 0,
     name: "GOLD",
-    imageUrl: "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
+    imageUrl:
+      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
     rarity: "rare",
     price: 0.5,
   },
@@ -33,7 +33,8 @@ const chipsItems = [
     ticketStart: 0,
     id: 1,
     name: "GOLD",
-    imageUrl: "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
+    imageUrl:
+      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
     rarity: "rare",
     price: 1,
   },
@@ -43,7 +44,8 @@ const chipsItems = [
     ticketStart: 0,
     id: 2,
     name: "GOLD",
-    imageUrl: "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
+    imageUrl:
+      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
     rarity: "rare",
     price: 2.5,
   },
@@ -53,7 +55,8 @@ const chipsItems = [
     ticketStart: 0,
     id: 3,
     name: "GOLD",
-    imageUrl: "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
+    imageUrl:
+      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
     rarity: "rare",
     price: 5,
   },
@@ -63,11 +66,12 @@ const chipsItems = [
     ticketStart: 0,
     id: 4,
     name: "GOLD",
-    imageUrl: "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
+    imageUrl:
+      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
     rarity: "rare",
     price: 10,
-  }
-]
+  },
+];
 
 const OpenRewardCase = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -75,13 +79,14 @@ const OpenRewardCase = () => {
   const { me } = useAppContext();
   const [currentRound, setCurrentRound] = useState(-1);
 
-  const [winningItem, setWinningItem] = useState(  {
+  const [winningItem, setWinningItem] = useState({
     odds: 0,
     ticketEnd: 0,
     ticketStart: 0,
     id: 4,
     name: "GOLD",
-    imageUrl: "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
+    imageUrl:
+      "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
     rarity: "rare",
     price: 10,
   });
@@ -90,7 +95,7 @@ const OpenRewardCase = () => {
     name: "Rakeback Case",
     imageUrl: "/assets/img/rewards/rakeback-case.png",
     price: 0.5,
-    items: chipsItems
+    items: chipsItems,
   });
   // Maybe use this for switching between rakeback and rank cases
   const [type, setType] = useState("rakeback");
@@ -98,7 +103,6 @@ const OpenRewardCase = () => {
   // const useFillDummyItems = useMemo(() => {
   //
   // })
-
 
   // const useCaseItems = useMemo(() => {
   // }, []);
@@ -112,15 +116,13 @@ const OpenRewardCase = () => {
   // }, []);
 
   useEffect(() => {
-    console.log(me)
+    console.log(me);
   }, [me]);
 
   const openRewardCase = (caseId: number) => {
     // open case here and update the data for the spinner
-    setCurrentRound(0)
-
-
-  }
+    setCurrentRound(0);
+  };
 
   return (
     <Modal
@@ -148,33 +150,22 @@ const OpenRewardCase = () => {
           state="FINISHED"
           seat={0}
           winning_item={winningItem}
-          user={{
-            id: "0",
-            displayName: "a",
-            avatar:
-              "",
-            xp: 1,
-            team: 0,
-            drops: [],
-          } as IBattleUser}
           currentCrate={crate as ICase}
           currentRound={currentRound}
           useRoundElapseTime={10000}
         />
-        <Button type="primary"
-                onClick={() => openRewardCase(1)}
-        >OPEN RANK CASE</Button>
+        <Button type="primary" onClick={() => openRewardCase(1)}>
+          OPEN RANK CASE
+        </Button>
         <span className="drops-info">
           You have a chance at unboxing one of the items listed below
         </span>
         <div className="drops-holder">
-          {
-            crate.items.map((item, index) => (
-                <React.Fragment key={index}>
-                  <ItemCard item={item} />
-                </React.Fragment>
-            ))
-          }
+          {crate.items.map((item, index) => (
+            <React.Fragment key={index}>
+              <ItemCard item={item} />
+            </React.Fragment>
+          ))}
           {/*<ItemCard />*/}
         </div>
       </div>

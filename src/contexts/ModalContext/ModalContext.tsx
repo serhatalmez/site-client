@@ -39,6 +39,9 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       method: null,
       cryptoAddress: null,
     },
+    [EModalType.CASE_INSPECTOR]: {
+      crate: undefined,
+    },
   });
 
   const toggleModal = useCallback(
