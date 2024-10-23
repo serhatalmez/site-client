@@ -24,17 +24,14 @@ import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
 import {
   EActivityPeriod,
   EActivitySubType,
-} from "@/features/adminPanel/types";
   EActivityType,
+} from "@/features/adminPanel/types";
+
 
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
 const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { isStaff, isOwner } = useAppContext();
-
-  const onFetchAllUsers = useCallback(async (): Promise<IUser[]> => {
-    return await fetchAllUsers();
-  }, []);
 
   const onFetchDataFromUser = useCallback((userId: string) => {
     fetchDataFromUser(userId);
