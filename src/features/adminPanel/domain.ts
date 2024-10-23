@@ -5,6 +5,7 @@ import {
 } from "@/contexts/ProfileContext/types";
 import { IUser } from "@/features/user/types";
 import { APIResponse } from "@/types/api";
+import { EActivityPeriod, EActivitySubType, EActivityType } from "./types";
 
 const fetchDataFromUser = async (userId: string) => {
   return (await api.get<APIResponse<IUser>>(`admin/user/${userId}`)).data;
@@ -117,6 +118,36 @@ const sendMessageAsSystem = async (message: string, room: string) => {
     })
   ).data;
 };
+const getStaticsByTime = async (
+  type: EActivityType,
+  timeKey: string,
+  period: EActivityPeriod,
+  subType?: EActivitySubType
+) => {
+  return (
+    await api.get<APIResponse<any>>("owner/Statics-By-Time", {
+      params: {
+        type,
+        timeKey,
+        period,
+        subType,
+      },
+    })
+  ).data;
+};
+const getAllStaticsByTime = async (
+  timeKey: string,
+  period: EActivityPeriod
+) => {
+  return (
+    await api.get<APIResponse<any>>("owner/All-Statics-By-Time", {
+      params: {
+        timeKey,
+        period,
+      },
+    })
+  ).data;
+};
 
 export {
   fetchDataFromUser,
@@ -128,5 +159,8 @@ export {
   setLockWithdrawUser,
   creditPrizeRain,
   sendMessageAsSystem,
+  fetchAllUsers,
+  getStaticsByTime,
+  getAllStaticsByTime,
   fetchDataFromUserName,
 };
