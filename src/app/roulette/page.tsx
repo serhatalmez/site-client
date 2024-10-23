@@ -15,8 +15,10 @@ import {
 
 import "@/app/roulette/page.scss";
 import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppContext } from "@/contexts/AppContext";
 
 const Roulette = () => {
+  const { isMobile } = useAppContext();
   const { socket } = useSocketContext();
 
   const { betAmount, setBetAmount } = useRouletteContext();
@@ -31,7 +33,7 @@ const Roulette = () => {
         <title>CSGOLD | Roulette</title>
       </Head>
 
-      <Header />
+      {!isMobile && <Header />}
 
       <Game />
 
