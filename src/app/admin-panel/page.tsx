@@ -1,7 +1,7 @@
 "use client";
 
 import "@/app/admin-panel/page.scss";
-import Dashboard from "./components/dashboard/dashboard";
+import Dashboard from "./components/Dashboard/Dashboard";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -16,6 +16,10 @@ const AdminPanelPage = () => {
       router.push("/");
     }
   }, [isStaff, me, router]);
+
+  if (!isStaff) {
+    return null;
+  }
 
   return (
     <div className="scoped-class-pages-admin-panel">
