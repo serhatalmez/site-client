@@ -13,13 +13,11 @@ import { SocketContextProvider } from "@/contexts/SocketContext";
 import { Toaster } from "@/components/Toaster";
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { RestrictionPage } from "@/components/RestrictionPage";
-import { RegionalBan } from "@/components/RegionalBan/RegionalBan";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
-import {
-  AdminContext,
-  AdminContextProvider,
-} from "@/contexts/AdminPanelContext";
+import { AdminContextProvider } from "@/contexts/AdminPanelContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
+import Footer from "./footer/page";
+
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700", "800", "900"],
@@ -55,7 +53,12 @@ export default function RootLayout({
                         <Sidebar />
                         <Header />
                       </div>
-                      <div className="router-content">{children}</div>
+                      <div className="router-content">
+                        {children}
+                        <div className="layout-footer">
+                          <Footer />
+                        </div>
+                      </div>
                       <IntercomWrapper />
                     </body>
                   </ModalContextProvider>
