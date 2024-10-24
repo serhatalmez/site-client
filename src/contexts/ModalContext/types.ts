@@ -23,6 +23,16 @@ interface IModalData {
   [EModalType.CASE_INSPECTOR]: {
     crate?: ICase;
   };
+  [EModalType.SHARE_BATTLE]: {
+    battleId: string | null;
+  };
+  [EModalType.INFO_BATTLE]: {
+    battleId: string;
+    createdAt: string;
+    serverSeed: string;
+    publicSeed: string | null;
+    eosBlockId: number | null;
+  };
 }
 
 interface IModalContextProps {
