@@ -79,6 +79,19 @@ body {
   }
 }
 
+@media screen and (min-width: ($screen-toggle-mobile)) {
+  .router-content {
+    .scoped-class-games-roulette {
+      min-height: 80dvh !important;
+    }
+
+    .scoped-class-pages-games-battles,
+    .scoped-class-pages-player-affiliates {
+      min-height: 83dvh !important;
+    }
+  }
+}
+
 .page-transition-enter-active {
   transition: all 0.25s;
 }

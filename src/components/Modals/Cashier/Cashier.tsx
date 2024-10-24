@@ -15,8 +15,31 @@ import { IWalletMethods } from "@/contexts/WalletContext/types";
 
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-  const { methods, getCryptoAddressForMethod, makeSkinsbackDeposit } = useWalletContext();
+  const { methods, getCryptoAddressForMethod, makeSkinsbackDeposit, getRequiredWager } = useWalletContext();
   const router = useRouter();
+  const [wagered, setWagered] = useState<number>(0);
+  const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
+  const [wagerLock, setWagerLock] = useState<boolean>(false);
+  const [wagerProgress, setWagerProgress] = useState<number>(0);
+
+  useEffect(() => {
+    if (data.CASHIER?.type === "WITHDRAW") {
+      const fetchData = async () => {
+        const response = await getRequiredWager();
+        setWagered(response.wagered);
+        setWagerToWithdraw(response.wagerToWithdraw);
+        setWagerLock(response.wagered < response.wagerToWithdraw);
+      };
+      
+      fetchData();
+    }
+  }, [data, wagered, wagerToWithdraw, wagerLock]);
+
+  useEffect(() => {
+    if (wagered > 0 && wagerToWithdraw > 0) {
+      setWagerProgress((wagered / wagerToWithdraw) * 100);
+    }
+  }, [wagered, wagerToWithdraw]);
 
   const handleCryptoProvider = async (method: IWalletMethods) => {
     const cryptoAddress = await getCryptoAddressForMethod(method);
@@ -76,71 +99,73 @@ const Cashier = () => {
             </Button>
           </div>
         </div>
-        <div className="providers-wrapper">
-          <div className="cashier-provider">
-            <span>STEAM SKINS</span>
-            <div className="provider-items">
-              {methods.map((method) => {
-                if (method.providerKey === "STEAM") {
-                  return (
-                    <ProviderCard
-                      key={method.id}
-                      logo={method.icon}
-                      name={method.name}
-                      description={"Skinsback"}
-                      multiplier={1}
-                      color="#FFFFFF"
-                      disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
-                      onClick={() => handleSkinsProvider(method)}
-                    />
-                  );
-                }
-              })}
+        {(!wagerLock || data.CASHIER?.type === "DEPOSIT") && (
+          <div className="providers-wrapper">
+            <div className="cashier-provider">
+              <span>STEAM SKINS</span>
+              <div className="provider-items">
+          {methods.map((method) => {
+            if (method.providerKey === "STEAM") {
+              return (
+                <ProviderCard
+            key={method.id}
+            logo={method.icon}
+            name={method.name}
+            description={"Skinsback"}
+            multiplier={1}
+            color="#FFFFFF"
+            disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
+            onClick={() => handleSkinsProvider(method)}
+                />
+              );
+            }
+          })}
+              </div>
+            </div>
+            <div className="cashier-provider">
+              <span>FIAT CURRENCY</span>
+              <div className="provider-items">
+          {methods.map((method) => {
+            if (method.providerKey === "FIAT") {
+              return (
+                <ProviderCard
+            key={method.id}
+            logo={method.icon}
+            name={method.name}
+            description=""
+            multiplier={1}
+            color="#FFFFFF"
+            disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
+            onClick={() => handleSkinsProvider(method)}
+                />
+              );
+            }
+          })}
+              </div>
+            </div>
+            <div className="cashier-provider">
+              <span>CRYPTOCURRENCIES</span>
+              <div className="provider-items">
+          {methods.map((method) => {
+            if (method.providerKey === "CRYPTO") {
+              return (
+                <ProviderCard
+            key={method.id}
+            logo={method.icon}
+            name={method.name}
+            description=""
+            multiplier={1}
+            color="#FFFFFF"
+            disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
+            onClick={() => handleCryptoProvider(method)}
+                />
+              );
+            }
+          })}
+              </div>
             </div>
           </div>
-          <div className="cashier-provider">
-            <span>FIAT CURRENCY</span>
-            <div className="provider-items">
-              {methods.map((method) => {
-                if (method.providerKey === "FIAT") {
-                  return (
-                    <ProviderCard
-                      key={method.id}
-                      logo={method.icon}
-                      name={method.name}
-                      description=""
-                      multiplier={1}
-                      color="#FFFFFF"
-                      disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
-                      onClick={() => handleSkinsProvider(method)}
-                    />
-                  );
-                }
-              })}
-            </div>
-          </div>
-          <div className="cashier-provider">
-            <span>CRYPTOCURRENCIES</span>
-            <div className="provider-items">
-              {methods.map((method) => {
-                if (method.providerKey === "CRYPTO") {
-                  return (
-                    <ProviderCard
-                      key={method.id}
-                      logo={method.icon}
-                      name={method.name}
-                      description=""
-                      multiplier={1}
-                      color="#FFFFFF"
-                      disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
-                      onClick={() => handleCryptoProvider(method)}
-                    />
-                  );
-                }
-              })}
-            </div>
-          </div>
-        </div>
+        )}
         {data.CASHIER?.type === "DEPOSIT" && (
           <div className="cashier-input-wrapper">
             <input
@@ -149,12 +174,53 @@ const Cashier = () => {
               color="#9999BB"
             />
             <Button
-              type="primary"
+              type="primary" 
               className="redeem-giftcard"
             >
               <span>REDEEM GIFTCARD</span>
             </Button>
           </div>
+        )}
+        {data.CASHIER?.type === "WITHDRAW" && wagerLock && (
+          <>
+            <div className="wager-required-container">
+              <div className="wager-required-title">Wager Required</div>
+              <div className="wager-required-content">
+                <span>
+                  We require you to wager this amount one time before withdrawing to  prevent abuse.
+                  For example if you deposit 50 gems you must play through with 50 gems before withdraws are available.
+                  For any questions please contact support.
+                </span>
+
+                <div className="required-container">
+                  <div className="required-progress">
+                    <div className="wagered">
+                      <Image
+                        src="/assets/img/app/chips.svg"
+                        alt="Chips Icon"
+                        width={16}
+                        height={16}
+                      />
+                      <span>{wagered.toFixed(2)}</span>
+                    </div>
+                    <span>/</span>
+                    <div className="wagerToWithdraw">
+                      <Image
+                        src="/assets/img/app/chips.svg"
+                        alt="Chips Icon"
+                        width={16}
+                        height={16}
+                      />
+                      <span>{wagerToWithdraw.toFixed(2)}</span>
+                    </div>
+                  </div>
+                  <div className="required-progress-bar">
+                    <div className="required-progress-bar-inner" style={{ width: `${wagerProgress}%` }}/>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </>
         )}
       </div>
     </Modal>

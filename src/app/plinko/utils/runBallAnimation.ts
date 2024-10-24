@@ -31,6 +31,13 @@ const runBallAnimation = async (
   bet?: IBetResponse,
   socialBallRound?: IRoundResponse
 ) => {
+  const allBodies = Matter.Composite.allBodies(engine.world);
+  const ballBodies = allBodies.filter((body) => body.label === "ball");
+
+  if (ballBodies.length > 9) {
+    return;
+  }
+
   const ballBody = Matter.Bodies.circle(
     ((rows + 2) * pegSpacing) / 2,
     -pegSpacing / 2,
@@ -60,6 +67,7 @@ const runBallAnimation = async (
   const pegs = Matter.Composite.allBodies(engine.world).filter((body) =>
     body.label.startsWith("peg")
   );
+
   const payouts = Matter.Composite.allBodies(engine.world).filter((body) =>
     body.label.startsWith("payout")
   );
@@ -123,28 +131,31 @@ const runBallAnimation = async (
       if (
         nextX > payout.position.x - payoutWidth / 2 &&
         nextX < payout.position.x + payoutWidth / 2 &&
-        nextY + ballRadius > payout.position.y - payoutHeight / 2
+        nextY + ballRadius > payout.position.y - payoutHeight / 2 &&
+        !ballReachedPayout
       ) {
-        playSound("PLINKO_PAYOUT");
+        ballReachedPayout = true;
+
         movePayoutDown(payout, rows * pegSpacing + pegSpacing);
 
         if (isBallMine) {
+          playSound("PLINKO_PAYOUT");
+
           updateUserHistory(bet?.ticket.multiplier as number);
+
+          await claimPayout(
+            bet?.ticket.serverSeed ?? "",
+            bet?.ticket.clientSeed ?? ""
+          );
         } else {
           updateHistory(socialBallRound!);
         }
 
         Matter.World.remove(engine.world, ballBody);
-        ballReachedPayout = true;
 
         if (animationFrameId) {
           cancelAnimationFrame(animationFrameId);
         }
-
-        await claimPayout(
-          bet?.ticket.serverSeed ?? "",
-          bet?.ticket.clientSeed ?? ""
-        );
 
         return;
       }

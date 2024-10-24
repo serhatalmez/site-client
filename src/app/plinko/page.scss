@@ -1,7 +1,6 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-games-plinko {
-
   // padding: 52px 124px 132px 124px;
 
   // @include maxws {
@@ -23,10 +22,10 @@
       margin-top: -92px;
     }
   }
+
   .scoped-class-games-plinko {
     overflow: visible;
     padding: 0 !important;
-
 
     .scoped-class-pages-games-plinko-screen {
       border: none;
