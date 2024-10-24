@@ -43,6 +43,9 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               height={72}
             />
           </div>
+          <div className="item-odds">
+            <span>{item.odds}% DROP CHANCE</span>
+          </div>
         </>
       ) : (
         <Image

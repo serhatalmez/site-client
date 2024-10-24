@@ -15,6 +15,7 @@ enum EModalType {
   "CASE_INSPECTOR" = "CASE_INSPECTOR",
   "SHARE_BATTLE" = "SHARE_BATTLE",
   "INFO_BATTLE" = "INFO_BATTLE",
+  "OPEN_RANK_CASE" = "OPEN_RANK_CASE",
 }
 
 export { EModalType };

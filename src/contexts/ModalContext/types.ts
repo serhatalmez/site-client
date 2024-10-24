@@ -21,7 +21,14 @@ interface IModalData {
     } | null;
   };
   [EModalType.CASE_INSPECTOR]: {
-    crate?: ICase;
+    crate: ICase;
+  };
+  [EModalType.OPEN_REWARD_CASE]: {
+    response: {
+      data: any | null;
+    };
+
+    rank: any | null;
   };
   [EModalType.SHARE_BATTLE]: {
     battleId: string | null;

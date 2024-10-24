@@ -1,19 +1,18 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 
 import "@/app/rewards/page.scss";
 import Image from "next/image";
 import { Button } from "@/components/Button";
-import { useTimer } from "@/hooks/useTimer";
 import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext";
 
-function Rewards() {
+const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const [rankCaseOpened, setRankCaseOpened] = useState(false);
   const { me } = useAppContext();
@@ -33,13 +32,9 @@ function Rewards() {
   );
   const timeLeftRake = remainingSeconds;
 
-  const rankCaseTimer = useTimer(89400);
+  // const rankCaseTimer = useTimer(89400);
   const { toggleModal } = useModalContext();
-
-  useEffect(() => {
-    handlefetchRakeCaseForUser();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  const rankInitialized = useRef(false);
 
   const levels = [
     "gladiator",
@@ -55,60 +50,49 @@ function Rewards() {
   const [nextRank, setNextRank] = useState("archer");
   const [progressRank, setProgressRank] = useState(0);
   const [nextTierXp, setNextTierXp] = useState(0);
+  const [checkReload, setCheckReload] = useState(true);
 
-  // Use useEffect to update selectedRank if currentRank changes
-  useEffect(() => {
-    if (me) {
+  // Initial setup of rank data
+  useMemo(() => {
+    if (me && !rankInitialized.current && checkReload) {
       setSelectedRank(me.currentLevel.Tier.toLowerCase());
       setCurrentRank(me.currentLevel.Tier.toLowerCase());
       setNextRank(me.nextTier.Tier.toLowerCase());
       setProgressRank(parseFloat(((me.xp / me.nextTier.XP) * 100).toFixed(2)));
-
       setNextTierXp(me.nextTier.XP - me.xp);
+      rankInitialized.current = true;
+      setCheckReload(false);
     }
   }, [me]);
 
+  useEffect(() => {
+    handlefetchRakeCaseForUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handlefetchRakeCaseForUser = async () => {
     const response = await fetchRakeCaseForUser();
-    console.log(response);
     if (response.success) {
+      console.log(response, "response");
       const { time } = response.data;
       setRakebackOpened(true);
-      setRakeBackTimerMS(time); // Set the timer from the API response
+      setRakeBackTimerMS(time);
     }
   };
 
-  const handleRedeemRakeCase = async () => {
-    await redeemRakeCaseForUser();
-    setRakebackOpened(false);
+  const handleViewRakeCase = async () => {
+    const response = await fetchRakeCaseForUser();
+    toggleModal(EModalType.OPEN_REWARD_CASE, "open", { response });
   };
 
-  const handleRankSelect = (rank: string) => {
-    setSelectedRank(rank);
+  const handleViewRankCase = async () => {
+    const response = await fetchRankcaseForUser(rankToNumber(selectedRank));
+    toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+      response,
+      rank: selectedRank,
+    });
   };
 
-  const handlefetchRankCaseForUser = async (caseidstr: string) => {
-    const caseid = Number(rankToNumber(caseidstr));
-    const response = await fetchRankcaseForUser(caseid);
-    console.log(response);
-    if (response.success) {
-      const { timer, caseInfo } = response.data;
-      setRankCaseOpened(true);
-    }
-  };
-
-  const handleRedeemRankCase = async (caseidstr: string) => {
-    const caseid = Number(rankToNumber(caseidstr));
-    await redeemRankCaseForUser(caseid);
-    setRankCaseOpened(false);
-  };
-
-  const isSelectedRankHigher = (selected: string, current: string) => {
-    return (
-      levels.indexOf(selected.toLowerCase()) >
-      levels.indexOf(current.toLowerCase())
-    );
-  };
   const ProgressBar = ({
     progress,
     currentRank,
@@ -121,7 +105,7 @@ function Rewards() {
     <div className="progress-container">
       <div className="rank-icon">
         <Image
-          src={`/assets/img/ranks/${currentRank.toLowerCase()}.webp`}
+          src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${currentRank.toLocaleLowerCase()}.png`}
           alt={currentRank}
           width={42}
           height={42}
@@ -136,7 +120,7 @@ function Rewards() {
       </div>
       <div className="rank-icon">
         <Image
-          src={`/assets/img/ranks/${nextRank.toLowerCase()}.webp`}
+          src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${nextRank.toLocaleLowerCase()}.png`}
           alt={nextRank}
           width={42}
           height={42}
@@ -148,26 +132,49 @@ function Rewards() {
   const rankToNumber = (rank: string) => {
     switch (rank) {
       case "gladiator":
-        return 1;
+        return 182;
       case "archer":
-        return 2;
+        return 183;
       case "centurion":
-        return 3;
+        return 184;
       case "senator":
-        return 4;
+        return 185;
       case "amethyst":
-        return 5;
+        return 186;
       case "emperor":
-        return 6;
+        return 187;
       default:
-        return 1;
+        return 0;
     }
   };
-
+  const handleRankSelect = (rank: string) => {
+    setSelectedRank(rank);
+  };
+  const isSelectedRankHigher = (selected: string, current: string) => {
+    return (
+      levels.indexOf(selected.toLowerCase()) >
+      levels.indexOf(current.toLowerCase())
+    );
+  };
   useEffect(() => {
-    console.log("Rewards page mounted");
-    console.log();
-  }, []);
+    console.log("DEBUGGING REFERSH");
+    console.log(rakebackOpened);
+    console.log(rankCaseOpened);
+    // console.log(rankCaseTimer);
+    console.log(selectedRank);
+    console.log(currentRank);
+    console.log(nextRank);
+    console.log(progressRank);
+  }, [
+    rakebackOpened,
+    rankCaseOpened,
+    // rankCaseTimer,
+    selectedRank,
+    currentRank,
+    nextRank,
+    progressRank,
+    nextTierXp,
+  ]);
 
   return (
     <div className="scoped-class-pages-rewards">
@@ -185,7 +192,7 @@ function Rewards() {
 
       <div className="rakeback">
         <Image
-          src="/assets/img/cases/rakeback-case.webp"
+          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png"
           alt="Rakeback Case"
           width={300}
           height={200}
@@ -199,23 +206,8 @@ function Rewards() {
           </p>
 
           <div className="buttons">
-            {/* {rakebackOpened && timeLeftRake > 0 ? ( */}
-            <div className="timer primary-button">{`${timeLeftRake}`}</div>
-            {/* ) : ( */}
-            <Button
-              type="primary"
-              className="primary-button"
-              onClick={() => {
-                //toggleModal(EModalType.OPEN_REWARD_CASE, "open");
-                handleRedeemRakeCase();
-              }}
-            >
-              OPEN CASE
-            </Button>
-            {/* )} */}
-
-            <Button type="secondary" onClick={handlefetchRakeCaseForUser}>
-              VIEW CONTENTS{" "}
+            <Button type="primary" onClick={handleViewRakeCase}>
+              OPEN CASE{" "}
             </Button>
           </div>
         </div>
@@ -247,10 +239,10 @@ function Rewards() {
             onClick={() => handleRankSelect(level)}
           >
             <Image
-              src={`/assets/img/ranks/${level}.webp`}
+              src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${level}.png`}
               alt={level}
-              width={80}
-              height={55}
+              width={52}
+              height={46}
             />
             <span className="level-text">{level.toUpperCase()}</span>
           </div>
@@ -259,7 +251,7 @@ function Rewards() {
 
       <div className="reward">
         <Image
-          src={`/assets/img/cases/${selectedRank.toLowerCase()}.webp`}
+          src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${selectedRank}-case.png`}
           alt={`${selectedRank} Case`}
           width={300}
           height={200}
@@ -273,31 +265,24 @@ function Rewards() {
           </p>
 
           <div className="buttons">
-            {rankCaseOpened ? (
-              <div className="timer primary-button">{`${rankCaseTimer.day}:${rankCaseTimer.hour}:${rankCaseTimer.minute}:${rankCaseTimer.second}`}</div>
-            ) : (
-              <Button
-                type={
-                  isSelectedRankHigher(selectedRank, currentRank)
-                    ? "secondary"
-                    : "primary"
-                }
-                className="primary-button"
-                onClick={() => handleRedeemRankCase(selectedRank)}
-              >
-                OPEN RANK CASE
-              </Button>
-            )}
-
             <Button
-              type="secondary"
-              onClick={() => handlefetchRankCaseForUser(selectedRank)}
+              type={
+                /* isSelectedRankHigher(selectedRank, currentRank)
+                  ? "secondary"
+                  :  */ "primary"
+              }
+              // disabled={isSelectedRankHigher(selectedRank, currentRank) && true}
+              onClick={handleViewRankCase}
+              className="primary-button"
             >
-              VIEW CONTENTS
-            </Button>
+              {isSelectedRankHigher(selectedRank, currentRank)
+                ? "LOCKED"
+                : "OPEN RANK CASE"}
+            </Button>{" "}
           </div>
         </div>
       </div>
+
       <div className="rank-progress">
         <ProgressBar
           progress={progressRank}
@@ -336,6 +321,6 @@ function Rewards() {
       </div>
     </div>
   );
-}
+};
 
 export default Rewards;
