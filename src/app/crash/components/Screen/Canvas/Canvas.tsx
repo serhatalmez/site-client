@@ -420,15 +420,15 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     animationFrameId = requestAnimationFrame(renderCanvas);
   };
 
-  let minusLeft = 240;
+  let minusLeft = 180;
   let minusTop = 90;
   let sizeX = 320;
   let sizeY = 180;
   if (isMobile) {
     sizeX = 240;
     sizeY = 135;
-    minusLeft = 170;
-    minusTop = 90;
+    minusLeft = 135;
+    minusTop = 67.5;
   }
 
   return (
@@ -460,12 +460,12 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       {round.state === ECrashStates.CRASHED &&
         round.currentMultiplier > 1.02 && (
           <NextImage.default
-            width={320}
-            height={180}
+            width={sizeX}
+            height={sizeY}
             style={{
               position: "absolute",
-              left: `${lastPoint.x - 180}px`,
-              top: `${lastPoint.y - 90}px`,
+              left: `${lastPoint.x - minusLeft}px`,
+              top: `${lastPoint.y - minusTop}px`,
               transform: `rotate(${lastAngle}deg)`,
               zIndex: 100,
             }}
