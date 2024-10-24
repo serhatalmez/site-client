@@ -1,4 +1,5 @@
 import { api } from "@/config/api";
+import { APIResponse } from "@/types/api";
 
 const fetchRakeCase = async () => {
   return await api.get("/rewards/rake-case/redeemable-amount");
@@ -6,7 +7,7 @@ const fetchRakeCase = async () => {
 const fetchRankcase = async (caseId: number) => {
   return await api.get(`/rewards/rank-case/case-info/${caseId}`);
 };
-const redeemRakeCase = async () => {
+const redeemRakeCase = async (): Promise<APIResponse<any>> => {
   return await api.post("/rewards/rake-case/redeem");
 };
 

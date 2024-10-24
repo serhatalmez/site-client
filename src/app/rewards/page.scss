@@ -321,6 +321,9 @@
       border: 2px solid transparent;
       border-radius: 8px;
       gap: 12px;
+      cursor: pointer;
+      min-width: 90px;
+      max-width: 90px;
 
       @media (max-width: 768px) {
         padding: 8px 6px;
@@ -334,6 +337,10 @@
           rgba(246, 195, 88, 0.2) 50%,
           rgba(36, 35, 57, 1) 100%
         );
+      }
+
+      &:hover {
+        border-color: $primaryColor;
       }
 
       span {
