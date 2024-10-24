@@ -41,6 +41,12 @@
     height: 134px;
     width: 134px;
     position: relative;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+
+    &:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
 
     .case-image {
       z-index: 1;

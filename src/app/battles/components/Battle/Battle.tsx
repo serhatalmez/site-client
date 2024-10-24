@@ -16,6 +16,7 @@ import Drops from "../Drops/Drops";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useSocketContext } from "@/contexts/SocketContext";
 import { motion } from "framer-motion";
+import {commafy} from "@/utils/commafy";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
@@ -268,7 +269,7 @@ const Battle = ({ id }: { id: string }) => {
                 height={16}
                 alt="coins"
               />
-              <span className="gradient-primary">{battle?.joinCost}</span>
+              <span className="gradient-primary">{commafy(battle?.joinCost)}</span>
             </span>
             <span>join cost</span>
           </div>
@@ -338,7 +339,7 @@ const Battle = ({ id }: { id: string }) => {
                   height={16}
                   alt="coins"
                 />
-                {useCurrentCrate.price}
+                {commafy(useCurrentCrate.price)}
               </span>
             </span>
           </motion.div>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
 import { motion } from "framer-motion";
 import React from "react";
+import {commafy} from "@/utils/commafy";
 interface ItemCardProps {
   item?: ICaseSkin;
 }
@@ -44,7 +45,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
             />
           </div>
           <div className="item-odds">
-            <span>{item.odds}% DROP CHANCE</span>
+            <span>{commafy(item.odds * 100)}% DROP CHANCE</span>
           </div>
         </>
       ) : (

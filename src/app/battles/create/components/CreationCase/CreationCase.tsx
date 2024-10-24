@@ -12,8 +12,9 @@ import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
 
 import "@/app/battles/create/components/CreationCase/CreationCase.scss";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext";
+import {useModalContext} from "@/contexts/ModalContext";
+import {EModalType} from "@/contexts/ModalContext/constants";
+import {commafy} from "@/utils/commafy";
 
 const CreationCase = ({
   imageUrl,
@@ -25,13 +26,24 @@ const CreationCase = ({
   addCase,
   type,
   crate,
+  skins,
   ...props
 }: ICreationCaseProps) => {
   amount = amount || 0;
   const { toggleModal } = useModalContext();
 
   const handleInspector = () => {
-    toggleModal(EModalType.CASE_INSPECTOR, "open", { crate });
+    toggleModal(EModalType.CASE_INSPECTOR, "open", {
+      crate: { imageUrl, price, name, type, ...props, items: skins.map(item => ({
+          id: item.skin.id,
+          name: item.skin.name,
+          imageUrl: item.skin.imageUrl,
+          odds: item.odds,
+          price: item.price,
+          ticketEnd: item.ticketEnd,
+          ticketStart: item.ticketStart
+        })) }
+    });
   };
 
   return (
@@ -75,7 +87,7 @@ const CreationCase = ({
             height={16}
             draggable={false}
           />
-          {price}
+          {commafy(price)}
         </span>
       </div>
       <div className={`case-amount ${amount && amount > 0 ? "" : "add"}-case`}>
