@@ -22,9 +22,15 @@ const CreationCase = ({
   removeCase,
   addCase,
   type,
+  crate,
   ...props
 }: ICreationCaseProps) => {
   amount = amount || 0;
+  const { toggleModal } = useModalContext();
+
+  const handleInspector = () => {
+    toggleModal(EModalType.CASE_INSPECTOR, "open", { crate });
+  };
 
   return (
     <div
@@ -35,7 +41,12 @@ const CreationCase = ({
           <XIcon />
         </Button>
       )}
-      <div className="images">
+      <div
+        className="images"
+        onClick={() => {
+          handleInspector();
+        }}
+      >
         <Image
           className="case-image"
           src={imageUrl}
