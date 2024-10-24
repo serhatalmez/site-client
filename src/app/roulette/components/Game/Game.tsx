@@ -72,7 +72,7 @@ const Game = () => {
   };
 
   useEffect(() => {
-    if (round.result) {
+    if (round.result !== null && round.result !== undefined) {
       spin(round.result);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
