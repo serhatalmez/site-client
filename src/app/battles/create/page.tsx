@@ -79,7 +79,7 @@ const CreateBattle = () => {
     setTotalCost(
       selectedCases.reduce(
         (acc, curr) =>
-          acc + (curr.amount && curr.price ? curr.price * curr.amount : 0),
+          acc + (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
         0
       )
     );
@@ -103,31 +103,32 @@ const CreateBattle = () => {
   const updateAmount = (id: number, newAmount: number) => {
     setSelectedCases((prevCases) => {
       const updatedCases = [...prevCases];
-      
+
       // Find the case by id
       const caseToUpdate = updatedCases.find((item) => item.id === id);
-      
+
       if (caseToUpdate) {
         // Update the amount if the case is found
         caseToUpdate.amount = newAmount;
       }
-      
+
       return updatedCases;
     });
-  
+
     // Remove case if the new amount is 0
     if (newAmount === 0) {
       removeCase(id);
     }
   };
-  
 
-  const removeCase = (index: number) => {
+
+  const removeCase = (id: number) => {
     setSelectedCases((prevCases) => {
-      const updatedCases = [...prevCases];
-      updatedCases.splice(index, 1);
-      return updatedCases;
+        const updatedCases = prevCases.filter((item) => item.id !== id);
+        return updatedCases;
     });
+
+    const updatedCases = [...selectedCases];
   };
 
   const handleToggle = () => {
@@ -156,6 +157,12 @@ const CreateBattle = () => {
     e.preventDefault();
     setDraggedCase(null);
   };
+
+  useEffect(() => {
+    return () => {
+        setSelectedCases([]);
+    }
+  }, []);
 
   return (
     <div className="create-battle">
@@ -263,7 +270,7 @@ const CreateBattle = () => {
           >
             <CreationCase
               {...battleCase}
-              removeCase={() => updateAmount(index, 0)}
+              removeCase={() => updateAmount(battleCase.id, 0)}
               updateAmount={(newAmount) => updateAmount(battleCase.id, newAmount)}
               crate={battleCase}
               addCase={addCase}

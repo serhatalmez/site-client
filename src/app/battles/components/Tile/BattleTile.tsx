@@ -33,10 +33,10 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     if (!battle || !battle.timestampCreatedAt) return;
 
     const totalCaseAmount = battle.cases.reduce(
-      (acc, battleCase) => acc + (battleCase.amount ?? 0),
+      (acc, battleCase) => acc + (battleCase.amount ?? 1),
       0
     );
-    const spinDuration = 7300; // duration of each roll in milliseconds
+    const spinDuration = 10000; // duration of each roll in milliseconds
     const totalDuration = totalCaseAmount * spinDuration;
 
     const interval = setInterval(() => {

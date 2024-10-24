@@ -25,7 +25,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 <div
                     className="selector"
                     style={{
-                        transform: `translateX(${(84 + 1) * currentRound}px)`,
+                        transform: `translateX(${currentRound < 3 ? (84 + 1) * currentRound : 270}px)`,
                     }}
                 ></div>
             )}
