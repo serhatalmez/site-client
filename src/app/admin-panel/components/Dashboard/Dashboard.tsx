@@ -1,15 +1,17 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useAdminContext } from "@/contexts/AdminPanelContext";
-import "@/app/adminpanel/components/DashBoard/dashboard.scss";
+import "@/app/admin-panel/components/Dashboard/Dashboard.scss";
 import {
   ICashierTransaction,
   IGameTransaction,
 } from "@/contexts/ProfileContext/types";
 import { IUser } from "@/features/user/types";
 import Image from "next/image";
-import OwnerDashBoard from "../OwnerDashBoard/ownerdashboard";
+import OwnerDashboard from "@/app/admin-panel/components/OwnerDashboard/OwnerDashboard";
 
 const Dashboard: React.FC = () => {
+  
+
   const {
     onFetchGameTransactionsFromUser,
     onFetchCashierTransactionsFromUser,
@@ -193,7 +195,7 @@ const Dashboard: React.FC = () => {
     <div className="dashboard">
       {isOwner && (
         <div className="owner-dashboard">
-          <OwnerDashBoard />
+          <OwnerDashboard />
         </div>
       )}
       <div className="dashboard-card">

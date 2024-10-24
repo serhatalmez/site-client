@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from "react";
 import { useAdminContext } from "@/contexts/AdminPanelContext";
-import "./ownerdashboard.scss";
+import "./OwnerDashboard.scss";
 import {
   EActivityPeriod,
   EActivitySubType,
