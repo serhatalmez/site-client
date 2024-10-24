@@ -153,6 +153,8 @@ const errorsMap = (localeKey: string) => {
       return "Invalid rain ticket.";
     case "rain.error.user_already_joined":
       return "User has already joined the rain event.";
+    case "rain.error.kyc_not_approved":
+      return "You should have KYC approved to join the rain event.";
 
     case "roulette.error.roulette_round_not_created":
       return "Roulette round could not be created.";
