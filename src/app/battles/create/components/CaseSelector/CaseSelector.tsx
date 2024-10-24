@@ -25,12 +25,12 @@ const CaseSelector = () => {
   const [totalCost, setTotalCost] = useState(0);
   const [totalRounds, setTotalRounds] = useState(0);
 
-  useEffect(() => {
-    getCases().then((cases) => {
-      setCases(cases);
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // useEffect(() => {
+  //   getCases().then((cases) => {
+  //     setCases(cases);
+  //   });
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, []);
 
   useEffect(() => {
     if (selectedCases.length > 0) {
@@ -64,6 +64,16 @@ const CaseSelector = () => {
     updatedCases[caseIndex].amount = 1;
     setSelectedCases(updatedCases);
   };
+
+  useEffect(() => {
+    if (openedModals.CASE_SELECTOR === false) {
+      setCases([]);
+    } else {
+      getCases().then((cases) => {
+        setCases(cases);
+      });
+    }
+  }, [openedModals.CASE_SELECTOR]);
 
   return (
     <div className="case-selector-container">
