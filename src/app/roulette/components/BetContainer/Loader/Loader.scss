@@ -18,7 +18,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: anim-loader-show 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   background: #11111C;
   width: 100%;
   height: 48px;
@@ -32,81 +31,23 @@
   }
 
   .loader {
-    font-size: 10px;
-    text-indent: -9999em;
-    width: $loaderSize;
-    height: $loaderSize;
-    border-radius: 50%;
-    background: #ffffff;
-    background: -moz-linear-gradient(left,
-        #ffffff 10%,
-        rgba(255, 255, 255, 0) 42%);
-    background: -webkit-linear-gradient(left,
-        #ffffff 10%,
-        rgba(255, 255, 255, 0) 42%);
-    background: -o-linear-gradient(left,
-        #ffffff 10%,
-        rgba(255, 255, 255, 0) 42%);
-    background: -ms-linear-gradient(left,
-        #ffffff 10%,
-        rgba(255, 255, 255, 0) 42%);
-    background: linear-gradient(to right,
-        $primaryColor 10%,
-        rgba($primaryColor, 0) 42%);
+    width: 18px;
+    height: 18px;
+    border-radius: 12px;
+    background: conic-gradient($primaryColor, rgba($primaryColor, 0) 100%);
     position: relative;
-    -webkit-animation: load3 1.4s infinite linear;
-    animation: load3 1.4s infinite linear;
-    -webkit-transform: translateZ(0);
-    -ms-transform: translateZ(0);
-    transform: translateZ(0);
+    animation: loadingAnimation 3s linear infinite;
   }
 
-  .loader:before {
-    width: 50%;
-    height: 50%;
-    background: $primaryColor;
-    border-radius: 100% 0 0 0;
+  .loader::after {
+    content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    content: "";
-  }
-
-  .loader:after {
-    background: #202020;
-    width: 75%;
-    height: 75%;
+    top: 50%;
+    left: 50%;
+    width: 10px; /* Adjusted for the cut-out size */
+    height: 10px; /* Adjusted for the cut-out size */
+    background-color: $bgDarkColor2; /* Match the background or desired cut-out color */
     border-radius: 50%;
-    content: "";
-    margin: auto;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-  }
-
-  @-webkit-keyframes load3 {
-    0% {
-      -webkit-transform: rotate(0deg);
-      transform: rotate(0deg);
-    }
-
-    100% {
-      -webkit-transform: rotate(360deg);
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes load3 {
-    0% {
-      -webkit-transform: rotate(0deg);
-      transform: rotate(0deg);
-    }
-
-    100% {
-      -webkit-transform: rotate(360deg);
-      transform: rotate(360deg);
-    }
+    transform: translate(-50%, -50%);
   }
 }
