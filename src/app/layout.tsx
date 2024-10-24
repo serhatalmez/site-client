@@ -20,6 +20,9 @@ import {
   AdminContextProvider,
 } from "@/contexts/AdminPanelContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
+import Image from "next/image";
+import Footer from "./footer/page";
+
 const montserrat = Montserrat({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-family",
@@ -53,7 +56,12 @@ export default function RootLayout({
                       <Sidebar />
                       <Header />
                     </div>
-                    <div className="router-content">{children}</div>
+                    <div className="router-content">
+                      {children}
+                      <div className="layout-footer">
+                        <Footer />
+                      </div>
+                    </div>
                     <IntercomWrapper />
                   </body>
                 </ModalContextProvider>
