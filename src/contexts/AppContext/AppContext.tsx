@@ -18,7 +18,7 @@ import { ISetSettings, IUser } from "@/features/user/types";
 
 import {
   getMe,
-  setSettinngs,
+  setSettinngs as setSettings,
   logout as logoutDomain,
   affiliateUse,
   enableTwoFactor as enableTwoFactorDomain,
@@ -108,12 +108,12 @@ const AppContextProvider = ({
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
 
-    const updatedUser = await setSettinngs(settings);
+    const updatedUser = await setSettings(settings);
 
-    setMe({
+    setMe((prev) => ({
+      ...prev,
       ...updatedUser.data,
-      wallet: me.wallet,
-    });
+    }));
   };
 
   const enableTwoFactor = async () => {

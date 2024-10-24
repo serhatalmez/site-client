@@ -63,15 +63,15 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
     [currentRoom]
   );
 
-  const onTipUser = useCallback((amount: number, userId: string) => {
+  const onTipUser = (amount: number, userId: string) => {
     console.log("Tipping User");
     tipUser(amount, userId);
-  }, []);
+  };
 
-  const onBlockUser = useCallback((userId: string) => {
+  const onBlockUser = (userId: string) => {
     console.log("Blocking User");
     blockUser(userId);
-  }, []);
+  };
 
   return (
     <ChatContext.Provider
