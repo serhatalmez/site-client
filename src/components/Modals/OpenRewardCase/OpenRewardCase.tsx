@@ -129,7 +129,7 @@ const caseReducer = (state: CaseState, action: CaseAction): CaseState => {
 
 const OpenRewardCase = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-  const { redeemRakeCaseForUser } = useRewardContext();
+  const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
   const TWENTY_FOUR_HOURS_IN_SECONDS = 24 * 60 * 60;
   const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
@@ -145,14 +145,6 @@ const OpenRewardCase = () => {
     error: null,
     hasViewedContents: false,
   });
-  const mockUser: IBattleUser = {
-    id: "0",
-    displayName: "a",
-    avatar: "",
-    xp: 1,
-    team: 0,
-    drops: [],
-  } as unknown as IBattleUser;
 
   useEffect(() => {
     if (!data[EModalType.OPEN_REWARD_CASE]) return;
@@ -161,16 +153,61 @@ const OpenRewardCase = () => {
 
     try {
       const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
-      const timer = responseData.time;
-      setRakeBackTimerMS(timer); // Set the timer from the API response
 
-      const formattedCase = formatCaseData(responseData.rakeCase);
-      dispatch({ type: "SET_CASE", payload: formattedCase });
+      if (data[EModalType.OPEN_REWARD_CASE].rank) {
+        // Rank Case Flow - data is already formatted
+        const timer = responseData.time;
+        setRakeBackTimerMS(timer);
+
+        // Assuming the case data is already properly formatted in responseData.rankCase
+        console.log(responseData.rankCase);
+        dispatch({ type: "SET_CASE", payload: responseData });
+      } else {
+        // Rake Case Flow - needs formatting
+        const timer = responseData.time;
+        setRakeBackTimerMS(timer);
+
+        const formattedCase = formatCaseData(responseData.rakeCase);
+        dispatch({ type: "SET_CASE", payload: formattedCase });
+      }
     } catch (err) {
       console.error("Error setting up case:", err);
       dispatch({ type: "SET_ERROR", payload: "Error loading case data" });
     }
   }, [data]);
+
+  const openRankCase = async () => {
+    if (!state.crate || state.isLoading) return;
+
+    dispatch({ type: "SET_LOADING", payload: true });
+
+    try {
+      const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
+      console.log("DATA ==========================", responseData.case);
+      const response = await redeemRankCaseForUser(responseData);
+
+      const { skin, rankCase } = response.data.redeemedAmount;
+
+      const formattedCase = formatCaseData(rankCase);
+      const formattedWinningItem = formatItemData(skin);
+
+      dispatch({
+        type: "START_SPIN",
+        payload: {
+          crate: formattedCase,
+          winningItem: formattedWinningItem,
+        },
+      });
+    } catch (err) {
+      console.error("Error opening case:", err);
+      dispatch({
+        type: "SET_ERROR",
+        payload: "Failed to open case. Please try again.",
+      });
+    } finally {
+      dispatch({ type: "SET_LOADING", payload: false });
+    }
+  };
 
   const openRakebackCase = async () => {
     if (!state.crate || state.isLoading) return;
@@ -201,7 +238,14 @@ const OpenRewardCase = () => {
       dispatch({ type: "SET_LOADING", payload: false });
     }
   };
-
+  const mockUser: IBattleUser = {
+    id: "0",
+    displayName: "a",
+    avatar: "",
+    xp: 1,
+    team: 0,
+    drops: [],
+  } as unknown as IBattleUser;
   return (
     <Modal
       className="scoped-class-modal-open-reward-case"
@@ -230,7 +274,7 @@ const OpenRewardCase = () => {
           </div>
         )}
 
-        {state.crate && (
+        {state.crate && state.spinnerState === "SPINNING" && (
           <Spinner
             type="normal"
             state={state.spinnerState}
@@ -246,7 +290,11 @@ const OpenRewardCase = () => {
         {state.hasViewedContents && state.spinnerState === "PREPARING" && (
           <Button
             type="primary"
-            onClick={openRakebackCase}
+            onClick={
+              data[EModalType.OPEN_REWARD_CASE]?.rank
+                ? openRankCase
+                : openRakebackCase
+            }
             disabled={state.isLoading || timeLeftRake > 0}
           >
             {state.isLoading
@@ -270,7 +318,7 @@ const OpenRewardCase = () => {
 
         {timeLeftRake > 0 ? (
           <span className="drops-info">
-            One of this will be your next rewards. Keep betting and coming back
+            One of this will be your next reward. Keep betting and coming back
             to see it increase.
           </span>
         ) : (

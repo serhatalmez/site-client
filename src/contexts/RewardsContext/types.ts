@@ -8,7 +8,7 @@ import { APIResponse } from "@/types/api";
 interface IRewardContextType {
   fetchRakeCaseForUser: () => Promise<APIResponse<IRakeCaseInfo>>;
   redeemRakeCaseForUser: () => Promise<APIResponse<any>>;
-  redeemRankCaseForUser: (caseId: number) => Promise<void>;
+  redeemRankCaseForUser: (caseId: number) => Promise<APIResponse<any>>;
   fetchRankcaseForUser: (
     caseId: number
   ) => Promise<APIResponse<IRankCaseTimer>>;

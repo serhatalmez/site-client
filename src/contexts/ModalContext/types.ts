@@ -25,13 +25,11 @@ interface IModalData {
   };
   [EModalType.OPEN_REWARD_CASE]: {
     response: {
-      data: {
-        isDecaying: boolean;
-        rakeCase: ICase;
-        time: number;
-      }
-    }
-  }
+      data: any | null;
+    };
+
+    rank: any | null;
+  };
 }
 
 interface IModalContextProps {
