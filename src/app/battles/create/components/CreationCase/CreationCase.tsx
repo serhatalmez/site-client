@@ -12,6 +12,8 @@ import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
 
 import "@/app/battles/create/components/CreationCase/CreationCase.scss";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext";
 
 const CreationCase = ({
   imageUrl,
@@ -124,6 +126,7 @@ interface ICreationCaseProps extends ICase {
   updateAmount: (amount: number) => void;
   removeCase: () => void;
   addCase: (newCase: ICase) => void;
+  crate: ICase;
 }
 
 export { CreationCase };

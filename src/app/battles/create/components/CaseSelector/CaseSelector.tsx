@@ -91,6 +91,7 @@ const CaseSelector = () => {
                   }
                   removeCase={() => updateAmount(index, 0)}
                   addCase={() => addCase(battleCase)}
+                  crate={battleCase}
                 />
               </motion.div>
             ))}
