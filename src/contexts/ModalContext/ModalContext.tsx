@@ -59,6 +59,12 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       publicSeed: "",
       createdAt: "",
     },
+    [EModalType.BLOCK_USER]: {
+      user: undefined,
+    },
+    [EModalType.TIP_USER]: {
+      user: undefined,
+    },
   });
 
   const toggleModal = useCallback(

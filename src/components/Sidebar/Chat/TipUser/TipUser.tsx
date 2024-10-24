@@ -1,39 +1,40 @@
+"use client";
+
 import React, { useState } from "react";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/Button";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import "@/components/Sidebar/Chat/TipUser/TipUser.scss";
-interface TipUserProps {
-  userName: string;
-  userId: string;
-  onTipUser: (amount: number, userId: string) => void;
-}
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 
-const TipUser: React.FC<TipUserProps> = ({ userName, userId, onTipUser }) => {
-  const [tipAmount, setTipAmount] = useState("");
-  const { openedModals, toggleModal } = useModalContext();
+const TipUser = () => {
+  const [tipAmount, setTipAmount] = useState(0);
+  const { openedModals, toggleModal, data } = useModalContext();
+  const { onTipUser } = useChatContext();
+  const [tipAmountText, setTipAmountText] = useState("");
+
+  const user = data.TIP_USER?.user;
+
+  if (!user) {
+    return null;
+  }
 
   const handleSubmit = () => {
-    const amount = parseFloat(tipAmount);
-    if (!isNaN(amount) && amount > 0) {
-      handleTipSubmit(amount);
-      setTipAmount("");
+    if (tipAmount > 0) {
+      onTipUser(tipAmount, user.id);
+      setTipAmount(0);
       toggleModal(EModalType.TIP_USER, "close");
     } else {
       alert("Please enter a valid tip amount.");
     }
-  };
-  const handleTipSubmit = (amount: number) => {
-    console.log(`Submitting tip of ${amount} to ${userName}`);
-    onTipUser(amount, userId);
   };
 
   return (
     <Modal
       isOpen={openedModals[EModalType.TIP_USER]}
       onClose={() => toggleModal(EModalType.TIP_USER, "close")}
-      title={`Tip ${userName}`}
+      title={`Tip ${user.displayName}`}
       className="tip-modal"
     >
       <div className="tip-content">
@@ -41,12 +42,20 @@ const TipUser: React.FC<TipUserProps> = ({ userName, userId, onTipUser }) => {
           <div className="input-group">
             <label htmlFor="tipAmount">ENTER TIP AMOUNT:</label>
             <input
-              type="number"
+              type="text"
               id="tipAmount"
-              value={tipAmount}
-              onChange={(e) => setTipAmount(e.target.value)}
-              min="0"
-              step="0.01"
+              value={tipAmountText}
+              onChange={(e) => {
+                const amount = e.target.value;
+
+                if (!amount || amount.match(/^[1-9]\d*(\.\d{0,2})?$/)) {
+                  setTipAmountText(amount);
+                }
+              }}
+              onBlur={() => {
+                const parsedAmount = parseFloat(tipAmountText);
+                setTipAmount(isNaN(parsedAmount) ? 0 : parsedAmount);
+              }}
             />
           </div>
           <div className="tip-info">
