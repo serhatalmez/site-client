@@ -132,19 +132,19 @@ const Rewards = () => {
   const rankToNumber = (rank: string) => {
     switch (rank) {
       case "gladiator":
-        return 1;
+        return 182;
       case "archer":
-        return 2;
+        return 183;
       case "centurion":
-        return 3;
+        return 184;
       case "senator":
-        return 4;
+        return 185;
       case "amethyst":
-        return 5;
+        return 186;
       case "emperor":
-        return 6;
+        return 187;
       default:
-        return 1;
+        return 0;
     }
   };
   const handleRankSelect = (rank: string) => {
@@ -267,11 +267,11 @@ const Rewards = () => {
           <div className="buttons">
             <Button
               type={
-                isSelectedRankHigher(selectedRank, currentRank)
+                /* isSelectedRankHigher(selectedRank, currentRank)
                   ? "secondary"
-                  : "primary"
+                  :  */ "primary"
               }
-              disabled={isSelectedRankHigher(selectedRank, currentRank) && true}
+              // disabled={isSelectedRankHigher(selectedRank, currentRank) && true}
               onClick={handleViewRankCase}
               className="primary-button"
             >

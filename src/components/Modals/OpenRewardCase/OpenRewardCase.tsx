@@ -9,7 +9,12 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
-import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
+import {
+  IBattleUser,
+  ICase,
+  ICaseSkin,
+  RankCaseApiResponse,
+} from "@/features/battles/types";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 
 import "@/components/Modals/OpenRewardCase/OpenRewardCase.scss";
@@ -18,9 +23,13 @@ import "@/components/Modals/OpenRewardCase/OpenRewardCase.scss";
 const ASSETS = {
   DEFAULT_IMAGE:
     "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
-  CASE_IMAGE: "/assets/img/rewards/rakeback-case.png",
+  RAKEBACK_CASE:
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png",
+  CASE_IMAGE:
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/case-image.png",
+  getRankCaseImage: (rank: string) =>
+    `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${rank.toLowerCase()}-case.png`,
 } as const;
-
 // Types
 type SpinnerState = "PREPARING" | "SPINNING" | "FINISHED";
 
@@ -66,10 +75,10 @@ const formatCaseData = (caseData: any): ICase => {
 
   return {
     id: Number(caseData.id.toString().split("_")[0]),
-    name: "RAKEBACK CASE",
+    name: "RANK CASE",
     imageUrl: ASSETS.CASE_IMAGE,
     price: Number(caseData.price),
-    type: "rakeback",
+    type: "rankcase",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
     items,
@@ -126,8 +135,30 @@ const caseReducer = (state: CaseState, action: CaseAction): CaseState => {
       return state;
   }
 };
+const formatRankWinningItem = (
+  item: RankCaseApiResponse["items"][0]
+): ICaseSkin => {
+  return {
+    id: item.id,
+    name: item.name,
+    imageUrl: item.imageUrl,
+    price: item.price,
+    ticketStart: item.ticketStart,
+    ticketEnd: item.ticketEnd,
+    // Calculate odds based on ticket range
+    odds: parseFloat(
+      (((item.ticketEnd - item.ticketStart) / 100000) * 100).toFixed(2)
+    ),
+    // You might want to determine rarity based on price or other factors
+    rarity: "rare",
+  };
+};
 
 const OpenRewardCase = () => {
+  const getCaseImage = () => {
+    const rankData = data[EModalType.OPEN_REWARD_CASE]?.rank;
+    return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
+  };
   const { openedModals, toggleModal, data } = useModalContext();
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
@@ -148,25 +179,19 @@ const OpenRewardCase = () => {
 
   useEffect(() => {
     if (!data[EModalType.OPEN_REWARD_CASE]) return;
-
     dispatch({ type: "RESET_STATE" });
-
     try {
       const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
 
       if (data[EModalType.OPEN_REWARD_CASE].rank) {
-        // Rank Case Flow - data is already formatted
         const timer = responseData.time;
         setRakeBackTimerMS(timer);
-
-        // Assuming the case data is already properly formatted in responseData.rankCase
-        console.log(responseData.rankCase);
+        console.log("TIMER??????????????????", timer);
         dispatch({ type: "SET_CASE", payload: responseData });
       } else {
         // Rake Case Flow - needs formatting
         const timer = responseData.time;
         setRakeBackTimerMS(timer);
-
         const formattedCase = formatCaseData(responseData.rakeCase);
         dispatch({ type: "SET_CASE", payload: formattedCase });
       }
@@ -183,18 +208,16 @@ const OpenRewardCase = () => {
 
     try {
       const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
-      console.log("DATA ==========================", responseData.case);
-      const response = await redeemRankCaseForUser(responseData);
+      const response = await redeemRankCaseForUser(responseData.caseInfo.id);
 
-      const { skin, rankCase } = response.data.redeemedAmount;
-
-      const formattedCase = formatCaseData(rankCase);
-      const formattedWinningItem = formatItemData(skin);
+      const formattedWinningItem = formatRankWinningItem(
+        response.data.items[0]
+      );
 
       dispatch({
         type: "START_SPIN",
         payload: {
-          crate: formattedCase,
+          crate: state.crate,
           winningItem: formattedWinningItem,
         },
       });
@@ -257,9 +280,13 @@ const OpenRewardCase = () => {
         <div className="header">
           <div className="ellipse" />
           <div className="content">
-            <h2>RAKEBACK CASE</h2>
+            <h2>
+              {data[EModalType.OPEN_REWARD_CASE]?.rank
+                ? data[EModalType.OPEN_REWARD_CASE].rank.toUpperCase()
+                : "RAKEBACK CASE"}
+            </h2>
             <Image
-              src={ASSETS.CASE_IMAGE}
+              src={getCaseImage()}
               alt="Rakeback Case"
               width={200}
               height={150}
@@ -300,7 +327,7 @@ const OpenRewardCase = () => {
             {state.isLoading
               ? "OPENING..."
               : timeLeftRake > 0
-                ? `WAIT ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
+                ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
                     (timeLeftRake % 3600) / 60
                   )}M`
                 : "OPEN CASE"}

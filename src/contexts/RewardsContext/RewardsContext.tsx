@@ -38,10 +38,16 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const redeemRankCaseForUser = async (caseId: number) => {
+  const redeemRankCaseForUser = async (
+    caseId: number
+  ): Promise<APIResponse<any>> => {
     setLoading(true);
-    redeemRankCase(caseId);
-    setLoading(false);
+    try {
+      const response = await redeemRankCase(caseId);
+      return response.data;
+    } finally {
+      setLoading(false);
+    }
   };
 
   const fetchRankcaseForUser = async (

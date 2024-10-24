@@ -10,6 +10,18 @@ interface ICaseSkin {
   odds: number;
   rarity: string;
 }
+interface RankCaseApiResponse {
+  totalWin: number;
+  items: Array<{
+    id: number;
+    name: string;
+    price: number;
+    imageUrl: string;
+    ticketStart: number;
+    ticketEnd: number;
+    ticketValue: number;
+  }>;
+}
 
 interface ICase {
   id: number;
@@ -68,4 +80,5 @@ export type {
   ICaseBattle,
   IBattleUser,
   ICaseBattleWinners,
+  RankCaseApiResponse,
 };

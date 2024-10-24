@@ -273,7 +273,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
         {
           duration: 0.3,
           at: 7.3,
-          type: "spring",
           ease: "easeInOut",
         },
       ],
@@ -321,13 +320,27 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
 
+  useEffect(() => {
+    console.log(
+      "checking",
+      useIsEnded,
+      state,
+      amountWon && user && amountWon(user.id),
+      user && "true",
+      seat
+    );
+  }, [useIsEnded, state, amountWon, user]);
+
   return (
     <div
-      className={`spinner ${user && state !== "FINISHED" && "ready"} ${
-        useIsEnded &&
-        (user && amountWon && amountWon(user.id) === 0
-          ? "lost-spinner"
-          : "won-spinner")
+      className={`spinner ${
+        user && state === "PREPARING"
+          ? "won-spinner"
+          : useIsEnded
+            ? amountWon && amountWon(user?.id ?? "") === 0
+              ? "lost-spinner"
+              : "won-spinner"
+            : ""
       }`}
       ref={scope}
     >
@@ -469,7 +482,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       )}
       <Image
         src={`/assets/img/games/battles/${
-          user && state !== "FINISHED"
+          user && state === "PREPARING"
             ? "spinner-highlight-ready.png"
             : useIsEnded
               ? amountWon && amountWon(user?.id ?? "") === 0
@@ -477,6 +490,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                 : "spinner-highlight-ready.png"
               : "spinner-highlight.png"
         }`}
+        // src={`/assets/img/games/battles/spinner-highlight.png`}
         alt="Spinner Highlight"
         className="spinner-highlight"
         width={173}
