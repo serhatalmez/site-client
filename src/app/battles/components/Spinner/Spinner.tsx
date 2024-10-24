@@ -85,15 +85,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
 
-  const dropSound = new Audio("/assets/sounds/drop.wav");
-  const tickSound = new Audio("/assets/sounds/tick6.wav");
-  const goldSound = new Audio("/assets/sounds/gold.mp3");
+  // const dropSound = new Audio("/assets/sounds/drop.wav");
+  const tickSound = new Audio("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav");
+  const chipsSound = new Audio("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav");
   const controls = useAnimationControls();
   const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
 
   const previousTileRef = useRef<number>(-1);
   tickSound.volume = 0.08;
-  dropSound.volume = 0.1;
+  chipsSound.volume = 0.1;
 
   // const controls = useAnimation();
 
@@ -283,6 +283,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
     setTimeout(
       () => {
         setWinningItem(winning_item);
+        if (seat === 0 || seat === undefined) {
+          chipsSound.currentTime = 0;
+          chipsSound.play();
+        }
       },
       useSpinnerElapsedTime - 3000 <= 0 ? 0 : useSpinnerElapsedTime - 3000
     );
@@ -298,6 +302,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
     if (currentTile !== newTile && newTile >= activateItems) {
       setCurrentTile(newTile);
+    }
+    if (currentTile !== newTile && tickSound.paused && seat === 0 || seat === undefined) {
+      tickSound.currentTime = 0;
+      tickSound.play();
     }
   };
 
