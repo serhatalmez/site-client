@@ -9,23 +9,6 @@ import { HistoryCard } from "@/app/plinko/components/History/HistoryCard";
 const History = () => {
   const { history } = usePlinkoContext();
 
-  if (history.length === 0) {
-    return (
-      <div
-        className="scoped-class-pages-games-plinko-history"
-        style={{ height: "100%" }}
-      >
-        <div className="plinko-history-title">
-          <div className="history-tab active">ALL WINS</div>
-          <div className="history-tab disabled">TOP WINS</div>
-        </div>
-        <div className="history-list" style={{ width: "100%", height: "100%" }}>
-          <div className="empty-history">No wins yet</div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="scoped-class-pages-games-plinko-history">
       <div className="history-list">

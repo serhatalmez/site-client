@@ -30,7 +30,17 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [bet, setBet] = useState<IBetResponse | null>(null);
   const [socialBalls, setSocialBalls] = useState(true);
   const [hashedServerSeed, setHashedServerSeed] = useState("");
-  const [history, setHistory] = useState<IRoundResponse[]>([]);
+  const [history, setHistory] = useState<IRoundResponse[]>(
+    new Array(10).fill(null).map(() => ({
+      amount: 1,
+      avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+      isAnon: false,
+      multiplier: 1,
+      position: 0,
+      rowCount: 0,
+      userId: Math.random().toString(),
+    }))
+  );
   const [userHistory, setUserHistory] = useState<IUserLastRoundsResponse>([]);
   const [betAmount, setBetAmount] = useState(0);
   const [mode, setMode] = useState<EPlinkoMode>(EPlinkoMode.EASY);
@@ -40,12 +50,24 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   );
 
   const placeBet = async () => {
-    const response = await placePlinkoBet(betAmount, rows, mode);
-    if (response.success) {
-      setBet(response.data);
-      return response.data;
+    try {
+      const roundResponse = await getRound();
+
+      if (roundResponse.success) {
+        setHashedServerSeed(roundResponse.data.serverSeed);
+
+        const response = await placePlinkoBet(betAmount, rows, mode);
+
+        if (response.success) {
+          setBet(response.data);
+          return response.data;
+        }
+      }
+    } catch (e) {
+      console.log(e);
+    } finally {
+      return {} as IBetResponse;
     }
-    return {} as IBetResponse;
   };
 
   useEffect(() => {
@@ -59,18 +81,6 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
 
     fetchAndSet();
   }, []);
-
-  useEffect(() => {
-    const fetchAndSet = async () => {
-      const response = await getRound();
-
-      if (response.success) {
-        setHashedServerSeed(response.data.serverSeed);
-      }
-    };
-
-    fetchAndSet();
-  }, [bet]);
 
   const updateUserHistory = (multiplier: number) => {
     setUserHistory((prevHistory) => {
@@ -107,15 +117,27 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
 
       const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
         console.log("rounds coming", plinkoRounds);
-        setHistory(
-          plinkoRounds
-          // .filter((round) =>
-          //   round.isAnon
-          //     ? round.userId !== generateSha256Hash(me?.id ?? "")
-          //     : round.userId !== me?.id
-          // )
+        const newHistory = plinkoRounds.filter((round) =>
+          round.isAnon
+            ? round.userId !== generateSha256Hash(me?.id ?? "")
+            : round.userId !== me?.id
         );
-        console.log("history", history);
+
+        const placeholders: IRoundResponse[] = new Array(10 - newHistory.length)
+          .fill(null)
+          .map(() => ({
+            amount: 1,
+            avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+            isAnon: false,
+            multiplier: 1,
+            position: 0,
+            rowCount: 0,
+            userId: Math.random().toString(),
+          }));
+
+        const filledEntries = [...newHistory, ...placeholders];
+
+        setHistory(filledEntries);
       };
 
       const handleEndRound = (plinkoRound: IRoundResponse) => {
@@ -137,10 +159,6 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSiteLoading, me, socialBalls, rows, socket]);
-
-  useEffect(() => {
-    console.log("History updated", history);
-  }, [history]);
 
   return (
     <PlinkoContext.Provider

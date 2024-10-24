@@ -445,12 +445,6 @@ const Screen = () => {
         </div>
 
         <div className="toggle-social-balls">
-          {/* <Button
-            type={`${socialBalls ? "primary" : "secondary"}`}
-            onClick={() => setSocialBalls((prev) => !prev)}
-          >
-            {socialBalls ? "Social Balls" : "Social Balls"}
-          </Button> */}
           <span className="social-balls-label">Social Balls</span>
           <Switch
             checked={socialBalls}
