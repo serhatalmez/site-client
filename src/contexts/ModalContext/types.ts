@@ -1,6 +1,7 @@
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { IWalletMethods } from "../WalletContext/types";
 import { ICase } from "@/features/battles/types";
+import { IMinUser } from "@/features/user/types";
 
 interface IModalData {
   [EModalType.REDEEM_AFFILIATE]: {
@@ -39,6 +40,12 @@ interface IModalData {
     serverSeed: string;
     publicSeed: string | null;
     eosBlockId: number | null;
+  };
+  [EModalType.BLOCK_USER]: {
+    user?: IMinUser;
+  };
+  [EModalType.TIP_USER]: {
+    user?: IMinUser;
   };
 }
 

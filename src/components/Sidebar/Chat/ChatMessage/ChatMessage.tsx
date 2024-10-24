@@ -1,3 +1,5 @@
+"use client";
+
 import React, { use, useEffect, useState } from "react";
 import Image from "next/image";
 import { EMessageType, IChatMessage } from "@/features/chat/types";
@@ -10,13 +12,14 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { TipUser } from "@/components/Sidebar/Chat/TipUser";
 import { BlockUser } from "@/components/Sidebar/Chat/BlockUser";
 import { emojis } from "@/constants/emojis";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
+import { IMinUser } from "@/features/user/types";
+
 interface ChatMessageProps {
   message: IChatMessage;
   isMention?: boolean;
   currentUserId: string;
   onMention: (username: string) => void;
-  onTipUser: (amount: number, userId: string) => void;
-  onBlockUser: (userId: string) => void;
 }
 
 const ChatMessage: React.FC<ChatMessageProps> = ({
@@ -24,8 +27,6 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   isMention,
   currentUserId,
   onMention,
-  onTipUser,
-  onBlockUser,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -42,7 +43,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     switch (option) {
       case "Block":
         console.log("Block user");
-        toggleModal(EModalType.BLOCK_USER, "open");
+        toggleModal(EModalType.BLOCK_USER, "open", {
+          user: message.user as IMinUser,
+        });
         break;
       case "Mention":
         if (message.user && message.user.displayName) {
@@ -50,11 +53,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         }
         break;
       case "Tip":
-        toggleModal(EModalType.TIP_USER, "open");
+        toggleModal(EModalType.TIP_USER, "open", {
+          user: message.user as IMinUser,
+        });
         break;
     }
     setIsExpanded(false);
   };
+
   const { toggleModal } = useModalContext();
 
   const messageWithEmojis = message.message.replace(
@@ -148,16 +154,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           </div>
         )}
       </div>
-      <TipUser
-        userName={message.user?.displayName || "User"}
-        userId={message.user?.id || ""}
-        onTipUser={onTipUser}
-      />
-      <BlockUser
-        userName={message.user?.displayName || "User"}
-        userId={message.user?.id || ""}
-        onBlockUser={onBlockUser}
-      />
+      <TipUser />
+      <BlockUser />
     </div>
   );
 };

@@ -38,7 +38,7 @@ const CrashGameBets = () => {
       return sum;
     }, 0);
 
-  const userHasBet = () => (me ? round.bets[me.id] : false); // Assuming `user` is globally available
+  const userHasBet = () => (me ? round.bets[me.id] : false);
 
   const getUserBet = (): ICrashBet | undefined => {
     return me ? round.bets[me.id] : undefined;
@@ -112,7 +112,11 @@ const CrashGameBets = () => {
             <span>PLACE BET</span>
           </Button>
         ) : (
-          <Button onClick={cashOut} className={`bet-place-cash-button`}>
+          <Button
+            onClick={cashOut}
+            disabled={getUserBet()?.cashedOutAt !== undefined ? true : false}
+            className={`bet-place-cash-button`}
+          >
             {getUserBet() && !getUserBet()?.cashedOutAt ? (
               <span className="gradient-primary ffont">
                 CASH OUT

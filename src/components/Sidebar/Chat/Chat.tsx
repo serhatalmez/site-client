@@ -19,8 +19,7 @@ import { useSocketContext } from "@/contexts/SocketContext";
 const Chat = () => {
   const { socket } = useSocketContext();
 
-  const { messages, isEmojisOpen, onSendMessage, onTipUser, onBlockUser } =
-    useChatContext();
+  const { messages, isEmojisOpen, onSendMessage } = useChatContext();
   const { rain, onJoinRain, onTipRain } = useRainContext();
   const [isPaused, setIsPaused] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
@@ -93,8 +92,6 @@ const Chat = () => {
                     isMention={isMention}
                     currentUserId={me?.id || ""}
                     onMention={handleMention}
-                    onTipUser={onTipUser}
-                    onBlockUser={onBlockUser}
                   />
                 </React.Fragment>
               );
