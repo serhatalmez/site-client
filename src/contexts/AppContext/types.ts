@@ -20,6 +20,7 @@ interface IAppContextProps {
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;
   selfBan: (duration: number) => Promise<void>;
+  isOwner: boolean;
 }
 
 interface INewBalance {

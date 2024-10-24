@@ -12,6 +12,8 @@ import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
 
 import "@/app/battles/create/components/CreationCase/CreationCase.scss";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext";
 
 const CreationCase = ({
   imageUrl,
@@ -22,9 +24,15 @@ const CreationCase = ({
   removeCase,
   addCase,
   type,
+  crate,
   ...props
 }: ICreationCaseProps) => {
   amount = amount || 0;
+  const { toggleModal } = useModalContext();
+
+  const handleInspector = () => {
+    toggleModal(EModalType.CASE_INSPECTOR, "open", { crate });
+  };
 
   return (
     <div
@@ -35,7 +43,12 @@ const CreationCase = ({
           <XIcon />
         </Button>
       )}
-      <div className="images">
+      <div
+        className="images"
+        onClick={() => {
+          handleInspector();
+        }}
+      >
         <Image
           className="case-image"
           src={imageUrl}
@@ -113,6 +126,7 @@ interface ICreationCaseProps extends ICase {
   updateAmount: (amount: number) => void;
   removeCase: () => void;
   addCase: (newCase: ICase) => void;
+  crate: ICase;
 }
 
 export { CreationCase };

@@ -11,6 +11,7 @@ import {
 import { IModalContextProps, IModalData } from "@/contexts/ModalContext/types";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppContext } from "../AppContext";
+import { ICase } from "@/features/battles/types";
 
 const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 
@@ -40,7 +41,23 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       cryptoAddress: null,
     },
     [EModalType.CASE_INSPECTOR]: {
-      crate: undefined,
+      crate: {} as ICase,
+    },
+    [EModalType.OPEN_REWARD_CASE]: {
+      response: {
+        data: null,
+      },
+      rank: null,
+    },
+    [EModalType.SHARE_BATTLE]: {
+      battleId: null,
+    },
+    [EModalType.INFO_BATTLE]: {
+      battleId: "",
+      eosBlockId: 0,
+      serverSeed: "",
+      publicSeed: "",
+      createdAt: "",
     },
   });
 

@@ -58,6 +58,8 @@ const AppContextProvider = ({
   const isStaff =
     (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
     false;
+
+  const isOwner = me?.role === "OWNER";
   const isMobile = width < 1200;
 
   const handleWindowSizeChange = () => {
@@ -233,6 +235,7 @@ const AppContextProvider = ({
         setVolume,
         selfBan,
         isMobile,
+        isOwner,
       }}
     >
       {children}

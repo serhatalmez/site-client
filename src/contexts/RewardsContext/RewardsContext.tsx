@@ -1,3 +1,5 @@
+"use client";
+
 import React, { createContext, useContext, useState } from "react";
 import { IRewardContextType } from "./types";
 import {
@@ -26,16 +28,26 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
-  const redeemRakeCaseForUser = async () => {
+  const redeemRakeCaseForUser = async (): Promise<APIResponse<any>> => {
     setLoading(true);
-    redeemRakeCase();
-    setLoading(false);
+    try {
+      const response = await redeemRakeCase();
+      return response.data;
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const redeemRankCaseForUser = async (caseId: number) => {
+  const redeemRankCaseForUser = async (
+    caseId: number
+  ): Promise<APIResponse<any>> => {
     setLoading(true);
-    redeemRankCase(caseId);
-    setLoading(false);
+    try {
+      const response = await redeemRankCase(caseId);
+      return response.data;
+    } finally {
+      setLoading(false);
+    }
   };
 
   const fetchRankcaseForUser = async (

@@ -29,7 +29,7 @@ const ProviderCard = ({
       {...(disabled
         ? { style: { opacity: 0.5, cursor: "not-allowed" } }
         : { style: { cursor: "pointer" } })}
-      onClick={onClick}
+      onClick={() => !disabled && onClick && onClick()}
     >
       <div
         className="provider-card__logo"
