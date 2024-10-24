@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import "@/app/battles/components/Spinner/Spinner.scss";
 // import {
@@ -14,7 +8,6 @@ import "@/app/battles/components/Spinner/Spinner.scss";
 //   useAnimation,
 //   useMotionValue,
 // } from "framer-motion";
-import { animate } from "framer-motion/dom";
 import {
   AnimationSequence,
   cubicBezier,
@@ -217,8 +210,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return winning_item?.price >= currentCrate.price * 2
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
-          ? useRoundElapseTime - 10000
-          : 0;
+        ? useRoundElapseTime - 10000
+        : 0;
     }
     return useRoundElapseTime;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -337,10 +330,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
         user && state === "PREPARING"
           ? "won-spinner"
           : useIsEnded
-            ? amountWon && amountWon(user?.id ?? "") === 0
-              ? "lost-spinner"
-              : "won-spinner"
-            : ""
+          ? amountWon && amountWon(user?.id ?? "") === 0
+            ? "lost-spinner"
+            : "won-spinner"
+          : ""
       }`}
       ref={scope}
     >
@@ -469,7 +462,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             <ChipsIcon />
             <AnimatedCounter
               from={0}
-              to={amountWon ? (amountWon(user.id) ?? 0) : 0}
+              to={amountWon ? amountWon(user.id) ?? 0 : 0}
               decimalPlaces={2}
             />
           </span>
@@ -485,10 +478,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
           user && state === "PREPARING"
             ? "spinner-highlight-ready.png"
             : useIsEnded
-              ? amountWon && amountWon(user?.id ?? "") === 0
-                ? "spinner-highlight-lost.png"
-                : "spinner-highlight-ready.png"
-              : "spinner-highlight.png"
+            ? amountWon && amountWon(user?.id ?? "") === 0
+              ? "spinner-highlight-lost.png"
+              : "spinner-highlight-ready.png"
+            : "spinner-highlight.png"
         }`}
         // src={`/assets/img/games/battles/spinner-highlight.png`}
         alt="Spinner Highlight"

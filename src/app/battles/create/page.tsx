@@ -100,16 +100,27 @@ const CreateBattle = () => {
     }
   }, [hoverIndex]);
 
-  const updateAmount = (index: number, newAmount: number) => {
+  const updateAmount = (id: number, newAmount: number) => {
     setSelectedCases((prevCases) => {
       const updatedCases = [...prevCases];
-      updatedCases[index].amount = newAmount;
+      
+      // Find the case by id
+      const caseToUpdate = updatedCases.find((item) => item.id === id);
+      
+      if (caseToUpdate) {
+        // Update the amount if the case is found
+        caseToUpdate.amount = newAmount;
+      }
+      
       return updatedCases;
     });
+  
+    // Remove case if the new amount is 0
     if (newAmount === 0) {
-      removeCase(index);
+      removeCase(id);
     }
   };
+  
 
   const removeCase = (index: number) => {
     setSelectedCases((prevCases) => {
@@ -207,7 +218,14 @@ const CreateBattle = () => {
                   onClick={() => setSelectedMode(option)}
                   className={selectedMode === option ? "selected-mode" : ""}
                 >
-                  {<Image src={BattleModeIcons[option]} alt="Battle Mode Icons" width={12} height={12} />}
+                  {
+                    <Image
+                      src={BattleModeIcons[option]}
+                      alt="Battle Mode Icons"
+                      width={12}
+                      height={12}
+                    />
+                  }
                   {BattleModeTexts[option]}
                 </Button>
               ))}
@@ -246,7 +264,8 @@ const CreateBattle = () => {
             <CreationCase
               {...battleCase}
               removeCase={() => updateAmount(index, 0)}
-              updateAmount={(newAmount) => updateAmount(index, newAmount)}
+              updateAmount={(newAmount) => updateAmount(battleCase.id, newAmount)}
+              crate={battleCase}
               addCase={addCase}
             />
           </div>

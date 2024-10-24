@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+/* eslint-disable react/jsx-no-comment-textnodes */
 import React from "react";
 import Image from "next/image";
 import "@/app/footer/page.scss";
@@ -15,7 +15,10 @@ function Footer() {
             height={35}
           />
           <div className="footer-copyright">
-            <p>CSGOLD.bet is owned and operated by Opuline LTD located at Kalymnou 1, 6037, Larnaca, Cyprus.</p>
+            <p>
+              CSGOLD.bet is owned and operated by Opuline LTD located at
+              Kalymnou 1, 6037, Larnaca, Cyprus.
+            </p>
             <p>©️ All rights reserved.</p>
           </div>
         </div>
