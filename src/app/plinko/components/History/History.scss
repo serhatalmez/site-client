@@ -6,22 +6,15 @@
   justify-content: flex-end;
   width: 100%;
   height: 100%;
+
   .history-list {
-    background: #1D1D30;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    justify-content: space-evenly;
     padding: 6px;
-    padding-top: 24px;
-
-    .empty-history {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100%;
-      color: #fff;
-    }
   }
+
   .plinko-history-title {
     width: 100%;
     height: 6vh;
@@ -38,7 +31,7 @@
       color: #fff;
 
       &.active {
-        background: #1D1D30;
+        background: #1d1d30;
         color: $primaryColor;
         border-top-left-radius: 8px;
         border-top-right-radius: 8px;
