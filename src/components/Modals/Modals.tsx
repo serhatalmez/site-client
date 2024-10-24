@@ -4,16 +4,19 @@ import { RedeemAffiliate } from "@/components/Modals/RedeemAffiliate";
 import { EnableTwoFactor } from "@/components/Modals/EnableTwoFactor";
 import { VerifyTwoFactor } from "@/components/Modals/VerifyTwoFactor";
 import { OpenRewardCase } from "./OpenRewardCase";
-import { SelfBan } from "./SelfBan/SelfBan";
-import { CaseInspector } from "./CaseInspector/CaseInspector";
-
+import { CaseInspector } from "./CaseInspector";
+import { SelfBan } from "./SelfBan";
 import { Cashier } from "./Cashier";
 import { Crypto } from "./Crypto";
 import { MobileCart } from "./MobileCart";
+import { ShareBattle } from "./ShareBattle";
+import { InfoBattle } from "./InfoBattle";
 const Modals = () => {
   return (
     <>
       <SelfBan />
+      <ShareBattle />
+      <InfoBattle />
       <UserProfile />
       <KYC />
       <RedeemAffiliate />

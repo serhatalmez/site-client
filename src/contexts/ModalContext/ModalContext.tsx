@@ -42,6 +42,16 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.CASE_INSPECTOR]: {
       crate: undefined,
     },
+    [EModalType.SHARE_BATTLE]: {
+      battleId: null,
+    },
+    [EModalType.INFO_BATTLE]: {
+      battleId: "",
+      eosBlockId: 0,
+      serverSeed: "",
+      publicSeed: "",
+      createdAt: "",
+    },
   });
 
   const toggleModal = useCallback(

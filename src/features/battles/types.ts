@@ -54,6 +54,8 @@ interface ICaseBattle {
   goldenSpin: boolean;
   eosBlockId: number;
   winners: ICaseBattleWinners;
+  serverSeed: string;
+  publicSeed: string | null;
 }
 
 interface ICaseBattleWinners {
