@@ -61,6 +61,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       } else {
         if (currentCrate !== previousCrate.current) {
           setCurrentCrate(currentCrate);
+
           previousCrate.current = currentCrate;
         }
       }

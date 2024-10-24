@@ -267,6 +267,7 @@ const CreateBattle = () => {
               updateAmount={(newAmount) => updateAmount(battleCase.id, newAmount)}
               crate={battleCase}
               addCase={addCase}
+              skins={battleCase.items}
             />
           </div>
         ))}
