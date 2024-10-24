@@ -7,11 +7,17 @@ interface IWithdrawCrypto {
   success: boolean;
 }
 
+interface IRequiredWager {
+  wagered: number;
+  wagerToWithdraw: number;
+}
+
 interface IWalletContextProps {
   methods: IWalletMethods[];
   getCryptoAddressForMethod: (method: IWalletMethods) => Promise<ICryptoAddress>;
   makeSkinsbackDeposit: () => Promise<{ success: boolean, data: { url: string } }>;
   makeCryptoWithdraw: (method: IWalletMethods, amount: number, address: string) => Promise<{ success: boolean }>;
+  getRequiredWager: () => Promise<IRequiredWager>;
 }
 
 interface IWalletMethods {
@@ -40,4 +46,4 @@ interface IWalletMethods {
 }
 
 
-export type { IWalletMethods, IWalletContextProps, ICryptoAddress, IWithdrawCrypto };
+export type { IWalletMethods, IWalletContextProps, ICryptoAddress, IWithdrawCrypto, IRequiredWager };
