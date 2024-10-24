@@ -1,0 +1,116 @@
+@import "@/styles/_variables.scss";
+
+@media (max-width: $screen-toggle-mobile) {
+  .scoped-class-modal-enable-share-battle {
+    .m-modal-container {
+      width: calc(90%) !important;
+      margin: 0 auto !important;
+      max-height: 20vh;
+      left: 0 !important;
+    }
+  }
+}
+
+.scoped-class-modal-enable-share-battle {
+  .m-modal-container {
+    width: 600px;
+    background: $modalBackground !important;
+    transform: translateX(-50%);
+    top: 50%;
+    box-shadow: unset !important;
+    overflow: scroll !important;
+
+    &::after {
+      border-radius: 12px !important;
+      background: $modalBorderColor !important;
+    }
+
+    .wrap {
+      padding: 0;
+      border-radius: 12px;
+      background: $modalBackground;
+      border: 1px solid $modalBorderColor;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  .share-battle-modal-content {
+    display: flex;
+    flex-direction: column;
+    padding: 16px 24px;
+    width: 100%;
+    align-items: flex-start;
+    gap: 8px;
+    overflow: scroll;
+
+
+    .share-battle-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed $modalBorderColor;
+
+      .icon-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #FFF;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      .header-buttons {
+        gap: 4px;
+        background-color: #181726;
+        border-radius: 4px;
+
+        .close-mark {
+          padding: 10px;
+        }
+      }
+    }
+  }
+
+  .share-battle-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 0;
+
+    .share-battle-description {
+      color: #9999BB;
+      font-family: 500;
+      font-size: 14px;
+    }
+
+    .button-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+
+      button {
+        padding: 1.5vh 0;
+        width: 40%;
+        color: #FFF;
+        background-image: conic-gradient(from -90deg at 100% 50%, #fd7070 0% 0%, #f65858 100% 100%);
+      }
+    }
+
+    .share-battle-input-wrapper {
+      position: relative;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

@@ -16,6 +16,8 @@ import Drops from "../Drops/Drops";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useSocketContext } from "@/contexts/SocketContext";
 import { motion } from "framer-motion";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for extra roll
@@ -23,6 +25,7 @@ const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
 
 const Battle = ({ id }: { id: string }) => {
   const { socket } = useSocketContext();
+  const { toggleModal } = useModalContext();
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
   const [currentRound, setCurrentRound] = useState<number>(-1);
@@ -278,8 +281,10 @@ const Battle = ({ id }: { id: string }) => {
           />
         </div>
         <div className="extras">
-          <span>BATTLE - {battle?.id}</span>
-          <Button>
+          {/* <span>BATTLE - {battle?.id}</span> */}
+          <Button onClick={() => toggleModal(EModalType.SHARE_BATTLE, "open", {
+            battleId: battle?.id,
+          })}>
             <Image
               src="/assets/img/app/share.svg"
               width={20}
@@ -288,7 +293,13 @@ const Battle = ({ id }: { id: string }) => {
             />
             Share
           </Button>
-          <Button>
+          <Button onClick={() => toggleModal(EModalType.INFO_BATTLE, "open", {
+            battleId: battle?.id,
+            eosBlockId: battle?.eosBlockId,
+            serverSeed: battle?.serverSeed,
+            publicSeed: battle?.publicSeed,
+            createdAt: battle?.createdAt,
+          })}>
             <Image
               src="/assets/img/app/info.svg"
               width={20}

@@ -13,6 +13,8 @@ enum EModalType {
   "SELFBAN" = "SELFBAN",
   "MOBILECART" = "MOBILECART",
   "CASE_INSPECTOR" = "CASE_INSPECTOR",
+  "SHARE_BATTLE" = "SHARE_BATTLE",
+  "INFO_BATTLE" = "INFO_BATTLE",
 }
 
 export { EModalType };
