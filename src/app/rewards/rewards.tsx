@@ -71,7 +71,7 @@ function Rewards() {
   const handlefetchRakeCaseForUser = async () => {
     const response = await fetchRakeCaseForUser();
     if (response.success) {
-      console.log(response, 'response');
+      console.log(response, "response");
       const { time } = response.data;
       setRakebackOpened(true);
       setRakeBackTimerMS(time); // Set the timer from the API response
@@ -80,7 +80,7 @@ function Rewards() {
 
   const handleRedeemRakeCase = async () => {
     await redeemRakeCaseForUser().then((res) => {
-      console.log(res)
+      console.log(res);
     });
     setRakebackOpened(false);
   };
@@ -92,7 +92,7 @@ function Rewards() {
   const handleViewRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
     toggleModal(EModalType.OPEN_REWARD_CASE, "open", { response });
-  }
+  };
 
   const handlefetchRankCaseForUser = async (caseidstr: string) => {
     const caseid = Number(rankToNumber(caseidstr));
@@ -192,7 +192,7 @@ function Rewards() {
 
       <div className="rakeback">
         <Image
-          src="/assets/img/cases/rakeback-case.webp"
+          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png"
           alt="Rakeback Case"
           width={300}
           height={200}

@@ -127,7 +127,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
   const isPreparing = state === "PREPARING";
 
-
   const useGenerateItems = useMemo(() => {
     if (currentRound === -1 || !currentCrate || !user || !winning_item) return;
 
@@ -218,8 +217,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return winning_item?.price >= currentCrate.price * 2
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
-        ? useRoundElapseTime - 10000
-        : 0;
+          ? useRoundElapseTime - 10000
+          : 0;
     }
     return useRoundElapseTime;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -322,11 +321,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
 
-  useEffect(() => {
-    console.log(winning_item, "winning_item");
-    console.log(user, "user");
-  }, [winning_item, user]);
-
   return (
     <div
       className={`spinner ${user && state !== "FINISHED" && "ready"} ${
@@ -424,13 +418,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         </span>
                       </motion.div>
                     )}
-                  {
-                    item.name === "GOLD" && item.id !== winningItem?.id && (
-                      <div className={"chip-price gradient-primary"}>
-                        {commafy(item.price)}
-                      </div>
-                      )
-                  }
+                  {item.name === "GOLD" && item.id !== winningItem?.id && (
+                    <div className={"chip-price gradient-primary"}>
+                      {commafy(item.price)}
+                    </div>
+                  )}
                 </div>
               ))}
           </motion.div>
@@ -464,7 +456,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             <ChipsIcon />
             <AnimatedCounter
               from={0}
-              to={amountWon ? amountWon(user.id) ?? 0 : 0}
+              to={amountWon ? (amountWon(user.id) ?? 0) : 0}
               decimalPlaces={2}
             />
           </span>
@@ -480,10 +472,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
           user && state !== "FINISHED"
             ? "spinner-highlight-ready.png"
             : useIsEnded
-            ? amountWon && amountWon(user?.id ?? "") === 0
-              ? "spinner-highlight-lost.png"
-              : "spinner-highlight-ready.png"
-            : "spinner-highlight.png"
+              ? amountWon && amountWon(user?.id ?? "") === 0
+                ? "spinner-highlight-lost.png"
+                : "spinner-highlight-ready.png"
+              : "spinner-highlight.png"
         }`}
         alt="Spinner Highlight"
         className="spinner-highlight"
