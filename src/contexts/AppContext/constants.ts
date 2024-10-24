@@ -1,10 +1,9 @@
 const Sounds = {
-  CRASH_EXPLOSION: "crash/explosion.wav",
-  WIN: "general/win.wav",
-  ROULETTE_TICK: "roulette/tick.wav",
-  UPGRADER_WIN: "upgrader/win.wav",
-  BATTLE_TICK: "battle/tick.wav",
-  PLINKO_PAYOUT: "plinko/payout.wav",
+  CRASH_EXPLOSION: "crash/explosion.mp3",
+  WIN: "general/win.mp3",
+  ROULETTE_TICK: "roulette/tick.mp3",
+  UPGRADER_WIN: "upgrader/win.mp3",
+  PLINKO_PAYOUT: "plinko/payout.mp3",
 };
 
 export { Sounds };
