@@ -1,5 +1,5 @@
 import { api } from "@/config/api";
-import { ICryptoAddress, IWalletMethods, IWithdrawCrypto} from "@/contexts/WalletContext/types";
+import { ICryptoAddress, IWalletMethods, IWithdrawCrypto, IRequiredWager } from "@/contexts/WalletContext/types";
 import { APIResponse } from "@/types/api";
 
 const tipUser = async (amount: number, userId: string) => {
@@ -28,4 +28,8 @@ const makeCryptoWithdraw = async ( method: IWalletMethods, amount: number, addre
   ).data;
 };
 
-export { tipUser, getMethods, getCryptoAddressForMethod, makeCryptoWithdraw };
+const getRequiredWager = async () => {
+  return (await api.get<APIResponse<IRequiredWager>>("user/required-wager")).data;
+};
+
+export { tipUser, getMethods, getCryptoAddressForMethod, makeCryptoWithdraw, getRequiredWager };
