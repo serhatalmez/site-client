@@ -51,7 +51,10 @@ const Battle = ({ id }: { id: string }) => {
     let finalDrops = battle.users.map((user) => {
       let userDrops = user.drops.map((dropId) => {
         for (let currentCase of battle.cases) {
+          //@ts-ignore
           let foundItem = currentCase.items.find(
+            //@ts-ignore
+
             (item) => item.id === (dropId as unknown as number)
           );
           if (foundItem) return foundItem;
@@ -165,8 +168,8 @@ const Battle = ({ id }: { id: string }) => {
 
     switch (battle.playerMode) {
       case EBattlePlayerMode.TWO_V_TWO:
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
-        return 4;
+      // case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+      //   return 4;
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
         return 3;
       case EBattlePlayerMode.ONE_V_ONE:
@@ -175,16 +178,13 @@ const Battle = ({ id }: { id: string }) => {
     }
   }, [battle]);
 
-
-
-
   // Format player mode to text
   const versus = () => {
     if (!battle) return "";
 
     switch (battle.playerMode) {
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
-        return "1vs1vs1vs1";
+      // case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+      //   return "1vs1vs1vs1";
       case EBattlePlayerMode.TWO_V_TWO:
         return "2vs2";
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
@@ -389,7 +389,11 @@ const Battle = ({ id }: { id: string }) => {
         />
       )}
       {/*Drops*/}
-      <div className={`drops-container drops-${useSlots} ${(versus() === '2vs2') && 'drops-2v2'}`}>
+      <div
+        className={`drops-container drops-${useSlots} ${
+          versus() === "2vs2" && "drops-2v2"
+        }`}
+      >
         {useFilledDrops &&
           battle &&
           useTotalRounds &&

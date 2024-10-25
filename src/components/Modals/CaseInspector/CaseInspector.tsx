@@ -8,6 +8,7 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
+import { ICaseSkin } from "@/features/battles/types";
 
 const CaseInspector = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -37,7 +38,7 @@ const CaseInspector = () => {
             </div>
           </div>
           <div className="case-inspector-items">
-            {data.CASE_INSPECTOR.crate.items.map((item, index) => (
+            {data.CASE_INSPECTOR.crate.items.map((item: ICaseSkin | undefined, index: React.Key | null | undefined) => (
               <React.Fragment key={index}>
                 <ItemCard item={item} />
               </React.Fragment>

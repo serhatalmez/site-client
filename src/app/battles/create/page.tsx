@@ -79,7 +79,8 @@ const CreateBattle = () => {
     setTotalCost(
       selectedCases.reduce(
         (acc, curr) =>
-          acc + (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
+          acc +
+          (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
         0
       )
     );
@@ -121,11 +122,10 @@ const CreateBattle = () => {
     }
   };
 
-
   const removeCase = (id: number) => {
     setSelectedCases((prevCases) => {
-        const updatedCases = prevCases.filter((item) => item.id !== id);
-        return updatedCases;
+      const updatedCases = prevCases.filter((item) => item.id !== id);
+      return updatedCases;
     });
 
     const updatedCases = [...selectedCases];
@@ -160,8 +160,8 @@ const CreateBattle = () => {
 
   useEffect(() => {
     return () => {
-        setSelectedCases([]);
-    }
+      setSelectedCases([]);
+    };
   }, []);
 
   return (
@@ -271,9 +271,12 @@ const CreateBattle = () => {
             <CreationCase
               {...battleCase}
               removeCase={() => updateAmount(battleCase.id, 0)}
-              updateAmount={(newAmount) => updateAmount(battleCase.id, newAmount)}
+              updateAmount={(newAmount) =>
+                updateAmount(battleCase.id, newAmount)
+              }
               crate={battleCase}
               addCase={addCase}
+              //@ts-ignore
               skins={battleCase.items}
             />
           </div>

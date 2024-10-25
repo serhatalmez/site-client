@@ -86,8 +86,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
 
   // const dropSound = new Audio("/assets/sounds/drop.wav");
-  const tickSound = new Audio("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav");
-  const chipsSound = new Audio("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav");
+  const tickSound = new Audio(
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav"
+  );
+  const chipsSound = new Audio(
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav"
+  );
   const controls = useAnimationControls();
   const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
 
@@ -147,6 +151,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       }
 
       // Regular item selection with weighted probability
+      // @ts-ignore
       for (const item of currentCrate.items) {
         cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
 
@@ -159,6 +164,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       }
 
       // Fallback return (shouldn't normally reach here)
+      // @ts-ignore
       return currentCrate.items[0];
     });
 
@@ -180,7 +186,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}-gold`;
     const rng = seedrandom(seed);
 
+    // @ts-ignore
     const goldenItems = currentCrate.items.filter(
+      // @ts-ignore
       (item) => item.price > currentCrate.price * 2
     );
 
@@ -305,7 +313,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
     if (currentTile !== newTile) {
       if (seat == 0) {
-        tickSound.play()
+        tickSound.play();
       }
       if (newTile > activateItems) {
         setCurrentTile(newTile);
