@@ -31,7 +31,7 @@ interface ICase {
   type: string;
   createdAt: string;
   updatedAt: string;
-  items: ICaseSkin[];
+  skins: ICaseSkin[];
   amount?: number;
   rarity?: string;
 }

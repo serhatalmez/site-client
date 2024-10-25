@@ -98,6 +98,7 @@ const CreationCase = ({
               addCase({
                 ...{ imageUrl, price, name, type, ...props },
                 amount: 1,
+                skins: skins
               });
             }}
           >
