@@ -132,21 +132,22 @@ const Rewards = () => {
   const rankToNumber = (rank: string) => {
     switch (rank) {
       case "gladiator":
-        return 182;
+        return 60;
       case "archer":
-        return 183;
+        return 61;
       case "centurion":
-        return 184;
+        return 62;
       case "senator":
-        return 185;
+        return 63;
       case "amethyst":
-        return 186;
+        return 64;
       case "emperor":
-        return 187;
+        return 65;
       default:
         return 0;
     }
   };
+  
   const handleRankSelect = (rank: string) => {
     setSelectedRank(rank);
   };

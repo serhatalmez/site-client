@@ -3,6 +3,7 @@ import { api } from "@/config/api";
 import {
   ICashierTransaction,
   IGameTransaction,
+  IStatistics,
 } from "@/contexts/ProfileContext/types";
 
 import { APIResponse } from "@/types/api";
@@ -24,6 +25,10 @@ const getCashierTransactions = async () => {
   ).data;
 };
 
+const getStatistics = async () => {
+  return (await api.get<APIResponse<IStatistics>>("/user/statistics")).data;
+};
+
 const getSumsubToken = async (level: EKYCLevel) => {
   return await api.get<APIResponse<string>>(`/user/kyc-token?level=${level}`);
 };
@@ -37,4 +42,5 @@ export {
   getCashierTransactions,
   getSumsubToken,
   getKYCStatus,
+  getStatistics,
 };

@@ -6,6 +6,7 @@ import {
   IProfileContextType,
   ICashierTransaction,
   IGameTransaction,
+  IStatistics,
 } from "@/contexts/ProfileContext/types";
 
 import {
@@ -13,6 +14,7 @@ import {
   getGameTransactions,
   getSumsubToken as getSumsubTokenDomain,
   getKYCStatus as getKYCStatusDomain,
+  getStatistics,
 } from "@/features/profile/domain";
 
 import { EKYCLevel } from "@/features/profile/constants";
@@ -26,6 +28,15 @@ const ProfileContextProvider = ({
   children: React.ReactNode;
 }) => {
   const { socket } = useSocketContext();
+
+  const [statistics, setStatistics] = useState<IStatistics>({
+    affiliateClaims: 0,
+    affiliateRevenue: 0,
+    biggestWin: 0,
+    rewardsClaimed: 0,
+    totalDeposited: 0,
+    totalWagered: 0,
+  });
 
   const [cashierTransactions, setCashierTransactions] = useState<
     ICashierTransaction[]
@@ -64,14 +75,21 @@ const ProfileContextProvider = ({
     setLoading(true);
     setError(null);
     try {
-      const [cashierResponse, gameResponse] = await Promise.all([
-        getCashierTransactions(),
-        getGameTransactions(),
-      ]);
+      const [cashierResponse, gameResponse, statisticsResponse] =
+        await Promise.all([
+          getCashierTransactions(),
+          getGameTransactions(),
+          getStatistics(),
+        ]);
 
-      if (cashierResponse.success && gameResponse.success) {
+      if (
+        cashierResponse.success &&
+        gameResponse.success &&
+        statisticsResponse.success
+      ) {
         setCashierTransactions(cashierResponse.data);
         setGameTransactions(gameResponse.data);
+        setStatistics(statisticsResponse.data);
       } else {
         setError("Failed to fetch transactions");
       }
@@ -89,6 +107,7 @@ const ProfileContextProvider = ({
   return (
     <ProfileContext.Provider
       value={{
+        statistics,
         cashierTransactions,
         gameTransactions,
         loading,

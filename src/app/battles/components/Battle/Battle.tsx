@@ -16,7 +16,7 @@ import Drops from "../Drops/Drops";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useSocketContext } from "@/contexts/SocketContext";
 import { motion } from "framer-motion";
-import {commafy} from "@/utils/commafy";
+import { commafy } from "@/utils/commafy";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
@@ -180,7 +180,7 @@ const Battle = ({ id }: { id: string }) => {
 
   // Format player mode to text
   const versus = () => {
-    if (!battle) return 0;
+    if (!battle) return "";
 
     switch (battle.playerMode) {
       case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
@@ -272,7 +272,9 @@ const Battle = ({ id }: { id: string }) => {
                 height={16}
                 alt="coins"
               />
-              <span className="gradient-primary">{commafy(battle?.joinCost)}</span>
+              <span className="gradient-primary">
+                {commafy(battle?.joinCost)}
+              </span>
             </span>
             <span>join cost</span>
           </div>
@@ -286,9 +288,13 @@ const Battle = ({ id }: { id: string }) => {
         </div>
         <div className="extras">
           {/* <span>BATTLE - {battle?.id}</span> */}
-          <Button onClick={() => toggleModal(EModalType.SHARE_BATTLE, "open", {
-            battleId: battle?.id,
-          })}>
+          <Button
+            onClick={() =>
+              toggleModal(EModalType.SHARE_BATTLE, "open", {
+                battleId: battle?.id,
+              })
+            }
+          >
             <Image
               src="/assets/img/app/share.svg"
               width={20}
@@ -297,13 +303,17 @@ const Battle = ({ id }: { id: string }) => {
             />
             Share
           </Button>
-          <Button onClick={() => toggleModal(EModalType.INFO_BATTLE, "open", {
-            battleId: battle?.id,
-            eosBlockId: battle?.eosBlockId,
-            serverSeed: battle?.serverSeed,
-            publicSeed: battle?.publicSeed,
-            createdAt: battle?.createdAt,
-          })}>
+          <Button
+            onClick={() =>
+              toggleModal(EModalType.INFO_BATTLE, "open", {
+                battleId: battle?.id,
+                eosBlockId: battle?.eosBlockId,
+                serverSeed: battle?.serverSeed,
+                publicSeed: battle?.publicSeed,
+                createdAt: battle?.createdAt,
+              })
+            }
+          >
             <Image
               src="/assets/img/app/info.svg"
               width={20}
