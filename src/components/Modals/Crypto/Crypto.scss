@@ -139,6 +139,7 @@
       .crypto-deposit-content {
         display: flex;
         flex-direction: column;
+        justify-content: space-between !important;
         width: 100%;
         color: #9999BB6E;
         font-size: 10px;

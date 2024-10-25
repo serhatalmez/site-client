@@ -12,6 +12,7 @@ import { IModalContextProps, IModalData } from "@/contexts/ModalContext/types";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppContext } from "../AppContext";
 import { ICase } from "@/features/battles/types";
+import { title } from "process";
 
 const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 
@@ -64,6 +65,11 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     },
     [EModalType.TIP_USER]: {
       user: undefined,
+    },
+    [EModalType.MANUAL_WITHDRAW]: {
+      title: "",
+      type: "REQUESTED",
+      amount: 250,
     },
   });
 

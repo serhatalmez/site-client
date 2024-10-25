@@ -8,6 +8,7 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { Button } from "@/components/Button";
 import Image from "next/image";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+import toast from "react-hot-toast";
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalContext();
   const { makeCryptoWithdraw } = useWalletContext();
@@ -24,13 +25,23 @@ const Crypto = () => {
     setCoinAmount(parseFloat(e.target.value));
   }
 
-  const handleWithdraw = () => {
+  const handleWithdraw = async () => {
     const method = data.CRYPTO?.method;
     if (!method) return;
     if (!withdrawAddress) return;
     if (!coinAmount) return;
-
-    makeCryptoWithdraw(method, (coinAmount / rate), withdrawAddress);
+    const response = await makeCryptoWithdraw(method, (coinAmount / rate), withdrawAddress);
+    if (response.success) {
+      toggleModal(EModalType.CRYPTO, "close");
+      if (coinAmount > 1640) {
+        toggleModal(EModalType.MANUAL_WITHDRAW, "open", {
+          title: "Manual approval required",
+          type: "REQUESTED"
+        })
+      } else {
+        toast.success("Withdrawal request sent successfully");
+      }
+    }
   };
 
   return (
@@ -87,7 +98,7 @@ const Crypto = () => {
                   <span>COPY</span>
                 </Button>
               </div>
-              <span className="wallet-description">Only send ETH to the address above through Litecoin Network. 3 confirmation required</span>
+              <span className="wallet-description">Only send {data.CRYPTO?.method?.name} to the address above. 3 confirmation required</span>
               <div className="conversion-rate-wrapper">
                 <div className="conversion-chips">
                   <Image
@@ -124,7 +135,7 @@ const Crypto = () => {
                 <div className="crypto-input-wrapper">
                   <input
                     type="text"
-                    placeholder="Paste BTC address to withdraw..."
+                    placeholder={`Paste ${data.CRYPTO?.method?.name} address to withdraw...`}
                     value={withdrawAddress}
                     onChange={(e) => setWithdrawAddress(e.target.value)}
                   />
