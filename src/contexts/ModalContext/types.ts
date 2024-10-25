@@ -47,6 +47,11 @@ interface IModalData {
   [EModalType.TIP_USER]: {
     user?: IMinUser;
   };
+  [EModalType.MANUAL_WITHDRAW]: {
+    title: string;
+    type: "REQUESTED" | "CONFIRMED" | "REJECTED";
+    amount?: number;
+  }
 }
 
 interface IModalContextProps {
