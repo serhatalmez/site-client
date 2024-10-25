@@ -34,7 +34,7 @@ const runBallAnimation = async (
   const allBodies = Matter.Composite.allBodies(engine.world);
   const ballBodies = allBodies.filter((body) => body.label === "ball");
 
-  if (ballBodies.length > 9) {
+  if (socialBallRound && ballBodies.length > 9) {
     return;
   }
 
@@ -58,7 +58,6 @@ const runBallAnimation = async (
 
   let vx = 0;
   let vy = 0;
-  let ballReachedPayout = false;
   const stuckInPegCounter = new Map();
 
   let animationFrameId: number;
@@ -85,11 +84,7 @@ const runBallAnimation = async (
     -pegSpacing
   );
 
-  const updateBall = async () => {
-    if (ballReachedPayout) {
-      return;
-    }
-
+  const updateBall = async (): Promise<boolean> => {
     vy += gravity;
 
     const nextX = ballBody.position.x + vx;
@@ -118,7 +113,7 @@ const runBallAnimation = async (
           if (animationFrameId) {
             cancelAnimationFrame(animationFrameId);
           }
-          return;
+          return true; // Exit animation
         }
       } else {
         stuckInPegCounter.set(peg.id, 0);
@@ -131,22 +126,14 @@ const runBallAnimation = async (
       if (
         nextX > payout.position.x - payoutWidth / 2 &&
         nextX < payout.position.x + payoutWidth / 2 &&
-        nextY + ballRadius > payout.position.y - payoutHeight / 2 &&
-        !ballReachedPayout
+        nextY + ballRadius > payout.position.y - payoutHeight / 2
       ) {
-        ballReachedPayout = true;
-
         movePayoutDown(payout, rows * pegSpacing + pegSpacing);
 
         if (isBallMine) {
           playSound("PLINKO_PAYOUT");
 
           updateUserHistory(bet?.ticket.multiplier as number);
-
-          await claimPayout(
-            bet?.ticket.serverSeed ?? "",
-            bet?.ticket.clientSeed ?? ""
-          );
         } else {
           updateHistory(socialBallRound!);
         }
@@ -155,18 +142,30 @@ const runBallAnimation = async (
 
         if (animationFrameId) {
           cancelAnimationFrame(animationFrameId);
+
+          try {
+            await claimPayout(
+              bet?.ticket.serverSeed ?? "",
+              bet?.ticket.clientSeed ?? ""
+            );
+          } catch (e) {
+            console.log(e);
+          }
         }
 
-        return;
+        return true;
       }
     }
 
     Matter.Body.setPosition(ballBody, { x: nextX, y: nextY });
+
+    return false;
   };
 
-  const updateLoop = () => {
-    updateBall();
-    if (!ballReachedPayout) {
+  const updateLoop = async () => {
+    const shouldExit = await updateBall();
+
+    if (!shouldExit) {
       animationFrameId = requestAnimationFrame(updateLoop);
     }
   };
@@ -175,6 +174,7 @@ const runBallAnimation = async (
 
   return () => {
     Matter.World.remove(engine.world, ballBody);
+
     if (animationFrameId) {
       cancelAnimationFrame(animationFrameId);
     }

@@ -50,24 +50,20 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   );
 
   const placeBet = async () => {
-    try {
-      const roundResponse = await getRound();
+    const roundResponse = await getRound();
 
-      if (roundResponse.success) {
-        setHashedServerSeed(roundResponse.data.serverSeed);
+    if (roundResponse.success) {
+      setHashedServerSeed(roundResponse.data.serverSeed);
 
-        const response = await placePlinkoBet(betAmount, rows, mode);
+      const response = await placePlinkoBet(betAmount, rows, mode);
 
-        if (response.success) {
-          setBet(response.data);
-          return response.data;
-        }
+      if (response.success) {
+        setBet(response.data);
+        return response.data;
       }
-    } catch (e) {
-      console.log(e);
-    } finally {
-      return {} as IBetResponse;
     }
+
+    return {} as IBetResponse;
   };
 
   useEffect(() => {
