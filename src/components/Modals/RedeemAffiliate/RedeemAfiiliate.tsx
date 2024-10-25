@@ -72,15 +72,8 @@ const RedeemAffiliate = () => {
 
         <div className="desc">
           <p className="m-0 p-0">
-            Redeem an <span className="color-green">affiliate code</span> and
-            earn{" "}
-            <Image
-              src="/assets/img/app/chips.svg"
-              alt="Chips Icon"
-              width={10}
-              height={10}
-            />
-            <span className="gradient-primary">0.5</span> for free.
+            Redeem an <span className="color-green">affiliate code</span> to
+            support your favorite creator!
           </p>
           <p className="muted m-0 mb-1 mt-2">Can only be redeemed once.</p>
         </div>
