@@ -86,8 +86,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
 
   // const dropSound = new Audio("/assets/sounds/drop.wav");
-  const tickSound = new Audio("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav");
-  const chipsSound = new Audio("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav");
+  const tickSound = new Audio(
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav"
+  );
+  const chipsSound = new Audio(
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav"
+  );
   const controls = useAnimationControls();
   const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
 
@@ -210,8 +214,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return winning_item?.price >= currentCrate.price * 2
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
-        ? useRoundElapseTime - 10000
-        : 0;
+          ? useRoundElapseTime - 10000
+          : 0;
     }
     return useRoundElapseTime;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -303,7 +307,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     if (currentTile !== newTile && newTile >= activateItems) {
       setCurrentTile(newTile);
     }
-    if (currentTile !== newTile && seat === 0 || seat === undefined) {
+    if ((currentTile !== newTile && seat === 0) || seat === undefined) {
       tickSound.currentTime = 0;
       tickSound.play();
     }
@@ -338,10 +342,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
         user && state === "PREPARING"
           ? "won-spinner"
           : useIsEnded
-          ? amountWon && amountWon(user?.id ?? "") === 0
-            ? "lost-spinner"
-            : "won-spinner"
-          : ""
+            ? amountWon && amountWon(user?.id ?? "") === 0
+              ? "lost-spinner"
+              : "won-spinner"
+            : ""
       }`}
       ref={scope}
     >
@@ -403,8 +407,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
                         className={`${item.name !== "GOLD" && "item-img"}`}
-                        width={item.name === "GOLD" ? 72 : 172}
-                        height={item.name === "GOLD" ? 72 : 110}
+                        width={item.name === "GOLD" ? 100 : 172}
+                        height={item.name === "GOLD" ? 100 : 110}
                       />
                       <Image
                         src="/assets/img/games/battles/icon.svg"
@@ -470,7 +474,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             <ChipsIcon />
             <AnimatedCounter
               from={0}
-              to={amountWon ? amountWon(user.id) ?? 0 : 0}
+              to={amountWon ? (amountWon(user.id) ?? 0) : 0}
               decimalPlaces={2}
             />
           </span>
@@ -486,10 +490,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
           user && state === "PREPARING"
             ? "spinner-highlight-ready.png"
             : useIsEnded
-            ? amountWon && amountWon(user?.id ?? "") === 0
-              ? "spinner-highlight-lost.png"
-              : "spinner-highlight-ready.png"
-            : "spinner-highlight.png"
+              ? amountWon && amountWon(user?.id ?? "") === 0
+                ? "spinner-highlight-lost.png"
+                : "spinner-highlight-ready.png"
+              : "spinner-highlight.png"
         }`}
         // src={`/assets/img/games/battles/spinner-highlight.png`}
         alt="Spinner Highlight"
