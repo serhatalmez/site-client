@@ -5,7 +5,7 @@ import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
 import { motion } from "framer-motion";
 import React from "react";
-import {commafy} from "@/utils/commafy";
+import { commafy } from "@/utils/commafy";
 interface ItemCardProps {
   item?: ICaseSkin;
 }
@@ -33,8 +33,8 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               src={item.imageUrl ? item.imageUrl : ""}
               alt="item"
               className="item-img"
-              width={72}
-              height={64}
+              width={item.name === "GOLD" ? 200 : 72}
+              height={item.name === "GOLD" ? 200 : 64}
             />
             <Image
               src="/assets/img/games/battles/item-card-icon.svg"
