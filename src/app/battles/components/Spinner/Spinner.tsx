@@ -303,9 +303,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
     if (currentTile !== newTile && newTile >= activateItems) {
       setCurrentTile(newTile);
     }
-    if (currentTile !== newTile && seat === 0 || seat === undefined) {
-      tickSound.currentTime = 0;
-      tickSound.play();
+    if (currentTile !== newTile) {
+      if (seat == 0) {
+        tickSound.play()
+      }
+      if (newTile > activateItems) {
+        setCurrentTile(newTile);
+      }
+      if (newTile >= 35) {
+        tickSound.currentTime = 0;
+        tickSound.play();
+      }
     }
   };
 

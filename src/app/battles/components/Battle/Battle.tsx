@@ -164,8 +164,8 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle) return 0;
 
     switch (battle.playerMode) {
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
       case EBattlePlayerMode.TWO_V_TWO:
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
         return 4;
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
         return 3;
@@ -174,6 +174,9 @@ const Battle = ({ id }: { id: string }) => {
         return 2;
     }
   }, [battle]);
+
+
+
 
   // Format player mode to text
   const versus = () => {
@@ -372,10 +375,11 @@ const Battle = ({ id }: { id: string }) => {
           eosBlockId={battle ? battle.eosBlockId : null}
           MULTIPLIER={MULTIPLIER}
           winners={battle.winners}
+          versus={versus}
         />
       )}
       {/*Drops*/}
-      <div className={`drops-container drops-${useSlots}`}>
+      <div className={`drops-container drops-${useSlots} ${(versus() === '2vs2') && 'drops-2v2'}`}>
         {useFilledDrops &&
           battle &&
           useTotalRounds &&
