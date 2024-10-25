@@ -26,7 +26,17 @@ interface ITransactionTableProps {
   endpoint: string;
 }
 
+interface IStatistics {
+  rewardsClaimed: number;
+  affiliateRevenue: number;
+  totalDeposited: number;
+  totalWagered: number;
+  biggestWin: number;
+  affiliateClaims: number;
+}
+
 interface IProfileContextType {
+  statistics: IStatistics;
   cashierTransactions: ICashierTransaction[];
   gameTransactions: IGameTransaction[];
   loading: boolean;
@@ -41,4 +51,5 @@ export type {
   IGameTransaction,
   ICashierTransaction,
   ITransactionTableProps,
+  IStatistics,
 };
