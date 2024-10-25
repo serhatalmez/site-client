@@ -3,6 +3,7 @@ enum EBattlePlayerMode {
   "ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE",
   "ONE_V_ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE_V_ONE",
   "TWO_V_TWO" = "TWO_V_TWO",
+  // ONE_V_ONE_V_ONE_V_ONE,
 }
 
 enum EBattleMode {

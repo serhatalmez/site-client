@@ -83,6 +83,7 @@ const formatCaseData = (caseData: any): ICase => {
     updatedAt: new Date().toISOString(),
     items,
     rarity: "rare",
+    skins: items,
   };
 };
 
@@ -324,10 +325,10 @@ const OpenRewardCase = () => {
             {state.isLoading
               ? "OPENING..."
               : timeLeftRake > 0
-                ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
-                    (timeLeftRake % 3600) / 60
-                  )}M`
-                : "OPEN CASE"}
+              ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
+                  (timeLeftRake % 3600) / 60
+                )}M`
+              : "OPEN CASE"}
           </Button>
         )}
 
@@ -352,7 +353,8 @@ const OpenRewardCase = () => {
         )}
 
         <div className="drops-holder">
-          {state.crate?.items.map((item, index) => (
+          {state.crate?.items.map((item: ICaseSkin | undefined, index: any) => (
+            //@ts-ignore
             <ItemCard key={`${item.id}-${index}`} item={item} />
           ))}
         </div>

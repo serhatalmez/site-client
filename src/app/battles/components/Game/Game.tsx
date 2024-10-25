@@ -29,6 +29,7 @@ const Game = ({
   eosBlockId,
   amountWon,
   winners,
+  versus,
 }: IGameProps) => {
   const { me } = useAppContext();
 
@@ -91,9 +92,9 @@ const Game = ({
         </React.Fragment>
       ))}
       <Image
-        src={`/assets/img/games/battles/spinner-seperator-${
-          mode === "2v2" ? 5 : slots
-        }.png`}
+        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
+          versus() === "2vs2" ? 5 : slots
+        }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
         alt="Seperator"
         className="spinner-seperator"
         width={327}
@@ -131,6 +132,7 @@ interface IGameProps {
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
   winners: ICaseBattleWinners;
+  versus: () => string;
 }
 
 export { Game };

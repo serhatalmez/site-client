@@ -19,7 +19,7 @@ const OtherEntriesNormal = () => {
       : []
   ) as LeaderboardEntry[];
 
-  const placeholders: LeaderboardEntry[] = new Array(20 - entries.length)
+  const placeholders: LeaderboardEntry[] = new Array(17 - entries.length)
     .fill(null)
     .map(() => ({
       avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
@@ -61,7 +61,7 @@ const OtherEntriesRaffle = () => {
       : []
   ) as LeaderboardRaffleEntry[];
 
-  const placeholders: LeaderboardRaffleEntry[] = new Array(20 - entries.length)
+  const placeholders: LeaderboardRaffleEntry[] = new Array(17 - entries.length)
     .fill(null)
     .map(() => ({
       tickets: 0,
