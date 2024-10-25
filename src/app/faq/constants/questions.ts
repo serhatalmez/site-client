@@ -23,11 +23,11 @@ Steam profile link / Steam ID 64 - and a detailed explanation of the problem and
         title: "Why cant I claim faucet or redeem a code?",
         answer: `This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support`,
       },
-      {
-        title: "I have found a bug, what should I do?",
-        answer: `Please contact our staff straight away with the issue, video recording of a game breaking bug or exploit will be rewarded with site tokens.<br /><br />
-If you have lose tokens due to this bug, please describe what happened in the ticket and post any photo or video evidence you may have along with it, you will be funded if proven true.`,
-      },
+//       {
+//         title: "I have found a bug, what should I do?",
+//         answer: `Please contact our staff straight away with the issue, video recording of a game breaking bug or exploit will be rewarded with site tokens.<br /><br />
+// If you have lose tokens due to this bug, please describe what happened in the ticket and post any photo or video evidence you may have along with it, you will be funded if proven true.`,
+//       },
       {
         title: "How to contact support? ",
         answer: `To contact the CSGold staff / support. please join the CSGold discord (click the icon bottom left of chat to join) and create a ticket in the #support tab, a member of staff will be there to assist you with your question ASAP.`,
@@ -43,7 +43,7 @@ If you cannot find how to do this, you can right click the domain header where i
       },
       {
         title: "How do I report a bug?",
-        answer: `To report a bug, please join the CSGold discord and create a ticket in the #support tab. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings.`,
+        answer: `To report a bug, please join the CSGold discord and create a ticket. Provide a detailed description of the bug, steps to reproduce it, and any relevant screenshots or video recordings.`,
       },
       {
         title: "What kind of bugs are eligible for a bounty?",
