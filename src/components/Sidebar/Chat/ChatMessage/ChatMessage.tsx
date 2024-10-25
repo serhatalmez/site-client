@@ -74,9 +74,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
 
   return (
     <div
-      className={`scoped-class-app-sidechat-chat-message ${
-        isExpanded ? "selected" : ""
-      } ${isActualMention ? "mention" : ""}`}
+      className={`scoped-class-app-sidechat-chat-message ${isExpanded ? "selected" : ""
+        } ${isActualMention ? "mention" : ""}`}
       onClick={handleUserClick}
     >
       <div className="user-avatar mr-3">
@@ -92,11 +91,10 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             alt="User Avatar"
             width={64}
             height={64}
-            // if moderator, admin or owner, add a border to the avatar
             style={
               message.user?.role === EUserRoles.MODERATOR ||
-              message.user?.role === EUserRoles.ADMINISTRATOR ||
-              message.user?.role === EUserRoles.OWNER
+                message.user?.role === EUserRoles.ADMINISTRATOR ||
+                message.user?.role === EUserRoles.OWNER
                 ? { border: "2px solid " + roleToColor(message.user.role) }
                 : {}
             }
@@ -107,27 +105,30 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         <div className="user-name" onClick={handleUserClick}>
           {message.type === EMessageType.USER && message.user && (
             <>
-              {["MODERATOR", "ADMIN", "OWNER"].includes(message.user.role) ? (
+              {["MODERATOR", "ADMINISTRATOR"].includes(message.user.role) ? (
                 <Image
                   className="user-badge"
-                  src={
-                    message.user.role === EUserRoles.OWNER
-                      ? "/assets/img/app/sidebar/chat/icon-staff.svg"
-                      : "/assets/img/app/sidebar/chat/icon-staff.svg"
-                  }
+                  src={`/assets/img/app/sidebar/chat/${message.user.role.toLowerCase()}.svg`}
                   width={16}
                   height={16}
                   alt="User Badge"
                 />
               ) : null}
+              {["MODERATOR", "ADMINISTRATOR", "OWNER"].includes(message.user.role) && (
+                <span
+                  className={`rolename ${message.user.role.toLowerCase()}`}
+                  style={{ color: roleToColor(message.user.role) }}
+                >
+                  {message.user.role === "ADMINISTRATOR" ? "ADMIN" : message.user.role.toUpperCase()}
+                </span>
+              )}
               <span
                 className="displayname"
-                style={{ color: roleToColor(message.user.role) }}
               >
                 {message.user.displayName.toUpperCase()}
               </span>
 
-              {!["MODERATOR", "ADMIN", "OWNER"].includes(message.user.role) && (
+              {!["MODERATOR", "ADMINISTRATOR", "OWNER"].includes(message.user.role) && (
                 <LevelArea level={message.user.currentLevel.Level} />
               )}
             </>
