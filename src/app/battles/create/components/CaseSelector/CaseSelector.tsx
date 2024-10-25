@@ -15,6 +15,7 @@ import { CreationCase } from "@/app/battles/create/components/CreationCase";
 import { ICase } from "@/features/battles/types";
 
 import "@/app/battles/create/components/CaseSelector/CaseSelector.scss";
+import { DropDown } from "@/components/DropDown";
 
 const CaseSelector = () => {
   const [cases, setCases] = useState<ICase[]>([]);
@@ -24,7 +25,12 @@ const CaseSelector = () => {
 
   const [totalCost, setTotalCost] = useState(0);
   const [totalRounds, setTotalRounds] = useState(0);
-
+  const [nameFilter, setNameFilter] = useState("");
+  const [minPrice, setMinPrice] = useState<number | null>(null);
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
+  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>(null);
+  const [priceRange, setPriceRange] = useState<string>("All");
+  const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
   // useEffect(() => {
   //   getCases().then((cases) => {
   //     setCases(cases);
@@ -46,6 +52,76 @@ const CaseSelector = () => {
       );
     }
   }, [selectedCases]);
+
+  useEffect(() => {
+    const applyFilters = () => {
+      let filtered = cases;
+      if (nameFilter) {
+        filtered = filtered.filter((skin) =>
+          skin.name.toLowerCase().includes(nameFilter.toLowerCase())
+        );
+        console.log("filtered normally ", filtered);
+      } else {
+        console.log("filtered with null & empty ", filtered);
+        filtered = cases;
+      }
+
+      if (minPrice !== null && minPrice > 0) {
+        filtered = filtered.filter((skin) => skin.price >= minPrice);
+      }
+
+      if (maxPrice !== null && maxPrice > 0) {
+        filtered = filtered.filter((skin) => skin.price <= maxPrice);
+      }
+
+      filtered = filtered.sort((a, b) =>
+        sortOrder === "Ascending" ? a.price - b.price : b.price - a.price
+      );
+
+      setDisplayedCases(filtered);
+    };
+
+    applyFilters();
+
+  }, [nameFilter, minPrice, maxPrice, sortOrder]);
+
+  const handlePriceRange = (range: string) => {
+    setPriceRange(range);
+    switch (range) {
+      case "All":
+        setMinPrice(null);
+        setMaxPrice(0);
+        break;
+      case "500.00+":
+        setMinPrice(500);
+        setMaxPrice(null);
+        break;
+      case "250.00 - 500.00":
+        setMinPrice(250);
+        setMaxPrice(500);
+        break;
+      case "100.00 - 250.00":
+        setMinPrice(100);
+        setMaxPrice(250);
+        break;
+      case "25.00 - 100.00":
+        setMinPrice(25);
+        setMaxPrice(100);
+        break;
+      case "10.00 - 25.00":
+        setMinPrice(10);
+        setMaxPrice(25);
+        break;
+      case "5.00 - 10.00":
+        setMinPrice(5);
+        setMaxPrice(10);
+        break;
+      case "0.50 - 5.00":
+        setMinPrice(0.5);
+        setMaxPrice(5);
+        break;
+    }
+  };
 
   const updateAmount = (index: number, newAmount: number) => {
     setSelectedCases((prevCases) => {
@@ -71,6 +147,7 @@ const CaseSelector = () => {
     } else {
       getCases().then((cases) => {
         setCases(cases);
+        setSortOrder("Descending");
       });
     }
   }, [openedModals.CASE_SELECTOR]);
@@ -84,8 +161,36 @@ const CaseSelector = () => {
         title={"Select cases"}
       >
         <div className="create-battle-modal">
+          <div className="case-selector-filters">
+            <div className="input-group gradient-border">
+              <label className="gradient-border">Case Name</label>
+              <input
+                type="text"
+                placeholder="Search for cases..."
+                value={nameFilter}
+                onChange={(e) => setNameFilter(e.target.value)}
+              />
+            </div>
+            <DropDown
+              options={["All", "500.00+", "250.00 - 500.00", "100.00 - 250.00", "25.00 - 100.00", "10.00 - 25.00", "5.00 - 10.00", "0.50 - 5.00"]}
+              placeholder="Price Range"
+              onOptionSelected={handlePriceRange}
+              showChevron={true}
+              className="price-range-dropdown"
+            >
+              {priceRange}
+            </DropDown>
+            <DropDown
+              options={["Ascending", "Descending"]}
+              placeholder="Rows"
+              onOptionSelected={(order) => setSortOrder(order as "Ascending" | "Descending")}
+              showChevron={true}
+            >
+              {sortOrder}
+            </DropDown>
+          </div>
           <div className="case-list">
-            {cases.map((battleCase, index) => (
+            {displayedCases.map((battleCase, index) => (
               <motion.div
                 key={battleCase.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -132,6 +237,12 @@ const CaseSelector = () => {
                   setCases(
                     cases.map((caseItem) => ({ ...caseItem, amount: 0 }))
                   );
+                  setSelectedCases([]);
+                  setPriceRange("All");
+                  setMinPrice(null);
+                  setMaxPrice(null);
+                  setSortOrder("Descending");
+                  setNameFilter("");
                 }}
               >
                 CLEAR SELECTION
