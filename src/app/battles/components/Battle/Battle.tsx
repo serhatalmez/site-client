@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
-import React, { useEffect, useMemo, useState, useCallback } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -168,8 +168,8 @@ const Battle = ({ id }: { id: string }) => {
 
     switch (battle.playerMode) {
       case EBattlePlayerMode.TWO_V_TWO:
-      // case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
-      //   return 4;
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+        return 4;
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
         return 3;
       case EBattlePlayerMode.ONE_V_ONE:
@@ -391,7 +391,7 @@ const Battle = ({ id }: { id: string }) => {
       {/*Drops*/}
       <div
         className={`drops-container drops-${useSlots} ${
-          versus() === "2vs2" && "drops-2v2"
+          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "drops-2v2"
         }`}
       >
         {useFilledDrops &&
