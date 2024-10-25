@@ -154,12 +154,19 @@
     display: grid;
     gap: 32px;
 
-    &.drops-4,
-    &.drops-2v2 {
+    &.drops-4 {
       grid-template-columns: 1fr 1fr 1fr 1fr;
 
       .drops-content .drops {
         grid-template-columns: 1fr;
+      }
+    }
+    &.drops-2v2 {
+      > div:first-of-type {
+        order: 0;
+      }
+      > div:nth-of-type(3) {
+        order: 1;
       }
     }
 
