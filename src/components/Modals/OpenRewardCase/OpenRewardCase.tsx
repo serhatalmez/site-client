@@ -62,8 +62,8 @@ const formatItemData = (item: any): ICaseSkin => {
     ticketEnd,
     price: Number(item.price),
     name: String(item.name).toUpperCase(),
-    imageUrl: ASSETS.DEFAULT_IMAGE,
-    odds: parseFloat((((ticketEnd - ticketStart) / 100000) * 100).toFixed(2)),
+    imageUrl: `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/COINS/${item.id}.webp`,
+    odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
   };
 };
@@ -186,10 +186,8 @@ const OpenRewardCase = () => {
       if (data[EModalType.OPEN_REWARD_CASE].rank) {
         const timer = responseData.time;
         setRakeBackTimerMS(timer);
-        console.log("TIMER??????????????????", timer);
         dispatch({ type: "SET_CASE", payload: responseData });
       } else {
-        // Rake Case Flow - needs formatting
         const timer = responseData.time;
         setRakeBackTimerMS(timer);
         const formattedCase = formatCaseData(responseData.rakeCase);
@@ -239,15 +237,14 @@ const OpenRewardCase = () => {
 
     try {
       const response = await redeemRakeCaseForUser();
-      const { skin, rakeCase } = response.data.redeemedAmount;
+      const { skin } = response.data.redeemedAmount;
 
-      const formattedCase = formatCaseData(rakeCase);
       const formattedWinningItem = formatItemData(skin);
 
       dispatch({
         type: "START_SPIN",
         payload: {
-          crate: formattedCase,
+          crate: state.crate,
           winningItem: formattedWinningItem,
         },
       });
