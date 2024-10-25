@@ -11,11 +11,14 @@ import { Crypto } from "./Crypto";
 import { MobileCart } from "./MobileCart";
 import { ShareBattle } from "./ShareBattle";
 import { InfoBattle } from "./InfoBattle";
+import { ManualWithdraw } from "./ManualWithdraw";
+
 const Modals = () => {
   return (
     <>
       <SelfBan />
       <ShareBattle />
+      <ManualWithdraw/>
       <InfoBattle />
       <UserProfile />
       <KYC />
