@@ -8,10 +8,29 @@ import {
 import { IUser } from "@/features/user/types";
 import Image from "next/image";
 import OwnerDashboard from "@/app/admin-panel/components/OwnerDashboard/OwnerDashboard";
+import { Button } from "@/components/Button";
+import { ReactNode } from "react";
 
+const CollapsibleSection: React.FC<{ title: string; children: ReactNode }> = ({
+  title,
+  children,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="action-group">
+      <Button
+        onClick={() => setIsOpen(!isOpen)}
+        className="action-group-header"
+      >
+        <h3>{title}</h3>
+        <span className="collapse-icon">{isOpen ? "▼" : "▶"}</span>
+      </Button>
+      {isOpen && children}
+    </div>
+  );
+};
 const Dashboard: React.FC = () => {
-  
-
   const {
     onFetchGameTransactionsFromUser,
     onFetchCashierTransactionsFromUser,
@@ -38,14 +57,14 @@ const Dashboard: React.FC = () => {
   const [balance, setBalance] = useState(0);
   const [message, setMessage] = useState("");
   const [room, setRoom] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("details");
   const [activeTransactionTab, setActiveTransactionTab] = useState("game");
   const [searchTerm, setSearchTerm] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [banDuration, setBanDuration] = useState(30);
-  const [muteDuration, setMuteDuration] = useState(30);
-  const [lockWithdrawUserDuration, setLockWithdrawUser] = useState(30);
+  const [banDuration, setBanDuration] = useState(0);
+  const [muteDuration, setMuteDuration] = useState(0);
+  const [lockWithdrawUserDuration, setLockWithdrawUser] = useState(0);
+  const [lockamount, setLockAmount] = useState(0);
   const [descriptionLock, setDescriptionLock] = useState("");
 
   const filteredUsers = useMemo(() => {
@@ -182,10 +201,10 @@ const Dashboard: React.FC = () => {
             {restriction.isPermanent
               ? " (Permanent)"
               : restriction.isExpired
-              ? " (Expired)"
-              : ` (Expires at: ${new Date(
-                  restriction.expiresAt
-                ).toLocaleString()})`}
+                ? " (Expired)"
+                : ` (Expires at: ${new Date(
+                    restriction.expiresAt
+                  ).toLocaleString()})`}
           </li>
         ))}
       </ul>
@@ -225,38 +244,34 @@ const Dashboard: React.FC = () => {
               </ul>
             )}
           </div>
-          <button onClick={handleSearchUsersByName} className="refresh-button">
+          <Button onClick={handleSearchUsersByName} className="refresh-button">
             Search Users
-          </button>
+          </Button>
         </div>
 
         {selectedUser && (
           <div className="dashboard-content">
             <div className="tab-list">
-              <button
-                className={`tab-button ${
-                  activeTab === "details" ? "active" : ""
-                }`}
+              <Button
+                className={`tab-button ${activeTab === "details" ? "active" : ""}`}
                 onClick={() => setActiveTab("details")}
               >
                 User Details
-              </button>
-              <button
+              </Button>
+              <Button
                 className={`tab-button ${
                   activeTab === "transactions" ? "active" : ""
                 }`}
                 onClick={() => setActiveTab("transactions")}
               >
                 Transactions
-              </button>
-              <button
-                className={`tab-button ${
-                  activeTab === "actions" ? "active" : ""
-                }`}
+              </Button>
+              <Button
+                className={`tab-button ${activeTab === "actions" ? "active" : ""}`}
                 onClick={() => setActiveTab("actions")}
               >
                 Actions
-              </button>
+              </Button>
             </div>
 
             <div className="tab-content">
@@ -310,22 +325,22 @@ const Dashboard: React.FC = () => {
               {activeTab === "transactions" && (
                 <div className="transactions">
                   <div className="tab-list">
-                    <button
+                    <Button
                       className={`tab-button ${
                         activeTransactionTab === "game" ? "active" : ""
                       }`}
                       onClick={() => setActiveTransactionTab("game")}
                     >
                       Game Transactions
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       className={`tab-button ${
                         activeTransactionTab === "cashier" ? "active" : ""
                       }`}
                       onClick={() => setActiveTransactionTab("cashier")}
                     >
                       Cashier Transactions
-                    </button>
+                    </Button>
                   </div>
                   {activeTransactionTab === "game" &&
                     renderTransactionsTable(gameTransactions)}
@@ -336,8 +351,7 @@ const Dashboard: React.FC = () => {
 
               {activeTab === "actions" && (
                 <div className="actions">
-                  <div className="action-group">
-                    <h3>User Restrictions</h3>
+                  <CollapsibleSection title="User Restrictions">
                     <div className="action-input-group">
                       <input
                         type="text"
@@ -346,6 +360,7 @@ const Dashboard: React.FC = () => {
                         onChange={(e) => setBanDescription(e.target.value)}
                         className="input"
                       />
+                      <span>Ban Duration (minutes)</span>
                       <input
                         type="number"
                         placeholder="Ban Duration (days)"
@@ -353,20 +368,20 @@ const Dashboard: React.FC = () => {
                         onChange={(e) => setBanDuration(Number(e.target.value))}
                         className="input"
                       />
-                      <button
+                      <Button
                         onClick={handleBanUser}
-                        className="button danger"
+                        className="button primary"
                         disabled={!banDescription || banDuration <= 0}
                       >
                         Ban User
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={handleUnBanUser}
-                        className="button danger"
+                        className="button "
                         disabled={!banDescription || banDuration <= 0}
                       >
                         UnBan User
-                      </button>
+                      </Button>
                     </div>
                     <div className="action-input-group">
                       <input
@@ -376,6 +391,8 @@ const Dashboard: React.FC = () => {
                         onChange={(e) => setMuteDescription(e.target.value)}
                         className="input"
                       />
+                      <span>Mute Duration (minutes)</span>
+
                       <input
                         type="number"
                         placeholder="Mute Duration (days)"
@@ -385,25 +402,24 @@ const Dashboard: React.FC = () => {
                         }
                         className="input"
                       />
-                      <button
+                      <Button
                         onClick={handleMuteUser}
-                        className="button warning"
+                        className="button primary warning"
                         disabled={!muteDescription || muteDuration <= 0}
                       >
                         Mute User
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         onClick={handleUnMuteUser}
-                        className="button warning"
+                        className="button  warning"
                         disabled={!muteDescription || muteDuration <= 0}
                       >
                         UnMute User
-                      </button>
+                      </Button>
                     </div>
-                  </div>
+                  </CollapsibleSection>
 
-                  <div className="action-group">
-                    <h3>Balance Actions</h3>
+                  <CollapsibleSection title="Balance Actions">
                     <div className="balance-actions">
                       <input
                         type="number"
@@ -413,7 +429,7 @@ const Dashboard: React.FC = () => {
                         className="input"
                       />
                       <div className="action-buttons">
-                        <button
+                        <Button
                           onClick={() =>
                             handleAction(() =>
                               onCreditOrRemoveBalanceUser(
@@ -423,11 +439,12 @@ const Dashboard: React.FC = () => {
                               )
                             )
                           }
-                          className="button"
+                          className="button primary"
+                          disabled={balance === 0}
                         >
                           Credit Balance
-                        </button>
-                        <button
+                        </Button>
+                        <Button
                           onClick={() =>
                             handleAction(() =>
                               onCreditOrRemoveBalanceUser(
@@ -437,15 +454,28 @@ const Dashboard: React.FC = () => {
                               )
                             )
                           }
-                          className="button"
+                          className="button "
+                          disabled={balance === 0}
                         >
                           Remove Balance
-                        </button>
+                        </Button>
                       </div>
-                      Lock Withdraw Time (minutes)
+                    </div>
+                  </CollapsibleSection>
+                  <CollapsibleSection title="Withdraw Lock Actions">
+                    <div className="withdraw-lock-actions">
+                      <span>Amount</span>
                       <input
                         type="number"
-                        placeholder="minutes"
+                        placeholder="Amount"
+                        value={lockamount}
+                        onChange={(e) => setLockAmount(Number(e.target.value))}
+                        className="input"
+                      />
+                      <span>Duration (minutes)</span>
+                      <input
+                        type="number"
+                        placeholder="Minutes"
                         value={lockWithdrawUserDuration}
                         onChange={(e) =>
                           setLockWithdrawUser(Number(e.target.value))
@@ -461,27 +491,33 @@ const Dashboard: React.FC = () => {
                         placeholder="Reason"
                         className="input"
                       />
-                      <button
+                      <Button
                         onClick={() =>
                           handleAction(() =>
                             onSetLockWithdrawUser(
                               selectedUser.id,
-                              balance,
+                              lockamount,
                               lockWithdrawUserDuration,
                               false,
                               descriptionLock
                             )
                           )
                         }
-                        className="button full-width"
+                        className="button full-width primary"
+                        disabled={
+                          lockamount === 0 ||
+                          isNaN(lockamount) ||
+                          lockWithdrawUserDuration === 0 ||
+                          isNaN(lockWithdrawUserDuration) ||
+                          !descriptionLock.trim()
+                        }
                       >
                         Lock Withdraw
-                      </button>
+                      </Button>
                     </div>
-                  </div>
+                  </CollapsibleSection>
 
-                  <div className="action-group">
-                    <h3>System Message</h3>
+                  <CollapsibleSection title="System Message">
                     <div className="system-message">
                       <input
                         type="text"
@@ -497,26 +533,29 @@ const Dashboard: React.FC = () => {
                         onChange={(e) => setRoom(e.target.value)}
                         className="input"
                       />
-                      <button
+                      <Button
                         onClick={() => onSendMessageAsSystem(message, room)}
-                        className="button full-width"
+                        className="button full-width primary"
                       >
                         Send System Message
-                      </button>
+                      </Button>
+
+                      <div className="rain-actions">
+                        <input
+                          type="number"
+                          value={rainPrize}
+                          onChange={(e) => setRainPrize(Number(e.target.value))}
+                          className="input"
+                        />
+                        <Button
+                          onClick={() => onCreditPrizeRain(rainPrize)}
+                          className="button full-width primary"
+                        >
+                          Increase Rain Prize
+                        </Button>
+                      </div>
                     </div>
-                    <input
-                      type="number"
-                      value={rainPrize}
-                      onChange={(e) => setRainPrize(Number(e.target.value))}
-                      className="input"
-                    />
-                    <button
-                      onClick={() => onCreditPrizeRain(rainPrize)}
-                      className="button full-width"
-                    >
-                      Increase Rain Prize
-                    </button>
-                  </div>
+                  </CollapsibleSection>
                 </div>
               )}
             </div>
