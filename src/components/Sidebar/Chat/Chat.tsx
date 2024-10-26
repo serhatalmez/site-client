@@ -29,6 +29,7 @@ const Chat = () => {
 
   useEffect(() => {
     socket.emit("chat:rain:getLastInfo");
+    socket.emit("chat:onlineCount:getInfo");
   }, [socket]);
 
   const scrollToBottom = () => {

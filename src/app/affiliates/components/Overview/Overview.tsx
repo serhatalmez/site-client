@@ -120,13 +120,13 @@ function Overview() {
         <i className="fas fa-info-circle"></i>
         <p>
           Your <span className="color-primary">earnings</span> are based on the
-          amount deposited by your{" "}
+          amount wagered by your{" "}
           <span className="color-primary">affiliates</span>. You earn{" "}
           <span className="color-primary">
             {/* {affiliate.levelData.currentCut}% */}
             5%
           </span>{" "}
-          of each deposit.
+          of each wager.
         </p>
       </div>
     </div>

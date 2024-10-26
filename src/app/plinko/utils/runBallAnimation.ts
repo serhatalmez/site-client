@@ -134,14 +134,6 @@ const runBallAnimation = async (
           playSound("PLINKO_PAYOUT");
 
           updateUserHistory(bet?.ticket.multiplier as number);
-        } else {
-          updateHistory(socialBallRound!);
-        }
-
-        Matter.World.remove(engine.world, ballBody);
-
-        if (animationFrameId) {
-          cancelAnimationFrame(animationFrameId);
 
           try {
             await claimPayout(
@@ -151,6 +143,14 @@ const runBallAnimation = async (
           } catch (e) {
             console.log(e);
           }
+        } else {
+          updateHistory(socialBallRound!);
+        }
+
+        Matter.World.remove(engine.world, ballBody);
+
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
         }
 
         return true;
