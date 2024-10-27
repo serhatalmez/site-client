@@ -30,6 +30,7 @@ const Game = ({
   amountWon,
   winners,
   versus,
+  setPositions
 }: IGameProps) => {
   const { me } = useAppContext();
 
@@ -67,6 +68,7 @@ const Game = ({
     // console.log(currentRound)
     // console.log(battle)
   }, []);
+
   return (
     <div className={`battle-game mode-${slots}`}>
       {usersWithSlots.map((user, index) => (
@@ -76,16 +78,16 @@ const Game = ({
             user={user}
             state={state}
             isSelf={users[0]?.id === me?.id}
-            seat={index}
+            seat={setPositions(user.id) ?? index }
             currentCrate={currentCrate}
             currentRound={currentRound}
             joinPrice={joinPrice}
             useIsEnded={useIsEnded}
             useRoundElapseTime={useRoundElapseTime}
             roundDuration={roundDuration}
-            winning_item={userItems[index]}
+            winning_item={userItems[setPositions(user.id) ?? index]}
             goldenSpin={goldenSpin}
-            drops={drops[index]}
+            drops={drops[setPositions(user.id) ?? index]}
             amountWon={amountWon}
             type="game"
           />
@@ -133,6 +135,7 @@ interface IGameProps {
   amountWon: (id: string) => number | undefined;
   winners: ICaseBattleWinners;
   versus: () => string;
+  setPositions: (id: string) => number;
 }
 
 export { Game };
