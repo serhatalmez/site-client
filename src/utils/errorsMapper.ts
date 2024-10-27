@@ -170,6 +170,8 @@ const errorsMap = (localeKey: string) => {
       return "Maximum roulette bet amount exceeded.";
     case "roulette.error.roulette_could_not_close":
       return "Roulette round could not be closed.";
+    case "roulette.error.you_cannot_bet_on_this_color":
+      return "You cannot bet on this color.";
 
     case "skin.error.skin_not_found":
       return "Skin not found.";
