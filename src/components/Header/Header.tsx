@@ -155,6 +155,9 @@ const Header = () => {
             <Link href="/tos">
               <li onClick={() => setShowTopMenu(false)}>TOS</li>
             </Link>
+            <Link href="/privacy-policy">
+              <li onClick={() => setShowTopMenu(false)}>PRIVACY POLICY</li>
+            </Link>
             <Link href="/faq">
               <li onClick={() => setShowTopMenu(false)}>FAQ</li>
             </Link>
