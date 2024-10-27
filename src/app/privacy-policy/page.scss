@@ -1,0 +1,36 @@
+@import "@/styles/_variables.scss";
+
+.scoped-class-pages-tos {
+    padding: 52px 72px 0 72px;
+    text-align: left;
+
+    h5 {
+        font-weight: bold;
+        font-size: 22px;
+        line-height: 22px;
+        margin-bottom: 36px;
+        color: #ffffff;
+    }
+
+    h6 {
+        font-weight: bold;
+        font-size: 16px;
+        line-height: 16px;
+        color: #8b96cd;
+    }
+
+    p {
+        margin-bottom: 36px;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.6em;
+
+        color: #ffffff;
+    }
+}
+
+@media (max-width: $screen-toggle-mobile) {
+    .scoped-class-pages-tos {
+        padding: 0 !important;
+    }
+}
