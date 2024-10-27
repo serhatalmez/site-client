@@ -257,11 +257,11 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   const setPositions = (id: string) => {
-    if (!battle || !battle.winners) return;
+    if (!battle || !battle.winners) return 0;
     const index = battle.users.findIndex((user) => user.id === id);
 
     return index;
-  }
+  };
 
   return (
     <div className="battle">
@@ -408,8 +408,20 @@ const Battle = ({ id }: { id: string }) => {
           Array.from({ length: useSlots ? useSlots : 0 }).map((_, index) => (
             <React.Fragment key={`drop-section-${index}`}>
               <Drops
-                user={battle.users[setPositions( battle.users[index] && battle.users[index].id) ?? index]}
-                drops={useFilledDrops[setPositions(battle.users[index] && battle.users[index].id) ?? index] as ICaseSkin[]}
+                user={
+                  battle.users[
+                    setPositions(
+                      battle.users[index] && battle.users[index].id
+                    ) ?? index
+                  ]
+                }
+                drops={
+                  useFilledDrops[
+                    setPositions(
+                      battle.users[index] && battle.users[index].id
+                    ) ?? index
+                  ] as ICaseSkin[]
+                }
                 total_rounds={useTotalRounds}
                 currentCrate={currentRound - 1}
                 ended={isEnded}
