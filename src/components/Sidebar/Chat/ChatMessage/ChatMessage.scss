@@ -68,6 +68,7 @@
         flex-grow: 0;
         margin-right: 4px;
         position: relative;
+
         &.owner {
           &::after {
             content: "OWNER";
@@ -124,6 +125,7 @@
         letter-spacing: 0.06em;
         // padding: 8px 12px;
         word-break: break-word;
+        user-select: text !important;
       }
     }
 
