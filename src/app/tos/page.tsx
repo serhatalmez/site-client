@@ -85,7 +85,7 @@ function TOS() {
       ))}
 
       <p>
-        Using Gains.GG as a trading platform may result in your account being
+        Using CSGOLD.bet as a trading platform may result in your account being
         locked.
       </p>
     </div>
