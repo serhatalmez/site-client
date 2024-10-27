@@ -102,7 +102,7 @@ const Battle = ({ id }: { id: string }) => {
       roundResults[roundIndex] = isAnyDropInRange;
     }
 
-    // console.log(roundResults);
+    console.log(roundResults);
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
@@ -241,7 +241,7 @@ const Battle = ({ id }: { id: string }) => {
   useEffect(() => {
     if (!battle) return;
 
-    // console.log(battle);
+    console.log(battle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEnded]);
 
@@ -254,13 +254,6 @@ const Battle = ({ id }: { id: string }) => {
       : 0;
 
     return amount as number;
-  };
-
-  const setPositions = (id: string) => {
-    if (!battle || !battle.winners) return 0;
-    const index = battle.users.findIndex((user) => user.id === id);
-
-    return index;
   };
 
   return (
@@ -393,7 +386,6 @@ const Battle = ({ id }: { id: string }) => {
           MULTIPLIER={MULTIPLIER}
           winners={battle.winners}
           versus={versus}
-          setPositions={setPositions}
         />
       )}
       {/*Drops*/}
@@ -408,20 +400,8 @@ const Battle = ({ id }: { id: string }) => {
           Array.from({ length: useSlots ? useSlots : 0 }).map((_, index) => (
             <React.Fragment key={`drop-section-${index}`}>
               <Drops
-                user={
-                  battle.users[
-                    setPositions(
-                      battle.users[index] && battle.users[index].id
-                    ) ?? index
-                  ]
-                }
-                drops={
-                  useFilledDrops[
-                    setPositions(
-                      battle.users[index] && battle.users[index].id
-                    ) ?? index
-                  ] as ICaseSkin[]
-                }
+                user={battle.users[index]}
+                drops={useFilledDrops[index] as ICaseSkin[]}
                 total_rounds={useTotalRounds}
                 currentCrate={currentRound - 1}
                 ended={isEnded}
