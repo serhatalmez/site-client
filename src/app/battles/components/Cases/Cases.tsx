@@ -16,7 +16,10 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
 
     const viewCase = (crate: ICase) => {
         // console.log(crate);
-        toggleModal(EModalType.CASE_INSPECTOR, "open", { crate });
+        toggleModal(EModalType.CASE_INSPECTOR, "open", { 
+          crate, 
+          previous: "BATTLE"
+        });
     }
 
     return (

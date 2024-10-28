@@ -43,6 +43,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     },
     [EModalType.CASE_INSPECTOR]: {
       crate: {} as ICase,
+      previous: null,
     },
     [EModalType.OPEN_REWARD_CASE]: {
       response: {
