@@ -10,6 +10,8 @@ interface IAppContextProps {
   fontFamily: string;
   isStaff: boolean;
   isMobile: boolean;
+  isOwner: boolean;
+  getServerTime: () => number;
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
@@ -20,7 +22,6 @@ interface IAppContextProps {
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;
   selfBan: (duration: number) => Promise<void>;
-  isOwner: boolean;
 }
 
 interface INewBalance {

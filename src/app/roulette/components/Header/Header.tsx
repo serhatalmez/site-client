@@ -10,8 +10,8 @@ import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppContext } from "@/contexts/AppContext";
 
 const Header = () => {
-  const { isMobile } = useAppContext();
-  const { startingAt, history, counts } = useRouletteContext();
+  const { isMobile, getServerTime } = useAppContext();
+  const { startingAt, history, counts, serverTime } = useRouletteContext();
 
   const shownHistory = isMobile
     ? [...history].reverse().slice(-5)
@@ -22,9 +22,9 @@ const Header = () => {
 
   useEffect(() => {
     const updateTimer = () => {
-      const currentTime = Date.now();
+      const serverTime = getServerTime();
 
-      let diff = startingAt - currentTime;
+      let diff = startingAt - serverTime;
       if (diff < 0) diff = 0;
 
       setTimeLeft((diff / 1000).toFixed(2));
@@ -39,7 +39,7 @@ const Header = () => {
     };
 
     updateTimer();
-  }, [startingAt]);
+  }, [startingAt, getServerTime]);
 
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
@@ -63,8 +63,9 @@ const Header = () => {
         {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll roll-${rollToColor(entry)} ${index === history.length - 1 ? "bright" : ""
-              }`}
+            className={`roll roll-${rollToColor(entry)} ${
+              index === history.length - 1 ? "bright" : ""
+            }`}
           >
             <Image
               width={isMobile ? 10 : 16}
@@ -78,7 +79,6 @@ const Header = () => {
           </div>
         ))}
       </div>
-
 
       <div className="count-area">
         {Object.values(ERouletteColors).map((color, index) => (
