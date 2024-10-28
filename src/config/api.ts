@@ -19,10 +19,10 @@ api.interceptors.response.use(
       if (typeof error.response.data.error === "string") {
         toast.error(errorsMap(error.response.data.error));
       } else if (
-        error.response.data.error.locale_key &&
-        !error.response.data.error.locale_key.startsWith("plinko.error")
+        error.response.data.error.error_message &&
+        !error.response.data.error.error_message.startsWith("plinko.error")
       ) {
-        toast.error(errorsMap(error.response.data.error.locale_key));
+        toast.error(errorsMap(error.response.data.error.error_message));
       }
     }
 

@@ -5,6 +5,7 @@ enum EUserRoles {
   MODERATOR = "MODERATOR",
   ADMINISTRATOR = "ADMINISTRATOR",
   OWNER = "OWNER",
+  YOUTUBER = "YOUTUBER",
 }
 
 interface IUser {
@@ -37,6 +38,7 @@ interface IUser {
   isAnon: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
+  
 }
 
 interface ITradeURLForm {

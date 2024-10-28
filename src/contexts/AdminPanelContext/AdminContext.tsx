@@ -14,10 +14,12 @@ import {
   fetchGameTransactionsFromUser,
   getAllStaticsByTime,
   getStaticsByTime,
+  getUserAffiliate,
   sendMessageAsSystem,
   setBanUser,
   setLockWithdrawUser,
   setMuteUser,
+  setUserRole,
 } from "@/features/adminPanel/domain";
 import { IUser } from "@/features/user/types";
 import { ICashierTransaction, IGameTransaction } from "../ProfileContext/types";
@@ -26,7 +28,7 @@ import {
   EActivitySubType,
   EActivityType,
 } from "@/features/adminPanel/types";
-
+import { IAffiliate } from "@/features/affiliates/types";
 
 const AdminContext = createContext<IAdminContextProps | null>(null);
 
@@ -104,6 +106,14 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     []
   );
 
+  const onSetUserRole = useCallback(
+    async (userId: string, role: string): Promise<IUser> => {
+      const response = await setUserRole(userId, role);
+      return response.data;
+    },
+    []
+  );
+
   const onCreditPrizeRain = useCallback((balance: number) => {
     creditPrizeRain(balance);
   }, []);
@@ -153,12 +163,21 @@ const AdminContextProvider = ({ children }: { children: React.ReactNode }) => {
     }
   };
 
+  const onFetchAffliatesFromUser = async (
+    userId: string
+  ): Promise<IAffiliate> => {
+    const response = await getUserAffiliate(userId);
+    return response.data;
+  };
+
   if (!isStaff) {
     return <>{children}</>;
   }
   return (
     <AdminContext.Provider
       value={{
+        onFetchAffliatesFromUser,
+        onSetUserRole,
         onFetchDataFromUser,
         onFetchGameTransactionsFromUser,
         onFetchCashierTransactionsFromUser,
