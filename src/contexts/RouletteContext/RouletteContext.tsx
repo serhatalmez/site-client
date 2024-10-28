@@ -40,6 +40,7 @@ const RouletteContextProvider = ({
   });
 
   const [startingAt, setStartingAt] = useState<number>(0);
+  const [serverTime, setServerTime] = useState<number>(0);
   const [history, setHistory] = useState<number[]>([]);
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
     [ERouletteColors.RED]: 0,
@@ -62,6 +63,7 @@ const RouletteContextProvider = ({
     setHistory(last10Rolls);
     setCounts(counts);
     setStartingAt((timestamp + 15) * 1000);
+    setServerTime(serverTime);
 
     setRound((prev) => ({
       ...prev,
@@ -133,7 +135,10 @@ const RouletteContextProvider = ({
     last10Rolls,
     wobble,
     counts,
+    serverTime,
   }: IRouletteRoundResponse) => {
+    setServerTime(serverTime);
+
     setRound((prev) => ({
       ...prev,
       id: roundId,
@@ -179,6 +184,7 @@ const RouletteContextProvider = ({
         history,
         counts,
         betAmount,
+        serverTime,
         setBetAmount,
         placeBet,
       }}
