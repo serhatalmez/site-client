@@ -24,6 +24,12 @@ interface IBattleContextProps {
   getBattle: (id: string) => Promise<ICaseBattle | null>;
   joinBattle: (id: string, seat: number) => Promise<void>;
   callBots: (id: string) => Promise<void>;
+  selectedVersus: EBattlePlayerMode;
+  setSelectedVersus: Dispatch<SetStateAction<EBattlePlayerMode>>;
+  selectedMode: EBattleMode;
+  setSelectedMode: Dispatch<SetStateAction<EBattleMode>>;
+  isPrivate: boolean;
+  setIsPrivate: Dispatch<SetStateAction<boolean>>;
 }
 
 export type { IBattleContextProps };

@@ -70,6 +70,7 @@ interface ICaseBattle {
   winners: ICaseBattleWinners;
   serverSeed: string;
   publicSeed: string | null;
+  isPrivate: boolean;
 }
 
 interface ICaseBattleWinners {

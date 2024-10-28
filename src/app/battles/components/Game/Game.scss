@@ -10,6 +10,23 @@
   width: 100%;
   position: relative;
 
+  .recreate-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    button {
+      display: flex;
+      gap: 8px;
+      color: $primaryColor;
+    }
+  }
+
   &.mode-3,
   &.mode-2 {
     width: 100%;
