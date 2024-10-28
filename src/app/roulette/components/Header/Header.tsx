@@ -11,7 +11,7 @@ import { useAppContext } from "@/contexts/AppContext";
 
 const Header = () => {
   const { isMobile } = useAppContext();
-  const { startingAt, history, counts } = useRouletteContext();
+  const { startingAt, history, counts, serverTime } = useRouletteContext();
 
   const shownHistory = isMobile
     ? [...history].reverse().slice(-5)
@@ -22,9 +22,11 @@ const Header = () => {
 
   useEffect(() => {
     const updateTimer = () => {
-      const currentTime = Date.now();
+      const clientCurrentTime = Date.now();
 
-      let diff = startingAt - currentTime;
+      const timeOffset = serverTime - clientCurrentTime;
+
+      let diff = startingAt - (clientCurrentTime - timeOffset);
       if (diff < 0) diff = 0;
 
       setTimeLeft((diff / 1000).toFixed(2));
@@ -63,8 +65,9 @@ const Header = () => {
         {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll roll-${rollToColor(entry)} ${index === history.length - 1 ? "bright" : ""
-              }`}
+            className={`roll roll-${rollToColor(entry)} ${
+              index === history.length - 1 ? "bright" : ""
+            }`}
           >
             <Image
               width={isMobile ? 10 : 16}
@@ -78,7 +81,6 @@ const Header = () => {
           </div>
         ))}
       </div>
-
 
       <div className="count-area">
         {Object.values(ERouletteColors).map((color, index) => (
