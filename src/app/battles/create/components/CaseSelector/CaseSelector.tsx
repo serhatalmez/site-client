@@ -25,12 +25,12 @@ const CaseSelector = () => {
 
   const [totalCost, setTotalCost] = useState(0);
   const [totalRounds, setTotalRounds] = useState(0);
-  // const [nameFilter, setNameFilter] = useState("");
-  // const [minPrice, setMinPrice] = useState<number | null>(null);
-  // const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  // const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>(null);
-  // const [priceRange, setPriceRange] = useState<string>("All");
-  // const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
+  const [nameFilter, setNameFilter] = useState("");
+  const [minPrice, setMinPrice] = useState<number | null>(null);
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
+  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>("Ascending");
+  const [priceRange, setPriceRange] = useState<string>("All");
+  const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
   // useEffect(() => {
   //   getCases().then((cases) => {
   //     setCases(cases);
@@ -54,85 +54,88 @@ const CaseSelector = () => {
   }, [selectedCases]);
 
   useEffect(() => {
-    if (cases.length > 0) {
-      console.log(cases);
+    const applyFilters = () => {
+      let filtered = cases;
+
+      if (sortOrder === "Descending") {
+        filtered = filtered.sort((a, b) => b.price - a.price);
+      } else {
+        filtered = filtered.sort((a, b) => a.price - b.price);
+      }
+
+      if (nameFilter) {
+        filtered = filtered.filter((skin) =>
+          skin.name.toLowerCase().includes(nameFilter.toLowerCase())
+        );
+        console.log("filtered normally ", filtered);
+      } else {
+        console.log("filtered with null & empty ", filtered);
+        filtered = cases;
+      }
+
+      if (minPrice !== null && minPrice > 0) {
+        filtered = filtered.filter((skin) => skin.price >= minPrice);
+      }
+
+      if (maxPrice !== null && maxPrice > 0) {
+        filtered = filtered.filter((skin) => skin.price <= maxPrice);
+      }
+
+      setDisplayedCases(filtered);
+    };
+
+    applyFilters();
+
+  }, [cases, nameFilter, minPrice, maxPrice, sortOrder]);
+
+  const handlePriceRange = (range: string) => {
+    setPriceRange(range);
+    switch (range) {
+      case "All":
+        setMinPrice(null);
+        setMaxPrice(0);
+        break;
+      case "500.00+":
+        setMinPrice(500);
+        setMaxPrice(null);
+        break;
+      case "250.00 - 500.00":
+        setMinPrice(250);
+        setMaxPrice(500);
+        break;
+      case "100.00 - 250.00":
+        setMinPrice(100);
+        setMaxPrice(250);
+        break;
+      case "25.00 - 100.00":
+        setMinPrice(25);
+        setMaxPrice(100);
+        break;
+      case "10.00 - 25.00":
+        setMinPrice(10);
+        setMaxPrice(25);
+        break;
+      case "5.00 - 10.00":
+        setMinPrice(5);
+        setMaxPrice(10);
+        break;
+      case "0.50 - 5.00":
+        setMinPrice(0.5);
+        setMaxPrice(5);
+        break;
     }
-  }, [cases]);
-
-  // useEffect(() => {
-  //   const applyFilters = () => {
-  //     let filtered = cases;
-  //     if (nameFilter) {
-  //       filtered = filtered.filter((skin) =>
-  //         skin.name.toLowerCase().includes(nameFilter.toLowerCase())
-  //       );
-  //       console.log("filtered normally ", filtered);
-  //     } else {
-  //       console.log("filtered with null & empty ", filtered);
-  //       filtered = cases;
-  //     }
-
-  //     if (minPrice !== null && minPrice > 0) {
-  //       filtered = filtered.filter((skin) => skin.price >= minPrice);
-  //     }
-
-  //     if (maxPrice !== null && maxPrice > 0) {
-  //       filtered = filtered.filter((skin) => skin.price <= maxPrice);
-  //     }
-
-  //     filtered = filtered.sort((a, b) =>
-  //       sortOrder === "Ascending" ? a.price - b.price : b.price - a.price
-  //     );
-
-  //     setDisplayedCases(filtered);
-  //   };
-
-  //   applyFilters();
-
-  // }, [nameFilter, minPrice, maxPrice, sortOrder]);
-
-  // const handlePriceRange = (range: string) => {
-  //   setPriceRange(range);
-  //   switch (range) {
-  //     case "All":
-  //       setMinPrice(null);
-  //       setMaxPrice(0);
-  //       break;
-  //     case "500.00+":
-  //       setMinPrice(500);
-  //       setMaxPrice(null);
-  //       break;
-  //     case "250.00 - 500.00":
-  //       setMinPrice(250);
-  //       setMaxPrice(500);
-  //       break;
-  //     case "100.00 - 250.00":
-  //       setMinPrice(100);
-  //       setMaxPrice(250);
-  //       break;
-  //     case "25.00 - 100.00":
-  //       setMinPrice(25);
-  //       setMaxPrice(100);
-  //       break;
-  //     case "10.00 - 25.00":
-  //       setMinPrice(10);
-  //       setMaxPrice(25);
-  //       break;
-  //     case "5.00 - 10.00":
-  //       setMinPrice(5);
-  //       setMaxPrice(10);
-  //       break;
-  //     case "0.50 - 5.00":
-  //       setMinPrice(0.5);
-  //       setMaxPrice(5);
-  //       break;
-  //   }
-  // };
+  };
 
   const updateAmount = (index: number, newAmount: number) => {
+    console.log("newAmount ", index, newAmount);
     setSelectedCases((prevCases) => {
       const updatedCases = [...prevCases];
-      updatedCases[index].amount = newAmount;
+      // find the index of the case
+      const caseIndex = updatedCases.findIndex(
+        (caseItem) => caseItem.id === index
+      );
+      // update the amount
+      updatedCases[caseIndex].amount = newAmount;
       return updatedCases;
     });
   };
@@ -153,7 +156,12 @@ const CaseSelector = () => {
     } else {
       getCases().then((cases) => {
         setCases(cases);
-        // setSortOrder("Descending");
+        if (sortOrder === "Descending") {
+          cases = cases.sort((a, b) => b.price - a.price);
+        } else {
+          cases = cases.sort((a, b) => a.price - b.price);
+        }
+        setDisplayedCases(cases);
       });
     }
   }, [openedModals.CASE_SELECTOR]);
@@ -167,7 +175,7 @@ const CaseSelector = () => {
         title={"Select cases"}
       >
         <div className="create-battle-modal">
-          {/* <div className="case-selector-filters">
+          <div className="case-selector-filters">
             <div className="input-group gradient-border">
               <label className="gradient-border">Case Name</label>
               <input
@@ -194,9 +202,9 @@ const CaseSelector = () => {
             >
               {sortOrder}
             </DropDown>
-          </div> */}
+          </div>
           <div className="case-list">
-            {cases.map((battleCase, index) => (
+            {displayedCases.map((battleCase, index) => (
               <motion.div
                 key={battleCase.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -208,9 +216,9 @@ const CaseSelector = () => {
                   {...battleCase}
                   type={"modal"}
                   updateAmount={(newAmount: number) =>
-                    updateAmount(index, newAmount)
+                    updateAmount(battleCase.id, newAmount)
                   }
-                  removeCase={() => updateAmount(index, 0)}
+                  removeCase={() => updateAmount(battleCase.id, 0)}
                   addCase={() => addCase(battleCase)}
                   crate={battleCase}
                   skins={battleCase.skins}
@@ -244,11 +252,12 @@ const CaseSelector = () => {
                     cases.map((caseItem) => ({ ...caseItem, amount: 0 }))
                   );
                   setSelectedCases([]);
-                  // setPriceRange("All");
-                  // setMinPrice(null);
-                  // setMaxPrice(null);
-                  // setSortOrder("Descending");
-                  // setNameFilter("");
+                  setDisplayedCases([]);
+                  setPriceRange("All");
+                  setMinPrice(null);
+                  setMaxPrice(null);
+                  setSortOrder("Ascending");
+                  setNameFilter("");
                 }}
               >
                 CLEAR SELECTION
