@@ -29,6 +29,7 @@ import {
 import { isBrowser } from "@/utils/isBrowser";
 import { Sounds } from "./constants";
 import { useSocketContext } from "../SocketContext";
+import { getServerInfo } from "@/features/server/domain";
 
 const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
@@ -54,6 +55,7 @@ const AppContextProvider = ({
       ? parseFloat(localStorage.getItem("volume") || "1")
       : 1
   );
+  const [diff, setDiff] = useState<number>(0);
 
   const isStaff =
     (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
@@ -94,6 +96,24 @@ const AppContextProvider = ({
       sound.volume = volume;
     }
   }, [volume, sounds]);
+
+  const getServerTime = async () => {
+    const clientTimestamp = Date.now();
+
+    const response = await getServerInfo(clientTimestamp);
+
+    const afterRequest = Date.now();
+
+    const clientRequestDiff = afterRequest - response.serverTime;
+
+    const responseTime =
+      (clientRequestDiff - afterRequest + clientTimestamp - clientRequestDiff) /
+      2;
+
+    return new Date(
+      afterRequest + (clientRequestDiff - responseTime)
+    ).getTime();
+  };
 
   const playSound = useCallback(
     (sound: keyof typeof Sounds) => {
@@ -236,6 +256,7 @@ const AppContextProvider = ({
         selfBan,
         isMobile,
         isOwner,
+        getServerTime,
       }}
     >
       {children}
