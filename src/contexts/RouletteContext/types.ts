@@ -38,6 +38,7 @@ interface IRouletteContextProps {
   history: number[];
   counts: Record<ERouletteColors, number>;
   betAmount: number;
+  serverTime: number;
   setBetAmount: (amount: number) => void;
   placeBet: (color: ERouletteColors) => void;
 }

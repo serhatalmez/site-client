@@ -38,7 +38,12 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     const totalDuration = totalCaseAmount * spinDuration;
 
     const interval = setInterval(() => {
-      const elapsedTime = Date.now() - battle.timestampCreatedAt * 1000;
+      const clientTime = Date.now();
+      const timeOffset = battle.serverTime - clientTime;
+
+      const adjustedClientTime = Date.now() + timeOffset;
+      const elapsedTime = adjustedClientTime - battle.timestampCreatedAt * 1000;
+
       let crateCount = 0;
       let currentCrate = 0;
 
