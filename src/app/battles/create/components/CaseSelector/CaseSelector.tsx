@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
@@ -31,27 +31,6 @@ const CaseSelector = () => {
   const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>("Ascending");
   const [priceRange, setPriceRange] = useState<string>("All");
   const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
-  // useEffect(() => {
-  //   getCases().then((cases) => {
-  //     setCases(cases);
-  //   });
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, []);
-  
-  useEffect(() => {
-    if (selectedCases.length > 0) {
-      setTotalCost(
-        selectedCases.reduce(
-          (acc, curr) => acc + curr.price * (curr.amount || 0),
-          0
-        )
-      );
-
-      setTotalRounds(
-        selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
-      );
-    }
-  }, [selectedCases]);
 
   useEffect(() => {
     let filtered = cases;
@@ -90,6 +69,10 @@ const CaseSelector = () => {
 
     setDisplayedCases(filtered);
   }, [cases, minPrice, maxPrice]);  
+
+  useEffect(() => {
+    
+  })
 
   const handlePriceRange = (range: string) => {
     setPriceRange(range);
@@ -130,7 +113,6 @@ const CaseSelector = () => {
   };
 
   const updateAmount = (index: number, newAmount: number) => {
-    console.log("newAmount ", index, newAmount);
     setSelectedCases((prevCases) => {
       const updatedCases = [...prevCases];
       // find the index of the case
@@ -139,18 +121,30 @@ const CaseSelector = () => {
       );
       // update the amount
       updatedCases[caseIndex].amount = newAmount;
+      
       return updatedCases;
     });
   };
 
   const addCase = (newCrate: ICase) => {
     // UPDATE CASE AMOUNT TO 1
-    const updatedCases = [...cases];
-    const caseIndex = updatedCases.findIndex(
-      (caseItem) => caseItem.id === newCrate.id
-    );
-    updatedCases[caseIndex].amount = 1;
-    setSelectedCases(updatedCases);
+
+    setSelectedCases((prev) => {
+      const updatedCases = [...prev];
+
+      const caseIndex = updatedCases.findIndex(
+        (caseItem) => caseItem.id === newCrate.id
+      );
+      console.log(caseIndex);
+      if (caseIndex === -1) {
+        updatedCases.push({ ...newCrate, amount: 1 });
+        return updatedCases;
+      }
+
+      updatedCases[caseIndex].amount = 1;
+
+      return updatedCases
+    });
   };
 
   useEffect(() => {
@@ -164,8 +158,24 @@ const CaseSelector = () => {
         } else {
           cases = cases.sort((a, b) => a.price - b.price);
         }
+
         setDisplayedCases(cases);
       });
+
+                if (selectedCases.length > 0) {
+                  console.log(selectedCases);
+
+      setTotalCost(
+        selectedCases.reduce(
+          (acc, curr) => acc + curr.price * (curr.amount || 0),
+          0
+        )
+      );
+
+      setTotalRounds(
+        selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
+      );
+    }
     }
   }, [openedModals.CASE_SELECTOR]);
 
@@ -217,6 +227,9 @@ const CaseSelector = () => {
               >
                 <CreationCase
                   {...battleCase}
+                  amount={selectedCases.find(
+                    (caseItem) => caseItem.id === battleCase.id
+                  )?.amount}  
                   type={"modal"}
                   updateAmount={(newAmount: number) =>
                     updateAmount(battleCase.id, newAmount)
