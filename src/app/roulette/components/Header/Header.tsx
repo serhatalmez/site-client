@@ -10,7 +10,7 @@ import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppContext } from "@/contexts/AppContext";
 
 const Header = () => {
-  const { isMobile } = useAppContext();
+  const { isMobile, getServerTime } = useAppContext();
   const { startingAt, history, counts, serverTime } = useRouletteContext();
 
   const shownHistory = isMobile
@@ -22,11 +22,9 @@ const Header = () => {
 
   useEffect(() => {
     const updateTimer = () => {
-      const clientCurrentTime = Date.now();
+      const serverTime = getServerTime();
 
-      const timeOffset = serverTime - clientCurrentTime;
-
-      let diff = startingAt - (clientCurrentTime - timeOffset);
+      let diff = startingAt - serverTime;
       if (diff < 0) diff = 0;
 
       setTimeLeft((diff / 1000).toFixed(2));
@@ -41,7 +39,7 @@ const Header = () => {
     };
 
     updateTimer();
-  }, [startingAt]);
+  }, [startingAt, getServerTime]);
 
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
