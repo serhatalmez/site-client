@@ -57,6 +57,7 @@ const RouletteContextProvider = ({
     wobble,
     isFinished,
     counts,
+    serverTime,
   }: IRouletteRoundResponse) => {
     setHistory(last10Rolls);
     setCounts(counts);
@@ -68,8 +69,7 @@ const RouletteContextProvider = ({
       bets: bets,
     }));
 
-    const currentTime = Date.now();
-    const timeElapsed = currentTime - (timestamp + 15) * 1000;
+    const timeElapsed = serverTime - (timestamp + 15) * 1000;
 
     if (isFinished) {
       setRound((prev) => ({
@@ -90,9 +90,18 @@ const RouletteContextProvider = ({
 
   const handleRoundPreparation = ({
     startingAt,
+    serverTime,
     roundId,
   }: IRoundPreparation) => {
-    setStartingAt(startingAt * 1000);
+    const startingAtMs = startingAt * 1000;
+
+    const clientCurrentTime = Date.now();
+
+    const timeOffset = serverTime - clientCurrentTime;
+
+    const adjustedStartingAt = startingAtMs - timeOffset;
+
+    setStartingAt(adjustedStartingAt);
 
     setRound((prev) => ({
       ...prev,
