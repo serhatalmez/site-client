@@ -37,7 +37,7 @@ const CaseSelector = () => {
   //   });
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, []);
-
+  
   useEffect(() => {
     if (selectedCases.length > 0) {
       setTotalCost(
@@ -54,39 +54,42 @@ const CaseSelector = () => {
   }, [selectedCases]);
 
   useEffect(() => {
-    const applyFilters = () => {
-      let filtered = cases;
+    let filtered = cases;
 
-      if (sortOrder === "Descending") {
-        filtered = filtered.sort((a, b) => b.price - a.price);
-      } else {
-        filtered = filtered.sort((a, b) => a.price - b.price);
-      }
+    if (nameFilter) {
+      filtered = filtered.filter((skin) =>
+        skin.name.toLowerCase().includes(nameFilter.toLowerCase())
+      );
+    }
 
-      if (nameFilter) {
-        filtered = filtered.filter((skin) =>
-          skin.name.toLowerCase().includes(nameFilter.toLowerCase())
-        );
-        console.log("filtered normally ", filtered);
-      } else {
-        console.log("filtered with null & empty ", filtered);
-        filtered = cases;
-      }
+    setDisplayedCases(filtered);
+  }, [cases, nameFilter]);  
 
-      if (minPrice !== null && minPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price >= minPrice);
-      }
+  useEffect(() => {
+    let filtered = [...displayedCases];
 
-      if (maxPrice !== null && maxPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price <= maxPrice);
-      }
+    if (sortOrder === "Descending") {
+      filtered = filtered.sort((a, b) => b.price - a.price);
+    } else {
+      filtered = filtered.sort((a, b) => a.price - b.price);
+    }
 
-      setDisplayedCases(filtered);
-    };
+    setDisplayedCases(filtered);
+  }, [cases, sortOrder]);
 
-    applyFilters();
+  useEffect(() => {
+    let filtered = cases;
 
-  }, [cases, nameFilter, minPrice, maxPrice, sortOrder]);
+    if (minPrice !== null && minPrice > 0) {
+      filtered = filtered.filter((skin) => skin.price >= minPrice);
+    }
+
+    if (maxPrice !== null && maxPrice > 0) {
+      filtered = filtered.filter((skin) => skin.price <= maxPrice);
+    }
+
+    setDisplayedCases(filtered);
+  }, [cases, minPrice, maxPrice]);  
 
   const handlePriceRange = (range: string) => {
     setPriceRange(range);
