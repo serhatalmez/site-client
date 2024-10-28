@@ -21,8 +21,8 @@ const Header = () => {
   const [timerWidth, setTimerWidth] = useState<number>(0);
 
   useEffect(() => {
-    const updateTimer = () => {
-      const serverTime = getServerTime();
+    const updateTimer = async () => {
+      const serverTime = await getServerTime();
 
       let diff = startingAt - serverTime;
       if (diff < 0) diff = 0;

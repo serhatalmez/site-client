@@ -11,7 +11,7 @@ interface IAppContextProps {
   isStaff: boolean;
   isMobile: boolean;
   isOwner: boolean;
-  getServerTime: () => number;
+  getServerTime: () => Promise<number>;
   setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;

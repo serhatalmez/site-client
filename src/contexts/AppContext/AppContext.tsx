@@ -97,32 +97,23 @@ const AppContextProvider = ({
     }
   }, [volume, sounds]);
 
-  useEffect(() => {
+  const getServerTime = async () => {
     const clientTimestamp = Date.now();
 
-    const fetchServerInfoAndSet = async () => {
-      const response = await getServerInfo(clientTimestamp);
+    const response = await getServerInfo(clientTimestamp);
 
-      const afterRequest = Date.now();
+    const afterRequest = Date.now();
 
-      const clientRequestDiff = afterRequest - response.data.serverTime;
+    const clientRequestDiff = afterRequest - response.serverTime;
 
-      const responseTime =
-        (clientRequestDiff -
-          afterRequest +
-          clientTimestamp -
-          clientRequestDiff) /
-        2;
+    const responseTime =
+      (clientRequestDiff - afterRequest + clientTimestamp - clientRequestDiff) /
+      2;
 
-      setDiff(clientRequestDiff - responseTime);
-    };
-
-    fetchServerInfoAndSet();
-  }, []);
-
-  const getServerTime = useCallback(() => {
-    return Date.now() - diff;
-  }, [diff]);
+    return new Date(
+      afterRequest + (clientRequestDiff - responseTime)
+    ).getTime();
+  };
 
   const playSound = useCallback(
     (sound: keyof typeof Sounds) => {
