@@ -81,7 +81,11 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       let state =
         action === "open" ? true : action === "close" ? false : !currentModal;
 
-      setOpenedModals({ ...initalOpenedModals, [key]: state });
+      // setOpenedModals({ ...initalOpenedModals, [key]: state });
+      setOpenedModals((prev) => ({
+        ...prev,
+        [key]: state,
+      }));
 
       if (_data) {
         setData({
@@ -89,6 +93,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
           [key]: _data,
         });
       }
+      console.log(openedModals, initalOpenedModals, data);
     },
     [openedModals, initalOpenedModals, data]
   );
