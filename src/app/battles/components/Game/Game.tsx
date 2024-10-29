@@ -108,18 +108,19 @@ const Game = ({
       {state === "FINISHED" && (
         <div className="recreate-button">
           <Button
+            type="primary"
             onClick={() => {
               handleCreateSame();
             }}
           >
             CREATE SAME
-            <Image
+            {/* <Image
               src={"/assets/img/app/chips.svg"}
               width={16}
               height={16}
               alt="coins"
             />
-            {joinPrice}
+            {joinPrice} */}
           </Button>
         </div>
       )}
