@@ -22,6 +22,13 @@ const BattleContext = createContext<IBattleContextProps | null>(null);
 
 const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [selectedCases, setSelectedCases] = useState<ICase[]>([]);
+  const [selectedVersus, setSelectedVersus] = useState<EBattlePlayerMode>(
+    EBattlePlayerMode.ONE_V_ONE
+  );
+  const [selectedMode, setSelectedMode] = useState<EBattleMode>(
+    EBattleMode.NORMAL
+  );
+  const [isPrivate, setIsPrivate] = useState(false);
 
   const getCases = async () => {
     const res = await getCasesDomain();
@@ -78,6 +85,12 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
         getActiveBattles,
         joinBattle,
         callBots,
+        selectedVersus,
+        setSelectedVersus,
+        selectedMode,
+        setSelectedMode,
+        isPrivate,
+        setIsPrivate,
       }}
     >
       {children}

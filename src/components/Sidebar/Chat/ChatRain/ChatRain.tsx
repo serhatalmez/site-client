@@ -79,9 +79,14 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   return (
     <div className="scoped-class-app-sidebar-chat-rain">
+      <div className="rain-drop-textes">
+        <p>RAIN DROP RAIN DROP RAIN</p>
+        <p>RAIN DROP RAIN DROP RAIN</p>
+        <p>RAIN DROP RAIN DROP RAIN</p>
+      </div>
       <div className="wrapper gradient-border gradient-border-gold">
         <div className="event-info">
-          <div className="image">
+          {/* <div className="image">
             <Image
               width={32}
               height={32}
@@ -89,14 +94,17 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               alt="Coin"
               priority
             />
-          </div>
+          </div> */}
           <div className="prize-info">
             <div className="text">
               {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
+            </div>
+            <div className="timer"
+            >
               <div className="timer-circle" />
               <p>{timeLeft || "Calculating..."}</p>
             </div>
-            <div className="rain-pool-text">RAIN POOL</div>
+            {/* <div className="rain-pool-text">RAIN POOL</div> */}
           </div>
         </div>
         <div className="buttons">
