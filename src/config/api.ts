@@ -3,7 +3,6 @@
 import axios, { type AxiosRequestConfig } from "axios";
 import toast from "react-hot-toast";
 import { isBrowser } from "@/utils/isBrowser";
-import { errorsMap } from "@/utils/errorsMapper";
 
 axios.defaults.withCredentials = true;
 
@@ -17,12 +16,12 @@ api.interceptors.response.use(
   (error) => {
     if (!error.response.data.success && error.response.data.notify !== false) {
       if (typeof error.response.data.error === "string") {
-        toast.error(errorsMap(error.response.data.error));
+        toast.error(error.response.data.error);
       } else if (
         error.response.data.error.error_message &&
-        !error.response.data.error.error_message.startsWith("plinko.error")
+        !error.response.data.error.error_message.has("plinko")
       ) {
-        toast.error(errorsMap(error.response.data.error.error_message));
+        toast.error(error.response.data.error.error_message);
       }
     }
 
