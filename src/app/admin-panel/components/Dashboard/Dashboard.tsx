@@ -10,6 +10,7 @@ import Image from "next/image";
 import OwnerDashboard from "@/app/admin-panel/components/OwnerDashboard/OwnerDashboard";
 import { Button } from "@/components/Button";
 import { ReactNode } from "react";
+import { IAffiliate } from "@/features/affiliates/types";
 
 const CollapsibleSection: React.FC<{ title: string; children: ReactNode }> = ({
   title,
@@ -32,6 +33,7 @@ const CollapsibleSection: React.FC<{ title: string; children: ReactNode }> = ({
 };
 const Dashboard: React.FC = () => {
   const {
+    onFetchAffliatesFromUser,
     onFetchGameTransactionsFromUser,
     onFetchCashierTransactionsFromUser,
     onCreditOrRemoveBalanceUser,
@@ -42,6 +44,7 @@ const Dashboard: React.FC = () => {
     onSendMessageAsSystem,
     isOwner,
     onFetchDataFromUserName,
+    onSetUserRole,
   } = useAdminContext();
   const [rainPrize, setRainPrize] = useState(0);
   const [users, setUsers] = useState<IUser[]>([]);
@@ -66,6 +69,7 @@ const Dashboard: React.FC = () => {
   const [lockWithdrawUserDuration, setLockWithdrawUser] = useState(0);
   const [lockamount, setLockAmount] = useState(0);
   const [descriptionLock, setDescriptionLock] = useState("");
+  const [userAffiliate, setUserAffiliate] = useState<IAffiliate>();
 
   const filteredUsers = useMemo(() => {
     return users.filter(
@@ -102,6 +106,9 @@ const Dashboard: React.FC = () => {
         user.id
       );
       setCashierTransactions(cashierTransactions);
+
+      const affiliate = await onFetchAffliatesFromUser(user.id);
+      setUserAffiliate(affiliate);
     }
   };
 
@@ -118,6 +125,12 @@ const Dashboard: React.FC = () => {
       onSetBanUser(selectedUser.id, false, banDuration, false, banDescription);
       setBanDescription("");
       setBanDuration(30); // Reset to default after use
+    }
+  };
+
+  const handleSetUserRole = (role: string) => {
+    if (selectedUser) {
+      onSetUserRole(selectedUser.id, role);
     }
   };
 
@@ -259,6 +272,12 @@ const Dashboard: React.FC = () => {
                 User Details
               </Button>
               <Button
+                className="tab-button"
+                onClick={() => setActiveTab("affiliate")}
+              >
+                Affiliate
+              </Button>
+              <Button
                 className={`tab-button ${
                   activeTab === "transactions" ? "active" : ""
                 }`}
@@ -288,6 +307,7 @@ const Dashboard: React.FC = () => {
                     <div>
                       <h3>{selectedUser.displayName}</h3>
                       <p>ID: {selectedUser.id}</p>
+                      <p>ROLE: {selectedUser.role}</p>
                     </div>
                   </div>
                   <div className="user-info">
@@ -321,7 +341,20 @@ const Dashboard: React.FC = () => {
                   </div>
                 </div>
               )}
-
+              {activeTab === "affiliate" && (
+                <div className="affiliate">
+                  <div className="affiliate-info">
+                    <p>Affiliate Code: {userAffiliate?.code}</p>
+                    <p>Affiliates Amount: {userAffiliate?.usersCount}</p>
+                    <p>
+                      Affiliates Total Wagered: {userAffiliate?.totalWagered}
+                    </p>
+                    <p>
+                      Affiliate Total Deposits: {userAffiliate?.totalDeposited}
+                    </p>
+                  </div>
+                </div>
+              )}
               {activeTab === "transactions" && (
                 <div className="transactions">
                   <div className="tab-list">
@@ -351,6 +384,28 @@ const Dashboard: React.FC = () => {
 
               {activeTab === "actions" && (
                 <div className="actions">
+                  {selectedUser.role !== "ADMINISTRATOR" &&
+                    selectedUser.role !== "OWNER" && (
+                      <CollapsibleSection title="User Role">
+                        <div className="action-buttons">
+                          {selectedUser.role === "YOUTUBER" ? (
+                            <Button
+                              onClick={() => handleSetUserRole("USER")}
+                              className="button"
+                            >
+                              Set as User
+                            </Button>
+                          ) : (
+                            <Button
+                              onClick={() => handleSetUserRole("YOUTUBER")}
+                              className="button"
+                            >
+                              Set as Youtuber
+                            </Button>
+                          )}
+                        </div>
+                      </CollapsibleSection>
+                    )}
                   <CollapsibleSection title="User Restrictions">
                     <div className="action-input-group">
                       <input
