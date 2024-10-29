@@ -40,6 +40,7 @@ const RouletteContextProvider = ({
   });
 
   const [startingAt, setStartingAt] = useState<number>(0);
+  const [serverTime, setServerTime] = useState<number>(0);
   const [startingIn, setStartingIn] = useState<number>(0);
   const [elapsed, setElapsed] = useState<number>(0);
   const [history, setHistory] = useState<number[]>([]);
@@ -99,6 +100,7 @@ const RouletteContextProvider = ({
   }: IRoundPreparation) => {
     setStartingAt(startingAt * 1000);
     setStartingIn(startingIn);
+    setServerTime(serverTime);
 
     setRound((prev) => ({
       ...prev,
@@ -172,6 +174,7 @@ const RouletteContextProvider = ({
   return (
     <RouletteContext.Provider
       value={{
+        serverTime,
         round,
         startingIn,
         startingAt,
