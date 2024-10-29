@@ -6,6 +6,7 @@ import {
 import { IUser } from "@/features/user/types";
 import { APIResponse } from "@/types/api";
 import { EActivityPeriod, EActivitySubType, EActivityType } from "./types";
+import { IAffiliate } from "../affiliates/types";
 
 const fetchDataFromUser = async (userId: string) => {
   return (await api.get<APIResponse<IUser>>(`admin/user/${userId}`)).data;
@@ -85,7 +86,14 @@ const setMuteUser = async (
     })
   ).data;
 };
-
+const setUserRole = async (userId: string, role: string) => {
+  return (
+    await api.post<APIResponse<IUser>>("admin/user/role", {
+      userId,
+      role,
+    })
+  ).data;
+};
 const setLockWithdrawUser = async (
   userId: string,
   amount: number,
@@ -149,7 +157,16 @@ const getAllStaticsByTime = async (
   ).data;
 };
 
+const getUserAffiliate = async (userId: string) => {
+  return (
+    await api.get<APIResponse<IAffiliate>>(
+      `admin/user/affliates-info/${userId}`
+    )
+  ).data;
+};
+
 export {
+  setUserRole,
   fetchDataFromUser,
   fetchCashierTransactionsFromUser,
   fetchGameTransactionsFromUser,
@@ -162,4 +179,5 @@ export {
   getStaticsByTime,
   getAllStaticsByTime,
   fetchDataFromUserName,
+  getUserAffiliate,
 };
