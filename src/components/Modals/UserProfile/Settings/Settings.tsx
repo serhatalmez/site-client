@@ -101,7 +101,7 @@ const Settings = () => {
             type="primary"
             className="setting-button"
             onClick={() => openKYCModal()}
-            loading={kycLoading}
+            // loading={kycLoading}
             disabled={level === EKYCLevel.NONE}
           >
             {(() => {
@@ -127,7 +127,7 @@ const Settings = () => {
             type="primary"
             className="setting-button"
             onClick={() => toggleModal(EModalType.SELFBAN, "open")}
-            loading={kycLoading}
+            // loading={kycLoading}
             disabled={level === EKYCLevel.NONE}
           >
             APPLY
