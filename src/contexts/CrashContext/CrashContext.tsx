@@ -41,12 +41,12 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
     last10Multipliers,
     isFinished,
     currentMultiplier,
-    serverTime,
   }: ICrashRoundResponse) => {
     setHistory(last10Multipliers);
     setStartingAt((timestamp + 15) * 1000);
 
-    const timeElapsed = serverTime - startingAt;
+    const currentTime = Date.now();
+    const timeElapsed = currentTime - startingAt;
 
     setRound((prev) => ({
       ...prev,
@@ -67,18 +67,9 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const handleRoundPreparation = ({
     roundId,
-    serverTime,
     startingAt,
   }: IRoundPreparation) => {
-    const startingAtMs = startingAt * 1000;
-
-    const clientCurrentTime = Date.now();
-
-    const timeOffset = serverTime - clientCurrentTime;
-
-    const adjustedStartingAt = startingAtMs - timeOffset;
-
-    setStartingAt(adjustedStartingAt);
+    setStartingAt(startingAt * 1000);
 
     setRound((prev) => ({
       ...prev,
