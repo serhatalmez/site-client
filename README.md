@@ -34,3 +34,24 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+
+# ESLint and Prettier Configuration
+  This project uses ESLint and Prettier to ensure consistent code quality across both main-api and client-main sections.
+
+## Running ESLint and Prettier
+  ### To check for linting issues: 
+    yarn eslint .
+
+  ### To automatically fix linting issues:
+    yarn eslint . --fix
+  
+  ### To check for formatting issues:
+    yarn prettier --check .
+
+  ### To automatically format code:
+    ``` yarn prettier --write . ```
+
+  ### Configuration Details
+  -  Prettier Configuration: Found in `.prettierrc`
+  -  ESLint Configuration: Found in `eslint.config.mjs`
+
