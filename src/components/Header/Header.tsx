@@ -286,7 +286,7 @@ const Header = () => {
                   )
                 }
               >
-                <span style={{ letterSpacing: "2px" }} className="hide-extra">
+                <span style={{ letterSpacing: "2px" }}>
                   SIGN IN
                 </span>
               </Button>
