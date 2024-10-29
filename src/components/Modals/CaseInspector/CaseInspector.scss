@@ -1,6 +1,9 @@
 @import "@/styles/_variables.scss";
 
 .scoped-class-modal-case-inspector {
+  .alpha {
+    background-color: rgba(#000, 0.75) !important;
+  }
   .m-modal-container {
     max-width: 784px;
 
@@ -9,17 +12,41 @@
     background: $bgSecondaryColor;
     background-size: contain;
 
+    &::after {
+      border-radius: 12px !important;
+      background: $modalBorderColor !important;
+    }
+
     .wrap {
+      padding: 0;
+      border-radius: 12px;
+      background: $modalBackground;
+      border: 1px solid $modalBorderColor;
       overflow: initial;
     }
   }
+
   .case-inspector-header {
     display: flex;
     align-items: center;
-    margin-top: 16px;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 8px;
 
-    > img {
-      //margin-left: 16px;
+    .close-btn {
+      position: absolute !important;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      padding: 0px;
+      z-index: 2;
+    }
+
+    .case-inspector-left-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .case-inspector-header-info {
@@ -35,12 +62,13 @@
     }
 
   }
-    .case-inspector-items {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      padding: 16px;
-      gap: 16px;
-      overflow-y: scroll;
-      max-height: 500px;
-    }
+
+  .case-inspector-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    padding: 16px;
+    gap: 16px;
+    overflow-y: scroll;
+    max-height: 500px;
+  }
 }

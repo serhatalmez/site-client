@@ -301,7 +301,7 @@ const Battle = ({ id }: { id: string }) => {
               height={20}
               alt="share"
             />
-            Share
+            {/* Share */}
           </Button>
           <Button
             onClick={() =>
@@ -320,7 +320,7 @@ const Battle = ({ id }: { id: string }) => {
               height={20}
               alt="info"
             />
-            Info
+            {/* Info */}
           </Button>
         </div>
       </div>

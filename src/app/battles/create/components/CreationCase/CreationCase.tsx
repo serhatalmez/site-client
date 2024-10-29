@@ -42,7 +42,8 @@ const CreationCase = ({
           price: item.price,
           ticketEnd: item.ticketEnd,
           ticketStart: item.ticketStart
-        })) }
+        })) },
+      previous: "CREATE"
     });
   };
 

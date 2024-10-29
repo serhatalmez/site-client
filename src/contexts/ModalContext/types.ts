@@ -23,6 +23,7 @@ interface IModalData {
   };
   [EModalType.CASE_INSPECTOR]: {
     crate: ICase;
+    previous: "CREATE" | "BATTLE" | null;
   };
   [EModalType.OPEN_REWARD_CASE]: {
     response: {

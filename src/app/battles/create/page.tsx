@@ -33,21 +33,17 @@ import { useRouter } from "next/navigation";
 
 const CreateBattle = () => {
   const router = useRouter();
-  const { selectedCases, setSelectedCases, createBattle } = useBattleContext();
+  const { 
+    selectedCases, setSelectedCases, createBattle,
+    selectedVersus, setSelectedVersus, selectedMode, setSelectedMode, isPrivate, setIsPrivate
+  } = useBattleContext();
   const { toggleModal } = useModalContext();
 
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
-  const [selectedVersus, setSelectedVersus] = useState<EBattlePlayerMode>(
-    EBattlePlayerMode.ONE_V_ONE
-  );
-  const [selectedMode, setSelectedMode] = useState<EBattleMode>(
-    EBattleMode.NORMAL
-  );
   const [totalRounds, setTotalRounds] = useState(0);
   const [totalCost, setTotalCost] = useState(0);
   const [draggedCase, setDraggedCase] = useState<ICase | null>(null);
   const [goldenSpin, setGoldenSpin] = useState(false);
-  const [isPrivate, setIsPrivate] = useState(false);
 
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({

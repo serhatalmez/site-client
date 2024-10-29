@@ -8,9 +8,21 @@ import {
   ICase,
   ICaseBattleWinners,
   ICaseSkin,
+  ICreateBattleCase,
 } from "@/features/battles/types";
 import "@/app/battles/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
+import { useBattleContext } from "@/contexts/BattleContext";
+import { Button } from "@/components/Button";
+import { useRouter } from "next/navigation";
+
+import {
+  BattleModeIcons,
+  BattleModeTexts,
+  BattlePlayerModeTexts,
+  EBattleMode,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
 
 const Game = ({
   id,
@@ -32,6 +44,8 @@ const Game = ({
   versus,
 }: IGameProps) => {
   const { me } = useAppContext();
+  const { getCases, setSelectedCases, getBattle, setIsPrivate, setSelectedMode, setSelectedVersus } = useBattleContext();
+  const router = useRouter();
 
   const userItems = useMemo(() => {
     let currentRoundDrops: ICaseSkin[] = [];
@@ -62,13 +76,54 @@ const Game = ({
     return drops[index][currentRound];
   };
 
-  useEffect(() => {
-    // console.log(userItems[2])
-    // console.log(currentRound)
-    // console.log(battle)
-  }, []);
+  const handleCreateSame = async () => {
+    let currentGame = await getBattle(id);
+    let casesToAdd = [] as ICreateBattleCase[];
+    (currentGame?.cases as ICreateBattleCase[]).map((c: ICreateBattleCase) => {
+      casesToAdd.push({
+        id: c.id,
+        amount: c.amount ?? 1, // Provide a default value for amount
+      });
+    });
+
+    let cases = await getCases();
+    casesToAdd.map((item) => {
+      const caseIndex = cases.findIndex((c) => c.id === item.id);
+      if (caseIndex !== -1) {
+        cases[caseIndex].amount = item.amount;
+      }
+    });
+
+    console.log(currentGame);
+    setIsPrivate(currentGame?.isPrivate as boolean);
+    setSelectedMode(currentGame?.mode as EBattleMode);
+    setSelectedVersus(currentGame?.playerMode as EBattlePlayerMode);
+    setSelectedCases(cases);
+
+    router.push("/battles/create");
+  };
+
   return (
     <div className={`battle-game mode-${slots}`}>
+      {state === "FINISHED" && (
+        <div className="recreate-button">
+          <Button
+            type="primary"
+            onClick={() => {
+              handleCreateSame();
+            }}
+          >
+            CREATE SAME
+            {/* <Image
+              src={"/assets/img/app/chips.svg"}
+              width={16}
+              height={16}
+              alt="coins"
+            />
+            {joinPrice} */}
+          </Button>
+        </div>
+      )}
       {usersWithSlots.map((user, index) => (
         <React.Fragment key={`spinner-${index}`}>
           <Spinner
@@ -92,9 +147,8 @@ const Game = ({
         </React.Fragment>
       ))}
       <Image
-        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
-          versus() === "2vs2" ? 5 : slots
-        }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
+        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${versus() === "2vs2" ? 5 : slots
+          }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
         alt="Seperator"
         className="spinner-seperator"
         width={327}
