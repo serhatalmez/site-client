@@ -110,8 +110,12 @@ const Battle = ({ id }: { id: string }) => {
   const elapsedTime = useCallback(() => {
     if (!battle) return 0;
 
-    const elapsed = battle.serverTime - battle.timestampCreatedAt * 1000; // Calculate elapsed time
+    const syncedDateNow = new Date().setMilliseconds(0); // Sync time from client
+    const syncedDateStart = new Date(
+      battle.timestampCreatedAt * 1000
+    ).setMilliseconds(0); // Sync time from server
 
+    const elapsed = syncedDateNow - syncedDateStart; // Calculate elapsed time
     return elapsed;
   }, [battle]);
 
