@@ -11,7 +11,7 @@ import { useAppContext } from "@/contexts/AppContext";
 
 const Header = () => {
   const { isMobile } = useAppContext();
-  const { startingAt, history, counts } = useRouletteContext();
+  const { startingIn, history, counts } = useRouletteContext();
 
   const shownHistory = isMobile
     ? [...history].reverse().slice(-5)
@@ -21,25 +21,34 @@ const Header = () => {
   const [timerWidth, setTimerWidth] = useState<number>(0);
 
   useEffect(() => {
+    let timeLeftInMs = startingIn;
+    let timerId: NodeJS.Timeout | null = null;
+
     const updateTimer = () => {
-      const currentTime = Date.now();
+      timeLeftInMs = timeLeftInMs - 10;
 
-      let diff = startingAt - currentTime;
-      if (diff < 0) diff = 0;
+      if (timeLeftInMs <= 0) {
+        setTimeLeft("0.00");
+        setTimerWidth(0);
+        if (timerId) {
+          clearInterval(timerId);
+        }
+        return 0;
+      }
 
-      setTimeLeft((diff / 1000).toFixed(2));
-      setTimerWidth(parseFloat(((diff / 15000) * 100).toFixed(2)));
+      setTimeLeft((timeLeftInMs / 1000).toFixed(2));
+      setTimerWidth(parseFloat(((timeLeftInMs / 15000) * 100).toFixed(2)));
 
-      if (diff <= 0) {
+      if (timeLeftInMs <= 0) {
         setTimeLeft("0.00");
         setTimerWidth(0);
       }
-
-      requestAnimationFrame(updateTimer);
     };
 
-    updateTimer();
-  }, [startingAt]);
+    timerId = setInterval(updateTimer, 10);
+
+    return () => clearInterval(timerId);
+  }, [startingIn]);
 
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
@@ -63,8 +72,9 @@ const Header = () => {
         {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll roll-${rollToColor(entry)} ${index === history.length - 1 ? "bright" : ""
-              }`}
+            className={`roll roll-${rollToColor(entry)} ${
+              index === history.length - 1 ? "bright" : ""
+            }`}
           >
             <Image
               width={isMobile ? 10 : 16}
@@ -78,7 +88,6 @@ const Header = () => {
           </div>
         ))}
       </div>
-
 
       <div className="count-area">
         {Object.values(ERouletteColors).map((color, index) => (

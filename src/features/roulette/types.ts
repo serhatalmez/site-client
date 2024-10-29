@@ -5,6 +5,8 @@ import {
 
 interface IRouletteRoundResponse {
   timestamp: number;
+  startingIn: number;
+  elapsed: number;
   roundId: number;
   isFinished: boolean;
   last10Rolls: number[];
@@ -17,6 +19,7 @@ interface IRouletteRoundResponse {
 
 interface IRoundPreparation {
   startingAt: number;
+  startingIn: number;
   roundId: number;
 }
 
@@ -27,10 +30,15 @@ interface IRoundHashedInfo {
 }
 
 interface IBet {
-  success: boolean, 
-  data: { 
-    id: number 
-  } 
+  success: boolean;
+  data: {
+    id: number;
+  };
 }
 
-export type { IRouletteRoundResponse, IRoundPreparation, IRoundHashedInfo, IBet };
+export type {
+  IRouletteRoundResponse,
+  IRoundPreparation,
+  IRoundHashedInfo,
+  IBet,
+};

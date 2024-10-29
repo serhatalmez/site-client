@@ -35,6 +35,8 @@ interface IRouletteRound {
 interface IRouletteContextProps {
   round: IRouletteRound;
   startingAt: number;
+  startingIn: number;
+  elapsed: number;
   history: number[];
   counts: Record<ERouletteColors, number>;
   betAmount: number;
