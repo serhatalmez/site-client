@@ -24,6 +24,7 @@ const Game = () => {
     setInitialPosition(
       15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54
     );
+
     const resultIndex = spinnerIndexes.indexOf(roll);
     const distance = 75 * 108 + resultIndex * 108 + 54;
 

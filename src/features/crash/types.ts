@@ -9,6 +9,7 @@ interface IBet {
 
 interface ICrashRoundResponse {
   isFinished: boolean;
+  serverTime: number;
   bets: Record<string, ICrashBet>;
   roundId: number;
   serverSeed: string;
@@ -32,6 +33,7 @@ interface ICrashBet {
 
 interface IRoundPreparation {
   startingAt: number;
+  serverTime: number;
   roundId: number;
 }
 

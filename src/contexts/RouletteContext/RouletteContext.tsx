@@ -93,6 +93,7 @@ const RouletteContextProvider = ({
 
   const handleRoundPreparation = ({
     startingAt,
+    serverTime,
     roundId,
     startingIn,
   }: IRoundPreparation) => {

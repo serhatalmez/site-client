@@ -64,6 +64,7 @@ interface ICaseBattle {
   createdAt: string;
   updatedAt: string;
   timestampCreatedAt: number;
+  serverTime: number;
   goldenSpin: boolean;
   eosBlockId: number;
   winners: ICaseBattleWinners;
