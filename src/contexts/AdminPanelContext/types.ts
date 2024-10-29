@@ -5,10 +5,13 @@ import {
   EActivitySubType,
   EActivityType,
 } from "@/features/adminPanel/types";
+import { IAffiliate } from "@/features/affiliates/types";
 
 interface IAdminContextProps {
+  onSetUserRole: (userId: string, role: string) => Promise<IUser>;
   onFetchDataFromUserName: (name: string) => Promise<IUser[]>;
   onFetchDataFromUser: (userId: string) => void;
+  onFetchAffliatesFromUser: (userId: string) => Promise<IAffiliate>;
   onFetchGameTransactionsFromUser: (
     userId: string
   ) => Promise<IGameTransaction[]>;
