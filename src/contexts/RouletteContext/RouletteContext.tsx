@@ -40,7 +40,8 @@ const RouletteContextProvider = ({
   });
 
   const [startingAt, setStartingAt] = useState<number>(0);
-  const [serverTime, setServerTime] = useState<number>(0);
+  const [startingIn, setStartingIn] = useState<number>(0);
+  const [elapsed, setElapsed] = useState<number>(0);
   const [history, setHistory] = useState<number[]>([]);
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
     [ERouletteColors.RED]: 0,
@@ -58,20 +59,20 @@ const RouletteContextProvider = ({
     wobble,
     isFinished,
     counts,
-    serverTime,
+    startingIn,
+    elapsed,
   }: IRouletteRoundResponse) => {
     setHistory(last10Rolls);
     setCounts(counts);
     setStartingAt((timestamp + 15) * 1000);
-    setServerTime(serverTime);
+    setStartingIn(startingIn);
+    setElapsed(elapsed);
 
     setRound((prev) => ({
       ...prev,
       id: roundId,
       bets: bets,
     }));
-
-    const timeElapsed = serverTime - (timestamp + 15) * 1000;
 
     if (isFinished) {
       setRound((prev) => ({
@@ -86,7 +87,7 @@ const RouletteContextProvider = ({
           ...prev,
           state: ERouletteStates.FINISHED,
         }));
-      }, 8000 - timeElapsed);
+      }, 8000 - elapsed);
     }
   };
 
@@ -94,16 +95,10 @@ const RouletteContextProvider = ({
     startingAt,
     serverTime,
     roundId,
+    startingIn,
   }: IRoundPreparation) => {
-    const startingAtMs = startingAt * 1000;
-
-    const clientCurrentTime = Date.now();
-
-    const timeOffset = serverTime - clientCurrentTime;
-
-    const adjustedStartingAt = startingAtMs - timeOffset;
-
-    setStartingAt(adjustedStartingAt);
+    setStartingAt(startingAt * 1000);
+    setStartingIn(startingIn);
 
     setRound((prev) => ({
       ...prev,
@@ -135,10 +130,7 @@ const RouletteContextProvider = ({
     last10Rolls,
     wobble,
     counts,
-    serverTime,
   }: IRouletteRoundResponse) => {
-    setServerTime(serverTime);
-
     setRound((prev) => ({
       ...prev,
       id: roundId,
@@ -146,6 +138,7 @@ const RouletteContextProvider = ({
       state: ERouletteStates.SPINNING,
       result: last10Rolls[0],
     }));
+    setStartingIn(0);
 
     setTimeout(() => {
       setHistory(last10Rolls);
@@ -180,13 +173,14 @@ const RouletteContextProvider = ({
     <RouletteContext.Provider
       value={{
         round,
+        startingIn,
         startingAt,
         history,
         counts,
         betAmount,
-        serverTime,
         setBetAmount,
         placeBet,
+        elapsed,
       }}
     >
       {children}

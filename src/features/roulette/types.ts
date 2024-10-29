@@ -5,6 +5,8 @@ import {
 
 interface IRouletteRoundResponse {
   timestamp: number;
+  startingIn: number;
+  elapsed: number;
   serverTime: number;
   roundId: number;
   isFinished: boolean;
@@ -18,6 +20,7 @@ interface IRouletteRoundResponse {
 
 interface IRoundPreparation {
   startingAt: number;
+  startingIn: number;
   serverTime: number;
   roundId: number;
 }
