@@ -29,7 +29,7 @@ import {
 import { isBrowser } from "@/utils/isBrowser";
 import { Sounds } from "./constants";
 import { useSocketContext } from "../SocketContext";
-import { getServerInfo } from "@/features/server/domain";
+// import { getServerInfo } from "@/features/server/domain";
 
 const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
@@ -97,28 +97,28 @@ const AppContextProvider = ({
     }
   }, [volume, sounds]);
 
-  useEffect(() => {
-    const clientTimestamp = Date.now();
+  // useEffect(() => {
+  //   const clientTimestamp = Date.now();
 
-    const fetchServerInfoAndSet = async () => {
-      const response = await getServerInfo(clientTimestamp);
+  //   const fetchServerInfoAndSet = async () => {
+  //     const response = await getServerInfo(clientTimestamp);
 
-      const afterRequest = Date.now();
+  //     const afterRequest = Date.now();
 
-      const clientRequestDiff = afterRequest - response.data.serverTime;
+  //     const clientRequestDiff = afterRequest - response.data.serverTime;
 
-      const responseTime =
-        (clientRequestDiff -
-          afterRequest +
-          clientTimestamp -
-          clientRequestDiff) /
-        2;
+  //     const responseTime =
+  //       (clientRequestDiff -
+  //         afterRequest +
+  //         clientTimestamp -
+  //         clientRequestDiff) /
+  //       2;
 
-      setDiff(clientRequestDiff - responseTime);
-    };
+  //     setDiff(clientRequestDiff - responseTime);
+  //   };
 
-    fetchServerInfoAndSet();
-  }, []);
+  //   fetchServerInfoAndSet();
+  // }, []);
 
   const getServerTime = useCallback(() => {
     return Date.now() - diff;
