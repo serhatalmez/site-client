@@ -1,7 +1,7 @@
 import { api } from "@/config/api";
 
-import { APIResponse } from "@/types/api";
 import { IServerInfo } from "@/features/server/types";
+import { APIResponse } from "@/types/api";
 
 const getServerInfo = async (clientTimestamp: number) => {
   return (
