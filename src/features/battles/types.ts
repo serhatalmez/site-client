@@ -50,6 +50,7 @@ interface IBattleUser {
   drops: ICaseSkin[];
   xp: number;
   isBot: boolean;
+  seat?: number;
 }
 
 interface ICaseBattle {

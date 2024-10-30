@@ -386,9 +386,7 @@ const Battle = ({ id }: { id: string }) => {
       )}
       {/*Drops*/}
       <div
-        className={`drops-container drops-${useSlots} ${
-          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "drops-2v2"
-        }`}
+        className={`drops-container drops-${useSlots}`}
       >
         {useFilledDrops &&
           battle &&
