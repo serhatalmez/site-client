@@ -35,10 +35,6 @@ const Drops = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCrate, user, ended]);
 
-  useEffect(() => {
-    // console.log(drops);
-  }, [drops]);
-
   return (
     <div
       className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}

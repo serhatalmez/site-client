@@ -225,6 +225,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useRoundDuration, currentRound]);
 
+
   useEffect(() => {
     setGeneratedItems(useGenerateItems || []);
     // if (useRoundDuration === 20000 && useSpinnerElapsedTime <= 10000) {
@@ -328,14 +329,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const won = useMemo(() => {
     if (!user || !drops) return [0];
     let wonacc = 0;
+
     drops.forEach((drop, index) => {
-      if (index - 1 < currentRound - 1) {
+      if (index - 1 < (useIsEnded ? drops.length : currentCrate)) {
         wonacc += drop.price;
       }
     });
     return [wonacc.toFixed(2)];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentRound, user]);
+  }, [currentCrate, user, useIsEnded]);
 
   useEffect(() => {
     console.log(
