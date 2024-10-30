@@ -11,7 +11,7 @@ import { Cases } from "@/app/battles/components/Cases";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 
 import "@/app/battles/components/Battle/Battle.scss";
-import { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
+import {IBattleUser, ICase, ICaseBattle, ICaseSkin} from "@/features/battles/types";
 import Drops from "../Drops/Drops";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useSocketContext } from "@/contexts/SocketContext";
@@ -253,159 +253,162 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="battle">
-      {/*Header */}
-      <div className="header">
-        <div className="left">
-          <Link href={"/battles/"}>
-            <Button>BACK TO BATTLES</Button>
-          </Link>
-          <div className="cost">
+      <div className="battle">
+        {/*Header */}
+        <div className="header">
+          <div className="left">
+            <Link href={"/battles/"}>
+              <Button>BACK TO BATTLES</Button>
+            </Link>
+            <div className="cost">
             <span>
               <Image
-                src={"/assets/img/app/chips.svg"}
-                width={16}
-                height={16}
-                alt="coins"
+                  src={"/assets/img/app/chips.svg"}
+                  width={16}
+                  height={16}
+                  alt="coins"
               />
               <span className="gradient-primary">
                 {commafy(battle?.joinCost)}
               </span>
             </span>
-            <span>join cost</span>
+              <span>join cost</span>
+            </div>
+          </div>
+          <div className={`${isEnded && "dimmed"}`}>
+            <Cases
+                cases={battle?.cases as ICase[]}
+                currentRound={currentRound}
+                selector={false}
+            />
+          </div>
+          <div className="extras">
+            {/* <span>BATTLE - {battle?.id}</span> */}
+            <Button
+                onClick={() =>
+                    toggleModal(EModalType.SHARE_BATTLE, "open", {
+                      battleId: battle?.id,
+                    })
+                }
+            >
+              <Image
+                  src="/assets/img/app/share.svg"
+                  width={20}
+                  height={20}
+                  alt="share"
+              />
+              {/* Share */}
+            </Button>
+            <Button
+                onClick={() =>
+                    toggleModal(EModalType.INFO_BATTLE, "open", {
+                      battleId: battle?.id,
+                      eosBlockId: battle?.eosBlockId,
+                      serverSeed: battle?.serverSeed,
+                      publicSeed: battle?.publicSeed,
+                      createdAt: battle?.createdAt,
+                    })
+                }
+            >
+              <Image
+                  src="/assets/img/app/info.svg"
+                  width={20}
+                  height={20}
+                  alt="info"
+              />
+              {/* Info */}
+            </Button>
           </div>
         </div>
-        <div className={`${isEnded && "dimmed"}`}>
-          <Cases
-            cases={battle?.cases as ICase[]}
-            currentRound={currentRound}
-            selector={false}
-          />
-        </div>
-        <div className="extras">
-          {/* <span>BATTLE - {battle?.id}</span> */}
-          <Button
-            onClick={() =>
-              toggleModal(EModalType.SHARE_BATTLE, "open", {
-                battleId: battle?.id,
-              })
-            }
-          >
-            <Image
-              src="/assets/img/app/share.svg"
-              width={20}
-              height={20}
-              alt="share"
-            />
-            {/* Share */}
-          </Button>
-          <Button
-            onClick={() =>
-              toggleModal(EModalType.INFO_BATTLE, "open", {
-                battleId: battle?.id,
-                eosBlockId: battle?.eosBlockId,
-                serverSeed: battle?.serverSeed,
-                publicSeed: battle?.publicSeed,
-                createdAt: battle?.createdAt,
-              })
-            }
-          >
-            <Image
-              src="/assets/img/app/info.svg"
-              width={20}
-              height={20}
-              alt="info"
-            />
-            {/* Info */}
-          </Button>
-        </div>
-      </div>
-      {/*Seperator*/}
-      <div className="seperator"></div>
-      {/*Sub Header*/}
-      <div className="sub-header">
-        <span>{versus()}</span>
-        {useCurrentCrate ? (
-          <motion.div
-            key={battle?.cases[0].id + "currentCrate"}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
-            className="current-crate"
-          >
-            <Image
-              src={useCurrentCrate.imageUrl}
-              width={72}
-              height={72}
-              alt="crate"
-            />
-            <span>
+        {/*Seperator*/}
+        <div className="seperator"></div>
+        {/*Sub Header*/}
+        <div className="sub-header">
+          <span>{versus()}</span>
+          {useCurrentCrate ? (
+              <motion.div
+                  key={battle?.cases[0].id + "currentCrate"}
+                  initial={{opacity: 0, x: 40}}
+                  animate={{opacity: 1, x: 0}}
+                  exit={{opacity: 0, x: -40}}
+                  className="current-crate"
+              >
+                <Image
+                    src={useCurrentCrate.imageUrl}
+                    width={72}
+                    height={72}
+                    alt="crate"
+                />
+                <span>
               <span>{useCurrentCrate.name}</span>
               <span className="gradient-primary">
                 <Image
-                  src={"/assets/img/app/chips.svg"}
-                  width={16}
-                  height={16}
-                  alt="coins"
+                    src={"/assets/img/app/chips.svg"}
+                    width={16}
+                    height={16}
+                    alt="coins"
                 />
                 {commafy(useCurrentCrate.price)}
               </span>
             </span>
-          </motion.div>
-        ) : (
-          <div className="battle-info">
-            {isEnded ? "FINISHED" : "PREPARING"}
-          </div>
-        )}
-        <span>{battle?.mode}</span>
-      </div>
-      {/*<div className="info"></div>*/}
-      {/*Game*/}
-      {battle && (
-        <Game
-          id={battle.id.toString()}
-          users={battle.users.flat()}
-          crate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
-          state={battle.state}
-          mode={battle.mode}
-          slots={useSlots}
-          currentCrate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
-          joinPrice={battle.joinCost}
-          useRoundElapseTime={useRoundElapseTime as number}
-          roundDuration={useRoundDuration as number}
-          drops={useFilledDrops as ICaseSkin[][]}
-          currentRound={currentRound}
-          useIsEnded={isEnded as boolean}
-          goldenSpin={false}
-          amountWon={amountWon}
-          eosBlockId={battle ? battle.eosBlockId : null}
-          MULTIPLIER={MULTIPLIER}
-          winners={battle.winners}
-          versus={versus}
-        />
-      )}
-      {/*Drops*/}
-      <div
-        className={`drops-container drops-${useSlots}`}
-      >
-        {useFilledDrops &&
-          battle &&
-          useTotalRounds &&
-          Array.from({ length: useSlots ? useSlots : 0 }).map((_, index) => (
-            <React.Fragment key={`drop-section-${index}`}>
-              <Drops
-                user={battle.users[index]}
-                drops={useFilledDrops[index] as ICaseSkin[]}
-                total_rounds={useTotalRounds}
-                currentCrate={currentRound - 1}
-                ended={isEnded}
+              </motion.div>
+          ) : (
+              <div className="battle-info">
+                {isEnded ? "FINISHED" : "PREPARING"}
+              </div>
+          )}
+          <span>{battle?.mode}</span>
+        </div>
+        {/*<div className="info"></div>*/}
+        {/*Game*/}
+        {battle && (
+            <Game
+                id={battle.id.toString()}
+                users={battle.users.flat()}
+                crate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
+                state={battle.state}
+                mode={battle.mode}
+                slots={useSlots}
+                currentCrate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
+                joinPrice={battle.joinCost}
+                useRoundElapseTime={useRoundElapseTime as number}
+                roundDuration={useRoundDuration as number}
+                drops={useFilledDrops as ICaseSkin[][]}
+                currentRound={currentRound}
+                useIsEnded={isEnded as boolean}
+                goldenSpin={false}
                 amountWon={amountWon}
-              />
-            </React.Fragment>
-          ))}
+                eosBlockId={battle ? battle.eosBlockId : null}
+                MULTIPLIER={MULTIPLIER}
+                winners={battle.winners}
+                versus={versus}
+            />
+        )}
+        {/*Drops*/}
+        <div className={`drops-container drops-${useSlots}`}>
+          {useFilledDrops &&
+              battle &&
+              useTotalRounds &&
+              Array.from({length: useSlots || 0}).map((_, index) => {
+                const user = battle.users.find(user => user.seat === index) || {id: `empty-${index}`, seat: index};
+                return (
+                    <React.Fragment key={`drop-section-${index}`}>
+                      <Drops
+                          user={user as IBattleUser}
+                          drops={useFilledDrops[index] as ICaseSkin[] || []}
+                          total_rounds={useTotalRounds}
+                          currentCrate={currentRound - 1}
+                          ended={isEnded}
+                          seat={index}
+                          amountWon={amountWon}
+                      />
+                    </React.Fragment>
+                );
+              })}
+        </div>
+
       </div>
-    </div>
   );
 };
 
-export { Battle };
+export {Battle};

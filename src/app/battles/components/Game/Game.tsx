@@ -68,9 +68,21 @@ const Game = ({
   };
 
   const usersWithSlots = Array.from(
-    { length: slots },
-    (_, index) => users[index] || { id: `empty-${index}`, seat: index }
-  ) as IBattleUser[];
+      { length: slots },
+      (_, index) => users.find(user => user.seat === index) || { id: `empty-${index}`, seat: index }
+  ).sort((a, b) => {
+    if (versus() === "2vs2") {
+      const order = [0, 2, 1, 3];
+      return order.indexOf(a.seat as number) - order.indexOf(b.seat as number);
+    }
+    return a.seat - b.seat;
+  }) as IBattleUser[];
+
+
+  useEffect(() => {
+    console.log("usersWithSlots", usersWithSlots);
+  }, [usersWithSlots]);
+
 
   const getDrops = (index: number) => {
     return drops[index][currentRound];
@@ -133,7 +145,7 @@ const Game = ({
               user={user}
               state={state}
               isSelf={users[0]?.id === me?.id}
-              seat={index}
+              seat={user.seat as number}
               currentCrate={currentCrate}
               currentRound={currentRound}
               joinPrice={joinPrice}
