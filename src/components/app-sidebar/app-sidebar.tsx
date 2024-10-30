@@ -47,10 +47,30 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader>
         <div className="flex w-full justify-between gap-4">
-          <Button className="w-full">Games</Button>
+          <Button className="w-full" shadow>
+            Games
+          </Button>
           <Button>Chat</Button>
         </div>
       </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-4">
+              {items.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild size={"lg"}>
+                    <a href={item.url}>
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
       {/* <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Application</SidebarGroupLabel>

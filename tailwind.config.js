@@ -10,6 +10,8 @@ module.exports = {
         "dark-secondary": "#080808",
         "gray-main": "#0F0F0F",
         "gray-secondary": "#0A0A0A",
+        "gray-light": "#1C1C1C",
+        "gray-t": "#878787",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -60,6 +62,9 @@ module.exports = {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      boxShadow: {
+        gold: "0px 2px 0px #E4A50C",
       },
       backgroundImage: {
         "main-gradient":
