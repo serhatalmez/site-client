@@ -13,6 +13,7 @@ const Drops = ({
   currentCrate,
   drops,
   ended,
+  seat,
   amountWon,
     versus
 }: {
@@ -21,6 +22,7 @@ const Drops = ({
   currentCrate: number;
   drops: ICaseSkin[] | undefined;
   ended: boolean;
+  seat: number;
   amountWon: (userId: string) => number | undefined;
   versus: () => string;
 }) => {
@@ -37,10 +39,15 @@ const Drops = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCrate, user, ended]);
 
+  // const calculateSeats = () => {
+  //   if (versus() === "2v2") {
+  //   }
+  // }
+
   return (
     <div
       className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}
-      style={{ order: ` ${versus && user?.seat && versus() === '2vs2' && (user?.seat === 0 ? 0 : user?.seat === 1 ? 2 : user?.seat === 2 ? 1 : user?.seat === 3 && 3)}`}}
+      style={{ order: user ? user.seat : 0 }}
     >
       <div className="drops-header">
         <Avatar
