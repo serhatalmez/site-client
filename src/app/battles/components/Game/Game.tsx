@@ -41,6 +41,7 @@ const Game = ({
   eosBlockId,
   amountWon,
   winners,
+  usersWithSlots,
   versus,
 }: IGameProps) => {
   const { me } = useAppContext();
@@ -66,17 +67,6 @@ const Game = ({
     rarity: "rare",
     price: 0,
   };
-
-  const usersWithSlots = Array.from(
-      { length: slots },
-      (_, index) => users.find(user => user.seat === index) || { id: `empty-${index}`, seat: index }
-  ).sort((a, b) => {
-    if (versus() === "2vs2") {
-      const order = [0, 2, 1, 3];
-      return order.indexOf(a.seat as number) - order.indexOf(b.seat as number);
-    }
-    return a.seat && b.seat ? a.seat - b.seat : 0;
-  }) as IBattleUser[];
 
 
   useEffect(() => {
@@ -203,6 +193,7 @@ interface IGameProps {
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
   winners: ICaseBattleWinners;
+  usersWithSlots: IBattleUser[];
   versus: () => string;
 }
 
