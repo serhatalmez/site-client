@@ -69,7 +69,7 @@ const Game = ({
 
   const usersWithSlots = Array.from(
     { length: slots },
-    (_, index) => users[index] || { id: `empty-${index}` }
+    (_, index) => users[index] || { id: `empty-${index}`, seat: index }
   ) as IBattleUser[];
 
   const getDrops = (index: number) => {
