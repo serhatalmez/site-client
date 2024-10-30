@@ -119,14 +119,10 @@ function Overview() {
       <div className="entry-exp ext">
         <i className="fas fa-info-circle"></i>
         <p>
-          Your <span className="color-primary">earnings</span> are based on the
-          amount wagered by your{" "}
-          <span className="color-primary">affiliates</span>. You earn{" "}
-          <span className="color-primary">
-            {/* {affiliate.levelData.currentCut}% */}
-            5%
-          </span>{" "}
-          of each wager.
+          You <span className="color-primary">earn</span> a percentage, based on
+          the amount wagered by your{" "}
+          <span className="color-primary">affiliates</span>, of the post-bonus
+          house edge.
         </p>
       </div>
     </div>

@@ -124,31 +124,35 @@ const Game = ({
           </Button>
         </div>
       )}
-      {usersWithSlots.map((user, index) => (
-        <React.Fragment key={`spinner-${index}`}>
-          <Spinner
-            battleId={id}
-            user={user}
-            state={state}
-            isSelf={users[0]?.id === me?.id}
-            seat={index}
-            currentCrate={currentCrate}
-            currentRound={currentRound}
-            joinPrice={joinPrice}
-            useIsEnded={useIsEnded}
-            useRoundElapseTime={useRoundElapseTime}
-            roundDuration={roundDuration}
-            winning_item={userItems[index]}
-            goldenSpin={goldenSpin}
-            drops={drops[index]}
-            amountWon={amountWon}
-            type="game"
-          />
-        </React.Fragment>
-      ))}
+      {/*{versus()}*/}
+      <div className={`battle-game-content ${versus() === '2vs2' && 'mode-game-2v2'}`}>
+        {usersWithSlots.map((user, index) => (
+          <React.Fragment key={`spinner-${index}`}>
+            <Spinner
+              battleId={id}
+              user={user}
+              state={state}
+              isSelf={users[0]?.id === me?.id}
+              seat={index}
+              currentCrate={currentCrate}
+              currentRound={currentRound}
+              joinPrice={joinPrice}
+              useIsEnded={useIsEnded}
+              useRoundElapseTime={useRoundElapseTime}
+              roundDuration={roundDuration}
+              winning_item={userItems[index]}
+              goldenSpin={goldenSpin}
+              drops={drops[index]}
+              amountWon={amountWon}
+              type="game"
+            />
+          </React.Fragment>
+        ))}
+      </div>
       <Image
-        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${versus() === "2vs2" ? 5 : slots
-          }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
+        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
+          versus() === "2vs2" ? 5 : slots
+        }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
         alt="Seperator"
         className="spinner-seperator"
         width={327}

@@ -14,7 +14,7 @@ function LevelData() {
   return (
     <div className="scoped-class-pages-affiliates-leveldata">
       <div className="tiers">
-        {Array.from({ length: 5 }, (_, i) => i + 1).map((i) => (
+        {Array.from({ length: 6 }, (_, i) => i + 1).map((i) => (
           <div className="tier-area" key={`tier-area-${i}`}>
             <span className={i <= affiliate.level ? "gradient-primary" : ""}>
               TIER {i}
