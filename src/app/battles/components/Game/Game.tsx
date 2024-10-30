@@ -125,7 +125,7 @@ const Game = ({
         </div>
       )}
       {/*{versus()}*/}
-      <div className={`battle-game-content ${versus() === '2vs2' && 'mode-game-2v2'}`}>
+      <div className={`battle-game-content`}>
         {usersWithSlots.map((user, index) => (
           <React.Fragment key={`spinner-${index}`}>
             <Spinner
@@ -144,6 +144,7 @@ const Game = ({
               goldenSpin={goldenSpin}
               drops={drops[index]}
               amountWon={amountWon}
+              versus={versus}
               type="game"
             />
           </React.Fragment>
