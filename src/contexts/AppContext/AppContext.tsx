@@ -18,7 +18,7 @@ import { ISetSettings, IUser } from "@/features/user/types";
 
 import {
   getMe,
-  setSettinngs as setSettings,
+  setSettings,
   logout as logoutDomain,
   affiliateUse,
   enableTwoFactor as enableTwoFactorDomain,
@@ -29,7 +29,7 @@ import {
 import { isBrowser } from "@/utils/isBrowser";
 import { Sounds } from "./constants";
 import { useSocketContext } from "../SocketContext";
-// import { getServerInfo } from "@/features/server/domain";
+import { getServerInfo } from "@/features/server/domain";
 
 const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
@@ -55,7 +55,8 @@ const AppContextProvider = ({
       ? parseFloat(localStorage.getItem("volume") || "1")
       : 1
   );
-  const [diff, setDiff] = useState<number>(0);
+  const [serverTime, setServerTime] = useState(0);
+  const [lastServerTimeRequest, setLastServerTimeRequest] = useState(0);
 
   const isStaff =
     (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
@@ -81,9 +82,9 @@ const AppContextProvider = ({
 
       const sound = new Audio(`assets/sound/${value}`);
 
-      const initalVolume = parseFloat(localStorage.getItem("volume") || "1");
+      const initialVolume = parseFloat(localStorage.getItem("volume") || "1");
 
-      sound.volume = initalVolume;
+      sound.volume = initialVolume;
 
       setSounds((prev) => ({ ...prev, [key]: sound }));
     }
@@ -96,33 +97,6 @@ const AppContextProvider = ({
       sound.volume = volume;
     }
   }, [volume, sounds]);
-
-  // useEffect(() => {
-  //   const clientTimestamp = Date.now();
-
-  //   const fetchServerInfoAndSet = async () => {
-  //     const response = await getServerInfo(clientTimestamp);
-
-  //     const afterRequest = Date.now();
-
-  //     const clientRequestDiff = afterRequest - response.data.serverTime;
-
-  //     const responseTime =
-  //       (clientRequestDiff -
-  //         afterRequest +
-  //         clientTimestamp -
-  //         clientRequestDiff) /
-  //       2;
-
-  //     setDiff(clientRequestDiff - responseTime);
-  //   };
-
-  //   fetchServerInfoAndSet();
-  // }, []);
-
-  const getServerTime = useCallback(() => {
-    return Date.now() - diff;
-  }, [diff]);
 
   const playSound = useCallback(
     (sound: keyof typeof Sounds) => {
@@ -176,14 +150,43 @@ const AppContextProvider = ({
   };
 
   useEffect(() => {
+    const fetchAndSetUser = async () => {
+      const response = await getMe();
+
+      if (response.success) {
+        setMe(response.data);
+      }
+    };
+
+    const synchronizeServerTime = async () => {
+      const startRequestTime = Date.now();
+
+      const response = await getServerInfo(Date.now());
+
+      if (response.success) {
+        const serverEpochTime = response.data.serverTime;
+
+        const endRequestTime = Date.now();
+
+        const roundTripLatency = (endRequestTime - startRequestTime) / 2;
+
+        const timeDifference = serverEpochTime - Date.now() + roundTripLatency;
+
+        setServerTime(Date.now() + timeDifference);
+        setLastServerTimeRequest(Date.now());
+
+        console.log(`Server time difference: ${timeDifference}`);
+        console.log(`Current time on server: ${Date.now() + timeDifference}`);
+        console.log(`Current time on client: ${Date.now()}`);
+      }
+    };
+
     const fetchAndSet = async () => {
       try {
-        const response = await getMe();
-
-        if (response.success) {
-          setMe(response.data);
-        }
-      } catch {
+        await fetchAndSetUser();
+        await synchronizeServerTime();
+      } catch (e) {
+        console.log(e);
       } finally {
         setIsSiteLoading(false);
       }
@@ -243,6 +246,10 @@ const AppContextProvider = ({
       socket.off("user:notify:newXp");
     };
   }, [me, playSound, socket]);
+
+  const getServerTime = () => {
+    return serverTime + (Date.now() - lastServerTimeRequest);
+  };
 
   return (
     <AppContext.Provider

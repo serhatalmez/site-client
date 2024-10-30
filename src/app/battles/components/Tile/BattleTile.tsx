@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, use } from "react";
 
 import { Button } from "@/components/Button";
 import "@/app/battles/components/Tile/BattleTile.scss";
@@ -12,8 +12,10 @@ import BattlesIcon from "@/assets/icons/battles.svg";
 import { ICaseBattle } from "@/features/battles/types";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 import Loader from "@/app/battles/components/Loader/Loader";
+import { useAppContext } from "@/contexts/AppContext";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
+  const { getServerTime } = useAppContext();
   const [currentCrate, setCurrentCrate] = useState(0);
   const previousCrate = useRef(0);
   const users = battle.users.flat();
@@ -38,7 +40,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     const totalDuration = totalCaseAmount * spinDuration;
 
     const interval = setInterval(() => {
-      const elapsedTime = Date.now() - battle.timestampCreatedAt * 1000;
+      const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
       let crateCount = 0;
       let currentCrate = 0;
 

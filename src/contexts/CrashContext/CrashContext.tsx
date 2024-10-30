@@ -16,11 +16,13 @@ import {
 } from "@/features/crash/types";
 
 import { placeBet, cashOutBet } from "@/features/crash/domains";
+import { useAppContext } from "@/contexts/AppContext";
 
 const CrashContext = createContext<ICrashContextProps | null>(null);
 
 const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { socket } = useSocketContext();
+  const { getServerTime } = useAppContext();
   const [round, setRound] = useState<ICrashRound>({
     id: 0,
     state: ECrashStates.PREPARATION,
@@ -45,8 +47,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
     setHistory(last10Multipliers);
     setStartingAt((timestamp + 15) * 1000);
 
-    const currentTime = Date.now();
-    const timeElapsed = currentTime - startingAt;
+    const timeElapsed = getServerTime() - startingAt;
 
     setRound((prev) => ({
       ...prev,

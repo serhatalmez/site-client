@@ -10,6 +10,7 @@ interface ICaseSkin {
   odds: number;
   rarity: string;
 }
+
 interface RankCaseApiResponse {
   totalWin: number;
   items: Array<{
@@ -64,7 +65,6 @@ interface ICaseBattle {
   createdAt: string;
   updatedAt: string;
   timestampCreatedAt: number;
-  serverTime: number;
   goldenSpin: boolean;
   eosBlockId: number;
   winners: ICaseBattleWinners;

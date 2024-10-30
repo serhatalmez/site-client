@@ -19,6 +19,7 @@ import { motion } from "framer-motion";
 import { commafy } from "@/utils/commafy";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppContext } from "@/contexts/AppContext";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for extra roll
@@ -26,6 +27,7 @@ const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
 
 const Battle = ({ id }: { id: string }) => {
   const { socket } = useSocketContext();
+  const { getServerTime } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
@@ -110,13 +112,7 @@ const Battle = ({ id }: { id: string }) => {
   const elapsedTime = useCallback(() => {
     if (!battle) return 0;
 
-    const syncedDateNow = new Date().setMilliseconds(0); // Sync time from client
-    const syncedDateStart = new Date(
-      battle.timestampCreatedAt * 1000
-    ).setMilliseconds(0); // Sync time from server
-
-    const elapsed = syncedDateNow - syncedDateStart; // Calculate elapsed time
-    return elapsed;
+    return getServerTime() - battle.timestampCreatedAt * 1000;
   }, [battle]);
 
   // Calculate the current round based on the elapsed time

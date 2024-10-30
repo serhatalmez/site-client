@@ -1,4 +1,3 @@
-import { EChatRoom } from "@/features/chat/types";
 import { LevelInfo } from "@/types/Level";
 
 enum ERouletteColors {
@@ -35,12 +34,9 @@ interface IRouletteRound {
 interface IRouletteContextProps {
   round: IRouletteRound;
   startingAt: number;
-  startingIn: number;
-  elapsed: number;
   history: number[];
   counts: Record<ERouletteColors, number>;
   betAmount: number;
-  serverTime: number;
   setBetAmount: (amount: number) => void;
   placeBet: (color: ERouletteColors) => void;
 }
