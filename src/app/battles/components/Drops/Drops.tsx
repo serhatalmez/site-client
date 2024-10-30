@@ -14,6 +14,7 @@ const Drops = ({
   drops,
   ended,
   amountWon,
+    versus
 }: {
   user: IBattleUser;
   total_rounds: number;
@@ -21,6 +22,7 @@ const Drops = ({
   drops: ICaseSkin[] | undefined;
   ended: boolean;
   amountWon: (userId: string) => number | undefined;
+  versus: () => string;
 }) => {
   const won = useMemo(() => {
     if (!user || !drops) return [0];
@@ -38,6 +40,7 @@ const Drops = ({
   return (
     <div
       className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}
+      style={{ order: ` ${versus && user?.seat && versus() === '2vs2' && (user?.seat === 0 ? 0 : user?.seat === 1 ? 2 : user?.seat === 2 ? 1 : user?.seat === 3 && 3)}`}}
     >
       <div className="drops-header">
         <Avatar
