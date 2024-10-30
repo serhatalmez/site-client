@@ -75,7 +75,7 @@ const Game = ({
       const order = [0, 2, 1, 3];
       return order.indexOf(a.seat as number) - order.indexOf(b.seat as number);
     }
-    return a.seat - b.seat;
+    return a.seat && b.seat ? a.seat - b.seat : 0;
   }) as IBattleUser[];
 
 

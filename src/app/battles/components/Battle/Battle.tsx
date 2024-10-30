@@ -400,6 +400,7 @@ const Battle = ({ id }: { id: string }) => {
                           currentCrate={currentRound - 1}
                           ended={isEnded}
                           seat={index}
+                          versus={versus}
                           amountWon={amountWon}
                       />
                     </React.Fragment>
