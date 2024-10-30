@@ -33,7 +33,7 @@ import { useRouter } from "next/navigation";
 
 const CreateBattle = () => {
   const router = useRouter();
-  const { 
+  const {
     selectedCases, setSelectedCases, createBattle,
     selectedVersus, setSelectedVersus, selectedMode, setSelectedMode, isPrivate, setIsPrivate
   } = useBattleContext();

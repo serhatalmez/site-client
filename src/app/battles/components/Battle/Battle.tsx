@@ -104,7 +104,7 @@ const Battle = ({ id }: { id: string }) => {
       roundResults[roundIndex] = isAnyDropInRange;
     }
 
-    console.log(roundResults);
+    // console.log(roundResults);
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
@@ -179,8 +179,8 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle) return "";
 
     switch (battle.playerMode) {
-      // case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
-      //   return "1vs1vs1vs1";
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+        return "1vs1vs1vs1";
       case EBattlePlayerMode.TWO_V_TWO:
         return "2vs2";
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
