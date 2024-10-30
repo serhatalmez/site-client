@@ -13,7 +13,7 @@ interface ChatRainProps {
 }
 
 const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
-  const { me } = useAppContext();
+  const { me, getServerTime } = useAppContext();
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tipAmount, setTipAmount] = useState<string>("");
@@ -30,9 +30,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      const now = new Date();
       const endDate = new Date(rain.updatedTimer);
-      const difference = endDate.getTime() - now.getTime();
+      const difference = endDate.getTime() - getServerTime();
 
       if (difference > 0) {
         const minutes = Math.floor((difference / 1000 / 60) % 60);
@@ -99,8 +98,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             <div className="text">
               {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
             </div>
-            <div className="timer"
-            >
+            <div className="timer">
               <div className="timer-circle" />
               <p>{timeLeft || "Calculating..."}</p>
             </div>

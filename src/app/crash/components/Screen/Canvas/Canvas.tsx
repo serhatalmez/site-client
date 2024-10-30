@@ -27,7 +27,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   _ref: any
 ) {
   const { round, startingAt } = useCrashContext();
-  const { fontFamily, isMobile } = useAppContext();
+  const { fontFamily, isMobile, getServerTime } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const defs = useRef<any>({
@@ -51,7 +51,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   const [lastAngle, setLastAngle] = useState(0);
 
   const getTimeElapsed = (startingAt: number) => {
-    let timeElapsed = Date.now() - startingAt;
+    let timeElapsed = getServerTime() - startingAt;
     if (defs.crashedAt && timeElapsed > defs.crashedAt) {
       timeElapsed = defs.crashedAt;
     }
@@ -191,7 +191,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const getSmoothedTimeElapsed = (startingAt: number) => {
-    const rawTimeElapsed = Date.now() - startingAt;
+    const rawTimeElapsed = getServerTime() - startingAt;
     const targetTime = defs.crashedAt
       ? Math.min(rawTimeElapsed, defs.crashedAt)
       : rawTimeElapsed;
