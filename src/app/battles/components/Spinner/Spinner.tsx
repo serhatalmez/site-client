@@ -363,7 +363,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
               : "won-spinner"
             : ""
       }`}
-      style={{ order: ` ${versus && user?.seat && versus() === '2vs2' && (user?.seat === 0 ? 0 : user?.seat === 1 ? 2 : user?.seat === 2 ? 1 : user?.seat === 3 && 3)}`}}
       ref={scope}
     >
       {type !== "normal" && (
