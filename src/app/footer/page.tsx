@@ -5,7 +5,7 @@ import "@/app/footer/page.scss";
 
 function Footer() {
   return (
-    <div className="scoped-class-pages-footer">
+    <div className="w-full h-auto min-h-24">
       <div className="footer-container">
         <div className="footer-logo-side">
           <Image

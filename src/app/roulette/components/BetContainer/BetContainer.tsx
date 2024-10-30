@@ -140,7 +140,7 @@ const BetContainer = () => {
                         won={
                           round.state === ERouletteStates.FINISHED
                             ? numberToColor(round.result || 0).toUpperCase() ===
-                            color.toUpperCase()
+                              color.toUpperCase()
                             : false
                         }
                       />
@@ -206,14 +206,14 @@ const BetContainer = () => {
                       won={
                         round.state === ERouletteStates.FINISHED
                           ? numberToColor(round.result || 0).toUpperCase() ===
-                          color.toUpperCase()
+                            color.toUpperCase()
                           : false
                       }
                     />
                   ))}
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       )}

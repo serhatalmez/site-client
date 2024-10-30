@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
+import { twMerge } from "tailwind-merge";
+
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 
-import "@/app/roulette/components/Header/Header.scss";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppContext } from "@/contexts/AppContext";
+import { Box } from "@/components/Box";
 
 const Header = () => {
   const { isMobile, getServerTime } = useAppContext();
@@ -45,51 +47,72 @@ const Header = () => {
     else return "gold";
   };
 
-  return (
-    <div className="scoped-class-games-roulette-header">
-      <div className="timer-area">
-        <h6 className="m-0 mb-2 time-left">{timeLeft}s</h6>
-        <div className="timer-progress">
-          <div style={{ width: `${timerWidth}%` }}></div>
-        </div>
-        <span className="mb-2 pt-1">
-          {timeLeft !== "0.00" ? "Spinning in..." : "ROLLING"}
-        </span>
-      </div>
+  const rollToBgColor = (roll: number): string => {
+    if (roll >= 1 && roll <= 7) return "bg-white-card";
+    else if (roll >= 8 && roll <= 14) return "bg-dark-card";
+    else return "bg-gold-card";
+  };
 
-      <div className="history-area">
+  return (
+    <div className="relative flex flex-col items-center justify-center gap-2 px-52 mb-8">
+      <div className="flex items-center justify-center gap-1">
         {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
-            className={`roll roll-${rollToColor(entry)} ${
-              index === history.length - 1 ? "bright" : ""
-            }`}
+            className={twMerge(
+              "flex items-center justify-center brightness-[0.6] w-8 h-10 rounded-sm",
+              rollToBgColor(entry),
+              index === history.length - 1 && "brightness-[0.9]"
+            )}
           >
             <Image
               width={isMobile ? 10 : 16}
               height={isMobile ? 10 : 16}
               className="inner-image-roulette"
-              src={`/assets/img/games/roulette/${rollToColor(
+              src={`/assets/v2/roulette/${rollToColor(
                 entry
-              ).toLowerCase()}-inner.svg`}
+              ).toLowerCase()}-icon.svg`}
               alt={`${rollToColor(entry)} circle`}
             />
           </div>
         ))}
       </div>
 
-      <div className="count-area">
+      <Box className="flex items-center justify-center">
         {Object.values(ERouletteColors).map((color, index) => (
-          <div key={`count-${index}`} className="count-el">
-            <span>{counts[color]}</span>
+          <div key={`count-${index}`} className="flex items-center bold">
+            <span className="text-sm color-white">{counts[color]}</span>
             <Image
-              width={20}
+              width={36}
               height={20}
-              src={`/assets/img/games/roulette/${color.toLowerCase()}-count.svg`}
+              src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-count.svg`}
               alt={`${color.toLocaleLowerCase()} count`}
+              className="h-[20px]"
             />
           </div>
         ))}
+      </Box>
+
+      <div className="relative w-full mt-8">
+        <p className="m-0 text-white text-2xl tabular-nums font-thin">
+          {timeLeft}
+          <span className="text-lg">s</span>
+        </p>
+        <div className="relative w-full h-4 bg-gray-main border !border-gray-main shadow rounded overflow-hidden z-[11]">
+          <div
+            className="bg-gold h-full transation-all duration-100"
+            style={{ width: `${timerWidth}%` }}
+          />
+        </div>
+      </div>
+
+      <div className="absolute -bottom-20 w-full flex justify-center items-center z-10">
+        <Image
+          src="/assets/v2/roulette/spinner.svg"
+          alt="roulette-wheel"
+          width={48}
+          height={48}
+        />
       </div>
     </div>
   );

@@ -47,7 +47,7 @@ const Roulette = () => {
         />
       </div>
 
-      <BetContainer />
+      {/* <BetContainer /> */}
     </div>
   );
 };

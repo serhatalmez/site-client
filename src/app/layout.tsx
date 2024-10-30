@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Onest } from "next/font/google";
 import { Header } from "@/components/Header";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
 import "@/styles/_base.scss";
+import "@/app/globals.css";
 
-import { Sidebar } from "@/components/Sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { Modals } from "@/components/Modals";
 import { SiteLoader } from "@/components/SiteLoader/";
@@ -19,7 +21,8 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import Footer from "./footer/page";
 
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
-const montserrat = Montserrat({
+
+const onest = Onest({
   weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-family",
   subsets: ["latin-ext"],
@@ -38,28 +41,37 @@ export default function RootLayout({
   return (
     <html lang="en">
       <SocketContextProvider>
-        <AppContextProvider fontFamily={montserrat.style.fontFamily}>
+        <AppContextProvider fontFamily={onest.style.fontFamily}>
           <AdminContextProvider>
             <SkinsbackContextProvider>
               <RewardContextProvider>
                 <WalletContextProvider>
                   <ModalContextProvider>
-                    <body className={montserrat.variable}>
+                    <body
+                      className={`${onest.className} w-full h-full bg-dark-main`}
+                      data-mode="dark"
+                    >
                       <RestrictionPage />
                       <Toaster />
                       <Modals />
-                      <div className="layout-container">
-                        <SiteLoader />
-                        <Sidebar />
-                        <Header />
-                      </div>
-                      <div className="router-content">
-                        {children}
-                        <div className="layout-footer">
-                          <Footer />
+                      <SiteLoader />
+                      <SidebarProvider>
+                        <AppSidebar />
+                        <div className="relative w-full min-h-screen overflow-auto">
+                          <div className="sticky top-0 z-50">
+                            <Header />
+                          </div>
+                          <div className="h-[calc(100vh-80)] overflow-auto">
+                            {children}
+                          </div>
+                          <div className="flex justify-center items-center py-8 px-24 bg-dark-secondary">
+                            <SidebarTrigger />
+
+                            <Footer />
+                          </div>
                         </div>
-                      </div>
-                      <IntercomWrapper />
+                        <IntercomWrapper />
+                      </SidebarProvider>
                     </body>
                   </ModalContextProvider>
                 </WalletContextProvider>

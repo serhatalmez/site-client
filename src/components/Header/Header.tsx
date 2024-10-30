@@ -18,10 +18,11 @@ import { commafy } from "@/utils/commafy";
 
 import "@/components/Header/Header.scss";
 import { FaPlus } from "react-icons/fa";
+import { LogoArea } from "../app-sidebar/LogoArea";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, showSidebar, setShowSidebar } = useAppContext();
+  const { me } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
@@ -29,10 +30,6 @@ const Header = () => {
 
   const toggleMenu = () => {
     setShowTopMenu(!showTopMenu);
-  };
-
-  const toggleSidebar = () => {
-    setShowSidebar(!showSidebar);
   };
 
   const activeGame = games.find((game) =>
@@ -52,7 +49,14 @@ const Header = () => {
   };
 
   return (
-    <header className={`header ${showTopMenu ? "show" : ""}`}>
+    <header className="flex bg-dark-main">
+      {/* <div
+        style={{
+          width: `${CHAT_WIDTH}px`,
+        }}
+      >
+        <LogoArea />
+      </div> */}
       <div className="mobile-only">
         <div className="logo">
           <Image
@@ -79,7 +83,8 @@ const Header = () => {
             >
               {commafy(me.wallet?.balance)}
             </span>
-            <div className="header-plus-button"
+            <div
+              className="header-plus-button"
               onClick={() => {
                 toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
               }}
@@ -132,69 +137,35 @@ const Header = () => {
           </svg>
         </div>
 
-        <div className="bottom-area">
-          <ul className="nav">
-            <Link href="/affiliates">
-              <li onClick={() => setShowTopMenu(false)}>AFFILIATES</li>
-            </Link>
-            <Link href="/rewards">
-              <li onClick={() => setShowTopMenu(false)}>REWARDS</li>
-            </Link>
-            <a
-              onClick={() => {
-                toggleModal(EModalType.REDEEM_AFFILIATE, "open");
-              }}
-            >
-              <li className="color-green">REDEEM CODE</li>
-            </a>
-            <Link href="/leaderboard">
-              <li onClick={() => setShowTopMenu(false)}>LEADERBOARD</li>
-            </Link>
-          </ul>
-          <ul className="nav">
-            <Link href="/tos">
-              <li onClick={() => setShowTopMenu(false)}>TOS</li>
-            </Link>
-            <Link href="/privacy-policy">
-              <li onClick={() => setShowTopMenu(false)}>PRIVACY POLICY</li>
-            </Link>
-            <Link href="/faq">
-              <li onClick={() => setShowTopMenu(false)}>FAQ</li>
-            </Link>
-            <Link href="/provably-fair">
-              <li onClick={() => setShowTopMenu(false)}>PROVABLY FAIR</li>
-            </Link>
-            <a onClick={() => navigateTo("https://discord.gg/wdkQZ5EkaG")}>
-              <li>SUPPORT</li>
-            </a>
-          </ul>
-        </div>
-
-        <div className="top-area">
-          <div className="gamemodes">
-            {games.map((game, index) => (
-              <div
-                key={`gamemode-${index}`}
-                className={`gamemode ${activeGame === game.name ? "gamemode-active" : ""
-                  }`}
-                onClick={() => {
-                  onSelectGame(game);
-                  setShowTopMenu(false);
-                }}
-              >
+        <div className="top-area pl-12 border-b border-gray-main">
+          <div className="flex gap-12">
+            <LogoArea />
+            <div className="gamemodes">
+              {games.map((game, index) => (
                 <div
-                  className="glow"
-                  style={{
-                    opacity: activeGame === game.name ? 1 : 0,
+                  key={`gamemode-${index}`}
+                  className={`gamemode ${
+                    activeGame === game.name ? "gamemode-active" : ""
+                  }`}
+                  onClick={() => {
+                    onSelectGame(game);
+                    setShowTopMenu(false);
                   }}
-                ></div>
+                >
+                  <div
+                    className="glow"
+                    style={{
+                      opacity: activeGame === game.name ? 1 : 0,
+                    }}
+                  ></div>
 
-                <div className="gamemode-icon">
-                  <game.icon />
+                  <div className="gamemode-icon">
+                    <game.icon />
+                  </div>
+                  <span>{game.name}</span>
                 </div>
-                <span>{game.name}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           <div className="cashier-area">

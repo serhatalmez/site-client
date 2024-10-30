@@ -5,9 +5,9 @@ import { motion, useAnimation } from "framer-motion";
 import Image from "next/image";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 
-import "@/app/roulette/components/Game/Game.scss";
 import { useAppContext } from "@/contexts/AppContext";
-import { numberToColor } from "@/utils/numberToColor";
+import { numberToBgColor, numberToColor } from "@/utils/numberToColor";
+import { twMerge } from "tailwind-merge";
 
 const Game = () => {
   const { round, history, startingAt } = useRouletteContext();
@@ -89,12 +89,10 @@ const Game = () => {
 
   return (
     <div className="scoped-class-games-roulette-game">
-      <div className="spinner-container">
-        <div className="spinner-items" id="spinner">
-          <div className="faded-top-border"></div>
-          <div className="faded-bot-border"></div>
+      <div className="relative h-[142px] w-full whitespace-nowrap">
+        <div className="flex items-center justify-center overflow-hidden">
           <motion.div
-            className="spinner-holder"
+            className="flex items-center w-0 h-full translate-x-[-1674px]"
             animate={controls}
             initial={{ x: -initialPosition }}
           >
@@ -103,17 +101,19 @@ const Game = () => {
                 {spinnerIndexes.map((number) => (
                   <div
                     key={`spinner-el${number}`}
-                    className={`spinner-item spinner-el-${numberToColor(
-                      number
-                    )}`}
+                    className={twMerge(
+                      "w-[94px] h-[112px] relative inline-block mx-[7px] my-[15px] rounded",
+                      numberToBgColor(number)
+                    )}
                   >
                     <Image
-                      width={94}
-                      height={94}
-                      src={`/assets/img/games/roulette/${numberToColor(
+                      width={48}
+                      height={48}
+                      src={`/assets/v2/roulette/${numberToColor(
                         number
-                      )}-inner.svg`}
+                      )}-icon.svg`}
                       alt={`${numberToColor(number)} inner`}
+                      className="w-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                     />
                   </div>
                 ))}
@@ -122,9 +122,8 @@ const Game = () => {
           </motion.div>
         </div>
 
-        <div className="gradient-left"></div>
-        <div className="gradient-right"></div>
-        <div className="pointer"></div>
+        <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient left-0"></div>
+        <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient right-0 scale-x-[-1]"></div>
       </div>
     </div>
   );

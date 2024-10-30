@@ -47,7 +47,6 @@ const AppContextProvider = ({
   );
 
   const [me, setMe] = useState<IUser | null>(null);
-  const [showSidebar, setShowSidebar] = useState<boolean>(false);
   const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
   const [sounds, setSounds] = useState<Record<string, HTMLAudioElement>>({});
   const [volume, setVolume] = useState<number>(
@@ -255,9 +254,7 @@ const AppContextProvider = ({
     <AppContext.Provider
       value={{
         me,
-        showSidebar,
         isSiteLoading,
-        setShowSidebar,
         fontFamily,
         isStaff,
         setUserSettings,

@@ -4,7 +4,6 @@ import { LevelInfo } from "@/types/Level";
 
 interface IAppContextProps {
   me: IUser | null;
-  showSidebar: boolean;
   isSiteLoading: boolean;
   volume: number;
   fontFamily: string;
@@ -12,7 +11,6 @@ interface IAppContextProps {
   isMobile: boolean;
   isOwner: boolean;
   getServerTime: () => number;
-  setShowSidebar: (show: boolean) => void;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
   enableTwoFactor: () => Promise<IEnableTwoFactor | undefined>;

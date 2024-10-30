@@ -1,6 +1,7 @@
 import React, { ReactNode } from "react";
 
 import "@/components/Button/Button.scss";
+import { twMerge } from "tailwind-merge";
 
 const Button = ({
   type,
@@ -16,9 +17,12 @@ const Button = ({
   return (
     <button
       type={buttonType ? buttonType : "button"}
-      className={`button ${disabled ? "disabled" : ""} ${type ? type : ""} ${
-        size ? size : ""
-      }${className ? ` ${className}` : ""}`}
+      className={twMerge(
+        "flex items-center font-light justify-center rounded-sm bg-gray-secondary border !border-gray-main text-white/50 px-3",
+        type && `button-${type}`,
+        size && `button-${size}`,
+        className
+      )}
       onClick={onClick && !disabled ? onClick : undefined}
     >
       {icon && icon}

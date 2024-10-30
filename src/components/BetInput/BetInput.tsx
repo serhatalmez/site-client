@@ -5,8 +5,9 @@ import { useState, useRef, useEffect } from "react";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "@/components/Button";
-
-import "@/components/BetInput/BetInput.scss";
+import { Box } from "@/components/Box";
+import { twMerge } from "tailwind-merge";
+import { Coin } from "../Coin";
 
 const BetInput = ({
   type,
@@ -25,7 +26,7 @@ const BetInput = ({
 
   const { me, isMobile } = useAppContext();
   const balance = me?.wallet.balance || 0.0;
-  const [displayBetAmount, setDisplayBetAmount] = useState<string>("");
+  const [displayBetAmount, setDisplayBetAmount] = useState<string>("0.00");
   // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";
   // Ensure two decimal places
   const inputRef = useRef<HTMLInputElement>(null);
@@ -43,7 +44,7 @@ const BetInput = ({
     // }
     // Handle the case where the input is empty
     if (value === "") {
-      setDisplayBetAmount("");
+      setDisplayBetAmount("0.00");
       return;
     }
 
@@ -174,39 +175,30 @@ const BetInput = ({
   const halfAmount = betAmount / 2;
 
   return (
-    <div
-      className={`input-group gradient-border scoped-class-common-input-betinput ${type}`}
-    >
+    <Box className={twMerge("flex rounded-lg h-12")}>
       {type !== "no-label" && (
-        <div className="input-container">
-          <div
-            className={`bet-label ${type === "label" ? "absolute-label" : ""}`}
-          >
+        <div className="flex w-full">
+          <div className="flex items-center font-light justify-center text-sm px-4 py-2 bg-gray-secondary h-full rounded-lg text-white border !border-gray-main">
             {isMobile && type === "inside_label" ? "Bet" : "Bet Amount"}
           </div>
-          <div className="bet-input">
-            <Image
-              width={16}
-              height={16}
-              src="/assets/img/app/chips.svg"
-              alt="Chips"
-            />
+          <div className="flex items-center gap-2 pl-4">
+            <Coin size="sm" />
             <input
               type="text"
+              className="text-gold"
               onChange={handleInput}
               onKeyDown={handleKeyDown}
-              value={displayBetAmount} // Reflects the exact input string
+              value={displayBetAmount}
               ref={inputRef}
-              placeholder="Amount"
             />
           </div>
         </div>
       )}
-      <div className="buttons">
+      <div className="flex gap-2">
         {!disableExtraButtons && (
-          <div className="extra-buttons button-margin">
+          <div className="flex gap-2">
             <Button className="clear-button" onClick={clear}>
-              <span>CLEAR</span>
+              <span>Clear</span>
             </Button>
             <div className="splitter"></div>
             {[0.1, 0.5, 1, 5, 10].map((amount) => (
@@ -244,7 +236,7 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>X2</span>
+              <span>x2</span>
             </Button>
             <Button
               onClick={() => {
@@ -253,19 +245,19 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>MAX</span>
+              <span>Max</span>
             </Button>
           </>
         ) : onlyClear ? (
           <div className="plinko-bet-options">
             <Button onClick={clear}>
-              <span>CLEAR</span>
+              <span>Clear</span>
             </Button>
           </div>
         ) : plinkoButtons ? (
           <div className="plinko-bet-options">
             <Button type="bet-option" className="clear-button" onClick={clear}>
-              <span>CLEAR</span>
+              <span>Clear</span>
             </Button>
             <div className="splitter"></div>
             {[1, 10].map((amount) => (
@@ -296,7 +288,7 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>X2</span>
+              <span>xx2</span>
             </Button>
             <Button
               type="bet-option-plinko"
@@ -306,7 +298,7 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>MAX</span>
+              <span>Max</span>
             </Button>
           </div>
         ) : onlyButtons ? (
@@ -338,7 +330,7 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>X2</span>
+              <span>x2</span>
             </Button>
             <Button
               className="button-margin"
@@ -348,7 +340,7 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>MAX</span>
+              <span>Max</span>
             </Button>
           </div>
         ) : (
@@ -369,7 +361,7 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>X2</span>
+              <span>x2</span>
             </Button>
             <Button
               className="button-margin"
@@ -379,12 +371,12 @@ const BetInput = ({
                 doEmitButton();
               }}
             >
-              <span>MAX</span>
+              <span>Max</span>
             </Button>
           </>
         )}
       </div>
-    </div>
+    </Box>
   );
 };
 
