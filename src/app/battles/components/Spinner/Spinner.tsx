@@ -43,6 +43,7 @@ type ISpinnerProps = {
   goldenSpin?: boolean;
   drops?: ICaseSkin[];
   type?: string;
+  versus?: () => string;
   amountWon?: (id: string) => number | undefined;
 };
 
@@ -67,6 +68,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   useIsEnded,
   drops,
   type,
+  versus,
   amountWon,
 }) => {
   const goldDummyItem: ICaseSkin = {
@@ -225,6 +227,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useRoundDuration, currentRound]);
 
+
   useEffect(() => {
     setGeneratedItems(useGenerateItems || []);
     // if (useRoundDuration === 20000 && useSpinnerElapsedTime <= 10000) {
@@ -330,16 +333,24 @@ const Spinner: React.FC<ISpinnerProps> = ({
     let wonacc = 0;
 
     drops.forEach((drop, index) => {
-      if (
-        index - 1 <
-        ((useIsEnded ? drops.length : currentCrate) as unknown as number)
-      ) {
+      if (index - 1 < (useIsEnded ? drops.length : currentRound)) {
         wonacc += drop.price;
       }
     });
     return [wonacc.toFixed(2)];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCrate, user, useIsEnded]);
+
+  useEffect(() => {
+    console.log(
+      "checking",
+      useIsEnded,
+      state,
+      amountWon && user && amountWon(user.id),
+      user && "true",
+      seat
+    );
+  }, [useIsEnded, state, amountWon, user]);
 
   return (
     <div
@@ -352,6 +363,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               : "won-spinner"
             : ""
       }`}
+      style={{ order: ` ${versus && versus() === '2vs2' && (user?.seat === 0 ? 0 : user?.seat === 1 ? 2 : user?.seat === 2 ? 1 : user?.seat === 3 && 3)}`}}
       ref={scope}
     >
       {type !== "normal" && (
@@ -363,7 +375,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
           <Avatar user={user as IBattleUser} total_won={won.toString()} />
         </div>
       )}
+
       <div className="spinner-mask">
+
         <div className="spinner-selector"></div>
         <div className="spinner-selector flipped"></div>
 
