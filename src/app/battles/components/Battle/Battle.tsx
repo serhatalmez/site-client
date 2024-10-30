@@ -252,6 +252,17 @@ const Battle = ({ id }: { id: string }) => {
     return amount as number;
   };
 
+  const usersWithSlots = Array.from(
+      { length: useSlots || 0 },
+      (_, index) => battle && battle.users.find(user => user.seat === index) || { id: `empty-${index}`, seat: index }
+  ).sort((a, b) => {
+    if (versus() === "2vs2") {
+      const order = [0, 2, 1, 3];
+      return order.indexOf(a.seat as number) - order.indexOf(b.seat as number);
+    }
+    return a.seat && b.seat ? a.seat - b.seat : 0;
+  }) as IBattleUser[];
+
   return (
       <div className="battle">
         {/*Header */}
@@ -381,31 +392,48 @@ const Battle = ({ id }: { id: string }) => {
                 eosBlockId={battle ? battle.eosBlockId : null}
                 MULTIPLIER={MULTIPLIER}
                 winners={battle.winners}
+                usersWithSlots={usersWithSlots}
                 versus={versus}
             />
         )}
         {/*Drops*/}
         <div className={`drops-container drops-${useSlots}`}>
-          {useFilledDrops &&
-              battle &&
-              useTotalRounds &&
-              Array.from({length: useSlots || 0}).map((_, index) => {
-                const user = battle.users.find(user => user.seat === index) || {id: `empty-${index}`, seat: index};
-                return (
-                    <React.Fragment key={`drop-section-${index}`}>
-                      <Drops
-                          user={user as IBattleUser}
-                          drops={useFilledDrops[index] as ICaseSkin[] || []}
-                          total_rounds={useTotalRounds}
-                          currentCrate={currentRound - 1}
-                          ended={isEnded}
-                          seat={index}
-                          versus={versus}
-                          amountWon={amountWon}
-                      />
-                    </React.Fragment>
-                );
-              })}
+          {/*{useFilledDrops &&*/}
+          {/*    battle &&*/}
+          {/*    useTotalRounds &&*/}
+          {/*    Array.from({length: useSlots || 0}).map((_, index) => {*/}
+          {/*      const user = battle.users.find(user => user.seat === index) || {id: `empty-${index}`, seat: index};*/}
+          {/*      return (*/}
+          {/*          <React.Fragment key={`drop-section-${index}`}>*/}
+          {/*            <Drops*/}
+          {/*                user={user as IBattleUser}*/}
+          {/*                drops={useFilledDrops[index] as ICaseSkin[] || []}*/}
+          {/*                total_rounds={useTotalRounds}*/}
+          {/*                currentCrate={currentRound - 1}*/}
+          {/*                ended={isEnded}*/}
+          {/*                seat={index}*/}
+          {/*                versus={versus}*/}
+          {/*                amountWon={amountWon}*/}
+          {/*            />*/}
+          {/*          </React.Fragment>*/}
+          {/*      );*/}
+          {/*    })}*/}
+          {
+            usersWithSlots.map((user, index) => (
+                <React.Fragment key={`drop-section-${index}`}>
+                  <Drops
+                      user={user}
+                      drops={useFilledDrops ? useFilledDrops[index] : []}
+                      total_rounds={useTotalRounds as number}
+                      currentCrate={currentRound - 1}
+                      ended={isEnded}
+                      seat={user.seat as number}
+                      amountWon={amountWon}
+                      versus={versus}
+                  />
+                </React.Fragment>
+            ))
+          }
         </div>
 
       </div>
