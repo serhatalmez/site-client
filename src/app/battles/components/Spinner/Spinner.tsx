@@ -333,7 +333,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     let wonacc = 0;
 
     drops.forEach((drop, index) => {
-      if (index - 1 < (useIsEnded ? drops.length : currentRound)) {
+      if (index - 1 < (useIsEnded ? drops.length : currentRound - 1)) {
         wonacc += drop.price;
       }
     });
