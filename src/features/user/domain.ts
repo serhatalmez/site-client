@@ -12,7 +12,7 @@ const logout = async () => {
   return (await api.post<APIResponse<null>>("auth/logout")).data;
 };
 
-const setSettinngs = async (settings: ISetSettings) => {
+const setSettings = async (settings: ISetSettings) => {
   return (await api.patch<APIResponse<IUser>>("user/settings", settings)).data;
 };
 
@@ -50,7 +50,7 @@ const selfBan = async (duration: number) => {
 export {
   getMe,
   logout,
-  setSettinngs,
+  setSettings,
   affiliateUse,
   enableTwoFactor,
   verifyTwoFactor,

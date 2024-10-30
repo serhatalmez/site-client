@@ -10,8 +10,8 @@ import { useAppContext } from "@/contexts/AppContext";
 import { numberToColor } from "@/utils/numberToColor";
 
 const Game = () => {
-  const { round, history, startingIn } = useRouletteContext();
-  const { playSound } = useAppContext();
+  const { round, history, startingAt } = useRouletteContext();
+  const { playSound, getServerTime } = useAppContext();
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
@@ -24,18 +24,18 @@ const Game = () => {
     setInitialPosition(
       15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54
     );
-
     const resultIndex = spinnerIndexes.indexOf(roll);
     const distance = 75 * 108 + resultIndex * 108 + 54;
+    const elapsedTime = (getServerTime() - startingAt) / 1000;
 
-    const progress = Math.min(startingIn / duration, 1);
+    const progress = Math.min(elapsedTime / duration, 1);
 
     const initialX = -(distance * progress) - 15 * 108;
     const randomOffset = Math.floor(Math.random() * 108) - 54;
 
     // Set initial position before animation starts
     controls.set({ x: initialX });
-    const remainingDuration = Math.max(duration - startingIn, 0);
+    const remainingDuration = Math.max(duration - elapsedTime, 0);
     let oldPosition: number = 0;
 
     // Start animation

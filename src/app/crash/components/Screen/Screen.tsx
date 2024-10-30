@@ -18,7 +18,7 @@ interface GameData {
 
 const CrashGameScreen = () => {
   const { round, startingAt } = useCrashContext();
-  const { me, playSound, isMobile } = useAppContext();
+  const { me, playSound, getServerTime } = useAppContext();
 
   const [timeLeft, setTimeLeft] = useState<string>("10.00");
   const [screenSizes, setScreenSizes] = useState({ width: 0, height: 0 });
@@ -56,9 +56,7 @@ const CrashGameScreen = () => {
 
   useEffect(() => {
     const updateTimer = () => {
-      const currentTime = Date.now();
-
-      let diff = startingAt - currentTime;
+      let diff = startingAt - getServerTime();
       if (diff < 0) diff = 0;
 
       setTimeLeft((diff / 1000).toFixed(2));
@@ -87,7 +85,7 @@ const CrashGameScreen = () => {
 
   const startIfRolling = () => {
     if (round.state !== "ROLLING") return;
-    const elapsed = Date.now() - startingAt;
+    const elapsed = getServerTime() - startingAt;
     startRolling(round.id, elapsed);
   };
 
