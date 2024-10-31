@@ -45,7 +45,14 @@ const Game = ({
   versus,
 }: IGameProps) => {
   const { me } = useAppContext();
-  const { getCases, setSelectedCases, getBattle, setIsPrivate, setSelectedMode, setSelectedVersus } = useBattleContext();
+  const {
+    getCases,
+    setSelectedCases,
+    getBattle,
+    setIsPrivate,
+    setSelectedMode,
+    setSelectedVersus,
+  } = useBattleContext();
   const router = useRouter();
 
   const userItems = useMemo(() => {
@@ -68,11 +75,9 @@ const Game = ({
     price: 0,
   };
 
-
   useEffect(() => {
     console.log("usersWithSlots", usersWithSlots);
   }, [usersWithSlots]);
-
 
   const getDrops = (index: number) => {
     return drops[index][currentRound];
