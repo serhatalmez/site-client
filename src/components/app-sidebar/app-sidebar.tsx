@@ -13,6 +13,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "../ui/button";
 
+import Image from "next/image";
+import Icons from "@/constants/icons";
+
 // Menu items.
 const items = [
   {
@@ -46,11 +49,14 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex w-full justify-between gap-4">
-          <Button className="w-full" shadow>
-            Games
+        <div className="flex justify-between gap-2.5 py-3 px-2">
+          <Button size="icon" variant={"secondary"}>
+            <Icons.Sidebar />
           </Button>
-          <Button>Chat</Button>
+          <div className="w-full flex justify-between gap-1.5">
+            <Button shadow gradientBorder>Games</Button>
+            <Button className="w-full" variant="secondary">Events</Button>
+          </div>
         </div>
       </SidebarHeader>
       <SidebarContent>
