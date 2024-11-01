@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ICrashBet } from "@/features/crash/types";
 import { Button } from "@/components/Button";
 import { BetItem } from "@/components/BetItem/BetItem"; // Assume this is your BetItem component
@@ -18,6 +18,21 @@ const CrashGameBets = () => {
     useCrashContext();
   const { me, isMobile } = useAppContext();
   const [autoCashOutText, setAutoCashOutText] = useState("");
+  const [userHasBet, setUserHasBet] = useState(false);
+  const [userBet, setUserBet] = useState<ICrashBet | undefined>(undefined);
+
+  useEffect(() => {
+    if (me) {
+      setUserHasBet(
+        Boolean(round.bets[me.isAnon ? generateSha256Hash(me.id) : me.id])
+      );
+
+      setUserBet(round.bets[me.isAnon ? generateSha256Hash(me.id) : me.id]);
+    } else {
+      setUserHasBet(false);
+      setUserBet(undefined);
+    }
+  }, [me, round]);
 
   const bets = Object.keys(round.bets)
     .reduce((arr: ICrashBet[], key: string) => {
@@ -38,24 +53,17 @@ const CrashGameBets = () => {
       return sum;
     }, 0);
 
-  const userHasBet = () => (me ? round.bets[me.id] : false);
-
-  const getUserBet = (): ICrashBet | undefined => {
-    return me ? round.bets[me.id] : undefined;
-  };
-
   const cashOut = async () => {
     await cashOutBet();
   };
+
   return (
     <div className="scoped-class-pages-games-crash-game-bets">
       {isMobile && <CrashHistory />}
       <div className={`betting-container`}>
         <div
           className={
-            round.state !== "PREPARATION" && userHasBet()
-              ? `disable-clicks`
-              : ""
+            round.state !== "PREPARATION" && userHasBet ? `disable-clicks` : ""
           }
         >
           <BetInput
@@ -69,9 +77,7 @@ const CrashGameBets = () => {
 
         <div
           className={`${
-            round.state !== "PREPARATION" && userHasBet()
-              ? "disable-clicks"
-              : ""
+            round.state !== "PREPARATION" && userHasBet ? "disable-clicks" : ""
           } auto-cashout input-group gradient-border mt-4`}
         >
           <label className="gradient-border">Auto-Cashout</label>
@@ -103,7 +109,7 @@ const CrashGameBets = () => {
           </div>
         </div>
 
-        {round.state !== "ROLLING" || !userHasBet() ? (
+        {round.state !== "ROLLING" || !userHasBet ? (
           <Button
             className={`bet-place-cash-button`}
             onClick={placeBet}
@@ -114,10 +120,10 @@ const CrashGameBets = () => {
         ) : (
           <Button
             onClick={cashOut}
-            disabled={getUserBet()?.cashedOutAt !== undefined ? true : false}
+            disabled={userBet?.cashedOutAt !== undefined ? true : false}
             className={`bet-place-cash-button`}
           >
-            {getUserBet() && !getUserBet()?.cashedOutAt ? (
+            {userBet && !userBet?.cashedOutAt ? (
               <span className="gradient-primary ffont">
                 CASH OUT
                 <Image
@@ -127,13 +133,13 @@ const CrashGameBets = () => {
                   alt="Chips"
                 />
                 <span>
-                  {(
-                    (getUserBet()?.amount ?? 0) * round.currentMultiplier
-                  ).toFixed(2)}
+                  {((userBet?.amount ?? 0) * round.currentMultiplier).toFixed(
+                    2
+                  )}
                 </span>
               </span>
             ) : (
-              <span>CASHED OUT AT {getUserBet()?.cashedOutAt}x</span>
+              <span>CASHED OUT AT {userBet?.cashedOutAt}x</span>
             )}
           </Button>
         )}
