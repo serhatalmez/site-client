@@ -1,3 +1,4 @@
+import coin from "../assets/icons/coin.svg";
 import sidebar from "../assets/icons/sidebar.svg";
 import battles_white from "../assets/icons/battles_white.svg";
 import battles_gold from "../assets/icons/battles_gold.svg";
@@ -25,6 +26,7 @@ import crash_white from "../assets/icons/crash_white.svg";
 import crash_gold from "../assets/icons/crash_gold.svg";
 
 const Icons = {
+  Coin: coin,
   Sidebar: sidebar,
   BattlesWhite: battles_white,
   BattlesGold: battles_gold,

@@ -28,7 +28,7 @@ const Cart = () => {
         </div>
         <div className="total-price">
           <Image
-            src="/assets/img/app/chips.svg"
+            src="/assets/img/app/coin.svg"
             alt="Chips"
             width={16}
             height={16}

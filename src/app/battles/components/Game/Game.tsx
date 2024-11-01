@@ -44,7 +44,14 @@ const Game = ({
   versus,
 }: IGameProps) => {
   const { me } = useAppContext();
-  const { getCases, setSelectedCases, getBattle, setIsPrivate, setSelectedMode, setSelectedVersus } = useBattleContext();
+  const {
+    getCases,
+    setSelectedCases,
+    getBattle,
+    setIsPrivate,
+    setSelectedMode,
+    setSelectedVersus,
+  } = useBattleContext();
   const router = useRouter();
 
   const userItems = useMemo(() => {
@@ -115,7 +122,7 @@ const Game = ({
           >
             CREATE SAME
             {/* <Image
-              src={"/assets/img/app/chips.svg"}
+              src={"/assets/img/app/coin.svg"}
               width={16}
               height={16}
               alt="coins"
@@ -147,8 +154,9 @@ const Game = ({
         </React.Fragment>
       ))}
       <Image
-        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${versus() === "2vs2" ? 5 : slots
-          }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
+        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
+          versus() === "2vs2" ? 5 : slots
+        }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
         alt="Seperator"
         className="spinner-seperator"
         width={327}

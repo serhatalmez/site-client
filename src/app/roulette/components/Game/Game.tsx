@@ -102,7 +102,7 @@ const Game = () => {
                   <div
                     key={`spinner-el${number}`}
                     className={twMerge(
-                      "w-[94px] h-[112px] relative inline-block mx-[7px] my-[15px] rounded",
+                      "h-[112px] aspect-square relative inline-block mx-[7px] my-[15px] rounded",
                       numberToBgColor(number)
                     )}
                   >

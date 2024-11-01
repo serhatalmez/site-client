@@ -24,7 +24,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             <Image
               width={14}
               height={14}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />{" "}
             {statistics.rewardsClaimed.toFixed(2)}
@@ -40,7 +40,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             <Image
               width={14}
               height={14}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />{" "}
             {statistics.affiliateRevenue.toFixed(2)}
@@ -54,7 +54,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             <Image
               width={14}
               height={14}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />{" "}
             {statistics.totalDeposited.toFixed(2)}
@@ -66,7 +66,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             <Image
               width={14}
               height={14}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />{" "}
             {statistics.biggestWin.toFixed(2)}
@@ -78,7 +78,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             <Image
               width={14}
               height={14}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />{" "}
             {statistics.totalWagered.toFixed(2)}
@@ -90,7 +90,7 @@ const Statistics: React.FC<StatisticsProps> = ({ currentRankname }) => {
             <Image
               width={14}
               height={14}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />{" "}
             {statistics.affiliateClaims.toFixed(2)}

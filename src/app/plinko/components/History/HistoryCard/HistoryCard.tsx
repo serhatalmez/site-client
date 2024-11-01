@@ -13,12 +13,11 @@ const HistoryCard = ({
   amount: number;
 }) => {
   return (
-    <div className="card-horizontal"
-      style={
-        {
-          background: `linear-gradient(270deg, ${plinkoPayoutToColor(multiplier, 1)}3b 0%,  ${plinkoPayoutToColor(multiplier, 1)}00 100%), linear-gradient(270deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.04) 100%)`,
-        }
-      }
+    <div
+      className="card-horizontal"
+      style={{
+        background: `linear-gradient(270deg, ${plinkoPayoutToColor(multiplier, 1)}3b 0%,  ${plinkoPayoutToColor(multiplier, 1)}00 100%), linear-gradient(270deg, rgba(255, 255, 255, 0.0) 0%, rgba(255, 255, 255, 0.04) 100%)`,
+      }}
     >
       <div
         style={{
@@ -46,15 +45,14 @@ const HistoryCard = ({
       <div
         className="multiplier-section-horizontal"
         style={{
-          color: plinkoPayoutToColor(multiplier, 1)
+          color: plinkoPayoutToColor(multiplier, 1),
         }}
       >
-        <div className="multiplier-text"
-          style={
-            {
-              background: plinkoPayoutToColor(multiplier, 0),
-            }
-          }
+        <div
+          className="multiplier-text"
+          style={{
+            background: plinkoPayoutToColor(multiplier, 0),
+          }}
         >
           {multiplier.toFixed(2)}X
         </div>
@@ -63,7 +61,7 @@ const HistoryCard = ({
       <div className="price-section-horizontal">
         {amount.toFixed(2)}
         <Image
-          src="/assets/img/app/chips.svg"
+          src="/assets/img/app/coin.svg"
           alt=""
           width={16}
           height={16}

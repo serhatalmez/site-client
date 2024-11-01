@@ -12,9 +12,9 @@ import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
 
 import "@/app/battles/create/components/CreationCase/CreationCase.scss";
-import {useModalContext} from "@/contexts/ModalContext";
-import {EModalType} from "@/contexts/ModalContext/constants";
-import {commafy} from "@/utils/commafy";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { commafy } from "@/utils/commafy";
 
 const CreationCase = ({
   imageUrl,
@@ -34,16 +34,23 @@ const CreationCase = ({
 
   const handleInspector = () => {
     toggleModal(EModalType.CASE_INSPECTOR, "open", {
-      crate: { imageUrl, price, name, type, ...props, items: skins.map(item => ({
+      crate: {
+        imageUrl,
+        price,
+        name,
+        type,
+        ...props,
+        items: skins.map((item) => ({
           id: item.skin.id,
           name: item.skin.name,
           imageUrl: item.skin.imageUrl,
           odds: item.odds,
           price: item.price,
           ticketEnd: item.ticketEnd,
-          ticketStart: item.ticketStart
-        })) },
-      previous: "CREATE"
+          ticketStart: item.ticketStart,
+        })),
+      },
+      previous: "CREATE",
     });
   };
 
@@ -82,7 +89,7 @@ const CreationCase = ({
         <span>{name}</span>
         <span className="gradient-primary price">
           <Image
-            src="/assets/img/app/chips.svg"
+            src="/assets/img/app/coin.svg"
             alt="chips"
             width={16}
             height={16}
@@ -99,7 +106,7 @@ const CreationCase = ({
               addCase({
                 ...{ imageUrl, price, name, type, ...props },
                 amount: 1,
-                skins: skins
+                skins: skins,
               });
             }}
           >

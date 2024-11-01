@@ -69,7 +69,7 @@ const CashierTransactionTable: React.FC = () => {
                   <Image
                     width={16}
                     height={16}
-                    src="/assets/img/app/chips.svg"
+                    src="/assets/img/app/coin.svg"
                     alt="Chips"
                   />
                   <span>{(transaction.amount ?? 0).toFixed(2)}</span>

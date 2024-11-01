@@ -2,7 +2,7 @@ import React from "react";
 import "./Avatar.scss";
 import { IBattleUser } from "@/features/battles/types";
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/chips.svg";
+import ChipsIcon from "@/assets/icons/coin.svg";
 import Loader from "@/app/battles/components/Loader/Loader";
 
 interface AvatarProps {
@@ -20,18 +20,20 @@ const Avatar: React.FC<AvatarProps> = ({ user, type, total_won }) => {
         <>
           <div>
             <div className="scoped-avatar">
-              {user ? user.id.includes('bot') ? (
+              {user ? (
+                user.id.includes("bot") ? (
                   <div>BOT</div>
-              ) : (
+                ) : (
                   <Image
-                      src={user.avatar}
-                      alt="Avatar"
-                      className="avatar"
-                      width={32}
-                      height={32}
+                    src={user.avatar}
+                    alt="Avatar"
+                    className="avatar"
+                    width={32}
+                    height={32}
                   />
+                )
               ) : (
-                  <Loader type="list" />
+                <Loader type="list" />
               )}
               {/*<Image*/}
               {/*  src={user.avatar ? user.avatar : ""}*/}

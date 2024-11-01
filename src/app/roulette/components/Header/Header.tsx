@@ -48,9 +48,10 @@ const Header = () => {
   };
 
   const rollToBgColor = (roll: number): string => {
-    if (roll >= 1 && roll <= 7) return "bg-white-card";
-    else if (roll >= 8 && roll <= 14) return "bg-dark-card";
-    else return "bg-gold-card";
+    if (roll >= 1 && roll <= 7) return "bg-white-card border";
+    else if (roll >= 8 && roll <= 14)
+      return "bg-dark-card border !border-gray-main";
+    else return "bg-gold-card border border border-gold-main";
   };
 
   return (
@@ -60,7 +61,7 @@ const Header = () => {
           <div
             key={`entry-${index}`}
             className={twMerge(
-              "flex items-center justify-center brightness-[0.6] w-8 h-10 rounded-sm",
+              "flex items-center justify-center brightness-[0.6] w-8 h-8 rounded-sm",
               rollToBgColor(entry),
               index === history.length - 1 && "brightness-[0.9]"
             )}
@@ -94,25 +95,16 @@ const Header = () => {
       </Box>
 
       <div className="relative w-full mt-8">
-        <p className="m-0 text-white text-2xl tabular-nums font-thin">
+        <p className="m-0 mb-1 text-white text-xl tabular-nums font-thin">
           {timeLeft}
           <span className="text-lg">s</span>
         </p>
-        <div className="relative w-full h-4 bg-gray-main border !border-gray-main shadow rounded overflow-hidden z-[11]">
+        <div className="relative w-full h-2 bg-gray-main shadow rounded overflow-hidden z-[11]">
           <div
-            className="bg-gold h-full transation-all duration-100"
+            className="bg-gold-main h-full transation-all duration-50 rounded"
             style={{ width: `${timerWidth}%` }}
           />
         </div>
-      </div>
-
-      <div className="absolute -bottom-20 w-full flex justify-center items-center z-10">
-        <Image
-          src="/assets/v2/roulette/spinner.svg"
-          alt="roulette-wheel"
-          width={48}
-          height={48}
-        />
       </div>
     </div>
   );

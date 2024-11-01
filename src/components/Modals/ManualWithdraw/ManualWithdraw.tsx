@@ -32,16 +32,18 @@ const ManualWithdraw = () => {
           {data?.MANUAL_WITHDRAW?.type === "REQUESTED" && (
             <div>
               <span>
-                You may withdraw any amount without limit, however any withdrawal above
+                You may withdraw any amount without limit, however any
+                withdrawal above
                 <Image
-                  src="/assets/img/app/chips.svg"
+                  src="/assets/img/app/coin.svg"
                   alt="Chips Icon"
                   width={16}
                   height={16}
                   className="chips-icon-manual-withdraw"
                 />
                 <span className="withdrawal-limit-coins">1640</span>
-                will require a member of staff to review your transactions to ensure everything is fine.
+                will require a member of staff to review your transactions to
+                ensure everything is fine.
                 <br />
                 Please allow up to 20 minutes for the withdraw to be processed.
               </span>
@@ -52,13 +54,15 @@ const ManualWithdraw = () => {
               <span>
                 Your request to withdraw
                 <Image
-                  src="/assets/img/app/chips.svg"
+                  src="/assets/img/app/coin.svg"
                   alt="Chips Icon"
                   width={16}
                   height={16}
                   className="chips-icon-manual-withdraw"
                 />
-                <span className="withdrawal-limit-coins">{data?.MANUAL_WITHDRAW?.amount}</span>
+                <span className="withdrawal-limit-coins">
+                  {data?.MANUAL_WITHDRAW?.amount}
+                </span>
                 has been approved.
                 <br />
                 You may now withdraw the some of 6,932.13.
@@ -70,13 +74,15 @@ const ManualWithdraw = () => {
               <span>
                 Your request to withdraw
                 <Image
-                  src="/assets/img/app/chips.svg"
+                  src="/assets/img/app/coin.svg"
                   alt="Chips Icon"
                   width={16}
                   height={16}
                   className="chips-icon-manual-withdraw"
                 />
-                <span className="withdrawal-limit-coins">{data?.MANUAL_WITHDRAW?.amount}</span>
+                <span className="withdrawal-limit-coins">
+                  {data?.MANUAL_WITHDRAW?.amount}
+                </span>
                 has been rejected.
                 <br />
                 You cant fucking launder money in here.
@@ -85,7 +91,9 @@ const ManualWithdraw = () => {
           )}
         </div>
         <div className="button-wrapper">
-          <div className="contact-message">Contact us via support@csgold.bet if you require further assistance.</div>
+          <div className="contact-message">
+            Contact us via support@csgold.bet if you require further assistance.
+          </div>
           <Button
             className="close-mark"
             type="primary"

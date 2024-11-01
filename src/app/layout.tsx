@@ -3,7 +3,6 @@ import { Onest } from "next/font/google";
 import { Header } from "@/components/Header";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
-import "@/styles/_base.scss";
 import "@/app/globals.css";
 
 import { AppSidebar } from "@/components/app-sidebar";
@@ -66,7 +65,6 @@ export default function RootLayout({
                           </div>
                           <div className="flex justify-center items-center py-8 px-24 bg-dark-secondary">
                             <SidebarTrigger />
-
                             <Footer />
                           </div>
                         </div>

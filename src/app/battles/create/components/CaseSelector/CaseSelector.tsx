@@ -28,7 +28,9 @@ const CaseSelector = () => {
   const [nameFilter, setNameFilter] = useState("");
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>("Ascending");
+  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>(
+    "Ascending"
+  );
   const [priceRange, setPriceRange] = useState<string>("All");
   const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
 
@@ -42,7 +44,7 @@ const CaseSelector = () => {
     }
 
     setDisplayedCases(filtered);
-  }, [cases, nameFilter]);  
+  }, [cases, nameFilter]);
 
   useEffect(() => {
     let filtered = [...displayedCases];
@@ -68,11 +70,9 @@ const CaseSelector = () => {
     }
 
     setDisplayedCases(filtered);
-  }, [cases, minPrice, maxPrice]);  
+  }, [cases, minPrice, maxPrice]);
 
-  useEffect(() => {
-    
-  })
+  useEffect(() => {});
 
   const handlePriceRange = (range: string) => {
     setPriceRange(range);
@@ -121,7 +121,7 @@ const CaseSelector = () => {
       );
       // update the amount
       updatedCases[caseIndex].amount = newAmount;
-      
+
       return updatedCases;
     });
   };
@@ -143,7 +143,7 @@ const CaseSelector = () => {
 
       updatedCases[caseIndex].amount = 1;
 
-      return updatedCases
+      return updatedCases;
     });
   };
 
@@ -162,20 +162,20 @@ const CaseSelector = () => {
         setDisplayedCases(cases);
       });
 
-                if (selectedCases.length > 0) {
-                  console.log(selectedCases);
+      if (selectedCases.length > 0) {
+        console.log(selectedCases);
 
-      setTotalCost(
-        selectedCases.reduce(
-          (acc, curr) => acc + curr.price * (curr.amount || 0),
-          0
-        )
-      );
+        setTotalCost(
+          selectedCases.reduce(
+            (acc, curr) => acc + curr.price * (curr.amount || 0),
+            0
+          )
+        );
 
-      setTotalRounds(
-        selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
-      );
-    }
+        setTotalRounds(
+          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
+        );
+      }
     }
   }, [openedModals.CASE_SELECTOR]);
 
@@ -199,7 +199,16 @@ const CaseSelector = () => {
               />
             </div>
             <DropDown
-              options={["All", "500.00+", "250.00 - 500.00", "100.00 - 250.00", "25.00 - 100.00", "10.00 - 25.00", "5.00 - 10.00", "0.50 - 5.00"]}
+              options={[
+                "All",
+                "500.00+",
+                "250.00 - 500.00",
+                "100.00 - 250.00",
+                "25.00 - 100.00",
+                "10.00 - 25.00",
+                "5.00 - 10.00",
+                "0.50 - 5.00",
+              ]}
               placeholder="Price Range"
               onOptionSelected={handlePriceRange}
               showChevron={true}
@@ -210,7 +219,9 @@ const CaseSelector = () => {
             <DropDown
               options={["Ascending", "Descending"]}
               placeholder="Rows"
-              onOptionSelected={(order) => setSortOrder(order as "Ascending" | "Descending")}
+              onOptionSelected={(order) =>
+                setSortOrder(order as "Ascending" | "Descending")
+              }
               showChevron={true}
             >
               {sortOrder}
@@ -227,9 +238,11 @@ const CaseSelector = () => {
               >
                 <CreationCase
                   {...battleCase}
-                  amount={selectedCases.find(
-                    (caseItem) => caseItem.id === battleCase.id
-                  )?.amount}  
+                  amount={
+                    selectedCases.find(
+                      (caseItem) => caseItem.id === battleCase.id
+                    )?.amount
+                  }
                   type={"modal"}
                   updateAmount={(newAmount: number) =>
                     updateAmount(battleCase.id, newAmount)
@@ -247,7 +260,7 @@ const CaseSelector = () => {
               <span>
                 <span className="gradient-primary">
                   <Image
-                    src="/assets/img/app/chips.svg"
+                    src="/assets/img/app/coin.svg"
                     width={16}
                     height={16}
                     alt="coins"

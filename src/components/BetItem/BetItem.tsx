@@ -54,7 +54,7 @@ const BetItem = ({
         <Image
           width={20}
           height={20}
-          src="/assets/img/app/chips.svg"
+          src="/assets/img/app/coin.svg"
           alt="Chips"
         />
       </div>

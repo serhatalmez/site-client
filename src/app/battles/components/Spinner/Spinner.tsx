@@ -16,7 +16,7 @@ import {
   useAnimationControls,
 } from "framer-motion";
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/chips.svg";
+import ChipsIcon from "@/assets/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 import { Button } from "@/components/Button";
 import { useBattleContext } from "@/contexts/BattleContext";
@@ -218,8 +218,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return winning_item?.price >= currentCrate.price * 2
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
-        ? useRoundElapseTime - 10000
-        : 0;
+          ? useRoundElapseTime - 10000
+          : 0;
     }
     return useRoundElapseTime;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -354,10 +354,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
         user && state === "PREPARING"
           ? "won-spinner"
           : useIsEnded
-          ? amountWon && amountWon(user?.id ?? "") === 0
-            ? "lost-spinner"
-            : "won-spinner"
-          : ""
+            ? amountWon && amountWon(user?.id ?? "") === 0
+              ? "lost-spinner"
+              : "won-spinner"
+            : ""
       }`}
       ref={scope}
     >
@@ -486,7 +486,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             <ChipsIcon />
             <AnimatedCounter
               from={0}
-              to={amountWon ? amountWon(user.id) ?? 0 : 0}
+              to={amountWon ? (amountWon(user.id) ?? 0) : 0}
               decimalPlaces={2}
             />
           </span>
@@ -502,10 +502,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
           user && state === "PREPARING"
             ? "spinner-highlight-ready.png"
             : useIsEnded
-            ? amountWon && amountWon(user?.id ?? "") === 0
-              ? "spinner-highlight-lost.png"
-              : "spinner-highlight-ready.png"
-            : "spinner-highlight.png"
+              ? amountWon && amountWon(user?.id ?? "") === 0
+                ? "spinner-highlight-lost.png"
+                : "spinner-highlight-ready.png"
+              : "spinner-highlight.png"
         }`}
         // src={`/assets/img/games/battles/spinner-highlight.png`}
         alt="Spinner Highlight"

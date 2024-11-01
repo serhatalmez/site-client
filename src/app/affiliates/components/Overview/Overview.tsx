@@ -59,7 +59,7 @@ function Overview() {
           <div className="title">TOTAL WAGERED</div>
           <div className="amount">
             <Image
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips Icon"
               width={24}
               height={24}
@@ -84,7 +84,7 @@ function Overview() {
           <div className="title">TOTAL EARNED</div>
           <div className="amount">
             <Image
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips Icon"
               width={24}
               height={24}
@@ -104,7 +104,7 @@ function Overview() {
           <div className="title color-primary">AVAILABLE EARNINGS</div>
           <div className="amount">
             <Image
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips Icon"
               width={24}
               height={24}

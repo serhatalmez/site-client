@@ -66,7 +66,7 @@ const LeaderboardEntryComponent: React.FC<LeaderboardEntryComponentProps> = ({
           </span>
           {!isRaffle && (
             <Image
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Coin"
               className="coin-icon"
               width={20}

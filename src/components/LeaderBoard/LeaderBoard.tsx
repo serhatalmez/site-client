@@ -76,10 +76,10 @@ export default function LeaderBoard() {
             {isTicketScreen
               ? "RAFFLE LEADERBOARD"
               : isRaffle
-              ? "RAFFLE LEADERBOARD"
-              : leaderboard
-              ? (leaderboard as Leaderboard).name.toUpperCase()
-              : "LEADERBOARD"}
+                ? "RAFFLE LEADERBOARD"
+                : leaderboard
+                  ? (leaderboard as Leaderboard).name.toUpperCase()
+                  : "LEADERBOARD"}
           </div>
           {!isRaffle && (
             <div className="switch-container">
@@ -138,7 +138,7 @@ export default function LeaderBoard() {
                       <p className="ticket-info-label">AMOUNT WAGERED</p>
                       <p className="ticket-info-value">
                         <Image
-                          src={"/assets/img/app/chips.svg"}
+                          src={"/assets/img/app/coin.svg"}
                           width={16}
                           height={16}
                           alt="coins"

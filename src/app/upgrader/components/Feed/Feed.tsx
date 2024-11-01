@@ -21,7 +21,7 @@ const UpgraderFeed = () => {
                 <Image
                   width={30}
                   height={30}
-                  src="/assets/img/app/chips.svg"
+                  src="/assets/img/app/coin.svg"
                   alt="chips"
                 />
               </div>

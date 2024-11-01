@@ -6,7 +6,7 @@ import Avatar from "@/app/battles/components/Avatar/Avatar";
 import { Cases } from "@/app/battles/components/Cases";
 import Link from "next/link";
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/chips.svg";
+import ChipsIcon from "@/assets/icons/coin.svg";
 import EyeIcon from "@/assets/icons/eye.svg";
 import { Icons } from "@/constants/icons";
 import { ICaseBattle } from "@/features/battles/types";
@@ -24,10 +24,10 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE
       ? 3
       : battle.playerMode === EBattlePlayerMode.ONE_V_ONE
-      ? 2
-      : battle.playerMode === EBattlePlayerMode.TWO_V_TWO
-      ? 4
-      : 2;
+        ? 2
+        : battle.playerMode === EBattlePlayerMode.TWO_V_TWO
+          ? 4
+          : 2;
 
   useEffect(() => {
     if (!battle || !battle.timestampCreatedAt) return;

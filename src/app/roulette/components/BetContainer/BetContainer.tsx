@@ -115,7 +115,7 @@ const BetContainer = () => {
                       <Image
                         width={12}
                         height={12}
-                        src="/assets/img/app/chips.svg"
+                        src="/assets/img/app/coin.svg"
                         alt="Chips"
                       />
                     </div>
@@ -181,7 +181,7 @@ const BetContainer = () => {
                     <Image
                       width={12}
                       height={12}
-                      src="/assets/img/app/chips.svg"
+                      src="/assets/img/app/coin.svg"
                       alt="Chips"
                     />
                   </div>

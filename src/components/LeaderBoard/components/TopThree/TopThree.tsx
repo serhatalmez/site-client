@@ -61,7 +61,7 @@ const TopThreeNormal = () => {
             <div className="wager-amount">
               WAGERED
               <Image
-                src="/assets/img/app/chips.svg"
+                src="/assets/img/app/coin.svg"
                 alt="Coin"
                 className="coin-icon"
                 width={20}

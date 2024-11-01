@@ -33,9 +33,16 @@ import { useRouter } from "next/navigation";
 
 const CreateBattle = () => {
   const router = useRouter();
-  const { 
-    selectedCases, setSelectedCases, createBattle,
-    selectedVersus, setSelectedVersus, selectedMode, setSelectedMode, isPrivate, setIsPrivate
+  const {
+    selectedCases,
+    setSelectedCases,
+    createBattle,
+    selectedVersus,
+    setSelectedVersus,
+    selectedMode,
+    setSelectedMode,
+    isPrivate,
+    setIsPrivate,
   } = useBattleContext();
   const { toggleModal } = useModalContext();
 
@@ -182,7 +189,7 @@ const CreateBattle = () => {
           <span>
             <span className="gradient-primary">
               <Image
-                src="/assets/img/app/chips.svg"
+                src="/assets/img/app/coin.svg"
                 width={16}
                 height={16}
                 alt="coins"

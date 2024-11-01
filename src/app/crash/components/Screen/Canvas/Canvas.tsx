@@ -366,7 +366,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           if (!isBrowser) return null;
 
           const chipImage = new Image();
-          chipImage.src = "/assets/img/app/chips.svg";
+          chipImage.src = "/assets/img/app/coin.svg";
 
           ctx.drawImage(chipImage, chipX, chipY, chipSize, chipSize);
 

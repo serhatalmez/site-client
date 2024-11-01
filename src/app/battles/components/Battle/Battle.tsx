@@ -263,7 +263,7 @@ const Battle = ({ id }: { id: string }) => {
           <div className="cost">
             <span>
               <Image
-                src={"/assets/img/app/chips.svg"}
+                src={"/assets/img/app/coin.svg"}
                 width={16}
                 height={16}
                 alt="coins"
@@ -343,7 +343,7 @@ const Battle = ({ id }: { id: string }) => {
               <span>{useCurrentCrate.name}</span>
               <span className="gradient-primary">
                 <Image
-                  src={"/assets/img/app/chips.svg"}
+                  src={"/assets/img/app/coin.svg"}
                   width={16}
                   height={16}
                   alt="coins"

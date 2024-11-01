@@ -2,7 +2,7 @@ import { ICaseSkin } from "@/features/battles/types";
 
 import "./ItemCard.scss";
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/chips.svg";
+import ChipsIcon from "@/assets/icons/coin.svg";
 import { motion } from "framer-motion";
 import React from "react";
 import { commafy } from "@/utils/commafy";

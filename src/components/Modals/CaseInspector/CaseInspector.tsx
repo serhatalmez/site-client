@@ -6,7 +6,7 @@ import React, { useEffect } from "react";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/chips.svg";
+import ChipsIcon from "@/assets/icons/coin.svg";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import { ICaseSkin } from "@/features/battles/types";
 import { Button } from "@/components/Button";
@@ -24,7 +24,7 @@ const CaseInspector = () => {
   const handleClose = () => {
     if (openedModals.CASE_INSPECTOR === true) {
       toggleModal(EModalType.CASE_INSPECTOR, "close");
-      if(data.CASE_INSPECTOR.previous === "CREATE") {
+      if (data.CASE_INSPECTOR.previous === "CREATE") {
         toggleModal(EModalType.CASE_SELECTOR, "open");
       }
     }
@@ -61,11 +61,16 @@ const CaseInspector = () => {
             </Button>
           </div>
           <div className="case-inspector-items">
-            {data.CASE_INSPECTOR.crate.items.map((item: ICaseSkin | undefined, index: React.Key | null | undefined) => (
-              <React.Fragment key={index}>
-                <ItemCard item={item} />
-              </React.Fragment>
-            ))}
+            {data.CASE_INSPECTOR.crate.items.map(
+              (
+                item: ICaseSkin | undefined,
+                index: React.Key | null | undefined
+              ) => (
+                <React.Fragment key={index}>
+                  <ItemCard item={item} />
+                </React.Fragment>
+              )
+            )}
           </div>
         </div>
       )}

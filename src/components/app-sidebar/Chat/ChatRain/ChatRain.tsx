@@ -89,7 +89,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             <Image
               width={32}
               height={32}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Coin"
               priority
             />

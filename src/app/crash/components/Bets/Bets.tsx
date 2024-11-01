@@ -123,7 +123,7 @@ const CrashGameBets = () => {
                 <Image
                   width={30}
                   height={30}
-                  src="/assets/img/app/chips.svg"
+                  src="/assets/img/app/coin.svg"
                   alt="Chips"
                 />
                 <span>
@@ -149,7 +149,7 @@ const CrashGameBets = () => {
             <Image
               width={20}
               height={20}
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
             />
           </span>

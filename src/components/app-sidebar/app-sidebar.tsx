@@ -86,65 +86,78 @@ const divided_items = [
       white: Icons.LeaderboardWhite,
       gold: Icons.LeaderboardGold,
     },
-  }
+  },
 ];
 
 export function AppSidebar() {
   const [hoveredItems, setHoveredItems] = useState<string[]>([]);
 
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <div className="flex justify-between gap-2.5 py-3 px-2">
-          <SidebarTrigger />
-          <Button size="icon" variant={"secondary"}>
-            <Icons.Sidebar />
+    <Sidebar className="border-gray-secondary">
+      <SidebarHeader className="px-4 flex flex-row justify-between items-center gap-2.5 border-b border-gray-secondary h-[80px]">
+        <SidebarTrigger />
+        <div className="w-full flex justify-between gap-1.5">
+          <Button className="w-full" shadows={"gold"}>
+            Games
           </Button>
-          <div className="w-full flex justify-between gap-1.5">
-            <Button shadow gradientBorder>Games</Button>
-            <Button className="w-full" variant="secondary">Events</Button>
-          </div>
+          <Button variant="secondary">Events</Button>
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}
-                  onMouseEnter={() => setHoveredItems([...hoveredItems, item.title])}
-                  onMouseLeave={() => setHoveredItems(hoveredItems.filter((i) => i !== item.title))}
-                >
-                  <SidebarMenuButton asChild size={"lg"}>
-                    <a href={item.url}>
-                      <div className="w-6 h-6 flex justify-center items-center">
-                        {hoveredItems.includes(item.title) ? <item.icon.gold /> : <item.icon.white />}
-                      </div>
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-            <div className="w-[90%] h-[1px] px-4 bg-gray-b"></div>
-            <SidebarMenu className="gap-4">
-              {divided_items.map((item) => (
-                <SidebarMenuItem key={item.title}
-                  onMouseEnter={() => setHoveredItems([...hoveredItems, item.title])}
-                  onMouseLeave={() => setHoveredItems(hoveredItems.filter((i) => i !== item.title))}
-                >
-                  <SidebarMenuButton asChild size={"lg"}>
-                    <a href={item.url}>
-                      <div className="w-6 h-6 flex justify-center items-center">
-                        {hoveredItems.includes(item.title) ? <item.icon.gold /> : <item.icon.white />}
-                      </div>
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
+        <SidebarGroup className="h-auto">
+          <SidebarMenu>
+            {items.map((item) => (
+              <SidebarMenuItem
+                key={item.title}
+                onMouseEnter={() =>
+                  setHoveredItems([...hoveredItems, item.title])
+                }
+                onMouseLeave={() =>
+                  setHoveredItems(hoveredItems.filter((i) => i !== item.title))
+                }
+              >
+                <SidebarMenuButton asChild size={"lg"}>
+                  <a href={item.url}>
+                    <div className="w-6 h-6 flex justify-center items-center">
+                      {hoveredItems.includes(item.title) ? (
+                        <item.icon.gold />
+                      ) : (
+                        <item.icon.white />
+                      )}
+                    </div>
+                    <span>{item.title}</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+          <div className="w-[90%] h-[1px] px-4 bg-gray-b my-6"></div>
+          <SidebarMenu>
+            {divided_items.map((item) => (
+              <SidebarMenuItem
+                key={item.title}
+                onMouseEnter={() =>
+                  setHoveredItems([...hoveredItems, item.title])
+                }
+                onMouseLeave={() =>
+                  setHoveredItems(hoveredItems.filter((i) => i !== item.title))
+                }
+              >
+                <SidebarMenuButton asChild size={"lg"}>
+                  <a href={item.url}>
+                    <div className="w-6 h-6 flex justify-center items-center">
+                      {hoveredItems.includes(item.title) ? (
+                        <item.icon.gold />
+                      ) : (
+                        <item.icon.white />
+                      )}
+                    </div>
+                    <span>{item.title}</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
       {/* <SidebarContent>

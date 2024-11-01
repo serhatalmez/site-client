@@ -9,7 +9,9 @@ import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
+
+import { games } from "@/constants/games";
 import { IGame } from "@/types/games";
 
 import { commafy } from "@/utils/commafy";
@@ -17,6 +19,8 @@ import { commafy } from "@/utils/commafy";
 import "@/components/Header/Header.scss";
 import { FaPlus } from "react-icons/fa";
 import { LogoArea } from "../app-sidebar/LogoArea";
+import { Icons } from "@/constants/icons";
+import { Box } from "../Box";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
@@ -43,14 +47,7 @@ const Header = () => {
   };
 
   return (
-    <header className="flex bg-dark-main">
-      {/* <div
-        style={{
-          width: `${CHAT_WIDTH}px`,
-        }}
-      >
-        <LogoArea />
-      </div> */}
+    <header className="flex bg-dark-main h-[80px]">
       <div className="mobile-only">
         <div className="logo">
           <Image
@@ -64,7 +61,7 @@ const Header = () => {
         {me && (
           <div className="balance">
             <Image
-              src="/assets/img/app/chips.svg"
+              src="/assets/img/app/coin.svg"
               alt="Chips"
               width={16}
               height={16}
@@ -115,13 +112,6 @@ const Header = () => {
 
       <div className="header-container">
         <div className="logo-mobile">
-          {/* <Image
-            src="/assets/logo-mobile.svg"
-            alt="Logo"
-            className="logo"
-            width={100}
-            height={50}
-          /> */}
           <svg
             onClick={toggleMenu}
             xmlns="http://www.w3.org/2000/svg"
@@ -131,42 +121,12 @@ const Header = () => {
           </svg>
         </div>
 
-        <div className="top-area pl-12 border-b border-gray-main">
-          <div className="flex gap-12">
-            <LogoArea />
-            {/* <div className="gamemodes">
-              {games.map((game, index) => (
-                <div
-                  key={`gamemode-${index}`}
-                  className={`gamemode ${
-                    activeGame === game.name ? "gamemode-active" : ""
-                  }`}
-                  onClick={() => {
-                    onSelectGame(game);
-                    setShowTopMenu(false);
-                  }}
-                >
-                  <div
-                    className="glow"
-                    style={{
-                      opacity: activeGame === game.name ? 1 : 0,
-                    }}
-                  ></div>
-
-                  <div className="gamemode-icon">
-                    <game.icon />
-                  </div>
-                  <span>{game.name}</span>
-                </div>
-              ))}
-            </div> */}
-          </div>
+        <div className="top-area pl-12 border-b border-gray-secondary">
+          <LogoArea />
 
           <div className="cashier-area">
             <div className="cashier-holder">
-              <Button
-                type="primary"
-                size="medium"
+              {/* <Button
                 onClick={() => {
                   toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
                 }}
@@ -183,7 +143,6 @@ const Header = () => {
               </Button>
 
               <Button
-                size="medium"
                 onClick={() => {
                   toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" });
                 }}
@@ -197,24 +156,38 @@ const Header = () => {
                 <span style={{ letterSpacing: "2px" }} className="hide-extra">
                   Withdraw
                 </span>
-              </Button>
+              </Button> */}
             </div>
+
+            {me && (
+              <div>
+                <Box className="rounded-lg flex items-center px-2 py-1.5">
+                  <Icons.Coin />
+                  <span className="text-gold-main ml-1.5 mr-3">
+                    {/* {commafy(me.wallet?.balance)} */}
+                    100
+                  </span>
+                  <Button
+                    size={"sm"}
+                    variant={"deposit"}
+                    shadows={"deposit"}
+                    onClick={() => {
+                      toggleModal(EModalType.CASHIER, "open", {
+                        type: "DEPOSIT",
+                      });
+                    }}
+                  >
+                    Deposit
+                  </Button>
+                </Box>
+              </div>
+            )}
 
             {me ? (
               <div className="user-container">
                 <div className="balance">
-                  <Image
-                    src="/assets/img/app/chips.svg"
-                    alt="Chips"
-                    width={16}
-                    height={16}
-                  />
-                  <span
-                    className="gradient-primary"
-                    style={{
-                      fontSize: me.wallet?.balance > 1000000 ? "13px" : "16px",
-                    }}
-                  >
+                  <Icons.Coin />
+                  <span className="text-gold-main">
                     {commafy(me.wallet?.balance)}
                   </span>
                 </div>
@@ -242,7 +215,6 @@ const Header = () => {
             ) : (
               <Button
                 type="button"
-                size="medium"
                 className="ml-2"
                 onClick={() =>
                   navigateTo(

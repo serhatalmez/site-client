@@ -16,8 +16,8 @@ const LogoArea = () => {
       <Image
         src="/assets/v2/logo.svg"
         alt="CSGOLD.bet"
-        width={210}
-        height={60}
+        width={190}
+        height={40}
       />
     </div>
   );

@@ -238,7 +238,7 @@ const CrashGameScreen = () => {
           <Image
             width={30}
             height={30}
-            src="/assets/img/app/chips.svg"
+            src="/assets/img/app/coin.svg"
             alt="Chips"
           />
           <div className="amount-wrap">
@@ -247,8 +247,8 @@ const CrashGameScreen = () => {
                 getUserBet()?.cashedOutAt
                   ? "gradient-green cashed-out"
                   : round.state === "CRASHED" && !getUserBet()?.cashedOutAt
-                  ? "gradient-red"
-                  : "gradient-primary"
+                    ? "gradient-red"
+                    : "gradient-primary"
               } ${
                 getUserBet()?.cashedOutAt || round.state === "CRASHED"
                   ? "scale-down-anim"

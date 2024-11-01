@@ -6,14 +6,15 @@ module.exports = {
     extend: {
       colors: {
         "gold-main": "#F5BA3D",
-        "dark-main": "#050505",
-        "dark-secondary": "#080808",
+        "dark-main": "#080808",
+        "dark-secondary": "#0D0D0D",
         "gray-main": "#0F0F0F",
         "gray-secondary": "#141414",
         "gray-light": "#1C1C1C",
         "gray-t": "#878787",
         "gray-b": "#242424",
-        transparent: 'transparent',
+        "deposit-green": "#71E42A",
+        transparent: "transparent",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
@@ -66,7 +67,8 @@ module.exports = {
         },
       },
       boxShadow: {
-        gold: "inset 0px -4px 0px 0px #E4A50C",
+        gold: "inset 0px -3px 0px 0px #C7900A",
+        deposit: "inset 0px -3px 0px 0px #51d600",
       },
       backgroundImage: {
         "main-gradient":
@@ -76,17 +78,15 @@ module.exports = {
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%)",
         "dark-card": "linear-gradient(180deg, #0D0D0D  0%, #080808  100%)",
-        "gold-stripe": "repeating-linear-gradient(-45deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .30) 10px, transparent 10px, transparent 20px)"
+        "gold-stripe":
+          "repeating-linear-gradient(-45deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .30) 10px, transparent 10px, transparent 20px)",
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
         site: "6px",
       },
       animation: {
         stripes: "stripes 1s linear infinite",
-      }
+      },
     },
   },
   plugins: [require("tailwindcss-mixins"), require("tailwindcss-animate")],

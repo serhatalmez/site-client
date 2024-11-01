@@ -79,7 +79,7 @@ const SkinCard = ({
 
         <div className="price-section-horizontal">
           <Image
-            src="/assets/img/app/chips.svg"
+            src="/assets/img/app/coin.svg"
             alt="Chips"
             width={16}
             height={16}
@@ -161,7 +161,7 @@ const SkinCard = ({
         )}
         <div className="price-section">
           <Image
-            src="/assets/img/app/chips.svg"
+            src="/assets/img/app/coin.svg"
             alt="Chips"
             width={12}
             height={12}
