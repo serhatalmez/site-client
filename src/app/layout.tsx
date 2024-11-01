@@ -52,7 +52,7 @@ export default function RootLayout({
                     >
                       <RestrictionPage />
                       <Toaster />
-                      <Modals />
+                      {/* <Modals /> */}
                       <SiteLoader />
                       <SidebarProvider>
                         <AppSidebar />

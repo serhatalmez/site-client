@@ -124,7 +124,6 @@ const Header = () => {
                 </Button>
               </Box>
               <Button
-                size={"lg"}
                 className="px-4"
                 variant={"secondary"}
                 onClick={() => {
@@ -144,11 +143,7 @@ const Header = () => {
           <div className="flex items-center gap-2.5 mr-[20px] rounded-md ">
             {me ? (
               <>
-                <Button
-                  variant={"secondary"}
-                  size={"lg"}
-                  className="px-3"
-                >
+                <Button variant={"secondary"} className="px-3">
                   <Icons.Bell />
                 </Button>
                 <div className="flex w-full items-center justify-between">
@@ -168,12 +163,12 @@ const Header = () => {
                     </div>
                   </div>
                 </div>
-
               </>
             ) : (
               <Button
                 variant={"default"}
-                size={"lg"}
+                shadows={"gold"}
+                className="px-4"
                 onClick={() =>
                   navigateTo(
                     `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
