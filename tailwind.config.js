@@ -74,7 +74,8 @@ module.exports = {
         deposit: "inset 0px -3px 0px 0px #51d600",
       },
       backgroundImage: {
-        "icon-sprite": "url('/assets/img/app/icon-sprite.png')",
+        "icon-sprite": "url('/assets/icons/icon-sprite.png')",
+        "footer-logo": "url('/assets/icons/footer-logo.svg')",
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":

@@ -1,52 +1,13 @@
 @import "@/styles/_variables.scss";
 
 .layout-footer {
-  width: 100%;
-  height: auto;
-  min-height: 286px;
-  margin-top: 4vh;
-  background: #181726;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 100;
-  color: #9999BB;
-
-  .scoped-class-pages-footer {
-    width: 100%;
-    padding-left: 160px;
-    padding-right: 160px;
-  }
-
-  border-top: 1px solid #1F1F32;
   .footer-container {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    .footer-logo-side {
-      width: 580px;
-      height: 150px;
-      display: flex;
-      justify-content: space-between;
-      flex-direction: column;
-      gap: 1vh;
-
-      p {
-        font-size: 12px;
-      }
-    }
-
     .footer-row {
       width: 120px;
       height: 150px;
       display: flex;
       flex-direction: column;
       gap: 2vh;
-
-      .footer-row-title {
-        font-size: 14px;
-        font-weight: 600;
-      }
 
       .footer-row-description {
         display: flex;
