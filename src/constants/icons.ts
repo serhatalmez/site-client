@@ -25,6 +25,7 @@ import crash_white from "../assets/icons/crash_white.svg";
 import crash_gold from "../assets/icons/crash_gold.svg";
 import deposit from "../assets/icons/deposit.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   Deposit: deposit,
   Withdraw: withdraw,

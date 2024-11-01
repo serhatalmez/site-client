@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo} from "react";
 import Image from "next/image";
 import { ICase } from "@/features/battles/types";
-import "@/app/battles/components/Cases/Cases.scss";
+// import "@/app/battles/components/Cases/Cases.scss";
 import { motion } from "framer-motion";
 import {EModalType} from "@/contexts/ModalContext/constants";
 import {useModalContext} from "@/contexts/ModalContext";
@@ -23,7 +23,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
     }
 
     return (
-        <div className="cases">
+        <div className="relative flex h-24 gap-0.5 w-full max-w-[500px]">
             {selector && (
                 <div
                     className="selector"
@@ -32,12 +32,12 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                     }}
                 ></div>
             )}
-            <div className="cases-holder-wrapper" >
+            <div className="relative flex w-full h-full overflow-hidden" >
                 <motion.div
                     initial={{ x: 0 }}
                     animate={{ x: currentRound > 2 ? -86 * (currentRound - 2) : 0 }}
                     transition={{ duration: 0.5 }}
-                    className="cases-holder"
+                    className="flex absolute gap-0.5"
                 >
                     {cases && cases.map((battleCase, index) => {
                         const caseElements = Array.from({ length: battleCase.amount ?? 0 }).map((_, subIndex) => {
@@ -45,7 +45,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
 
                             return (
                                 <div
-                                    className={`scoped-case ${isActive ? "active" : ""}`}
+                                    className={`flex items-center justify-center w-20 h-20 ${isActive ? "active" : ""}`}
                                     key={`case-${index}-${subIndex}`}
                                     onClick={() => viewCase(battleCase)}
                                 >
