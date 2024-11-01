@@ -185,7 +185,7 @@ const BetInput = ({
             <Icons.Coin size="sm" />
             <input
               type="text"
-              className="text-gold-main"
+              className="text-gold-main font-semibold"
               onChange={handleInput}
               onKeyDown={handleKeyDown}
               value={displayBetAmount}
@@ -201,7 +201,7 @@ const BetInput = ({
             <Button variant={"secondary"} className="px-4" onClick={clear}>
               <span>Clear</span>
             </Button>
-            <div className="splitter"></div>
+            <Divider size={"one"} />
             {[0.1, 0.5, 1, 5, 10].map((amount) => (
               <Button
                 className="w-12"
@@ -225,6 +225,7 @@ const BetInput = ({
           <>
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(halfAmount);
                 doEmitButton();
@@ -233,6 +234,7 @@ const BetInput = ({
               1/2
             </Button>
             <Button
+              className="w-12"
               onClick={() => {
                 setAmount(betAmount * 2);
                 doEmitButton();
@@ -241,6 +243,7 @@ const BetInput = ({
               <span>x2</span>
             </Button>
             <Button
+              className="w-12"
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
@@ -318,6 +321,7 @@ const BetInput = ({
             ))}
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(betAmount / 2);
                 doEmitButton();
@@ -327,6 +331,7 @@ const BetInput = ({
             </Button>
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(betAmount * 2);
                 doEmitButton();
@@ -336,6 +341,7 @@ const BetInput = ({
             </Button>
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
@@ -349,6 +355,7 @@ const BetInput = ({
           <>
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(betAmount / 2);
                 doEmitButton();
@@ -358,6 +365,7 @@ const BetInput = ({
             </Button>
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(betAmount * 2);
                 doEmitButton();
@@ -367,6 +375,7 @@ const BetInput = ({
             </Button>
             <Button
               variant={"secondary"}
+              className="w-12"
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
