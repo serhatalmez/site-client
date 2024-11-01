@@ -21,10 +21,12 @@ import { FaPlus } from "react-icons/fa";
 import { LogoArea } from "../app-sidebar/LogoArea";
 import { Icons } from "@/constants/icons";
 import { Box } from "../Box";
+import { twMerge } from "tailwind-merge";
+import { SidebarTrigger } from "../ui/sidebar";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me } = useAppContext();
+  const { me, isMobile } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
@@ -46,172 +48,124 @@ const Header = () => {
     }
   };
 
+  console.log(isMobile);
+
   return (
     <header className="flex bg-dark-main h-[80px]">
-      <div className="mobile-only">
-        <div className="logo">
-          <Image
-            src="/assets/logo-mobile.svg"
-            alt="Logo"
-            width={100}
-            height={50}
-            onClick={() => router.push("/")}
-          />
-        </div>
+      <div className={
+        twMerge(
+          isMobile ? "flex justify-between items-center w-full px-6 relative" : "hidden"
+        )
+      }>
+        <div className="flex w-8 h-8"><SidebarTrigger /></div>
         {me && (
-          <div className="balance">
+          <div className="absolute left-[50%] translate-x-[-50%] flex align-center justify-center rounded-sm p-2 font-bold whitespace-nowrap">
             <Image
               src="/assets/img/app/coin.svg"
               alt="Chips"
               width={16}
               height={16}
             />
-            <span
-              className="gradient-primary"
-              style={{
-                fontSize: me.wallet?.balance > 1000000 ? "13px" : "16px",
+            <Button
+              className={
+                twMerge(
+                  me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
+                )
+              }
+              onClick={() => {
+                toggleModal(EModalType.CASHIER, "open", {
+                  type: "DEPOSIT",
+                });
               }}
+              variant={"sprite"}
             >
               {commafy(me.wallet?.balance)}
-            </span>
-            <div
-              className="header-plus-button"
-              onClick={() => {
-                toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
-              }}
-            >
-              <FaPlus size={20} />
-            </div>
+              <FaPlus size={12} />
+            </Button>
           </div>
         )}
-        <div className="flex">
-          <svg
-            onClick={toggleMenu}
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 448 512"
-          >
-            <path d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z" />
-          </svg>
-          {/* <svg
-            onClick={toggleSidebar}
-            stroke="currentColor"
-            fill="currentColor"
-            strokeWidth="0"
-            viewBox="0 0 512 512"
-            height="30px"
-            width="30px"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path d="M425.9 170.4H204.3c-21 0-38.1 17.1-38.1 38.1v154.3c0 21 17.1 38 38.1 38h126.8c2.8 0 5.6 1.2 7.6 3.2l63 58.1c3.5 3.4 9.3 2 9.3-2.9v-50.6c0-6 3.8-7.9 9.8-7.9h1c21 0 42.1-16.9 42.1-38V208.5c.1-21.1-17-38.1-38-38.1z" />
-            <path d="M174.4 145.9h177.4V80.6c0-18-14.6-32.6-32.6-32.6H80.6C62.6 48 48 62.6 48 80.6v165.2c0 18 14.6 32.6 32.6 32.6h61.1v-99.9c.1-18 14.7-32.6 32.7-32.6z" />
-          </svg> */}
-        </div>
+
+        <Image
+          src="/assets/logo-mobile.svg"
+          alt="Logo"
+          width={56}
+          height={56}
+          onClick={() => router.push("/")}
+        />
       </div>
 
-      <div className="overlay" onClick={() => setShowTopMenu(false)}></div>
-
-      <div className="header-container">
-        <div className="logo-mobile">
-          <svg
-            onClick={toggleMenu}
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 448 512"
-          >
-            <path d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z" />
-          </svg>
-        </div>
-
-        <div className="top-area pl-12 border-b border-gray-secondary">
+      <div className="w-full h-full flex justify-between flex-col items-center">
+        <div className="w-full h-full flex justify-between items-center pl-12 border-b border-gray-secondary">
           <LogoArea />
-
-          <div className="cashier-area">
-            <div className="cashier-holder">
-              {/* <Button
-                onClick={() => {
-                  toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" });
-                }}
-              >
-                <Image
-                  src="/assets/img/app/header/deposit-arrow.svg"
-                  alt="Deposit"
-                  width={20}
-                  height={20}
-                />
-                <span style={{ letterSpacing: "2px" }} className="hide-extra">
-                  Deposit
+          {me && (
+            <div className="flex items-center gap-4">
+              <Box className="bg-dark-secondary border-[1px] border-gray-b rounded-lg flex items-center p-2">
+                <Icons.Coin />
+                <span className="text-sm text-gold-main ml-1.5 mr-3">
+                  {commafy(me.wallet?.balance)}
                 </span>
-              </Button>
-
-              <Button
-                onClick={() => {
-                  toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" });
-                }}
-              >
-                <Image
-                  src="/assets/img/app/header/withdraw-arrow.svg"
-                  alt="Withdraw"
-                  width={20}
-                  height={20}
-                />
-                <span style={{ letterSpacing: "2px" }} className="hide-extra">
-                  Withdraw
-                </span>
-              </Button> */}
-            </div>
-
-            {me && (
-              <div>
-                <Box className="rounded-lg flex items-center px-2 py-1.5">
-                  <Icons.Coin />
-                  <span className="text-gold-main ml-1.5 mr-3">
-                    {/* {commafy(me.wallet?.balance)} */}
-                    100
-                  </span>
-                  <Button
-                    size={"sm"}
-                    variant={"deposit"}
-                    shadows={"deposit"}
-                    onClick={() => {
-                      toggleModal(EModalType.CASHIER, "open", {
-                        type: "DEPOSIT",
-                      });
-                    }}
-                  >
-                    Deposit
-                  </Button>
-                </Box>
-              </div>
-            )}
-
-            {me ? (
-              <div className="user-container">
-                <div className="balance">
-                  <Icons.Coin />
-                  <span className="text-gold-main">
-                    {commafy(me.wallet?.balance)}
-                  </span>
-                </div>
-
-                <div
-                  className="user"
+                <Button
+                  size={"sm"}
+                  variant={"deposit"}
+                  shadows={"deposit"}
                   onClick={() => {
-                    toggleModal(EModalType.PROFILE, "open");
+                    toggleModal(EModalType.CASHIER, "open", {
+                      type: "DEPOSIT",
+                    });
                   }}
                 >
-                  <div>
-                    <span className="display-name">{me.displayName}</span>
-                    <span className="level">LEVEL {me.currentLevel.Level}</span>
+                  <div className="flex items-center gap-1">
+                    <Icons.Deposit />
+                    Deposit
                   </div>
-                  <div className="avatar">
-                    <Image
-                      src={me.avatar}
-                      width={30}
-                      height={30}
-                      alt="User Avatar"
-                    />
+                </Button>
+              </Box>
+              <Button
+                size={"lg"}
+                className="px-4"
+                variant={"secondary"}
+                onClick={() => {
+                  toggleModal(EModalType.CASHIER, "open", {
+                    type: "WITHDRAW",
+                  });
+                }}
+              >
+                <div className="flex items-center gap-1">
+                  <Icons.Withdraw />
+                  Withdraw
+                </div>
+              </Button>
+            </div>
+          )}
+
+          <div className="flex items-center gap-2.5 mr-[20px] rounded-md ">
+            {me ? (
+              <>
+                <Button
+                  variant={"secondary"}
+                  size={"default"}
+                  className="px-2.5"
+                >
+                  <Icons.BellWhite />
+                </Button>
+                <div className="flex w-full items-center justify-between">
+                  <div
+                    className="flex items-center justify-center gap-4 bg-gradient-to-b from-primary/5 to-primary rounded-md p-[1px] border border-primary"
+                    onClick={() => {
+                      toggleModal(EModalType.PROFILE, "open");
+                    }}
+                  >
+                    <div className="avatar">
+                      <Image
+                        src={me.avatar}
+                        width={40}
+                        height={40}
+                        alt="User Avatar"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
+              </>
             ) : (
               <Button
                 type="button"
