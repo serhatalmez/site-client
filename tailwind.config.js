@@ -11,9 +11,11 @@ module.exports = {
         "gray-main": "#0F0F0F",
         "gray-secondary": "#141414",
         "gray-light": "#1C1C1C",
+        "gray-17": "#171717",
         "gray-t": "#878787",
         "gray-b": "#242424",
         "deposit-green": "#71E42A",
+
         transparent: "transparent",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -75,15 +77,12 @@ module.exports = {
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
-          "linear-gradient(90deg, #050505 10%, rgba(5, 5, 5, 0) 100%)",
+          "linear-gradient(90deg, #080808 0%, transparent 100%)",
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%)",
         "dark-card": "linear-gradient(180deg, #0D0D0D  0%, #080808  100%)",
         "gold-stripe":
           "repeating-linear-gradient(-45deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .30) 10px, transparent 10px, transparent 20px)",
-      },
-      borderRadius: {
-        site: "6px",
       },
       animation: {
         stripes: "stripes 1s linear infinite",

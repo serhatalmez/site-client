@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import { twMerge } from "tailwind-merge";
 import { useState, useRef, useEffect } from "react";
 
 import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { Box } from "@/components/Box";
-import { twMerge } from "tailwind-merge";
-import { Coin } from "../Coin";
+import { Icons } from "@/constants/icons";
 
 const BetInput = ({
   type,
@@ -175,14 +174,14 @@ const BetInput = ({
   const halfAmount = betAmount / 2;
 
   return (
-    <Box className={twMerge("flex rounded-lg h-12")}>
+    <Box className={"flex rounded-[10px] p-1 border-gray-17"}>
       {type !== "no-label" && (
         <div className="flex w-full">
-          <div className="flex items-center font-light justify-center text-sm px-4 py-2 bg-gray-secondary h-full rounded-lg text-white border !border-gray-main">
+          <div className="px-4 flex items-center font-light justify-center text-sm bg-gray-secondary h-full rounded-lg text-white border border-gray-b">
             {isMobile && type === "inside_label" ? "Bet" : "Bet Amount"}
           </div>
           <div className="flex items-center gap-2 pl-4">
-            <Coin size="sm" />
+            <Icons.Coin size="sm" />
             <input
               type="text"
               className="text-gold"
@@ -197,14 +196,15 @@ const BetInput = ({
       <div className="flex gap-2">
         {!disableExtraButtons && (
           <div className="flex gap-2">
-            <Button className="clear-button" onClick={clear}>
+            <Button variant={"secondary"} className="px-4" onClick={clear}>
               <span>Clear</span>
             </Button>
             <div className="splitter"></div>
             {[0.1, 0.5, 1, 5, 10].map((amount) => (
               <Button
+                className="w-12"
                 key={amount.toString()}
-                className="button-margin"
+                variant={"secondary"}
                 onClick={() => {
                   setAmount(
                     (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
@@ -222,7 +222,7 @@ const BetInput = ({
         {upgraderButtons ? (
           <>
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(halfAmount);
                 doEmitButton();
@@ -250,20 +250,20 @@ const BetInput = ({
           </>
         ) : onlyClear ? (
           <div className="plinko-bet-options">
-            <Button onClick={clear}>
+            <Button variant={"secondary"}>
               <span>Clear</span>
             </Button>
           </div>
         ) : plinkoButtons ? (
           <div className="plinko-bet-options">
-            <Button type="bet-option" className="clear-button" onClick={clear}>
+            <Button variant={"secondary"} onClick={clear}>
               <span>Clear</span>
             </Button>
             <div className="splitter"></div>
             {[1, 10].map((amount) => (
               <Button
                 key={amount.toString()}
-                type="bet-option-plinko"
+                variant={"secondary"}
                 onClick={() => {
                   setAmount(parseFloat(betAmount.toFixed(2)) + amount);
                   doEmitButton();
@@ -273,7 +273,7 @@ const BetInput = ({
               </Button>
             ))}
             <Button
-              type="bet-option-plinko"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(halfAmount);
                 doEmitButton();
@@ -282,7 +282,7 @@ const BetInput = ({
               1/2
             </Button>
             <Button
-              type="bet-option-plinko"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(betAmount * 2);
                 doEmitButton();
@@ -291,7 +291,7 @@ const BetInput = ({
               <span>xx2</span>
             </Button>
             <Button
-              type="bet-option-plinko"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
@@ -315,7 +315,7 @@ const BetInput = ({
               </Button>
             ))}
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(betAmount / 2);
                 doEmitButton();
@@ -324,7 +324,7 @@ const BetInput = ({
               <span>1/2</span>
             </Button>
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(betAmount * 2);
                 doEmitButton();
@@ -333,7 +333,7 @@ const BetInput = ({
               <span>x2</span>
             </Button>
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
@@ -346,7 +346,7 @@ const BetInput = ({
         ) : (
           <>
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(betAmount / 2);
                 doEmitButton();
@@ -355,7 +355,7 @@ const BetInput = ({
               <span>1/2</span>
             </Button>
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(betAmount * 2);
                 doEmitButton();
@@ -364,7 +364,7 @@ const BetInput = ({
               <span>x2</span>
             </Button>
             <Button
-              className="button-margin"
+              variant={"secondary"}
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);

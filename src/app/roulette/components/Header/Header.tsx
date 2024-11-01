@@ -95,11 +95,10 @@ const Header = () => {
       </Box>
 
       <div className="relative w-full mt-8">
-        <p className="m-0 mb-1 text-white text-xl tabular-nums font-thin">
-          {timeLeft}
-          <span className="text-lg">s</span>
+        <p className="m-0 mb-1 text-white text-lg tabular-nums font-thin">
+          {timeLeft}s
         </p>
-        <div className="relative w-full h-2 bg-gray-main shadow rounded overflow-hidden z-[11]">
+        <div className="relative w-full h-[5px] bg-gray-main shadow rounded overflow-hidden">
           <div
             className="bg-gold-main h-full transation-all duration-50 rounded"
             style={{ width: `${timerWidth}%` }}

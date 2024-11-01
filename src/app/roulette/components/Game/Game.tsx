@@ -88,43 +88,41 @@ const Game = () => {
   }, [history[0]]);
 
   return (
-    <div className="scoped-class-games-roulette-game">
-      <div className="relative h-[142px] w-full whitespace-nowrap">
-        <div className="flex items-center justify-center overflow-hidden">
-          <motion.div
-            className="flex items-center w-0 h-full translate-x-[-1674px]"
-            animate={controls}
-            initial={{ x: -initialPosition }}
-          >
-            {[...Array(10)].map((_, replicator) => (
-              <div className="items-replicator" key={replicator}>
-                {spinnerIndexes.map((number) => (
-                  <div
-                    key={`spinner-el${number}`}
-                    className={twMerge(
-                      "h-[112px] aspect-square relative inline-block mx-[7px] my-[15px] rounded",
-                      numberToBgColor(number)
-                    )}
-                  >
-                    <Image
-                      width={48}
-                      height={48}
-                      src={`/assets/v2/roulette/${numberToColor(
-                        number
-                      )}-icon.svg`}
-                      alt={`${numberToColor(number)} inner`}
-                      className="w-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient left-0"></div>
-        <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient right-0 scale-x-[-1]"></div>
+    <div className="relative h-[142px] w-full whitespace-nowrap overflow-hidden">
+      <div className="flex items-center justify-center overflow-hidden">
+        <motion.div
+          className="flex items-center w-0 h-full translate-x-[-1674px]"
+          animate={controls}
+          initial={{ x: -initialPosition }}
+        >
+          {[...Array(10)].map((_, replicator) => (
+            <div className="items-replicator" key={replicator}>
+              {spinnerIndexes.map((number) => (
+                <div
+                  key={`spinner-el${number}`}
+                  className={twMerge(
+                    "h-[112px] aspect-square relative inline-block mx-[7px] my-[15px] rounded-lg",
+                    numberToBgColor(number)
+                  )}
+                >
+                  <Image
+                    width={48}
+                    height={48}
+                    src={`/assets/v2/roulette/${numberToColor(
+                      number
+                    )}-icon.svg`}
+                    alt={`${numberToColor(number)} inner`}
+                    className="w-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </motion.div>
       </div>
+
+      <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient left-0"></div>
+      <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient -right-2 scale-x-[-1]"></div>
     </div>
   );
 };
