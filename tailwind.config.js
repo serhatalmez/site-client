@@ -82,7 +82,7 @@ module.exports = {
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%)",
         "dark-card": "linear-gradient(180deg, #0D0D0D  0%, #080808  100%)",
         "gold-stripe":
-          "repeating-linear-gradient(-45deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .30) 10px, transparent 10px, transparent 20px)",
+          "repeating-linear-gradient(-65deg, #f8d276, #f8d276 10px, #F5BE39 10px, #F5BE39 20px)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",
