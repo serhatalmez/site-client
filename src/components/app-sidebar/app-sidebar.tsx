@@ -1,3 +1,4 @@
+"use client";
 import { Calendar, Home, Inbox, Search, Settings } from "lucide-react";
 
 import {
@@ -10,46 +11,92 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Button } from "../ui/button";
 
 import Image from "next/image";
-import Icons from "@/constants/icons";
-
-// Menu items.
+import { Icons } from "@/constants/icons";
+import { useState } from "react";
+// Menu items
 const items = [
   {
-    title: "Home",
-    url: "#",
-    icon: Home,
+    title: "Battles",
+    url: "/battles",
+    icon: {
+      white: Icons.BattlesWhite,
+      gold: Icons.BattlesGold,
+    },
   },
   {
-    title: "Inbox",
-    url: "#",
-    icon: Inbox,
+    title: "Plinko",
+    url: "/plinko",
+    icon: {
+      white: Icons.PlinkoWhite,
+      gold: Icons.PlinkoGold,
+    },
   },
   {
-    title: "Calendar",
-    url: "#",
-    icon: Calendar,
+    title: "Crash",
+    url: "/crash",
+    icon: {
+      white: Icons.CrashWhite,
+      gold: Icons.CrashGold,
+    },
   },
   {
-    title: "Search",
-    url: "#",
-    icon: Search,
+    title: "Roulette",
+    url: "/roulette",
+    icon: {
+      white: Icons.RouletteWhite,
+      gold: Icons.RouletteGold,
+    },
+  },
+  // {
+  //   title: "Poker",
+  //   url: "/poker",
+  //   icon: {
+  //     white: Icons.PokerWhite,
+  //     gold: Icons.PokerGold,
+  //   },
+  // },
+];
+
+const divided_items = [
+  {
+    title: "Affiliates",
+    url: "/affiliates",
+    icon: {
+      white: Icons.LinkWhite,
+      gold: Icons.LinkGold,
+    },
   },
   {
-    title: "Settings",
-    url: "#",
-    icon: Settings,
+    title: "Rewards",
+    url: "/rewards",
+    icon: {
+      white: Icons.RewardsWhite,
+      gold: Icons.RewardsGold,
+    },
   },
+  {
+    title: "Leaderboard",
+    url: "/leaderboard",
+    icon: {
+      white: Icons.LeaderboardWhite,
+      gold: Icons.LeaderboardGold,
+    },
+  }
 ];
 
 export function AppSidebar() {
+  const [hoveredItems, setHoveredItems] = useState<string[]>([]);
+
   return (
     <Sidebar>
       <SidebarHeader>
         <div className="flex justify-between gap-2.5 py-3 px-2">
+          <SidebarTrigger />
           <Button size="icon" variant={"secondary"}>
             <Icons.Sidebar />
           </Button>
@@ -62,12 +109,35 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu className="gap-4">
+            <SidebarMenu>
               {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.title}
+                  onMouseEnter={() => setHoveredItems([...hoveredItems, item.title])}
+                  onMouseLeave={() => setHoveredItems(hoveredItems.filter((i) => i !== item.title))}
+                >
                   <SidebarMenuButton asChild size={"lg"}>
                     <a href={item.url}>
-                      <item.icon />
+                      <div className="w-6 h-6 flex justify-center items-center">
+                        {hoveredItems.includes(item.title) ? <item.icon.gold /> : <item.icon.white />}
+                      </div>
+                      <span>{item.title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+            <div className="w-[90%] h-[1px] px-4 bg-gray-b"></div>
+            <SidebarMenu className="gap-4">
+              {divided_items.map((item) => (
+                <SidebarMenuItem key={item.title}
+                  onMouseEnter={() => setHoveredItems([...hoveredItems, item.title])}
+                  onMouseLeave={() => setHoveredItems(hoveredItems.filter((i) => i !== item.title))}
+                >
+                  <SidebarMenuButton asChild size={"lg"}>
+                    <a href={item.url}>
+                      <div className="w-6 h-6 flex justify-center items-center">
+                        {hoveredItems.includes(item.title) ? <item.icon.gold /> : <item.icon.white />}
+                      </div>
                       <span>{item.title}</span>
                     </a>
                   </SidebarMenuButton>

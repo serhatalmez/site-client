@@ -10,8 +10,6 @@ import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { Button } from "@/components/Button";
-
-import { games } from "@/constants/games";
 import { IGame } from "@/types/games";
 
 import { commafy } from "@/utils/commafy";
@@ -31,10 +29,6 @@ const Header = () => {
   const toggleMenu = () => {
     setShowTopMenu(!showTopMenu);
   };
-
-  const activeGame = games.find((game) =>
-    game.routes.includes(pathname.toLowerCase())
-  )?.name;
 
   const onSelectGame = (game: IGame) => {
     router.push(game.routes[0]);
@@ -140,7 +134,7 @@ const Header = () => {
         <div className="top-area pl-12 border-b border-gray-main">
           <div className="flex gap-12">
             <LogoArea />
-            <div className="gamemodes">
+            {/* <div className="gamemodes">
               {games.map((game, index) => (
                 <div
                   key={`gamemode-${index}`}
@@ -165,7 +159,7 @@ const Header = () => {
                   <span>{game.name}</span>
                 </div>
               ))}
-            </div>
+            </div> */}
           </div>
 
           <div className="cashier-area">

@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ChipsIcon from "@/assets/icons/chips.svg";
 import EyeIcon from "@/assets/icons/eye.svg";
-import BattlesIcon from "@/assets/icons/battles.svg";
+import { Icons } from "@/constants/icons";
 import { ICaseBattle } from "@/features/battles/types";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 import Loader from "@/app/battles/components/Loader/Loader";
@@ -142,7 +142,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         </div>
       </div>
       <div className="type">
-        <BattlesIcon />
+        <Icons.BattlesGold />
         {battle.mode}
       </div>
     </div>
