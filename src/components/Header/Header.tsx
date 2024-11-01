@@ -23,6 +23,7 @@ import { Icons } from "@/constants/icons";
 import { Box } from "../Box";
 import { twMerge } from "tailwind-merge";
 import { SidebarTrigger } from "../ui/sidebar";
+import { Divider } from "../ui/divider";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);

@@ -7,6 +7,7 @@ import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { Button } from "@/components/ui/button";
 import { Box } from "@/components/Box";
 import { Icons } from "@/constants/icons";
+import { Divider } from "../ui/divider";
 
 const BetInput = ({
   type,
@@ -196,6 +197,7 @@ const BetInput = ({
       <div className="flex gap-2">
         {!disableExtraButtons && (
           <div className="flex gap-2">
+            <Divider />
             <Button variant={"secondary"} className="px-4" onClick={clear}>
               <span>Clear</span>
             </Button>
