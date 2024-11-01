@@ -156,7 +156,7 @@ const tosMatters = [
       <br /><br />
       <strong>Rain</strong><br />
       Our “Rain” rewards program allows every bet made on the website to contribute to the Rain
-      Pool. Lasting for up to 30 minutes, each rain session allows users who meet the on-site
+      Pool. Lasting for up to 2 hours, each rain session allows users who meet the on-site
       requirements to claim an equal portion of the accumulated pot. Rain serves as a bonus for users
       actively engaging on our platform, part of our complimentary gaming experience. Misuse of the
       Rain feature can lead to account termination at the discretion of the CSGOLD.bet team.
@@ -373,7 +373,7 @@ const tosMatters = [
       <br /><br />
       Please direct your written communication to our copyright agent via both email and regular mail to:
       <br />
-      • Mailing address: 6 Fern Road, Sandyford Business Park, Dublin, D18 FP98, Ireland.
+      • Mailing address: Kalymnou 1, 6037, Larnaca, Cyprus.
       <br />
       • Email address: support@csgold.bet.
       <br /><br />
@@ -584,7 +584,8 @@ const tosMatters = [
     `,
   },
   {
-    title: "Alternative Binding Arbitration and Class Action Waiver Dispute Resolution; Arbitration and Governing Law",
+    title:
+      "Alternative Binding Arbitration and Class Action Waiver Dispute Resolution; Arbitration and Governing Law",
     explanation: `
       Should any dispute arise between CSGOLD.bet and you, the party initiating the dispute must send a
       written notice to the other party. If the notice is addressed to you, sending it to your registered email
@@ -654,7 +655,8 @@ const tosMatters = [
     `,
   },
   {
-    title: "General Terms Relationship Between Parties/No External Beneficiaries",
+    title:
+      "General Terms Relationship Between Parties/No External Beneficiaries",
     explanation: `
       Users acknowledge that no joint venture, partnership, employment, or agency connection is
       established between them and CSGOLD.bet by this Agreement or use of CSGOLD.bet. Users shall
