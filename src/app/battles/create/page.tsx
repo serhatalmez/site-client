@@ -44,7 +44,7 @@ const CreateBattle = () => {
     isPrivate,
     setIsPrivate,
   } = useBattleContext();
-  const { toggleModal } = useModalContext();
+  const { toggleModal, openedModals } = useModalContext();
 
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [totalRounds, setTotalRounds] = useState(0);

@@ -1,10 +1,11 @@
-import "@/app/battles/components/Loader/Loader.scss";
+// import "@/app/battles/components/Loader/Loader.scss";
 
 const Loader = ({ type }: { type?: string }) => {
   return (
-    <div className={`loader-container ${type ? type : ""}`}>
-      <div className="loader"></div>
+    <div className={`flex items-center justify-center w-full h-full border border-secondary rounded-md animate-pulse text-secondary text-3xl font-bold  ${type ? type : ""}`}>
+      +
     </div>
+
   );
 };
 
