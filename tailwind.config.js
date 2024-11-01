@@ -86,7 +86,18 @@ module.exports = {
       },
       animation: {
         stripes: "stripes 1s linear infinite",
+        hide: "hide 0.5s forwards",
+        "play-sprite": "play-sprite 2s steps(120) infinite",
       },
+      keyframes: {
+        "play-sprite": {
+          "0%": { backgroundPosition: "0 0" },
+          "100%": { backgroundPosition: "-19200px 0" },
+        },
+      },
+      backgroundImage: {
+        "icon-sprite": "url('/assets/img/app/icon-sprite.png')",
+      }
     },
   },
   plugins: [require("tailwindcss-mixins"), require("tailwindcss-animate")],
