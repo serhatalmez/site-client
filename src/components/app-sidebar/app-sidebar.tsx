@@ -11,6 +11,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Button } from "../ui/button";
@@ -93,7 +94,7 @@ export function AppSidebar() {
   const [hoveredItems, setHoveredItems] = useState<string[]>([]);
 
   return (
-    <Sidebar className="border-gray-secondary">
+    <Sidebar className="border-gray-secondary" collapsible="icon">
       <SidebarHeader className="px-4 flex flex-row justify-between items-center gap-2.5 border-b border-gray-secondary h-[80px]">
         <SidebarTrigger />
         <div className="w-full flex justify-between gap-1.5">
@@ -131,7 +132,7 @@ export function AppSidebar() {
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
-          <div className="w-[90%] h-[1px] px-4 bg-gray-b my-6"></div>
+          <SidebarSeparator className="my-4" />
           <SidebarMenu>
             {divided_items.map((item) => (
               <SidebarMenuItem

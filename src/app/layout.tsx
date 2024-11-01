@@ -56,7 +56,7 @@ export default function RootLayout({
                       <SiteLoader />
                       <SidebarProvider>
                         <AppSidebar />
-                        <div className="relative w-full min-h-screen overflow-auto">
+                        <main className="relative w-full min-h-screen overflow-auto">
                           <div className="sticky top-0 z-50">
                             <Header />
                           </div>
@@ -65,7 +65,7 @@ export default function RootLayout({
                           </div>
 
                           <Footer />
-                        </div>
+                        </main>
                         <IntercomWrapper />
                       </SidebarProvider>
                     </body>
