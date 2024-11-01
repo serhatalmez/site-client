@@ -60,13 +60,11 @@ export default function RootLayout({
                           <div className="sticky top-0 z-50">
                             <Header />
                           </div>
-                          <div className="h-[calc(100vh-80)] overflow-auto">
+                          <div className="min-h-[calc(100vh-80px)] overflow-auto">
                             {children}
                           </div>
-                          <div className="flex justify-center items-center py-8 px-24 bg-dark-secondary">
-                            <SidebarTrigger />
-                            <Footer />
-                          </div>
+
+                          <Footer />
                         </div>
                         <IntercomWrapper />
                       </SidebarProvider>
