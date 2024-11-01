@@ -2,8 +2,7 @@ import coin from "../assets/icons/coin.svg";
 import sidebar from "../assets/icons/sidebar.svg";
 import battles_white from "../assets/icons/battles_white.svg";
 import battles_gold from "../assets/icons/battles_gold.svg";
-import bell_white from "../assets/icons/bell_white.svg";
-import bell_gold from "../assets/icons/bell_gold.svg";
+import bell from "../assets/icons/bell.svg";
 import bj_white from "../assets/icons/bj_white.svg";
 import bj_gold from "../assets/icons/bj_gold.svg";
 import coinflip_white from "../assets/icons/coinflip_white.svg";
@@ -33,8 +32,7 @@ const Icons = {
   Sidebar: sidebar,
   BattlesWhite: battles_white,
   BattlesGold: battles_gold,
-  BellWhite: bell_white,
-  BellGold: bell_gold,
+  Bell: bell,
   BjWhite: bj_white,
   BjGold: bj_gold,
   CoinflipWhite: coinflip_white,

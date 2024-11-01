@@ -145,10 +145,10 @@ const Header = () => {
               <>
                 <Button
                   variant={"secondary"}
-                  size={"default"}
-                  className="px-2.5"
+                  size={"lg"}
+                  className="px-3"
                 >
-                  <Icons.BellWhite />
+                  <Icons.Bell />
                 </Button>
                 <div className="flex w-full items-center justify-between">
                   <div
@@ -167,11 +167,12 @@ const Header = () => {
                     </div>
                   </div>
                 </div>
+
               </>
             ) : (
               <Button
-                type="button"
-                className="ml-2"
+                variant={"default"}
+                size={"lg"}
                 onClick={() =>
                   navigateTo(
                     `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
@@ -179,9 +180,7 @@ const Header = () => {
                   )
                 }
               >
-                <span style={{ letterSpacing: "2px" }} className="hide-extra">
-                  SIGN IN
-                </span>
+                Sign In
               </Button>
             )}
           </div>
