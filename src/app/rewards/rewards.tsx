@@ -202,8 +202,8 @@ const Rewards = () => {
         <div className="content">
           <h3 className="title">DAILY RAKEBACK CASE</h3>
           <p className="description">
-            This case is openable for free every 24 hours. Make sure to visit
-            everyday so you don't miss it.
+            This case is openable every 24 hours and is based on how much you
+            have wagered. Make sure to play everyday so you don't miss it.
           </p>
 
           <div className="buttons">
@@ -261,8 +261,8 @@ const Rewards = () => {
         <div className="content">
           <h3 className="title">{selectedRank.toUpperCase()} CASE</h3>
           <p className="description">
-            This case is openable for free every 24 hours. Make sure to visit
-            everyday so you don't miss it.
+            Obtain keys by leveling up and unlock this case. The keys can be
+            used every hour.
           </p>
 
           <div className="buttons">
