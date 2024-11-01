@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Onest } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/Header";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 import "@/app/globals.css";
 
@@ -21,8 +21,8 @@ import Footer from "./footer/page";
 
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 
-const onest = Onest({
-  weight: ["400", "500", "600", "700", "800", "900"],
+const onest = Instrument_Sans({
+  weight: ["400", "500", "600", "700"],
   variable: "--font-family",
   subsets: ["latin-ext"],
 });

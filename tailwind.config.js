@@ -14,8 +14,8 @@ module.exports = {
         "gray-17": "#171717",
         "gray-t": "#878787",
         "gray-b": "#242424",
+        "white-b": "#E6E6E6",
         "deposit-green": "#71E42A",
-
         transparent: "transparent",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",

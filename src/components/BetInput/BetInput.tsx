@@ -184,7 +184,7 @@ const BetInput = ({
             <Icons.Coin size="sm" />
             <input
               type="text"
-              className="text-gold"
+              className="text-gold-main"
               onChange={handleInput}
               onKeyDown={handleKeyDown}
               value={displayBetAmount}

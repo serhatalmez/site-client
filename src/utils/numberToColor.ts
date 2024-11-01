@@ -4,12 +4,10 @@ const numberToColor = (num: number): "red" | "black" | "gold" => {
   else return "gold";
 };
 
-const numberToBgColor = (
-  num: number
-): "bg-white-card" | "bg-dark-card" | "bg-gold-card" => {
-  if (num >= 1 && num <= 7) return "bg-white-card";
-  else if (num >= 8 && num <= 14) return "bg-dark-card";
-  else return "bg-gold-card";
+const numberToBgColor = (num: number) => {
+  if (num >= 1 && num <= 7) return "bg-white-card border-2 border-white-b";
+  else if (num >= 8 && num <= 14) return "bg-dark-card border-2 border-gray-17";
+  else return "bg-gold-card border-2 border-gold-main";
 };
 
 export { numberToColor, numberToBgColor };

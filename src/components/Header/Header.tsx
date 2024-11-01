@@ -52,12 +52,16 @@ const Header = () => {
 
   return (
     <header className="flex bg-dark-main h-[80px]">
-      <div className={
-        twMerge(
-          isMobile ? "flex justify-between items-center w-full px-6 relative" : "hidden"
-        )
-      }>
-        <div className="flex w-8 h-8"><SidebarTrigger /></div>
+      <div
+        className={twMerge(
+          isMobile
+            ? "flex justify-between items-center w-full px-6 relative"
+            : "hidden"
+        )}
+      >
+        <div className="flex w-8 h-8">
+          <SidebarTrigger />
+        </div>
         {me && (
           <div className="absolute left-[50%] translate-x-[-50%] flex align-center justify-center rounded-sm p-2 font-bold whitespace-nowrap">
             <Image
@@ -67,11 +71,9 @@ const Header = () => {
               height={16}
             />
             <Button
-              className={
-                twMerge(
-                  me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
-                )
-              }
+              className={twMerge(
+                me.wallet?.balance > 1000000 ? "text-xs" : "text-sm"
+              )}
               onClick={() => {
                 toggleModal(EModalType.CASHIER, "open", {
                   type: "DEPOSIT",
@@ -98,7 +100,7 @@ const Header = () => {
         <div className="w-full h-full flex justify-between items-center pl-12 border-b border-gray-secondary">
           <LogoArea />
           {me && (
-            <div className="flex items-center gap-4">
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-4">
               <Box className="bg-dark-secondary border-[1px] border-gray-b rounded-lg flex items-center p-2">
                 <Icons.Coin />
                 <span className="text-sm text-gold-main ml-1.5 mr-3">

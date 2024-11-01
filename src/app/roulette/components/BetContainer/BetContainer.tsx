@@ -17,7 +17,6 @@ import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 
 import { rouletteColors } from "@/app/roulette/constants/colors";
 
-import "@/app/roulette/components/BetContainer/BetContainer.scss";
 import { BetItem } from "@/components/BetItem/BetItem";
 import { numberToColor } from "@/utils/numberToColor";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
