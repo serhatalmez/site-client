@@ -1,9 +1,9 @@
 import { LevelInfo } from "@/types/Level";
 
 enum ERouletteColors {
-  RED = "RED",
-  GOLD = "GOLD",
   BLACK = "BLACK",
+  GOLD = "GOLD",
+  RED = "RED",
 }
 
 enum ERouletteStates {

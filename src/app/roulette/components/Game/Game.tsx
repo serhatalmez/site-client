@@ -110,7 +110,7 @@ const Game = () => {
                     height={48}
                     src={`/assets/v2/roulette/${numberToColor(
                       number
-                    )}-icon.svg`}
+                    )}.svg`}
                     alt={`${numberToColor(number)} inner`}
                     className="w-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                   />

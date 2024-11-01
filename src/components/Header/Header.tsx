@@ -4,19 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-
 import { Button } from "@/components/ui/button";
-
 import { games } from "@/constants/games";
 import { IGame } from "@/types/games";
-
 import { commafy } from "@/utils/commafy";
-
-import "@/components/Header/Header.scss";
 import { FaPlus } from "react-icons/fa";
 import { LogoArea } from "../app-sidebar/LogoArea";
 import { Icons } from "@/constants/icons";

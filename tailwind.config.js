@@ -72,6 +72,9 @@ module.exports = {
       boxShadow: {
         gold: "inset 0px -3px 0px 0px #C7900A",
         deposit: "inset 0px -3px 0px 0px #51d600",
+        "black-card":     "0px 8px 0px 0px #0F0F0F",
+        "red-card":       "0px 6px 0px 0px #B8B8B8",
+        "gold-secondary": "0px 6px 0px 0px #C7900A",
       },
       backgroundImage: {
         "icon-sprite": "url('/assets/icons/icon-sprite.png')",
@@ -81,8 +84,7 @@ module.exports = {
         "roulette-gradient":
           "linear-gradient(90deg, #080808 0%, transparent 100%)",
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
-        "white-card": "linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%)",
-        "dark-card": "linear-gradient(180deg, #0D0D0D  0%, #080808  100%)",
+        "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #f8d276, #f8d276 10px, #F5BE39 10px, #F5BE39 20px)",
       },

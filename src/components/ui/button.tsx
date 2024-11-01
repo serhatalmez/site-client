@@ -22,6 +22,9 @@ const buttonVariants = cva(
           "bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 border-[1px] border-gray-b",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        gold: "bg-gold-card text-black border-2 border-[#FFD780] !shadow-gold-secondary",
+        red: "bg-white-card text-black border-2 border-white",
+        black: "bg-[#121212] text-white border-2 border-[#1F1F1F]",
       },
       size: {
         default: "h-10 px-2 py-2",
@@ -34,6 +37,8 @@ const buttonVariants = cva(
       shadows: {
         default: "shadow-none",
         gold: "shadow-gold",
+        red: "shadow-red-card",
+        black: "shadow-black-card",
         deposit: "shadow-deposit",
       },
     },
