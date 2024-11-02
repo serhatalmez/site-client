@@ -4,9 +4,12 @@
     "prettier",
     "tailwindcss",
     "simple-import-sort",
-    "unused-imports"
+    "unused-imports",
+    "react",
+    "react-hooks"
   ],
   "extends": [
+    "plugin:@typescript-eslint/recommended",
     "airbnb-base",
     "next/core-web-vitals",
     "plugin:prettier/recommended",
@@ -14,9 +17,9 @@
     "airbnb",
     "airbnb-typescript"
   ],
+  "parser": "@typescript-eslint/parser",
   "parserOptions": {
-    "project": "./tsconfig.json",
-    "tsconfigRootDir": "./"
+    "project": "./tsconfig.json"
   },
   "rules": {
     "prettier/prettier": [
@@ -69,15 +72,6 @@
       }
     ]
   },
-  "ignorePatterns": [
-    "node_modules",
-    "out",
-    "src/components/LeaderBoard/components/index.ts",
-    "src/components/LeaderBoard/",
-    "src/components/Modals/UserProfile/Tables/index.ts",
-    "src/contexts/RewardsContext/index.ts",
-    "src/contexts/RouletteContext/index.ts",
-    "src/contexts/UpgraderContext/index.ts",
-    "src/contexts/WalletContext/index.ts"
-  ]
+  "ignorePatterns": ["node_modules", "out"],
+  "root": true
 }
