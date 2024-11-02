@@ -1,3 +1,83 @@
 {
-  "extends": "next/core-web-vitals"
+  "plugins": [
+    "@typescript-eslint",
+    "prettier",
+    "tailwindcss",
+    "simple-import-sort",
+    "unused-imports"
+  ],
+  "extends": [
+    "airbnb-base",
+    "next/core-web-vitals",
+    "plugin:prettier/recommended",
+    "plugin:tailwindcss/recommended",
+    "airbnb",
+    "airbnb-typescript"
+  ],
+  "parserOptions": {
+    "project": "./tsconfig.json",
+    "tsconfigRootDir": "./"
+  },
+  "rules": {
+    "prettier/prettier": [
+      "error",
+      {
+        "singleQuote": false,
+        "endOfLine": "auto",
+        "semi": false,
+        "trailingComma": "es5"
+      }
+    ],
+    "tailwindcss/no-custom-classname": "off",
+    "import/no-extraneous-dependencies": "warn",
+    "no-param-reassign": "off",
+    "consistent-return": "off",
+    "no-empty-pattern": "off",
+    "no-use-before-define": "off",
+    "no-shadow": "off",
+    "@typescript-eslint/no-shadow": "off",
+    "@typescript-eslint/no-use-before-define": "off",
+    "react/jsx-no-constructed-context-values": "off",
+    "import/extensions": "off",
+    "react/function-component-definition": "off",
+    "react/destructuring-assignment": "off",
+    "react/require-default-props": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/no-unstable-nested-components": "off",
+    "@typescript-eslint/comma-dangle": "off",
+    "@typescript-eslint/consistent-type-imports": "error",
+    "no-restricted-syntax": [
+      "error",
+      "ForInStatement",
+      "LabeledStatement",
+      "WithStatement"
+    ],
+    "import/prefer-default-export": "off",
+    "simple-import-sort/imports": "error",
+    "simple-import-sort/exports": "error",
+    "import/order": "off",
+    "@typescript-eslint/no-unused-vars": "off",
+    "unused-imports/no-unused-imports": "error",
+    "no-unused-vars": "off",
+    "unused-imports/no-unused-vars": [
+      "warn",
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_"
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "node_modules",
+    "out",
+    "src/components/LeaderBoard/components/index.ts",
+    "src/components/LeaderBoard/",
+    "src/components/Modals/UserProfile/Tables/index.ts",
+    "src/contexts/RewardsContext/index.ts",
+    "src/contexts/RouletteContext/index.ts",
+    "src/contexts/UpgraderContext/index.ts",
+    "src/contexts/WalletContext/index.ts"
+  ]
 }
