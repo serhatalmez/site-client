@@ -5,17 +5,16 @@
     "tailwindcss",
     "simple-import-sort",
     "unused-imports",
-    "react",
-    "react-hooks"
+    "react"
   ],
   "extends": [
+    "airbnb",
+    "airbnb-typescript",
     "plugin:@typescript-eslint/recommended",
-    "airbnb-base",
-    "next/core-web-vitals",
     "plugin:prettier/recommended",
     "plugin:tailwindcss/recommended",
-    "airbnb",
-    "airbnb-typescript"
+    "plugin:import/recommended",
+    "next/core-web-vitals"
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -49,6 +48,8 @@
     "react/no-unstable-nested-components": "off",
     "@typescript-eslint/comma-dangle": "off",
     "@typescript-eslint/consistent-type-imports": "error",
+    "@typescript-eslint/no-throw-literal": "off", // İhtiyaca göre kapatabilirsiniz
+    "@typescript-eslint/lines-between-class-members": "off",
     "no-restricted-syntax": [
       "error",
       "ForInStatement",
@@ -72,6 +73,9 @@
       }
     ]
   },
-  "ignorePatterns": ["node_modules", "out"],
+  "ignorePatterns": [
+    "node_modules",
+    "out"
+  ],
   "root": true
 }
