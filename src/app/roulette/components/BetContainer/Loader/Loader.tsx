@@ -2,7 +2,7 @@
 
 import React from "react";
 
-// import "@/app/roulette/components/BetContainer/Loader/Loader.scss";
+import "@/app/roulette/components/BetContainer/Loader/Loader.scss";
 
 const Loader = () => {
   return (

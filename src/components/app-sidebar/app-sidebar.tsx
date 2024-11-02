@@ -98,10 +98,10 @@ export function AppSidebar() {
       <SidebarHeader className="px-4 flex flex-row justify-between items-center gap-2.5 border-b border-gray-secondary h-[80px]">
         <SidebarTrigger />
         <div className="w-full flex justify-between gap-1.5">
+          <Button variant="secondary">Events</Button>
           <Button className="w-full" shadows={"gold"} variant={"sprite"}>
             Games
           </Button>
-          <Button variant="secondary">Events</Button>
         </div>
       </SidebarHeader>
       <SidebarContent>
