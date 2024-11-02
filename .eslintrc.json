@@ -21,15 +21,6 @@
     "project": "./tsconfig.json"
   },
   "rules": {
-    "prettier/prettier": [
-      "error",
-      {
-        "singleQuote": false,
-        "endOfLine": "auto",
-        "semi": false,
-        "trailingComma": "es5"
-      }
-    ],
     "tailwindcss/no-custom-classname": "off",
     "import/no-extraneous-dependencies": "warn",
     "no-param-reassign": "off",
@@ -73,9 +64,6 @@
       }
     ]
   },
-  "ignorePatterns": [
-    "node_modules",
-    "out"
-  ],
+  "ignorePatterns": ["node_modules", "out"],
   "root": true
 }
