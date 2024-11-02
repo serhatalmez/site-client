@@ -70,10 +70,10 @@ module.exports = {
         },
       },
       boxShadow: {
-        gold: "0px 6px 0px 0px #C7900A",
+        gold: "inset 0px -3px 0px 0px #C7900A",
         deposit: "inset 0px -3px 0px 0px #51d600",
-        "black-card":     "0px 8px 0px 0px #0F0F0F",
-        "red-card":       "0px 6px 0px 0px #B8B8B8",
+        "black-card": "0px 8px 0px 0px #0F0F0F",
+        "red-card": "0px 6px 0px 0px #B8B8B8",
       },
       backgroundImage: {
         "icon-sprite": "url('/assets/icons/icon-sprite.png')",
@@ -86,8 +86,10 @@ module.exports = {
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #f8d276, #f8d276 10px, #F5BE39 10px, #F5BE39 20px)",
-        "roulette-text-gradient": "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
-        "roulette-text-gradient-secondary": "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)"
+        "roulette-text-gradient":
+          "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
+        "roulette-text-gradient-secondary":
+          "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",
@@ -99,6 +101,11 @@ module.exports = {
           "0%": { backgroundPosition: "0 0" },
           "100%": { backgroundPosition: "-19200px 0" },
         },
+      },
+      gridTemplateColumns: {
+        "battle-cases": "repeat(auto-fill, minmax(196px, 1fr))",
+        "3x-auto": "auto auto auto",
+        auto: "auto",
       },
     },
   },

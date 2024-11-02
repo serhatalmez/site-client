@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Image from "next/image";
 
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 
 import { ICase } from "@/features/battles/types";
 
@@ -11,10 +11,11 @@ import XIcon from "@/assets/icons/x.svg";
 import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
 
-import "@/app/battles/create/components/CreationCase/CreationCase.scss";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { commafy } from "@/utils/commafy";
+import { Icons } from "@/constants/icons";
+import { twMerge } from "tailwind-merge";
 
 const CreationCase = ({
   imageUrl,
@@ -53,55 +54,49 @@ const CreationCase = ({
       previous: "CREATE",
     });
   };
-
+  // `creation-case ${type && amount && amount > 0 ? type : ""}
   return (
-    <div
-      className={`creation-case ${type && amount && amount > 0 ? type : ""}`}
-    >
+    <div className="w-[210px] h-[270px] border border-gray-17 rounded-md bg-dark-secondary relative flex flex-col items-center justify-center gap-3 transition">
       {amount > 0 && (
-        <Button className="close-btn" onClick={removeCase}>
+        <Button
+          variant={"secondary"}
+          size="sm-icon"
+          className="absolute top-2 right-2 z-20"
+          onClick={removeCase}
+        >
           <XIcon />
         </Button>
       )}
       <div
-        className="images"
+        className="relative mt-2.5 flex items-center justify-center h-[200px] w-[200px] cursor-pointer hover:rotate-6 hover:scale-105 transition-all"
         onClick={() => {
           handleInspector();
         }}
       >
         <Image
-          className="case-image"
+          className="z-1 absolute"
           src={imageUrl}
-          alt="Cases"
+          alt={name}
           width={240}
           height={145}
           draggable={false}
         />
-        <Image
-          src="/assets/img/games/battles/case-creation-logo.svg"
-          alt="case creation logo"
-          width={98}
-          height={108}
-        />
       </div>
 
-      <div className="case-info">
-        <span>{name}</span>
-        <span className="gradient-primary price">
-          <Image
-            src="/assets/img/app/coin.svg"
-            alt="chips"
-            width={16}
-            height={16}
-            draggable={false}
-          />
+      <div className="relative flex flex-col items-center gap-1 bottom-0">
+        <span className="text-white font-semibold">{name}</span>
+        <span className="text-gold-main flex items-center justify-end font-semibold">
+          <Icons.Coin className="w-5 h-5 mr-1.5" />
+
           {commafy(price)}
         </span>
       </div>
-      <div className={`case-amount ${amount && amount > 0 ? "" : "add"}-case`}>
+
+      <div className="relative bottom-0 flex justify-center items-center h-12 pb-4">
         {amount === undefined || amount <= 0 ? (
           <Button
-            type="primary"
+            variant={"secondary"}
+            className="w-32"
             onClick={() => {
               addCase({
                 ...{ imageUrl, price, name, type, ...props },
@@ -110,11 +105,13 @@ const CreationCase = ({
               });
             }}
           >
-            ADD CASE
+            Add Case
           </Button>
         ) : (
-          <>
+          <div className="flex border p-1 border-gray-17 rounded-md">
             <Button
+              variant={"secondary"}
+              size="sm-icon"
               onClick={() => {
                 updateAmount(amount !== 0 ? amount - 1 : 0);
               }}
@@ -124,19 +121,27 @@ const CreationCase = ({
             <input
               type="number"
               value={amount}
+              className="w-12 text-white text-center"
               onChange={(e) => {
                 const newAmount = parseInt(e.target.value, 10);
+
+                if (newAmount < 0 || newAmount > 100) {
+                  return;
+                }
+
                 updateAmount(newAmount);
               }}
             />
             <Button
+              size="sm-icon"
+              variant={"secondary"}
               onClick={() => {
                 updateAmount(amount + 1);
               }}
             >
               <PlusIcon />
             </Button>
-          </>
+          </div>
         )}
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
@@ -180,128 +180,123 @@ const CaseSelector = () => {
   }, [openedModals.CASE_SELECTOR]);
 
   return (
-    <div className="case-selector-container">
-      <Modal
-        className="case-selector-modal"
-        isOpen={openedModals.CASE_SELECTOR === true}
-        onClose={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
-        title={"Select cases"}
-      >
-        <div className="create-battle-modal">
-          <div className="case-selector-filters">
-            <div className="input-group gradient-border">
-              <label className="gradient-border">Case Name</label>
-              <input
-                type="text"
-                placeholder="Search for cases..."
-                value={nameFilter}
-                onChange={(e) => setNameFilter(e.target.value)}
+    <Modal
+      isOpen={openedModals.CASE_SELECTOR === true}
+      onClose={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
+      title={"Select your cases"}
+    >
+      <div className="w-full flex flex-col items-center px-4">
+        <div className="w-full">
+          <div className="input-group gradient-border">
+            <label className="gradient-border">Case Name</label>
+            <input
+              type="text"
+              placeholder="Search for cases..."
+              value={nameFilter}
+              onChange={(e) => setNameFilter(e.target.value)}
+            />
+          </div>
+          <DropDown
+            options={[
+              "All",
+              "500.00+",
+              "250.00 - 500.00",
+              "100.00 - 250.00",
+              "25.00 - 100.00",
+              "10.00 - 25.00",
+              "5.00 - 10.00",
+              "0.50 - 5.00",
+            ]}
+            placeholder="Price Range"
+            onOptionSelected={handlePriceRange}
+            showChevron={true}
+            className="price-range-dropdown"
+          >
+            {priceRange}
+          </DropDown>
+          <DropDown
+            options={["Ascending", "Descending"]}
+            placeholder="Rows"
+            onOptionSelected={(order) =>
+              setSortOrder(order as "Ascending" | "Descending")
+            }
+            showChevron={true}
+          >
+            {sortOrder}
+          </DropDown>
+        </div>
+        <div className="w-full h-[500px] overflow-y-auto grid grid-cols-battle-cases gap-8 items-center justify-center p-4">
+          {displayedCases.map((battleCase, index) => (
+            <motion.div
+              key={battleCase.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.3 }}
+            >
+              <CreationCase
+                {...battleCase}
+                amount={
+                  selectedCases.find(
+                    (caseItem) => caseItem.id === battleCase.id
+                  )?.amount
+                }
+                type={"modal"}
+                updateAmount={(newAmount: number) =>
+                  updateAmount(battleCase.id, newAmount)
+                }
+                removeCase={() => updateAmount(battleCase.id, 0)}
+                addCase={() => addCase(battleCase)}
+                crate={battleCase}
+                skins={battleCase.skins}
               />
-            </div>
-            <DropDown
-              options={[
-                "All",
-                "500.00+",
-                "250.00 - 500.00",
-                "100.00 - 250.00",
-                "25.00 - 100.00",
-                "10.00 - 25.00",
-                "5.00 - 10.00",
-                "0.50 - 5.00",
-              ]}
-              placeholder="Price Range"
-              onOptionSelected={handlePriceRange}
-              showChevron={true}
-              className="price-range-dropdown"
-            >
-              {priceRange}
-            </DropDown>
-            <DropDown
-              options={["Ascending", "Descending"]}
-              placeholder="Rows"
-              onOptionSelected={(order) =>
-                setSortOrder(order as "Ascending" | "Descending")
-              }
-              showChevron={true}
-            >
-              {sortOrder}
-            </DropDown>
-          </div>
-          <div className="case-list">
-            {displayedCases.map((battleCase, index) => (
-              <motion.div
-                key={battleCase.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 20 }}
-                transition={{ duration: 0.3 }}
-              >
-                <CreationCase
-                  {...battleCase}
-                  amount={
-                    selectedCases.find(
-                      (caseItem) => caseItem.id === battleCase.id
-                    )?.amount
-                  }
-                  type={"modal"}
-                  updateAmount={(newAmount: number) =>
-                    updateAmount(battleCase.id, newAmount)
-                  }
-                  removeCase={() => updateAmount(battleCase.id, 0)}
-                  addCase={() => addCase(battleCase)}
-                  crate={battleCase}
-                  skins={battleCase.skins}
+            </motion.div>
+          ))}
+        </div>
+        <div className="wrapper-bottom">
+          <div>
+            <span>
+              <span className="gradient-primary">
+                <Image
+                  src="/assets/img/app/coin.svg"
+                  width={16}
+                  height={16}
+                  alt="coins"
                 />
-              </motion.div>
-            ))}
+                {totalCost.toFixed(2)}
+              </span>
+              <span>JOIN COST</span>
+            </span>
+            <span>
+              <span className="gradient-primary">{totalRounds}</span>
+              <span>ROUNDS</span>
+            </span>
           </div>
-          <div className="wrapper-bottom">
-            <div>
-              <span>
-                <span className="gradient-primary">
-                  <Image
-                    src="/assets/img/app/coin.svg"
-                    width={16}
-                    height={16}
-                    alt="coins"
-                  />
-                  {totalCost.toFixed(2)}
-                </span>
-                <span>JOIN COST</span>
-              </span>
-              <span>
-                <span className="gradient-primary">{totalRounds}</span>
-                <span>ROUNDS</span>
-              </span>
-            </div>
-            <div className="buttons">
-              <Button
-                onClick={() => {
-                  setCases(
-                    cases.map((caseItem) => ({ ...caseItem, amount: 0 }))
-                  );
-                  setSelectedCases([]);
-                  setDisplayedCases([]);
-                  setPriceRange("All");
-                  setMinPrice(null);
-                  setMaxPrice(null);
-                  setSortOrder("Ascending");
-                  setNameFilter("");
-                }}
-              >
-                CLEAR SELECTION
-              </Button>
-              <Button
-                type="primary"
-                onClick={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
-              >
-                CONFIRM
-              </Button>
-            </div>
+          <div className="buttons">
+            <Button
+              onClick={() => {
+                setCases(cases.map((caseItem) => ({ ...caseItem, amount: 0 })));
+                setSelectedCases([]);
+                setDisplayedCases([]);
+                setPriceRange("All");
+                setMinPrice(null);
+                setMaxPrice(null);
+                setSortOrder("Ascending");
+                setNameFilter("");
+              }}
+            >
+              CLEAR SELECTION
+            </Button>
+            <Button
+              type="primary"
+              onClick={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
+            >
+              CONFIRM
+            </Button>
           </div>
         </div>
-      </Modal>
-    </div>
+      </div>
+    </Modal>
   );
 };
 

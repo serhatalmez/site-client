@@ -19,12 +19,13 @@ const buttonVariants = cva(
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         secondary:
-          "bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 border-[1px] border-gray-b",
+          "bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:text-white border-1 border-gray-b",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         gold: "bg-gold-card text-black border-2 border-[#FFD780] transition-shadow",
         red: "bg-white-card text-black border-2 border-white transition-shadow",
-        black: "bg-[#121212] text-white border-2 border-[#1F1F1F] transition-shadow",
+        black:
+          "bg-[#121212] text-white border-2 border-[#1F1F1F] transition-shadow",
       },
       size: {
         default: "h-10 px-2 py-2",
@@ -55,6 +56,7 @@ export interface ButtonProps
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   gradientBorder?: boolean;
+  href?: string;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -66,11 +68,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       asChild = false,
       gradientBorder,
       shadows,
+      href,
       ...props
     },
     ref
   ) => {
     const Comp = asChild ? Slot : "button";
+
     return (
       <>
         <Comp
@@ -84,6 +88,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           )}
           ref={ref}
           {...props}
+          onClick={(e) => {
+            if (props.disabled) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            if (props.onClick) {
+              props.onClick(e);
+            }
+          }}
         />
       </>
     );

@@ -1,13 +1,12 @@
 import React, { useEffect, useState, useRef, use } from "react";
 
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 // import "@/app/battles/components/Tile/BattleTile.scss";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import { Cases } from "@/app/battles/components/Cases";
 import Link from "next/link";
 import Image from "next/image";
 import ChipsIcon from "@/assets/icons/coin.svg";
-import EyeIcon from "@/assets/icons/eye.svg";
 import { Icons } from "@/constants/icons";
 import { ICaseBattle } from "@/features/battles/types";
 import { EBattlePlayerMode } from "@/features/battles/constants";
@@ -19,6 +18,8 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
   const [currentCrate, setCurrentCrate] = useState(0);
   const previousCrate = useRef(0);
   const users = battle.users.flat();
+
+  const isRunning = battle && battle.timestampCreatedAt > getServerTime();
 
   const newSlots =
     battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE
@@ -76,10 +77,11 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         {Array.from({ length: newSlots }).map((_, index) => {
           const user = users[index];
           return (
-            <div className="flex items-center gap-2" key={`battle-${battle.id}-avatar-${index}`}>
-              {index > 0 && (
-                <Icons.BattlesGold className="w-3.5" />
-              )}
+            <div
+              className="flex items-center gap-2"
+              key={`battle-${battle.id}-avatar-${index}`}
+            >
+              {index > 0 && <Icons.BattlesGold className="w-3.5" />}
               {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
               <div className="flex items-center justify-center w-10 h-10 overflow-hidden rounded-md">
                 {user ? (
@@ -109,7 +111,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           currentRound={currentCrate}
         />
       </div>
-      <div className="extras">
+      <div className="flex">
         <div className="cost">
           <span>
             <ChipsIcon />
@@ -117,21 +119,20 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           </span>
           <span>join cost</span>
         </div>
-        <div className="buttons">
-          <Link href={`/battles/${battle.id}`} className="join">
-            <Button type="primary">JOIN</Button>
-          </Link>
-          <Link href={`/battles/${battle.id}`}>
-            <Button>
-              <EyeIcon />
-            </Button>
-          </Link>
-        </div>
+
+        <Link href={`/battles/${battle.id}`}> 
+          <Button
+            className="w-20 h-8"
+            variant={isRunning ? "secondary" : "default"}
+            shadows={isRunning ? "gold" : "black"}
+          >
+            {isRunning ? "Join" : "View"}
+          </Button>
+        </Link>
       </div>
       <div className="absolute flex items-center justify-center gap-2 text-xs text-white capitalize top-3 left-3">
         <Icons.BattlesGold className="w-3 h-3" />
         {battle.mode.toLocaleLowerCase()}
-        
       </div>
     </div>
   );

@@ -2,9 +2,7 @@ import { Dialog, DialogPanel, Transition } from "@headlessui/react";
 import Image from "next/image";
 import { Fragment } from "react";
 
-import { Button } from "@/components/Button";
-
-import "@/components/Modal/Modal.scss";
+import { Button } from "@/components/ui/button";
 
 const Modal = ({
   isOpen,
@@ -20,20 +18,25 @@ const Modal = ({
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog
         as="div"
-        className={`m-modal-wrap ${className ? className : ""}`}
+        className="fixed inset-0 z-50 overflow-y-auto"
         onClose={onClose}
         open={isOpen}
       >
-        <div className="alpha" onClick={onClickOutsideFunction}>
-          <DialogPanel className="m-modal-container gradient-border">
-            <div className="wrap">
+        <div
+          className="min-h-screen px-4 flex items-center backdrop-blur-sm bg-black/10"
+          onClick={onClickOutsideFunction}
+        >
+          <DialogPanel className="relative bg-[#0A0A0A] w-full max-w-[800px] m-auto rounded-md">
+            <div className="flex flex-col w-full h-full">
               {showHeader && (
-                <div className="wrapper-top">
-                  <span className="title">{title}</span>
+                <div className="flex items-center justify-between px-4 pt-4">
+                  <span className="text-white text-lg font-medium">
+                    {title}
+                  </span>
                   {!disableXButton && (
                     <Button
-                      type="button"
-                      className="btn-close"
+                      size={"sm-icon"}
+                      variant={"secondary"}
                       onClick={() => {
                         if (!onClickOutsideFunction) {
                           onClose();
@@ -53,7 +56,7 @@ const Modal = ({
                 </div>
               )}
 
-              <div id="modal-content" className="m-modal-content">
+              <div className="flex flex-col w-full h-full overflow-y-auto">
                 {children}
               </div>
             </div>

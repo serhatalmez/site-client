@@ -127,7 +127,7 @@ const Header = () => {
                 }}
               >
                 <div className="flex items-center gap-1">
-                  <Icons.Withdraw />
+                  <Icons.Withdraw className="h-24 w-24" />
                   Withdraw
                 </div>
               </Button>

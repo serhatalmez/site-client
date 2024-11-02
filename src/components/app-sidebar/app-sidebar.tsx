@@ -91,8 +91,6 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const [hoveredItems, setHoveredItems] = useState<string[]>([]);
-
   return (
     <Sidebar className="border-gray-secondary" collapsible="icon">
       <SidebarHeader className="px-4 flex flex-row justify-between items-center gap-2.5 border-b border-gray-secondary h-[80px]">
@@ -108,24 +106,11 @@ export function AppSidebar() {
         <SidebarGroup className="h-auto">
           <SidebarMenu>
             {items.map((item) => (
-              <SidebarMenuItem
-                key={item.title}
-                onMouseEnter={() =>
-                  setHoveredItems([...hoveredItems, item.title])
-                }
-                onMouseLeave={() =>
-                  setHoveredItems(hoveredItems.filter((i) => i !== item.title))
-                }
-              >
+              <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild size={"lg"}>
                   <a href={item.url}>
-                    <div className="w-6 h-6 flex justify-center items-center">
-                      {hoveredItems.includes(item.title) ? (
-                        <item.icon.gold />
-                      ) : (
-                        <item.icon.white />
-                      )}
-                    </div>
+                    <item.icon.white />
+
                     <span>{item.title}</span>
                   </a>
                 </SidebarMenuButton>
@@ -135,23 +120,11 @@ export function AppSidebar() {
           <SidebarSeparator className="my-4" />
           <SidebarMenu>
             {divided_items.map((item) => (
-              <SidebarMenuItem
-                key={item.title}
-                onMouseEnter={() =>
-                  setHoveredItems([...hoveredItems, item.title])
-                }
-                onMouseLeave={() =>
-                  setHoveredItems(hoveredItems.filter((i) => i !== item.title))
-                }
-              >
+              <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild size={"lg"}>
                   <a href={item.url}>
                     <div className="w-6 h-6 flex justify-center items-center">
-                      {hoveredItems.includes(item.title) ? (
-                        <item.icon.gold />
-                      ) : (
-                        <item.icon.white />
-                      )}
+                      <item.icon.white />
                     </div>
                     <span>{item.title}</span>
                   </a>
