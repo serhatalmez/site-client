@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { FaArrowUp, FaArrowDown } from "react-icons/fa";
-import Image from "next/image";
-import { ICashierTransaction } from "@/contexts/ProfileContext/types";
-import { useProfileContext } from "@/contexts/ProfileContext";
 import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
+
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
+import { FaArrowDown, FaArrowUp } from "react-icons/fa";
+
 import { Button } from "@/components/Button";
+import { useProfileContext } from "@/contexts/ProfileContext";
+import type { ICashierTransaction } from "@/contexts/ProfileContext/types";
 
 const CashierTransactionTable: React.FC = () => {
   const { cashierTransactions, loading, error } = useProfileContext();
@@ -21,7 +23,7 @@ const CashierTransactionTable: React.FC = () => {
 
   const updateDisplayedTransactions = (
     transactions: ICashierTransaction[],
-    page: number
+    page: number,
   ) => {
     const startIndex = (page - 1) * ITEMS_PER_PAGE;
     const endIndex = startIndex + ITEMS_PER_PAGE;

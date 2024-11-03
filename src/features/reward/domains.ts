@@ -1,18 +1,22 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "@/config/api";
-import { APIResponse } from "@/types/api";
+import type { APIResponse } from "@/types/api";
 
 const fetchRakeCase = async () => {
-  return await api.get("/rewards/rake-case/redeemable-amount");
+  return api.get("/rewards/rake-case/redeemable-amount");
 };
+
 const fetchRankcase = async (caseId: number) => {
-  return await api.get(`/rewards/rank-case/case-info/${caseId}`);
+  return api.get(`/rewards/rank-case/case-info/${caseId}`);
 };
+
+// JOSE_TYPE: (delete the comment and disable rule line after adding the type)
 const redeemRakeCase = async (): Promise<APIResponse<any>> => {
-  return await api.post("/rewards/rake-case/redeem");
+  return api.post("/rewards/rake-case/redeem");
 };
 
 const redeemRankCase = async (caseId: number) => {
-  return await api.post("/rewards/rank-case/redeem", { caseId });
+  return api.post("/rewards/rank-case/redeem", { caseId });
 };
 
-export { fetchRakeCase, redeemRakeCase, redeemRankCase, fetchRankcase };
+export { fetchRakeCase, fetchRankcase, redeemRakeCase, redeemRankCase };

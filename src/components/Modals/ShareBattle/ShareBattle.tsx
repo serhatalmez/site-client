@@ -1,24 +1,22 @@
 "use client";
 
 import "@/components/Modals/ShareBattle/ShareBattle.scss";
-import { useEffect, useState } from "react";
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { useAppContext } from "@/contexts/AppContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
+
 import Image from "next/image";
-import toast from "react-hot-toast";
-import { DropDown } from "@/components/DropDown";
-import next from "next";
+import { useEffect, useState } from "react";
+
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const ShareBattle = () => {
   const { openedModals, toggleModal, data } = useModalContext();
   const [link, setLink] = useState<string>("");
 
   useEffect(() => {
-    if(data?.SHARE_BATTLE?.battleId) {
-      const prefix = process.env.NEXT_PUBLIC_APP_URL + "/battles/";
+    if (data?.SHARE_BATTLE?.battleId) {
+      const prefix = `${process.env.NEXT_PUBLIC_APP_URL}/battles/`;
       setLink(prefix + data?.SHARE_BATTLE?.battleId);
     }
   }, [data]);
@@ -52,12 +50,9 @@ const ShareBattle = () => {
         <div className="share-battle-content">
           <div className="input-group gradient-border">
             <label className="gradient-border">Battle Link</label>
-            
+
             <div className="d-flex w-full">
-              <input
-                type="text"
-                value={link}
-              />
+              <input type="text" value={link} />
               <Button onClick={() => navigator.clipboard.writeText(link)}>
                 Copy
               </Button>

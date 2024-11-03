@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Modal } from "@/components/Modal";
+
 import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import "@/components/Sidebar/Chat/TipUser/TipUser.scss";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 
 const TipUser = () => {
   const [tipAmount, setTipAmount] = useState(0);

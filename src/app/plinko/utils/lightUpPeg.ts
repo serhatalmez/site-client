@@ -3,9 +3,9 @@ import * as Matter from "matter-js";
 const lightUpPeg = (
   peg: Matter.Body,
   engine: Matter.Engine,
-  originalRadius: number
+  originalRadius: number,
 ) => {
-  const render = engine.render;
+  const { render } = engine;
   const maxRadius = originalRadius * 2;
 
   const expandDuration = 150;
@@ -30,7 +30,7 @@ const lightUpPeg = (
       render: {
         visible: false,
       },
-    }
+    },
   );
 
   Matter.World.add(engine.world, sensor);
@@ -52,13 +52,13 @@ const lightUpPeg = (
       Matter.Body.scale(
         sensor,
         newRadius / originalRadius,
-        newRadius / originalRadius
+        newRadius / originalRadius,
       );
       drawBackgroundCircle(
         sensor.position.x,
         sensor.position.y,
         newRadius,
-        render
+        render,
       );
 
       if (progress < 1) {
@@ -78,13 +78,13 @@ const lightUpPeg = (
       Matter.Body.scale(
         sensor,
         newRadius / originalRadius,
-        newRadius / originalRadius
+        newRadius / originalRadius,
       );
       drawBackgroundCircle(
         sensor.position.x,
         sensor.position.y,
         newRadius,
-        render
+        render,
       );
 
       if (progress < 1) {
@@ -109,7 +109,7 @@ const lightUpPeg = (
     x: number,
     y: number,
     radius: number,
-    render: Matter.Render
+    render: Matter.Render,
   ) => {
     const canvas = document.querySelector("canvas");
 

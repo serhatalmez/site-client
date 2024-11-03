@@ -1,13 +1,13 @@
 "use client";
 
-import { useSkinsbackContext } from "@/contexts/SkinsbackContext/SkinsbackContext";
-
-import { Button } from "@/components/Button";
-import { FaCartArrowDown } from "react-icons/fa";
-import Image from "next/image";
-import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
-
 import "@/app/skinsback/components/Cart/Cart.scss";
+
+import Image from "next/image";
+import { FaCartArrowDown } from "react-icons/fa";
+
+import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
+import { Button } from "@/components/Button";
+import { useSkinsbackContext } from "@/contexts/SkinsbackContext/SkinsbackContext";
 
 const Cart = () => {
   const {
@@ -38,7 +38,7 @@ const Cart = () => {
         </div>
       </div>
 
-      <div className="separator"></div>
+      <div className="separator" />
 
       <Button className="cart-button" onClick={removeAllFromCart}>
         DESELECT ALL ITEMS
@@ -49,7 +49,7 @@ const Cart = () => {
           <div key={skin.id}>
             <SkinCard
               addToCart={addToCart}
-              inCart={true}
+              inCart
               skin={skin}
               removeFromCart={removeFromCart}
               key={`${skin.id}${skin.name}${skin.price}`}

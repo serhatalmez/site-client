@@ -1,14 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import "@/app/plinko/components/Game/Bets/Bets.scss";
+
+import React from "react";
+
 import { BetInput } from "@/components/BetInput";
 import { Button } from "@/components/Button";
-
-import { EPlinkoMode, PlinkoRows, multipliers } from "@/features/plinko/constants";
-
-import "@/app/plinko/components/Game/Bets/Bets.scss";
 import { DropDown } from "@/components/DropDown";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import {
+  EPlinkoMode,
+  multipliers,
+  PlinkoRows,
+} from "@/features/plinko/constants";
 
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
@@ -21,8 +25,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           betAmount={betAmount}
           onBetAmountChange={setBetAmount}
           type="label"
-          maxAmount={(3000 / (multipliers[mode][rows][0]))}
-          disableExtraButtons={true}
+          maxAmount={3000 / multipliers[mode][rows][0]}
+          disableExtraButtons
           // plinkoButtons={true}
         />
         <div className="row-mode">
@@ -43,7 +47,9 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         </div>
       </div>
       <div className="scoped-class-plinko-bets-bottom">
-        <Button onClick={placeBet} type="plinko-black"
+        <Button
+          onClick={placeBet}
+          type="plinko-black"
           disabled={!betAmount || betAmount <= 0}
         >
           PLACE BET

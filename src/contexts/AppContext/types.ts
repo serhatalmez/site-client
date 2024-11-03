@@ -1,6 +1,11 @@
-import { IEnableTwoFactor, ISetSettings, IUser } from "@/features/user/types";
-import { Sounds } from "./constants";
-import { LevelInfo } from "@/types/Level";
+import type {
+  IEnableTwoFactor,
+  ISetSettings,
+  IUser,
+} from "@/features/user/types";
+import type { LevelInfo } from "@/types/Level";
+
+import type { Sounds } from "./constants";
 
 interface IAppContextProps {
   me: IUser | null;

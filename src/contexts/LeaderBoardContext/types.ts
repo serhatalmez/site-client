@@ -1,4 +1,4 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/Level";
 
 interface LeaderboardEntry {
   userId: string;
@@ -60,9 +60,9 @@ interface TicketInfo {
 
 export type {
   Leaderboard,
-  LeaderboardEntry,
   LeaderboardContextType,
-  LeaderboardRaffleEntry,
+  LeaderboardEntry,
   LeaderboardRaffle,
+  LeaderboardRaffleEntry,
   TicketInfo,
 };

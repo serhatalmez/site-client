@@ -8,8 +8,6 @@
     "react"
   ],
   "extends": [
-    "airbnb",
-    "airbnb-typescript",
     "plugin:@typescript-eslint/recommended",
     "plugin:prettier/recommended",
     "plugin:tailwindcss/recommended",
@@ -21,15 +19,25 @@
     "project": "./tsconfig.json"
   },
   "rules": {
+    "prettier/prettier": [
+      "error",
+      {
+        "endOfLine": "auto"
+      }
+    ],
+    "radix": "off",
     "jsx-a11y/click-events-have-key-events": "off",
     "tailwindcss/no-custom-classname": "off",
+    "tailwindcss/no-contradicting-classname": "off",
     "import/no-extraneous-dependencies": "warn",
     "no-param-reassign": "off",
     "consistent-return": "off",
     "no-empty-pattern": "off",
     "no-use-before-define": "off",
     "no-shadow": "off",
+    "no-underscore-dangle": "off",
     "no-console": "error",
+    "no-await-in-loop": "off",
     "@typescript-eslint/no-shadow": "off",
     "@typescript-eslint/no-use-before-define": "off",
     "react/jsx-no-constructed-context-values": "off",
@@ -41,14 +49,9 @@
     "react/no-unstable-nested-components": "off",
     "@typescript-eslint/comma-dangle": "off",
     "@typescript-eslint/consistent-type-imports": "error",
-    "@typescript-eslint/no-throw-literal": "off", // İhtiyaca göre kapatabilirsiniz
+    "@typescript-eslint/no-throw-literal": "off",
     "@typescript-eslint/lines-between-class-members": "off",
-    "no-restricted-syntax": [
-      "error",
-      "ForInStatement",
-      "LabeledStatement",
-      "WithStatement"
-    ],
+    "no-restricted-syntax": ["error", "LabeledStatement", "WithStatement"],
     "import/prefer-default-export": "off",
     "simple-import-sort/imports": "error",
     "simple-import-sort/exports": "error",

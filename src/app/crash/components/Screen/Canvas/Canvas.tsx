@@ -1,21 +1,16 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-import React, {
-  useRef,
-  useEffect,
-  useState,
-  forwardRef,
-  useImperativeHandle,
-} from "react";
-import SpriteSheet from "@/libraries/SpriteSheet";
-
-import { commafy } from "@/utils/commafy";
-import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
-import * as NextImage from "next/image";
 
 import "@/app/crash/components/Screen/Canvas/Canvas.scss";
-import { ECrashStates } from "@/features/crash/types";
-import { isBrowser } from "@/utils/isBrowser";
+
+import * as NextImage from "next/image";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
+
 import { useAppContext } from "@/contexts/AppContext";
+import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
+import { ECrashStates } from "@/features/crash/types";
+import { commafy } from "@/utils/commafy";
+import { isBrowser } from "@/utils/isBrowser";
 
 interface CrashCanvasProps {
   width: number;
@@ -24,7 +19,7 @@ interface CrashCanvasProps {
 
 const CrashCanvas = forwardRef(function CrashCanvas(
   { width, height }: CrashCanvasProps,
-  _ref: any
+  _ref: any,
 ) {
   const { round, startingAt } = useCrashContext();
   const { fontFamily, isMobile, getServerTime } = useAppContext();
@@ -109,7 +104,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     ctx.fillStyle = "#F6C358";
     ctx.textAlign = "right";
 
-    const currentMultiplier = round.currentMultiplier;
+    const { currentMultiplier } = round;
     const maxY = Math.max(currentMultiplier, 3); // Ensure we always show at least up to 5x
 
     // Use stepValues to determine the interval
@@ -120,7 +115,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       defs.origin.x,
       0,
       defs.borders.x,
-      0
+      0,
     );
     lineGradient.addColorStop(0, "rgba(246, 195, 88, 0.1)"); // 20% opacity
     lineGradient.addColorStop(1, "rgba(246, 195, 88, 0.1)"); // 20% opacity
@@ -132,7 +127,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
         ((value - 1) / (defs.axisPlotValue.y - 1)) * defs.plotSize.height;
 
       // Draw label on the right side
-      ctx.fillText("x" + value.toFixed(2), defs.borders.x + 35, y - 15);
+      ctx.fillText(`x${value.toFixed(2)}`, defs.borders.x + 35, y - 15);
 
       // Draw horizontal dotted line with gradient color and low opacity
       ctx.beginPath();
@@ -154,7 +149,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
     const totalTimeInSeconds = Math.ceil(defs.axisPlotValue.x);
     const secondInterval = Math.max(
       1,
-      Math.floor(stepValues(totalTimeInSeconds))
+      Math.floor(stepValues(totalTimeInSeconds)),
     );
 
     ctx.lineWidth = 1;
@@ -171,7 +166,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
       const y = defs.origin.y + defs.gap / 2;
 
       // Draw label
-      ctx.fillText(sec + "s", x, y);
+      ctx.fillText(`${sec}s`, x, y);
 
       // Draw triangle marker
       const triangleSize = 10;
@@ -254,7 +249,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
         defs.origin.x,
         defs.origin.y,
         lastX,
-        lastY
+        lastY,
       );
       lineGradient.addColorStop(0, "rgba(246, 195, 88, 0)");
       lineGradient.addColorStop(1, "#F6C358");
@@ -344,7 +339,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           ctx.fillText(
             `x${bet.cashedOutAt!.toFixed(2)}`,
             multiplierDrawX,
-            multiplierDrawY
+            multiplierDrawY,
           );
 
           // Draw cashed out amount text with chip sprite
@@ -358,7 +353,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           const chipSize = 16;
           const chipX =
             winningsDrawX -
-            ctx.measureText("+" + winnings).width / 2 -
+            ctx.measureText(`+${winnings}`).width / 2 -
             chipSize -
             5;
           const chipY = winningsDrawY - chipSize / 2;
@@ -371,7 +366,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
           ctx.drawImage(chipImage, chipX, chipY, chipSize, chipSize);
 
           // Draw winnings text with "+" prefix
-          ctx.fillText("+" + winnings, winningsDrawX, winningsDrawY);
+          ctx.fillText(`+${winnings}`, winningsDrawX, winningsDrawY);
         } else {
           ctx.restore();
         }
@@ -393,7 +388,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
   };
 
   const growthFunc = (tMs: number) => {
-    return Math.pow(Math.E, 0.00006 * tMs);
+    return Math.E ** (0.00006 * tMs);
   };
 
   const stepValues = (x: number) => {
@@ -433,12 +428,7 @@ const CrashCanvas = forwardRef(function CrashCanvas(
 
   return (
     <div>
-      <canvas
-        id="canvas"
-        width={width}
-        height={height}
-        ref={canvasRef}
-      ></canvas>
+      <canvas id="canvas" width={width} height={height} ref={canvasRef} />
 
       {round.state === ECrashStates.ROLLING &&
         round.currentMultiplier > 1.02 && (

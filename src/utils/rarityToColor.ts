@@ -32,6 +32,9 @@ const rarityToColor = (rarity: string, quality: string) => {
 
       return "#F6C358";
     }
+    default: {
+      return "#D2D2D2";
+    }
   }
 
   return "#D2D2D2";

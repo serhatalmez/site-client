@@ -1,22 +1,22 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
-import { Button } from "@/components/ui/button";
-
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-
-import PlusIcon from "@/assets/icons/plus.svg";
-
-import { ICase, ICreateBattleCase } from "@/features/battles/types";
-
-import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { CreationCase } from "@/app/battles/create/components/CreationCase";
-
+import PlusIcon from "@/assets/icons/plus.svg";
+import { Box } from "@/components/Box";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { Icons } from "@/constants/icons";
+import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import {
   BattleModeIcons,
   BattleModeTexts,
@@ -24,13 +24,7 @@ import {
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
-
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useRouter } from "next/navigation";
-import { Icons } from "@/constants/icons";
-import { Box } from "@/components/Box";
-import { twMerge } from "tailwind-merge";
-import { Switch } from "@/components/ui/switch";
+import type { ICase, ICreateBattleCase } from "@/features/battles/types";
 
 const CreateBattle = () => {
   const router = useRouter();
@@ -64,7 +58,7 @@ const CreateBattle = () => {
       selectedVersus,
       selectedMode,
       goldenSpin,
-      isPrivate
+      isPrivate,
     ).then((res) => {
       if (res && res.id) {
         router.push(`/battles/${res.id}`);
@@ -76,22 +70,22 @@ const CreateBattle = () => {
     setTotalRounds(
       selectedCases.reduce(
         (acc, curr) => acc + (curr.amount ? curr.amount : 0),
-        0
-      )
+        0,
+      ),
     );
     setTotalCost(
       selectedCases.reduce(
         (acc, curr) =>
           acc +
           (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
-        0
-      )
+        0,
+      ),
     );
   }, [selectedCases]);
 
   useEffect(() => {
     const draggedIndex = selectedCases.findIndex(
-      (item) => item.id === draggedCase?.id
+      (item) => item.id === draggedCase?.id,
     );
 
     if (draggedIndex !== undefined && hoverIndex !== null) {
@@ -166,53 +160,53 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center mt-8 w-full px-4 md:px-8 xl:px-24">
-      <div className="flex flex-col gap-4 lg:flex-row items-center justify-between w-full">
-        <div className="flex justify-between items-center lg:justify-normal w-full lg:w-auto">
+    <div className="mt-8 flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
+      <div className="flex w-full flex-col items-center justify-between gap-4 lg:flex-row">
+        <div className="flex w-full items-center justify-between lg:w-auto lg:justify-normal">
           <Link href="/battles">
-            <Button className="px-4" variant={"secondary"}>
+            <Button className="px-4" variant="secondary">
               Back
             </Button>
           </Link>
-          <div className="flex flex-col gap-1 items-end md:hidden">
+          <div className="flex flex-col items-end gap-1 md:hidden">
             <p className="text-white">Private Battle</p>
             <div>
               <Switch checked={isPrivate} onCheckedChange={handleToggle} />
             </div>
           </div>
         </div>
-        <div className="flex justify-between lg:justify-normal w-full lg:w-auto gap-8">
+        <div className="flex w-full justify-between gap-8 lg:w-auto lg:justify-normal">
           <div className="flex flex-col text-center lg:text-end">
             <span className="text-gold-main">{totalRounds}</span>
-            <span className="text-white/50 text-sm">Rounds</span>
+            <span className="text-sm text-white/50">Rounds</span>
           </div>
           <div className="flex flex-col text-center lg:text-end">
-            <span className="text-gold-main flex items-center justify-end">
-              <Icons.Coin className="w-[18px] h-[18px] mr-1.5" />
+            <span className="flex items-center justify-end text-gold-main">
+              <Icons.Coin className="mr-1.5 size-[18px]" />
               {totalCost.toFixed(2)}
             </span>
-            <span className="text-white/50 text-sm">Join Cost</span>
+            <span className="text-sm text-white/50">Join Cost</span>
           </div>
-          <Button shadows={"gold"} className="ml-2" onClick={onCreateBattle}>
+          <Button shadows="gold" className="ml-2" onClick={onCreateBattle}>
             Create Battle
           </Button>
         </div>
       </div>
-      <Box className="flex w-full h-auto mt-8 p-3">
-        <div className="w-full grid grid-cols-auto lg:grid-cols-3x-auto gap-4 items-center">
+      <Box className="mt-8 flex h-auto w-full p-3">
+        <div className="grid w-full grid-cols-auto items-center gap-4 lg:grid-cols-3x-auto">
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Players</p>
-            <div className="w-full flex items-center gap-2">
+            <div className="flex w-full items-center gap-2">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
                   key={option.toString()}
                   onClick={() => setSelectedVersus(option)}
-                  variant={"secondary"}
+                  variant="secondary"
                   className={twMerge(
                     "w-full lg:w-24",
                     selectedVersus !== option
                       ? "bg-gray-secondary/50"
-                      : " text-white"
+                      : "text-white",
                   )}
                 >
                   {BattlePlayerModeTexts[option]}
@@ -222,33 +216,31 @@ const CreateBattle = () => {
           </div>
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Gamemode</p>
-            <div className="w-full flex items-center gap-2">
+            <div className="flex w-full items-center gap-2">
               {Object.values(EBattleMode).map((option) => (
                 <Button
-                  variant={"secondary"}
+                  variant="secondary"
                   key={option.toString()}
                   onClick={() => setSelectedMode(option)}
                   className={twMerge(
                     "w-full lg:w-24",
                     selectedMode !== option
                       ? "bg-gray-secondary/50"
-                      : " text-white"
+                      : "text-white",
                   )}
                 >
-                  {
-                    <Image
-                      src={BattleModeIcons[option]}
-                      alt="Battle Mode Icons"
-                      width={12}
-                      height={12}
-                    />
-                  }
+                  <Image
+                    src={BattleModeIcons[option]}
+                    alt="Battle Mode Icons"
+                    width={12}
+                    height={12}
+                  />
                   {BattleModeTexts[option]}
                 </Button>
               ))}
             </div>
           </div>
-          <div className="flex-col items-end gap-2 hidden lg:flex">
+          <div className="hidden flex-col items-end gap-2 lg:flex">
             <p className="text-white">Private Battle</p>
             <div>
               <Switch checked={isPrivate} onCheckedChange={handleToggle} />
@@ -256,13 +248,13 @@ const CreateBattle = () => {
           </div>
         </div>
       </Box>
-      <div className="grid grid-cols-battle-cases gap-6 mt-6 w-full transition-all items-center">
+      <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all">
         <div
-          className="flex flex-col items-center justify-center w-[210px] h-[270px] border border-gray-17 bg-dark-secondary rounded-md"
+          className="flex h-[270px] w-[210px] flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
         >
           <div className="flex flex-col items-center justify-center gap-2">
-            <Button variant={"secondary"} size={"icon"}>
+            <Button variant="secondary" size="icon">
               <PlusIcon />
             </Button>
             <span className="text-gold-main">Add Case</span>
@@ -276,7 +268,7 @@ const CreateBattle = () => {
             onDragOver={(e) => onDragOver(e, index)}
             onDragEnter={onDragEnter}
             onDragEnd={onDragEnd}
-            className="w-[210px] h-[270px]"
+            className="h-[270px] w-[210px]"
           >
             <CreationCase
               {...battleCase}
@@ -286,7 +278,6 @@ const CreateBattle = () => {
               }
               crate={battleCase}
               addCase={addCase}
-              //@ts-ignore
               skins={battleCase.items}
             />
           </div>

@@ -1,25 +1,23 @@
-import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
-import { Header } from "@/components/Header";
-import { SidebarProvider } from "@/components/ui/sidebar";
-
 import "@/app/globals.css";
 
-import { AppSidebar } from "@/components/app-sidebar";
-import { AppContextProvider } from "@/contexts/AppContext";
-import { Modals } from "@/components/Modals";
-import { SiteLoader } from "@/components/SiteLoader/";
-import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
-import { SocketContextProvider } from "@/contexts/SocketContext";
-import { Toaster } from "@/components/Toaster";
-import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
-import { RestrictionPage } from "@/components/RestrictionPage";
-import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
-import { AdminContextProvider } from "@/contexts/AdminPanelContext";
-import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
-import Footer from "./footer/page";
+import type { Metadata } from "next";
+import { Instrument_Sans } from "next/font/google";
 
+import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
+import { AppSidebar } from "@/components/app-sidebar";
+import { Header } from "@/components/Header";
+import { RestrictionPage } from "@/components/RestrictionPage";
+import { SiteLoader } from "@/components/SiteLoader/";
+import { Toaster } from "@/components/Toaster";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppContextProvider } from "@/contexts/AppContext";
+import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
+import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
+import { SocketContextProvider } from "@/contexts/SocketContext";
+import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
+
+import Footer from "./footer/page";
 
 const onest = Instrument_Sans({
   weight: ["400", "500", "600", "700"],
@@ -41,39 +39,36 @@ export default function RootLayout({
     <html lang="en">
       <SocketContextProvider>
         <AppContextProvider fontFamily={onest.style.fontFamily}>
-          <AdminContextProvider>
-            <SkinsbackContextProvider>
-              <RewardContextProvider>
-                <WalletContextProvider>
-                  <ModalContextProvider>
-                    <body
-                      className={`${onest.className} w-full h-full bg-dark-main`}
-                      data-mode="dark"
-                    >
-                      <RestrictionPage />
-                      <Toaster />
-                      {/* <Modals /> */}
-                      <SiteLoader />
-                      <SidebarProvider>
-                        <AppSidebar />
-                        <main className="relative w-full min-h-screen overflow-auto">
-                          <div className="sticky top-0 z-50">
-                            <Header />
-                          </div>
-                          <div className="min-h-[calc(100vh-80px)] overflow-auto">
-                            {children}
-                          </div>
+          <SkinsbackContextProvider>
+            <RewardContextProvider>
+              <WalletContextProvider>
+                <ModalContextProvider>
+                  <body
+                    className={`${onest.className} size-full bg-dark-main`}
+                    data-mode="dark"
+                  >
+                    <RestrictionPage />
+                    <Toaster />
+                    <SiteLoader />
+                    <SidebarProvider>
+                      <AppSidebar />
+                      <main className="relative min-h-screen w-full overflow-auto">
+                        <div className="sticky top-0 z-50">
+                          <Header />
+                        </div>
+                        <div className="min-h-[calc(100vh-80px)] overflow-auto">
+                          {children}
+                        </div>
 
-                          <Footer />
-                        </main>
-                        <IntercomWrapper />
-                      </SidebarProvider>
-                    </body>
-                  </ModalContextProvider>
-                </WalletContextProvider>
-              </RewardContextProvider>
-            </SkinsbackContextProvider>
-          </AdminContextProvider>
+                        <Footer />
+                      </main>
+                      <IntercomWrapper />
+                    </SidebarProvider>
+                  </body>
+                </ModalContextProvider>
+              </WalletContextProvider>
+            </RewardContextProvider>
+          </SkinsbackContextProvider>
         </AppContextProvider>
       </SocketContextProvider>
     </html>

@@ -1,6 +1,6 @@
 import { api } from "@/config/api";
-import { APIResponse } from "@/types/api";
-import { IBet } from "@/features/crash/types";
+import type { IBet } from "@/features/crash/types";
+import type { APIResponse } from "@/types/api";
 
 const placeBet = async (amount: number, autoCashOut?: number) => {
   return (
@@ -15,4 +15,4 @@ const cashOutBet = async (): Promise<APIResponse<void>> => {
   return (await api.post<APIResponse<void>>("crash/cash-out-bet")).data;
 };
 
-export { placeBet, cashOutBet };
+export { cashOutBet, placeBet };

@@ -1,23 +1,22 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import {
-  getMethods,
-  getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
-  makeCryptoWithdraw as makeCryptoWithdrawDomain,
-  getRequiredWager as getRequiredWagerDomain
-} from "@/features/wallet/domain";
-
-import {
-  IWalletMethods,
-  IWalletContextProps,
+import type {
   ICryptoAddress,
-  IRequiredWager
+  IRequiredWager,
+  IWalletContextProps,
+  IWalletMethods,
 } from "@/contexts/WalletContext/types";
-
 import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
+import {
+  getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
+  getMethods,
+  getRequiredWager as getRequiredWagerDomain,
+  makeCryptoWithdraw as makeCryptoWithdrawDomain,
+} from "@/features/wallet/domain";
 
 const WalletContext = createContext<IWalletContextProps | null>(null);
 
@@ -27,7 +26,7 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const [methods, setMethods] = useState<IWalletMethods[]>([]);
 
   const getCryptoAddressForMethod = async (
-    method: IWalletMethods
+    method: IWalletMethods,
   ): Promise<ICryptoAddress> => {
     const response = await getCryptoAddressForMethodDomain(method);
     return {
@@ -49,7 +48,7 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const makeCryptoWithdraw = async (
     method: IWalletMethods,
     amount: number,
-    address: string
+    address: string,
   ) => {
     const response = await makeCryptoWithdrawDomain(method, amount, address);
     return {
@@ -93,4 +92,4 @@ const useWalletContext = () => {
   return useContext(WalletContext) as Required<IWalletContextProps>;
 };
 
-export { WalletContext, WalletContextProvider, useWalletContext };
+export { useWalletContext, WalletContext, WalletContextProvider };

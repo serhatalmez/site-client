@@ -4,7 +4,7 @@ const createPayoutTexture = (
   height: number,
   textColor: string,
   backgroundColor: string,
-  fontFamily: string
+  fontFamily: string,
 ) => {
   const canvas = document.createElement("canvas");
 
@@ -25,7 +25,7 @@ const createPayoutTexture = (
   ctx.fillRect(0, 0, width, height);
 
   ctx.fillStyle = textColor;
-  ctx.font = `bold ${width / 4}px ` + fontFamily;
+  ctx.font = `bold ${width / 4}px ${fontFamily}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, width / 2, height / 2);

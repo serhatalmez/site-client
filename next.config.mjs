@@ -21,7 +21,6 @@ const nextConfig = {
     domains: [
       "avatars.steamstatic.com",
       "community.akamai.steamstatic.com",
-      "test.jf.je",
       "cdn.csgold.bet",
       "cdn.discordapp.com",
       "steamcommunity-a.akamaihd.net",

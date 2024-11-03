@@ -30,4 +30,4 @@ const multipliers = {
   },
 };
 
-export { EPlinkoMode, PlinkoRows, multipliers };
+export { EPlinkoMode, multipliers, PlinkoRows };

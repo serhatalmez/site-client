@@ -1,17 +1,18 @@
 "use client";
 
+import "@/app/crash/page.scss";
+
+import Head from "next/head";
 import React, { useEffect } from "react";
+
 import { CrashGame } from "@/app/crash/components/Game";
 import { CrashHistory } from "@/app/crash/components/History";
+import { useAppContext } from "@/contexts/AppContext";
 import {
   CrashContextProvider,
   useCrashContext,
 } from "@/contexts/CrashContext/CrashContext";
-
-import "@/app/crash/page.scss";
-import Head from "next/head";
 import { useSocketContext } from "@/contexts/SocketContext";
-import { useAppContext } from "@/contexts/AppContext";
 
 const CrashPage = () => {
   const { socket } = useSocketContext();

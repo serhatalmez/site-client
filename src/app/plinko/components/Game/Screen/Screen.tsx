@@ -1,19 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import "@/app/plinko/components/Game/Screen/Screen.scss";
+
 import Matter from "matter-js";
 import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
 
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
-import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
-import "@/app/plinko/components/Game/Screen/Screen.scss";
-import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { Bets } from "@/app/plinko/components/Game/Bets";
-import { useAppContext } from "@/contexts/AppContext";
-import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
-import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
-import { Button } from "@/components/Button";
-import { IBetResponse } from "@/features/plinko/types";
-import { Switch } from "@/components/Switch";
 import { History } from "@/app/plinko/components/History";
+import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
+import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
+import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
+import { Switch } from "@/components/Switch";
+import { useAppContext } from "@/contexts/AppContext";
+import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import { multipliers } from "@/features/plinko/constants";
+import type { IBetResponse } from "@/features/plinko/types";
 
 const ratio = 1.5;
 
@@ -65,17 +65,17 @@ const Screen = () => {
   }, []);
 
   useEffect(() => {
-    const Render = Matter.Render;
-    const World = Matter.World;
-    const Bodies = Matter.Bodies;
-    const Runner = Matter.Runner;
+    const { Render } = Matter;
+    const { World } = Matter;
+    const { Bodies } = Matter;
+    const { Runner } = Matter;
 
     const maxCanvasWidth = (maxRows + 2) * pegSpacing;
     const maxCanvasHeight = maxRows * pegSpacing + pegSpacing * 1.5;
 
     const render = Render.create({
       element: sceneRef.current!,
-      engine: engine,
+      engine,
       options: {
         width: maxCanvasWidth,
         height: maxCanvasHeight,
@@ -125,8 +125,8 @@ const Screen = () => {
               collisionFilter: {
                 mask: 1,
               },
-            }
-          )
+            },
+          ),
         );
       }
     }
@@ -141,12 +141,12 @@ const Screen = () => {
         render: {
           sprite: {
             texture: createPayoutTexture(
-              multiplier.toFixed(2) + "x",
+              `${multiplier.toFixed(2)}x`,
               pegSpacing - 5,
               40,
               plinkoPayoutToColor(multiplier, 1),
               plinkoPayoutToColor(multiplier, 0),
-              fontFamily
+              fontFamily,
             ),
             xScale: 1,
             yScale: 1,
@@ -200,7 +200,7 @@ const Screen = () => {
         playSound,
         updateUserHistory,
         updateHistory,
-        bet
+        bet,
       );
 
       previousBetRef.current = bet;
@@ -224,7 +224,7 @@ const Screen = () => {
         updateUserHistory,
         updateHistory,
         undefined,
-        socialBallRound
+        socialBallRound,
       );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -424,12 +424,12 @@ const Screen = () => {
         <div className="user-history">
           {userHistory.map((round, index) => {
             const texture = createPayoutTexture(
-              round.multiplier ? round.multiplier.toFixed(2) + "x" : "",
+              round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
               75,
               37.5,
               plinkoPayoutToColor(round.multiplier ?? 1, 1),
               plinkoPayoutToColor(round.multiplier ?? 1, 0),
-              fontFamily
+              fontFamily,
             );
 
             return (
@@ -452,7 +452,7 @@ const Screen = () => {
           />
         </div>
 
-        <div ref={sceneRef}></div>
+        <div ref={sceneRef} />
 
         <Bets placeBet={placeBet} />
       </div>

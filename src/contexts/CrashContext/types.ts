@@ -1,4 +1,4 @@
-import { ECrashStates, ICrashBet } from "@/features/crash/types";
+import type { ECrashStates, ICrashBet } from "@/features/crash/types";
 
 interface ICrashRound {
   id: number;
@@ -20,4 +20,4 @@ interface ICrashContextProps {
   cashOut: () => Promise<void>;
 }
 
-export type { ICrashRound, ICrashContextProps };
+export type { ICrashContextProps, ICrashRound };

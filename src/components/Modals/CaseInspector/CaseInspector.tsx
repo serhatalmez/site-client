@@ -1,23 +1,24 @@
 "use client";
 
 import "@/components/Modals/CaseInspector/CaseInspector.scss";
-import { Modal } from "@/components/Modal";
+
+import Image from "next/image";
 import React, { useEffect } from "react";
+
+import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
+import ChipsIcon from "@/assets/icons/coin.svg";
+import XIcon from "@/assets/icons/x.svg";
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import Image from "next/image";
-import ChipsIcon from "@/assets/icons/coin.svg";
-import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
-import { ICaseSkin } from "@/features/battles/types";
-import { Button } from "@/components/Button";
-import XIcon from "@/assets/icons/x.svg";
+import type { ICaseSkin } from "@/features/battles/types";
 
 const CaseInspector = () => {
   const { openedModals, toggleModal, data } = useModalContext();
 
   useEffect(() => {
     if (openedModals.CASE_INSPECTOR === true) {
-      console.log(data.CASE_INSPECTOR);
     }
   }, [openedModals.CASE_INSPECTOR, data.CASE_INSPECTOR]);
 
@@ -39,7 +40,7 @@ const CaseInspector = () => {
     >
       {openedModals.CASE_INSPECTOR === true && data.CASE_INSPECTOR.crate && (
         <div className="case-inspector">
-          {/*{data.CASE_INSPECTOR.crate.amount}*/}
+          {/* {data.CASE_INSPECTOR.crate.amount} */}
           <div className="case-inspector-header">
             <div className="case-inspector-left-header">
               <Image
@@ -64,12 +65,12 @@ const CaseInspector = () => {
             {data.CASE_INSPECTOR.crate.items.map(
               (
                 item: ICaseSkin | undefined,
-                index: React.Key | null | undefined
+                index: React.Key | null | undefined,
               ) => (
                 <React.Fragment key={index}>
                   <ItemCard item={item} />
                 </React.Fragment>
-              )
+              ),
             )}
           </div>
         </div>

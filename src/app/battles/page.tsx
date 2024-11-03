@@ -1,19 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-
-import { DropDown } from "@/components/DropDown";
+import React, { useEffect, useMemo, useState } from "react";
 
 import BattleTile from "@/app/battles/components/Tile/BattleTile";
-
-import { ICaseBattle } from "@/features/battles/types";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useSocketContext } from "@/contexts/SocketContext";
-import { Icons } from "@/constants/icons";
-import { Button } from "@/components/ui/button";
+import type { ICaseBattle } from "@/features/battles/types";
 
 // Define the sort options
 type SortOption = "Latest" | "Oldest" | "Price Desc" | "Price Asc";
@@ -27,7 +25,6 @@ const Battles = () => {
   const sortBy = ["Latest", "Price Desc", "Price Asc", "Oldest"];
 
   const updateBattle = (battle: ICaseBattle) => {
-    console.log(battle);
     setActiveBattles((battles) => {
       const index = battles.findIndex((b) => b.id === battle.id);
 
@@ -82,11 +79,11 @@ const Battles = () => {
   }, [sortOption, activeBattles]);
 
   return (
-    <div className="flex flex-col items-center px-24 w-full">
+    <div className="flex w-full flex-col items-center px-24">
       {/* Battles top panel */}
-      <div className="flex w-full items-center justify-between mt-8">
-        <div className="flex items-center gap-3.5 font-normal text-base text-white bg-dark-secondary py-1.5 px-2.5 rounded-md border border-gray-17">
-          <Icons.BattlesGold className="w-4 h-4" />
+      <div className="mt-8 flex w-full items-center justify-between">
+        <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
+          <Icons.BattlesGold className="size-4" />
 
           <span>
             {activeBattles.length}{" "}
@@ -103,12 +100,12 @@ const Battles = () => {
             {sortOption}
           </DropDown> */}
           <Link href="/battles/create">
-            <Button shadows={"gold"}>Create Battle</Button>
+            <Button shadows="gold">Create Battle</Button>
           </Link>
         </div>
       </div>
 
-      <div className="bg-[#141414] w-full h-[1px] my-6"></div>
+      <div className="my-6 h-px w-full bg-gray-secondary" />
 
       {/* Battles List */}
       <div className="w-full">

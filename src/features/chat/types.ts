@@ -1,4 +1,4 @@
-import { IMinUser } from "@/features/user/types";
+import type { IMinUser } from "@/features/user/types";
 
 enum EChatRoom {
   HR = "HR",

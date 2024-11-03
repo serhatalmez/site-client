@@ -1,13 +1,13 @@
 "use client";
 
-import React from "react";
-
 import "@/app/roulette/components/BetContainer/Loader/Loader.scss";
+
+import React from "react";
 
 const Loader = () => {
   return (
     <div className="scoped-class-components-games-roulette-betcontainer-loader">
-      <div className="loader"></div>
+      <div className="loader" />
       <span>Waiting for players...</span>
     </div>
   );

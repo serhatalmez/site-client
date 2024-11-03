@@ -1,9 +1,11 @@
-import React from "react";
 import "./Avatar.scss";
-import { IBattleUser } from "@/features/battles/types";
+
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/coin.svg";
+import React from "react";
+
 import Loader from "@/app/battles/components/Loader/Loader";
+import ChipsIcon from "@/assets/icons/coin.svg";
+import type { IBattleUser } from "@/features/battles/types";
 
 interface AvatarProps {
   user?: IBattleUser;
@@ -21,9 +23,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, type, total_won }) => {
           <div>
             <div className="scoped-avatar">
               {user ? (
-                user.id.includes("bot") ? (
-                  <div>BOT</div>
-                ) : (
+                (user.id.includes("bot") && <div>BOT</div>) || (
                   <Image
                     src={user.avatar}
                     alt="Avatar"
@@ -35,13 +35,6 @@ const Avatar: React.FC<AvatarProps> = ({ user, type, total_won }) => {
               ) : (
                 <Loader type="list" />
               )}
-              {/*<Image*/}
-              {/*  src={user.avatar ? user.avatar : ""}*/}
-              {/*  alt="Avatar"*/}
-              {/*  className="avatar"*/}
-              {/*  width={32}*/}
-              {/*  height={32}*/}
-              {/*/>*/}
             </div>
             <div className="avatar-info">
               <span>{user.displayName}</span>
@@ -63,7 +56,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, type, total_won }) => {
       ) : (
         <div className="loading">
           <div className="scoped-avatar">
-            <div className="loader"></div>
+            <div className="loader" />
           </div>
           <div className="info">
             <span>Waiting for player...</span>

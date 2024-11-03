@@ -1,11 +1,12 @@
-import {
+import "@/components/LeaderBoard/components/LeaderboardEntryComponent/LeaderboardEntryComponent.scss";
+
+import Image from "next/image";
+import React from "react";
+
+import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import React from "react";
-import Image from "next/image";
-
-import "@/components/LeaderBoard/components/LeaderboardEntryComponent/LeaderboardEntryComponent.scss";
 import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
 
 interface LeaderboardEntryComponentProps {

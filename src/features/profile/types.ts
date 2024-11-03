@@ -1,4 +1,4 @@
-import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
+import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
 interface IKYCStatus {
   levelName: EKYCLevel;

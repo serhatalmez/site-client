@@ -1,4 +1,4 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/Level";
 
 interface IBet {
   success: boolean;
@@ -57,9 +57,9 @@ export { ECrashStates };
 
 export type {
   IBet,
-  ICrashRoundResponse,
   ICrashBet,
-  IRoundPreparation,
-  ICrashSetMultiplier,
   ICrashCashOut,
+  ICrashRoundResponse,
+  ICrashSetMultiplier,
+  IRoundPreparation,
 };

@@ -1,9 +1,13 @@
-import React from "react";
-
 import "@/components/LevelArea/LevelArea.scss";
 
+import React from "react";
+
 const LevelArea = ({ level }: ILevelAreaProps) => {
-  return <div className="bg-gray-secondary border border-gray-b text-white text-sm rounded-md py-0.5 px-2">{level}</div>;
+  return (
+    <div className="rounded-md border border-gray-b bg-gray-secondary px-2 py-0.5 text-sm text-white">
+      {level}
+    </div>
+  );
 };
 
 interface ILevelAreaProps {

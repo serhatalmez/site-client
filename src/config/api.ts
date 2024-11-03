@@ -1,7 +1,8 @@
 "use client";
 
-import axios, { type AxiosRequestConfig } from "axios";
+import axios from "axios";
 import toast from "react-hot-toast";
+
 import { isBrowser } from "@/utils/isBrowser";
 
 axios.defaults.withCredentials = true;
@@ -26,7 +27,7 @@ api.interceptors.response.use(
     }
 
     throw error;
-  }
+  },
 );
 
 export { api };

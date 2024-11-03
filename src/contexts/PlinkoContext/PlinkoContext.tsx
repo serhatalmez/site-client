@@ -3,23 +3,22 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 import { useAppContext } from "@/contexts/AppContext";
+import type {
+  IPlinkoContextProps,
+  RowCount,
+} from "@/contexts/PlinkoContext/types";
 import { useSocketContext } from "@/contexts/SocketContext";
-
 import { EPlinkoMode } from "@/features/plinko/constants";
-
-import { IPlinkoContextProps, RowCount } from "@/contexts/PlinkoContext/types";
-
-import {
-  IBetResponse,
-  IRoundResponse,
-  IUserLastRoundsResponse,
-} from "@/features/plinko/types";
-
 import {
   getLastRounds,
   getRound,
   placeBet as placePlinkoBet,
 } from "@/features/plinko/domain";
+import type {
+  IBetResponse,
+  IRoundResponse,
+  IUserLastRoundsResponse,
+} from "@/features/plinko/types";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
 
 const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
@@ -39,14 +38,14 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       position: 0,
       rowCount: 0,
       userId: Math.random().toString(),
-    }))
+    })),
   );
   const [userHistory, setUserHistory] = useState<IUserLastRoundsResponse>([]);
   const [betAmount, setBetAmount] = useState(0);
   const [mode, setMode] = useState<EPlinkoMode>(EPlinkoMode.EASY);
   const [rows, setRows] = useState<RowCount>(16);
   const [socialBallRound, setSocialBallRound] = useState<IRoundResponse | null>(
-    null
+    null,
   );
 
   const placeBet = async () => {
@@ -112,11 +111,10 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       socket.off("game:plinko:endRound");
 
       const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
-        console.log("rounds coming", plinkoRounds);
         const newHistory = plinkoRounds.filter((round) =>
           round.isAnon
             ? round.userId !== generateSha256Hash(me?.id ?? "")
-            : round.userId !== me?.id
+            : round.userId !== me?.id,
         );
 
         const placeholders: IRoundResponse[] = new Array(10 - newHistory.length)

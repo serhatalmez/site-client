@@ -1,15 +1,13 @@
 import { api } from "@/config/api";
-
-import {
+import type {
   ICashierTransaction,
   IGameTransaction,
   IStatistics,
 } from "@/contexts/ProfileContext/types";
+import type { EKYCLevel } from "@/features/profile/constants";
+import type { APIResponse } from "@/types/api";
 
-import { APIResponse } from "@/types/api";
-
-import { EKYCLevel } from "@/features/profile/constants";
-import { IKYCStatus } from "./types";
+import type { IKYCStatus } from "./types";
 
 const getGameTransactions = async () => {
   return (
@@ -20,7 +18,7 @@ const getGameTransactions = async () => {
 const getCashierTransactions = async () => {
   return (
     await api.get<APIResponse<ICashierTransaction[]>>(
-      "/user/transactions/cashier"
+      "/user/transactions/cashier",
     )
   ).data;
 };
@@ -30,17 +28,17 @@ const getStatistics = async () => {
 };
 
 const getSumsubToken = async (level: EKYCLevel) => {
-  return await api.get<APIResponse<string>>(`/user/kyc-token?level=${level}`);
+  return api.get<APIResponse<string>>(`/user/kyc-token?level=${level}`);
 };
 
 const getKYCStatus = async () => {
-  return await api.get<APIResponse<IKYCStatus>>("/user/kyc-status");
+  return api.get<APIResponse<IKYCStatus>>("/user/kyc-status");
 };
 
 export {
-  getGameTransactions,
   getCashierTransactions,
-  getSumsubToken,
+  getGameTransactions,
   getKYCStatus,
   getStatistics,
+  getSumsubToken,
 };

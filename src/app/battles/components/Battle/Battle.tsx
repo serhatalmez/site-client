@@ -1,28 +1,30 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 /* eslint-disable react-hooks/rules-of-hooks */
+
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
+import "@/app/battles/components/Battle/Battle.scss";
 
+import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+
+import { Cases } from "@/app/battles/components/Cases";
 import { Game } from "@/app/battles/components/Game";
 import { Button } from "@/components/Button";
-import { Cases } from "@/app/battles/components/Cases";
-import { EBattlePlayerMode } from "@/features/battles/constants";
-
-import "@/app/battles/components/Battle/Battle.scss";
-import { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
-import Drops from "../Drops/Drops";
+import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
-import { useSocketContext } from "@/contexts/SocketContext";
-import { motion } from "framer-motion";
-import { commafy } from "@/utils/commafy";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import { useAppContext } from "@/contexts/AppContext";
+import { useSocketContext } from "@/contexts/SocketContext";
+import { EBattlePlayerMode } from "@/features/battles/constants";
+import type { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
+import { commafy } from "@/utils/commafy";
+
+import Drops from "../Drops/Drops";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
-const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for extra roll
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
 
 const Battle = ({ id }: { id: string }) => {
@@ -43,21 +45,20 @@ const Battle = ({ id }: { id: string }) => {
         setBattle(updatedBattle);
       }
     },
-    [id]
+    [id],
   );
 
   // Transforms id's to drops
   const useFilledDrops = useMemo(() => {
     if (!battle) return null;
 
-    let finalDrops = battle.users.map((user) => {
-      let userDrops = user.drops.map((dropId) => {
-        for (let currentCase of battle.cases) {
-          //@ts-ignore
-          let foundItem = currentCase.items.find(
-            //@ts-ignore
-
-            (item) => item.id === (dropId as unknown as number)
+    const finalDrops = battle.users.map((user) => {
+      const userDrops = user.drops.map((dropId) => {
+        for (const currentCase of battle.cases) {
+          // @ts-ignore
+          const foundItem = currentCase.items.find(
+            // @ts-ignore
+            (item) => item.id === (dropId as unknown as number),
           );
           if (foundItem) return foundItem;
         }
@@ -86,11 +87,15 @@ const Battle = ({ id }: { id: string }) => {
     const drops = useFilledDrops; // Get the filled drops
 
     // Loop through each round index
-    for (let roundIndex = 0; roundIndex < useTotalRounds; roundIndex++) {
-      let isAnyDropInRange = SPIN_DURATION + previousRoundTime; // Flag for whether any drop in this round is valid
+    for (let roundIndex = 0; roundIndex < useTotalRounds; roundIndex += 1) {
+      const isAnyDropInRange = SPIN_DURATION + previousRoundTime; // Flag for whether any drop in this round is valid
 
       // Loop through each user's drops
-      for (let userIndex = 0; userIndex < useFilledDrops.length; userIndex++) {
+      for (
+        let userIndex = 0;
+        userIndex < useFilledDrops.length;
+        userIndex += 1
+      ) {
         // const userDrops = drops[userIndex]; // Get the user's drops
         // const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
         // if (drop && drop.ticketEnd - drop.ticketStart <= 10000 && battle.goldenSpin) {
@@ -104,7 +109,6 @@ const Battle = ({ id }: { id: string }) => {
       roundResults[roundIndex] = isAnyDropInRange;
     }
 
-    console.log(roundResults);
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
@@ -119,7 +123,7 @@ const Battle = ({ id }: { id: string }) => {
   const useCurrentRound = useCallback(() => {
     if (!useRoundTimings || !elapsedTime()) return 0;
     const round = useRoundTimings.findIndex(
-      (roundTime) => elapsedTime() < roundTime
+      (roundTime) => elapsedTime() < roundTime,
     );
     return round;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -147,16 +151,16 @@ const Battle = ({ id }: { id: string }) => {
   // Returns current crate based on round
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
-    let crateSequence = [];
-    for (let crate of battle.cases) {
-      if (!crate.amount) continue;
-      for (let i = 0; i < crate.amount; i++) {
-        crateSequence.push(crate);
+    const crateSequence = [];
+    for (const crate of battle.cases) {
+      if (crate.amount) {
+        for (let i = 0; i < crate.amount; i += 1) {
+          crateSequence.push(crate);
+        }
       }
     }
     return crateSequence[currentRound];
   }, [battle, currentRound]);
-  3;
 
   // Calculate the number of slots based on the player mode for placement adjustment
   const useSlots = useMemo(() => {
@@ -222,7 +226,7 @@ const Battle = ({ id }: { id: string }) => {
           setIsEnded(
             isEnded !==
               elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
-              (battle?.users[0].drops[0] !== undefined) !== isEnded
+              (battle?.users[0].drops[0] !== undefined) !== isEnded,
           );
         }
       }
@@ -234,17 +238,10 @@ const Battle = ({ id }: { id: string }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle]);
 
-  useEffect(() => {
-    if (!battle) return;
-
-    console.log(battle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isEnded]);
-
   const amountWon = (id: string) => {
     if (!battle || !battle.winners) return;
     const amount = battle?.winners.winningTeamUsers.find(
-      (userId) => userId === id
+      (userId) => userId === id,
     )
       ? battle?.winners.amountPerPlayer
       : 0;
@@ -254,16 +251,16 @@ const Battle = ({ id }: { id: string }) => {
 
   return (
     <div className="battle">
-      {/*Header */}
+      {/* Header */}
       <div className="header">
         <div className="left">
-          <Link href={"/battles/"}>
+          <Link href="/battles/">
             <Button>BACK TO BATTLES</Button>
           </Link>
           <div className="cost">
             <span>
               <Image
-                src={"/assets/img/app/coin.svg"}
+                src="/assets/img/app/coin.svg"
                 width={16}
                 height={16}
                 alt="coins"
@@ -320,14 +317,14 @@ const Battle = ({ id }: { id: string }) => {
           </Button>
         </div>
       </div>
-      {/*Seperator*/}
-      <div className="seperator"></div>
-      {/*Sub Header*/}
+      {/* Seperator */}
+      <div className="seperator" />
+      {/* Sub Header */}
       <div className="sub-header">
         <span>{versus()}</span>
         {useCurrentCrate ? (
           <motion.div
-            key={battle?.cases[0].id + "currentCrate"}
+            key={`${battle?.cases[0].id}currentCrate`}
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -40 }}
@@ -343,7 +340,7 @@ const Battle = ({ id }: { id: string }) => {
               <span>{useCurrentCrate.name}</span>
               <span className="gradient-primary">
                 <Image
-                  src={"/assets/img/app/coin.svg"}
+                  src="/assets/img/app/coin.svg"
                   width={16}
                   height={16}
                   alt="coins"
@@ -359,17 +356,16 @@ const Battle = ({ id }: { id: string }) => {
         )}
         <span>{battle?.mode}</span>
       </div>
-      {/*<div className="info"></div>*/}
-      {/*Game*/}
+      {/* <div className="info"></div> */}
+      {/* Game */}
       {battle && (
         <Game
           id={battle.id.toString()}
           users={battle.users.flat()}
-          crate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
           state={battle.state}
           mode={battle.mode}
           slots={useSlots}
-          currentCrate={useCurrentCrate ? useCurrentCrate : ({} as ICase)}
+          currentCrate={useCurrentCrate || ({} as ICase)}
           joinPrice={battle.joinCost}
           useRoundElapseTime={useRoundElapseTime as number}
           roundDuration={useRoundDuration as number}
@@ -379,12 +375,10 @@ const Battle = ({ id }: { id: string }) => {
           goldenSpin={false}
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
-          MULTIPLIER={MULTIPLIER}
-          winners={battle.winners}
           versus={versus}
         />
       )}
-      {/*Drops*/}
+      {/* Drops */}
       <div
         className={`drops-container drops-${useSlots} ${
           battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "drops-2v2"
@@ -393,7 +387,7 @@ const Battle = ({ id }: { id: string }) => {
         {useFilledDrops &&
           battle &&
           useTotalRounds &&
-          Array.from({ length: useSlots ? useSlots : 0 }).map((_, index) => (
+          Array.from({ length: useSlots || 0 }).map((_, index) => (
             <React.Fragment key={`drop-section-${index}`}>
               <Drops
                 user={battle.users[index]}

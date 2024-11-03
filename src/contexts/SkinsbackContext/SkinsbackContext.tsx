@@ -1,21 +1,19 @@
 "use client";
 
+import type { AxiosError } from "axios";
 import { createContext, useContext, useEffect, useState } from "react";
-import { AxiosError } from "axios";
 import toast from "react-hot-toast";
 
-import {
+import type {
   ISkinsbackCart,
   ISkinsbackContextProps,
 } from "@/contexts/SkinsbackContext/types";
-
-import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
-
 import {
   getSkinsbackWithdraw,
   makeSkinsbackDeposit,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
+import type { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
 
 const SkinsbackContext = createContext<ISkinsbackContextProps | null>(null);
 
@@ -90,7 +88,7 @@ const SkinsbackContextProvider = ({
     try {
       const { success, data } = await makeSkinsbackWithdraw(
         game,
-        cart.skins.map((skin) => Number(skin.id))
+        cart.skins.map((skin) => Number(skin.id)),
       );
 
       if (success) {

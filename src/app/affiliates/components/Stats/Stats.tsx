@@ -1,3 +1,5 @@
+import "@/app/affiliates/components/Stats/Stats.scss";
+
 import {
   CategoryScale,
   Chart,
@@ -5,17 +7,14 @@ import {
   LineElement,
   PointElement,
 } from "chart.js";
-
 import { Line } from "react-chartjs-2";
-
-import "@/app/affiliates/components/Stats/Stats.scss";
 
 Chart.register(LinearScale, CategoryScale, PointElement, LineElement);
 
 const Stats = () => {
   const labels = ["Today", "Yesterday", "Week", "Month"];
   const data = {
-    labels: labels,
+    labels,
     datasets: [
       {
         label: "Earnings",

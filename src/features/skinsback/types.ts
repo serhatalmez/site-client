@@ -44,16 +44,6 @@ interface SkinsbackPostWithdrawResponse {
   balance_debited_sum: number;
 }
 
-type OfferStatus =
-  | "creating_trade"
-  | "waiting_accept"
-  | "accepted"
-  | "canceled"
-  | "timeout"
-  | "invalid_trade_token"
-  | "user_not_tradeable"
-  | "trade_create_error";
-
 interface SkinsbackMakeDepositResponse {
   status: string;
   url: string;
@@ -62,8 +52,8 @@ interface SkinsbackMakeDepositResponse {
 
 export type {
   SkinsbackGame,
-  SkinsbackSkin,
   SkinsbackGetWithdrawResponse,
   SkinsbackMakeDepositResponse,
   SkinsbackPostWithdrawResponse,
+  SkinsbackSkin,
 };

@@ -26,4 +26,4 @@ interface IUpgraderRoundResponse {
   avatar: string;
 }
 
-export type { IUpgrader, IRollType, IUpgraderRoundResponse };
+export type { IRollType, IUpgrader, IUpgraderRoundResponse };

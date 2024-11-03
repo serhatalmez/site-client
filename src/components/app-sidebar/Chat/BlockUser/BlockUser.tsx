@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
-import { Modal } from "@/components/Modal";
+import React from "react";
+
 import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import "@/components/Sidebar/Chat/BlockUser/BlockUser.scss";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 
 const BlockUser = () => {
   const { onBlockUser } = useChatContext();
   const { openedModals, toggleModal, data } = useModalContext();
 
-  const user = data.BLOCK_USER.user;
+  const { user } = data.BLOCK_USER;
 
   if (!user) {
     return null;

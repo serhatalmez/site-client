@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect } from "react";
-
 import "@/app/plinko/components/History/History.scss";
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+
+import React from "react";
+
 import { HistoryCard } from "@/app/plinko/components/History/HistoryCard";
+import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 
 const History = () => {
   const { history } = usePlinkoContext();

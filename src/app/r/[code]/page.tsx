@@ -1,11 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const AffiliateCodePage = () => {
   const { code } = useParams<{ code: string }>();

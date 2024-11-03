@@ -1,6 +1,7 @@
-import React from "react";
 import "@/components/LevelBar/LevelBar.scss";
+
 import Image from "next/image";
+import React from "react";
 
 const LevelBarCard = ({
   progress,
@@ -14,7 +15,6 @@ const LevelBarCard = ({
     <div className="levelbar-container">
       <div className="rank">
         <Image
-        
           src={`/assets/img/levels/${currentRankname}.png`}
           alt=""
           width={24}
@@ -23,7 +23,7 @@ const LevelBarCard = ({
         <span className="rank-text">Rank {rank}</span>
       </div>
       <div className="levelbar">
-        <div className="progress-fill" style={{ width: `${progress}%` }}></div>
+        <div className="progress-fill" style={{ width: `${progress}%` }} />
       </div>
       <div className="xp-info-container">
         <div className="xp-info">

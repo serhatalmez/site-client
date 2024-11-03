@@ -1,4 +1,4 @@
-import { IAffiliate } from "@/features/affiliates/types";
+import type { IAffiliate } from "@/features/affiliates/types";
 
 interface IAffiliatesContextProps {
   affiliate: IAffiliate | null;

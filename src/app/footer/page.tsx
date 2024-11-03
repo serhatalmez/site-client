@@ -1,25 +1,26 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
-import React from "react";
-import Image from "next/image";
 import "@/app/footer/page.scss";
+
+import Image from "next/image";
+import React from "react";
 
 function Footer() {
   return (
-    <div className="flex w-full justify-center relative items-center py-4 px-16 bg-gradient-to-b from-[#0A0A0A] to-[#080808] min-h-[18rem] mt-16">
-      <div className="w-full h-full absolute overflow-hidden flex items-start py-8 justify-center z-0 opacity-5">
+    <div className="relative mt-16 flex min-h-72 w-full items-center justify-center bg-gradient-to-b from-[#0A0A0A] to-[#080808] px-16 py-4">
+      <div className="absolute z-0 flex size-full items-start justify-center overflow-hidden py-8 opacity-5">
         <Image
-          src={"/assets/v2/footer-logo.svg"}
+          src="/assets/v2/footer-logo.svg"
           alt="footer-logo"
           width={480}
           height={540}
         />
       </div>
-      <div className="w-full h-full absolute overflow-hidden flex items-end justify-center z-1">
-        <div className="w-full h-12 bg-gradient-to-t from-[#080808] to-[#080808]/0"></div>
+      <div className="z-1 absolute flex size-full items-end justify-center overflow-hidden">
+        <div className="h-12 w-full bg-gradient-to-t from-[#080808] to-[#080808]/0" />
       </div>
-      <div className="w-full h-auto min-h-24 flex justify-center items-center text-white/50 z-2">
-        <div className="w-full flex">
-          <div className="w-[1000px] flex justify-between flex-col gap-2 font-sm">
+      <div className="z-2 flex h-auto min-h-24 w-full items-center justify-center text-white/50">
+        <div className="flex w-full">
+          <div className="font-sm flex w-[1000px] flex-col justify-between gap-2">
             <Image
               src="/assets/logo-full.svg"
               alt="logo-full"
@@ -34,8 +35,8 @@ function Footer() {
               <p>©️ All rights reserved.</p>
             </div>
           </div>
-          <div className="w-auto flex gap-24">
-            <div className="w-[120px] h-[150px] flex flex-col gap-2">
+          <div className="flex w-auto gap-24">
+            <div className="flex h-[150px] w-[120px] flex-col gap-2">
               <div className="font-sm font-normal">// LINKS</div>
               <div className="flex flex-col gap-1 font-normal text-white">
                 <a href="https://csgold.bet/affiliates">Affiliates</a>
@@ -45,11 +46,13 @@ function Footer() {
                 <a href="https://csgold.bet/faq">FAQ</a>
               </div>
             </div>
-            <div className="w-[120px] h-[150px] flex flex-col gap-2">
+            <div className="flex h-[150px] w-[120px] flex-col gap-2">
               <div className="font-sm font-normal">// COMMUNITY</div>
               <div className="flex flex-col gap-1 font-normal text-white">
                 <a href="https://x.com/csgoldbet">X (Twitter)</a>
-                <a href="https://bsky.app/profile/csgold.bsky.social">Bluesky</a>
+                <a href="https://bsky.app/profile/csgold.bsky.social">
+                  Bluesky
+                </a>
                 <a href="https://discord.com/invite/wdkQZ5EkaG">Discord</a>
               </div>
             </div>

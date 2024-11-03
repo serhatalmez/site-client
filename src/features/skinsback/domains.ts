@@ -1,24 +1,23 @@
 import { api } from "@/config/api";
-
-import { APIResponse } from "@/types/api";
-import {
+import type {
   SkinsbackGame,
   SkinsbackGetWithdrawResponse,
   SkinsbackMakeDepositResponse,
   SkinsbackPostWithdrawResponse,
 } from "@/features/skinsback/types";
+import type { APIResponse } from "@/types/api";
 
 const getSkinsbackWithdraw = async (game: SkinsbackGame) => {
   return (
     await api.get<APIResponse<SkinsbackGetWithdrawResponse>>(
-      `/skinsback/withdraw?game=${game}`
+      `/skinsback/withdraw?game=${game}`,
     )
   ).data;
 };
 
 const makeSkinsbackWithdraw = async (
   game: SkinsbackGame,
-  skinIds: number[]
+  skinIds: number[],
 ) => {
   return (
     await api.post<APIResponse<SkinsbackPostWithdrawResponse>>(
@@ -26,7 +25,7 @@ const makeSkinsbackWithdraw = async (
       {
         game,
         skinIds,
-      }
+      },
     )
   ).data;
 };
@@ -34,9 +33,9 @@ const makeSkinsbackWithdraw = async (
 const makeSkinsbackDeposit = async () => {
   return (
     await api.post<APIResponse<SkinsbackMakeDepositResponse>>(
-      `/skinsback/deposit`
+      `/skinsback/deposit`,
     )
   ).data;
 };
 
-export { getSkinsbackWithdraw, makeSkinsbackWithdraw, makeSkinsbackDeposit };
+export { getSkinsbackWithdraw, makeSkinsbackDeposit, makeSkinsbackWithdraw };

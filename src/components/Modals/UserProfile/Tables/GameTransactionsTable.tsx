@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from "react";
-import { games } from "@/constants/games";
-import { IGameTransaction } from "@/contexts/ProfileContext/types";
-import { useProfileContext } from "@/contexts/ProfileContext";
-import Image from "next/image";
 import "@/components/Modals/UserProfile/Tables/TransactionTable.scss";
+
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
+
 import { Button } from "@/components/Button";
+import { games } from "@/constants/games";
+import { useProfileContext } from "@/contexts/ProfileContext";
+import type { IGameTransaction } from "@/contexts/ProfileContext/types";
 
 const GameTransactionTable: React.FC = () => {
   const { gameTransactions, loading, error } = useProfileContext();
@@ -21,7 +23,7 @@ const GameTransactionTable: React.FC = () => {
 
   const updateDisplayedTransactions = (
     transactions: IGameTransaction[],
-    page: number
+    page: number,
   ) => {
     const startIndex = (page - 1) * ITEMS_PER_PAGE;
     const endIndex = startIndex + ITEMS_PER_PAGE;

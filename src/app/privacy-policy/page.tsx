@@ -1,8 +1,9 @@
-import { Metadata } from "next";
-import React from "react";
-import { policyMatters } from "@/app/privacy-policy/constants/matters";
-
 import "@/app/privacy-policy/page.scss";
+
+import type { Metadata } from "next";
+import React from "react";
+
+import { policyMatters } from "@/app/privacy-policy/constants/matters";
 
 export const metadata: Metadata = {
   title: "CSGOLD | Privacy Policy",
@@ -14,10 +15,13 @@ function PPP() {
     <div className="scoped-class-pages-tos selectable">
       <h5>PRIVACY POLICY</h5>
       <p>
-        <strong>Consent</strong><br />
-        By accessing and using our Website, you consent to the collection and use of your information as outlined in this Privacy Policy. If you do not agree with our policies and practices, please refrain from using our Website.
+        <strong>Consent</strong>
+        <br />
+        By accessing and using our Website, you consent to the collection and
+        use of your information as outlined in this Privacy Policy. If you do
+        not agree with our policies and practices, please refrain from using our
+        Website.
       </p>
-
 
       {policyMatters.map((policyMatter, index) => (
         <div className="" key={`tos-matter-${index}`}>

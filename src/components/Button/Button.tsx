@@ -1,5 +1,5 @@
-import React, { ReactNode } from "react";
-
+import type { ReactNode } from "react";
+import React from "react";
 import { twMerge } from "tailwind-merge";
 
 const Button = ({
@@ -15,12 +15,12 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      type={buttonType ? buttonType : "button"}
+      type={buttonType || "button"}
       className={twMerge(
-        "font-medium flex items-center justify-center rounded-sm bg-gray-secondary border !border-gray-main text-white/50 px-3",
+        "flex items-center justify-center rounded-sm border !border-gray-main bg-gray-secondary px-3 font-medium text-white/50",
         type && `button-${type}`,
         size && `button-${size}`,
-        className
+        className,
       )}
       onClick={onClick && !disabled ? onClick : undefined}
     >
@@ -29,7 +29,7 @@ const Button = ({
 
       {loading && (
         <div className={`loading ${loading ? "active" : ""}`}>
-          <div className="spinner"></div>
+          <div className="spinner" />
         </div>
       )}
     </button>

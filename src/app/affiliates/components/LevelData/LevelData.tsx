@@ -1,8 +1,8 @@
+import "@/app/affiliates/components/LevelData/LevelData.scss";
+
 import React from "react";
 
 import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
-
-import "@/app/affiliates/components/LevelData/LevelData.scss";
 
 function LevelData() {
   const { affiliate } = useAffiliatesContext();
@@ -25,7 +25,7 @@ function LevelData() {
 
       {/* Progress Bar */}
       <div className="progressbar">
-        <div className="track" style={{ width: trackProgress }}></div>
+        <div className="track" style={{ width: trackProgress }} />
         <div className="progressbar-ticks">
           <div className="wrap">
             {Array.from({ length: 5 }, (_, i) => i + 1).map((i) => (
@@ -35,7 +35,7 @@ function LevelData() {
                     className={`tick-indicator ${
                       i <= affiliate.level ? "selected" : ""
                     }`}
-                  ></div>
+                  />
                 )}
               </div>
             ))}

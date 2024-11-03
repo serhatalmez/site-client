@@ -1,12 +1,9 @@
 "use client";
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react";
 
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -14,11 +11,9 @@ import {
   SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Button } from "../ui/button";
-
-import Image from "next/image";
 import { Icons } from "@/constants/icons";
-import { useState } from "react";
+
+import { Button } from "../ui/button";
 // Menu items
 const items = [
   {
@@ -93,11 +88,11 @@ const divided_items = [
 export function AppSidebar() {
   return (
     <Sidebar className="border-gray-secondary" collapsible="icon">
-      <SidebarHeader className="px-4 flex flex-row justify-between items-center gap-2.5 border-b border-gray-secondary h-[80px]">
+      <SidebarHeader className="flex h-[80px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-4">
         <SidebarTrigger />
-        <div className="w-full flex justify-between gap-1.5">
+        <div className="flex w-full justify-between gap-1.5">
           <Button variant="secondary">Events</Button>
-          <Button className="w-full" shadows={"gold"} variant={"sprite"}>
+          <Button className="w-full" shadows="gold" variant="sprite">
             Games
           </Button>
         </div>
@@ -107,7 +102,7 @@ export function AppSidebar() {
           <SidebarMenu>
             {items.map((item) => (
               <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton asChild size={"lg"}>
+                <SidebarMenuButton asChild size="lg">
                   <a href={item.url}>
                     <item.icon.white />
 
@@ -121,9 +116,9 @@ export function AppSidebar() {
           <SidebarMenu>
             {divided_items.map((item) => (
               <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton asChild size={"lg"}>
+                <SidebarMenuButton asChild size="lg">
                   <a href={item.url}>
-                    <div className="w-6 h-6 flex justify-center items-center">
+                    <div className="flex size-6 items-center justify-center">
                       <item.icon.white />
                     </div>
                     <span>{item.title}</span>

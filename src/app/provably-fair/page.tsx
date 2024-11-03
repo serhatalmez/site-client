@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
 import "@/app/provably-fair/page.scss";
+
+import React, { useState } from "react";
+
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
 
 const PROBFAIR: React.FC = () => {
@@ -17,7 +19,7 @@ const PROBFAIR: React.FC = () => {
     <div className="scoped-class-pages-probfair">
       <div className="container">
         <div className="header">
-          <div className="icon"></div>
+          <div className="icon" />
           <h1>PROVABLY FAIR</h1>
         </div>
         <div className="content-verifier-wrapper">
@@ -47,7 +49,7 @@ const PROBFAIR: React.FC = () => {
             <div className="verifier-content">
               <p
                 dangerouslySetInnerHTML={createMarkup(
-                  currentVerifier.description
+                  currentVerifier.description,
                 )}
               />
               <div

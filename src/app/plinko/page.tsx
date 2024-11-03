@@ -1,14 +1,14 @@
 "use client";
 
-import { History } from "@/app/plinko/components/History";
-import { Game } from "@/app/plinko/components/Game";
-
-import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
-
 import "@/app/plinko/page.scss";
+
 import { useEffect } from "react";
-import { useSocketContext } from "@/contexts/SocketContext";
+
+import { Game } from "@/app/plinko/components/Game";
+import { History } from "@/app/plinko/components/History";
 import { useAppContext } from "@/contexts/AppContext";
+import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
+import { useSocketContext } from "@/contexts/SocketContext";
 
 const Plinko = () => {
   const { socket } = useSocketContext();

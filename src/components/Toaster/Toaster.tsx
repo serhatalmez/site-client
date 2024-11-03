@@ -1,14 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-import toast, {
-  Toaster as ToasterHot,
-  ToastBar,
-  resolveValue,
-} from "react-hot-toast";
-
 import "@/components/Toaster/Toaster.scss";
+
+import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
+
 import { Button } from "@/components/Button/Button";
 
 const Toaster = () => {
@@ -28,7 +23,7 @@ const Toaster = () => {
             <div
               className={`notification-overlay notification-message ${type}`}
             >
-              <div className={`background-${type} notification-glowing`}></div>
+              <div className={`background-${type} notification-glowing`} />
 
               <div className="message-content">
                 <div className="message-header">
@@ -79,7 +74,7 @@ const Toaster = () => {
                     )}
                   </div>
 
-                  <div className="message-text ">
+                  <div className="message-text">
                     <p className={`message-title ${type}`}>
                       {type.toUpperCase()}
                     </p>

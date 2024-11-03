@@ -1,16 +1,15 @@
-import React from "react";
-
 import "@/components/BetItem/BetItem.scss";
-import { IRouletteBet } from "@/contexts/RouletteContext/types";
+
 import Image from "next/image";
-
-import { LevelArea } from "@/components/LevelArea";
-import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
-
-import { commafy } from "@/utils/commafy";
-import { ICrashBet } from "@/features/crash/types";
+import React from "react";
 import { twMerge } from "tailwind-merge";
+
+import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
+import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
+import type { IRouletteBet } from "@/contexts/RouletteContext/types";
+import type { ICrashBet } from "@/features/crash/types";
+import { commafy } from "@/utils/commafy";
 
 const BetItem = ({
   bet,
@@ -24,10 +23,10 @@ const BetItem = ({
   return (
     <div
       className={twMerge(
-        "bet-item !bg-dark-secondary flex items-center justify-between p-2 !rounded-md !border-[#1A1A1A]",
+        "bet-item flex items-center justify-between !rounded-md !border-[#1A1A1A] !bg-dark-secondary p-2",
         mine ? "my-bet-item" : "",
         finalized && !won ? "lost" : "",
-        blink && won ? "blink-animation" : ""
+        blink && won ? "blink-animation" : "",
       )}
     >
       <div className="flex items-center gap-2">
@@ -35,7 +34,7 @@ const BetItem = ({
           width={32}
           height={32}
           src={bet.avatar}
-          className="rounded-full !w-8 !h-8"
+          className="!h-8 !w-8 rounded-full"
           alt="User Avatar"
         />
         <div className="text-sm text-white">{bet.displayName}</div>
@@ -44,21 +43,22 @@ const BetItem = ({
       <div className="amount">
         {!finalized ? (
           <span
-            className={twMerge("color-primary",
-              finalized && won ? "color-green" : ""
+            className={twMerge(
+              "color-primary",
+              finalized && won ? "color-green" : "",
             )}
           >
-        <BetAnimatedNumber value={bet.amount} />
-      </span>
-      ) : (
-      <span className={won ? "color-green" : "color-red"}>
-        {won ? "+" : "-"}
-        {commafy(won ? bet.amount * multiplier : 0)}
-      </span>
+            <BetAnimatedNumber value={bet.amount} />
+          </span>
+        ) : (
+          <span className={won ? "color-green" : "color-red"}>
+            {won ? "+" : "-"}
+            {commafy(won ? bet.amount * multiplier : 0)}
+          </span>
         )}
-      <Icons.Coin/>
+        <Icons.Coin />
+      </div>
     </div>
-    </div >
   );
 };
 

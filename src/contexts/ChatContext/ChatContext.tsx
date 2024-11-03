@@ -1,20 +1,18 @@
 import React, {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
-  useCallback,
 } from "react";
 
+import type { IChatContextProps } from "@/contexts/ChatContext/types";
 import { useSocketContext } from "@/contexts/SocketContext";
-
-import { IChatContextProps } from "@/contexts/ChatContext/types";
-
-import { EChatRoom, IChatMessage } from "@/features/chat/types";
-
-import { tipUser } from "@/features/wallet/domain";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import type { IChatMessage } from "@/features/chat/types";
+import { EChatRoom } from "@/features/chat/types";
 import { blockUser } from "@/features/user/domain";
+import { tipUser } from "@/features/wallet/domain";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 
@@ -55,21 +53,18 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const onSendMessage = useCallback(
     (message: string) => {
-      sendChatMessage(currentRoom, message).then(({ data }) => {
+      sendChatMessage(currentRoom, message).then(() => {
         setInputContent("");
-        console.log(data);
       });
     },
-    [currentRoom]
+    [currentRoom],
   );
 
   const onTipUser = (amount: number, userId: string) => {
-    console.log("Tipping User");
     tipUser(amount, userId);
   };
 
   const onBlockUser = (userId: string) => {
-    console.log("Blocking User");
     blockUser(userId);
   };
 

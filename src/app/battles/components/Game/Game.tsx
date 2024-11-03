@@ -1,28 +1,26 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
-import Spinner from "@/app/battles/components/Spinner/Spinner";
-import {
-  IBattleUser,
-  ICase,
-  ICaseBattleWinners,
-  ICaseSkin,
-  ICreateBattleCase,
-} from "@/features/battles/types";
 import "@/app/battles/components/Game/Game.scss";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import React, { useMemo } from "react";
+
+import Spinner from "@/app/battles/components/Spinner/Spinner";
+import { Button } from "@/components/Button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
-import { Button } from "@/components/Button";
-import { useRouter } from "next/navigation";
-
-import {
-  BattleModeIcons,
-  BattleModeTexts,
-  BattlePlayerModeTexts,
+import type {
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
+import type {
+  IBattleUser,
+  ICase,
+  ICaseSkin,
+  ICreateBattleCase,
+} from "@/features/battles/types";
 
 const Game = ({
   id,
@@ -40,7 +38,6 @@ const Game = ({
   goldenSpin,
   eosBlockId,
   amountWon,
-  winners,
   versus,
 }: IGameProps) => {
   const { me } = useAppContext();
@@ -55,53 +52,39 @@ const Game = ({
   const router = useRouter();
 
   const userItems = useMemo(() => {
-    let currentRoundDrops: ICaseSkin[] = [];
-    users.map((user, index) => {
+    const currentRoundDrops: ICaseSkin[] = [];
+    users.forEach((user, index) => {
       currentRoundDrops.push(drops[index][currentRound]);
     });
 
     return currentRoundDrops;
   }, [drops, currentRound, users]);
 
-  const goldDummyItem: ICaseSkin = {
-    odds: 0,
-    ticketEnd: 0,
-    ticketStart: 0,
-    id: -1,
-    name: "Gold",
-    imageUrl: "/assets/img/games/cases/gold.png",
-    rarity: "rare",
-    price: 0,
-  };
-
   const usersWithSlots = Array.from(
     { length: slots },
-    (_, index) => users[index] || { id: `empty-${index}` }
+    (_, index) => users[index] || { id: `empty-${index}` },
   ) as IBattleUser[];
 
-  const getDrops = (index: number) => {
-    return drops[index][currentRound];
-  };
-
   const handleCreateSame = async () => {
-    let currentGame = await getBattle(id);
-    let casesToAdd = [] as ICreateBattleCase[];
-    (currentGame?.cases as ICreateBattleCase[]).map((c: ICreateBattleCase) => {
-      casesToAdd.push({
-        id: c.id,
-        amount: c.amount ?? 1, // Provide a default value for amount
-      });
-    });
+    const currentGame = await getBattle(id);
+    const casesToAdd = [] as ICreateBattleCase[];
+    (currentGame?.cases as ICreateBattleCase[]).forEach(
+      (c: ICreateBattleCase) => {
+        casesToAdd.push({
+          id: c.id,
+          amount: c.amount ?? 1, // Provide a default value for amount
+        });
+      },
+    );
 
-    let cases = await getCases();
-    casesToAdd.map((item) => {
+    const cases = await getCases();
+    casesToAdd.forEach((item) => {
       const caseIndex = cases.findIndex((c) => c.id === item.id);
       if (caseIndex !== -1) {
         cases[caseIndex].amount = item.amount;
       }
     });
 
-    console.log(currentGame);
     setIsPrivate(currentGame?.isPrivate as boolean);
     setSelectedMode(currentGame?.mode as EBattleMode);
     setSelectedVersus(currentGame?.playerMode as EBattlePlayerMode);
@@ -132,7 +115,9 @@ const Game = ({
         </div>
       )}
       {usersWithSlots.map((user, index) => (
-        <React.Fragment key={`spinner-${index}`}>
+        <React.Fragment
+          key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
+        >
           <Spinner
             battleId={id}
             user={user}
@@ -156,7 +141,7 @@ const Game = ({
       <Image
         src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
           versus() === "2vs2" ? 5 : slots
-        }${mode !== "NORMAL" ? "-" + mode.toLowerCase() : ""}.png`}
+        }${mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""}.png`}
         alt="Seperator"
         className="spinner-seperator"
         width={327}
@@ -177,8 +162,6 @@ const Game = ({
 interface IGameProps {
   id: string;
   users: IBattleUser[];
-  // winners: ICaseBattleWinners;
-  crate: ICase;
   state: string;
   mode: string;
   slots: number;
@@ -186,14 +169,12 @@ interface IGameProps {
   joinPrice: number;
   useIsEnded: boolean;
   drops: ICaseSkin[][];
-  MULTIPLIER: number;
   useRoundElapseTime: number;
   roundDuration: number;
   currentRound: any;
   goldenSpin: boolean;
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
-  winners: ICaseBattleWinners;
   versus: () => string;
 }
 

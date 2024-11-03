@@ -1,18 +1,20 @@
 "use client";
 
 import "@/components/Modals/SelfBan/SelfBan.scss";
+
+import Image from "next/image";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+
+import { Button } from "@/components/Button";
+import { DropDown } from "@/components/DropDown";
 import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
-import Image from "next/image";
-import toast from "react-hot-toast";
-import { DropDown } from "@/components/DropDown";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const SelfBan = () => {
-  const { openedModals, toggleModal, data } = useModalContext();
+  const { openedModals, toggleModal } = useModalContext();
   const { selfBan } = useAppContext();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [duration, setDuration] = useState<number>(0);
@@ -35,7 +37,7 @@ const SelfBan = () => {
 
     await selfBan(duration);
     toggleModal(EModalType.SELFBAN, "close");
-    toast.success("You have been self-banned for " + duration + " days.");
+    toast.success(`You have been self-banned for ${duration} days.`);
   };
 
   return (
@@ -67,7 +69,8 @@ const SelfBan = () => {
         <div className="selfban-content">
           <p className="selfban-description">
             <span>
-              You will still have access to all of our other features, including the marketplace and bonuses.
+              You will still have access to all of our other features, including
+              the marketplace and bonuses.
             </span>
             <br />
             <br />
@@ -79,14 +82,19 @@ const SelfBan = () => {
             <DropDown
               options={[1, 3, 7, 14, 30]}
               placeholder="Duration"
-              onOptionSelected={(option: any) => setDuration(option)}
-              showChevron={true}
+              onOptionSelected={(option: number) => setDuration(option)}
+              showChevron
             >
               {duration}
             </DropDown>
           </div>
           <div className="button-wrapper">
-            <Button type="primary" size="large" disabled={isLoading} onClick={handleConfirm}>
+            <Button
+              type="primary"
+              size="large"
+              disabled={isLoading}
+              onClick={handleConfirm}
+            >
               {isLoading ? "Loading" : "Confirm"}
             </Button>
           </div>

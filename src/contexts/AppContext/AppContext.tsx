@@ -8,28 +8,26 @@ import {
   useState,
 } from "react";
 
-import {
+import type {
   IAppContextProps,
   INewBalance,
   INewXp,
 } from "@/contexts/AppContext/types";
-
-import { ISetSettings, IUser } from "@/features/user/types";
-
+import { getServerInfo } from "@/features/server/domain";
 import {
-  getMe,
-  setSettings,
-  logout as logoutDomain,
   affiliateUse,
   enableTwoFactor as enableTwoFactorDomain,
-  verifyTwoFactor as verifyTwoFactorDomain,
+  getMe,
+  logout as logoutDomain,
   selfBan as selfBanDomain,
+  setSettings,
+  verifyTwoFactor as verifyTwoFactorDomain,
 } from "@/features/user/domain";
-
+import type { ISetSettings, IUser } from "@/features/user/types";
 import { isBrowser } from "@/utils/isBrowser";
-import { Sounds } from "./constants";
+
 import { useSocketContext } from "../SocketContext";
-import { getServerInfo } from "@/features/server/domain";
+import { Sounds } from "./constants";
 
 const AppContext = createContext<IAppContextProps | undefined>(undefined);
 
@@ -43,7 +41,7 @@ const AppContextProvider = ({
   const { socket } = useSocketContext();
 
   const [width, setWidth] = useState<number>(
-    typeof window !== "undefined" ? window.innerWidth : 1920
+    typeof window !== "undefined" ? window.innerWidth : 1920,
   );
 
   const [me, setMe] = useState<IUser | null>(null);
@@ -52,7 +50,7 @@ const AppContextProvider = ({
   const [volume, setVolume] = useState<number>(
     typeof window !== "undefined"
       ? parseFloat(localStorage.getItem("volume") || "1")
-      : 1
+      : 1,
   );
   const [serverTime, setServerTime] = useState(0);
   const [lastServerTimeRequest, setLastServerTimeRequest] = useState(0);
@@ -104,7 +102,7 @@ const AppContextProvider = ({
       const audio = new Audio(sounds[sound].src); // Create a new Audio instance
       audio.play(); // Play new instance
     },
-    [sounds]
+    [sounds],
   );
 
   const setUserSettings = async (settings: ISetSettings) => {
@@ -173,10 +171,6 @@ const AppContextProvider = ({
 
         setServerTime(Date.now() + timeDifference);
         setLastServerTimeRequest(Date.now());
-
-        console.log(`Server time difference: ${timeDifference}`);
-        console.log(`Current time on server: ${Date.now() + timeDifference}`);
-        console.log(`Current time on client: ${Date.now()}`);
       }
     };
 
@@ -184,8 +178,6 @@ const AppContextProvider = ({
       try {
         await fetchAndSetUser();
         await synchronizeServerTime();
-      } catch (e) {
-        console.log(e);
       } finally {
         setIsSiteLoading(false);
       }

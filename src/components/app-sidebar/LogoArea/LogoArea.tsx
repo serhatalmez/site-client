@@ -10,7 +10,7 @@ const LogoArea = () => {
 
   return (
     <div
-      className="flex flex-row justify-center items-center cursor-pointer"
+      className="flex cursor-pointer flex-row items-center justify-center"
       onClick={goToHome}
     >
       <Image

@@ -1,11 +1,12 @@
 "use client";
 
-import { IBattleUser, ICaseSkin } from "@/features/battles/types";
-import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
-import React, { useEffect, useMemo } from "react";
-
 import "./Drops.scss";
+
+import React, { useMemo } from "react";
+
 import Avatar from "@/app/battles/components/Avatar/Avatar";
+import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
+import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 
 const Drops = ({
   user,
@@ -35,10 +36,6 @@ const Drops = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCrate, user, ended]);
 
-  useEffect(() => {
-    // console.log(drops);
-  }, [drops]);
-
   return (
     <div
       className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}
@@ -52,12 +49,13 @@ const Drops = ({
       </div>
       <div className="drops">
         {Array.from({ length: total_rounds }, (_, index) => {
-          const drop =
-            user && drops && index - 1 < currentCrate
-              ? drops[index]
-              : ended && drops
-              ? drops[index]
-              : undefined;
+          let drop;
+
+          if (user && drops) {
+            if (index - 1 < currentCrate || ended) {
+              drop = drops[index];
+            }
+          }
 
           return (
             <React.Fragment key={`item-card-${index}`}>

@@ -1,19 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { use, useEffect, useState } from "react";
 import Image from "next/image";
-import { EMessageType, IChatMessage } from "@/features/chat/types";
-import { EUserRoles } from "@/features/user/types";
-import "@/components/Sidebar/Chat/ChatMessage/ChatMessage.scss";
-import { roleToColor } from "@/utils/roleToColor";
+import React, { useState } from "react";
+
+import { BlockUser } from "@/components/app-sidebar/Chat/BlockUser";
+import { TipUser } from "@/components/app-sidebar/Chat/TipUser";
 import { LevelArea } from "@/components/LevelArea";
+import { emojis } from "@/constants/emojis";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import { TipUser } from "@/components/app-sidebar/Chat/TipUser";
-import { BlockUser } from "@/components/app-sidebar/Chat/BlockUser";
-import { emojis } from "@/constants/emojis";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
-import { IMinUser } from "@/features/user/types";
+import type { IChatMessage } from "@/features/chat/types";
+import { EMessageType } from "@/features/chat/types";
+import type { IMinUser } from "@/features/user/types";
+import { EUserRoles } from "@/features/user/types";
+import { roleToColor } from "@/utils/roleToColor";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -42,7 +43,6 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const handleOptionClick = (option: string) => {
     switch (option) {
       case "Block":
-        console.log("Block user");
         toggleModal(EModalType.BLOCK_USER, "open", {
           user: message.user as IMinUser,
         });
@@ -57,6 +57,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           user: message.user as IMinUser,
         });
         break;
+      default:
+        break;
     }
     setIsExpanded(false);
   };
@@ -69,7 +71,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
       const emoji = emojis.find((e) => e.key === emojiKey);
       if (!emoji) return match;
       return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
-    }
+    },
   );
 
   return (
@@ -82,7 +84,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
       <div className="user-avatar mr-3">
         {message.type === EMessageType.SYSTEM ? (
           <span className="sys-avatar">
-            <i className="fas fa-exclamation-circle"></i>
+            <i className="fas fa-exclamation-circle" />
           </span>
         ) : (
           <Image
@@ -96,7 +98,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               message.user?.role === EUserRoles.MODERATOR ||
               message.user?.role === EUserRoles.ADMINISTRATOR ||
               message.user?.role === EUserRoles.OWNER
-                ? { border: "2px solid " + roleToColor(message.user.role) }
+                ? { border: `2px solid ${roleToColor(message.user.role)}` }
                 : {}
             }
           />
@@ -116,7 +118,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                 />
               ) : null}
               {["MODERATOR", "ADMINISTRATOR", "OWNER"].includes(
-                message.user.role
+                message.user.role,
               ) && (
                 <span
                   className={`rolename ${message.user.role.toLowerCase()}`}
@@ -132,7 +134,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               </span>
 
               {!["MODERATOR", "ADMINISTRATOR", "OWNER"].includes(
-                message.user.role
+                message.user.role,
               ) && <LevelArea level={message.user.currentLevel.Level} />}
             </>
           )}

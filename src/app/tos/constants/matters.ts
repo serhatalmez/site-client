@@ -584,7 +584,8 @@ const tosMatters = [
     `,
   },
   {
-    title: "Alternative Binding Arbitration and Class Action Waiver Dispute Resolution; Arbitration and Governing Law",
+    title:
+      "Alternative Binding Arbitration and Class Action Waiver Dispute Resolution; Arbitration and Governing Law",
     explanation: `
       Should any dispute arise between CSGOLD.bet and you, the party initiating the dispute must send a
       written notice to the other party. If the notice is addressed to you, sending it to your registered email
@@ -654,7 +655,8 @@ const tosMatters = [
     `,
   },
   {
-    title: "General Terms Relationship Between Parties/No External Beneficiaries",
+    title:
+      "General Terms Relationship Between Parties/No External Beneficiaries",
     explanation: `
       Users acknowledge that no joint venture, partnership, employment, or agency connection is
       established between them and CSGOLD.bet by this Agreement or use of CSGOLD.bet. Users shall

@@ -1,11 +1,14 @@
-import {
+import type { Dispatch, SetStateAction } from "react";
+
+import type {
+  EBattleMode,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
+import type {
   ICase,
   ICaseBattle,
   ICreateBattleCase,
 } from "@/features/battles/types";
-import { Dispatch, SetStateAction } from "react";
-
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 
 interface IBattleContextProps {
   selectedCases: ICase[];
@@ -16,7 +19,7 @@ interface IBattleContextProps {
     playerMode: EBattlePlayerMode,
     mode: EBattleMode,
     goldenSpin: boolean,
-    isPrivate: boolean
+    isPrivate: boolean,
   ) => Promise<{
     id: string;
   }>;

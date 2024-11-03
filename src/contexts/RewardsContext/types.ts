@@ -1,16 +1,14 @@
-import {
-  IRakeCaseInfo,
-  IRakeCaseSkin,
-  IRankCaseTimer,
-} from "@/features/reward/types";
-import { APIResponse } from "@/types/api";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { IRakeCaseInfo, IRankCaseTimer } from "@/features/reward/types";
+import type { APIResponse } from "@/types/api";
 
 interface IRewardContextType {
   fetchRakeCaseForUser: () => Promise<APIResponse<IRakeCaseInfo>>;
+  // JOSE_TYPE: (delete the comment and disable rule line after adding the type)
   redeemRakeCaseForUser: () => Promise<APIResponse<any>>;
   redeemRankCaseForUser: (caseId: number) => Promise<APIResponse<any>>;
   fetchRankcaseForUser: (
-    caseId: number
+    caseId: number,
   ) => Promise<APIResponse<IRankCaseTimer>>;
 }
 

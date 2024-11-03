@@ -1,20 +1,20 @@
 import React, {
-  useState,
-  useEffect,
-  useRef,
-  useMemo,
   useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
 } from "react";
+
+import { ChatEmoji } from "@/components/app-sidebar/Chat/ChatEmoji/ChatEmoji";
 import { ChatInput } from "@/components/app-sidebar/Chat/ChatInput";
 import { ChatMessage } from "@/components/app-sidebar/Chat/ChatMessage/ChatMessage";
 import { ChatRain } from "@/components/app-sidebar/Chat/ChatRain/ChatRain";
-import { ChatEmoji } from "@/components/app-sidebar/Chat/ChatEmoji/ChatEmoji";
-import { IEmoji } from "@/types/emoji";
-import "@/components/Sidebar/Chat/Chat.scss";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useAppContext } from "@/contexts/AppContext";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useSocketContext } from "@/contexts/SocketContext";
+import type { IEmoji } from "@/types/emoji";
 
 const Chat = () => {
   const { socket } = useSocketContext();
@@ -68,7 +68,7 @@ const Chat = () => {
     () => (
       <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
     ),
-    [rain, onJoinRain, onTipRain]
+    [rain, onJoinRain, onTipRain],
   );
 
   return (
@@ -77,14 +77,14 @@ const Chat = () => {
         <div className="chat-container bg-dark-secondary">
           <div
             id="chatMessages"
-            className="messages px-3 py-3"
+            className="messages p-3"
             ref={chatContainerRef}
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
             {messages.map((message, i) => {
               const isMention = message.message.includes(
-                `@${me?.displayName || ""}`
+                `@${me?.displayName || ""}`,
               );
               return (
                 <React.Fragment key={`message-${i}`}>
@@ -111,7 +111,7 @@ const Chat = () => {
           />
         </div>
 
-        <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-gold/5 to-transparent"></div>
+        <div className="from-gold/5 absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent" />
       </div>
     </div>
   );

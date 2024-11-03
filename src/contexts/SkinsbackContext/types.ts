@@ -1,4 +1,4 @@
-import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
+import type { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
 
 interface ISkinsbackCart {
   skins: SkinsbackSkin[];

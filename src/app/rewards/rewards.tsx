@@ -1,16 +1,19 @@
 /* eslint-disable react/no-unescaped-entities */
 /* eslint-disable react-hooks/rules-of-hooks */
+
 "use client";
-import React, { useEffect, useState, useRef, useMemo } from "react";
 
 import "@/app/rewards/page.scss";
+
 import Image from "next/image";
-import { Button } from "@/components/Button";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
+
+import { Button } from "@/components/Button";
 import { useAppContext } from "@/contexts/AppContext";
-import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
@@ -28,7 +31,7 @@ const Rewards = () => {
   const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
   const remainingSeconds = Math.max(
     0,
-    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds
+    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds,
   );
   const timeLeftRake = remainingSeconds;
 
@@ -73,7 +76,6 @@ const Rewards = () => {
   const handlefetchRakeCaseForUser = async () => {
     const response = await fetchRakeCaseForUser();
     if (response.success) {
-      console.log(response, "response");
       const { time } = response.data;
       setRakebackOpened(true);
       setRakeBackTimerMS(time);
@@ -151,31 +153,13 @@ const Rewards = () => {
   const handleRankSelect = (rank: string) => {
     setSelectedRank(rank);
   };
+
   const isSelectedRankHigher = (selected: string, current: string) => {
     return (
       levels.indexOf(selected.toLowerCase()) >
       levels.indexOf(current.toLowerCase())
     );
   };
-  useEffect(() => {
-    console.log("DEBUGGING REFERSH");
-    console.log(rakebackOpened);
-    console.log(rankCaseOpened);
-    // console.log(rankCaseTimer);
-    console.log(selectedRank);
-    console.log(currentRank);
-    console.log(nextRank);
-    console.log(progressRank);
-  }, [
-    rakebackOpened,
-    rankCaseOpened,
-    // rankCaseTimer,
-    selectedRank,
-    currentRank,
-    nextRank,
-    progressRank,
-    nextTierXp,
-  ]);
 
   return (
     <div className="scoped-class-pages-rewards">

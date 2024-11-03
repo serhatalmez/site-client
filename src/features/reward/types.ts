@@ -49,10 +49,10 @@ interface IRankCaseTimer {
 }
 
 export type {
-  IRedeemRakeCase,
+  ICase,
   IRakeCaseInfo,
   IRakeCaseSkin,
-  ICase,
   IRankCaseTimer,
+  IRedeemRakeCase,
   IResultRankSkin,
 };

@@ -1,9 +1,12 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useState } from "react";
-import { Button } from "@/components/Button/Button";
 import "./DropDown.scss";
+
 import { motion } from "framer-motion";
+import React, { useState } from "react";
+
+import { Button } from "@/components/Button/Button";
 
 interface DropDownProps {
   placeholder: string;
@@ -30,7 +33,9 @@ const DropDown: React.FC<DropDownProps> = ({
   };
 
   return (
-    <div className={`scoped-dropdown-class ${active ? "active" : ""} ${showChevron ? "chevron" : ""} ${className}`}>
+    <div
+      className={`scoped-dropdown-class ${active ? "active" : ""} ${showChevron ? "chevron" : ""} ${className}`}
+    >
       <span>{placeholder}</span>
       <Button onClick={() => setActive(!active)}>{children}</Button>
       {active && (

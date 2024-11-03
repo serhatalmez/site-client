@@ -1,15 +1,16 @@
 "use client";
 
 import "@/components/RegionalBan/RegionalBan.scss";
-import { useAppContext } from "@/contexts/AppContext";
-import { useEffect, useState } from "react";
+
 import Image from "next/image";
-import { LogoArea } from "../app-sidebar/LogoArea";
+import { useEffect, useState } from "react";
+
+import { useAppContext } from "@/contexts/AppContext";
+
 const RegionalBan = () => {
   const { me, isSiteLoading } = useAppContext();
   const [isRestricted, setIsRestricted] = useState(false);
-  const [countryEmoji, setCountryEmoji] = useState("🇳🇬");
-  const [countryName, setCountryName] = useState("Nigeria");
+
   useEffect(() => {
     if (!isSiteLoading) {
       if (me) {
@@ -38,11 +39,11 @@ const RegionalBan = () => {
             <div className="regional-body">
               <div className="text-wrapper">
                 <p className="regional-ban-text">
-                  Sorry, CSGold isn’t available in your region {countryEmoji}
+                  Sorry, CSGold isn’t available in your region yet.
                 </p>
                 <p className="regional-reason">
                   Due to the laws in your country, we cannot accept players from{" "}
-                  {countryName}.
+                  .
                 </p>
               </div>
               <p className="text-white">

@@ -32,9 +32,9 @@ const BattleModeIcons = {
 };
 
 export {
-  EBattlePlayerMode,
-  EBattleMode,
-  BattlePlayerModeTexts,
-  BattleModeTexts,
   BattleModeIcons,
+  BattleModeTexts,
+  BattlePlayerModeTexts,
+  EBattleMode,
+  EBattlePlayerMode,
 };

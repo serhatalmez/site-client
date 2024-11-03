@@ -1,23 +1,24 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useEffect, useReducer, useState } from "react";
-import Image from "next/image";
+import "@/components/Modals/OpenRewardCase/OpenRewardCase.scss";
 
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
+import Image from "next/image";
+import React, { useEffect, useReducer, useState } from "react";
+
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
-import {
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
+import type {
   IBattleUser,
   ICase,
   ICaseSkin,
   RankCaseApiResponse,
 } from "@/features/battles/types";
-import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
-
-import "@/components/Modals/OpenRewardCase/OpenRewardCase.scss";
 
 // Constants
 const ASSETS = {
@@ -68,6 +69,7 @@ const formatItemData = (item: any): ICaseSkin => {
   };
 };
 
+// JOSE_TYPE: (delete the comment and disable rule line after adding the type)
 const formatCaseData = (caseData: any): ICase => {
   const items = Array.isArray(caseData.items)
     ? caseData.items.map(formatItemData)
@@ -137,7 +139,7 @@ const caseReducer = (state: CaseState, action: CaseAction): CaseState => {
   }
 };
 const formatRankWinningItem = (
-  item: RankCaseApiResponse["items"][0]
+  item: RankCaseApiResponse["items"][0],
 ): ICaseSkin => {
   return {
     id: item.id,
@@ -148,7 +150,7 @@ const formatRankWinningItem = (
     ticketEnd: item.ticketEnd,
     // Calculate odds based on ticket range
     odds: parseFloat(
-      (((item.ticketEnd - item.ticketStart) / 100000) * 100).toFixed(2)
+      (((item.ticketEnd - item.ticketStart) / 100000) * 100).toFixed(2),
     ),
     // You might want to determine rarity based on price or other factors
     rarity: "rare",
@@ -167,7 +169,7 @@ const OpenRewardCase = () => {
   const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
   const remainingSeconds = Math.max(
     0,
-    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds
+    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds,
   );
   const timeLeftRake = remainingSeconds;
   const [state, dispatch] = useReducer(caseReducer, {
@@ -195,7 +197,6 @@ const OpenRewardCase = () => {
         dispatch({ type: "SET_CASE", payload: formattedCase });
       }
     } catch (err) {
-      console.error("Error setting up case:", err);
       dispatch({ type: "SET_ERROR", payload: "Error loading case data" });
     }
   }, [data]);
@@ -210,7 +211,7 @@ const OpenRewardCase = () => {
       const response = await redeemRankCaseForUser(responseData.caseInfo.id);
 
       const formattedWinningItem = formatRankWinningItem(
-        response.data.items[0]
+        response.data.items[0],
       );
 
       dispatch({
@@ -221,7 +222,6 @@ const OpenRewardCase = () => {
         },
       });
     } catch (err) {
-      console.error("Error opening case:", err);
       dispatch({
         type: "SET_ERROR",
         payload: "Failed to open case. Please try again.",
@@ -250,7 +250,6 @@ const OpenRewardCase = () => {
         },
       });
     } catch (err) {
-      console.error("Error opening case:", err);
       dispatch({
         type: "SET_ERROR",
         payload: "Failed to open case. Please try again.",
@@ -294,7 +293,7 @@ const OpenRewardCase = () => {
         </div>
 
         {state.error && (
-          <div className="error-message text-red-500 my-2 text-center">
+          <div className="error-message my-2 text-center text-red-500">
             {state.error}
           </div>
         )}
@@ -325,10 +324,10 @@ const OpenRewardCase = () => {
             {state.isLoading
               ? "OPENING..."
               : timeLeftRake > 0
-              ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
-                  (timeLeftRake % 3600) / 60
-                )}M`
-              : "OPEN CASE"}
+                ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
+                    (timeLeftRake % 3600) / 60,
+                  )}M`
+                : "OPEN CASE"}
           </Button>
         )}
 
@@ -354,8 +353,7 @@ const OpenRewardCase = () => {
 
         <div className="drops-holder">
           {state.crate?.items.map((item: ICaseSkin | undefined, index: any) => (
-            //@ts-ignore
-            <ItemCard key={`${item.id}-${index}`} item={item} />
+            <ItemCard key={`${item?.id}-${index}`} item={item} />
           ))}
         </div>
       </div>

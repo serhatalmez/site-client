@@ -1,24 +1,16 @@
 "use client";
 
 import "@/components/Modals/InfoBattle/InfoBattle.scss";
-import { useEffect, useState } from "react";
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { useAppContext } from "@/contexts/AppContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
+
 import Image from "next/image";
-import toast from "react-hot-toast";
-import { DropDown } from "@/components/DropDown";
-import next from "next";
+
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const InfoBattle = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-  const [link, setLink] = useState<string>("");
-
-  useEffect(() => { 
-    console.log("qwwww", data?.INFO_BATTLE)
-  }, [data]);
 
   return (
     <Modal
@@ -51,11 +43,12 @@ const InfoBattle = () => {
             <label className="gradient-border">Battle ID</label>
 
             <div className="d-flex w-full">
-              <input
-                type="text"
-                value={data?.INFO_BATTLE?.battleId}
-              />
-              <Button onClick={() => navigator.clipboard.writeText(data?.INFO_BATTLE?.battleId)}>
+              <input type="text" value={data?.INFO_BATTLE?.battleId} />
+              <Button
+                onClick={() =>
+                  navigator.clipboard.writeText(data?.INFO_BATTLE?.battleId)
+                }
+              >
                 Copy
               </Button>
             </div>
@@ -64,11 +57,14 @@ const InfoBattle = () => {
             <label className="gradient-border">Created At</label>
 
             <div className="d-flex w-full">
-              <input
-                type="text"
-                value={data?.INFO_BATTLE?.createdAt || ""}
-              />
-              <Button onClick={() => navigator.clipboard.writeText(data?.INFO_BATTLE?.createdAt || "")}>
+              <input type="text" value={data?.INFO_BATTLE?.createdAt || ""} />
+              <Button
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    data?.INFO_BATTLE?.createdAt || "",
+                  )
+                }
+              >
                 Copy
               </Button>
             </div>
@@ -77,11 +73,12 @@ const InfoBattle = () => {
             <label className="gradient-border">Server Seed</label>
 
             <div className="d-flex w-full">
-              <input
-                type="text"
-                value={data?.INFO_BATTLE?.serverSeed}
-              />
-              <Button onClick={() => navigator.clipboard.writeText(data?.INFO_BATTLE?.serverSeed)}>
+              <input type="text" value={data?.INFO_BATTLE?.serverSeed} />
+              <Button
+                onClick={() =>
+                  navigator.clipboard.writeText(data?.INFO_BATTLE?.serverSeed)
+                }
+              >
                 Copy
               </Button>
             </div>
@@ -92,9 +89,19 @@ const InfoBattle = () => {
             <div className="d-flex w-full">
               <input
                 type="text"
-                value={data?.INFO_BATTLE?.publicSeed ? data?.INFO_BATTLE?.publicSeed : "Not Started Yet"}
+                value={
+                  data?.INFO_BATTLE?.publicSeed
+                    ? data?.INFO_BATTLE?.publicSeed
+                    : "Not Started Yet"
+                }
               />
-              <Button onClick={() => navigator.clipboard.writeText(data?.INFO_BATTLE?.publicSeed || "")}>
+              <Button
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    data?.INFO_BATTLE?.publicSeed || "",
+                  )
+                }
+              >
                 Copy
               </Button>
             </div>
@@ -105,12 +112,18 @@ const InfoBattle = () => {
             <div className="d-flex w-full">
               <input
                 type="text"
-                value={String(data?.INFO_BATTLE?.eosBlockId || "Not Started Yet")}
+                value={String(
+                  data?.INFO_BATTLE?.eosBlockId || "Not Started Yet",
+                )}
               />
-              <Button onClick={() => {
-                if (data?.INFO_BATTLE?.eosBlockId === null) return;
-                navigator.clipboard.writeText(String(data?.INFO_BATTLE?.eosBlockId))
-              }}>
+              <Button
+                onClick={() => {
+                  if (data?.INFO_BATTLE?.eosBlockId === null) return;
+                  navigator.clipboard.writeText(
+                    String(data?.INFO_BATTLE?.eosBlockId),
+                  );
+                }}
+              >
                 Copy
               </Button>
             </div>

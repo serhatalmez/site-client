@@ -1,29 +1,26 @@
 "use client";
 
+import "@/components/Modals/UserProfile/UserProfile.scss";
+
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { MdLogout } from "react-icons/md";
 import { useForm } from "react-hook-form";
-
-import { ProfileContextProvider } from "@/contexts/ProfileContext";
-import { useAppContext } from "@/contexts/AppContext";
-
-import { Modal } from "@/components/Modal";
-
-import { Settings } from "@/components/Modals/UserProfile/Settings";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { MdLogout } from "react-icons/md";
 
 import { Button } from "@/components/Button";
-import { ITradeURLForm } from "@/features/user/types";
 import { LevelArea } from "@/components/LevelArea";
-import { Statistics } from "@/components/Modals/UserProfile/Statistics";
-
-import GameTransactionTable from "./Tables/GameTransactionsTable";
-import CashierTransactionTable from "./Tables/CashierTransactionsTable";
-
-import "@/components/Modals/UserProfile/UserProfile.scss";
 import { LevelBarCard } from "@/components/LevelBar/LevelBar";
+import { Modal } from "@/components/Modal";
+import { Settings } from "@/components/Modals/UserProfile/Settings";
+import { Statistics } from "@/components/Modals/UserProfile/Statistics";
+import { useAppContext } from "@/contexts/AppContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { ProfileContextProvider } from "@/contexts/ProfileContext";
+import type { ITradeURLForm } from "@/features/user/types";
+
+import CashierTransactionTable from "./Tables/CashierTransactionsTable";
+import GameTransactionTable from "./Tables/GameTransactionsTable";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
@@ -84,7 +81,7 @@ const UserProfile = () => {
   const findMyTradeUrl = () => {
     window.open(
       "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
-      "_blank"
+      "_blank",
     );
   };
 
@@ -97,7 +94,7 @@ const UserProfile = () => {
       className="scoped-class-modal-player-profile"
       isOpen={openedModals.PROFILE === true}
       onClose={() => toggleModal(EModalType.PROFILE, "close")}
-      title={"Profile"}
+      title="Profile"
     >
       <ProfileContextProvider>
         <div className="profile-header">
@@ -160,7 +157,7 @@ const UserProfile = () => {
             </form>
           </div>
         </div>
-        <div className="splitter"></div>
+        <div className="splitter" />
         <ul className="profile-tabs">
           {tabs.map((tab, index) => (
             <li

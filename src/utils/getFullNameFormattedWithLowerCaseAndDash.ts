@@ -4,7 +4,7 @@ const getFullNameFormattedWithLowerCaseAndDash = (fullName: string) => {
 
   let result = "";
 
-  for (let i = 0; i < fullName.length; i++) {
+  for (let i = 0; i < fullName.length; i += 1) {
     const char = fullName.charAt(i).toLowerCase();
 
     if (allowedCharacters.includes(char)) {

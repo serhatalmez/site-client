@@ -1,16 +1,15 @@
 "use client";
 
+import "@/components/Modals/VerifyTwoFactor/VerifyTwoFactor.scss";
+
 import React, { useState } from "react";
 
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-
-import "@/components/Modals/VerifyTwoFactor/VerifyTwoFactor.scss";
 import { Button } from "@/components/Button";
-
-import { useAppContext } from "@/contexts/AppContext";
+import { Modal } from "@/components/Modal";
 import { OTPInput } from "@/components/OTPInput";
+import { useAppContext } from "@/contexts/AppContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const VerifyTwoFactor = () => {
   const { openedModals, toggleModal } = useModalContext();

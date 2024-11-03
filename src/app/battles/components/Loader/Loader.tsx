@@ -2,10 +2,11 @@
 
 const Loader = ({ type }: { type?: string }) => {
   return (
-    <div className={`flex items-center justify-center w-full h-full border border-secondary rounded-md animate-pulse text-secondary text-3xl font-bold  ${type ? type : ""}`}>
+    <div
+      className={`flex size-full animate-pulse items-center justify-center rounded-md border border-secondary text-3xl font-bold text-secondary ${type || ""}`}
+    >
       +
     </div>
-
   );
 };
 

@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
-import Image from "next/image";
-import "@/components/Sidebar/Chat/ChatRain/ChatRain.scss";
-import { Modal } from "@/components/Modal";
+import React, { useEffect, useState } from "react";
+
 import { Button } from "@/components/Button";
-import { IRain } from "@/contexts/RainContext/types";
+import { Modal } from "@/components/Modal";
 import { useAppContext } from "@/contexts/AppContext";
+import type { IRain } from "@/contexts/RainContext/types";
 
 interface ChatRainProps {
   rain: IRain;
@@ -21,7 +20,9 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   useEffect(() => {
     if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
-      rain.entries.includes(me.id) && setPlayerJoined(true);
+      if (rain.entries.includes(me.id)) {
+        setPlayerJoined(true);
+      }
     } else {
       setPlayerJoined(false);
     }
@@ -48,7 +49,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [rain.updatedTimer]);
+  }, [getServerTime, rain.updatedTimer]);
 
   const handleTipClick = () => {
     setIsModalOpen(true);
@@ -70,7 +71,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
     }
   };
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    const { value } = e.target;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
       setTipAmount(value);
     }

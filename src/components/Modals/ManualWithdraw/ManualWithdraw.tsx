@@ -1,16 +1,13 @@
 "use client";
 
 import "@/components/Modals/ManualWithdraw/ManualWithdraw.scss";
-import { useEffect, useState } from "react";
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { useAppContext } from "@/contexts/AppContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
+
 import Image from "next/image";
-import toast from "react-hot-toast";
-import { DropDown } from "@/components/DropDown";
-import next from "next";
+
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const ManualWithdraw = () => {
   const { openedModals, toggleModal, data } = useModalContext();

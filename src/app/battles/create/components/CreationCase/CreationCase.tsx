@@ -1,21 +1,17 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect } from "react";
 import Image from "next/image";
 
-import { Button } from "@/components/ui/button";
-
-import { ICase } from "@/features/battles/types";
-
-import XIcon from "@/assets/icons/x.svg";
 import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
-
+import XIcon from "@/assets/icons/x.svg";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import type { ICase } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-import { Icons } from "@/constants/icons";
-import { twMerge } from "tailwind-merge";
 
 const CreationCase = ({
   imageUrl,
@@ -56,19 +52,19 @@ const CreationCase = ({
   };
   // `creation-case ${type && amount && amount > 0 ? type : ""}
   return (
-    <div className="w-[210px] h-[270px] border border-gray-17 rounded-md bg-dark-secondary relative flex flex-col items-center justify-center gap-3 transition">
+    <div className="relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition">
       {amount > 0 && (
         <Button
-          variant={"secondary"}
+          variant="secondary"
           size="sm-icon"
-          className="absolute top-2 right-2 z-20"
+          className="absolute right-2 top-2 z-20"
           onClick={removeCase}
         >
           <XIcon />
         </Button>
       )}
       <div
-        className="relative mt-2.5 flex items-center justify-center h-[200px] w-[200px] cursor-pointer hover:rotate-6 hover:scale-105 transition-all"
+        className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all hover:rotate-6 hover:scale-105"
         onClick={() => {
           handleInspector();
         }}
@@ -83,34 +79,34 @@ const CreationCase = ({
         />
       </div>
 
-      <div className="relative flex flex-col items-center gap-1 bottom-0">
-        <span className="text-white font-semibold">{name}</span>
-        <span className="text-gold-main flex items-center justify-end font-semibold">
-          <Icons.Coin className="w-5 h-5 mr-1.5" />
+      <div className="relative bottom-0 flex flex-col items-center gap-1">
+        <span className="font-semibold text-white">{name}</span>
+        <span className="flex items-center justify-end font-semibold text-gold-main">
+          <Icons.Coin className="mr-1.5 size-5" />
 
           {commafy(price)}
         </span>
       </div>
 
-      <div className="relative bottom-0 flex justify-center items-center h-12 pb-4">
+      <div className="relative bottom-0 flex h-12 items-center justify-center pb-4">
         {amount === undefined || amount <= 0 ? (
           <Button
-            variant={"secondary"}
+            variant="secondary"
             className="w-32"
             onClick={() => {
               addCase({
                 ...{ imageUrl, price, name, type, ...props },
                 amount: 1,
-                skins: skins,
+                skins,
               });
             }}
           >
             Add Case
           </Button>
         ) : (
-          <div className="flex border p-1 border-gray-17 rounded-md">
+          <div className="flex rounded-md border border-gray-17 p-1">
             <Button
-              variant={"secondary"}
+              variant="secondary"
               size="sm-icon"
               onClick={() => {
                 updateAmount(amount !== 0 ? amount - 1 : 0);
@@ -121,7 +117,7 @@ const CreationCase = ({
             <input
               type="number"
               value={amount}
-              className="w-12 text-white text-center"
+              className="w-12 text-center text-white"
               onChange={(e) => {
                 const newAmount = parseInt(e.target.value, 10);
 
@@ -134,7 +130,7 @@ const CreationCase = ({
             />
             <Button
               size="sm-icon"
-              variant={"secondary"}
+              variant="secondary"
               onClick={() => {
                 updateAmount(amount + 1);
               }}

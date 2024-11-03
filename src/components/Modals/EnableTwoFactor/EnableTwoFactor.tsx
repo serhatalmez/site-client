@@ -1,17 +1,17 @@
 "use client";
 
+import "@/components/Modals/EnableTwoFactor/EnableTwoFactor.scss";
+
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-
-import "@/components/Modals/EnableTwoFactor/EnableTwoFactor.scss";
 import { Button } from "@/components/Button";
-import { IEnableTwoFactor } from "@/features/user/types";
-import { useAppContext } from "@/contexts/AppContext";
-import Image from "next/image";
+import { Modal } from "@/components/Modal";
 import { OTPInput } from "@/components/OTPInput";
+import { useAppContext } from "@/contexts/AppContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import type { IEnableTwoFactor } from "@/features/user/types";
 
 const EnableTwoFactor = () => {
   const { openedModals, toggleModal } = useModalContext();

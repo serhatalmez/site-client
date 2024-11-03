@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 import "@/app/battles/components/Spinner/Spinner.scss";
+
 // import {
 //   AnimationSequence,
 //   cubicBezier,
@@ -8,21 +9,19 @@ import "@/app/battles/components/Spinner/Spinner.scss";
 //   useAnimation,
 //   useMotionValue,
 // } from "framer-motion";
-import {
-  AnimationSequence,
-  cubicBezier,
-  motion,
-  useAnimate,
-  useAnimationControls,
-} from "framer-motion";
+import type { AnimationSequence } from "framer-motion";
+import { motion, useAnimate, useAnimationControls } from "framer-motion";
 import Image from "next/image";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import seedrandom from "seedrandom";
+
+import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ChipsIcon from "@/assets/icons/coin.svg";
-import { commafy } from "@/utils/commafy";
+import AnimatedCounter from "@/components/AnimatedNumber/AnimatedNumber";
 import { Button } from "@/components/Button";
 import { useBattleContext } from "@/contexts/BattleContext";
-import seedrandom from "seedrandom";
-import Avatar from "@/app/battles/components/Avatar/Avatar";
-import AnimatedCounter from "@/components/AnimatedNumber/AnimatedNumber";
+import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
+import { commafy } from "@/utils/commafy";
 // import anime from "animejs";
 
 type ISpinnerProps = {
@@ -87,10 +86,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
   // const dropSound = new Audio("/assets/sounds/drop.wav");
   const tickSound = new Audio(
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav"
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav",
   );
   const chipsSound = new Audio(
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav"
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav",
   );
   const controls = useAnimationControls();
   const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
@@ -101,8 +100,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
   // const controls = useAnimation();
 
-  let joinBattle: (arg0: string, arg1: number) => Promise<any>,
-    callBots: (arg0: string) => Promise<any>;
+  let joinBattle: (arg0: string, arg1: number) => Promise<any>;
+  let callBots: (arg0: string) => Promise<any>;
   if (type !== "normal") {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     ({ joinBattle, callBots } = useBattleContext());
@@ -114,9 +113,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
 
     if (isSelf) {
-      callBots(battleId ?? "").then((r) => console.log(r));
+      callBots(battleId ?? "");
     } else {
-      joinBattle(battleId ?? "", seat).then((r) => console.log(r));
+      joinBattle(battleId ?? "", seat);
     }
   };
 
@@ -131,7 +130,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
     const rng = seedrandom(seed);
 
-    let items = Array.from({ length: numberOfItems }, (_, i) => {
+    const items = Array.from({ length: numberOfItems }, (_, i) => {
       // Generate a deterministic random number for each position
       // Using the index in the seed ensures different but consistent values
       const positionSeed = `${seed}-position-${i}`;
@@ -151,7 +150,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
       }
 
       // Regular item selection with weighted probability
-      // @ts-ignore
       for (const item of currentCrate.items) {
         cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
 
@@ -164,7 +162,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
       }
 
       // Fallback return (shouldn't normally reach here)
-      // @ts-ignore
       return currentCrate.items[0];
     });
 
@@ -179,38 +176,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
     winningTile,
   ]);
 
-  const useGenerateGoldItems = useMemo(() => {
-    if (currentRound === -1 || !currentCrate || !user) return;
-
-    // Use a different seed for gold items to avoid correlation with regular items
-    const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}-gold`;
-    const rng = seedrandom(seed);
-
-    // @ts-ignore
-    const goldenItems = currentCrate.items.filter(
-      // @ts-ignore
-      (item) => item.price > currentCrate.price * 2
-    );
-
-    let items = Array.from({ length: numberOfItems }, (_, i) => {
-      // Generate deterministic random index for each position
-      const positionSeed = `${seed}-position-${i}`;
-      const positionRng = seedrandom(positionSeed);
-      const randomIndex = Math.floor(positionRng() * goldenItems.length);
-
-      return goldenItems[randomIndex];
-    });
-
-    return items;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [battleId, currentCrate?.id, currentRound, seat]);
-
   const useRoundDuration = useMemo(() => {
     if (goldenSpin && winning_item) {
       return winning_item?.price >= currentCrate.price * 2 ? 20000 : 10000;
     }
     return 10000;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, winning_item, currentCrate]);
 
   const useSpinnerElapsedTime = useMemo(() => {
@@ -222,25 +192,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
           : 0;
     }
     return useRoundElapseTime;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [useRoundDuration, currentRound]);
 
   useEffect(() => {
     setGeneratedItems(useGenerateItems || []);
-    // if (useRoundDuration === 20000 && useSpinnerElapsedTime <= 10000) {
-    //   setGeneratedItems(useGenerateGoldItems);
-    // } else {
-    //   setGeneratedItems(useGenerateItems);
-    // }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentRound, useSpinnerElapsedTime]);
+  }, [currentRound, useGenerateItems, useSpinnerElapsedTime]);
 
   useEffect(() => {
     if (currentRound === -1 || !winning_item || useSpinnerElapsedTime <= 1000)
       return;
-    console.log(useSpinnerElapsedTime);
+
     const rng = seedrandom(
-      `${battleId}-${currentCrate}-${seat}-${currentRound}-${currentCrate.id}`
+      `${battleId}-${currentCrate}-${seat}-${currentRound}-${currentCrate.id}`,
     );
     const totalDistance =
       (172 + gap) * winningTile +
@@ -279,14 +242,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
       ],
     ];
 
-    const animation = animate(sequence, {
-      //@ts-ignore
-      duration:
-        useSpinnerElapsedTime / 1000 - 3 <= 0
-          ? 0
-          : useSpinnerElapsedTime / 1000 - 3,
-    });
-
     // animation.then(() => {});
     setTimeout(
       () => {
@@ -296,7 +251,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           chipsSound.play();
         }
       },
-      useSpinnerElapsedTime - 3000 <= 0 ? 0 : useSpinnerElapsedTime - 3000
+      useSpinnerElapsedTime - 3000 <= 0 ? 0 : useSpinnerElapsedTime - 3000,
     );
 
     setTimeout(() => {
@@ -305,7 +260,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [generatedItems, currentRound, winning_item]);
 
-  const onUpdate = (latest: any) => {
+  const onUpdate = (latest: {
+    x: number;
+    y: number;
+    z: number;
+    scale: number;
+  }) => {
     const newTile = Math.floor(Math.abs(latest.x) / (172 + gap));
 
     if (currentTile !== newTile && newTile >= activateItems) {
@@ -337,17 +297,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
 
-  useEffect(() => {
-    console.log(
-      "checking",
-      useIsEnded,
-      state,
-      amountWon && user && amountWon(user.id),
-      user && "true",
-      seat
-    );
-  }, [useIsEnded, state, amountWon, user]);
-
   return (
     <div
       className={`spinner ${
@@ -371,8 +320,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
         </div>
       )}
       <div className="spinner-mask">
-        <div className="spinner-selector"></div>
-        <div className="spinner-selector flipped"></div>
+        <div className="spinner-selector" />
+        <div className="spinner-selector flipped" />
 
         {user && (
           <motion.div
@@ -385,24 +334,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
               generatedItems.map((item, index) => (
                 <div
                   key={`spinner-item-${index}`}
-                  className={`
-                    spinner-item
-                    ${
-                      currentTile === index &&
-                      index > activateItems &&
-                      "scale-up"
-                    } 
-                    ${
-                      winningItem && index === winningTile ? "winning-item" : ""
-                    }
-                  `}
+                  className={`spinner-item ${
+                    currentTile === index && index > activateItems && "scale-up"
+                  } ${
+                    winningItem && index === winningTile ? "winning-item" : ""
+                  } `}
                 >
                   {item.id === -1 ? (
                     index === winningTile &&
                     currentTile === index &&
                     winningItem ? (
-                      <div className={"gold-spin"}>
-                        <div></div>
+                      <div className="gold-spin">
+                        <div />
                       </div>
                     ) : (
                       <Image
@@ -449,7 +392,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       </motion.div>
                     )}
                   {item.name === "GOLD" && item.id !== winningItem?.id && (
-                    <div className={"chip-price gradient-primary"}>
+                    <div className="chip-price gradient-primary">
                       {commafy(item.price)}
                     </div>
                   )}
@@ -490,7 +433,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               decimalPlaces={2}
             />
           </span>
-          <span className={``}>
+          <span className="">
             {useIsEnded && ((amountWon && amountWon(user.id)) ?? 0) > 0
               ? "WON"
               : "LOST"}

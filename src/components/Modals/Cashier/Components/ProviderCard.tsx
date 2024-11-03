@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import "@/components/Modals/Cashier/Components/Components.scss";
+
+import Image from "next/image";
+import React from "react";
 
 interface IProviderCardProps {
   logo: string;

@@ -1,12 +1,12 @@
 "use client";
 
-import { twMerge } from "tailwind-merge";
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { Button } from "@/components/ui/button";
 import { Box } from "@/components/Box";
+import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext/AppContext";
+
 import { Divider } from "../ui/divider";
 
 const BetInput = ({
@@ -36,7 +36,7 @@ const BetInput = ({
   }, [displayBetAmount]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+    const { value } = e.target;
     const inputElement = e.target as HTMLInputElement;
 
     // if (value.split(".")[1].length > 2) {
@@ -53,7 +53,7 @@ const BetInput = ({
 
     // Append .00 if the number is valid and does not have decimal places
     if (/^\d+$/.test(value)) {
-      newValue = value + ".00";
+      newValue = `${value}.00`;
     } else if (/^\d*\.\d*$/.test(value)) {
       // Ensure there's no extra decimal places if value is valid
       const parts = value.split(".");
@@ -72,7 +72,6 @@ const BetInput = ({
       // Adjust cursor position
       setTimeout(() => {
         if (inputElement.selectionStart !== null) {
-          console.log(e.target);
           // Position cursor just before ".00" otherwise
           inputElement.selectionStart = newValue.length - 3; // Position cursor just before ".00"
           inputElement.selectionEnd = newValue.length - 3; // Ensure cursor position is correct
@@ -82,11 +81,11 @@ const BetInput = ({
   };
 
   const setAmount = (amount: number) => {
-    let value = amount.toString();
+    const value = amount.toString();
     let newValue = value;
     // Append .00 if the number is valid and does not have decimal places
     if (/^\d+$/.test(value)) {
-      newValue = value + ".00";
+      newValue = `${value}.00`;
     } else if (/^\d*\.\d*$/.test(value)) {
       // Ensure there's no extra decimal places if value is valid
       const parts = value.split(".");
@@ -104,18 +103,14 @@ const BetInput = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    let inputElement = e.target as HTMLInputElement;
-    const selectionStart = inputElement.selectionStart;
+    const inputElement = e.target as HTMLInputElement;
+    const { selectionStart } = inputElement;
 
     if (
       inputElement.value.split(".")[1]?.length > 2 &&
       selectionStart &&
       selectionStart >= inputElement.value.length - 2
     ) {
-      console.log(
-        "inputElement.value.split('.'): ",
-        inputElement.value.split(".")
-      );
       e.preventDefault();
     }
 
@@ -123,10 +118,8 @@ const BetInput = ({
       e.preventDefault();
       inputRef.current?.setSelectionRange(
         inputElement.value.length - 2,
-        inputElement.value.length - 2
+        inputElement.value.length - 2,
       );
-      console.log("inputElement:", inputElement);
-      console.log(e);
     }
 
     if (e.key === "Backspace" && inputElement.value.includes(".")) {
@@ -134,7 +127,7 @@ const BetInput = ({
         e.preventDefault();
         inputElement.setSelectionRange(
           inputElement.value.length - 3,
-          inputElement.value.length - 3
+          inputElement.value.length - 3,
         );
       } else if (
         selectionStart &&
@@ -142,10 +135,10 @@ const BetInput = ({
       ) {
         e.preventDefault();
         // replace the char to the left with 0 of selectionStart and move selectionStart to one left
-        inputElement.value =
-          inputElement.value.slice(0, selectionStart - 1) +
-          "0" +
-          inputElement.value.slice(selectionStart);
+        inputElement.value = `${inputElement.value.slice(
+          0,
+          selectionStart - 1,
+        )}0${inputElement.value.slice(selectionStart)}`;
         inputElement.setSelectionRange(selectionStart - 1, selectionStart - 1);
       }
     }
@@ -168,24 +161,20 @@ const BetInput = ({
     setAmount(0);
   };
 
-  const doEmitButton = () => {
-    console.log("betAmount changed:", betAmount);
-  };
-
   const halfAmount = betAmount / 2;
 
   return (
-    <Box className={"flex rounded-[10px] p-1 border-gray-17"}>
+    <Box className="flex rounded-[10px] border-gray-17 p-1">
       {type !== "no-label" && (
         <div className="flex w-full">
-          <div className="px-4 flex items-center font-light justify-center text-sm bg-gray-secondary h-full rounded-lg text-white border border-gray-b">
+          <div className="flex h-full items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-4 text-sm font-light text-white">
             {isMobile && type === "inside_label" ? "Bet" : "Bet Amount"}
           </div>
           <div className="flex items-center gap-2 pl-4">
             <Icons.Coin size="sm" />
             <input
               type="text"
-              className="text-gold-main font-semibold"
+              className="font-semibold text-gold-main"
               onChange={handleInput}
               onKeyDown={handleKeyDown}
               value={displayBetAmount}
@@ -198,21 +187,20 @@ const BetInput = ({
         {!disableExtraButtons && (
           <div className="flex gap-2">
             <Divider />
-            <Button variant={"secondary"} className="px-4" onClick={clear}>
+            <Button variant="secondary" className="px-4" onClick={clear}>
               <span>Clear</span>
             </Button>
-            <Divider size={"one"} />
+            <Divider size="one" />
             {[0.1, 0.5, 1, 5, 10].map((amount) => (
               <Button
                 className="w-12"
                 key={amount.toString()}
-                variant={"secondary"}
+                variant="secondary"
                 onClick={() => {
                   setAmount(
                     (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
-                      100
+                      100,
                   );
-                  doEmitButton();
                 }}
               >
                 <span>+{amount}</span>
@@ -224,11 +212,10 @@ const BetInput = ({
         {upgraderButtons ? (
           <>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(halfAmount);
-                doEmitButton();
               }}
             >
               1/2
@@ -237,7 +224,6 @@ const BetInput = ({
               className="w-12"
               onClick={() => {
                 setAmount(betAmount * 2);
-                doEmitButton();
               }}
             >
               <span>x2</span>
@@ -247,7 +233,6 @@ const BetInput = ({
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
-                doEmitButton();
               }}
             >
               <span>Max</span>
@@ -255,52 +240,48 @@ const BetInput = ({
           </>
         ) : onlyClear ? (
           <div className="plinko-bet-options">
-            <Button variant={"secondary"}>
+            <Button variant="secondary">
               <span>Clear</span>
             </Button>
           </div>
         ) : plinkoButtons ? (
           <div className="plinko-bet-options">
-            <Button variant={"secondary"} onClick={clear}>
+            <Button variant="secondary" onClick={clear}>
               <span>Clear</span>
             </Button>
-            <div className="splitter"></div>
+            <div className="splitter" />
             {[1, 10].map((amount) => (
               <Button
                 key={amount.toString()}
-                variant={"secondary"}
+                variant="secondary"
                 onClick={() => {
                   setAmount(parseFloat(betAmount.toFixed(2)) + amount);
-                  doEmitButton();
                 }}
               >
                 <span>+{amount}</span>
               </Button>
             ))}
             <Button
-              variant={"secondary"}
+              variant="secondary"
               onClick={() => {
                 setAmount(halfAmount);
-                doEmitButton();
               }}
             >
               1/2
             </Button>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               onClick={() => {
                 setAmount(betAmount * 2);
-                doEmitButton();
               }}
             >
               <span>xx2</span>
             </Button>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
-                doEmitButton();
               }}
             >
               <span>Max</span>
@@ -313,39 +294,35 @@ const BetInput = ({
                 key={amount.toString()}
                 onClick={() => {
                   setAmount(parseFloat(betAmount.toFixed(2)) + amount);
-                  doEmitButton();
                 }}
               >
                 <span>+{amount}</span>
               </Button>
             ))}
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(betAmount / 2);
-                doEmitButton();
               }}
             >
               <span>1/2</span>
             </Button>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(betAmount * 2);
-                doEmitButton();
               }}
             >
               <span>x2</span>
             </Button>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
-                doEmitButton();
               }}
             >
               <span>Max</span>
@@ -354,32 +331,29 @@ const BetInput = ({
         ) : (
           <>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(betAmount / 2);
-                doEmitButton();
               }}
             >
               <span>1/2</span>
             </Button>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(betAmount * 2);
-                doEmitButton();
               }}
             >
               <span>x2</span>
             </Button>
             <Button
-              variant={"secondary"}
+              variant="secondary"
               className="w-12"
               onClick={() => {
                 setAmount(Math.min(balance, maxAmount));
                 setTicker(ticker + 1);
-                doEmitButton();
               }}
             >
               <span>Max</span>

@@ -1,6 +1,7 @@
 "use client";
 
 import "./Toggle.scss";
+
 import { Button } from "@/components/Button";
 
 const Toggle: React.FC<{ toggle: boolean; handleToggle: () => void }> = ({
@@ -8,10 +9,10 @@ const Toggle: React.FC<{ toggle: boolean; handleToggle: () => void }> = ({
   handleToggle,
 }) => {
   return (
-    <Button className={`toggle`} onClick={handleToggle}>
+    <Button className="toggle" onClick={handleToggle}>
       {toggle ? "ON" : "OFF"}
       <div className={`switch ${toggle && "active"}`}>
-        <span></span>
+        <span />
       </div>
     </Button>
   );

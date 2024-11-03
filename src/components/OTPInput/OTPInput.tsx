@@ -1,7 +1,8 @@
 "use client";
 
-import OtpInput from "react-otp-input";
 import "@/components/OTPInput/OTPInput.scss";
+
+import OtpInput from "react-otp-input";
 
 const OTPInput = ({ value, onChange }: OTPInputProps) => {
   return (
@@ -12,7 +13,7 @@ const OTPInput = ({ value, onChange }: OTPInputProps) => {
       numInputs={6}
       inputType="number"
       renderSeparator={<span className="otp-separator">&#x25CF;</span>}
-      renderInput={(inputProps, index) => (
+      renderInput={(inputProps) => (
         <input {...inputProps} className="otp-input" />
       )}
     />

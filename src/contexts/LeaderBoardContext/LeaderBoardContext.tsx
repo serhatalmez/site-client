@@ -1,27 +1,27 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import type { ReactNode } from "react";
+import React, { createContext, useContext, useState } from "react";
 
+import type {
+  Leaderboard,
+  LeaderboardContextType,
+  LeaderboardRaffle,
+  TicketInfo,
+} from "@/contexts/LeaderBoardContext/types";
 import {
   getLeaderboard,
   getRaffleBoard,
   getTicketInfo,
 } from "@/features/leaderboard/domain";
 
-import {
-  Leaderboard,
-  LeaderboardRaffle,
-  LeaderboardContextType,
-  TicketInfo,
-} from "@/contexts/LeaderBoardContext/types";
-
 const LeaderboardContext = createContext<LeaderboardContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export const useLeaderboardContext = () => {
   const context = useContext(LeaderboardContext);
   if (!context) {
     throw new Error(
-      "useLeaderboardContext must be used within a LeaderboardContextProvider"
+      "useLeaderboardContext must be used within a LeaderboardContextProvider",
     );
   }
   return context;
@@ -52,8 +52,6 @@ export const LeaderboardContextProvider: React.FC<
       if (response.success) {
         setTicketInfo(response.data);
       }
-    } catch {
-      console.log("Could not fetch ticket info");
     } finally {
       setLoading(false);
     }
@@ -71,9 +69,6 @@ export const LeaderboardContextProvider: React.FC<
       } else {
         setLeaderboard(null);
       }
-    } catch {
-      console.log("Could not fetch regular leaderboard");
-      setLeaderboard(null);
     } finally {
       setIsRaffle(false);
       setLoading(false);
@@ -100,7 +95,6 @@ export const LeaderboardContextProvider: React.FC<
         setLeaderboard(null);
       }
     } catch {
-      console.log("Could not fetch raffle leaderboard");
       setLeaderboard(null);
     } finally {
       setIsRaffle(true);

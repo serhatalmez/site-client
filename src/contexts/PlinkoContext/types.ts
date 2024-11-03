@@ -1,10 +1,11 @@
-import { EPlinkoMode } from "@/features/plinko/constants";
-import {
+import type { SetStateAction } from "react";
+
+import type { EPlinkoMode } from "@/features/plinko/constants";
+import type {
   IBetResponse,
   IRoundResponse,
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
-import { SetStateAction } from "react";
 
 type RowCount = 8 | 10 | 12 | 14 | 16;
 

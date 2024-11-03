@@ -1,1 +1,1 @@
-export * from '@/app/roulette/components/Game/Game'
+export * from "@/app/roulette/components/Game/Game";

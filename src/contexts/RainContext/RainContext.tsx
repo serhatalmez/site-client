@@ -1,22 +1,24 @@
 import React, {
   createContext,
-  useState,
-  useContext,
   useCallback,
-  useMemo,
+  useContext,
   useEffect,
+  useState,
 } from "react";
 
+import type { IRain, IRainContext } from "@/contexts/RainContext/types";
 import { useSocketContext } from "@/contexts/SocketContext/SocketContext";
-
-import { IRainContext, IRain } from "@/contexts/RainContext/types";
-
 import { joinRain, tipRain } from "@/features/rain/domain";
 
 const RainContext = createContext<IRainContext | null>(null);
 
 const RainContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const [rain, setRain] = useState<IRain>({ updatedPrize: 0, updatedTimer: 0, serverSeed: "", entries: [] });
+  const [rain, setRain] = useState<IRain>({
+    updatedPrize: 0,
+    updatedTimer: 0,
+    serverSeed: "",
+    entries: [],
+  });
 
   const { socket } = useSocketContext();
 

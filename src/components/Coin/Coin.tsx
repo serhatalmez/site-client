@@ -1,6 +1,5 @@
-import { twMerge } from "tailwind-merge";
-
 import Image from "next/image";
+import { twMerge } from "tailwind-merge";
 
 const Coin = ({ size = "md", className }: ICoinProps) => {
   const sizes = {

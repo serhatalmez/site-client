@@ -1,24 +1,21 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 
-import { useSocketContext } from "@/contexts/SocketContext";
-
-import {
-  IProfileContextType,
+import type {
   ICashierTransaction,
   IGameTransaction,
+  IProfileContextType,
   IStatistics,
 } from "@/contexts/ProfileContext/types";
-
+import { useSocketContext } from "@/contexts/SocketContext";
+import type { EKYCLevel } from "@/features/profile/constants";
 import {
   getCashierTransactions,
   getGameTransactions,
-  getSumsubToken as getSumsubTokenDomain,
   getKYCStatus as getKYCStatusDomain,
   getStatistics,
+  getSumsubToken as getSumsubTokenDomain,
 } from "@/features/profile/domain";
-
-import { EKYCLevel } from "@/features/profile/constants";
-import { IKYCStatus } from "@/features/profile/types";
+import type { IKYCStatus } from "@/features/profile/types";
 
 const ProfileContext = createContext<IProfileContextType | null>(null);
 
@@ -43,7 +40,7 @@ const ProfileContextProvider = ({
   >([]);
 
   const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
-    []
+    [],
   );
 
   const [loading, setLoading] = useState(false);
@@ -93,8 +90,7 @@ const ProfileContextProvider = ({
       } else {
         setError("Failed to fetch transactions");
       }
-    } catch (error) {
-      console.error("Error fetching transactions:", error);
+    } catch {
       setError("An error occurred while fetching transactions");
     }
     setLoading(false);

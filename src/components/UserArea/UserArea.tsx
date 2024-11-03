@@ -1,9 +1,9 @@
+import "@/components/UserArea/UserArea.scss";
+
 import Image from "next/image";
 import React from "react";
 
-import { IMinUser, IUser } from "@/features/user/types";
-
-import "@/components/UserArea/UserArea.scss";
+import type { IMinUser, IUser } from "@/features/user/types";
 
 const UserArea = ({
   triggerable,
@@ -31,7 +31,7 @@ const UserArea = ({
           width={96}
           height={96}
           src={userData.avatar}
-          className="p-3 avatar"
+          className="avatar p-3"
           alt="User Avatar"
         />
       </div>

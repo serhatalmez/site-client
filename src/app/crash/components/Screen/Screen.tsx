@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { ICrashBet } from "@/features/crash/types";
-import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { commafy } from "@/utils/commafy";
-import Image from "next/image";
-import { CrashCanvas } from "@/app/crash/components/Screen/Canvas";
-
 import "@/app/crash/components/Screen/Screen.scss";
+
+import Image from "next/image";
+import React, { useEffect, useRef, useState } from "react";
+
+import { CrashCanvas } from "@/app/crash/components/Screen/Canvas";
+import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
+import type { ICrashBet } from "@/features/crash/types";
+import { commafy } from "@/utils/commafy";
 
 interface GameData {
   x: number;
@@ -142,12 +143,8 @@ const CrashGameScreen = () => {
 
     if (round.id !== roundId || destroyed) return;
 
-    try {
-      if (canvasRef.current) {
-        canvasRef.current.renderCanvas();
-      }
-    } catch (error) {
-      console.error("Error rendering canvas:", error);
+    if (canvasRef.current) {
+      canvasRef.current.renderCanvas();
     }
 
     requestAnimationFrame(() => renderer(roundId));
@@ -158,7 +155,7 @@ const CrashGameScreen = () => {
   };
 
   const growthFunc = (x: number) => {
-    return Math.pow(Math.E, 0.00006 * x);
+    return Math.E ** (0.00006 * x);
   };
 
   const userHasBet = () => {
@@ -179,7 +176,7 @@ const CrashGameScreen = () => {
       id="crashScreen"
       ref={crashScreenRef}
     >
-      <div className="bg"></div>
+      <div className="bg" />
 
       {round.state && (
         <CrashCanvas
@@ -259,12 +256,12 @@ const CrashGameScreen = () => {
                 ? Number(
                     commafy(
                       (getUserBet()?.amount ?? 0) *
-                        (getUserBet()?.cashedOutAt || round.currentMultiplier)
-                    )
+                        (getUserBet()?.cashedOutAt || round.currentMultiplier),
+                    ),
                   ).toFixed(2)
                 : Number(
                     (getUserBet()?.amount ?? 0) *
-                      (getUserBet()?.cashedOutAt ?? 0)
+                      (getUserBet()?.cashedOutAt ?? 0),
                   ).toFixed(2) || 0}
               {}
             </div>
@@ -284,11 +281,11 @@ const CrashGameScreen = () => {
         style={{
           display: userHasBet() && getUserBet()?.cashedOutAt ? "block" : "none",
         }}
-      ></div>
+      />
       <div
         className="signal-crash"
         style={{ display: round.state === "CRASHED" ? "block" : "none" }}
-      ></div>
+      />
     </div>
   );
 };

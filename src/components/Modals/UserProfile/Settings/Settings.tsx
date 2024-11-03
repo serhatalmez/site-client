@@ -1,18 +1,16 @@
+import "@/components/Modals/UserProfile/Settings/Settings.scss";
+
 import React, { useEffect, useState } from "react";
 import { MdVolumeUp } from "react-icons/md";
 import { useDebounce } from "use-debounce";
 
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-
-import { useProfileContext } from "@/contexts/ProfileContext";
-
 import { Button } from "@/components/Button";
 import { Toggle } from "@/components/Toggle";
-
-import "@/components/Modals/UserProfile/Settings/Settings.scss";
-import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import { useAppContext } from "@/contexts/AppContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useProfileContext } from "@/contexts/ProfileContext";
+import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
 const Settings = () => {
   const { volume, setVolume, me, setUserSettings } = useAppContext();
@@ -20,7 +18,6 @@ const Settings = () => {
   const [debouncedVolume] = useDebounce(settingsVolume, 200);
   const { toggleModal } = useModalContext();
   const { getSumsubToken, kycStatus } = useProfileContext();
-  const [kycLoading, setKycLoading] = useState(false);
 
   let level = EKYCLevel.LEVEL_1;
 
@@ -39,9 +36,7 @@ const Settings = () => {
   }
 
   const openKYCModal = async () => {
-    setKycLoading(true);
     const token = await getSumsubToken(level);
-    setKycLoading(false);
 
     toggleModal(EModalType.KYC, "open", { token });
   };

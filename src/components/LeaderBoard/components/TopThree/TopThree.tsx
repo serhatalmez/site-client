@@ -1,12 +1,14 @@
-import {
+import "@/components/LeaderBoard/components/TopThree/TopThree.scss";
+
+import Image from "next/image";
+import React from "react";
+
+import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import React from "react";
-import "@/components/LeaderBoard/components/TopThree/TopThree.scss";
-import Image from "next/image";
 import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 
 const TopThreeNormal = () => {
   const { leaderboard } = useLeaderboardContext();
@@ -72,7 +74,7 @@ const TopThreeNormal = () => {
           </div>
           <div className="prize">{`${getPrizeForPosition(
             leaderboard?.prize ?? 20000,
-            index
+            index,
           )} COINS`}</div>
         </div>
       ))}

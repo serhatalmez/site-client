@@ -1,12 +1,14 @@
 /* eslint-disable react-hooks/rules-of-hooks */
+
 "use client";
+
+import "@/app/faq/page.scss";
+
+import Head from "next/head";
 import React, { useState } from "react";
 
 import { questions } from "@/app/faq/constants/questions";
-
-import "@/app/faq/page.scss";
 import { Button } from "@/components/Button";
-import Head from "next/head";
 
 function FAQ() {
   return (
@@ -41,7 +43,7 @@ function FAQ() {
 
                 {isActive && (
                   <div id={`q${tindex}-a${qindex}`} className="answer">
-                    <div className="splitter"></div>
+                    <div className="splitter" />
                     <div
                       className="ans-content"
                       dangerouslySetInnerHTML={{ __html: question.answer }}

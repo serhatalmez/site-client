@@ -1,7 +1,6 @@
 import Image from "next/image";
-import React, { useEffect, useRef, forwardRef } from "react";
+import React, { forwardRef, useEffect, useRef } from "react";
 
-import "@/components/Sidebar/Chat/ChatInput/ChatInput.scss";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { EChatRoom } from "@/features/chat/types";
@@ -46,7 +45,7 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
             inputRef.current.focus();
             inputRef.current.setSelectionRange(
               newValue.length,
-              newValue.length
+              newValue.length,
             );
           }
         }
@@ -119,7 +118,7 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
             />
             <span>{formatRoom(currentRoom)}</span>
             <div className="online">
-              <div></div>
+              <div />
             </div>
             <span className="counter">{onlineCount}</span>
           </div>
@@ -149,7 +148,7 @@ const ChatInput = forwardRef<HTMLInputElement, ChatInputProps>(
         </div>
       </div>
     );
-  }
+  },
 );
 
 export { ChatInput };

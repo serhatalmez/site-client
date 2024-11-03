@@ -1,16 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useState } from "react";
-import { ICrashBet } from "@/features/crash/types";
-import { Button } from "@/components/Button";
-import { BetItem } from "@/components/BetItem/BetItem"; // Assume this is your BetItem component
-import { BetInput } from "@/components/BetInput"; // Assume this is your BetInput component
-import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
-import { cashOutBet, placeBet } from "@/features/crash/domains";
 import "@/app/crash/components/Bets/Bets.scss";
+
 import Image from "next/image";
+import React, { useState } from "react";
+
+import { BetInput } from "@/components/BetInput"; // Assume this is your BetInput component
+import { BetItem } from "@/components/BetItem/BetItem"; // Assume this is your BetItem component
+import { Button } from "@/components/Button";
+import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { useCrashContext } from "@/contexts/CrashContext/CrashContext";
+import { cashOutBet } from "@/features/crash/domains";
+import type { ICrashBet } from "@/features/crash/types";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
+
 import { CrashHistory } from "../History";
 
 const CrashGameBets = () => {
@@ -50,7 +54,7 @@ const CrashGameBets = () => {
   return (
     <div className="scoped-class-pages-games-crash-game-bets">
       {isMobile && <CrashHistory />}
-      <div className={`betting-container`}>
+      <div className="betting-container">
         <div
           className={
             round.state !== "PREPARATION" && userHasBet()
@@ -63,7 +67,7 @@ const CrashGameBets = () => {
             onBetAmountChange={setBetAmount}
             maxAmount={1500}
             type="label"
-            disableExtraButtons={true}
+            disableExtraButtons
           />
         </div>
 
@@ -75,7 +79,7 @@ const CrashGameBets = () => {
           } auto-cashout input-group gradient-border mt-4`}
         >
           <label className="gradient-border">Auto-Cashout</label>
-          <div className={`icon`}>X</div>
+          <div className="icon">X</div>
           <input
             type="text"
             value={autoCashOutText}
@@ -91,7 +95,7 @@ const CrashGameBets = () => {
               setAutoCashOut(isNaN(parsedAmount) ? 0 : parsedAmount);
             }}
           />
-          <div className={`general-button`}>
+          <div className="general-button">
             <Button
               onClick={() => {
                 setAutoCashOutText("");
@@ -105,7 +109,7 @@ const CrashGameBets = () => {
 
         {round.state !== "ROLLING" || !userHasBet() ? (
           <Button
-            className={`bet-place-cash-button`}
+            className="bet-place-cash-button"
             onClick={placeBet}
             disabled={!betAmount || betAmount <= 0}
           >
@@ -114,8 +118,8 @@ const CrashGameBets = () => {
         ) : (
           <Button
             onClick={cashOut}
-            disabled={getUserBet()?.cashedOutAt !== undefined ? true : false}
-            className={`bet-place-cash-button`}
+            disabled={getUserBet()?.cashedOutAt !== undefined}
+            className="bet-place-cash-button"
           >
             {getUserBet() && !getUserBet()?.cashedOutAt ? (
               <span className="gradient-primary ffont">
@@ -138,7 +142,7 @@ const CrashGameBets = () => {
           </Button>
         )}
 
-        <div className={`info`}>
+        <div className="info">
           <span>ALL BETS</span>
           <span className="gradient-primary">
             <span>
@@ -155,7 +159,7 @@ const CrashGameBets = () => {
           </span>
         </div>
 
-        <div className={`bets`}>
+        <div className="bets">
           {bets.map((bet, index: number) => (
             <BetItem
               key={`bet-${bet.id}-${index}`}
@@ -165,12 +169,10 @@ const CrashGameBets = () => {
                   ? bet.id === generateSha256Hash(me?.id ?? "")
                   : bet.id === me?.id
               }
-              disableLevels={true}
-              finalized={
-                round.state === "CRASHED" || bet.cashedOutAt ? true : false
-              }
-              won={bet.cashedOutAt ? true : false}
-              blink={true}
+              disableLevels
+              finalized={!!(round.state === "CRASHED" || bet.cashedOutAt)}
+              won={!!bet.cashedOutAt}
+              blink
               multiplier={bet.cashedOutAt ?? 0}
             />
           ))}

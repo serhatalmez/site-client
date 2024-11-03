@@ -23,20 +23,20 @@ const Modal = ({
         open={isOpen}
       >
         <div
-          className="min-h-screen px-4 flex items-center backdrop-blur-sm bg-black/10"
+          className="flex min-h-screen items-center bg-black/10 px-4 backdrop-blur-sm"
           onClick={onClickOutsideFunction}
         >
-          <DialogPanel className="relative bg-[#0A0A0A] w-full max-w-[800px] m-auto rounded-md">
-            <div className="flex flex-col w-full h-full">
+          <DialogPanel className="relative m-auto w-full max-w-[800px] rounded-md bg-[#0A0A0A]">
+            <div className="flex size-full flex-col">
               {showHeader && (
                 <div className="flex items-center justify-between px-4 pt-4">
-                  <span className="text-white text-lg font-medium">
+                  <span className="text-lg font-medium text-white">
                     {title}
                   </span>
                   {!disableXButton && (
                     <Button
-                      size={"sm-icon"}
-                      variant={"secondary"}
+                      size="sm-icon"
+                      variant="secondary"
                       onClick={() => {
                         if (!onClickOutsideFunction) {
                           onClose();
@@ -56,7 +56,7 @@ const Modal = ({
                 </div>
               )}
 
-              <div className="flex flex-col w-full h-full overflow-y-auto">
+              <div className="flex size-full flex-col overflow-y-auto">
                 {children}
               </div>
             </div>

@@ -1,9 +1,10 @@
 import * as Matter from "matter-js";
+
 import { lightUpPeg } from "@/app/plinko/utils/lightUpPeg";
 import { movePayoutDown } from "@/app/plinko/utils/movePayoutDown";
-import { IBetResponse, IRoundResponse } from "@/features/plinko/types";
-import { Sounds } from "@/contexts/AppContext/constants";
+import type { Sounds } from "@/contexts/AppContext/constants";
 import { claimPayout } from "@/features/plinko/domain";
+import type { IBetResponse, IRoundResponse } from "@/features/plinko/types";
 
 const generateRandomColorWithOpacity = () => {
   const hue = Math.floor(Math.random() * 360);
@@ -29,7 +30,7 @@ const runBallAnimation = async (
   updateUserHistory: (multiplier: number) => void,
   updateHistory: (round: IRoundResponse) => void,
   bet?: IBetResponse,
-  socialBallRound?: IRoundResponse
+  socialBallRound?: IRoundResponse,
 ) => {
   const allBodies = Matter.Composite.allBodies(engine.world);
   const ballBodies = allBodies.filter((body) => body.label === "ball");
@@ -51,7 +52,7 @@ const runBallAnimation = async (
       collisionFilter: {
         group: -2,
       },
-    }
+    },
   );
 
   Matter.World.add(engine.world, [ballBody]);
@@ -64,11 +65,11 @@ const runBallAnimation = async (
   const stuckThreshold = 30;
 
   const pegs = Matter.Composite.allBodies(engine.world).filter((body) =>
-    body.label.startsWith("peg")
+    body.label.startsWith("peg"),
   );
 
   const payouts = Matter.Composite.allBodies(engine.world).filter((body) =>
-    body.label.startsWith("payout")
+    body.label.startsWith("payout"),
   );
 
   const dropBall = (startX: number, startY: number) => {
@@ -81,7 +82,7 @@ const runBallAnimation = async (
     isBallMine
       ? (bet?.ticket.position as number)
       : (socialBallRound?.position as number),
-    -pegSpacing
+    -pegSpacing,
   );
 
   const updateBall = async (): Promise<boolean> => {
@@ -96,7 +97,7 @@ const runBallAnimation = async (
       if (dist < ballRadius + pegRadius) {
         const angle = Math.atan2(
           nextY - peg.position.y,
-          nextX - peg.position.x
+          nextX - peg.position.x,
         );
         const speed = Math.sqrt(vx * vx + vy * vy);
         vx = Math.cos(angle) * speed * horizontalFriction;
@@ -108,7 +109,6 @@ const runBallAnimation = async (
         lightUpPeg(peg, engine, pegRadius);
 
         if (currentCount >= stuckThreshold) {
-          console.log("Ball stuck in peg, abandoning...");
           Matter.World.remove(engine.world, ballBody);
           if (animationFrameId) {
             cancelAnimationFrame(animationFrameId);
@@ -135,14 +135,10 @@ const runBallAnimation = async (
 
           updateUserHistory(bet?.ticket.multiplier as number);
 
-          try {
-            await claimPayout(
-              bet?.ticket.serverSeed ?? "",
-              bet?.ticket.clientSeed ?? ""
-            );
-          } catch (e) {
-            console.log(e);
-          }
+          await claimPayout(
+            bet?.ticket.serverSeed ?? "",
+            bet?.ticket.clientSeed ?? "",
+          );
         } else {
           updateHistory(socialBallRound!);
         }

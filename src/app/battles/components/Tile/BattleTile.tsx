@@ -1,17 +1,16 @@
-import React, { useEffect, useState, useRef, use } from "react";
-
-import { Button } from "@/components/ui/button";
-// import "@/app/battles/components/Tile/BattleTile.scss";
-import Avatar from "@/app/battles/components/Avatar/Avatar";
-import { Cases } from "@/app/battles/components/Cases";
-import Link from "next/link";
 import Image from "next/image";
-import ChipsIcon from "@/assets/icons/coin.svg";
-import { Icons } from "@/constants/icons";
-import { ICaseBattle } from "@/features/battles/types";
-import { EBattlePlayerMode } from "@/features/battles/constants";
+import Link from "next/link";
+import React, { useEffect, useRef, useState } from "react";
+
+// import "@/app/battles/components/Tile/BattleTile.scss";
+import { Cases } from "@/app/battles/components/Cases";
 import Loader from "@/app/battles/components/Loader/Loader";
+import ChipsIcon from "@/assets/icons/coin.svg";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { EBattlePlayerMode } from "@/features/battles/constants";
+import type { ICaseBattle } from "@/features/battles/types";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
   const { getServerTime } = useAppContext();
@@ -35,7 +34,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
 
     const totalCaseAmount = battle.cases.reduce(
       (acc, battleCase) => acc + (battleCase.amount ?? 1),
-      0
+      0,
     );
     const spinDuration = 10000; // duration of each roll in milliseconds
     const totalDuration = totalCaseAmount * spinDuration;
@@ -59,12 +58,10 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
 
       if (elapsedTime >= totalDuration) {
         clearInterval(interval);
-      } else {
-        if (currentCrate !== previousCrate.current) {
-          setCurrentCrate(currentCrate);
+      } else if (currentCrate !== previousCrate.current) {
+        setCurrentCrate(currentCrate);
 
-          previousCrate.current = currentCrate;
-        }
+        previousCrate.current = currentCrate;
       }
     }, 100);
 
@@ -72,8 +69,8 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
   }, [battle]);
 
   return (
-    <div className="grid grid-cols-[0.8fr_1.1fr_0.9fr] items-center w-full h-[120px] rounded-lg mb-3 relative bg-dark-secondary p-3">
-      <div className="flex items-center justify-start h-full gap-2">
+    <div className="relative mb-3 grid h-[120px] w-full grid-cols-[0.8fr_1.1fr_0.9fr] items-center rounded-lg bg-dark-secondary p-3">
+      <div className="flex h-full items-center justify-start gap-2">
         {Array.from({ length: newSlots }).map((_, index) => {
           const user = users[index];
           return (
@@ -83,7 +80,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
             >
               {index > 0 && <Icons.BattlesGold className="w-3.5" />}
               {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
-              <div className="flex items-center justify-center w-10 h-10 overflow-hidden rounded-md">
+              <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
                 {user ? (
                   user.id.includes("bot") ? (
                     <div>BOT</div>
@@ -91,7 +88,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                     <Image
                       src={user.avatar}
                       alt="Avatar"
-                      className="border rounded-md border-gold-main"
+                      className="rounded-md border border-gold-main"
                       width={40}
                       height={40}
                     />
@@ -105,11 +102,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         })}
       </div>
       <div className="cases">
-        <Cases
-          cases={battle.cases}
-          selector={true}
-          currentRound={currentCrate}
-        />
+        <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
       <div className="flex">
         <div className="cost">
@@ -120,9 +113,9 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           <span>join cost</span>
         </div>
 
-        <Link href={`/battles/${battle.id}`}> 
+        <Link href={`/battles/${battle.id}`}>
           <Button
-            className="w-20 h-8"
+            className="h-8 w-20"
             variant={isRunning ? "secondary" : "default"}
             shadows={isRunning ? "gold" : "black"}
           >
@@ -130,8 +123,8 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           </Button>
         </Link>
       </div>
-      <div className="absolute flex items-center justify-center gap-2 text-xs text-white capitalize top-3 left-3">
-        <Icons.BattlesGold className="w-3 h-3" />
+      <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
+        <Icons.BattlesGold className="size-3" />
         {battle.mode.toLocaleLowerCase()}
       </div>
     </div>

@@ -1,9 +1,9 @@
-import React from "react";
+import "@/components/Modals/UserProfile/Statistics/Statistics.scss";
+
 import Image from "next/image";
+import React from "react";
 
 import { useProfileContext } from "@/contexts/ProfileContext";
-
-import "@/components/Modals/UserProfile/Statistics/Statistics.scss";
 
 interface StatisticsProps {
   currentRankname: string;

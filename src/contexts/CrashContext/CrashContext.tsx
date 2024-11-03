@@ -2,21 +2,21 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-import { useSocketContext } from "@/contexts/SocketContext";
-
-import { ICrashContextProps, ICrashRound } from "@/contexts/CrashContext/types";
-
-import {
-  ECrashStates,
-  ICrashRoundResponse,
-  ICrashBet,
-  IRoundPreparation,
-  ICrashSetMultiplier,
-  ICrashCashOut,
-} from "@/features/crash/types";
-
-import { placeBet, cashOutBet } from "@/features/crash/domains";
 import { useAppContext } from "@/contexts/AppContext";
+import type {
+  ICrashContextProps,
+  ICrashRound,
+} from "@/contexts/CrashContext/types";
+import { useSocketContext } from "@/contexts/SocketContext";
+import { cashOutBet, placeBet } from "@/features/crash/domains";
+import type {
+  ICrashBet,
+  ICrashCashOut,
+  ICrashRoundResponse,
+  ICrashSetMultiplier,
+  IRoundPreparation,
+} from "@/features/crash/types";
+import { ECrashStates } from "@/features/crash/types";
 
 const CrashContext = createContext<ICrashContextProps | null>(null);
 
@@ -116,10 +116,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
     }));
   };
 
-  const handleEndRound = ({
-    roundId,
-    last10Multipliers,
-  }: ICrashRoundResponse) => {
+  const handleEndRound = ({ last10Multipliers }: ICrashRoundResponse) => {
     setRound((prev) => ({
       ...prev,
       state: ECrashStates.CRASHED,
@@ -131,7 +128,7 @@ const CrashContextProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const handlePlaceBet = async () => {
-    await placeBet(betAmount, autoCashOut ? autoCashOut : undefined);
+    await placeBet(betAmount, autoCashOut || undefined);
   };
 
   const handleCashOut = async () => {

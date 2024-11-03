@@ -1,4 +1,4 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/Level";
 
 enum EUserRoles {
   USER = "USER",
@@ -38,7 +38,6 @@ interface IUser {
   isAnon: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
-  
 }
 
 interface ITradeURLForm {
@@ -76,12 +75,12 @@ type IMinUser = Pick<
 export { EUserRoles };
 
 export type {
-  ITradeURLForm,
-  IUser,
+  ICashier,
+  ICryptoModal,
+  IEnableTwoFactor,
   IMinUser,
   IReedemCodeForm,
   ISetSettings,
-  IEnableTwoFactor,
-  ICashier,
-  ICryptoModal,
+  ITradeURLForm,
+  IUser,
 };

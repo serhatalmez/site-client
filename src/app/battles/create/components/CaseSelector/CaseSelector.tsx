@@ -1,21 +1,19 @@
 "use client";
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useBattleContext } from "@/contexts/BattleContext";
-
-import { Modal } from "@/components/Modal";
-import { Button } from "@/components/Button";
-
-import { CreationCase } from "@/app/battles/create/components/CreationCase";
-
-import { ICase } from "@/features/battles/types";
 
 import "@/app/battles/create/components/CaseSelector/CaseSelector.scss";
+
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+
+import { CreationCase } from "@/app/battles/create/components/CreationCase";
+import { Button } from "@/components/Button";
 import { DropDown } from "@/components/DropDown";
+import { Modal } from "@/components/Modal";
+import { useBattleContext } from "@/contexts/BattleContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import type { ICase } from "@/features/battles/types";
 
 const CaseSelector = () => {
   const [cases, setCases] = useState<ICase[]>([]);
@@ -29,7 +27,7 @@ const CaseSelector = () => {
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>(
-    "Ascending"
+    "Ascending",
   );
   const [priceRange, setPriceRange] = useState<string>("All");
   const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
@@ -39,7 +37,7 @@ const CaseSelector = () => {
 
     if (nameFilter) {
       filtered = filtered.filter((skin) =>
-        skin.name.toLowerCase().includes(nameFilter.toLowerCase())
+        skin.name.toLowerCase().includes(nameFilter.toLowerCase()),
       );
     }
 
@@ -117,7 +115,7 @@ const CaseSelector = () => {
       const updatedCases = [...prevCases];
       // find the index of the case
       const caseIndex = updatedCases.findIndex(
-        (caseItem) => caseItem.id === index
+        (caseItem) => caseItem.id === index,
       );
       // update the amount
       updatedCases[caseIndex].amount = newAmount;
@@ -133,9 +131,9 @@ const CaseSelector = () => {
       const updatedCases = [...prev];
 
       const caseIndex = updatedCases.findIndex(
-        (caseItem) => caseItem.id === newCrate.id
+        (caseItem) => caseItem.id === newCrate.id,
       );
-      console.log(caseIndex);
+
       if (caseIndex === -1) {
         updatedCases.push({ ...newCrate, amount: 1 });
         return updatedCases;
@@ -163,17 +161,15 @@ const CaseSelector = () => {
       });
 
       if (selectedCases.length > 0) {
-        console.log(selectedCases);
-
         setTotalCost(
           selectedCases.reduce(
             (acc, curr) => acc + curr.price * (curr.amount || 0),
-            0
-          )
+            0,
+          ),
         );
 
         setTotalRounds(
-          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0)
+          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0),
         );
       }
     }
@@ -183,9 +179,9 @@ const CaseSelector = () => {
     <Modal
       isOpen={openedModals.CASE_SELECTOR === true}
       onClose={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
-      title={"Select your cases"}
+      title="Select your cases"
     >
-      <div className="w-full flex flex-col items-center px-4">
+      <div className="flex w-full flex-col items-center px-4">
         <div className="w-full">
           <div className="input-group gradient-border">
             <label className="gradient-border">Case Name</label>
@@ -209,7 +205,7 @@ const CaseSelector = () => {
             ]}
             placeholder="Price Range"
             onOptionSelected={handlePriceRange}
-            showChevron={true}
+            showChevron
             className="price-range-dropdown"
           >
             {priceRange}
@@ -220,12 +216,12 @@ const CaseSelector = () => {
             onOptionSelected={(order) =>
               setSortOrder(order as "Ascending" | "Descending")
             }
-            showChevron={true}
+            showChevron
           >
             {sortOrder}
           </DropDown>
         </div>
-        <div className="w-full h-[500px] overflow-y-auto grid grid-cols-battle-cases gap-8 items-center justify-center p-4">
+        <div className="grid h-[500px] w-full grid-cols-battle-cases items-center justify-center gap-8 overflow-y-auto p-4">
           {displayedCases.map((battleCase, index) => (
             <motion.div
               key={battleCase.id}
@@ -238,10 +234,10 @@ const CaseSelector = () => {
                 {...battleCase}
                 amount={
                   selectedCases.find(
-                    (caseItem) => caseItem.id === battleCase.id
+                    (caseItem) => caseItem.id === battleCase.id,
                   )?.amount
                 }
-                type={"modal"}
+                type="modal"
                 updateAmount={(newAmount: number) =>
                   updateAmount(battleCase.id, newAmount)
                 }

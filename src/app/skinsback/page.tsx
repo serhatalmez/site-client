@@ -1,6 +1,7 @@
 "use client";
 
 import "@/app/skinsback/page.scss";
+
 import { Cart } from "@/app/skinsback/components/Cart";
 import { Market } from "@/app/skinsback/components/Market";
 import { useAppContext } from "@/contexts/AppContext";

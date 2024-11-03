@@ -1,14 +1,13 @@
 "use client";
 
-import Roulette from "@/app/roulette/page";
 import { Suspense } from "react";
+
+import Roulette from "@/app/roulette/page";
 
 export default function Home() {
   return (
-    <>
-      <Suspense fallback={<div>Loading...</div>}>
-        <Roulette />
-      </Suspense>
-    </>
+    <Suspense fallback={<div>Loading...</div>}>
+      <Roulette />
+    </Suspense>
   );
 }

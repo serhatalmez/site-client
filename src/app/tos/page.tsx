@@ -1,8 +1,9 @@
-import { Metadata } from "next";
-import React from "react";
-import { tosMatters } from "@/app/tos/constants/matters";
-
 import "@/app/tos/page.scss";
+
+import type { Metadata } from "next";
+import React from "react";
+
+import { tosMatters } from "@/app/tos/constants/matters";
 
 export const metadata: Metadata = {
   title: "CSGOLD | TOS",

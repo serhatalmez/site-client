@@ -1,13 +1,16 @@
-import { useEffect, useState, useRef } from "react";
-import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
-import { SkinsbackSkin } from "@/features/skinsback/types";
-import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
 import "@/app/skinsback/components/Market/Market.scss";
-import { DropDown } from "@/components/DropDown";
+
+import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
+
+import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
+import { DropDown } from "@/components/DropDown";
+import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import { useAppContext } from "@/contexts/AppContext";
+import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
+import type { SkinsbackSkin } from "@/features/skinsback/types";
+
 const Market = () => {
   const { skins, addToCart, removeFromCart } = useSkinsbackContext();
   const { isMobile } = useAppContext();
@@ -19,7 +22,9 @@ const Market = () => {
   const [minPriceText, setMinPriceText] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [maxPriceText, setMaxPriceText] = useState<string>("");
-  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending">("Descending");
+  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending">(
+    "Descending",
+  );
   const [priceRange, setPriceRange] = useState<string>("All");
   const ITEMS_PER_PAGE = 20;
   const { openedModals, toggleModal } = useModalContext();
@@ -32,7 +37,7 @@ const Market = () => {
 
       if (nameFilter) {
         filtered = filtered.filter((skin) =>
-          skin.name.toLowerCase().includes(nameFilter.toLowerCase())
+          skin.name.toLowerCase().includes(nameFilter.toLowerCase()),
         );
       }
 
@@ -45,7 +50,7 @@ const Market = () => {
       }
 
       filtered = filtered.sort((a, b) =>
-        sortOrder === "Ascending" ? a.price - b.price : b.price - a.price
+        sortOrder === "Ascending" ? a.price - b.price : b.price - a.price,
       );
 
       setFilteredSkins(filtered);
@@ -114,7 +119,7 @@ const Market = () => {
         root: null,
         rootMargin: "200px", // Load more when 200px away from the bottom
         threshold: 0.1, // 10% of the target element is visible
-      }
+      },
     );
 
     if (observerRef.current) {
@@ -134,7 +139,8 @@ const Market = () => {
     <div className="market-container">
       {isMobile && (
         <div className="market-mobile-only">
-          <div className="cart-button"
+          <div
+            className="cart-button"
             onClick={() => toggleModal(EModalType.MOBILECART, "open")}
           >
             <FaCartArrowDown size={20} color="#9999BB" />
@@ -200,10 +206,19 @@ const Market = () => {
           <option value="desc">Descending</option>
         </select> */}
         <DropDown
-          options={["All", "500.00+", "250.00 - 500.00", "100.00 - 250.00", "25.00 - 100.00", "10.00 - 25.00", "5.00 - 10.00", "0.50 - 5.00"]}
+          options={[
+            "All",
+            "500.00+",
+            "250.00 - 500.00",
+            "100.00 - 250.00",
+            "25.00 - 100.00",
+            "10.00 - 25.00",
+            "5.00 - 10.00",
+            "0.50 - 5.00",
+          ]}
           placeholder="Price Range"
           onOptionSelected={handlePriceRange}
-          showChevron={true}
+          showChevron
           className="price-range-dropdown"
         >
           {priceRange}
@@ -211,8 +226,10 @@ const Market = () => {
         <DropDown
           options={["Ascending", "Descending"]}
           placeholder="Rows"
-          onOptionSelected={(order) => setSortOrder(order as "Ascending" | "Descending")}
-          showChevron={true}
+          onOptionSelected={(order) =>
+            setSortOrder(order as "Ascending" | "Descending")
+          }
+          showChevron
         >
           {sortOrder}
         </DropDown>

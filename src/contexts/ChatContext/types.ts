@@ -1,4 +1,4 @@
-import { EChatRoom, IChatMessage } from "@/features/chat/types";
+import type { EChatRoom, IChatMessage } from "@/features/chat/types";
 
 interface IChatContextProps {
   messages: IChatMessage[];

@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
-
+import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
-
-import { ERouletteColors } from "@/contexts/RouletteContext/types";
-import { useAppContext } from "@/contexts/AppContext";
 import { Box } from "@/components/Box";
+import { useAppContext } from "@/contexts/AppContext";
+import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
+import { ERouletteColors } from "@/contexts/RouletteContext/types";
 
 const Header = () => {
   const { isMobile, getServerTime } = useAppContext();
@@ -43,27 +41,26 @@ const Header = () => {
 
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
-    else if (roll >= 8 && roll <= 14) return "black";
-    else return "gold";
+    if (roll >= 8 && roll <= 14) return "black";
+    return "gold";
   };
 
   const rollToBgColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "bg-white-card border";
-    else if (roll >= 8 && roll <= 14)
-      return "bg-dark-card border !border-gray-main";
-    else return "bg-gold-card border border border-gold-main";
+    if (roll >= 8 && roll <= 14) return "bg-dark-card border !border-gray-main";
+    return "bg-gold-card border border border-gold-main";
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center gap-2 px-52 mb-8">
+    <div className="relative mb-8 flex flex-col items-center justify-center gap-2 px-52">
       <div className="flex items-center justify-center gap-1">
         {shownHistory.map((entry, index) => (
           <div
             key={`entry-${index}`}
             className={twMerge(
-              "flex items-center justify-center brightness-[0.6] w-8 h-8 rounded-sm",
+              "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
               rollToBgColor(entry),
-              index === history.length - 1 && "brightness-[0.9]"
+              index === history.length - 1 && "brightness-[0.9]",
             )}
           >
             <Image
@@ -71,7 +68,7 @@ const Header = () => {
               height={isMobile ? 10 : 16}
               className="inner-image-roulette"
               src={`/assets/v2/roulette/${rollToColor(
-                entry
+                entry,
               ).toLowerCase()}-icon.svg`}
               alt={`${rollToColor(entry)} circle`}
             />
@@ -81,8 +78,8 @@ const Header = () => {
 
       <Box className="flex items-center justify-center">
         {Object.values(ERouletteColors).map((color, index) => (
-          <div key={`count-${index}`} className="flex items-center bold">
-            <span className="text-sm color-white">{counts[color]}</span>
+          <div key={`count-${index}`} className="bold flex items-center">
+            <span className="color-white text-sm">{counts[color]}</span>
             <Image
               width={36}
               height={20}
@@ -94,13 +91,13 @@ const Header = () => {
         ))}
       </Box>
 
-      <div className="relative w-full mt-8">
-        <p className="m-0 mb-1 text-white text-lg tabular-nums font-thin">
+      <div className="relative mt-8 w-full">
+        <p className="m-0 mb-1 text-lg font-thin tabular-nums text-white">
           {timeLeft}s
         </p>
-        <div className="relative w-full h-[5px] bg-gray-main shadow rounded overflow-hidden">
+        <div className="relative h-[5px] w-full overflow-hidden rounded bg-gray-main shadow">
           <div
-            className="bg-gold-main h-full transation-all duration-50 rounded"
+            className="transation-all duration-50 h-full rounded bg-gold-main"
             style={{ width: `${timerWidth}%` }}
           />
         </div>

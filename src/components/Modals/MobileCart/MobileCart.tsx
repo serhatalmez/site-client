@@ -1,13 +1,11 @@
 "use client";
 
 import "@/components/Modals/MobileCart/MobileCart.scss";
-import { useEffect, useState } from "react";
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
-import Image from "next/image";
+
 import { Cart } from "@/app/skinsback/components/Cart";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const MobileCart = () => {
   const { openedModals, toggleModal } = useModalContext();

@@ -8,11 +8,14 @@ import {
   useState,
 } from "react";
 
-import { IModalContextProps, IModalData } from "@/contexts/ModalContext/types";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import type {
+  IModalContextProps,
+  IModalData,
+} from "@/contexts/ModalContext/types";
+import type { ICase } from "@/features/battles/types";
+
 import { useAppContext } from "../AppContext";
-import { ICase } from "@/features/battles/types";
-import { title } from "process";
 
 const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 
@@ -20,7 +23,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { me } = useAppContext();
 
   const initalOpenedModals = Object.fromEntries(
-    Object.values(EModalType).map((key) => [key, false])
+    Object.values(EModalType).map((key) => [key, false]),
   ) as Record<EModalType, boolean>;
 
   const [openedModals, setOpenedModals] =
@@ -75,10 +78,11 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
   });
 
   const toggleModal = useCallback(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (key: EModalType, action?: "open" | "close", _data?: any) => {
       const currentModal = openedModals[key] === true;
 
-      let state =
+      const state =
         action === "open" ? true : action === "close" ? false : !currentModal;
 
       // setOpenedModals({ ...initalOpenedModals, [key]: state });
@@ -93,9 +97,8 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
           [key]: _data,
         });
       }
-      console.log(openedModals, initalOpenedModals, data);
     },
-    [openedModals, initalOpenedModals, data]
+    [openedModals, data],
   );
 
   useEffect(() => {

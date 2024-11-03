@@ -1,4 +1,4 @@
-import {
+import type {
   ERouletteColors,
   IRouletteBet,
 } from "@/contexts/RouletteContext/types";
@@ -34,8 +34,8 @@ interface IBet {
 }
 
 export type {
-  IRouletteRoundResponse,
-  IRoundPreparation,
-  IRoundHashedInfo,
   IBet,
+  IRouletteRoundResponse,
+  IRoundHashedInfo,
+  IRoundPreparation,
 };

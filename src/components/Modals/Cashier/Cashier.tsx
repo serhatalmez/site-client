@@ -1,17 +1,19 @@
 "use client";
 
 import "@/components/Modals/Cashier/Cashier.scss";
-import { useEffect, useState } from "react";
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
-import { ProviderCard } from "./Components";
-import { useRouter } from "next/navigation";
-import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
+
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
-import { IWalletMethods } from "@/contexts/WalletContext/types";
+
+import { ProviderCard } from "./Components";
 
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -54,14 +56,12 @@ const Cashier = () => {
         method,
         cryptoAddress,
       });
-      return;
     } else if (data.CASHIER?.type === "WITHDRAW") {
       toggleModal(EModalType.CRYPTO, "open", {
         type: data.CASHIER?.type,
         method,
         cryptoAddress,
       });
-      return;
     }
   };
 
@@ -134,11 +134,11 @@ const Cashier = () => {
                         key={method.id}
                         logo={method.icon}
                         name={method.name}
-                        description={"Skinsback"}
+                        description="Skinsback"
                         multiplier={1}
                         color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
-                          data.CASHIER?.type
+                          data.CASHIER?.type,
                         )}
                         onClick={() => handleSkinsProvider(method)}
                       />
@@ -161,7 +161,7 @@ const Cashier = () => {
                         multiplier={1}
                         color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
-                          data.CASHIER?.type
+                          data.CASHIER?.type,
                         )}
                         onClick={() => handleSkinsProvider(method)}
                       />
@@ -184,7 +184,7 @@ const Cashier = () => {
                         multiplier={1}
                         color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
-                          data.CASHIER?.type
+                          data.CASHIER?.type,
                         )}
                         onClick={() => handleCryptoProvider(method)}
                       />
@@ -208,49 +208,47 @@ const Cashier = () => {
           </div>
         )}
         {data.CASHIER?.type === "WITHDRAW" && wagerLock && (
-          <>
-            <div className="wager-required-container">
-              <div className="wager-required-title">Wager Required</div>
-              <div className="wager-required-content">
-                <span>
-                  We require you to wager this amount one time before
-                  withdrawing to prevent abuse. For example if you deposit 50
-                  gems you must play through with 50 gems before withdraws are
-                  available. For any questions please contact support.
-                </span>
+          <div className="wager-required-container">
+            <div className="wager-required-title">Wager Required</div>
+            <div className="wager-required-content">
+              <span>
+                We require you to wager this amount one time before withdrawing
+                to prevent abuse. For example if you deposit 50 gems you must
+                play through with 50 gems before withdraws are available. For
+                any questions please contact support.
+              </span>
 
-                <div className="required-container">
-                  <div className="required-progress">
-                    <div className="wagered">
-                      <Image
-                        src="/assets/img/app/coin.svg"
-                        alt="Chips Icon"
-                        width={16}
-                        height={16}
-                      />
-                      <span>{wagered.toFixed(2)}</span>
-                    </div>
-                    <span>/</span>
-                    <div className="wagerToWithdraw">
-                      <Image
-                        src="/assets/img/app/coin.svg"
-                        alt="Chips Icon"
-                        width={16}
-                        height={16}
-                      />
-                      <span>{wagerToWithdraw.toFixed(2)}</span>
-                    </div>
-                  </div>
-                  <div className="required-progress-bar">
-                    <div
-                      className="required-progress-bar-inner"
-                      style={{ width: `${wagerProgress}%` }}
+              <div className="required-container">
+                <div className="required-progress">
+                  <div className="wagered">
+                    <Image
+                      src="/assets/img/app/coin.svg"
+                      alt="Chips Icon"
+                      width={16}
+                      height={16}
                     />
+                    <span>{wagered.toFixed(2)}</span>
                   </div>
+                  <span>/</span>
+                  <div className="wagerToWithdraw">
+                    <Image
+                      src="/assets/img/app/coin.svg"
+                      alt="Chips Icon"
+                      width={16}
+                      height={16}
+                    />
+                    <span>{wagerToWithdraw.toFixed(2)}</span>
+                  </div>
+                </div>
+                <div className="required-progress-bar">
+                  <div
+                    className="required-progress-bar-inner"
+                    style={{ width: `${wagerProgress}%` }}
+                  />
                 </div>
               </div>
             </div>
-          </>
+          </div>
         )}
       </div>
     </Modal>

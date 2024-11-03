@@ -1,32 +1,30 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
-import { IBattleContextProps } from "@/contexts/BattleContext/types";
-
+import type { IBattleContextProps } from "@/contexts/BattleContext/types";
+import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import {
-  getCases as getCasesDomain,
+  callBots as callBotsDomain,
   createBattle as createBattleDomain,
   getActiveBattles as getActiveBattlesDomain,
   getBattleWithId,
+  getCases as getCasesDomain,
   joinBattle as joinBattleDomain,
-  callBots as callBotsDomain,
 } from "@/features/battles/domain";
-
-import { ICase, ICreateBattleCase } from "@/features/battles/types";
-
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import type { ICase, ICreateBattleCase } from "@/features/battles/types";
 
 const BattleContext = createContext<IBattleContextProps | null>(null);
 
 const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [selectedCases, setSelectedCases] = useState<ICase[]>([]);
   const [selectedVersus, setSelectedVersus] = useState<EBattlePlayerMode>(
-    EBattlePlayerMode.ONE_V_ONE
+    EBattlePlayerMode.ONE_V_ONE,
   );
   const [selectedMode, setSelectedMode] = useState<EBattleMode>(
-    EBattleMode.NORMAL
+    EBattleMode.NORMAL,
   );
   const [isPrivate, setIsPrivate] = useState(false);
 
@@ -53,14 +51,14 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     playerMode: EBattlePlayerMode,
     mode: EBattleMode,
     goldenSpin: boolean,
-    isPrivate: boolean
+    isPrivate: boolean,
   ) => {
     const res = await createBattleDomain(
       selectedCases,
       playerMode,
       mode,
       goldenSpin,
-      isPrivate
+      isPrivate,
     );
 
     return res.data;

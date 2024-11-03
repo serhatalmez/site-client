@@ -1,4 +1,4 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/Level";
 
 enum ERouletteColors {
   BLACK = "BLACK",
@@ -43,4 +43,4 @@ interface IRouletteContextProps {
 
 export { ERouletteColors, ERouletteStates };
 
-export type { IRouletteContextProps, IRouletteRound, IRouletteBet };
+export type { IRouletteBet, IRouletteContextProps, IRouletteRound };

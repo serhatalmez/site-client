@@ -1,13 +1,11 @@
-import React from "react";
+import "@/app/affiliates/components/Overview/Overview.scss";
 
 import Image from "next/image";
-import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
+import React from "react";
 
 import { Button } from "@/components/Button";
-
+import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { commafy } from "@/utils/commafy";
-
-import "@/app/affiliates/components/Overview/Overview.scss";
 
 function Overview() {
   const { affiliate, claimAffiliate } = useAffiliatesContext();
@@ -117,7 +115,7 @@ function Overview() {
       </div>
 
       <div className="entry-exp ext">
-        <i className="fas fa-info-circle"></i>
+        <i className="fas fa-info-circle" />
         <p>
           Your <span className="color-primary">earnings</span> are based on the
           amount wagered by your{" "}

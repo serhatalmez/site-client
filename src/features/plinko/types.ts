@@ -34,8 +34,8 @@ interface IGetRoundResponse {
 
 export type {
   IBetResponse,
-  IRoundResponse,
-  IGetRoundResponse,
-  IUserLastRoundsResponse,
   IClaimPayout,
+  IGetRoundResponse,
+  IRoundResponse,
+  IUserLastRoundsResponse,
 };

@@ -1,4 +1,4 @@
-import { IEmoji } from "@/types/emoji";
+import type { IEmoji } from "@/types/emoji";
 
 const emojis: IEmoji[] = [
   {

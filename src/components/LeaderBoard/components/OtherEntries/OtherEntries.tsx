@@ -1,14 +1,13 @@
 "use client";
 
-import {
+import React from "react";
+
+import { LeaderboardEntryComponent } from "@/components/LeaderBoard/components/LeaderboardEntryComponent";
+import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import React from "react";
-import Image from "next/image";
-import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import { LeaderboardEntryComponent } from "@/components/LeaderBoard/components/LeaderboardEntryComponent";
 
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardContext();
@@ -89,7 +88,7 @@ const OtherEntriesRaffle = () => {
           key={entry.userId}
           entry={entry}
           rank={index + 3 + 1}
-          isRaffle={true}
+          isRaffle
           prize={leaderboard?.prize ?? 20000}
         />
       ))}

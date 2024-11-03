@@ -1,7 +1,9 @@
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { IWalletMethods } from "../WalletContext/types";
-import { ICase } from "@/features/battles/types";
-import { IMinUser } from "@/features/user/types";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { EModalType } from "@/contexts/ModalContext/constants";
+import type { ICase } from "@/features/battles/types";
+import type { IMinUser } from "@/features/user/types";
+
+import type { IWalletMethods } from "../WalletContext/types";
 
 interface IModalData {
   [EModalType.REDEEM_AFFILIATE]: {
@@ -25,6 +27,7 @@ interface IModalData {
     crate: ICase;
     previous: "CREATE" | "BATTLE" | null;
   };
+  // JOSE_TYPE: (delete the comment and disable rule line after adding the type)
   [EModalType.OPEN_REWARD_CASE]: {
     response: {
       data: any | null;
@@ -52,7 +55,7 @@ interface IModalData {
     title: string;
     type: "REQUESTED" | "CONFIRMED" | "REJECTED";
     amount?: number;
-  }
+  };
 }
 
 interface IModalContextProps {
@@ -60,7 +63,7 @@ interface IModalContextProps {
   toggleModal: (
     name: EModalType,
     action?: "open" | "close",
-    data?: any
+    data?: any,
   ) => void;
   data: IModalData;
 }

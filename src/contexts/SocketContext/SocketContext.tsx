@@ -3,7 +3,7 @@
 import { createContext, useContext } from "react";
 import { io } from "socket.io-client";
 
-import { ISocketContextProps } from "@/contexts/SocketContext/types";
+import type { ISocketContextProps } from "@/contexts/SocketContext/types";
 import { isBrowser } from "@/utils/isBrowser";
 
 const SocketContext = createContext<ISocketContextProps | null>(null);
@@ -11,7 +11,7 @@ const SocketContext = createContext<ISocketContextProps | null>(null);
 const SocketContextProvider = ({ children }: { children: React.ReactNode }) => {
   const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL as string, {
     withCredentials: true,
-    autoConnect: isBrowser() ? true : false,
+    autoConnect: !!isBrowser(),
   });
 
   return (

@@ -14,9 +14,18 @@ interface IRequiredWager {
 
 interface IWalletContextProps {
   methods: IWalletMethods[];
-  getCryptoAddressForMethod: (method: IWalletMethods) => Promise<ICryptoAddress>;
-  makeSkinsbackDeposit: () => Promise<{ success: boolean, data: { url: string } }>;
-  makeCryptoWithdraw: (method: IWalletMethods, amount: number, address: string) => Promise<{ success: boolean }>;
+  getCryptoAddressForMethod: (
+    method: IWalletMethods,
+  ) => Promise<ICryptoAddress>;
+  makeSkinsbackDeposit: () => Promise<{
+    success: boolean;
+    data: { url: string };
+  }>;
+  makeCryptoWithdraw: (
+    method: IWalletMethods,
+    amount: number,
+    address: string,
+  ) => Promise<{ success: boolean }>;
   getRequiredWager: () => Promise<IRequiredWager>;
 }
 
@@ -30,20 +39,25 @@ interface IWalletMethods {
   multipliers: {
     onDeposit: number;
     onWithdraw: number;
-  }
+  };
   minAmount: {
     onDeposit: number;
     onWithdraw: number;
-  }
+  };
   maxAmount: {
     onDeposit: number;
     onWithdraw: number;
-  }
+  };
   coinData: {
     networkFee: number;
     coinPrice: number;
   };
 }
 
-
-export type { IWalletMethods, IWalletContextProps, ICryptoAddress, IWithdrawCrypto, IRequiredWager };
+export type {
+  ICryptoAddress,
+  IRequiredWager,
+  IWalletContextProps,
+  IWalletMethods,
+  IWithdrawCrypto,
+};

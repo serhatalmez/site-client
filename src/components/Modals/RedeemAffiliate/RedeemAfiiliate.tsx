@@ -1,22 +1,20 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
-import React, { useEffect } from "react";
+import "@/components/Modals/RedeemAffiliate/RedeemAffiliate.scss";
+
 import Image from "next/image";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-import { Modal } from "@/components/Modal";
-
-import { useAppContext } from "@/contexts/AppContext";
-
 import { Button } from "@/components/Button";
-import { IReedemCodeForm } from "@/features/user/types";
-
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { Modal } from "@/components/Modal";
+import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-
-import "@/components/Modals/RedeemAffiliate/RedeemAffiliate.scss";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import type { IReedemCodeForm } from "@/features/user/types";
 
 const RedeemAffiliate = () => {
   const { openedModals, toggleModal, data } = useModalContext();

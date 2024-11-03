@@ -1,11 +1,10 @@
-import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { twMerge } from "tailwind-merge";
 
 const dividerVariants = cva(
-  "flex items-center justify-center relative h-full gap-1",
+  "relative flex h-full items-center justify-center gap-1",
   {
     variants: {
       size: {
@@ -19,7 +18,7 @@ const dividerVariants = cva(
     defaultVariants: {
       size: "default",
     },
-  }
+  },
 );
 
 export interface DividerProps
@@ -34,7 +33,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
           dividerVariants({
             size,
             className,
-          })
+          }),
         )}
         ref={ref}
         {...props}
@@ -44,7 +43,7 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
         <div className="w-[2px] bg-gray-17" />
       </div>
     );
-  }
+  },
 );
 Divider.displayName = "Divider";
 

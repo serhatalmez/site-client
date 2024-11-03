@@ -2,8 +2,9 @@
 
 // import {useEffect} from "react";
 import CreateBattle from "@/app/battles/create/page";
-import { Battle } from "../components/Battle/Battle";
 import { useAppContext } from "@/contexts/AppContext";
+
+import { Battle } from "../components/Battle/Battle";
 
 const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {
   const { isSiteLoading } = useAppContext();

@@ -1,14 +1,13 @@
 "use client";
 
+import "@/components/Modals/KYC/KYC.scss";
+
+import SumsubWebSdk from "@sumsub/websdk-react";
 import React from "react";
 
 import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-
-import SumsubWebSdk from "@sumsub/websdk-react";
-
-import "@/components/Modals/KYC/KYC.scss";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
 const KYC = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -21,11 +20,9 @@ const KYC = () => {
     >
       <SumsubWebSdk
         accessToken={data.KYC.token}
-        testEnv={true}
+        testEnv
         className="sumsub"
-        expirationHandler={() => {
-          console.log("Token expired");
-        }}
+        expirationHandler={() => {}}
       />
     </Modal>
   );

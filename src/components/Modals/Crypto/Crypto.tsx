@@ -1,14 +1,17 @@
 "use client";
 
 import "@/components/Modals/Crypto/Crypto.scss";
-import { useEffect, useState } from "react";
-import { Modal } from "@/components/Modal";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { Button } from "@/components/Button";
+
 import Image from "next/image";
-import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+import { useState } from "react";
 import toast from "react-hot-toast";
+
+import { Button } from "@/components/Button";
+import { Modal } from "@/components/Modal";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalContext();
   const { makeCryptoWithdraw } = useWalletContext();
@@ -31,7 +34,7 @@ const Crypto = () => {
     const response = await makeCryptoWithdraw(
       method,
       coinAmount / rate,
-      withdrawAddress
+      withdrawAddress,
     );
     if (response.success) {
       toggleModal(EModalType.CRYPTO, "close");
@@ -107,7 +110,7 @@ const Crypto = () => {
                   className="copy-deposit-address"
                   onClick={() =>
                     navigator.clipboard.writeText(
-                      data.CRYPTO?.cryptoAddress?.address || ""
+                      data.CRYPTO?.cryptoAddress?.address || "",
                     )
                   }
                 >
@@ -121,7 +124,7 @@ const Crypto = () => {
               <div className="conversion-rate-wrapper">
                 <div className="conversion-chips">
                   <Image
-                    src={`/assets/img/app/coin.svg`}
+                    src="/assets/img/app/coin.svg"
                     alt="Chips"
                     width={16}
                     height={16}
@@ -183,7 +186,7 @@ const Crypto = () => {
                   }}
                 >
                   <Image
-                    src={`/assets/img/app/coin.svg`}
+                    src="/assets/img/app/coin.svg"
                     alt="Chips"
                     width={16}
                     height={16}

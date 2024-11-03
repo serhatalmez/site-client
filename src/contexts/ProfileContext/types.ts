@@ -1,5 +1,5 @@
-import { EKYCLevel } from "@/features/profile/constants";
-import { IKYCStatus } from "@/features/profile/types";
+import type { EKYCLevel } from "@/features/profile/constants";
+import type { IKYCStatus } from "@/features/profile/types";
 
 interface IGameTransaction {
   id: number;
@@ -47,9 +47,9 @@ interface IProfileContextType {
 }
 
 export type {
-  IProfileContextType,
-  IGameTransaction,
   ICashierTransaction,
-  ITransactionTableProps,
+  IGameTransaction,
+  IProfileContextType,
   IStatistics,
+  ITransactionTableProps,
 };

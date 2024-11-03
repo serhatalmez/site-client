@@ -1,11 +1,13 @@
-import { ICaseSkin } from "@/features/battles/types";
-
 import "./ItemCard.scss";
-import Image from "next/image";
-import ChipsIcon from "@/assets/icons/coin.svg";
+
 import { motion } from "framer-motion";
+import Image from "next/image";
 import React from "react";
+
+import ChipsIcon from "@/assets/icons/coin.svg";
+import type { ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+
 interface ItemCardProps {
   item?: ICaseSkin;
 }

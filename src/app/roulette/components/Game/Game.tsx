@@ -1,13 +1,14 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
 import Image from "next/image";
-import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
+import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { useAppContext } from "@/contexts/AppContext";
+import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { numberToBgColor, numberToColor } from "@/utils/numberToColor";
-import { twMerge } from "tailwind-merge";
 
 const Game = () => {
   const { round, history, startingAt } = useRouletteContext();
@@ -22,7 +23,7 @@ const Game = () => {
 
   const spin = (roll: number) => {
     setInitialPosition(
-      15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54
+      15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54,
     );
     const resultIndex = spinnerIndexes.indexOf(roll);
     const distance = 75 * 108 + resultIndex * 108 + 54;
@@ -88,10 +89,10 @@ const Game = () => {
   }, [history[0]]);
 
   return (
-    <div className="relative h-[142px] w-full whitespace-nowrap overflow-hidden">
+    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap">
       <div className="flex items-center justify-center overflow-hidden">
         <motion.div
-          className="flex items-center w-0 h-full translate-x-[-1674px]"
+          className="flex h-full w-0 translate-x-[-1674px] items-center"
           animate={controls}
           initial={{ x: -initialPosition }}
         >
@@ -101,18 +102,16 @@ const Game = () => {
                 <div
                   key={`spinner-el${number}`}
                   className={twMerge(
-                    "h-[112px] aspect-square relative inline-block mx-[7px] my-[15px] rounded-lg",
-                    numberToBgColor(number)
+                    "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
+                    numberToBgColor(number),
                   )}
                 >
                   <Image
                     width={48}
                     height={48}
-                    src={`/assets/v2/roulette/${numberToColor(
-                      number
-                    )}.svg`}
+                    src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
                     alt={`${numberToColor(number)} inner`}
-                    className="w-8 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                    className="absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2"
                   />
                 </div>
               ))}
@@ -121,8 +120,8 @@ const Game = () => {
         </motion.div>
       </div>
 
-      <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient left-0"></div>
-      <div className="absolute top-0 bottom-0 w-[40%] bg-roulette-gradient -right-2 scale-x-[-1]"></div>
+      <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
+      <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
     </div>
   );
 };

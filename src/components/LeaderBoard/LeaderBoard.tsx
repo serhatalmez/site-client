@@ -1,21 +1,22 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import { TopThree } from "@/components/LeaderBoard/components/TopThree";
-import { Switch } from "@/components/Switch";
+import "@/components/LeaderBoard/LeaderBoard.scss";
 
-import {
+import Image from "next/image";
+import React, { useEffect, useState } from "react";
+
+import { Button } from "@/components/Button";
+import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
+import { TopThree } from "@/components/LeaderBoard/components/TopThree";
+import { Modal } from "@/components/Modal";
+import { Switch } from "@/components/Switch";
+import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+import type {
   Leaderboard,
   LeaderboardContextType,
 } from "@/contexts/LeaderBoardContext/types";
-import LeaderboardTimer from "./components/LeaderBoardTimer";
-import Image from "next/image";
-import { Modal } from "@/components/Modal";
-import { Button } from "@/components/Button";
-import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
 
-import "@/components/LeaderBoard/LeaderBoard.scss";
+import LeaderboardTimer from "./components/LeaderBoardTimer";
 
 export default function LeaderBoard() {
   const {
@@ -138,7 +139,7 @@ export default function LeaderBoard() {
                       <p className="ticket-info-label">AMOUNT WAGERED</p>
                       <p className="ticket-info-value">
                         <Image
-                          src={"/assets/img/app/coin.svg"}
+                          src="/assets/img/app/coin.svg"
                           width={16}
                           height={16}
                           alt="coins"

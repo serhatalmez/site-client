@@ -1,9 +1,9 @@
 const UserProfileTabs = [
-    {
-        key: 'profile',
-        label: 'Profile',
-        component: <>Profile</>,
-    },
-]
+  {
+    key: "profile",
+    label: "Profile",
+    component: <>Profile</>,
+  },
+];
 
 export { UserProfileTabs };

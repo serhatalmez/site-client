@@ -9,7 +9,8 @@ export default function ImageLoader({
 }) {
   if (src.startsWith("assets")) {
     return `https://cdn.csgold.bet${src}?w=${width}&q=${quality || 75}`;
-  } else if (src.startsWith("https://")) {
+  }
+  if (src.startsWith("https://")) {
     return src;
   }
 

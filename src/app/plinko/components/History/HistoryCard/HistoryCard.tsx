@@ -1,6 +1,7 @@
+import "@/app/plinko/components/History/HistoryCard/HistoryCard.scss";
+
 import Image from "next/image";
 
-import "@/app/plinko/components/History/HistoryCard/HistoryCard.scss";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 
 const HistoryCard = ({
@@ -31,7 +32,7 @@ const HistoryCard = ({
           height={48}
           width={48}
           src={avatar}
-          alt={"Avatar"}
+          alt="Avatar"
           className="card-image-horizontal"
           style={{
             objectFit: "scale-down",

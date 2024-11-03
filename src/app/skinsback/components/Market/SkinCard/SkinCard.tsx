@@ -1,13 +1,14 @@
 "use client";
 
-import { SkinsbackSkin } from "@/features/skinsback/types";
+import "@/app/skinsback/components/Market/SkinCard/SkinCard.scss";
+
 import Image from "next/image";
 import React from "react";
 import { FaEye } from "react-icons/fa";
 
-import "@/app/skinsback/components/Market/SkinCard/SkinCard.scss";
-import { rarityToColor } from "@/utils/rarityToColor";
 import { Button } from "@/components/Button";
+import type { SkinsbackSkin } from "@/features/skinsback/types";
+import { rarityToColor } from "@/utils/rarityToColor";
 
 const SkinCard = ({
   skin,
@@ -60,7 +61,7 @@ const SkinCard = ({
             style={{
               filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
                 skin.extra.rarity ?? "",
-                skin.extra.quality ?? ""
+                skin.extra.quality ?? "",
               )})`,
             }}
           />
@@ -69,12 +70,12 @@ const SkinCard = ({
             style={{
               backgroundColor: rarityToColor(
                 skin.extra.rarity ?? "",
-                skin.extra.quality ?? ""
+                skin.extra.quality ?? "",
               ),
               zIndex: 0,
             }}
             className="skin-image-horizontal glowing"
-          ></span>
+          />
         </div>
 
         <div className="price-section-horizontal">
@@ -128,7 +129,7 @@ const SkinCard = ({
           style={{
             filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
               skin.extra.rarity ?? "",
-              skin.extra.quality ?? ""
+              skin.extra.quality ?? "",
             )})`,
           }}
         />
@@ -137,16 +138,16 @@ const SkinCard = ({
           style={{
             backgroundColor: rarityToColor(
               skin.extra.rarity ?? "",
-              skin.extra.quality ?? ""
+              skin.extra.quality ?? "",
             ),
             zIndex: 0,
           }}
           className="skin-image glowing"
-        ></span>
+        />
       </div>
 
       <FaEye
-        id={`inspect-icon`}
+        id="inspect-icon"
         onClick={(e) => {
           e.stopPropagation();
           window.open(skin.link, "_blank");

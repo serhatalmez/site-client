@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useCallback } from "react";
-
 import "@/components/BetInputSlider/BetInputSlider.scss";
+
+import React, { useCallback, useEffect, useState } from "react";
 
 interface InputSliderProps {
   trackBgColor?: string;
@@ -20,9 +20,9 @@ const InputSlider: React.FC<InputSliderProps> = ({
   const [id, setId] = useState<string>("");
 
   useEffect(() => {
-    const uniqueId =
-      "slider-" +
-      (new Date().getTime() + Math.random()).toString().replace(".", "");
+    const uniqueId = `slider-${(new Date().getTime() + Math.random())
+      .toString()
+      .replace(".", "")}`;
     setId(uniqueId);
   }, []);
 
@@ -39,7 +39,7 @@ const InputSlider: React.FC<InputSliderProps> = ({
         el.style.background = `linear-gradient(to right, #F6C358 0%, #F6C358 ${percentage}%, ${trackBgColor} ${percentage}%, ${trackBgColor} 100%)`;
       }
     },
-    [id, min, max, trackBgColor]
+    [id, min, max, trackBgColor],
   );
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {

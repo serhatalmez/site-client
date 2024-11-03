@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  KeyframeOptions,
-  animate,
-  useInView,
-  useIsomorphicLayoutEffect,
-} from "framer-motion";
+import { animate, useInView, useIsomorphicLayoutEffect } from "framer-motion";
 import { useRef } from "react";
 
 type AnimatedCounterProps = {

@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
-
 import "./Switch.scss";
+
+import React from "react";
 
 const Switch = ({
   checked,
@@ -14,7 +14,7 @@ const Switch = ({
   return (
     <label className="switch">
       <input type="checkbox" checked={checked} onChange={onChange} />
-      <span className="slider round"></span>
+      <span className="slider round" />
     </label>
   );
 };

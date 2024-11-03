@@ -1,13 +1,14 @@
 import { api } from "@/config/api";
-
-import { APIResponse } from "@/types/api";
-
-import {
+import type {
+  EBattleMode,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
+import type {
   ICase,
   ICaseBattle,
   ICreateBattleCase,
 } from "@/features/battles/types";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import type { APIResponse } from "@/types/api";
 
 const getCases = async () => {
   return (await api.get<APIResponse<ICase[]>>("/cases")).data;
@@ -26,7 +27,7 @@ const createBattle = async (
   playerMode: EBattlePlayerMode,
   mode: EBattleMode,
   goldenSpin: boolean,
-  isPrivate: boolean
+  isPrivate: boolean,
 ) => {
   return (
     await api.post<
@@ -47,7 +48,7 @@ const joinBattle = async (id: string, seat: number) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join`, {
       seat,
-      id: id,
+      id,
     })
   ).data;
 };
@@ -55,16 +56,16 @@ const joinBattle = async (id: string, seat: number) => {
 const callBots = async (id: string) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots`, {
-      id: id,
+      id,
     })
   ).data;
 };
 
 export {
-  getCases,
+  callBots,
+  createBattle,
   getActiveBattles,
   getBattleWithId,
-  createBattle,
+  getCases,
   joinBattle,
-  callBots,
 };

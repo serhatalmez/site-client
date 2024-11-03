@@ -1,4 +1,5 @@
-import { EBattlePlayerMode } from "./constants";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { EBattlePlayerMode } from "./constants";
 
 interface ICaseSkin {
   id: number;
@@ -25,7 +26,7 @@ interface RankCaseApiResponse {
 }
 
 interface ICase {
-  [x: string]: any;
+  items: any;
   id: number;
   name: string;
   imageUrl: string;
@@ -79,11 +80,11 @@ interface ICaseBattleWinners {
 }
 
 export type {
+  IBattleUser,
   ICase,
+  ICaseBattle,
+  ICaseBattleWinners,
   ICaseSkin,
   ICreateBattleCase,
-  ICaseBattle,
-  IBattleUser,
-  ICaseBattleWinners,
   RankCaseApiResponse,
 };

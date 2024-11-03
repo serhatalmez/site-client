@@ -1,19 +1,17 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import type { IAffiliatesContextProps } from "@/contexts/AffiliatesContext/types";
 import { useAppContext } from "@/contexts/AppContext";
-
-import { IAffiliatesContextProps } from "@/contexts/AffiliatesContext/types";
-
-import { IAffiliate } from "@/features/affiliates/types";
-
 import {
-  getMyAffilate,
   changeAffiliateCode as changeAffiliateCodeDomain,
   claimAffiliate as claimAffiliateDomain,
+  getMyAffilate,
 } from "@/features/affiliates/domain";
+import type { IAffiliate } from "@/features/affiliates/types";
 
 const AffiliatesContext = createContext<IAffiliatesContextProps | null>(null);
 

@@ -10,6 +10,8 @@ const roleToColor = (role: EUserRoles) => {
       return "#58F67B";
     case EUserRoles.OWNER:
       return "#F5BE39";
+    default:
+      return "#fff";
   }
 };
 

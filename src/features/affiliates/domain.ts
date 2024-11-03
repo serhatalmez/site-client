@@ -1,8 +1,6 @@
 import { api } from "@/config/api";
-
-import { IAffiliate } from "@/features/affiliates/types";
-
-import { APIResponse } from "@/types/api";
+import type { IAffiliate } from "@/features/affiliates/types";
+import type { APIResponse } from "@/types/api";
 
 const getMyAffilate = async () => {
   return (await api.get<APIResponse<IAffiliate>>(`/affiliate/mine`)).data;
@@ -17,4 +15,4 @@ const claimAffiliate = async () => {
   return (await api.post<APIResponse<IAffiliate>>(`/affiliate/claim`)).data;
 };
 
-export { getMyAffilate, changeAffiliateCode, claimAffiliate };
+export { changeAffiliateCode, claimAffiliate, getMyAffilate };

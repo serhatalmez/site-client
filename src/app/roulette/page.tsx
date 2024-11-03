@@ -1,21 +1,20 @@
 "use client";
 
+import "@/app/roulette/page.scss";
+
 import Head from "next/head";
 import { useEffect } from "react";
 
-import { Header } from "@/app/roulette/components/Header";
-import { Game } from "@/app/roulette/components/Game";
 import { BetContainer } from "@/app/roulette/components/BetContainer";
+import { Game } from "@/app/roulette/components/Game";
+import { Header } from "@/app/roulette/components/Header";
 import { BetInput } from "@/components/BetInput";
-
+import { useAppContext } from "@/contexts/AppContext";
 import {
   RouletteContextProvider,
   useRouletteContext,
 } from "@/contexts/RouletteContext/RouletteContext";
-
-import "@/app/roulette/page.scss";
 import { useSocketContext } from "@/contexts/SocketContext";
-import { useAppContext } from "@/contexts/AppContext";
 
 const Roulette = () => {
   const { isMobile } = useAppContext();
