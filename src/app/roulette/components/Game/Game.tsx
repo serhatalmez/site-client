@@ -122,6 +122,8 @@ const Game = () => {
 
       <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
+      <div className="absolute left-1/2 transform h-1/2 top-0 -translate-x-1/2 w-1 z-100 rounded-md bg-gradient-to-b from-primary to-primary shadow-[0px 0px 10px rgba(0,0,0,0.5)]" />
+      <div className={`absolute left-1/2 transform -translate-x-1/2 scale-y-150 top-0 z-100 border border-[14px] border-l-transparent border-r-transparent border-b-transparent border-t-primary shadow-dark`} />
     </div>
   );
 };
