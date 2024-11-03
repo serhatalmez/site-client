@@ -26,6 +26,7 @@ const buttonVariants = cva(
         red: "border-2 border-white bg-white-card text-black transition-shadow",
         black:
           "border-2 border-[#1F1F1F] bg-[#121212] text-white transition-shadow",
+        skeleton: "!animate-pulse !bg-skeleton-gray !border-none !shadow-none",
       },
       size: {
         default: "h-10 p-2",
@@ -53,7 +54,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

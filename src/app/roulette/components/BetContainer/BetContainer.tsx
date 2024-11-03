@@ -21,7 +21,7 @@ import { numberToColor } from "@/utils/numberToColor";
 import { Header } from "../Header";
 
 const BetContainer = () => {
-  const { me, isMobile } = useAppContext();
+  const { me, isMobile, isSiteLoading } = useAppContext();
   const { round, placeBet, betAmount } = useRouletteContext();
 
   const [winningColor, setWinningColor] = useState<string>("");
@@ -91,34 +91,38 @@ const BetContainer = () => {
               <Button
                 onClick={() => placeBet(color)}
                 className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4"
-                variant={color.toLowerCase() as "gold" | "red" | "black"}
+                variant={isSiteLoading ? "skeleton" : color.toLowerCase() as "gold" | "red" | "black"}
                 {...(round.state !== ERouletteStates.PREPARATION ||
-                !betAmount ||
-                betAmount <= 0
+                  !betAmount ||
+                  betAmount <= 0
                   ? {
-                      disabled: true,
-                    }
+                    disabled: true,
+                  }
                   : {
-                      shadows: color.toLowerCase() as "gold" | "red" | "black",
-                    })}
+                    shadows: color.toLowerCase() as "gold" | "red" | "black",
+                  })}
               >
-                <div className="flex items-center justify-center gap-4 text-base">
-                  <Image
-                    width={26}
-                    height={26}
-                    src={`/assets/v2/roulette/${color.toLowerCase()}.svg`}
-                    alt={`${color} icon`}
-                  />
-                  <span>Place Bet</span>
-                </div>
-                <div
-                  className={twMerge(
-                    "rounded-md text-base font-bold",
-                    getTextColorForColor(color),
-                  )}
-                >
-                  Win x{rouletteColors[color].multiplier}
-                </div>
+                {!isSiteLoading && (
+                  <>
+                    <div className="flex items-center justify-center gap-4 text-base">
+                      <Image
+                        width={26}
+                        height={26}
+                        src={`/assets/v2/roulette/${color.toLowerCase()}.svg`}
+                        alt={`${color} icon`}
+                      />
+                      <span>Place Bet</span>
+                    </div>
+                    <div
+                      className={twMerge(
+                        "rounded-md text-base font-bold",
+                        getTextColorForColor(color),
+                      )}
+                    >
+                      Win x{rouletteColors[color].multiplier}
+                    </div>
+                  </>
+                )}
               </Button>
 
               {!isMobile && (
@@ -176,7 +180,7 @@ const BetContainer = () => {
                         won={
                           round.state === ERouletteStates.FINISHED
                             ? numberToColor(round.result || 0).toUpperCase() ===
-                              color.toUpperCase()
+                            color.toUpperCase()
                             : false
                         }
                       />

@@ -45,11 +45,7 @@ const Header = () => {
   return (
     <header className="flex h-[80px] bg-dark-main">
       <div
-        className={twMerge(
-          isMobile
-            ? "relative flex w-full items-center justify-between px-6"
-            : "hidden",
-        )}
+        className={"relative flex w-full items-center justify-between px-6 lg:hidden"}
       >
         <div className="flex size-8">
           <SidebarTrigger />
@@ -88,7 +84,7 @@ const Header = () => {
         />
       </div>
 
-      <div className="flex size-full flex-col items-center justify-between">
+      <div className="hidden lg:flex size-full flex-col items-center justify-between ">
         <div className="flex size-full items-center justify-between border-b border-gray-secondary pl-12">
           <LogoArea />
           {me && (

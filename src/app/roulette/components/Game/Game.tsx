@@ -12,7 +12,7 @@ import { numberToBgColor, numberToColor } from "@/utils/numberToColor";
 
 const Game = () => {
   const { round, history, startingAt } = useRouletteContext();
-  const { playSound, getServerTime } = useAppContext();
+  const { playSound, getServerTime, isSiteLoading } = useAppContext();
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
@@ -103,16 +103,18 @@ const Game = () => {
                   key={`spinner-el${number}`}
                   className={twMerge(
                     "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
-                    numberToBgColor(number),
+                    isSiteLoading ? "animate-pulse bg-skeleton-gray border-gray-17" : numberToBgColor(number),
                   )}
                 >
-                  <Image
-                    width={48}
-                    height={48}
-                    src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
-                    alt={`${numberToColor(number)} inner`}
-                    className="absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2"
-                  />
+                  {!isSiteLoading && (
+                    <Image
+                      width={48}
+                      height={48}
+                      src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                      alt={`${numberToColor(number)} inner`}
+                      className="absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2"
+                    />
+                  )}
                 </div>
               ))}
             </div>
