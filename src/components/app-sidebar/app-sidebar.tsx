@@ -17,11 +17,11 @@ import { Button } from "../ui/button";
 // Menu items
 const items = [
   {
-    title: "Battles",
-    url: "/battles",
+    title: "Roulette",
+    url: "/roulette",
     icon: {
-      white: Icons.BattlesWhite,
-      gold: Icons.BattlesGold,
+      white: Icons.RouletteWhite,
+      gold: Icons.RouletteGold,
     },
   },
   {
@@ -41,11 +41,11 @@ const items = [
     },
   },
   {
-    title: "Roulette",
-    url: "/roulette",
+    title: "Battles",
+    url: "/battles",
     icon: {
-      white: Icons.RouletteWhite,
-      gold: Icons.RouletteGold,
+      white: Icons.BattlesWhite,
+      gold: Icons.BattlesGold,
     },
   },
   // {
