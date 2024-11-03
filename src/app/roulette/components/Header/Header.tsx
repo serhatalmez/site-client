@@ -8,9 +8,10 @@ import { Box } from "@/components/Box";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { Divider } from "@/components/ui/divider";
 
 const Header = () => {
-  const { isMobile, getServerTime } = useAppContext();
+  const { isMobile, getServerTime, isSiteLoading } = useAppContext();
   const { startingAt, history, counts } = useRouletteContext();
 
   const shownHistory = isMobile
@@ -53,42 +54,74 @@ const Header = () => {
 
   return (
     <div className="relative mb-8 flex flex-col items-center justify-center gap-2 px-52">
-      <div className="flex items-center justify-center gap-1">
-        {shownHistory.map((entry, index) => (
-          <div
-            key={`entry-${index}`}
-            className={twMerge(
-              "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
-              rollToBgColor(entry),
-              index === history.length - 1 && "brightness-[0.9]",
-            )}
-          >
-            <Image
-              width={isMobile ? 10 : 16}
-              height={isMobile ? 10 : 16}
-              className="inner-image-roulette"
-              src={`/assets/v2/roulette/${rollToColor(
-                entry,
-              ).toLowerCase()}-icon.svg`}
-              alt={`${rollToColor(entry)} circle`}
-            />
-          </div>
-        ))}
+      <div className="flex items-center justify-center p-2 gap-1">
+        {!isSiteLoading && (
+          <>
+            {shownHistory.map((entry, index) => (
+              <div
+                key={`entry-${index}`}
+                className={twMerge(
+                  "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
+                  rollToBgColor(entry),
+                  index === history.length - 1 && "brightness-[0.9]",
+                )}
+              >
+                <Image
+                  width={isMobile ? 10 : 16}
+                  height={isMobile ? 10 : 16}
+                  className="inner-image-roulette"
+                  src={`/assets/v2/roulette/${rollToColor(
+                    entry,
+                  ).toLowerCase()}-icon.svg`}
+                  alt={`${rollToColor(entry)} circle`}
+                />
+              </div>
+            ))}
+          </>
+        )}
+        {isSiteLoading && (
+          <>
+            {Array.from({ length: isMobile ? 5 : 10 }).map((_, index) => (
+              <div key={index} className="flex h-8 w-8 items-center justify-center rounded-sm bg-gray-200 animate-pulse">
+                <div className="h-4 w-4 bg-gray-300 rounded-full" />
+              </div>
+            ))}
+          </>
+        )}
       </div>
 
-      <Box className="flex items-center justify-center">
-        {Object.values(ERouletteColors).map((color, index) => (
-          <div key={`count-${index}`} className="bold flex items-center">
-            <span className="color-white text-sm">{counts[color]}</span>
-            <Image
-              width={36}
-              height={20}
-              src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-count.svg`}
-              alt={`${color.toLocaleLowerCase()} count`}
-              className="h-[20px]"
-            />
-          </div>
-        ))}
+      <Box className={twMerge("flex items-center justify-center bg-dark-secondary border border-gray-17 rounded-md py-2",
+        isSiteLoading && "bg-gray-200 animate-pulse"
+      )
+      }>
+        {!isSiteLoading ? (
+          <>
+            {Object.values(ERouletteColors).map((color, index) => (
+              <div key={`count-${index}`} className={(twMerge(
+                "w-full bold flex justify-center items-center gap-1 px-2",
+                index === 0 && "border-r-gray-21 border-r-2",
+                index === 2 && "border-l-gray-21 border-l-2",
+              ))}>
+                <span className="color-white text-sm">{counts[color]}</span>
+                <Image
+                  width={16}
+                  height={16}
+                  src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-count.svg`}
+                  alt={`${color.toLocaleLowerCase()} count`}
+                  className="h-[20px]"
+                />
+              </div>
+            ))}
+          </>
+        ) : (
+          <>
+            {Array.from({ length: 3 }).map((_, index) => (
+              <div key={index} className="w-full bold flex justify-center items-center gap-1 px-2">
+                <div className="h-4 w-4 bg-gray-300 rounded-full" />
+              </div>
+            ))}
+          </>
+        )}
       </Box>
 
       <div className="relative mt-8 w-full">

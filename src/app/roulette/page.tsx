@@ -17,7 +17,7 @@ import {
 import { useSocketContext } from "@/contexts/SocketContext";
 
 const Roulette = () => {
-  const { isMobile } = useAppContext();
+  const { isMobile, isSiteLoading } = useAppContext();
   const { socket } = useSocketContext();
 
   const { betAmount, setBetAmount } = useRouletteContext();

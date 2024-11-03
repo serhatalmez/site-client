@@ -125,7 +125,7 @@ const BetContainer = () => {
                 )}
               </Button>
 
-              {!isMobile && (
+              {(!isMobile && !isSiteLoading) && (
                 <div
                   className="mt-12 w-full px-2"
                   key={`bets-container-${lowerColor}`}
@@ -163,7 +163,7 @@ const BetContainer = () => {
 
                   <div className="bets">
                     {getBetsWithColor(color).length === 0 &&
-                      round.state === "PREPARATION" && <Loader />}
+                      (round.state === "PREPARATION" && !isSiteLoading) && <Loader />}
 
                     {getBetsWithColor(color).map((bet) => (
                       <BetItem
