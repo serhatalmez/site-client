@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 
 interface RakebackSectionProps {
   handleViewRakeCase: () => void;
+  value: number;
 }
 
 const RakebackSection: React.FC<RakebackSectionProps> = ({
   handleViewRakeCase,
+  value,
 }) => {
   return (
     <div className="relative order-1 h-[250px] w-[1464px] flex-none self-stretch overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] backdrop-blur">
@@ -82,7 +84,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
             <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]" />
             <div className="absolute inset-[3px] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C] shadow-[inset_0px_2px_1.5px_rgba(231,176,60,0.78)]" />
           </div>
-          <span className="text-2xl font-bold text-[#F5BE39]">25,421</span>
+          <span className="text-2xl font-bold text-[#F5BE39]">{value}</span>
         </div>
       </div>
     </div>

@@ -8,9 +8,9 @@ import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import CaseDisplay from "./components/CaseDisplay";
 import CreatorProgramFooter from "./components/creator";
 import ProgressBar from "./components/progressbar";
-import RakebackSection from "./components/rakecase";
-import InfoDivider from "./components/infodivider";
-import RankLevels from "./components/ranklevels";
+import InfoDivider from "./components/infoDivider";
+import RakebackSection from "./components/rakeCase";
+import RankLevels from "./components/rankLevels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
@@ -52,6 +52,7 @@ const Rewards = () => {
   const [progressRank, setProgressRank] = useState(0);
   const [nextTierXp, setNextTierXp] = useState(0);
   const [checkReload, setCheckReload] = useState(true);
+  const [rakeValue, setRakeValue] = useState(0);
 
   useMemo(() => {
     if (me && !rankInitialized.current && checkReload) {
@@ -80,9 +81,9 @@ const Rewards = () => {
   const handlefetchRakeCaseForUser = async () => {
     const response = await fetchRakeCaseForUser();
     if (response.success) {
-      const { time } = response.data;
+      const rakeValue = response.data.rakeCase.price;
       setRakebackOpened(true);
-      setRakeBackTimerMS(time);
+      setRakeValue(rakeValue);
     }
   };
 
@@ -138,7 +139,10 @@ const Rewards = () => {
         </div>
       </div>
       <div className="h-8" />
-      <RakebackSection handleViewRakeCase={handleViewRakeCase} />
+      <RakebackSection
+        handleViewRakeCase={handleViewRakeCase}
+        value={rakeValue}
+      />
       <InfoDivider />
 
       <RankLevels
