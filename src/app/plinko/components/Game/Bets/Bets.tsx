@@ -19,11 +19,11 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
     usePlinkoContext();
   const { isSiteLoading } = useAppContext();
   return (
-    <div className="w-full flex flex-col rounded-xl bg-dark-secondary border border-gray-17 rounded-xl px-3 py-4 gap-4">
+    <div className="w-full flex flex-col bg-dark-secondary border border-gray-17 rounded-xl px-3 py-4 gap-4">
       <div className="w-full px-1">
         <Button
           onClick={placeBet}
-          variant={"default"}
+          variant={isSiteLoading ? "skeleton" : "default"}
           size={"sm"}
           disabled={!betAmount || betAmount <= 0}
         >

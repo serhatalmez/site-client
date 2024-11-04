@@ -12,6 +12,7 @@ import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
+import { twMerge } from "tailwind-merge";
 
 const ratio = 1.5;
 
@@ -26,7 +27,7 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const { fontFamily, playSound } = useAppContext();
+  const { fontFamily, playSound, isSiteLoading } = useAppContext();
   const {
     placeBet,
     bet,
@@ -170,7 +171,7 @@ const Screen = () => {
         renderRef.current.textures = {};
       }
     };
-  }, [engine, rows, payouts, maxWidth, fontFamily]);
+  }, [engine, rows, payouts, maxWidth, fontFamily, isSiteLoading]);
 
   useEffect(() => {
     const modeMultipliers = multipliers[mode][rows];
@@ -418,41 +419,46 @@ const Screen = () => {
 
   return (
     <div className="w-full flex flex-col justify-center items-center gap-8 relative rounded-xl h-[80vh] p-4">
-      <div className="w-full h-full relative flex flex-col items-center justify-center bg-dark-secondary border border-gray-17 rounded-xl gap-4">
-        <div className="absolute top-0 right-0 fle-col items-end p-3">
-          {userHistory.map((round, index) => {
-            const texture = createPayoutTexture(
-              round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
-              75,
-              37.5,
-              plinkoPayoutToColor(round.multiplier ?? 1, 1),
-              plinkoPayoutToColor(round.multiplier ?? 1, 0),
-              fontFamily,
-            );
+      <div className={twMerge("w-full h-full relative flex flex-col items-center justify-center bg-dark-secondary border border-gray-17 rounded-xl gap-4",
+        isSiteLoading && "animate-pulse !bg-skeleton-gray"
+      )}>
+        {!isSiteLoading && (
+          <>
+            <div className="absolute top-0 right-0 fle-col items-end p-3">
+              {userHistory.map((round, index) => {
+                const texture = createPayoutTexture(
+                  round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
+                  75,
+                  37.5,
+                  plinkoPayoutToColor(round.multiplier ?? 1, 1),
+                  plinkoPayoutToColor(round.multiplier ?? 1, 0),
+                  fontFamily,
+                );
 
-            return (
-              <Image
-                width={56.25}
-                height={28.125}
-                key={index}
-                src={texture}
-                alt={`Payout: ${round.multiplier}`}
-                className="mb-2"
+                return (
+                  <Image
+                    width={56.25}
+                    height={28.125}
+                    key={index}
+                    src={texture}
+                    alt={`Payout: ${round.multiplier}`}
+                    className="mb-2"
+                  />
+                );
+              })}
+            </div>
+
+            <div className="absolute top-0 left-0 z-[999] flex gap-3 items-center text-white px-3 py-4">
+              <span className="whitespace-nowrap flex justify-between items-center">Social Balls</span>
+              <Switch
+                checked={socialBalls}
+                onChange={() => setSocialBalls((prev) => !prev)}
               />
-            );
-          })}
-        </div>
+            </div>
 
-        <div className="absolute top-0 left-0 z-[999] flex gap-3 items-center text-white px-3 py-4">
-          <span className="whitespace-nowrap flex justify-between items-center">Social Balls</span>
-          <Switch
-            checked={socialBalls}
-            onChange={() => setSocialBalls((prev) => !prev)}
-          />
-        </div>
-
-        <div ref={sceneRef} />
-
+            <div ref={sceneRef} />
+          </>
+        )}
       </div>
       <Bets placeBet={placeBet} />
     </div>

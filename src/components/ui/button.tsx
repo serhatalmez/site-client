@@ -26,7 +26,7 @@ const buttonVariants = cva(
         red: "border-2 border-white bg-white-card text-black transition-shadow",
         black:
           "border-2 border-[#1F1F1F] bg-[#121212] text-white transition-shadow",
-        skeleton: "!animate-pulse !bg-skeleton-gray !border-none !shadow-none",
+        skeleton: "!animate-pulse !bg-skeleton-gray !border-none !shadow-none text-skeleton-gray",
         betbutton: "bg-gold-main text-primary-foreground font-bold",
       },
       size: {
