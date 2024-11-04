@@ -33,14 +33,6 @@ const items = [
     },
   },
   {
-    title: "Crash",
-    url: "/crash",
-    icon: {
-      white: Icons.CrashWhite,
-      gold: Icons.CrashGold,
-    },
-  },
-  {
     title: "Battles",
     url: "/battles",
     icon: {

@@ -6,8 +6,6 @@ import bj_white from "../assets/icons/bj_white.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip_gold from "../assets/icons/coinflip_gold.svg";
 import coinflip_white from "../assets/icons/coinflip_white.svg";
-import crash_gold from "../assets/icons/crash_gold.svg";
-import crash_white from "../assets/icons/crash_white.svg";
 import deposit from "../assets/icons/deposit.svg";
 import deposit_gold from "../assets/icons/deposit_gold.svg";
 import deposit_white from "../assets/icons/deposit_white.svg";
@@ -56,8 +54,6 @@ const Icons = {
   RouletteGold: roulette_gold,
   UpgraderWhite: upgrader_white,
   UpgraderGold: upgrader_gold,
-  CrashWhite: crash_white,
-  CrashGold: crash_gold,
 };
 
 export { Icons };

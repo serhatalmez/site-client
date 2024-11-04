@@ -46,10 +46,6 @@ const nextConfig = {
         destination: "/roulette",
       },
       {
-        source: "/crash",
-        destination: "/crash",
-      },
-      {
         source: "/upgrader",
         destination: "/upgrader",
       },

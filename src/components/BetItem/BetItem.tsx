@@ -8,7 +8,6 @@ import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
 import type { IRouletteBet } from "@/contexts/RouletteContext/types";
-import type { ICrashBet } from "@/features/crash/types";
 import { commafy } from "@/utils/commafy";
 
 const BetItem = ({
@@ -63,7 +62,7 @@ const BetItem = ({
 };
 
 interface BetItemProps {
-  bet: IRouletteBet | ICrashBet;
+  bet: IRouletteBet;
   mine: boolean;
   finalized: boolean;
   won: boolean;

@@ -29,14 +29,6 @@ In our Plinko game:<br />
 </iframe>',
   },
   {
-    title: "Crash Verifier",
-    description: `Our Crash Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
-When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
-We then wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the Crash Multiplier.<br /><br />`,
-    iframe:
-      "<iframe src='https://codepen.io/zntj/embed/jOgBwZq?default-tab=js%2Cresult&theme-id=dark'></iframe>",
-  },
-  {
     title: "Cases Verifier",
     description: `Our Case Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
 When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
