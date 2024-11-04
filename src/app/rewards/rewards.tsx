@@ -5,12 +5,12 @@ import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
-import CaseDisplay from "./components/CaseDisplay";
-import CreatorProgramFooter from "./components/creator";
-import ProgressBar from "./components/progressbar";
-import InfoDivider from "./components/infoDivider";
-import RakebackSection from "./components/rakeCase";
-import RankLevels from "./components/rankLevels";
+import CaseDisplay from "@/app/rewards/components/CaseDisplay";
+import CreatorProgramFooter from "@/app/rewards/components/creator";
+import ProgressBar from "@/app/rewards/components/progressbar";
+import InfoDivider from "@/app/rewards/components/infoDivider";
+import RakebackSection from "@/app/rewards/components/rakeCase";
+import RankLevels from "@/app/rewards/components/rankLevels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
