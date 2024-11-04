@@ -1,6 +1,3 @@
-/* eslint-disable react/jsx-no-comment-textnodes */
-import "@/app/footer/page.scss";
-
 import Image from "next/image";
 import React from "react";
 
@@ -35,15 +32,15 @@ function Footer() {
               <p>©️ All rights reserved.</p>
             </div>
           </div>
-          <div className="flex w-auto gap-24">
+          <div className="flex w-auto gap-24 z-50">
             <div className="flex h-[150px] w-[120px] flex-col gap-2">
               <div className="font-sm font-normal">// LINKS</div>
               <div className="flex flex-col gap-1 font-normal text-white">
-                <a href="https://csgold.bet/affiliates">Affiliates</a>
-                <a href="https://csgold.bet/rewards">Rewards</a>
-                <a href="https://csgold.bet/provably-fair">Provably Fair</a>
-                <a href="https://csgold.bet/tos">TOS</a>
-                <a href="https://csgold.bet/faq">FAQ</a>
+                <a href="/affiliates">Affiliates</a>
+                <a href="/rewards">Rewards</a>
+                <a href="/provably-fair">Provably Fair</a>
+                <a href="/tos">TOS</a>
+                <a href="/faq">FAQ</a>
               </div>
             </div>
             <div className="flex h-[150px] w-[120px] flex-col gap-2">

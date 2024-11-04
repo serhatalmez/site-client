@@ -25,8 +25,12 @@ import sidebar from "../assets/icons/sidebar.svg";
 import upgrader_gold from "../assets/icons/upgrader_gold.svg";
 import upgrader_white from "../assets/icons/upgrader_white.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+import info from "../assets/icons/faq/info.svg";
+import chevron from "../assets/icons/faq/chevron.svg";
 
 const Icons = {
+  Info: info,
+  Chevron: chevron,
   Deposit: deposit,
   Withdraw: withdraw,
   Coin: coin,
