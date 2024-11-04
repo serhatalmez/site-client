@@ -1,5 +1,3 @@
-import "@/app/plinko/components/Game/Screen/Screen.scss";
-
 import Matter from "matter-js";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
@@ -121,7 +119,7 @@ const Screen = () => {
               restitution: 1,
               friction: 0,
               label: `peg-${row}-${col}`,
-              render: { fillStyle: "#9999BB" },
+              render: { fillStyle: "#FFF" },
               collisionFilter: {
                 mask: 1,
               },
@@ -419,9 +417,9 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="scoped-class-pages-games-plinko-screen">
-      <div className="plinko-game-box">
-        <div className="user-history">
+    <div className="w-full flex flex-col justify-center items-center gap-8 relative rounded-xl h-[80vh] p-4">
+      <div className="w-full h-full relative flex flex-col items-center justify-center bg-dark-secondary border border-gray-17 rounded-xl gap-4">
+        <div className="absolute top-0 right-0 fle-col items-end p-3">
           {userHistory.map((round, index) => {
             const texture = createPayoutTexture(
               round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
@@ -439,13 +437,14 @@ const Screen = () => {
                 key={index}
                 src={texture}
                 alt={`Payout: ${round.multiplier}`}
+                className="mb-2"
               />
             );
           })}
         </div>
 
-        <div className="toggle-social-balls">
-          <span className="social-balls-label">Social Balls</span>
+        <div className="absolute top-0 left-0 z-[999] flex gap-3 items-center text-white px-3 py-4">
+          <span className="whitespace-nowrap flex justify-between items-center">Social Balls</span>
           <Switch
             checked={socialBalls}
             onChange={() => setSocialBalls((prev) => !prev)}
@@ -454,11 +453,8 @@ const Screen = () => {
 
         <div ref={sceneRef} />
 
-        <Bets placeBet={placeBet} />
       </div>
-      <div className="history">
-        <History />
-      </div>
+      <Bets placeBet={placeBet} />
     </div>
   );
 };

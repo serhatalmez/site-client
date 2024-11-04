@@ -1,9 +1,6 @@
 "use client";
 
-import "@/app/plinko/page.scss";
-
 import { useEffect } from "react";
-
 import { Game } from "@/app/plinko/components/Game";
 import { History } from "@/app/plinko/components/History";
 import { useAppContext } from "@/contexts/AppContext";
@@ -19,7 +16,7 @@ const Plinko = () => {
 
   return (
     <PlinkoContextProvider>
-      <div className="scoped-class-games-plinko">
+      <div className="pt-8 flex items-center justify-center gap-5">
         <Game />
       </div>
 

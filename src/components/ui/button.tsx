@@ -17,7 +17,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+          "border border-input !text-white/50 bg-background",
         secondary:
           "border-1 border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:text-white",
         ghost: "hover:bg-accent hover:text-accent-foreground",
@@ -27,10 +27,12 @@ const buttonVariants = cva(
         black:
           "border-2 border-[#1F1F1F] bg-[#121212] text-white transition-shadow",
         skeleton: "!animate-pulse !bg-skeleton-gray !border-none !shadow-none",
+        betbutton: "bg-gold-main text-primary-foreground font-bold",
       },
       size: {
         default: "h-10 p-2",
         sm: "h-9 px-3",
+        md: "h-10 px-4",
         lg: "h-10 px-8",
         icon: "aspect-square h-10",
         "sm-icon": "aspect-square h-9 text-sm",

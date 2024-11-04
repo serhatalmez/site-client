@@ -22,6 +22,7 @@ const BetInput = ({
   onBetAmountChange,
   risk,
   onRiskChange,
+  className = "",
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
 
@@ -166,7 +167,9 @@ const BetInput = ({
 
   return (
     <Box className={twMerge("flex rounded-[10px] border-gray-17 p-1",
-      isSiteLoading && "!animate-pulse !bg-skeleton-gray min-h-[48px]")}
+      isSiteLoading && "!animate-pulse !bg-skeleton-gray min-h-[48px]",
+      className && className
+    )}
     >
       {!isSiteLoading && (
         <>
@@ -384,6 +387,7 @@ interface BetInputProps {
   onBetAmountChange: (amount: number) => void;
   risk?: "low" | "medium" | "high";
   onRiskChange?: (risk: "low" | "medium" | "high") => void;
+  className?: string;
 }
 
 export { BetInput };
