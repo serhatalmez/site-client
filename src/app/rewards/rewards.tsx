@@ -1,19 +1,16 @@
-/* eslint-disable react/no-unescaped-entities */
-/* eslint-disable react-hooks/rules-of-hooks */
-
 "use client";
 
-import "@/app/rewards/page.scss";
-
-import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { FaInstagram, FaTiktok, FaYoutube } from "react-icons/fa";
-
-import { Button } from "@/components/Button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
+import CaseDisplay from "./components/CaseDisplay";
+import CreatorProgramFooter from "./components/creator";
+import ProgressBar from "./components/progressbar";
+import RakebackSection from "./components/rakecase";
+import InfoDivider from "./components/infodivider";
+import RankLevels from "./components/ranklevels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
@@ -26,7 +23,7 @@ const Rewards = () => {
     fetchRankcaseForUser,
   } = useRewardContext();
 
-  const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
+  const [rakebackTimerMS, setRakeBackTimerMS] = useState(0);
   const TWENTY_FOUR_HOURS_IN_SECONDS = 24 * 60 * 60;
   const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
   const remainingSeconds = Math.max(
@@ -35,7 +32,6 @@ const Rewards = () => {
   );
   const timeLeftRake = remainingSeconds;
 
-  // const rankCaseTimer = useTimer(89400);
   const { toggleModal } = useModalContext();
   const rankInitialized = useRef(false);
 
@@ -48,17 +44,26 @@ const Rewards = () => {
     "emperor",
   ];
 
-  const [selectedRank, setSelectedRank] = useState("gladiator");
+  const [selectedRank, setSelectedRank] = useState<
+    "gladiator" | "archer" | "centurion" | "senator" | "amethyst" | "emperor"
+  >("gladiator");
   const [currentRank, setCurrentRank] = useState("gladiator");
   const [nextRank, setNextRank] = useState("archer");
   const [progressRank, setProgressRank] = useState(0);
   const [nextTierXp, setNextTierXp] = useState(0);
   const [checkReload, setCheckReload] = useState(true);
 
-  // Initial setup of rank data
   useMemo(() => {
     if (me && !rankInitialized.current && checkReload) {
-      setSelectedRank(me.currentLevel.Tier.toLowerCase());
+      setSelectedRank(
+        me.currentLevel.Tier.toLowerCase() as
+          | "gladiator"
+          | "archer"
+          | "centurion"
+          | "senator"
+          | "amethyst"
+          | "emperor",
+      );
       setCurrentRank(me.currentLevel.Tier.toLowerCase());
       setNextRank(me.nextTier.Tier.toLowerCase());
       setProgressRank(parseFloat(((me.xp / me.nextTier.XP) * 100).toFixed(2)));
@@ -70,7 +75,6 @@ const Rewards = () => {
 
   useEffect(() => {
     handlefetchRakeCaseForUser();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handlefetchRakeCaseForUser = async () => {
@@ -95,63 +99,28 @@ const Rewards = () => {
     });
   };
 
-  const ProgressBar = ({
-    progress,
-    currentRank,
-    nextRank,
-  }: {
-    progress: number;
-    currentRank: string;
-    nextRank: string;
-  }) => (
-    <div className="progress-container">
-      <div className="rank-icon">
-        <Image
-          src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${currentRank.toLocaleLowerCase()}.png`}
-          alt={currentRank}
-          width={42}
-          height={42}
-        />
-      </div>
-      <div className="progress-bar">
-        <div className="progress" style={{ width: `${progress}%` }} />
-        <div
-          className="progress-indicator"
-          style={{ left: `calc(${progress}% - 1px)` }}
-        />
-      </div>
-      <div className="rank-icon">
-        <Image
-          src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${nextRank.toLocaleLowerCase()}.png`}
-          alt={nextRank}
-          width={42}
-          height={42}
-        />
-      </div>
-    </div>
-  );
-
-  const rankToNumber = (rank: string) => {
-    switch (rank) {
-      case "gladiator":
-        return 126;
-      case "archer":
-        return 127;
-      case "centurion":
-        return 128;
-      case "senator":
-        return 129;
-      case "amethyst":
-        return 130;
-      case "emperor":
-        return 131;
-      default:
-        return 0;
-    }
+  const rankToNumber = (rank: keyof typeof rankMap) => {
+    const rankMap = {
+      gladiator: 60,
+      archer: 61,
+      centurion: 62,
+      senator: 63,
+      amethyst: 64,
+      emperor: 65,
+    };
+    return rankMap[rank] || 0;
   };
 
-  const handleRankSelect = (rank: string) => {
-    setSelectedRank(rank);
+  const handleRankSelect = (level: string) => {
+    setSelectedRank(
+      level as
+        | "gladiator"
+        | "archer"
+        | "centurion"
+        | "senator"
+        | "amethyst"
+        | "emperor",
+    );
   };
 
   const isSelectedRankHigher = (selected: string, current: string) => {
@@ -162,150 +131,50 @@ const Rewards = () => {
   };
 
   return (
-    <div className="scoped-class-pages-rewards">
-      <div className="header">
-        <div className="gradient-bg" />
-        <Image
-          src="/assets/img/rewards/header-icon.svg"
-          alt="Rewards"
-          width={42}
-          height={42}
-        />
-        <span className="subtitle">EXPLORE OUR</span>
-        <span className="title">EXCLUSIVE VIP REWARDS</span>
-      </div>
-
-      <div className="rakeback">
-        <Image
-          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png"
-          alt="Rakeback Case"
-          width={300}
-          height={200}
-        />
-
-        <div className="content">
-          <h3 className="title">DAILY RAKEBACK CASE</h3>
-          <p className="description">
-            This case is openable for free every 24 hours. Make sure to visit
-            everyday so you don't miss it.
-          </p>
-
-          <div className="buttons">
-            <Button type="primary" onClick={handleViewRakeCase}>
-              OPEN CASE{" "}
-            </Button>
-          </div>
-        </div>
-
-        <Image
-          src="/assets/img/rewards/rakeback-char.png"
-          alt="Rakeback Char"
-          className="rakeback-char"
-          width={420}
-          height={240}
-        />
-      </div>
-
-      <div className="info-divider">
-        <div className="gradient-bg" />
-        <p>
-          Climb up our <span className="gold">CSGOLD VIP Ranks</span> & increase
-          your <span className="gold">VIP Benefits</span>
-        </p>
-      </div>
-
-      <div className="levels">
-        {levels.map((level) => (
-          <div
-            key={level}
-            className={`level ${
-              level === selectedRank.toLowerCase() ? "active" : ""
-            }`}
-            onClick={() => handleRankSelect(level)}
-          >
-            <Image
-              src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${level}.png`}
-              alt={level}
-              width={52}
-              height={46}
-            />
-            <span className="level-text">{level.toUpperCase()}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="reward">
-        <Image
-          src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${selectedRank}-case.png`}
-          alt={`${selectedRank} Case`}
-          width={300}
-          height={200}
-        />
-
-        <div className="content">
-          <h3 className="title">{selectedRank.toUpperCase()} CASE</h3>
-          <p className="description">
-            This case is openable for free every 24 hours. Make sure to visit
-            everyday so you don't miss it.
-          </p>
-
-          <div className="buttons">
-            <Button
-              type={
-                /* isSelectedRankHigher(selectedRank, currentRank)
-                  ? "secondary"
-                  :  */ "primary"
-              }
-              // disabled={isSelectedRankHigher(selectedRank, currentRank) && true}
-              onClick={handleViewRankCase}
-              className="primary-button"
-            >
-              {isSelectedRankHigher(selectedRank, currentRank)
-                ? "LOCKED"
-                : "OPEN RANK CASE"}
-            </Button>{" "}
-          </div>
+    <div className="px-5 py-12 md:px-32 md:py-12">
+      <div className="flex w-full rounded-xl border border-dashed border-[#F5BE39] p-3.5">
+        <div className="relative flex h-40 w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800 md:h-48">
+          <div className="absolute inset-0 bg-[url('/assets/img/rewards/vipbanner.png')] bg-cover bg-center bg-no-repeat" />
         </div>
       </div>
+      <div className="h-8" />
+      <RakebackSection handleViewRakeCase={handleViewRakeCase} />
+      <InfoDivider />
 
-      <div className="rank-progress">
+      <RankLevels
+        selectedRank={selectedRank}
+        onRankSelect={handleRankSelect}
+        levels={levels}
+      />
+
+      <CaseDisplay
+        selectedRank={selectedRank}
+        currentRank={currentRank}
+        handleViewRankCase={handleViewRankCase}
+        isSelectedRankHigher={isSelectedRankHigher}
+      />
+
+      <div className="mt-5 rounded-lg p-3">
         <ProgressBar
           progress={progressRank}
           currentRank={currentRank}
           nextRank={nextRank}
         />
-        <div className="rank-info">
-          <span className="current-rank">
+        <div className="mt-3 flex flex-col items-center justify-between text-xs uppercase md:flex-row">
+          <span className="mb-2 font-black text-gray-400 md:mb-0">
             CURRENT RANK:{" "}
-            <span style={{ color: "white" }}>{currentRank.toUpperCase()}</span>
+            <span className="text-white">{currentRank.toUpperCase()}</span>
           </span>
-          <span className="xp-needed">
-            <span style={{ color: "#F6C358" }}>{nextTierXp} XP </span> MORE
-            UNTIL{" "}
-            <span style={{ color: "#3CF3B1" }}>{nextRank.toUpperCase()} </span>
+          <span>
+            <span className="text-yellow-400">{nextTierXp} XP </span>
+            <span className="text-white">MORE UNTIL </span>
+            <span className="text-emerald-400">{nextRank.toUpperCase()} </span>
           </span>
         </div>
       </div>
 
-      <div className="creator-program-footer">
-        <h3 className="title">CREATOR PROGRAM</h3>
-        <p className="description">
-          Want to get rewarded for sharing clips of your funny moments or
-          amazing wins? Learn more by joining our creator discord
-        </p>
-
-        <Button type="white">JOIN NOW</Button>
-
-        <div className="socials">
-          <p>Supported socials:</p>
-
-          <FaInstagram />
-          <FaTiktok />
-          <FaYoutube />
-        </div>
-      </div>
+      <CreatorProgramFooter />
     </div>
   );
 };
-
 export default Rewards;
