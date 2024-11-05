@@ -138,7 +138,9 @@ const Cashier = () => {
                         description={"Skinsback"}
                         multiplier={1}
                         color="#FFFFFF"
-                        disabled={false}
+                        disabled={method.disabledCashierMethods.includes(
+                          data.CASHIER?.type
+                        )}
                         onClick={() => handleSkinsProvider(method)}
                       />
                     );
