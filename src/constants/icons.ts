@@ -1,11 +1,11 @@
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
-import chevron from "../assets/icons/chevron.svg";
+//import chevron from "../assets/icons/chevron.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
 import deposit from "../assets/icons/deposit.svg";
-import info from "../assets/icons/info.svg";
+//import info from "../assets/icons/info.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import link from "../assets/icons/link_white.svg";
 import plinko from "../assets/icons/plinko.svg";
@@ -16,8 +16,8 @@ import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 
 const Icons = {
-  Info: info,
-  Chevron: chevron,
+  // Info: info,
+  //Chevron: chevron,
   Deposit: deposit,
   Withdraw: withdraw,
   Coin: coin,

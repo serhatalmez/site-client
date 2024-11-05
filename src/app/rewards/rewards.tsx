@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import CaseDisplay from "@/app/rewards/components/CaseDisplay";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
@@ -73,21 +79,20 @@ const Rewards = () => {
       rankInitialized.current = true;
       setCheckReload(false);
     }
-  }, [me]);
+  }, [checkReload, me]);
 
-  useEffect(() => {
-    handlefetchRakeCaseForUser();
-  }, []);
-
-  const handlefetchRakeCaseForUser = async () => {
+  const handlefetchRakeCaseForUser = useCallback(async () => {
     const response = await fetchRakeCaseForUser();
     if (response.success) {
       const rakeValue = response.data.rakeCase.price;
       setRakebackOpened(true);
       setRakeValue(rakeValue);
     }
-  };
+  }, [fetchRakeCaseForUser]);
 
+  useEffect(() => {
+    handlefetchRakeCaseForUser();
+  }, [handlefetchRakeCaseForUser]);
   const handleViewRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
     toggleModal(EModalType.OPEN_REWARD_CASE, "open", { response });
@@ -136,12 +141,13 @@ const Rewards = () => {
     <div className="px-5 py-12 md:px-32 md:py-12">
       <div className="flex w-full rounded-xl border border-dashed border-[#F5BE39] p-3.5">
         <div className="relative flex h-40 w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800 md:h-48">
-          <div className="absolute inset-0 bg-[url('/assets/img/rewards/vipbanner.png')] bg-cover bg-center bg-no-repeat" />
+          <div className="absolute inset-0 bg-[url('https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp')] bg-cover bg-center bg-no-repeat" />
         </div>
       </div>
       <div className="h-8" />
       <RakebackSection
         handleViewRakeCase={handleViewRakeCase}
+        handleOpenRakeCase={handleViewRankCase}
         value={rakeValue}
       />
       <InfoDivider />
@@ -151,6 +157,7 @@ const Rewards = () => {
         onRankSelect={handleRankSelect}
         levels={levels}
       />
+      <div className="h-8" />
 
       <CaseDisplay
         selectedRank={selectedRank}
