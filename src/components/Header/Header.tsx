@@ -43,7 +43,7 @@ const Header = () => {
   };
 
   return (
-    <header className="flex h-[80px]">
+    <header className="flex h-[60px]">
       <div
         className={
           "relative flex w-full items-center justify-between px-6 lg:hidden"
@@ -90,10 +90,10 @@ const Header = () => {
         <div className="flex size-full items-center justify-between border-b border-gray-secondary pl-12">
           <LogoArea />
           {me && (
-            <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-4">
-              <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-2">
+            <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+              <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                 <Icons.Coin />
-                <span className="ml-1.5 mr-3 text-sm text-gold-main">
+                <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
                   {commafy(me.wallet?.balance)}
                 </span>
                 <Button

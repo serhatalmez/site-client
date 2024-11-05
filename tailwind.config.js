@@ -73,7 +73,9 @@ module.exports = {
       },
       boxShadow: {
         gold: "inset 0px -3px 0px 0px #C7900A",
+        "gold-reverse": "inset 0px 0px 0px 0px #C7900A",
         deposit: "inset 0px -3px 0px 0px #51d600",
+        "deposit-reverse": "inset 0px 0px 0px 0px #51d600",
         "black-card": "0px 8px 0px 0px #0F0F0F",
         "red-card": "0px 6px 0px 0px #B8B8B8",
       },
