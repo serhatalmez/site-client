@@ -70,9 +70,7 @@ const Header = () => {
                   width={isMobile ? 10 : 16}
                   height={isMobile ? 10 : 16}
                   className="inner-image-roulette"
-                  src={`/assets/v2/roulette/${rollToColor(
-                    entry,
-                  ).toLowerCase()}-icon.svg`}
+                  src={`/assets/v2/roulette/${rollToColor(entry).toLowerCase()}.svg`}
                   alt={`${rollToColor(entry)} circle`}
                 />
               </div>
@@ -106,7 +104,7 @@ const Header = () => {
                 <Image
                   width={16}
                   height={16}
-                  src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-count.svg`}
+                  src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-counter.svg`}
                   alt={`${color.toLocaleLowerCase()} count`}
                   className="h-[20px]"
                 />
