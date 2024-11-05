@@ -103,7 +103,9 @@ const Game = () => {
                   key={`spinner-el${number}`}
                   className={twMerge(
                     "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
-                    isSiteLoading ? "animate-pulse bg-skeleton-gray border-gray-17" : numberToBgColor(number),
+                    isSiteLoading
+                      ? "animate-pulse border-gray-17 bg-skeleton-gray"
+                      : numberToBgColor(number),
                   )}
                 >
                   {!isSiteLoading && (
@@ -112,7 +114,9 @@ const Game = () => {
                       height={48}
                       src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
                       alt={`${numberToColor(number)} inner`}
-                      className={"absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2"}
+                      className={
+                        "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2"
+                      }
                     />
                   )}
                 </div>
@@ -124,8 +128,8 @@ const Game = () => {
 
       <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
-      <div className="absolute left-1/2 transform h-1/2 top-0 -translate-x-1/2 w-1 z-100 rounded-md bg-gradient-to-b from-primary to-primary shadow-[0px 0px 10px rgba(0,0,0,0.5)]" />
-      <div className={`absolute left-1/2 transform -translate-x-1/2 scale-y-150 top-0 z-100 border-[14px] border-l-transparent border-r-transparent border-b-transparent border-t-primary shadow-dark`} />
+      <div className="z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute left-1/2 top-0 h-1/2 w-1 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary" />
+      <div className="z-100 shadow-dark absolute left-1/2 top-0 translate-x-1/2 scale-y-150 border-[14px] border-x-transparent border-b-transparent border-t-primary" />
     </div>
   );
 };
