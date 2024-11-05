@@ -1,5 +1,7 @@
 "use client";
 
+import { twMerge } from "tailwind-merge";
+
 import {
   Sidebar,
   SidebarContent,
@@ -19,26 +21,17 @@ const items = [
   {
     title: "Roulette",
     url: "/roulette",
-    icon: {
-      white: Icons.RouletteWhite,
-      gold: Icons.RouletteGold,
-    },
+    icon: Icons.Roulette,
   },
   {
     title: "Plinko",
     url: "/plinko",
-    icon: {
-      white: Icons.PlinkoWhite,
-      gold: Icons.PlinkoGold,
-    },
+    icon: Icons.Plinko,
   },
   {
     title: "Battles",
     url: "/battles",
-    icon: {
-      white: Icons.BattlesWhite,
-      gold: Icons.BattlesGold,
-    },
+    icon: Icons.Battles,
   },
   // {
   //   title: "Poker",
@@ -54,38 +47,39 @@ const divided_items = [
   {
     title: "Affiliates",
     url: "/affiliates",
-    icon: {
-      white: Icons.LinkWhite,
-      gold: Icons.LinkGold,
-    },
+    icon: Icons.Link,
   },
   {
     title: "Rewards",
     url: "/rewards",
-    icon: {
-      white: Icons.RewardsWhite,
-      gold: Icons.RewardsGold,
-    },
+    icon: Icons.Rewards,
   },
   {
     title: "Leaderboard",
     url: "/leaderboard",
-    icon: {
-      white: Icons.LeaderboardWhite,
-      gold: Icons.LeaderboardGold,
-    },
+    icon: Icons.Leaderboard,
   },
 ];
 
 export function AppSidebar() {
   return (
-    <Sidebar className="border-gray-secondary" collapsible="icon">
-      <SidebarHeader className="flex h-[80px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-4">
+    <Sidebar
+      className="overflow-hidden !border-gray-secondary"
+      collapsible="icon"
+    >
+      <SidebarHeader
+        className={twMerge(
+          "flex h-[80px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-4",
+          "group-data-[collapsible=icon]:px-1",
+        )}
+      >
         <SidebarTrigger />
         <div className="flex w-full justify-between gap-1.5">
-          <Button variant="secondary">Events</Button>
           <Button className="w-full" shadows="gold" variant="sprite">
             Games
+          </Button>
+          <Button className="hover:bg-gray-secondary/40" variant="secondary">
+            Events
           </Button>
         </div>
       </SidebarHeader>
@@ -95,10 +89,15 @@ export function AppSidebar() {
             {items.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild size="lg">
-                  <a href={item.url}>
-                    <item.icon.white />
+                  <a
+                    href={item.url}
+                    className="group-data-[collapsible=icon]:justify-center"
+                  >
+                    <item.icon />
 
-                    <span>{item.title}</span>
+                    <span className="group-data-[collapsible=icon]:hidden">
+                      {item.title}
+                    </span>
                   </a>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -109,11 +108,15 @@ export function AppSidebar() {
             {divided_items.map((item) => (
               <SidebarMenuItem key={item.title}>
                 <SidebarMenuButton asChild size="lg">
-                  <a href={item.url}>
-                    <div className="flex size-6 items-center justify-center">
-                      <item.icon.white />
-                    </div>
-                    <span>{item.title}</span>
+                  <a
+                    href={item.url}
+                    className="group-data-[collapsible=icon]:justify-center"
+                  >
+                    <item.icon />
+
+                    <span className="group-data-[collapsible=icon]:hidden">
+                      {item.title}
+                    </span>
                   </a>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -121,25 +124,6 @@ export function AppSidebar() {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      {/* <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <a href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent> */}
     </Sidebar>
   );
 }

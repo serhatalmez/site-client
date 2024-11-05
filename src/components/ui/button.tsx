@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors transition-shadow duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -16,18 +16,18 @@ const buttonVariants = cva(
         sprite: "relative z-10 bg-gold-stripe text-primary-foreground",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline:
-          "border border-input !text-white/50 bg-background",
+        outline: "border border-input bg-background !text-white/50",
         secondary:
-          "border-1 border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:text-white",
+          "border border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:text-gold-main",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",
         black:
           "border-2 border-[#1F1F1F] bg-[#121212] text-white transition-shadow",
-        skeleton: "!animate-pulse !bg-skeleton-gray !border-none !shadow-none text-skeleton-gray",
-        betbutton: "bg-gold-main text-primary-foreground font-bold",
+        skeleton:
+          "!animate-pulse !border-none !bg-skeleton-gray text-skeleton-gray !shadow-none",
+        betbutton: "bg-gold-main font-bold text-primary-foreground",
       },
       size: {
         default: "h-10 p-2",
@@ -56,7 +56,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-  VariantProps<typeof buttonVariants> {
+    VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

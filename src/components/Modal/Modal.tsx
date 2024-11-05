@@ -26,7 +26,7 @@ const Modal = ({
           className="flex min-h-screen items-center bg-black/10 px-4 backdrop-blur-sm"
           onClick={onClickOutsideFunction}
         >
-          <DialogPanel className="relative m-auto w-full max-w-[800px] rounded-md bg-[#0A0A0A]">
+          <DialogPanel className="relative m-auto w-full max-w-[800px] rounded-md bg-[#0f0f0f]">
             <div className="flex size-full flex-col">
               {showHeader && (
                 <div className="flex items-center justify-between px-4 pt-4">

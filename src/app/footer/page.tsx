@@ -3,7 +3,7 @@ import React from "react";
 
 function Footer() {
   return (
-    <div className="relative mt-16 flex min-h-72 w-full items-center justify-center bg-gradient-to-b from-[#0A0A0A] to-[#080808] px-16 py-4">
+    <div className="relative mt-16 flex min-h-72 w-full items-center justify-center bg-gradient-to-b from-[#0f0f0f] to-[#0f0f0f] px-16 py-4">
       <div className="absolute z-0 flex size-full items-start justify-center overflow-hidden py-8 opacity-5">
         <Image
           src="/assets/v2/footer-logo.svg"
@@ -13,7 +13,7 @@ function Footer() {
         />
       </div>
       <div className="z-1 absolute flex size-full items-end justify-center overflow-hidden">
-        <div className="h-12 w-full bg-gradient-to-t from-[#080808] to-[#080808]/0" />
+        <div className="h-12 w-full bg-gradient-to-t from-[#0f0f0f] to-[#0f0f0f]/0" />
       </div>
       <div className="z-2 flex h-auto min-h-24 w-full items-center justify-center text-white/50">
         <div className="flex w-full">
@@ -32,7 +32,7 @@ function Footer() {
               <p>©️ All rights reserved.</p>
             </div>
           </div>
-          <div className="flex w-auto gap-24 z-50">
+          <div className="z-50 flex w-auto gap-24">
             <div className="flex h-[150px] w-[120px] flex-col gap-2">
               <div className="font-sm font-normal">// LINKS</div>
               <div className="flex flex-col gap-1 font-normal text-white">

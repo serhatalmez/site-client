@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Box } from "@/components/Box";
 import { Button } from "@/components/ui/button";
@@ -8,7 +9,6 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 
 import { Divider } from "../ui/divider";
-import { twMerge } from "tailwind-merge";
 
 const BetInput = ({
   type,
@@ -166,10 +166,12 @@ const BetInput = ({
   const halfAmount = betAmount / 2;
 
   return (
-    <Box className={twMerge("flex rounded-[10px] border-gray-17 p-1",
-      isSiteLoading && "!animate-pulse !bg-skeleton-gray min-h-[48px]",
-      className && className
-    )}
+    <Box
+      className={twMerge(
+        "flex rounded-[10px] border-gray-17 p-1",
+        isSiteLoading && "min-h-[48px] !animate-pulse !bg-skeleton-gray",
+        className && className,
+      )}
     >
       {!isSiteLoading && (
         <>
@@ -206,8 +208,9 @@ const BetInput = ({
                     variant="secondary"
                     onClick={() => {
                       setAmount(
-                        (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
-                        100,
+                        (parseFloat((betAmount * 100).toFixed(2)) +
+                          amount * 100) /
+                          100,
                       );
                     }}
                   >

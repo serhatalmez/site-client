@@ -6,7 +6,7 @@ module.exports = {
     extend: {
       colors: {
         "gold-main": "#F5BA3D",
-        "dark-main": "#080808",
+        "dark-main": "#0a0a0a",
         "dark-secondary": "#0D0D0D",
         "gray-main": "#0F0F0F",
         "gray-secondary": "#141414",
@@ -83,7 +83,7 @@ module.exports = {
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
-          "linear-gradient(90deg, #080808 0%, transparent 100%)",
+          "linear-gradient(90deg, #0A0A0A 0%, transparent 100%)",
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "gold-stripe":
