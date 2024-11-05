@@ -8,7 +8,6 @@ import { Box } from "@/components/Box";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
-import { Divider } from "@/components/ui/divider";
 
 const Header = () => {
   const { isMobile, getServerTime, isSiteLoading } = useAppContext();
@@ -54,7 +53,7 @@ const Header = () => {
 
   return (
     <div className="relative mb-8 flex flex-col items-center justify-center gap-2 px-52">
-      <div className="flex items-center justify-center p-2 gap-1">
+      <div className="flex items-center justify-center gap-1 p-2">
         {!isSiteLoading && (
           <>
             {shownHistory.map((entry, index) => (
@@ -80,26 +79,34 @@ const Header = () => {
         {isSiteLoading && (
           <>
             {Array.from({ length: isMobile ? 5 : 10 }).map((_, index) => (
-              <div key={index} className="flex h-8 w-8 items-center justify-center rounded-sm bg-gray-200 animate-pulse">
-                <div className="h-4 w-4 bg-gray-300 rounded-full" />
+              <div
+                key={index}
+                className="flex size-8 animate-pulse items-center justify-center rounded-sm bg-gray-200"
+              >
+                <div className="size-4 rounded-full bg-gray-300" />
               </div>
             ))}
           </>
         )}
       </div>
 
-      <Box className={twMerge("flex items-center justify-center bg-dark-secondary border border-gray-17 rounded-md py-2",
-        isSiteLoading && "bg-gray-200 animate-pulse"
-      )
-      }>
+      <Box
+        className={twMerge(
+          "flex items-center justify-center rounded-md border border-gray-17 bg-dark-secondary py-2",
+          isSiteLoading && "animate-pulse bg-gray-200",
+        )}
+      >
         {!isSiteLoading ? (
           <>
             {Object.values(ERouletteColors).map((color, index) => (
-              <div key={`count-${index}`} className={(twMerge(
-                "w-full bold flex justify-center items-center gap-1 px-2",
-                index === 0 && "border-r-gray-21 border-r-2",
-                index === 2 && "border-l-gray-21 border-l-2",
-              ))}>
+              <div
+                key={`count-${index}`}
+                className={twMerge(
+                  "bold flex w-full items-center justify-center gap-1 px-2",
+                  index === 0 && "border-r-2 border-r-gray-21",
+                  index === 2 && "border-l-2 border-l-gray-21",
+                )}
+              >
                 <span className="color-white text-sm">{counts[color]}</span>
                 <Image
                   width={16}
@@ -114,8 +121,11 @@ const Header = () => {
         ) : (
           <>
             {Array.from({ length: 3 }).map((_, index) => (
-              <div key={index} className="w-full bold flex justify-center items-center gap-1 px-2">
-                <div className="h-4 w-4 bg-gray-300 rounded-full" />
+              <div
+                key={index}
+                className="bold flex w-full items-center justify-center gap-1 px-2"
+              >
+                <div className="size-4 rounded-full bg-gray-300" />
               </div>
             ))}
           </>

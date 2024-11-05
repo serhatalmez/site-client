@@ -92,7 +92,14 @@ export function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup className="h-auto">
+        <SidebarGroup>
+          {/* <SidebarMenu className="flex flex-row items-center">
+            <LevelArea level={1} size={"sidebar"} className="w-full" />
+            <span className="!w-auto">dog;a</span>
+          </SidebarMenu>
+
+          <SidebarSeparator className="my-4" /> */}
+
           <SidebarMenu>
             {items.map((item) => (
               <SidebarMenuItem key={item.title}>
@@ -106,7 +113,9 @@ export function AppSidebar() {
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
+
           <SidebarSeparator className="my-4" />
+
           <SidebarMenu>
             {divided_items.map((item) => (
               <SidebarMenuItem key={item.title}>

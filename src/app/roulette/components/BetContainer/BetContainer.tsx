@@ -54,17 +54,6 @@ const BetContainer = () => {
       .sort((a, b) => b.amount - a.amount);
   };
 
-  const getBgImageForColor = (color: ERouletteColors) => {
-    switch (color) {
-      case ERouletteColors.GOLD:
-        return "bg-gold-card text-black";
-      case ERouletteColors.RED:
-        return "bg-white-card text-black";
-      case ERouletteColors.BLACK:
-        return "bg-dark-card text-white";
-    }
-  };
-
   const getTextColorForColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
@@ -91,16 +80,20 @@ const BetContainer = () => {
               <Button
                 onClick={() => placeBet(color)}
                 className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4"
-                variant={isSiteLoading ? "skeleton" : color.toLowerCase() as "gold" | "red" | "black"}
+                variant={
+                  isSiteLoading
+                    ? "skeleton"
+                    : (color.toLowerCase() as "gold" | "red" | "black")
+                }
                 {...(round.state !== ERouletteStates.PREPARATION ||
-                  !betAmount ||
-                  betAmount <= 0
+                !betAmount ||
+                betAmount <= 0
                   ? {
-                    disabled: true,
-                  }
+                      disabled: true,
+                    }
                   : {
-                    shadows: color.toLowerCase() as "gold" | "red" | "black",
-                  })}
+                      shadows: color.toLowerCase() as "gold" | "red" | "black",
+                    })}
               >
                 {!isSiteLoading && (
                   <>
@@ -125,7 +118,7 @@ const BetContainer = () => {
                 )}
               </Button>
 
-              {(!isMobile && !isSiteLoading) && (
+              {!isMobile && !isSiteLoading && (
                 <div
                   className="mt-12 w-full px-2"
                   key={`bets-container-${lowerColor}`}
@@ -163,7 +156,8 @@ const BetContainer = () => {
 
                   <div className="bets">
                     {getBetsWithColor(color).length === 0 &&
-                      (round.state === "PREPARATION" && !isSiteLoading) && <Loader />}
+                      round.state === "PREPARATION" &&
+                      !isSiteLoading && <Loader />}
 
                     {getBetsWithColor(color).map((bet) => (
                       <BetItem
@@ -180,7 +174,7 @@ const BetContainer = () => {
                         won={
                           round.state === ERouletteStates.FINISHED
                             ? numberToColor(round.result || 0).toUpperCase() ===
-                            color.toUpperCase()
+                              color.toUpperCase()
                             : false
                         }
                       />

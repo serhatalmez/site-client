@@ -56,7 +56,7 @@ export default function RootLayout({
                         <div className="sticky top-0 z-50">
                           <Header />
                         </div>
-                        <div className="min-h-[calc(100vh-80px)] overflow-auto">
+                        <div className="min-h-[calc(100vh-65px)] overflow-auto">
                           {children}
                         </div>
 
