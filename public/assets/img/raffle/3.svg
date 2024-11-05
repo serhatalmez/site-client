@@ -176,7 +176,7 @@
 <stop offset="1" stop-color="#D77036"/>
 </linearGradient>
 <clipPath id="clip0_3592_114094">
-<rect width="62.8622" height="55.3259" fill="white" transform="translate(74.9346 77.7629)"/>
+<rect width="62.8622" height="55.3259" fill="currentColor" transform="translate(74.9346 77.7629)"/>
 </clipPath>
 </defs>
 </svg>

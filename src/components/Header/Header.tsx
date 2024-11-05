@@ -45,13 +45,15 @@ const Header = () => {
   return (
     <header className="flex h-[80px] bg-dark-main">
       <div
-        className={"relative flex w-full items-center justify-between px-6 lg:hidden"}
+        className={
+          "relative flex w-full items-center justify-between px-6 lg:hidden"
+        }
       >
-        <div className="flex size-8">
+        <div className="flex size-8 md:hidden">
           <SidebarTrigger />
         </div>
         {me && (
-          <div className="align-center absolute left-[50%] flex translate-x-[-50%] justify-center whitespace-nowrap rounded-sm p-2 font-bold">
+          <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
             <Image
               src="/assets/img/app/coin.svg"
               alt="Chips"
@@ -84,7 +86,7 @@ const Header = () => {
         />
       </div>
 
-      <div className="hidden lg:flex size-full flex-col items-center justify-between ">
+      <div className="hidden size-full flex-col items-center justify-between lg:flex">
         <div className="flex size-full items-center justify-between border-b border-gray-secondary pl-12">
           <LogoArea />
           {me && (
