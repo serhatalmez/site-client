@@ -1,16 +1,17 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+
+import CaseDisplay from "@/app/rewards/components/CaseDisplay";
+import CreatorProgramFooter from "@/app/rewards/components/creator";
+import InfoDivider from "@/app/rewards/components/infoDivider";
+import ProgressBar from "@/app/rewards/components/progressbar";
+import RakebackSection from "@/app/rewards/components/rakeCase";
+import RankLevels from "@/app/rewards/components/rankLevels";
 import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
-import CaseDisplay from "@/app/rewards/components/CaseDisplay";
-import CreatorProgramFooter from "@/app/rewards/components/creator";
-import ProgressBar from "@/app/rewards/components/progressbar";
-import InfoDivider from "@/app/rewards/components/infoDivider";
-import RakebackSection from "@/app/rewards/components/rakeCase";
-import RankLevels from "@/app/rewards/components/rankLevels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);

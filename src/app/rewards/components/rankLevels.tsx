@@ -1,5 +1,5 @@
-import React from "react";
 import Image from "next/image";
+import React from "react";
 
 interface RankLevelsProps {
   selectedRank: string;
@@ -19,10 +19,10 @@ const RankLevels: React.FC<RankLevelsProps> = ({
           <div
             key={level}
             onClick={() => onRankSelect(level)}
-            className={`relative flex h-[69px] w-[110px] cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border bg-black/55 p-2.5 shadow-md backdrop-blur-sm transition-colors duration-200 ease-in-out ${
+            className={`relative flex h-[69px] w-[110px] cursor-pointer flex-col items-center justify-center gap-3 rounded-md border bg-gray-secondary/30 p-2.5 shadow-md backdrop-blur-sm transition-colors duration-200 ease-in-out ${
               level === selectedRank.toLowerCase()
                 ? "border-yellow-400 before:absolute before:inset-0 before:bg-gradient-to-b before:from-yellow-400/20 before:to-transparent"
-                : "border-[#0F0F0F] hover:border-yellow-400"
+                : "border-gray-main hover:border-yellow-400"
             } `}
           >
             <Image

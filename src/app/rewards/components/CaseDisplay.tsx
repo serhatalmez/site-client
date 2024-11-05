@@ -1,6 +1,8 @@
-import React from "react";
 import Image from "next/image";
+import React from "react";
+
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 
 interface CaseDisplayProps {
   selectedRank: string;
@@ -17,9 +19,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
 }) => {
   return (
     <div className="relative mt-4 flex min-h-[300px] w-full flex-col overflow-hidden rounded-xl bg-[#0A0A0A]/85 p-4 backdrop-blur-lg sm:mt-6 sm:p-6 md:mt-8 md:min-h-[250px] lg:mt-10 lg:flex-row lg:items-center lg:p-8">
-      <div className="absolute left-[-10%] top-[30%] h-[150px] w-[150px] rounded-full bg-[#F5BE39] opacity-30 blur-[100px] sm:h-[180px] sm:w-[180px] md:left-[-64px] md:top-[89px] md:h-[198px] md:w-[198px] md:blur-[128px]" />
-      <div className="absolute left-[10%] top-[35%] h-[60px] w-[60px] rounded-full bg-[#F5BE39] opacity-40 blur-[40px] sm:h-[75px] sm:w-[75px] md:left-[36px] md:top-[105px] md:h-[87px] md:w-[87px] md:blur-[51px]" />
-      <div className="absolute left-[40%] top-[15%] h-[60px] w-[60px] rounded-full bg-[#F5BE39] opacity-40 blur-[40px] sm:h-[75px] sm:w-[75px] md:left-[151px] md:top-[35px] md:h-[87px] md:w-[87px] md:blur-[51px]" />
+      <div className="absolute left-[-10%] top-[30%] size-[150px] rounded-full bg-[#F5BE39] opacity-30 blur-[100px] sm:size-[180px] md:left-[-64px] md:top-[89px] md:size-[198px] md:blur-[128px]" />
+      <div className="absolute left-[10%] top-[35%] size-[60px] rounded-full bg-[#F5BE39] opacity-40 blur-2xl sm:size-[75px] md:left-[36px] md:top-[105px] md:size-[87px] md:blur-[51px]" />
+      <div className="absolute left-[40%] top-[15%] size-[60px] rounded-full bg-[#F5BE39] opacity-40 blur-2xl sm:size-[75px] md:left-[151px] md:top-[35px] md:size-[87px] md:blur-[51px]" />
 
       <div className="relative z-10 flex w-full flex-col lg:flex-row lg:items-center">
         <div className="flex shrink-0 justify-center px-2 sm:px-4 lg:justify-start lg:px-0">
@@ -28,7 +30,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             alt={`${selectedRank} Case`}
             width={296}
             height={190}
-            className="w-[200px] transform drop-shadow-lg transition-transform hover:scale-105 sm:w-[250px] md:w-[275px] lg:ml-9 lg:w-[296px]"
+            className="w-[200px] drop-shadow-lg transition-transform hover:scale-105 sm:w-[250px] md:w-[275px] lg:ml-9 lg:w-[296px]"
             priority
           />
         </div>
@@ -61,7 +63,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                   : "gold"
               }
               onClick={handleViewRankCase}
-              className="h-[33px] w-full rounded-sm text-xs sm:w-[125px] sm:text-sm"
+              className="w-full sm:w-[125px]"
             >
               {isSelectedRankHigher(selectedRank, currentRank)
                 ? "LOCKED"
@@ -69,36 +71,8 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             </Button>
 
             <Button variant="secondary" onClick={handleViewRankCase}>
+              <Icons.Info className="size-4" />
               <span className="text-white/50">Inspect contents</span>
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z"
-                  stroke="rgba(255,255,255,0.5)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M6 4V6"
-                  stroke="rgba(255,255,255,0.5)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M6 8H6.01"
-                  stroke="rgba(255,255,255,0.5)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
             </Button>
           </div>
 
@@ -118,9 +92,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="relative h-6 w-6 sm:h-[30px] sm:w-[30px]">
-              <div className="absolute h-full w-full rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]">
-                <div className="absolute left-[11.4%] top-[13.4%] h-[77%] w-[77%] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C]" />
+            <div className="relative size-6 sm:size-[30px]">
+              <div className="absolute size-full rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]">
+                <div className="absolute left-[11.4%] top-[13.4%] size-[77%] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C]" />
               </div>
             </div>
             <span className="text-xl text-[#F5BE39] sm:text-2xl">25,421</span>
