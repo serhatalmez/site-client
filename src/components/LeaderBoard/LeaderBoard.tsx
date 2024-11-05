@@ -171,6 +171,7 @@ export default function LeaderBoard() {
         <div>
           <TopThree />
 
+          <div className="h-8" />
           <div className="other-entries">
             <OtherEntries />
           </div>
