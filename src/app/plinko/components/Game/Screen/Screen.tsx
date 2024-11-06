@@ -1,9 +1,9 @@
 import Matter from "matter-js";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Bets } from "@/app/plinko/components/Game/Bets";
-import { History } from "@/app/plinko/components/History";
 import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
@@ -12,7 +12,8 @@ import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
-import { twMerge } from "tailwind-merge";
+
+import { History } from "../../History";
 
 const ratio = 1.5;
 
@@ -41,9 +42,9 @@ const Screen = () => {
     socialBallRound,
   } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
-  const [engine, setEngine] = useState<Matter.Engine>(Matter.Engine.create());
+  const [engine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
-
+  const [showHistory, setShowHistory] = useState(true);
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
   const previousBetRef = useRef<IBetResponse | null>(null);
@@ -418,47 +419,56 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="w-full flex flex-col justify-center items-center gap-8 relative rounded-xl h-[80vh] p-4">
-      <div className={twMerge("w-full h-full relative flex flex-col items-center justify-center bg-dark-secondary border border-gray-17 rounded-xl gap-4",
-        isSiteLoading && "animate-pulse !bg-skeleton-gray"
-      )}>
-        {!isSiteLoading && (
-          <>
-            <div className="absolute top-0 right-0 fle-col items-end p-3">
-              {userHistory.map((round, index) => {
-                const texture = createPayoutTexture(
-                  round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
-                  75,
-                  37.5,
-                  plinkoPayoutToColor(round.multiplier ?? 1, 1),
-                  plinkoPayoutToColor(round.multiplier ?? 1, 0),
-                  fontFamily,
-                );
+    <div className="relative flex h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl p-4">
+      <div className="flex w-full items-center justify-start gap-4">
+        <div
+          className={twMerge(
+            "relative flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary",
+            isSiteLoading && "animate-pulse !bg-skeleton-gray",
+            showHistory ? "w-3/4" : "w-full",
+          )}
+        >
+          {!isSiteLoading && (
+            <>
+              <div className="fle-col absolute right-0 top-0 items-end p-3">
+                {userHistory.map((round, index) => {
+                  const texture = createPayoutTexture(
+                    round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
+                    75,
+                    37.5,
+                    plinkoPayoutToColor(round.multiplier ?? 1, 1),
+                    plinkoPayoutToColor(round.multiplier ?? 1, 0),
+                    fontFamily,
+                  );
 
-                return (
-                  <Image
-                    width={56.25}
-                    height={28.125}
-                    key={index}
-                    src={texture}
-                    alt={`Payout: ${round.multiplier}`}
-                    className="mb-2"
-                  />
-                );
-              })}
-            </div>
+                  return (
+                    <Image
+                      width={56.25}
+                      height={28.125}
+                      key={index}
+                      src={texture}
+                      alt={`Payout: ${round.multiplier}`}
+                      className="mb-2"
+                    />
+                  );
+                })}
+              </div>
 
-            <div className="absolute top-0 left-0 z-[999] flex gap-3 items-center text-white px-3 py-4">
-              <span className="whitespace-nowrap flex justify-between items-center">Social Balls</span>
-              <Switch
-                checked={socialBalls}
-                onChange={() => setSocialBalls((prev) => !prev)}
-              />
-            </div>
+              <div className="absolute left-0 top-0 z-[999] flex items-center gap-3 px-3 py-4 text-white">
+                <span className="flex items-center justify-between whitespace-nowrap">
+                  Social Balls
+                </span>
+                <Switch
+                  checked={socialBalls}
+                  onChange={() => setSocialBalls((prev) => !prev)}
+                />
+              </div>
 
-            <div ref={sceneRef} />
-          </>
-        )}
+              <div ref={sceneRef} />
+            </>
+          )}
+        </div>
+        {showHistory && <History />}
       </div>
       <Bets placeBet={placeBet} />
     </div>

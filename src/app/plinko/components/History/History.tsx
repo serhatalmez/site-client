@@ -1,26 +1,35 @@
 "use client";
 
-import "@/app/plinko/components/History/History.scss";
-
+import Image from "next/image";
 import React from "react";
 
-import { HistoryCard } from "@/app/plinko/components/History/HistoryCard";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 
 const History = () => {
   const { history } = usePlinkoContext();
 
   return (
-    <div className="scoped-class-pages-games-plinko-history">
-      <div className="history-list">
+    <div className="flex h-full w-1/4 rounded-xl border border-gray-17 bg-dark-secondary px-3 py-2">
+      <div className="flex size-full flex-col gap-2.5">
         {history.map((round, index) => {
           return (
-            <HistoryCard
-              amount={round.amount}
-              avatar={round.avatar}
-              multiplier={round.multiplier}
-              key={`${index}-${Math.random()}`}
-            />
+            <div
+              className="flex h-12 w-full items-center justify-between rounded-md border border-[#1A1A1A] p-1.5"
+              key={index}
+            >
+              <div className="flex w-full gap-2.5">
+                <Image
+                  src={round.avatar}
+                  alt="avatar"
+                  width={32}
+                  height={32}
+                  className="rounded-full border border-gray-21"
+                />
+                <div className="text-white">
+                  <p>{round.isAnon}</p>
+                </div>
+              </div>
+            </div>
           );
         })}
       </div>
