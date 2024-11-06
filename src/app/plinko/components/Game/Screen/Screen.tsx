@@ -8,6 +8,7 @@ import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
 import { Switch } from "@/components/Switch";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { multipliers } from "@/features/plinko/constants";
@@ -420,10 +421,10 @@ const Screen = () => {
 
   return (
     <div className="relative flex h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl p-4">
-      <div className="flex w-full items-center justify-start gap-4">
+      <div className="flex size-full items-center justify-start gap-4">
         <div
           className={twMerge(
-            "relative flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary",
+            "relative flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
             showHistory ? "w-3/4" : "w-full",
           )}
@@ -464,11 +465,33 @@ const Screen = () => {
                 />
               </div>
 
+              <div
+                className={twMerge(
+                  "absolute -right-3 top-2/3 flex size-8 items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",
+                  showHistory ? "-right-3" : "-right-4 rotate-180",
+                )}
+                onClick={() => setShowHistory((prev) => !prev)}
+              >
+                <Icons.Collapse />
+              </div>
+
               <div ref={sceneRef} />
             </>
           )}
         </div>
-        {showHistory && <History />}
+        {showHistory && (
+          <>
+            <div
+              className={twMerge(
+                "relative flex h-full rounded-xl border border-gray-17 bg-dark-secondary p-2 transition-all duration-500",
+                showHistory ? "w-1/4" : "w-0",
+                isSiteLoading && "animate-pulse !bg-skeleton-gray",
+              )}
+            >
+              {!isSiteLoading && <History />}
+            </div>
+          </>
+        )}
       </div>
       <Bets placeBet={placeBet} />
     </div>

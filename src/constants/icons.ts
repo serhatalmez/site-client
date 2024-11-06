@@ -4,6 +4,7 @@ import blackjack from "../assets/icons/blackjack.svg";
 import chevron from "../assets/icons/chevron.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
+import collapse from "../assets/icons/collapse.svg";
 import deposit from "../assets/icons/deposit.svg";
 import info from "../assets/icons/info.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
@@ -14,9 +15,9 @@ import roulette from "../assets/icons/roulette.svg";
 import sidebar from "../assets/icons/sidebar.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
   Info: info,
+  Collapse: collapse,
   Chevron: chevron,
   Deposit: deposit,
   Withdraw: withdraw,
