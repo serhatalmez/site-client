@@ -3,6 +3,7 @@
 import Image from "next/image";
 import React from "react";
 
+import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
@@ -63,26 +64,26 @@ const LeaderboardEntryComponent = ({
       </div>
 
       {/* Wagered Section */}
-      <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+      <div className="ml-auto flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
+        {" "}
         <div className="flex items-center gap-1.5">
-          <span className="text-xs leading-tight text-white/50">Wagered</span>
+          <span className="text-xs leading-tight text-white/50">
+            {isRaffle ? "Tickets" : "Wagered"}
+          </span>
           <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
           <div className="flex items-center gap-2">
-            <div className="relative size-3">
-              <Image
-                src="https://cdn.csgold.bet/assets/img/app/chips.svg?w=32&q=75"
-                alt="Coin"
-                className="absolute left-0 top-0.5"
-                width={12}
-                height={12}
-              />
-            </div>
+            <Icons.Coin />
+
             <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39]">
               {wagered.toFixed(2)}
             </span>
           </div>
         </div>
       </div>
+      <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39] drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
+        {" "}
+        20000 Coins
+      </span>
     </div>
   );
 };
