@@ -83,7 +83,7 @@ const Battles = () => {
       {/* Battles top panel */}
       <div className="mt-8 flex w-full items-center justify-between">
         <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
-          <Icons.BattlesGold className="size-4" />
+          <Icons.Battles className="size-4" />
 
           <span>
             {activeBattles.length}{" "}
