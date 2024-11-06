@@ -43,7 +43,7 @@ const Header = () => {
   };
 
   return (
-    <header className="flex h-[60px]">
+    <header className="flex h-[60px] bg-gray-main">
       <div
         className={
           "relative flex w-full items-center justify-between px-6 lg:hidden"
