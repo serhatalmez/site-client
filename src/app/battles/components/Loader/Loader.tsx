@@ -3,7 +3,7 @@
 const Loader = ({ type }: { type?: string }) => {
   return (
     <div
-      className={`flex size-full animate-pulse items-center justify-center rounded-md border border-secondary text-3xl font-bold text-secondary ${type || ""}`}
+      className={`flex items-center justify-center w-full h-full border border-secondary rounded-md animate-pulse text-secondary text-3xl font-bold hover:border-primary hover:text-primary cursor-pointer hover:animate-none hover:ease-in-out ${type ? type : ""}`}
     >
       +
     </div>

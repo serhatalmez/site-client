@@ -5,9 +5,8 @@
   align-items: center;
   gap: 12px;
   color: $mainFontColor;
-  margin-top: 10px;
 
-  > div {
+  >div {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -51,15 +50,16 @@
     .info {
       margin: 0px;
     }
-    > div {
+
+    >div {
       .scoped-avatar {
         width: 24px;
         height: 24px;
 
-          .avatar {
-              width: 20px;
-              height: 20px;
-          }
+        .avatar {
+          width: 20px;
+          height: 20px;
+        }
 
         .loader {
           width: 12px;
@@ -67,6 +67,7 @@
           border-radius: 6px;
 
         }
+
         .loader::after {
           width: 8px;
           height: 8px;
@@ -86,23 +87,18 @@
   font-weight: 600;
 }
 
-.loader {
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  background: conic-gradient(#9999BB, #9999BB00 100%);
-  position: relative;
-  animation: loadingAnimation 3s linear infinite;
-}
 
 .loader::after {
   content: '';
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 16px; /* Adjusted for the cut-out size */
-  height: 16px; /* Adjusted for the cut-out size */
-  background-color: $bgDarkColor2; /* Match the background or desired cut-out color */
+  width: 16px;
+  /* Adjusted for the cut-out size */
+  height: 16px;
+  /* Adjusted for the cut-out size */
+  background-color: $bgDarkColor2;
+  /* Match the background or desired cut-out color */
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -114,6 +110,7 @@
 
   .info {
     color: $secondaryFontColor;
+
     .price {
 
       filter: grayscale(1);
@@ -121,12 +118,3 @@
   }
 }
 
-
-@keyframes loadingAnimation {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(-360deg);
-    }
-}

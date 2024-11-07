@@ -1,9 +1,10 @@
+/* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import React from "react";
 
 function Footer() {
   return (
-    <div className="relative mt-16 flex min-h-72 w-full items-center justify-center bg-gradient-to-b from-[#0f0f0f] to-[#0f0f0f] px-16 py-4">
+    <div className="relative mt-16 flex min-h-72 w-full items-center justify-center bg-gradient-to-b from-gray-main to-gray-main px-16 py-4">
       <div className="absolute z-0 flex size-full items-start justify-center overflow-hidden py-8 opacity-5">
         <Image
           src="/assets/v2/footer-logo.svg"
@@ -13,7 +14,7 @@ function Footer() {
         />
       </div>
       <div className="z-1 absolute flex size-full items-end justify-center overflow-hidden">
-        <div className="h-12 w-full bg-gradient-to-t from-[#0f0f0f] to-[#0f0f0f]/0" />
+        <div className="h-12 w-full bg-gradient-to-t from-gray-main to-gray-main/0" />
       </div>
       <div className="z-2 flex h-auto min-h-24 w-full items-center justify-center text-white/50">
         <div className="flex w-full">

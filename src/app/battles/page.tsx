@@ -79,11 +79,11 @@ const Battles = () => {
   }, [sortOption, activeBattles]);
 
   return (
-    <div className="flex w-full flex-col items-center px-24">
+    <div className="flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
       {/* Battles top panel */}
       <div className="mt-8 flex w-full items-center justify-between">
         <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
-          <Icons.Battles className="size-4" />
+          <Icons.Battles className="size-4 text-primary" />
 
           <span>
             {activeBattles.length}{" "}
@@ -100,7 +100,9 @@ const Battles = () => {
             {sortOption}
           </DropDown> */}
           <Link href="/battles/create">
-            <Button shadows="gold">Create Battle</Button>
+            <Button shadows="gold" className="w-48">
+              Create Battle
+            </Button>
           </Link>
         </div>
       </div>

@@ -49,9 +49,6 @@ const Header = () => {
           "relative flex w-full items-center justify-between px-6 lg:hidden"
         }
       >
-        <div className="flex size-8 md:hidden">
-          <SidebarTrigger />
-        </div>
         {me && (
           <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
             <Image

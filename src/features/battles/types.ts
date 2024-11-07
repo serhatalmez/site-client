@@ -26,7 +26,6 @@ interface RankCaseApiResponse {
 }
 
 interface ICase {
-  items: any;
   id: number;
   name: string;
   imageUrl: string;

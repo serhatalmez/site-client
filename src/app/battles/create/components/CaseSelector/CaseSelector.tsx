@@ -1,19 +1,37 @@
 "use client";
 
-import "@/app/battles/create/components/CaseSelector/CaseSelector.scss";
-
-import { motion } from "framer-motion";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { CreationCase } from "@/app/battles/create/components/CreationCase";
-import { Button } from "@/components/Button";
-import { DropDown } from "@/components/DropDown";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import type { ICase } from "@/features/battles/types";
+
+const PRICE_RANGES = [
+  "All",
+  "500.00+",
+  "250.00 - 500.00",
+  "100.00 - 250.00",
+  "25.00 - 100.00",
+  "10.00 - 25.00",
+  "5.00 - 10.00",
+  "0.50 - 5.00",
+];
+
+const SORT_OPTIONS = ["Ascending", "Descending"];
 
 const CaseSelector = () => {
   const [cases, setCases] = useState<ICase[]>([]);
@@ -21,43 +39,34 @@ const CaseSelector = () => {
   const { getCases, selectedCases, setSelectedCases } = useBattleContext();
   const { openedModals, toggleModal } = useModalContext();
 
-  const [totalCost, setTotalCost] = useState(0);
-  const [totalRounds, setTotalRounds] = useState(0);
   const [nameFilter, setNameFilter] = useState("");
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending" | null>(
-    "Ascending",
-  );
-  const [priceRange, setPriceRange] = useState<string>("All");
+
+  const [sortOrder, setSortOrder] = useState<number>(0);
+  const [priceRange, setPriceRange] = useState<number>(0);
+
   const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
 
+  const totalCost = useMemo(() => {
+    return selectedCases.reduce(
+      (acc, _case) => acc + _case.price * (_case.amount ?? 0),
+      0,
+    );
+  }, [selectedCases]);
+
+  const totalRounds = useMemo(() => {
+    return selectedCases.reduce((acc, _case) => acc + (_case.amount ?? 0), 0);
+  }, [selectedCases]);
+
   useEffect(() => {
-    let filtered = cases;
+    let filtered = [...cases];
 
     if (nameFilter) {
       filtered = filtered.filter((skin) =>
         skin.name.toLowerCase().includes(nameFilter.toLowerCase()),
       );
     }
-
-    setDisplayedCases(filtered);
-  }, [cases, nameFilter]);
-
-  useEffect(() => {
-    let filtered = [...displayedCases];
-
-    if (sortOrder === "Descending") {
-      filtered = filtered.sort((a, b) => b.price - a.price);
-    } else {
-      filtered = filtered.sort((a, b) => a.price - b.price);
-    }
-
-    setDisplayedCases(filtered);
-  }, [cases, sortOrder]);
-
-  useEffect(() => {
-    let filtered = cases;
 
     if (minPrice !== null && minPrice > 0) {
       filtered = filtered.filter((skin) => skin.price >= minPrice);
@@ -67,43 +76,48 @@ const CaseSelector = () => {
       filtered = filtered.filter((skin) => skin.price <= maxPrice);
     }
 
+    if (sortOrder === 1) {
+      filtered = filtered.sort((a, b) => b.price - a.price);
+    } else {
+      filtered = filtered.sort((a, b) => a.price - b.price);
+    }
+
     setDisplayedCases(filtered);
-  }, [cases, minPrice, maxPrice]);
+  }, [cases, nameFilter, sortOrder, minPrice, maxPrice]);
 
-  useEffect(() => {});
+  const handlePriceRange = (rangeIndex: number) => {
+    setPriceRange(rangeIndex);
 
-  const handlePriceRange = (range: string) => {
-    setPriceRange(range);
-    switch (range) {
-      case "All":
+    switch (rangeIndex) {
+      case 0:
         setMinPrice(null);
         setMaxPrice(0);
         break;
-      case "500.00+":
+      case 1:
         setMinPrice(500);
         setMaxPrice(null);
         break;
-      case "250.00 - 500.00":
+      case 2:
         setMinPrice(250);
         setMaxPrice(500);
         break;
-      case "100.00 - 250.00":
+      case 3:
         setMinPrice(100);
         setMaxPrice(250);
         break;
-      case "25.00 - 100.00":
+      case 4:
         setMinPrice(25);
         setMaxPrice(100);
         break;
-      case "10.00 - 25.00":
+      case 5:
         setMinPrice(10);
         setMaxPrice(25);
         break;
-      case "5.00 - 10.00":
+      case 6:
         setMinPrice(5);
         setMaxPrice(10);
         break;
-      case "0.50 - 5.00":
+      case 7:
         setMinPrice(0.5);
         setMaxPrice(5);
         break;
@@ -151,27 +165,7 @@ const CaseSelector = () => {
     } else {
       getCases().then((cases) => {
         setCases(cases);
-        if (sortOrder === "Descending") {
-          cases = cases.sort((a, b) => b.price - a.price);
-        } else {
-          cases = cases.sort((a, b) => a.price - b.price);
-        }
-
-        setDisplayedCases(cases);
       });
-
-      if (selectedCases.length > 0) {
-        setTotalCost(
-          selectedCases.reduce(
-            (acc, curr) => acc + curr.price * (curr.amount || 0),
-            0,
-          ),
-        );
-
-        setTotalRounds(
-          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0),
-        );
-      }
     }
   }, [openedModals.CASE_SELECTOR]);
 
@@ -179,115 +173,130 @@ const CaseSelector = () => {
     <Modal
       isOpen={openedModals.CASE_SELECTOR === true}
       onClose={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
+      className="max-w-[800px]"
       title="Select your cases"
     >
-      <div className="flex w-full flex-col items-center px-4">
-        <div className="w-full">
-          <div className="input-group gradient-border">
-            <label className="gradient-border">Case Name</label>
-            <input
+      <div className="flex w-full flex-col items-center">
+        <div className="flex w-full gap-4 px-4">
+          <div className="w-1/2 md:w-full">
+            <Label htmlFor="search" className="text-white">
+              Search
+            </Label>
+            <Input
               type="text"
-              placeholder="Search for cases..."
+              id="search"
+              placeholder="e.g. Hellfire"
               value={nameFilter}
               onChange={(e) => setNameFilter(e.target.value)}
+              className="input w-full"
+              autoComplete="off"
             />
           </div>
-          <DropDown
-            options={[
-              "All",
-              "500.00+",
-              "250.00 - 500.00",
-              "100.00 - 250.00",
-              "25.00 - 100.00",
-              "10.00 - 25.00",
-              "5.00 - 10.00",
-              "0.50 - 5.00",
-            ]}
-            placeholder="Price Range"
-            onOptionSelected={handlePriceRange}
-            showChevron
-            className="price-range-dropdown"
-          >
-            {priceRange}
-          </DropDown>
-          <DropDown
-            options={["Ascending", "Descending"]}
-            placeholder="Rows"
-            onOptionSelected={(order) =>
-              setSortOrder(order as "Ascending" | "Descending")
-            }
-            showChevron
-          >
-            {sortOrder}
-          </DropDown>
-        </div>
-        <div className="grid h-[500px] w-full grid-cols-battle-cases items-center justify-center gap-8 overflow-y-auto p-4">
-          {displayedCases.map((battleCase, index) => (
-            <motion.div
-              key={battleCase.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3 }}
+
+          <div className="w-1/2">
+            <Label htmlFor="price-range" className="text-white">
+              Price Range
+            </Label>
+            <Select
+              onValueChange={(value) => handlePriceRange(parseInt(value))}
+              defaultValue={priceRange.toString()}
+              value={priceRange.toString()}
             >
-              <CreationCase
-                {...battleCase}
-                amount={
-                  selectedCases.find(
-                    (caseItem) => caseItem.id === battleCase.id,
-                  )?.amount
-                }
-                type="modal"
-                updateAmount={(newAmount: number) =>
-                  updateAmount(battleCase.id, newAmount)
-                }
-                removeCase={() => updateAmount(battleCase.id, 0)}
-                addCase={() => addCase(battleCase)}
-                crate={battleCase}
-                skins={battleCase.skins}
-              />
-            </motion.div>
+              <SelectTrigger>
+                <SelectValue placeholder="Price Range" />
+              </SelectTrigger>
+              <SelectContent>
+                {PRICE_RANGES.map((range, index) => (
+                  <SelectItem key={range} value={index.toString()}>
+                    <div className="flex flex-row items-center gap-2">
+                      {<Icons.Coin />}
+                      <span className="truncate">{range}</span>
+                    </div>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="w-1/2">
+            <Label htmlFor="sort-order" className="text-white">
+              Sort Order
+            </Label>
+            <Select
+              onValueChange={(value) => setSortOrder(parseInt(value))}
+              defaultValue={sortOrder.toString()}
+              value={sortOrder.toString()}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Sort Order" />
+              </SelectTrigger>
+              <SelectContent>
+                {SORT_OPTIONS.map((option, index) => (
+                  <SelectItem key={option} value={index.toString()}>
+                    {option}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="relative my-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-8 overflow-y-auto pl-4 md:h-[500px]">
+          {displayedCases.map((battleCase) => (
+            <CreationCase
+              amount={
+                selectedCases.find((caseItem) => caseItem.id === battleCase.id)
+                  ?.amount
+              }
+              type="modal"
+              updateAmount={(newAmount: number) =>
+                updateAmount(battleCase.id, newAmount)
+              }
+              removeCase={() => updateAmount(battleCase.id, 0)}
+              addCase={() => addCase(battleCase)}
+              _case={battleCase}
+            />
           ))}
         </div>
-        <div className="wrapper-bottom">
-          <div>
-            <span>
-              <span className="gradient-primary">
-                <Image
-                  src="/assets/img/app/coin.svg"
-                  width={16}
-                  height={16}
-                  alt="coins"
-                />
+        <div className="absolute bottom-0 w-full flex-col justify-between px-4 pb-4 md:relative md:flex md:flex-row">
+          <div className="mb-4 flex w-full justify-between gap-8 md:mb-0 md:justify-normal">
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-thin text-white/50">Join cost</span>
+              <span className="flex items-center gap-1 font-bold text-gold-main">
+                <Icons.Coin className="size-6" />
                 {totalCost.toFixed(2)}
               </span>
-              <span>JOIN COST</span>
-            </span>
-            <span>
-              <span className="gradient-primary">{totalRounds}</span>
-              <span>ROUNDS</span>
-            </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-thin text-white/50">Rounds</span>
+              <span className="font-bold text-gold-main">
+                {totalRounds.toFixed(0)}
+              </span>
+            </div>
           </div>
-          <div className="buttons">
+
+          <div className="flex w-full gap-2 md:w-auto">
             <Button
+              variant="secondary"
               onClick={() => {
                 setCases(cases.map((caseItem) => ({ ...caseItem, amount: 0 })));
                 setSelectedCases([]);
                 setDisplayedCases([]);
-                setPriceRange("All");
                 setMinPrice(null);
                 setMaxPrice(null);
-                setSortOrder("Ascending");
+                setSortOrder(0);
+                setPriceRange(0);
                 setNameFilter("");
               }}
             >
-              CLEAR SELECTION
+              Clear Selection
             </Button>
             <Button
-              type="primary"
+              shadows={"gold"}
+              className="w-full md:w-32"
               onClick={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
             >
-              CONFIRM
+              Confirm
             </Button>
           </div>
         </div>

@@ -1,10 +1,12 @@
 import { twMerge } from "tailwind-merge";
 
-const Box = ({ children, className }: IBoxProps) => {
+const Box = ({ children, color = "dark", className }: IBoxProps) => {
   return (
     <div
       className={twMerge(
-        "rounded-md border border-gray-main bg-dark-secondary p-1",
+        "border-1 text-thin rounded-md p-1",
+        color === "gray" && "border-gray-b bg-gray-secondary",
+        color === "dark" && "border-gray-main bg-dark-secondary",
         className,
       )}
     >
@@ -14,6 +16,7 @@ const Box = ({ children, className }: IBoxProps) => {
 };
 
 interface IBoxProps {
+  color?: "dark" | "gray";
   children: React.ReactNode;
   className?: string;
 }

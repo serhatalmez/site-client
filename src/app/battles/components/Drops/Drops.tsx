@@ -15,14 +15,7 @@ const Drops = ({
   drops,
   ended,
   amountWon,
-}: {
-  user: IBattleUser;
-  total_rounds: number;
-  currentCrate: number;
-  drops: ICaseSkin[] | undefined;
-  ended: boolean;
-  amountWon: (userId: string) => number | undefined;
-}) => {
+}: DropsProps) => {
   const won = useMemo(() => {
     if (!user || !drops) return [0];
     let wonacc = 0;
@@ -37,17 +30,15 @@ const Drops = ({
   }, [currentCrate, user, ended]);
 
   return (
-    <div
-      className={`drops-content ${ended && amountWon(user.id) === 0 && "dim"}`}
-    >
-      <div className="drops-header">
+    <div className={ended && amountWon(user.id) === 0 ? "opacity-50" : ""}>
+      <div className="flex h-16 w-full items-center justify-center rounded-t-md bg-gray-main">
         <Avatar
           user={user}
           total_won={won ? won.toString() : ""}
-          type="drops-header"
+
         />
       </div>
-      <div className="drops">
+      <div className="grid-cols-drops last-odd:col-span-full mt-2 grid gap-2">
         {Array.from({ length: total_rounds }, (_, index) => {
           let drop;
 
@@ -67,5 +58,14 @@ const Drops = ({
     </div>
   );
 };
+
+interface DropsProps {
+  user: IBattleUser;
+  total_rounds: number;
+  currentCrate: number;
+  drops: ICaseSkin[];
+  ended: boolean;
+  amountWon: (userId: string) => number | undefined;
+}
 
 export default Drops;

@@ -3,13 +3,12 @@ import "@/app/globals.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
-import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { AppSidebar } from "@/components/app-sidebar";
+import { AppChat } from "@/components/AppChat/app-chat";
 import { Header } from "@/components/Header";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
 import { Toaster } from "@/components/Toaster";
-import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
@@ -55,26 +54,27 @@ export default function RootLayout({
               <WalletContextProvider>
                 <ModalContextProvider>
                   <body
-                    className={`${aeonik.className} size-full bg-dark-main`}
+                    className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
                     data-mode="dark"
                   >
                     <RestrictionPage />
                     <Toaster />
                     <SiteLoader />
-                    <SidebarProvider>
+                    <div className="relative flex h-full min-h-screen w-full">
                       <AppSidebar />
-                      <main className="relative min-h-screen w-full overflow-auto">
+
+                      <main className="h-full min-h-screen w-full overflow-auto">
                         <div className="sticky top-0 z-50">
                           <Header />
                         </div>
-                        <div className="min-h-[calc(100vh-65px)] overflow-auto">
-                          {children}
+                        <div className="h-screen w-full">
+                          <div className="min-h-[calc(100vh)]">{children}</div>
+                          <Footer />
                         </div>
-
-                        <Footer />
                       </main>
-                      <IntercomWrapper />
-                    </SidebarProvider>
+                      {/* <IntercomWrapper /> */}
+                      <AppChat />
+                    </div>
                   </body>
                 </ModalContextProvider>
               </WalletContextProvider>

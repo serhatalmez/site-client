@@ -22,6 +22,9 @@ module.exports = {
         "payout-red": "#f33c3c",
         "payout-green": "#3cf3b1",
         "payout-gold": "#f6c45a",
+        "success-toast": "#57f77a",
+        "info-toast": "#ffc919",
+        "error-toast": "#ff2d30",
         transparent: "transparent",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -78,6 +81,7 @@ module.exports = {
         gold: "inset 0px -3px 0px 0px #C7900A",
         "gold-reverse": "inset 0px 0px 0px 0px #C7900A",
         deposit: "inset 0px -3px 0px 0px #51d600",
+        crate: '0px 1px 4px 0px rgba(0, 0, 0, 0.15)',
         "deposit-reverse": "inset 0px 0px 0px 0px #51d600",
         "black-card": "0px 8px 0px 0px #0F0F0F",
         "red-card": "0px 6px 0px 0px #B8B8B8",
@@ -93,6 +97,8 @@ module.exports = {
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #f8d276, #f8d276 10px, #F5BE39 10px, #F5BE39 20px)",
+        "gold-stripe-2":
+          "repeating-linear-gradient(-65deg, #F5BA3D, #F5BA3D 2px, #F4B620 2px, #F4B620 7px)",
         "roulette-text-gradient":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":
@@ -110,11 +116,19 @@ module.exports = {
         },
       },
       gridTemplateColumns: {
-        "battle-cases": "repeat(auto-fill, minmax(196px, 1fr))",
+        drops: "repeat(auto-fill, minmax(40%, 1fr))",
+        "battle-cases": "repeat(auto-fill, minmax(210px, 1fr))",
+        "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",
       },
     },
   },
-  plugins: [require("tailwindcss-mixins"), require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-mixins"),
+    require("tailwindcss-animate"),
+    function ({ addVariant }) {
+      addVariant("last-odd", "&:nth-child(odd):last-child");
+    },
+  ],
 };

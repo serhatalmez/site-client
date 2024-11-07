@@ -24,7 +24,7 @@ interface IModalData {
     } | null;
   };
   [EModalType.CASE_INSPECTOR]: {
-    crate: ICase;
+    _case: ICase;
     previous: "CREATE" | "BATTLE" | null;
   };
   // JOSE_TYPE: (delete the comment and disable rule line after adding the type)

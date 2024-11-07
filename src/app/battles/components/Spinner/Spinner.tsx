@@ -18,7 +18,7 @@ import seedrandom from "seedrandom";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ChipsIcon from "@/assets/icons/coin.svg";
 import AnimatedCounter from "@/components/AnimatedNumber/AnimatedNumber";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
@@ -150,7 +150,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       }
 
       // Regular item selection with weighted probability
-      for (const item of currentCrate.items) {
+      for (const item of currentCrate.skins) {
         cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
 
         if (randomNumber <= cumulativeWeight) {
@@ -162,7 +162,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       }
 
       // Fallback return (shouldn't normally reach here)
-      return currentCrate.items[0];
+      return currentCrate.skins[0];
     });
 
     return items;
@@ -412,8 +412,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
                 </span>
               )}
 
-              <Button type="primary" onClick={onJoinOrCallBots}>
-                {isSelf ? "CALL BOTS" : "JOIN"}
+              <Button onClick={onJoinOrCallBots}>
+                {isSelf ? "Call Bots" : "Join"}
               </Button>
             </div>
           )}

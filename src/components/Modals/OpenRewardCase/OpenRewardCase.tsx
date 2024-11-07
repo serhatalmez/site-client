@@ -83,9 +83,8 @@ const formatCaseData = (caseData: any): ICase => {
     type: "rankcase",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    items,
-    rarity: "rare",
     skins: items,
+    rarity: "rare",
   };
 };
 
@@ -352,7 +351,7 @@ const OpenRewardCase = () => {
         )}
 
         <div className="drops-holder">
-          {state.crate?.items.map((item: ICaseSkin | undefined, index: any) => (
+          {state.crate?.skins.map((item: ICaseSkin | undefined, index: any) => (
             <ItemCard key={`${item?.id}-${index}`} item={item} />
           ))}
         </div>
