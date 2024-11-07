@@ -92,7 +92,10 @@ const BetContainer = () => {
                       disabled: true,
                     }
                   : {
-                      shadows: color.toLowerCase() as "gold" | "red" | "black",
+                      shadows: `${color.toLowerCase()}-card` as
+                        | "gold-card"
+                        | "red-card"
+                        | "black-card",
                     })}
               >
                 {!isSiteLoading && (

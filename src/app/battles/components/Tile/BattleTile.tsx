@@ -78,7 +78,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
               className="flex items-center gap-2"
               key={`battle-${battle.id}-avatar-${index}`}
             >
-              {index > 0 && <Icons.BattlesGold className="w-3.5" />}
+              {index > 0 && <Icons.Battles className="w-3.5" />}
               {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
               <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
                 {user ? (
@@ -117,14 +117,14 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           <Button
             className="h-8 w-20"
             variant={isRunning ? "secondary" : "default"}
-            shadows={isRunning ? "gold" : "black"}
+            shadows={isRunning ? "gold" : "default"}
           >
             {isRunning ? "Join" : "View"}
           </Button>
         </Link>
       </div>
       <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
-        <Icons.BattlesGold className="size-3" />
+        <Icons.Battles className="size-3" />
         {battle.mode.toLocaleLowerCase()}
       </div>
     </div>

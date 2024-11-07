@@ -1,7 +1,7 @@
 import "@/app/globals.css";
 
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
 import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -19,10 +19,21 @@ import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import Footer from "./footer/page";
 
-const onest = Instrument_Sans({
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-family",
-  subsets: ["latin-ext"],
+const aeonik = localFont({
+  src: [
+    {
+      path: "../assets/fonts/AeonikTRIAL-Light.otf",
+      weight: "300",
+    },
+    {
+      path: "../assets/fonts/AeonikTRIAL-Regular.otf",
+      weight: "400",
+    },
+    {
+      path: "../assets/fonts/AeonikTRIAL-Bold.otf",
+      weight: "700",
+    },
+  ],
 });
 
 export const metadata: Metadata = {
@@ -38,13 +49,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <SocketContextProvider>
-        <AppContextProvider fontFamily={onest.style.fontFamily}>
+        <AppContextProvider fontFamily={aeonik.style.fontFamily}>
           <SkinsbackContextProvider>
             <RewardContextProvider>
               <WalletContextProvider>
                 <ModalContextProvider>
                   <body
-                    className={`${onest.className} size-full bg-dark-main`}
+                    className={`${aeonik.className} size-full bg-dark-main`}
                     data-mode="dark"
                   >
                     <RestrictionPage />
