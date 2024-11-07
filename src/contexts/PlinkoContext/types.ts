@@ -6,7 +6,7 @@ import {
 } from "@/features/plinko/types";
 import { SetStateAction } from "react";
 
-type RowCount = 8 | 10 | 12 | 14 | 16;
+type RowCount = 16;
 
 interface IPlinkoContextProps {
   bet: IBetResponse | null;
