@@ -7,14 +7,14 @@ import {
   getMethods,
   getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
   makeCryptoWithdraw as makeCryptoWithdrawDomain,
-  getRequiredWager as getRequiredWagerDomain
+  getRequiredWager as getRequiredWagerDomain,
 } from "@/features/wallet/domain";
 
 import {
   IWalletMethods,
   IWalletContextProps,
   ICryptoAddress,
-  IRequiredWager
+  IRequiredWager,
 } from "@/contexts/WalletContext/types";
 
 import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
@@ -49,9 +49,15 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const makeCryptoWithdraw = async (
     method: IWalletMethods,
     amount: number,
-    address: string
+    address: string,
+    feeLevel: "LOW" | "MEDIUM" | "HIGH" = "LOW"
   ) => {
-    const response = await makeCryptoWithdrawDomain(method, amount, address);
+    const response = await makeCryptoWithdrawDomain(
+      method,
+      amount,
+      address,
+      feeLevel
+    );
     return {
       success: response.success,
     };
