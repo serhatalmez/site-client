@@ -100,7 +100,9 @@ const Battles = () => {
             {sortOption}
           </DropDown> */}
           <Link href="/battles/create">
-            <Button shadows="gold">Create Battle</Button>
+            <Button shadows="gold" className="w-48">
+              Create Battle
+            </Button>
           </Link>
         </div>
       </div>

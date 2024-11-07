@@ -351,7 +351,7 @@ const OpenRewardCase = () => {
         )}
 
         <div className="drops-holder">
-          {state.crate?.items.map((item: ICaseSkin | undefined, index: any) => (
+          {state.crate?.skins.map((item: ICaseSkin | undefined, index: any) => (
             <ItemCard key={`${item?.id}-${index}`} item={item} />
           ))}
         </div>

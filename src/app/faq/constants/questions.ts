@@ -3,7 +3,7 @@ const questions = [
     title: "How do we prove our games are fair?",
     answer: `CSGold uses a secure, randomly generated hash to make all the gamemodes fair. The CSGold system is designed so nobody can know or obtain the outcome of a game and or games before the round has ended.<br />
 Games are determined by two randomly generated seeds that when combined decide the outcome for the game / round.<br />
-No one at the CSGold LLC or team know the outcome of the games before the round has come to an end. The system will always be provably fair.
+No one at the CSGold Bet or team know the outcome of the games before the round has come to an end. The system will always be provably fair.
 `,
   },
   {

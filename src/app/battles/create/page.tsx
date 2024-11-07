@@ -180,7 +180,11 @@ const CreateBattle = () => {
             </span>
             <span className="text-sm text-white/50">Join Cost</span>
           </div>
-          <Button shadows="gold" className="ml-2" onClick={onCreateBattle}>
+          <Button
+            shadows="gold"
+            className="hidden w-48 md:block"
+            onClick={onCreateBattle}
+          >
             Create Battle
           </Button>
         </div>
@@ -237,6 +241,11 @@ const CreateBattle = () => {
             <div>
               <Switch checked={isPrivate} onCheckedChange={handleToggle} />
             </div>
+          </div>
+          <div className="md:hidden">
+            <Button shadows="gold" className="w-full" onClick={onCreateBattle}>
+              Create Battle
+            </Button>
           </div>
         </div>
       </Box>
