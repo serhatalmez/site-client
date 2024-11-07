@@ -10,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
@@ -63,74 +64,76 @@ const divided_items = [
 
 export function AppSidebar() {
   return (
-    <Sidebar
-      className="overflow-hidden !border-gray-secondary"
-      collapsible="icon"
-    >
-      <SidebarHeader
-        className={twMerge(
-          "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
-        )}
+    <SidebarProvider>
+      <Sidebar
+        className="overflow-hidden !border-gray-secondary"
+        collapsible="icon"
       >
-        <SidebarTrigger />
-        <div className="flex w-full justify-between gap-1.5">
-          <Button
-            className="w-full"
-            shadows="gold"
-            variant="sprite"
-            size={"sm"}
-          >
-            Games
-          </Button>
-          <Button
-            className="w-full hover:bg-gray-secondary/40"
-            variant="secondary"
-            size={"sm"}
-          >
-            Events
-          </Button>
-        </div>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          {/* <SidebarMenu className="flex flex-row items-center">
+        <SidebarHeader
+          className={twMerge(
+            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
+          )}
+        >
+          <SidebarTrigger />
+          <div className="flex w-full justify-between gap-1.5">
+            <Button
+              className="w-full"
+              shadows="gold"
+              variant="sprite"
+              size={"sm"}
+            >
+              Games
+            </Button>
+            <Button
+              className="w-full hover:bg-gray-secondary/40"
+              variant="secondary"
+              size={"sm"}
+            >
+              Events
+            </Button>
+          </div>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            {/* <SidebarMenu className="flex flex-row items-center">
               <LevelArea level={1} size={"sidebar"} className="w-full" />
               <span className="!w-auto">dog;a</span>
             </SidebarMenu>
 
             <SidebarSeparator className="my-4" /> */}
 
-          <SidebarMenu>
-            {items.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton asChild size="lg">
-                  <a href={item.url}>
-                    <item.icon />
+            <SidebarMenu>
+              {items.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild size="lg">
+                    <a href={item.url}>
+                      <item.icon />
 
-                    <span>{item.title}</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+                      <span>{item.title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
 
-          <SidebarSeparator className="my-4" />
+            <SidebarSeparator className="my-4" />
 
-          <SidebarMenu>
-            {divided_items.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton asChild size="lg">
-                  <a href={item.url}>
-                    <item.icon />
+            <SidebarMenu>
+              {divided_items.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild size="lg">
+                    <a href={item.url}>
+                      <item.icon />
 
-                    <span>{item.title}</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
+                      <span>{item.title}</span>
+                    </a>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
   );
 }
