@@ -114,10 +114,13 @@ const Crypto = () => {
                   <span>COPY</span>
                 </Button>
               </div>
-              {/* <span className="wallet-description">
-                Only send {data.CRYPTO?.method?.name} to the address above. 3
-                confirmation required
-              </span> */}
+              <span className="wallet-description">
+                Only send {data.CRYPTO?.method?.name} to the address above{" "}
+                {data.CRYPTO.method?.isOmniBus
+                  ? "using the ERC-20 network"
+                  : ""}
+                .
+              </span>
               <span className="wallet-description">
                 The exchange rate shown below is an estimate. The final rate is
                 determined by the time of the transaction.
@@ -156,6 +159,7 @@ const Crypto = () => {
             </div>
           </div>
         )}
+
         {data.CRYPTO?.type === "WITHDRAW" && (
           <div className="crypto-withdraw">
             <div className="crypto-withdraw-content">
