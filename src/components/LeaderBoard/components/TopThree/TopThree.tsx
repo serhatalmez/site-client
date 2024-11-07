@@ -265,9 +265,8 @@ const TopThreeRaffle = () => {
                         </span>
                         <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                         <div className="flex items-center gap-2">
-                          <div className="relative size-3">
-                            <Icons.Coin />
-                          </div>
+                          <Icons.Coin />
+
                           <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39]">
                             {entry.tickets?.toString() ?? "0"}
                           </span>
