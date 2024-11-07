@@ -15,7 +15,12 @@ import { IWalletMethods } from "@/contexts/WalletContext/types";
 
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-  const { methods, getCryptoAddressForMethod, makeSkinsbackDeposit, getRequiredWager } = useWalletContext();
+  const {
+    methods,
+    getCryptoAddressForMethod,
+    makeSkinsbackDeposit,
+    getRequiredWager,
+  } = useWalletContext();
   const router = useRouter();
   const [wagered, setWagered] = useState<number>(0);
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
@@ -30,10 +35,10 @@ const Cashier = () => {
         setWagerToWithdraw(response.wagerToWithdraw);
         setWagerLock(response.wagered < response.wagerToWithdraw);
       };
-      
+
       fetchData();
     }
-  }, [data, wagered, wagerToWithdraw, wagerLock]);
+  }, [data, wagered, wagerToWithdraw, wagerLock, getRequiredWager]);
 
   useEffect(() => {
     if (wagered > 0 && wagerToWithdraw > 0) {
@@ -43,11 +48,20 @@ const Cashier = () => {
 
   const handleCryptoProvider = async (method: IWalletMethods) => {
     const cryptoAddress = await getCryptoAddressForMethod(method);
+
     if (data.CASHIER?.type === "DEPOSIT") {
-      toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, method, cryptoAddress });
+      toggleModal(EModalType.CRYPTO, "open", {
+        type: data.CASHIER?.type,
+        method,
+        cryptoAddress,
+      });
       return;
     } else if (data.CASHIER?.type === "WITHDRAW") {
-      toggleModal(EModalType.CRYPTO, "open", { type: data.CASHIER?.type, method, cryptoAddress });
+      toggleModal(EModalType.CRYPTO, "open", {
+        type: data.CASHIER?.type,
+        method,
+        cryptoAddress,
+      });
       return;
     }
   };
@@ -60,7 +74,7 @@ const Cashier = () => {
     } else {
       router.push(`/withdraw/skins`);
     }
-  }
+  };
 
   return (
     <Modal
@@ -83,19 +97,29 @@ const Cashier = () => {
           <div className="header-buttons">
             <Button
               className="cashier-button"
-              onClick={() => toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" })}
+              onClick={() =>
+                toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" })
+              }
             >
               <span
-                className={data.CASHIER?.type === "DEPOSIT" && "active" || ""}
-              >DEPOSIT</span>
+                className={(data.CASHIER?.type === "DEPOSIT" && "active") || ""}
+              >
+                DEPOSIT
+              </span>
             </Button>
             <Button
               className="cashier-button"
-              onClick={() => toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" })}
+              onClick={() =>
+                toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" })
+              }
             >
               <span
-                className={data.CASHIER?.type === "WITHDRAW" && "active" || ""}
-              >WITHDRAW</span>
+                className={
+                  (data.CASHIER?.type === "WITHDRAW" && "active") || ""
+                }
+              >
+                WITHDRAW
+              </span>
             </Button>
           </div>
         </div>
@@ -104,92 +128,96 @@ const Cashier = () => {
             <div className="cashier-provider">
               <span>STEAM SKINS</span>
               <div className="provider-items">
-          {methods.map((method) => {
-            if (method.providerKey === "STEAM") {
-              return (
-                <ProviderCard
-            key={method.id}
-            logo={method.icon}
-            name={method.name}
-            description={"Skinsback"}
-            multiplier={1}
-            color="#FFFFFF"
-            disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
-            onClick={() => handleSkinsProvider(method)}
-                />
-              );
-            }
-          })}
+                {methods.map((method) => {
+                  if (method.providerKey === "STEAM") {
+                    return (
+                      <ProviderCard
+                        key={method.id}
+                        logo={method.icon}
+                        name={method.name}
+                        description={"Skinsback"}
+                        multiplier={1}
+                        color="#FFFFFF"
+                        disabled={method.disabledCashierMethods.includes(
+                          data.CASHIER?.type
+                        )}
+                        onClick={() => handleSkinsProvider(method)}
+                      />
+                    );
+                  }
+                })}
               </div>
             </div>
             <div className="cashier-provider">
               <span>FIAT CURRENCY</span>
               <div className="provider-items">
-          {methods.map((method) => {
-            if (method.providerKey === "FIAT") {
-              return (
-                <ProviderCard
-            key={method.id}
-            logo={method.icon}
-            name={method.name}
-            description=""
-            multiplier={1}
-            color="#FFFFFF"
-            disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
-            onClick={() => handleSkinsProvider(method)}
-                />
-              );
-            }
-          })}
+                {methods.map((method) => {
+                  if (method.providerKey === "FIAT") {
+                    return (
+                      <ProviderCard
+                        key={method.id}
+                        logo={method.icon}
+                        name={method.name}
+                        description=""
+                        multiplier={1}
+                        color="#FFFFFF"
+                        disabled={method.disabledCashierMethods.includes(
+                          data.CASHIER?.type
+                        )}
+                        onClick={() => handleSkinsProvider(method)}
+                      />
+                    );
+                  }
+                })}
               </div>
             </div>
             <div className="cashier-provider">
               <span>CRYPTOCURRENCIES</span>
               <div className="provider-items">
-          {methods.map((method) => {
-            if (method.providerKey === "CRYPTO") {
-              return (
-                <ProviderCard
-            key={method.id}
-            logo={method.icon}
-            name={method.name}
-            description=""
-            multiplier={1}
-            color="#FFFFFF"
-            disabled={method.disabledCashierMethods.includes(data.CASHIER?.type)}
-            onClick={() => handleCryptoProvider(method)}
-                />
-              );
-            }
-          })}
+                {methods.map((method) => {
+                  if (method.providerKey === "CRYPTO") {
+                    return (
+                      <ProviderCard
+                        key={method.id}
+                        logo={method.icon}
+                        name={method.name}
+                        description=""
+                        multiplier={1}
+                        color="#FFFFFF"
+                        disabled={method.disabledCashierMethods.includes(
+                          data.CASHIER?.type
+                        )}
+                        onClick={() => handleCryptoProvider(method)}
+                      />
+                    );
+                  }
+                })}
               </div>
             </div>
           </div>
         )}
-        {data.CASHIER?.type === "DEPOSIT" && (
+        {/* {data.CASHIER?.type === "DEPOSIT" && (
           <div className="cashier-input-wrapper">
             <input
               type="text"
               placeholder="XXXX - XXXX - XXXX - XXXX"
               color="#9999BB"
             />
-            <Button
-              type="primary" 
-              className="redeem-giftcard"
-            >
+            <Button type="primary" className="redeem-giftcard">
               <span>REDEEM GIFTCARD</span>
             </Button>
           </div>
-        )}
+        )} */}
         {data.CASHIER?.type === "WITHDRAW" && wagerLock && (
           <>
             <div className="wager-required-container">
               <div className="wager-required-title">Wager Required</div>
               <div className="wager-required-content">
                 <span>
-                  We require you to wager this amount one time before withdrawing to  prevent abuse.
-                  For example if you deposit 50 gems you must play through with 50 gems before withdraws are available.
-                  For any questions please contact support.
+                  We require you to wager this amount one time before
+                  withdrawing to prevent abuse. For example if you deposit 50
+                  gems you must play through with 50 gems before withdraws are
+                  available. For any questions please contact support.
                 </span>
 
                 <div className="required-container">
@@ -215,7 +243,10 @@ const Cashier = () => {
                     </div>
                   </div>
                   <div className="required-progress-bar">
-                    <div className="required-progress-bar-inner" style={{ width: `${wagerProgress}%` }}/>
+                    <div
+                      className="required-progress-bar-inner"
+                      style={{ width: `${wagerProgress}%` }}
+                    />
                   </div>
                 </div>
               </div>

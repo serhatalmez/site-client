@@ -19,7 +19,19 @@ const Plinko = () => {
 
   return (
     <PlinkoContextProvider>
-      <div className="scoped-class-games-plinko">
+      <div
+        style={{
+          fontSize: "100px",
+          justifyContent: "center",
+          display: "flex",
+          alignItems: "center",
+          minHeight: "1000px",
+          color: "#F6C358",
+        }}
+      >
+        IN MAINTENANCE
+      </div>
+      {/* <div className="scoped-class-games-plinko">
         <Game />
       </div>
 
@@ -27,7 +39,7 @@ const Plinko = () => {
         <div className="history">
           <History />
         </div>
-      )}
+      )} */}
     </PlinkoContextProvider>
   );
 };
