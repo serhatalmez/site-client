@@ -3,7 +3,7 @@
 import "@/app/battles/create/components/CaseSelector/CaseSelector.scss";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { CreationCase } from "@/app/battles/create/components/CreationCase";
 import { Modal } from "@/components/Modal";
@@ -42,8 +42,6 @@ const CaseSelector = () => {
   const { getCases, selectedCases, setSelectedCases } = useBattleContext();
   const { openedModals, toggleModal } = useModalContext();
 
-  const [totalCost, setTotalCost] = useState(0);
-  const [totalRounds, setTotalRounds] = useState(0);
   const [nameFilter, setNameFilter] = useState("");
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
@@ -52,6 +50,17 @@ const CaseSelector = () => {
   const [priceRange, setPriceRange] = useState<number>(0);
 
   const [displayedCases, setDisplayedCases] = useState<ICase[]>([]);
+
+  const totalCost = useMemo(() => {
+    return selectedCases.reduce(
+      (acc, _case) => acc + _case.price * (_case.amount ?? 0),
+      0,
+    );
+  }, [selectedCases]);
+
+  const totalRounds = useMemo(() => {
+    return selectedCases.reduce((acc, _case) => acc + (_case.amount ?? 0), 0);
+  }, [selectedCases]);
 
   useEffect(() => {
     let filtered = cases;
@@ -181,19 +190,6 @@ const CaseSelector = () => {
 
         setDisplayedCases(cases);
       });
-
-      if (selectedCases.length > 0) {
-        setTotalCost(
-          selectedCases.reduce(
-            (acc, curr) => acc + curr.price * (curr.amount || 0),
-            0,
-          ),
-        );
-
-        setTotalRounds(
-          selectedCases.reduce((acc, curr) => acc + (curr.amount || 0), 0),
-        );
-      }
     }
   }, [openedModals.CASE_SELECTOR]);
 
@@ -204,8 +200,8 @@ const CaseSelector = () => {
       className="max-w-[800px]"
       title="Select your cases"
     >
-      <div className="flex w-full flex-col items-center px-4">
-        <div className="flex w-full gap-4">
+      <div className="flex w-full flex-col items-center">
+        <div className="flex w-full gap-4 px-4">
           <div className="w-1/2 md:w-full">
             <Label htmlFor="search" className="text-white">
               Search
@@ -267,7 +263,7 @@ const CaseSelector = () => {
             </Select>
           </div>
         </div>
-        <div className="relative my-4 grid h-[500px] w-full grid-cols-battle-cases items-center justify-center gap-8 overflow-y-auto">
+        <div className="relative my-4 grid h-[650px] w-full grid-cols-battle-cases items-center justify-center gap-8 overflow-y-auto pl-4 md:h-[500px]">
           {displayedCases.map((battleCase) => (
             <motion.div
               key={battleCase.id}
@@ -293,7 +289,7 @@ const CaseSelector = () => {
             </motion.div>
           ))}
         </div>
-        <div className="flex w-full flex-col justify-between pb-4 md:flex-row">
+        <div className="absolute bottom-0 w-full flex-col justify-between px-4 pb-4 md:relative md:flex md:flex-row">
           <div className="mb-4 flex w-full justify-between gap-8 md:mb-0 md:justify-normal">
             <div className="flex items-center gap-2">
               <span className="text-sm font-thin text-white/50">Join cost</span>
@@ -311,7 +307,7 @@ const CaseSelector = () => {
             </div>
           </div>
 
-          <div className="flex w-full gap-2">
+          <div className="flex w-full gap-2 md:w-auto">
             <Button
               variant="secondary"
               onClick={() => {

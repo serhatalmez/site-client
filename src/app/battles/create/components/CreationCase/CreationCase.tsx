@@ -31,7 +31,7 @@ const CreationCase = ({
   };
 
   return (
-    <div className="relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition">
+    <div className="relative flex h-[270px] w-full flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition md:w-[210px]">
       {amount > 0 && (
         <Button
           variant="secondary"

@@ -21,9 +21,13 @@ import sidebar from "../assets/icons/sidebar.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+import logo_gradient from "../assets/icons/logo_gradient.svg";
+import share from "../assets/icons/share.svg";
 
 const Icons = {
+  Share: share,
   Info: info,
+  LogoGradient: logo_gradient,
   BattleNormal: battle_normal,
   BattleCursed: battle_cursed,
   BattleGroup: battle_group,

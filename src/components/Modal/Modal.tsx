@@ -23,12 +23,12 @@ const Modal = ({
         open={isOpen}
       >
         <div
-          className="flex min-h-screen items-center bg-black/10 px-4 backdrop-blur-sm"
+          className="flex min-h-screen items-center bg-black/10 backdrop-blur-sm"
           onClick={onClickOutsideFunction}
         >
           <DialogPanel
             className={twMerge(
-              "relative m-auto w-full max-w-[800px] rounded-md bg-gray-main",
+              "!max-w-screen relative m-auto h-screen w-screen bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
               className,
             )}
           >

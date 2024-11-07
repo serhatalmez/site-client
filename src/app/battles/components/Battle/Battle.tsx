@@ -3,8 +3,6 @@
 
 "use client";
 
-import "@/app/battles/components/Battle/Battle.scss";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +10,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Cases } from "@/app/battles/components/Cases";
 import { Game } from "@/app/battles/components/Game";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useModalContext } from "@/contexts/ModalContext";
@@ -23,6 +21,9 @@ import type { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 import Drops from "../Drops/Drops";
+import { twMerge } from "tailwind-merge";
+import { Icons } from "@/constants/icons";
+import { Box } from "@/components/Box";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
@@ -250,53 +251,55 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="battle">
+    <div className="flex w-full flex-col items-center px-24">
       {/* Header */}
-      <div className="header">
-        <div className="left">
+      <div className="header grid-cols-battle-header mt-8 grid w-full">
+        <div className="left flex items-center">
           <Link href="/battles/">
-            <Button>BACK TO BATTLES</Button>
+            <Button className="min-w-24" variant={"secondary"}>
+              Back
+            </Button>
           </Link>
-          <div className="cost">
-            <span>
-              <Image
-                src="/assets/img/app/coin.svg"
-                width={16}
-                height={16}
-                alt="coins"
-              />
-              <span className="gradient-primary">
+        </div>
+        <div
+          className={twMerge(
+            "flex items-center gap-4",
+            isEnded && "opacity-25",
+          )}
+        >
+          <div className="flex flex-col items-end justify-center gap-1">
+            <span className="flex items-center justify-end gap-1 text-end">
+              <Icons.Coin className="size-5" />
+              <span className="font-semibold text-gold-main">
                 {commafy(battle?.joinCost)}
               </span>
             </span>
-            <span>join cost</span>
+            <span className="text-xs font-thin text-white/50">Join cost</span>
           </div>
-        </div>
-        <div className={`${isEnded && "dimmed"}`}>
           <Cases
             cases={battle?.cases as ICase[]}
             currentRound={currentRound}
             selector={false}
           />
+          <Box className="text-thin px-4 text-sm text-gold-main">
+            {currentRound + 1}/{useTotalRounds}
+          </Box>
         </div>
-        <div className="extras">
+        <div className="flex items-center justify-end gap-4">
           {/* <span>BATTLE - {battle?.id}</span> */}
           <Button
+            variant={"secondary"}
             onClick={() =>
               toggleModal(EModalType.SHARE_BATTLE, "open", {
                 battleId: battle?.id,
               })
             }
           >
-            <Image
-              src="/assets/img/app/share.svg"
-              width={20}
-              height={20}
-              alt="share"
-            />
-            {/* Share */}
+            <Icons.Share className="size-5" />
+            Share
           </Button>
           <Button
+            variant={"secondary"}
             onClick={() =>
               toggleModal(EModalType.INFO_BATTLE, "open", {
                 battleId: battle?.id,
@@ -307,20 +310,15 @@ const Battle = ({ id }: { id: string }) => {
               })
             }
           >
-            <Image
-              src="/assets/img/app/info.svg"
-              width={20}
-              height={20}
-              alt="info"
-            />
-            {/* Info */}
+            <Icons.Info className="size-5" />
+            Share
           </Button>
         </div>
       </div>
       {/* Seperator */}
-      <div className="seperator" />
+      <div className="mx-8 w-full" />
       {/* Sub Header */}
-      <div className="sub-header">
+      <div className="flex items-center justify-between text-white">
         <span>{versus()}</span>
         {useCurrentCrate ? (
           <motion.div
@@ -328,15 +326,16 @@ const Battle = ({ id }: { id: string }) => {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -40 }}
-            className="current-crate"
+            className="flex items-center"
           >
             <Image
               src={useCurrentCrate.imageUrl}
               width={72}
               height={72}
+              className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span>
+            <span className="-ml-4 flex flex-col">
               <span>{useCurrentCrate.name}</span>
               <span className="gradient-primary">
                 <Image

@@ -7,6 +7,7 @@ import React from "react";
 import ChipsIcon from "@/assets/icons/coin.svg";
 import type { ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+import { Icons } from "@/constants/icons";
 
 interface ItemCardProps {
   item?: ICaseSkin;
@@ -15,7 +16,11 @@ interface ItemCardProps {
 const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <motion.div
-      className={item ? "card-content" : "empty-card"}
+      className={
+        item
+          ? "card-content"
+          : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t from-dark-secondary to-gray-main"
+      }
       initial={{ scale: 0.9, y: 10 }}
       animate={{ scale: 1, y: 0 }}
       transition={{ duration: 0.3 }}
@@ -51,13 +56,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
           </div>
         </>
       ) : (
-        <Image
-          src="/assets/img/games/battles/item-card-empty.svg"
-          alt="item card icon"
-          className="item-card-icon"
-          width={44}
-          height={44}
-        />
+        <Icons.LogoGradient className="size-12 text-gold-main opacity-25" />
       )}
     </motion.div>
   );

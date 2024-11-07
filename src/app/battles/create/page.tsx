@@ -242,7 +242,7 @@ const CreateBattle = () => {
       </Box>
       <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all">
         <div
-          className="flex h-[270px] w-[210px] flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary"
+          className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px]"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
         >
           <div className="flex flex-col items-center justify-center gap-2">
@@ -260,7 +260,6 @@ const CreateBattle = () => {
             onDragOver={(e) => onDragOver(e, index)}
             onDragEnter={onDragEnter}
             onDragEnd={onDragEnd}
-            className="h-[270px] w-[210px]"
           >
             <CreationCase
               removeCase={() => updateAmount(battleCase.id, 0)}

@@ -15,7 +15,7 @@ function Faq() {
   return (
     <div className="w-full px-14 pt-8">
       <div className="flex items-center gap-2.5 text-white">
-        <Icons.Info className="size-5" />
+        <Icons.Info className="size-5 text-gold-main" />
         <span className="text-xl">Frequently Asked Questions</span>
       </div>
 
