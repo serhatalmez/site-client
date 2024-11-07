@@ -1,9 +1,8 @@
-import "@/app/tos/page.scss";
-
 import type { Metadata } from "next";
 import React from "react";
 
 import { tosMatters } from "@/app/tos/constants/matters";
+import { Icons } from "@/constants/icons";
 
 export const metadata: Metadata = {
   title: "CSGOLD | TOS",
@@ -12,8 +11,11 @@ export const metadata: Metadata = {
 
 function TOS() {
   return (
-    <div className="scoped-class-pages-tos selectable">
-      <h5>TERMS OF SERVICE</h5>
+    <div className="w-full px-14 pt-8 text-white [&>p]:mb-4">
+      <div className="mb-4 flex items-center gap-2.5 text-white">
+        <Icons.Info className="size-5" />
+        <span className="text-xl">Terms of Service</span>
+      </div>
 
       <p>
         CSGOLD.bet is operated by Opuline LTD (Reg. Number: HE459095), located
@@ -77,11 +79,14 @@ function TOS() {
       </p>
 
       {tosMatters.map((tosMatter, index) => (
-        <div className="" key={`tos-matter-${index}`}>
-          <h6>
+        <div key={`tos-matter-${index}`}>
+          <h6 className="mb-2 text-lg font-bold text-gold-main">
             {index + 1}. {tosMatter.title}
           </h6>
-          <p dangerouslySetInnerHTML={{ __html: tosMatter.explanation }} />
+          <p
+            className="mb-4"
+            dangerouslySetInnerHTML={{ __html: tosMatter.explanation }}
+          />
         </div>
       ))}
 

@@ -1,3 +1,6 @@
+import battle_cursed from "../assets/icons/battle_cursed.svg";
+import battle_group from "../assets/icons/battle_group.svg";
+import battle_normal from "../assets/icons/battle_normal.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
@@ -21,6 +24,9 @@ import withdraw from "../assets/icons/withdraw.svg";
 
 const Icons = {
   Info: info,
+  BattleNormal: battle_normal,
+  BattleCursed: battle_cursed,
+  BattleGroup: battle_group,
   Collapse: collapse,
   Chevron: chevron,
   Deposit: deposit,

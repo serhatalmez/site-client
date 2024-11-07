@@ -14,43 +14,22 @@ import type { ICase } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 const CreationCase = ({
-  imageUrl,
   amount,
-  price,
-  name,
   updateAmount,
   removeCase,
   addCase,
-  type,
-  crate,
-  skins,
-  ...props
+  _case,
 }: ICreationCaseProps) => {
   amount = amount || 0;
   const { toggleModal } = useModalContext();
 
   const handleInspector = () => {
     toggleModal(EModalType.CASE_INSPECTOR, "open", {
-      crate: {
-        imageUrl,
-        price,
-        name,
-        type,
-        ...props,
-        items: skins.map((item) => ({
-          id: item.skin.id,
-          name: item.skin.name,
-          imageUrl: item.skin.imageUrl,
-          odds: item.odds,
-          price: item.price,
-          ticketEnd: item.ticketEnd,
-          ticketStart: item.ticketStart,
-        })),
-      },
+      _case: _case,
       previous: "CREATE",
     });
   };
-  // `creation-case ${type && amount && amount > 0 ? type : ""}
+
   return (
     <div className="relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition">
       {amount > 0 && (
@@ -71,8 +50,8 @@ const CreationCase = ({
       >
         <Image
           className="z-1 absolute"
-          src={imageUrl}
-          alt={name}
+          src={_case.imageUrl}
+          alt={_case.name}
           width={240}
           height={145}
           draggable={false}
@@ -80,11 +59,11 @@ const CreationCase = ({
       </div>
 
       <div className="relative bottom-0 flex flex-col items-center gap-1">
-        <span className="font-semibold text-white">{name}</span>
+        <span className="font-semibold text-white">{_case.name}</span>
         <span className="flex items-center justify-end font-semibold text-gold-main">
           <Icons.Coin className="mr-1.5 size-5" />
 
-          {commafy(price)}
+          {commafy(_case.price)}
         </span>
       </div>
 
@@ -95,9 +74,8 @@ const CreationCase = ({
             className="w-32"
             onClick={() => {
               addCase({
-                ...{ imageUrl, price, name, type, ...props },
+                ..._case,
                 amount: 1,
-                skins,
               });
             }}
           >
@@ -144,12 +122,13 @@ const CreationCase = ({
   );
 };
 
-interface ICreationCaseProps extends ICase {
+interface ICreationCaseProps {
   updateAmount: (amount: number) => void;
   removeCase: () => void;
   addCase: (newCase: ICase) => void;
-  crate: ICase;
-  skins: any[];
+  amount?: number;
+  type: string;
+  _case: ICase;
 }
 
 export { CreationCase };

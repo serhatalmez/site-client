@@ -159,6 +159,8 @@ const RouletteContextProvider = ({
     socket.on("game:roulette:preparation", handleRoundPreparation);
     socket.on("game:roulette:pushBet", handlePushBet);
     socket.on("game:roulette:endRound", handleEndRound);
+    
+    socket.emit("game:roulette:getLastRoundInfo");
 
     return () => {
       socket.off("game:roulette:lastRoundInfo", handleLastRoundInfo);

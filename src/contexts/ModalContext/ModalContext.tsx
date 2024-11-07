@@ -45,7 +45,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       cryptoAddress: null,
     },
     [EModalType.CASE_INSPECTOR]: {
-      crate: {} as ICase,
+      _case: {} as ICase,
       previous: null,
     },
     [EModalType.OPEN_REWARD_CASE]: {
