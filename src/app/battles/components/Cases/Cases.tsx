@@ -16,14 +16,14 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
 
   const viewCase = (crate: ICase) => {
     toggleModal(EModalType.CASE_INSPECTOR, "open", {
-      crate,
+      _case: crate,
       previous: "BATTLE",
     });
   };
 
   return (
     <div className="relative flex h-24 w-[50rem] gap-0.5">
-      {selector && (
+      {selector && (  
         <div
           className="selector"
           style={{
@@ -32,12 +32,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
         />
       )}
       <div className="relative flex w-full items-center overflow-hidden">
-        <motion.div
-          initial={{ x: 0 }}
-          animate={{ x: currentRound > 2 ? -86 * (currentRound - 2) : 0 }}
-          transition={{ duration: 0.5 }}
-          className="absolute flex gap-2"
-        >
+        <div className="absolute flex gap-2">
           {cases &&
             cases.map((battleCase, index) => {
               const caseElements = Array.from({
@@ -48,7 +43,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 return (
                   <div
                     className={twMerge(
-                      "flex size-20 items-center justify-center rounded-md border border-gray-b bg-gray-main transition hover:border-gold-main",
+                      "flex size-20 items-center justify-center rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
                       isActive && "border-gold-main",
                     )}
                     key={`case-${index.toString()}-${subIndex.toString()}`}
@@ -71,7 +66,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
               cumulativeIndex += battleCase.amount ?? 0;
               return caseElements;
             })}
-        </motion.div>
+        </div>
       </div>
     </div>
   );

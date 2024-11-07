@@ -266,6 +266,7 @@ const CreateBattle = () => {
               updateAmount={(newAmount) =>
                 updateAmount(battleCase.id, newAmount)
               }
+              amount={battleCase.amount}
               addCase={addCase}
               _case={battleCase}
               type="create"

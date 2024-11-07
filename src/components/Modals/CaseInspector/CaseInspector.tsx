@@ -12,14 +12,7 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 const CaseInspector = () => {
   const { openedModals, toggleModal, data } = useModalContext();
 
-  const handleClose = () => {
-    if (openedModals.CASE_INSPECTOR === true) {
-      toggleModal(EModalType.CASE_INSPECTOR, "close");
-      if (data.CASE_INSPECTOR.previous === "CREATE") {
-        toggleModal(EModalType.CASE_SELECTOR, "open");
-      }
-    }
-  };
+  console.log(data.CASE_INSPECTOR._case);
 
   return (
     <Modal
@@ -50,7 +43,7 @@ const CaseInspector = () => {
             <div className="case-inspector-left-header"></div>
           </div>
           <div className="grid max-h-[500px] grid-cols-battle-cases gap-4 p-4">
-            {data.CASE_INSPECTOR._case.skins.map((item, index) => (
+            {data.CASE_INSPECTOR._case.skins?.map((item, index) => (
               <React.Fragment key={index}>
                 <ItemCard item={item} />
               </React.Fragment>

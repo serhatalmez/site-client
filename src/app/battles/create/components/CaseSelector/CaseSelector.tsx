@@ -1,8 +1,5 @@
 "use client";
 
-import "@/app/battles/create/components/CaseSelector/CaseSelector.scss";
-
-import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
 import { CreationCase } from "@/app/battles/create/components/CreationCase";
@@ -63,31 +60,13 @@ const CaseSelector = () => {
   }, [selectedCases]);
 
   useEffect(() => {
-    let filtered = cases;
+    let filtered = [...cases];
 
     if (nameFilter) {
       filtered = filtered.filter((skin) =>
         skin.name.toLowerCase().includes(nameFilter.toLowerCase()),
       );
     }
-
-    setDisplayedCases(filtered);
-  }, [cases, nameFilter]);
-
-  useEffect(() => {
-    let filtered = [...displayedCases];
-
-    if (sortOrder === 1) {
-      filtered = filtered.sort((a, b) => b.price - a.price);
-    } else {
-      filtered = filtered.sort((a, b) => a.price - b.price);
-    }
-
-    setDisplayedCases(filtered);
-  }, [cases, sortOrder]);
-
-  useEffect(() => {
-    let filtered = cases;
 
     if (minPrice !== null && minPrice > 0) {
       filtered = filtered.filter((skin) => skin.price >= minPrice);
@@ -97,10 +76,14 @@ const CaseSelector = () => {
       filtered = filtered.filter((skin) => skin.price <= maxPrice);
     }
 
-    setDisplayedCases(filtered);
-  }, [cases, minPrice, maxPrice]);
+    if (sortOrder === 1) {
+      filtered = filtered.sort((a, b) => b.price - a.price);
+    } else {
+      filtered = filtered.sort((a, b) => a.price - b.price);
+    }
 
-  useEffect(() => {});
+    setDisplayedCases(filtered);
+  }, [cases, nameFilter, sortOrder, minPrice, maxPrice]);
 
   const handlePriceRange = (rangeIndex: number) => {
     setPriceRange(rangeIndex);
@@ -182,13 +165,6 @@ const CaseSelector = () => {
     } else {
       getCases().then((cases) => {
         setCases(cases);
-        if (sortOrder === 1) {
-          cases = cases.sort((a, b) => b.price - a.price);
-        } else {
-          cases = cases.sort((a, b) => a.price - b.price);
-        }
-
-        setDisplayedCases(cases);
       });
     }
   }, [openedModals.CASE_SELECTOR]);
@@ -213,6 +189,7 @@ const CaseSelector = () => {
               value={nameFilter}
               onChange={(e) => setNameFilter(e.target.value)}
               className="input w-full"
+              autoComplete="off"
             />
           </div>
 
@@ -233,7 +210,7 @@ const CaseSelector = () => {
                   <SelectItem key={range} value={index.toString()}>
                     <div className="flex flex-row items-center gap-2">
                       {<Icons.Coin />}
-                      {range}
+                      <span className="truncate">{range}</span>
                     </div>
                   </SelectItem>
                 ))}
@@ -263,30 +240,21 @@ const CaseSelector = () => {
             </Select>
           </div>
         </div>
-        <div className="relative my-4 grid h-[650px] w-full grid-cols-battle-cases items-center justify-center gap-8 overflow-y-auto pl-4 md:h-[500px]">
+        <div className="relative my-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-8 overflow-y-auto pl-4 md:h-[500px]">
           {displayedCases.map((battleCase) => (
-            <motion.div
-              key={battleCase.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.3 }}
-            >
-              <CreationCase
-                amount={
-                  selectedCases.find(
-                    (caseItem) => caseItem.id === battleCase.id,
-                  )?.amount
-                }
-                type="modal"
-                updateAmount={(newAmount: number) =>
-                  updateAmount(battleCase.id, newAmount)
-                }
-                removeCase={() => updateAmount(battleCase.id, 0)}
-                addCase={() => addCase(battleCase)}
-                _case={battleCase}
-              />
-            </motion.div>
+            <CreationCase
+              amount={
+                selectedCases.find((caseItem) => caseItem.id === battleCase.id)
+                  ?.amount
+              }
+              type="modal"
+              updateAmount={(newAmount: number) =>
+                updateAmount(battleCase.id, newAmount)
+              }
+              removeCase={() => updateAmount(battleCase.id, 0)}
+              addCase={() => addCase(battleCase)}
+              _case={battleCase}
+            />
           ))}
         </div>
         <div className="absolute bottom-0 w-full flex-col justify-between px-4 pb-4 md:relative md:flex md:flex-row">

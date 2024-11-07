@@ -83,9 +83,8 @@ const formatCaseData = (caseData: any): ICase => {
     type: "rankcase",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    items,
-    rarity: "rare",
     skins: items,
+    rarity: "rare",
   };
 };
 

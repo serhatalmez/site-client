@@ -15,16 +15,12 @@ interface ItemCardProps {
 
 const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
-    <motion.div
+    <div
       className={
         item
           ? "card-content"
           : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t from-dark-secondary to-gray-main"
       }
-      initial={{ scale: 0.9, y: 10 }}
-      animate={{ scale: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
-      key={item ? item.id : "empty"}
     >
       {item ? (
         <>
@@ -43,13 +39,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               width={item.name === "GOLD" ? 200 : 72}
               height={item.name === "GOLD" ? 200 : 64}
             />
-            <Image
-              src="/assets/img/games/battles/item-card-icon.svg"
-              alt="item card icon"
-              className="item-card-icon"
-              width={72}
-              height={72}
-            />
+            <Icons.LogoGradient className="size-12 text-gold-main opacity-25" />
           </div>
           <div className="item-odds">
             <span>{commafy(item.odds * 100)}% DROP CHANCE</span>
@@ -58,7 +48,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       ) : (
         <Icons.LogoGradient className="size-12 text-gold-main opacity-25" />
       )}
-    </motion.div>
+    </div>
   );
 };
 

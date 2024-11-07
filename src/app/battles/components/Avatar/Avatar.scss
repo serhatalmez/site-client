@@ -87,14 +87,6 @@
   font-weight: 600;
 }
 
-.loader {
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  background: conic-gradient(#9999BB, #9999BB00 100%);
-  position: relative;
-  animation: loadingAnimation 3s linear infinite;
-}
 
 .loader::after {
   content: '';
@@ -126,13 +118,3 @@
   }
 }
 
-
-@keyframes loadingAnimation {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(-360deg);
-  }
-}

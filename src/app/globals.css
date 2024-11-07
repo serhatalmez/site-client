@@ -112,3 +112,22 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
+.loader {
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: conic-gradient(#f5ba3d, #f5ba3d00 100%);
+  position: relative;
+  animation: loadingAnimation 3s linear infinite;
+}
+
+@keyframes loadingAnimation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(-360deg);
+  }
+}
