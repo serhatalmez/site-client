@@ -252,7 +252,7 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-center px-24">
+    <div className="flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
       {/* Header */}
       <div className="header grid-cols-battle-header mt-8 grid w-full">
         <div className="left flex items-center">
