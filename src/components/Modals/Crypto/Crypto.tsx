@@ -66,7 +66,8 @@ const Crypto = () => {
               height={36}
             />
             <span>
-              {data.CRYPTO?.type} {data.CRYPTO?.method?.name}
+              {data.CRYPTO?.type} {data.CRYPTO?.method?.name}{" "}
+              {data.CRYPTO.method?.isOmniBus ? "(ERC-20)" : ""}
             </span>
           </div>
           <div className="header-buttons">
@@ -180,6 +181,13 @@ const Crypto = () => {
                   <span>WITHDRAW</span>
                 </Button>
               </div>
+              <span className="wallet-description">
+                {data.CRYPTO?.method?.name} will be sent to the address above{" "}
+                {data.CRYPTO.method?.isOmniBus
+                  ? "using the ERC-20 network"
+                  : ""}
+                .
+              </span>
               <span className="wallet-description">
                 The value subtracted from your balance may vary between now and
                 the time we process your withdrawal
