@@ -36,6 +36,7 @@ const buttonVariants = cva(
         lg: "h-10 px-8",
         icon: "aspect-square h-10",
         "sm-icon": "aspect-square h-9 text-sm",
+        "xs-icon": "aspect-square h-6 text-sm",
         gradient: "h-8 px-4 py-2",
       },
       shadows: {
