@@ -18,11 +18,8 @@ api.interceptors.response.use(
     if (!error.response.data.success && error.response.data.notify !== false) {
       if (typeof error.response.data.error === "string") {
         toast.error(error.response.data.error);
-      } else if (
-        error.response.data.error.error_message &&
-        !error.response.data.error.error_message.has("plinko")
-      ) {
-        toast.error(error.response.data.error.error_message);
+      } else if (error.response.data.error.message_error) {
+        toast.error(error.response.data.error.message_error);
       }
     }
 

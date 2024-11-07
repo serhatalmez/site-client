@@ -1,16 +1,16 @@
 "use client";
 
-import "@/components/Toaster/Toaster.scss";
-
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
+import { twMerge } from "tailwind-merge";
 
-import { Button } from "@/components/Button/Button";
+import { Icons } from "@/constants/icons";
+
+import { Button } from "../ui/button";
 
 const Toaster = () => {
   return (
     <ToasterHot
       position="bottom-right"
-      containerClassName="notification-toaster"
       toastOptions={{
         duration: 10000,
       }}
@@ -19,71 +19,64 @@ const Toaster = () => {
         const type = t.type === "blank" ? "info" : t.type;
 
         return (
-          <div className="message-inner-container">
+          <div className="flex w-96 flex-col items-end">
             <div
-              className={`notification-overlay notification-message ${type}`}
+              className={twMerge(
+                "relative w-full max-w-96 overflow-hidden rounded-md border border-gray-b bg-dark-secondary opacity-0 transition-all",
+                t.visible ? "opacity-100" : "opacity-0",
+                type === "success" && "border-t-success-toast",
+                type === "info" && "border-t-info-toast",
+                type === "error" && "border-t-error-toast",
+              )}
             >
-              <div className={`background-${type} notification-glowing`} />
+              <div
+                className={twMerge(
+                  "-z-1 absolute -left-2 -top-2 size-16 rounded-full opacity-20 blur-[20px]",
+                  type === "success" && "bg-success-toast",
+                  type === "info" && "bg-info-toast",
+                  type === "error" && "bg-error-toast",
+                )}
+              />
 
-              <div className="message-content">
-                <div className="message-header">
-                  <div className={`icon background-${type}`}>
+              <div className="z-10 flex justify-between p-3">
+                <div className="flex flex-col items-start gap-1">
+                  <div className={`flex items-center justify-center gap-2`}>
                     {type === "success" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="10"
-                        height="8"
-                        viewBox="0 0 10 8"
-                        fill="none"
-                      >
-                        <path
-                          d="M1.91992 4.25L3.91992 6.25L8.41992 1.75"
-                          stroke="black"
-                        />
-                      </svg>
+                      <Icons.SuccessToaster className="size-4" />
                     )}
 
                     {type === "info" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="3"
-                        height="10"
-                        viewBox="0 0 3 10"
-                        fill="none"
-                      >
-                        <path
-                          d="M1.16492 8.13V4.63M1.16492 1.13H1.17492"
-                          stroke="black"
-                        />
-                      </svg>
+                      <Icons.InfoToaster className="size-4" />
                     )}
 
                     {type === "error" && (
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="8"
-                        height="8"
-                        viewBox="0 0 8 8"
-                        fill="none"
-                      >
-                        <path
-                          d="M1.66992 1.92139L6.6699 6.92139M6.6699 1.92139L1.66992 6.92139"
-                          stroke="black"
-                        />
-                      </svg>
+                      <Icons.ErrorToaster className="size-4" />
                     )}
-                  </div>
 
-                  <div className="message-text">
-                    <p className={`message-title ${type}`}>
+                    <p
+                      className={twMerge(
+                        "text-sm font-semibold",
+                        type === "success" && "text-success-toast",
+                        type === "info" && "text-info-toast",
+                        type === "error" && "text-error-toast",
+                      )}
+                    >
                       {type.toUpperCase()}
                     </p>
-                    <p className="message-body">{resolveValue(t.message, t)}</p>
                   </div>
-                  <Button size="small" onClick={() => toast.dismiss(t.id)}>
-                    X
-                  </Button>
+
+                  <div className="flex flex-col items-start text-sm">
+                    <p className="text-white">{resolveValue(t.message, t)}</p>
+                  </div>
                 </div>
+
+                <Button
+                  variant="secondary"
+                  size="xs-icon"
+                  onClick={() => toast.dismiss(t.id)}
+                >
+                  X
+                </Button>
               </div>
             </div>
           </div>
