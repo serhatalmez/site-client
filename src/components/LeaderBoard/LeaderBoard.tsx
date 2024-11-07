@@ -45,19 +45,6 @@ const LeaderBoard = () => {
     if (isTicketScreen) toggleTicketScreen();
   };
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center p-8">
-        <h2 className="mb-2 text-2xl font-medium text-white">
-          Loading Leaderboard
-        </h2>
-        <p className="text-gray-400">
-          Please wait while we fetch the latest data...
-        </p>
-      </div>
-    );
-  }
-
   return (
     <div
       className={`w-full ${isRaffle ? "bg-black/5" : ""} ${
@@ -92,13 +79,13 @@ const LeaderBoard = () => {
             )}
           </div>
 
-          <div className="flex items-center">
+          <div className="r flex items-center gap-6">
             <LeaderboardTimer endDate={endDate} />
             {!isRaffle && isTicketScreen && (
               <Button
                 onClick={handleViewLastRaffle}
                 disabled={false}
-                className="rounded border border-gray-17 bg-dark-secondary px-4 py-2 text-sm font-normal hover:bg-[#1a1a1a]"
+                className="rounded border border-gray-b bg-gray-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
                 View last raffle
               </Button>
@@ -106,7 +93,7 @@ const LeaderBoard = () => {
             {isRaffle && (
               <Button
                 onClick={fetchRegularLeaderboard}
-                className="rounded border border-gray-17 bg-dark-secondary px-4 py-2 text-sm font-normal hover:bg-[#1a1a1a]"
+                className="rounded border border-gray-b bg-gray-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
                 Go back
               </Button>
@@ -197,7 +184,7 @@ const LeaderBoard = () => {
             <div className="h-8" />
             <div className="flex flex-col gap-5">
               <OtherEntries />
-              <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[#080808]/20 via-25% to-[#080808]/90 to-100%" />
+              <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.9)] to-100%" />
             </div>
           </div>
         )}

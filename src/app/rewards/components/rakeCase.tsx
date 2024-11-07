@@ -16,15 +16,12 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
 }) => {
   return (
     <div className="relative order-1 min-h-[250px] w-full flex-none self-stretch overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] p-6 backdrop-blur">
-      {/* Background effects */}
       <div className="absolute left-0 top-20 size-48 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-30 blur-2xl" />
       <div className="absolute left-8 top-24 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-40 blur-xl" />
       <div className="absolute left-36 top-8 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-40 blur-xl" />
 
-      <div className="relative z-10 flex min-h-[250px] items-center">
-        {/* Left section with image and content */}
+      <div className="relative z-10 flex items-center">
         <div className="flex flex-1 flex-col gap-8 md:flex-row md:items-center">
-          {/* Case Image Section */}
           <div className="relative mx-auto h-48 w-80 md:mx-0">
             <Image
               src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png"
@@ -67,7 +64,6 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
           </div>
         </div>
 
-        {/* Value Section - Exactly positioned */}
         <div className="absolute right-12 flex flex-col items-center gap-1.5">
           <h3 className="text-center text-lg font-semibold text-white">
             Next Claim Value

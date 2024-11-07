@@ -8,9 +8,25 @@ import type {
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
+const LoadingWrapper = ({
+  loading,
+  children,
+}: {
+  loading: boolean;
+  children: React.ReactNode;
+}) => {
+  if (!loading) return children;
 
+  return (
+    <div className="relative">
+      {children}
+      <div className="absolute inset-0 bg-dark-secondary/5 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
+    </div>
+  );
+};
 const TopThreeNormal = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardContext();
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -70,69 +86,77 @@ const TopThreeNormal = () => {
           return (
             <div key={entry.userId} className="relative">
               {/* Stats Section */}
-              <div
-                className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
-              >
-                <div className="flex flex-col items-center">
-                  <div className="relative">
-                    {isFirstPlace && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+              <LoadingWrapper loading={loading}>
+                <div
+                  className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
+                >
+                  <div className="flex flex-col items-center">
+                    <div className="relative">
+                      {isFirstPlace && (
+                        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                          <Image
+                            src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/crown.png"
+                            alt="Crown"
+                            width={62}
+                            height={62}
+                          />
+                        </div>
+                      )}
+                      <div className="mb-2">
                         <Image
-                          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/crown.png"
-                          alt="Crown"
-                          width={62}
-                          height={62}
+                          src={entry.avatar}
+                          alt={`${entry.displayName}'s avatar`}
+                          className="rounded-full object-cover"
+                          width={50}
+                          height={50}
                         />
                       </div>
-                    )}
-                    <div className="mb-2">
-                      <Image
-                        src={entry.avatar}
-                        alt={`${entry.displayName}'s avatar`}
-                        className="rounded-full object-cover"
-                        width={50}
-                        height={50}
-                      />
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="mb-2 text-xs text-white">
-                      {entry.displayName}
-                    </div>
-                    <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-xs leading-tight text-white/50">
-                          Wagered
-                        </span>
-                        <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
-                        <div className="flex items-center gap-2">
-                          <Icons.Coin />
-                          <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39]">
-                            {entry.totalWager?.toFixed(2)}
+                    <div className="text-center">
+                      <div className="mb-2 text-xs text-white">
+                        {entry.displayName}
+                      </div>
+                      <div className="mb-2 flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs leading-tight text-white/50">
+                            Wagered
                           </span>
+                          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                          <div className="flex items-center gap-2">
+                            <Icons.Coin />
+                            <span className="truncate text-xs font-bold uppercase leading-tight text-[#F5BE39]">
+                              {entry.totalWager?.toFixed(2)}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div className="h-6" />
-                    <div className="font-bold text-[#F5BE39] drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
-                      {`${getPrizeForPosition(leaderboard?.prize ?? 20000, orderIndex)} Coins`}
+                      <div className="h-6" />
+                      <div className="font-bold text-[#F5BE39] drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                        {`${getPrizeForPosition(leaderboard?.prize ?? 20000, orderIndex)} Coins`}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </LoadingWrapper>
 
               {/* Podium Image */}
-              <div className="flex h-[250px] items-end">
-                <Image
-                  src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/${position}.webp`}
-                  alt={`Position ${position} background`}
-                  width={orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208}
-                  height={orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192}
-                  className="object-contain"
-                  priority
-                />
-                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[#080808]/20 via-25% to-[#080808]/80 to-100%" />
-              </div>
+              <LoadingWrapper loading={loading}>
+                <div className="flex h-[250px] items-end">
+                  <Image
+                    src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/${position}.webp`}
+                    alt={`Position ${position} background`}
+                    width={
+                      orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
+                    }
+                    height={
+                      orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192
+                    }
+                    className="object-contain"
+                    priority
+                  />
+                  <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.8)] to-100%" />
+                </div>
+              </LoadingWrapper>
             </div>
           );
         })}
@@ -264,7 +288,7 @@ const TopThreeRaffle = () => {
                   className="object-contain"
                   priority
                 />
-                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[#080808]/20 via-25% to-[#080808]/80 to-100%" />
+                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.8)]/80 to-100%" />
               </div>
             </div>
           );

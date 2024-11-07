@@ -9,7 +9,23 @@ import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+const LoadingWrapper = ({
+  loading,
+  children,
+}: {
+  loading: boolean;
+  children: React.ReactNode;
+}) => {
+  if (!loading) return children;
 
+  return (
+    <div className="relative">
+      {children}
+      <div className="absolute inset-0 bg-dark-secondary/5 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
+    </div>
+  );
+};
 const LeaderboardEntryComponent = ({
   entry,
   rank,
@@ -34,62 +50,65 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
+  const { loading } = useLeaderboardContext();
 
   return (
-    <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
-      {/* Rank Number */}
-      <div className="w-6 text-center text-sm text-white">{rank}</div>
+    <LoadingWrapper loading={loading}>
+      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
+        {/* Rank Number */}
+        <div className="w-6 text-center text-sm text-white">{rank}</div>
 
-      {/* User Info Section */}
-      <div className="flex flex-row items-center gap-6">
-        {/* Avatar */}
-        <div className="relative size-8 overflow-hidden rounded-full border border-gray-21">
-          <Image
-            src={avatar}
-            alt={`${displayName}'s avatar`}
-            fill
-            className="object-cover"
-          />
-        </div>
+        {/* User Info Section */}
+        <div className="flex flex-row items-center gap-6">
+          {/* Avatar */}
+          <div className="relative size-8 overflow-hidden rounded-full border border-gray-21">
+            <Image
+              src={avatar}
+              alt={`${displayName}'s avatar`}
+              fill
+              className="object-cover"
+            />
+          </div>
 
-        {/* Username and Level */}
-        <div className="flex flex-row items-center gap-2">
-          <span className="text-sm text-white">{displayName}</span>
-          <div className="flex items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
-            {isRaffleEntry(entry)
-              ? entry.user.currentLevel.Level
-              : entry.currentLevel.Level}
+          {/* Username and Level */}
+          <div className="flex flex-row items-center gap-2">
+            <span className="text-sm text-white">{displayName}</span>
+            <div className="flex items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
+              {isRaffleEntry(entry)
+                ? entry.user.currentLevel.Level
+                : entry.currentLevel.Level}
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Wagered Section */}
-      <div className="ml-auto flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
-        {" "}
-        <div className="flex items-center gap-1.5">
-          <span className="text-xs leading-tight text-white/50">
-            {isRaffle ? "Tickets" : "Wagered"}
-          </span>
-          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
-          <div className="flex items-center gap-2">
-            <Icons.Coin />
-
-            <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39]">
-              {wagered.toFixed(2)}
+        {/* Wagered Section */}
+        <div className="ml-auto flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
+          {" "}
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs leading-tight text-white/50">
+              {isRaffle ? "Tickets" : "Wagered"}
             </span>
+            <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+            <div className="flex items-center gap-2">
+              <Icons.Coin />
+
+              <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39]">
+                {wagered.toFixed(2)}
+              </span>
+            </div>
           </div>
         </div>
+        <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39] drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
+          {" "}
+          Coins
+        </span>
       </div>
-      <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39] drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
-        {" "}
-        20000 Coins
-      </span>
-    </div>
+    </LoadingWrapper>
   );
 };
 
 const OtherEntriesNormal = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardContext();
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
