@@ -21,7 +21,7 @@ const Header = () => {
   const [timerWidth, setTimerWidth] = useState<number>(0);
 
   useEffect(() => {
-    const updateTimer = () => {
+    const updateTimer = (): void => {
       let diff = startingAt - getServerTime();
       if (diff < 0) diff = 0;
 
@@ -37,7 +37,7 @@ const Header = () => {
     };
 
     updateTimer();
-  }, [startingAt]);
+  }, [getServerTime, startingAt]);
 
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
@@ -52,7 +52,7 @@ const Header = () => {
   };
 
   return (
-    <div className="relative mb-8 flex flex-col items-center justify-center gap-2 px-52">
+    <div className="relative flex flex-col items-center justify-center gap-2 px-52">
       <div className="flex items-center justify-center gap-1 p-2">
         {!isSiteLoading && (
           <>
@@ -92,30 +92,32 @@ const Header = () => {
 
       <Box
         className={twMerge(
-          "flex items-center justify-center rounded-md border border-gray-17 bg-dark-secondary py-2",
+          "flex items-center justify-center gap-4 rounded-md border border-gray-17 bg-dark-secondary px-3.5 py-1.5",
           isSiteLoading && "animate-pulse bg-gray-200",
         )}
       >
         {!isSiteLoading ? (
           <>
             {Object.values(ERouletteColors).map((color, index) => (
-              <div
-                key={`count-${index}`}
-                className={twMerge(
-                  "bold flex w-full items-center justify-center gap-1 px-2",
-                  index === 0 && "border-r-2 border-r-gray-21",
-                  index === 2 && "border-l-2 border-l-gray-21",
-                )}
-              >
-                <span className="color-white text-sm">{counts[color]}</span>
-                <Image
-                  width={16}
-                  height={16}
-                  src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-counter.svg`}
-                  alt={`${color.toLocaleLowerCase()} count`}
-                  className="h-[20px]"
-                />
-              </div>
+              <>
+                <div
+                  key={`count-${index}`}
+                  className={twMerge(
+                    "bold flex items-center justify-center gap-1",
+                  )}
+                >
+                  <span className="color-white text-sm">{counts[color]}</span>
+                  <Image
+                    width={12}
+                    height={12}
+                    src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-counter.svg`}
+                    alt={`${color.toLocaleLowerCase()} count`}
+                    className="h-[20px]"
+                  />
+                </div>
+                {index === 0 && <div className="h-4 w-[2px] bg-gray-21" />}
+                {index === 1 && <div className="h-4 w-[2px] bg-gray-21" />}
+              </>
             ))}
           </>
         ) : (

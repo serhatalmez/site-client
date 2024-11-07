@@ -9,6 +9,7 @@ import { rouletteColors } from "@/app/roulette/constants/colors";
 import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 import { BetItem } from "@/components/BetItem/BetItem";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import {
@@ -142,18 +143,13 @@ const BetContainer = () => {
                         bets
                       </span>
                     </div>
-                    <div className="amount">
-                      <span className="gradient-primary">
+                    <div className="flex items-center gap-1">
+                      <span className="text-primary">
                         <BetAnimatedNumber
                           value={calculateColorTotalAmount(color)}
                         />
                       </span>
-                      <Image
-                        width={12}
-                        height={12}
-                        src="/assets/img/app/coin.svg"
-                        alt="Chips"
-                      />
+                      <Icons.Coin />
                     </div>
                   </div>
 

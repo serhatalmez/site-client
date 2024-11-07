@@ -128,8 +128,7 @@ const Game = () => {
 
       <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
-      <div className="z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute left-1/2 top-0 h-1/2 w-1 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary" />
-      <div className="z-100 shadow-dark absolute left-1/2 top-0 translate-x-1/2 scale-y-150 border-[14px] border-x-transparent border-b-transparent border-t-primary" />
+      <div className="z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary" />
     </div>
   );
 };
