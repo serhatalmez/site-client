@@ -14,6 +14,8 @@ const buttonVariants = cva(
         deposit:
           "relative z-10 bg-deposit-green text-primary-foreground hover:bg-deposit-green/90",
         sprite: "relative z-10 bg-gold-stripe text-primary-foreground",
+        spriteSecondary:
+          "relative z-10 bg-gold-stripe-2 text-primary-foreground",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background !text-white/50",

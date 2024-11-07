@@ -94,11 +94,11 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           {/* <SidebarMenu className="flex flex-row items-center">
-            <LevelArea level={1} size={"sidebar"} className="w-full" />
-            <span className="!w-auto">dog;a</span>
-          </SidebarMenu>
+              <LevelArea level={1} size={"sidebar"} className="w-full" />
+              <span className="!w-auto">dog;a</span>
+            </SidebarMenu>
 
-          <SidebarSeparator className="my-4" /> */}
+            <SidebarSeparator className="my-4" /> */}
 
           <SidebarMenu>
             {items.map((item) => (

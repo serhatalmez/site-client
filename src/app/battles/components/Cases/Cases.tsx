@@ -40,6 +40,13 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
               }).map((_, subIndex) => {
                 const isActive = cumulativeIndex + subIndex === currentRound;
 
+    const viewCase = (crate: ICase) => {
+        // console.log(crate);
+        toggleModal(EModalType.CASE_INSPECTOR, "open", { 
+          crate, 
+          previous: "BATTLE"
+        });
+    }
                 return (
                   <div
                     className={twMerge(

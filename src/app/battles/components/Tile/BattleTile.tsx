@@ -78,7 +78,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
               className="flex items-center gap-2"
               key={`battle-${battle.id}-avatar-${index}`}
             >
-              {index > 0 && <Icons.Battles className="w-3.5" />}
+              {index > 0 && <Icons.Battles className="w-3.5 text-primary" />}
               {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
               <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
                 {user ? (
@@ -104,7 +104,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       <div className="cases">
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
-      <div className="flex">
+      <div className="flex items-center justify-between gap-3">
         <div className="cost">
           <span>
             <ChipsIcon />
@@ -124,7 +124,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         </Link>
       </div>
       <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
-        <Icons.Battles className="size-3" />
+        <Icons.Battles className="size-3 text-primary" />
         {battle.mode.toLocaleLowerCase()}
       </div>
     </div>

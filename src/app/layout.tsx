@@ -3,8 +3,8 @@ import "@/app/globals.css";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
-import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { AppSidebar } from "@/components/app-sidebar";
+import { AppChat } from "@/components/AppChat/app-chat";
 import { Header } from "@/components/Header";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
@@ -61,20 +61,22 @@ export default function RootLayout({
                     <RestrictionPage />
                     <Toaster />
                     <SiteLoader />
-                    <SidebarProvider>
-                      <AppSidebar />
-                      <main className="relative min-h-screen w-full overflow-auto">
-                        <div className="sticky top-0 z-50">
-                          <Header />
-                        </div>
-                        <div className="min-h-[calc(100vh-65px)] overflow-auto">
-                          {children}
-                        </div>
-
-                        <Footer />
-                      </main>
-                      <IntercomWrapper />
-                    </SidebarProvider>
+                    <div className="relative flex min-h-screen w-full">
+                      <SidebarProvider>
+                        <AppSidebar />
+                        <main className="relative min-h-screen w-full overflow-auto">
+                          <div className="sticky top-0 z-50 w-full">
+                            <Header />
+                          </div>
+                          <div className="w-fuill min-h-[calc(100vh-80px)] overflow-auto">
+                            {children}
+                          </div>
+                          <Footer />
+                        </main>
+                        {/* <IntercomWrapper /> */}
+                        <AppChat />
+                      </SidebarProvider>
+                    </div>
                   </body>
                 </ModalContextProvider>
               </WalletContextProvider>

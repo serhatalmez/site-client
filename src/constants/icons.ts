@@ -4,6 +4,7 @@ import battle_normal from "../assets/icons/battle_normal.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
+import chatToggle from "../assets/icons/chat-toggle.svg";
 import chevron from "../assets/icons/chevron.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
@@ -18,6 +19,7 @@ import plinko from "../assets/icons/plinko.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
 import sidebar from "../assets/icons/sidebar.svg";
+import tipRain from "../assets/icons/tip-rain.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
@@ -50,6 +52,8 @@ const Icons = {
   SuccessToaster: success_toaster,
   ErrorToaster: error_toaster,
   InfoToaster: info_toaster,
+  ChatToggle: chatToggle,
+  TipRain: tipRain,
 };
 
 export { Icons };
