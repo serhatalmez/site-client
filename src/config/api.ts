@@ -19,7 +19,9 @@ api.interceptors.response.use(
         toast.error(error.response.data.error);
       } else if (
         error.response.data.error.message_error &&
-        !error.response.data.error.message_error.has("plinko")
+        !error.response.data.error.message_error
+          .toLowerCase()
+          .includes("plinko")
       ) {
         toast.error(error.response.data.error.message_error);
       }
