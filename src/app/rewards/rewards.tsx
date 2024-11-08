@@ -66,7 +66,6 @@ const Rewards = () => {
   // Fetch rank case data only when selected rank changes
   useEffect(() => {
     const fetchRankData = async () => {
-      setIsLoadingRankData(true);
       try {
         const caseIdResponse = await fetchRankCaseId(selectedRank);
         setCurrentRankCaseId(caseIdResponse.data);
