@@ -10,6 +10,10 @@ const fetchRankcase = async (caseId: number) => {
   return api.get(`/rewards/rank-case/case-info/${caseId}`);
 };
 
+const fetchRankCaseById = async (caseName: string) => {
+  return api.get(`/rewards/rank-case/case-info-name/${caseName}`);
+};
+
 // JOSE_TYPE: (delete the comment and disable rule line after adding the type)
 const redeemRakeCase = async (): Promise<APIResponse<any>> => {
   return api.post("/rewards/rake-case/redeem");
@@ -19,4 +23,15 @@ const redeemRankCase = async (caseId: number) => {
   return api.post("/rewards/rank-case/redeem", { caseId });
 };
 
-export { fetchRakeCase, fetchRankcase, redeemRakeCase, redeemRankCase };
+const fetchKeys = async (caseId: number) => {
+  return api.get(`/rewards/rank-case/keys/${caseId}`);
+};
+
+export {
+  fetchRakeCase,
+  fetchRankcase,
+  redeemRakeCase,
+  redeemRankCase,
+  fetchKeys,
+  fetchRankCaseById,
+};

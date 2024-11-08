@@ -52,7 +52,7 @@ const LeaderBoard = () => {
       }`}
     >
       <div className="flex flex-col px-16 pb-2 pt-10">
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between p-2.5">
           <div className="flex flex-col gap-8">
             <div className="text-base font-normal text-white">
               {isTicketScreen
@@ -66,7 +66,7 @@ const LeaderBoard = () => {
                     : "LEADERBOARD"}
             </div>
             {!isRaffle && (
-              <div className="flex items-center gap-2.5 rounded p-2.5">
+              <div className="flex items-center gap-2.5 rounded">
                 <Switch
                   checked={isTicketScreen}
                   onCheckedChange={handleToggleTicketScreen}
@@ -85,7 +85,7 @@ const LeaderBoard = () => {
               <Button
                 onClick={handleViewLastRaffle}
                 disabled={false}
-                className="rounded border border-gray-b bg-gray-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+                className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
                 View last raffle
               </Button>
@@ -93,7 +93,7 @@ const LeaderBoard = () => {
             {isRaffle && (
               <Button
                 onClick={fetchRegularLeaderboard}
-                className="rounded border border-gray-b bg-gray-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+                className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
                 Go back
               </Button>
@@ -112,7 +112,7 @@ const LeaderBoard = () => {
             <div className="mt-4 flex justify-center">
               <button
                 onClick={handleShowTicketInfo}
-                className="rounded border border-gray-b bg-gray-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+                className="dark-secondary rounded border border-gray-b px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
                 View ticket info
               </button>
