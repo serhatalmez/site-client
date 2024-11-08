@@ -10,6 +10,7 @@ interface IRewardContextType {
   ) => Promise<APIResponse<IRankCaseTimer>>;
   fetchKeysForUser: (caseId: number) => Promise<APIResponse<number>>;
   fetchRankCaseId: (caseName: string) => Promise<APIResponse<number>>;
+  fetchAllTimeWins: () => Promise<APIResponse<number>>;
 }
 
 export type { IRewardContextType };

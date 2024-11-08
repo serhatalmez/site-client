@@ -30,6 +30,7 @@ const Rewards = () => {
     fetchRankcaseForUser,
     fetchKeysForUser,
     fetchRankCaseId,
+    fetchAllTimeWins,
   } = useRewardContext();
 
   const { toggleModal } = useModalContext();
@@ -48,6 +49,7 @@ const Rewards = () => {
   const [currentRankCaseId, setCurrentRankCaseId] = useState<number | null>(
     null,
   );
+  const [allTimeWins, setAllTimeWins] = useState<number>(0);
   const [currentRankKeys, setCurrentRankKeys] = useState<number>(0);
   const [isLoadingRankData, setIsLoadingRankData] = useState(false);
 
@@ -82,6 +84,7 @@ const Rewards = () => {
 
     fetchRankData();
   }, [selectedRank, fetchRankCaseId, fetchKeysForUser]);
+
   useMemo(() => {
     if (me && !rankInitialized.current && checkReload) {
       setSelectedRank(
@@ -99,6 +102,9 @@ const Rewards = () => {
       setNextTierXp(me.nextTier.XP - me.xp);
       rankInitialized.current = true;
       setCheckReload(false);
+      fetchAllTimeWins().then((response) => {
+        setAllTimeWins(response.data);
+      });
     }
   }, [checkReload, me]);
 
@@ -197,6 +203,7 @@ const Rewards = () => {
         handleViewRankCase={handleViewRankCase}
         isSelectedRankHigher={isSelectedRankHigher}
         keys={currentRankKeys}
+        allTimeWins={allTimeWins}
       />
 
       <div className="mt-5 rounded-lg p-3">

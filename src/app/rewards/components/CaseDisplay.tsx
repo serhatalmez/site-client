@@ -8,6 +8,7 @@ interface CaseDisplayProps {
   handleViewRankCase: () => void;
   isSelectedRankHigher: (selectedRank: string, currentRank: string) => boolean;
   keys: number;
+  allTimeWins: number;
 }
 
 const CaseDisplay: React.FC<CaseDisplayProps> = ({
@@ -16,6 +17,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   handleViewRankCase,
   isSelectedRankHigher,
   keys,
+  allTimeWins,
 }) => {
   return (
     <div className="relative order-1 min-h-[250px] w-full flex-none self-stretch overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] p-6 backdrop-blur">
@@ -102,7 +104,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]" />
               <div className="absolute inset-[3px] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C] shadow-[inset_0px_2px_1.5px_rgba(231,176,60,0.78)]" />
             </div>
-            <span className="text-2xl font-bold text-[#F5BE39]">25,421</span>
+            <span className="text-2xl font-bold text-[#F5BE39]">
+              {allTimeWins.toLocaleString()}
+            </span>
           </div>
         </div>
       </div>

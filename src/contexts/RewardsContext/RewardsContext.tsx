@@ -10,6 +10,7 @@ import {
   redeemRankCase,
   fetchKeys,
   fetchRankCaseById,
+  fetchAllTimeWinsByUserId,
 } from "@/features/reward/domains";
 import type { IRakeCaseInfo, IRankCaseTimer } from "@/features/reward/types";
 import type { APIResponse } from "@/types/api";
@@ -61,6 +62,10 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
     const response = await fetchRankCaseById(caseName);
     return response.data;
   };
+  const fetchAllTimeWins = async (): Promise<APIResponse<number>> => {
+    const response = await fetchAllTimeWinsByUserId();
+    return response.data;
+  };
 
   return (
     <RewardContext.Provider
@@ -71,6 +76,7 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
         fetchRankcaseForUser,
         fetchKeysForUser,
         fetchRankCaseId,
+        fetchAllTimeWins,
       }}
     >
       {children}
