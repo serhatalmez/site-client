@@ -69,48 +69,11 @@ const Rewards = () => {
       setIsLoadingRankData(true);
       try {
         const caseIdResponse = await fetchRankCaseId(selectedRank);
-        console.log("Case ID Response:", caseIdResponse); // Debug log
+        setCurrentRankCaseId(caseIdResponse.data);
 
-        if (
-          caseIdResponse?.success &&
-          typeof caseIdResponse.data === "number"
-        ) {
-          setCurrentRankCaseId(caseIdResponse.data);
-
-          try {
-            const keyResponse = await fetchKeysForUser(caseIdResponse.data);
-            console.log("Raw Key Response:", keyResponse); // Log the raw response
-
-            // Check if keyResponse exists and has the expected structure
-            if (keyResponse === undefined) {
-              console.error("Key response is undefined");
-              return;
-            }
-
-            // Log the exact structure of keyResponse
-            console.log("Key Response Structure:", {
-              hasSuccess: "success" in keyResponse,
-              hasData: "data" in keyResponse,
-              dataType: typeof keyResponse.data,
-              fullResponse: keyResponse,
-            });
-
-            if (keyResponse && typeof keyResponse.data === "number") {
-              console.log("Setting keys to:", keyResponse.data);
-              setCurrentRankKeys(keyResponse.data);
-            } else {
-              console.error("Invalid key response structure:", keyResponse);
-              setCurrentRankKeys(0); // Set to default if invalid
-            }
-          } catch (keyError) {
-            console.error(`Error fetching keys:`, keyError);
-            setCurrentRankKeys(0);
-          }
-        } else {
-          console.error("Invalid case ID response format:", caseIdResponse);
-        }
-      } catch (error) {
-        console.error(`Error in fetchRankData:`, error);
+        const keyResponse = await fetchKeysForUser(caseIdResponse.data);
+        setCurrentRankKeys(keyResponse.data);
+      } catch {
         setCurrentRankCaseId(null);
         setCurrentRankKeys(0);
       } finally {
@@ -168,8 +131,7 @@ const Rewards = () => {
       });
     }
   };
-
-  const handleRankSelect = (level: string) => {
+  const handleRankSelect = useCallback((level: string) => {
     setSelectedRank(
       level as
         | "gladiator"
@@ -179,14 +141,17 @@ const Rewards = () => {
         | "amethyst"
         | "emperor",
     );
-  };
+  }, []);
 
-  const isSelectedRankHigher = (selected: string, current: string) => {
-    return (
-      levels.indexOf(selected.toLowerCase()) >
-      levels.indexOf(current.toLowerCase())
-    );
-  };
+  const isSelectedRankHigher = useCallback(
+    (selected: string, current: string) => {
+      return (
+        levels.indexOf(selected.toLowerCase()) >
+        levels.indexOf(current.toLowerCase())
+      );
+    },
+    [levels],
+  );
 
   if (isLoadingRankData) {
     return (
