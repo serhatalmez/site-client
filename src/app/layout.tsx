@@ -23,15 +23,23 @@ import Footer from "./footer/page";
 const aeonik = localFont({
   src: [
     {
-      path: "../assets/fonts/AeonikTRIAL-Light.otf",
+      path: "../assets/fonts/Aeonik-Light.otf",
       weight: "300",
     },
     {
-      path: "../assets/fonts/AeonikTRIAL-Regular.otf",
+      path: "../assets/fonts/Aeonik-Regular.otf",
       weight: "400",
     },
     {
-      path: "../assets/fonts/AeonikTRIAL-Bold.otf",
+      path: "../assets/fonts/Aeonik-Medium.otf",
+      weight: "500",
+    },
+    {
+      path: "../assets/fonts/Aeonik-SemiBold.otf",
+      weight: "600",
+    },
+    {
+      path: "../assets/fonts/Aeonik-Bold.otf",
       weight: "700",
     },
   ],
