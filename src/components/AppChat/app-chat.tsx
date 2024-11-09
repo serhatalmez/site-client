@@ -105,8 +105,8 @@ export function AppChat() {
     <SidebarProvider
       style={{
         // @ts-ignore
-        "--sidebar-width": "16rem",
-        "--sidebar-width-mobile": "16rem",
+        "--sidebar-width": "280px",
+        "--sidebar-width-mobile": "280px",
       }}
     >
       <Sidebar
