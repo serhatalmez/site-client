@@ -1,134 +1,221 @@
-import "@/app/affiliates/components/Overview/Overview.scss";
-
 import Image from "next/image";
-import React from "react";
+import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
-import { Button } from "@/components/Button";
+import { Stats } from "@/app/affiliates/components/Stats";
+import { Button } from "@/components/ui/button";
+import { Divider } from "@/components/ui/divider";
+import { Input } from "@/components/ui/input";
+import { Icons } from "@/constants/icons";
 import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
-import { commafy } from "@/utils/commafy";
+import { useAppContext } from "@/contexts/AppContext";
 
-function Overview() {
-  const { affiliate, claimAffiliate } = useAffiliatesContext();
+const Overview = () => {
+  const { me } = useAppContext();
+  const { affiliate } = useAffiliatesContext();
+  const [setCode, setSetCode] = useState("");
 
-  if (!affiliate) return null;
+  useEffect(() => {
+    setSetCode(affiliate?.code || "");
+  }, [affiliate]);
 
   return (
-    <div className="scoped-class-pages-affiliates-overview">
-      <div className="data-entry gradient-border">
-        <div className="icon-area">
-          <Image
-            src="/assets/img/affiliates/users.svg"
-            alt="Affiliates Icon"
-            width={24}
-            height={24}
-          />
-        </div>
-        <div className="info">
-          <div className="title">AFFILIATES</div>
-          <div className="amount">{affiliate.usersCount}</div>
-        </div>
-      </div>
-
-      <div className="data-entry gradient-border">
-        <div className="icon-area">
-          <Image
-            src="/assets/img/affiliates/depositors.svg"
-            alt="Depositors Icon"
-            width={24}
-            height={24}
-          />
-        </div>
-        <div className="info">
-          <div className="title">DEPOSITORS</div>
-          <div className="amount">{affiliate.uniqueDepositorsCount}</div>
-        </div>
-      </div>
-
-      <div className="data-entry gradient-border">
-        <div className="icon-area">
-          <Image
-            src="/assets/img/affiliates/totaldep.svg"
-            alt="Total Wagered Icon"
-            width={24}
-            height={24}
-          />
-        </div>
-        <div className="info">
-          <div className="title">TOTAL WAGERED</div>
-          <div className="amount">
+    <div className="flex flex-col gap-4">
+      <div className="flex h-[198px] gap-4">
+        <div className="flex w-3/6 gap-6 rounded-md border border-gray-b bg-dark-main p-2">
+          <div className="flex w-32 flex-col items-center gap-2 p-2">
             <Image
-              src="/assets/img/app/coin.svg"
-              alt="Chips Icon"
-              width={24}
-              height={24}
+              src={me?.avatar || "/images/avatar.png"}
+              alt="avatar"
+              width={100}
+              height={100}
+              className="rounded"
             />
-            <span className="gradient-primary">
-              {commafy(affiliate.totalWagered)}
-            </span>
+            <div className="text-white">{me?.displayName}</div>
+            <div className="relative w-fit rounded border border-primary px-2 py-0.5 text-sm text-primary">
+              Tier 1
+            </div>
+          </div>
+          <div className="flex w-full flex-col items-center gap-3.5 p-2">
+            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-b bg-gray-05 p-1">
+              <div className="flex items-center gap-4">
+                <div className="w-fit whitespace-nowrap rounded border border-gray-17 bg-dark-secondary p-2 text-sm text-white">
+                  Your code
+                </div>
+                <Divider size={"one-md"} />
+                <Input
+                  variant="transparent"
+                  className="p-0"
+                  defaultValue={affiliate?.code}
+                  maxLength={10}
+                  minLength={3}
+                  onChange={(e) => setSetCode(e.target.value)}
+                  value={setCode}
+                />
+              </div>
+              <Button size={"sm"} className="mr-1 h-8 rounded px-4">
+                Set Code
+              </Button>
+            </div>
+            <div className="flex w-full items-center justify-between gap-4">
+              <div
+                className="flex h-10 w-full items-center gap-4 rounded-md border border-gray-17 bg-dark-secondary px-3 text-sm text-white/50"
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    `csgold.bet/r/r${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
+                  )
+                }
+              >
+                csgold.bet/r/
+                {(setCode !== affiliate?.code && setCode) || affiliate?.code}
+              </div>
+              <div
+                className="flex h-10 cursor-pointer items-center gap-4 rounded-md border border-gray-17 bg-dark-secondary px-8 text-sm font-medium text-white/50"
+                onClick={() =>
+                  navigator.clipboard.writeText(
+                    `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
+                  )
+                }
+              >
+                Copy
+              </div>
+            </div>
+            <div className="relative flex h-12 w-full items-end justify-center gap-4 px-1 py-3">
+              <div className="relative h-1.5 w-full rounded-md bg-[#101012]">
+                <div
+                  className={twMerge(
+                    "relative h-1.5 rounded-md bg-primary",
+                    affiliate?.level && `w-[${(affiliate?.level / 6) * 100}%]`,
+                  )}
+                >
+                  <div className="flex size-full items-center justify-end blur-sm">
+                    <div className="absolute h-px w-1/3 bg-white mix-blend-plus-lighter"></div>
+                  </div>
+                </div>
+                <div className="absolute top-0 flex size-full justify-between">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className={twMerge(
+                        "size-fit h-full w-px text-sm text-white",
+                        affiliate?.level &&
+                          i < affiliate?.level &&
+                          "text-primary",
+                      )}
+                    ></div>
+                  ))}
+                </div>
+              </div>
+              <div className="absolute top-0 flex h-12 w-full justify-between">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className={twMerge(
+                      "size-fit text-sm text-white",
+                      affiliate?.level &&
+                        i < affiliate?.level &&
+                        "text-primary",
+                    )}
+                  >
+                    Tier {i + 1}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="grid h-full w-3/6 grid-cols-3 gap-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+            <div className="flex items-center justify-center">
+              <Image
+                src={"/assets/v2/affiliates/affiliates.svg"}
+                alt="affiliates"
+                width={40}
+                height={40}
+              ></Image>
+            </div>
+            <div className="flex flex-col justify-between">
+              <div className="text-xs text-white/50">Affiliates</div>
+              <div className="text-sm text-white">{affiliate?.usersCount}</div>
+            </div>
+          </div>
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+            <div className="flex items-center justify-center">
+              <Image
+                src={"/assets/v2/affiliates/wagered.svg"}
+                alt="affiliates"
+                width={40}
+                height={40}
+              ></Image>
+            </div>
+            <div className="flex flex-col justify-between">
+              <div className="text-xs text-white/50">Total Wagered</div>
+              <div className="text-bold text-sm text-white">
+                {affiliate?.totalWagered}
+              </div>
+            </div>
+          </div>
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+            <div className="flex w-2/3 flex-col justify-between">
+              <div className="text-xs text-primary">Available earnings</div>
+              <div className="flex items-center text-sm font-bold text-primary">
+                <Icons.Coin className="mr-1 size-4" />
+                {affiliate?.waitingClaimAmount}
+              </div>
+            </div>
+            <div className="w-1/3">
+              <Button size="sm">Claim</Button>
+            </div>
+          </div>
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+            <div className="flex items-center justify-center">
+              <Image
+                src={"/assets/v2/affiliates/deposited.svg"}
+                alt="affiliates"
+                width={40}
+                height={40}
+              ></Image>
+            </div>
+            <div className="flex flex-col justify-between">
+              <div className="text-xs text-white/50">Total Deposited</div>
+              <div className="flex items-center text-sm font-bold text-white">
+                <Icons.Coin className="mr-1 size-4" />
+                {affiliate?.totalDeposited}
+              </div>
+            </div>
+          </div>
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+            <div className="flex items-center justify-center">
+              <Image
+                src={"/assets/v2/affiliates/earned.svg"}
+                alt="affiliates"
+                width={40}
+                height={40}
+              ></Image>
+            </div>
+            <div className="flex flex-col justify-between">
+              <div className="text-xs text-white/50">Total Earned</div>
+              <div className="flex items-center text-sm font-bold text-white">
+                <Icons.Coin className="mr-1 size-4" />
+                {affiliate?.totalEarnings}
+              </div>
+            </div>
+          </div>
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+            <div className="flex w-2/3 flex-col justify-between">
+              <div className="text-xs text-primary">Affiliate Banners</div>
+            </div>
+            <div>
+              <Button size="sm">Create</Button>
+            </div>
           </div>
         </div>
       </div>
-
-      <div className="data-entry gradient-border">
-        <div className="icon-area">
-          <Image
-            src="/assets/img/affiliates/totalwit.svg"
-            alt="Total Earned Icon"
-            width={24}
-            height={24}
-          />
-        </div>
-        <div className="info">
-          <div className="title">TOTAL EARNED</div>
-          <div className="amount">
-            <Image
-              src="/assets/img/app/coin.svg"
-              alt="Chips Icon"
-              width={24}
-              height={24}
-            />
-            <span className="gradient-primary">
-              {commafy(affiliate.totalEarnings)}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="data-entry gradient-border ext claim">
-        <Button type="primary" onClick={claimAffiliate}>
-          CLAIM
-        </Button>
-        <div className="info">
-          <div className="title color-primary">AVAILABLE EARNINGS</div>
-          <div className="amount">
-            <Image
-              src="/assets/img/app/coin.svg"
-              alt="Chips Icon"
-              width={24}
-              height={24}
-            />
-            <span className="gradient-primary">
-              {commafy(affiliate.waitingClaimAmount)}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="entry-exp ext">
-        <i className="fas fa-info-circle" />
-        <p>
-          Your <span className="color-primary">earnings</span> are based on the
-          amount wagered by your{" "}
-          <span className="color-primary">affiliates</span>. You earn{" "}
-          <span className="color-primary">
-            {/* {affiliate.levelData.currentCut}% */}
-            5%
-          </span>{" "}
-          of each wager.
-        </p>
+      <div className="size-full rounded-md border border-gray-b bg-dark-main p-2">
+        <Stats />
       </div>
     </div>
   );
-}
+};
 
 export { Overview };

@@ -103,6 +103,8 @@ module.exports = {
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
+        "indicator":
+          "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",

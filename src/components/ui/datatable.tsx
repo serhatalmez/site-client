@@ -1,0 +1,134 @@
+"use client";
+
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import React, { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+interface DataTableProps {
+  titles?: string[];
+  data?: Record<string, unknown>[];
+  itemsPerPage?: number;
+  useSearch?: boolean;
+}
+
+export default function DataTable({
+  titles = [],
+  data = [],
+  itemsPerPage = 5,
+  useSearch = false,
+}: DataTableProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  if (!Array.isArray(data) || data.length === 0) {
+    return <div className="p-4 text-center">No data available</div>;
+  }
+
+  const filteredData = data.filter((item) =>
+    Object.values(item).some(
+      (value) =>
+        typeof value === "string" &&
+        value.toLowerCase().includes(searchTerm.toLowerCase()),
+    ),
+  );
+
+  const totalPages = Math.ceil(filteredData.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentData = filteredData.slice(startIndex, endIndex);
+
+  const goToPreviousPage = () => {
+    setCurrentPage((page) => Math.max(page - 1, 1));
+  };
+
+  const goToNextPage = () => {
+    setCurrentPage((page) => Math.min(page + 1, totalPages));
+  };
+
+  return (
+    <div className="w-full grow text-white">
+      {useSearch && (
+        <div className="flex items-center space-x-2">
+          <Label htmlFor="search" className="sr-only">
+            Search
+          </Label>
+          <Input
+            id="search"
+            placeholder="Search..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="max-w-sm"
+          />
+          <Button variant="outline" size="icon">
+            <Search className="size-4" />
+            <span className="sr-only">Search</span>
+          </Button>
+        </div>
+      )}
+      <div className="flex size-full flex-col justify-between rounded-md border border-gray-17">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {titles.map((title, index) => (
+                <TableHead key={index} className="font-bold">
+                  {title}
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {currentData.map((row, rowIndex) => (
+              <TableRow key={rowIndex}>
+                {titles.map((title, cellIndex) => (
+                  <TableCell key={cellIndex}>
+                    {String(
+                      row[title.toLowerCase().replace(/\s+/g, "_")] || "",
+                    )}
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        <div className="flex items-center justify-between border-t border-gray-17 p-4">
+          <div className="text-sm text-gray-500">
+            Showing {startIndex + 1} to{" "}
+            {Math.min(endIndex, filteredData.length)} of {filteredData.length}{" "}
+            results
+          </div>
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToPreviousPage}
+              disabled={currentPage === 1}
+            >
+              <ChevronLeft className="mr-1 size-4" />
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToNextPage}
+              disabled={currentPage === totalPages}
+            >
+              Next
+              <ChevronRight className="ml-1 size-4" />
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

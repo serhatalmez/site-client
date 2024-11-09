@@ -1,43 +1,53 @@
+/* eslint-disable unused-imports/no-unused-imports */
 "use client";
 
-import "@/app/affiliates/page.scss";
+import { twMerge } from "tailwind-merge";
 
-import { CodeData } from "@/app/affiliates/components/CodeData";
-import { LevelData } from "@/app/affiliates/components/LevelData";
 import { Overview } from "@/app/affiliates/components/Overview";
-import { Stats } from "@/app/affiliates/components/Stats";
+import { Referrals } from "@/app/affiliates/components/Referrals";
+import { Tiers } from "@/app/affiliates/components/Tiers";
 import {
   AffiliatesContextProvider,
   useAffiliatesContext,
 } from "@/contexts/AffiliatesContext";
-
 const AffiliatesPage = () => {
-  const { loading } = useAffiliatesContext();
-
+  const { selectedTab, setSelectedTab } = useAffiliatesContext();
   return (
-    <div className="scoped-class-pages-player-affiliates">
-      <div className="w-100 position-relative">
+    <div className="flex w-full flex-col gap-3 px-10 py-4">
+      <div className="flex w-1/2 gap-3 py-2 text-white">
         <div
-          className={`row w-100 part-top m-0 p-0 ${loading ? "blurred" : ""}`}
-          key={`loaded-${loading}`}
+          className={twMerge(
+            "flex cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-12 py-1.5 hover:text-primary",
+            selectedTab === "overview" && "border-primary text-primary",
+          )}
+          onClick={() => setSelectedTab("overview")}
         >
-          <div className="col affiliate-data m-0 p-0">
-            <h4>AFFILIATES</h4>
-
-            <CodeData />
-            <LevelData />
-          </div>
-
-          <div className="col overview m-0 p-0">
-            <h4>OVERVIEW</h4>
-            <Overview />
-          </div>
+          Overview
         </div>
-
-        {/* {loading && <UtilsLoader />} */}
+        <div
+          className={twMerge(
+            "flex cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-12 py-1.5 hover:text-primary",
+            selectedTab === "tiers" && "border-primary text-primary",
+          )}
+          onClick={() => setSelectedTab("tiers")}
+        >
+          Tiers
+        </div>
+        <div
+          className={twMerge(
+            "flex cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-12 py-1.5 hover:text-primary",
+            selectedTab === "referrals" && "border-primary text-primary",
+          )}
+          onClick={() => setSelectedTab("referrals")}
+        >
+          Referred Users
+        </div>
       </div>
-
-      <Stats />
+      <div className="size-full">
+        {selectedTab === "overview" && <Overview />}
+        {selectedTab === "tiers" && <Tiers />}
+        {selectedTab === "referrals" && <Referrals />}
+      </div>
     </div>
   );
 };

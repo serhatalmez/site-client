@@ -5,6 +5,8 @@ interface IAffiliatesContextProps {
   loading: boolean;
   changeAffiliateCode: (code: string) => Promise<void>;
   claimAffiliate: () => Promise<void>;
+  selectedTab: string;
+  setSelectedTab: (tab: string) => void;
 }
 
 export type { IAffiliatesContextProps };

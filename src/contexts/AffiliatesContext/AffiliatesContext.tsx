@@ -24,7 +24,7 @@ const AffiliatesContextProvider = ({
 
   const [affiliate, setAffiliate] = useState<IAffiliate | null>(null);
   const [loading, setLoading] = useState(true);
-
+  const [selectedTab, setSelectedTab] = useState("overview");
   useEffect(() => {
     if (!me) return;
 
@@ -53,6 +53,8 @@ const AffiliatesContextProvider = ({
         loading,
         changeAffiliateCode,
         claimAffiliate,
+        selectedTab,
+        setSelectedTab,
       }}
     >
       {children}

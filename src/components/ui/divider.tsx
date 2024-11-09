@@ -13,6 +13,10 @@ const dividerVariants = cva(
         sm: "[&>div:nth-child(1)]:py-2 [&>div:nth-child(2)]:py-3 [&>div:nth-child(3)]:py-2",
         lg: "[&>div:nth-child(1)]:py-4 [&>div:nth-child(2)]:py-5 [&>div:nth-child(3)]:py-4",
         one: "[&>div:nth-child(1)]:hidden [&>div:nth-child(2)]:py-2 [&>div:nth-child(3)]:hidden",
+        "one-md":
+          "[&>div:nth-child(1)]:hidden [&>div:nth-child(2)]:py-3 [&>div:nth-child(3)]:hidden",
+        "one-lg":
+          "[&>div:nth-child(1)]:hidden [&>div:nth-child(2)]:py-4 [&>div:nth-child(3)]:hidden",
       },
     },
     defaultVariants: {
@@ -23,7 +27,7 @@ const dividerVariants = cva(
 
 export interface DividerProps
   extends React.ButtonHTMLAttributes<HTMLDivElement>,
-  VariantProps<typeof dividerVariants> { }
+    VariantProps<typeof dividerVariants> {}
 
 const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
   ({ className, size, ...props }, ref) => {

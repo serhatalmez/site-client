@@ -1,5 +1,3 @@
-import "@/app/affiliates/components/Stats/Stats.scss";
-
 import {
   CategoryScale,
   Chart,
@@ -17,7 +15,6 @@ const Stats = () => {
     labels,
     datasets: [
       {
-        label: "Earnings",
         data: [12, 19, 3, 5],
         fill: false,
         backgroundColor: "rgb(255, 99, 132)",
@@ -30,21 +27,27 @@ const Stats = () => {
   };
 
   const options = {
+    responsive: true,
     scales: {
       x: {
         ticks: {
           color: "#F6C358",
           font: {
-            weight: "bold" as const,
+            family: "__aeonik_c81577",
             size: 12,
           },
         },
       },
       y: {
+        grid: {
+          // dashed line
+          borderDash: [1, 1],
+          color: "#1A1A1A",
+        },
         ticks: {
           color: "#F6C358",
           font: {
-            weight: "bold" as const,
+            family: "__aeonik_c81577",
             size: 12,
           },
         },
@@ -52,14 +55,7 @@ const Stats = () => {
     },
   };
 
-  return (
-    <div className="scoped-class-pages-affiliates-stats gradient-border">
-      <div className="stats-header">
-        <p className="title">PERSONAL STATISTICS</p>
-      </div>
-      <Line data={data} height={70} options={options} />
-    </div>
-  );
+  return <Line data={data} height={70} options={options} />;
 };
 
 export { Stats };

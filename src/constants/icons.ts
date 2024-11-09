@@ -5,6 +5,7 @@ import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
 import chatToggle from "../assets/icons/chat-toggle.svg";
+import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
@@ -36,6 +37,7 @@ const Icons = {
   BattleGroup: battle_group,
   Collapse: collapse,
   Chevron: chevron,
+  Checkbox: check,
   Deposit: deposit,
   Withdraw: withdraw,
   Coin: coin,
