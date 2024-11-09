@@ -12,12 +12,17 @@ import { useAppContext } from "@/contexts/AppContext";
 
 const Overview = () => {
   const { me } = useAppContext();
-  const { affiliate } = useAffiliatesContext();
+  const { affiliate, claimAffiliate, changeAffiliateCode } =
+    useAffiliatesContext();
   const [setCode, setSetCode] = useState("");
 
   useEffect(() => {
     setSetCode(affiliate?.code || "");
   }, [affiliate]);
+
+  const onSubmit = () => {
+    changeAffiliateCode(setCode);
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -53,7 +58,11 @@ const Overview = () => {
                   value={setCode}
                 />
               </div>
-              <Button size={"sm"} className="mr-1 h-8 rounded px-4">
+              <Button
+                size={"sm"}
+                className="mr-1 h-8 rounded px-4"
+                onClick={onSubmit}
+              >
                 Set Code
               </Button>
             </div>
@@ -163,7 +172,7 @@ const Overview = () => {
                 {affiliate?.waitingClaimAmount}
               </div>
             </div>
-            <div className="w-1/3">
+            <div className="w-1/3" onClick={claimAffiliate}>
               <Button size="sm">Claim</Button>
             </div>
           </div>
