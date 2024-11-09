@@ -16,23 +16,13 @@ import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
-import { SidebarTrigger } from "../ui/sidebar";
+import { UserProfile } from "../Modals/UserProfile";
 
 const Header = () => {
-  const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, isMobile } = useAppContext();
+  const { me } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
-  const pathname = usePathname();
-
-  const toggleMenu = () => {
-    setShowTopMenu(!showTopMenu);
-  };
-
-  const onSelectGame = (game: IGame) => {
-    router.push(game.routes[0]);
-  };
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {
@@ -43,132 +33,135 @@ const Header = () => {
   };
 
   return (
-    <header className="flex h-[60px] bg-gray-main">
-      <div
-        className={
-          "relative flex w-full items-center justify-between px-6 lg:hidden"
-        }
-      >
-        {me && (
-          <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
-            <Image
-              src="/assets/img/app/coin.svg"
-              alt="Chips"
-              width={16}
-              height={16}
-            />
-            <Button
-              className={twMerge(
-                me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
-              )}
-              onClick={() => {
-                toggleModal(EModalType.CASHIER, "open", {
-                  type: "DEPOSIT",
-                });
-              }}
-              variant="sprite"
-            >
-              {commafy(me.wallet?.balance)}
-              <FaPlus size={12} />
-            </Button>
-          </div>
-        )}
-
-        <Image
-          src="/assets/logo-mobile.svg"
-          alt="Logo"
-          width={56}
-          height={56}
-          onClick={() => router.push("/")}
-        />
-      </div>
-
-      <div className="hidden size-full flex-col items-center justify-between lg:flex">
-        <div className="flex size-full items-center justify-between border-b border-gray-secondary pl-12">
-          <LogoArea />
+    <>
+      <header className="flex h-[60px] bg-gray-main">
+        <div
+          className={
+            "relative flex w-full items-center justify-between px-6 lg:hidden"
+          }
+        >
           {me && (
-            <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-              <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
-                <Icons.Coin />
-                <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
-                  {commafy(me.wallet?.balance)}
-                </span>
-                <Button
-                  size="sm"
-                  variant="deposit"
-                  shadows="deposit"
-                  onClick={() => {
-                    toggleModal(EModalType.CASHIER, "open", {
-                      type: "DEPOSIT",
-                    });
-                  }}
-                >
-                  <div className="flex items-center gap-1">
-                    <Icons.Deposit />
-                    Deposit
-                  </div>
-                </Button>
-              </Box>
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
+              <Image
+                src="/assets/img/app/coin.svg"
+                alt="Chips"
+                width={16}
+                height={16}
+              />
               <Button
-                className="px-4"
-                variant="secondary"
+                className={twMerge(
+                  me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
+                )}
                 onClick={() => {
                   toggleModal(EModalType.CASHIER, "open", {
-                    type: "WITHDRAW",
+                    type: "DEPOSIT",
                   });
                 }}
+                variant="sprite"
               >
-                <div className="flex items-center gap-1">
-                  <Icons.Withdraw className="size-24" />
-                  Withdraw
-                </div>
+                {commafy(me.wallet?.balance)}
+                <FaPlus size={12} />
               </Button>
             </div>
           )}
 
-          <div className="mr-[20px] flex items-center gap-2.5 rounded-md">
-            {me ? (
-              <>
-                <Button variant="secondary" className="px-3">
-                  <Icons.Bell />
-                </Button>
-                <div className="flex w-full items-center justify-between">
-                  <div
-                    className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+          <Image
+            src="/assets/logo-mobile.svg"
+            alt="Logo"
+            width={56}
+            height={56}
+            onClick={() => router.push("/")}
+          />
+        </div>
+
+        <div className="hidden size-full flex-col items-center justify-between lg:flex">
+          <div className="flex size-full items-center justify-between border-b border-gray-secondary pl-12">
+            <LogoArea />
+            {me && (
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
+                  <Icons.Coin />
+                  <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
+                    {commafy(me.wallet?.balance)}
+                  </span>
+                  <Button
+                    size="sm"
+                    variant="deposit"
+                    shadows="deposit"
                     onClick={() => {
-                      toggleModal(EModalType.PROFILE, "open");
+                      toggleModal(EModalType.CASHIER, "open", {
+                        type: "DEPOSIT",
+                      });
                     }}
                   >
-                    <div className="avatar">
-                      <Image
-                        src={me.avatar}
-                        width={40}
-                        height={40}
-                        alt="User Avatar"
-                      />
+                    <div className="flex items-center gap-1">
+                      <Icons.Deposit />
+                      Deposit
+                    </div>
+                  </Button>
+                </Box>
+                <Button
+                  className="px-4"
+                  variant="secondary"
+                  onClick={() => {
+                    toggleModal(EModalType.CASHIER, "open", {
+                      type: "WITHDRAW",
+                    });
+                  }}
+                >
+                  <div className="flex items-center gap-1">
+                    <Icons.Withdraw className="size-24" />
+                    Withdraw
+                  </div>
+                </Button>
+              </div>
+            )}
+
+            <div className="mr-[20px] flex items-center gap-2.5 rounded-md">
+              {me ? (
+                <>
+                  <Button variant="secondary" className="px-3">
+                    <Icons.Bell />
+                  </Button>
+                  <div className="flex w-full items-center justify-between">
+                    <div
+                      className="flex cursor-pointer items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                      onClick={() => {
+                        toggleModal(EModalType.PROFILE, "open");
+                      }}
+                    >
+                      <div className="avatar">
+                        <Image
+                          src={me.avatar}
+                          width={40}
+                          height={40}
+                          alt="User Avatar"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </>
-            ) : (
-              <Button
-                variant="default"
-                shadows="gold"
-                className="px-4"
-                onClick={() =>
-                  navigateTo(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-                    false,
-                  )
-                }
-              >
-                Sign In
-              </Button>
-            )}
+                </>
+              ) : (
+                <Button
+                  variant="default"
+                  shadows="gold"
+                  className="px-4"
+                  onClick={() =>
+                    navigateTo(
+                      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+                      false,
+                    )
+                  }
+                >
+                  Sign In
+                </Button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+      <UserProfile />
+    </>
   );
 };
 

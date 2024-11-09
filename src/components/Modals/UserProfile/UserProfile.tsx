@@ -1,13 +1,9 @@
 "use client";
 
-import "@/components/Modals/UserProfile/UserProfile.scss";
-
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { MdLogout } from "react-icons/md";
 
-import { Button } from "@/components/Button";
 import { LevelArea } from "@/components/LevelArea";
 import { LevelBarCard } from "@/components/LevelBar/LevelBar";
 import { Modal } from "@/components/Modal";
@@ -21,6 +17,10 @@ import type { ITradeURLForm } from "@/features/user/types";
 
 import CashierTransactionTable from "./Tables/CashierTransactionsTable";
 import GameTransactionTable from "./Tables/GameTransactionsTable";
+import { Icons } from "@/constants/icons";
+import { Input } from "@/components/ui/input";
+import { twMerge } from "tailwind-merge";
+import { Button } from "@/components/ui/button";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
@@ -33,7 +33,7 @@ const UserProfile = () => {
     register,
     handleSubmit,
     setValue,
-    formState: { isSubmitting },
+    formState: { isSubmitting, isDirty },
   } = useForm<ITradeURLForm>({
     defaultValues: {
       tradeUrl: me?.tradeUrl,
@@ -60,7 +60,7 @@ const UserProfile = () => {
 
   const tabs = [
     {
-      name: "STATISTICS",
+      name: "Statistics",
       component: () => (
         <Statistics
           currentRankname={capitalizeFirstLetter(me.currentLevel.Tier)}
@@ -68,14 +68,14 @@ const UserProfile = () => {
       ),
     },
     {
-      name: "TRANSACTIONS",
+      name: "Transactions",
       component: () => <CashierTransactionTable />,
     },
     {
-      name: "GAME BETS",
+      name: "Game Bets",
       component: () => <GameTransactionTable />,
     },
-    { name: "SETTINGS", component: () => <Settings /> },
+    { name: "Settings", component: () => <Settings /> },
   ];
 
   const findMyTradeUrl = () => {
@@ -91,34 +91,37 @@ const UserProfile = () => {
 
   return (
     <Modal
-      className="scoped-class-modal-player-profile"
       isOpen={openedModals.PROFILE === true}
       onClose={() => toggleModal(EModalType.PROFILE, "close")}
       title="Profile"
     >
       <ProfileContextProvider>
-        <div className="profile-header">
-          <div className="profile-userarea">
-            <div className="user-pp">
-              <Image
-                width={100}
-                height={100}
-                src={me.avatar}
-                alt="User Avatar"
-              />
-            </div>
-            <div className="user-name-with-level">
-              <span>{me.displayName}</span>
+        <div className="flex items-center justify-between p-4">
+          <div className="flex flex-col items-center">
+            <Image
+              width={100}
+              height={100}
+              src={me.avatar}
+              alt="User Avatar"
+              className="rounded-md"
+            />
+
+            <div className="mt-2 flex items-center justify-center gap-2">
+              <span className="font-medium">{me.displayName}</span>
               <LevelArea level={me.currentLevel.Level} />
             </div>
-            <div className="logout" onClick={logout}>
-              <span>LOG OUT</span>
-              <MdLogout />
-            </div>
+            <Button
+              variant="secondary"
+              className="mt-2 flex items-center gap-2 hover:text-red-500"
+              onClick={logout}
+              size="sm"
+            >
+              Log Out <Icons.Logout />
+            </Button>
           </div>
 
-          <div className="profile-header-content">
-            <div className="level-bar">
+          <div className="w-full pl-4 md:pl-8">
+            <div className="mb-4">
               <LevelBarCard
                 progress={me.levelProgress}
                 rank={me.currentLevel.Level}
@@ -128,48 +131,45 @@ const UserProfile = () => {
                 maxXP={me.nextLevel.XP}
               />
             </div>
-            <div className="input-group gradient-border">
-              <label className="gradient-border">Your Trade URL</label>
-              <input
+            <div className="mb-2">
+              <Input
+                inputSize="lg"
                 type="text"
-                placeholder="Enter your Steam Trade URL"
+                placeholder="Trade URL"
                 {...register("tradeUrl")}
               />
             </div>
 
-            <form className="buttons" onSubmit={handleSubmit(onSubmit)}>
-              <Button
-                type="primary"
-                loading={isSubmitting}
-                buttonType="submit"
-                className={isSubmitting ? "" : "button-primary"}
-                disabled={isSubmitting}
-              >
-                <span style={{ fontSize: "10px", fontWeight: 700 }}>
-                  SET TRADE URL
-                </span>
+            <form
+              className="flex justify-between"
+              onSubmit={handleSubmit(onSubmit)}
+            >
+              <Button variant="secondary" onClick={findMyTradeUrl}>
+                <span>Find Your Trade URL</span>
               </Button>
-              <Button type="secondary" onClick={findMyTradeUrl}>
-                <span style={{ color: "white", fontSize: "10px" }}>
-                  FIND TRADE URL HERE
-                </span>
+              <Button loading={isSubmitting} disabled={!isDirty}>
+                Set Trade URL
               </Button>
             </form>
           </div>
         </div>
-        <div className="splitter" />
-        <ul className="profile-tabs">
+        <ul className="flex items-center justify-center gap-6 md:gap-12">
           {tabs.map((tab, index) => (
             <li
               key={`tab-${index}`}
-              className={selectedTabIndex === index ? "selected" : ""}
+              className={twMerge(
+                "cursor-pointer",
+                selectedTabIndex === index
+                  ? "border-b-2 !border-gold-main text-gold-main"
+                  : "text-white/50",
+              )}
               onClick={() => handleTabClick(index)}
             >
               {tab.name}
             </li>
           ))}
         </ul>
-        <div className="selected-tab-box">
+        <div className="mx-auto w-full py-4">
           {tabs[selectedTabIndex].component()}
         </div>
       </ProfileContextProvider>
