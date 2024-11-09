@@ -10,6 +10,7 @@ import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { Modal } from "../Modal";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
 import { useAppContext } from "@/contexts/AppContext";
+import { Icons } from "@/constants/icons";
 
 const LeaderBoard = () => {
   const {
@@ -48,23 +49,11 @@ const LeaderBoard = () => {
   };
 
   return (
-    <div
-      className={`w-full ${isRaffle ? "bg-black/5" : ""} ${
-        isTicketScreen ? "bg-black/5" : ""
-      }`}
-    >
+    <div>
       <div className="flex flex-col px-4 pb-2 pt-10 md:px-12 lg:px-16">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex items-center gap-4">
-              {isRaffle && (
-                <Button
-                  onClick={fetchRegularLeaderboard}
-                  className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
-                >
-                  Go back
-                </Button>
-              )}
               <div className="text-base font-normal text-white">
                 {isTicketScreen
                   ? "Raffle Leaderboard"
@@ -93,34 +82,56 @@ const LeaderBoard = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <LeaderboardTimer endDate={endDate} />
+            {!isTicketScreen && !isRaffle && (
+              <LeaderboardTimer endDate={endDate} />
+            )}
+            {isTicketScreen && (
+              <Button
+                onClick={handleViewLastRaffle}
+                disabled={false}
+                variant={"secondary"}
+              >
+                Raffle Rules
+              </Button>
+            )}
+
             {!isRaffle && isTicketScreen && (
               <Button
                 onClick={handleViewLastRaffle}
                 disabled={false}
+                variant={isRaffle ? "gold" : "default"}
+              >
+                Raffle Prizes
+              </Button>
+            )}
+            {isRaffle && (
+              <Button
+                onClick={fetchRegularLeaderboard}
                 className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
-                View last raffle
+                Go back
               </Button>
             )}
           </div>
         </div>
         {isTicketScreen ? (
-          <div className="relative mt-8">
+          <div className="relative mb-8">
             <Image
-              src="/assets/img/raffle/bk.png"
+              src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/raffle/bk.png"
               alt="BK"
-              width={454}
-              height={380}
+              width={434}
+              height={534}
               className="mx-auto"
             />
-            <div className="mt-4 flex justify-center">
-              <button
-                onClick={handleShowTicketInfo}
-                className="dark-secondary rounded border border-gray-b px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
-              >
-                View ticket info
-              </button>
+
+            <div className="mt- flex flex-col items-center gap-4">
+              <div className="relative inline-block">
+                <Button onClick={handleShowTicketInfo}>Raffle Info</Button>
+                <div className="absolute -right-8 -top-6 z-10">
+                  <Icons.Tickets className="h-11 w-16" />
+                </div>
+              </div>
+              <LeaderboardTimer endDate={endDate} variant="boxed" />
             </div>
 
             <Modal
@@ -144,13 +155,7 @@ const LeaderBoard = () => {
                       <div className="flex items-center justify-between">
                         <p className="text-sm text-white/50">Amount Wagered</p>
                         <div className="flex items-center">
-                          <Image
-                            src="/assets/img/app/coin.svg"
-                            width={16}
-                            height={16}
-                            alt="coins"
-                            className="mr-2"
-                          />
+                          <Icons.Coin className="mr-1 h-5 w-5" />
                           <p className="font-bold text-gold-main">
                             {ticketInfo.amountWagered}
                           </p>
