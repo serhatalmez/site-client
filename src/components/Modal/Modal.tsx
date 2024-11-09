@@ -45,12 +45,7 @@ const Modal = ({
                         }
                       }}
                     >
-                      <Image
-                        width={16}
-                        height={16}
-                        src="/assets/img/app/x.svg"
-                        alt="Close"
-                      />
+                      x
                     </Button>
                   )}
                 </div>

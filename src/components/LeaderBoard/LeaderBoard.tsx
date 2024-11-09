@@ -9,6 +9,7 @@ import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 
 import { Modal } from "../Modal";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
+import { useAppContext } from "@/contexts/AppContext";
 
 const LeaderBoard = () => {
   const {
@@ -23,6 +24,7 @@ const LeaderBoard = () => {
     endDate,
     isRaffle,
   } = useLeaderboardContext();
+  const { isMobile } = useAppContext();
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
@@ -51,35 +53,46 @@ const LeaderBoard = () => {
         isTicketScreen ? "bg-black/5" : ""
       }`}
     >
-      <div className="flex flex-col px-16 pb-2 pt-10">
-        <div className="flex items-start justify-between p-2.5">
+      <div className="flex flex-col px-4 pb-2 pt-10 md:px-12 lg:px-16">
+        <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
-            <div className="text-base font-normal text-white">
-              {isTicketScreen
-                ? "Raffle leaderboard"
-                : isRaffle
-                  ? "Raffle leaderboard"
-                  : leaderboard
-                    ? "name" in leaderboard
-                      ? leaderboard.name
-                      : "LEADERBOARD"
-                    : "LEADERBOARD"}
+            <div className="flex items-center gap-4">
+              {isRaffle && (
+                <Button
+                  onClick={fetchRegularLeaderboard}
+                  className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+                >
+                  Go back
+                </Button>
+              )}
+              <div className="text-base font-normal text-white">
+                {isTicketScreen
+                  ? "Raffle Leaderboard"
+                  : isRaffle
+                    ? "Raffle Leaderboard"
+                    : leaderboard
+                      ? "name" in leaderboard
+                        ? leaderboard.name
+                        : "Leaderboard"
+                      : "Leaderboard"}
+              </div>
             </div>
+
             {!isRaffle && (
               <div className="flex items-center gap-2.5 rounded">
                 <Switch
                   checked={isTicketScreen}
                   onCheckedChange={handleToggleTicketScreen}
-                  className="data-[state=checked]:bg-[#F5BE39] data-[state=unchecked]:bg-gray-17"
+                  className="data-[state=checked]:bg-gold-main data-[state=unchecked]:bg-gray-17"
                 />
-                <span className="text-sm text-[#808080]">
-                  Raffle leaderboard
+                <span className="text-sm text-white/50">
+                  Raffle Leaderboard
                 </span>
               </div>
             )}
           </div>
 
-          <div className="r flex items-center gap-6">
+          <div className="flex items-center gap-6">
             <LeaderboardTimer endDate={endDate} />
             {!isRaffle && isTicketScreen && (
               <Button
@@ -88,14 +101,6 @@ const LeaderBoard = () => {
                 className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
               >
                 View last raffle
-              </Button>
-            )}
-            {isRaffle && (
-              <Button
-                onClick={fetchRegularLeaderboard}
-                className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
-              >
-                Go back
               </Button>
             )}
           </div>
@@ -121,17 +126,15 @@ const LeaderBoard = () => {
             <Modal
               isOpen={showTicketInfo}
               onClose={() => setShowTicketInfo(false)}
-              title="TICKET INFO"
+              title="Ticket Info"
               className="border border-gray-17 bg-dark-secondary"
             >
-              <div className="space-y-4 p-6">
+              <div className="space-y-4 p-4">
                 {ticketInfo ? (
                   <>
                     <div className="border-b border-gray-17 pb-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-sm text-[#808080]">
-                          TICKETS CLAIMED
-                        </p>
+                        <p className="text-sm text-white/50">Ticket Claimed</p>
                         <p className="font-bold text-white">
                           {ticketInfo.tickets}
                         </p>
@@ -139,7 +142,7 @@ const LeaderBoard = () => {
                     </div>
                     <div className="border-b border-gray-17 pb-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-sm text-[#808080]">AMOUNT WAGERED</p>
+                        <p className="text-sm text-white/50">Amount Wagered</p>
                         <div className="flex items-center">
                           <Image
                             src="/assets/img/app/coin.svg"
@@ -148,7 +151,7 @@ const LeaderBoard = () => {
                             alt="coins"
                             className="mr-2"
                           />
-                          <p className="font-bold text-[#F5BE39]">
+                          <p className="font-bold text-gold-main">
                             {ticketInfo.amountWagered}
                           </p>
                         </div>
@@ -156,9 +159,7 @@ const LeaderBoard = () => {
                     </div>
                     <div className="border-b border-gray-17 pb-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-sm text-[#808080]">
-                          RAFFLE POSITION
-                        </p>
+                        <p className="text-sm text-white/50">Raffle Positon</p>
                         <p className="font-bold text-white">
                           #
                           {ticketInfo.position !== null
@@ -169,18 +170,20 @@ const LeaderBoard = () => {
                     </div>
                   </>
                 ) : (
-                  <p className="text-[#808080]">
-                    Loading ticket information...
-                  </p>
+                  <p className="text-white/50">Loading ticket information...</p>
                 )}
               </div>
             </Modal>
           </div>
         ) : (
           <div className="relative">
-            <div className="h-36" />
+            {!isMobile && (
+              <>
+                <div className="h-36" />
+                <TopThree />
+              </>
+            )}
 
-            <TopThree />
             <div className="h-8" />
             <div className="flex flex-col gap-5">
               <OtherEntries />

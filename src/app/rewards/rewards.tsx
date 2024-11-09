@@ -167,8 +167,8 @@ const Rewards = () => {
   }
 
   return (
-    <div className="px-5 py-12 md:px-32 md:py-12">
-      <div className="flex w-full rounded-xl border border-dashed border-[#F5BE39] p-3.5">
+    <div className="px-4 py-12 md:px-16 md:py-12 lg:px-24 xl:px-32">
+      <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
         <div className="relative w-full overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800">
           <div className="relative aspect-[1433/220] w-full">
             <Image

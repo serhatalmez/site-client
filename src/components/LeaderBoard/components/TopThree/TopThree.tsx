@@ -124,14 +124,14 @@ const TopThreeNormal = () => {
                           <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                           <div className="flex items-center gap-2">
                             <Icons.Coin />
-                            <span className="truncate text-xs font-bold uppercase leading-tight text-[#F5BE39]">
+                            <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
                               {entry.totalWager?.toFixed(2)}
                             </span>
                           </div>
                         </div>
                       </div>
                       <div className="h-6" />
-                      <div className="font-bold text-[#F5BE39] drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                      <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
                         {`${getPrizeForPosition(leaderboard?.prize ?? 20000, orderIndex)} Coins`}
                       </div>
                     </div>
@@ -267,7 +267,7 @@ const TopThreeRaffle = () => {
                         <div className="flex items-center gap-2">
                           <Icons.Coin />
 
-                          <span className="text-xs font-bold uppercase leading-tight text-[#F5BE39]">
+                          <span className="text-xs font-bold uppercase leading-tight text-gold-main">
                             {entry.tickets?.toString() ?? "0"}
                           </span>
                         </div>

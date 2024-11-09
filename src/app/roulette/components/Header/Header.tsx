@@ -133,9 +133,7 @@ const Header = () => {
       </Box>
 
       <div className="relative mt-8 w-full">
-        <p className="m-0 mb-1 text-lg font-thin tabular-nums text-white">
-          {timeLeft}s
-        </p>
+        <p className="m-0 mb-1 text-lg tabular-nums text-white">{timeLeft}s</p>
         <div className="relative h-[5px] w-full overflow-hidden rounded bg-gray-main shadow">
           <div
             className="transation-all duration-50 h-full rounded bg-gold-main"

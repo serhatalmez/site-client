@@ -104,7 +104,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]" />
               <div className="absolute inset-[3px] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C] shadow-[inset_0px_2px_1.5px_rgba(231,176,60,0.78)]" />
             </div>
-            <span className="text-2xl font-bold text-[#F5BE39]">
+            <span className="text-2xl font-bold text-gold-main">
               {allTimeWins.toLocaleString()}
             </span>
           </div>
