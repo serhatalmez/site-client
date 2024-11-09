@@ -12,13 +12,14 @@ import { MobileCart } from "./MobileCart";
 import { ShareBattle } from "./ShareBattle";
 import { InfoBattle } from "./InfoBattle";
 import { ManualWithdraw } from "./ManualWithdraw";
+import { Info } from "./Info";
 
 const Modals = () => {
   return (
     <>
       <SelfBan />
       <ShareBattle />
-      <ManualWithdraw/>
+      <ManualWithdraw />
       <InfoBattle />
       <UserProfile />
       <KYC />
@@ -30,6 +31,7 @@ const Modals = () => {
       <Crypto />
       <MobileCart />
       <CaseInspector />
+      <Info />
     </>
   );
 };

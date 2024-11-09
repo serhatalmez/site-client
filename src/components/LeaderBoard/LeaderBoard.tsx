@@ -16,6 +16,8 @@ import { Button } from "@/components/Button";
 import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
 
 import "@/components/LeaderBoard/LeaderBoard.scss";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 export default function LeaderBoard() {
   const {
@@ -30,6 +32,8 @@ export default function LeaderBoard() {
     endDate,
     isRaffle,
   } = useLeaderboardContext() as LeaderboardContextType;
+
+  const { toggleModal } = useModalContext();
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
@@ -91,7 +95,24 @@ export default function LeaderBoard() {
             </div>
           )}
         </div>
+
         <div className="timer-and-last-raffle">
+          <Button
+            onClick={() =>
+              toggleModal(EModalType.INFO, "open", {
+                title: "Leaderboard Rules",
+                message:
+                  "Plinko wagers from the EASY and MEDIUM modes will not count for this leaderboard.",
+              })
+            }
+          >
+            <Image
+              src="/assets/img/app/info.svg"
+              width={20}
+              height={20}
+              alt="info"
+            />
+          </Button>
           <LeaderboardTimer endDate={endDate} />
           {!isRaffle && isTicketScreen && (
             <Button onClick={handleViewLastRaffle} disabled={false}>
