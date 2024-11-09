@@ -1,5 +1,3 @@
-import "@/components/LeaderBoard/components/LeaderBoardTimer.scss";
-
 import React, { useEffect, useState } from "react";
 
 interface LeaderboardTimerProps {
@@ -48,8 +46,9 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({ endDate }) => {
   }, [endDate]);
 
   return (
-    <div className="end-date-timer">
-      <span className="timer">{timeLeft}</span>
+    <div className="10,10,10 rgb flex flex-row items-center gap-10 rounded-md border border-[#111111] px-4 py-2.5">
+      <span className="text-xs font-bold uppercase text-gold-main">DAILY</span>
+      <span className="text-xs font-bold text-white">{timeLeft}</span>
     </div>
   );
 };

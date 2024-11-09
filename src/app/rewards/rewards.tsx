@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import CaseDisplay from "@/app/rewards/components/CaseDisplay";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
@@ -8,6 +14,7 @@ import InfoDivider from "@/app/rewards/components/infoDivider";
 import ProgressBar from "@/app/rewards/components/progressbar";
 import RakebackSection from "@/app/rewards/components/rakeCase";
 import RankLevels from "@/app/rewards/components/rankLevels";
+import Image from "next/image";
 import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -15,23 +22,16 @@ import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
-  const [rankCaseOpened, setRankCaseOpened] = useState(false);
   const { me } = useAppContext();
   const {
     fetchRakeCaseForUser,
     redeemRakeCaseForUser,
     redeemRankCaseForUser,
     fetchRankcaseForUser,
+    fetchKeysForUser,
+    fetchRankCaseId,
+    fetchAllTimeWins,
   } = useRewardContext();
-
-  const [rakebackTimerMS, setRakeBackTimerMS] = useState(0);
-  const TWENTY_FOUR_HOURS_IN_SECONDS = 24 * 60 * 60;
-  const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
-  const remainingSeconds = Math.max(
-    0,
-    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds,
-  );
-  const timeLeftRake = remainingSeconds;
 
   const { toggleModal } = useModalContext();
   const rankInitialized = useRef(false);
@@ -45,6 +45,14 @@ const Rewards = () => {
     "emperor",
   ];
 
+  // State for current selected rank data
+  const [currentRankCaseId, setCurrentRankCaseId] = useState<number | null>(
+    null,
+  );
+  const [allTimeWins, setAllTimeWins] = useState<number>(0);
+  const [currentRankKeys, setCurrentRankKeys] = useState<number>(0);
+  const [isLoadingRankData, setIsLoadingRankData] = useState(false);
+
   const [selectedRank, setSelectedRank] = useState<
     "gladiator" | "archer" | "centurion" | "senator" | "amethyst" | "emperor"
   >("gladiator");
@@ -54,6 +62,28 @@ const Rewards = () => {
   const [nextTierXp, setNextTierXp] = useState(0);
   const [checkReload, setCheckReload] = useState(true);
   const [rakeValue, setRakeValue] = useState(0);
+  useEffect(() => {
+    console.log("Keys changed:", currentRankKeys);
+  }, [currentRankKeys]);
+  // Fetch rank case data only when selected rank changes
+  useEffect(() => {
+    const fetchRankData = async () => {
+      try {
+        const caseIdResponse = await fetchRankCaseId(selectedRank);
+        setCurrentRankCaseId(caseIdResponse.data);
+
+        const keyResponse = await fetchKeysForUser(caseIdResponse.data);
+        setCurrentRankKeys(keyResponse.data);
+      } catch {
+        setCurrentRankCaseId(null);
+        setCurrentRankKeys(0);
+      } finally {
+        setIsLoadingRankData(false);
+      }
+    };
+
+    fetchRankData();
+  }, [selectedRank, fetchRankCaseId, fetchKeysForUser]);
 
   useMemo(() => {
     if (me && !rankInitialized.current && checkReload) {
@@ -72,21 +102,24 @@ const Rewards = () => {
       setNextTierXp(me.nextTier.XP - me.xp);
       rankInitialized.current = true;
       setCheckReload(false);
+      fetchAllTimeWins().then((response) => {
+        setAllTimeWins(response.data);
+      });
     }
-  }, [me]);
+  }, [checkReload, me]);
 
-  useEffect(() => {
-    handlefetchRakeCaseForUser();
-  }, []);
-
-  const handlefetchRakeCaseForUser = async () => {
+  const handlefetchRakeCaseForUser = useCallback(async () => {
     const response = await fetchRakeCaseForUser();
     if (response.success) {
       const rakeValue = response.data.rakeCase.price;
       setRakebackOpened(true);
       setRakeValue(rakeValue);
     }
-  };
+  }, [fetchRakeCaseForUser]);
+
+  useEffect(() => {
+    handlefetchRakeCaseForUser();
+  }, [handlefetchRakeCaseForUser]);
 
   const handleViewRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
@@ -94,26 +127,16 @@ const Rewards = () => {
   };
 
   const handleViewRankCase = async () => {
-    const response = await fetchRankcaseForUser(rankToNumber(selectedRank));
-    toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
-      response,
-      rank: selectedRank,
-    });
+    if (!isLoadingRankData && currentRankCaseId) {
+      const response = await fetchRankcaseForUser(currentRankCaseId);
+      toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+        response,
+        rank: selectedRank,
+        keys: currentRankKeys,
+      });
+    }
   };
-
-  const rankToNumber = (rank: keyof typeof rankMap) => {
-    const rankMap = {
-      gladiator: 60,
-      archer: 61,
-      centurion: 62,
-      senator: 63,
-      amethyst: 64,
-      emperor: 65,
-    };
-    return rankMap[rank] || 0;
-  };
-
-  const handleRankSelect = (level: string) => {
+  const handleRankSelect = useCallback((level: string) => {
     setSelectedRank(
       level as
         | "gladiator"
@@ -123,25 +146,46 @@ const Rewards = () => {
         | "amethyst"
         | "emperor",
     );
-  };
+  }, []);
 
-  const isSelectedRankHigher = (selected: string, current: string) => {
+  const isSelectedRankHigher = useCallback(
+    (selected: string, current: string) => {
+      return (
+        levels.indexOf(selected.toLowerCase()) >
+        levels.indexOf(current.toLowerCase())
+      );
+    },
+    [levels],
+  );
+
+  if (isLoadingRankData) {
     return (
-      levels.indexOf(selected.toLowerCase()) >
-      levels.indexOf(current.toLowerCase())
+      <div className="flex items-center justify-center p-12">
+        <div className="text-lg text-gray-400">Loading rewards...</div>
+      </div>
     );
-  };
+  }
 
   return (
-    <div className="px-5 py-12 md:px-32 md:py-12">
-      <div className="flex w-full rounded-xl border border-dashed border-[#F5BE39] p-3.5">
-        <div className="relative flex h-40 w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800 md:h-48">
-          <div className="absolute inset-0 bg-[url('/assets/img/rewards/vipbanner.png')] bg-cover bg-center bg-no-repeat" />
+    <div className="px-4 py-12 md:px-16 md:py-12 lg:px-24 xl:px-32">
+      <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
+        <div className="relative w-full overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800">
+          <div className="relative aspect-[1433/220] w-full">
+            <Image
+              src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp"
+              alt="VIP Banner"
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 1200px"
+            />
+          </div>
         </div>
       </div>
       <div className="h-8" />
       <RakebackSection
         handleViewRakeCase={handleViewRakeCase}
+        handleOpenRakeCase={handleViewRankCase}
         value={rakeValue}
       />
       <InfoDivider />
@@ -151,12 +195,15 @@ const Rewards = () => {
         onRankSelect={handleRankSelect}
         levels={levels}
       />
+      <div className="h-8" />
 
       <CaseDisplay
         selectedRank={selectedRank}
         currentRank={currentRank}
         handleViewRankCase={handleViewRankCase}
         isSelectedRankHigher={isSelectedRankHigher}
+        keys={currentRankKeys}
+        allTimeWins={allTimeWins}
       />
 
       <div className="mt-5 rounded-lg p-3">
@@ -182,4 +229,5 @@ const Rewards = () => {
     </div>
   );
 };
+
 export default Rewards;

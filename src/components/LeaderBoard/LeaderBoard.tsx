@@ -1,24 +1,17 @@
-"use client";
-
-import "@/components/LeaderBoard/LeaderBoard.scss";
-
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
-import { Button } from "@/components/Button";
 import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
 import { TopThree } from "@/components/LeaderBoard/components/TopThree";
-import { Modal } from "@/components/Modal";
-import { Switch } from "@/components/Switch";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import type {
-  Leaderboard,
-  LeaderboardContextType,
-} from "@/contexts/LeaderBoardContext/types";
 
+import { Modal } from "../Modal";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
+import { useAppContext } from "@/contexts/AppContext";
 
-export default function LeaderBoard() {
+const LeaderBoard = () => {
   const {
     leaderboard,
     loading,
@@ -30,18 +23,17 @@ export default function LeaderBoard() {
     ticketInfo,
     endDate,
     isRaffle,
-  } = useLeaderboardContext() as LeaderboardContextType;
+  } = useLeaderboardContext();
+  const { isMobile } = useAppContext();
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   useEffect(() => {
     fetchRegularLeaderboard();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleShowTicketInfo = () => {
     fetchTicketInfo();
-
     setShowTicketInfo(true);
   };
 
@@ -52,130 +44,156 @@ export default function LeaderBoard() {
 
   const handleViewLastRaffle = () => {
     fetchRaffleBoard();
-
     if (isTicketScreen) toggleTicketScreen();
   };
 
-  if (loading) {
-    return (
-      <div className="loading">
-        <h2 className="title">Loading Leaderboard</h2>
-        <p className="info">Please wait while we fetch the latest data...</p>
-      </div>
-    );
-  }
-
   return (
     <div
-      className={`leaderboard ${isRaffle ? "raffle" : ""} ${
-        isTicketScreen ? "ticket-screen" : ""
+      className={`w-full ${isRaffle ? "bg-black/5" : ""} ${
+        isTicketScreen ? "bg-black/5" : ""
       }`}
     >
-      <div className="title-container">
-        <div className="title-and-type">
-          <div className="title">
-            {isTicketScreen
-              ? "RAFFLE LEADERBOARD"
-              : isRaffle
-                ? "RAFFLE LEADERBOARD"
-                : leaderboard
-                  ? (leaderboard as Leaderboard).name.toUpperCase()
-                  : "LEADERBOARD"}
-          </div>
-          {!isRaffle && (
-            <div className="switch-container">
-              <Switch
-                checked={isTicketScreen}
-                onChange={handleToggleTicketScreen}
-              />
-              <span>RAFFLE LEADERBOARD</span>
-            </div>
-          )}
-        </div>
-        <div className="timer-and-last-raffle">
-          <LeaderboardTimer endDate={endDate} />
-          {!isRaffle && isTicketScreen && (
-            <Button onClick={handleViewLastRaffle} disabled={false}>
-              VIEW LAST RAFFLE
-            </Button>
-          )}
-          {isRaffle && (
-            <Button onClick={fetchRegularLeaderboard}>GO BACK</Button>
-          )}
-        </div>
-      </div>
-      {isTicketScreen ? (
-        <div>
-          <Image
-            src="/assets/img/raffle/bk.png"
-            alt="BK"
-            width={454}
-            height={380}
-            className="bk-box"
-          />
-          <div className="ticket-info-container">
-            <button className="view-ticket-info" onClick={handleShowTicketInfo}>
-              VIEW TICKET INFO
-            </button>
-          </div>
-
-          <Modal
-            isOpen={showTicketInfo}
-            onClose={() => setShowTicketInfo(false)}
-            title="TICKET INFO"
-            className="ticket-info-modal"
-          >
-            <div className="ticket-info-content">
-              {ticketInfo ? (
-                <>
-                  <div className="ticket-info-item">
-                    <div className="ticket-stat-container">
-                      <p className="ticket-info-label">TICKETS CLAIMED</p>
-                      <p className="ticket-info-value">{ticketInfo.tickets}</p>
-                    </div>
-                  </div>
-                  <div className="ticket-info-item">
-                    <div className="ticket-stat-container">
-                      <p className="ticket-info-label">AMOUNT WAGERED</p>
-                      <p className="ticket-info-value">
-                        <Image
-                          src="/assets/img/app/coin.svg"
-                          width={16}
-                          height={16}
-                          alt="coins"
-                          className="coin-icon mr-2"
-                        />
-                        {ticketInfo.amountWagered}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="ticket-info-item">
-                    <div className="ticket-stat-container">
-                      <p className="ticket-info-label">RAFFLE POSITION</p>
-                      <p className="ticket-info-value">
-                        #
-                        {ticketInfo.position !== null
-                          ? ticketInfo.position
-                          : "N/A"}
-                      </p>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <p>Loading ticket information...</p>
+      <div className="flex flex-col px-4 pb-2 pt-10 md:px-12 lg:px-16">
+        <div className="flex items-start justify-between">
+          <div className="flex flex-col gap-8">
+            <div className="flex items-center gap-4">
+              {isRaffle && (
+                <Button
+                  onClick={fetchRegularLeaderboard}
+                  className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+                >
+                  Go back
+                </Button>
               )}
+              <div className="text-base font-normal text-white">
+                {isTicketScreen
+                  ? "Raffle Leaderboard"
+                  : isRaffle
+                    ? "Raffle Leaderboard"
+                    : leaderboard
+                      ? "name" in leaderboard
+                        ? leaderboard.name
+                        : "Leaderboard"
+                      : "Leaderboard"}
+              </div>
             </div>
-          </Modal>
-        </div>
-      ) : (
-        <div>
-          <TopThree />
 
-          <div className="other-entries">
-            <OtherEntries />
+            {!isRaffle && (
+              <div className="flex items-center gap-2.5 rounded">
+                <Switch
+                  checked={isTicketScreen}
+                  onCheckedChange={handleToggleTicketScreen}
+                  className="data-[state=checked]:bg-gold-main data-[state=unchecked]:bg-gray-17"
+                />
+                <span className="text-sm text-white/50">
+                  Raffle Leaderboard
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-6">
+            <LeaderboardTimer endDate={endDate} />
+            {!isRaffle && isTicketScreen && (
+              <Button
+                onClick={handleViewLastRaffle}
+                disabled={false}
+                className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+              >
+                View last raffle
+              </Button>
+            )}
           </div>
         </div>
-      )}
+        {isTicketScreen ? (
+          <div className="relative mt-8">
+            <Image
+              src="/assets/img/raffle/bk.png"
+              alt="BK"
+              width={454}
+              height={380}
+              className="mx-auto"
+            />
+            <div className="mt-4 flex justify-center">
+              <button
+                onClick={handleShowTicketInfo}
+                className="dark-secondary rounded border border-gray-b px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
+              >
+                View ticket info
+              </button>
+            </div>
+
+            <Modal
+              isOpen={showTicketInfo}
+              onClose={() => setShowTicketInfo(false)}
+              title="Ticket Info"
+              className="border border-gray-17 bg-dark-secondary"
+            >
+              <div className="space-y-4 p-4">
+                {ticketInfo ? (
+                  <>
+                    <div className="border-b border-gray-17 pb-4">
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm text-white/50">Ticket Claimed</p>
+                        <p className="font-bold text-white">
+                          {ticketInfo.tickets}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="border-b border-gray-17 pb-4">
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm text-white/50">Amount Wagered</p>
+                        <div className="flex items-center">
+                          <Image
+                            src="/assets/img/app/coin.svg"
+                            width={16}
+                            height={16}
+                            alt="coins"
+                            className="mr-2"
+                          />
+                          <p className="font-bold text-gold-main">
+                            {ticketInfo.amountWagered}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="border-b border-gray-17 pb-4">
+                      <div className="flex items-center justify-between">
+                        <p className="text-sm text-white/50">Raffle Positon</p>
+                        <p className="font-bold text-white">
+                          #
+                          {ticketInfo.position !== null
+                            ? ticketInfo.position
+                            : "N/A"}
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-white/50">Loading ticket information...</p>
+                )}
+              </div>
+            </Modal>
+          </div>
+        ) : (
+          <div className="relative">
+            {!isMobile && (
+              <>
+                <div className="h-36" />
+                <TopThree />
+              </>
+            )}
+
+            <div className="h-8" />
+            <div className="flex flex-col gap-5">
+              <OtherEntries />
+              <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.9)] to-100%" />
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
-}
+};
+
+export default LeaderBoard;

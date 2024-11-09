@@ -1,17 +1,32 @@
-import "@/components/LeaderBoard/components/TopThree/TopThree.scss";
-
 import Image from "next/image";
 import React from "react";
 
+import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
+const LoadingWrapper = ({
+  loading,
+  children,
+}: {
+  loading: boolean;
+  children: React.ReactNode;
+}) => {
+  if (!loading) return children;
 
+  return (
+    <div className="relative">
+      {children}
+      <div className="absolute inset-0 bg-dark-secondary/5 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
+    </div>
+  );
+};
 const TopThreeNormal = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardContext();
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -36,48 +51,116 @@ const TopThreeNormal = () => {
     }));
 
   const filledEntries = [...entries, ...placeholders];
+  const displayOrder = [1, 0, 2];
+
+  const getPositionStyles = (orderIndex: number) => {
+    // Base styles for vertical positioning
+    const baseStyles =
+      {
+        0: "translate-y-[-128px]", // First place (taller)
+        1: "translate-y-[-64px]", // Second place
+        2: "translate-y-[-80px]", // Third place
+      }[orderIndex] || "";
+
+    // Calculate width adjustments based on podium sizes
+    const podiumWidths = {
+      0: 256, // First place width
+      1: 192, // Second place width
+      2: 208, // Third place width
+    };
+
+    // Calculate the width class
+    const width = `w-[${podiumWidths[orderIndex as keyof typeof podiumWidths]}px]`;
+
+    return `${baseStyles} ${width}`;
+  };
 
   return (
-    <div className="top-three">
-      {filledEntries.map((entry, index) => (
-        <div
-          key={entry.userId}
-          className={`top-entry rank-${index + 1}`}
-          style={{
-            backgroundImage: `url("/assets/img/leaderboard/${index + 1}.svg")`,
-          }}
-        >
-          <div className="avatar-container">
-            <div className={`avatar-border rank-${index + 1}`}>
-              <Image
-                src={entry.avatar}
-                alt={`${entry.displayName}'s avatar`}
-                className="avatar-image"
-                width={100}
-                height={100}
-              />
+    <div className="relative">
+      <div className="flex justify-center gap-16">
+        {displayOrder.map((orderIndex) => {
+          const entry = filledEntries[orderIndex];
+          const position = orderIndex + 1;
+          const isFirstPlace = orderIndex === 0;
+
+          return (
+            <div key={entry.userId} className="relative">
+              {/* Stats Section */}
+              <LoadingWrapper loading={loading}>
+                <div
+                  className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
+                >
+                  <div className="flex flex-col items-center">
+                    <div className="relative">
+                      {isFirstPlace && (
+                        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                          <Image
+                            src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/crown.png"
+                            alt="Crown"
+                            width={62}
+                            height={62}
+                          />
+                        </div>
+                      )}
+                      <div className="mb-2">
+                        <Image
+                          src={entry.avatar}
+                          alt={`${entry.displayName}'s avatar`}
+                          className="rounded-full object-cover"
+                          width={50}
+                          height={50}
+                        />
+                      </div>
+                    </div>
+                    <div className="text-center">
+                      <div className="mb-2 text-xs text-white">
+                        {entry.displayName}
+                      </div>
+                      <div className="mb-2 flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs leading-tight text-white/50">
+                            Wagered
+                          </span>
+                          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                          <div className="flex items-center gap-2">
+                            <Icons.Coin />
+                            <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
+                              {entry.totalWager?.toFixed(2)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="h-6" />
+                      <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                        {`${getPrizeForPosition(leaderboard?.prize ?? 20000, orderIndex)} Coins`}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </LoadingWrapper>
+
+              {/* Podium Image */}
+              <LoadingWrapper loading={loading}>
+                <div className="flex h-[250px] items-end">
+                  <Image
+                    src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/${position}.webp`}
+                    alt={`Position ${position} background`}
+                    width={
+                      orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
+                    }
+                    height={
+                      orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192
+                    }
+                    className="object-contain"
+                    priority
+                  />
+                  <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.8)] to-100%" />
+                </div>
+              </LoadingWrapper>
             </div>
-          </div>
-          <div className="user-info">
-            <div className="display-name">{entry.displayName}</div>
-            <div className="wager-amount">
-              WAGERED
-              <Image
-                src="/assets/img/app/coin.svg"
-                alt="Coin"
-                className="coin-icon"
-                width={20}
-                height={20}
-              />
-              <span>{entry.totalWager?.toFixed(2)}</span>
-            </div>
-          </div>
-          <div className="prize">{`${getPrizeForPosition(
-            leaderboard?.prize ?? 20000,
-            index,
-          )} COINS`}</div>
-        </div>
-      ))}
+          );
+        })}
+      </div>
     </div>
   );
 };
@@ -111,30 +194,108 @@ const TopThreeRaffle = () => {
     }));
 
   const filledEntries = [...entries, ...placeholders];
+  const displayOrder = [1, 0, 2];
+
+  const getPositionStyles = (orderIndex: number) => {
+    // Base styles for vertical positioning
+    const baseStyles =
+      {
+        0: "translate-y-[-128px]", // First place (taller)
+        1: "translate-y-[-64px]", // Second place
+        2: "translate-y-[-80px]", // Third place
+      }[orderIndex] || "";
+
+    // Calculate width adjustments based on podium sizes
+    const podiumWidths = {
+      0: 256, // First place width
+      1: 192, // Second place width
+      2: 208, // Third place width
+    };
+
+    // Calculate the width class
+    const width = `w-[${podiumWidths[orderIndex as keyof typeof podiumWidths]}px]`;
+
+    return `${baseStyles} ${width}`;
+  };
 
   return (
-    <div className="top-three raffle">
-      {filledEntries.map((entry, index) => (
-        <div
-          key={entry.userId}
-          className={`top-entry rank-${index + 1} raffle`}
-          style={{
-            backgroundImage: `url("/assets/img/raffle/${index + 1}.svg")`,
-          }}
-        >
-          <div className="user-info">
-            <div className="display-name">{entry.user.displayName}</div>
-            <div className="wager-amount">
-              TICKETS
-              <span>{entry.tickets?.toString() ?? "0"}</span>
+    <div className="relative">
+      <div className="flex justify-center gap-16">
+        {displayOrder.map((orderIndex) => {
+          const entry = filledEntries[orderIndex];
+          const position = orderIndex + 1;
+          const isFirstPlace = orderIndex === 0;
+
+          return (
+            <div key={entry.userId} className="relative">
+              {/* Stats Section */}
+              <div
+                className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
+              >
+                <div className="flex flex-col items-center">
+                  <div className="relative">
+                    {isFirstPlace && (
+                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <Image
+                          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/crown.png"
+                          alt="Crown"
+                          width={62}
+                          height={62}
+                        />
+                      </div>
+                    )}
+                    <div className="mb-2">
+                      <Image
+                        src={entry.user.avatar}
+                        alt={`${entry.user.displayName}'s avatar`}
+                        className="rounded-full object-cover"
+                        width={50}
+                        height={50}
+                      />
+                    </div>
+                  </div>
+                  <div className="text-center">
+                    <div className="mb-2 text-xs text-white">
+                      {entry.user.displayName}
+                    </div>
+                    <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs leading-tight text-white/50">
+                          Tickets
+                        </span>
+                        <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                        <div className="flex items-center gap-2">
+                          <Icons.Coin />
+
+                          <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                            {entry.tickets?.toString() ?? "0"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Podium Image */}
+              <div className="flex h-[250px] items-end">
+                <Image
+                  src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/${position}.webp`}
+                  alt={`Position ${position} background`}
+                  width={orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208}
+                  height={orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192}
+                  className="object-contain"
+                  priority
+                />
+                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.8)]/80 to-100%" />
+              </div>
             </div>
-          </div>
-        </div>
-      ))}
+          );
+        })}
+      </div>
     </div>
   );
 };
-
 const TopThree = () => {
   const { isRaffle } = useLeaderboardContext();
   return isRaffle ? <TopThreeRaffle /> : <TopThreeNormal />;

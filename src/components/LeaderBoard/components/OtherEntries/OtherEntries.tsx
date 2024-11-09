@@ -1,24 +1,132 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 
-import { LeaderboardEntryComponent } from "@/components/LeaderBoard/components/LeaderboardEntryComponent";
+import { Icons } from "@/constants/icons";
+
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+import { useAppContext } from "@/contexts/AppContext";
+
+const LoadingWrapper = ({
+  loading,
+  children,
+}: {
+  loading: boolean;
+  children: React.ReactNode;
+}) => {
+  if (!loading) return children;
+
+  return (
+    <div className="relative">
+      {children}
+      <div className="absolute inset-0 bg-dark-secondary/5 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
+    </div>
+  );
+};
+
+const LeaderboardEntryComponent = ({
+  entry,
+  rank,
+  isRaffle,
+  prize,
+}: {
+  entry: LeaderboardEntry | LeaderboardRaffleEntry;
+  rank: number;
+  isRaffle: boolean;
+  prize: number;
+}) => {
+  const isRaffleEntry = (
+    entry: LeaderboardEntry | LeaderboardRaffleEntry,
+  ): entry is LeaderboardRaffleEntry => {
+    return "tickets" in entry;
+  };
+
+  const displayName = isRaffleEntry(entry)
+    ? entry.user.displayName
+    : entry.displayName;
+  const avatar = isRaffleEntry(entry) ? entry.user.avatar : entry.avatar;
+  const wagered = isRaffleEntry(entry)
+    ? entry.totalWageredDuring
+    : entry.totalWager;
+  const { loading } = useLeaderboardContext();
+
+  return (
+    <LoadingWrapper loading={loading}>
+      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
+        {/* Rank Number */}
+        <div className="w-6 text-center text-sm text-white">{rank}</div>
+
+        {/* User Info Section */}
+        <div className="flex flex-row items-center gap-6">
+          {/* Avatar */}
+          <div className="relative size-8 overflow-hidden rounded-full border border-gray-21">
+            <Image
+              src={avatar}
+              alt={`${displayName}'s avatar`}
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          {/* Username and Level */}
+          <div className="flex flex-row items-center gap-2">
+            <span className="text-sm text-white">{displayName}</span>
+            <div className="flex items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
+              {isRaffleEntry(entry)
+                ? entry.user.currentLevel.Level
+                : entry.currentLevel.Level}
+            </div>
+          </div>
+        </div>
+
+        {/* Wagered Section */}
+        <div className="ml-auto flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
+          {" "}
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs leading-tight text-white/50">
+              {isRaffle ? "Tickets" : "Wagered"}
+            </span>
+            <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+            <div className="flex items-center gap-2">
+              <Icons.Coin />
+
+              <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                {wagered.toFixed(2)}
+              </span>
+            </div>
+          </div>
+        </div>
+        <span className="text-xs font-bold uppercase leading-tight text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
+          {" "}
+          Coins
+        </span>
+      </div>
+    </LoadingWrapper>
+  );
+};
 
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardContext();
+  const { isMobile } = useAppContext();
+
+  console.log("leaderboard", isMobile);
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(3)
+      ? [...leaderboard.entries].splice(isMobile ? 0 : 3)
       : []
   ) as LeaderboardEntry[];
 
-  const placeholders: LeaderboardEntry[] = new Array(17 - entries.length)
+  const placeholders: LeaderboardEntry[] = new Array(
+    isMobile ? 20 : 17 - entries.length,
+  )
     .fill(null)
     .map(() => ({
       avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
@@ -42,7 +150,7 @@ const OtherEntriesNormal = () => {
         <LeaderboardEntryComponent
           key={entry.userId}
           entry={entry}
-          rank={index + 3 + 1}
+          rank={index + (isMobile ? 0 : 3) + 1}
           isRaffle={false}
           prize={leaderboard?.prize ?? 20000}
         />
@@ -53,14 +161,17 @@ const OtherEntriesNormal = () => {
 
 const OtherEntriesRaffle = () => {
   const { leaderboard } = useLeaderboardContext();
+  const { isMobile } = useAppContext();
 
   const entries: LeaderboardRaffleEntry[] = (
     leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(3)
+      ? [...leaderboard.entries].splice(isMobile ? 0 : 3)
       : []
   ) as LeaderboardRaffleEntry[];
 
-  const placeholders: LeaderboardRaffleEntry[] = new Array(17 - entries.length)
+  const placeholders: LeaderboardRaffleEntry[] = new Array(
+    isMobile ? 20 : 17 - entries.length,
+  )
     .fill(null)
     .map(() => ({
       tickets: 0,
@@ -87,7 +198,7 @@ const OtherEntriesRaffle = () => {
         <LeaderboardEntryComponent
           key={entry.userId}
           entry={entry}
-          rank={index + 3 + 1}
+          rank={index + (isMobile ? 0 : 3) + 1}
           isRaffle
           prize={leaderboard?.prize ?? 20000}
         />
