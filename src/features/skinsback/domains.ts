@@ -31,10 +31,11 @@ const makeSkinsbackWithdraw = async (
   ).data;
 };
 
-const makeSkinsbackDeposit = async () => {
+const makeSkinsbackDeposit = async (game: SkinsbackGame) => {
   return (
     await api.post<APIResponse<SkinsbackMakeDepositResponse>>(
-      `/skinsback/deposit`
+      `/skinsback/deposit`,
+      { game }
     )
   ).data;
 };

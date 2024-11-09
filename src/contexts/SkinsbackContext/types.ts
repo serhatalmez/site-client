@@ -8,13 +8,10 @@ interface ISkinsbackCart {
 interface ISkinsbackContextProps {
   skins: SkinsbackSkin[];
   isLoading: boolean;
-  game: SkinsbackGame;
-  depositUrl: string | null;
+  game: SkinsbackGame | null;
   cart: ISkinsbackCart;
-  setGame: (game: SkinsbackGame) => void;
-  fetchWithdraw: (game: SkinsbackGame) => void;
+  fetchWithdraw: (game: SkinsbackGame) => Promise<void>;
   makeWithdraw: () => void;
-  fetchDepositUrl: () => void;
   addToCart: (skin: SkinsbackSkin) => void;
   removeFromCart: (skin: SkinsbackSkin) => void;
   removeAllFromCart: () => void;

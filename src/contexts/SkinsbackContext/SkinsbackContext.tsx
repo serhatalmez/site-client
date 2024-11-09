@@ -13,7 +13,6 @@ import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
 
 import {
   getSkinsbackWithdraw,
-  makeSkinsbackDeposit,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
 
@@ -26,8 +25,7 @@ const SkinsbackContextProvider = ({
 }) => {
   const [skins, setSkins] = useState<SkinsbackSkin[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [game, setGame] = useState<SkinsbackGame>("cs2");
-  const [depositUrl, setDepositUrl] = useState<string | null>(null);
+  const [game, setGame] = useState<SkinsbackGame | null>(null);
   const [cart, setCart] = useState<ISkinsbackCart>({
     skins: [],
     totalPrice: 0,
@@ -59,23 +57,23 @@ const SkinsbackContextProvider = ({
     setCart({ skins: [], totalPrice: 0 });
   };
 
-  const fetchWithdraw = async () => {
-    const { success, data } = await getSkinsbackWithdraw(game);
+  const fetchWithdraw = async (methodKey: SkinsbackGame) => {
+    const { success, data } = await getSkinsbackWithdraw(methodKey);
 
     if (!success) {
       return;
     }
 
+    setGame(methodKey);
     setSkins(data.items);
   };
 
-  useEffect(() => {
-    fetchWithdraw();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [game]);
-
   const makeWithdraw = async () => {
     if (isLoading) {
+      return;
+    }
+
+    if (!game) {
       return;
     }
 
@@ -122,28 +120,15 @@ const SkinsbackContextProvider = ({
     setIsLoading(false);
   };
 
-  const fetchDepositUrl = async () => {
-    const { success, data } = await makeSkinsbackDeposit();
-
-    if (!success) {
-      return;
-    }
-
-    setDepositUrl(data.url);
-  };
-
   return (
     <SkinsbackContext.Provider
       value={{
         skins,
         game,
-        isLoading,
-        depositUrl,
-        cart,
-        setGame,
         fetchWithdraw,
+        isLoading,
+        cart,
         makeWithdraw,
-        fetchDepositUrl,
         addToCart,
         removeFromCart,
         removeAllFromCart,

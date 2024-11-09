@@ -12,6 +12,8 @@ import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import Image from "next/image";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import { IWalletMethods } from "@/contexts/WalletContext/types";
+import { SkinsbackGame } from "@/features/skinsback/types";
+import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 
 const Cashier = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -21,6 +23,7 @@ const Cashier = () => {
     makeSkinsbackDeposit,
     getRequiredWager,
   } = useWalletContext();
+  const { fetchWithdraw } = useSkinsbackContext();
   const router = useRouter();
   const [wagered, setWagered] = useState<number>(0);
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
@@ -69,9 +72,12 @@ const Cashier = () => {
   const handleSkinsProvider = async (method: IWalletMethods) => {
     toggleModal(EModalType.CASHIER, "close");
     if (data.CASHIER?.type === "DEPOSIT") {
-      const data = await makeSkinsbackDeposit();
+      const data = await makeSkinsbackDeposit(
+        method.key.toLowerCase() as SkinsbackGame
+      );
       window.open(data.data.url, "_blank");
     } else {
+      await fetchWithdraw(method.key.toLowerCase() as SkinsbackGame);
       router.push(`/withdraw/skins`);
     }
   };
