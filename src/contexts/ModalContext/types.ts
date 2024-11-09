@@ -52,7 +52,11 @@ interface IModalData {
     title: string;
     type: "REQUESTED" | "CONFIRMED" | "REJECTED";
     amount?: number;
-  }
+  };
+  [EModalType.INFO]: {
+    title: string;
+    message: string;
+  };
 }
 
 interface IModalContextProps {
