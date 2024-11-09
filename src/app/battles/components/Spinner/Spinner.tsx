@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-import "@/app/battles/components/Spinner/Spinner.scss";
+// import "@/app/battles/components/Spinner/Spinner.scss";
 
 // import {
 //   AnimationSequence,
@@ -14,6 +14,7 @@ import { motion, useAnimate, useAnimationControls } from "framer-motion";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import seedrandom from "seedrandom";
+import { twMerge } from "tailwind-merge";
 
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ChipsIcon from "@/assets/icons/coin.svg";
@@ -43,6 +44,7 @@ type ISpinnerProps = {
   drops?: ICaseSkin[];
   type?: string;
   amountWon?: (id: string) => number | undefined;
+  propStyling?: string;
 };
 
 const activateItems = 15;
@@ -67,6 +69,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   drops,
   type,
   amountWon,
+  propStyling,
 }) => {
   const goldDummyItem: ICaseSkin = {
     odds: 0,
@@ -298,28 +301,42 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [currentRound, user]);
 
   return (
+    // <div
+    //   className={`spinner ${
+    //     user && state === "PREPARING"
+    //       ? "won-spinner"
+    //       : useIsEnded
+    //         ? amountWon && amountWon(user?.id ?? "") === 0
+    //           ? "lost-spinner"
+    //           : "won-spinner"
+    //         : ""
+    //   }`}
+    //   ref={scope}
+    // >
     <div
-      className={`spinner ${
-        user && state === "PREPARING"
-          ? "won-spinner"
-          : useIsEnded
-            ? amountWon && amountWon(user?.id ?? "") === 0
-              ? "lost-spinner"
-              : "won-spinner"
-            : ""
-      }`}
+      className={twMerge(
+        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary",
+        propStyling,
+      )}
       ref={scope}
     >
       {type !== "normal" && (
         <div
-          className={`${
-            useIsEnded && user && amountWon && amountWon(user.id) === 0 && "dim"
-          }`}
+          // className={`${
+          //   useIsEnded && user && amountWon && amountWon(user.id) === 0 && "dim"
+          // }`}
+          className={twMerge(
+            "absolute bg-dark-secondary/60",
+            seat === 0 && "left-6 top-6",
+            seat === 1 && "right-6 top-6",
+            seat === 2 && "bottom-6 left-6",
+            seat === 3 && "bottom-6 right-6",
+          )}
         >
           <Avatar user={user as IBattleUser} total_won={won.toString()} />
         </div>
       )}
-      <div className="spinner-mask">
+      <div className="relative flex size-full items-center">
         <div className="spinner-selector" />
         <div className="spinner-selector flipped" />
 

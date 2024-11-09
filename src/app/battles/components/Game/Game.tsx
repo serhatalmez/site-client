@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import "@/app/battles/components/Game/Game.scss";
+// import "@/app/battles/components/Game/Game.scss";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/Button";
@@ -94,9 +95,13 @@ const Game = ({
   };
 
   return (
-    <div className={`battle-game mode-${slots}`}>
+    <div
+      className={twMerge(
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md`,
+      )}
+    >
       {state === "FINISHED" && (
-        <div className="recreate-button">
+        <div className="absolute left-0 top-0 z-10 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
           <Button
             type="primary"
             onClick={() => {
@@ -114,42 +119,49 @@ const Game = ({
           </Button>
         </div>
       )}
-      {usersWithSlots.map((user, index) => (
-        <React.Fragment
-          key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
-        >
-          <Spinner
-            battleId={id}
-            user={user}
-            state={state}
-            isSelf={users[0]?.id === me?.id}
-            seat={index}
-            currentCrate={currentCrate}
-            currentRound={currentRound}
-            joinPrice={joinPrice}
-            useIsEnded={useIsEnded}
-            useRoundElapseTime={useRoundElapseTime}
-            roundDuration={roundDuration}
-            winning_item={userItems[index]}
-            goldenSpin={goldenSpin}
-            drops={drops[index]}
-            amountWon={amountWon}
-            type="game"
-          />
-        </React.Fragment>
-      ))}
+      <div
+        className={twMerge(
+          "flex w-full flex-wrap items-center justify-center overflow-hidden",
+        )}
+      >
+        {usersWithSlots.map((user, index) => (
+          <React.Fragment
+            key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
+          >
+            <Spinner
+              battleId={id}
+              user={user}
+              state={state}
+              isSelf={users[0]?.id === me?.id}
+              seat={index}
+              currentCrate={currentCrate}
+              currentRound={currentRound}
+              joinPrice={joinPrice}
+              useIsEnded={useIsEnded}
+              useRoundElapseTime={useRoundElapseTime}
+              roundDuration={roundDuration}
+              winning_item={userItems[index]}
+              goldenSpin={goldenSpin}
+              drops={drops[index]}
+              amountWon={amountWon}
+              type="game"
+              propStyling={twMerge(slots === 3 && "last:w-full")}
+            />
+          </React.Fragment>
+        ))}
+      </div>
       <Image
         src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
           versus() === "2vs2" ? 5 : slots
         }${mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""}.png`}
         alt="Seperator"
-        className="spinner-seperator"
+        className="absolute z-10 w-[327px]"
         width={327}
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="prompt-mask">
-          <div className="prompt">
+        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+          <div className="flex h-[80px] w-[172px] items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
           </div>

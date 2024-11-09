@@ -2,9 +2,9 @@ import Image from "next/image";
 import React from "react";
 
 import Loader from "@/app/battles/components/Loader/Loader";
-import type { IBattleUser } from "@/features/battles/types";
 import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
+import type { IBattleUser } from "@/features/battles/types";
 
 const Avatar: React.FC<AvatarProps> = ({ user, total_won }) => {
   total_won = total_won || "0.00";

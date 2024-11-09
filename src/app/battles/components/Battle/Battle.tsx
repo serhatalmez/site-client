@@ -7,10 +7,13 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Cases } from "@/app/battles/components/Cases";
 import { Game } from "@/app/battles/components/Game";
+import { Box } from "@/components/Box";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useModalContext } from "@/contexts/ModalContext";
@@ -20,11 +23,8 @@ import { EBattlePlayerMode } from "@/features/battles/constants";
 import type { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
-import Drops from "../Drops/Drops";
-import { twMerge } from "tailwind-merge";
-import { Icons } from "@/constants/icons";
-import { Box } from "@/components/Box";
 import { BattleModeBadge } from "../battle-mode-badge";
+import Drops from "../Drops/Drops";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
@@ -55,18 +55,19 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle) return null;
 
     const finalDrops = battle.users.map((user) => {
-      const userDrops = user.drops.map((dropId) => {
-        for (const currentCase of battle.cases) {
-          // @ts-ignore
-          const foundItem = currentCase.skins.find(
-            // @ts-ignore
-            (item) => item.id === (dropId as unknown as number),
-          );
-          if (foundItem) return foundItem;
-        }
-        return null;
-      });
-      return userDrops;
+      // const userDrops = user.drops.map((dropId) => {
+      //   for (const currentCase of battle.cases) {
+      //     // @ts-ignore
+      //     const foundItem = currentCase.skins.find(
+      //       // @ts-ignore
+      //       (item) => item.id === (dropId as unknown as number),
+      //     );
+      //     if (foundItem) return foundItem;
+      //   }
+      //   return null;
+      // });
+      // return userDrops;
+      return [];
     });
 
     return finalDrops;
@@ -254,7 +255,7 @@ const Battle = ({ id }: { id: string }) => {
   return (
     <div className="flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
       {/* Header */}
-      <div className="header grid-cols-battle-header mt-8 grid w-full">
+      <div className="header mt-8 grid w-full grid-cols-battle-header">
         <div className="left flex items-center">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
