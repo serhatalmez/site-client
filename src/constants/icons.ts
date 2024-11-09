@@ -10,22 +10,21 @@ import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
 import collapse from "../assets/icons/collapse.svg";
 import deposit from "../assets/icons/deposit.svg";
-import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import link from "../assets/icons/link_white.svg";
-import logo_gradient from "../assets/icons/logo_gradient.svg";
 import plinko from "../assets/icons/plinko.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
-import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
-import success_toaster from "../assets/icons/success_toaster.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
+import success_toaster from "../assets/icons/success_toaster.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+import logo_gradient from "../assets/icons/logo_gradient.svg";
+import share from "../assets/icons/share.svg";
 
 const Icons = {
   Share: share,
@@ -55,7 +54,6 @@ const Icons = {
   InfoToaster: info_toaster,
   ChatToggle: chatToggle,
   TipRain: tipRain,
-  Emoji: emoji,
 };
 
 export { Icons };

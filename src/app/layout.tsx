@@ -10,9 +10,7 @@ import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
 import { Toaster } from "@/components/Toaster";
 import { AppContextProvider } from "@/contexts/AppContext";
-import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
-import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
@@ -62,10 +60,10 @@ export default function RootLayout({
                     <RestrictionPage />
                     <Toaster />
                     <SiteLoader />
-                    <div className="relative flex size-full min-h-screen">
+                    <div className="relative flex h-full min-h-screen w-full">
                       <AppSidebar />
 
-                      <main className="size-full min-h-screen overflow-auto">
+                      <main className="h-full min-h-screen w-full overflow-auto">
                         <div className="sticky top-0 z-50">
                           <Header />
                         </div>
@@ -75,11 +73,7 @@ export default function RootLayout({
                         </div>
                       </main>
                       {/* <IntercomWrapper /> */}
-                      <ChatContextProvider>
-                        <RainContextProvider>
-                          <AppChat />
-                        </RainContextProvider>
-                      </ChatContextProvider>
+                      <AppChat />
                     </div>
                   </body>
                 </ModalContextProvider>
