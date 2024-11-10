@@ -97,7 +97,7 @@ const Game = ({
   return (
     <div
       className={twMerge(
-        `mode-${slots} relative flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md`,
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded-md`,
       )}
     >
       {state === "FINISHED" && (
@@ -121,7 +121,7 @@ const Game = ({
       )}
       <div
         className={twMerge(
-          "flex w-full flex-wrap items-center justify-center overflow-hidden",
+          "flex w-full flex-wrap items-center justify-center",
         )}
       >
         {usersWithSlots.map((user, index) => (
@@ -145,7 +145,8 @@ const Game = ({
               drops={drops[index]}
               amountWon={amountWon}
               type="game"
-              propStyling={twMerge(slots === 3 && "last:w-full")}
+              slots={slots}
+              propStyling={twMerge(slots === 3 && "last:w-full", slots === 2 && "w-full")}
             />
           </React.Fragment>
         ))}
