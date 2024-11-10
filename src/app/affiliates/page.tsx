@@ -28,10 +28,10 @@ const AffiliatesPage = () => {
         <div className="flex w-full flex-col gap-3 px-10 py-4">
           {me ? (
             <>
-              <div className="flex w-1/2 gap-3 py-2 text-white">
+              <div className="flex w-full gap-3 text-white lg:w-1/3 lg:py-2">
                 <div
                   className={twMerge(
-                    "flex cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-12 py-1.5 hover:text-primary",
+                    "flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-4 py-1.5 hover:text-primary lg:px-2",
                     selectedTab === "overview" && "border-primary text-primary",
                   )}
                   onClick={() => setSelectedTab("overview")}
@@ -40,7 +40,7 @@ const AffiliatesPage = () => {
                 </div>
                 <div
                   className={twMerge(
-                    "flex cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-12 py-1.5 hover:text-primary",
+                    "flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 py-1.5 hover:text-primary lg:px-2",
                     selectedTab === "tiers" && "border-primary text-primary",
                   )}
                   onClick={() => setSelectedTab("tiers")}
@@ -49,13 +49,13 @@ const AffiliatesPage = () => {
                 </div>
                 <div
                   className={twMerge(
-                    "flex cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-12 py-1.5 hover:text-primary",
+                    "flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 py-1.5 hover:text-primary lg:px-2",
                     selectedTab === "referrals" &&
                       "border-primary text-primary",
                   )}
                   onClick={() => setSelectedTab("referrals")}
                 >
-                  Referred Users
+                  Referrals
                 </div>
               </div>
               <div className="size-full">

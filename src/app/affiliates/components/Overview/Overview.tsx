@@ -11,7 +11,7 @@ import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { useAppContext } from "@/contexts/AppContext";
 
 const Overview = () => {
-  const { me } = useAppContext();
+  const { me, isMobile } = useAppContext();
   const { affiliate, claimAffiliate, changeAffiliateCode } =
     useAffiliatesContext();
   const [setCode, setSetCode] = useState("");
@@ -26,8 +26,8 @@ const Overview = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex h-[198px] gap-4">
-        <div className="flex w-3/6 gap-6 rounded-md border border-gray-b bg-dark-main p-2">
+      <div className="flex flex-col gap-4 lg:h-[198px] lg:flex-row">
+        <div className="flex w-full gap-6 rounded-md border border-gray-b bg-dark-main p-2 lg:w-3/6">
           <div className="flex w-32 flex-col items-center gap-2 p-2">
             <Image
               src={me?.avatar || "/images/avatar.png"}
@@ -133,8 +133,8 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="grid h-full w-3/6 grid-cols-3 gap-4">
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+        <div className="grid grid-cols-2 gap-4 lg:h-full lg:w-3/6 lg:grid-cols-3">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/affiliates.svg"}
@@ -148,7 +148,7 @@ const Overview = () => {
               <div className="text-sm text-white">{affiliate?.usersCount}</div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/wagered.svg"}
@@ -164,7 +164,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-primary">Available earnings</div>
               <div className="flex items-center text-sm font-bold text-primary">
@@ -176,7 +176,7 @@ const Overview = () => {
               <Button size="sm">Claim</Button>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/deposited.svg"}
@@ -193,7 +193,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/earned.svg"}
@@ -210,7 +210,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-primary">Affiliate Banners</div>
             </div>
