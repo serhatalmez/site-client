@@ -81,7 +81,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
       } ${isActualMention ? "mention" : ""}`}
       onClick={handleUserClick}
     >
-      <div className="mr-3 user-avatar">
+      <div className="user-avatar mr-3">
         {message.type === EMessageType.SYSTEM ? (
           <span className="sys-avatar">
             <i className="fas fa-exclamation-circle" />
