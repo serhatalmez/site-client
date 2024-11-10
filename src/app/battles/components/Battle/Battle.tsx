@@ -55,19 +55,16 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle) return null;
 
     const finalDrops = battle.users.map((user) => {
-      // const userDrops = user.drops.map((dropId) => {
-      //   for (const currentCase of battle.cases) {
-      //     // @ts-ignore
-      //     const foundItem = currentCase.skins.find(
-      //       // @ts-ignore
-      //       (item) => item.id === (dropId as unknown as number),
-      //     );
-      //     if (foundItem) return foundItem;
-      //   }
-      //   return null;
-      // });
-      // return userDrops;
-      return [];
+      const userDrops = user.drops.map((dropId) => {
+        for (const currentCase of battle.cases) {
+          const foundItem = currentCase.skins.find(
+            (item) => item.id === (dropId as unknown as number),
+          );
+          if (foundItem) return foundItem;
+        }
+        return null;
+      });
+      return userDrops;
     });
 
     return finalDrops;

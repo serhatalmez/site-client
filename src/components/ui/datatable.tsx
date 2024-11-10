@@ -90,13 +90,16 @@ export default function DataTable({
           <TableBody>
             {currentData.map((row, rowIndex) => (
               <TableRow key={rowIndex}>
-                {titles.map((title, cellIndex) => (
-                  <TableCell key={cellIndex}>
-                    {String(
-                      row[title.toLowerCase().replace(/\s+/g, "_")] || "",
-                    )}
-                  </TableCell>
-                ))}
+                {titles.map((title, cellIndex) => {
+                  const value =
+                    row[title.toLowerCase().replace(/\s+/g, "_")] || "";
+
+                  return (
+                    <TableCell key={cellIndex}>
+                      {typeof value === "function" ? value() : value}
+                    </TableCell>
+                  );
+                })}
               </TableRow>
             ))}
           </TableBody>

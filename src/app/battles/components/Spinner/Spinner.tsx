@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
-// import "@/app/battles/components/Spinner/Spinner.scss";
+import "@/app/battles/components/Spinner/Spinner.scss";
 
 // import {
 //   AnimationSequence,

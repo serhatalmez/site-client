@@ -29,6 +29,8 @@ import success_toaster from "../assets/icons/success_toaster.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+import logout from "../assets/icons/logout.svg";
+
 const Icons = {
   AffiliateRewards: affiliate_rewards,
   GetStarted: get_started,
@@ -61,6 +63,7 @@ const Icons = {
   ChatToggle: chatToggle,
   TipRain: tipRain,
   Emoji: emoji,
+  Logout: logout,
 };
 
 export { Icons };

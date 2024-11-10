@@ -35,7 +35,9 @@ const Modal = ({
             <div className="flex size-full flex-col">
               {showHeader && (
                 <div className="flex items-center justify-between px-4 pt-4">
-                  <span className="text-lg font-bold text-white">{title}</span>
+                  <span className="text-xl font-semibold text-white">
+                    {title}
+                  </span>
                   {!disableXButton && (
                     <Button
                       size="sm-icon"
