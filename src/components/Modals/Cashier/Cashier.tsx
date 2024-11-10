@@ -23,7 +23,15 @@ const Cashier = () => {
     makeSkinsbackDeposit,
     getRequiredWager,
   } = useWalletContext();
-  const { fetchWithdraw } = useSkinsbackContext();
+  const {
+    setGame,
+    setPage,
+    setSearch,
+    setMaxPrice,
+    setMinPrice,
+    setSort,
+    removeAllFromCart,
+  } = useSkinsbackContext();
   const router = useRouter();
   const [wagered, setWagered] = useState<number>(0);
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
@@ -77,7 +85,13 @@ const Cashier = () => {
       );
       window.open(data.data.url, "_blank");
     } else {
-      await fetchWithdraw(method.key.toLowerCase() as SkinsbackGame);
+      setGame(method.key.toLowerCase() as SkinsbackGame);
+      setPage(1);
+      setSearch(null);
+      setMinPrice(null);
+      setMaxPrice(null);
+      setSort("desc");
+      removeAllFromCart();
       router.push(`/withdraw/skins`);
     }
   };

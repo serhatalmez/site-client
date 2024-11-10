@@ -64,7 +64,8 @@ const SkinCard = ({
             style={{
               filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
                 skin.extra.rarity ?? "",
-                skin.extra.quality ?? ""
+                skin.extra.quality ?? "",
+                skin.price
               )})`,
             }}
           />
@@ -73,7 +74,8 @@ const SkinCard = ({
             style={{
               backgroundColor: rarityToColor(
                 skin.extra.rarity ?? "",
-                skin.extra.quality ?? ""
+                skin.extra.quality ?? "",
+                skin.price
               ),
               zIndex: 0,
             }}
@@ -134,7 +136,8 @@ const SkinCard = ({
           style={{
             filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
               skin.extra.rarity ?? "",
-              skin.extra.quality ?? ""
+              skin.extra.quality ?? "",
+              skin.price
             )})`,
           }}
         />
@@ -143,7 +146,8 @@ const SkinCard = ({
           style={{
             backgroundColor: rarityToColor(
               skin.extra.rarity ?? "",
-              skin.extra.quality ?? ""
+              skin.extra.quality ?? "",
+              skin.price
             ),
             zIndex: 0,
           }}

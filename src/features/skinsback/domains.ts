@@ -8,10 +8,23 @@ import {
   SkinsbackPostWithdrawResponse,
 } from "@/features/skinsback/types";
 
-const getSkinsbackWithdraw = async (game: SkinsbackGame) => {
+const getSkinsbackWithdraw = async (
+  game: SkinsbackGame,
+  page: number,
+  sort: "asc" | "desc",
+  minPrice: number | null,
+  maxPrice: number | null,
+  search: string | null
+) => {
+  const params = new URLSearchParams({ game, page: page.toString(), sort });
+
+  if (minPrice !== null) params.append("minPrice", minPrice.toString());
+  if (maxPrice !== null) params.append("maxPrice", maxPrice.toString());
+  if (search !== null) params.append("search", search);
+
   return (
     await api.get<APIResponse<SkinsbackGetWithdrawResponse>>(
-      `/skinsback/withdraw?game=${game}`
+      `/skinsback/withdraw?${params.toString()}`
     )
   ).data;
 };
