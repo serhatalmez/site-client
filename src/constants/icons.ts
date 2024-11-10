@@ -31,11 +31,16 @@ import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import logout from "../assets/icons/logout.svg";
-
+import search from "../assets/icons/search.svg";
+import arrow_down from "../assets/icons/arrow_down.svg";
+import tickets from "../assets/icons/tickets.svg";
 const Icons = {
   AffiliateRewards: affiliate_rewards,
   GetStarted: get_started,
+  Tickets: tickets,
   Share: share,
+  ArrowDown: arrow_down,
+  Search: search,
   Info: info,
   LogoGradient: logo_gradient,
   BattleNormal: battle_normal,

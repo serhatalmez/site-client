@@ -6,7 +6,7 @@ module.exports = {
     extend: {
       colors: {
         "gold-main": "#F5BA3D",
-        "dark-main": "#0a0a0a",
+        "dark-main": "#080808",
         "dark-secondary": "#0D0D0D",
         "gray-main": "#0F0F0F",
         "gray-secondary": "#141414",
@@ -82,7 +82,7 @@ module.exports = {
         gold: "inset 0px -3px 0px 0px #C7900A",
         "gold-reverse": "inset 0px 0px 0px 0px #C7900A",
         deposit: "inset 0px -3px 0px 0px #51d600",
-        crate: '0px 1px 4px 0px rgba(0, 0, 0, 0.15)',
+        crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
         "deposit-reverse": "inset 0px 0px 0px 0px #51d600",
         "black-card": "0px 8px 0px 0px #0F0F0F",
         "red-card": "0px 6px 0px 0px #B8B8B8",
@@ -104,7 +104,7 @@ module.exports = {
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
-        "indicator":
+        indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },
       animation: {
