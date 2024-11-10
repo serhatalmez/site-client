@@ -13,7 +13,6 @@ import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
 
 import {
   getSkinsbackWithdraw,
-  makeSkinsbackDeposit,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
 
@@ -26,12 +25,25 @@ const SkinsbackContextProvider = ({
 }) => {
   const [skins, setSkins] = useState<SkinsbackSkin[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [game, setGame] = useState<SkinsbackGame>("cs2");
-  const [depositUrl, setDepositUrl] = useState<string | null>(null);
+  const [game, setGame] = useState<SkinsbackGame | null>(null);
   const [cart, setCart] = useState<ISkinsbackCart>({
     skins: [],
     totalPrice: 0,
   });
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState<"asc" | "desc">("desc");
+  const [minPrice, setMinPrice] = useState<number | null>(null);
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
+  const [search, setSearch] = useState<string | null>(null);
+  const [previousFilters, setPreviousFilters] = useState({
+    game,
+    minPrice,
+    maxPrice,
+    search,
+    sort,
+  });
+  const [hasMoreSkins, setHasMoreSkins] = useState(true);
+  const [emptyRequestsCount, setEmptyRequestsCount] = useState(0);
 
   const addToCart = (skin: SkinsbackSkin) => {
     const isInCart = cart.skins.some((cartSkin) => cartSkin.id === skin.id);
@@ -60,22 +72,60 @@ const SkinsbackContextProvider = ({
   };
 
   const fetchWithdraw = async () => {
-    const { success, data } = await getSkinsbackWithdraw(game);
+    if (!game || isLoading || !hasMoreSkins) return;
 
-    if (!success) {
-      return;
+    setIsLoading(true);
+    const { success, data } = await getSkinsbackWithdraw(
+      game,
+      page,
+      sort,
+      minPrice,
+      maxPrice,
+      search
+    );
+
+    if (success) {
+      if (data.items.length > 0) {
+        setSkins((prev) =>
+          page === 1 ? data.items : [...prev, ...data.items]
+        );
+        setEmptyRequestsCount(0);
+        setHasMoreSkins(true);
+      } else {
+        const newEmptyCount = emptyRequestsCount + 1;
+        setEmptyRequestsCount(newEmptyCount);
+        if (newEmptyCount >= 3) {
+          setHasMoreSkins(false);
+        }
+      }
     }
-
-    setSkins(data.items);
+    setIsLoading(false);
   };
 
   useEffect(() => {
+    const filtersHaveChanged =
+      previousFilters.game !== game ||
+      previousFilters.minPrice !== minPrice ||
+      previousFilters.maxPrice !== maxPrice ||
+      previousFilters.search !== search ||
+      previousFilters.sort !== sort;
+
+    if (filtersHaveChanged) {
+      setPage(1);
+      setSkins([]);
+      setHasMoreSkins(true);
+      setEmptyRequestsCount(0);
+      setPreviousFilters({ game, minPrice, maxPrice, search, sort });
+    }
     fetchWithdraw();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [game]);
+  }, [game, page, minPrice, maxPrice, search, sort]);
 
   const makeWithdraw = async () => {
     if (isLoading) {
+      return;
+    }
+
+    if (!game) {
       return;
     }
 
@@ -122,31 +172,28 @@ const SkinsbackContextProvider = ({
     setIsLoading(false);
   };
 
-  const fetchDepositUrl = async () => {
-    const { success, data } = await makeSkinsbackDeposit();
-
-    if (!success) {
-      return;
-    }
-
-    setDepositUrl(data.url);
-  };
-
   return (
     <SkinsbackContext.Provider
       value={{
         skins,
         game,
-        isLoading,
-        depositUrl,
-        cart,
         setGame,
-        fetchWithdraw,
+        isLoading,
+        cart,
         makeWithdraw,
-        fetchDepositUrl,
         addToCart,
         removeFromCart,
         removeAllFromCart,
+        page,
+        setPage,
+        minPrice,
+        setMinPrice,
+        maxPrice,
+        setMaxPrice,
+        search,
+        setSearch,
+        sort,
+        setSort,
       }}
     >
       {children}
