@@ -3,12 +3,16 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { twMerge } from "tailwind-merge";
 
 import { LevelArea } from "@/components/LevelArea";
 import { LevelBarCard } from "@/components/LevelBar/LevelBar";
 import { Modal } from "@/components/Modal";
 import { Settings } from "@/components/Modals/UserProfile/Settings";
 import { Statistics } from "@/components/Modals/UserProfile/Statistics";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
@@ -17,10 +21,6 @@ import type { ITradeURLForm } from "@/features/user/types";
 
 import CashierTransactionTable from "./Tables/CashierTransactionsTable";
 import GameTransactionTable from "./Tables/GameTransactionsTable";
-import { Icons } from "@/constants/icons";
-import { Input } from "@/components/ui/input";
-import { twMerge } from "tailwind-merge";
-import { Button } from "@/components/ui/button";
 
 const UserProfile = () => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
