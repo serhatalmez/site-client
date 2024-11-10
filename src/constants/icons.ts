@@ -29,6 +29,7 @@ import success_toaster from "../assets/icons/success_toaster.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+import spinner_selector from "../assets/icons/spinner_selector.svg";
 import logout from "../assets/icons/logout.svg";
 
 const Icons = {
@@ -63,7 +64,7 @@ const Icons = {
   ChatToggle: chatToggle,
   TipRain: tipRain,
   Emoji: emoji,
-  Logout: logout,
+  SpinnerSelector: spinner_selector,
 };
 
 export { Icons };
