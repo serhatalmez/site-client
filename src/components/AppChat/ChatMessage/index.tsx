@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import Image from "next/image";
+// EDIT THIS BEFORE PUSH
 import { BlockUser } from "@/components/app-sidebar/Chat/BlockUser";
 import { TipUser } from "@/components/app-sidebar/Chat/TipUser";
+// NEEDS TO BE EDITED
 import { LevelArea } from "@/components/LevelArea";
 import { emojis } from "@/constants/emojis";
 import { useModalContext } from "@/contexts/ModalContext";

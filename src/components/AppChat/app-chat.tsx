@@ -21,16 +21,13 @@ import { useSocketContext } from "@/contexts/SocketContext";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./ChatEmoji";
-import {ChatMessage} from "./ChatMessage";
-import {ChatRain }from "./ChatRain";
+import { ChatMessage } from "./ChatMessage";
+import { ChatRain } from "./ChatRain";
 
 export function AppChat() {
   const { socket } = useSocketContext();
-
-  const { messages, isEmojisOpen, onSendMessage, setIsEmojisOpen } =
-    useChatContext();
+  const { messages, isEmojisOpen, onSendMessage, setIsEmojisOpen } = useChatContext();
   const { rain, onJoinRain, onTipRain } = useRainContext();
-  const [isPaused, setIsPaused] = useState(false);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const { me } = useAppContext();
   const [inputContent, setInputContent] = useState("");
@@ -43,18 +40,23 @@ export function AppChat() {
     socket.emit("chat:onlineCount:getInfo");
   }, [socket]);
 
-  const scrollToBottom = () => {
-    if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTop =
-        chatContainerRef.current.scrollHeight;
-    }
-  };
-
+  // Scroll to bottom whenever messages change
   useEffect(() => {
-    if (!isPaused) {
-      scrollToBottom();
-    }
-  }, [isPaused, messages]);
+    const scrollToBottom = () => {
+      if (chatContainerRef.current) {
+        const container = chatContainerRef.current;
+        // Smooth scroll to bottom
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: 'smooth'
+        });
+      }
+    };
+
+    // Small delay to ensure content is rendered
+    const timeoutId = setTimeout(scrollToBottom, 100);
+    return () => clearTimeout(timeoutId);
+  }, [messages]);
 
   const handleMention = useCallback((username: string) => {
     setMentionedUser(username);
@@ -85,18 +87,13 @@ export function AppChat() {
       mentionAddedRef.current = false;
     }
   };
+
   const MemoizedChatRain = useMemo(
     () => (
       <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
     ),
     [rain, onJoinRain, onTipRain],
   );
-  // const MemoizedChatRain = useMemo(
-  //   () => (
-  //     <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
-  //   ),
-  //   [rain, onJoinRain, onTipRain],
-  // );
 
   return (
     <SidebarProvider
@@ -116,7 +113,7 @@ export function AppChat() {
             "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
           )}
         >
-          <div className="flex-col items-center text-sm">
+          <div className="flex-col items-center text-sm ">
             <span className="font-bold text-center text-gold-main">
               GENERAL CHAT
             </span>
@@ -127,35 +124,31 @@ export function AppChat() {
               <span className="text-center text-white/80">Players: 1,242</span>
             </span>
           </div>
-          {/* <ChatRain rain={undefined} onJoinRain={function (): void {
-            throw new Error("Function not implemented.");
-          } } onTipRain={function (amount: number): void {
-            throw new Error("Function not implemented.");
-          } } /> */}
-          
           <SidebarTrigger>
             <Icons.ChatToggle />
           </SidebarTrigger>
         </SidebarHeader>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-y-auto p-[7px]">
-          <div className="relative flex flex-col items-center">
-            {/* Rain */}
-
-            {MemoizedChatRain}
-            {/* Messages */}
-            <div className="flex flex-col items-end mb-4 mb-8 overflow-x-hidden size-full">
+        <SidebarContent className="relative flex size-full flex-col-reverse p-[7px] overflow-hidden">
+          <div className="relative flex flex-col items-center w-full">
+            <div 
+              ref={chatContainerRef}
+              className="relative flex flex-col items-end mx-auto w-full mb-8 overflow-x-hidden overflow-y-auto h-[calc(100vh-80px)]"
+            >
+              {MemoizedChatRain}
               {messages.map((message, i) => {
                 const isMention = message.message.includes(
                   `@${me?.displayName || ""}`,
                 );
                 return (
-                  <ChatMessage message={message} currentUserId={""} onMention={function (username: string): void {
-                    throw new Error("Function not implemented.");
-                  } } />
+                  <ChatMessage 
+                    key={i}
+                    message={message} 
+                    currentUserId={""}
+                    onMention={handleMention}
+                  />
                 );
               })}
             </div>
-            {/* Input field */}
             {isEmojisOpen && <ChatEmoji insertEmoji={handleEmojiInsert} />}
             <div className="fixed flex items-center w-[260px] h-10 p-1 border rounded-md bottom-1 border-gray-b bg-gray-main">
               <Textarea
