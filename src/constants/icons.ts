@@ -1,3 +1,4 @@
+import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import battle_cursed from "../assets/icons/battle_cursed.svg";
 import battle_group from "../assets/icons/battle_group.svg";
 import battle_normal from "../assets/icons/battle_normal.svg";
@@ -13,6 +14,7 @@ import collapse from "../assets/icons/collapse.svg";
 import deposit from "../assets/icons/deposit.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
+import get_started from "../assets/icons/get_started.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
@@ -27,8 +29,9 @@ import success_toaster from "../assets/icons/success_toaster.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
+  AffiliateRewards: affiliate_rewards,
+  GetStarted: get_started,
   Share: share,
   Info: info,
   LogoGradient: logo_gradient,

@@ -118,4 +118,4 @@ const Tiers = () => {
   );
 };
 
-export { Tiers };
+export { TierList, Tiers };
