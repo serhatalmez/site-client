@@ -18,6 +18,7 @@ import {
 } from "@/contexts/WalletContext/types";
 
 import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
+import { SkinsbackGame } from "@/features/skinsback/types";
 
 const WalletContext = createContext<IWalletContextProps | null>(null);
 
@@ -36,8 +37,8 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   };
 
-  const makeSkinsbackDeposit = async () => {
-    const response = await makeSkinsbackDepositDomain();
+  const makeSkinsbackDeposit = async (methodKey: SkinsbackGame) => {
+    const response = await makeSkinsbackDepositDomain(methodKey);
     return {
       success: response.success,
       data: {

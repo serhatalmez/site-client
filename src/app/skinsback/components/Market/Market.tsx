@@ -8,52 +8,45 @@ import { FaCartArrowDown } from "react-icons/fa";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppContext } from "@/contexts/AppContext";
+
+function useDebounce<T>(value: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+}
+
 const Market = () => {
-  const { skins, addToCart, removeFromCart } = useSkinsbackContext();
+  const {
+    skins,
+    addToCart,
+    removeFromCart,
+    setSearch,
+    setMinPrice,
+    setMaxPrice,
+    setPage,
+    sort,
+    setSort,
+    setGame,
+    game,
+  } = useSkinsbackContext();
   const { isMobile } = useAppContext();
-  const [filteredSkins, setFilteredSkins] = useState<SkinsbackSkin[]>([]);
-  const [displayedSkins, setDisplayedSkins] = useState<SkinsbackSkin[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
   const [nameFilter, setNameFilter] = useState("");
-  const [minPrice, setMinPrice] = useState<number | null>(null);
-  const [minPriceText, setMinPriceText] = useState<string>("");
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [maxPriceText, setMaxPriceText] = useState<string>("");
-  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending">("Descending");
+  const debouncedSearchTerm = useDebounce(nameFilter, 300);
+
   const [priceRange, setPriceRange] = useState<string>("All");
-  const ITEMS_PER_PAGE = 20;
   const { openedModals, toggleModal } = useModalContext();
 
   const observerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const applyFilters = () => {
-      let filtered = skins;
-
-      if (nameFilter) {
-        filtered = filtered.filter((skin) =>
-          skin.name.toLowerCase().includes(nameFilter.toLowerCase())
-        );
-      }
-
-      if (minPrice !== null && minPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price >= minPrice);
-      }
-
-      if (maxPrice !== null && maxPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price <= maxPrice);
-      }
-
-      filtered = filtered.sort((a, b) =>
-        sortOrder === "Ascending" ? a.price - b.price : b.price - a.price
-      );
-
-      setFilteredSkins(filtered);
-      setDisplayedSkins(filtered.slice(0, ITEMS_PER_PAGE));
-    };
-
-    applyFilters();
-  }, [skins, nameFilter, minPrice, maxPrice, sortOrder]);
 
   const handlePriceRange = (range: string) => {
     setPriceRange(range);
@@ -86,28 +79,35 @@ const Market = () => {
         setMinPrice(5);
         setMaxPrice(10);
         break;
-      case "0.50 - 5.00":
-        setMinPrice(0.5);
+      case "0.00 - 5.00":
+        setMinPrice(0);
         setMaxPrice(5);
         break;
     }
   };
 
+  useEffect(() => {
+    if (skins.length === 0 && !game) {
+      setGame("cs2");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skins, game]);
+
   const loadMore = () => {
-    const nextPage = currentPage + 1;
-    const newSkins = filteredSkins.slice(0, nextPage * ITEMS_PER_PAGE);
-    setDisplayedSkins(newSkins);
-    setCurrentPage(nextPage);
+    setPage((prev) => prev + 1);
   };
+
+  useEffect(() => {
+    if (debouncedSearchTerm) {
+      setSearch(debouncedSearchTerm);
+    }
+  }, [debouncedSearchTerm, setSearch]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (
-          entries[0].isIntersecting &&
-          filteredSkins.length > displayedSkins.length
-        ) {
-          loadMore(); // Load more skins when the bottom of the list is visible
+        if (entries[0].isIntersecting && skins.length > 0) {
+          loadMore();
         }
       },
       {
@@ -128,13 +128,14 @@ const Market = () => {
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayedSkins, filteredSkins]);
+  }, [skins]);
 
   return (
     <div className="market-container">
       {isMobile && (
         <div className="market-mobile-only">
-          <div className="cart-button"
+          <div
+            className="cart-button"
             onClick={() => toggleModal(EModalType.MOBILECART, "open")}
           >
             <FaCartArrowDown size={20} color="#9999BB" />
@@ -142,13 +143,6 @@ const Market = () => {
         </div>
       )}
       <div className="filter-section">
-        {/* <input
-          type="text"
-          id="search"
-          placeholder="Search for items..."
-          value={nameFilter}
-          onChange={(e) => setNameFilter(e.target.value)}
-        /> */}
         <div className="input-group gradient-border">
           <label className="gradient-border">Item Name</label>
           <input
@@ -156,51 +150,20 @@ const Market = () => {
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
+            onBlur={(e) => setSearch(e.target.value)}
           />
         </div>
-        {/* <input
-          type="text"
-          className="text-number-input"
-          placeholder=">"
-          value={minPriceText}
-          onChange={(e) => {
-            const amount = e.target.value;
-
-            if (!amount || amount.match(/^[0-9]\d*(\.\d{0,2})?$/)) {
-              setMinPriceText(amount);
-            }
-          }}
-          onBlur={() => {
-            const parsedAmount = parseFloat(minPriceText);
-            setMinPrice(isNaN(parsedAmount) ? 0 : parsedAmount);
-          }}
-        />
-        <input
-          type="text"
-          className="text-number-input"
-          placeholder="<"
-          value={maxPriceText}
-          onChange={(e) => {
-            const amount = e.target.value;
-
-            if (!amount || amount.match(/^[0-9]\d*(\.\d{0,2})?$/)) {
-              setMaxPriceText(amount);
-            }
-          }}
-          onBlur={() => {
-            const parsedAmount = parseFloat(maxPriceText);
-            setMaxPrice(isNaN(parsedAmount) ? 0 : parsedAmount);
-          }}
-        /> */}
-        {/* <select
-          value={sortOrder}
-          onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
-        >
-          <option value="asc">Ascending</option>
-          <option value="desc">Descending</option>
-        </select> */}
         <DropDown
-          options={["All", "500.00+", "250.00 - 500.00", "100.00 - 250.00", "25.00 - 100.00", "10.00 - 25.00", "5.00 - 10.00", "0.50 - 5.00"]}
+          options={[
+            "All",
+            "500.00+",
+            "250.00 - 500.00",
+            "100.00 - 250.00",
+            "25.00 - 100.00",
+            "10.00 - 25.00",
+            "5.00 - 10.00",
+            "0.00 - 5.00",
+          ]}
           placeholder="Price Range"
           onOptionSelected={handlePriceRange}
           showChevron={true}
@@ -209,33 +172,34 @@ const Market = () => {
           {priceRange}
         </DropDown>
         <DropDown
-          options={["Ascending", "Descending"]}
+          options={["asc", "desc"]}
           placeholder="Rows"
-          onOptionSelected={(order) => setSortOrder(order as "Ascending" | "Descending")}
+          onOptionSelected={(order) => setSort(order)}
           showChevron={true}
         >
-          {sortOrder}
+          {sort === "asc" ? "Ascending" : "Descending"}
         </DropDown>
       </div>
 
       {skins.length > 0 ? (
-        <div className="skins-list">
-          {displayedSkins.map((skin) => (
-            <SkinCard
-              key={`${skin.id}${skin.price}${skin.name}`}
-              skin={skin}
-              addToCart={addToCart}
-              removeFromCart={removeFromCart}
-              inCart={false}
-            />
-          ))}
-        </div>
+        <>
+          <div className="skins-list">
+            {skins.map((skin) => (
+              <SkinCard
+                key={`${skin.id}${skin.price}${skin.name}`}
+                skin={skin}
+                addToCart={addToCart}
+                removeFromCart={removeFromCart}
+                inCart={false}
+              />
+            ))}
+          </div>
+
+          <div ref={observerRef} className="observer-div" />
+        </>
       ) : (
         <div>Loading</div>
       )}
-
-      {/* Invisible div for triggering the intersection observer */}
-      <div ref={observerRef} className="observer-div" />
     </div>
   );
 };

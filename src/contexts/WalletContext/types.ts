@@ -1,3 +1,5 @@
+import { SkinsbackGame } from "@/features/skinsback/types";
+
 interface ICryptoAddress {
   address: string;
   qrCode: string;
@@ -17,7 +19,7 @@ interface IWalletContextProps {
   getCryptoAddressForMethod: (
     method: IWalletMethods
   ) => Promise<ICryptoAddress>;
-  makeSkinsbackDeposit: () => Promise<{
+  makeSkinsbackDeposit: (game: SkinsbackGame) => Promise<{
     success: boolean;
     data: { url: string };
   }>;

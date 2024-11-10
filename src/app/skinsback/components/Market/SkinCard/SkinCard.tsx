@@ -8,6 +8,7 @@ import { FaEye } from "react-icons/fa";
 import "@/app/skinsback/components/Market/SkinCard/SkinCard.scss";
 import { rarityToColor } from "@/utils/rarityToColor";
 import { Button } from "@/components/Button";
+import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 
 const SkinCard = ({
   skin,
@@ -20,6 +21,7 @@ const SkinCard = ({
   removeFromCart: (skin: SkinsbackSkin) => void;
   inCart: boolean;
 }) => {
+  const { game } = useSkinsbackContext();
   const weaponName = skin.name.replace(/\s*\(.*?\)\s*/g, "");
   const wearMatch = skin.name.match(/\(([^)]+)\)/);
   const wear = wearMatch ? wearMatch[1] : "";
@@ -42,7 +44,9 @@ const SkinCard = ({
             width={
               (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 100
             }
-            src={`https://steamcommunity-a.akamaihd.net/economy/image/class/730/${skin.classid}/200x200`}
+            src={`https://steamcommunity-a.akamaihd.net/economy/image/class/${
+              game === "cs2" ? 730 : game === "dota2" ? 570 : 252490
+            }/${skin.classid}/200x200`}
             alt={skin.name}
             className="skin-image-horizontal"
             style={{
@@ -60,7 +64,8 @@ const SkinCard = ({
             style={{
               filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
                 skin.extra.rarity ?? "",
-                skin.extra.quality ?? ""
+                skin.extra.quality ?? "",
+                skin.price
               )})`,
             }}
           />
@@ -69,7 +74,8 @@ const SkinCard = ({
             style={{
               backgroundColor: rarityToColor(
                 skin.extra.rarity ?? "",
-                skin.extra.quality ?? ""
+                skin.extra.quality ?? "",
+                skin.price
               ),
               zIndex: 0,
             }}
@@ -110,7 +116,9 @@ const SkinCard = ({
             (skin.extra.type ?? "").toLowerCase() === "gloves" ? 175 : 200
           }
           width={(skin.extra.type ?? "").toLowerCase() === "gloves" ? 175 : 200}
-          src={`https://steamcommunity-a.akamaihd.net/economy/image/class/730/${skin.classid}/200x200`}
+          src={`https://steamcommunity-a.akamaihd.net/economy/image/class/${
+            game === "cs2" ? 730 : game === "dota2" ? 570 : 252490
+          }/${skin.classid}/200x200`}
           alt={skin.name}
           className="skin-image"
           style={{
@@ -128,7 +136,8 @@ const SkinCard = ({
           style={{
             filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
               skin.extra.rarity ?? "",
-              skin.extra.quality ?? ""
+              skin.extra.quality ?? "",
+              skin.price
             )})`,
           }}
         />
@@ -137,7 +146,8 @@ const SkinCard = ({
           style={{
             backgroundColor: rarityToColor(
               skin.extra.rarity ?? "",
-              skin.extra.quality ?? ""
+              skin.extra.quality ?? "",
+              skin.price
             ),
             zIndex: 0,
           }}
