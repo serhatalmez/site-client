@@ -12,7 +12,7 @@ const BetInput = () => {
         betAmount={betAmount}
         onBetAmountChange={setBetAmount}
         onlyClear={false}
-        type="inside_label"
+        type="label"
         maxAmount={1000}
       />
     </div>

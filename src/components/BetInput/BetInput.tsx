@@ -20,9 +20,10 @@ const BetInput = ({
   onlyButtons = false,
   betAmount,
   onBetAmountChange,
-  risk,
-  onRiskChange,
+  // risk,
+  // onRiskChange,
   className = "",
+  inputClassName = "",
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
 
@@ -176,15 +177,18 @@ const BetInput = ({
       {!isSiteLoading && (
         <>
           {type !== "no-label" && (
-            <div className="flex w-full">
+            <div className="flex">
               <div className="flex h-full items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-4 text-sm font-light text-white">
-                {isMobile && type === "inside_label" ? "Bet" : "Bet Amount"}
+                {isMobile || type === "inside_label" ? "Bet" : "Bet Amount"}
               </div>
               <div className="flex items-center gap-2 pl-4">
                 <Icons.Coin size="sm" />
                 <input
                   type="text"
-                  className="font-semibold text-gold-main"
+                  className={twMerge(
+                    "font-semibold text-gold-main",
+                    inputClassName && inputClassName,
+                  )}
                   onChange={handleInput}
                   onKeyDown={handleKeyDown}
                   value={displayBetAmount}
@@ -391,6 +395,7 @@ interface BetInputProps {
   risk?: "low" | "medium" | "high";
   onRiskChange?: (risk: "low" | "medium" | "high") => void;
   className?: string;
+  inputClassName?: string;
 }
 
 export { BetInput };

@@ -1,9 +1,9 @@
 import Head from "next/head";
 
+import { BetInput } from "@/app/roulette/components/bet-input";
 import { BetContainer } from "@/app/roulette/components/BetContainer";
 import { Game } from "@/app/roulette/components/Game";
 import { Header } from "@/app/roulette/components/Header";
-import { BetInput } from "@/app/roulette/components/bet-input";
 import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 
 const Roulette = () => {

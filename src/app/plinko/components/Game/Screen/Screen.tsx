@@ -421,12 +421,17 @@ const Screen = () => {
 
   return (
     <div className="relative flex h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl p-4">
-      <div className="flex size-full items-center justify-start gap-4">
+      <div
+        className={twMerge(
+          "flex size-full w-3/4 items-center justify-start gap-4",
+          showHistory && "w-full",
+        )}
+      >
         <div
           className={twMerge(
-            "relative flex h-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
+            "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
-            showHistory ? "w-3/4" : "w-full",
+            showHistory && "w-3/4",
           )}
         >
           {!isSiteLoading && (
