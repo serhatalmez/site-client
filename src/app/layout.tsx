@@ -70,14 +70,14 @@ export default function RootLayout({
                     <RestrictionPage />
                     <Toaster />
                     <SiteLoader />
-                    <div className="relative flex size-full min-h-screen">
+                    <div className="relative flex min-h-screen size-full">
                       <AppSidebar />
 
-                      <main className="size-full min-h-screen overflow-auto">
+                      <main className="min-h-screen size-full">
                         <div className="sticky top-0 z-50">
                           <Header />
                         </div>
-                        <div className="h-screen w-full">
+                        <div className="w-full h-screen overflow-auto">
                           <div className="min-h-[calc(100vh)]">{children}</div>
                           <Footer />
                         </div>

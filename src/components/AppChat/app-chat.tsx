@@ -2,7 +2,7 @@
 
 import { Textarea } from "@headlessui/react";
 import Image from "next/image";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,6 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { emojis } from "@/constants/emojis";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
@@ -21,8 +20,9 @@ import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useSocketContext } from "@/contexts/SocketContext";
 import type { IEmoji } from "@/types/emoji";
 
-import { LevelArea } from "../LevelArea";
 import { ChatEmoji } from "./ChatEmoji";
+import {ChatMessage} from "./ChatMessage";
+import {ChatRain }from "./ChatRain";
 
 export function AppChat() {
   const { socket } = useSocketContext();
@@ -85,21 +85,18 @@ export function AppChat() {
       mentionAddedRef.current = false;
     }
   };
-
+  const MemoizedChatRain = useMemo(
+    () => (
+      <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
+    ),
+    [rain, onJoinRain, onTipRain],
+  );
   // const MemoizedChatRain = useMemo(
   //   () => (
   //     <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
   //   ),
   //   [rain, onJoinRain, onTipRain],
   // );
-
-  const handleMessageFormatting = (message: string) => {
-    return message.replace(/:(\w+):/g, (match: any, emojiKey: any) => {
-      const emoji = emojis.find((e) => e.key === emojiKey);
-      if (!emoji) return match;
-      return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
-    });
-  };
 
   return (
     <SidebarProvider
@@ -120,7 +117,7 @@ export function AppChat() {
           )}
         >
           <div className="flex-col items-center text-sm">
-            <span className="text-center font-bold text-gold-main">
+            <span className="font-bold text-center text-gold-main">
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">
@@ -130,86 +127,53 @@ export function AppChat() {
               <span className="text-center text-white/80">Players: 1,242</span>
             </span>
           </div>
+          {/* <ChatRain rain={undefined} onJoinRain={function (): void {
+            throw new Error("Function not implemented.");
+          } } onTipRain={function (amount: number): void {
+            throw new Error("Function not implemented.");
+          } } /> */}
+          
           <SidebarTrigger>
             <Icons.ChatToggle />
           </SidebarTrigger>
         </SidebarHeader>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-y-auto p-[7px]">
-          <div className="relative flex w-full flex-col">
+          <div className="relative flex flex-col items-center">
             {/* Rain */}
-            <div className="sticky top-0 z-10 flex h-20 max-w-full items-center justify-between overflow-hidden rounded-xl border border-gray-17 bg-gray-main/85 backdrop-blur-md">
-              <div className="ml-2 flex items-center gap-[11px]">
-                <Icons.Coin className="size-9" />
-                <span className="flex flex-col font-normal">
-                  <span className="text-sm text-white">1,723.44</span>
-                  <span className="text-xs text-white/50">Rain pool</span>
-                </span>
-              </div>
-              <div className="mr-2 flex items-center gap-[13px]">
-                <Button variant="secondary" className="size-8">
-                  <Icons.TipRain />
-                </Button>
-                <Button
-                  variant="spriteSecondary"
-                  shadows="gold"
-                  className="h-8 w-[60px]"
-                >
-                  Join
-                </Button>
-              </div>
-              <span className="absolute bottom-0 h-px w-full bg-primary"></span>
-            </div>
+
+            {MemoizedChatRain}
             {/* Messages */}
-            <div className="mb-14 flex size-full flex-col items-end overflow-x-hidden">
+            <div className="flex flex-col items-end mb-4 mb-8 overflow-x-hidden size-full">
               {messages.map((message, i) => {
                 const isMention = message.message.includes(
                   `@${me?.displayName || ""}`,
                 );
                 return (
-                  <div
-                    key={i}
-                    className="flex w-[220px] flex-col gap-2.5 border-b border-b-[#1A1A1A] px-3 py-[18px]"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <Image
-                        className="size-10 rounded-full border border-gray-17 bg-gray-17"
-                        src={message.user.avatar}
-                        alt="User Avatar"
-                        width={31}
-                        height={31}
-                      />
-                      <span>{message.user.displayName}</span>
-                      <LevelArea level={1} />
-                    </div>
-                    <div
-                      className="break-words pl-4 text-left text-xs tracking-wider text-white/80"
-                      dangerouslySetInnerHTML={{
-                        __html: handleMessageFormatting(message.message),
-                      }}
-                    ></div>
-                  </div>
+                  <ChatMessage message={message} currentUserId={""} onMention={function (username: string): void {
+                    throw new Error("Function not implemented.");
+                  } } />
                 );
               })}
             </div>
             {/* Input field */}
             {isEmojisOpen && <ChatEmoji insertEmoji={handleEmojiInsert} />}
-            <div className="sticky bottom-0 flex h-10 w-full items-center rounded-md border border-gray-b bg-gray-main p-1">
+            <div className="fixed flex items-center w-[260px] h-10 p-1 border rounded-md bottom-1 border-gray-b bg-gray-main">
               <Textarea
                 placeholder="Type something..."
-                className="size-full resize-none rounded-md bg-gray-main p-2 text-xs text-white/50"
+                className="p-2 text-xs rounded-md resize-none size-full bg-gray-main text-white/50"
                 value={inputContent}
                 onChange={(e) => handleInputChange(e.target.value)}
                 onKeyDown={handleKeyDown}
               />
               <Button
                 variant="outline"
-                className="size-8 hover:border-gold-main hover:text-gold-main"
+                className="size-8 bg-gray-secondary hover:border-gold-main hover:text-gold-main"
                 onClick={() => me && handleToggleEmojis()}
               >
                 <Icons.Emoji />
               </Button>
             </div>
-            <div className="bg-red absolute h-full"></div>
+            <div className="absolute h-full bg-red"></div>
           </div>
         </SidebarContent>
       </Sidebar>

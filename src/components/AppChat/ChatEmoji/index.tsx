@@ -14,6 +14,7 @@ const ChatEmoji = ({ insertEmoji }: IChatEmojiProps) => {
         <Image
           src={`/assets/img/app/sidebar/chat/emojis/${emoji.path}`}
           key={`emoji-${index}`}
+          className="duration-300 ease-in-out cursor-pointer hover:rotate-6 hover:scale-110"
           onClick={() => insertEmoji(emoji)}
           alt=""
           width={24}

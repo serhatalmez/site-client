@@ -418,8 +418,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
           </motion.div>
         )}
       </div>
+      {/* spinner-preparing */}
       {isPreparing && (
-        <div className="spinner-preparing">
+        <div className="absolute">
           {(user && <p className="ready">Ready</p>) || (
             <div className="join">
               {!isSelf && (
@@ -457,6 +458,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           </span>
         </div>
       )}
+      {/* Spinner highlight */}
       <Image
         src={`/assets/img/games/battles/${
           user && state === "PREPARING"
@@ -469,7 +471,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         }`}
         // src={`/assets/img/games/battles/spinner-highlight.png`}
         alt="Spinner Highlight"
-        className="spinner-highlight"
+        className="absolute"
         width={173}
         height={272}
       />

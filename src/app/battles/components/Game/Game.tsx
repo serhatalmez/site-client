@@ -161,7 +161,7 @@ const Game = ({
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
         <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
-          <div className="flex h-[80px] w-[172px] items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
+          <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
           </div>
