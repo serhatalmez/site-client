@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+import { Icons } from "@/constants/icons";
 // import anime from "animejs";
 
 type ISpinnerProps = {
@@ -245,6 +246,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       ],
     ];
 
+    animate(sequence);
     // animation.then(() => {});
     setTimeout(
       () => {
@@ -336,13 +338,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
           <Avatar user={user as IBattleUser} total_won={won.toString()} />
         </div>
       )}
-      <div className="relative flex size-full items-center">
-        <div className="spinner-selector" />
-        <div className="spinner-selector flipped" />
+      <div className="relative z-10 flex items-center size-full">
+        {/* <div className="w-px h-20 bg-gold-main" /> */}
+        {/* <div className="spinner-selector flipped" /> */}
+        <Icons.SpinnerSelector className="absolute z-10 h-[85px] self-center bottom-0 left-1/2" />
 
         {user && (
           <motion.div
-            className="spinner-tape"
+            className="absolute flex items-center h-full gap-6 -translate-x-[1068px]"
             onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
           >
@@ -351,7 +354,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               generatedItems.map((item, index) => (
                 <div
                   key={`spinner-item-${index}`}
-                  className={`spinner-item ${
+                  className={`w-[172px] ${
                     currentTile === index && index > activateItems && "scale-up"
                   } ${
                     winningItem && index === winningTile ? "winning-item" : ""
@@ -378,14 +381,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
-                        className={`${item.name !== "GOLD" && "item-img"}`}
+                        className={`${item.name !== "GOLD" && "w-[140px] z-10 absolute"}`}
                         width={item.name === "GOLD" ? 72 : 172}
                         height={item.name === "GOLD" ? 72 : 110}
                       />
                       <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
-                        className="icon-gold"
+                        className="absolute -z-[1] h-[80px]"
                         width={128}
                         height={128}
                       />
@@ -439,7 +442,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       )}
       {useIsEnded && user && (
         <div
-          className={`count-up ${
+          className={`count-up absolute ${
             useIsEnded && amountWon && amountWon(user.id) === 0 && "lost"
           }`}
         >
