@@ -19,6 +19,7 @@ import { SocketContextProvider } from "@/contexts/SocketContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import Footer from "./footer/page";
+import { Suspense } from "react";
 
 const aeonik = localFont({
   src: [
@@ -70,15 +71,19 @@ export default function RootLayout({
                     <RestrictionPage />
                     <Toaster />
                     <SiteLoader />
-                    <div className="relative flex min-h-screen size-full">
+                    <div className="relative flex size-full min-h-screen">
                       <AppSidebar />
 
-                      <main className="min-h-screen size-full">
+                      <main className="size-full min-h-screen">
                         <div className="sticky top-0 z-50">
                           <Header />
                         </div>
-                        <div className="w-full h-screen overflow-auto">
-                          <div className="min-h-[calc(100vh)]">{children}</div>
+                        <div className="h-screen w-full overflow-auto">
+                          <div className="min-h-[calc(100vh)]">
+                            <Suspense fallback={<div>Loading...</div>}>
+                              {children}
+                            </Suspense>
+                          </div>
                           <Footer />
                         </div>
                       </main>

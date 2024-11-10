@@ -14,10 +14,7 @@ import InfoDivider from "@/app/rewards/components/infoDivider";
 import ProgressBar from "@/app/rewards/components/progressbar";
 import RakebackSection from "@/app/rewards/components/rakeCase";
 import RankLevels from "@/app/rewards/components/rankLevels";
-<<<<<<< Updated upstream
 import Image from "next/image";
-=======
->>>>>>> Stashed changes
 import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -119,13 +116,10 @@ const Rewards = () => {
       setRakeValue(rakeValue);
     }
   }, [fetchRakeCaseForUser]);
-<<<<<<< Updated upstream
 
   useEffect(() => {
     handlefetchRakeCaseForUser();
   }, [handlefetchRakeCaseForUser]);
-=======
->>>>>>> Stashed changes
 
   useEffect(() => {
     handlefetchRakeCaseForUser();
