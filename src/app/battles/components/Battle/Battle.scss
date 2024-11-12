@@ -131,24 +131,6 @@
       }
     }
 
-    &.drops-2v2 {
-      >div:first-of-type {
-        order: 0;
-      }
-
-      >div:nth-of-type(3) {
-        order: 1;
-      }
-
-      >div:nth-of-type(2) {
-        order: 2;
-      }
-
-      >div:last-of-type {
-        order: 3;
-      }
-    }
-
     &.drops-3 {
       grid-template-columns: 1fr 1fr 1fr;
     }
@@ -157,6 +139,24 @@
       grid-template-columns: 1fr 1fr;
     }
   }
+
+  // &.drops-2v2 {
+  //   >div:first-of-type {
+  //     order: 0;
+  //   }
+
+  //   >div:nth-of-type(3) {
+  //     order: 1;
+  //   }
+
+  //   >div:nth-of-type(2) {
+  //     order: 2;
+  //   }
+
+  //   >div:last-of-type {
+  //     order: 3;
+  //   }
+  // }
 
   .game {}
 

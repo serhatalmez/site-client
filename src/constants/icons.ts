@@ -1,7 +1,9 @@
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
+import arrow_down from "../assets/icons/arrow_down.svg";
 import battle_cursed from "../assets/icons/battle_cursed.svg";
 import battle_group from "../assets/icons/battle_group.svg";
 import battle_normal from "../assets/icons/battle_normal.svg";
+import battle_tile_icon from "../assets/icons/battle_tile_icon.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
@@ -23,17 +25,16 @@ import logo_gradient from "../assets/icons/logo_gradient.svg";
 import plinko from "../assets/icons/plinko.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
+import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
+import spinner_selector from "../assets/icons/spinner_selector.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
+import tickets from "../assets/icons/tickets.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-import spinner_selector from "../assets/icons/spinner_selector.svg";
-import logout from "../assets/icons/logout.svg";
-import search from "../assets/icons/search.svg";
-import arrow_down from "../assets/icons/arrow_down.svg";
-import tickets from "../assets/icons/tickets.svg";
+
 const Icons = {
   AffiliateRewards: affiliate_rewards,
   GetStarted: get_started,
@@ -70,6 +71,7 @@ const Icons = {
   TipRain: tipRain,
   Emoji: emoji,
   SpinnerSelector: spinner_selector,
+  BattleTileIcon: battle_tile_icon,
 };
 
 export { Icons };

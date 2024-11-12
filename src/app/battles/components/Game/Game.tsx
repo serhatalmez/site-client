@@ -120,9 +120,7 @@ const Game = ({
         </div>
       )}
       <div
-        className={twMerge(
-          "flex w-full flex-wrap items-center justify-center",
-        )}
+        className={twMerge("flex w-full flex-wrap items-center justify-center")}
       >
         {usersWithSlots.map((user, index) => (
           <React.Fragment
@@ -146,7 +144,11 @@ const Game = ({
               amountWon={amountWon}
               type="game"
               slots={slots}
-              propStyling={twMerge(slots === 3 && "last:w-full", slots === 2 && "w-full")}
+              propStyling={twMerge(
+                slots === 3 && "last:w-full",
+                slots === 2 && "w-full",
+                // versus() === "2v2" && ".nth-of-type(3):order-1 .n",
+              )}
             />
           </React.Fragment>
         ))}

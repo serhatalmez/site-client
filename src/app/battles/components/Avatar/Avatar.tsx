@@ -6,7 +6,7 @@ import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
 
-const Avatar: React.FC<AvatarProps> = ({ user, total_won }) => {
+const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
   total_won = total_won || "0.00";
 
   return (
@@ -15,15 +15,17 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won }) => {
         <div className="flex items-center gap-2">
           <div className="flex items-center justify-between rounded-full">
             {user ? (
-              (user.id.includes("bot") && <div>BOT</div>) || (
-                <Image
-                  src={user.avatar}
-                  alt="Avatar"
-                  className="size-10 rounded-full"
-                  width={48}
-                  height={48}
-                />
-              )
+              <Image
+                src={
+                  user.avatar
+                    ? user.avatar
+                    : `/assets/v2/battle/bot-${seat}.webp`
+                }
+                alt="Avatar"
+                className="size-10 rounded-full"
+                width={48}
+                height={48}
+              />
             ) : (
               <Loader type="list" />
             )}
@@ -62,6 +64,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won }) => {
 interface AvatarProps {
   user?: IBattleUser;
   total_won?: string;
+  seat: number;
 }
 
 export default Avatar;

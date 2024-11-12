@@ -317,7 +317,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // >
     <div
       className={twMerge(
-        "grow-1 relative flex h-80 w-1/2 items-center justify-center bg-dark-secondary",
+        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary",
         propStyling,
       )}
       ref={scope}
@@ -335,21 +335,25 @@ const Spinner: React.FC<ISpinnerProps> = ({
             seat === 3 && "bottom-6 right-6",
           )}
         >
-          <Avatar user={user as IBattleUser} total_won={won.toString()} />
+          <Avatar
+            user={user as IBattleUser}
+            total_won={won.toString()}
+            seat={seat}
+          />
         </div>
       )}
       <Icons.SpinnerSelector
         className={twMerge(
-          "absolute -top-2.5 z-40 h-[85px] rotate-180 self-center",
+          "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center",
           slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
           slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
           ((slots === 4 && seat === 2) || seat === 3) && "-bottom-2.5 top-auto",
         )}
       />
-      <div className="relative z-10 flex items-center mask-me size-full">
+      <div className="mask-me relative z-10 flex size-full items-center">
         {/* <div className="w-px h-20 bg-gold-main" /> */}
         {/* <div className="spinner-selector flipped" /> */}
-        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
+        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
 
         {user && (
           <motion.div
@@ -466,19 +470,23 @@ const Spinner: React.FC<ISpinnerProps> = ({
       )}
       {useIsEnded && user && (
         <div
-          className={`absolute z-10 flex flex-col items-center justify-center text-deposit-green ${
-            useIsEnded && amountWon && amountWon(user.id) === 0 && "lost"
-          }`}
+          className={twMerge(
+            `absolute z-10 flex flex-col items-center justify-center font-bold text-deposit-green`,
+            useIsEnded &&
+              amountWon &&
+              amountWon(user.id) === 0 &&
+              "text-skeleton-gray/50",
+          )}
         >
           <span className="flex items-center gap-1">
-            <ChipsIcon />
+            <Icons.Coin />
             <AnimatedCounter
               from={0}
               to={amountWon ? (amountWon(user.id) ?? 0) : 0}
               decimalPlaces={2}
             />
           </span>
-          <span className="">
+          <span>
             {useIsEnded && ((amountWon && amountWon(user.id)) ?? 0) > 0
               ? "WON"
               : "LOST"}
