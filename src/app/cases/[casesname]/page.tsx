@@ -76,7 +76,7 @@ const CaseDetailPage = () => {
           {/* Left Container - Fixed height to match spinners */}
           <div className="flex h-[384px] w-full rounded-lg bg-dark-secondary lg:w-72">
             <div className="flex size-full flex-col p-4">
-              <div className="relative h-36 w-full">
+              <div className="relative h-36 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105">
                 <Image
                   src={caseData.imageUrl}
                   alt={caseData.name}
@@ -183,7 +183,7 @@ const CaseDetailPage = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: index * 0.05 }}
-                  className="group relative flex h-32 w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-gray-17/[.4] transition-all hover:border-gold-main md:h-40"
+                  className="group relative flex h-32 w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-gray-17/[.4] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-gold-main hover:shadow-lg md:h-40"
                   style={{
                     borderColor: `${borderColor}33`,
                   }}
@@ -206,11 +206,14 @@ const CaseDetailPage = () => {
                       src={item.imageUrl}
                       alt={item.name}
                       fill
-                      className="object-contain"
+                      className="object-contain transition-transform duration-300 will-change-transform group-hover:rotate-3"
                     />
                   </div>
                   <span className="mt-2 max-w-full truncate px-2 text-xs text-white">
                     {item.name}
+                  </span>
+                  <span className="mt-1 text-xs text-gray-400 opacity-0 transition-all duration-300 group-hover:opacity-100">
+                    {(item.odds * 100).toFixed(2)}%
                   </span>
                   <div className="mt-1 flex items-center text-gold-main">
                     <Icons.Coin className="mr-1 size-3" />
