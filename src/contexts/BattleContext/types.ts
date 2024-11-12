@@ -7,8 +7,10 @@ import type {
 import type {
   ICase,
   ICaseBattle,
+  ICaseSkin,
   ICreateBattleCase,
 } from "@/features/battles/types";
+import type { APIResponse } from "@/types/api";
 
 interface IBattleContextProps {
   selectedCases: ICase[];
@@ -34,6 +36,10 @@ interface IBattleContextProps {
   isPrivate: boolean;
   setIsPrivate: Dispatch<SetStateAction<boolean>>;
   allCases: ICase[];
+  openSoloCase: (
+    id: number,
+    amount: number,
+  ) => Promise<APIResponse<ICaseSkin[]>>;
 }
 
 export type { IBattleContextProps };

@@ -2,25 +2,40 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
+import type { ICaseSkin } from "@/features/battles/types";
+import type { APIResponse } from "@/types/api";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/priceToColor";
 
 const CaseDetailPage = () => {
   const router = useRouter();
   const params = useParams();
-  const { allCases, getCases } = useBattleContext();
-  const [selectedNumber, setSelectedNumber] = React.useState(1);
+  const { allCases, getCases, openSoloCase } = useBattleContext();
+  const [selectedNumber, setSelectedNumber] = useState(1);
+  const [winningItem, setWinningItem] = useState<APIResponse<
+    ICaseSkin[]
+  > | null>(null);
+  const [spinnerState, setSpinnerState] = useState<
+    "PREPARING" | "SPINNING" | "COMPLETED"
+  >("PREPARING");
+
   const caseName = decodeURIComponent(params.casesname as string).replace(
     /-/g,
     " ",
   );
-
+  const handleOpenCase = async () => {
+    if (caseData?.id) {
+      const res = await openSoloCase(caseData.id, selectedNumber);
+      setWinningItem(res);
+      setSpinnerState("SPINNING");
+    }
+  };
   const caseData = allCases.find(
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
@@ -29,9 +44,6 @@ const CaseDetailPage = () => {
     getCases();
     return <div className="w-full p-8">Loading case data...</div>;
   }
-
-  const totalItems = caseData.skins?.length || 0;
-  const columnsNeeded = Math.ceil(totalItems / 2);
 
   return (
     <motion.div
@@ -103,7 +115,9 @@ const CaseDetailPage = () => {
                   variant="default"
                   size="md"
                   className="w-full"
-                  onClick={() => {}}
+                  onClick={() => {
+                    handleOpenCase();
+                  }}
                 >
                   Open for {commafy(caseData.price * selectedNumber)}
                 </Button>
@@ -134,7 +148,7 @@ const CaseDetailPage = () => {
               >
                 <Spinner
                   currentRound={-1}
-                  state="PREPARING"
+                  state={spinnerState}
                   type="normal"
                   propStyling={`h-full w-full ${
                     selectedNumber > 1 ? "-rotate-90" : ""
@@ -142,6 +156,7 @@ const CaseDetailPage = () => {
                   seat={index}
                   currentCrate={caseData}
                   useRoundElapseTime={0}
+                  winning_item={winningItem?.data?.[0] ?? undefined}
                 />
               </div>
             ))}
