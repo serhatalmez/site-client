@@ -20,6 +20,8 @@ const BattleContext = createContext<IBattleContextProps | null>(null);
 
 const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [selectedCases, setSelectedCases] = useState<ICase[]>([]);
+  const [allCases, setAllCases] = useState<ICase[]>([]);
+
   const [selectedVersus, setSelectedVersus] = useState<EBattlePlayerMode>(
     EBattlePlayerMode.ONE_V_ONE,
   );
@@ -30,8 +32,22 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getCases = async () => {
     const res = await getCasesDomain();
-
-    return res.data.map((item) => ({ ...item, amount: 0 }));
+    const cases = res.data.map((item) => ({
+      ...item,
+      amount: 0,
+      skins: item.skins?.map((skinItem: any) => ({
+        id: skinItem.id,
+        ticketStart: skinItem.ticketStart,
+        ticketEnd: skinItem.ticketEnd,
+        odds: skinItem.odds,
+        price: skinItem.price,
+        rarity: skinItem.rarity || "unknown",
+        name: skinItem.skin.name,
+        imageUrl: skinItem.skin.imageUrl,
+      })),
+    }));
+    setAllCases(cases);
+    return cases;
   };
 
   const getBattle = async (id: string) => {
@@ -89,6 +105,7 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
         setSelectedMode,
         isPrivate,
         setIsPrivate,
+        allCases,
       }}
     >
       {children}

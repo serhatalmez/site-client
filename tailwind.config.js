@@ -125,6 +125,12 @@ module.exports = {
         "3x-auto": "auto auto auto",
         auto: "auto",
       },
+      rarity: {
+        purple: "#8F0FFF",
+        blue: "#4060FF",
+        orange: "#FF730F",
+        gray: "#BFBFBF",
+      },
     },
   },
   plugins: [

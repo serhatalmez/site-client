@@ -33,6 +33,7 @@ interface IBattleContextProps {
   setSelectedMode: Dispatch<SetStateAction<EBattleMode>>;
   isPrivate: boolean;
   setIsPrivate: Dispatch<SetStateAction<boolean>>;
+  allCases: ICase[];
 }
 
 export type { IBattleContextProps };

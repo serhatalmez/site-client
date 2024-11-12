@@ -20,10 +20,10 @@ import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ChipsIcon from "@/assets/icons/coin.svg";
 import AnimatedCounter from "@/components/AnimatedNumber/AnimatedNumber";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-import { Icons } from "@/constants/icons";
 // import anime from "animejs";
 
 type ISpinnerProps = {
@@ -338,14 +338,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
           <Avatar user={user as IBattleUser} total_won={won.toString()} />
         </div>
       )}
-      <div className="relative z-10 flex items-center size-full">
+      <div className="relative z-10 flex size-full items-center">
         {/* <div className="w-px h-20 bg-gold-main" /> */}
         {/* <div className="spinner-selector flipped" /> */}
-        <Icons.SpinnerSelector className="absolute z-10 h-[85px] self-center bottom-0 left-1/2" />
+        <Icons.SpinnerSelector className="absolute bottom-0 left-1/2 z-10 h-[85px] self-center" />
 
         {user && (
           <motion.div
-            className="absolute flex items-center h-full gap-6 -translate-x-[1068px]"
+            className="absolute flex h-full -translate-x-[1068px] items-center gap-6"
             onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
           >
@@ -381,7 +381,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
-                        className={`${item.name !== "GOLD" && "w-[140px] z-10 absolute"}`}
+                        className={`${item.name !== "GOLD" && "absolute z-10 w-[140px]"}`}
                         width={item.name === "GOLD" ? 72 : 172}
                         height={item.name === "GOLD" ? 72 : 110}
                       />

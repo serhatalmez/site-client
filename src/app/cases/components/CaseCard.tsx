@@ -1,45 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import type { ICase } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 interface CaseCardProps {
   case: ICase;
 }
+
 const CaseCard = ({ case: crate }: CaseCardProps) => {
-  const { toggleModal } = useModalContext();
+  const router = useRouter();
 
   const handleInspector = () => {
-    toggleModal(EModalType.CASE_INSPECTOR, "open", {
-      crate: {
-        imageUrl: crate.imageUrl,
-        price: crate.price,
-        name: crate.name,
-        type: crate.type,
-        items: crate.items?.map(
-          (item: {
-            skin: { id: any; name: any; imageUrl: any };
-            odds: any;
-            price: any;
-            ticketEnd: any;
-            ticketStart: any;
-          }) => ({
-            id: item.skin.id,
-            name: item.skin.name,
-            imageUrl: item.skin.imageUrl,
-            odds: item.odds,
-            price: item.price,
-            ticketEnd: item.ticketEnd,
-            ticketStart: item.ticketStart,
-          }),
-        ),
-      },
-    });
+    const safeCaseName = encodeURIComponent(crate.name.toLowerCase());
+    router.push(`/cases/${safeCaseName}`);
   };
 
   return (
@@ -54,7 +31,7 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
           alt={crate.name}
           width={240}
           height={136}
-          draggable={false}
+          unoptimized
         />
       </div>
 

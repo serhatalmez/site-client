@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+
 import { useBattleContext } from "@/contexts/BattleContext";
-import { ICase } from "@/features/battles/types";
+import type { ICase } from "@/features/battles/types";
+
 import { CaseCard } from "./components";
 import { CasesHeader } from "./components/CaseHeader";
 
@@ -19,14 +21,13 @@ const Cases = () => {
     const loadCases = async () => {
       try {
         const fetchedCases = await getCases();
+
         setCases(fetchedCases);
-      } catch (error) {
-        console.error("Failed to load cases:", error);
+      } catch {
       } finally {
         setIsLoading(false);
       }
     };
-
     loadCases();
   }, [getCases]);
 
