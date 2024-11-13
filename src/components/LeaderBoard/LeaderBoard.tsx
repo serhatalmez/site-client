@@ -114,11 +114,11 @@ export default function LeaderBoard() {
             />
           </Button>
           <LeaderboardTimer endDate={endDate} />
-          {!isRaffle && isTicketScreen && (
+          {/* {!isRaffle && isTicketScreen && (
             <Button onClick={handleViewLastRaffle} disabled={false}>
               VIEW LAST RAFFLE
             </Button>
-          )}
+          )} */}
           {isRaffle && (
             <Button onClick={fetchRegularLeaderboard}>GO BACK</Button>
           )}
