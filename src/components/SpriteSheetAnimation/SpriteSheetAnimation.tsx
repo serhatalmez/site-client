@@ -1,64 +1,96 @@
 import { useEffect, useRef } from "react";
 
-const SpriteSheetAnimationAnimation = ({
-  width,
-  height,
-  frameDuration,
-  totalFrames,
-  startFrame,
-  location,
-}: {
+interface SpriteSheetAnimationProps {
   width: number;
   height: number;
   frameDuration: number;
   totalFrames: number;
   startFrame: number;
   location: string;
-}) => {
+  isLooping: boolean;
+}
+
+const SpriteSheetAnimation = ({
+  width,
+  height,
+  frameDuration,
+  totalFrames,
+  startFrame,
+  location,
+  isLooping = true,
+}: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const imageRef = useRef<HTMLImageElement | null>(null);
+  const animationFrameId = useRef<number | null>(null);
 
   useEffect(() => {
     const image = new Image();
     image.src = location;
-    imageRef.current = image;
 
     const canvas = canvasRef.current;
-
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
-
     if (!ctx) return;
 
-    const frameWidth = image.width;
-    const frameHeight = image.height / totalFrames;
-
     let currentFrame = startFrame;
+    let isImageLoaded = false;
 
-    const drawFrame = () => {
-      ctx.clearRect(0, 0, frameWidth, frameHeight);
-      ctx.drawImage(
-        image,
-        0,
-        frameHeight * currentFrame,
-        frameWidth,
-        frameHeight,
-        0,
-        0,
-        frameWidth,
-        frameHeight,
-      );
+    const handleImageLoad = () => {
+      isImageLoaded = true;
+      const frameWidth = image.width;
+      const frameHeight = image.height / totalFrames;
 
-      currentFrame = (currentFrame + 1) % totalFrames;
+      const drawFrame = () => {
+        if (!isImageLoaded || !ctx) return;
+
+        ctx.clearRect(0, 0, frameWidth, frameHeight);
+        ctx.drawImage(
+          image,
+          0,
+          frameHeight * currentFrame,
+          frameWidth,
+          frameHeight,
+          0,
+          0,
+          width,
+          height,
+        );
+
+        if (currentFrame < totalFrames - 1) {
+          currentFrame++;
+        } else if (isLooping) {
+          currentFrame = 0;
+        } else {
+          cancelAnimationFrame(animationFrameId.current!);
+          return;
+        }
+
+        animationFrameId.current = requestAnimationFrame(() =>
+          setTimeout(drawFrame, frameDuration),
+        );
+      };
+
+      drawFrame();
     };
 
-    const interval = setInterval(drawFrame, frameDuration);
+    image.onload = handleImageLoad;
 
-    return () => clearInterval(interval);
-  }, [frameDuration, totalFrames, startFrame, location]);
+    return () => {
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current);
+      }
+    };
+  }, [
+    frameDuration,
+    totalFrames,
+    startFrame,
+    location,
+    width,
+    height,
+    isLooping,
+  ]);
 
   return <canvas ref={canvasRef} width={width} height={height} />;
 };
 
-export { SpriteSheetAnimationAnimation };
+export { SpriteSheetAnimation };
