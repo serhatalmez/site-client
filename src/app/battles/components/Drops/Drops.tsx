@@ -35,7 +35,7 @@ const Drops = ({
         <Avatar
           user={user}
           total_won={won ? won.toString() : ""}
-          seat={user.seat}
+          seat={user && user.seat ? user.seat : 0}
         />
       </div>
       <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">

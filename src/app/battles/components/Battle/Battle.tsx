@@ -398,18 +398,28 @@ const Battle = ({ id }: { id: string }) => {
         {useFilledDrops &&
           battle &&
           useTotalRounds &&
-          Array.from({ length: slots || 0 }).map((_, index) => (
-            <React.Fragment key={`drop-section-${index}`}>
-              <Drops
-                user={battle.users[index]}
-                drops={useFilledDrops[index] as ICaseSkin[]}
-                total_rounds={useTotalRounds}
-                currentCrate={currentRound - 1}
-                ended={isEnded}
-                amountWon={amountWon}
-              />
-            </React.Fragment>
-          ))}
+          (battle.playerMode === EBattlePlayerMode.TWO_V_TWO
+            ? [0, 2, 1, 3] // Reordered indices for 2v2 mode
+            : Array.from({ length: slots || 0 }, (_, index) => index)
+          ) // Default order
+            .map((reorderedIndex) => (
+              <React.Fragment key={`drop-section-${reorderedIndex}`}>
+                <Drops
+                  user={battle.users[reorderedIndex]}
+                  drops={useFilledDrops[reorderedIndex] as ICaseSkin[]}
+                  total_rounds={useTotalRounds}
+                  currentCrate={currentRound - 1}
+                  ended={isEnded}
+                  amountWon={amountWon}
+                  seat={
+                    battle.users[reorderedIndex] &&
+                    battle.users[reorderedIndex].seat
+                      ? battle.users[reorderedIndex].seat
+                      : 0
+                  }
+                />
+              </React.Fragment>
+            ))}
       </div>
     </div>
   );

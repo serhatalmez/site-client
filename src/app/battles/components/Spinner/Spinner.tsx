@@ -40,6 +40,7 @@ type ISpinnerProps = {
   amountWon?: (id: string) => number | undefined;
   propStyling?: string;
   slots?: number;
+  versus: () => string;
 };
 
 const activateItems = 15;
@@ -66,6 +67,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   amountWon,
   propStyling,
   slots,
+  versus,
 }) => {
   const goldDummyItem: ICaseSkin = {
     odds: 0,
@@ -94,6 +96,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
 
   const previousTileRef = useRef<number>(-1);
+
   tickSound.volume = 0.08;
   chipsSound.volume = 0.1;
 
@@ -175,12 +178,13 @@ const Spinner: React.FC<ISpinnerProps> = ({
     winningTile,
   ]);
 
+  // This is for the golden spin
   const useRoundDuration = useMemo(() => {
     if (goldenSpin && winning_item) {
       return winning_item?.price >= currentCrate.price * 2 ? 20000 : 10000;
     }
     return 10000;
-  }, [currentRound, winning_item, currentCrate]);
+  }, [goldenSpin, winning_item, currentCrate.price]);
 
   const useSpinnerElapsedTime = useMemo(() => {
     if (goldenSpin && winning_item) {
@@ -191,7 +195,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           : 0;
     }
     return useRoundElapseTime;
-  }, [useRoundDuration, currentRound]);
+  }, [goldenSpin, winning_item, useRoundElapseTime, currentCrate.price]);
 
   useEffect(() => {
     setGeneratedItems(useGenerateItems || []);
@@ -333,6 +337,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
             seat === 1 && "right-6 top-6",
             seat === 2 && "bottom-6 left-6",
             seat === 3 && "bottom-6 right-6",
+            versus() === "2vs2" && seat === 1 && "bottom-6 left-6 top-auto",
+            versus() === "2vs2" &&
+              seat === 2 &&
+              "bottom-auto left-auto right-6 top-6",
           )}
         >
           <Avatar
@@ -342,12 +350,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
           />
         </div>
       )}
+      {/* {mode} */}
       <Icons.SpinnerSelector
         className={twMerge(
           "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center",
           slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
           slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
           ((slots === 4 && seat === 2) || seat === 3) && "-bottom-2.5 top-auto",
+          versus() === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
+          versus() === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
         )}
       />
       <div className="mask-me relative z-10 flex size-full items-center">
@@ -512,6 +523,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
           slots === 3 && seat === 2 && "-bottom-2.5 top-auto rotate-180",
           ((slots === 4 && seat === 2) || seat === 3) &&
             "-bottom-2.5 top-auto rotate-180",
+          versus() === "2vs2" &&
+            seat === 1 &&
+            "-bottom-2.5 top-auto rotate-180",
+          versus() === "2vs2" && seat === 2 && "-top-2.5 bottom-auto rotate-0",
         )}
         width={250}
         height={272}

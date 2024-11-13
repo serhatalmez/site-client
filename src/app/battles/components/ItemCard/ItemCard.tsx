@@ -2,6 +2,7 @@ import "./ItemCard.scss";
 
 import Image from "next/image";
 import React from "react";
+import { twMerge } from "tailwind-merge";
 
 import ChipsIcon from "@/assets/icons/coin.svg";
 import { Icons } from "@/constants/icons";
@@ -12,16 +13,13 @@ interface ItemCardProps {
 }
 
 const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
-  // COLOR ITEMS BASED ON PRICE COMPARED TO CASE COST
-  // const useColor
-
   return (
     <div
-      className={
+      className={twMerge(
         item
           ? "card-content relative z-10 flex h-[105px] w-full max-w-[320px] items-center justify-between overflow-hidden rounded-md bg-clip-padding p-4"
-          : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t from-dark-secondary to-gray-main"
-      }
+          : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t from-dark-secondary to-gray-main",
+      )}
     >
       {item ? (
         <>

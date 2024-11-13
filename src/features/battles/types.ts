@@ -44,6 +44,7 @@ interface ICreateBattleCase {
 }
 
 interface IBattleUser {
+  seat: number;
   id: string;
   displayName: string;
   avatar: string;
