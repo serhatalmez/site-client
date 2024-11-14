@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable react-hooks/rules-of-hooks */
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -182,8 +179,7 @@ const Battle = ({ id }: { id: string }) => {
     }
   }, [battle]);
 
-  // Format player mode to text
-  const versus = () => {
+  const versus = useMemo(() => {
     if (!battle) return "";
 
     switch (battle.playerMode) {
@@ -197,7 +193,7 @@ const Battle = ({ id }: { id: string }) => {
       default:
         return "1vs1";
     }
-  };
+  }, [battle]);
 
   // Battle update listener
   useEffect(() => {
@@ -323,7 +319,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Sub Header */}
       <div className="mb-8 mt-4 flex w-full items-center justify-between text-white">
         <Box color="gray" className="px-4 text-sm">
-          {versus()}
+          {versus}
         </Box>
         {useCurrentCrate ? (
           <motion.div

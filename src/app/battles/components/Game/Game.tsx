@@ -122,7 +122,7 @@ const Game = ({
       <div
         className={twMerge("flex w-full flex-wrap items-center justify-center")}
       >
-        {(versus() === "2vs2"
+        {(versus === "2vs2"
           ? [0, 2, 1, 3]
           : usersWithSlots.map((_, i) => i)
         ).map((reorderedIndex) => {
@@ -162,7 +162,7 @@ const Game = ({
 
       <Image
         src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
-          versus() === "2vs2" ? 5 : slots
+          versus === "2vs2" ? 5 : slots
         }${mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""}.png`}
         alt="Seperator"
         className="absolute z-10 w-[327px]"
@@ -197,7 +197,7 @@ interface IGameProps {
   goldenSpin: boolean;
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
-  versus: () => string;
+  versus: string;
 }
 
 export { Game };

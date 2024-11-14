@@ -40,7 +40,7 @@ type ISpinnerProps = {
   amountWon?: (id: string) => number | undefined;
   propStyling?: string;
   slots?: number;
-  versus: () => string;
+  versus?: string;
 };
 
 const activateItems = 15;
@@ -337,8 +337,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
             seat === 1 && "right-6 top-6",
             seat === 2 && "bottom-6 left-6",
             seat === 3 && "bottom-6 right-6",
-            versus() === "2vs2" && seat === 1 && "bottom-6 left-6 top-auto",
-            versus() === "2vs2" &&
+            versus === "2vs2" && seat === 1 && "bottom-6 left-6 top-auto",
+            versus === "2vs2" &&
               seat === 2 &&
               "bottom-auto left-auto right-6 top-6",
           )}
@@ -357,8 +357,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
           slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
           slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
           ((slots === 4 && seat === 2) || seat === 3) && "-bottom-2.5 top-auto",
-          versus() === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
-          versus() === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
+          versus === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
+          versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
         )}
       />
       <div className="mask-me relative z-10 flex size-full items-center">
@@ -515,7 +515,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
                 : "spinner-highlight-ready.webp"
               : "spinner-highlight.webp"
         }`}
-        // src={`/assets/img/games/battles/spinner-highlight.png`}
         alt="Spinner Highlight"
         className={twMerge(
           "absolute -top-6",
@@ -523,10 +522,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
           slots === 3 && seat === 2 && "-bottom-2.5 top-auto rotate-180",
           ((slots === 4 && seat === 2) || seat === 3) &&
             "-bottom-2.5 top-auto rotate-180",
-          versus() === "2vs2" &&
-            seat === 1 &&
-            "-bottom-2.5 top-auto rotate-180",
-          versus() === "2vs2" && seat === 2 && "-top-2.5 bottom-auto rotate-0",
+          versus === "2vs2" && seat === 1 && "-bottom-2.5 top-auto rotate-180",
+          versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto rotate-0",
         )}
         width={250}
         height={272}
