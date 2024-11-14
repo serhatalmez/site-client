@@ -7,27 +7,27 @@ import { twMerge } from "tailwind-merge";
 import ChipsIcon from "@/assets/icons/coin.svg";
 import { Icons } from "@/constants/icons";
 import type { ICaseSkin } from "@/features/battles/types";
-import { getPriceColor } from "@/utils/priceToColor";
 
 interface ItemCardProps {
   item?: ICaseSkin;
   crateItems?: ICaseSkin[];
 }
 
-const ItemCard: React.FC<ItemCardProps> = ({ item, crateItems }) => {
-  const priceColor = getPriceColor(item?.price ?? 0, crateItems ?? []);
+const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <div
-      className={twMerge('transition-all duration-300 ease-in-out',
+      className={twMerge(
+        "transition-all duration-300 ease-in-out",
         item
           ? "card-content relative z-10 flex h-[105px] w-full items-center justify-between overflow-hidden rounded-md bg-clip-padding p-4"
           : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t from-dark-secondary to-gray-main",
       )}
+      style={{ "--item-color": item?.color } as React.CSSProperties}
     >
       {item ? (
         <>
-          <div className="flex flex-col w-full font-bold text-white ">
-            <span className={twMerge("inline-block w-full max-w-[160px] items-center overflow-hidden text-ellipsis text-nowrap", `bg-[${priceColor}]`)}>
+          <div className="flex w-full flex-col font-bold text-white">
+            <span className="inline-block w-full max-w-[160px] items-center overflow-hidden text-ellipsis text-nowrap">
               {item.name}
             </span>
             <span className="flex items-center gap-1.5 font-semibold text-primary">
@@ -51,7 +51,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item, crateItems }) => {
           </div> */}
         </>
       ) : (
-        <Icons.LogoGradient className="opacity-25 size-12 text-gold-main" />
+        <Icons.LogoGradient className="size-12 text-gold-main opacity-25" />
       )}
     </div>
   );
