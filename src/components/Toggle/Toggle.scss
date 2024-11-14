@@ -1,7 +1,7 @@
 .toggle {
   display: flex;
   justify-content: space-between;
-  width: 100px;
+  width: fit-content;
   gap: 10px;
   padding: 10px 12px;
 
@@ -16,7 +16,7 @@
     transition: all ease-in-out 0.3s;
     padding: 3px;
 
-    > span {
+    >span {
       width: 9px;
       height: 10px;
       background: #BEC1D4;
@@ -26,7 +26,7 @@
     }
 
     &.active {
-      > span {
+      >span {
         transform: translateX(14px);
       }
     }

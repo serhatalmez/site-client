@@ -7,7 +7,7 @@ import { Bets } from "@/app/plinko/components/Game/Bets";
 import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
-import { Switch } from "@/components/Switch";
+import { Toggle } from "@/components/Toggle";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
@@ -460,13 +460,12 @@ const Screen = () => {
                 })}
               </div>
 
-              <div className="absolute left-0 top-0 z-[999] flex items-center gap-3 px-3 py-4 text-white">
-                <span className="flex items-center justify-between whitespace-nowrap">
-                  Social Balls
-                </span>
-                <Switch
-                  checked={socialBalls}
-                  onChange={() => setSocialBalls((prev) => !prev)}
+              <div className="absolute left-2 top-3 z-[999] rounded-md p-2">
+                <Toggle
+                  toggle={socialBalls}
+                  className="w-full rounded-md"
+                  handleToggle={() => setSocialBalls((prev) => !prev)}
+                  title="Social Balls"
                 />
               </div>
 
