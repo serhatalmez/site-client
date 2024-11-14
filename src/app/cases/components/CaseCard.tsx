@@ -20,7 +20,12 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
   };
 
   return (
-    <div className="relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary pb-2.5 transition hover:border-gold-main">
+    <div
+      className="relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary pb-2.5 transition hover:border-gold-main"
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === "Enter" && handleInspector()}
+    >
       <div
         className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all hover:rotate-6 hover:scale-105"
         onClick={handleInspector}
@@ -31,6 +36,7 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
           alt={crate.name}
           width={240}
           height={136}
+          priority={true}
           unoptimized
         />
       </div>

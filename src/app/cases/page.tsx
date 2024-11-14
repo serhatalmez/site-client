@@ -12,17 +12,29 @@ import { CasesHeader } from "./components/CaseHeader";
 const Cases = () => {
   const { getCases } = useBattleContext();
   const [cases, setCases] = useState<ICase[]>([]);
-  const [sortOption, setSortOption] = useState<string>("Latest");
+  const [sortOption, setSortOption] = useState<string>("Price Ascending");
   const [searchTerm, setSearchTerm] = useState("");
   const [priceRange, setPriceRange] = useState("All");
   const [isLoading, setIsLoading] = useState(true);
+  const [areImagesLoaded, setAreImagesLoaded] = useState(false);
 
   useEffect(() => {
     const loadCases = async () => {
       try {
         const fetchedCases = await getCases();
-
         setCases(fetchedCases);
+
+        const imagePromises = fetchedCases.slice(0, 15).map((case_) => {
+          return new Promise((resolve, _reject) => {
+            const img = new Image();
+            img.onload = resolve;
+            img.onerror = resolve;
+            img.src = case_.imageUrl;
+          });
+        });
+
+        await Promise.all(imagePromises);
+        setAreImagesLoaded(true);
       } catch {
       } finally {
         setIsLoading(false);
@@ -34,12 +46,10 @@ const Cases = () => {
   const filteredAndSortedCases = useMemo(() => {
     return cases
       .filter((crate) => {
-        // Name search
         const nameMatch = crate.name
           .toLowerCase()
           .includes(searchTerm.toLowerCase());
 
-        // Price range filter
         if (priceRange === "All") return nameMatch;
 
         const [min, max] = priceRange.split("-").map(Number);
@@ -57,10 +67,10 @@ const Cases = () => {
       });
   }, [cases, searchTerm, priceRange, sortOption]);
 
-  if (isLoading) {
+  if (isLoading || !areImagesLoaded) {
     return (
       <div className="flex h-96 items-center justify-center">
-        <div className="animate-spin"></div>
+        <div className="size-32 animate-spin rounded-full border-b-2 border-gray-900" />
       </div>
     );
   }
@@ -68,8 +78,6 @@ const Cases = () => {
   return (
     <div className="relative w-full">
       <div className="mt-8 w-[1144px]">
-        {" "}
-        {/* Fixed width container */}
         <CasesHeader
           onSortChange={setSortOption}
           onSearchChange={setSearchTerm}
@@ -96,4 +104,5 @@ const Cases = () => {
     </div>
   );
 };
+
 export default Cases;

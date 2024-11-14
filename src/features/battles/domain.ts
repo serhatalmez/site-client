@@ -6,6 +6,7 @@ import type {
 import type {
   ICase,
   ICaseBattle,
+  ICaseSkin,
   ICreateBattleCase,
 } from "@/features/battles/types";
 import type { APIResponse } from "@/types/api";
@@ -20,6 +21,12 @@ const getActiveBattles = async () => {
 
 const getBattleWithId = async (id: string) => {
   return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`)).data;
+};
+
+const openSoloCase = async (caseId: number, amount: number) => {
+  return (
+    await api.post<APIResponse<ICaseSkin[]>>(`/cases/open`, { caseId, amount })
+  ).data;
 };
 
 const createBattle = async (
@@ -68,4 +75,5 @@ export {
   getBattleWithId,
   getCases,
   joinBattle,
+  openSoloCase as openSoloCaseDomain,
 };

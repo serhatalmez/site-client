@@ -18,11 +18,11 @@ export const getPriceColor = (price: number, allItems: any[]) => {
   const percentile50 = allPrices[Math.floor(allItems.length * 0.5)];
 
   if (price >= maxPrice * 0.8) {
-    return PRICE_COLORS.PURPLE;
-  } else if (price >= percentile75) {
-    return PRICE_COLORS.BLUE;
-  } else if (price >= percentile50) {
     return PRICE_COLORS.ORANGE;
+  } else if (price >= percentile75) {
+    return PRICE_COLORS.PURPLE;
+  } else if (price >= percentile50) {
+    return PRICE_COLORS.BLUE;
   } else {
     return PRICE_COLORS.LIGHT_GRAY;
   }
