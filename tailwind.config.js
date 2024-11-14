@@ -84,8 +84,9 @@ module.exports = {
         deposit: "inset 0px -3px 0px 0px #51d600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
         "deposit-reverse": "inset 0px 0px 0px 0px #51d600",
-        "black-card": "0px 8px 0px 0px #0F0F0F",
-        "red-card": "0px 6px 0px 0px #B8B8B8",
+        "black-card": "0px 5px 0px 0px #161616",
+        "red-card": "0px 5px 0px 0px #B8B8B8",
+        "gold-card": "0px 5px 0px 0px #C7900A",
       },
       backgroundImage: {
         "icon-sprite": "url('/assets/icons/icon-sprite.png')",

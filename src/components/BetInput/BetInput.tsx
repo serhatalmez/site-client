@@ -169,7 +169,7 @@ const BetInput = ({
   return (
     <Box
       className={twMerge(
-        "flex rounded-[10px] border-gray-17 p-1",
+        "flex justify-between rounded-[10px] border-gray-17 p-1",
         isSiteLoading && "min-h-[48px] !animate-pulse !bg-skeleton-gray",
         className && className,
       )}
