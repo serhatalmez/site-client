@@ -1,19 +1,8 @@
 @import "@/styles/variables.scss";
 
 .card-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: 312px;
-  height: 105px;
-  background: linear-gradient(-135deg, #827250, #1f1f32 20%);
-  padding: 16px;
-  position: relative;
-  z-index: 1;
-  border-radius: 6px;
-  background-clip: padding-box;
-  overflow: hidden;
+  background: linear-gradient(-135deg, #F5BA3D, #0d0d0d 20%);
+
 
   &:before {
     content: "";
@@ -26,11 +15,11 @@
     border-radius: 6px;
     background: repeating-linear-gradient(
         45deg,
-        #26253730 0px,
-        #181726 1px,
-        #181726 5px
+        #1C1C1C50 0px,
+        #0d0d0d 1px,
+        #0d0d0d 5px
       ),
-      #181726;
+      #0d0d0d;
   }
 
   &:after {
@@ -41,98 +30,98 @@
     height: 100px;
     position: absolute;
     opacity: 0.32;
-    background: radial-gradient(at 50% 0%, #e1a94c 0%, #e1a94c00 100%);
+    background: radial-gradient(at 50% 0%, #F5BA3D 0%, #0d0d0d 100%);
     filter: blur(20px);
     border-radius: 100%;
     z-index: 1;
   }
 
-  .item-info {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    line-height: 17px;
-    width: 100%;
+  // .item-info {
+  //   display: flex;
+  //   flex-direction: column;
+  //   gap: 8px;
+  //   line-height: 17px;
+  //   width: 100%;
 
-    > span {
-      align-items: center;
-      color: $mainFontColor;
-      font-size: 14px;
-      font-weight: 700;
-      gap: 8px;
-      width: 100px;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden;
-    }
+  //   > span {
+  //     align-items: center;
+  //     color: $mainFontColor;
+  //     font-size: 14px;
+  //     font-weight: 700;
+  //     gap: 8px;
+  //     width: 100px;
+  //     white-space: nowrap;
+  //     text-overflow: ellipsis;
+  //     overflow: hidden;
+  //   }
 
-    .name {
-      display: inline-block;
-    }
+  //   .name {
+  //     display: inline-block;
+  //   }
 
-    .price {
-      font-weight: 600 !important;
-    }
-  }
+  //   .price {
+  //     font-weight: 600 !important;
+  //   }
+  // }
 
-  .item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
+  // .item {
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
+  //   position: relative;
 
-    .item-img {
-      width: 84px;
-      height: auto;
-      z-index: 1;
-      margin-right: 18px;
-    }
+  //   .item-img {
+  //     width: 84px;
+  //     height: auto;
+  //     z-index: 1;
+  //     margin-right: 18px;
+  //   }
 
-    .item-card-icon {
-      position: absolute;
-    }
-  }
+  //   .item-card-icon {
+  //     position: absolute;
+  //   }
+  // }
 
-  .item-odds {
-    position: absolute;
-    width: 100%;
-    height: 27px;
-    left: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  // .item-odds {
+  //   position: absolute;
+  //   width: 100%;
+  //   height: 27px;
+  //   left: 0;
+  //   bottom: 0;
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.2);
-      border-top: 0.5px solid rgba(35, 34, 46, 0.33);
-      border-radius: 0px 0px 6px 6px;
-    }
+  //   &::before {
+  //     content: "";
+  //     position: absolute;
+  //     left: 0;
+  //     right: 0;
+  //     top: 0;
+  //     bottom: 0;
+  //     background: rgba(0, 0, 0, 0.2);
+  //     border-top: 0.5px solid rgba(35, 34, 46, 0.33);
+  //     border-radius: 0px 0px 6px 6px;
+  //   }
 
-    span {
-      position: relative;
-      font-weight: 800;
-      font-size: 11px;
-      background: linear-gradient(180deg, #fada99 0%, #f6c358 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-  }
+  //   span {
+  //     position: relative;
+  //     font-weight: 800;
+  //     font-size: 11px;
+  //     background: linear-gradient(180deg, #fada99 0%, #f6c358 100%);
+  //     -webkit-background-clip: text;
+  //     -webkit-text-fill-color: transparent;
+  //     background-clip: text;
+  //   }
+  // }
 }
 
-.empty-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 105px;
-  border-radius: 6px;
-  background: linear-gradient(to bottom, #24233930, #242339);
-}
+// .empty-card {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   width: 100%;
+//   height: 105px;
+//   border-radius: 6px;
+//   background: linear-gradient(to bottom, #24233930, #242339);
+// }

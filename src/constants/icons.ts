@@ -3,6 +3,7 @@ import arrow_down from "../assets/icons/arrow_down.svg";
 import battle_cursed from "../assets/icons/battle_cursed.svg";
 import battle_group from "../assets/icons/battle_group.svg";
 import battle_normal from "../assets/icons/battle_normal.svg";
+import battle_tile_icon from "../assets/icons/battle_tile_icon.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
@@ -35,6 +36,7 @@ import tickets from "../assets/icons/tickets.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   CsgoldVector: csgoldVector,
   CaseIcon: case_icon,
@@ -73,6 +75,7 @@ const Icons = {
   TipRain: tipRain,
   Emoji: emoji,
   SpinnerSelector: spinner_selector,
+  BattleTileIcon: battle_tile_icon,
 };
 
 export { Icons };

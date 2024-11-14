@@ -35,10 +35,10 @@ const Drops = ({
         <Avatar
           user={user}
           total_won={won ? won.toString() : ""}
-
+          seat={user && user.seat ? user.seat : 0}
         />
       </div>
-      <div className="grid-cols-drops last-odd:col-span-full mt-2 grid gap-2">
+      <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">
         {Array.from({ length: total_rounds }, (_, index) => {
           let drop;
 
@@ -66,6 +66,7 @@ interface DropsProps {
   drops: ICaseSkin[];
   ended: boolean;
   amountWon: (userId: string) => number | undefined;
+  seat: number;
 }
 
 export default Drops;
