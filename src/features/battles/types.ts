@@ -12,7 +12,7 @@ interface ICaseSkin {
   rarity: string;
 }
 
-interface RankCaseApiResponse {
+interface SoloCase {
   totalWin: number;
   items: Array<{
     id: number;
@@ -85,5 +85,5 @@ export type {
   ICaseBattleWinners,
   ICaseSkin,
   ICreateBattleCase,
-  RankCaseApiResponse,
+  SoloCase as SoloCase,
 };

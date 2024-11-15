@@ -6,8 +6,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { ICase } from "@/features/battles/types";
 
-import { CaseCard } from "./components";
-import { CasesHeader } from "./components/CaseHeader";
+import { CaseCard } from "@/app/cases/components/CaseCard";
+import { CasesHeader } from "@/app/cases/components/CaseHeader";
 
 const Cases = () => {
   const { getCases } = useBattleContext();

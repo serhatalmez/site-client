@@ -46,6 +46,7 @@ type ISpinnerProps = {
   type?: string;
   amountWon?: (id: string) => number | undefined;
   propStyling?: string;
+  isSolo?: boolean;
 };
 
 const activateItems = 15;
@@ -71,6 +72,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   type,
   amountWon,
   propStyling,
+  isSolo = false,
 }) => {
   const goldDummyItem: ICaseSkin = {
     odds: 0,
@@ -432,7 +434,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
                   <span>{commafy(joinPrice)}</span>
                 </span>
               )}
-
               <Button onClick={onJoinOrCallBots}>
                 {isSelf ? "Call Bots" : "Join"}
               </Button>
@@ -440,7 +441,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           )}
         </div>
       )}
-      {useIsEnded && user && (
+      {useIsEnded && user && !isSolo && (
         <div
           className={`count-up absolute ${
             useIsEnded && amountWon && amountWon(user.id) === 0 && "lost"

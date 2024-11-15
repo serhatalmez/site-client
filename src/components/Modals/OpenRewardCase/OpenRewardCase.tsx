@@ -17,7 +17,7 @@ import type {
   IBattleUser,
   ICase,
   ICaseSkin,
-  RankCaseApiResponse,
+  SoloCase,
 } from "@/features/battles/types";
 
 // Constants
@@ -137,9 +137,7 @@ const caseReducer = (state: CaseState, action: CaseAction): CaseState => {
       return state;
   }
 };
-const formatRankWinningItem = (
-  item: RankCaseApiResponse["items"][0],
-): ICaseSkin => {
+const formatRankWinningItem = (item: SoloCase["items"][0]): ICaseSkin => {
   return {
     id: item.id,
     name: item.name,
