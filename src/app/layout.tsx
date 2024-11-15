@@ -72,8 +72,8 @@ export default function RootLayout({
                     <div className="max-w-screen flex">
                       <AppSidebar />
 
-                      <main className="size-full min-h-screen">
-                        <div className="sticky top-0 z-50">
+                      <main className="size-full min-h-screen bg-gray-main">
+                        <div className="sticky top-0 z-50 flex w-full justify-center">
                           <Header />
                         </div>
                         <div className="hide-scrollbar h-screen w-full overflow-auto">
