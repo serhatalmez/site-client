@@ -379,9 +379,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                   key={`spinner-item-${index}`}
                   className={twMerge(
                     `w-[172px] ${
-                      winningItem && index === winningTile
-                        ? "relative flex h-full items-center justify-center"
-                        : ""
+                      winningItem && index === winningTile ? "" : ""
                     } `,
                   )}
                 >
@@ -402,18 +400,19 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       />
                     )
                   ) : (
-                    <>
+                    <div className="relative flex h-full items-center justify-center">
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
                         className={twMerge(
-                          `${item.name !== "GOLD" && "absolute z-10 w-[140px] duration-300 ease-in-out"}`,
+                          "absolute z-10 w-[140px] transition-all duration-300 ease-in-out",
+                          `${item.name !== "GOLD" && "z-10 w-[140px]"}`,
                           currentTile === index &&
                             index > activateItems &&
                             "scale-125",
                           winningItem &&
                             index === winningTile &&
-                            "invert-(0.02) absolute z-10 -translate-y-6 scale-150 brightness-125 duration-200 ease-in-out",
+                            "invert-(0.02) absolute z-10 rotate-3 scale-150 brightness-125",
                         )}
                         width={item.name === "GOLD" ? 72 : 172}
                         height={item.name === "GOLD" ? 72 : 110}
@@ -425,30 +424,22 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         width={128}
                         height={128}
                       />
-                    </>
-                  )}
-
-                  {winningItem &&
-                    index === winningTile &&
-                    winningItem.id !== -1 && (
-                      <motion.div
-                        id={`winning-item-${seat}`}
-                        initial={{ y: 0, opacity: 0 }}
-                        animate={{ y: 40, opacity: 1 }}
-                        className="absolute z-10 font-bold"
-                      >
-                        <span className="w-full max-w-[100px] truncate text-white">
-                          {winningItem.name}
-                        </span>
-                        <span className="flex items-center justify-center gap-2 text-base text-primary">
-                          <ChipsIcon />
-                          {winningItem.price.toFixed(2)}
-                        </span>
-                      </motion.div>
-                    )}
-                  {item.name === "GOLD" && item.id !== winningItem?.id && (
-                    <div className="chip-price gradient-primary">
-                      {commafy(item.price)}
+                      {winningItem && index === winningTile && (
+                        <motion.div
+                          id={`winning-item-${seat}`}
+                          initial={{ y: 0, opacity: 0 }}
+                          animate={{ y: 40, opacity: 1 }}
+                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0 duration-300 ease-in-out"
+                        >
+                          <span className="w-[200px] overflow-hidden truncate text-white">
+                            {winningItem.name}
+                          </span>
+                          <span className="flex items-center justify-center gap-2 text-base text-primary">
+                            <ChipsIcon />
+                            {winningItem.price.toFixed(2)}
+                          </span>
+                        </motion.div>
+                      )}
                     </div>
                   )}
                 </div>

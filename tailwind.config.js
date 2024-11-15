@@ -121,7 +121,7 @@ module.exports = {
         },
       },
       gridTemplateColumns: {
-        drops: "repeat(auto-fill, minmax(40%, 1fr))",
+        drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(210px, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",

@@ -1,8 +1,7 @@
 @import "@/styles/variables.scss";
 
 .card-content {
-  background: linear-gradient(-135deg, #F5BA3D, #0d0d0d 20%);
-
+  background: linear-gradient(-135deg, var(--item-color, #f5ba3d), #0d0d0d 20%);
 
   &:before {
     content: "";
@@ -15,7 +14,7 @@
     border-radius: 6px;
     background: repeating-linear-gradient(
         45deg,
-        #1C1C1C50 0px,
+        #1c1c1c50 0px,
         #0d0d0d 1px,
         #0d0d0d 5px
       ),
@@ -30,7 +29,11 @@
     height: 100px;
     position: absolute;
     opacity: 0.32;
-    background: radial-gradient(at 50% 0%, #F5BA3D 0%, #0d0d0d 100%);
+    background: radial-gradient(
+      at 50% 0%,
+      var(--item-color, #f5ba3d) 0%,
+      #0d0d0d 100%
+    );
     filter: blur(20px);
     border-radius: 100%;
     z-index: 1;

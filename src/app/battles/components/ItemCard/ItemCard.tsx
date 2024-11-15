@@ -10,16 +10,19 @@ import type { ICaseSkin } from "@/features/battles/types";
 
 interface ItemCardProps {
   item?: ICaseSkin;
+  crateItems?: ICaseSkin[];
 }
 
 const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
   return (
     <div
       className={twMerge(
+        "transition-all duration-300 ease-in-out",
         item
-          ? "card-content relative z-10 flex h-[105px] w-full max-w-[320px] items-center justify-between overflow-hidden rounded-md bg-clip-padding p-4"
+          ? "card-content relative z-10 flex h-[105px] w-full items-center justify-between overflow-hidden rounded-md bg-clip-padding p-4"
           : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t from-dark-secondary to-gray-main",
       )}
+      style={{ "--item-color": item?.color } as React.CSSProperties}
     >
       {item ? (
         <>

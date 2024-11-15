@@ -10,6 +10,7 @@ interface ICaseSkin {
   price: number;
   odds: number;
   rarity: string;
+  color?: string;
 }
 
 interface RankCaseApiResponse {

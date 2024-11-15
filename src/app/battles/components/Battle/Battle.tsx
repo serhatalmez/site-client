@@ -22,6 +22,7 @@ import { commafy } from "@/utils/commafy";
 
 import { BattleModeBadge } from "../battle-mode-badge";
 import Drops from "../Drops/Drops";
+import { getPriceColor } from "@/utils/priceToColor";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
@@ -59,7 +60,10 @@ const Battle = ({ id }: { id: string }) => {
             // @ts-ignore
             (item) => item.id === (dropId as unknown as number),
           );
-          if (foundItem) return foundItem;
+          if (foundItem) {
+            foundItem.color = getPriceColor(foundItem.price, currentCase.skins);
+            return foundItem;
+          }
         }
         return null;
       });
@@ -148,14 +152,20 @@ const Battle = ({ id }: { id: string }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
 
-  // Returns current crate based on round
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
     const crateSequence = [];
     for (const crate of battle.cases) {
       if (crate.amount) {
+        const coloredCrate = {
+          ...crate,
+          skins: crate.skins.map((skin) => ({
+            ...skin,
+            color: getPriceColor(skin.price, crate.skins),
+          })),
+        };
         for (let i = 0; i < crate.amount; i += 1) {
-          crateSequence.push(crate);
+          crateSequence.push(coloredCrate);
         }
       }
     }
