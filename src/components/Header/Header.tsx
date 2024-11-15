@@ -80,7 +80,7 @@ const Header = () => {
         </div>
 
         <div className="hidden size-full flex-col items-center justify-between lg:flex">
-          <div className="flex size-full items-center justify-between border-b border-gray-secondary">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">

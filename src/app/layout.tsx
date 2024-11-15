@@ -73,7 +73,7 @@ export default function RootLayout({
                       <AppSidebar />
 
                       <main className="size-full min-h-screen bg-gray-main">
-                        <div className="sticky top-0 z-50 flex w-full justify-center">
+                        <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary">
                           <Header />
                         </div>
                         <div className="hide-scrollbar h-screen w-full overflow-auto">
