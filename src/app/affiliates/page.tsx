@@ -20,18 +20,18 @@ const AffiliatesPage = () => {
   return (
     <>
       {isSiteLoading ? (
-        <div className="flex w-full flex-col gap-6 px-10 py-4">
-          <div className="size-full h-96 animate-pulse rounded-md bg-skeleton-gray"></div>
-          <div className="size-full h-96 animate-pulse rounded-md bg-skeleton-gray"></div>
+        <div className="flex w-full flex-col items-center justify-center gap-6 py-4">
+          <div className="main-padding size-full h-96 animate-pulse rounded-md bg-skeleton-gray"></div>
+          <div className="main-padding size-full h-96 animate-pulse rounded-md bg-skeleton-gray"></div>
         </div>
       ) : (
-        <div className="flex w-full flex-col gap-3 px-10 py-4">
+        <div className="flex w-full flex-col items-center gap-3 px-10 py-4">
           {me ? (
             <>
-              <div className="flex w-full gap-3 text-white lg:w-1/3 lg:py-2">
+              <div className="main-padding flex w-full gap-3 text-white">
                 <div
                   className={twMerge(
-                    "flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-4 py-1.5 hover:text-primary lg:px-2",
+                    "flex w-1/6 cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 px-4 py-1.5 hover:text-primary lg:px-2",
                     selectedTab === "overview" && "border-primary text-primary",
                   )}
                   onClick={() => setSelectedTab("overview")}
@@ -40,7 +40,7 @@ const AffiliatesPage = () => {
                 </div>
                 <div
                   className={twMerge(
-                    "flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 py-1.5 hover:text-primary lg:px-2",
+                    "flex w-1/6 cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 py-1.5 hover:text-primary lg:px-2",
                     selectedTab === "tiers" && "border-primary text-primary",
                   )}
                   onClick={() => setSelectedTab("tiers")}
@@ -49,7 +49,7 @@ const AffiliatesPage = () => {
                 </div>
                 <div
                   className={twMerge(
-                    "flex w-full cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 py-1.5 hover:text-primary lg:px-2",
+                    "flex w-1/6 cursor-pointer items-center justify-center rounded-md border border-gray-b bg-gray-05 py-1.5 hover:text-primary lg:px-2",
                     selectedTab === "referrals" &&
                       "border-primary text-primary",
                   )}
@@ -58,7 +58,7 @@ const AffiliatesPage = () => {
                   Referrals
                 </div>
               </div>
-              <div className="size-full">
+              <div className="main-padding size-full">
                 {selectedTab === "overview" && <Overview />}
                 {selectedTab === "tiers" && <Tiers />}
                 {selectedTab === "referrals" && <Referrals />}
