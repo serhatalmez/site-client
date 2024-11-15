@@ -66,10 +66,10 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
       onTipRain(amount);
       handleModalClose();
     } else {
-      // Handle invalid input (optional)
       alert("Please enter a valid positive number");
     }
   };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
     if (value === "" || /^\d*\.?\d*$/.test(value)) {
@@ -79,22 +79,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   return (
     <div className="scoped-class-app-sidebar-chat-rain">
-      <div className="rain-drop-textes">
-        <p>RAIN DROP RAIN DROP RAIN</p>
-        <p>RAIN DROP RAIN DROP RAIN</p>
-        <p>RAIN DROP RAIN DROP RAIN</p>
-      </div>
       <div className="wrapper gradient-border gradient-border-gold">
-        <div className="event-info">
-          {/* <div className="image">
-            <Image
-              width={32}
-              height={32}
-              src="/assets/img/app/coin.svg"
-              alt="Coin"
-              priority
-            />
-          </div> */}
+        <div>
           <div className="prize-info">
             <div className="text">
               {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
@@ -103,7 +89,6 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               <div className="timer-circle" />
               <p>{timeLeft || "Calculating..."}</p>
             </div>
-            {/* <div className="rain-pool-text">RAIN POOL</div> */}
           </div>
         </div>
         <div className="buttons">

@@ -1,5 +1,3 @@
-// import "@/app/battles/components/Cases/Cases.scss";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import React from "react";
 
@@ -14,16 +12,9 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
 
   let cumulativeIndex = 0;
 
-  const viewCase = (crate: ICase) => {
-    toggleModal(EModalType.CASE_INSPECTOR, "open", {
-      _case: crate,
-      previous: "BATTLE",
-    });
-  };
-
   return (
     <div className="relative flex h-24 w-[50rem] gap-0.5">
-      {selector && (  
+      {selector && (
         <div
           className="selector"
           style={{
@@ -40,13 +31,14 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
               }).map((_, subIndex) => {
                 const isActive = cumulativeIndex + subIndex === currentRound;
 
-    const viewCase = (crate: ICase) => {
-        // console.log(crate);
-        toggleModal(EModalType.CASE_INSPECTOR, "open", { 
-          crate, 
-          previous: "BATTLE"
-        });
-    }
+                const viewCase = (crate: ICase) => {
+                  // console.log(crate);
+                  toggleModal(EModalType.CASE_INSPECTOR, "open", {
+                    crate,
+                    previous: "BATTLE",
+                  });
+                };
+
                 return (
                   <div
                     className={twMerge(

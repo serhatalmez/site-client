@@ -22,7 +22,6 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [messages, setMessages] = useState<IChatMessage[]>([]);
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
-  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
   const [onlineCount, setOnlineCount] = useState(0);
 
@@ -36,6 +35,9 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
     const handleOnlineCount = (count: number) => {
       setOnlineCount(count);
     };
+
+    socket.emit("chat:rain:getLastInfo");
+    socket.emit("chat:onlineCount:getInfo");
 
     socket.on("chat:newMessage", handleNewMessage);
     socket.on("chat:onlineCount", handleOnlineCount);
@@ -74,11 +76,9 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       value={{
         messages,
         currentRoom,
-        isEmojisOpen,
         inputContent,
         setCurrentRoom,
         setInputContent,
-        setIsEmojisOpen,
         onSendMessage,
         onTipUser,
         onBlockUser,
@@ -91,9 +91,5 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 };
 
 export const useChatContext = (): IChatContextProps => {
-  const context = useContext(ChatContext);
-  if (context === null) {
-    throw new Error("useChatContext must be used within a ChatContextProvider");
-  }
-  return context;
+  return useContext(ChatContext) as IChatContextProps;
 };

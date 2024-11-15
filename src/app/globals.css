@@ -113,6 +113,16 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .loader {
   width: 24px;
   height: 24px;

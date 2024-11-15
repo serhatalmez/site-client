@@ -1,8 +1,12 @@
 "use client";
 
-import { Textarea } from "@headlessui/react";
-import Image from "next/image";
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -17,7 +21,6 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
-import { useSocketContext } from "@/contexts/SocketContext";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./ChatEmoji";
@@ -25,20 +28,16 @@ import { ChatMessage } from "./ChatMessage";
 import { ChatRain } from "./ChatRain";
 
 export function AppChat() {
-  const { socket } = useSocketContext();
-  const { messages, isEmojisOpen, onSendMessage, setIsEmojisOpen } = useChatContext();
-  const { rain, onJoinRain, onTipRain } = useRainContext();
-  const chatContainerRef = useRef<HTMLDivElement>(null);
+  const { messages, onSendMessage, onlineCount } = useChatContext();
   const { me } = useAppContext();
-  const [inputContent, setInputContent] = useState("");
-  const [mentionedUser, setMentionedUser] = useState<string | null>(null);
-  const mentionAddedRef = useRef(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const { rain, onJoinRain, onTipRain } = useRainContext();
 
-  useEffect(() => {
-    socket.emit("chat:rain:getLastInfo");
-    socket.emit("chat:onlineCount:getInfo");
-  }, [socket]);
+  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
+  const [inputContent, setInputContent] = useState("");
+
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  const mentionAddedRef = useRef(false);
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -48,7 +47,7 @@ export function AppChat() {
         // Smooth scroll to bottom
         container.scrollTo({
           top: container.scrollHeight,
-          behavior: 'smooth'
+          behavior: "smooth",
         });
       }
     };
@@ -58,11 +57,6 @@ export function AppChat() {
     return () => clearTimeout(timeoutId);
   }, [messages]);
 
-  const handleMention = useCallback((username: string) => {
-    setMentionedUser(username);
-    setInputContent((prevContent) => `@${username} ${prevContent}`);
-  }, []);
-
   const handleInputChange = useCallback((newContent: string) => {
     setInputContent(newContent);
   }, []);
@@ -70,7 +64,6 @@ export function AppChat() {
   const handleSendMessage = useCallback(() => {
     onSendMessage(inputContent);
     setInputContent("");
-    setMentionedUser(null);
   }, [inputContent, onSendMessage]);
 
   const handleToggleEmojis = () => {
@@ -81,7 +74,7 @@ export function AppChat() {
     setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
   }, []);
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && inputContent.trim()) {
       handleSendMessage();
       mentionAddedRef.current = false;
@@ -98,6 +91,7 @@ export function AppChat() {
   return (
     <SidebarProvider
       style={{
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         "--sidebar-width": "280px",
         "--sidebar-width-mobile": "280px",
@@ -113,60 +107,64 @@ export function AppChat() {
             "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
           )}
         >
-          <div className="flex-col items-center text-sm ">
-            <span className="font-bold text-center text-gold-main">
+          <div className="flex-col items-center text-sm">
+            <span className="text-center font-bold text-gold-main">
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">
               <div className="drop- relative flex size-2 items-center justify-center rounded-full bg-gradient-to-b from-[#5AEA01] to-[#2F7A01] p-px drop-shadow">
                 <div className="absolute size-[7px] rounded-full bg-[#5AEA01]"></div>
               </div>
-              <span className="text-center text-white/80">Players: 1,242</span>
+              <span className="text-center text-white/80">
+                Players: {onlineCount}
+              </span>
             </span>
           </div>
           <SidebarTrigger>
             <Icons.ChatToggle />
           </SidebarTrigger>
         </SidebarHeader>
-        <SidebarContent className="relative flex size-full flex-col-reverse p-[7px] overflow-hidden">
-          <div className="relative flex flex-col items-center w-full">
-            <div 
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden p-2">
+          <div className="relative flex w-full flex-col items-center">
+            <div
               ref={chatContainerRef}
-              className="relative flex flex-col items-end mx-auto w-full mb-8 overflow-x-hidden overflow-y-auto h-[calc(100vh-80px)]"
+              className="hide-scrollbar relative mx-auto mb-12 flex h-[calc(100vh-120px)] w-full flex-col items-end overflow-y-auto overflow-x-hidden"
             >
               {MemoizedChatRain}
               {messages.map((message, i) => {
-                const isMention = message.message.includes(
-                  `@${me?.displayName || ""}`,
-                );
                 return (
-                  <ChatMessage 
+                  <ChatMessage
                     key={i}
-                    message={message} 
-                    currentUserId={""}
-                    onMention={handleMention}
+                    message={message}
+                    currentUserId={me?.id ?? ""}
                   />
                 );
               })}
             </div>
-            {isEmojisOpen && <ChatEmoji insertEmoji={handleEmojiInsert} />}
-            <div className="fixed flex items-center w-[260px] h-10 p-1 border rounded-md bottom-1 border-gray-b bg-gray-main">
-              <Textarea
+
+            {isEmojisOpen && (
+              <div className="flex w-full items-center justify-center">
+                <ChatEmoji insertEmoji={handleEmojiInsert} />
+              </div>
+            )}
+
+            <div className="fixed bottom-2 flex w-[260px] items-center rounded-md border border-gray-b bg-gray-main p-2">
+              <input
                 placeholder="Type something..."
-                className="p-2 text-xs rounded-md resize-none size-full bg-gray-main text-white/50"
+                className="size-full resize-none rounded-md bg-gray-main p-2 pl-1 text-sm text-white/50"
                 value={inputContent}
                 onChange={(e) => handleInputChange(e.target.value)}
                 onKeyDown={handleKeyDown}
               />
               <Button
                 variant="outline"
-                className="size-8 bg-gray-secondary hover:border-gold-main hover:text-gold-main"
+                className="size-8 bg-gray-secondary"
                 onClick={() => me && handleToggleEmojis()}
               >
                 <Icons.Emoji />
               </Button>
             </div>
-            <div className="absolute h-full bg-red"></div>
+            <div className="bg-red absolute h-full"></div>
           </div>
         </SidebarContent>
       </Sidebar>

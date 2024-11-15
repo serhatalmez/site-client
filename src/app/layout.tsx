@@ -2,9 +2,10 @@ import "@/app/globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 
+import { AppChat } from "@/components/app-chat/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import { AppChat } from "@/components/AppChat/app-chat";
 import { Header } from "@/components/Header";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
@@ -17,9 +18,6 @@ import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext"
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
-
-import Footer from "./footer/page";
-import { Suspense } from "react";
 
 const aeonik = localFont({
   src: [
@@ -71,23 +69,21 @@ export default function RootLayout({
                     <RestrictionPage />
                     <Toaster />
                     <SiteLoader />
-                    <div className="relative flex size-full min-h-screen">
+                    <div className="max-w-screen flex">
                       <AppSidebar />
 
                       <main className="size-full min-h-screen">
                         <div className="sticky top-0 z-50">
                           <Header />
                         </div>
-                        <div className="h-screen w-full overflow-auto">
+                        <div className="hide-scrollbar h-screen w-full overflow-auto">
                           <div className="min-h-[calc(100vh)]">
                             <Suspense fallback={<div>Loading...</div>}>
                               {children}
                             </Suspense>
                           </div>
-                          <Footer />
                         </div>
                       </main>
-                      {/* <IntercomWrapper /> */}
                       <ChatContextProvider>
                         <RainContextProvider>
                           <AppChat />

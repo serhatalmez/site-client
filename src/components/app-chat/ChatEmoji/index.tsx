@@ -9,12 +9,12 @@ interface IChatEmojiProps {
 
 const ChatEmoji = ({ insertEmoji }: IChatEmojiProps) => {
   return (
-    <div className="fixed bottom-14 flex w-[230px] flex-wrap gap-2 bg-dark-main/70 backdrop-blur-sm border-t border-gray-17 pt-2">
+    <div className="fixed bottom-16 flex flex-wrap gap-2 rounded-md border border-gray-17 bg-gray-secondary p-2 backdrop-blur-sm">
       {emojis.map((emoji, index) => (
         <Image
           src={`/assets/img/app/sidebar/chat/emojis/${emoji.path}`}
           key={`emoji-${index}`}
-          className="duration-300 ease-in-out cursor-pointer hover:rotate-6 hover:scale-110"
+          className="cursor-pointer duration-300 ease-in-out hover:rotate-6 hover:scale-110"
           onClick={() => insertEmoji(emoji)}
           alt=""
           width={24}

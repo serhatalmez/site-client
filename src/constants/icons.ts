@@ -37,6 +37,7 @@ import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 import logout from "../assets/icons/logout.svg";
+import clock from "../assets/icons/clock.svg";
 
 const Icons = {
   CsgoldVector: csgoldVector,
@@ -78,6 +79,7 @@ const Icons = {
   SpinnerSelector: spinner_selector,
   BattleTileIcon: battle_tile_icon,
   Logout: logout,
+  Clock: clock,
 };
 
 export { Icons };

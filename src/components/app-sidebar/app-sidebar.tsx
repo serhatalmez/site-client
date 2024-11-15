@@ -30,18 +30,15 @@ const items = [
     icon: Icons.Plinko,
   },
   {
+    title: "Cases",
+    url: "/cases",
+    icon: Icons.CaseIcon,
+  },
+  {
     title: "Battles",
     url: "/battles",
     icon: Icons.Battles,
   },
-  // {
-  //   title: "Poker",
-  //   url: "/poker",
-  //   icon: {
-  //     white: Icons.PokerWhite,
-  //     gold: Icons.PokerGold,
-  //   },
-  // },
 ];
 
 const divided_items = [
