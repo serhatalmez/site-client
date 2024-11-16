@@ -45,7 +45,7 @@ const CreateBattle = () => {
   const [totalRounds, setTotalRounds] = useState(0);
   const [totalCost, setTotalCost] = useState(0);
   const [draggedCase, setDraggedCase] = useState<ICase | null>(null);
-  const [goldenSpin, setGoldenSpin] = useState(false);
+  const [goldenSpin, setGoldenSpin] = useState(true);
 
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({
@@ -160,8 +160,8 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="mt-8 flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
-      <div className="flex w-full items-center justify-between gap-4">
+    <div className="flex flex-col items-center w-full px-4 mt-8 md:px-8 xl:px-24">
+      <div className="flex items-center justify-between w-full gap-4">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">
             Back
@@ -189,11 +189,11 @@ const CreateBattle = () => {
           </Button>
         </div>
       </div>
-      <Box className="mt-8 flex h-auto w-full p-3">
-        <div className="grid w-full grid-cols-auto items-center gap-4 xl:grid-cols-3x-auto">
+      <Box className="flex w-full h-auto p-3 mt-8">
+        <div className="grid items-center w-full gap-4 grid-cols-auto xl:grid-cols-3x-auto">
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Players</p>
-            <div className="flex w-full items-center gap-2">
+            <div className="flex items-center w-full gap-2">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
                   key={option.toString()}
@@ -213,7 +213,7 @@ const CreateBattle = () => {
           </div>
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Gamemode</p>
-            <div className="flex w-full items-center gap-2">
+            <div className="flex items-center w-full gap-2">
               {Object.values(EBattleMode).map((option) => {
                 const Icon = BattleModeIcons[option];
 
@@ -249,7 +249,7 @@ const CreateBattle = () => {
           </div>
         </div>
       </Box>
-      <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all">
+      <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases">
         <div
           className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px]"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}

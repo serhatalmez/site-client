@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-import "@/app/battles/components/Spinner/mask-image.css";
+// import "@/app/battles/components/mask-image.css";
 
 import type { AnimationSequence } from "framer-motion";
 import { motion, useAnimate, useAnimationControls } from "framer-motion";
@@ -17,7 +15,6 @@ import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-// import anime from "animejs";
 
 type ISpinnerProps = {
   items?: ICaseSkin[];
@@ -75,7 +72,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     ticketStart: 0,
     id: -1,
     name: "Gold",
-    imageUrl: "/assets/img/games/cases/gold.png",
+    imageUrl: "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
     rarity: "rare",
     price: 0,
   };
@@ -118,6 +115,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       callBots(battleId ?? "");
     } else {
       joinBattle(battleId ?? "", seat);
+      console.log("Joining battle", battleId, seat);
     }
   };
 
@@ -144,7 +142,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // Handle winning tile separately to ensure consistency
       if (i === winningTile) {
         if (goldenSpin) {
-          return winning_item?.price > currentCrate.price * 2
+          return winning_item.ticketEnd - winning_item.ticketStart <= 10000
             ? goldDummyItem
             : winning_item;
         }
@@ -157,7 +155,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
         if (randomNumber <= cumulativeWeight) {
           if (goldenSpin) {
-            return item.price > currentCrate.price * 2 ? goldDummyItem : item;
+            return item.ticketEnd - item.ticketStart <= 10000 ? goldDummyItem : item;
           }
           return item;
         }
@@ -167,6 +165,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return currentCrate.skins[0];
     });
 
+    console.log(items, "items")
+
     return items;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -175,20 +175,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
     currentRound,
     seat,
     winning_item,
-    winningTile,
+    winningTile
   ]);
 
   // This is for the golden spin
-  const useRoundDuration = useMemo(() => {
-    if (goldenSpin && winning_item) {
-      return winning_item?.price >= currentCrate.price * 2 ? 20000 : 10000;
-    }
-    return 10000;
-  }, [goldenSpin, winning_item, currentCrate.price]);
+  // const useRoundDuration = useMemo(() => {
+  //   if (goldenSpin && winning_item) {
+  //     return winning_item?.price >= currentCrate.price * 2 ? 20000 : 10000;
+  //   }
+  //   return 10000;
+  // }, [goldenSpin, winning_item, currentCrate.price]);
 
   const useSpinnerElapsedTime = useMemo(() => {
     if (goldenSpin && winning_item) {
-      return winning_item?.price >= currentCrate.price * 2
+      return winning_item.ticketEnd - winning_item.ticketStart <= 10000
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
           ? useRoundElapseTime - 10000
@@ -326,6 +326,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
       )}
       ref={scope}
     >
+      {/* <div className="absolute font-bold text-white bottom-12">{seat}</div> */}
+
+
       {type !== "normal" && (
         <div
           // className={`${
@@ -361,11 +364,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
           versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
         )}
       />
-      <div className="mask-me relative z-10 flex size-full items-center">
+      <div className="relative z-10 flex items-center mask-me size-full">
         {/* <div className="w-px h-20 bg-gold-main" /> */}
         {/* <div className="spinner-selector flipped" /> */}
-        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
-
+        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full -translate-x-[1068px] items-center gap-6"
@@ -388,19 +390,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     currentTile === index &&
                     winningItem ? (
                       <div className="gold-spin">
-                        <div />
                       </div>
                     ) : (
-                      <Image
-                        src="/assets/img/battles/gold.png"
-                        alt="gold"
-                        // className="item-img"
-                        width={96}
-                        height={96}
-                      />
+                      <div className="relative flex items-center justify-center h-full">
+                        <Image
+                          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
+                          alt="gold"
+                          className="w-[140px]"
+                          width={96}
+                          height={96}
+                        /> 
+                        </div>
                     )
                   ) : (
-                    <div className="relative flex h-full items-center justify-center">
+                    <div className="relative flex items-center justify-center h-full">
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
@@ -427,9 +430,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
+                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0 "
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
-                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0 duration-300 ease-in-out"
                         >
                           <span className="w-[200px] overflow-hidden truncate text-white">
                             {winningItem.name}
@@ -455,15 +458,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
               Ready
             </p>
           )) || (
-            <div className="join">
+            <div className="flex flex-col items-center justify-center gap-4">
               {!isSelf && (
-                <span className="cost">
+                <span className="flex items-center justify-center gap-2 font-semibold text-primary">
                   <ChipsIcon />
                   <span>{commafy(joinPrice)}</span>
                 </span>
               )}
 
-              <Button onClick={onJoinOrCallBots}>
+              <Button onClick={onJoinOrCallBots} className="w-[96px] font-semibold uppercase">
                 {isSelf ? "Call Bots" : "Join"}
               </Button>
             </div>

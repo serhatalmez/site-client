@@ -25,6 +25,7 @@ import Drops from "../Drops/Drops";
 import { getPriceColor } from "@/utils/priceToColor";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
+const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for golden spin
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
 
 const Battle = ({ id }: { id: string }) => {
@@ -92,7 +93,7 @@ const Battle = ({ id }: { id: string }) => {
 
     // Loop through each round index
     for (let roundIndex = 0; roundIndex < useTotalRounds; roundIndex += 1) {
-      const isAnyDropInRange = SPIN_DURATION + previousRoundTime; // Flag for whether any drop in this round is valid
+      let isAnyDropInRange = SPIN_DURATION + previousRoundTime; // Flag for whether any drop in this round is valid
 
       // Loop through each user's drops
       for (
@@ -100,13 +101,13 @@ const Battle = ({ id }: { id: string }) => {
         userIndex < useFilledDrops.length;
         userIndex += 1
       ) {
-        // const userDrops = drops[userIndex]; // Get the user's drops
-        // const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
-        // if (drop && drop.ticketEnd - drop.ticketStart <= 10000 && battle.goldenSpin) {
-        //   // If the drop exists and has a ticket range <= 10,000, set the flag to true
-        //   isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
-        //   break; // No need to check more users for this round if we already found a valid drop
-        // }
+        const userDrops = drops[userIndex]; // Get the user's drops
+        const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
+        if (drop && drop.ticketEnd - drop.ticketStart <= 10000 && battle.goldenSpin) {
+          // If the drop exists and has a ticket range <= 10,000, set the flag to true
+          isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
+          break; // No need to check more users for this round if we already found a valid drop
+        }
       }
       // Set the round result to true if any drop in this round is valid
       previousRoundTime = isAnyDropInRange;
@@ -151,6 +152,12 @@ const Battle = ({ id }: { id: string }) => {
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
+
+  // check the timings
+  useEffect(() => {
+    console.log("useRoundTimings", useRoundTimings);
+    console.log("useFilledDrops", useFilledDrops);
+  }, [useRoundTimings]);
 
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
@@ -260,10 +267,10 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
+    <div className="flex flex-col items-center w-full px-4 md:px-8 xl:px-24">
       {/* Header */}
-      <div className="header mt-8 grid w-full grid-cols-battle-header">
-        <div className="left flex items-center">
+      <div className="grid w-full mt-8 header grid-cols-battle-header">
+        <div className="flex items-center left">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
@@ -290,7 +297,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
+          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -327,7 +334,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white">
+      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white">
         <Box color="gray" className="px-4 text-sm">
           {versus}
         </Box>
@@ -346,7 +353,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="-ml-4 flex flex-col">
+            <span className="flex flex-col -ml-4">
               <span>{useCurrentCrate.name}</span>
               <span className="gradient-primary">
                 <Image
@@ -383,7 +390,7 @@ const Battle = ({ id }: { id: string }) => {
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
           useIsEnded={isEnded as boolean}
-          goldenSpin={false}
+          goldenSpin={battle.goldenSpin}
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           versus={versus}

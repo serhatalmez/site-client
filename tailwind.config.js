@@ -142,5 +142,5 @@ module.exports = {
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
     },
-  ],
+  ], 
 };

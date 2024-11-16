@@ -11,6 +11,7 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 import type { ICaseBattle } from "@/features/battles/types";
+import { commafy } from "@/utils/commafy";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
   const { getServerTime } = useAppContext();
@@ -71,7 +72,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
 
   return (
     <div className="relative mb-3 grid h-[120px] w-full grid-cols-[0.8fr_1.1fr_0.9fr] items-center rounded-lg bg-dark-secondary p-3">
-      <div className="flex h-full items-center justify-start gap-2">
+      <div className="flex items-center justify-start h-full gap-2">
         {Array.from({ length: newSlots }).map((_, index) => {
           const user = users[index];
           return (
@@ -81,19 +82,18 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
             >
               {index > 0 && <Icons.Battles className="w-3.5 text-primary" />}
               {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
-              <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
+              <div className="flex items-center justify-center overflow-hidden rounded-md size-10">
                 {user ? (
-                  user.id.includes("bot") ? (
-                    <div>BOT</div>
-                  ) : (
                     <Image
-                      src={user.avatar}
+                      src={
+                        user.avatar
+                        ? user.avatar
+                        : `/assets/v2/battle/bot-${index}.webp`}
                       alt="Avatar"
-                      className="rounded-md border border-gold-main"
+                      className="border rounded-md border-gold-main"
                       width={40}
                       height={40}
                     />
-                  )
                 ) : (
                   <Loader type="list" />
                 )}
@@ -106,17 +106,18 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
       <div className="flex items-center justify-between gap-3">
-        <div className="cost">
-          <span>
-            <ChipsIcon />
-            <span className="gradient-primary">{battle.joinCost}</span>
+        <div className="flex flex-col items-center gap-2 uppercase text-white/50">
+          <span className="flex items-center justify-center gap-2 font-semibold text-left text-primary">
+            {/* <ChipsIcon className=""/> */}
+            <Icons.Coin className="size-4.5 text-primary" />
+            <span>{commafy(battle.joinCost)}</span>
           </span>
-          <span>join cost</span>
+          <span className="font-bold">join cost</span>
         </div>
 
         <Link href={`/battles/${battle.id}`}>
           <Button
-            className="h-8 w-20"
+            className="w-20 h-8"
             variant={isRunning ? "secondary" : "default"}
             shadows={isRunning ? "gold" : "default"}
           >
@@ -124,7 +125,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           </Button>
         </Link>
       </div>
-      <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
+      <div className="absolute flex items-center justify-center gap-2 text-xs text-white capitalize left-3 top-3">
         <Icons.Battles className="size-3 text-primary" />
         {battle.mode.toLocaleLowerCase()}
       </div>

@@ -1,12 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import "@/app/battles/components/mask-image.css";
+
 // import "@/app/battles/components/Game/Game.scss";
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
+import { Icons } from "@/constants/icons";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/Button";
@@ -63,7 +66,7 @@ const Game = ({
 
   const usersWithSlots = Array.from(
     { length: slots },
-    (_, index) => users[index] || { id: `empty-${index}` },
+    (_, index) => users.find(user => user.seat === index) || { id: `empty-${index}`, seat: index },
   ) as IBattleUser[];
 
   const handleCreateSame = async () => {
@@ -94,6 +97,21 @@ const Game = ({
     router.push("/battles/create");
   };
 
+  // const useTieBreakerUsers = useMemo(() => {
+  //  const amountTiles = 50;
+
+  // }, [users, state, versus]);
+  const useTieBreakerUsers = useMemo(() => {
+    const amountTiles = 50;
+    const randomUsers = [];
+    for (let i = 0; i < amountTiles; i++) {
+      const randomIndex = Math.floor(Math.random() * users.length);
+      randomUsers.push(users[randomIndex]);
+    }
+    return randomUsers;
+  }, [users]);
+  
+
   return (
     <div
       className={twMerge(
@@ -119,41 +137,71 @@ const Game = ({
           </Button>
         </div>
       )}
+      {
+        useIsEnded && (
+          <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden bg-gray-light/40 rounded-r-md mask-me">
+            <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85"/>
+            <div className="absolute flex items-center gap-2 left-1/2 -translate-x-[800px]">
+              {
+                useTieBreakerUsers.map((user, index) => (
+                  <div key={`tie-breaker-tile-${index}`} className="flex items-center justify-center" id={`tie-breaker-tile-${index}`}>
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-light/40">
+                      <Image
+                        src={
+                          user.avatar
+                            ? user.avatar
+                            : `/assets/v2/battle/bot-${user.seat}.webp`
+                        }
+                        alt="Avatar"
+                        className="rounded-full"
+                        width={28}
+                        height={28}
+                      />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+        )
+      }
       <div
-        className={twMerge("flex w-full flex-wrap items-center justify-center")}
+        className={twMerge("flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md")}
       >
-        {(versus === "2vs2"
-          ? [0, 2, 1, 3]
-          : usersWithSlots.map((_, i) => i)
-        ).map((reorderedIndex) => {
-          const user = usersWithSlots[reorderedIndex];
+        {usersWithSlots.map((user, reorderedIndex) => {
           return (
             <React.Fragment
               key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
             >
               <Spinner
-                battleId={id}
-                user={user}
-                state={state}
-                isSelf={users[0]?.id === me?.id}
-                seat={reorderedIndex}
-                currentCrate={currentCrate}
-                currentRound={currentRound}
-                joinPrice={joinPrice}
-                useIsEnded={useIsEnded}
-                useRoundElapseTime={useRoundElapseTime}
-                roundDuration={roundDuration}
-                winning_item={userItems[reorderedIndex]}
-                goldenSpin={goldenSpin}
-                drops={drops[reorderedIndex]}
-                amountWon={amountWon}
-                type="game"
-                slots={slots}
-                propStyling={twMerge(
-                  slots === 3 && "last:w-full",
-                  slots === 2 && "w-full",
-                )}
-                versus={versus}
+              battleId={id}
+              user={user}
+              state={state}
+              isSelf={users[0]?.id === me?.id}
+              seat={reorderedIndex}
+              currentCrate={currentCrate}
+              currentRound={currentRound}
+              joinPrice={joinPrice}
+              useIsEnded={useIsEnded}
+              useRoundElapseTime={useRoundElapseTime}
+              roundDuration={roundDuration}
+              winning_item={userItems[reorderedIndex]}
+              goldenSpin={goldenSpin}
+              drops={drops[reorderedIndex]}
+              amountWon={amountWon}
+              type="game"
+              slots={slots}
+              propStyling={twMerge(
+                slots === 3 && "last:w-full",
+                slots === 2 && "w-full",
+                versus === "2vs2" && "order-0",
+                versus === "2vs2" && reorderedIndex === 0 && "order-0",
+                versus === "2vs2" && reorderedIndex === 2 && "order-1",
+                versus === "2vs2" && reorderedIndex === 1 && "order-2",
+                versus === "2vs2" && reorderedIndex === 3 && "order-3"
+              )}
+              versus={versus}
               />
             </React.Fragment>
           );
@@ -170,7 +218,7 @@ const Game = ({
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
