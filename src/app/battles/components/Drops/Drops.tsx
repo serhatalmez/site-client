@@ -7,6 +7,7 @@ import React, { useMemo } from "react";
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
+import { twMerge } from "tailwind-merge";
 
 const Drops = ({
   user,
@@ -15,6 +16,7 @@ const Drops = ({
   drops,
   ended,
   amountWon,
+  propStyling,
 }: DropsProps) => {
   const won = useMemo(() => {
     if (!user || !drops) return [0];
@@ -30,15 +32,15 @@ const Drops = ({
   }, [currentCrate, user, ended]);
 
   return (
-    <div className={ended && amountWon(user.id) === 0 ? "opacity-50" : ""}>
-      <div className="flex h-16 w-full items-center justify-center rounded-t-md bg-gray-main">
+    <div className={twMerge(ended && amountWon(user.id) === 0 ? "opacity-50" : "", propStyling)}>
+      <div className="flex items-center justify-center w-full h-16 rounded-t-md bg-gray-main">
         <Avatar
-          user={user}
+          user={user.id.includes("empty") ? undefined : user}
           total_won={won ? won.toString() : ""}
           seat={user && user.seat ? user.seat : 0}
         />
       </div>
-      <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">
+      <div className="grid gap-2 mt-2 grid-cols-drops last-odd:col-span-full">
         {Array.from({ length: total_rounds }, (_, index) => {
           let drop;
 
@@ -67,6 +69,7 @@ interface DropsProps {
   ended: boolean;
   amountWon: (userId: string) => number | undefined;
   seat: number;
+  propStyling?: string;
 }
 
 export default Drops;

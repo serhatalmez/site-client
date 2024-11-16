@@ -17,7 +17,7 @@ import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useSocketContext } from "@/contexts/SocketContext";
 import { EBattlePlayerMode } from "@/features/battles/constants";
-import type { ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
+import type { IBattleUser, ICase, ICaseBattle, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 import { BattleModeBadge } from "../battle-mode-badge";
@@ -157,7 +157,8 @@ const Battle = ({ id }: { id: string }) => {
   useEffect(() => {
     console.log("useRoundTimings", useRoundTimings);
     console.log("useFilledDrops", useFilledDrops);
-  }, [useRoundTimings]);
+    console.log("useRoundElapseTime", useRoundElapseTime);
+  }, [useRoundTimings, useRoundElapseTime, useCurrentRound]);
 
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
@@ -402,37 +403,46 @@ const Battle = ({ id }: { id: string }) => {
           "mt-4 grid w-full gap-8",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE && "grid-cols-2",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE &&
-            "grid-cols-3",
+        "grid-cols-3",
           battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "grid-cols-2",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
-            "grid-cols-4",
+        "grid-cols-4",
         )}
       >
-        {useFilledDrops &&
-          battle &&
-          useTotalRounds &&
-          (battle.playerMode === EBattlePlayerMode.TWO_V_TWO
-            ? [0, 2, 1, 3] // Reordered indices for 2v2 mode
-            : Array.from({ length: slots || 0 }, (_, index) => index)
-          ) // Default order
-            .map((reorderedIndex) => (
-              <React.Fragment key={`drop-section-${reorderedIndex}`}>
+        {battle &&
+          Array.from({ length: slots }, (_, index) => {
+            const user = battle.users.find((user) => user.seat === index) || {
+              id: `empty-${index}`,
+              seat: index,
+              drops: [],
+            };
+
+            const drops = useFilledDrops
+              ? useFilledDrops[battle.users.indexOf(user as IBattleUser)] || []
+              : [];
+              
+            return (
+              <React.Fragment key={`drop-section-${index}`}>
                 <Drops
-                  user={battle.users[reorderedIndex]}
-                  drops={useFilledDrops[reorderedIndex] as ICaseSkin[]}
-                  total_rounds={useTotalRounds}
+                  user={user as IBattleUser}
+                  drops={drops as ICaseSkin[]}
+                  total_rounds={useTotalRounds as number}
                   currentCrate={currentRound - 1}
                   ended={isEnded}
                   amountWon={amountWon}
-                  seat={
-                    battle.users[reorderedIndex] &&
-                    battle.users[reorderedIndex].seat
-                      ? battle.users[reorderedIndex].seat
-                      : 0
-                  }
+                  seat={user.seat}
+                  propStyling={twMerge(
+                    versus === "2vs2" && "order-0",
+                    versus === "2vs2" && index === 0 && "order-0",
+                    versus === "2vs2" && index === 2 && "order-1",
+                    versus === "2vs2" && index === 1 && "order-2",
+                    versus === "2vs2" && index === 3 && "order-3",
+                  )}
                 />
               </React.Fragment>
-            ))}
+            );
+          })
+        }
       </div>
     </div>
   );
