@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 // import "@/app/battles/components/Tile/BattleTile.scss";
 import { Cases } from "@/app/battles/components/Cases";
@@ -9,8 +9,8 @@ import ChipsIcon from "@/assets/icons/coin.svg";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
-import { EBattlePlayerMode } from "@/features/battles/constants";
-import type { ICaseBattle } from "@/features/battles/types";
+import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
@@ -70,20 +70,31 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     return () => clearInterval(interval);
   }, [battle]);
 
+  const formatedUsers = useMemo(() => {
+    const filledUsers = Array.from(
+      { length: newSlots },
+      (_, index) => users.find((user) => user.seat === index) || { id: `empty-${index}`, seat: index },
+    ) as IBattleUser[];
+
+    return filledUsers;
+  }, [users, newSlots]);
+
+
+
+
   return (
     <div className="relative mb-3 grid h-[120px] w-full grid-cols-[0.8fr_1.1fr_0.9fr] items-center rounded-lg bg-dark-secondary p-3">
       <div className="flex items-center justify-start h-full gap-2">
-        {Array.from({ length: newSlots }).map((_, index) => {
-          const user = users[index];
-          return (
+        {
+          formatedUsers.map((user, index) => (
             <div
               className="flex items-center gap-2"
               key={`battle-${battle.id}-avatar-${index}`}
             >
-              {index > 0 && <Icons.Battles className="w-3.5 text-primary" />}
+              {index > 0 && battle.playerMode !== EBattlePlayerMode.TWO_V_TWO ? <Icons.Battles className="w-3.5 text-primary" /> : index === 2 &&  <Icons.Battles className="w-3.5 text-primary" />}
               {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
               <div className="flex items-center justify-center overflow-hidden rounded-md size-10">
-                {user ? (
+                {!user.id.includes('empty') ? (
                     <Image
                       src={
                         user.avatar
@@ -99,10 +110,10 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                 )}
               </div>
             </div>
-          );
-        })}
+          ))
+        }
       </div>
-      <div className="cases">
+      <div className="flex w-full ">
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
       <div className="flex items-center justify-between gap-3">

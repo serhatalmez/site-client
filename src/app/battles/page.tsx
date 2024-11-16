@@ -79,9 +79,10 @@ const Battles = () => {
   }, [sortOption, activeBattles]);
 
   return (
-    <div className="flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
+    <div className="flex flex-col items-center justify-center w-full">
+      <div className="flex flex-col items-center justify-center w-full px-4 max-w-screen-2xl md:px-8 xl:px-24">
       {/* Battles top panel */}
-      <div className="mt-8 flex w-full items-center justify-between">
+      <div className="flex items-center justify-between w-full mt-8">
         <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
           <Icons.Battles className="size-4 text-primary" />
 
@@ -107,7 +108,7 @@ const Battles = () => {
         </div>
       </div>
 
-      <div className="my-6 h-px w-full bg-gray-secondary" />
+      <div className="w-full h-px my-6 bg-gray-secondary" />
 
       {/* Battles List */}
       <div className="w-full">
@@ -120,6 +121,7 @@ const Battles = () => {
             <BattleTile battle={battle} />
           </motion.div>
         ))}
+      </div>
       </div>
     </div>
   );
