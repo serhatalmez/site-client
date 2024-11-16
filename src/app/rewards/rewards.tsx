@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React, {
   useCallback,
   useEffect,
@@ -14,7 +15,6 @@ import InfoDivider from "@/app/rewards/components/infoDivider";
 import ProgressBar from "@/app/rewards/components/progressbar";
 import RakebackSection from "@/app/rewards/components/rakeCase";
 import RankLevels from "@/app/rewards/components/rankLevels";
-import Image from "next/image";
 import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -170,65 +170,69 @@ const Rewards = () => {
   }
 
   return (
-    <div className="px-4 py-12 md:px-16 md:py-12 lg:px-24 xl:px-32">
-      <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
-        <div className="relative w-full overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800">
-          <div className="relative aspect-[1433/220] w-full">
-            <Image
-              src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp"
-              alt="VIP Banner"
-              fill
-              priority
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 1200px"
-            />
+    <div className="flex w-full items-center justify-center">
+      <div className="main-padding w-full px-4 py-12 md:px-0 md:py-12">
+        <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
+          <div className="relative w-full overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800">
+            <div className="relative aspect-[1433/220] w-full">
+              <Image
+                src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp"
+                alt="VIP Banner"
+                fill
+                priority
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 1200px"
+              />
+            </div>
           </div>
         </div>
-      </div>
-      <div className="h-8" />
-      <RakebackSection
-        handleViewRakeCase={handleViewRakeCase}
-        handleOpenRakeCase={handleViewRankCase}
-        value={rakeValue}
-      />
-      <InfoDivider />
-
-      <RankLevels
-        selectedRank={selectedRank}
-        onRankSelect={handleRankSelect}
-        levels={levels}
-      />
-      <div className="h-8" />
-
-      <CaseDisplay
-        selectedRank={selectedRank}
-        currentRank={currentRank}
-        handleViewRankCase={handleViewRankCase}
-        isSelectedRankHigher={isSelectedRankHigher}
-        keys={currentRankKeys}
-        allTimeWins={allTimeWins}
-      />
-
-      <div className="mt-5 rounded-lg p-3">
-        <ProgressBar
-          progress={progressRank}
-          currentRank={currentRank}
-          nextRank={nextRank}
+        <div className="h-8" />
+        <RakebackSection
+          handleViewRakeCase={handleViewRakeCase}
+          handleOpenRakeCase={handleViewRankCase}
+          value={rakeValue}
         />
-        <div className="mt-3 flex flex-col items-center justify-between text-xs uppercase md:flex-row">
-          <span className="mb-2 font-black text-gray-400 md:mb-0">
-            CURRENT RANK:{" "}
-            <span className="text-white">{currentRank.toUpperCase()}</span>
-          </span>
-          <span>
-            <span className="text-yellow-400">{nextTierXp} XP </span>
-            <span className="text-white">MORE UNTIL </span>
-            <span className="text-emerald-400">{nextRank.toUpperCase()} </span>
-          </span>
-        </div>
-      </div>
+        <InfoDivider />
 
-      <CreatorProgramFooter />
+        <RankLevels
+          selectedRank={selectedRank}
+          onRankSelect={handleRankSelect}
+          levels={levels}
+        />
+        <div className="h-8" />
+
+        <CaseDisplay
+          selectedRank={selectedRank}
+          currentRank={currentRank}
+          handleViewRankCase={handleViewRankCase}
+          isSelectedRankHigher={isSelectedRankHigher}
+          keys={currentRankKeys}
+          allTimeWins={allTimeWins}
+        />
+
+        <div className="mt-5 rounded-lg p-3">
+          <ProgressBar
+            progress={progressRank}
+            currentRank={currentRank}
+            nextRank={nextRank}
+          />
+          <div className="mt-3 flex flex-col items-center justify-between text-xs uppercase md:flex-row">
+            <span className="mb-2 font-black text-gray-400 md:mb-0">
+              CURRENT RANK:{" "}
+              <span className="text-white">{currentRank.toUpperCase()}</span>
+            </span>
+            <span>
+              <span className="text-yellow-400">{nextTierXp} XP </span>
+              <span className="text-white">MORE UNTIL </span>
+              <span className="text-emerald-400">
+                {nextRank.toUpperCase()}{" "}
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <CreatorProgramFooter />
+      </div>
     </div>
   );
 };
