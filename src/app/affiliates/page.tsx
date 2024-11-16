@@ -65,8 +65,8 @@ const AffiliatesPage = () => {
               </div>
             </>
           ) : (
-            <div className="size-full py-8">
-              <div className="flex w-full flex-col gap-5">
+            <div className="flex size-full justify-center py-8">
+              <div className="main-padding flex w-full flex-col gap-5">
                 <div className="flex h-56 w-2/4 flex-col gap-4">
                   <div className="text-2xl font-bold text-white">
                     Earn Up To 15% On Friend Referrals!
