@@ -2,8 +2,6 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { BlockUser } from "@/components/app-sidebar/Chat/BlockUser";
-import { TipUser } from "@/components/app-sidebar/Chat/TipUser";
 import { LevelArea } from "@/components/LevelArea";
 import { emojis } from "@/constants/emojis";
 import { useModalContext } from "@/contexts/ModalContext";
@@ -121,8 +119,6 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           </div>
         )}
       </div>
-      <TipUser />
-      <BlockUser />
     </div>
   );
 };
