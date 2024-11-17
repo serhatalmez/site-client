@@ -20,8 +20,8 @@ const buttonVariants = cva(
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background !text-white/50",
         secondary:
-          "border border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:text-gold-main hover:fill-gold-main",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "border border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
+        ghost: "bg-transparent text-white/50  hover:text-gold-main",
         link: "text-primary underline-offset-4 hover:underline",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",

@@ -11,6 +11,7 @@ import case_icon from "../assets/icons/case_icon.svg";
 import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
+import clock from "../assets/icons/clock.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
 import collapse from "../assets/icons/collapse.svg";
@@ -18,13 +19,16 @@ import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
+import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import link from "../assets/icons/link_white.svg";
 import logo_gradient from "../assets/icons/logo_gradient.svg";
+import logout from "../assets/icons/logout.svg";
 import plinko from "../assets/icons/plinko.svg";
+import rank from "../assets/icons/rank.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
 import search from "../assets/icons/search.svg";
@@ -35,9 +39,8 @@ import success_toaster from "../assets/icons/success_toaster.svg";
 import tickets from "../assets/icons/tickets.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
+import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-import logout from "../assets/icons/logout.svg";
-import clock from "../assets/icons/clock.svg";
 
 const Icons = {
   CsgoldVector: csgoldVector,
@@ -80,6 +83,9 @@ const Icons = {
   BattleTileIcon: battle_tile_icon,
   Logout: logout,
   Clock: clock,
+  Eye: eye,
+  Users: users,
+  Rank: rank,
 };
 
 export { Icons };

@@ -222,7 +222,7 @@ const Rewards = () => {
               <span className="text-white">{currentRank.toUpperCase()}</span>
             </span>
             <span>
-              <span className="text-yellow-400">{nextTierXp} XP </span>
+              <span className="text-gold-main">{nextTierXp} XP </span>
               <span className="text-white">MORE UNTIL </span>
               <span className="text-emerald-400">
                 {nextRank.toUpperCase()}{" "}

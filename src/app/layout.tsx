@@ -67,12 +67,11 @@ export default function RootLayout({
                     data-mode="dark"
                   >
                     <RestrictionPage />
-                    <Toaster />
                     <SiteLoader />
                     <div className="max-w-screen flex">
                       <AppSidebar />
 
-                      <main className="size-full min-h-screen">
+                      <main className="relative size-full min-h-screen">
                         <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
                           <Header />
                         </div>
@@ -83,6 +82,7 @@ export default function RootLayout({
                             </Suspense>
                           </div>
                         </div>
+                        <Toaster />
                       </main>
                       <ChatContextProvider>
                         <RainContextProvider>
