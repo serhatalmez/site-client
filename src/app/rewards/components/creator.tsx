@@ -1,12 +1,13 @@
 import { Instagram, Music2, Youtube } from "lucide-react";
 import Image from "next/image";
 import React from "react";
+
 import { Button } from "@/components/ui/button";
 
 const CreatorProgramFooter = () => {
   return (
     <div className="mt-6 w-full px-4 sm:mt-8 sm:px-6 md:mt-12 lg:px-8">
-      <div className="mx-auto max-w-7xl">
+      <div className="main-padding mx-auto">
         <div className="relative h-[400px] sm:h-[350px] md:h-[300px] lg:h-[248px]">
           <div className="absolute inset-0 rounded-lg border border-dashed border-white/40 sm:rounded-xl">
             <div className="absolute inset-[10px] overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm sm:inset-[14px]">
@@ -19,9 +20,9 @@ const CreatorProgramFooter = () => {
               />
 
               {/* Main content wrapper with padding bottom for button space */}
-              <div className="relative flex h-full flex-col items-center justify-center p-4 pb-20 sm:p-6 lg:p-8 lg:pb-8">
+              <div className="relative flex h-full flex-col items-center justify-center p-4 pb-20 sm:p-6 lg:p-8">
                 {/* Camera Icon */}
-                <div className="relative mb-3 h-10 w-10 sm:mb-4 sm:h-12 sm:w-12 md:h-[52px] md:w-[52px]">
+                <div className="relative mb-3 size-10 sm:mb-4 sm:size-12 md:size-[52px]">
                   <Image
                     src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/camera.webp"
                     alt="Camera Icon"
@@ -60,7 +61,7 @@ const CreatorProgramFooter = () => {
                 </div>
 
                 {/* Button Section with improved positioning */}
-                <div className="absolute bottom-4 left-0 right-0 px-4 lg:left-auto lg:right-4 lg:px-0">
+                <div className="absolute inset-x-0 bottom-4 px-4 lg:left-auto lg:right-4 lg:px-0">
                   <div className="relative isolate mx-auto max-w-[300px] lg:max-w-none">
                     <div className="absolute -z-10 size-full rounded-sm bg-white/5 blur-lg" />
                     <Button className="relative w-full min-w-[140px] bg-white/5 px-6 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_4px_rgba(255,255,255,0.1)] backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:shadow-[inset_0_2px_8px_rgba(255,255,255,0.2)] lg:w-auto">
