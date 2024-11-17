@@ -52,7 +52,7 @@ const Header = () => {
   };
 
   return (
-    <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
+    <div className="relative flex flex-col items-center justify-center gap-2 px-52">
       <div className="flex items-center justify-center gap-1 p-2">
         {!isSiteLoading && (
           <>

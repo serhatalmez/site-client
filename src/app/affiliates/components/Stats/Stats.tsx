@@ -7,13 +7,9 @@ import {
 } from "chart.js";
 import { Line } from "react-chartjs-2";
 
-import { useAppContext } from "@/contexts/AppContext";
-
 Chart.register(LinearScale, CategoryScale, PointElement, LineElement);
 
 const Stats = () => {
-  const { fontFamily } = useAppContext();
-
   const labels = ["Today", "Yesterday", "Week", "Month"];
   const data = {
     labels,
@@ -37,7 +33,7 @@ const Stats = () => {
         ticks: {
           color: "#F6C358",
           font: {
-            family: fontFamily,
+            family: "__aeonik_c81577",
             size: 12,
           },
         },
@@ -51,7 +47,7 @@ const Stats = () => {
         ticks: {
           color: "#F6C358",
           font: {
-            family: fontFamily,
+            family: "__aeonik_c81577",
             size: 12,
           },
         },

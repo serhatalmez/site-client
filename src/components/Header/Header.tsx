@@ -16,6 +16,7 @@ import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
+import { SidebarTrigger } from "../ui/sidebar";
 import { UserProfile } from "../Modals/UserProfile";
 
 const Header = () => {
@@ -44,7 +45,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="main-padding flex h-[60px] w-full">
+      <header className="flex h-[60px] bg-gray-main">
         <div
           className={
             "relative flex w-full items-center justify-between px-6 lg:hidden"
@@ -80,7 +81,7 @@ const Header = () => {
         </div>
 
         <div className="hidden size-full flex-col items-center justify-between lg:flex">
-          <div className="flex size-full items-center justify-between">
+          <div className="flex size-full items-center justify-between border-b border-gray-secondary pl-12">
             <LogoArea />
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
@@ -122,7 +123,7 @@ const Header = () => {
               </div>
             )}
 
-            <div className="flex items-center gap-2.5 rounded-md">
+            <div className="mr-[20px] flex items-center gap-2.5 rounded-md">
               {me ? (
                 <>
                   <Button variant="secondary" className="px-3">

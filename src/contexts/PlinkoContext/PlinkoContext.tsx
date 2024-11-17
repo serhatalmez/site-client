@@ -30,7 +30,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [socialBalls, setSocialBalls] = useState(true);
   const [hashedServerSeed, setHashedServerSeed] = useState("");
   const [history, setHistory] = useState<IRoundResponse[]>(
-    new Array(9).fill(null).map(() => ({
+    new Array(10).fill(null).map(() => ({
       amount: 1,
       avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
       isAnon: false,
@@ -95,7 +95,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
     setHistory((prevHistory) => {
       const newHistory = [...prevHistory];
 
-      if (newHistory.length + 1 > 9) {
+      if (newHistory.length + 1 > 10) {
         newHistory.pop();
       }
 
@@ -117,7 +117,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
             : round.userId !== me?.id,
         );
 
-        const placeholders: IRoundResponse[] = new Array(9 - newHistory.length)
+        const placeholders: IRoundResponse[] = new Array(10 - newHistory.length)
           .fill(null)
           .map(() => ({
             amount: 1,

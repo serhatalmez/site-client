@@ -8,20 +8,18 @@ import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteCont
 
 const Roulette = () => {
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding mt-8 w-full">
-        <Head>
-          <title>CSGOLD | Roulette</title>
-        </Head>
+    <div className="mt-8">
+      <Head>
+        <title>CSGOLD | Roulette</title>
+      </Head>
 
-        <Header />
+      <Header />
 
-        <Game />
+      <Game />
 
-        <BetInput />
+      <BetInput />
 
-        <BetContainer />
-      </div>
+      <BetContainer />
     </div>
   );
 };

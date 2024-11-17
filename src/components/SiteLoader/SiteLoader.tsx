@@ -14,7 +14,7 @@ const SiteLoader = () => {
   return (
     <div
       className={twMerge(
-        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-gray-main",
+        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-black/80",
       )}
     >
       <div className="size-40 animate-play-sprite bg-icon-sprite bg-center bg-no-repeat" />

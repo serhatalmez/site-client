@@ -26,8 +26,8 @@ const Overview = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="flex w-full gap-6 rounded-md border border-gray-secondary bg-gray-main p-2 lg:w-3/6">
+      <div className="flex flex-col gap-4 lg:h-[198px] lg:flex-row">
+        <div className="flex w-full gap-6 rounded-md border border-gray-b bg-dark-main p-2 lg:w-3/6">
           <div className="flex w-32 flex-col items-center gap-2 p-2">
             <Image
               src={me?.avatar || "/images/avatar.png"}
@@ -42,9 +42,9 @@ const Overview = () => {
             </div>
           </div>
           <div className="flex w-full flex-col items-center gap-3.5 p-2">
-            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-secondary bg-gray-05 p-1">
+            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-b bg-gray-05 p-1">
               <div className="flex items-center gap-4">
-                <div className="w-fit whitespace-nowrap rounded border border-gray-secondary bg-gray-main p-2 text-sm text-white">
+                <div className="w-fit whitespace-nowrap rounded border border-gray-17 bg-dark-secondary p-2 text-sm text-white">
                   Your code
                 </div>
                 <Divider size={"one-md"} />
@@ -68,7 +68,7 @@ const Overview = () => {
             </div>
             <div className="flex w-full items-center justify-between gap-4">
               <div
-                className="flex h-10 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-3 text-sm text-white/50"
+                className="flex h-10 w-full items-center gap-4 rounded-md border border-gray-17 bg-dark-secondary px-3 text-sm text-white/50"
                 onClick={() =>
                   navigator.clipboard.writeText(
                     `csgold.bet/r/r${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
@@ -79,7 +79,7 @@ const Overview = () => {
                 {(setCode !== affiliate?.code && setCode) || affiliate?.code}
               </div>
               <div
-                className="flex h-10 cursor-pointer items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-8 text-sm font-medium text-white/50"
+                className="flex h-10 cursor-pointer items-center gap-4 rounded-md border border-gray-17 bg-dark-secondary px-8 text-sm font-medium text-white/50"
                 onClick={() =>
                   navigator.clipboard.writeText(
                     `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
@@ -134,7 +134,7 @@ const Overview = () => {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4 lg:h-full lg:w-3/6 lg:grid-cols-3">
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/affiliates.svg"}
@@ -148,7 +148,7 @@ const Overview = () => {
               <div className="text-sm text-white">{affiliate?.usersCount}</div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/wagered.svg"}
@@ -164,7 +164,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-primary">Available earnings</div>
               <div className="flex items-center text-sm font-bold text-primary">
@@ -176,7 +176,7 @@ const Overview = () => {
               <Button size="sm">Claim</Button>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/deposited.svg"}
@@ -193,7 +193,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/earned.svg"}
@@ -210,7 +210,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-b bg-dark-main px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-primary">Affiliate Banners</div>
             </div>
@@ -220,7 +220,7 @@ const Overview = () => {
           </div>
         </div>
       </div>
-      <div className="size-full rounded-md border border-gray-secondary bg-gray-main p-2">
+      <div className="size-full rounded-md border border-gray-b bg-dark-main p-2">
         <Stats />
       </div>
     </div>

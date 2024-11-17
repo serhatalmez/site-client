@@ -5,16 +5,17 @@ import { OtherEntries } from "@/components/LeaderBoard/components/OtherEntries";
 import { TopThree } from "@/components/LeaderBoard/components/TopThree";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 
 import { Modal } from "../Modal";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
+import { useAppContext } from "@/contexts/AppContext";
+import { Icons } from "@/constants/icons";
 
 const LeaderBoard = () => {
   const {
     leaderboard,
+    loading,
     fetchRegularLeaderboard,
     fetchRaffleBoard,
     fetchTicketInfo,
@@ -48,8 +49,8 @@ const LeaderBoard = () => {
   };
 
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col px-4 pb-2 pt-10 md:px-0 lg:px-0">
+    <div>
+      <div className="flex flex-col px-4 pb-2 pt-10 md:px-12 lg:px-16">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex items-center gap-4">
@@ -154,7 +155,7 @@ const LeaderBoard = () => {
                       <div className="flex items-center justify-between">
                         <p className="text-sm text-white/50">Amount Wagered</p>
                         <div className="flex items-center">
-                          <Icons.Coin className="mr-1 size-5" />
+                          <Icons.Coin className="mr-1 h-5 w-5" />
                           <p className="font-bold text-gold-main">
                             {ticketInfo.amountWagered}
                           </p>

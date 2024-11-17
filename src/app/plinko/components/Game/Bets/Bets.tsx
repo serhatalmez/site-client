@@ -21,7 +21,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
     usePlinkoContext();
   const { isSiteLoading } = useAppContext();
   return (
-    <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-17 bg-dark-secondary px-3 py-6">
+    <div className="flex w-3/4 flex-col gap-4 rounded-xl border border-gray-17 bg-dark-secondary px-3 py-6">
       <div className="relative flex size-full items-center gap-1">
         <div className="relative flex h-3/4 w-1/3 items-end gap-1">
           <div className="absolute -top-5 left-0 text-xs text-white">

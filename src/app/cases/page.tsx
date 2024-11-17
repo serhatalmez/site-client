@@ -77,7 +77,7 @@ const Cases = () => {
 
   return (
     <div className="relative w-full">
-      <div className="mt-8 w-full">
+      <div className="mt-8 w-[1144px]">
         <CasesHeader
           onSortChange={setSortOption}
           onSearchChange={setSearchTerm}

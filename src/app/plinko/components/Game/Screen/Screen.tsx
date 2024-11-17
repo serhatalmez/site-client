@@ -420,13 +420,18 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="relative flex h-[80vh] max-h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl p-4">
-      <div className="flex size-full w-full items-center justify-start gap-4">
+    <div className="relative flex h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl p-4">
+      <div
+        className={twMerge(
+          "flex size-full w-3/4 items-center justify-start gap-4",
+          showHistory && "w-full",
+        )}
+      >
         <div
           className={twMerge(
             "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
-            showHistory && "w-2/3",
+            showHistory && "w-3/4",
           )}
         >
           {!isSiteLoading && (
@@ -483,7 +488,7 @@ const Screen = () => {
             <div
               className={twMerge(
                 "relative flex h-full rounded-xl border border-gray-17 bg-dark-secondary p-2 transition-all duration-500",
-                showHistory ? "w-1/3" : "w-0",
+                showHistory ? "w-1/4" : "w-0",
                 isSiteLoading && "animate-pulse !bg-skeleton-gray",
               )}
             >

@@ -7,7 +7,7 @@ const BetInput = () => {
   const { betAmount, setBetAmount } = useRouletteContext();
 
   return (
-    <div className="mt-12 w-full">
+    <div className="mt-12 w-full px-48">
       <BetInputInside
         betAmount={betAmount}
         onBetAmountChange={setBetAmount}

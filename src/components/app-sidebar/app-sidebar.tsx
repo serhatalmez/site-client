@@ -102,11 +102,7 @@ export function AppSidebar() {
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    isActive={item.url === window.location.pathname}
-                    asChild
-                    size="lg"
-                  >
+                  <SidebarMenuButton asChild size="lg">
                     <a href={item.url}>
                       <item.icon />
 
@@ -122,11 +118,7 @@ export function AppSidebar() {
             <SidebarMenu>
               {divided_items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={item.url === window.location.pathname}
-                    size="lg"
-                  >
+                  <SidebarMenuButton asChild size="lg">
                     <a href={item.url}>
                       <item.icon />
 
