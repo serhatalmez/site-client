@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable react-hooks/rules-of-hooks */
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -25,6 +22,7 @@ import { commafy } from "@/utils/commafy";
 
 import { BattleModeBadge } from "../battle-mode-badge";
 import Drops from "../Drops/Drops";
+import { getPriceColor } from "@/utils/priceToColor";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const MULTIPLIER = 3; // DROP ITEM PRICE > CASE PRICE * MULTIPLIER
@@ -62,7 +60,10 @@ const Battle = ({ id }: { id: string }) => {
             // @ts-ignore
             (item) => item.id === (dropId as unknown as number),
           );
-          if (foundItem) return foundItem;
+          if (foundItem) {
+            foundItem.color = getPriceColor(foundItem.price, currentCase.skins);
+            return foundItem;
+          }
         }
         return null;
       });
@@ -151,14 +152,20 @@ const Battle = ({ id }: { id: string }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle, currentRound]);
 
-  // Returns current crate based on round
   const useCurrentCrate = useMemo(() => {
     if (!battle || currentRound === -1) return null;
     const crateSequence = [];
     for (const crate of battle.cases) {
       if (crate.amount) {
+        const coloredCrate = {
+          ...crate,
+          skins: crate.skins.map((skin) => ({
+            ...skin,
+            color: getPriceColor(skin.price, crate.skins),
+          })),
+        };
         for (let i = 0; i < crate.amount; i += 1) {
-          crateSequence.push(crate);
+          crateSequence.push(coloredCrate);
         }
       }
     }
@@ -176,18 +183,18 @@ const Battle = ({ id }: { id: string }) => {
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
         return 3;
       case EBattlePlayerMode.ONE_V_ONE:
+        return 2;
       default:
         return 2;
     }
   }, [battle]);
 
-  // Format player mode to text
-  const versus = () => {
+  const versus = useMemo(() => {
     if (!battle) return "";
 
     switch (battle.playerMode) {
-      // case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
-      //   return "1vs1vs1vs1";
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+        return "1vs1vs1vs1";
       case EBattlePlayerMode.TWO_V_TWO:
         return "2vs2";
       case EBattlePlayerMode.ONE_V_ONE_V_ONE:
@@ -196,7 +203,7 @@ const Battle = ({ id }: { id: string }) => {
       default:
         return "1vs1";
     }
-  };
+  }, [battle]);
 
   // Battle update listener
   useEffect(() => {
@@ -253,10 +260,10 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full px-4 md:px-8 xl:px-24">
+    <div className="flex w-full flex-col items-center px-4 md:px-8 xl:px-24">
       {/* Header */}
-      <div className="grid w-full mt-8 header grid-cols-battle-header">
-        <div className="flex items-center left">
+      <div className="header mt-8 grid w-full grid-cols-battle-header">
+        <div className="left flex items-center">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
@@ -283,7 +290,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
+          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -320,9 +327,9 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white">
+      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white">
         <Box color="gray" className="px-4 text-sm">
-          {versus()}
+          {versus}
         </Box>
         {useCurrentCrate ? (
           <motion.div
@@ -339,7 +346,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="flex flex-col -ml-4">
+            <span className="-ml-4 flex flex-col">
               <span>{useCurrentCrate.name}</span>
               <span className="gradient-primary">
                 <Image
@@ -397,18 +404,28 @@ const Battle = ({ id }: { id: string }) => {
         {useFilledDrops &&
           battle &&
           useTotalRounds &&
-          Array.from({ length: slots || 0 }).map((_, index) => (
-            <React.Fragment key={`drop-section-${index}`}>
-              <Drops
-                user={battle.users[index]}
-                drops={useFilledDrops[index] as ICaseSkin[]}
-                total_rounds={useTotalRounds}
-                currentCrate={currentRound - 1}
-                ended={isEnded}
-                amountWon={amountWon}
-              />
-            </React.Fragment>
-          ))}
+          (battle.playerMode === EBattlePlayerMode.TWO_V_TWO
+            ? [0, 2, 1, 3] // Reordered indices for 2v2 mode
+            : Array.from({ length: slots || 0 }, (_, index) => index)
+          ) // Default order
+            .map((reorderedIndex) => (
+              <React.Fragment key={`drop-section-${reorderedIndex}`}>
+                <Drops
+                  user={battle.users[reorderedIndex]}
+                  drops={useFilledDrops[reorderedIndex] as ICaseSkin[]}
+                  total_rounds={useTotalRounds}
+                  currentCrate={currentRound - 1}
+                  ended={isEnded}
+                  amountWon={amountWon}
+                  seat={
+                    battle.users[reorderedIndex] &&
+                    battle.users[reorderedIndex].seat
+                      ? battle.users[reorderedIndex].seat
+                      : 0
+                  }
+                />
+              </React.Fragment>
+            ))}
       </div>
     </div>
   );

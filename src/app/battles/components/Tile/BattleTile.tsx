@@ -25,7 +25,8 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       ? 3
       : battle.playerMode === EBattlePlayerMode.ONE_V_ONE
         ? 2
-        : battle.playerMode === EBattlePlayerMode.TWO_V_TWO
+        : battle.playerMode === EBattlePlayerMode.TWO_V_TWO ||
+            battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE
           ? 4
           : 2;
 

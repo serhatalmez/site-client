@@ -1,0 +1,3 @@
+.mask-me {
+    mask-image: linear-gradient(to right, transparent, black, transparent);
+}

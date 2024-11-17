@@ -97,11 +97,11 @@ const Game = ({
   return (
     <div
       className={twMerge(
-        `mode-${slots} relative flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md`,
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded-md`,
       )}
     >
       {state === "FINISHED" && (
-        <div className="absolute left-0 top-0 z-10 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
+        <div className="absolute left-0 top-0 z-50 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
           <Button
             type="primary"
             onClick={() => {
@@ -120,39 +120,49 @@ const Game = ({
         </div>
       )}
       <div
-        className={twMerge(
-          "flex w-full flex-wrap items-center justify-center overflow-hidden",
-        )}
+        className={twMerge("flex w-full flex-wrap items-center justify-center")}
       >
-        {usersWithSlots.map((user, index) => (
-          <React.Fragment
-            key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
-          >
-            <Spinner
-              battleId={id}
-              user={user}
-              state={state}
-              isSelf={users[0]?.id === me?.id}
-              seat={index}
-              currentCrate={currentCrate}
-              currentRound={currentRound}
-              joinPrice={joinPrice}
-              useIsEnded={useIsEnded}
-              useRoundElapseTime={useRoundElapseTime}
-              roundDuration={roundDuration}
-              winning_item={userItems[index]}
-              goldenSpin={goldenSpin}
-              drops={drops[index]}
-              amountWon={amountWon}
-              type="game"
-              propStyling={twMerge(slots === 3 && "last:w-full")}
-            />
-          </React.Fragment>
-        ))}
+        {(versus === "2vs2"
+          ? [0, 2, 1, 3]
+          : usersWithSlots.map((_, i) => i)
+        ).map((reorderedIndex) => {
+          const user = usersWithSlots[reorderedIndex];
+          return (
+            <React.Fragment
+              key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
+            >
+              <Spinner
+                battleId={id}
+                user={user}
+                state={state}
+                isSelf={users[0]?.id === me?.id}
+                seat={reorderedIndex}
+                currentCrate={currentCrate}
+                currentRound={currentRound}
+                joinPrice={joinPrice}
+                useIsEnded={useIsEnded}
+                useRoundElapseTime={useRoundElapseTime}
+                roundDuration={roundDuration}
+                winning_item={userItems[reorderedIndex]}
+                goldenSpin={goldenSpin}
+                drops={drops[reorderedIndex]}
+                amountWon={amountWon}
+                type="game"
+                slots={slots}
+                propStyling={twMerge(
+                  slots === 3 && "last:w-full",
+                  slots === 2 && "w-full",
+                )}
+                versus={versus}
+              />
+            </React.Fragment>
+          );
+        })}
       </div>
+
       <Image
         src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
-          versus() === "2vs2" ? 5 : slots
+          versus === "2vs2" ? 5 : slots
         }${mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""}.png`}
         alt="Seperator"
         className="absolute z-10 w-[327px]"
@@ -160,7 +170,7 @@ const Game = ({
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
@@ -187,7 +197,7 @@ interface IGameProps {
   goldenSpin: boolean;
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
-  versus: () => string;
+  versus: string;
 }
 
 export { Game };

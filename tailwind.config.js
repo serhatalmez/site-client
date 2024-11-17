@@ -104,6 +104,7 @@ module.exports = {
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
+          "battle-item-card-gradient": "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },
@@ -119,7 +120,7 @@ module.exports = {
         },
       },
       gridTemplateColumns: {
-        drops: "repeat(auto-fill, minmax(40%, 1fr))",
+        drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(210px, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",

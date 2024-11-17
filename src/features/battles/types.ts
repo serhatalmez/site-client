@@ -10,6 +10,7 @@ interface ICaseSkin {
   price: number;
   odds: number;
   rarity: string;
+  color?: string;
 }
 
 interface SoloCase {
@@ -44,6 +45,7 @@ interface ICreateBattleCase {
 }
 
 interface IBattleUser {
+  seat: number;
   id: string;
   displayName: string;
   avatar: string;
