@@ -10,7 +10,7 @@ export default function CasesLayout({
   return (
     <BattleContextProvider>
       <div className="bg-dark-primary min-h-screen">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
+        <div className="main-padding mx-auto">{children}</div>
       </div>
     </BattleContextProvider>
   );

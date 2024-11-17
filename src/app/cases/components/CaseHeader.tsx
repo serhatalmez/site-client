@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
 import { Icons } from "@/constants/icons";
 
 interface CasesHeaderProps {
@@ -67,7 +68,7 @@ export const CasesHeader = ({
   return (
     <div className="flex h-9 w-full flex-row items-center gap-3.5">
       {/* Search Bar */}
-      <div className="relative flex h-8 w-[854px] flex-row items-center rounded-md border border-[#1C1C1C] bg-[#141414] shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]">
+      <div className="relative flex h-8 w-full flex-row items-center rounded-md border border-gray-light bg-gray-secondary shadow-search-bar">
         <input
           type="text"
           value={searchTerm}
@@ -87,27 +88,27 @@ export const CasesHeader = ({
       </div>
 
       {/* Filters */}
-      <div className="flex h-9 w-[276px] flex-row items-start gap-4">
+      <div className="flex h-9 flex-row items-start gap-4">
         {/* Price Range Dropdown */}
         <div className="relative" ref={priceDropdownRef}>
           <button
             onClick={() => setIsPriceDropdownOpen(!isPriceDropdownOpen)}
-            className="flex h-9 w-[175px] flex-row items-center justify-between rounded-md border border-[#1C1C1C] bg-[#0F0F0F] p-2.5 shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]"
+            className="flex h-9 w-[175px] flex-row items-center justify-between rounded-md border border-gray-light bg-gray-main p-2.5 shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]"
           >
             <span className="text-sm font-normal text-white/50">
               {selectedPrice}
             </span>
-            <Icons.ArrowDown className={`h-2 w-2 transform`} />
+            <Icons.ArrowDown className={`size-2`} />
           </button>
 
           {isPriceDropdownOpen && (
-            <div className="absolute top-full z-50 mt-1 w-full rounded-md border border-[#1C1C1C] bg-[#0F0F0F] shadow-lg">
+            <div className="absolute top-full z-50 mt-1 w-full rounded-md border border-gray-light bg-gray-main shadow-lg">
               {PRICE_RANGES.map((range) => (
                 <div
                   key={range}
-                  className="flex items-center hover:bg-[#1C1C1C]"
+                  className="flex items-center hover:bg-gray-light"
                 >
-                  <Icons.Coin className="ml-2.5 h-4 w-4 text-white/50" />
+                  <Icons.Coin className="ml-2.5 size-4 text-white/50" />
                   <button
                     className="w-full px-2.5 py-2 text-left text-sm text-white/50 hover:text-white"
                     onClick={() => {
@@ -128,20 +129,20 @@ export const CasesHeader = ({
         <div className="relative" ref={sortDropdownRef}>
           <button
             onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-            className="flex h-9 w-[146px] flex-row items-center justify-between rounded-md border border-[#1C1C1C] bg-[#0F0F0F] p-2.5 shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]"
+            className="flex h-9 w-[146px] flex-row items-center justify-between rounded-md border border-gray-light bg-gray-main p-2.5 shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]"
           >
             <span className="text-sm font-normal text-white/50">
               {selectedSort}
             </span>
-            <Icons.ArrowDown className={`h-2 w-2 transform`} />
+            <Icons.ArrowDown className={`size-2`} />
           </button>
 
           {isSortDropdownOpen && (
-            <div className="absolute top-full z-50 mt-1 w-full rounded-md border border-[#1C1C1C] bg-[#0F0F0F] shadow-lg">
+            <div className="absolute top-full z-50 mt-1 w-full rounded-md border border-gray-light bg-gray-main shadow-lg">
               {sortOptions.map((option) => (
                 <button
                   key={option}
-                  className="w-full px-2.5 py-2 text-left text-sm text-white/50 hover:bg-[#1C1C1C] hover:text-white"
+                  className="w-full px-2.5 py-2 text-left text-sm text-white/50 hover:bg-gray-light hover:text-white"
                   onClick={() => {
                     setSelectedSort(option);
                     onSortChange(option);

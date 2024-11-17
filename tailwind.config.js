@@ -87,6 +87,7 @@ module.exports = {
         "black-card": "0px 5px 0px 0px #161616",
         "red-card": "0px 5px 0px 0px #B8B8B8",
         "gold-card": "0px 5px 0px 0px #C7900A",
+        "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
       },
       backgroundImage: {
         "icon-sprite": "url('/assets/icons/icon-sprite.png')",
