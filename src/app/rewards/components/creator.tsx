@@ -37,9 +37,11 @@ const CreatorProgramFooter = () => {
 
                 {/* Description with max width and padding */}
                 <p className="mt-2 max-w-[300px] px-4 text-center text-xs text-white/90 sm:mt-3 sm:max-w-[400px] sm:text-sm md:max-w-[500px]">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                  Ut enim ad minim veniam, quis nostrud
+                  Turn Your Best Casino Moments into Rewards.
+                  <br />
+                  Share Your Wins, Reactions, and Unforgettable Experiences.
+                  <br />
+                  Join Our Discord Creator Community for more information.
                 </p>
 
                 {/* Social Icons Section */}
