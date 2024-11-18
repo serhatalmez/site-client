@@ -80,6 +80,33 @@ interface ICaseBattleWinners {
   winningTeamUsers: string[];
 }
 
+interface RankCaseResponse {
+  success: boolean;
+  data: {
+    caseInfo: {
+      id: number;
+      name: string;
+      imageUrl: string;
+      price: number;
+      type: string;
+      createdAt: string;
+      updatedAt: string;
+      isRankCase: boolean;
+      cooldownPeriod: number | null;
+    };
+    timer: string; // ISO date string of when the case can be opened
+    items: Array<{
+      id: number;
+      name: string;
+      price: number;
+      odds: number;
+      imageUrl: string;
+      ticketStart: number;
+      ticketEnd: number;
+    }>;
+  };
+}
+
 export type {
   IBattleUser,
   ICase,
@@ -88,4 +115,5 @@ export type {
   ICaseSkin,
   ICreateBattleCase,
   SoloCase as SoloCase,
+  RankCaseResponse,
 };

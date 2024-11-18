@@ -17,6 +17,7 @@ import type {
   IBattleUser,
   ICase,
   ICaseSkin,
+  RankCaseResponse,
   SoloCase,
 } from "@/features/battles/types";
 
@@ -85,6 +86,34 @@ const formatCaseData = (caseData: any): ICase => {
     updatedAt: new Date().toISOString(),
     skins: items,
     rarity: "rare",
+  };
+};
+// Updated formatRankCaseData function with proper typing
+const formatRankCaseData = (responseData: RankCaseResponse["data"]): ICase => {
+  const { caseInfo, items } = responseData;
+
+  // Format the items to match ICaseSkin interface
+  const formattedSkins: ICaseSkin[] = items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    imageUrl: item.imageUrl,
+    price: item.price,
+    ticketStart: item.ticketStart,
+    ticketEnd: item.ticketEnd,
+    odds: item.odds,
+    rarity: "rare", // You might want to determine this based on some logic
+  }));
+
+  // Format the case data to match ICase interface
+  return {
+    id: caseInfo.id,
+    name: caseInfo.name,
+    imageUrl: caseInfo.imageUrl,
+    price: caseInfo.price,
+    type: caseInfo.type,
+    createdAt: caseInfo.createdAt,
+    updatedAt: caseInfo.updatedAt,
+    skins: formattedSkins,
   };
 };
 
@@ -162,13 +191,7 @@ const OpenRewardCase = () => {
   const { openedModals, toggleModal, data } = useModalContext();
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
-  const TWENTY_FOUR_HOURS_IN_SECONDS = 24 * 60 * 60;
-  const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
-  const remainingSeconds = Math.max(
-    0,
-    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds,
-  );
-  const timeLeftRake = remainingSeconds;
+  const timeLeftRake = Math.max(0, Math.floor(rakebackTimerMS / 1000));
   const [state, dispatch] = useReducer(caseReducer, {
     currentRound: -1,
     spinnerState: "PREPARING",
@@ -176,28 +199,32 @@ const OpenRewardCase = () => {
     error: null,
     hasViewedContents: false,
   });
-
   useEffect(() => {
     if (!data[EModalType.OPEN_REWARD_CASE]) return;
+
     dispatch({ type: "RESET_STATE" });
+
     try {
       const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
+      // Calculate time difference between now and when the case can be opened
+      const now = new Date().getTime();
+      const openTime = new Date(responseData.timer).getTime();
+      const timeDiff = Math.max(0, openTime - now); // Ensure we don't get negative values
+
+      setRakeBackTimerMS(timeDiff);
 
       if (data[EModalType.OPEN_REWARD_CASE].rank) {
-        const timer = responseData.time;
-        setRakeBackTimerMS(timer);
-        dispatch({ type: "SET_CASE", payload: responseData });
+        const formattedCase = formatRankCaseData(responseData);
+        dispatch({ type: "SET_CASE", payload: formattedCase });
       } else {
-        const timer = responseData.time;
-        setRakeBackTimerMS(timer);
         const formattedCase = formatCaseData(responseData.rakeCase);
         dispatch({ type: "SET_CASE", payload: formattedCase });
       }
     } catch (err) {
+      console.error("Error formatting case data:", err);
       dispatch({ type: "SET_ERROR", payload: "Error loading case data" });
     }
   }, [data]);
-
   const openRankCase = async () => {
     if (!state.crate || state.isLoading) return;
 
@@ -295,7 +322,8 @@ const OpenRewardCase = () => {
           </div>
         )}
 
-        {state.crate && state.spinnerState === "SPINNING" && (
+        {/* Spinner is always displayed */}
+        {state.crate && timeLeftRake < 0 && (
           <Spinner
             type="normal"
             state={state.spinnerState}
@@ -308,7 +336,7 @@ const OpenRewardCase = () => {
           />
         )}
 
-        {state.hasViewedContents && state.spinnerState === "PREPARING" && (
+        {state.hasViewedContents && state.spinnerState !== "FINISHED" && (
           <Button
             type="primary"
             onClick={
@@ -349,7 +377,7 @@ const OpenRewardCase = () => {
         )}
 
         <div className="drops-holder">
-          {state.crate?.skins.map((item: ICaseSkin | undefined, index: any) => (
+          {state.crate?.skins?.map((item: ICaseSkin, index: number) => (
             <ItemCard key={`${item?.id}-${index}`} item={item} />
           ))}
         </div>
