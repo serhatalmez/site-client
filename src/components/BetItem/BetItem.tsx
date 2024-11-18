@@ -1,5 +1,3 @@
-import "@/components/BetItem/BetItem.scss";
-
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
@@ -12,7 +10,6 @@ import { commafy } from "@/utils/commafy";
 
 const BetItem = ({
   bet,
-  mine,
   finalized,
   won,
   blink,
@@ -22,8 +19,7 @@ const BetItem = ({
   return (
     <div
       className={twMerge(
-        "bet-item flex items-center justify-between !rounded-md !border-[#1A1A1A] !bg-dark-secondary p-2",
-        mine ? "my-bet-item" : "",
+        "flex items-center justify-between !rounded-md",
         finalized && !won ? "lost" : "",
         blink && won ? "blink-animation" : "",
       )}
@@ -33,24 +29,31 @@ const BetItem = ({
           width={32}
           height={32}
           src={bet.avatar}
-          className="!h-8 !w-8 rounded-full"
+          className="!h-6 !w-6 rounded-full"
           alt="User Avatar"
         />
         <div className="text-sm text-white">{bet.displayName}</div>
-        {!disableLevels && <LevelArea level={bet.currentLevel.Level} />}
+        {!disableLevels && (
+          <LevelArea size="sm" level={bet.currentLevel.Level} />
+        )}
       </div>
-      <div className="amount">
+      <div className="flex items-center gap-1">
         {!finalized ? (
           <span
             className={twMerge(
-              "color-primary",
-              finalized && won ? "color-green" : "",
+              "text-sm text-primary",
+              finalized && won ? "text-green-500" : "",
             )}
           >
             <BetAnimatedNumber value={bet.amount} />
           </span>
         ) : (
-          <span className={won ? "color-green" : "color-red"}>
+          <span
+            className={twMerge(
+              "text-sm",
+              won ? "text-green-500" : "text-red-500",
+            )}
+          >
             {won ? "+" : "-"}
             {commafy(won ? bet.amount * multiplier : 0)}
           </span>

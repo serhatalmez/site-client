@@ -111,6 +111,7 @@ input::-webkit-inner-spin-button {
 /* Firefox */
 input[type="number"] {
   -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .hide-scrollbar {
@@ -139,6 +140,20 @@ input[type="number"] {
 
   100% {
     transform: rotate(-360deg);
+  }
+}
+
+@keyframes anim-blink {
+  0% {
+    background: #11111C;
+  }
+
+  50% {
+    background: var(--colors-green-500);
+  }
+
+  100% {
+    background: #11111C;
   }
 }
 

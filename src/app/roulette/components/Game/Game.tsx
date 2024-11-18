@@ -20,19 +20,19 @@ const Game = () => {
 
   const controls = useAnimation();
   const duration = 8; // Duration in seconds
-
+  const size = 126;
   const spin = (roll: number) => {
     setInitialPosition(
-      15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54,
+      15 * size + spinnerIndexes.indexOf(history[0]) * size + size / 2,
     );
     const resultIndex = spinnerIndexes.indexOf(roll);
-    const distance = 75 * 108 + resultIndex * 108 + 54;
+    const distance = 75 * size + resultIndex * size + size / 2;
     const elapsedTime = (getServerTime() - startingAt) / 1000;
 
     const progress = Math.min(elapsedTime / duration, 1);
 
-    const initialX = -(distance * progress) - 15 * 108;
-    const randomOffset = Math.floor(Math.random() * 108) - 54;
+    const initialX = -(distance * progress) - 15 * size;
+    const randomOffset = Math.floor(Math.random() * size) - size / 2;
 
     // Set initial position before animation starts
     controls.set({ x: initialX });
@@ -62,7 +62,7 @@ const Game = () => {
             // @ts-ignore
             onComplete: () => {
               setTimeout(() => {
-                const resetPos = 15 * 108 + resultIndex * 108 + 54;
+                const resetPos = 15 * size + resultIndex * size + size / 2;
                 controls.set({ x: -resetPos });
               }, 1000);
             },
@@ -80,7 +80,8 @@ const Game = () => {
   }, [round.result]);
 
   useEffect(() => {
-    const offset = 15 * 108 + spinnerIndexes.indexOf(history[0]) * 108 + 54;
+    const offset =
+      15 * size + spinnerIndexes.indexOf(history[0]) * size + size / 2;
 
     if (round.state === "PREPARATION") {
       controls.set({ x: -offset });

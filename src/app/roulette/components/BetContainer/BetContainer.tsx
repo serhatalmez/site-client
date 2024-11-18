@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Loader } from "@/app/roulette/components/BetContainer/Loader";
 import { rouletteColors } from "@/app/roulette/constants/colors";
 import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 import { BetItem } from "@/components/BetItem/BetItem";
@@ -124,23 +123,20 @@ const BetContainer = () => {
 
               {!isMobile && !isSiteLoading && (
                 <div
-                  className="mt-12 w-full px-2"
+                  className="mt-4 w-full rounded-md border border-gray-b bg-dark-secondary p-3"
                   key={`bets-container-${lowerColor}`}
                 >
-                  <div className="font-sm flex w-full items-center justify-between">
+                  <div
+                    className={twMerge(
+                      "flex w-full items-center justify-between text-sm",
+                      getBetsWithColor(color).length > 0 &&
+                        "border-b border-white/10 pb-2",
+                    )}
+                  >
                     <div className="flex items-center justify-between gap-2">
-                      <Image
-                        width={20}
-                        height={20}
-                        src={`/assets/v2/roulette/${lowerColor}.svg`}
-                        alt={`${lowerColor} count`}
-                      />
-                      <span
-                        className={`bet-color- text-right text-white${lowerColor}`}
-                      >
-                        {color.charAt(0).toUpperCase() +
-                          color.slice(1).toLowerCase()}{" "}
-                        bets
+                      <span className="text-right text-white">
+                        {getBetsWithColor(color).length}
+                        &nbsp;Bets
                       </span>
                     </div>
                     <div className="flex items-center gap-1">
@@ -153,11 +149,12 @@ const BetContainer = () => {
                     </div>
                   </div>
 
-                  <div className="bets">
-                    {getBetsWithColor(color).length === 0 &&
-                      round.state === "PREPARATION" &&
-                      !isSiteLoading && <Loader />}
-
+                  <div
+                    className={twMerge(
+                      "bets",
+                      getBetsWithColor(color).length > 0 && "mt-2",
+                    )}
+                  >
                     {getBetsWithColor(color).map((bet) => (
                       <BetItem
                         key={`bet-${color}-${bet.id}`}
