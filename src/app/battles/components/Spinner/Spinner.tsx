@@ -1,6 +1,6 @@
 // import "@/app/battles/components/mask-image.css";
 
-import { motion, useAnimate } from "framer-motion";
+import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
 import seedrandom from "seedrandom";
@@ -71,6 +71,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
 
+  // RETARDED AHH fRAmEr MOTION SOLUTION
+  const x = useMotionValue(0);
+
   // const dropSound = new Audio("/assets/sounds/drop.wav");
   const tickSound = new Audio(
     "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/battles-click-sound.wav",
@@ -78,6 +81,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const chipsSound = new Audio(
     "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav",
   );
+
+  const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
 
   tickSound.volume = 0.08;
   chipsSound.volume = 0.1;
@@ -116,7 +121,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
     // Create a deterministic seed string
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
-    const rng = seedrandom(seed);
+    // const rng = seedrandom(seed);
 
     const items = Array.from({ length: numberOfItems }, (_, i) => {
       // Generate a deterministic random number for each position
@@ -166,6 +171,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
     winningTile,
   ]);
 
+  const useGenerateGoldenItems = useMemo(() => {
+    // Generate only items below 10000 ticket range for golden spin
+    if (!currentCrate || !user || !winning_item) return;
+
+    const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
+    const items = currentCrate.skins.filter(
+      (item) => item.ticketEnd - item.ticketStart <= 10000,
+    );
+
+    return items;
+  }, [battleId, currentCrate, currentRound, seat, winning_item]);
+
   // Calculate the time for spin
   const useSpinnerElapsedTime = useMemo(() => {
     if (currentRound === 0) {
@@ -190,6 +207,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
       currentRound === -1
     )
       return;
+    // if (spinnerTapeElement) {
+    //   spinnerTapeElement.style.transform = "translateX(-0px)";
+    // }
+
+    // if (spinnerTapeElement) {
+    //   spinnerTapeElement.style.transition = "none";
+    //   spinnerTapeElement.style.transform = "translateX(-968px)";
+    // }
+
+    setWinningItem(null);
+    x.set(-968);
 
     const runSpinnerAnimation = async () => {
       const rng = seedrandom(
@@ -202,7 +230,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
         Math.floor(rng() * (172 + gap)) -
         (86 + gap);
 
-      await animate(scope.current, { x: -968 }, { duration: 0 });
+      // Instantly reset the spinner position to -968px
+
+      await animate(scope.current, { x: -768, at: 0 }, { duration: 0.3 });
 
       await animate(
         scope.current,
@@ -212,6 +242,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
           ease: [0.28, 0.75, 0.38, 0.99],
         },
       );
+
+      await animate(
+        scope.current,
+        { x: -((172 + gap) * winningTile + 86) },
+        { duration: 0.2, ease: "easeIn" },
+      );
+
+      setWinningItem(winning_item);
+      if (seat === 0 || seat === undefined) {
+        chipsSound.currentTime = 0;
+        chipsSound.play();
+      }
     };
 
     runSpinnerAnimation();
@@ -309,6 +351,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
             ref={scope}
+            style={{ x }}
           >
             {generatedItems &&
               !useIsEnded &&
