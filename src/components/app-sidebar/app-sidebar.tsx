@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import {
@@ -60,6 +61,12 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
+  const [activeURL, setActiveURL] = useState("");
+
+  useEffect(() => {
+    setActiveURL(window.location.pathname);
+  }, []);
+
   return (
     <SidebarProvider>
       <Sidebar
@@ -103,7 +110,7 @@ export function AppSidebar() {
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
-                    isActive={item.url === window.location.pathname}
+                    isActive={item.url === activeURL}
                     asChild
                     size="lg"
                   >
@@ -124,7 +131,7 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     asChild
-                    isActive={item.url === window.location.pathname}
+                    isActive={item.url === activeURL}
                     size="lg"
                   >
                     <a href={item.url}>
