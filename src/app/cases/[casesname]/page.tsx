@@ -184,7 +184,7 @@ const CaseDetailPage = () => {
               selectedNumber <= 2 ? "h-[384px]" : "h-[768px]" // Same height for both 3 and 4
             }`}
           >
-            <div className="flex h-[340px] w-full flex-col p-4">
+            <div className="flex w-full flex-col p-2.5">
               <div className="relative h-36 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105">
                 <Image
                   src={caseData.imageUrl}
@@ -193,17 +193,14 @@ const CaseDetailPage = () => {
                   className="object-contain"
                 />
               </div>
-
               <div className="mb-2 text-center text-white">{caseData.name}</div>
-
               <div className="mb-2 flex items-center justify-center text-gold-main">
                 <Icons.Coin className="mr-2 size-4 md:size-5" />
                 <span className="text-base md:text-lg">
                   {commafy(caseData.price)}
                 </span>
               </div>
-
-              <div className="mb-3 flex justify-center gap-2">
+              <div className="gap- mb-3 flex justify-center">
                 {[1, 2, 3, 4].map((num) => (
                   <button
                     key={num}
@@ -219,7 +216,6 @@ const CaseDetailPage = () => {
                   </button>
                 ))}
               </div>
-
               <div className="mt-auto space-y-2">
                 <Button
                   variant="default"
