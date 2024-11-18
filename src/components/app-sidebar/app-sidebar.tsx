@@ -34,6 +34,11 @@ const items = [
     url: "/battles",
     icon: Icons.Battles,
   },
+  {
+    title: "Cases",
+    url: "/cases",
+    icon: Icons.Cases,
+  },
   // {
   //   title: "Poker",
   //   url: "/poker",

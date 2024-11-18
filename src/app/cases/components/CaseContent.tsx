@@ -1,5 +1,5 @@
 import React from "react";
-import { CaseItem } from "@/app/cases/components/caseItem";
+import { CaseItem } from "@/app/cases/components/CaseItem";
 import { Icons } from "@/constants/icons";
 import { ICaseSkin } from "@/features/battles/types";
 

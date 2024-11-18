@@ -307,20 +307,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
     return [wonacc.toFixed(2)];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
+  // Modify the rendering logic to always show items in solo mode
+  const shouldShowItems = useMemo(() => {
+    return isSolo || (!isPreparing && user);
+  }, [isSolo, isPreparing, user]);
+
+  // Modify the completion state logic for solo mode
+  const showCompletionState = useMemo(() => {
+    return useIsEnded && user && !isSolo;
+  }, [useIsEnded, user, isSolo]);
 
   return (
-    // <div
-    //   className={`spinner ${
-    //     user && state === "PREPARING"
-    //       ? "won-spinner"
-    //       : useIsEnded
-    //         ? amountWon && amountWon(user?.id ?? "") === 0
-    //           ? "lost-spinner"
-    //           : "won-spinner"
-    //         : ""
-    //   }`}
-    //   ref={scope}
-    // >
     <div
       className={twMerge(
         "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary",
@@ -330,9 +327,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
     >
       {type !== "normal" && (
         <div
-          // className={`${
-          //   useIsEnded && user && amountWon && amountWon(user.id) === 0 && "dim"
-          // }`}
           className={twMerge(
             "absolute bg-dark-secondary/60",
             seat === 0 && "left-6 top-6",
@@ -352,7 +346,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           />
         </div>
       )}
-      {/* {mode} */}
+
       <Icons.SpinnerSelector
         className={twMerge(
           "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center",
@@ -363,19 +357,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
           versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
         )}
       />
+
       <div className="mask-me relative z-10 flex size-full items-center">
-        {/* <div className="w-px h-20 bg-gold-main" /> */}
-        {/* <div className="spinner-selector flipped" /> */}
         <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
 
-        {user && (
+        {shouldShowItems && (
           <motion.div
             className="absolute left-1/2 flex h-full -translate-x-[1068px] items-center gap-6"
             onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
           >
             {generatedItems &&
-              !useIsEnded &&
               generatedItems.map((item, index) => (
                 <div
                   key={`spinner-item-${index}`}
@@ -396,7 +388,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src="/assets/img/battles/gold.png"
                         alt="gold"
-                        // className="item-img"
                         width={96}
                         height={96}
                       />
@@ -449,8 +440,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
           </motion.div>
         )}
       </div>
-      {/* spinner-preparing */}
-      {isPreparing && (
+
+      {/* Only show preparing state UI when not in solo mode */}
+      {isPreparing && !isSolo && (
         <div className="absolute z-20">
           {(user && (
             <p className="text-xl font-semibold uppercase text-deposit-green/80">
@@ -471,12 +463,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
           )}
         </div>
       )}
-      {useIsEnded && user && !isSolo && (
+
+      {/* Only show completion state when not in solo mode */}
+      {showCompletionState && (
         <div
           className={twMerge(
             `absolute z-10 flex flex-col items-center justify-center font-bold text-deposit-green`,
             useIsEnded &&
               amountWon &&
+              user &&
               amountWon(user.id) === 0 &&
               "text-skeleton-gray/50",
           )}
@@ -485,18 +480,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
             <Icons.Coin />
             <AnimatedCounter
               from={0}
-              to={amountWon ? (amountWon(user.id) ?? 0) : 0}
+              to={amountWon ? (amountWon(user?.id ?? "") ?? 0) : 0}
               decimalPlaces={2}
             />
           </span>
           <span>
-            {useIsEnded && ((amountWon && amountWon(user.id)) ?? 0) > 0
+            {useIsEnded && user && ((amountWon && amountWon(user.id)) ?? 0) > 0
               ? "WON"
               : "LOST"}
           </span>
         </div>
       )}
-      {/* Spinner highlight */}
+
       <Image
         src={`/assets/v2/battle/${
           user && state === "PREPARING"

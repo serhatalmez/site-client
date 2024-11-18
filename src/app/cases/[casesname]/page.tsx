@@ -50,26 +50,28 @@ const CaseDetailPage = () => {
       const res = await openSoloCase(caseData.id, selectedNumber);
       if (!res?.data) return;
 
-      const newDrops = res.data.map((result) => {
-        const wonItem = result.items[0];
-        const matchedSkin = caseData.skins.find(
-          (skin) => skin.id === wonItem.id,
-        );
+      const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
+        (result) => {
+          const wonItem = result.items[0];
+          const matchedSkin = caseData.skins.find(
+            (skin) => skin.id === wonItem.id,
+          );
 
-        const finalItem: ICaseSkin = {
-          ...(matchedSkin || {}),
-          id: wonItem.id,
-          name: wonItem.name,
-          price: wonItem.price,
-          imageUrl: wonItem.imageUrl,
-          ticketStart: wonItem.ticketStart,
-          ticketEnd: wonItem.ticketEnd,
-          odds: matchedSkin?.odds || 0,
-          rarity: matchedSkin?.rarity || "consumer",
-          color: matchedSkin?.color,
-        };
-        return [finalItem];
-      });
+          const finalItem: ICaseSkin = {
+            ...(matchedSkin || {}),
+            id: wonItem.id,
+            name: wonItem.name,
+            price: wonItem.price,
+            imageUrl: wonItem.imageUrl,
+            ticketStart: wonItem.ticketStart,
+            ticketEnd: wonItem.ticketEnd,
+            odds: matchedSkin?.odds || 0,
+            rarity: matchedSkin?.rarity || "consumer",
+            color: matchedSkin?.color,
+          };
+          return [finalItem];
+        },
+      );
 
       setDrops(newDrops);
       setCurrentRound(0);
@@ -136,7 +138,7 @@ const CaseDetailPage = () => {
       <div className="relative mt-4 md:mt-7">
         <div className="flex flex-col">
           <button
-            onClick={() => router.back()}
+            onClick={() => router.push("/cases")}
             className="flex items-center text-white transition hover:text-gold-main"
           >
             <Icons.ArrowDown className="mr-2 size-4 md:size-5" />
