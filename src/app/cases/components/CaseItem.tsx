@@ -1,45 +1,40 @@
 import Image from "next/image";
-import { ICaseSkin } from "@/features/battles/types";
 import { Icons } from "@/constants/icons";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/priceToColor";
 import React from "react";
 import { parseSkinName } from "@/utils/skinNameCleaner";
 
-interface CaseItemProps {
-  item: ICaseSkin;
-  scaleFactor: number;
-  caseData: any;
-}
+const CaseItem = React.memo(({ item, scaleFactor, caseData }) => {
+  const borderColor = getPriceColor(item.price, caseData.skins);
+  const { weaponType, skinName } = parseSkinName(item.name);
 
-const CaseItem = React.memo(
-  ({ item, scaleFactor, caseData }: CaseItemProps) => {
-    const borderColor = getPriceColor(item.price, caseData.skins);
-    const { weaponType, skinName } = parseSkinName(item.name);
-    return (
+  return (
+    <div
+      className={`group relative flex w-full flex-col items-center justify-between overflow-hidden rounded-lg border bg-gray-17/[.4] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-gold-main hover:shadow-lg ${
+        scaleFactor === 1
+          ? "h-28 min-h-[7rem] sm:h-32 sm:min-h-[8rem] md:h-36 md:min-h-[9rem] lg:h-44 lg:min-h-[11rem]"
+          : "h-24 min-h-[6rem] sm:h-28 sm:min-h-[7rem] md:h-32 md:min-h-[8rem]"
+      }`}
+      style={{ borderColor: `${borderColor}33` }}
+    >
+      {/* Gradient effect */}
       <div
-        className={`group relative flex w-full flex-col items-center justify-between overflow-hidden rounded-lg border bg-gray-17/[.4] p-1.5 transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-gold-main hover:shadow-lg sm:p-2 md:p-2.5 ${
-          scaleFactor === 1
-            ? "h-28 sm:h-32 md:h-36 lg:h-44"
-            : "h-24 sm:h-28 md:h-32"
-        }`}
-        style={{ borderColor: `${borderColor}33` }}
-      >
-        <div
-          className="absolute -left-7 -top-16 h-[53px] w-[181px] blur-[27px]"
-          style={{
-            background: `radial-gradient(50% 50% at 50% 50%, ${borderColor} 0%, ${borderColor}00 100%)`,
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 h-1 w-full rounded-b-lg"
-          style={{ backgroundColor: borderColor }}
-        />
+        className="absolute -left-7 -top-16 h-[53px] w-[181px] blur-[27px]"
+        style={{
+          background: `radial-gradient(50% 50% at 50% 50%, ${borderColor} 0%, ${borderColor}00 100%)`,
+        }}
+      />
 
-        {/* Top spacing div */}
-        <div className="h-1" />
+      {/* Bottom border */}
+      <div
+        className="absolute bottom-0 left-0 h-1 w-full rounded-b-lg"
+        style={{ backgroundColor: borderColor }}
+      />
 
-        {/* Main content container */}
+      {/* Content wrapper with proper spacing */}
+      <div className="flex h-full w-full flex-col items-center justify-between p-1.5 sm:p-2 md:p-2.5">
+        {/* Image section */}
         <div className="flex w-full flex-col items-center">
           <div
             className={`relative ${
@@ -57,9 +52,10 @@ const CaseItem = React.memo(
             />
           </div>
 
-          <div className="w-full px-1">
+          {/* Item details */}
+          <div className="mt-1 w-full px-1 sm:mt-2">
             <div
-              className={`mt-1 w-full truncate text-center sm:mt-2 ${
+              className={`w-full truncate text-center ${
                 scaleFactor === 1
                   ? "text-[10px] sm:text-xs"
                   : "text-[9px] sm:text-[11px]"
@@ -79,10 +75,10 @@ const CaseItem = React.memo(
           </div>
         </div>
 
-        {/* Bottom content container */}
+        {/* Price and odds section with guaranteed visibility */}
         <div className="flex w-full flex-col items-center">
           <span
-            className={`text-[10px] text-gray-400 opacity-0 transition-all duration-300 group-hover:opacity-100 sm:text-xs ${
+            className={`mb-0.5 text-[10px] text-gray-400 opacity-0 transition-all duration-300 group-hover:opacity-100 sm:text-xs ${
               scaleFactor !== 1 ? "hidden" : ""
             }`}
           >
@@ -95,19 +91,19 @@ const CaseItem = React.memo(
               }`}
             />
             <span
-              className={
+              className={`${
                 scaleFactor === 1
                   ? "text-[10px] sm:text-xs"
                   : "text-[9px] sm:text-[11px]"
-              }
+              }`}
             >
               {commafy(item.price)}
             </span>
           </div>
         </div>
       </div>
-    );
-  },
-);
+    </div>
+  );
+});
 
 export { CaseItem };
