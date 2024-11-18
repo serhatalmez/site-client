@@ -38,7 +38,9 @@ import upgrader from "../assets/icons/upgrader.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 import logout from "../assets/icons/logout.svg";
 import cases from "../assets/icons/cases.svg";
+import left_arrow from "../assets/icons/left_arrow.svg";
 const Icons = {
+  LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,
   CaseIcon: case_icon,
   Cases: cases,

@@ -137,13 +137,38 @@ const CaseDetailPage = () => {
     >
       <div className="relative mt-4 md:mt-7">
         <div className="flex flex-col">
-          <button
-            onClick={() => router.push("/cases")}
-            className="flex items-center text-white transition hover:text-gold-main"
-          >
-            <Icons.ArrowDown className="mr-2 size-4 md:size-5" />
-            Back to Cases
-          </button>
+          <div className="flex items-center gap-6">
+            <button
+              onClick={() => router.push("/cases")}
+              className="flex items-center text-white transition hover:text-gold-main"
+            >
+              <Icons.LeftArrow className="mr-2 size-4 md:size-5" />
+              Back to Cases
+            </button>
+            <div className="h-5 border-r border-[#141414]" />
+            <div className="flex items-center gap-2">
+              <div className="relative h-11 w-20">
+                <Image
+                  src={caseData.imageUrl}
+                  alt={caseData.name}
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-medium text-white">
+                  {caseData.name}
+                </span>
+                <div className="flex items-center text-gold-main">
+                  <Icons.Coin className="mr-1 size-4" />
+                  <span className="text-sm font-semibold">
+                    {commafy(caseData.price)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="h-4 md:h-7" />
           <div className="relative">
             <div className="absolute left-1/2 w-full -translate-x-1/2 border-t border-gray-secondary md:w-4/5 lg:w-[1251px]" />
