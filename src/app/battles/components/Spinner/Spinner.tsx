@@ -1,9 +1,8 @@
 // import "@/app/battles/components/mask-image.css";
 
-import type { AnimationSequence } from "framer-motion";
-import { motion, useAnimate, useAnimationControls } from "framer-motion";
+import { motion, useAnimate } from "framer-motion";
 import Image from "next/image";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
 
@@ -65,18 +64,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
   propStyling,
   slots,
   versus,
+  roundDuration,
 }) => {
-  const goldDummyItem: ICaseSkin = {
-    odds: 0,
-    ticketEnd: 0,
-    ticketStart: 0,
-    id: -1,
-    name: "Gold",
-    imageUrl: "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
-    rarity: "rare",
-    price: 0,
-  };
-
   const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState<number>(0);
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
@@ -89,23 +78,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const chipsSound = new Audio(
     "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/sound/battles/gold-bag.wav",
   );
-  const controls = useAnimationControls();
-  const spinnerTapeElement = document.getElementById(`spinner-tape-${seat}`);
-
-  const previousTileRef = useRef<number>(-1);
 
   tickSound.volume = 0.08;
   chipsSound.volume = 0.1;
 
-  // const controls = useAnimation();
-
   let joinBattle: (arg0: string, arg1: number) => Promise<any>;
   let callBots: (arg0: string) => Promise<any>;
+
+  // WHY ?
   if (type !== "normal") {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     ({ joinBattle, callBots } = useBattleContext());
   }
 
+  // Join or call bots
   const onJoinOrCallBots = () => {
     if (type === "normal") {
       return; // Disable the functionality for "normal" type
@@ -115,14 +101,16 @@ const Spinner: React.FC<ISpinnerProps> = ({
       callBots(battleId ?? "");
     } else {
       joinBattle(battleId ?? "", seat);
-      console.log("Joining battle", battleId, seat);
     }
   };
 
+  // WHY ?
   if (!user?.displayName) user = undefined;
 
+  // WHAT IS THIS ?
   const isPreparing = state === "PREPARING";
 
+  // Generate items for the round
   const useGenerateItems = useMemo(() => {
     if (currentRound === -1 || !currentCrate || !user || !winning_item) return;
 
@@ -155,7 +143,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
         if (randomNumber <= cumulativeWeight) {
           if (goldenSpin) {
-            return item.ticketEnd - item.ticketStart <= 10000 ? goldDummyItem : item;
+            return item.ticketEnd - item.ticketStart <= 10000
+              ? goldDummyItem
+              : item;
           }
           return item;
         }
@@ -165,8 +155,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return currentCrate.skins[0];
     });
 
-    console.log(items, "items")
-
     return items;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -175,18 +163,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
     currentRound,
     seat,
     winning_item,
-    winningTile
+    winningTile,
   ]);
 
-  // This is for the golden spin
-  // const useRoundDuration = useMemo(() => {
-  //   if (goldenSpin && winning_item) {
-  //     return winning_item?.price >= currentCrate.price * 2 ? 20000 : 10000;
-  //   }
-  //   return 10000;
-  // }, [goldenSpin, winning_item, currentCrate.price]);
-
+  // Calculate the time for spin
   const useSpinnerElapsedTime = useMemo(() => {
+    if (currentRound === 0) {
+      return Math.max(useRoundElapseTime, 10000);
+    }
     if (goldenSpin && winning_item) {
       return winning_item.ticketEnd - winning_item.ticketStart <= 10000
         ? useRoundElapseTime
@@ -195,80 +179,50 @@ const Spinner: React.FC<ISpinnerProps> = ({
           : 0;
     }
     return useRoundElapseTime;
-  }, [goldenSpin, winning_item, useRoundElapseTime, currentCrate.price]);
+  }, [winning_item, currentRound, useRoundElapseTime, goldenSpin]);
 
+  useEffect(() => {
+    if (
+      seat === undefined ||
+      seat === null ||
+      !winning_item ||
+      !user ||
+      currentRound === -1
+    )
+      return;
+
+    const runSpinnerAnimation = async () => {
+      const rng = seedrandom(
+        `${battleId}-${currentCrate.id}-${currentRound}-${seat}`,
+      );
+
+      const totalDistance =
+        (172 + gap) * winningTile +
+        86 +
+        Math.floor(rng() * (172 + gap)) -
+        (86 + gap);
+
+      await animate(scope.current, { x: -968 }, { duration: 0 });
+
+      await animate(
+        scope.current,
+        { x: -totalDistance },
+        {
+          duration: 7,
+          ease: [0.28, 0.75, 0.38, 0.99],
+        },
+      );
+    };
+
+    runSpinnerAnimation();
+  }, [currentRound]);
+
+  // Set generated items on round start
   useEffect(() => {
     setGeneratedItems(useGenerateItems || []);
   }, [currentRound, useGenerateItems, useSpinnerElapsedTime]);
 
-  useEffect(() => {
-    if (currentRound === -1 || !winning_item || useSpinnerElapsedTime <= 1000)
-      return;
-
-    const rng = seedrandom(
-      `${battleId}-${currentCrate}-${seat}-${currentRound}-${currentCrate.id}`,
-    );
-    const totalDistance =
-      (172 + gap) * winningTile +
-      86 +
-      Math.floor(rng() * (172 + gap)) -
-      (86 + gap);
-
-    const sequence: AnimationSequence = [
-      // Reset x position to -960 instantly (no duration)
-      [`#spinner-tape-${seat}`, { x: -960 }, { duration: 0, at: 0 }],
-      // Animate in the spinner from x=-960 to a visible starting point
-      [
-        `#spinner-tape-${seat}`,
-        { x: -768 },
-        { duration: 0.3, type: "spring", at: 0 },
-      ],
-      // Animate the spinner tape to the calculated distance for the winning tile
-      [
-        `#spinner-tape-${seat}`,
-        { x: -totalDistance },
-        {
-          duration: 7,
-          at: 0.3,
-          ease: [0.28, 0.75, 0.38, 0.99],
-        },
-      ],
-      // Small bounce to land precisely on the winning tile
-      [
-        `#spinner-tape-${seat}`,
-        { x: -((172 + gap) * winningTile + 86) },
-        {
-          duration: 0.3,
-          at: 7.3,
-          ease: "easeInOut",
-        },
-      ],
-    ];
-
-    animate(sequence);
-    // animation.then(() => {});
-
-    const showWinningItemTimeout = 1600;
-
-    setTimeout(
-      () => {
-        setWinningItem(winning_item);
-        if (seat === 0 || seat === undefined) {
-          chipsSound.currentTime = 0;
-          chipsSound.play();
-        }
-      },
-      useSpinnerElapsedTime - showWinningItemTimeout <= 0
-        ? 0
-        : useSpinnerElapsedTime - showWinningItemTimeout,
-    );
-
-    setTimeout(() => {
-      setWinningItem(null);
-    }, useSpinnerElapsedTime);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [generatedItems, currentRound, winning_item]);
-
+  // Highlight (scale up) & play sound when spinner rolling
   const onUpdate = (latest: {
     x: number;
     y: number;
@@ -294,6 +248,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
   };
 
+  // Calculated won amount for game ended
   const won = useMemo(() => {
     if (!user || !drops) return [0];
     let wonacc = 0;
@@ -307,33 +262,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
   }, [currentRound, user]);
 
   return (
-    // <div
-    //   className={`spinner ${
-    //     user && state === "PREPARING"
-    //       ? "won-spinner"
-    //       : useIsEnded
-    //         ? amountWon && amountWon(user?.id ?? "") === 0
-    //           ? "lost-spinner"
-    //           : "won-spinner"
-    //         : ""
-    //   }`}
-    //   ref={scope}
-    // >
     <div
       className={twMerge(
         "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary",
         propStyling,
       )}
-      ref={scope}
     >
-      {/* <div className="absolute font-bold text-white bottom-12">{seat}</div> */}
-
-
+      {/* User details container */}
       {type !== "normal" && (
         <div
-          // className={`${
-          //   useIsEnded && user && amountWon && amountWon(user.id) === 0 && "dim"
-          // }`}
           className={twMerge(
             "absolute bg-dark-secondary/60",
             seat === 0 && "left-6 top-6",
@@ -353,7 +290,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           />
         </div>
       )}
-      {/* {mode} */}
+      {/* Visible selector for items */}
       <Icons.SpinnerSelector
         className={twMerge(
           "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center",
@@ -364,15 +301,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
           versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
         )}
       />
-      <div className="relative z-10 flex items-center mask-me size-full">
-        {/* <div className="w-px h-20 bg-gold-main" /> */}
-        {/* <div className="spinner-selector flipped" /> */}
-        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
+      {/* Animated Spinner element */}
+      <div className="mask-me relative z-10 flex size-full items-center">
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full -translate-x-[1068px] items-center gap-6"
             onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
+            ref={scope}
           >
             {generatedItems &&
               !useIsEnded &&
@@ -389,21 +325,25 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     index === winningTile &&
                     currentTile === index &&
                     winningItem ? (
-                      <div className="gold-spin">
-                      </div>
+                      <div className="gold-spin"></div>
                     ) : (
-                      <div className="relative flex items-center justify-center h-full">
+                      <div className="relative flex h-full items-center justify-center">
                         <Image
                           src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
                           alt="gold"
-                          className="w-[140px]"
+                          className={twMerge(
+                            "w-[140px] transition-all duration-300 ease-in-out",
+                            currentTile === index &&
+                              index > activateItems &&
+                              "scale-125",
+                          )}
                           width={96}
                           height={96}
-                        /> 
-                        </div>
+                        />
+                      </div>
                     )
                   ) : (
-                    <div className="relative flex items-center justify-center h-full">
+                    <div className="relative flex h-full items-center justify-center">
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
@@ -430,7 +370,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
-                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0 "
+                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
                         >
@@ -449,8 +389,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
               ))}
           </motion.div>
         )}
+        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
       </div>
-      {/* spinner-preparing */}
+      {/* EOS BLOCK PROMPT */}
       {isPreparing && (
         <div className="absolute z-20">
           {(user && (
@@ -466,13 +407,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
                 </span>
               )}
 
-              <Button onClick={onJoinOrCallBots} className="w-[96px] font-semibold uppercase">
+              <Button
+                onClick={onJoinOrCallBots}
+                className="w-[96px] font-semibold uppercase"
+              >
                 {isSelf ? "Call Bots" : "Join"}
               </Button>
             </div>
           )}
         </div>
       )}
+
+      {/* Game ended countup */}
       {useIsEnded && user && (
         <div
           className={twMerge(
@@ -498,6 +444,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           </span>
         </div>
       )}
+
       {/* Spinner highlight */}
       <Image
         src={`/assets/v2/battle/${
@@ -527,3 +474,16 @@ const Spinner: React.FC<ISpinnerProps> = ({
 };
 
 export default Spinner;
+
+// Dummy item for gold
+const goldDummyItem: ICaseSkin = {
+  odds: 0,
+  ticketEnd: 0,
+  ticketStart: 0,
+  id: -1,
+  name: "Gold",
+  imageUrl:
+    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
+  rarity: "rare",
+  price: 0,
+};

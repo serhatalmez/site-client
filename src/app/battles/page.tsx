@@ -81,47 +81,47 @@ const Battles = () => {
   return (
     <div className="flex flex-col items-center justify-center w-full">
       <div className="flex flex-col items-center justify-center w-full px-4 max-w-screen-2xl md:px-8 xl:px-24">
-      {/* Battles top panel */}
-      <div className="flex items-center justify-between w-full mt-8">
-        <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
-          <Icons.Battles className="size-4 text-primary" />
+        {/* Battles top panel */}
+        <div className="flex items-center justify-between w-full mt-8">
+          <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
+            <Icons.Battles className="size-4 text-primary" />
 
-          <span>
-            {activeBattles.length}{" "}
-            {activeBattles.length === 1 ? "Battle" : "Battles"}
-          </span>
-        </div>
+            <span>
+              {activeBattles.length}{" "}
+              {activeBattles.length === 1 ? "Battle" : "Battles"}
+            </span>
+          </div>
 
-        <div className="flex gap-4">
-          {/* <DropDown
+          <div className="flex gap-4">
+            {/* <DropDown
             options={sortBy}
             placeholder="Sort By"
             onOptionSelected={(option) => setSortOption(option)} // New prop to handle selection
           >
             {sortOption}
           </DropDown> */}
-          <Link href="/battles/create">
-            <Button shadows="gold" className="w-48">
-              Create Battle
-            </Button>
-          </Link>
+            <Link href="/battles/create">
+              <Button shadows="gold" className="w-48">
+                Create Battle
+              </Button>
+            </Link>
+          </div>
         </div>
-      </div>
 
-      <div className="w-full h-px my-6 bg-gray-secondary" />
+        <div className="w-full h-px my-6 bg-gray-secondary" />
 
-      {/* Battles List */}
-      <div className="w-full">
-        {sortedBattles.map((battle, index) => (
-          <motion.div
-            key={`battle-${battle.id}`}
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <BattleTile battle={battle} />
-          </motion.div>
-        ))}
-      </div>
+        {/* Battles List */}
+        <div className="w-full">
+          {sortedBattles.map((battle, index) => (
+            <motion.div
+              key={`battle-${battle.id}`}
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+            >
+              <BattleTile battle={battle} />
+            </motion.div>
+          ))}
+        </div>
       </div>
     </div>
   );

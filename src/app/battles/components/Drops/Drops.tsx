@@ -3,11 +3,11 @@
 import "./Drops.scss";
 
 import React, { useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
-import { twMerge } from "tailwind-merge";
 
 const Drops = ({
   user,
@@ -32,8 +32,13 @@ const Drops = ({
   }, [currentCrate, user, ended]);
 
   return (
-    <div className={twMerge(ended && amountWon(user.id) === 0 ? "opacity-50" : "", propStyling)}>
-      <div className="flex items-center justify-center w-full h-16 rounded-t-md bg-gray-main">
+    <div
+      className={twMerge(
+        ended && amountWon(user.id) === 0 ? "opacity-50" : "",
+        propStyling,
+      )}
+    >
+      <div className="flex items-center justify-center w-full h-16 rounded-t-md bg-dark-secondary">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           total_won={won ? won.toString() : ""}

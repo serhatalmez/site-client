@@ -1,11 +1,11 @@
 import Image from "next/image";
 import React from "react";
+import { twMerge } from "tailwind-merge";
 
+import { Icons } from "@/constants/icons";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import type { ICase } from "@/features/battles/types";
-import { Icons } from "@/constants/icons";
-import { twMerge } from "tailwind-merge";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
   const { toggleModal } = useModalContext();
@@ -22,7 +22,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
           }}
         />
       )}
-      <div className="relative flex w-full items-center overflow-hidden">
+      <div className="relative flex items-center w-full overflow-hidden">
         <div className="absolute flex gap-2">
           {cases &&
             cases.map((battleCase, index) => {
@@ -42,7 +42,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 return (
                   <div
                     className={twMerge(
-                      "flex size-20 items-center justify-center rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
+                      "relative flex size-20 items-center justify-center overflow-hidden rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
                       isActive && "border-gold-main",
                     )}
                     key={`case-${index.toString()}-${subIndex.toString()}`}
@@ -52,12 +52,15 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                   >
                     <Image
                       src={battleCase.imageUrl}
-                      className="absolute z-10 w-[6rem]"
+                      className="absolute z-10 w-24"
                       alt="Cases"
                       width={200}
                       height={130}
                     />
-                    <Icons.LogoGradient className="absolute size-12 text-white opacity-20" />
+                    <Icons.LogoGradient className="absolute size-12 text-white/20" />
+                    {isActive && (
+                      <div className="absolute w-1/2 h-4 rounded-md -bottom-2 bg-gold-main blur-xl"></div>
+                    )}
                   </div>
                 );
               });

@@ -4,15 +4,14 @@
 import "@/app/battles/components/mask-image.css";
 
 // import "@/app/battles/components/Game/Game.scss";
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
-import { Icons } from "@/constants/icons";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/Button";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type {
@@ -66,7 +65,11 @@ const Game = ({
 
   const usersWithSlots = Array.from(
     { length: slots },
-    (_, index) => users.find(user => user.seat === index) || { id: `empty-${index}`, seat: index },
+    (_, index) =>
+      users.find((user) => user.seat === index) || {
+        id: `empty-${index}`,
+        seat: index,
+      },
   ) as IBattleUser[];
 
   const handleCreateSame = async () => {
@@ -110,7 +113,6 @@ const Game = ({
     }
     return randomUsers;
   }, [users]);
-  
 
   return (
     <div
@@ -137,37 +139,38 @@ const Game = ({
           </Button>
         </div>
       )}
-      {
-        useIsEnded && (
-          <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden bg-gray-light/40 rounded-r-md mask-me">
-            <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85"/>
-            <div className="absolute flex items-center gap-2 left-1/2 -translate-x-[800px]">
-              {
-                useTieBreakerUsers.map((user, index) => (
-                  <div key={`tie-breaker-tile-${index}`} className="flex items-center justify-center" id={`tie-breaker-tile-${index}`}>
-                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-light/40">
-                      <Image
-                        src={
-                          user.avatar
-                            ? user.avatar
-                            : `/assets/v2/battle/bot-${user.seat}.webp`
-                        }
-                        alt="Avatar"
-                        className="rounded-full"
-                        width={28}
-                        height={28}
-                      />
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
+      {useIsEnded && (
+        <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden mask-me rounded-r-md bg-gray-light/40">
+          <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85" />
+          <div className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2">
+            {useTieBreakerUsers.map((user, index) => (
+              <div
+                key={`tie-breaker-tile-${index}`}
+                className="flex items-center justify-center"
+                id={`tie-breaker-tile-${index}`}
+              >
+                <div className="flex items-center justify-center rounded-full size-8 bg-gray-light/40">
+                  <Image
+                    src={
+                      user.avatar
+                        ? user.avatar
+                        : `/assets/v2/battle/bot-${user.seat}.webp`
+                    }
+                    alt="Avatar"
+                    className="rounded-full"
+                    width={28}
+                    height={28}
+                  />
+                </div>
+              </div>
+            ))}
           </div>
-
-        )
-      }
+        </div>
+      )}
       <div
-        className={twMerge("flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md")}
+        className={twMerge(
+          "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md",
+        )}
       >
         {usersWithSlots.map((user, reorderedIndex) => {
           return (
@@ -175,33 +178,33 @@ const Game = ({
               key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
             >
               <Spinner
-              battleId={id}
-              user={user}
-              state={state}
-              isSelf={users[0]?.id === me?.id}
-              seat={reorderedIndex}
-              currentCrate={currentCrate}
-              currentRound={currentRound}
-              joinPrice={joinPrice}
-              useIsEnded={useIsEnded}
-              useRoundElapseTime={useRoundElapseTime}
-              roundDuration={roundDuration}
-              winning_item={userItems[reorderedIndex]}
-              goldenSpin={goldenSpin}
-              drops={drops[reorderedIndex]}
-              amountWon={amountWon}
-              type="game"
-              slots={slots}
-              propStyling={twMerge(
-                slots === 3 && "last:w-full",
-                slots === 2 && "w-full",
-                versus === "2vs2" && "order-0",
-                versus === "2vs2" && reorderedIndex === 0 && "order-0",
-                versus === "2vs2" && reorderedIndex === 2 && "order-1",
-                versus === "2vs2" && reorderedIndex === 1 && "order-2",
-                versus === "2vs2" && reorderedIndex === 3 && "order-3"
-              )}
-              versus={versus}
+                battleId={id}
+                user={user}
+                state={state}
+                isSelf={users[0]?.id === me?.id}
+                seat={reorderedIndex}
+                currentCrate={currentCrate}
+                currentRound={currentRound}
+                joinPrice={joinPrice}
+                useIsEnded={useIsEnded}
+                useRoundElapseTime={useRoundElapseTime}
+                roundDuration={roundDuration}
+                winning_item={userItems[reorderedIndex]}
+                goldenSpin={goldenSpin}
+                drops={drops[reorderedIndex]}
+                amountWon={amountWon}
+                type="game"
+                slots={slots}
+                propStyling={twMerge(
+                  slots === 3 && "last:w-full",
+                  slots === 2 && "w-full",
+                  versus === "2vs2" && "order-0",
+                  versus === "2vs2" && reorderedIndex === 0 && "order-0",
+                  versus === "2vs2" && reorderedIndex === 2 && "order-1",
+                  versus === "2vs2" && reorderedIndex === 1 && "order-2",
+                  versus === "2vs2" && reorderedIndex === 3 && "order-3",
+                )}
+                versus={versus}
               />
             </React.Fragment>
           );
