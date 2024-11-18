@@ -26,6 +26,7 @@ interface ICoinflipContextProps {
   setIsPrivate: Dispatch<SetStateAction<boolean>>;
   amount: number;
   setAmount: Dispatch<SetStateAction<number>>;
+  activeCoinflips: ICoinflip[];
 }
 
 export type { ICoinflipContextProps };

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 import type { ICoinflipContextProps } from "@/contexts/CoinflipContext/types";
 import { ECoinflipMode, ECoinflipSide } from "@/features/coinflip/constants";
@@ -11,7 +11,13 @@ import {
   getCoinflipWithId as getCoinflipWithIdDomain,
   joinCoinflip as joinCoinflipDomain,
 } from "@/features/coinflip/domain";
-import type { ICreateCoinflip, IJoinCoinflip } from "@/features/coinflip/types";
+import type {
+  ICoinflip,
+  ICreateCoinflip,
+  IJoinCoinflip,
+} from "@/features/coinflip/types";
+
+import { useSocketContext } from "../SocketContext";
 
 const CoinflipContext = createContext<ICoinflipContextProps | null>(null);
 
@@ -20,10 +26,12 @@ const CoinflipContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
+  const { socket } = useSocketContext();
   const [mode, setMode] = useState<ECoinflipMode>(ECoinflipMode.NORMAL);
   const [side, setSide] = useState<ECoinflipSide>(ECoinflipSide.YELLOW);
   const [isPrivate, setIsPrivate] = useState(false);
   const [amount, setAmount] = useState(0);
+  const [activeCoinflips, setActiveCoinflips] = useState<ICoinflip[]>([]);
 
   const createCoinflip = async (coinflipData: ICreateCoinflip) => {
     const res = await createCoinflipDomain(coinflipData);
@@ -51,6 +59,41 @@ const CoinflipContextProvider = ({
     callBotsDomain(id);
   };
 
+  const updateCoinflip = (coinflip: ICoinflip) => {
+    setActiveCoinflips((coinflips) => {
+      const index = coinflips.findIndex((b) => b.id === coinflip.id);
+
+      if (index === -1) {
+        return [...coinflips, coinflip];
+      }
+
+      coinflips[index] = coinflip;
+
+      return [...coinflips];
+    });
+  };
+
+  const addCoinflip = (coinflip: ICoinflip) => {
+    setActiveCoinflips((coinflips) => {
+      return [...coinflips, coinflip];
+    });
+  };
+
+  useEffect(() => {
+    socket.on("game:coinflips:update", updateCoinflip);
+
+    getActiveCoinflips().then((coinflips) => {
+      setActiveCoinflips(coinflips);
+    });
+
+    socket.on("game:coinflips:create", addCoinflip);
+
+    return () => {
+      socket.off("game:coinflips:update", updateCoinflip);
+      socket.off("game:coinflips:create", addCoinflip);
+    };
+  }, []);
+
   return (
     <CoinflipContext.Provider
       value={{
@@ -62,6 +105,7 @@ const CoinflipContextProvider = ({
         setIsPrivate,
         amount,
         setAmount,
+        activeCoinflips,
         createCoinflip,
         getActiveCoinflips,
         getCoinflip,

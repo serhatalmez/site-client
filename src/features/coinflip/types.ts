@@ -3,6 +3,7 @@ import type {
   ECoinflipSide,
   ECoinflipState,
 } from "@/features/coinflip/constants";
+import type { LevelInfo } from "@/types/Level";
 
 interface Player {
   id: string;
@@ -23,6 +24,7 @@ interface ICoinflip {
     avatar: string;
     xp: number;
     side: ECoinflipSide;
+    level: LevelInfo;
   }[];
   id: string;
   isPrivate: boolean;

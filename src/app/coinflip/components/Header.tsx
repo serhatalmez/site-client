@@ -1,0 +1,65 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext";
+import { useCoinflipContext } from "@/contexts/CoinflipContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { commafy } from "@/utils/commafy";
+
+const Header = () => {
+  const { isSiteLoading } = useAppContext();
+  const { toggleModal } = useModalContext();
+  const { activeCoinflips } = useCoinflipContext();
+
+  return (
+    <div>
+      <div className="relative flex items-center justify-between pt-8">
+        <div className="relative flex flex-1 items-stretch justify-start gap-10">
+          <div className="relative flex flex-col items-start justify-between">
+            <div className="flex items-center">
+              <Icons.Coin className="size-5" />
+              <div className="ml-2 text-lg font-bold text-primary">
+                {commafy(
+                  activeCoinflips.reduce(
+                    (sum, current) => (sum += current.joinCost),
+                    0,
+                  ),
+                )}
+              </div>
+            </div>
+            <div className="whitespace-nowrap text-white opacity-80">
+              Total Amount
+            </div>
+          </div>
+          <div className="relative flex flex-col items-start justify-between">
+            <div className="text-lg font-bold text-white">32</div>
+            <div className="whitespace-nowrap text-white opacity-80">Games</div>
+          </div>
+          <div className="relative flex flex-col items-start justify-between">
+            <div className="text-lg font-bold text-white">12</div>
+            <div className="whitespace-nowrap text-white opacity-80">
+              Joinable
+            </div>
+          </div>
+        </div>
+
+        <Button
+          // onClick={placeBet}
+          variant={isSiteLoading ? "skeleton" : "default"}
+          onClick={() => {
+            toggleModal(EModalType.COINFLIP_CREATE, "open");
+          }}
+          className="w-32"
+        >
+          Create Coinflip
+        </Button>
+      </div>
+
+      <div className="mt-8 h-px w-full rounded-[4px] bg-gradient-to-r from-gray-light to-transparent"></div>
+    </div>
+  );
+};
+
+export { Header };
