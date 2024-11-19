@@ -33,7 +33,6 @@ const Rewards = () => {
 
   const { toggleModal } = useModalContext();
   const rankInitialized = useRef(false);
-  const [rankCaseResponse, setRankCaseResponse] = useState<any>(null);
 
   const levels = [
     "gladiator",
@@ -123,18 +122,17 @@ const Rewards = () => {
   useEffect(() => {
     handlefetchRakeCaseForUser();
   }, [handlefetchRakeCaseForUser]);
+
   const handleViewRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
     toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
       response,
-      isInspecting: false,
     });
   };
   const handleInspectRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
-    toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+    toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
       response,
-      isInspecting: true,
     });
   };
 
@@ -147,7 +145,6 @@ const Rewards = () => {
           response,
           rank: selectedRank,
           keys: currentRankKeys,
-          isInspecting: false,
         });
       } catch (error) {
         console.error("Error fetching rank case:", error);
@@ -161,11 +158,10 @@ const Rewards = () => {
       try {
         const response = await fetchRankcaseForUser(currentRankCaseId);
         // Now we can pass this response directly to the modal
-        toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+        toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
           response,
           rank: selectedRank,
           keys: currentRankKeys,
-          isInspecting: true,
         });
       } catch (error) {
         console.error("Error fetching rank case:", error);

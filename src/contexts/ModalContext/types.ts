@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { EModalType } from "@/contexts/ModalContext/constants";
-import type { ICase } from "@/features/battles/types";
+import type { ICase, ICaseSkin } from "@/features/battles/types";
 import type { IMinUser } from "@/features/user/types";
 
 import type { IWalletMethods } from "../WalletContext/types";
@@ -27,7 +27,6 @@ interface IModalData {
     _case: ICase;
     previous: "CREATE" | "BATTLE" | null;
   };
-  // JOSE_TYPE: (delete the comment and disable rule line after adding the type)
   [EModalType.OPEN_REWARD_CASE]: {
     response: {
       data: any | null;
@@ -55,6 +54,17 @@ interface IModalData {
     title: string;
     type: "REQUESTED" | "CONFIRMED" | "REJECTED";
     amount?: number;
+  };
+  [EModalType.INSPECT_REWARD_CASE]: {
+    response: {
+      data: {
+        items: ICaseSkin[];
+        rakeCase?: {
+          price: number;
+        };
+      } | null;
+    };
+    rank: string | null;
   };
 }
 

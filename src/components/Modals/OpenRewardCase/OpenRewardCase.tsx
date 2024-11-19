@@ -323,7 +323,7 @@ const OpenRewardCase = () => {
         )}
 
         {/* Spinner is always displayed */}
-        {state.crate && timeLeftRake < 0 && (
+        {state.crate && (
           <Spinner
             type="normal"
             state={state.spinnerState}
