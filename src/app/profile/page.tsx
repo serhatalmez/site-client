@@ -1,0 +1,67 @@
+"use client";
+
+import React, { useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import { ProfileContextProvider } from "@/contexts/ProfileContext";
+
+import Bets from "./components/Bets";
+import Overview from "./components/Overview";
+import Transactions from "./components/Transactions";
+const ProfilePage = () => {
+  const [selectedTab, setSelectedTab] = useState("overview");
+
+  return (
+    <div className="relative flex w-full items-center justify-center py-8">
+      <div className="main-padding w-full text-white">
+        <div className="relative flex w-full flex-col gap-4">
+          <div className="relative flex w-fit gap-2 rounded-md border border-gray-secondary bg-gray-main p-1 text-white">
+            <Button
+              className="w-32 gap-1.5"
+              onClick={() => setSelectedTab("overview")}
+              variant={selectedTab === "overview" ? "default" : "ghost"}
+              size={"sm"}
+            >
+              <Icons.Eye />
+              Overview
+            </Button>
+            <Button
+              className="w-32 gap-1.5"
+              onClick={() => setSelectedTab("transactions")}
+              variant={selectedTab === "transactions" ? "default" : "ghost"}
+              size={"sm"}
+            >
+              <Icons.Rank />
+              Transactions
+            </Button>
+            <Button
+              className="w-32 gap-1.5"
+              onClick={() => setSelectedTab("bets")}
+              variant={selectedTab === "bets" ? "default" : "ghost"}
+              size={"sm"}
+            >
+              <Icons.Users />
+              Bets
+            </Button>
+          </div>
+          <div className="w-full">
+            {selectedTab === "overview" && <Overview />}
+            {selectedTab === "transactions" && <Transactions />}
+            {selectedTab === "bets" && <Bets />}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ProfilePageWrapper = () => {
+  return (
+    <ProfileContextProvider>
+      <ProfilePage />
+    </ProfileContextProvider>
+  );
+};
+
+export default ProfilePageWrapper;
