@@ -13,7 +13,7 @@ const ProfilePage = () => {
   const [selectedTab, setSelectedTab] = useState("overview");
 
   return (
-    <div className="relative flex w-full items-center justify-center py-8">
+    <div className="relative flex w-full items-center justify-center py-4">
       <div className="main-padding w-full text-white">
         <div className="relative flex w-full flex-col gap-4">
           <div className="relative flex w-fit gap-2 rounded-md border border-gray-secondary bg-gray-main p-1 text-white">

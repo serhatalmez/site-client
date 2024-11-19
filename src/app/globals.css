@@ -158,5 +158,11 @@ input[type="number"] {
 }
 
 .main-padding {
-  max-width: 1248px;
+  max-width: 1024px;
+}
+
+@media (min-width: 1920px) {
+  .main-padding {
+    max-width: 1248px;
+  }
 }
