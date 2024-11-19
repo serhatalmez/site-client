@@ -1,7 +1,6 @@
 import { EnableTwoFactor } from "@/components/Modals/EnableTwoFactor";
 import { KYC } from "@/components/Modals/KYC";
 import { RedeemAffiliate } from "@/components/Modals/RedeemAffiliate";
-import { UserProfile } from "@/components/Modals/UserProfile";
 import { VerifyTwoFactor } from "@/components/Modals/VerifyTwoFactor";
 
 import { CaseInspector } from "./CaseInspector";
@@ -21,7 +20,6 @@ const Modals = () => {
       <ShareBattle />
       <ManualWithdraw />
       <InfoBattle />
-      <UserProfile />
       <KYC />
       <RedeemAffiliate />
       <VerifyTwoFactor />
