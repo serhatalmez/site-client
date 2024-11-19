@@ -139,7 +139,7 @@ const Game = ({
           </Button>
         </div>
       )}
-      {useIsEnded && (
+      {/* {useIsEnded && (
         <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden mask-me rounded-r-md bg-gray-light/40">
           <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85" />
           <div className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2">
@@ -166,7 +166,7 @@ const Game = ({
             ))}
           </div>
         </div>
-      )}
+      )} */}
       <div
         className={twMerge(
           "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md",

@@ -69,6 +69,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [currentTile, setCurrentTile] = useState<number>(0);
   const [winningItem, setWinningItem] = useState<ICaseSkin | null>(null);
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
+  const [transitionGold, setTransitionGold] = useState<boolean>(false);
 
   // RETARDED AHH fRAmEr MOTION SOLUTION
   const x = useMotionValue(0);
@@ -238,6 +239,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     x.set(-968);
 
     const runSpinnerAnimation = async () => {
+      if (!animate) return
       const rng = seedrandom(
         `${battleId}-${currentCrate.id}-${currentRound}-${seat}`,
       );
@@ -245,7 +247,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       const totalDistance =
         (172 + gap) * winningTile +
         86 +
-        Math.floor(rng() * (172 + gap)) -
+        Math.floor(rng() * (172 + (gap / 2))) -
         (86 + gap);
 
       // Instantly reset the spinner position to -968px
@@ -267,25 +269,34 @@ const Spinner: React.FC<ISpinnerProps> = ({
         { duration: 0.2, ease: "easeIn" },
       );
 
-      setWinningItem(winning_item);
-      if (seat === 0 || seat === undefined) {
-        chipsSound.currentTime = 0;
-        chipsSound.play();
+
+      if (
+        !(winning_item.ticketEnd - winning_item.ticketStart <= 10000) || !goldenSpin
+      ) {
+        setWinningItem(winning_item);
       }
 
-      // GOLDEN SPIN LOGIC
+      // if (seat === 0 || seat === undefined) {
+      //   chipsSound.currentTime = 0;
+      //   // chipsSound.play();
+      // }
+
+      // GOLDEN SPIN LOGIC HERE
       if (
         goldenSpin &&
         winning_item.ticketEnd - winning_item.ticketStart <= 10000
       ) {
-        console.log(useGenerateGoldenItems);
-        setGeneratedItems(useGenerateGoldenItems || []);
+        // Initiate golden spin transition 
+        setTransitionGold(true);
+
+        // Play golden spin roller
         setTimeout(async () => {
-          setWinningItem(null);
+          setTransitionGold(false);
+      
           x.set(-968);
-
+          setGeneratedItems(useGenerateGoldenItems as ICaseSkin[]);
           await animate(scope.current, { x: -768 }, { duration: 0.3 });
-
+          
           await animate(
             scope.current,
             { x: -totalDistance },
@@ -300,7 +311,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
             { x: -((172 + gap) * winningTile + 86) },
             { duration: 0.2, ease: "easeIn" },
           );
-        }, 1000);
+
+          setWinningItem(winning_item);
+        }, 2000);
+
+        // Reset golden spin transition
       }
     };
 
@@ -315,9 +330,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
   // Highlight (scale up) & play sound when spinner rolling
   const onUpdate = (latest: {
     x: number;
-    y: number;
-    z: number;
-    scale: number;
   }) => {
     const newTile = Math.floor(Math.abs(latest.x) / (172 + gap));
 
@@ -326,14 +338,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
     if (currentTile !== newTile) {
       if (seat == 0) {
-        tickSound.play();
+        // tickSound.play();
       }
       if (newTile > activateItems) {
         setCurrentTile(newTile);
       }
       if (newTile >= 35) {
         tickSound.currentTime = 0;
-        tickSound.play();
+        // tickSound.play();
       }
     }
   };
@@ -405,18 +417,20 @@ const Spinner: React.FC<ISpinnerProps> = ({
               !useIsEnded &&
               generatedItems.map((item, index) => (
                 <div
-                  key={`spinner-item-${index}`}
+                  key={`spinner-item-${index}-${seat}`}
                   className={twMerge(
                     `w-[172px] ${
                       winningItem && index === winningTile ? "" : ""
-                    } `,
+                    } `, transitionGold && index === winningTile && '!w-[240px] flex items-center justify-center'
                   )}
                 >
                   {item.id === -1 ? (
                     index === winningTile &&
                     currentTile === index &&
-                    winningItem ? (
-                      <div className="gold-spin"></div>
+                    transitionGold ? (
+                      <div className="relative flex items-center justify-center">
+                        <div className="gold-spin"></div>
+                      </div>
                     ) : (
                       <div className="relative flex items-center justify-center h-full">
                         <Image
@@ -482,6 +496,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         )}
         <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
       </div>
+      
       {/* EOS BLOCK PROMPT */}
       {isPreparing && (
         <div className="absolute z-20">
