@@ -85,7 +85,7 @@ const InspectRewardCard = () => {
           </div>
         </div>
 
-        <span className="drops-info text-gray-300">
+        <span className="drops-info block pt-4 text-center text-gray-300">
           You have a chance at unboxing one of the items listed below
         </span>
 
@@ -95,6 +95,12 @@ const InspectRewardCard = () => {
           ))}
         </div>
       </div>
+      <Button
+        onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
+        className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white"
+      >
+        &times;
+      </Button>
     </Modal>
   );
 };
