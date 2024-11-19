@@ -266,12 +266,12 @@ const Overview = () => {
                 <div className="flex w-1/4 justify-end">
                   <Button
                     variant="secondary"
-                    className="setting-button"
+                    className="w-2/4"
                     onClick={() => toggleModal(EModalType.SELFBAN, "open")}
                     // loading={kycLoading}
                     disabled={level === EKYCLevel.NONE}
                   >
-                    APPLY
+                    Apply
                   </Button>
                 </div>
               </div>
