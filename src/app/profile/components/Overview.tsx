@@ -9,36 +9,12 @@ import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
-import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import { commafy } from "@/utils/commafy";
 
 const Overview = () => {
   const { statistics, loading, error } = useProfileContext();
   const { volume, setVolume, me, logout, setUserSettings } = useAppContext();
   const { toggleModal } = useModalContext();
-  const { getSumsubToken, kycStatus } = useProfileContext();
-
-  let level = EKYCLevel.LEVEL_1;
-
-  if (kycStatus?.status === EKYCStatus.APPROVED) {
-    if (kycStatus?.levelName === EKYCLevel.LEVEL_1) {
-      level = EKYCLevel.LEVEL_2;
-    }
-
-    if (kycStatus?.levelName === EKYCLevel.LEVEL_2) {
-      level = EKYCLevel.LEVEL_3;
-    }
-
-    if (kycStatus?.levelName === EKYCLevel.LEVEL_3) {
-      level = EKYCLevel.NONE;
-    }
-  }
-
-  const openKYCModal = async () => {
-    const token = await getSumsubToken(level);
-
-    toggleModal(EModalType.KYC, "open", { token });
-  };
 
   const updateIsAnon = async (isAnon: boolean) => {
     setUserSettings({ isAnon });
@@ -179,7 +155,7 @@ const Overview = () => {
               )}
             </div>
           </div>
-          <div className="mb-12 box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
+          <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
             <div className="flex w-full items-center justify-between">
               <div className="flex items-center justify-center gap-3">
                 <span className="font-medium">Account Settings</span>
@@ -230,32 +206,6 @@ const Overview = () => {
                     disabled={me?.twoFactorEnabled}
                   >
                     {me?.twoFactorEnabled ? "Enabled" : "Enable 2FA"}
-                  </Button>
-                </div>
-              </div>
-              <div className="flex w-full items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-white/50">Verify KYC</span>
-                </div>
-                <div className="flex w-1/4 justify-end">
-                  <Button
-                    variant="secondary"
-                    className="w-2/4"
-                    onClick={() => openKYCModal()}
-                    disabled={level === EKYCLevel.NONE}
-                  >
-                    {(() => {
-                      switch (level) {
-                        case EKYCLevel.LEVEL_1:
-                          return "Verify Level 1";
-                        case EKYCLevel.LEVEL_2:
-                          return "Verify Level 2";
-                        case EKYCLevel.LEVEL_3:
-                          return "Verify Level 3";
-                        default:
-                          return "Verified";
-                      }
-                    })()}
                   </Button>
                 </div>
               </div>

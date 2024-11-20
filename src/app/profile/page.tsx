@@ -10,6 +10,7 @@ import Bets from "./components/Bets";
 import Overview from "./components/Overview";
 import Safety from "./components/Safety";
 import Transactions from "./components/Transactions";
+import Verification from "./components/Verification";
 
 const ProfilePage = () => {
   const [selectedTab, setSelectedTab] = useState("overview");
@@ -55,12 +56,22 @@ const ProfilePage = () => {
               <Icons.Users />
               User Safety
             </Button>
+            <Button
+              className="w-32 gap-1.5"
+              onClick={() => setSelectedTab("verification")}
+              variant={selectedTab === "verification" ? "default" : "ghost"}
+              size={"sm"}
+            >
+              <Icons.Users />
+              Verification
+            </Button>
           </div>
           <div className="w-full">
             {selectedTab === "overview" && <Overview />}
             {selectedTab === "transactions" && <Transactions />}
             {selectedTab === "bets" && <Bets />}
             {selectedTab === "safety" && <Safety />}
+            {selectedTab === "verification" && <Verification />}
           </div>
         </div>
       </div>
