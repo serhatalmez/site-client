@@ -8,7 +8,9 @@ import { ProfileContextProvider } from "@/contexts/ProfileContext";
 
 import Bets from "./components/Bets";
 import Overview from "./components/Overview";
+import Safety from "./components/Safety";
 import Transactions from "./components/Transactions";
+
 const ProfilePage = () => {
   const [selectedTab, setSelectedTab] = useState("overview");
 
@@ -44,11 +46,21 @@ const ProfilePage = () => {
               <Icons.Users />
               Bets
             </Button>
+            <Button
+              className="w-32 gap-1.5"
+              onClick={() => setSelectedTab("safety")}
+              variant={selectedTab === "safety" ? "default" : "ghost"}
+              size={"sm"}
+            >
+              <Icons.Users />
+              User Safety
+            </Button>
           </div>
           <div className="w-full">
             {selectedTab === "overview" && <Overview />}
             {selectedTab === "transactions" && <Transactions />}
             {selectedTab === "bets" && <Bets />}
+            {selectedTab === "safety" && <Safety />}
           </div>
         </div>
       </div>

@@ -259,22 +259,6 @@ const Overview = () => {
                   </Button>
                 </div>
               </div>
-              <div className="flex w-full items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <span className="text-white/50">Take a Break</span>
-                </div>
-                <div className="flex w-1/4 justify-end">
-                  <Button
-                    variant="secondary"
-                    className="w-2/4"
-                    onClick={() => toggleModal(EModalType.SELFBAN, "open")}
-                    // loading={kycLoading}
-                    disabled={level === EKYCLevel.NONE}
-                  >
-                    Apply
-                  </Button>
-                </div>
-              </div>
             </div>
           </div>
         </div>
