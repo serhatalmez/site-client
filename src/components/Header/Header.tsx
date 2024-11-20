@@ -16,7 +16,6 @@ import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
-import { UserProfile } from "../Modals/UserProfile";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
@@ -132,7 +131,7 @@ const Header = () => {
                     <div
                       className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
                       onClick={() => {
-                        toggleModal(EModalType.PROFILE, "open");
+                        navigateTo("/profile", false);
                       }}
                     >
                       <div className="cursor-pointer">
@@ -165,7 +164,6 @@ const Header = () => {
           </div>
         </div>
       </header>
-      <UserProfile />
     </>
   );
 };

@@ -13,7 +13,7 @@ interface IDisplayedTransaction {
   [key: string]: unknown;
 }
 
-const CashierTransactionTable: React.FC = () => {
+const Transactions: React.FC = () => {
   const { cashierTransactions, loading } = useProfileContext();
   const [editedTransactions, setEditedTransactions] = React.useState<
     IDisplayedTransaction[]
@@ -41,7 +41,7 @@ const CashierTransactionTable: React.FC = () => {
   };
 
   return (
-    <div className="size-full px-4">
+    <div className="size-full">
       {loading && <div>Loading...</div>}
       <DataTable
         titles={["Type", "ID", "Amount", "Way", "Time", "Status"]}
@@ -52,4 +52,4 @@ const CashierTransactionTable: React.FC = () => {
   );
 };
 
-export default CashierTransactionTable;
+export default Transactions;

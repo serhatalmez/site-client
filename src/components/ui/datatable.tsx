@@ -76,7 +76,7 @@ export default function DataTable({
           </Button>
         </div>
       )}
-      <div className="flex size-full flex-col justify-between rounded-md border border-gray-17">
+      <div className="flex size-full flex-col justify-between rounded-md border border-gray-secondary bg-gray-main">
         <Table>
           <TableHeader>
             <TableRow>
@@ -112,7 +112,7 @@ export default function DataTable({
           </div>
           <div className="flex items-center space-x-2">
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={goToPreviousPage}
               disabled={currentPage === 1}
@@ -121,7 +121,7 @@ export default function DataTable({
               Previous
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={goToNextPage}
               disabled={currentPage === totalPages}

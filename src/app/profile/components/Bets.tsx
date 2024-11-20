@@ -18,7 +18,7 @@ const getGameIcon = (gameType: string) => {
   }
 };
 
-const GameTransactionTable: React.FC = () => {
+const Bets: React.FC = () => {
   const { gameTransactions, loading } = useProfileContext();
   const [editedTransactions, setEditedTransactions] = React.useState<
     IDisplayedGameBets[]
@@ -59,7 +59,7 @@ const GameTransactionTable: React.FC = () => {
   };
 
   return (
-    <div className="size-full px-4">
+    <div className="size-full">
       {loading && <div>Loading...</div>}
       <DataTable
         titles={["Game", "ID", "Bet", "Result", "Profit", "Time"]}
@@ -70,4 +70,4 @@ const GameTransactionTable: React.FC = () => {
   );
 };
 
-export default GameTransactionTable;
+export default Bets;
