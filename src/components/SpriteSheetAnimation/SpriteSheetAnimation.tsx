@@ -8,6 +8,8 @@ interface SpriteSheetAnimationProps {
   startFrame: number;
   location: string;
   isLooping: boolean;
+  rows: number;
+  columns: number;
 }
 
 const SpriteSheetAnimation = ({
@@ -18,6 +20,8 @@ const SpriteSheetAnimation = ({
   startFrame,
   location,
   isLooping = true,
+  rows,
+  columns,
 }: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
@@ -37,23 +41,30 @@ const SpriteSheetAnimation = ({
 
     const handleImageLoad = () => {
       isImageLoaded = true;
-      const frameWidth = image.width;
-      const frameHeight = image.height / totalFrames;
+
+      const frameWidth = image.width / columns;
+      const frameHeight = image.height / rows;
 
       const drawFrame = () => {
         if (!isImageLoaded || !ctx) return;
 
-        ctx.clearRect(0, 0, frameWidth, frameHeight);
+        const row = Math.floor(currentFrame / columns);
+        const col = currentFrame % columns;
+
+        const scaledWidth = width;
+        const scaledHeight = height;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(
           image,
-          0,
-          frameHeight * currentFrame,
+          col * frameWidth,
+          row * frameHeight,
           frameWidth,
           frameHeight,
-          0,
-          0,
-          width,
-          height,
+          (canvas.width - scaledWidth) / 2,
+          (canvas.height - scaledHeight) / 2,
+          scaledWidth,
+          scaledHeight,
         );
 
         if (currentFrame < totalFrames - 1) {
@@ -88,6 +99,8 @@ const SpriteSheetAnimation = ({
     width,
     height,
     isLooping,
+    rows,
+    columns,
   ]);
 
   return <canvas ref={canvasRef} width={width} height={height} />;

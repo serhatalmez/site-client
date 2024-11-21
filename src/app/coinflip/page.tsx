@@ -1,9 +1,9 @@
 "use client";
 
+import { CoinflipCard } from "@/app/coinflip/components/Card";
 import { Header } from "@/app/coinflip/components/Header";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 
-import { CoinflipCard } from "./components/Card";
 const Coinflip = () => {
   // CT Side (YELLOW) https://csgoempire.com/assets/coin-ct-004-BwH4oBJ8.png
   // T Side (WHITE) https://csgoempire.com/assets/coin-t-004-CQfOgWbU.png
@@ -14,7 +14,9 @@ const Coinflip = () => {
       <Header />
 
       <div className="mt-7">
-        {activeCoinflips[0] && <CoinflipCard coinflip={activeCoinflips[0]} />}
+        {activeCoinflips.map((coinflip) => (
+          <CoinflipCard coinflip={coinflip} key={coinflip.id} />
+        ))}
       </div>
     </div>
   );

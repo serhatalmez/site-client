@@ -34,11 +34,18 @@ const Header = () => {
             </div>
           </div>
           <div className="relative flex flex-col items-start justify-between">
-            <div className="text-lg font-bold text-white">32</div>
+            <div className="text-lg font-bold text-white">
+              {activeCoinflips.length}
+            </div>
             <div className="whitespace-nowrap text-white opacity-80">Games</div>
           </div>
           <div className="relative flex flex-col items-start justify-between">
-            <div className="text-lg font-bold text-white">12</div>
+            <div className="text-lg font-bold text-white">
+              {
+                activeCoinflips.filter((coinflip) => coinflip.users.length < 2)
+                  .length
+              }
+            </div>
             <div className="whitespace-nowrap text-white opacity-80">
               Joinable
             </div>
@@ -46,7 +53,6 @@ const Header = () => {
         </div>
 
         <Button
-          // onClick={placeBet}
           variant={isSiteLoading ? "skeleton" : "default"}
           onClick={() => {
             toggleModal(EModalType.COINFLIP_CREATE, "open");

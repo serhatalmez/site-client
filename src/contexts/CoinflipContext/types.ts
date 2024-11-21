@@ -18,6 +18,7 @@ interface ICoinflipContextProps {
   getCoinflip: (id: string) => Promise<ICoinflip | null>;
   joinCoinflip: (coinflipData: IJoinCoinflip) => Promise<void>;
   callBots: (id: string) => Promise<void>;
+  placeBet: () => Promise<boolean>;
   mode: ECoinflipMode;
   setMode: Dispatch<SetStateAction<ECoinflipMode>>;
   side: ECoinflipSide;

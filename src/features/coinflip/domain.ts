@@ -30,7 +30,7 @@ const joinCoinflip = async (coinflipData: IJoinCoinflip) => {
     .data;
 };
 
-const callBots = async (id: string) => {
+const callBot = async (id: string) => {
   return (
     await api.post<APIResponse<Player[]>>(`/coinflip/call-bots`, {
       id,
@@ -39,7 +39,7 @@ const callBots = async (id: string) => {
 };
 
 export {
-  callBots,
+  callBot,
   createCoinflip,
   getActiveCoinflips,
   getCoinflipWithId,

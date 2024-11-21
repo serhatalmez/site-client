@@ -1,0 +1,66 @@
+.magic-border {
+  position: relative;
+  color: white;
+  --magic-border-color: #222222; /* Default color, can be overridden */
+}
+
+.magic-border::before {
+  content: "";
+  position: absolute;
+  top: calc(4px / -1);
+  left: calc(4px / -1);
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  background: linear-gradient(
+      to right,
+      var(--magic-border-color) 0%,
+      var(--magic-border-color) 100%
+    ),
+    linear-gradient(to top, var(--magic-border-color) 50%, transparent 50%),
+    linear-gradient(to top, var(--magic-border-color) 50%, transparent 50%),
+    linear-gradient(
+      to right,
+      var(--magic-border-color) 0%,
+      var(--magic-border-color) 100%
+    ),
+    linear-gradient(
+      to left,
+      var(--magic-border-color) 0%,
+      var(--magic-border-color) 100%
+    );
+  background-size:
+    100% 4px,
+    4px 200%,
+    4px 200%,
+    0% 4px,
+    0% 4px;
+  background-position:
+    50% 100%,
+    0% 0%,
+    100% 0%,
+    100% 0%,
+    0% 0%;
+  background-repeat: no-repeat, no-repeat;
+  transition:
+    transform 0.4s linear,
+    background-position 0.4s linear,
+    background-size 0.4s linear;
+  transform: scaleX(0) rotate(180deg);
+}
+
+.magic-border:hover::before {
+  background-size:
+    50% 4px,
+    /* Stop the horizontal animation at the center */ 4px 200%,
+    /* Vertical bars */ 4px 200%,
+    27.5% 4px,
+    /* Only grow halfway */ 27.5% 4px;
+  background-position:
+    50% 100%,
+    /* Horizontal animation stops at the center */ 0% 50%,
+    /* Adjust to align vertically */ 100% 50%,
+    75% 0%,
+    /* Adjust to stop halfway horizontally */ 25% 0%;
+  transform: scaleX(0.5) rotate(180deg); /* Scale to half to stop at the middle */
+  transition-delay: 0.2s, 0.4s, 0.6s;
+}

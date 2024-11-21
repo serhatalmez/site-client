@@ -94,6 +94,26 @@ const CoinflipContextProvider = ({
     };
   }, []);
 
+  const placeBet = async () => {
+    const response = await createCoinflipDomain({
+      amount,
+      isPrivate,
+      side,
+      mode: ECoinflipMode.NORMAL,
+    });
+
+    return response.success;
+  };
+
+  useEffect(() => {
+    console.log({
+      mode,
+      side,
+      isPrivate,
+      amount,
+    });
+  }, [mode, side, isPrivate, amount]);
+
   return (
     <CoinflipContext.Provider
       value={{
@@ -111,6 +131,7 @@ const CoinflipContextProvider = ({
         getCoinflip,
         joinCoinflip,
         callBots,
+        placeBet,
       }}
     >
       {children}
