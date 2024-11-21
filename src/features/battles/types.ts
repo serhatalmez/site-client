@@ -1,32 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { EBattlePlayerMode } from "./constants";
 
-interface ICaseSkin {
+interface IBaseItem {
   id: number;
-  ticketStart: number;
-  ticketEnd: number;
-  imageUrl: string;
   name: string;
   price: number;
-  odds: number;
-  rarity: string;
-  color?: string;
+  imageUrl?: string;
+  ticketStart: number;
+  ticketEnd: number;
 }
 
-interface RankCaseApiResponse {
-  totalWin: number;
-  items: Array<{
-    id: number;
-    name: string;
-    price: number;
-    imageUrl: string;
-    ticketStart: number;
-    ticketEnd: number;
-    ticketValue: number;
-  }>;
-}
-
-interface ICase {
+interface IBaseCase {
   id: number;
   name: string;
   imageUrl: string;
@@ -34,6 +18,26 @@ interface ICase {
   type: string;
   createdAt: string;
   updatedAt: string;
+}
+
+interface ICaseSkin extends IBaseItem {
+  odds: number;
+  rarity: string;
+  color?: string;
+}
+
+interface SoloCase {
+  totalWin: number;
+  items: Array<IBaseItem & { ticketValue: number }>;
+}
+
+interface RakeCase {
+  id: string;
+  price: number;
+  items: Omit<IBaseItem, "imageUrl">[];
+}
+
+interface ICase extends IBaseCase {
   skins: ICaseSkin[];
   amount?: number;
   rarity?: string;
@@ -80,6 +84,18 @@ interface ICaseBattleWinners {
   winningTeamUsers: string[];
 }
 
+interface RankCaseResponse {
+  success: boolean;
+  data: {
+    caseInfo: IBaseCase & {
+      isRankCase: boolean;
+      cooldownPeriod: number | null;
+    };
+    timer: string;
+    items: Array<IBaseItem & { odds: number }>;
+  };
+}
+
 export type {
   IBattleUser,
   ICase,
@@ -87,5 +103,9 @@ export type {
   ICaseBattleWinners,
   ICaseSkin,
   ICreateBattleCase,
-  RankCaseApiResponse,
+  SoloCase,
+  RankCaseResponse,
+  RakeCase,
+  IBaseItem,
+  IBaseCase,
 };

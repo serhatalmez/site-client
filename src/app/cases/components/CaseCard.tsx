@@ -21,13 +21,16 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
 
   return (
     <div
-      className="relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary pb-2.5 transition hover:border-gold-main"
+      className="hover:translate-z-0 perspective-1000 group relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary pb-2.5 transition-all duration-300 ease-out hover:border-gold-main hover:shadow-xl"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && handleInspector()}
+      style={{
+        transformStyle: "preserve-3d",
+      }}
     >
       <div
-        className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all hover:rotate-6 hover:scale-105"
+        className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all duration-300 ease-out hover:-translate-y-1 group-hover:scale-105"
         onClick={handleInspector}
       >
         <Image

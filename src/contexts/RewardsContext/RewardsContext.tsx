@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import React, { createContext, useContext } from "react";
@@ -12,10 +11,11 @@ import {
   fetchRankCaseById,
   fetchAllTimeWinsByUserId,
 } from "@/features/reward/domains";
-import type { IRakeCaseInfo, IRankCaseTimer } from "@/features/reward/types";
+import type { IRakeCaseInfo } from "@/features/reward/types";
 import type { APIResponse } from "@/types/api";
 
 import type { IRewardContextType } from "./types";
+import { RankCaseResponse } from "@/features/battles/types";
 
 const RewardContext = createContext<IRewardContextType | null>(null);
 
@@ -27,24 +27,23 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
     return response.data;
   };
 
-  // JOSE_TYPE: (delete the comment and disable rule line after adding the type)
-  const redeemRakeCaseForUser = async (): Promise<APIResponse<any>> => {
+  const redeemRakeCaseForUser = async (): Promise<
+    APIResponse<RankCaseResponse>
+  > => {
     const response = await redeemRakeCase();
     return response.data;
   };
 
   const redeemRankCaseForUser = async (
     caseId: number,
-
-    // JOSE_TYPE: (delete the comment and disable rule line after adding the type)
-  ): Promise<APIResponse<any>> => {
+  ): Promise<APIResponse<RankCaseResponse>> => {
     const response = await redeemRankCase(caseId);
     return response.data;
   };
 
   const fetchRankcaseForUser = async (
     caseId: number,
-  ): Promise<APIResponse<IRankCaseTimer>> => {
+  ): Promise<APIResponse<RankCaseResponse>> => {
     const response = await fetchRankcase(caseId);
     return response.data;
   };

@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import "@/components/Modals/OpenRewardCase/OpenRewardCase.scss";
-
 import Image from "next/image";
 import React, { useEffect, useReducer, useState } from "react";
 
@@ -17,7 +15,8 @@ import type {
   IBattleUser,
   ICase,
   ICaseSkin,
-  RankCaseApiResponse,
+  RankCaseResponse,
+  SoloCase,
 } from "@/features/battles/types";
 
 // Constants
@@ -31,6 +30,7 @@ const ASSETS = {
   getRankCaseImage: (rank: string) =>
     `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${rank.toLowerCase()}-case.png`,
 } as const;
+
 // Types
 type SpinnerState = "PREPARING" | "SPINNING" | "FINISHED";
 
@@ -69,7 +69,6 @@ const formatItemData = (item: any): ICaseSkin => {
   };
 };
 
-// JOSE_TYPE: (delete the comment and disable rule line after adding the type)
 const formatCaseData = (caseData: any): ICase => {
   const items = Array.isArray(caseData.items)
     ? caseData.items.map(formatItemData)
@@ -85,6 +84,32 @@ const formatCaseData = (caseData: any): ICase => {
     updatedAt: new Date().toISOString(),
     skins: items,
     rarity: "rare",
+  };
+};
+
+const formatRankCaseData = (responseData: RankCaseResponse["data"]): ICase => {
+  const { caseInfo, items } = responseData;
+
+  const formattedSkins: ICaseSkin[] = items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    imageUrl: item.imageUrl,
+    price: item.price,
+    ticketStart: item.ticketStart,
+    ticketEnd: item.ticketEnd,
+    odds: item.odds,
+    rarity: "rare",
+  }));
+
+  return {
+    id: caseInfo.id,
+    name: caseInfo.name,
+    imageUrl: caseInfo.imageUrl,
+    price: caseInfo.price,
+    type: caseInfo.type,
+    createdAt: caseInfo.createdAt,
+    updatedAt: caseInfo.updatedAt,
+    skins: formattedSkins,
   };
 };
 
@@ -137,9 +162,8 @@ const caseReducer = (state: CaseState, action: CaseAction): CaseState => {
       return state;
   }
 };
-const formatRankWinningItem = (
-  item: RankCaseApiResponse["items"][0],
-): ICaseSkin => {
+
+const formatRankWinningItem = (item: SoloCase["items"][0]): ICaseSkin => {
   return {
     id: item.id,
     name: item.name,
@@ -147,11 +171,9 @@ const formatRankWinningItem = (
     price: item.price,
     ticketStart: item.ticketStart,
     ticketEnd: item.ticketEnd,
-    // Calculate odds based on ticket range
     odds: parseFloat(
       (((item.ticketEnd - item.ticketStart) / 100000) * 100).toFixed(2),
     ),
-    // You might want to determine rarity based on price or other factors
     rarity: "rare",
   };
 };
@@ -161,16 +183,12 @@ const OpenRewardCase = () => {
     const rankData = data[EModalType.OPEN_REWARD_CASE]?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
   };
+
   const { openedModals, toggleModal, data } = useModalContext();
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
-  const TWENTY_FOUR_HOURS_IN_SECONDS = 24 * 60 * 60;
-  const elapsedSeconds = Math.floor(rakebackTimerMS / 1000);
-  const remainingSeconds = Math.max(
-    0,
-    TWENTY_FOUR_HOURS_IN_SECONDS - elapsedSeconds,
-  );
-  const timeLeftRake = remainingSeconds;
+  const timeLeftRake = Math.max(0, Math.floor(rakebackTimerMS / 1000));
+
   const [state, dispatch] = useReducer(caseReducer, {
     currentRound: -1,
     spinnerState: "PREPARING",
@@ -181,21 +199,26 @@ const OpenRewardCase = () => {
 
   useEffect(() => {
     if (!data[EModalType.OPEN_REWARD_CASE]) return;
+
     dispatch({ type: "RESET_STATE" });
+
     try {
       const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
+      const now = new Date().getTime();
+      const openTime = new Date(responseData.timer).getTime();
+      const timeDiff = Math.max(0, openTime - now);
+
+      setRakeBackTimerMS(timeDiff);
 
       if (data[EModalType.OPEN_REWARD_CASE].rank) {
-        const timer = responseData.time;
-        setRakeBackTimerMS(timer);
-        dispatch({ type: "SET_CASE", payload: responseData });
+        const formattedCase = formatRankCaseData(responseData);
+        dispatch({ type: "SET_CASE", payload: formattedCase });
       } else {
-        const timer = responseData.time;
-        setRakeBackTimerMS(timer);
         const formattedCase = formatCaseData(responseData.rakeCase);
         dispatch({ type: "SET_CASE", payload: formattedCase });
       }
     } catch (err) {
+      console.error("Error formatting case data:", err);
       dispatch({ type: "SET_ERROR", payload: "Error loading case data" });
     }
   }, [data]);
@@ -208,7 +231,6 @@ const OpenRewardCase = () => {
     try {
       const responseData = data[EModalType.OPEN_REWARD_CASE].response.data;
       const response = await redeemRankCaseForUser(responseData.caseInfo.id);
-
       const formattedWinningItem = formatRankWinningItem(
         response.data.items[0],
       );
@@ -238,7 +260,6 @@ const OpenRewardCase = () => {
     try {
       const response = await redeemRakeCaseForUser();
       const { skin } = response.data.redeemedAmount;
-
       const formattedWinningItem = formatItemData(skin);
 
       dispatch({
@@ -257,6 +278,7 @@ const OpenRewardCase = () => {
       dispatch({ type: "SET_LOADING", payload: false });
     }
   };
+
   const mockUser: IBattleUser = {
     id: "0",
     displayName: "a",
@@ -265,97 +287,104 @@ const OpenRewardCase = () => {
     team: 0,
     drops: [],
   } as unknown as IBattleUser;
+
   return (
     <Modal
-      className="scoped-class-modal-open-reward-case"
+      className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[95vw] -translate-x-1/2 -translate-y-1/2 transform md:max-w-[90vw] lg:max-w-[1640px]"
       isOpen={openedModals.OPEN_REWARD_CASE === true}
       onClose={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
       showHeader={false}
     >
-      <div className="rewards-container">
-        <div className="header">
-          <div className="ellipse" />
-          <div className="content">
-            <h2>
-              {data[EModalType.OPEN_REWARD_CASE]?.rank
-                ? data[EModalType.OPEN_REWARD_CASE].rank.toUpperCase()
-                : "RAKEBACK CASE"}
-            </h2>
-            <Image
-              src={getCaseImage()}
-              alt="Rakeback Case"
-              width={200}
-              height={150}
-            />
+      <div className="flex flex-col overflow-hidden lg:flex-row lg:items-stretch">
+        {/* Left Section with Case Display */}
+        <div className="w-full border-b border-zinc-800 lg:w-1/3 lg:border-b-0 lg:border-r">
+          <div className="relative flex min-h-[240px] w-full items-center justify-center overflow-hidden lg:h-full">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
+            <div className="pointer-events-none absolute -left-8 top-0 h-[100%] w-[100%] bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
+
+            <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
+              <h2 className="text-xl text-yellow-400 sm:text-2xl">
+                {data[EModalType.OPEN_REWARD_CASE]?.rank
+                  ? data[EModalType.OPEN_REWARD_CASE].rank.toUpperCase()
+                  : "RAKEBACK CASE"}
+              </h2>
+              <Image
+                src={getCaseImage()}
+                alt="Rakeback Case"
+                width={200}
+                height={150}
+                className="w-40 sm:w-48 lg:w-64"
+              />
+              {state.hasViewedContents && state.spinnerState !== "FINISHED" && (
+                <Button
+                  onClick={
+                    data[EModalType.OPEN_REWARD_CASE]?.rank
+                      ? openRankCase
+                      : openRakebackCase
+                  }
+                  disabled={state.isLoading || timeLeftRake > 0}
+                  className="mt-4 h-10 w-full max-w-[200px] text-sm font-semibold sm:h-11"
+                >
+                  {state.isLoading
+                    ? "OPENING..."
+                    : timeLeftRake > 0
+                      ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
+                          (timeLeftRake % 3600) / 60,
+                        )}M`
+                      : "OPEN CASE"}
+                </Button>
+              )}
+              {state.spinnerState === "FINISHED" && (
+                <Button
+                  onClick={() =>
+                    toggleModal(EModalType.OPEN_REWARD_CASE, "close")
+                  }
+                  className="mt-4 h-10 w-full max-w-[200px] text-sm font-semibold sm:h-11"
+                >
+                  CLOSE
+                </Button>
+              )}
+            </div>
           </div>
-          <div className="gradient-bg" />
         </div>
 
-        {state.error && (
-          <div className="error-message my-2 text-center text-red-500">
-            {state.error}
+        {/* Right Section with Spinner and Items */}
+        <div className="flex flex-1 flex-col overflow-y-auto">
+          {state.error && (
+            <div className="my-2 text-center text-red-500">{state.error}</div>
+          )}
+          {state.crate && (
+            <div className="z-10 flex w-full items-center justify-center bg-black/20 p-2 sm:p-4">
+              <Spinner
+                type="normal"
+                state={state.spinnerState}
+                seat={0}
+                winning_item={state.winningItem}
+                user={mockUser}
+                currentCrate={state.crate}
+                currentRound={state.currentRound}
+                useRoundElapseTime={10000}
+              />
+            </div>
+          )}
+          <span className="block p-3 text-center text-sm text-gray-300 sm:p-4 sm:text-base">
+            {timeLeftRake > 0
+              ? "One of these will be your next reward. Keep betting and coming back."
+              : "You have a chance at unboxing one of the items listed below"}
+          </span>
+          <div className="grid w-full grid-cols-1 gap-2 p-2 sm:grid-cols-2 sm:p-4 lg:grid-cols-3 xl:grid-cols-4">
+            {state.crate?.skins?.map((item: ICaseSkin, index: number) => (
+              <ItemCard key={`${item?.id}-${index}`} item={item} />
+            ))}
           </div>
-        )}
-
-        {state.crate && state.spinnerState === "SPINNING" && (
-          <Spinner
-            type="normal"
-            state={state.spinnerState}
-            seat={0}
-            winning_item={state.winningItem}
-            user={mockUser}
-            currentCrate={state.crate}
-            currentRound={state.currentRound}
-            useRoundElapseTime={10000}
-          />
-        )}
-
-        {state.hasViewedContents && state.spinnerState === "PREPARING" && (
-          <Button
-            type="primary"
-            onClick={
-              data[EModalType.OPEN_REWARD_CASE]?.rank
-                ? openRankCase
-                : openRakebackCase
-            }
-            disabled={state.isLoading || timeLeftRake > 0}
-          >
-            {state.isLoading
-              ? "OPENING..."
-              : timeLeftRake > 0
-                ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
-                    (timeLeftRake % 3600) / 60,
-                  )}M`
-                : "OPEN CASE"}
-          </Button>
-        )}
-
-        {state.spinnerState === "FINISHED" && (
-          <Button
-            type="primary"
-            onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
-          >
-            CLOSE
-          </Button>
-        )}
-
-        {timeLeftRake > 0 ? (
-          <span className="drops-info">
-            One of this will be your next reward. Keep betting and coming back
-            to see it increase.
-          </span>
-        ) : (
-          <span className="drops-info">
-            You have a chance at unboxing one of the items listed below
-          </span>
-        )}
-
-        <div className="drops-holder">
-          {state.crate?.skins.map((item: ICaseSkin | undefined, index: any) => (
-            <ItemCard key={`${item?.id}-${index}`} item={item} />
-          ))}
         </div>
       </div>
+      <Button
+        onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
+        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white sm:right-4 sm:top-4"
+      >
+        &times;
+      </Button>
     </Modal>
   );
 };

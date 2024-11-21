@@ -45,7 +45,7 @@ const Screen = () => {
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [engine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
-  const [showHistory, setShowHistory] = useState(true);
+  const [showHistory, setShowHistory] = useState(false);
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
   const previousBetRef = useRef<IBetResponse | null>(null);
@@ -478,19 +478,18 @@ const Screen = () => {
             </>
           )}
         </div>
-        {showHistory && (
-          <>
-            <div
-              className={twMerge(
-                "relative flex h-full rounded-xl border border-gray-17 bg-dark-secondary p-2 transition-all duration-500",
-                showHistory ? "w-1/3" : "w-0",
-                isSiteLoading && "animate-pulse !bg-skeleton-gray",
-              )}
-            >
-              {!isSiteLoading && <History />}
-            </div>
-          </>
-        )}
+
+        <div
+          className={twMerge(
+            "relative flex h-full overflow-hidden rounded-xl bg-dark-secondary transition-all duration-500",
+            showHistory
+              ? "w-1/3 border border-gray-17 p-2"
+              : "w-0 border-transparent",
+            isSiteLoading && "animate-pulse !bg-skeleton-gray",
+          )}
+        >
+          {!isSiteLoading && <History />}
+        </div>
       </div>
       <Bets placeBet={placeBet} />
     </div>

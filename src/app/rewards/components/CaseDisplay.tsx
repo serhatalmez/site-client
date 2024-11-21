@@ -6,6 +6,7 @@ interface CaseDisplayProps {
   selectedRank: string;
   currentRank: string;
   handleViewRankCase: () => void;
+  handleInspectRankCase: () => void;
   isSelectedRankHigher: (selectedRank: string, currentRank: string) => boolean;
   keys: number;
   allTimeWins: number;
@@ -18,6 +19,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   isSelectedRankHigher,
   keys,
   allTimeWins,
+  handleInspectRankCase,
 }) => {
   return (
     <div className="relative order-1 min-h-[250px] w-full flex-none self-stretch overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] p-6 backdrop-blur">
@@ -72,16 +74,21 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                     ? "secondary"
                     : "gold"
                 }
-                onClick={handleViewRankCase}
+                onClick={
+                  isSelectedRankHigher(selectedRank, currentRank)
+                    ? undefined
+                    : handleViewRankCase
+                }
                 className="w-full sm:w-32"
+                disabled={isSelectedRankHigher(selectedRank, currentRank)}
               >
                 {isSelectedRankHigher(selectedRank, currentRank)
-                  ? "LOCKED"
+                  ? "Level Up to unlock"
                   : "Open rank case"}
               </Button>
               <Button
                 variant="secondary"
-                onClick={handleViewRankCase}
+                onClick={handleInspectRankCase}
                 className="w-full sm:w-auto"
               >
                 <span className="text-white/50">Inspect contents</span>

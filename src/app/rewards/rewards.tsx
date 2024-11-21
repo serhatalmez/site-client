@@ -25,8 +25,6 @@ const Rewards = () => {
   const { me } = useAppContext();
   const {
     fetchRakeCaseForUser,
-    redeemRakeCaseForUser,
-    redeemRankCaseForUser,
     fetchRankcaseForUser,
     fetchKeysForUser,
     fetchRankCaseId,
@@ -124,21 +122,53 @@ const Rewards = () => {
   useEffect(() => {
     handlefetchRakeCaseForUser();
   }, [handlefetchRakeCaseForUser]);
+
   const handleViewRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
-    toggleModal(EModalType.OPEN_REWARD_CASE, "open", { response });
+    toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+      response,
+    });
+  };
+  const handleInspectRakeCase = async () => {
+    const response = await fetchRakeCaseForUser();
+    toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
+      response,
+    });
   };
 
   const handleViewRankCase = async () => {
     if (!isLoadingRankData && currentRankCaseId) {
-      const response = await fetchRankcaseForUser(currentRankCaseId);
-      toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
-        response,
-        rank: selectedRank,
-        keys: currentRankKeys,
-      });
+      try {
+        const response = await fetchRankcaseForUser(currentRankCaseId);
+        // Now we can pass this response directly to the modal
+        toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+          response,
+          rank: selectedRank,
+          keys: currentRankKeys,
+        });
+      } catch (error) {
+        console.error("Error fetching rank case:", error);
+        // Handle error appropriately
+      }
     }
   };
+
+  const handleInspectRankCase = async () => {
+    if (!isLoadingRankData && currentRankCaseId) {
+      try {
+        const response = await fetchRankcaseForUser(currentRankCaseId);
+        // Now we can pass this response directly to the modal
+        toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
+          response,
+          rank: selectedRank,
+          keys: currentRankKeys,
+        });
+      } catch (error) {
+        console.error("Error fetching rank case:", error);
+      }
+    }
+  };
+
   const handleRankSelect = useCallback((level: string) => {
     setSelectedRank(
       level as
@@ -186,11 +216,37 @@ const Rewards = () => {
             </div>
           </div>
         </div>
-        <div className="h-8" />
-        <RakebackSection
-          handleViewRakeCase={handleViewRakeCase}
-          handleOpenRakeCase={handleViewRankCase}
-          value={rakeValue}
+      </div>
+      <div className="h-8" />
+      <RakebackSection
+        handleViewRakeCase={handleInspectRakeCase}
+        handleOpenRakeCase={handleViewRakeCase}
+        value={rakeValue}
+      />
+      <InfoDivider />
+
+      <RankLevels
+        selectedRank={selectedRank}
+        onRankSelect={handleRankSelect}
+        levels={levels}
+      />
+      <div className="h-8" />
+
+      <CaseDisplay
+        selectedRank={selectedRank}
+        currentRank={currentRank}
+        handleViewRankCase={handleViewRankCase}
+        handleInspectRankCase={handleInspectRankCase}
+        isSelectedRankHigher={isSelectedRankHigher}
+        keys={currentRankKeys}
+        allTimeWins={allTimeWins}
+      />
+
+      <div className="mt-5 rounded-lg p-3">
+        <ProgressBar
+          progress={progressRank}
+          currentRank={currentRank}
+          nextRank={nextRank}
         />
         <InfoDivider />
 

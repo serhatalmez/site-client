@@ -41,10 +41,14 @@ import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
+import logout from "../assets/icons/logout.svg";
+import cases from "../assets/icons/cases.svg";
+import left_arrow from "../assets/icons/left_arrow.svg";
 const Icons = {
+  LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,
   CaseIcon: case_icon,
+  Cases: cases,
   AffiliateRewards: affiliate_rewards,
   GetStarted: get_started,
   Tickets: tickets,
