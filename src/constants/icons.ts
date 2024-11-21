@@ -8,6 +8,7 @@ import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
 import case_icon from "../assets/icons/case_icon.svg";
+import cases from "../assets/icons/cases.svg";
 import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
@@ -24,6 +25,7 @@ import get_started from "../assets/icons/get_started.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
+import left_arrow from "../assets/icons/left_arrow.svg";
 import link from "../assets/icons/link_white.svg";
 import logo_gradient from "../assets/icons/logo_gradient.svg";
 import logout from "../assets/icons/logout.svg";
@@ -41,9 +43,7 @@ import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-import logout from "../assets/icons/logout.svg";
-import cases from "../assets/icons/cases.svg";
-import left_arrow from "../assets/icons/left_arrow.svg";
+
 const Icons = {
   LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,
