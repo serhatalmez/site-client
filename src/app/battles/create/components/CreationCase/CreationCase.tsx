@@ -31,12 +31,12 @@ const CreationCase = ({
   };
 
   return (
-    <div className="relative flex h-[270px] w-full flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition md:w-[210px]">
+    <div className="relative z-10 flex h-[270px] w-full flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition md:w-[210px]">
       {amount > 0 && (
         <Button
           variant="secondary"
           size="sm-icon"
-          className="absolute right-2 top-2 z-20"
+          className="absolute z-20 right-2 top-2"
           onClick={removeCase}
         >
           <XIcon />
@@ -49,7 +49,7 @@ const CreationCase = ({
         }}
       >
         <Image
-          className="z-1 absolute"
+          className="absolute z-1"
           src={_case.imageUrl}
           alt={_case.name}
           width={240}
@@ -67,7 +67,7 @@ const CreationCase = ({
         </span>
       </div>
 
-      <div className="relative bottom-0 flex h-12 items-center justify-center pb-4">
+      <div className="relative bottom-0 flex items-center justify-center h-12 pb-4">
         {amount === undefined || amount <= 0 ? (
           <Button
             variant="secondary"
@@ -82,7 +82,7 @@ const CreationCase = ({
             Add Case
           </Button>
         ) : (
-          <div className="flex rounded-md border border-gray-17 p-1">
+          <div className="flex p-1 border rounded-md border-gray-17">
             <Button
               variant="secondary"
               size="sm-icon"

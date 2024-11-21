@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 // import "@/app/battles/components/Tile/BattleTile.scss";
 import { Cases } from "@/app/battles/components/Cases";
 import Loader from "@/app/battles/components/Loader/Loader";
-import ChipsIcon from "@/assets/icons/coin.svg";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { EBattlePlayerMode } from "@/features/battles/constants";
-import type { ICaseBattle } from "@/features/battles/types";
+import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
+import { commafy } from "@/utils/commafy";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
   const { getServerTime } = useAppContext();
@@ -69,62 +69,77 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     return () => clearInterval(interval);
   }, [battle]);
 
+  const formatedUsers = useMemo(() => {
+    const filledUsers = Array.from(
+      { length: newSlots },
+      (_, index) =>
+        users.find((user) => user.seat === index) || {
+          id: `empty-${index}`,
+          seat: index,
+        },
+    ) as IBattleUser[];
+
+    return filledUsers;
+  }, [users, newSlots]);
+
   return (
-    <div className="relative mb-3 grid h-[120px] w-full grid-cols-[0.8fr_1.1fr_0.9fr] items-center rounded-lg bg-dark-secondary p-3">
-      <div className="flex h-full items-center justify-start gap-2">
-        {Array.from({ length: newSlots }).map((_, index) => {
-          const user = users[index];
-          return (
-            <div
-              className="flex items-center gap-2"
-              key={`battle-${battle.id}-avatar-${index}`}
-            >
-              {index > 0 && <Icons.Battles className="w-3.5 text-primary" />}
-              {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
-              <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
-                {user ? (
-                  user.id.includes("bot") ? (
-                    <div>BOT</div>
-                  ) : (
-                    <Image
-                      src={user.avatar}
-                      alt="Avatar"
-                      className="rounded-md border border-gold-main"
-                      width={40}
-                      height={40}
-                    />
-                  )
-                ) : (
-                  <Loader type="list" />
-                )}
-              </div>
+    <div className="relative mb-3 grid h-[120px] w-full grid-cols-[0.8fr_1.1fr_0.9fr] items-center rounded-lg border border-gray-17 bg-dark-secondary px-6">
+      <div className="flex items-center justify-start h-full gap-2">
+        {formatedUsers.map((user, index) => (
+          <div
+            className="flex items-center gap-2"
+            key={`battle-${battle.id}-avatar-${index}`}
+          >
+            {index > 0 && battle.playerMode !== EBattlePlayerMode.TWO_V_TWO ? (
+              <Icons.Battles className="w-3.5 text-primary" />
+            ) : (
+              index === 2 && <Icons.Battles className="w-3.5 text-primary" />
+            )}
+            {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
+            <div className="flex items-center justify-center overflow-hidden rounded-md size-10">
+              {!user.id.includes("empty") ? (
+                <Image
+                  src={
+                    user.avatar
+                      ? user.avatar
+                      : `/assets/v2/battle/bot-${index}.webp`
+                  }
+                  alt="Avatar"
+                  className="border rounded-md border-gold-main"
+                  width={40}
+                  height={40}
+                />
+              ) : (
+                <Loader type="list" />
+              )}
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
-      <div className="cases">
+      <div className="flex w-full">
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
       <div className="flex items-center justify-between gap-3">
-        <div className="cost">
-          <span>
-            <ChipsIcon />
-            <span className="gradient-primary">{battle.joinCost}</span>
+        <div className="flex flex-col items-center gap-2 uppercase text-white/50">
+          <span className="flex items-center justify-center gap-2 font-semibold text-left text-primary">
+            {/* <ChipsIcon className=""/> */}
+            <Icons.Coin className="size-4.5 text-primary" />
+            <span>{commafy(battle.joinCost)}</span>
           </span>
-          <span>join cost</span>
+          <span className="font-bold">join cost</span>
         </div>
 
         <Link href={`/battles/${battle.id}`}>
           <Button
-            className="h-8 w-20"
+            className="h-9 w-[114px]"
             variant={isRunning ? "secondary" : "default"}
             shadows={isRunning ? "gold" : "default"}
           >
-            {isRunning ? "Join" : "View"}
+            {isRunning ? "Join Battle" : "View Battle"}
           </Button>
         </Link>
       </div>
-      <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
+      <div className="absolute flex items-center justify-center gap-2 text-xs text-white capitalize left-3 top-3">
         <Icons.Battles className="size-3 text-primary" />
         {battle.mode.toLocaleLowerCase()}
       </div>

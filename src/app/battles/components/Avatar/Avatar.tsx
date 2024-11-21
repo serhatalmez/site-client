@@ -22,7 +22,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                     : `/assets/v2/battle/bot-${seat}.webp`
                 }
                 alt="Avatar"
-                className="size-10 rounded-full"
+                className="rounded-full size-10"
                 width={48}
                 height={48}
               />

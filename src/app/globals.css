@@ -157,6 +157,125 @@ input[type="number"] {
   }
 }
 
+
+
+.gold-spin {
+  width: 240px; /* Keep original width for sprite sheet */
+  height: 240px;
+  background-image: url("https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/gold-spin-transition.webp");
+  background-repeat: no-repeat;
+  background-position: top left;
+  animation: gold-transition 2.5s steps(1);
+  transform: scale(0.72); /* 172/240 ≈ 0.72 to fit container while preserving aspect ratio */
+  transform-origin: center;
+}
+
+
+@keyframes gold-transition {
+  0% { background-position: 0 0; }
+  1% { background-position: -240px 0; }
+  2% { background-position: -480px 0; }
+  3% { background-position: -720px 0; }
+  4% { background-position: -960px 0; }
+  5% { background-position: -1200px 0; }
+  6% { background-position: -1440px 0; }
+  7% { background-position: -1680px 0; }
+  8% { background-position: -1920px 0; }
+  9% { background-position: -2160px 0; }
+  10% { background-position: 0 -240px; }
+  11% { background-position: -240px -240px; }
+  12% { background-position: -480px -240px; }
+  13% { background-position: -720px -240px; }
+  14% { background-position: -960px -240px; }
+  15% { background-position: -1200px -240px; }
+  16% { background-position: -1440px -240px; }
+  17% { background-position: -1680px -240px; }
+  18% { background-position: -1920px -240px; }
+  19% { background-position: -2160px -240px; }
+  20% { background-position: 0 -480px; }
+  21% { background-position: -240px -480px; }
+  22% { background-position: -480px -480px; }
+  23% { background-position: -720px -480px; }
+  24% { background-position: -960px -480px; }
+  25% { background-position: -1200px -480px; }
+  26% { background-position: -1440px -480px; }
+  27% { background-position: -1680px -480px; }
+  28% { background-position: -1920px -480px; }
+  29% { background-position: -2160px -480px; }
+  30% { background-position: 0 -720px; }
+  31% { background-position: -240px -720px; }
+  32% { background-position: -480px -720px; }
+  33% { background-position: -720px -720px; }
+  34% { background-position: -960px -720px; }
+  35% { background-position: -1200px -720px; }
+  36% { background-position: -1440px -720px; }
+  37% { background-position: -1680px -720px; }
+  38% { background-position: -1920px -720px; }
+  39% { background-position: -2160px -720px; }
+  40% { background-position: 0 -960px; }
+  41% { background-position: -240px -960px; }
+  42% { background-position: -480px -960px; }
+  43% { background-position: -720px -960px; }
+  44% { background-position: -960px -960px; }
+  45% { background-position: -1200px -960px; }
+  46% { background-position: -1440px -960px; }
+  47% { background-position: -1680px -960px; }
+  48% { background-position: -1920px -960px; }
+  49% { background-position: -2160px -960px; }
+  50% { background-position: 0 -1200px; }
+  51% { background-position: -240px -1200px; }
+  52% { background-position: -480px -1200px; }
+  53% { background-position: -720px -1200px; }
+  54% { background-position: -960px -1200px; }
+  55% { background-position: -1200px -1200px; }
+  56% { background-position: -1440px -1200px; }
+  57% { background-position: -1680px -1200px; }
+  58% { background-position: -1920px -1200px; }
+  59% { background-position: -2160px -1200px; }
+  60% { background-position: 0 -1440px; }
+  61% { background-position: -240px -1440px; }
+  62% { background-position: -480px -1440px; }
+  63% { background-position: -720px -1440px; }
+  64% { background-position: -960px -1440px; }
+  65% { background-position: -1200px -1440px; }
+  66% { background-position: -1440px -1440px; }
+  67% { background-position: -1680px -1440px; }
+  68% { background-position: -1920px -1440px; }
+  69% { background-position: -2160px -1440px; }
+  70% { background-position: 0 -1680px; }
+  71% { background-position: -240px -1680px; }
+  72% { background-position: -480px -1680px; }
+  73% { background-position: -720px -1680px; }
+  74% { background-position: -960px -1680px; }
+  75% { background-position: -1200px -1680px; }
+  76% { background-position: -1440px -1680px; }
+  77% { background-position: -1680px -1680px; }
+  78% { background-position: -1920px -1680px; }
+  79% { background-position: -2160px -1680px; }
+  80% { background-position: 0 -1920px; }
+  81% { background-position: -240px -1920px; }
+  82% { background-position: -480px -1920px; }
+  83% { background-position: -720px -1920px; }
+  84% { background-position: -960px -1920px; }
+  85% { background-position: -1200px -1920px; }
+  86% { background-position: -1440px -1920px; }
+  87% { background-position: -1680px -1920px; }
+  88% { background-position: -1920px -1920px; }
+  89% { background-position: -2160px -1920px; }
+  90% { background-position: 0 -2160px; }
+  91% { background-position: -240px -2160px; }
+  92% { background-position: -480px -2160px; }
+  93% { background-position: -720px -2160px; }
+  94% { background-position: -960px -2160px; }
+  95% { background-position: -1200px -2160px; }
+  96% { background-position: -1440px -2160px; }
+  97% { background-position: -1680px -2160px; }
+  98% { background-position: -1920px -2160px; }
+  99% { background-position: -2160px -2160px; }
+  100% { background-position: 0 0; }
+}
+
+
 .main-padding {
   max-width: 1024px;
 }
