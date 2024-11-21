@@ -8,7 +8,7 @@ import { SpriteSheetAnimation } from "@/components/SpriteSheetAnimation";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
-import { ECoinflipSide } from "@/features/coinflip/constants";
+import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import { callBot, joinCoinflip } from "@/features/coinflip/domain";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { commafy } from "@/utils/commafy";
@@ -93,8 +93,10 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     (user) => user.side === ECoinflipSide.WHITE,
   );
 
-  const isPlaying = coinflip.state === "PLAYING" && coinflip.publicSeed;
+  const isPlaying =
+    coinflip.state !== ECoinflipState.PREPARING && Boolean(coinflip.publicSeed);
 
+  console.log(isPlaying);
   return (
     <div className="relative flex h-[205px] w-[330px] items-center justify-between rounded-xl border border-gray-17 bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
       <div
@@ -119,7 +121,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       </div>
 
       {coinflip.eosBlockId !== null && !isPlaying && (
-        <div className="await-eos-animation absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
+        <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{coinflip.eosBlockId}</span>
@@ -128,13 +130,13 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       )}
 
       {isPlaying && (
-        <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+        <div className="absolute left-1/2 top-1/2 z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
           <SpriteSheetAnimation
             frameDuration={20}
             height={248}
             location="https://cdn.discordapp.com/attachments/1265632297269329970/1309207410014949396/cf_gold_gold.webp?ex=6740bdea&is=673f6c6a&hm=db6a75388c8399bb9aef5a47e22ac3f7a0ad42832094ae5882cd4a56c5ca246d&"
             startFrame={0}
-            totalFrames={121}
+            totalFrames={110}
             width={248}
             isLooping={false}
             rows={10}
@@ -142,12 +144,6 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
           />
         </div>
       )}
-
-      {/* {isPlaying && (
-        <div className="absolute inset-0 flex items-center justify-center">
-          <CountdownTimer time={5} onEnd={() => setIsFlipping(true)} />
-        </div>
-      )} */}
     </div>
   );
 };

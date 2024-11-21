@@ -11,20 +11,5 @@
 }
 
 .blur-animation {
-  animation: dynamicBlur 1275ms ease-in-out forwards;
-}
-
-@keyframes fadeInPop {
-  0% {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.await-eos-animation {
-  animation: fadeInPop 300ms ease-out forwards;
+  animation: dynamicBlur 1500ms ease-in-out forwards;
 }

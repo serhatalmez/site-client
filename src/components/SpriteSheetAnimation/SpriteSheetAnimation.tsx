@@ -48,23 +48,21 @@ const SpriteSheetAnimation = ({
       const drawFrame = () => {
         if (!isImageLoaded || !ctx) return;
 
-        const row = Math.floor(currentFrame / columns);
-        const col = currentFrame % columns;
+        const row = Math.floor((currentFrame - 1) / columns);
+        const col = (currentFrame - 1) % columns;
 
-        const scaledWidth = width;
-        const scaledHeight = height;
+        ctx.clearRect(0, 0, width, height);
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(
           image,
           col * frameWidth,
           row * frameHeight,
           frameWidth,
           frameHeight,
-          (canvas.width - scaledWidth) / 2,
-          (canvas.height - scaledHeight) / 2,
-          scaledWidth,
-          scaledHeight,
+          (canvas.width - width) / 2,
+          (canvas.height - height) / 2,
+          width,
+          height,
         );
 
         if (currentFrame < totalFrames - 1) {
