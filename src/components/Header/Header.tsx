@@ -11,6 +11,7 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import type { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
@@ -20,6 +21,7 @@ import { Box } from "../Box";
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
   const { me, isMobile } = useAppContext();
+  const { setTabVisible, tabVisible } = useNotificationContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
@@ -124,7 +126,13 @@ const Header = () => {
             <div className="flex items-center gap-2.5 rounded-md">
               {me ? (
                 <>
-                  <Button variant="secondary" className="px-3">
+                  <Button
+                    variant="secondary"
+                    className="px-3"
+                    onClick={() => {
+                      setTabVisible(!tabVisible);
+                    }}
+                  >
                     <Icons.Bell />
                   </Button>
                   <div className="flex w-full items-center justify-between">

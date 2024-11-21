@@ -4,9 +4,10 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import type {
-  INotification,
-  INotificationContextProps,
+import {
+  type INotification,
+  type INotificationContextProps,
+  NotificationType,
 } from "@/contexts/NotificationContext/types";
 
 const NotificationContext = createContext<INotificationContextProps | null>(
@@ -17,7 +18,7 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [notifications, setNotifications] = useState<INotification[]>([]);
-
+  const [tabVisible, setTabVisible] = useState(false);
   useEffect(() => {
     const fetchData = async () => {
       // Fetch data from the server
@@ -25,29 +26,9 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
       setNotifications([
         {
           id: "1",
-          message: "This is a success message",
-          type: "success",
-          read: false,
-          timestamp: Date.now(),
-        },
-        {
-          id: "2",
-          message: "This is an error message",
-          type: "error",
-          read: false,
-          timestamp: Date.now(),
-        },
-        {
-          id: "3",
-          message: "This is a warning message",
-          type: "warning",
-          read: false,
-          timestamp: Date.now(),
-        },
-        {
-          id: "4",
-          message: "This is an info message",
-          type: "info",
+          title: "Default Notification",
+          message: "This is a unread default message",
+          type: NotificationType.DEFAULT,
           read: false,
           timestamp: Date.now(),
         },
@@ -61,6 +42,9 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
     <NotificationContext.Provider
       value={{
         notifications,
+        setNotifications,
+        tabVisible,
+        setTabVisible,
       }}
     >
       {children}

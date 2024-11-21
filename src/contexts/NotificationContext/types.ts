@@ -1,13 +1,23 @@
 interface INotification {
   id: string;
+  title: string;
   message: string;
-  type: "error" | "success" | "warning" | "info";
+  type: NotificationType;
   read: boolean;
   timestamp: number;
 }
 
-interface INotificationContextProps {
-  notifications: INotification[];
+enum NotificationType {
+  DEFAULT = "default",
+  DEPOSIT = "deposit",
+  WITHDRAW = "withdraw",
 }
 
-export type { INotification, INotificationContextProps };
+interface INotificationContextProps {
+  notifications: INotification[];
+  setNotifications: (notifications: INotification[]) => void;
+  tabVisible: boolean;
+  setTabVisible: (tabVisible: boolean) => void;
+}
+
+export { type INotification, type INotificationContextProps, NotificationType };
