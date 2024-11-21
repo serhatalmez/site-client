@@ -14,11 +14,12 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-
 import { Button } from "../ui/button";
-// Menu items
+import { EventCard } from "../ui/eventCard";
+
 const items = [
   {
     title: "Roulette",
@@ -39,6 +40,11 @@ const items = [
     title: "Battles",
     url: "/battles",
     icon: Icons.Battles,
+  },
+  {
+    title: "Cases",
+    url: "/cases",
+    icon: Icons.Cases,
   },
 ];
 
@@ -67,6 +73,8 @@ export function AppSidebar() {
     setActiveURL(window.location.pathname);
   }, []);
 
+  const [activeView, setActiveView] = useState("games");
+
   return (
     <SidebarProvider>
       <Sidebar
@@ -81,17 +89,28 @@ export function AppSidebar() {
           <SidebarTrigger />
           <div className="flex w-full justify-between gap-1.5">
             <Button
-              className="w-full"
-              shadows="gold"
-              variant="sprite"
-              size={"sm"}
+              className={twMerge(
+                "w-full",
+                activeView === "games"
+                  ? "shadows-gold"
+                  : "hover:bg-gray-secondary/40",
+              )}
+              variant={activeView === "games" ? "sprite" : "secondary"}
+              size="sm"
+              onClick={() => setActiveView("games")}
             >
               Games
             </Button>
             <Button
-              className="w-full hover:bg-gray-secondary/40"
-              variant="secondary"
-              size={"sm"}
+              className={twMerge(
+                "w-full",
+                activeView === "events"
+                  ? "shadows-gold"
+                  : "hover:bg-gray-secondary/40",
+              )}
+              variant={activeView === "events" ? "sprite" : "secondary"}
+              size="sm"
+              onClick={() => setActiveView("events")}
             >
               Events
             </Button>
@@ -99,50 +118,63 @@ export function AppSidebar() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            {/* <SidebarMenu className="flex flex-row items-center">
-              <LevelArea level={1} size={"sidebar"} className="w-full" />
-              <span className="!w-auto">dog;a</span>
-            </SidebarMenu>
+            {activeView === "games" && (
+              <>
+                <SidebarMenu>
+                  {items.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton
+                        isActive={item.url === activeURL}
+                        asChild
+                        size="lg"
+                      >
+                        <a href={item.url}>
+                          <item.icon />
+                          <span>{item.title}</span>
+                        </a>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
 
-            <SidebarSeparator className="my-4" /> */}
+                <SidebarSeparator className="my-4" />
 
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    isActive={item.url === activeURL}
-                    asChild
-                    size="lg"
-                  >
-                    <a href={item.url}>
-                      <item.icon />
+                <SidebarMenu>
+                  {divided_items.map((item) => (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton
+                        isActive={item.url === activeURL}
+                        asChild
+                        size="lg"
+                      >
+                        <a href={item.url}>
+                          <item.icon />
+                          <span>{item.title}</span>
+                        </a>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </>
+            )}
 
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-
-            <SidebarSeparator className="my-4" />
-
-            <SidebarMenu>
-              {divided_items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={item.url === activeURL}
-                    size="lg"
-                  >
-                    <a href={item.url}>
-                      <item.icon />
-
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+            {activeView === "events" && (
+              <div className="hidden group-data-[state=expanded]:block">
+                <span className="px-2 py-1 text-sm text-white">Events</span>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <EventCard
+                      event={{
+                        title: "Goldrush",
+                        description: "Figma designer is stupid as fuck",
+                        endDate: "31/12/2024",
+                      }}
+                    />
+                  </SidebarMenuItem>
+                  {/* Add more EventCards here as needed */}
+                </SidebarMenu>
+              </div>
+            )}
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>

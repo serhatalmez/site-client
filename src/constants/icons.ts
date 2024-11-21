@@ -45,6 +45,7 @@ import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 
 const Icons = {
+  Clock: clock,
   LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,
   CaseIcon: case_icon,
@@ -86,7 +87,6 @@ const Icons = {
   SpinnerSelector: spinner_selector,
   BattleTileIcon: battle_tile_icon,
   Logout: logout,
-  Clock: clock,
   Eye: eye,
   Users: users,
   Rank: rank,
