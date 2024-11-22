@@ -1,16 +1,21 @@
 "use client";
 
-import "@/components/Modals/Crypto/Crypto.scss";
-
 import Image from "next/image";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+
+enum EWithdrawSpeed {
+  FAST = "FAST",
+  NORMAL = "NORMAL",
+  SLOW = "SLOW",
+}
 
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -19,7 +24,9 @@ const Crypto = () => {
   const rate = data.CRYPTO?.method?.coinData?.coinPrice || 1;
 
   const [coinAmount, setCoinAmount] = useState<number>(0);
-
+  const [withdrawSpeed, setWithdrawSpeed] = useState<EWithdrawSpeed>(
+    EWithdrawSpeed.NORMAL,
+  );
   const [withdrawAddress, setWithdrawAddress] = useState<string>("");
 
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,177 +58,236 @@ const Crypto = () => {
 
   return (
     <Modal
-      className="scoped-class-modal-enable-crypto"
+      className="flex !max-w-2xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-05"
       isOpen={openedModals.CRYPTO === true}
       onClose={() => toggleModal(EModalType.CRYPTO, "close")}
       showHeader={false}
     >
-      <div className="crypto-modal-content">
-        <div className="crypto-header">
-          <div className="icon-wrapper">
+      <div className="flex size-full flex-col gap-3 py-4">
+        <div className="flex items-center justify-between px-4">
+          <div className="flex items-center gap-2">
             <Image
               src={
-                data.CRYPTO?.method?.icon ||
+                `${data.CRYPTO?.method?.icon}` ||
                 "/assets/img/modal/cashier/wallet.png"
               }
-              alt="Provider Icon"
-              width={32}
-              height={36}
+              alt="Chips Icon"
+              width={30}
+              height={12}
             />
-            <span>
-              {data.CRYPTO?.type} {data.CRYPTO?.method?.name}
+            <span className="font-bold capitalize">
+              {data.CRYPTO?.type.toLowerCase()} {data.CRYPTO?.method?.name}
             </span>
           </div>
-          <div className="header-buttons">
+          <div className="flex gap-2 rounded-lg border border-gray-main bg-dark-main p-1">
             <Button
-              className="close-mark"
+              variant="outline"
+              size="sm-icon"
               onClick={() => toggleModal(EModalType.CRYPTO, "close")}
             >
-              <Image
-                src="/assets/img/modal/cashier/crypto/close-mark.svg"
-                alt=""
-                width={14}
-                height={14}
-              />
+              <span className="text-white">
+                <Icons.Logout />
+              </span>
             </Button>
           </div>
         </div>
+        <div className="h-px w-full px-4">
+          <div className="size-full bg-gray-light"></div>
+        </div>
         {data.CRYPTO?.type === "DEPOSIT" && (
-          <div className="crypto-deposit">
-            <div className="crypto-qr-wrapper">
+          <div className="flex h-36 w-full gap-4 px-4">
+            <div className="flex min-h-36 min-w-36 items-center justify-center bg-transparent">
               <Image
                 src={
                   data.CRYPTO?.cryptoAddress?.qrCode ||
                   "/assets/img/modal/cashier/crypto/qr-code.png"
                 }
                 alt="QR Code"
-                width={150}
-                height={150}
+                width={144}
+                height={144}
               />
             </div>
-            <div className="crypto-deposit-content">
-              <div className="address-wrapper">
-                <div className="crypto-input-wrapper">
-                  <span className="crypto-address-text">
-                    {data.CRYPTO?.cryptoAddress?.address}
-                  </span>
-                </div>
-                <Button
-                  className="copy-deposit-address"
-                  onClick={() =>
-                    navigator.clipboard.writeText(
-                      data.CRYPTO?.cryptoAddress?.address || "",
-                    )
-                  }
-                >
-                  <span>COPY</span>
-                </Button>
-              </div>
-              <span className="wallet-description">
-                Only send {data.CRYPTO?.method?.name} to the address above. 3
-                confirmation required
-              </span>
-              <div className="conversion-rate-wrapper">
-                <div className="conversion-chips">
-                  <Image
-                    src="/assets/img/app/coin.svg"
-                    alt="Chips"
-                    width={16}
-                    height={16}
-                  />
+            <div className="flex size-full flex-col justify-between">
+              <div className="flex flex-col gap-1">
+                <span>Deposit Address</span>
+                <div className="flex items-center gap-2">
                   <input
-                    type="number"
-                    color="#9999BB"
-                    value={coinAmount}
-                    onChange={onCoinAmountChange}
+                    type="text"
+                    className="w-full rounded-md border border-gray-main bg-dark-main p-2 text-sm text-white/50"
+                    value={data.CRYPTO?.cryptoAddress?.address}
+                    readOnly
                   />
-                </div>
-                <span>=</span>
-                <div className="conversion-chips">
-                  <Image
-                    src={
-                      data.CRYPTO?.method?.icon ||
-                      "/assets/img/modal/cashier/wallet.png"
+                  <Button
+                    variant="secondary"
+                    className="border border-gray-17 bg-gray-main px-4 font-normal"
+                    onClick={() =>
+                      navigator.clipboard.writeText(
+                        data.CRYPTO?.cryptoAddress?.address || "",
+                      )
                     }
-                    alt="Chips"
-                    width={16}
-                    height={16}
-                  />
-                  <span>{coinAmount}</span>
+                  >
+                    <span className="text-white/50">Copy</span>
+                  </Button>
+                </div>
+                <span className="text-xs text-white/50">
+                  Only send {data.CRYPTO?.method?.name} to this address.
+                </span>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="flex w-1/2 items-center gap-4">
+                  <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2">
+                    <div className="text-xl">
+                      <Icons.Coin />
+                    </div>
+                    <input
+                      value={coinAmount}
+                      onChange={onCoinAmountChange}
+                      type="number"
+                      className="w-full bg-transparent text-xs text-white"
+                      placeholder="0.00"
+                    />
+                  </div>
+                  <div className="text-white">=</div>
+                  <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2.5">
+                    <div className="min-w-1/3 text-xl">
+                      <Image
+                        src={
+                          data.CRYPTO?.method?.icon ||
+                          "/assets/img/modal/cashier/wallet.png"
+                        }
+                        alt="Chips"
+                        width={16}
+                        height={16}
+                      />
+                    </div>
+                    <span className="text-xs">
+                      {isNaN(coinAmount / rate)
+                        ? 0
+                        : (coinAmount / rate).toFixed(5)}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         )}
         {data.CRYPTO?.type === "WITHDRAW" && (
-          <div className="crypto-withdraw">
-            <div className="crypto-withdraw-content">
-              <div className="address-wrapper">
-                <div className="crypto-input-wrapper">
-                  <input
-                    type="text"
-                    placeholder={`Paste ${data.CRYPTO?.method?.name} address to withdraw...`}
-                    value={withdrawAddress}
-                    onChange={(e) => setWithdrawAddress(e.target.value)}
-                  />
-                </div>
+          <div className="flex w-full flex-col gap-5 px-4 text-sm">
+            <div className="flex flex-col gap-2">
+              <div>Withdraw Address</div>
+              <div className="flex w-full items-center gap-4">
+                <input
+                  type="text"
+                  className="w-full rounded-md border border-gray-main bg-dark-main p-2 text-sm text-white/50 placeholder:text-white/50"
+                  value={withdrawAddress}
+                  placeholder={`Paste ${data.CRYPTO?.method?.name} address to withdraw...`}
+                  onChange={(e) => setWithdrawAddress(e.target.value)}
+                />
                 <Button
-                  type="primary"
-                  className="withdraw-button"
+                  className="h-full p-2 px-4 font-normal"
                   onClick={handleWithdraw}
                 >
-                  <span>WITHDRAW</span>
+                  Withdraw
                 </Button>
               </div>
-              <span className="wallet-description">
+              <span className="w-4/5 text-xs text-white/50">
                 The value subtracted from your balance may vary between now and
                 the time we process your withdrawal
               </span>
-              <span className="wallet-title">Withdrawal Amount</span>
-              <div className="conversion-rate-wrapper">
-                <div
-                  className="conversion-chips"
-                  style={{
-                    width: "35%",
-                  }}
-                >
-                  <Image
-                    src="/assets/img/app/coin.svg"
-                    alt="Chips"
-                    width={16}
-                    height={16}
-                  />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="flex w-full items-center gap-1">
+                <span>Withdrawal Amount</span>
+
+                {data.CRYPTO?.method?.coinData?.networkFee && (
+                  <div>
+                    <span className="text-xs text-white/50">
+                      (Est. Network Fee: $
+                      {data.CRYPTO?.method?.coinData?.networkFee || 0})
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className="flex w-2/5 items-center gap-4">
+                <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2">
+                  <div className="text-xl">
+                    <Icons.Coin />
+                  </div>
                   <input
-                    type="number"
-                    color="#9999BB"
                     value={coinAmount}
                     onChange={onCoinAmountChange}
-                    max={data.CRYPTO?.method?.maxAmount?.onWithdraw}
-                    min={data.CRYPTO?.method?.minAmount?.onWithdraw}
+                    type="number"
+                    className="w-full bg-transparent text-xs text-white"
+                    placeholder="0.00"
                   />
                 </div>
-                <span>=</span>
-                <div className="conversion-chips">
-                  <Image
-                    src={
-                      data.CRYPTO?.method?.icon ||
-                      "/assets/img/modal/cashier/wallet.png"
-                    }
-                    alt="Chips"
-                    width={16}
-                    height={16}
-                  />
-                  <span>{coinAmount / rate}</span>
-                </div>
-              </div>
-              {data.CRYPTO?.method?.coinData?.networkFee && (
-                <div className="withdraw-speeds-wrapper">
-                  <span>
-                    Est. Network Fee: $
-                    {data.CRYPTO?.method?.coinData?.networkFee || 0}
+                <div className="text-white">=</div>
+                <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2.5">
+                  <div className="min-w-1/3 text-xl">
+                    <Image
+                      src={
+                        data.CRYPTO?.method?.icon ||
+                        "/assets/img/modal/cashier/wallet.png"
+                      }
+                      alt="Chips"
+                      width={16}
+                      height={16}
+                    />
+                  </div>
+                  <span className="text-xs">
+                    {isNaN(coinAmount / rate)
+                      ? 0
+                      : (coinAmount / rate).toFixed(5)}
                   </span>
                 </div>
-              )}
+              </div>
+              <div className="flex w-2/5 items-center gap-4">
+                <Button
+                  variant="secondary"
+                  className="w-full border border-gray-17 bg-gray-main"
+                  onClick={() => setWithdrawSpeed(EWithdrawSpeed.SLOW)}
+                >
+                  <span
+                    className={`${
+                      withdrawSpeed === EWithdrawSpeed.SLOW
+                        ? "text-white"
+                        : "text-white/50"
+                    }`}
+                  >
+                    Slow
+                  </span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  className="w-full border border-gray-17 bg-gray-main"
+                  onClick={() => setWithdrawSpeed(EWithdrawSpeed.NORMAL)}
+                >
+                  <span
+                    className={`${
+                      withdrawSpeed === EWithdrawSpeed.NORMAL
+                        ? "text-white"
+                        : "text-white/50"
+                    }`}
+                  >
+                    Normal
+                  </span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  className="w-full border border-gray-17 bg-gray-main"
+                  onClick={() => setWithdrawSpeed(EWithdrawSpeed.FAST)}
+                >
+                  <span
+                    className={`${
+                      withdrawSpeed === EWithdrawSpeed.FAST
+                        ? "text-white"
+                        : "text-white/50"
+                    }`}
+                  >
+                    Fast
+                  </span>
+                </Button>
+              </div>
             </div>
           </div>
         )}

@@ -1,13 +1,13 @@
 "use client";
 
-import "@/components/Modals/Cashier/Cashier.scss";
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
-import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
@@ -77,56 +77,89 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="scoped-class-modal-enable-cashier"
+      className="flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-05"
       isOpen={openedModals.CASHIER === true}
       onClose={() => toggleModal(EModalType.CASHIER, "close")}
       showHeader={false}
+      title="Wallet"
     >
-      <div className="cashier-modal-content">
-        <div className="cashier-header">
-          <div className="icon-wrapper">
+      <div className="flex size-full flex-col gap-3 py-4">
+        <div className="flex items-center justify-between px-4">
+          <div className="flex gap-2">
             <Image
-              src="/assets/img/modal/cashier/wallet.png"
+              src="/assets/v2/cashier/wallet.svg"
               alt="Chips Icon"
-              width={22}
-              height={18}
+              width={30}
+              height={12}
             />
-            <span>WALLET</span>
+            <span className="font-bold">Wallet</span>
           </div>
-          <div className="header-buttons">
+          <div className="flex gap-2 rounded-lg border border-gray-main bg-dark-main p-1">
             <Button
-              className="cashier-button"
+              variant="outline"
+              size="md"
+              className={twMerge(
+                "rounded-md",
+                data.CASHIER?.type === "DEPOSIT" && "border-primary",
+              )}
               onClick={() =>
                 toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" })
               }
             >
               <span
-                className={(data.CASHIER?.type === "DEPOSIT" && "active") || ""}
+                className={twMerge(
+                  data.CASHIER?.type === "DEPOSIT" && "text-primary",
+                )}
               >
-                DEPOSIT
+                <Icons.Deposit />
+              </span>
+              <span
+                className={twMerge(
+                  "font-normal",
+                  data.CASHIER?.type === "DEPOSIT" && "text-white",
+                )}
+              >
+                Deposit
               </span>
             </Button>
             <Button
-              className="cashier-button"
+              variant="outline"
+              size="md"
+              className={twMerge(
+                "rounded-md",
+                data.CASHIER?.type === "WITHDRAW" && "border-primary",
+              )}
               onClick={() =>
                 toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" })
               }
             >
               <span
-                className={
-                  (data.CASHIER?.type === "WITHDRAW" && "active") || ""
-                }
+                className={twMerge(
+                  "rotate-180",
+                  data.CASHIER?.type === "WITHDRAW" && "text-primary",
+                )}
               >
-                WITHDRAW
+                <Icons.Deposit />
+              </span>
+              <span
+                className={twMerge(
+                  "font-normal",
+                  data.CASHIER?.type === "WITHDRAW" && "text-white",
+                )}
+              >
+                Withdraw
               </span>
             </Button>
           </div>
         </div>
+        <div className="h-px w-full px-4">
+          <div className="size-full bg-gray-light"></div>
+        </div>
         {(!wagerLock || data.CASHIER?.type === "DEPOSIT") && (
-          <div className="providers-wrapper">
-            <div className="cashier-provider">
-              <span>STEAM SKINS</span>
-              <div className="provider-items">
+          <div className="flex w-full flex-col gap-3 px-4 text-sm">
+            <div className="flex flex-col gap-3 pt-2">
+              <span className="text-xs">Steam Skins</span>
+              <div className="flex items-center gap-4">
                 {methods.map((method) => {
                   if (method.providerKey === "STEAM") {
                     return (
@@ -147,32 +180,34 @@ const Cashier = () => {
                 })}
               </div>
             </div>
-            <div className="cashier-provider">
-              <span>FIAT CURRENCY</span>
-              <div className="provider-items">
-                {methods.map((method) => {
-                  if (method.providerKey === "FIAT") {
-                    return (
-                      <ProviderCard
-                        key={method.id}
-                        logo={method.icon}
-                        name={method.name}
-                        description=""
-                        multiplier={1}
-                        color="#FFFFFF"
-                        disabled={method.disabledCashierMethods.includes(
-                          data.CASHIER?.type,
-                        )}
-                        onClick={() => handleSkinsProvider(method)}
-                      />
-                    );
-                  }
-                })}
+            {data.CASHIER?.type === "DEPOSIT" && (
+              <div className="flex flex-col gap-3 pt-2">
+                <span className="text-xs">Fiat Currency</span>
+                <div className="grid grid-cols-3 items-center gap-4">
+                  {methods.map((method) => {
+                    if (method.providerKey === "FIAT") {
+                      return (
+                        <ProviderCard
+                          key={method.id}
+                          logo={method.icon}
+                          name={method.name}
+                          description=""
+                          multiplier={1}
+                          color="#FFFFFF"
+                          disabled={method.disabledCashierMethods.includes(
+                            data.CASHIER?.type,
+                          )}
+                          onClick={() => handleSkinsProvider(method)}
+                        />
+                      );
+                    }
+                  })}
+                </div>
               </div>
-            </div>
-            <div className="cashier-provider">
-              <span>CRYPTOCURRENCIES</span>
-              <div className="provider-items">
+            )}
+            <div className="flex flex-col gap-3 pt-2">
+              <span className="text-xs">Crypto Currencies</span>
+              <div className="grid grid-cols-3 items-center gap-4">
                 {methods.map((method) => {
                   if (method.providerKey === "CRYPTO") {
                     return (
@@ -196,15 +231,21 @@ const Cashier = () => {
           </div>
         )}
         {data.CASHIER?.type === "DEPOSIT" && (
-          <div className="cashier-input-wrapper">
-            <input
-              type="text"
-              placeholder="XXXX - XXXX - XXXX - XXXX"
-              color="#9999BB"
-            />
-            <Button type="primary" className="redeem-giftcard">
-              <span>REDEEM GIFTCARD</span>
-            </Button>
+          <div className="flex h-[70px] w-full flex-col gap-1 px-4">
+            <span>Enter Code</span>
+            <div className="flex size-full gap-4">
+              <div className="flex size-full items-center rounded-md border border-gray-light bg-gray-main px-2">
+                <input
+                  type="text"
+                  className="size-full text-xs"
+                  placeholder="XXXX - XXXX - XXXX - XXXX"
+                  color="#9999BB"
+                />
+              </div>
+              <Button size="lg" className="h-full px-4">
+                <span>Redeem Giftcard</span>
+              </Button>
+            </div>
           </div>
         )}
         {data.CASHIER?.type === "WITHDRAW" && wagerLock && (

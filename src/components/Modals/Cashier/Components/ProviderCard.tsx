@@ -1,9 +1,8 @@
 "use client";
 
-import "@/components/Modals/Cashier/Components/Components.scss";
-
 import Image from "next/image";
 import React from "react";
+import { twMerge } from "tailwind-merge";
 
 interface IProviderCardProps {
   logo: string;
@@ -19,31 +18,25 @@ const ProviderCard = ({
   logo,
   name,
   description,
-  multiplier,
-  color,
+  // multiplier,
   disabled,
   onClick,
 }: IProviderCardProps) => {
   return (
     <div
-      className="provider-card"
-      {...(disabled
-        ? { style: { opacity: 0.5, cursor: "not-allowed" } }
-        : { style: { cursor: "pointer" } })}
+      className={twMerge(
+        "flex h-16 max-h-16 min-h-16 w-full items-center justify-between overflow-hidden rounded-md border border-gray-17 bg-dark-secondary p-1 px-4",
+        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+      )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <div
-        className="provider-card__logo"
-        {...(!disabled && {
-          style: { filter: `drop-shadow(0px 0px 8px ${color}3E)` },
-        })}
-      >
-        <Image src={logo} alt="provider-logo" width={48} height={48} />
+      <div>
+        <Image src={logo} alt="provider-logo" width={50} height={0} />
       </div>
-      <div className="provider-card__info">
-        <div className="provider-card__name">{name}</div>
+      <div className="flex h-full w-1/2 flex-col justify-center gap-1">
+        <div className="whitespace-nowrap text-sm text-white/50">{name}</div>
         {description !== "" && (
-          <div className="provider-card__description">{description}</div>
+          <div className="text-xs text-white/50">{description}</div>
         )}
       </div>
     </div>
