@@ -16,6 +16,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext";
 
 import { Button } from "../ui/button";
 // Menu items
@@ -61,14 +62,22 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const [activeURL, setActiveURL] = useState("");
+  const { tabsState, setTabsState } = useAppContext();
 
+  const [activeURL, setActiveURL] = useState("");
   useEffect(() => {
     setActiveURL(window.location.pathname);
   }, []);
 
+  const handleSidebarChange = (state: boolean) => {
+    setTabsState("sidebar", state);
+  };
+
   return (
-    <SidebarProvider>
+    <SidebarProvider
+      open={tabsState.sidebar}
+      onOpenChange={handleSidebarChange}
+    >
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"

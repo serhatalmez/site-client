@@ -29,7 +29,7 @@ import { ChatRain } from "./ChatRain";
 
 export function AppChat() {
   const { messages, onSendMessage, onlineCount } = useChatContext();
-  const { me } = useAppContext();
+  const { me, tabsState, setTabsState } = useAppContext();
   const { rain, onJoinRain, onTipRain } = useRainContext();
 
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
@@ -88,6 +88,9 @@ export function AppChat() {
     [rain, onJoinRain, onTipRain],
   );
 
+  const handleChatChange = (state: boolean) => {
+    setTabsState("chat", state);
+  };
   return (
     <SidebarProvider
       style={{
@@ -96,6 +99,8 @@ export function AppChat() {
         "--sidebar-width": "280px",
         "--sidebar-width-mobile": "280px",
       }}
+      open={tabsState.chat}
+      onOpenChange={handleChatChange}
     >
       <Sidebar
         className="overflow-hidden !border-gray-secondary"

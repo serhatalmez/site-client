@@ -29,7 +29,8 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const { fontFamily, playSound, isSiteLoading } = useAppContext();
+  const { fontFamily, playSound, isSiteLoading, tabsState, setTabsState } =
+    useAppContext();
   const {
     placeBet,
     bet,
@@ -45,7 +46,6 @@ const Screen = () => {
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [engine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
-  const [showHistory, setShowHistory] = useState(false);
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
   const previousBetRef = useRef<IBetResponse | null>(null);
@@ -426,7 +426,7 @@ const Screen = () => {
           className={twMerge(
             "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
-            showHistory && "w-2/3",
+            tabsState.plinkoHistory && "w-2/3",
           )}
         >
           {!isSiteLoading && (
@@ -467,9 +467,11 @@ const Screen = () => {
               <div
                 className={twMerge(
                   "absolute -right-3 top-2/3 flex size-8 items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",
-                  showHistory ? "-right-3" : "-right-4 rotate-180",
+                  tabsState.plinkoHistory ? "-right-3" : "-right-4 rotate-180",
                 )}
-                onClick={() => setShowHistory((prev) => !prev)}
+                onClick={() => {
+                  setTabsState("plinkoHistory", !tabsState.plinkoHistory);
+                }}
               >
                 <Icons.Collapse />
               </div>
@@ -482,7 +484,7 @@ const Screen = () => {
         <div
           className={twMerge(
             "relative flex h-full overflow-hidden rounded-xl bg-dark-secondary transition-all duration-500",
-            showHistory
+            tabsState.plinkoHistory
               ? "w-1/3 border border-gray-17 p-2"
               : "w-0 border-transparent",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
