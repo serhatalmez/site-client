@@ -6,6 +6,7 @@ import type {
 import type { LevelInfo } from "@/types/Level";
 
 import type { Sounds } from "./constants";
+type ClosableTabs = "chat" | "sidebar" | "plinkoHistory";
 
 interface IAppContextProps {
   me: IUser | null;
@@ -15,6 +16,7 @@ interface IAppContextProps {
   isStaff: boolean;
   isMobile: boolean;
   isOwner: boolean;
+  tabsState: Record<ClosableTabs, boolean>;
   getServerTime: () => number;
   setMe: (user: IUser | null) => void;
   setUserSettings: (settings: ISetSettings) => Promise<void>;
@@ -25,6 +27,7 @@ interface IAppContextProps {
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;
   selfBan: (duration: number) => Promise<void>;
+  setTabsState: (tab: ClosableTabs, state: boolean) => void;
 }
 
 interface INewBalance {
@@ -39,4 +42,4 @@ interface INewXp {
   levelProgress: number;
 }
 
-export type { IAppContextProps, INewBalance, INewXp };
+export type { ClosableTabs, IAppContextProps, INewBalance, INewXp };

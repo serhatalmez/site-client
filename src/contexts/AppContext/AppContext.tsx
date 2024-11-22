@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import type {
+  ClosableTabs,
   IAppContextProps,
   INewBalance,
   INewXp,
@@ -54,6 +55,11 @@ const AppContextProvider = ({
   );
   const [serverTime, setServerTime] = useState(0);
   const [lastServerTimeRequest, setLastServerTimeRequest] = useState(0);
+  const [tabsState, setTabsState] = useState<Record<ClosableTabs, boolean>>({
+    chat: true,
+    sidebar: true,
+    plinkoHistory: false,
+  });
 
   const isStaff =
     (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
@@ -85,6 +91,14 @@ const AppContextProvider = ({
 
       setSounds((prev) => ({ ...prev, [key]: sound }));
     }
+
+    if (!isBrowser()) return;
+    const tabsState = JSON.parse(localStorage.getItem("tabs_state") || "{}");
+    if (tabsState) {
+      setTabsState(tabsState);
+    } else {
+      localStorage.setItem("tabs_state", JSON.stringify(tabsState));
+    }
   }, []);
 
   useEffect(() => {
@@ -104,6 +118,14 @@ const AppContextProvider = ({
     },
     [sounds],
   );
+
+  const setTabsStateLocal = (tab: ClosableTabs, state: boolean) => {
+    setTabsState((prev) => {
+      const newState = { ...prev, [tab]: state };
+      localStorage.setItem("tabs_state", JSON.stringify(newState));
+      return newState;
+    });
+  };
 
   const setUserSettings = async (settings: ISetSettings) => {
     if (!me) return;
@@ -249,6 +271,7 @@ const AppContextProvider = ({
         isSiteLoading,
         fontFamily,
         isStaff,
+        tabsState,
         setUserSettings,
         enableTwoFactor,
         verifyTwoFactor,
@@ -262,6 +285,7 @@ const AppContextProvider = ({
         isMobile,
         isOwner,
         getServerTime,
+        setTabsState: setTabsStateLocal,
       }}
     >
       {children}
