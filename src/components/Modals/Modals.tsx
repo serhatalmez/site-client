@@ -12,7 +12,7 @@ import { MobileCart } from "./MobileCart";
 import { OpenRewardCase } from "./OpenRewardCase";
 import { SelfBan } from "./SelfBan";
 import { ShareBattle } from "./ShareBattle";
-
+import { Event } from "./Event";
 const Modals = () => {
   return (
     <>
@@ -29,6 +29,7 @@ const Modals = () => {
       <Crypto />
       <MobileCart />
       <CaseInspector />
+      <Event />
     </>
   );
 };

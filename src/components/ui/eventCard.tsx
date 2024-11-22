@@ -1,15 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Icons } from "@/constants/icons";
 import { Button } from "@/components/ui/button";
-
-interface EventData {
-  title: string;
-  description: string;
-  endDate: string;
-}
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EventData } from "@/contexts/ModalContext/types";
 
 interface EventCardProps {
-  event: EventData;
+  eventdata: EventData;
 }
 
 const calculateTimeLeft = (endDate: string) => {
@@ -34,16 +31,19 @@ const formatNumber = (num: number): string => {
   return num < 10 ? `0${num}` : `${num}`;
 };
 
-const EventCard = ({ event }: EventCardProps) => {
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(event.endDate));
+const EventCard = ({ eventdata }: EventCardProps) => {
+  const [timeLeft, setTimeLeft] = useState(
+    calculateTimeLeft(eventdata.endDate),
+  );
+  const { toggleModal } = useModalContext();
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(event.endDate));
+      setTimeLeft(calculateTimeLeft(eventdata.endDate));
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [event.endDate]);
+  }, [eventdata.endDate]);
 
   return (
     <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-black/40 p-2">
@@ -51,11 +51,13 @@ const EventCard = ({ event }: EventCardProps) => {
         <div className="flex items-center gap-2">
           <Icons.Coin className="h-3 w-3 shrink-0 text-yellow-500" />
           <h3 className="truncate text-xs font-semibold text-white">
-            {event.title}
+            {eventdata.title}
           </h3>
         </div>
 
-        <p className="mt-2 text-[14px] text-gray-400">{event.description}</p>
+        <p className="mt-2 text-[14px] text-gray-400">
+          {eventdata.description}
+        </p>
       </div>
 
       <div className="flex items-center justify-between">
@@ -69,6 +71,7 @@ const EventCard = ({ event }: EventCardProps) => {
         <Button
           variant="default"
           className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"
+          onClick={() => toggleModal(EModalType.EVENT, "open", eventdata)}
         >
           Learn More
         </Button>

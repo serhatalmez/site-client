@@ -66,6 +66,14 @@ interface IModalData {
     };
     rank: string | null;
   };
+  [EModalType.EVENT]?: EventData;
+}
+
+interface EventData {
+  title: string;
+  description: string;
+  endDate: string;
+  items: { [key: string]: string };
 }
 
 interface IModalContextProps {
@@ -78,4 +86,4 @@ interface IModalContextProps {
   data: IModalData;
 }
 
-export type { IModalContextProps, IModalData };
+export type { IModalContextProps, IModalData, EventData };
