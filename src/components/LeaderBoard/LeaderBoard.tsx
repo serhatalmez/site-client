@@ -48,8 +48,8 @@ const LeaderBoard = () => {
   };
 
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col px-4 pb-2 pt-10 md:px-0 lg:px-0">
+    <div className="flex justify-center w-full">
+      <div className="flex flex-col w-full px-4 pt-10 pb-2 main-padding md:px-0 lg:px-0">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex items-center gap-4">
@@ -123,11 +123,11 @@ const LeaderBoard = () => {
               className="mx-auto"
             />
 
-            <div className="mt- flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-4 mt-">
               <div className="relative inline-block">
                 <Button onClick={handleShowTicketInfo}>Raffle Info</Button>
-                <div className="absolute -right-8 -top-6 z-10">
-                  <Icons.Tickets className="h-11 w-16" />
+                <div className="absolute z-10 -right-8 -top-6">
+                  <Icons.Tickets className="w-16 h-11" />
                 </div>
               </div>
               <LeaderboardTimer endDate={endDate} variant="boxed" />
@@ -139,10 +139,10 @@ const LeaderBoard = () => {
               title="Ticket Info"
               className="border border-gray-17 bg-dark-secondary"
             >
-              <div className="space-y-4 p-4">
+              <div className="p-4 space-y-4">
                 {ticketInfo ? (
                   <>
-                    <div className="border-b border-gray-17 pb-4">
+                    <div className="pb-4 border-b border-gray-17">
                       <div className="flex items-center justify-between">
                         <p className="text-sm text-white/50">Ticket Claimed</p>
                         <p className="font-bold text-white">
@@ -150,7 +150,7 @@ const LeaderBoard = () => {
                         </p>
                       </div>
                     </div>
-                    <div className="border-b border-gray-17 pb-4">
+                    <div className="pb-4 border-b border-gray-17">
                       <div className="flex items-center justify-between">
                         <p className="text-sm text-white/50">Amount Wagered</p>
                         <div className="flex items-center">
@@ -161,7 +161,7 @@ const LeaderBoard = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="border-b border-gray-17 pb-4">
+                    <div className="pb-4 border-b border-gray-17">
                       <div className="flex items-center justify-between">
                         <p className="text-sm text-white/50">Raffle Positon</p>
                         <p className="font-bold text-white">

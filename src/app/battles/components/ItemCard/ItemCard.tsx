@@ -25,8 +25,8 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       style={{ "--item-color": item?.color } as React.CSSProperties}
     >
       {item ? (
-        <>
-          <div className="flex w-full flex-col font-bold text-white">
+        <div className="flex items-center justify-between w-full">
+          <div className="flex flex-col w-full max-w-[120px] font-bold text-white">
             <span className="inline-block w-full max-w-[160px] items-center overflow-hidden text-ellipsis text-nowrap">
               {item.name}
             </span>
@@ -35,7 +35,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               {item.price.toFixed(2)}
             </span>
           </div>
-          <div className="relative z-10 flex items-center justify-center">
+          <div className="relative w-[70px] z-10 flex items-center justify-center">
             <Image
               src={item.imageUrl ? item.imageUrl : ""}
               alt="item"
@@ -49,9 +49,9 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
           {/* <div className="absolute bottom-0 left-0 flex h-[30px] w-full items-center justify-center text-xs text-primary/60">
             <span>{commafy(item.odds * 100)}% DROP CHANCE</span>
           </div> */}
-        </>
+        </div>
       ) : (
-        <Icons.LogoGradient className="size-12 text-gold-main opacity-25" />
+        <Icons.LogoGradient className="opacity-25 size-12 text-gold-main" />
       )}
     </div>
   );

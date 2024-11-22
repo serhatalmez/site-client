@@ -38,14 +38,14 @@ const Drops = ({
         propStyling,
       )}
     >
-      <div className="flex h-16 w-full items-center justify-start rounded-t-md bg-dark-secondary px-2">
+      <div className="flex items-center justify-start w-full h-16 px-2 rounded-t-md bg-dark-secondary">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           total_won={won ? won.toString() : ""}
           seat={user && user.seat ? user.seat : 0}
         />
       </div>
-      <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">
+      <div className="grid gap-2 mt-2 grid-cols-drops last-odd:col-span-full">
         {Array.from({ length: total_rounds }, (_, index) => {
           let drop;
 

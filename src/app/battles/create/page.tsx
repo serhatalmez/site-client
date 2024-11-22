@@ -24,6 +24,7 @@ import {
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { ICase } from "@/features/battles/types";
+import { Switch } from "@/components/ui/switch";
 
 const CreateBattle = () => {
   const router = useRouter();
@@ -160,8 +161,8 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="main-padding mt-8 flex w-full flex-col items-center">
-      <div className="flex w-full items-center justify-between gap-4">
+    <div className="flex flex-col items-center w-full mt-8 main-padding">
+      <div className="flex items-center justify-between w-full gap-4">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">
             Back
@@ -189,11 +190,11 @@ const CreateBattle = () => {
           </Button>
         </div>
       </div>
-      <Box className="mt-8 flex h-auto w-full p-3">
-        <div className="grid w-full grid-cols-3 items-center gap-4 xl:grid-cols-3x-auto">
+      <Box className="flex w-full h-auto p-3 mt-8">
+        <div className="grid items-center w-full grid-cols-3 gap-4 xl:grid-cols-3x-auto">
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Players</p>
-            <div className="flex w-full items-center gap-2">
+            <div className="flex items-center w-full gap-2">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
                   key={option.toString()}
@@ -213,7 +214,7 @@ const CreateBattle = () => {
           </div>
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Gamemode</p>
-            <div className="flex w-full items-center gap-2">
+            <div className="flex items-center w-full gap-2">
               {Object.values(EBattleMode).map((option) => {
                 const Icon = BattleModeIcons[option];
 
@@ -236,14 +237,15 @@ const CreateBattle = () => {
               })}
             </div>
           </div>
-          <div>
-            <Label htmlFor="private" className="text-white"></Label>
+          <div className="flex flex-col items-start gap-2">
+            <Label htmlFor="private" variant="private" className="text-white">Private battle</Label>
+            <Switch checked={isPrivate} onCheckedChange={handleToggle} />
           </div>
         </div>
       </Box>
-      <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all">
+      <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases">
         <div
-          className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px]"
+          className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px] cursor-pointer z-10 transiton-all duration-300 hover:scale-105"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
         >
           <div className="flex flex-col items-center justify-center gap-2">
