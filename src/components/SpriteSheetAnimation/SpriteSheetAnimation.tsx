@@ -10,6 +10,7 @@ interface SpriteSheetAnimationProps {
   isLooping: boolean;
   rows: number;
   columns: number;
+  onBlurChange?: (blurIntensity: number) => void;
 }
 
 const SpriteSheetAnimation = ({
@@ -22,6 +23,7 @@ const SpriteSheetAnimation = ({
   isLooping = true,
   rows,
   columns,
+  onBlurChange,
 }: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
@@ -38,6 +40,14 @@ const SpriteSheetAnimation = ({
 
     let currentFrame = startFrame;
     let isImageLoaded = false;
+
+    const audio = new Audio(
+      "https://cdn.discordapp.com/attachments/1309586741857882124/1309586770169565314/alternate_cf.mp3?ex=67421f38&is=6740cdb8&hm=ededdd3839bd4bdf2794da1a605a3caf2cce7653fd652941b1a922120b190508",
+    );
+
+    audio.play().catch((error) => {
+      console.error("Error playing audio:", error);
+    });
 
     const handleImageLoad = () => {
       isImageLoaded = true;
@@ -64,6 +74,20 @@ const SpriteSheetAnimation = ({
           width,
           height,
         );
+
+        if (onBlurChange) {
+          const progress = currentFrame / totalFrames;
+
+          const easedProgress = Math.sin(Math.PI * progress);
+          const intensityFactor =
+            progress < 0.5
+              ? Math.pow(easedProgress, 1)
+              : Math.pow(easedProgress, 10);
+
+          const blurIntensity = intensityFactor * 10;
+
+          onBlurChange(blurIntensity);
+        }
 
         if (currentFrame < totalFrames - 1) {
           currentFrame++;
@@ -99,6 +123,7 @@ const SpriteSheetAnimation = ({
     isLooping,
     rows,
     columns,
+    onBlurChange,
   ]);
 
   return <canvas ref={canvasRef} width={width} height={height} />;
