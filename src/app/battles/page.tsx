@@ -111,10 +111,10 @@ const Battles = () => {
         <div className="my-6 h-px w-full bg-gray-secondary" />
 
         {/* Battles List */}
-        <div className="w-full">
+        <div className="flex w-full flex-col gap-3">
           {sortedBattles.map((battle, index) => (
             <motion.div
-              key={`battle-${battle.id}`}
+              key={`battle-${battle.id}-${index}`}
               initial={{ opacity: 0, y: -30 }}
               animate={{ opacity: 1, y: 0 }}
             >

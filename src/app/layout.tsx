@@ -76,7 +76,7 @@ export default function RootLayout({
                           <Header />
                         </div>
                         <div className="hide-scrollbar h-screen w-full overflow-auto">
-                          <div className="min-h-[calc(100vh)]">
+                          <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
                             <Suspense fallback={<div>Loading...</div>}>
                               {children}
                             </Suspense>

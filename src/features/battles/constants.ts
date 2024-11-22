@@ -15,10 +15,10 @@ enum EBattleMode {
 }
 
 const BattlePlayerModeTexts = {
-  [EBattlePlayerMode.ONE_V_ONE]: "1v1",
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "1v1v1",
-  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "1v1v1v1",
-  [EBattlePlayerMode.TWO_V_TWO]: "2v2",
+  [EBattlePlayerMode.ONE_V_ONE]: "2 Way",
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "3 Way",
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "4 Way",
+  [EBattlePlayerMode.TWO_V_TWO]: "2 v 2",
 };
 
 const BattleModeTexts = {

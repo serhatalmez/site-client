@@ -60,9 +60,7 @@ const Battle = ({ id }: { id: string }) => {
     const finalDrops = battle.users.map((user) => {
       const userDrops = user.drops.map((dropId) => {
         for (const currentCase of battle.cases) {
-          // @ts-ignore
           const foundItem = currentCase.skins.find(
-            // @ts-ignore
             (item) => item.id === (dropId as unknown as number),
           );
           if (foundItem) {
@@ -72,7 +70,7 @@ const Battle = ({ id }: { id: string }) => {
         }
         return null;
       });
-      
+
       return userDrops;
     });
 
@@ -252,10 +250,14 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="flex flex-col items-center w-full px-4 md:px-8 xl:px-24">
+    <div className="main-padding mb-36 flex size-full flex-col items-center">
       {/* Header */}
-      <div className="grid w-full mt-8 header grid-cols-battle-header">
-        <div className="flex items-center left">
+      {/* <div className="relative flex items-center justify-center bg-red-500">
+        <div className="gold-spin"></div>
+      </div> */}
+
+      <div className="header mt-8 grid w-full grid-cols-battle-header">
+        <div className="left flex items-center">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
@@ -282,7 +284,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
+          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -319,7 +321,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white">
+      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white">
         <Box color="gray" className="px-4 text-sm">
           {versus}
         </Box>
@@ -338,7 +340,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="flex flex-col -ml-4 font-semibold">
+            <span className="-ml-4 flex flex-col font-semibold">
               <span>{useCurrentCrate.name}</span>
               <span className="flex items-center gap-2 text-primary">
                 <Icons.Coin />
@@ -383,7 +385,7 @@ const Battle = ({ id }: { id: string }) => {
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE && "grid-cols-2",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE &&
             "grid-cols-3",
-          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "grid-cols-2",
+          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "grid-cols-4",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
             "grid-cols-4",
         )}
@@ -410,13 +412,13 @@ const Battle = ({ id }: { id: string }) => {
                   ended={isEnded}
                   amountWon={amountWon}
                   seat={user.seat}
-                  propStyling={twMerge(
-                    versus === "2vs2" && "order-0",
-                    versus === "2vs2" && index === 0 && "order-0",
-                    versus === "2vs2" && index === 2 && "order-1",
-                    versus === "2vs2" && index === 1 && "order-2",
-                    versus === "2vs2" && index === 3 && "order-3",
-                  )}
+                  // propStyling={twMerge(
+                  //   versus === "2vs2" && "order-0",
+                  //   // versus === "2vs2" && index === 0 && "order-0",
+                  //   // versus === "2vs2" && index === 2 && "order-1",
+                  //   // versus === "2vs2" && index === 1 && "order-2",
+                  //   // versus === "2vs2" && index === 3 && "order-3",
+                  // )}
                 />
               </React.Fragment>
             );
