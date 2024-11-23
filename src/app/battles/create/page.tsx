@@ -11,7 +11,7 @@ import { CreationCase } from "@/app/battles/create/components/CreationCase";
 import PlusIcon from "@/assets/icons/plus.svg";
 import { Box } from "@/components/Box";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -24,6 +24,7 @@ import {
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { ICase } from "@/features/battles/types";
+import { Switch } from "@/components/ui/switch";
 
 const CreateBattle = () => {
   const router = useRouter();
@@ -160,7 +161,7 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center w-full px-4 mt-8 md:px-8 xl:px-24">
+    <div className="flex flex-col items-center w-full mt-8 main-padding">
       <div className="flex items-center justify-between w-full gap-4">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">
@@ -190,7 +191,7 @@ const CreateBattle = () => {
         </div>
       </div>
       <Box className="flex w-full h-auto p-3 mt-8">
-        <div className="grid items-center w-full gap-4 grid-cols-auto xl:grid-cols-3x-auto">
+        <div className="grid items-center w-full grid-cols-3 gap-4 xl:grid-cols-3x-auto">
           <div className="flex flex-col items-start gap-2">
             <p className="text-white">Players</p>
             <div className="flex items-center w-full gap-2">
@@ -235,19 +236,16 @@ const CreateBattle = () => {
                 );
               })}
             </div>
-            <Button
-              shadows="gold"
-              className="hidden w-48 md:block"
-              onClick={onCreateBattle}
-            >
-              Create Battle
-            </Button>
+          </div>
+          <div className="flex flex-col items-start gap-2">
+            <Label htmlFor="private" variant="private" className="text-white">Private battle</Label>
+            <Switch checked={isPrivate} onCheckedChange={handleToggle} />
           </div>
         </div>
       </Box>
       <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases">
         <div
-          className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px]"
+          className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px] cursor-pointer z-10 transiton-all duration-300 hover:scale-105"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
         >
           <div className="flex flex-col items-center justify-center gap-2">
@@ -256,41 +254,28 @@ const CreateBattle = () => {
             </Button>
             <span className="text-gold-main">Add Case</span>
           </div>
-        </Box>
-        <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all">
-          <div
-            className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px]"
-            onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
-          >
-            <div className="flex flex-col items-center justify-center gap-2">
-              <Button variant="secondary" size="icon">
-                <PlusIcon />
-              </Button>
-              <span className="text-gold-main">Add Case</span>
-            </div>
-          </div>
-          {selectedCases.map((battleCase, index) => (
-            <div
-              key={`cases-${index}`}
-              draggable
-              onDragStart={(e) => onDragStart(e, index)}
-              onDragOver={(e) => onDragOver(e, index)}
-              onDragEnter={onDragEnter}
-              onDragEnd={onDragEnd}
-            >
-              <CreationCase
-                removeCase={() => updateAmount(battleCase.id, 0)}
-                updateAmount={(newAmount) =>
-                  updateAmount(battleCase.id, newAmount)
-                }
-                amount={battleCase.amount}
-                addCase={addCase}
-                _case={battleCase}
-                type="create"
-              />
-            </div>
-          ))}
         </div>
+        {selectedCases.map((battleCase, index) => (
+          <div
+            key={`cases-${index}`}
+            draggable
+            onDragStart={(e) => onDragStart(e, index)}
+            onDragOver={(e) => onDragOver(e, index)}
+            onDragEnter={onDragEnter}
+            onDragEnd={onDragEnd}
+          >
+            <CreationCase
+              removeCase={() => updateAmount(battleCase.id, 0)}
+              updateAmount={(newAmount) =>
+                updateAmount(battleCase.id, newAmount)
+              }
+              amount={battleCase.amount}
+              addCase={addCase}
+              _case={battleCase}
+              type="create"
+            />
+          </div>
+        ))}
       </div>
     </div>
   );

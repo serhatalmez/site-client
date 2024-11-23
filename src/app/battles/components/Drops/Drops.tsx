@@ -38,7 +38,7 @@ const Drops = ({
         propStyling,
       )}
     >
-      <div className="flex items-center justify-center w-full h-16 rounded-t-md bg-dark-secondary">
+      <div className="flex items-center justify-start w-full h-16 px-4 rounded-t-md bg-dark-secondary">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           total_won={won ? won.toString() : ""}

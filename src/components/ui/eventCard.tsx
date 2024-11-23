@@ -1,0 +1,83 @@
+import React, { useState, useEffect } from "react";
+import { Icons } from "@/constants/icons";
+import { Button } from "@/components/ui/button";
+
+interface EventData {
+  title: string;
+  description: string;
+  endDate: string;
+}
+
+interface EventCardProps {
+  event: EventData;
+}
+
+const calculateTimeLeft = (endDate: string) => {
+  const [day, month, year] = endDate.split("/").map(Number);
+  const end = new Date(year, month - 1, day).getTime();
+  const now = new Date().getTime();
+  const difference = end - now;
+
+  if (difference <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  }
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+    minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+    seconds: Math.floor((difference % (1000 * 60)) / 1000),
+  };
+};
+
+const formatNumber = (num: number): string => {
+  return num < 10 ? `0${num}` : `${num}`;
+};
+
+const EventCard = ({ event }: EventCardProps) => {
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(event.endDate));
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft(event.endDate));
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [event.endDate]);
+
+  return (
+    <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-black/40 p-2">
+      <div>
+        <div className="flex items-center gap-2">
+          <Icons.Coin className="h-3 w-3 shrink-0 text-yellow-500" />
+          <h3 className="truncate text-xs font-semibold text-white">
+            {event.title}
+          </h3>
+        </div>
+
+        <p className="mt-2 text-[14px] text-gray-400">{event.description}</p>
+      </div>
+
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2 text-[10px] text-white">
+          <Icons.Clock className="h-3 w-3 shrink-0" />
+          <span>
+            {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
+            {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
+          </span>
+        </div>
+        <Button
+          variant="default"
+          className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"
+        >
+          Learn More
+        </Button>
+      </div>
+
+      <Icons.Coin className="absolute -bottom-10 -right-5 z-0 h-28 w-28 opacity-20" />
+      <div className="absolute left-1 top-24 h-7 w-60 bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(245,_190,_57,_0.24)_0%,_rgba(245,_190,_57,_0.24)_100%)] blur-[25.75px]" />
+    </div>
+  );
+};
+
+export { EventCard };

@@ -8,6 +8,7 @@ import { Modal } from "@/components/Modal";
 import { Icons } from "@/constants/icons";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { getPriceColor } from "@/utils/priceToColor";
 
 const CaseInspector = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -26,9 +27,9 @@ const CaseInspector = () => {
             width={90}
             height={54}
           />
-          <div className="flex items-center">
-            <span className="title">{data.CASE_INSPECTOR._case.name}</span>
-            <span className="flex">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="flex items-center uppercase text-white/50">{data.CASE_INSPECTOR._case.name}</span>
+            <span className="flex items-center gap-2">
               <Icons.Coin />
               {data.CASE_INSPECTOR._case.price}
             </span>
@@ -43,11 +44,14 @@ const CaseInspector = () => {
             <div className="case-inspector-left-header"></div>
           </div>
           <div className="grid max-h-[500px] grid-cols-battle-cases gap-4 p-4">
-            {data.CASE_INSPECTOR._case.skins?.map((item, index) => (
+            {data.CASE_INSPECTOR._case.skins?.map((item, index) => {
+              item.color = getPriceColor(item.price, data.CASE_INSPECTOR._case.skins);
+              
+              return (
               <React.Fragment key={index}>
                 <ItemCard item={item} />
               </React.Fragment>
-            ))}
+            )})}
           </div>
         </div>
       )}

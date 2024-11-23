@@ -68,15 +68,15 @@ export default function RootLayout({
                   >
                     <RestrictionPage />
                     <SiteLoader />
-                    <div className="max-w-screen flex">
+                    <div className="flex max-w-screen">
                       <AppSidebar />
 
-                      <main className="relative size-full min-h-screen">
-                        <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                      <main className="relative min-h-screen size-full">
+                        <div className="sticky top-0 z-50 flex justify-center w-full border-b border-gray-secondary bg-gray-main">
                           <Header />
                         </div>
-                        <div className="hide-scrollbar h-screen w-full overflow-auto">
-                          <div className="min-h-[calc(100vh)]">
+                        <div className="w-full h-screen overflow-auto hide-scrollbar">
+                          <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
                             <Suspense fallback={<div>Loading...</div>}>
                               {children}
                             </Suspense>

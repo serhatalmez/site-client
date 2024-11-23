@@ -22,7 +22,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
           }}
         />
       )}
-      <div className="relative flex items-center w-full overflow-hidden">
+      <div className="relative flex w-[352px] items-center overflow-hidden">
         <div className="absolute flex gap-2">
           {cases &&
             cases.map((battleCase, index) => {
@@ -34,7 +34,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 const viewCase = (crate: ICase) => {
                   // console.log(crate);
                   toggleModal(EModalType.CASE_INSPECTOR, "open", {
-                    crate,
+                    _case: crate,
                     previous: "BATTLE",
                   });
                 };
@@ -52,14 +52,14 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                   >
                     <Image
                       src={battleCase.imageUrl}
-                      className="absolute z-10 w-24"
+                      className="absolute z-10"
                       alt="Cases"
                       width={200}
                       height={130}
                     />
                     <Icons.LogoGradient className="absolute size-12 text-white/20" />
                     {isActive && (
-                      <div className="absolute w-1/2 h-4 rounded-md -bottom-2 bg-gold-main blur-xl"></div>
+                      <div className="absolute w-full h-2 rounded-md -bottom-2 bg-gold-main blur-md"></div>
                     )}
                   </div>
                 );

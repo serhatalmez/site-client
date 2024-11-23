@@ -102,6 +102,8 @@ module.exports = {
           "repeating-linear-gradient(-65deg, #f8d276, #f8d276 10px, #F5BE39 10px, #F5BE39 20px)",
         "gold-stripe-2":
           "repeating-linear-gradient(-65deg, #F5BA3D, #F5BA3D 2px, #F4B620 2px, #F4B620 7px)",
+        "gold-stripe-announcement":
+          "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
         "roulette-text-gradient":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":

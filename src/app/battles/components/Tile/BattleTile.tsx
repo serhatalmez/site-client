@@ -83,8 +83,8 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
   }, [users, newSlots]);
 
   return (
-    <div className="relative mb-3 grid h-[120px] w-full grid-cols-[0.8fr_1.1fr_0.9fr] items-center rounded-lg border border-gray-17 bg-dark-secondary px-6">
-      <div className="flex items-center justify-start h-full gap-2">
+    <div className="relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6">
+      <div className="flex h-full items-center justify-start gap-2">
         {formatedUsers.map((user, index) => (
           <div
             className="flex items-center gap-2"
@@ -96,7 +96,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
               index === 2 && <Icons.Battles className="w-3.5 text-primary" />
             )}
             {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
-            <div className="flex items-center justify-center overflow-hidden rounded-md size-10">
+            <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
               {!user.id.includes("empty") ? (
                 <Image
                   src={
@@ -105,7 +105,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                       : `/assets/v2/battle/bot-${index}.webp`
                   }
                   alt="Avatar"
-                  className="border rounded-md border-gold-main"
+                  className="rounded-md border border-gold-main"
                   width={40}
                   height={40}
                 />
@@ -116,12 +116,12 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           </div>
         ))}
       </div>
-      <div className="flex w-full">
+      <div className="flex">
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex w-full items-center justify-end gap-10">
         <div className="flex flex-col items-center gap-2 uppercase text-white/50">
-          <span className="flex items-center justify-center gap-2 font-semibold text-left text-primary">
+          <span className="flex items-center justify-center gap-2 text-left font-semibold text-primary">
             {/* <ChipsIcon className=""/> */}
             <Icons.Coin className="size-4.5 text-primary" />
             <span>{commafy(battle.joinCost)}</span>
@@ -139,7 +139,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
           </Button>
         </Link>
       </div>
-      <div className="absolute flex items-center justify-center gap-2 text-xs text-white capitalize left-3 top-3">
+      <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
         <Icons.Battles className="size-3 text-primary" />
         {battle.mode.toLocaleLowerCase()}
       </div>
