@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { Event } from "@/components/Modals/Event"; // Add this import
 import {
   Sidebar,
   SidebarContent,
@@ -20,7 +21,6 @@ import { useAppContext } from "@/contexts/AppContext";
 
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
-import { Event } from "@/components/Modals/Event"; // Add this import
 
 const items = [
   {
@@ -36,7 +36,7 @@ const items = [
   {
     title: "Cases",
     url: "/cases",
-    icon: Icons.CaseIcon,
+    icon: Icons.Cases,
   },
   {
     title: "Battles",
@@ -44,9 +44,9 @@ const items = [
     icon: Icons.Battles,
   },
   {
-    title: "Cases",
-    url: "/cases",
-    icon: Icons.Cases,
+    title: "Coinflip",
+    url: "/coinflip",
+    icon: Icons.Coinflip,
   },
 ];
 
@@ -70,6 +70,8 @@ const divided_items = [
 
 export function AppSidebar() {
   const { tabsState, setTabsState } = useAppContext();
+
+  const [activeView, setActiveView] = useState("games");
 
   const [activeURL, setActiveURL] = useState("");
   useEffect(() => {

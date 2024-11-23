@@ -11,6 +11,7 @@ const Modal = ({
   disableXButton,
   children,
   className,
+  showHeaderClassName,
   title,
   showHeader = true,
 }: ModalProps) => {
@@ -34,7 +35,12 @@ const Modal = ({
           >
             <div className="flex flex-col size-full">
               {showHeader && (
-                <div className="flex items-center justify-between px-4 pt-4">
+                <div
+                  className={twMerge(
+                    "flex items-center justify-between px-4 pt-4",
+                    showHeaderClassName,
+                  )}
+                >
                   <span className="text-xl font-semibold text-white">
                     {title}
                   </span>
@@ -75,6 +81,7 @@ interface ModalProps {
   title?: string | React.ReactNode;
   children: React.ReactNode;
   className?: string;
+  showHeaderClassName?: string;
   showHeader?: boolean;
 }
 

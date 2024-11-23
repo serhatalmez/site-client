@@ -1,5 +1,15 @@
+"use client";
+
+import { CaseInspector } from "@/components/Modals/CaseInspector";
+import { Cashier } from "@/components/Modals/Cashier";
+import { CoinflipCreate } from "@/components/Modals/CoinflipCreate";
+import { Crypto } from "@/components/Modals/Crypto";
 import { EnableTwoFactor } from "@/components/Modals/EnableTwoFactor";
+import { InfoBattle } from "@/components/Modals/InfoBattle";
 import { KYC } from "@/components/Modals/KYC";
+import { ManualWithdraw } from "@/components/Modals/ManualWithdraw";
+import { MobileCart } from "@/components/Modals/MobileCart";
+import { OpenRewardCase } from "@/components/Modals/OpenRewardCase";
 import { RedeemAffiliate } from "@/components/Modals/RedeemAffiliate";
 import { VerifyTwoFactor } from "@/components/Modals/VerifyTwoFactor";
 
@@ -28,6 +38,7 @@ const Modals = () => {
       <Cashier />
       <Crypto />
       <MobileCart />
+      <CoinflipCreate />
       <CaseInspector />
       <Event />
     </>
