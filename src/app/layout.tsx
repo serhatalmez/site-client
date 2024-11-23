@@ -18,7 +18,6 @@ import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext"
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
-
 const aeonik = localFont({
   src: [
     {

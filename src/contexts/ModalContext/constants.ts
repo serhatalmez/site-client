@@ -18,6 +18,7 @@ enum EModalType {
   "OPEN_RANK_CASE" = "OPEN_RANK_CASE",
   "MANUAL_WITHDRAW" = "MANUAL_WITHDRAW",
   "INSPECT_REWARD_CASE" = "INSPECT_REWARD_CASE",
+  "EVENT" = "EVENT",
 }
 
 export { EModalType };

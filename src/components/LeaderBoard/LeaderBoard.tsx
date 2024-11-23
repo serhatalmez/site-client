@@ -11,6 +11,7 @@ import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 
 import { Modal } from "../Modal";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
+import { Toggle } from "../Toggle";
 
 const LeaderBoard = () => {
   const {

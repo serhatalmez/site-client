@@ -90,8 +90,8 @@ module.exports = {
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
       },
       backgroundImage: {
-        "icon-sprite": "url('/assets/icons/icon-sprite.png')",
-        "footer-logo": "url('/assets/icons/footer-logo.svg')",
+        "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
+        "footer-logo": 'url("/assets/icons/footer-logo.svg")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
@@ -108,7 +108,8 @@ module.exports = {
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
-          "battle-item-card-gradient": "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
+        "battle-item-card-gradient":
+          "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },
@@ -116,11 +117,33 @@ module.exports = {
         stripes: "stripes 1s linear infinite",
         hide: "hide 0.5s forwards",
         "play-sprite": "play-sprite 2s steps(120) infinite",
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
       },
       keyframes: {
         "play-sprite": {
-          "0%": { backgroundPosition: "0 0" },
-          "100%": { backgroundPosition: "-19200px 0" },
+          "0%": {
+            backgroundPosition: "0 0",
+          },
+          "100%": {
+            backgroundPosition: "-19200px 0",
+          },
+        },
+        "accordion-down": {
+          from: {
+            height: "0",
+          },
+          to: {
+            height: "var(--radix-accordion-content-height)",
+          },
+        },
+        "accordion-up": {
+          from: {
+            height: "var(--radix-accordion-content-height)",
+          },
+          to: {
+            height: "0",
+          },
         },
       },
       gridTemplateColumns: {
@@ -144,5 +167,5 @@ module.exports = {
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
     },
-  ], 
+  ],
 };
