@@ -22,9 +22,7 @@ const CoinflipCreate = () => {
       isOpen={openedModals.COINFLIP_CREATE === true}
       onClose={() => toggleModal(EModalType.COINFLIP_CREATE, "close")}
       title={
-        <div className="!px-0 !pt-0 text-lg font-bold text-white">
-          Create Coinflip
-        </div>
+        <div className="text-lg font-bold text-white">Create Coinflip</div>
       }
       className="w-full !max-w-[540px] !p-6"
       showHeaderClassName="!px-0 !pt-0"
@@ -65,7 +63,7 @@ const CoinflipCreate = () => {
             placeBet();
             toggleModal(EModalType.COINFLIP_CREATE, "close");
           }}
-          className="mt-[26px] h-[35px] w-[126px]"
+          className="mt-4 w-full"
         >
           Create Coinflip
         </Button>
