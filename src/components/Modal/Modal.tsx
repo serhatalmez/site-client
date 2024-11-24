@@ -11,7 +11,6 @@ const Modal = ({
   disableXButton,
   children,
   className,
-  showHeaderClassName,
   title,
   showHeader = true,
 }: ModalProps) => {
@@ -30,17 +29,13 @@ const Modal = ({
           <DialogPanel
             className={twMerge(
               "!max-w-screen relative m-auto h-screen w-screen bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
+              title === "Select your cases" && "md:max-w-[1000px]",
               className,
             )}
           >
             <div className="flex flex-col size-full">
               {showHeader && (
-                <div
-                  className={twMerge(
-                    "flex items-center justify-between px-4 pt-4",
-                    showHeaderClassName,
-                  )}
-                >
+                <div className="flex items-center justify-between px-4 pt-4">
                   <span className="text-xl font-semibold text-white">
                     {title}
                   </span>
@@ -81,7 +76,6 @@ interface ModalProps {
   title?: string | React.ReactNode;
   children: React.ReactNode;
   className?: string;
-  showHeaderClassName?: string;
   showHeader?: boolean;
 }
 

@@ -21,7 +21,7 @@ import { Crypto } from "../Modals/Crypto";
 
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, isMobile } = useAppContext();
+  const { me, isMobile, } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
@@ -52,7 +52,7 @@ const Header = () => {
           }
         >
           {me && (
-            <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
+            <div className="absolute flex justify-center p-2 font-bold -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
               <Icons.Coin className="size-16" />
               <Button
                 className={twMerge(
@@ -80,12 +80,12 @@ const Header = () => {
           />
         </div>
 
-        <div className="hidden size-full flex-col items-center justify-between lg:flex">
-          <div className="flex size-full items-center justify-between">
+        <div className="flex-col items-center justify-between hidden size-full lg:flex">
+          <div className="flex items-center justify-between size-full">
             <LogoArea />
             {me && (
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
+              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
                     {commafy(me.wallet?.balance)}
@@ -123,15 +123,15 @@ const Header = () => {
               </div>
             )}
 
-            <div className="flex items-center gap-2.5 rounded-md">
+            <div className="flex items-center gap-2.5 rounded-md duration-300 ease-in-out">
               {me ? (
                 <>
                   <Button variant="secondary" className="px-3">
                     <Icons.Bell />
                   </Button>
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <div
-                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                      className="flex items-center justify-center gap-4 p-px border rounded-md border-primary bg-gradient-to-b from-primary/5 to-primary"
                       onClick={() => {
                         navigateTo("/profile", false);
                       }}
@@ -146,6 +146,7 @@ const Header = () => {
                       </div>
                     </div>
                   </div>
+
                 </>
               ) : (
                 <Button
@@ -162,6 +163,7 @@ const Header = () => {
                   Sign In
                 </Button>
               )}
+
             </div>
           </div>
         </div>

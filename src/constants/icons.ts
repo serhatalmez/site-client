@@ -43,7 +43,8 @@ import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
+import three_dots from "../assets/icons/three_dots.svg";
+import chat_rules from  "../assets/icons/rules.svg";
 const Icons = {
   Clock: clock,
   LeftArrow: left_arrow,
@@ -90,6 +91,8 @@ const Icons = {
   Eye: eye,
   Users: users,
   Rank: rank,
+  ThreeDots: three_dots,
+  ChatRules: chat_rules,
 };
 
 export { Icons };

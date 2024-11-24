@@ -173,7 +173,7 @@ const CaseSelector = () => {
     <Modal
       isOpen={openedModals.CASE_SELECTOR === true}
       onClose={() => toggleModal(EModalType.CASE_SELECTOR, "close")}
-      className="max-w-[800px]"
+      className="max-w-[1000px]"
       title="Select your cases"
     >
       <div className="flex flex-col items-center w-full">
