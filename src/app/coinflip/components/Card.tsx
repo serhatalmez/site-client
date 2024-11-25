@@ -8,8 +8,8 @@ import { SpriteSheetAnimation } from "@/components/SpriteSheetAnimation";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
-import { callBot, joinCoinflip } from "@/features/coinflip/domain";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { commafy } from "@/utils/commafy";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
@@ -24,6 +24,7 @@ const UserCard = ({
   user?: ICoinflip["users"][0];
 }) => {
   const { me } = useAppContext();
+  const { callBot, joinCoinflip } = useCoinflipContext();
 
   const isCreatedByMe =
     coinflip.createdBy === me?.id ||
@@ -90,6 +91,7 @@ const UserCard = ({
 
 const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   const { getServerTime } = useAppContext();
+
   const [blurIntensity, setBlurIntensity] = useState(0);
   const creatorUser = coinflip.users.find(
     (user) => user.id === coinflip.createdBy,
@@ -118,7 +120,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       >
         <div
           className={`relative flex size-full items-center justify-between rounded-xl`}
-          style={{ filter: `blur(${blurIntensity}px)` }} // Apply blur dynamically
+          style={{ filter: `blur(${blurIntensity}px)` }}
         >
           {/* UserCards */}
           <UserCard
@@ -154,13 +156,14 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
             <SpriteSheetAnimation
               frameDuration={30.1652892562}
               height={256}
-              location="https://cdn.discordapp.com/attachments/1265632297269329970/1309207410014949396/cf_gold_gold.webp?ex=67420f6a&is=6740bdea&hm=63c94d180b414155f8308ae8ef889b5b94253c9ab966527db43c06c5e78679d4&"
+              location="/assets/v2/coinflip/gold_to_gold_256.png"
+              // location="https://cdn.discordapp.com/attachments/1265632297269329970/1309207410014949396/cf_gold_gold.webp?ex=67420f6a&is=6740bdea&hm=63c94d180b414155f8308ae8ef889b5b94253c9ab966527db43c06c5e78679d4&"
               startFrame={0}
-              totalFrames={110}
+              totalFrames={90}
               width={256}
               isLooping={false}
-              rows={10}
-              columns={11}
+              rows={9}
+              columns={10}
               onBlurChange={setBlurIntensity}
             />
           </div>
