@@ -60,9 +60,7 @@ const Rewards = () => {
   const [nextTierXp, setNextTierXp] = useState(0);
   const [checkReload, setCheckReload] = useState(true);
   const [rakeValue, setRakeValue] = useState(0);
-  useEffect(() => {
-    console.log("Keys changed:", currentRankKeys);
-  }, [currentRankKeys]);
+
   // Fetch rank case data only when selected rank changes
   useEffect(() => {
     const fetchRankData = async () => {
@@ -138,34 +136,25 @@ const Rewards = () => {
 
   const handleViewRankCase = async () => {
     if (!isLoadingRankData && currentRankCaseId) {
-      try {
-        const response = await fetchRankcaseForUser(currentRankCaseId);
-        // Now we can pass this response directly to the modal
-        toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
-          response,
-          rank: selectedRank,
-          keys: currentRankKeys,
-        });
-      } catch (error) {
-        console.error("Error fetching rank case:", error);
-        // Handle error appropriately
-      }
+      const response = await fetchRankcaseForUser(currentRankCaseId);
+      // Now we can pass this response directly to the modal
+      toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+        response,
+        rank: selectedRank,
+        keys: currentRankKeys,
+      });
     }
   };
 
   const handleInspectRankCase = async () => {
     if (!isLoadingRankData && currentRankCaseId) {
-      try {
-        const response = await fetchRankcaseForUser(currentRankCaseId);
-        // Now we can pass this response directly to the modal
-        toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
-          response,
-          rank: selectedRank,
-          keys: currentRankKeys,
-        });
-      } catch (error) {
-        console.error("Error fetching rank case:", error);
-      }
+      const response = await fetchRankcaseForUser(currentRankCaseId);
+      // Now we can pass this response directly to the modal
+      toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
+        response,
+        rank: selectedRank,
+        keys: currentRankKeys,
+      });
     }
   };
 
@@ -264,6 +253,7 @@ const Rewards = () => {
           isSelectedRankHigher={isSelectedRankHigher}
           keys={currentRankKeys}
           allTimeWins={allTimeWins}
+          handleInspectRankCase={handleInspectRankCase}
         />
 
         <div className="mt-5 rounded-lg p-3">

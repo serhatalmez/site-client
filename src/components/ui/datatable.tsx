@@ -17,7 +17,7 @@ import {
 
 interface DataTableProps {
   titles?: string[];
-  data?: unknown[];
+  data?: Record<string, unknown>[];
   page?: number;
   itemsPerPage?: number;
   useSearch?: boolean;
@@ -59,8 +59,8 @@ export default function DataTable({
     );
   }
 
-  const filteredData = data.filter((item) =>
-    Object.values(item).some(
+  const filteredData = data.filter((item: Record<string, unknown>) =>
+    Object.values(item as Record<string, unknown>).some(
       (value) =>
         typeof value === "string" &&
         value.toLowerCase().includes(searchTerm.toLowerCase()),
@@ -112,7 +112,7 @@ export default function DataTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {currentData.map((row, rowIndex) => (
+            {currentData.map((row: Record<string, unknown>, rowIndex) => (
               <TableRow key={rowIndex}>
                 {titles.map((title, cellIndex) => {
                   const value =

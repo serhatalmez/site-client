@@ -25,7 +25,6 @@ const CoinflipCreate = () => {
         <div className="text-lg font-bold text-white">Create Coinflip</div>
       }
       className="w-full !max-w-[540px] !p-6"
-      showHeaderClassName="!px-0 !pt-0"
     >
       <div className="mt-6 w-full">
         <div className="mb-6 h-px w-full bg-gradient-to-r from-gray-light to-transparent"></div>

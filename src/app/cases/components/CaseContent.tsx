@@ -1,11 +1,14 @@
 import React from "react";
+
 import { CaseItem } from "@/app/cases/components/CaseItem";
 import { Icons } from "@/constants/icons";
-import { ICaseSkin } from "@/features/battles/types";
+import type { ICaseSkin } from "@/features/battles/types";
 
 interface CaseContentsProps {
   scaleFactor: number;
-  caseData: any;
+  caseData: {
+    skins: ICaseSkin[];
+  };
 }
 
 const CaseContents = React.memo(
@@ -38,5 +41,7 @@ const CaseContents = React.memo(
     );
   },
 );
+
+CaseContents.displayName = "CaseContents";
 
 export { CaseContents };

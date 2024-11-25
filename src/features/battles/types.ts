@@ -5,7 +5,7 @@ interface IBaseItem {
   id: number;
   name: string;
   price: number;
-  imageUrl?: string;
+  imageUrl: string;
   ticketStart: number;
   ticketEnd: number;
 }
@@ -97,15 +97,15 @@ interface RankCaseResponse {
 }
 
 export type {
+  IBaseCase,
+  IBaseItem,
   IBattleUser,
   ICase,
   ICaseBattle,
   ICaseBattleWinners,
   ICaseSkin,
   ICreateBattleCase,
-  SoloCase,
-  RankCaseResponse,
   RakeCase,
-  IBaseItem,
-  IBaseCase,
+  RankCaseResponse,
+  SoloCase,
 };
