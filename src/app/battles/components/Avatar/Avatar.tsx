@@ -12,7 +12,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
   total_won = total_won || 0;
 
   return (
-    <div className="flex items-center gap-4 text-white">
+    <div className="flex items-center gap-4 text-white ">
       {user ? (
         <div className="flex items-center gap-2">
           <div className="flex items-center justify-between rounded-full">

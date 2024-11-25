@@ -372,7 +372,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary",
+        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:w-full max-md:h-32",
         propStyling,
       )}
     >
@@ -380,7 +380,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       {type !== "normal" && (
         <div
           className={twMerge(
-            "absolute bg-dark-secondary/60",
+            "absolute bg-dark-secondary/60 max-md:-top-2 max-md:-left-8 max-md:right-0 max-md:bottom-0 max-md:scale-75",
             seat === 0 && "left-6 top-6",
             seat === 1 && "right-6 top-6",
             seat === 2 && "bottom-6 left-6",
@@ -397,16 +397,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
       {/* Visible selector for items */}
       <Icons.SpinnerSelector
         className={twMerge(
-          "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center",
+          "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center max-md:h-8",
           slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
           slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
           ((slots === 4 && seat === 2) || seat === 3) && "-bottom-2.5 top-auto",
           versus === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
           versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
+          "max-md:bottom-auto max-md:top-0",
         )}
       />
       {/* Animated Spinner element */}
-      <div className="mask-me relative z-10 flex size-full items-center">
+      <div className="relative z-10 flex items-center mask-me size-full">
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full -translate-x-[1068px] items-center gap-6"
@@ -436,7 +437,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         <div className="gold-spin"></div>
                       </div>
                     ) : (
-                      <div className="relative flex h-full items-center justify-center">
+                      <div className="relative flex items-center justify-center h-full">
                         <Image
                           src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
                           alt="gold"
@@ -452,7 +453,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       </div>
                     )
                   ) : (
-                    <div className="relative flex h-full items-center justify-center">
+                    <div className="relative flex items-center justify-center h-full">
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
@@ -479,7 +480,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
-                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
+                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0"
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
                         >
@@ -503,12 +504,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
               ))}
           </motion.div>
         )}
-        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
+        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
       </div>
 
       {/* EOS BLOCK PROMPT */}
       {isPreparing && (
-        <div className="absolute z-20">
+        <div className="absolute z-20 max-md:scale-75">
           {(user && (
             <p className="text-xl font-semibold uppercase text-deposit-green/80">
               Ready

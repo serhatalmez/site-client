@@ -16,6 +16,8 @@ import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import Image from "next/image";
+
 import {
   BattleModeIcons,
   BattleModeTexts,
@@ -131,6 +133,10 @@ const CreateBattle = () => {
     setIsPrivate((prev) => !prev);
   };
 
+  const handleGoldenSpin = () => {
+    setGoldenSpin((prev) => !prev);
+  }
+
   const addCase = (newCrate: ICase) => {
     setSelectedCases((prevCases) => [...prevCases, newCrate]);
   };
@@ -161,7 +167,8 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center w-full mt-8 main-padding">
+    <div className="flex flex-col items-center w-full mt-8 main-padding max-md:mt-2">
+      {/* Header */}
       <div className="flex items-center justify-between w-full gap-4">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">
@@ -190,10 +197,12 @@ const CreateBattle = () => {
           </Button>
         </div>
       </div>
-      <Box className="flex w-full h-auto p-3 mt-8">
-        <div className="grid items-center w-full grid-cols-3 gap-4 xl:grid-cols-3x-auto">
+      {/* Battle Settings */}
+      <Box className="flex w-full h-auto p-3 mt-8 max-md:mt-2">
+        <div className="grid items-start w-full grid-cols-3 gap-4 xl:grid-cols-3x-auto max-md:grid-cols-1">
           <div className="flex flex-col items-start gap-2">
-            <p className="text-white">Players</p>
+            {/* <p className="text-white">Players</p> */}
+            <Label htmlFor="Players" variant="private" className="text-white">Players</Label>
             <div className="flex items-center w-full gap-2">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
@@ -213,7 +222,8 @@ const CreateBattle = () => {
             </div>
           </div>
           <div className="flex flex-col items-start gap-2">
-            <p className="text-white">Gamemode</p>
+            {/* <p className="text-white">Gamemode</p> */}
+            <Label htmlFor="Gamemode" variant="private" className="text-white">Gamemode</Label>
             <div className="flex items-center w-full gap-2">
               {Object.values(EBattleMode).map((option) => {
                 const Icon = BattleModeIcons[option];
@@ -237,13 +247,22 @@ const CreateBattle = () => {
               })}
             </div>
           </div>
-          <div className="flex flex-col items-start gap-2">
-            <Label htmlFor="private" variant="private" className="text-white">Private battle</Label>
-            <Switch checked={isPrivate} onCheckedChange={handleToggle} />
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-col items-start gap-2">
+              <Label htmlFor="private" variant="private" className="text-white">Private battle</Label>
+              <Switch checked={isPrivate} onCheckedChange={handleToggle} />
+            </div>
+            <div className="flex flex-col items-start gap-2">
+              <Label htmlFor="private" variant="private" className="flex items-center text-white">
+                <Image src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp" width={20} height={20} alt="Golden Spin" className="mt-0.5" />  
+                <span>Gold spin</span>
+              </Label>
+              <Switch checked={goldenSpin} onCheckedChange={handleGoldenSpin} />
+            </div>
           </div>
         </div>
       </Box>
-      <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases">
+      <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases max-md:grid-cols-2 max-md:gap-2">
         <div
           className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px] cursor-pointer z-10 transiton-all duration-300 hover:scale-105"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}

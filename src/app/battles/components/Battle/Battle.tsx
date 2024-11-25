@@ -250,23 +250,31 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="main-padding mb-36 flex size-full flex-col items-center">
-      {/* Header */}
+    <div className="flex flex-col items-center main-padding mb-36 size-full">
       {/* <div className="relative flex items-center justify-center bg-red-500">
         <div className="gold-spin"></div>
       </div> */}
-
-      <div className="header mt-8 grid w-full grid-cols-battle-header">
-        <div className="left flex items-center">
+      {/* Header */}
+      <div className="grid w-full mt-8 header grid-cols-battle-header max-md:grid-cols-2 max-md:gap-1.5 max-md:mt-1.5">
+        <div className="flex items-center left max-md:justify-between">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
             </Button>
           </Link>
+          <div className="flex flex-col items-end justify-center gap-1 max-md:visible md:hidden">
+            <span className="flex items-center justify-end gap-1 text-end">
+              <Icons.Coin className="size-5" />
+              <span className="font-semibold text-gold-main">
+                {commafy(battle?.joinCost)}
+              </span>
+            </span>
+            <span className="text-xs font-thin text-white/50">Join cost</span>
+          </div>
         </div>
         <div
           className={twMerge(
-            "flex items-center gap-4",
+            "flex items-center gap-4 max-md:hidden",
             isEnded && "opacity-25",
           )}
         >
@@ -284,7 +292,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
+          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -321,7 +329,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white">
+      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white max-md:mt-0 max-md:mb-2">
         <Box color="gray" className="px-4 text-sm">
           {versus}
         </Box>
@@ -340,7 +348,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="-ml-4 flex flex-col font-semibold">
+            <span className="flex flex-col -ml-4 font-semibold">
               <span>{useCurrentCrate.name}</span>
               <span className="flex items-center gap-2 text-primary">
                 <Icons.Coin />
@@ -382,12 +390,12 @@ const Battle = ({ id }: { id: string }) => {
       <div
         className={twMerge(
           "mt-4 grid w-full gap-8",
-          battle?.playerMode === EBattlePlayerMode.ONE_V_ONE && "grid-cols-2",
+          battle?.playerMode === EBattlePlayerMode.ONE_V_ONE && "grid-cols-2 max-md:grid-cols-1",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE &&
-            "grid-cols-3",
-          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "grid-cols-4",
+            "grid-cols-3 max-md:grid-cols-1",
+          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "grid-cols-4 max-md:grid-cols-1",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
-            "grid-cols-4",
+            "grid-cols-4 max-md:grid-cols-1",
         )}
       >
         {battle &&

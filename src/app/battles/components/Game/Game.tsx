@@ -199,10 +199,10 @@ const Game = ({
                   slots === 3 && "last:w-full",
                   slots === 2 && "w-full",
                   versus === "2vs2" && "order-0",
-                  versus === "2vs2" && reorderedIndex === 0 && "order-0",
-                  versus === "2vs2" && reorderedIndex === 2 && "order-1",
-                  versus === "2vs2" && reorderedIndex === 1 && "order-2",
-                  versus === "2vs2" && reorderedIndex === 3 && "order-3",
+                  versus === "2vs2" && reorderedIndex === 0 && "order-0 max-md:order-0",
+                  versus === "2vs2" && reorderedIndex === 2 && "order-1 max-md:order-0",
+                  versus === "2vs2" && reorderedIndex === 1 && "order-2 max-md:order-1",
+                  versus === "2vs2" && reorderedIndex === 3 && "order-3 max-md:order-1",
                 )}
                 versus={versus}
               />
@@ -216,12 +216,12 @@ const Game = ({
           versus === "2vs2" ? 5 : slots
         }${mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""}.png`}
         alt="Seperator"
-        className="absolute z-10 w-[327px]"
+        className="absolute z-10 w-[327px] max-md:hidden"
         width={327}
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>

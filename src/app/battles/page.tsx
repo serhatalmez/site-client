@@ -79,10 +79,10 @@ const Battles = () => {
   }, [sortOption, activeBattles]);
 
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col items-center px-4 md:px-8 xl:px-0">
+    <div className="flex justify-center w-full">
+      <div className="flex flex-col items-center w-full px-4 main-padding md:px-8 xl:px-0">
         {/* Battles top panel */}
-        <div className="mt-8 flex w-full items-center justify-between">
+        <div className="flex items-center justify-between w-full mt-8">
           <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
             <Icons.Battles className="size-4 text-primary" />
 
@@ -108,20 +108,26 @@ const Battles = () => {
           </div>
         </div>
 
-        <div className="my-6 h-px w-full bg-gray-secondary" />
+        <div className="w-full h-px my-6 bg-gray-secondary" />
 
         {/* Battles List */}
-        <div className="flex w-full flex-col gap-3">
+        <motion.div 
+          className="flex flex-col w-full gap-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+        >
           {sortedBattles.map((battle, index) => (
             <motion.div
               key={`battle-${battle.id}-${index}`}
               initial={{ opacity: 0, y: -30 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
             >
               <BattleTile battle={battle} />
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </div>
   );
