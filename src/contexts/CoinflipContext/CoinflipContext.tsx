@@ -5,6 +5,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import type { ICoinflipContextProps } from "@/contexts/CoinflipContext/types";
 import { ECoinflipMode, ECoinflipSide } from "@/features/coinflip/constants";
 import {
+  callBot as callBotDomain,
   createCoinflip as createCoinflipDomain,
   getActiveCoinflips as getActiveCoinflipsDomain,
   getCoinflipWithId as getCoinflipWithIdDomain,
@@ -54,7 +55,9 @@ const CoinflipContextProvider = ({
     joinCoinflipDomain(coinflipData);
   };
 
-  const callBots = async (id: string) => {};
+  const callBot = async (id: string) => {
+    callBotDomain(id);
+  };
 
   const updateCoinflip = (coinflip: ICoinflip) => {
     setActiveCoinflips((coinflips) => {
@@ -118,7 +121,7 @@ const CoinflipContextProvider = ({
         getActiveCoinflips,
         getCoinflip,
         joinCoinflip,
-        callBots,
+        callBot,
         placeBet,
       }}
     >
