@@ -49,7 +49,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
 
   const { toggleModal } = useModalContext();
 
-  const messageWithEmojis = message.message.replace(
+  const messageWithEmojis = message.message
+  // First normalize all whitespace to single spaces
+  .replace(/\s+/g, ' ')
+  // Trim any leading/trailing spaces
+  .trim()
+  // Then handle emoji replacement
+  .replace(
     /:(\w+):/g,
     (match: string, emojiKey: string) => {
       const emoji = emojis.find((e) => e.key === emojiKey);
@@ -64,7 +70,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         `flex w-full cursor-pointer border-b border-b-gray-1a px-4 py-4 transition-all duration-300 ease-in-out ${
           isExpanded ? "bg-opacity-10" : ""
         }`,
-        message.type === EMessageType.SYSTEM && "flex flex-col flex-wrap gap-1 px-4 pt-2 text-sm border border-dashed border-primary bg-gold-stripe-announcement rounded"
+        message.type === EMessageType.SYSTEM && "flex flex-col flex-wrap gap-1 px-4 text-sm border border-dashed border-primary bg-gold-stripe-announcement rounded"
       )}
       onClick={handleUserClick}
     >
@@ -112,9 +118,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             />
           </div>
           ) : (
-            <div className="flex flex-wrap px-2 pt-2 text-sm text-white">
+            <div className="flex flex-wrap px-2 pt-2 text-sm text-white/80 max-w-[247px]">
               <div
-                className="flex flex-wrap break-words gap-x-2"
+                className="w-full break-words whitespace-pre-wrap [&>img]:inline-block"
                 dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
               />
             </div>
