@@ -19,7 +19,7 @@ const Drops = ({
   propStyling,
 }: DropsProps) => {
   const won = useMemo(() => {
-    if (!user || !drops) return [0];
+    if (!user || !drops) return 0;
     let wonacc = 0;
 
     drops.forEach((drop, index) => {
@@ -27,7 +27,8 @@ const Drops = ({
         wonacc += drop.price;
       }
     });
-    return [wonacc.toFixed(2)];
+
+    return wonacc;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentCrate, user, ended]);
 
@@ -38,14 +39,14 @@ const Drops = ({
         propStyling,
       )}
     >
-      <div className="flex items-center justify-start w-full h-16 px-4 rounded-t-md bg-dark-secondary">
+      <div className="flex h-16 w-full items-center justify-start rounded-t-md bg-dark-secondary px-4">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
-          total_won={won ? won.toString() : ""}
+          total_won={won}
           seat={user && user.seat ? user.seat : 0}
         />
       </div>
-      <div className="grid gap-2 mt-2 grid-cols-drops last-odd:col-span-full">
+      <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">
         {Array.from({ length: total_rounds }, (_, index) => {
           let drop;
 

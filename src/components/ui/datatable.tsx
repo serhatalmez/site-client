@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,22 +17,46 @@ import {
 
 interface DataTableProps {
   titles?: string[];
-  data?: Record<string, unknown>[];
+  data?: unknown[];
+  page?: number;
   itemsPerPage?: number;
   useSearch?: boolean;
+  isLoading?: boolean;
+  onPaginate?: (page: number) => void;
 }
 
 export default function DataTable({
   titles = [],
   data = [],
+  page = 1,
   itemsPerPage = 5,
   useSearch = false,
+  isLoading = false,
+  onPaginate,
 }: DataTableProps) {
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(page);
   const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    setCurrentPage(page);
+  }, [page]);
+
+  useEffect(() => {
+    if (onPaginate) {
+      onPaginate(currentPage);
+    }
+  }, [currentPage, onPaginate]);
 
   if (!Array.isArray(data) || data.length === 0) {
     return <div className="p-4 text-center">No data available</div>;
+  }
+
+  if (isLoading) {
+    return (
+      <div className="p-4 text-center">
+        <div className="table-loader" />
+      </div>
+    );
   }
 
   const filteredData = data.filter((item) =>

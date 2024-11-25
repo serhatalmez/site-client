@@ -2,12 +2,14 @@ import Image from "next/image";
 import React from "react";
 
 import Loader from "@/app/battles/components/Loader/Loader";
+import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
+import { commafy } from "@/utils/commafy";
 
 const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
-  total_won = total_won || "0.00";
+  total_won = total_won || 0;
 
   return (
     <div className="flex items-center gap-4 text-white">
@@ -22,7 +24,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                     : `/assets/v2/battle/bot-${seat}.webp`
                 }
                 alt="Avatar"
-                className="rounded-full size-10"
+                className="size-10 rounded-full"
                 width={48}
                 height={48}
               />
@@ -38,7 +40,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
 
             <span className="flex items-center gap-1 text-gold-main">
               <Icons.Coin />
-              {total_won}
+              <AnimatedNumber value={total_won} formatter={commafy} />
             </span>
           </div>
         </div>
@@ -63,7 +65,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
 
 interface AvatarProps {
   user?: IBattleUser;
-  total_won?: string;
+  total_won?: number;
   seat: number;
 }
 

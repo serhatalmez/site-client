@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import { BetAnimatedNumber } from "@/components/BetAnimatedNumber";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -101,19 +102,23 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   return (
     <div className="fixed top-16 z-10 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-17 bg-gray-secondary/85 backdrop-blur-md">
-      <div className="flex items-center gap-2 ml-2">
+      <div className="ml-2 flex items-center gap-2">
         <Icons.Coin className="size-10" />
         <span className="flex flex-col font-normal">
           <span className="text-lg text-white">
             {" "}
-            {rain.updatedPrize ? rain.updatedPrize.toFixed(2) : "Waiting.."}
+            {rain.updatedPrize ? (
+              <BetAnimatedNumber value={rain.updatedPrize} />
+            ) : (
+              "Waiting.."
+            )}
           </span>
           <div className="flex items-center gap-1 text-xs text-white/50">
             <Icons.Clock className="size-3" /> {timeLeft}
           </div>
         </span>
       </div>
-      <div className="flex items-center gap-2 mr-2">
+      <div className="mr-2 flex items-center gap-2">
         <Button variant="secondary" className="size-8" onClick={handleTipClick}>
           <Icons.TipRain />
         </Button>
@@ -136,7 +141,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         title="Rain Tip"
         className="flex"
       >
-        <div className="flex flex-col items-center pt-4 pb-8">
+        <div className="flex flex-col items-center pb-8 pt-4">
           <div className="flex flex-col gap-3">
             <div className="relative flex flex-col items-start">
               <motion.div
@@ -148,7 +153,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
                 {tipAmount && (
                   <label
                     htmlFor="tipAmount"
-                    className="absolute w-[200px] text-xs uppercase text-white/50 -top-4"
+                    className="absolute -top-4 w-[200px] text-xs uppercase text-white/50"
                   >
                     Enter tip amount:
                   </label>
@@ -161,7 +166,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
                 onChange={handleInputChange}
                 inputMode="decimal"
                 placeholder="Enter tip amount"
-                className="w-full p-2 rounded-md bg-gray-light/50"
+                className="w-full rounded-md bg-gray-light/50 p-2"
               />
             </div>
             <div className="px-2 text-gray-t/50">
@@ -170,7 +175,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             <div className="w-full">
               <Button
                 shadows="gold"
-                className="w-full h-10 font-bold uppercase"
+                className="h-10 w-full font-bold uppercase"
                 onClick={handleTipSubmit}
               >
                 Confirm

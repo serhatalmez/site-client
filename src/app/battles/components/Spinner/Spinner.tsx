@@ -8,7 +8,7 @@ import { twMerge } from "tailwind-merge";
 
 import Avatar from "@/app/battles/components/Avatar/Avatar";
 import ChipsIcon from "@/assets/icons/coin.svg";
-import AnimatedCounter from "@/components/AnimatedNumber/AnimatedNumber";
+import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
@@ -349,14 +349,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
   // Calculated won amount for game ended
   const won = useMemo(() => {
-    if (!user || !drops) return [0];
+    if (!user || !drops) return 0;
     let wonacc = 0;
     drops.forEach((drop, index) => {
       if (index - 1 < currentRound - 1) {
         wonacc += drop.price;
       }
     });
-    return [wonacc.toFixed(2)];
+    return wonacc;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
   // Modify the rendering logic to always show items in solo mode
@@ -391,11 +391,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               "bottom-auto left-auto right-6 top-6",
           )}
         >
-          <Avatar
-            user={user as IBattleUser}
-            total_won={won.toString()}
-            seat={seat}
-          />
+          <Avatar user={user as IBattleUser} total_won={won} seat={seat} />
         </div>
       )}
       {/* Visible selector for items */}
@@ -492,7 +488,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
                           </span>
                           <span className="flex items-center justify-center gap-2 text-base text-primary">
                             <ChipsIcon />
-                            {winningItem.price.toFixed(2)}
+                            <span>
+                              <AnimatedNumber
+                                value={winningItem.price}
+                                formatter={commafy}
+                              />
+                            </span>
                           </span>
                         </motion.div>
                       )}
@@ -546,10 +547,9 @@ const Spinner: React.FC<ISpinnerProps> = ({
         >
           <span className="flex items-center gap-1">
             <Icons.Coin />
-            <AnimatedCounter
-              from={0}
-              to={amountWon ? (amountWon(user?.id ?? "") ?? 0) : 0}
-              decimalPlaces={2}
+            <AnimatedNumber
+              value={amountWon ? (amountWon(user.id) ?? 0) : 0}
+              formatter={commafy}
             />
           </span>
           <span>

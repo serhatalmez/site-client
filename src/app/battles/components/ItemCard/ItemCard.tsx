@@ -5,8 +5,10 @@ import React from "react";
 import { twMerge } from "tailwind-merge";
 
 import ChipsIcon from "@/assets/icons/coin.svg";
+import AnimatedNumber from "@/components/animated-number";
 import { Icons } from "@/constants/icons";
 import type { ICaseSkin } from "@/features/battles/types";
+import { commafy } from "@/utils/commafy";
 
 interface ItemCardProps {
   item?: ICaseSkin;
@@ -25,17 +27,17 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       style={{ "--item-color": item?.color } as React.CSSProperties}
     >
       {item ? (
-        <div className="flex items-center justify-between w-full">
-          <div className="flex flex-col w-full max-w-[120px] font-bold text-white">
+        <div className="flex w-full items-center justify-between">
+          <div className="flex w-full max-w-[120px] flex-col font-bold text-white">
             <span className="inline-block w-full max-w-[160px] items-center overflow-hidden text-ellipsis text-nowrap">
               {item.name}
             </span>
             <span className="flex items-center gap-1.5 font-semibold text-primary">
               <ChipsIcon />
-              {item.price.toFixed(2)}
+              <AnimatedNumber value={item.price} formatter={commafy} />
             </span>
           </div>
-          <div className="relative w-[70px] z-10 flex items-center justify-center">
+          <div className="relative z-10 flex w-[70px] items-center justify-center">
             <Image
               src={item.imageUrl ? item.imageUrl : ""}
               alt="item"
@@ -51,7 +53,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
           </div> */}
         </div>
       ) : (
-        <Icons.LogoGradient className="opacity-25 size-12 text-gold-main" />
+        <Icons.LogoGradient className="size-12 text-gold-main opacity-25" />
       )}
     </div>
   );

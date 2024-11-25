@@ -1,4 +1,7 @@
-import type { IAffiliate } from "@/features/affiliates/types";
+import type {
+  IAffilateReferral,
+  IAffiliate,
+} from "@/features/affiliates/types";
 
 interface IAffiliatesContextProps {
   affiliate: IAffiliate | null;
@@ -7,6 +10,10 @@ interface IAffiliatesContextProps {
   claimAffiliate: () => Promise<void>;
   selectedTab: string;
   setSelectedTab: (tab: string) => void;
+  getReferrals: (
+    page: number,
+    pageSize: number,
+  ) => Promise<IAffilateReferral[]>;
 }
 
 export type { IAffiliatesContextProps };

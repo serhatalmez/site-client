@@ -159,7 +159,7 @@ const RouletteContextProvider = ({
     socket.on("game:roulette:preparation", handleRoundPreparation);
     socket.on("game:roulette:pushBet", handlePushBet);
     socket.on("game:roulette:endRound", handleEndRound);
-    
+
     socket.emit("game:roulette:getLastRoundInfo");
 
     return () => {
@@ -170,12 +170,12 @@ const RouletteContextProvider = ({
     };
   }, [handleLastRoundInfo, socket]);
 
-  const placeBet = async (color: ERouletteColors) => {
-    await placeRouletteBet(betAmount, color);
+  const placeBet = (color: ERouletteColors) => {
+    placeRouletteBet(betAmount, color);
   };
 
   return (
-    <RouletteContext.Provider
+    <RouletteContext.Provider 
       value={{
         round,
         startingAt,

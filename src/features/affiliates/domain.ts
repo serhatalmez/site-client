@@ -1,5 +1,8 @@
 import { api } from "@/config/api";
-import type { IAffiliate } from "@/features/affiliates/types";
+import type {
+  IAffilateReferral,
+  IAffiliate,
+} from "@/features/affiliates/types";
 import type { APIResponse } from "@/types/api";
 
 const getMyAffilate = async () => {
@@ -15,4 +18,12 @@ const claimAffiliate = async () => {
   return (await api.post<APIResponse<IAffiliate>>(`/affiliate/claim`)).data;
 };
 
-export { changeAffiliateCode, claimAffiliate, getMyAffilate };
+const getReferrals = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<IAffilateReferral[]>>(
+      `/affiliate/refferals?page=${page}&limit=${limit}`,
+    )
+  ).data;
+};
+
+export { changeAffiliateCode, claimAffiliate, getMyAffilate, getReferrals };

@@ -11,13 +11,14 @@ import { useSocketContext } from "@/contexts/SocketContext";
 const Plinko = () => {
   const { socket } = useSocketContext();
   const { isMobile } = useAppContext();
+
   useEffect(() => {
     socket.emit("game:plinko:getLastRoundsInfo");
   }, [socket]);
 
   return (
     <PlinkoContextProvider>
-      <div className="flex items-center justify-center gap-5 pt-8">
+      <div className="flex w-full items-center justify-center gap-4 pt-8">
         <Game />
       </div>
 

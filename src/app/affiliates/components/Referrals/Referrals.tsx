@@ -1,33 +1,39 @@
-import DataTable from "@/components/ui/datatable";
-const Referrals = () => {
-  // const { affiliate } = useAffiliatesContext();
+import { useEffect, useState } from "react";
 
-  const exampleData = [
-    {
-      username: "user1",
-      deposited: 100,
-      wagered: 100,
-      commission: 10,
-    },
-    {
-      username: "user2",
-      deposited: 100,
-      wagered: 100,
-      commission: 10,
-    },
-    {
-      username: "user3",
-      deposited: 100,
-      wagered: 50,
-      commission: 5,
-    },
-  ];
+import { DataTable } from "@/components/ui/table/data-table";
+import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
+import type { IAffilateReferral } from "@/features/affiliates/types";
+
+import { columns } from "./columns";
+
+const Referrals = () => {
+  const { getReferrals } = useAffiliatesContext();
+
+  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<IAffilateReferral[]>([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+
+  useEffect(() => {
+    setLoading(true);
+    getReferrals(page, pageSize).then((res) => {
+      setData(res);
+      setLoading(false);
+    });
+  }, [getReferrals, page, pageSize]);
 
   return (
     <div className="flex h-auto w-full gap-4 border-gray-b bg-dark-main">
       <DataTable
-        titles={["Username", "Deposited", "Wagered", "Commission"]}
-        data={exampleData}
+        data={data}
+        columns={columns}
+        pageSize={20}
+        isLoading={loading}
+        pageSizeOptions={[5, 10, 15, 20]}
+        totalItems={data.length}
+        currentPage={page}
+        onCurrentPageChange={setPage}
+        onPageSizeChange={setPageSize}
       />
     </div>
   );

@@ -10,6 +10,7 @@ import {
   changeAffiliateCode as changeAffiliateCodeDomain,
   claimAffiliate as claimAffiliateDomain,
   getMyAffilate,
+  getReferrals as getReferralsDomain,
 } from "@/features/affiliates/domain";
 import type { IAffiliate } from "@/features/affiliates/types";
 
@@ -25,6 +26,7 @@ const AffiliatesContextProvider = ({
   const [affiliate, setAffiliate] = useState<IAffiliate | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState("overview");
+
   useEffect(() => {
     if (!me) return;
 
@@ -33,6 +35,12 @@ const AffiliatesContextProvider = ({
       setLoading(false);
     });
   }, [me]);
+
+  const getReferrals = async (page: number, pageSize: number) => {
+    const res = await getReferralsDomain(page, pageSize);
+
+    return res.data;
+  };
 
   const changeAffiliateCode = async (code: string) => {
     const res = await changeAffiliateCodeDomain(code);
@@ -55,6 +63,7 @@ const AffiliatesContextProvider = ({
         claimAffiliate,
         selectedTab,
         setSelectedTab,
+        getReferrals,
       }}
     >
       {children}

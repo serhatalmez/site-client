@@ -77,7 +77,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-05"
+      className="-top-48 flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
       isOpen={openedModals.CASHIER === true}
       onClose={() => toggleModal(EModalType.CASHIER, "close")}
       showHeader={false}
@@ -94,7 +94,7 @@ const Cashier = () => {
             />
             <span className="font-bold">Wallet</span>
           </div>
-          <div className="flex gap-2 rounded-lg border border-gray-main bg-dark-main p-1">
+          <div className="flex gap-2">
             <Button
               variant="outline"
               size="md"

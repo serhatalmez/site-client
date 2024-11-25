@@ -14,8 +14,19 @@ interface IAffiliate {
   createdAt: Date;
 }
 
+interface IAffilateReferral {
+  id: string;
+  user: {
+    id: string;
+    displayName: string;
+    avatar: string;
+  };
+  createdAt: Date;
+  deposited: boolean;
+}
+
 interface IAffiliateChangeCodeForm {
   code: string;
 }
 
-export type { IAffiliate, IAffiliateChangeCodeForm };
+export type { IAffilateReferral, IAffiliate, IAffiliateChangeCodeForm };

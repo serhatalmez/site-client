@@ -7,13 +7,12 @@ import { Bets } from "@/app/plinko/components/Game/Bets";
 import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
+import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
-import { Switch } from "@/components/ui/switch";
-
 
 import { History } from "../../History";
 
@@ -421,8 +420,8 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="relative flex h-[80vh] max-h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl p-4">
-      <div className="flex items-center justify-start w-full gap-4 size-full">
+    <div className="relative flex h-[80vh] max-h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl">
+      <div className="flex size-full w-full items-center justify-start gap-4">
         <div
           className={twMerge(
             "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
@@ -432,7 +431,7 @@ const Screen = () => {
         >
           {!isSiteLoading && (
             <>
-              <div className="absolute top-0 right-0 items-end p-3 fle-col">
+              <div className="absolute right-0 top-0 flex-col items-end p-3">
                 {userHistory.map((round, index) => {
                   const texture = createPayoutTexture(
                     round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
@@ -465,7 +464,7 @@ const Screen = () => {
 
               <div
                 className={twMerge(
-                  "absolute -right-3 top-2/3 flex size-8 items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",
+                  "absolute -right-3 top-2/3 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",
                   tabsState.plinkoHistory ? "-right-3" : "-right-4 rotate-180",
                 )}
                 onClick={() => {

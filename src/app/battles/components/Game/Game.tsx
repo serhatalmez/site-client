@@ -10,8 +10,7 @@ import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
-import { Button } from "@/components/Button";
-import { Icons } from "@/constants/icons";
+import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type {
@@ -123,12 +122,13 @@ const Game = ({
       {state === "FINISHED" && (
         <div className="absolute left-0 top-0 z-50 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
           <Button
-            type="primary"
+            shadows="gold"
+            className="px-4"
             onClick={() => {
               handleCreateSame();
             }}
           >
-            CREATE SAME
+            Create Same Battle
             {/* <Image
               src={"/assets/img/app/coin.svg"}
               width={16}

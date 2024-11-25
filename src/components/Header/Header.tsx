@@ -15,6 +15,7 @@ import type { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
+import { BetAnimatedNumber } from "../BetAnimatedNumber";
 import { Box } from "../Box";
 import { Cashier } from "../Modals/Cashier";
 import { Crypto } from "../Modals/Crypto";
@@ -88,7 +89,7 @@ const Header = () => {
                 <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
-                    {commafy(me.wallet?.balance)}
+                    <BetAnimatedNumber value={me.wallet?.balance || 0} />
                   </span>
                   <Button
                     size="sm"
