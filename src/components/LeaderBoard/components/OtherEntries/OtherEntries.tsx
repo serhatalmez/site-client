@@ -4,14 +4,12 @@ import Image from "next/image";
 import React from "react";
 
 import { Icons } from "@/constants/icons";
-
+import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import { useAppContext } from "@/contexts/AppContext";
 
 const LoadingWrapper = ({
   loading,
@@ -115,8 +113,6 @@ const LeaderboardEntryComponent = ({
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardContext();
   const { isMobile } = useAppContext();
-
-  console.log("leaderboard", isMobile);
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0

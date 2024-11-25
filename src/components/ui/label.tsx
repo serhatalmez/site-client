@@ -8,13 +8,14 @@ import { cn } from "@/lib/utils";
 
 const labelVariants = cva(
   "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-  { 
+  {
     variants: {
       variant: {
-        "private": "py-1 px-2 text-sm bg-gray-secondary rounded border border-gray-17",
-      }
-    }
-  }
+        private:
+          "rounded border border-gray-17 bg-gray-secondary px-2 py-1 text-sm",
+      },
+    },
+  },
 );
 
 const Label = React.forwardRef<
@@ -24,9 +25,12 @@ const Label = React.forwardRef<
 >(({ className, variant, ...props }, ref) => (
   <LabelPrimitive.Root
     ref={ref}
-    className={cn(labelVariants({
-      variant
-    }), className)}
+    className={cn(
+      labelVariants({
+        variant,
+      }),
+      className,
+    )}
     {...props}
   />
 ));

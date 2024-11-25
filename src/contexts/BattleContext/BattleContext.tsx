@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable react-hooks/exhaustive-deps */
 
 "use client";
@@ -47,6 +48,7 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
         imageUrl: skinItem.skin.imageUrl,
       })),
     }));
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     setAllCases(cases);
     return cases;
   };

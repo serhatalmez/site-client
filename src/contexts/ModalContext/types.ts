@@ -86,4 +86,4 @@ interface IModalContextProps {
   data: IModalData;
 }
 
-export type { IModalContextProps, IModalData, EventData };
+export type { EventData, IModalContextProps, IModalData };

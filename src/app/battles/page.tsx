@@ -22,7 +22,6 @@ const Battles = () => {
 
   const [activeBattles, setActiveBattles] = useState<ICaseBattle[]>([]);
   const [sortOption, setSortOption] = useState<string>("Latest");
-  const sortBy = ["Latest", "Price Desc", "Price Asc", "Oldest"];
 
   const updateBattle = (battle: ICaseBattle) => {
     setActiveBattles((battles) => {
@@ -79,10 +78,10 @@ const Battles = () => {
   }, [sortOption, activeBattles]);
 
   return (
-    <div className="flex justify-center w-full">
-      <div className="flex flex-col items-center w-full px-4 main-padding md:px-8 xl:px-0">
+    <div className="flex w-full justify-center">
+      <div className="main-padding flex w-full flex-col items-center px-4 md:px-8 xl:px-0">
         {/* Battles top panel */}
-        <div className="flex items-center justify-between w-full mt-8">
+        <div className="mt-8 flex w-full items-center justify-between">
           <div className="flex items-center gap-3.5 rounded-md border border-gray-17 bg-dark-secondary px-2.5 py-1.5 text-base font-normal text-white">
             <Icons.Battles className="size-4 text-primary" />
 
@@ -108,11 +107,11 @@ const Battles = () => {
           </div>
         </div>
 
-        <div className="w-full h-px my-6 bg-gray-secondary" />
+        <div className="my-6 h-px w-full bg-gray-secondary" />
 
         {/* Battles List */}
-        <motion.div 
-          className="flex flex-col w-full gap-3"
+        <motion.div
+          className="flex w-full flex-col gap-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}

@@ -66,7 +66,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
         </div>
 
         {/* Hours */}
-        <div className="z-10 flex h-7 w-7 flex-col items-center gap-0.5">
+        <div className="z-10 flex size-7 flex-col items-center gap-0.5">
           <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
             {timeUnits.hours}
           </span>

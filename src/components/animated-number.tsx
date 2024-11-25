@@ -33,7 +33,7 @@ export default function AnimatedNumber({
     }, 50);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [value]);
 
   return <motion.span>{display}</motion.span>;
 }

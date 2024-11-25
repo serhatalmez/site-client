@@ -1,11 +1,12 @@
-import React from "react";
 import Image from "next/image";
+import React from "react";
+
+import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
+import { Modal } from "@/components/Modal/Modal";
 import { Button } from "@/components/ui/button";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { Modal } from "@/components/Modal/Modal";
-import { ICaseSkin, RakeCase } from "@/features/battles/types";
-import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
+import type { ICaseSkin, RakeCase } from "@/features/battles/types";
 
 const ASSETS = {
   RAKEBACK_CASE:
@@ -60,7 +61,7 @@ const InspectRewardCard = () => {
 
   return (
     <Modal
-      className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[1028px] -translate-x-1/2 -translate-y-1/2 transform"
+      className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[1028px] -translate-x-1/2 -translate-y-1/2"
       isOpen={openedModals.INSPECT_REWARD_CASE === true}
       onClose={() => toggleModal(EModalType.INSPECT_REWARD_CASE, "close")}
       showHeader={false}
@@ -68,7 +69,7 @@ const InspectRewardCard = () => {
       <div className="rewards-container">
         <div className="relative flex h-60 w-full items-center justify-center overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-          <div className="pointer-events-none absolute -left-8 top-0 h-[182%] w-[182%] bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
+          <div className="pointer-events-none absolute -left-8 top-0 size-[182%] bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
           <div className="z-20 flex flex-col items-center justify-center space-y-4">
             <h2 className="text-2xl text-yellow-400">
@@ -97,7 +98,7 @@ const InspectRewardCard = () => {
       </div>
       <Button
         onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
-        className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white"
+        className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white"
       >
         &times;
       </Button>

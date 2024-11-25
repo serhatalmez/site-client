@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
-import { Icons } from "@/constants/icons";
+import React, { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { Icons } from "@/constants/icons";
 import { useModalContext } from "@/contexts/ModalContext";
-import { EventData } from "@/contexts/ModalContext/types";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import type { EventData } from "@/contexts/ModalContext/types";
 
 interface EventCardProps {
   eventdata: EventData;
@@ -49,7 +50,7 @@ const EventCard = ({ eventdata }: EventCardProps) => {
     <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-black/40 p-2">
       <div>
         <div className="flex items-center gap-2">
-          <Icons.Coin className="h-3 w-3 shrink-0 text-yellow-500" />
+          <Icons.Coin className="size-3 shrink-0 text-yellow-500" />
           <h3 className="truncate text-xs font-semibold text-white">
             {eventdata.title}
           </h3>
@@ -62,7 +63,7 @@ const EventCard = ({ eventdata }: EventCardProps) => {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-[10px] text-white">
-          <Icons.Clock className="h-3 w-3 shrink-0" />
+          <Icons.Clock className="size-3 shrink-0" />
           <span>
             {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
             {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
@@ -77,7 +78,7 @@ const EventCard = ({ eventdata }: EventCardProps) => {
         </Button>
       </div>
 
-      <Icons.Coin className="absolute -bottom-10 -right-5 z-0 h-28 w-28 opacity-20" />
+      <Icons.Coin className="absolute -bottom-10 -right-5 z-0 size-28 opacity-20" />
       <div className="absolute left-1 top-24 h-7 w-60 bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(245,_190,_57,_0.24)_0%,_rgba(245,_190,_57,_0.24)_100%)] blur-[25.75px]" />
     </div>
   );

@@ -2,14 +2,15 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import React, { useState, useMemo } from "react";
-import { CaseContents } from "@/app/cases/components/CaseContent";
+import React, { useMemo, useState } from "react";
+
 import Spinner from "@/app/battles/components/Spinner/Spinner";
+import { CaseContents } from "@/app/cases/components/CaseContent";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
+import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-import type { ICaseSkin, IBattleUser } from "@/features/battles/types";
 
 const CaseDetailPage = () => {
   const router = useRouter();
@@ -46,41 +47,37 @@ const CaseDetailPage = () => {
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
 
-    try {
-      const res = await openSoloCase(caseData.id, selectedNumber);
-      if (!res?.data) return;
+    const res = await openSoloCase(caseData.id, selectedNumber);
+    if (!res?.data) return;
 
-      const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
-        (result) => {
-          const wonItem = result.items[0];
-          const matchedSkin = caseData.skins.find(
-            (skin) => skin.id === wonItem.id,
-          );
+    const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
+      (result) => {
+        const wonItem = result.items[0];
+        const matchedSkin = caseData.skins.find(
+          (skin) => skin.id === wonItem.id,
+        );
 
-          const finalItem: ICaseSkin = {
-            ...(matchedSkin || {}),
-            id: wonItem.id,
-            name: wonItem.name,
-            price: wonItem.price,
-            imageUrl: wonItem.imageUrl,
-            ticketStart: wonItem.ticketStart,
-            ticketEnd: wonItem.ticketEnd,
-            odds: matchedSkin?.odds || 0,
-            rarity: matchedSkin?.rarity || "consumer",
-            color: matchedSkin?.color,
-          };
-          return [finalItem];
-        },
-      );
+        const finalItem: ICaseSkin = {
+          ...(matchedSkin || {}),
+          id: wonItem.id,
+          name: wonItem.name,
+          price: wonItem.price,
+          imageUrl: wonItem.imageUrl,
+          ticketStart: wonItem.ticketStart,
+          ticketEnd: wonItem.ticketEnd,
+          odds: matchedSkin?.odds || 0,
+          rarity: matchedSkin?.rarity || "consumer",
+          color: matchedSkin?.color,
+        };
+        return [finalItem];
+      },
+    );
 
-      setDrops(newDrops);
-      setCurrentRound(0);
-      setState("SPINNING");
+    setDrops(newDrops);
+    setCurrentRound(0);
+    setState("SPINNING");
 
-      setTimeout(() => setState("COMPLETED"), 10000);
-    } catch (error) {
-      console.error("Error opening case:", error);
-    }
+    setTimeout(() => setState("COMPLETED"), 10000);
   };
 
   const handleDemoSpin = () => {
@@ -145,7 +142,7 @@ const CaseDetailPage = () => {
               <Icons.LeftArrow className="mr-2 size-4 md:size-5" />
               Back to Cases
             </button>
-            <div className="h-5 border-r border-[#141414]" />
+            <div className="h-5 border-r border-gray-secondary" />
             <div className="flex items-center gap-2">
               <div className="relative h-11 w-20">
                 <Image
@@ -251,7 +248,7 @@ const CaseDetailPage = () => {
             }`}
           >
             {Array.from({ length: selectedNumber }).map((_, index: number) => (
-              <div key={index} className="relative h-full w-full flex-1">
+              <div key={index} className="relative size-full flex-1">
                 <Spinner
                   {...spinnerProps}
                   seat={index}

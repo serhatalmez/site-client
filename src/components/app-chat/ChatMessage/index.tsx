@@ -50,19 +50,16 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const { toggleModal } = useModalContext();
 
   const messageWithEmojis = message.message
-  // First normalize all whitespace to single spaces
-  .replace(/\s+/g, ' ')
-  // Trim any leading/trailing spaces
-  .trim()
-  // Then handle emoji replacement
-  .replace(
-    /:(\w+):/g,
-    (match: string, emojiKey: string) => {
+    // First normalize all whitespace to single spaces
+    .replace(/\s+/g, " ")
+    // Trim any leading/trailing spaces
+    .trim()
+    // Then handle emoji replacement
+    .replace(/:(\w+):/g, (match: string, emojiKey: string) => {
       const emoji = emojis.find((e) => e.key === emojiKey);
       if (!emoji) return match;
       return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
-    },
-  );
+    });
 
   return (
     <div
@@ -70,7 +67,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         `flex w-full cursor-pointer border-b border-b-gray-1a px-4 py-4 transition-all duration-300 ease-in-out ${
           isExpanded ? "bg-opacity-10" : ""
         }`,
-        message.type === EMessageType.SYSTEM && "flex flex-col flex-wrap gap-1 px-4 text-sm border border-dashed border-primary bg-gold-stripe-announcement rounded"
+        message.type === EMessageType.SYSTEM &&
+          "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement px-4 text-sm",
       )}
       onClick={handleUserClick}
     >
@@ -106,26 +104,24 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             </>
           )}
         </div>
-        {
-          message.type === EMessageType.SYSTEM ? (
-          <div className="flex flex-col gap-1 px-2 pt-2 gold-stripe min-h-[50px]">
+        {message.type === EMessageType.SYSTEM ? (
+          <div className="gold-stripe flex min-h-[50px] flex-col gap-1 px-2 pt-2">
             <span className="font-bold uppercase text-white/40">
               Announcement
             </span>
             <div
-              className="flex flex-wrap break-words gap-x-2"
+              className="flex flex-wrap gap-x-2 break-words"
               dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
             />
           </div>
-          ) : (
-            <div className="flex flex-wrap px-2 pt-2 text-sm text-white/80 max-w-[247px]">
-              <div
-                className="w-full break-words whitespace-pre-wrap [&>img]:inline-block"
-                dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
-              />
-            </div>
-          )
-        }
+        ) : (
+          <div className="flex max-w-[247px] flex-wrap px-2 pt-2 text-sm text-white/80">
+            <div
+              className="w-full whitespace-pre-wrap break-words [&>img]:inline-block"
+              dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
+            />
+          </div>
+        )}
         {isExpanded && message.type === EMessageType.USER && (
           <div className="flex flex-col items-start">
             {["Block", "Tip"].map((option) => (

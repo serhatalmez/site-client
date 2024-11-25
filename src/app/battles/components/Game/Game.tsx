@@ -103,15 +103,16 @@ const Game = ({
   //  const amountTiles = 50;
 
   // }, [users, state, versus]);
-  const useTieBreakerUsers = useMemo(() => {
-    const amountTiles = 50;
-    const randomUsers = [];
-    for (let i = 0; i < amountTiles; i++) {
-      const randomIndex = Math.floor(Math.random() * users.length);
-      randomUsers.push(users[randomIndex]);
-    }
-    return randomUsers;
-  }, [users]);
+
+  // const useTieBreakerUsers = useMemo(() => {
+  //   const amountTiles = 50;
+  //   const randomUsers = [];
+  //   for (let i = 0; i < amountTiles; i++) {
+  //     const randomIndex = Math.floor(Math.random() * users.length);
+  //     randomUsers.push(users[randomIndex]);
+  //   }
+  //   return randomUsers;
+  // }, [users]);
 
   return (
     <div
@@ -199,10 +200,18 @@ const Game = ({
                   slots === 3 && "last:w-full",
                   slots === 2 && "w-full",
                   versus === "2vs2" && "order-0",
-                  versus === "2vs2" && reorderedIndex === 0 && "order-0 max-md:order-0",
-                  versus === "2vs2" && reorderedIndex === 2 && "order-1 max-md:order-0",
-                  versus === "2vs2" && reorderedIndex === 1 && "order-2 max-md:order-1",
-                  versus === "2vs2" && reorderedIndex === 3 && "order-3 max-md:order-1",
+                  versus === "2vs2" &&
+                    reorderedIndex === 0 &&
+                    "order-0 max-md:order-0",
+                  versus === "2vs2" &&
+                    reorderedIndex === 2 &&
+                    "order-1 max-md:order-0",
+                  versus === "2vs2" &&
+                    reorderedIndex === 1 &&
+                    "order-2 max-md:order-1",
+                  versus === "2vs2" &&
+                    reorderedIndex === 3 &&
+                    "order-3 max-md:order-1",
                 )}
                 versus={versus}
               />
@@ -221,7 +230,7 @@ const Game = ({
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Input } from '@/components/ui/input';
+import { Input } from "@/components/ui/input";
 
 interface DataTableSearchProps {
   searchKey: string;
@@ -13,7 +13,7 @@ export function DataTableSearch({
   searchKey,
   searchQuery,
   setSearchQuery,
-  setPage
+  setPage,
 }: DataTableSearchProps) {
   const handleSearch = (value: string) => {
     setSearchQuery(value);
@@ -23,9 +23,9 @@ export function DataTableSearch({
   return (
     <Input
       placeholder={`Search ${searchKey}...`}
-      value={searchQuery ?? ''}
+      value={searchQuery ?? ""}
       onChange={(e) => handleSearch(e.target.value)}
-      className={'w-full md:max-w-sm'}
+      className={"w-full md:max-w-sm"}
     />
   );
 }

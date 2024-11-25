@@ -13,8 +13,6 @@ import { getPriceColor } from "@/utils/priceToColor";
 const CaseInspector = () => {
   const { openedModals, toggleModal, data } = useModalContext();
 
-  console.log(data.CASE_INSPECTOR._case);
-
   return (
     <Modal
       isOpen={openedModals.CASE_INSPECTOR === true}
@@ -28,7 +26,9 @@ const CaseInspector = () => {
             height={54}
           />
           <div className="flex items-center gap-2 text-sm">
-            <span className="flex items-center uppercase text-white/50">{data.CASE_INSPECTOR._case.name}</span>
+            <span className="flex items-center uppercase text-white/50">
+              {data.CASE_INSPECTOR._case.name}
+            </span>
             <span className="flex items-center gap-2">
               <Icons.Coin />
               {data.CASE_INSPECTOR._case.price}
@@ -45,13 +45,17 @@ const CaseInspector = () => {
           </div>
           <div className="grid max-h-[500px] grid-cols-battle-cases gap-4 p-4">
             {data.CASE_INSPECTOR._case.skins?.map((item, index) => {
-              item.color = getPriceColor(item.price, data.CASE_INSPECTOR._case.skins);
-              
+              item.color = getPriceColor(
+                item.price,
+                data.CASE_INSPECTOR._case.skins,
+              );
+
               return (
-              <React.Fragment key={index}>
-                <ItemCard item={item} />
-              </React.Fragment>
-            )})}
+                <React.Fragment key={index}>
+                  <ItemCard item={item} />
+                </React.Fragment>
+              );
+            })}
           </div>
         </div>
       )}

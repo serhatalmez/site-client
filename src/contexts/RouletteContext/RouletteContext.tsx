@@ -175,7 +175,7 @@ const RouletteContextProvider = ({
   };
 
   return (
-    <RouletteContext.Provider 
+    <RouletteContext.Provider
       value={{
         round,
         startingAt,

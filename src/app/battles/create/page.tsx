@@ -2,6 +2,7 @@
 
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,12 +13,11 @@ import PlusIcon from "@/assets/icons/plus.svg";
 import { Box } from "@/components/Box";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import Image from "next/image";
-
 import {
   BattleModeIcons,
   BattleModeTexts,
@@ -26,7 +26,6 @@ import {
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { ICase } from "@/features/battles/types";
-import { Switch } from "@/components/ui/switch";
 
 const CreateBattle = () => {
   const router = useRouter();
@@ -135,7 +134,7 @@ const CreateBattle = () => {
 
   const handleGoldenSpin = () => {
     setGoldenSpin((prev) => !prev);
-  }
+  };
 
   const addCase = (newCrate: ICase) => {
     setSelectedCases((prevCases) => [...prevCases, newCrate]);
@@ -167,9 +166,9 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center w-full mt-8 main-padding max-md:mt-2">
+    <div className="main-padding mt-8 flex w-full flex-col items-center max-md:mt-2">
       {/* Header */}
-      <div className="flex items-center justify-between w-full gap-4">
+      <div className="flex w-full items-center justify-between gap-4">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">
             Back
@@ -198,12 +197,14 @@ const CreateBattle = () => {
         </div>
       </div>
       {/* Battle Settings */}
-      <Box className="flex w-full h-auto p-3 mt-8 max-md:mt-2">
-        <div className="grid items-start w-full grid-cols-3 gap-4 xl:grid-cols-3x-auto max-md:grid-cols-1">
+      <Box className="mt-8 flex h-auto w-full p-3 max-md:mt-2">
+        <div className="grid w-full grid-cols-3 items-start gap-4 max-md:grid-cols-1 xl:grid-cols-3x-auto">
           <div className="flex flex-col items-start gap-2">
             {/* <p className="text-white">Players</p> */}
-            <Label htmlFor="Players" variant="private" className="text-white">Players</Label>
-            <div className="flex items-center w-full gap-2">
+            <Label htmlFor="Players" variant="private" className="text-white">
+              Players
+            </Label>
+            <div className="flex w-full items-center gap-2">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
                   key={option.toString()}
@@ -223,8 +224,10 @@ const CreateBattle = () => {
           </div>
           <div className="flex flex-col items-start gap-2">
             {/* <p className="text-white">Gamemode</p> */}
-            <Label htmlFor="Gamemode" variant="private" className="text-white">Gamemode</Label>
-            <div className="flex items-center w-full gap-2">
+            <Label htmlFor="Gamemode" variant="private" className="text-white">
+              Gamemode
+            </Label>
+            <div className="flex w-full items-center gap-2">
               {Object.values(EBattleMode).map((option) => {
                 const Icon = BattleModeIcons[option];
 
@@ -249,12 +252,24 @@ const CreateBattle = () => {
           </div>
           <div className="flex items-start justify-between gap-2">
             <div className="flex flex-col items-start gap-2">
-              <Label htmlFor="private" variant="private" className="text-white">Private battle</Label>
+              <Label htmlFor="private" variant="private" className="text-white">
+                Private battle
+              </Label>
               <Switch checked={isPrivate} onCheckedChange={handleToggle} />
             </div>
             <div className="flex flex-col items-start gap-2">
-              <Label htmlFor="private" variant="private" className="flex items-center text-white">
-                <Image src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp" width={20} height={20} alt="Golden Spin" className="mt-0.5" />  
+              <Label
+                htmlFor="private"
+                variant="private"
+                className="flex items-center text-white"
+              >
+                <Image
+                  src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
+                  width={20}
+                  height={20}
+                  alt="Golden Spin"
+                  className="mt-0.5"
+                />
                 <span>Gold spin</span>
               </Label>
               <Switch checked={goldenSpin} onCheckedChange={handleGoldenSpin} />
@@ -262,9 +277,9 @@ const CreateBattle = () => {
           </div>
         </div>
       </Box>
-      <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases max-md:grid-cols-2 max-md:gap-2">
+      <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all max-md:grid-cols-2 max-md:gap-2">
         <div
-          className="flex h-[270px] w-full flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary md:w-[210px] cursor-pointer z-10 transiton-all duration-300 hover:scale-105"
+          className="transiton-all z-10 flex h-[270px] w-full cursor-pointer flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary duration-300 hover:scale-105 md:w-[210px]"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}
         >
           <div className="flex flex-col items-center justify-center gap-2">

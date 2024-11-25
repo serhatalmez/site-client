@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { FaPlus } from "react-icons/fa";
 import { twMerge } from "tailwind-merge";
 
@@ -11,7 +10,6 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import type { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
@@ -21,20 +19,10 @@ import { Cashier } from "../Modals/Cashier";
 import { Crypto } from "../Modals/Crypto";
 
 const Header = () => {
-  const [showTopMenu, setShowTopMenu] = useState(false);
-  const { me, isMobile, } = useAppContext();
+  const { me } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
-  const pathname = usePathname();
-
-  const toggleMenu = () => {
-    setShowTopMenu(!showTopMenu);
-  };
-
-  const onSelectGame = (game: IGame) => {
-    router.push(game.routes[0]);
-  };
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {
@@ -53,7 +41,7 @@ const Header = () => {
           }
         >
           {me && (
-            <div className="absolute flex justify-center p-2 font-bold -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
               <Icons.Coin className="size-16" />
               <Button
                 className={twMerge(
@@ -81,12 +69,12 @@ const Header = () => {
           />
         </div>
 
-        <div className="flex-col items-center justify-between hidden size-full lg:flex">
-          <div className="flex items-center justify-between size-full">
+        <div className="hidden size-full flex-col items-center justify-between lg:flex">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
-                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
                     <BetAnimatedNumber value={me.wallet?.balance || 0} />
@@ -130,9 +118,9 @@ const Header = () => {
                   <Button variant="secondary" className="px-3">
                     <Icons.Bell />
                   </Button>
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex w-full items-center justify-between">
                     <div
-                      className="flex items-center justify-center gap-4 p-px border rounded-md border-primary bg-gradient-to-b from-primary/5 to-primary"
+                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
                       onClick={() => {
                         navigateTo("/profile", false);
                       }}
@@ -147,7 +135,6 @@ const Header = () => {
                       </div>
                     </div>
                   </div>
-
                 </>
               ) : (
                 <Button
@@ -164,7 +151,6 @@ const Header = () => {
                   Sign In
                 </Button>
               )}
-
             </div>
           </div>
         </div>

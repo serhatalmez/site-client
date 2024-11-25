@@ -67,7 +67,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     }, 100);
 
     return () => clearInterval(interval);
-  }, [battle]);
+  }, [battle, getServerTime]);
 
   const formatedUsers = useMemo(() => {
     const filledUsers = Array.from(
@@ -83,9 +83,9 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
   }, [users, newSlots]);
 
   return (
-    <div className="relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6 max-md:grid-cols-1 max-md:h-auto max-md:px-2">
+    <div className="relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2">
       {/* Users */}
-      <div className="flex items-center justify-start h-full gap-2 max-md:w-full max-md:items-end max-md:justify-end max-md:pt-2 max-md:scale-90">
+      <div className="flex h-full items-center justify-start gap-2 max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
         {formatedUsers.map((user, index) => (
           <div
             className="flex items-center gap-2"
@@ -97,7 +97,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
               index === 2 && <Icons.Battles className="w-3.5 text-primary" />
             )}
             {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
-            <div className="flex items-center justify-center overflow-hidden rounded-md size-10">
+            <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
               {!user.id.includes("empty") ? (
                 <Image
                   src={
@@ -106,7 +106,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                       : `/assets/v2/battle/bot-${index}.webp`
                   }
                   alt="Avatar"
-                  className="border rounded-md border-gold-main"
+                  className="rounded-md border border-gold-main"
                   width={40}
                   height={40}
                 />
@@ -122,9 +122,9 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
       {/* Join & Price */}
-      <div className="flex items-center justify-end w-full gap-10 max-md:justify-between max-md:items-center max-md:scale-90">
+      <div className="flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
         <div className="flex flex-col items-center gap-2 uppercase text-white/50 max-md:gap-0 max-md:pb-1">
-          <span className="flex items-center justify-center gap-2 font-semibold text-left text-primary">
+          <span className="flex items-center justify-center gap-2 text-left font-semibold text-primary">
             {/* <ChipsIcon className=""/> */}
             <Icons.Coin className="size-4.5 text-primary" />
             <span>{commafy(battle.joinCost)}</span>
@@ -143,7 +143,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
         </Link>
       </div>
       {/* Mode TAG */}
-      <div className="absolute flex items-center justify-center gap-2 text-xs text-white capitalize left-3 top-3">
+      <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
         <Icons.Battles className="size-3 text-primary" />
         {battle.mode.toLocaleLowerCase()}
       </div>

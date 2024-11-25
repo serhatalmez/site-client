@@ -92,7 +92,7 @@ const CoinflipContextProvider = ({
       socket.off("game:coinflips:update", updateCoinflip);
       socket.off("game:coinflips:create", addCoinflip);
     };
-  }, []);
+  }, [socket]);
 
   const placeBet = async () => {
     const response = await createCoinflipDomain({

@@ -33,18 +33,18 @@ import plinko from "../assets/icons/plinko.svg";
 import rank from "../assets/icons/rank.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
+import chat_rules from "../assets/icons/rules.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
+import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-import three_dots from "../assets/icons/three_dots.svg";
-import chat_rules from  "../assets/icons/rules.svg";
 const Icons = {
   Clock: clock,
   LeftArrow: left_arrow,

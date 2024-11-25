@@ -14,4 +14,4 @@ enum ECoinflipMode {
   "CURSED" = "CURSED",
 }
 
-export { ECoinflipSide, ECoinflipState, ECoinflipMode };
+export { ECoinflipMode, ECoinflipSide, ECoinflipState };

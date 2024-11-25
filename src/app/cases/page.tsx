@@ -3,11 +3,10 @@
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
-import { useBattleContext } from "@/contexts/BattleContext";
-import type { ICase } from "@/features/battles/types";
-
 import { CaseCard } from "@/app/cases/components/CaseCard";
 import { CasesHeader } from "@/app/cases/components/CaseHeader";
+import { useBattleContext } from "@/contexts/BattleContext";
+import type { ICase } from "@/features/battles/types";
 
 const Cases = () => {
   const { getCases } = useBattleContext();

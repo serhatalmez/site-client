@@ -1,5 +1,6 @@
 import Image from "next/image";
 import React from "react";
+
 import { Button } from "@/components/ui/button";
 
 interface CaseDisplayProps {
@@ -24,9 +25,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   return (
     <div className="relative order-1 min-h-[250px] w-full flex-none self-stretch overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] p-6 backdrop-blur">
       {/* Background effects */}
-      <div className="absolute left-0 top-20 h-48 w-48 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-30 blur-2xl" />
-      <div className="absolute left-8 top-24 h-20 w-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-40 blur-xl" />
-      <div className="absolute left-36 top-8 h-20 w-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-40 blur-xl" />
+      <div className="absolute left-0 top-20 size-48 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-30 blur-2xl" />
+      <div className="absolute left-8 top-24 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-40 blur-xl" />
+      <div className="absolute left-36 top-8 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-40 blur-xl" />
 
       <div className="relative z-10 flex flex-col gap-8 md:flex-row md:items-center">
         {/* Case Image Section */}
@@ -107,7 +108,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             Total earned from VIP rewards
           </h3>
           <div className="flex items-center gap-2">
-            <div className="relative h-8 w-8">
+            <div className="relative size-8">
               <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]" />
               <div className="absolute inset-[3px] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C] shadow-[inset_0px_2px_1.5px_rgba(231,176,60,0.78)]" />
             </div>

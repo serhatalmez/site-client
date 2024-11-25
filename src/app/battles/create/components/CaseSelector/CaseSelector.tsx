@@ -167,7 +167,7 @@ const CaseSelector = () => {
         setCases(cases);
       });
     }
-  }, [openedModals.CASE_SELECTOR]);
+  }, [getCases, openedModals.CASE_SELECTOR]);
 
   return (
     <Modal
@@ -176,11 +176,15 @@ const CaseSelector = () => {
       className="max-w-[1000px]"
       title="Select your cases"
     >
-      <div className="flex flex-col items-center w-full">
+      <div className="flex w-full flex-col items-center">
         {/* TOP FILTER PANEL */}
-        <div className="flex w-full gap-4 px-4 mt-3">
-          <div className="flex flex-col w-1/2 gap-1 md:w-full">
-            <Label htmlFor="search" variant="private" className="text-white w-fit">
+        <div className="mt-3 flex w-full gap-4 px-4">
+          <div className="flex w-1/2 flex-col gap-1 md:w-full">
+            <Label
+              htmlFor="search"
+              variant="private"
+              className="w-fit text-white"
+            >
               Search
             </Label>
             <Input
@@ -189,13 +193,17 @@ const CaseSelector = () => {
               placeholder="e.g. Hellfire"
               value={nameFilter}
               onChange={(e) => setNameFilter(e.target.value)}
-              className="w-full input"
+              className="input w-full"
               autoComplete="off"
             />
           </div>
 
-          <div className="flex flex-col w-1/2 gap-1">
-            <Label htmlFor="price-range" variant="private"  className="text-white w-fit">
+          <div className="flex w-1/2 flex-col gap-1">
+            <Label
+              htmlFor="price-range"
+              variant="private"
+              className="w-fit text-white"
+            >
               Price Range
             </Label>
             <Select
@@ -219,8 +227,12 @@ const CaseSelector = () => {
             </Select>
           </div>
 
-          <div className="flex flex-col w-1/2 gap-1">
-            <Label htmlFor="sort-order" variant="private" className="text-white w-fit">
+          <div className="flex w-1/2 flex-col gap-1">
+            <Label
+              htmlFor="sort-order"
+              variant="private"
+              className="w-fit text-white"
+            >
               Sort Order
             </Label>
             <Select
@@ -242,7 +254,7 @@ const CaseSelector = () => {
           </div>
         </div>
         {/* CASES GRID */}
-        <div className="relative my-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-8 overflow-y-auto pl-4 md:h-[500px max-md:grid-cols-2 max-md:gap-2 max-md:pl-0 overflow-x-hidden">
+        <div className="md:h-[500px relative my-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-8 overflow-y-auto overflow-x-hidden pl-4 max-md:grid-cols-2 max-md:gap-2 max-md:pl-0">
           {displayedCases.map((battleCase) => (
             <CreationCase
               key={battleCase.id}
@@ -261,8 +273,8 @@ const CaseSelector = () => {
           ))}
         </div>
         {/* BOTTOM CONFIRMATION PANEL */}
-        <div className="absolute bottom-0 z-10 flex-col justify-between w-full p-4 border-t md:relative md:flex md:flex-row bg-dark-secondary border-t-white/10">
-          <div className="flex justify-between w-full gap-8 mb-4 md:mb-0 md:justify-normal">
+        <div className="absolute bottom-0 z-10 w-full flex-col justify-between border-t border-t-white/10 bg-dark-secondary p-4 md:relative md:flex md:flex-row">
+          <div className="mb-4 flex w-full justify-between gap-8 md:mb-0 md:justify-normal">
             <div className="flex items-center gap-2">
               <span className="text-sm font-thin text-white/50">Join cost</span>
               <span className="flex items-center gap-1 font-bold text-gold-main">

@@ -20,9 +20,9 @@
 // import { ManualWithdraw } from "./ManualWithdraw";
 // import { MobileCart } from "./MobileCart";
 // import { OpenRewardCase } from "./OpenRewardCase";
+import { Event } from "./Event";
 import { SelfBan } from "./SelfBan";
 import { ShareBattle } from "./ShareBattle";
-import { Event } from "./Event";
 const Modals = () => {
   return (
     <>

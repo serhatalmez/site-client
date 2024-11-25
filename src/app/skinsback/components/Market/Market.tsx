@@ -19,9 +19,7 @@ const Market = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [nameFilter, setNameFilter] = useState("");
   const [minPrice, setMinPrice] = useState<number | null>(null);
-  const [minPriceText, setMinPriceText] = useState<string>("");
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [maxPriceText, setMaxPriceText] = useState<string>("");
   const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending">(
     "Descending",
   );

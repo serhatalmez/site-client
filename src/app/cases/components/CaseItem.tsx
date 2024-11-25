@@ -1,8 +1,9 @@
 import Image from "next/image";
+import React from "react";
+
 import { Icons } from "@/constants/icons";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/priceToColor";
-import React from "react";
 import { parseSkinName } from "@/utils/skinNameCleaner";
 
 interface CaseItemProps {
@@ -14,7 +15,10 @@ interface CaseItemProps {
   };
   scaleFactor: number;
   caseData: {
-    skins: any[];
+    skins: {
+      name: string;
+      price: number;
+    }[];
   };
 }
 
@@ -27,8 +31,8 @@ const CaseItem: React.FC<CaseItemProps> = React.memo(
       <div
         className={`group relative flex w-full flex-col items-center justify-between overflow-hidden rounded-lg border bg-gray-17/[.4] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-gold-main hover:shadow-lg ${
           scaleFactor === 1
-            ? "h-28 min-h-[7rem] sm:h-32 sm:min-h-[8rem] md:h-36 md:min-h-[9rem] lg:h-44 lg:min-h-[11rem]"
-            : "h-24 min-h-[6rem] sm:h-28 sm:min-h-[7rem] md:h-32 md:min-h-[8rem]"
+            ? "h-28 min-h-28 sm:h-32 sm:min-h-32 md:h-36 md:min-h-36 lg:h-44 lg:min-h-44"
+            : "h-24 min-h-24 sm:h-28 sm:min-h-28 md:h-32 md:min-h-32"
         }`}
         style={{ borderColor: `${borderColor}33` }}
       >
@@ -47,7 +51,7 @@ const CaseItem: React.FC<CaseItemProps> = React.memo(
         />
 
         {/* Content wrapper with proper spacing */}
-        <div className="flex h-full w-full flex-col items-center justify-between p-1.5 sm:p-2 md:p-2.5">
+        <div className="flex size-full flex-col items-center justify-between p-1.5 sm:p-2 md:p-2.5">
           {/* Image section */}
           <div className="flex w-full flex-col items-center">
             <div
@@ -122,5 +126,7 @@ const CaseItem: React.FC<CaseItemProps> = React.memo(
     );
   },
 );
+
+CaseItem.displayName = "CaseItem";
 
 export { CaseItem };

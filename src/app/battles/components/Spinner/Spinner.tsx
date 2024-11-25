@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // import "@/app/battles/components/mask-image.css";
 
 import { motion, useAnimate, useMotionValue } from "framer-motion";
@@ -208,7 +209,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     });
 
     return items;
-  }, [battleId, currentCrate, currentRound, seat, winning_item]);
+  }, [battleId, currentCrate, currentRound, seat, user, winning_item]);
 
   // Calculate the time for spin
   const useSpinnerElapsedTime = useMemo(() => {
@@ -319,6 +320,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     };
 
     runSpinnerAnimation();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound]);
 
   // Set generated items on round start
@@ -360,19 +362,19 @@ const Spinner: React.FC<ISpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
   // Modify the rendering logic to always show items in solo mode
-  const shouldShowItems = useMemo(() => {
-    return isSolo || (!isPreparing && user);
-  }, [isSolo, isPreparing, user]);
+  // const shouldShowItems = useMemo(() => {
+  //   return isSolo || (!isPreparing && user);
+  // }, [isSolo, isPreparing, user]);
 
   // Modify the completion state logic for solo mode
-  const showCompletionState = useMemo(() => {
-    return useIsEnded && user && !isSolo;
-  }, [useIsEnded, user, isSolo]);
+  // const showCompletionState = useMemo(() => {
+  //   return useIsEnded && user && !isSolo;
+  // }, [useIsEnded, user, isSolo]);
 
   return (
     <div
       className={twMerge(
-        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:w-full max-md:h-32",
+        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-32 max-md:w-full",
         propStyling,
       )}
     >
@@ -380,7 +382,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       {type !== "normal" && (
         <div
           className={twMerge(
-            "absolute bg-dark-secondary/60 max-md:-top-2 max-md:-left-8 max-md:right-0 max-md:bottom-0 max-md:scale-75",
+            "absolute bg-dark-secondary/60 max-md:-left-8 max-md:-top-2 max-md:bottom-0 max-md:right-0 max-md:scale-75",
             seat === 0 && "left-6 top-6",
             seat === 1 && "right-6 top-6",
             seat === 2 && "bottom-6 left-6",
@@ -407,10 +409,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
         )}
       />
       {/* Animated Spinner element */}
-      <div className="relative z-10 flex items-center mask-me size-full">
+      <div className="mask-me relative z-10 flex size-full items-center">
         {user && (
           <motion.div
-            className="absolute left-1/2 flex h-full -translate-x-[1068px] items-center gap-6"
+            className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
             onUpdate={onUpdate}
             id={`spinner-tape-${seat}`}
             ref={scope}
@@ -437,7 +439,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         <div className="gold-spin"></div>
                       </div>
                     ) : (
-                      <div className="relative flex items-center justify-center h-full">
+                      <div className="relative flex h-full items-center justify-center">
                         <Image
                           src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
                           alt="gold"
@@ -453,7 +455,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       </div>
                     )
                   ) : (
-                    <div className="relative flex items-center justify-center h-full">
+                    <div className="relative flex h-full items-center justify-center">
                       <Image
                         src={item.imageUrl ? item.imageUrl : ""}
                         alt="skin"
@@ -473,14 +475,14 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
-                        className="absolute -z-[1] h-[80px]"
+                        className="absolute z-[-1] h-[80px]"
                         width={128}
                         height={128}
                       />
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
-                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0"
+                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
                         >
@@ -504,7 +506,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               ))}
           </motion.div>
         )}
-        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
+        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
       </div>
 
       {/* EOS BLOCK PROMPT */}

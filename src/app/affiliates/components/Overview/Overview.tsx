@@ -11,7 +11,7 @@ import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { useAppContext } from "@/contexts/AppContext";
 
 const Overview = () => {
-  const { me, isMobile } = useAppContext();
+  const { me } = useAppContext();
   const { affiliate, claimAffiliate, changeAffiliateCode } =
     useAffiliatesContext();
   const [setCode, setSetCode] = useState("");

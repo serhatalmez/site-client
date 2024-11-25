@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { IRakeCaseInfo } from "@/features/reward/types";
 import type { APIResponse } from "@/types/api";
 

@@ -59,7 +59,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                     />
                     <Icons.LogoGradient className="absolute size-12 text-white/20" />
                     {isActive && (
-                      <div className="absolute w-full h-2 rounded-md -bottom-2 bg-gold-main blur-md"></div>
+                      <div className="absolute -bottom-2 h-2 w-full rounded-md bg-gold-main blur-md"></div>
                     )}
                   </div>
                 );

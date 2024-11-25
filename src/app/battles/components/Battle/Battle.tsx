@@ -127,7 +127,7 @@ const Battle = ({ id }: { id: string }) => {
     if (!battle) return 0;
 
     return getServerTime() - battle.timestampCreatedAt * 1000;
-  }, [battle]);
+  }, [battle, getServerTime]);
 
   // Calculate the current round based on the elapsed time
   const useCurrentRound = useCallback(() => {
@@ -250,13 +250,13 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="flex flex-col items-center main-padding mb-36 size-full">
+    <div className="main-padding mb-36 flex size-full flex-col items-center">
       {/* <div className="relative flex items-center justify-center bg-red-500">
         <div className="gold-spin"></div>
       </div> */}
       {/* Header */}
-      <div className="grid w-full mt-8 header grid-cols-battle-header max-md:grid-cols-2 max-md:gap-1.5 max-md:mt-1.5">
-        <div className="flex items-center left max-md:justify-between">
+      <div className="header mt-8 grid w-full grid-cols-battle-header max-md:mt-1.5 max-md:grid-cols-2 max-md:gap-1.5">
+        <div className="left flex items-center max-md:justify-between">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
@@ -292,7 +292,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
+          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -329,7 +329,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white max-md:mt-0 max-md:mb-2">
+      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white max-md:mb-2 max-md:mt-0">
         <Box color="gray" className="px-4 text-sm">
           {versus}
         </Box>
@@ -348,7 +348,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="flex flex-col -ml-4 font-semibold">
+            <span className="-ml-4 flex flex-col font-semibold">
               <span>{useCurrentCrate.name}</span>
               <span className="flex items-center gap-2 text-primary">
                 <Icons.Coin />
@@ -390,10 +390,12 @@ const Battle = ({ id }: { id: string }) => {
       <div
         className={twMerge(
           "mt-4 grid w-full gap-8",
-          battle?.playerMode === EBattlePlayerMode.ONE_V_ONE && "grid-cols-2 max-md:grid-cols-1",
+          battle?.playerMode === EBattlePlayerMode.ONE_V_ONE &&
+            "grid-cols-2 max-md:grid-cols-1",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE &&
             "grid-cols-3 max-md:grid-cols-1",
-          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO && "grid-cols-4 max-md:grid-cols-1",
+          battle?.playerMode === EBattlePlayerMode.TWO_V_TWO &&
+            "grid-cols-4 max-md:grid-cols-1",
           battle?.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
             "grid-cols-4 max-md:grid-cols-1",
         )}

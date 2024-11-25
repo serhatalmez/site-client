@@ -217,8 +217,7 @@ const OpenRewardCase = () => {
         const formattedCase = formatCaseData(responseData.rakeCase);
         dispatch({ type: "SET_CASE", payload: formattedCase });
       }
-    } catch (err) {
-      console.error("Error formatting case data:", err);
+    } catch {
       dispatch({ type: "SET_ERROR", payload: "Error loading case data" });
     }
   }, [data]);
@@ -269,11 +268,6 @@ const OpenRewardCase = () => {
           winningItem: formattedWinningItem,
         },
       });
-    } catch (err) {
-      dispatch({
-        type: "SET_ERROR",
-        payload: "Failed to open case. Please try again.",
-      });
     } finally {
       dispatch({ type: "SET_LOADING", payload: false });
     }
@@ -290,7 +284,7 @@ const OpenRewardCase = () => {
 
   return (
     <Modal
-      className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[95vw] -translate-x-1/2 -translate-y-1/2 transform md:max-w-[90vw] lg:max-w-[1640px]"
+      className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[95vw] -translate-x-1/2 -translate-y-1/2 md:max-w-[90vw] lg:max-w-[1640px]"
       isOpen={openedModals.OPEN_REWARD_CASE === true}
       onClose={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
       showHeader={false}
@@ -300,7 +294,7 @@ const OpenRewardCase = () => {
         <div className="w-full border-b border-zinc-800 lg:w-1/3 lg:border-b-0 lg:border-r">
           <div className="relative flex min-h-[240px] w-full items-center justify-center overflow-hidden lg:h-full">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-            <div className="pointer-events-none absolute -left-8 top-0 h-[100%] w-[100%] bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
+            <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
             <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
               <h2 className="text-xl text-yellow-400 sm:text-2xl">
@@ -381,7 +375,7 @@ const OpenRewardCase = () => {
       </div>
       <Button
         onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
-        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-white sm:right-4 sm:top-4"
+        className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white sm:right-4 sm:top-4"
       >
         &times;
       </Button>

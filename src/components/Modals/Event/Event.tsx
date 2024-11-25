@@ -1,14 +1,14 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@radix-ui/react-accordion";
 import React from "react";
-import { X } from "lucide-react";
+
 import { Modal } from "@/components/Modal";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "@radix-ui/react-accordion";
 
 const EventTimer = ({ endDate }: { endDate: string }) => {
   const [timeUnits, setTimeUnits] = React.useState({
@@ -51,7 +51,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
 
   return (
     <div className="relative flex h-[70px] w-[360px] flex-row items-center justify-center gap-10 overflow-hidden rounded">
-      <div className="absolute w-32 h-6 rounded-full -top-8 left-14 blur-lg" />
+      <div className="absolute -top-8 left-14 h-6 w-32 rounded-full blur-lg" />
       {Object.entries({
         Days: timeUnits.days,
         Hours: timeUnits.hours,
@@ -60,7 +60,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
       }).map(([label, value]) => (
         <div
           key={label}
-          className="z-10 flex flex-col items-center p-2 rounded-lg bg-dark-secondary"
+          className="z-10 flex flex-col items-center rounded-lg bg-dark-secondary p-2"
         >
           <span className="text-lg font-semibold text-white">{value}</span>
           <span className="text-sm font-semibold text-white opacity-50">
@@ -76,7 +76,7 @@ const Event = () => {
   const { openedModals, toggleModal, data } = useModalContext();
   const eventData = data?.EVENT;
   return (
-    <div className="fixed z-50 transform -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+    <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!h-[360px] !max-h-[360px] !w-[400px] !max-w-[400px] rounded-lg bg-gray-05 text-white"
         isOpen={openedModals.EVENT === true}
@@ -84,9 +84,9 @@ const Event = () => {
         showHeader={true}
         title={eventData?.title || "Event"}
       >
-        <div className="flex flex-col h-full">
-          <div className="flex flex-col items-center justify-center flex-1 p-4 space-y-4">
-            <div className="w-full p-4 bg-dark-secondary">
+        <div className="flex h-full flex-col">
+          <div className="flex flex-1 flex-col items-center justify-center space-y-4 p-4">
+            <div className="w-full bg-dark-secondary p-4">
               <p className="text-center text-gray-300">
                 {eventData?.description}
               </p>
