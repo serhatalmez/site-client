@@ -7,17 +7,20 @@ import { Suspense } from "react";
 import { AppChat } from "@/components/app-chat/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Header } from "@/components/Header";
+import { NotificationCenter } from "@/components/NotificationCenter";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
 import { Toaster } from "@/components/Toaster";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
+import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
 import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
+
 const aeonik = localFont({
   src: [
     {
@@ -60,37 +63,40 @@ export default function RootLayout({
           <SkinsbackContextProvider>
             <RewardContextProvider>
               <WalletContextProvider>
-                <ModalContextProvider>
-                  <body
-                    className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
-                    data-mode="dark"
-                  >
-                    <RestrictionPage />
-                    <SiteLoader />
-                    <div className="max-w-screen flex">
-                      <AppSidebar />
+                <NotificationContextProvider>
+                  <ModalContextProvider>
+                    <body
+                      className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
+                      data-mode="dark"
+                    >
+                      <RestrictionPage />
+                      <SiteLoader />
+                      <div className="max-w-screen flex">
+                        <AppSidebar />
 
-                      <main className="relative size-full min-h-screen">
-                        <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                          <Header />
-                        </div>
-                        <div className="hide-scrollbar h-screen w-full overflow-auto">
-                          <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
-                            <Suspense fallback={<div>Loading...</div>}>
-                              {children}
-                            </Suspense>
+                        <main className="relative size-full min-h-screen">
+                          <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                            <Header />
                           </div>
-                        </div>
-                        <Toaster />
-                      </main>
-                      <ChatContextProvider>
-                        <RainContextProvider>
-                          <AppChat />
-                        </RainContextProvider>
-                      </ChatContextProvider>
-                    </div>
-                  </body>
-                </ModalContextProvider>
+                          <div className="hide-scrollbar h-screen w-full overflow-auto">
+                            <div className="min-h-[calc(100vh)]">
+                              <Suspense fallback={<div>Loading...</div>}>
+                                {children}
+                              </Suspense>
+                            </div>
+                          </div>
+                          <Toaster />
+                          <NotificationCenter />
+                        </main>
+                        <ChatContextProvider>
+                          <RainContextProvider>
+                            <AppChat />
+                          </RainContextProvider>
+                        </ChatContextProvider>
+                      </div>
+                    </body>
+                  </ModalContextProvider>
+                </NotificationContextProvider>
               </WalletContextProvider>
             </RewardContextProvider>
           </SkinsbackContextProvider>

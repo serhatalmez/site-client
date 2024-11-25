@@ -13,6 +13,7 @@ import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
 import clock from "../assets/icons/clock.svg";
+import close from "../assets/icons/close.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
 import collapse from "../assets/icons/collapse.svg";
@@ -29,6 +30,7 @@ import left_arrow from "../assets/icons/left_arrow.svg";
 import link from "../assets/icons/link_white.svg";
 import logo_gradient from "../assets/icons/logo_gradient.svg";
 import logout from "../assets/icons/logout.svg";
+import notification from "../assets/icons/notification.svg";
 import plinko from "../assets/icons/plinko.svg";
 import rank from "../assets/icons/rank.svg";
 import rewards from "../assets/icons/rewards.svg";
@@ -49,6 +51,8 @@ const Icons = {
   Clock: clock,
   LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,
+  Close: close,
+  Notification: notification,
   CaseIcon: case_icon,
   Cases: cases,
   AffiliateRewards: affiliate_rewards,

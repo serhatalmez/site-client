@@ -10,16 +10,15 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
-import { BetAnimatedNumber } from "../BetAnimatedNumber";
 import { Box } from "../Box";
-import { Cashier } from "../Modals/Cashier";
-import { Crypto } from "../Modals/Crypto";
 
 const Header = () => {
   const { me } = useAppContext();
+  const { setTabVisible, tabVisible } = useNotificationContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
@@ -77,7 +76,7 @@ const Header = () => {
                 <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
-                    <BetAnimatedNumber value={me.wallet?.balance || 0} />
+                    {commafy(me.wallet?.balance)}
                   </span>
                   <Button
                     size="sm"
@@ -112,10 +111,16 @@ const Header = () => {
               </div>
             )}
 
-            <div className="flex items-center gap-2.5 rounded-md duration-300 ease-in-out">
+            <div className="flex items-center gap-2.5 rounded-md">
               {me ? (
                 <>
-                  <Button variant="secondary" className="px-3">
+                  <Button
+                    variant="secondary"
+                    className="px-3"
+                    onClick={() => {
+                      setTabVisible(!tabVisible);
+                    }}
+                  >
                     <Icons.Bell />
                   </Button>
                   <div className="flex w-full items-center justify-between">
@@ -155,8 +160,6 @@ const Header = () => {
           </div>
         </div>
       </header>
-      {me && <Cashier />}
-      {me && <Crypto />}
     </>
   );
 };
