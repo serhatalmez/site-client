@@ -30,7 +30,7 @@ const LeaderBoard = () => {
 
   useEffect(() => {
     fetchRegularLeaderboard();
-  }, [fetchRegularLeaderboard]);
+  }, []);
 
   const handleShowTicketInfo = () => {
     fetchTicketInfo();
