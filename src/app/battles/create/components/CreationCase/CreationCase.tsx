@@ -36,7 +36,7 @@ const CreationCase = ({
         <Button
           variant="secondary"
           size="sm-icon"
-          className="absolute z-20 right-2 top-2"
+          className="absolute z-20 right-2 top-2 max-md:scale-75"
           onClick={removeCase}
         >
           <XIcon />
