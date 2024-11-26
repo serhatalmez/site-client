@@ -145,7 +145,7 @@ input[type="number"] {
 
 @keyframes anim-blink {
   0% {
-    background: #11111C;
+    background: #11111c;
   }
 
   50% {
@@ -153,11 +153,9 @@ input[type="number"] {
   }
 
   100% {
-    background: #11111C;
+    background: #11111c;
   }
 }
-
-
 
 .gold-spin {
   width: 140px;
@@ -169,129 +167,328 @@ input[type="number"] {
 }
 
 @keyframes gold-transition {
-  0% { background-position: -1260px -1260px; } /* Bottom right */
-  1% { background-position: -1120px -1260px; }
-  2% { background-position: -980px -1260px; }
-  3% { background-position: -840px -1260px; }
-  4% { background-position: -700px -1260px; }
-  5% { background-position: -560px -1260px; }
-  6% { background-position: -420px -1260px; }
-  7% { background-position: -280px -1260px; }
-  8% { background-position: -140px -1260px; }
-  9% { background-position: 0px -1260px; }
+  0% {
+    background-position: -1260px -1260px;
+  } /* Bottom right */
+  1% {
+    background-position: -1120px -1260px;
+  }
+  2% {
+    background-position: -980px -1260px;
+  }
+  3% {
+    background-position: -840px -1260px;
+  }
+  4% {
+    background-position: -700px -1260px;
+  }
+  5% {
+    background-position: -560px -1260px;
+  }
+  6% {
+    background-position: -420px -1260px;
+  }
+  7% {
+    background-position: -280px -1260px;
+  }
+  8% {
+    background-position: -140px -1260px;
+  }
+  9% {
+    background-position: 0px -1260px;
+  }
 
-  10% { background-position: -1260px -1120px; } /* Move up one row, start from right */
-  11% { background-position: -1120px -1120px; }
-  12% { background-position: -980px -1120px; }
-  13% { background-position: -840px -1120px; }
-  14% { background-position: -700px -1120px; }
-  15% { background-position: -560px -1120px; }
-  16% { background-position: -420px -1120px; }
-  17% { background-position: -280px -1120px; }
-  18% { background-position: -140px -1120px; }
-  19% { background-position: 0px -1120px; }
+  10% {
+    background-position: -1260px -1120px;
+  } /* Move up one row, start from right */
+  11% {
+    background-position: -1120px -1120px;
+  }
+  12% {
+    background-position: -980px -1120px;
+  }
+  13% {
+    background-position: -840px -1120px;
+  }
+  14% {
+    background-position: -700px -1120px;
+  }
+  15% {
+    background-position: -560px -1120px;
+  }
+  16% {
+    background-position: -420px -1120px;
+  }
+  17% {
+    background-position: -280px -1120px;
+  }
+  18% {
+    background-position: -140px -1120px;
+  }
+  19% {
+    background-position: 0px -1120px;
+  }
 
-  20% { background-position: -1260px -980px; }
-  21% { background-position: -1120px -980px; }
-  22% { background-position: -980px -980px; }
-  23% { background-position: -840px -980px; }
-  24% { background-position: -700px -980px; }
-  25% { background-position: -560px -980px; }
-  26% { background-position: -420px -980px; }
-  27% { background-position: -280px -980px; }
-  28% { background-position: -140px -980px; }
-  29% { background-position: 0px -980px; }
+  20% {
+    background-position: -1260px -980px;
+  }
+  21% {
+    background-position: -1120px -980px;
+  }
+  22% {
+    background-position: -980px -980px;
+  }
+  23% {
+    background-position: -840px -980px;
+  }
+  24% {
+    background-position: -700px -980px;
+  }
+  25% {
+    background-position: -560px -980px;
+  }
+  26% {
+    background-position: -420px -980px;
+  }
+  27% {
+    background-position: -280px -980px;
+  }
+  28% {
+    background-position: -140px -980px;
+  }
+  29% {
+    background-position: 0px -980px;
+  }
 
-  30% { background-position: -1260px -840px; }
-  31% { background-position: -1120px -840px; }
-  32% { background-position: -980px -840px; }
-  33% { background-position: -840px -840px; }
-  34% { background-position: -700px -840px; }
-  35% { background-position: -560px -840px; }
-  36% { background-position: -420px -840px; }
-  37% { background-position: -280px -840px; }
-  38% { background-position: -140px -840px; }
-  39% { background-position: 0px -840px; }
+  30% {
+    background-position: -1260px -840px;
+  }
+  31% {
+    background-position: -1120px -840px;
+  }
+  32% {
+    background-position: -980px -840px;
+  }
+  33% {
+    background-position: -840px -840px;
+  }
+  34% {
+    background-position: -700px -840px;
+  }
+  35% {
+    background-position: -560px -840px;
+  }
+  36% {
+    background-position: -420px -840px;
+  }
+  37% {
+    background-position: -280px -840px;
+  }
+  38% {
+    background-position: -140px -840px;
+  }
+  39% {
+    background-position: 0px -840px;
+  }
 
-  40% { background-position: -1260px -700px; }
-  41% { background-position: -1120px -700px; }
-  42% { background-position: -980px -700px; }
-  43% { background-position: -840px -700px; }
-  44% { background-position: -700px -700px; }
-  45% { background-position: -560px -700px; }
-  46% { background-position: -420px -700px; }
-  47% { background-position: -280px -700px; }
-  48% { background-position: -140px -700px; }
-  49% { background-position: 0px -700px; }
+  40% {
+    background-position: -1260px -700px;
+  }
+  41% {
+    background-position: -1120px -700px;
+  }
+  42% {
+    background-position: -980px -700px;
+  }
+  43% {
+    background-position: -840px -700px;
+  }
+  44% {
+    background-position: -700px -700px;
+  }
+  45% {
+    background-position: -560px -700px;
+  }
+  46% {
+    background-position: -420px -700px;
+  }
+  47% {
+    background-position: -280px -700px;
+  }
+  48% {
+    background-position: -140px -700px;
+  }
+  49% {
+    background-position: 0px -700px;
+  }
 
-  50% { background-position: -1260px -560px; }
-  51% { background-position: -1120px -560px; }
-  52% { background-position: -980px -560px; }
-  53% { background-position: -840px -560px; }
-  54% { background-position: -700px -560px; }
-  55% { background-position: -560px -560px; }
-  56% { background-position: -420px -560px; }
-  57% { background-position: -280px -560px; }
-  58% { background-position: -140px -560px; }
-  59% { background-position: 0px -560px; }
+  50% {
+    background-position: -1260px -560px;
+  }
+  51% {
+    background-position: -1120px -560px;
+  }
+  52% {
+    background-position: -980px -560px;
+  }
+  53% {
+    background-position: -840px -560px;
+  }
+  54% {
+    background-position: -700px -560px;
+  }
+  55% {
+    background-position: -560px -560px;
+  }
+  56% {
+    background-position: -420px -560px;
+  }
+  57% {
+    background-position: -280px -560px;
+  }
+  58% {
+    background-position: -140px -560px;
+  }
+  59% {
+    background-position: 0px -560px;
+  }
 
-  60% { background-position: -1260px -420px; }
-  61% { background-position: -1120px -420px; }
-  62% { background-position: -980px -420px; }
-  63% { background-position: -840px -420px; }
-  64% { background-position: -700px -420px; }
-  65% { background-position: -560px -420px; }
-  66% { background-position: -420px -420px; }
-  67% { background-position: -280px -420px; }
-  68% { background-position: -140px -420px; }
-  69% { background-position: 0px -420px; }
+  60% {
+    background-position: -1260px -420px;
+  }
+  61% {
+    background-position: -1120px -420px;
+  }
+  62% {
+    background-position: -980px -420px;
+  }
+  63% {
+    background-position: -840px -420px;
+  }
+  64% {
+    background-position: -700px -420px;
+  }
+  65% {
+    background-position: -560px -420px;
+  }
+  66% {
+    background-position: -420px -420px;
+  }
+  67% {
+    background-position: -280px -420px;
+  }
+  68% {
+    background-position: -140px -420px;
+  }
+  69% {
+    background-position: 0px -420px;
+  }
 
-  70% { background-position: -1260px -280px; }
-  71% { background-position: -1120px -280px; }
-  72% { background-position: -980px -280px; }
-  73% { background-position: -840px -280px; }
-  74% { background-position: -700px -280px; }
-  75% { background-position: -560px -280px; }
-  76% { background-position: -420px -280px; }
-  77% { background-position: -280px -280px; }
-  78% { background-position: -140px -280px; }
-  79% { background-position: 0px -280px; }
+  70% {
+    background-position: -1260px -280px;
+  }
+  71% {
+    background-position: -1120px -280px;
+  }
+  72% {
+    background-position: -980px -280px;
+  }
+  73% {
+    background-position: -840px -280px;
+  }
+  74% {
+    background-position: -700px -280px;
+  }
+  75% {
+    background-position: -560px -280px;
+  }
+  76% {
+    background-position: -420px -280px;
+  }
+  77% {
+    background-position: -280px -280px;
+  }
+  78% {
+    background-position: -140px -280px;
+  }
+  79% {
+    background-position: 0px -280px;
+  }
 
-  80% { background-position: -1260px -140px; }
-  81% { background-position: -1120px -140px; }
-  82% { background-position: -980px -140px; }
-  83% { background-position: -840px -140px; }
-  84% { background-position: -700px -140px; }
-  85% { background-position: -560px -140px; }
-  86% { background-position: -420px -140px; }
-  87% { background-position: -280px -140px; }
-  88% { background-position: -140px -140px; }
-  89% { background-position: 0px -140px; }
+  80% {
+    background-position: -1260px -140px;
+  }
+  81% {
+    background-position: -1120px -140px;
+  }
+  82% {
+    background-position: -980px -140px;
+  }
+  83% {
+    background-position: -840px -140px;
+  }
+  84% {
+    background-position: -700px -140px;
+  }
+  85% {
+    background-position: -560px -140px;
+  }
+  86% {
+    background-position: -420px -140px;
+  }
+  87% {
+    background-position: -280px -140px;
+  }
+  88% {
+    background-position: -140px -140px;
+  }
+  89% {
+    background-position: 0px -140px;
+  }
 
-  90% { background-position: -1260px 0px; }
-  91% { background-position: -1120px 0px; }
-  92% { background-position: -980px 0px; }
-  93% { background-position: -840px 0px; }
-  94% { background-position: -700px 0px; }
-  95% { background-position: -560px 0px; }
-  96% { background-position: -420px 0px; }
-  97% { background-position: -280px 0px; }
-  98% { background-position: -140px 0px; }
-  99%, 100% { background-position: 0px 0px; }
+  90% {
+    background-position: -1260px 0px;
+  }
+  91% {
+    background-position: -1120px 0px;
+  }
+  92% {
+    background-position: -980px 0px;
+  }
+  93% {
+    background-position: -840px 0px;
+  }
+  94% {
+    background-position: -700px 0px;
+  }
+  95% {
+    background-position: -560px 0px;
+  }
+  96% {
+    background-position: -420px 0px;
+  }
+  97% {
+    background-position: -280px 0px;
+  }
+  98% {
+    background-position: -140px 0px;
+  }
+  99%,
+  100% {
+    background-position: 0px 0px;
+  }
 }
-
-
-
 
 .main-padding {
   max-width: 1024px;
-  padding: 0 8px;
-
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 1920px) {
   .main-padding {
     max-width: 1280px;
-    padding: 0 16px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }
