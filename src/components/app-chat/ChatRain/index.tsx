@@ -139,7 +139,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         isOpen={isModalOpen}
         onClose={handleModalClose}
         title="Rain Tip"
-        className="flex"
+        className="flex w-full !max-w-[512px]"
       >
         <div className="flex flex-col items-center pb-8 pt-4">
           <div className="flex flex-col gap-3">

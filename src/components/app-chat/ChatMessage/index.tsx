@@ -1,14 +1,18 @@
+import { motion } from "framer-motion";
 import Image from "next/image";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
+// import { Button } from "@/components/Button";
 import { LevelArea } from "@/components/LevelArea";
+import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { emojis } from "@/constants/emojis";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { Icons } from "@/constants/icons";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
-import type { IMinUser } from "@/features/user/types";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -20,6 +24,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   currentUserId,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isTipOpen, setIsTipOpen] = useState<boolean>(false);
+  const [tipAmount, setTipAmount] = useState<number>(0);
+  const { onTipUser } = useChatContext();
 
   const isCurrentUser = message.user?.id === currentUserId;
 
@@ -32,14 +39,15 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const handleOptionClick = (option: string) => {
     switch (option) {
       case "Block":
-        toggleModal(EModalType.BLOCK_USER, "open", {
-          user: message.user as IMinUser,
-        });
+        // toggleModal(EModalType.BLOCK_USER, "open", {
+        //   user: message.user as IMinUser,
+        // });
         break;
       case "Tip":
-        toggleModal(EModalType.TIP_USER, "open", {
-          user: message.user as IMinUser,
-        });
+        // toggleModal(EModalType.TIP_USER, "open", {
+        //   user: message.user as IMinUser,
+        // });
+        setIsTipOpen(true);
         break;
       default:
         break;
@@ -47,7 +55,18 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     setIsExpanded(false);
   };
 
-  const { toggleModal } = useModalContext();
+  const submitTip = () => {
+    // const { user } = message;
+    // if (!user) return;
+    // const amount = Number(tipAmount);
+    // if (amount <= 0) return;
+    // dispatch(tipUser({ userId: user.id, amount }));
+    // setTipAmount("");
+    // setIsTipOpen(false
+    onTipUser(tipAmount, message.user.id);
+    setIsTipOpen(false);
+  };
+  // const { toggleModal } = useModalContext();
 
   const messageWithEmojis = message.message
     // First normalize all whitespace to single spaces
@@ -64,7 +83,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   return (
     <div
       className={twMerge(
-        `flex w-full cursor-pointer border-b border-b-gray-1a px-4 py-4 transition-all duration-300 ease-in-out ${
+        `relative flex w-full cursor-pointer border-b border-b-gray-1a px-4 py-4 transition-all duration-300 ease-in-out ${
           isExpanded ? "bg-opacity-10" : ""
         }`,
         message.type === EMessageType.SYSTEM &&
@@ -72,7 +91,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
       )}
       onClick={handleUserClick}
     >
-      <div className="grow">
+      <div className="relative grow">
         <div className="flex items-center gap-2 text-xs">
           {message.type === EMessageType.SYSTEM ? (
             <span className="text-4xl text-red-500">
@@ -123,18 +142,41 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           </div>
         )}
         {isExpanded && message.type === EMessageType.USER && (
-          <div className="flex flex-col items-start">
+          <motion.div className="absolute -bottom-24 left-0 z-10 flex h-24 w-full flex-col items-start gap-1 rounded-md bg-dark-secondary p-2">
             {["Block", "Tip"].map((option) => (
               <button
                 key={option}
-                className="text-xs text-gray-400 transition-colors duration-200 hover:text-red-500"
+                className="text-md text-gray-400 transition-colors duration-200 hover:text-red-500"
                 onClick={() => handleOptionClick(option)}
               >
                 {option}
               </button>
             ))}
-          </div>
+          </motion.div>
         )}
+        <Modal
+          isOpen={isTipOpen}
+          onClose={() => setIsTipOpen(false)}
+          title={`Tip: ${message.user?.displayName}`}
+          className="!max-w-[512px]"
+        >
+          <div className="flex w-full flex-col gap-4 p-4">
+            <div className="flex h-12 items-center rounded-md border border-white/10 p-1">
+              <Icons.Coin className="size-8 text-gold-main" />
+              <Input
+                type="number"
+                variant={"transparent"}
+                placeholder="Enter tip amount"
+                className="h-12"
+                value={tipAmount}
+                onChange={(e) => setTipAmount(Number(e.target.value))}
+              />
+            </div>
+            <Button className="font-semibold uppercase" onClick={submitTip}>
+              Confirm
+            </Button>
+          </div>
+        </Modal>
       </div>
     </div>
   );

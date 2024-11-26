@@ -36,7 +36,6 @@ const CaseInspector = () => {
           </div>
         </div>
       }
-      className="max-w-[800px]"
     >
       {openedModals.CASE_INSPECTOR === true && data.CASE_INSPECTOR._case && (
         <div className="case-inspector">

@@ -275,8 +275,17 @@ const CreateBattle = () => {
               <Switch checked={goldenSpin} onCheckedChange={handleGoldenSpin} />
             </div>
           </div>
+          <Button
+            shadows="gold"
+            className="w-full md:hidden"
+            onClick={onCreateBattle}
+          >
+            Create Battle
+          </Button>
         </div>
       </Box>
+
+      {/* Cases Grid */}
       <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all max-md:grid-cols-2 max-md:gap-2">
         <div
           className="transiton-all z-10 flex h-[270px] w-full cursor-pointer flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary duration-300 hover:scale-105 md:w-[210px]"
