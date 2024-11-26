@@ -86,7 +86,7 @@ const Cases = () => {
         <div className="mt-8 grid w-full grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {filteredAndSortedCases.map((case_, index) => (
             <motion.div
-              key={case_.id}
+              key={`${case_.id}-${sortOption}-${index}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
