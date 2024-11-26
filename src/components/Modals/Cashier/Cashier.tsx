@@ -77,7 +77,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="-top-48 flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
+      className="flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
       isOpen={openedModals.CASHIER === true}
       onClose={() => toggleModal(EModalType.CASHIER, "close")}
       showHeader={false}

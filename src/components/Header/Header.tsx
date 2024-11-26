@@ -15,6 +15,8 @@ import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
+import { Cashier } from "../Modals/Cashier";
+import { Crypto } from "../Modals/Crypto";
 
 const Header = () => {
   const { me } = useAppContext();
@@ -160,6 +162,8 @@ const Header = () => {
           </div>
         </div>
       </header>
+      <Cashier />
+      <Crypto />
     </>
   );
 };
