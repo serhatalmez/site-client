@@ -236,7 +236,11 @@ export function AppSidebar() {
                     toggleModal(EModalType.VAULT, "open", { amount: "20" })
                   }
                 >
-                  <span>VAULT</span>
+                  <span>
+                    {" "}
+                    <Icons.Vault />
+                    Vault
+                  </span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

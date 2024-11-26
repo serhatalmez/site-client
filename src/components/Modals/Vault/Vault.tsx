@@ -89,7 +89,7 @@ const Vault = () => {
           <div className="w-full border-b border-gray-main pb-4">
             <div className="flex h-8 w-full items-center justify-between">
               <div className="flex h-4 items-center gap-2 whitespace-nowrap">
-                <Icons.Vault className="h-4 w-4" />
+                <Icons.Vault className="h-4 w-4 text-gold-main" />
                 <span className="text-sm font-normal text-white">
                   Your Vault
                 </span>
@@ -100,13 +100,13 @@ const Vault = () => {
                   variant="secondary"
                   className={`h-7 border p-3 text-xs font-normal ${
                     isDeposit
-                      ? "border-gold-main bg-gray-05 text-white"
+                      ? "border-gold-main bg-gray-05 text-gold-main"
                       : "border-gray-main bg-gray-05 text-gray-t"
                   }`}
                   onClick={() => handleModeToggle("deposit")}
                 >
                   <Icons.ArrowUpCircle />
-                  Deposit
+                  <p className="text-white">Deposit</p>
                 </Button>
                 <Button
                   variant="secondary"
@@ -118,7 +118,7 @@ const Vault = () => {
                   onClick={() => handleModeToggle("withdraw")}
                 >
                   <Icons.ArrowDownCircle />
-                  Withdraw
+                  <p className="text-white">Withdraw</p>
                 </Button>
               </div>
             </div>
