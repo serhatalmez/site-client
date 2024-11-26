@@ -9,7 +9,7 @@ interface IVaultContextProps {
   vault: Vault;
   balance: number;
   setVault: (vault: Vault) => void;
-  lockVault: (balance: string, lockUntil: string) => void;
+  lockVault: (lockUntil: string) => void;
   fetchVault: () => void;
   withdrawVault: (balance: string) => void;
   depositVault: (balance: string) => void;

@@ -75,9 +75,9 @@ const VaultContextProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   const lockVault = useCallback(
-    async (balance: string, lockUntil: string) => {
+    async (lockUntil: string) => {
       try {
-        const response = await lockVaultApi(balance, lockUntil);
+        const response = await lockVaultApi(lockUntil);
         setVault(response);
         isLocked(response.lockUntil);
       } catch (error) {

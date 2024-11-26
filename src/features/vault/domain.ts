@@ -23,14 +23,10 @@ const withdrawVault = async (amount: string): Promise<Vault> => {
   ).data.data;
 };
 
-const lockVault = async (
-  balance: string,
-  lockUntil: string,
-): Promise<Vault> => {
+const lockVault = async (lockUntil: string): Promise<Vault> => {
   return (
     await api.post<APIResponse<Vault>>("user/vault/lock", {
       lockUntil,
-      amount: parseFloat(balance),
     })
   ).data.data;
 };

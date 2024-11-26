@@ -66,7 +66,7 @@ const Vault = () => {
     const lockDate = new Date();
     lockDate.setHours(lockDate.getHours() + totalHours);
 
-    await lockVault(vaultBalance, lockDate.toISOString());
+    await lockVault(lockDate.toISOString());
     setDays("");
     setHours("");
   };
