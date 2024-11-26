@@ -67,6 +67,9 @@ interface IModalData {
     rank: string | null;
   };
   [EModalType.EVENT]?: EventData;
+  [EModalType.VAULT]: {
+    amount: string;
+  };
 }
 
 interface EventData {

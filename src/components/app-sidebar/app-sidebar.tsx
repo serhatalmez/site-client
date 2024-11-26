@@ -21,6 +21,8 @@ import { useAppContext } from "@/contexts/AppContext";
 
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext";
 
 const items = [
   {
@@ -70,6 +72,7 @@ const divided_items = [
 
 export function AppSidebar() {
   const { tabsState, setTabsState } = useAppContext();
+  const { toggleModal } = useModalContext();
 
   const [activeView, setActiveView] = useState("games");
 
@@ -221,6 +224,22 @@ export function AppSidebar() {
                 </SidebarMenu>
               </div>
             )}
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarSeparator className="my-4" />
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  asChild
+                  size="lg"
+                  onClick={() =>
+                    toggleModal(EModalType.VAULT, "open", { amount: "20" })
+                  }
+                >
+                  <span>VAULT</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>

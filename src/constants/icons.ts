@@ -44,8 +44,16 @@ import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 import three_dots from "../assets/icons/three_dots.svg";
-import chat_rules from  "../assets/icons/rules.svg";
+import chat_rules from "../assets/icons/rules.svg";
+import vault from "../assets/icons/vault.svg";
+import lock from "../assets/icons/lock.svg";
+import arrow_up_circle from "../assets/icons/arrow_up_circle.svg";
+import arrow_down_circle from "../assets/icons/arrow_down_circle.svg";
 const Icons = {
+  ArrowDownCircle: arrow_down_circle,
+  ArrowUpCircle: arrow_up_circle,
+  Lock: lock,
+  Vault: vault,
   Clock: clock,
   LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,

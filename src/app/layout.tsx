@@ -18,6 +18,8 @@ import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext"
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
+import { Vault } from "@/components/Modals/Vault/Vault";
+import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 const aeonik = localFont({
   src: [
     {
@@ -60,37 +62,40 @@ export default function RootLayout({
           <SkinsbackContextProvider>
             <RewardContextProvider>
               <WalletContextProvider>
-                <ModalContextProvider>
-                  <body
-                    className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
-                    data-mode="dark"
-                  >
-                    <RestrictionPage />
-                    <SiteLoader />
-                    <div className="max-w-screen flex">
-                      <AppSidebar />
+                <VaultContextProvider>
+                  <ModalContextProvider>
+                    <body
+                      className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
+                      data-mode="dark"
+                    >
+                      <RestrictionPage />
+                      <SiteLoader />
+                      <div className="max-w-screen flex">
+                        <Vault />
+                        <AppSidebar />
 
-                      <main className="relative size-full min-h-screen">
-                        <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                          <Header />
-                        </div>
-                        <div className="hide-scrollbar h-screen w-full overflow-auto">
-                          <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
-                            <Suspense fallback={<div>Loading...</div>}>
-                              {children}
-                            </Suspense>
+                        <main className="relative size-full min-h-screen">
+                          <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                            <Header />
                           </div>
-                        </div>
-                        <Toaster />
-                      </main>
-                      <ChatContextProvider>
-                        <RainContextProvider>
-                          <AppChat />
-                        </RainContextProvider>
-                      </ChatContextProvider>
-                    </div>
-                  </body>
-                </ModalContextProvider>
+                          <div className="hide-scrollbar h-screen w-full overflow-auto">
+                            <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
+                              <Suspense fallback={<div>Loading...</div>}>
+                                {children}
+                              </Suspense>
+                            </div>
+                          </div>
+                          <Toaster />
+                        </main>
+                        <ChatContextProvider>
+                          <RainContextProvider>
+                            <AppChat />
+                          </RainContextProvider>
+                        </ChatContextProvider>
+                      </div>
+                    </body>
+                  </ModalContextProvider>
+                </VaultContextProvider>
               </WalletContextProvider>
             </RewardContextProvider>
           </SkinsbackContextProvider>
