@@ -244,6 +244,21 @@ export function AppSidebar() {
                     Vault
                   </span>
                 </SidebarMenuButton>
+                <SidebarMenuButton
+                  asChild
+                  size="lg"
+                  onClick={() =>
+                    toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
+                      code: "",
+                    })
+                  }
+                >
+                  <span>
+                    {" "}
+                    <Icons.Rewards />
+                    Redeem Code
+                  </span>
+                </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
