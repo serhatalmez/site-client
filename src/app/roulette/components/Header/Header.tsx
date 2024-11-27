@@ -58,9 +58,9 @@ const Header = () => {
       <div className="absolute left-0 top-0">
         <Button variant="outline" size="icon" onClick={() => setMuted(!muted)}>
           {muted ? (
-            <Icons.Mute className="text-white" />
+            <Icons.Mute className="text-white/50" />
           ) : (
-            <Icons.Unmute className="text-white" />
+            <Icons.Unmute className="text-white/50" />
           )}
         </Button>
       </div>
