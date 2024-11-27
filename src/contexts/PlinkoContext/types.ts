@@ -11,7 +11,6 @@ type RowCount = 8 | 10 | 12 | 14 | 16;
 
 interface IPlinkoContextProps {
   bet: IBetResponse | null;
-  hashedServerSeed: string;
   socialBalls: boolean;
   setSocialBalls: React.Dispatch<SetStateAction<boolean>>;
   updateUserHistory: (multiplier: number) => void;

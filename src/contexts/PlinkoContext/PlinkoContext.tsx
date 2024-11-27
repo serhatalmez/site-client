@@ -11,7 +11,6 @@ import { useSocketContext } from "@/contexts/SocketContext";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import {
   getLastRounds,
-  getRound,
   placeBet as placePlinkoBet,
 } from "@/features/plinko/domain";
 import type {
@@ -28,7 +27,6 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { me, isSiteLoading } = useAppContext();
   const [bet, setBet] = useState<IBetResponse | null>(null);
   const [socialBalls, setSocialBalls] = useState(true);
-  const [hashedServerSeed, setHashedServerSeed] = useState("");
   const [history, setHistory] = useState<IRoundResponse[]>(
     new Array(9).fill(null).map(() => ({
       amount: 1,
@@ -49,17 +47,11 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   );
 
   const placeBet = async () => {
-    const roundResponse = await getRound();
+    const response = await placePlinkoBet(betAmount, rows, mode);
 
-    if (roundResponse.success) {
-      setHashedServerSeed(roundResponse.data.serverSeed);
-
-      const response = await placePlinkoBet(betAmount, rows, mode);
-
-      if (response.success) {
-        setBet(response.data);
-        return response.data;
-      }
+    if (response.success) {
+      setBet(response.data);
+      return response.data;
     }
 
     return {} as IBetResponse;
@@ -164,7 +156,6 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
         socialBallRound,
         updateUserHistory,
         updateHistory,
-        hashedServerSeed,
         history,
         userHistory,
         betAmount,
