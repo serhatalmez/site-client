@@ -11,7 +11,7 @@ import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { numberToBgColor, numberToColor } from "@/utils/numberToColor";
 
 const Game = () => {
-  const { round, history, startingAt } = useRouletteContext();
+  const { round, history, startingAt, muted } = useRouletteContext();
   const { playSound, getServerTime, isSiteLoading } = useAppContext();
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
@@ -52,7 +52,7 @@ const Game = () => {
           const diff = Math.abs(oldPosition - t);
 
           if (diff > 120) {
-            playSound("ROULETTE_TICK");
+            if (!muted) playSound("ROULETTE_TICK");
             oldPosition = t;
           }
         },
