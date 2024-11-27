@@ -1,5 +1,7 @@
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import arrow_down from "../assets/icons/arrow_down.svg";
+import arrow_down_circle from "../assets/icons/arrow_down_circle.svg";
+import arrow_up_circle from "../assets/icons/arrow_up_circle.svg";
 import battle_cursed from "../assets/icons/battle_cursed.svg";
 import battle_group from "../assets/icons/battle_group.svg";
 import battle_normal from "../assets/icons/battle_normal.svg";
@@ -28,6 +30,7 @@ import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
 import link from "../assets/icons/link_white.svg";
+import lock from "../assets/icons/lock.svg";
 import logo_gradient from "../assets/icons/logo_gradient.svg";
 import logout from "../assets/icons/logout.svg";
 import notification from "../assets/icons/notification.svg";
@@ -46,8 +49,14 @@ import tickets from "../assets/icons/tickets.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
+import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
+  ArrowDownCircle: arrow_down_circle,
+  ArrowUpCircle: arrow_up_circle,
+  Lock: lock,
+  Vault: vault,
   Clock: clock,
   LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,

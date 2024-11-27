@@ -82,10 +82,10 @@ const Cases = () => {
           onSearchChange={setSearchTerm}
           onPriceRangeChange={setPriceRange}
         />
-        <div className="mt-8 grid w-full grid-cols-1 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="mt-8 grid auto-rows-fr grid-cols-1 gap-6 min-[870px]:grid-cols-1 min-[900px]:grid-cols-2 min-[1200px]:grid-cols-3 min-[1800px]:grid-cols-4 min-[1900px]:grid-cols-5">
           {filteredAndSortedCases.map((case_, index) => (
             <motion.div
-              key={case_.id}
+              key={`${case_.id}-${sortOption}-${index}`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}

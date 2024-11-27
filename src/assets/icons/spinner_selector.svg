@@ -1,13 +1,14 @@
-<svg width="3" height="87" viewBox="0 0 3 87" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M1.79492 0.90845C1.24264 0.90845 0.794922 1.35616 0.794922 1.90845V85.4521C0.794922 86.0044 1.24264 86.4521 1.79492 86.4521V86.4521C2.34721 86.4521 2.79492 86.0044 2.79492 85.4522V1.90845C2.79492 1.35616 2.34721 0.90845 1.79492 0.90845V0.90845Z" fill="#F5BE39"/>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3" height="87" viewBox="0 0 3 87" fill="none">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.79492 0.90845C1.24264 0.90845 0.794922 1.35616 0.794922 1.90845V85.4521C0.794922 86.0044 1.24264 86.4521 1.79492 86.4521V86.4521C2.34721 86.4521 2.79492 86.0044 2.79492 85.4522V1.90845C2.79492 1.35616 2.34721 0.90845 1.79492 0.90845V0.90845Z" fill="#F5BE39" />
 <g style="mix-blend-mode:plus-lighter" filter="url(#filter0_f_224_351)">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M1.79456 0.900099C1.67502 0.900099 1.57812 0.996996 1.57812 1.11653V85.6886C1.57812 85.8081 1.67502 85.905 1.79456 85.905V85.905C1.91409 85.905 2.01099 85.8081 2.01099 85.6886V1.11653C2.01099 0.996998 1.91409 0.900099 1.79456 0.900099V0.900099Z" fill="white" fill-opacity="0.76"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M1.79456 0.900099C1.67502 0.900099 1.57812 0.996996 1.57812 1.11653V85.6886C1.57812 85.8081 1.67502 85.905 1.79456 85.905V85.905C1.91409 85.905 2.01099 85.8081 2.01099 85.6886V1.11653C2.01099 0.996998 1.91409 0.900099 1.79456 0.900099V0.900099Z" fill="white" fill-opacity="0.76" />
 </g>
 <defs>
 <filter id="filter0_f_224_351" x="0.678125" y="0.000146508" width="2.23359" height="86.8049" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="0.45" result="effect1_foregroundBlur_224_351"/>
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+<feGaussianBlur stdDeviation="0.45" result="effect1_foregroundBlur_224_351" />
 </filter>
 </defs>
 </svg>

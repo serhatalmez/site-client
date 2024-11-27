@@ -20,6 +20,7 @@ enum EModalType {
   "COINFLIP_CREATE" = "COINFLIP_CREATE",
   "INSPECT_REWARD_CASE" = "INSPECT_REWARD_CASE",
   "EVENT" = "EVENT",
+  "VAULT" = "VAULT",
 }
 
 export { EModalType };
