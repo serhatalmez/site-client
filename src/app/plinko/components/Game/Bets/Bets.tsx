@@ -76,7 +76,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             betAmount={betAmount}
             onBetAmountChange={setBetAmount}
             type="inside_label"
-            inputClassName="w-1/2"
+            inputClassName="w-full"
             maxAmount={3000 / multipliers[mode][rows][0]}
             disableExtraButtons
           />
