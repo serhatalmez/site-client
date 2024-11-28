@@ -53,6 +53,7 @@ import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,

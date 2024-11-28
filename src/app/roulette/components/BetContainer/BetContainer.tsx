@@ -66,7 +66,7 @@ const BetContainer = () => {
   };
 
   return (
-    <div className="mt-16 flex flex-col gap-3">
+    <div className="flex flex-col gap-3 mt-16">
       <div className="grid grid-cols-3 gap-8">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
@@ -74,7 +74,7 @@ const BetContainer = () => {
           return (
             <div
               key={`bet-container-${color}`}
-              className="margin-0 flex flex-col items-center"
+              className="flex flex-col items-center margin-0"
             >
               <Button
                 onClick={() => placeBet(color)}
@@ -122,7 +122,7 @@ const BetContainer = () => {
 
               {!isMobile && !isSiteLoading && (
                 <div
-                  className="mt-4 w-full rounded-md border border-gray-b bg-dark-secondary p-3"
+                  className="w-full p-3 mt-4 border rounded-md border-gray-b bg-dark-secondary"
                   key={`bets-container-${lowerColor}`}
                 >
                   <div
@@ -181,7 +181,7 @@ const BetContainer = () => {
           );
         })}
       </div>
-      {isMobile && <Header />}
+      {/* {isMobile && <Header />} */}
     </div>
   );
 };

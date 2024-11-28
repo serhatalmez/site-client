@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { FaPlus } from "react-icons/fa";
+// import { FaPlus } from "react-icons/fa";
 import { twMerge } from "tailwind-merge";
+
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -17,11 +18,13 @@ import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
 import { Cashier } from "../Modals/Cashier";
 import { Crypto } from "../Modals/Crypto";
+import { PlusIcon } from "lucide-react";
 
 const Header = () => {
-  const { me } = useAppContext();
+  const { me, setTabsState, tabsState } = useAppContext();
   const { setTabVisible, tabVisible } = useNotificationContext();
   const { toggleModal } = useModalContext();
+  // const {} = useAppContext();
 
   const router = useRouter();
 
@@ -36,14 +39,34 @@ const Header = () => {
   return (
     <>
       <header className="main-padding flex h-[60px] w-full">
+        
         <div
           className={
-            "relative flex w-full items-center justify-between px-6 lg:hidden"
+            "relative flex w-full items-center justify-between lg:hidden"
           }
         >
+          <div className="flex items-center gap-2">
+            <Button
+              onClick={() => {
+                setTabsState("sidebar", !tabsState.sidebar); 
+              }}
+              variant="secondary"
+            >
+              <Icons.Sidebar />
+            </Button>
+            <Image
+              src="/assets/logo-mobile.svg"
+              alt="Logo"
+              width={56}
+              height={56}
+              className="max-md:size-12"
+              onClick={() => router.push("/")}
+            />
+          </div>
+
+
           {me && (
-            <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center whitespace-nowrap rounded-sm p-2 font-bold">
-              <Icons.Coin className="size-16" />
+            <div className="absolute flex justify-center gap-0 p-2 font-bold -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -53,29 +76,34 @@ const Header = () => {
                     type: "DEPOSIT",
                   });
                 }}
-                variant="sprite"
+                variant="outline"
+                // variant="sprite"
               >
-                {commafy(me.wallet?.balance)}
-                <FaPlus size={12} />
+                <Icons.Coin />
+                <span className="text-primary">
+                  {commafy(me.wallet?.balance)}
+                </span>
+                <PlusIcon className="text-primary"/>
               </Button>
             </div>
           )}
-
-          <Image
-            src="/assets/logo-mobile.svg"
-            alt="Logo"
-            width={56}
-            height={56}
-            onClick={() => router.push("/")}
-          />
+              <Button
+                onClick={() => {
+                  setTabsState("chat", !tabsState.chat); 
+                }}
+                variant="secondary"
+              >
+                <Icons.ChatToggle className="rotate-180"/>
+              </Button>
         </div>
+        
 
-        <div className="hidden size-full flex-col items-center justify-between lg:flex">
-          <div className="flex size-full items-center justify-between">
+        <div className="flex-col items-center justify-between hidden size-full lg:flex">
+          <div className="flex items-center justify-between size-full">
             <LogoArea />
             {me && (
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
+              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
                     {commafy(me.wallet?.balance)}
@@ -125,9 +153,9 @@ const Header = () => {
                   >
                     <Icons.Bell />
                   </Button>
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <div
-                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                      className="flex items-center justify-center gap-4 p-px border rounded-md border-primary bg-gradient-to-b from-primary/5 to-primary"
                       onClick={() => {
                         navigateTo("/profile", false);
                       }}
