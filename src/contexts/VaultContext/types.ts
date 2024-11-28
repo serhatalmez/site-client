@@ -15,4 +15,4 @@ interface IVaultContextProps {
   depositVault: (balance: string) => void;
 }
 
-export type { Vault, IVaultContextProps };
+export type { IVaultContextProps, Vault };

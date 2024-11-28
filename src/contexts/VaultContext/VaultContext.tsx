@@ -2,19 +2,21 @@
 
 import {
   createContext,
-  useContext,
-  useState,
   useCallback,
+  useContext,
   useEffect,
+  useState,
 } from "react";
-import { IVaultContextProps, Vault } from "./types";
+
 import { useAppContext } from "@/contexts/AppContext";
 import {
-  getVault,
   depositVault as depositVaultApi,
-  withdrawVault as withdrawVaultApi,
+  getVault,
   lockVault as lockVaultApi,
+  withdrawVault as withdrawVaultApi,
 } from "@/features/vault/domain";
+
+import type { IVaultContextProps, Vault } from "./types";
 
 const VaultContext = createContext<IVaultContextProps | null>(null);
 

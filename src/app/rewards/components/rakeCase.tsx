@@ -27,7 +27,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
           <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:mx-0">
             <div className="relative aspect-[307/194] w-full">
               <Image
-                src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png"
+                src="/assets/img/rewards/rakeback-case.png"
                 alt="Rakeback Case"
                 fill
                 className="object-contain drop-shadow-2xl transition-transform hover:scale-105"

@@ -20,4 +20,18 @@ export const columns: ColumnDef<IAffilateReferral>[] = [
     ),
     header: "User",
   },
+  {
+    cell: ({ row }) => (row.original.deposited ? "Yes" : "No"),
+    header: "Deposited",
+  },
+  {
+    cell: ({ row }) => <span>{row.original.wagered}</span>,
+    header: "Wagered",
+  },
+  {
+    cell: ({ row }) => (
+      <span>{new Date(row.original.activatedAt).toLocaleString()}</span>
+    ),
+    header: "Activated At",
+  },
 ];

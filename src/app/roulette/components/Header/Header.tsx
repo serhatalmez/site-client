@@ -5,12 +5,14 @@ import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Box } from "@/components/Box";
+import { VolumeSlider } from "@/components/VolumeSlider";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 
 const Header = () => {
-  const { isMobile, getServerTime, isSiteLoading } = useAppContext();
+  const { isMobile, getServerTime, isSiteLoading, volume, setVolume } =
+    useAppContext();
   const { startingAt, history, counts } = useRouletteContext();
 
   const shownHistory = isMobile
@@ -53,6 +55,7 @@ const Header = () => {
 
   return (
     <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
+      <VolumeSlider sliderClassName="top-10" />
       <div className="flex items-center justify-center gap-1 p-2">
         {!isSiteLoading && (
           <>
