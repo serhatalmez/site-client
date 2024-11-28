@@ -7,7 +7,7 @@ import { History } from "@/app/plinko/components/History";
 import { useAppContext } from "@/contexts/AppContext";
 import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
 import { useSocketContext } from "@/contexts/SocketContext";
-import { CaseBattlesInfoModal } from "@/components/Modals/InfoGame";
+import { PlinkoInfoModal } from "@/components/Modals/InfoGame/PlinkoInfoCard";
 
 const Plinko = () => {
   const { socket } = useSocketContext();
@@ -19,7 +19,7 @@ const Plinko = () => {
 
   return (
     <PlinkoContextProvider>
-      <CaseBattlesInfoModal />
+      <PlinkoInfoModal />
 
       <div className="flex w-full items-center justify-center gap-4 pt-8">
         <Game />

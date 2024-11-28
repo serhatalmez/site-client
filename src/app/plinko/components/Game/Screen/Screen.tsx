@@ -469,9 +469,7 @@ const Screen = () => {
                 <Button
                   variant="secondary"
                   size="icon"
-                  onClick={() =>
-                    toggleModal(EModalType.CASE_BATTLES_INFO, "open")
-                  }
+                  onClick={() => toggleModal(EModalType.PLINKO_INFO, "open")}
                 >
                   <Icons.Info />
                 </Button>
