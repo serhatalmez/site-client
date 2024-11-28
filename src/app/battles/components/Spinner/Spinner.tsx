@@ -600,8 +600,7 @@ const goldDummyItem: ICaseSkin = {
   ticketStart: 0,
   id: -1,
   name: "Gold",
-  imageUrl:
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
+  imageUrl: "/assets/v2/battle/golden_spin.webp",
   rarity: "rare",
   price: 0,
 };
