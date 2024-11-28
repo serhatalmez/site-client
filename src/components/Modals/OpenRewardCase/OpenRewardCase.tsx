@@ -21,14 +21,11 @@ import type {
 
 // Constants
 const ASSETS = {
-  DEFAULT_IMAGE:
-    "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
-  RAKEBACK_CASE:
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png",
-  CASE_IMAGE:
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/case-image.png",
+  DEFAULT_IMAGE: "/assets/img/app/chips-large.png",
+  RAKEBACK_CASE: "/assets/img/rewards/rakeback-case.png",
+  CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
-    `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${rank.toLowerCase()}-case.png`,
+    `/assets/img/rewards/${rank.toLowerCase()}-case.png`,
 } as const;
 
 // Types
@@ -63,7 +60,7 @@ const formatItemData = (item: any): ICaseSkin => {
     ticketEnd,
     price: Number(item.price),
     name: String(item.name).toUpperCase(),
-    imageUrl: `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/COINS/${item.id}.webp`,
+    imageUrl: `/assets/img/rewards/COINS/${item.id}.webp`,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
   };
