@@ -1,5 +1,5 @@
 import { api } from "@/config/api";
-import { Vault } from "@/contexts/VaultContext/types";
+import type { Vault } from "@/contexts/VaultContext/types";
 import type { APIResponse } from "@/types/api";
 
 const getVault = async (): Promise<Vault> => {
@@ -31,4 +31,4 @@ const lockVault = async (lockUntil: string): Promise<Vault> => {
   ).data.data;
 };
 
-export { getVault, depositVault, withdrawVault, lockVault };
+export { depositVault, getVault, lockVault, withdrawVault };
