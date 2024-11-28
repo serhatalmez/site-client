@@ -104,7 +104,6 @@ const BetContainer = () => {
                         src={`/assets/v2/roulette/${color.toLowerCase()}.svg`}
                         alt={`${color} icon`}
                       />
-                      {color}
                       <span>Place Bet</span>
                     </div>
                     <div
