@@ -18,11 +18,12 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
+import { RedeemAffiliate } from "../Modals/RedeemAffiliate";
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext";
 
 const items = [
   {
@@ -91,6 +92,7 @@ export function AppSidebar() {
       onOpenChange={handleSidebarChange}
     >
       <Event /> {/* Add the Event modal here */}
+      <RedeemAffiliate /> {/* Add the RedeemAffiliate modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"
@@ -240,6 +242,21 @@ export function AppSidebar() {
                     {" "}
                     <Icons.Vault />
                     Vault
+                  </span>
+                </SidebarMenuButton>
+                <SidebarMenuButton
+                  asChild
+                  size="lg"
+                  onClick={() =>
+                    toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
+                      code: "",
+                    })
+                  }
+                >
+                  <span>
+                    {" "}
+                    <Icons.Rewards />
+                    Redeem Code
                   </span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
