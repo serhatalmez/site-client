@@ -26,6 +26,7 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { RedeemAffiliate } from "../Modals/RedeemAffiliate";
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
+import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 
 const items = [
   {
@@ -268,6 +269,7 @@ export function AppSidebar() {
                       </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
+                  <IntercomWrapper />
                 </SidebarMenu>
               </>
             )}
