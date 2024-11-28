@@ -18,13 +18,17 @@ const Cases = () => {
   const [areImagesLoaded, setAreImagesLoaded] = useState(false);
 
   useEffect(() => {
+    let mounted = true;
+
     const loadCases = async () => {
       try {
         const fetchedCases = await getCases();
+
+        if (!mounted) return;
         setCases(fetchedCases);
 
         const imagePromises = fetchedCases.slice(0, 15).map((case_) => {
-          return new Promise((resolve, _reject) => {
+          return new Promise((resolve) => {
             const img = new Image();
             img.onload = resolve;
             img.onerror = resolve;
@@ -33,14 +37,22 @@ const Cases = () => {
         });
 
         await Promise.all(imagePromises);
+        if (!mounted) return;
         setAreImagesLoaded(true);
-      } catch {
+      } catch (error) {
+        if (!mounted) return;
       } finally {
+        if (!mounted) return;
         setIsLoading(false);
       }
     };
+
     loadCases();
-  }, [getCases]);
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const filteredAndSortedCases = useMemo(() => {
     return cases
