@@ -135,10 +135,7 @@ const runBallAnimation = async (
 
           updateUserHistory(bet?.ticket.multiplier as number);
 
-          await claimPayout(
-            bet?.ticket.serverSeed ?? "",
-            bet?.ticket.clientSeed ?? "",
-          );
+          await claimPayout(bet?.bet.id ?? -1);
         } else {
           updateHistory(socialBallRound!);
         }

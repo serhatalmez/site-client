@@ -3,7 +3,6 @@ import type { EPlinkoMode } from "@/features/plinko/constants";
 import type {
   IBetResponse,
   IClaimPayout,
-  IGetRoundResponse,
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
 import type { APIResponse } from "@/types/api";
@@ -22,11 +21,6 @@ const placeBet = async (
   ).data;
 };
 
-const getRound = async () => {
-  return (await api.get<APIResponse<IGetRoundResponse>>("plinko/get-round"))
-    .data;
-};
-
 const getLastRounds = async () => {
   return (
     await api.get<APIResponse<IUserLastRoundsResponse>>(
@@ -35,12 +29,9 @@ const getLastRounds = async () => {
   ).data;
 };
 
-const claimPayout = async (serverSeed: string, publicSeed: string) => {
+const claimPayout = async (id: number) => {
   return (
-    await api.post<APIResponse<IClaimPayout>>("plinko/claim-payout", {
-      serverSeed,
-      publicSeed,
-    })
+    await api.post<APIResponse<IClaimPayout>>("plinko/claim-payout", { id })
   ).data;
 };
 
@@ -61,4 +52,4 @@ const claimPayout = async (serverSeed: string, publicSeed: string) => {
 //   ).data;
 // };
 
-export { claimPayout, getLastRounds, getRound, placeBet };
+export { claimPayout, getLastRounds, placeBet };
