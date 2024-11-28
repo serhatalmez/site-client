@@ -177,11 +177,11 @@ const BetInput = ({
       {!isSiteLoading && (
         <>
           {type !== "no-label" && (
-            <div className="flex">
-              <div className="flex h-full items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-4 text-sm font-light text-white">
+            <div className="flex w-full">
+              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-lg border border-gray-b bg-gray-secondary px-4 text-sm font-light text-white">
                 {isMobile || type === "inside_label" ? "Bet" : "Bet Amount"}
               </div>
-              <div className="flex items-center gap-2 pl-4">
+              <div className="flex w-full items-center gap-2 pl-4">
                 <Icons.Coin size="sm" />
                 <input
                   type="text"
