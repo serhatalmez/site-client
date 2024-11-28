@@ -9,6 +9,10 @@ import { VolumeSlider } from "@/components/VolumeSlider";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { Button } from "@/components/ui/button";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { Icons } from "@/constants/icons";
 
 const Header = () => {
   const { isMobile, getServerTime, isSiteLoading, volume, setVolume } =
@@ -40,7 +44,7 @@ const Header = () => {
 
     updateTimer();
   }, [getServerTime, startingAt]);
-
+  const { toggleModal } = useModalContext();
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
     if (roll >= 8 && roll <= 14) return "black";
@@ -56,6 +60,14 @@ const Header = () => {
   return (
     <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
       <VolumeSlider sliderClassName="top-10" />
+      <Button
+        variant="secondary"
+        size="icon"
+        onClick={() => toggleModal(EModalType.ROULETTE_INFO, "open")}
+        className="absolute right-0 top-0"
+      >
+        <Icons.Info />
+      </Button>
       <div className="flex items-center justify-center gap-1 p-2">
         {!isSiteLoading && (
           <>

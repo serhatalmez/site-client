@@ -84,6 +84,15 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.VAULT]: {
       amount: "",
     },
+    [EModalType.ROULETTE_INFO]: {
+      data: null,
+    },
+    [EModalType.CRASH_INFO]: {
+      data: null,
+    },
+    [EModalType.CASE_BATTLES_INFO]: {
+      data: null,
+    },
   });
 
   const toggleModal = useCallback(

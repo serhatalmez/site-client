@@ -70,6 +70,10 @@ interface IModalData {
   [EModalType.VAULT]: {
     amount: string;
   };
+  [EModalType.ROULETTE_INFO]: {};
+  [EModalType.CRASH_INFO]: {};
+  [EModalType.CASE_BATTLES_INFO]: {};
+  [EModalType.COINFLIP_INFO]: {};
 }
 
 interface EventData {

@@ -82,7 +82,7 @@ const Vault = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!h-[315px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-05"
+        className="!h-[315px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
         isOpen={openedModals.VAULT === true}
         onClose={() => toggleModal(EModalType.VAULT, "close")}
         disableXButton
@@ -159,7 +159,7 @@ const Vault = () => {
             </div>
 
             <div className="flex gap-2">
-              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-17 bg-dark-secondary p-3">
+              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-17 bg-gray-main p-3">
                 <Icons.Coin className="mr-2 size-5 text-gold-main" />
                 <Input
                   value={amount}
@@ -171,7 +171,7 @@ const Vault = () => {
                 />
                 <Button
                   variant="ghost"
-                  className="h-7 border border-gray-17 bg-dark-secondary p-3 text-xs font-normal text-gray-t"
+                  className="h-7 border border-gray-17 bg-gray-main p-3 text-xs font-normal text-gray-t"
                   onClick={handleMaxClick}
                 >
                   Max
@@ -209,7 +209,7 @@ const Vault = () => {
                       placeholder="Days"
                       value={days}
                       onChange={(e) => setDays(e.target.value)}
-                      className="h-8 w-20 border-none bg-dark-secondary p-3 text-xs font-normal text-white"
+                      className="h-8 w-20 border border-gray-17 bg-gray-main p-3 text-xs font-normal text-white"
                       type="number"
                       min="0"
                       max="30"
@@ -218,14 +218,13 @@ const Vault = () => {
                       placeholder="Hours"
                       value={hours}
                       onChange={(e) => setHours(e.target.value)}
-                      className="h-8 w-20 border-none bg-dark-secondary p-3 text-xs font-normal text-white"
+                      className="h-8 w-20 border border-gray-17 bg-gray-main p-3 text-xs font-normal text-white"
                       type="number"
                       min="0"
                       max="23"
                     />
                   </div>
                   <Button
-                    className="h-8 bg-gold-main p-3 text-xs font-normal text-black shadow-gold hover:bg-gold-main/90"
                     onClick={handleLock}
                     disabled={
                       isLocked() ||

@@ -2,6 +2,7 @@
 
 import { CaseSelector } from "@/app/battles/create/components/CaseSelector";
 import { CaseInspector } from "@/components/Modals/CaseInspector";
+import { CaseBattlesInfoModal } from "@/components/Modals/InfoGame";
 import { BattleContextProvider } from "@/contexts/BattleContext";
 import { useModalContext } from "@/contexts/ModalContext";
 
@@ -15,7 +16,7 @@ export default function RootLayout({
   return (
     <BattleContextProvider>
       <CaseInspector />
-
+      <CaseBattlesInfoModal />
       {openedModals.CASE_SELECTOR && <CaseSelector />}
       {children}
     </BattleContextProvider>

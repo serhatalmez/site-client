@@ -16,7 +16,10 @@ import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
+  const { socialBalls, setSocialBalls, socialBallRound } = usePlinkoContext();
   const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
     usePlinkoContext();
   const { isSiteLoading } = useAppContext();
@@ -48,6 +51,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </Button>
           ))}
         </div>
+
         <div className="relative flex h-3/4 w-1/3 items-center justify-center">
           <div className="relative w-2/5">
             <div className="absolute -top-5 left-0 flex gap-2 text-xs text-white">
@@ -80,6 +84,17 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             maxAmount={3000 / multipliers[mode][rows][0]}
             disableExtraButtons
           />
+        </div>
+        <div className="relative flex h-3/4 w-1/3 items-center justify-center">
+          <div className="relative w-2/5">
+            <div className="absolute -top-5 flex gap-2 text-xs text-white">
+              <span>Social Balls</span>
+            </div>
+            <Switch
+              checked={socialBalls}
+              onCheckedChange={() => setSocialBalls((prev) => !prev)}
+            />
+          </div>
         </div>
       </div>
       <div className="w-full px-1">

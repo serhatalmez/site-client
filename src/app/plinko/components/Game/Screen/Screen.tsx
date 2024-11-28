@@ -17,6 +17,9 @@ import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
 
 import { History } from "../../History";
+import { Button } from "@/components/ui/button";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext";
 
 const ratio = 1.5;
 
@@ -31,6 +34,8 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
+  const { toggleModal } = useModalContext();
+
   const { fontFamily, playSound, isSiteLoading, tabsState, setTabsState } =
     useAppContext();
   const {
@@ -41,8 +46,6 @@ const Screen = () => {
     userHistory,
     updateUserHistory,
     updateHistory,
-    socialBalls,
-    setSocialBalls,
     socialBallRound,
   } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
@@ -456,16 +459,23 @@ const Screen = () => {
                   );
                 })}
               </div>
-
-              <div className="absolute left-14 top-1 z-[999] flex flex-col gap-2 rounded-md p-2">
-                <Label className="text-white/50">Social Balls</Label>
-                <Switch
-                  checked={socialBalls}
-                  onCheckedChange={() => setSocialBalls((prev) => !prev)}
-                />
+              <div className="absolute left-4 top-4 flex items-center gap-1.5">
+                <div className="relative">
+                  <VolumeSlider
+                    buttonSize="size-10"
+                    className="relative left-0 top-0"
+                  />
+                </div>
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  onClick={() =>
+                    toggleModal(EModalType.CASE_BATTLES_INFO, "open")
+                  }
+                >
+                  <Icons.Info />
+                </Button>
               </div>
-              <VolumeSlider buttonSize="size-10" className="left-4 top-4" />
-
               <div
                 className={twMerge(
                   "absolute -right-3 top-2/3 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",

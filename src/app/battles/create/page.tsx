@@ -169,12 +169,20 @@ const CreateBattle = () => {
     <div className="main-padding mt-8 flex w-full flex-col items-center max-md:mt-2">
       {/* Header */}
       <div className="flex w-full items-center justify-between gap-4">
-        <Link href="/battles">
-          <Button className="px-4" variant="secondary">
-            Back
+        <div className="flex gap-1.5">
+          <Link href="/battles">
+            <Button className="px-4" variant="secondary">
+              Back
+            </Button>
+          </Link>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => toggleModal(EModalType.CASE_BATTLES_INFO, "open")}
+          >
+            <Icons.Info />
           </Button>
-        </Link>
-
+        </div>
         <div className="flex gap-4 xl:gap-8">
           <div className="flex flex-col text-center xl:text-end">
             <span className="text-gold-main">{totalRounds}</span>

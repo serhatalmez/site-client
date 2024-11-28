@@ -51,16 +51,24 @@ const Header = () => {
             </div>
           </div>
         </div>
-
-        <Button
-          variant={isSiteLoading ? "skeleton" : "default"}
-          onClick={() => {
-            toggleModal(EModalType.COINFLIP_CREATE, "open");
-          }}
-          className="w-32"
-        >
-          Create Coinflip
-        </Button>
+        <div className="flex items-center justify-between gap-4">
+          <Button
+            variant={isSiteLoading ? "skeleton" : "default"}
+            onClick={() => {
+              toggleModal(EModalType.COINFLIP_CREATE, "open");
+            }}
+            className="w-32"
+          >
+            Create Coinflip
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => toggleModal(EModalType.COINFLIP_INFO, "open")}
+          >
+            <Icons.Info />
+          </Button>
+        </div>
       </div>
 
       <div className="mt-8 h-px w-full rounded-[4px] bg-gradient-to-r from-gray-light to-transparent"></div>

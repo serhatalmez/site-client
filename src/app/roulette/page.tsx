@@ -5,6 +5,7 @@ import { BetContainer } from "@/app/roulette/components/BetContainer";
 import { Game } from "@/app/roulette/components/Game";
 import { Header } from "@/app/roulette/components/Header";
 import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
+import RouletteInfoModal from "@/components/Modals/InfoGame/RoullteInfoCard";
 
 const Roulette = () => {
   return (
@@ -29,6 +30,7 @@ const Roulette = () => {
 const Wrapper = () => {
   return (
     <RouletteContextProvider>
+      <RouletteInfoModal />
       <Roulette />
     </RouletteContextProvider>
   );
