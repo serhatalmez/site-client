@@ -12,6 +12,7 @@ const BetInput = () => {
         betAmount={betAmount}
         onBetAmountChange={setBetAmount}
         onlyClear={false}
+        inputClassName="w-full"
         type="label"
         maxAmount={1000}
       />

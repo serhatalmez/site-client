@@ -10,6 +10,7 @@ import { Cases } from "@/app/battles/components/Cases";
 import { Game } from "@/app/battles/components/Game";
 import { Box } from "@/components/Box";
 import { Button } from "@/components/ui/button";
+import { VolumeSlider } from "@/components/VolumeSlider";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
@@ -300,6 +301,7 @@ const Battle = ({ id }: { id: string }) => {
           {/* <span>BATTLE - {battle?.id}</span> */}
           <Button
             variant={"secondary"}
+            size={"icon"}
             onClick={() =>
               toggleModal(EModalType.SHARE_BATTLE, "open", {
                 battleId: battle?.id,
@@ -307,10 +309,10 @@ const Battle = ({ id }: { id: string }) => {
             }
           >
             <Icons.Share className="size-5" />
-            Share
           </Button>
           <Button
             variant={"secondary"}
+            size={"icon"}
             onClick={() =>
               toggleModal(EModalType.INFO_BATTLE, "open", {
                 battleId: battle?.id,
@@ -322,8 +324,12 @@ const Battle = ({ id }: { id: string }) => {
             }
           >
             <Icons.Info className="size-5" />
-            Info
           </Button>
+          <VolumeSlider
+            className="!relative !w-auto"
+            buttonSize="size-10"
+            sliderClassName="right-0"
+          />
         </div>
       </div>
       {/* Seperator */}
