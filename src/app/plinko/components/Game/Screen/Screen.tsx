@@ -7,7 +7,9 @@ import { Bets } from "@/app/plinko/components/Game/Bets";
 import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
+import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { VolumeSlider } from "@/components/VolumeSlider";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
@@ -455,12 +457,14 @@ const Screen = () => {
                 })}
               </div>
 
-              <div className="absolute left-2 top-3 z-[999] rounded-md p-2">
+              <div className="absolute left-14 top-1 z-[999] flex flex-col gap-2 rounded-md p-2">
+                <Label className="text-white/50">Social Balls</Label>
                 <Switch
                   checked={socialBalls}
                   onCheckedChange={() => setSocialBalls((prev) => !prev)}
                 />
               </div>
+              <VolumeSlider buttonSize="size-10" className="left-4 top-4" />
 
               <div
                 className={twMerge(
