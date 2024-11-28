@@ -15,7 +15,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
     <div className="flex items-center gap-4 text-white">
       {user ? (
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-between rounded-full">
+          <div className="flex items-center justify-between rounded-md">
             {user ? (
               <Image
                 src={
@@ -24,7 +24,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                     : `/assets/v2/battle/bot-${seat}.webp`
                 }
                 alt="Avatar"
-                className="size-10 rounded-full"
+                className="size-10 rounded-md"
                 width={48}
                 height={48}
               />
