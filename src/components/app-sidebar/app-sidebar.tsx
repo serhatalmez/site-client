@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -18,11 +20,11 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext";
 
 const items = [
   {
@@ -77,9 +79,12 @@ export function AppSidebar() {
   const [activeView, setActiveView] = useState("games");
 
   const [activeURL, setActiveURL] = useState("");
+
+  const pathname = usePathname();
+
   useEffect(() => {
-    setActiveURL(window.location.pathname);
-  }, []);
+    setActiveURL(pathname);
+  }, [pathname]);
 
   const handleSidebarChange = (state: boolean) => {
     setTabsState("sidebar", state);
@@ -142,10 +147,10 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                       >
-                        <a href={item.url}>
+                        <Link href={item.url}>
                           <item.icon />
                           <span>{item.title}</span>
-                        </a>
+                        </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -161,10 +166,10 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                       >
-                        <a href={item.url}>
+                        <Link href={item.url}>
                           <item.icon />
                           <span>{item.title}</span>
-                        </a>
+                        </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}

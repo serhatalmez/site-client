@@ -21,6 +21,9 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
+
+import { PageWrapper } from "./pageWrapper";
+
 const aeonik = localFont({
   src: [
     {
@@ -83,7 +86,9 @@ export default function RootLayout({
                             <div className="hide-scrollbar h-screen w-full overflow-auto">
                               <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
                                 <Suspense fallback={<div>Loading...</div>}>
-                                  {children}
+                                  {/* {children} */}
+                                  {/* <pageWrapper>{children}</pageWrapper> */}
+                                  <PageWrapper>{children}</PageWrapper>
                                 </Suspense>
                               </div>
                             </div>
