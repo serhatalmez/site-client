@@ -466,13 +466,17 @@ const Screen = () => {
                     className="relative left-0 top-0"
                   />
                 </div>
-                <Button
-                  variant="secondary"
-                  size="icon"
-                  onClick={() => toggleModal(EModalType.PLINKO_INFO, "open")}
-                >
-                  <Icons.Info />
-                </Button>
+              </div>
+              <div className="absolute right-4 top-4 flex items-center gap-1.5">
+                <div className="relative">
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    onClick={() => toggleModal(EModalType.PLINKO_INFO, "open")}
+                  >
+                    <Icons.Info />
+                  </Button>
+                </div>
               </div>
               <div
                 className={twMerge(
