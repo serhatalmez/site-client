@@ -56,6 +56,7 @@ const Modal = ({
                   )}
                 </div>
               )}
+
               <div className="flex size-full flex-col overflow-y-auto">
                 {children}
               </div>

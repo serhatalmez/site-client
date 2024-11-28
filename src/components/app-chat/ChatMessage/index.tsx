@@ -107,7 +107,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               width={32}
               height={32}
               className={twMerge(
-                "rounded-md",
+                "rounded-full",
                 message.user?.id === currentUserId
                   ? "border border-gold-main"
                   : "",
