@@ -10,6 +10,7 @@ import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
@@ -83,7 +84,12 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
   }, [users, newSlots]);
 
   return (
-    <div className="relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2">
+    <div
+      className={cn(
+        "relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2",
+        battle.state === "FINISHED" && "opacity-50",
+      )}
+    >
       {/* Users */}
       <div className="flex h-full items-center justify-start gap-2 max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
         {formatedUsers.map((user, index) => (

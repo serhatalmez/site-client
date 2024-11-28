@@ -116,7 +116,7 @@ const LeaderBoard = () => {
         {isTicketScreen ? (
           <div className="relative mb-8">
             <Image
-              src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/raffle/bk.png"
+              src="/assets/img/raffle/bk.png"
               alt="BK"
               width={434}
               height={534}

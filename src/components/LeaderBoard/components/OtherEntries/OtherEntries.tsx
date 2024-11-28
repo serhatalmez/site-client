@@ -125,7 +125,7 @@ const OtherEntriesNormal = () => {
   )
     .fill(null)
     .map(() => ({
-      avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+      avatar: "/assets/img/avatars/anonymous.jpg",
       currentLevel: {
         Level: 0,
         Tier: "Gladiator",
@@ -173,7 +173,7 @@ const OtherEntriesRaffle = () => {
       tickets: 0,
       totalWageredDuring: 0,
       user: {
-        avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+        avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
           Level: 0,
           Tier: "Gladiator",

@@ -37,7 +37,7 @@ const TopThreeNormal = () => {
   const placeholders: LeaderboardEntry[] = new Array(3 - entries.length)
     .fill(null)
     .map(() => ({
-      avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+      avatar: "/assets/img/avatars/anonymous.jpg",
       currentLevel: {
         Level: 0,
         Tier: "Gladiator",
@@ -95,7 +95,7 @@ const TopThreeNormal = () => {
                       {isFirstPlace && (
                         <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                           <Image
-                            src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/crown.png"
+                            src="/assets/img/leaderboard/crown.png"
                             alt="Crown"
                             width={62}
                             height={62}
@@ -143,7 +143,7 @@ const TopThreeNormal = () => {
               <LoadingWrapper loading={loading}>
                 <div className="flex h-[250px] items-end">
                   <Image
-                    src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/${position}.webp`}
+                    src={`/assets/img/leaderboard/${position}.webp`}
                     alt={`Position ${position} background`}
                     width={
                       orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
@@ -178,7 +178,7 @@ const TopThreeRaffle = () => {
     .fill(null)
     .map(() => ({
       user: {
-        avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+        avatar: "/assets/img/222/anonymous.jpg",
         currentLevel: {
           Level: 0,
           Tier: "Gladiator",
@@ -237,7 +237,7 @@ const TopThreeRaffle = () => {
                     {isFirstPlace && (
                       <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                         <Image
-                          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/crown.png"
+                          src="/assets/img/leaderboard/crown.png"
                           alt="Crown"
                           width={62}
                           height={62}
@@ -280,7 +280,7 @@ const TopThreeRaffle = () => {
               {/* Podium Image */}
               <div className="flex h-[250px] items-end">
                 <Image
-                  src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/leaderboard/${position}.webp`}
+                  src={`/assets/img/leaderboard/${position}.webp`}
                   alt={`Position ${position} background`}
                   width={orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208}
                   height={orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192}

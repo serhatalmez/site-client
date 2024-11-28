@@ -3,14 +3,12 @@
 
 "use client";
 
-import "@/components/Modals/RedeemAffiliate/RedeemAffiliate.scss";
-
 import Image from "next/image";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
@@ -44,46 +42,67 @@ const RedeemAffiliate = () => {
 
   return (
     <Modal
-      className="scoped-class-modal-affiliates-redeem"
+      className="flex !max-w-xl flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-gray-main"
       isOpen={openedModals.REDEEM_AFFILIATE === true}
       onClose={() => toggleModal(EModalType.REDEEM_AFFILIATE, "close")}
+      showHeader={false}
     >
       {/* Slot content replacement in React */}
-      <div className="container">
+      <div className="flex flex-col">
         <Image
-          src="/assets/img/modal/affiliates/coin-bg.png"
-          className="coins-img"
+          src="/assets/v2/affiliates/coin-bg.png"
+          className="absolute right-0 top-0 z-0 size-full object-cover"
           alt="Coin Background"
           width={1000}
           height={1000}
         />
-
-        <div className="input-group gradient-border">
-          <label className="gradient-border">Redeem Code</label>
-          <input
-            type="text"
-            {...register("code")}
-            onKeyUp={(e) => e.key === "Enter" && onSubmit()}
-            placeholder="Redeem code here..."
-          />
+        <div className="z-10 flex items-center justify-between px-4 pt-2">
+          <span className="font-bold capitalize">Redeem Affiliate Code</span>
+          <div className="flex gap-2 rounded-lg">
+            <Button
+              variant="secondary"
+              size="sm-icon"
+              onClick={() => toggleModal(EModalType.REDEEM_AFFILIATE, "close")}
+            >
+              <span className="text-white">X</span>
+            </Button>
+          </div>
         </div>
 
-        <div className="desc">
-          <p className="m-0 p-0">
-            Redeem an <span className="color-green">affiliate code</span> to
-            support your favorite creator!
-          </p>
-          <p className="muted m-0 mb-1 mt-2">Can only be redeemed once.</p>
-        </div>
+        <div className="z-10 flex size-full flex-col gap-4 px-4 py-6">
+          <div className="flex flex-col gap-1">
+            <div className="flex w-full flex-col items-center justify-center rounded-md border border-gray-light bg-gray-main p-2">
+              <input
+                type="text"
+                {...register("code")}
+                onKeyUp={(e) => e.key === "Enter" && onSubmit()}
+                placeholder="Redeem code here..."
+                className="size-full text-sm"
+              />
+            </div>
+          </div>
 
-        <Button
-          type="primary"
-          size="medium"
-          onClick={onSubmit}
-          loading={isSubmitting}
-        >
-          REDEEM
-        </Button>
+          <div className="flex flex-col items-center justify-center text-sm">
+            <p>
+              Redeem an <span className="text-primary">affiliate code</span> to
+              support your favorite creator!
+            </p>
+            <p className="text-white/50">
+              Can only be redeemed once every five days.
+            </p>
+          </div>
+
+          <div className="flex w-full items-center justify-center">
+            <Button
+              size="lg"
+              className="font-normal"
+              onClick={onSubmit}
+              loading={isSubmitting}
+            >
+              Redeem Code
+            </Button>
+          </div>
+        </div>
       </div>
     </Modal>
   );

@@ -21,14 +21,11 @@ import type {
 
 // Constants
 const ASSETS = {
-  DEFAULT_IMAGE:
-    "https://s3.amazonaws.com/cdn.csgold.bet/assets/img/app/chips-large.png",
-  RAKEBACK_CASE:
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/rakeback-case.png",
-  CASE_IMAGE:
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/case-image.png",
+  DEFAULT_IMAGE: "/assets/img/app/chips-large.png",
+  RAKEBACK_CASE: "/assets/img/rewards/rakeback-case.png",
+  CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
-    `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/${rank.toLowerCase()}-case.png`,
+    `/assets/img/rewards/${rank.toLowerCase()}-case.png`,
 } as const;
 
 // Types
@@ -63,7 +60,7 @@ const formatItemData = (item: any): ICaseSkin => {
     ticketEnd,
     price: Number(item.price),
     name: String(item.name).toUpperCase(),
-    imageUrl: `https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/rewards/COINS/${item.id}.webp`,
+    imageUrl: `/assets/img/rewards/COINS/${item.id}.webp`,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
   };
@@ -294,7 +291,7 @@ const OpenRewardCase = () => {
         <div className="w-full border-b border-zinc-800 lg:w-1/3 lg:border-b-0 lg:border-r">
           <div className="relative flex min-h-[240px] w-full items-center justify-center overflow-hidden lg:h-full">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-            <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
+            <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
             <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
               <h2 className="text-xl text-yellow-400 sm:text-2xl">

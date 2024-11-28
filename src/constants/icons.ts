@@ -33,6 +33,7 @@ import link from "../assets/icons/link_white.svg";
 import lock from "../assets/icons/lock.svg";
 import logo_gradient from "../assets/icons/logo_gradient.svg";
 import logout from "../assets/icons/logout.svg";
+import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plinko from "../assets/icons/plinko.svg";
 import rank from "../assets/icons/rank.svg";
@@ -47,11 +48,11 @@ import success_toaster from "../assets/icons/success_toaster.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
+import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
@@ -63,6 +64,8 @@ const Icons = {
   Close: close,
   Notification: notification,
   CaseIcon: case_icon,
+  Mute: mute,
+  Unmute: unmute,
   Cases: cases,
   AffiliateRewards: affiliate_rewards,
   GetStarted: get_started,

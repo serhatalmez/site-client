@@ -150,7 +150,7 @@ const BetContainer = () => {
 
                   <div
                     className={twMerge(
-                      "bets",
+                      "bets flex flex-col gap-2",
                       getBetsWithColor(color).length > 0 && "mt-2",
                     )}
                   >

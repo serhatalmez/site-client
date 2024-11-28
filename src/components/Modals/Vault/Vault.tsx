@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+
 import { Modal } from "@/components/Modal";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useVaultContext } from "@/contexts/VaultContext/VaultContext";
 
 const Vault = () => {
@@ -79,7 +80,7 @@ const Vault = () => {
   };
 
   return (
-    <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 transform">
+    <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!h-[315px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-05"
         isOpen={openedModals.VAULT === true}
@@ -89,7 +90,7 @@ const Vault = () => {
           <div className="w-full border-b border-gray-main pb-4">
             <div className="flex h-8 w-full items-center justify-between">
               <div className="flex h-4 items-center gap-2 whitespace-nowrap">
-                <Icons.Vault className="h-4 w-4 text-gold-main" />
+                <Icons.Vault className="size-4 text-gold-main" />
                 <span className="text-sm font-normal text-white">
                   Your Vault
                 </span>
@@ -125,7 +126,7 @@ const Vault = () => {
           </div>
         }
       >
-        <div className="flex h-full w-full flex-col px-3 pb-3 pt-4">
+        <div className="flex size-full flex-col px-3 pb-3 pt-4">
           <div className="flex w-full flex-col gap-4">
             <div className="flex w-full flex-col gap-2">
               {isDeposit && (
@@ -134,7 +135,7 @@ const Vault = () => {
                     Account balance
                   </span>
                   <div className="flex items-center gap-2">
-                    <Icons.Coin className="h-3.5 w-3.5 text-gold-main" />
+                    <Icons.Coin className="size-3.5 text-gold-main" />
                     <span className="text-xs font-normal uppercase text-gold-main">
                       {balance.toLocaleString()}
                     </span>
@@ -148,7 +149,7 @@ const Vault = () => {
                     Vault balance
                   </span>
                   <div className="flex items-center gap-2">
-                    <Icons.Coin className="h-3.5 w-3.5 text-gold-main" />
+                    <Icons.Coin className="size-3.5 text-gold-main" />
                     <span className="text-xs font-normal uppercase text-gold-main">
                       {vaultBalance.toLocaleString()}
                     </span>
@@ -159,7 +160,7 @@ const Vault = () => {
 
             <div className="flex gap-2">
               <div className="flex h-9 flex-1 items-center rounded-md border border-gray-17 bg-dark-secondary p-3">
-                <Icons.Coin className="mr-2 h-5 w-5 text-gold-main" />
+                <Icons.Coin className="mr-2 size-5 text-gold-main" />
                 <Input
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
@@ -238,7 +239,7 @@ const Vault = () => {
               )}
               <p className="mt-6 text-xs font-normal leading-3 text-gray-t">
                 Your vault will be locked until the selected time period ends.
-                You won't be able to withdraw your funds.
+                You won&apos;t be able to withdraw your funds.
                 {isLocked() && (
                   <span className="mt-2 block text-red-500">
                     Locked until: {new Date(lockUntil).toLocaleString()}

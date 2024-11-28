@@ -221,9 +221,9 @@ const Game = ({
       </div>
 
       <Image
-        src={`https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${
-          versus === "2vs2" ? 5 : slots
-        }${mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""}.png`}
+        src={`/assets/img/games/battles/spinner-seperator-${slots}${
+          mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""
+        }.png`}
         alt="Seperator"
         className="absolute z-10 w-[327px] max-md:hidden"
         width={327}

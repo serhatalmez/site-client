@@ -21,8 +21,9 @@ interface IAffilateReferral {
     displayName: string;
     avatar: string;
   };
-  createdAt: Date;
+  activatedAt: Date;
   deposited: boolean;
+  wagered: number;
 }
 
 interface IAffiliateChangeCodeForm {

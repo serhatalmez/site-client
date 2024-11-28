@@ -12,7 +12,7 @@ const CreatorProgramFooter = () => {
           <div className="absolute inset-0 rounded-lg border border-dashed border-white/40 sm:rounded-xl">
             <div className="absolute inset-[10px] overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm sm:inset-[14px]">
               <Image
-                src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/creatorbanner.webp"
+                src="/assets/v2/rewards/rewards/creatorbanner.webp"
                 alt="Creator Program Background"
                 fill
                 className="rounded-lg object-cover sm:rounded-xl"
@@ -24,7 +24,7 @@ const CreatorProgramFooter = () => {
                 {/* Camera Icon */}
                 <div className="relative mb-3 size-10 sm:mb-4 sm:size-12 md:size-[52px]">
                   <Image
-                    src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/rewards/rewards/camera.webp"
+                    src="/assets/v2/rewards/rewards/camera.webp"
                     alt="Camera Icon"
                     fill
                     className="object-contain"
