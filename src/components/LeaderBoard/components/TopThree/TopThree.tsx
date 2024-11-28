@@ -37,7 +37,7 @@ const TopThreeNormal = () => {
   const placeholders: LeaderboardEntry[] = new Array(3 - entries.length)
     .fill(null)
     .map(() => ({
-      avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+      avatar: "/assets/img/avatars/anonymous.jpg",
       currentLevel: {
         Level: 0,
         Tier: "Gladiator",
@@ -178,7 +178,7 @@ const TopThreeRaffle = () => {
     .fill(null)
     .map(() => ({
       user: {
-        avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+        avatar: "/assets/img/222/anonymous.jpg",
         currentLevel: {
           Level: 0,
           Tier: "Gladiator",

@@ -32,7 +32,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const [history, setHistory] = useState<IRoundResponse[]>(
     new Array(9).fill(null).map(() => ({
       amount: 1,
-      avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+      avatar: "/assets/img/avatars/anonymous.jpg",
       isAnon: false,
       multiplier: 1,
       position: 0,
@@ -121,7 +121,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
           .fill(null)
           .map(() => ({
             amount: 1,
-            avatar: "https://cdn.csgold.bet/assets/img/avatars/anonymous.jpg",
+            avatar: "/assets/img/avatars/anonymous.jpg",
             isAnon: false,
             multiplier: 1,
             position: 0,

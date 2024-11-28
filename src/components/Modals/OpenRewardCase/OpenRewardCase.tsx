@@ -291,7 +291,7 @@ const OpenRewardCase = () => {
         <div className="w-full border-b border-zinc-800 lg:w-1/3 lg:border-b-0 lg:border-r">
           <div className="relative flex min-h-[240px] w-full items-center justify-center overflow-hidden lg:h-full">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-            <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
+            <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
             <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
               <h2 className="text-xl text-yellow-400 sm:text-2xl">
