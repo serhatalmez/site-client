@@ -441,7 +441,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     ) : (
                       <div className="relative flex h-full items-center justify-center">
                         <Image
-                          src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
+                          src="/assets/v2/battle/golden_spin.webp"
                           alt="gold"
                           className={twMerge(
                             "w-[140px] transition-all duration-300 ease-in-out",
@@ -600,8 +600,7 @@ const goldDummyItem: ICaseSkin = {
   ticketStart: 0,
   id: -1,
   name: "Gold",
-  imageUrl:
-    "https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
+  imageUrl: "/assets/v2/battle/golden_spin.webp",
   rarity: "rare",
   price: 0,
 };

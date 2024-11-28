@@ -264,7 +264,7 @@ const CreateBattle = () => {
                 className="flex items-center text-white"
               >
                 <Image
-                  src="https://s3.us-east-1.amazonaws.com/cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
+                  src="/assets/img/app/golden_spin.webp"
                   width={20}
                   height={20}
                   alt="Golden Spin"
