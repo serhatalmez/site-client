@@ -148,6 +148,7 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
+                        tooltip={item.title}
                       >
                         <Link href={item.url}>
                           <item.icon />
@@ -167,6 +168,7 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
+                        tooltip={item.title}
                       >
                         <Link href={item.url}>
                           <item.icon />
@@ -231,41 +233,44 @@ export function AppSidebar() {
                 </SidebarMenu>
               </div>
             )}
-          </SidebarGroup>
-          <SidebarGroup>
-            <SidebarSeparator className="my-4" />
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  asChild
-                  size="lg"
-                  onClick={() =>
-                    toggleModal(EModalType.VAULT, "open", { amount: "20" })
-                  }
-                >
-                  <span>
-                    {" "}
-                    <Icons.Vault />
-                    Vault
-                  </span>
-                </SidebarMenuButton>
-                <SidebarMenuButton
-                  asChild
-                  size="lg"
-                  onClick={() =>
-                    toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
-                      code: "",
-                    })
-                  }
-                >
-                  <span>
-                    {" "}
-                    <Icons.Rewards />
-                    Redeem Code
-                  </span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
+            {activeView === "games" && (
+              <>
+                <SidebarSeparator className="my-4" />
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      size="lg"
+                      onClick={() =>
+                        toggleModal(EModalType.VAULT, "open", { amount: "20" })
+                      }
+                      tooltip="Vault"
+                    >
+                      <span>
+                        <Icons.Vault />
+                        <span>Vault</span>
+                      </span>
+                    </SidebarMenuButton>
+
+                    <SidebarMenuButton
+                      asChild
+                      size="lg"
+                      onClick={() =>
+                        toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
+                          code: "",
+                        })
+                      }
+                      tooltip="Redeem Code"
+                    >
+                      <span>
+                        <Icons.Rewards />
+                        <span>Redeem Code</span>
+                      </span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </>
+            )}
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
