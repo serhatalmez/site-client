@@ -5,15 +5,15 @@ import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Box } from "@/components/Box";
-import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
+import { VolumeSlider } from "@/components/VolumeSlider";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 
 const Header = () => {
-  const { isMobile, getServerTime, isSiteLoading } = useAppContext();
-  const { startingAt, history, counts, muted, setMuted } = useRouletteContext();
+  const { isMobile, getServerTime, isSiteLoading, volume, setVolume } =
+    useAppContext();
+  const { startingAt, history, counts } = useRouletteContext();
 
   const shownHistory = isMobile
     ? [...history].reverse().slice(-5)
@@ -55,15 +55,7 @@ const Header = () => {
 
   return (
     <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
-      <div className="absolute left-0 top-0">
-        <Button variant="outline" size="icon" onClick={() => setMuted(!muted)}>
-          {muted ? (
-            <Icons.Mute className="text-white/50" />
-          ) : (
-            <Icons.Unmute className="text-white/50" />
-          )}
-        </Button>
-      </div>
+      <VolumeSlider sliderClassName="top-10" />
       <div className="flex items-center justify-center gap-1 p-2">
         {!isSiteLoading && (
           <>
