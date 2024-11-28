@@ -74,6 +74,8 @@ interface IModalData {
   [EModalType.CRASH_INFO]: {};
   [EModalType.CASE_BATTLES_INFO]: {};
   [EModalType.COINFLIP_INFO]: {};
+  [EModalType.PLINKO_INFO]: {};
+  [EModalType.CHAT_RULES_INFO]: {};
 }
 
 interface EventData {

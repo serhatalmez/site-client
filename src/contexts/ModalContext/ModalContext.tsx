@@ -93,6 +93,15 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.CASE_BATTLES_INFO]: {
       data: null,
     },
+    [EModalType.PLINKO_INFO]: {
+      data: null,
+    },
+    [EModalType.COINFLIP_INFO]: {
+      data: null,
+    },
+    [EModalType.CHAT_RULES_INFO]: {
+      data: null,
+    },
   });
 
   const toggleModal = useCallback(

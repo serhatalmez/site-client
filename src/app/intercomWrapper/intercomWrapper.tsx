@@ -16,8 +16,8 @@ const IntercomWrapper = () => {
       user_id: me?.id,
       name: me?.displayName,
       hide_default_launcher: true,
+      alignment: "right",
     });
-
     // Set up listeners for Intercom show/hide events
     if (window.Intercom) {
       window.Intercom("onShow", () => setIsOpen(true));

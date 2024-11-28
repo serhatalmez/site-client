@@ -27,6 +27,8 @@ import type { IEmoji } from "@/types/emoji";
 import { ChatEmoji } from "./ChatEmoji";
 import { ChatMessage } from "./ChatMessage";
 import { ChatRain } from "./ChatRain";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 export function AppChat() {
   const { messages, onSendMessage, onlineCount } = useChatContext();
@@ -40,6 +42,7 @@ export function AppChat() {
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const mentionAddedRef = useRef(false);
+  const { toggleModal } = useModalContext();
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -195,6 +198,9 @@ export function AppChat() {
                     <Button
                       variant="black"
                       className="justify-start text-white/80"
+                      onClick={() =>
+                        toggleModal(EModalType.CHAT_RULES_INFO, "open")
+                      }
                     >
                       <Icons.ChatRules /> Chat rules
                     </Button>
