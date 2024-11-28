@@ -10,6 +10,7 @@ import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+import { motion } from "framer-motion";
 
 const LoadingWrapper = ({
   loading,
@@ -59,12 +60,12 @@ const LeaderboardEntryComponent = ({
     <LoadingWrapper loading={loading}>
       <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
         {/* Rank Number */}
-        <div className="w-6 text-center text-sm text-white">{rank}</div>
+        <div className="w-6 text-sm text-center text-white">{rank}</div>
 
         {/* User Info Section */}
         <div className="flex flex-row items-center gap-6">
           {/* Avatar */}
-          <div className="relative size-8 overflow-hidden rounded-full border border-gray-21">
+          <div className="relative overflow-hidden border rounded-full size-8 border-gray-21">
             <Image
               src={avatar}
               alt={`${displayName}'s avatar`}
@@ -91,11 +92,11 @@ const LeaderboardEntryComponent = ({
             <span className="text-xs leading-tight text-white/50">
               {isRaffle ? "Tickets" : "Wagered"}
             </span>
-            <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+            <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
             <div className="flex items-center gap-2">
               <Icons.Coin />
 
-              <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+              <span className="text-xs font-bold leading-tight uppercase text-gold-main">
                 {wagered.toFixed(2)}
               </span>
             </div>
@@ -143,13 +144,20 @@ const OtherEntriesNormal = () => {
   return (
     <>
       {filledEntries.map((entry, index) => (
-        <LeaderboardEntryComponent
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.3, delay: index * 0.05 }}
           key={entry.userId}
-          entry={entry}
-          rank={index + (isMobile ? 0 : 3) + 1}
-          isRaffle={false}
-          prize={leaderboard?.prize ?? 20000}
-        />
+        >
+          <LeaderboardEntryComponent
+            key={entry.userId}
+            entry={entry}
+            rank={index + (isMobile ? 0 : 3) + 1}
+            isRaffle={false}
+            prize={leaderboard?.prize ?? 20000}
+          />
+        </motion.div>
       ))}
     </>
   );

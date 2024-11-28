@@ -93,7 +93,7 @@ const TopThreeNormal = () => {
                   <div className="flex flex-col items-center">
                     <div className="relative">
                       {isFirstPlace && (
-                        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <div className="absolute -translate-x-1/2 -top-4 left-1/2">
                           <Image
                             src="/assets/img/leaderboard/crown.png"
                             alt="Crown"
@@ -106,7 +106,7 @@ const TopThreeNormal = () => {
                         <Image
                           src={entry.avatar}
                           alt={`${entry.displayName}'s avatar`}
-                          className="rounded-full object-cover"
+                          className="object-cover rounded-full"
                           width={50}
                           height={50}
                         />
@@ -121,10 +121,10 @@ const TopThreeNormal = () => {
                           <span className="text-xs leading-tight text-white/50">
                             Wagered
                           </span>
-                          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                          <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
                           <div className="flex items-center gap-2">
                             <Icons.Coin />
-                            <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
+                            <span className="text-xs font-bold leading-tight uppercase truncate text-gold-main">
                               {entry.totalWager?.toFixed(2)}
                             </span>
                           </div>
@@ -235,7 +235,7 @@ const TopThreeRaffle = () => {
                 <div className="flex flex-col items-center">
                   <div className="relative">
                     {isFirstPlace && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                      <div className="absolute -translate-x-1/2 -top-4 left-1/2">
                         <Image
                           src="/assets/img/leaderboard/crown.png"
                           alt="Crown"
@@ -248,7 +248,7 @@ const TopThreeRaffle = () => {
                       <Image
                         src={entry.user.avatar}
                         alt={`${entry.user.displayName}'s avatar`}
-                        className="rounded-full object-cover"
+                        className="object-cover rounded-full"
                         width={50}
                         height={50}
                       />
@@ -263,11 +263,11 @@ const TopThreeRaffle = () => {
                         <span className="text-xs leading-tight text-white/50">
                           Tickets
                         </span>
-                        <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                        <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
                         <div className="flex items-center gap-2">
                           <Icons.Coin />
 
-                          <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                          <span className="text-xs font-bold leading-tight uppercase text-gold-main">
                             {entry.tickets?.toString() ?? "0"}
                           </span>
                         </div>

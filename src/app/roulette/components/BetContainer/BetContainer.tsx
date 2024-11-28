@@ -18,8 +18,6 @@ import {
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
 import { numberToColor } from "@/utils/numberToColor";
 
-import { Header } from "../Header";
-
 const BetContainer = () => {
   const { me, isMobile, isSiteLoading } = useAppContext();
   const { round, placeBet, betAmount } = useRouletteContext();
@@ -66,8 +64,8 @@ const BetContainer = () => {
   };
 
   return (
-    <div className="flex flex-col gap-3 mt-16">
-      <div className="grid grid-cols-3 gap-8">
+    <div className="flex flex-col gap-3 mt-16 max-md:mt-3">
+      <div className="grid grid-cols-3 gap-8 max-md:gap-4">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 
@@ -78,7 +76,7 @@ const BetContainer = () => {
             >
               <Button
                 onClick={() => placeBet(color)}
-                className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4"
+                className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4 max-md:flex-col max-md:h-[133px] max-md:w-[107px] max-md:py-5"
                 variant={
                   isSiteLoading
                     ? "skeleton"
@@ -99,18 +97,19 @@ const BetContainer = () => {
               >
                 {!isSiteLoading && (
                   <>
-                    <div className="flex items-center justify-center gap-4 text-base">
+                    <div className="flex items-center justify-center gap-4 text-base max-md:flex-col">
                       <Image
-                        width={26}
-                        height={26}
+                        width={32}
+                        height={32}
                         src={`/assets/v2/roulette/${color.toLowerCase()}.svg`}
                         alt={`${color} icon`}
                       />
+                      {color}
                       <span>Place Bet</span>
                     </div>
                     <div
                       className={twMerge(
-                        "rounded-md text-base font-bold",
+                        "rounded-md text-base font-bold max-md:font-normal",
                         getTextColorForColor(color),
                       )}
                     >

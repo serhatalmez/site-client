@@ -178,10 +178,10 @@ const BetInput = ({
         <>
           {type !== "no-label" && (
             <div className="flex w-full">
-              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-lg border border-gray-b bg-gray-secondary px-4 text-sm font-light text-white">
+              <div className="flex items-center justify-center h-full px-4 text-sm font-light text-white border rounded-lg whitespace-nowrap border-gray-b bg-gray-secondary">
                 {isMobile || type === "inside_label" ? "Bet" : "Bet Amount"}
               </div>
-              <div className="flex w-full items-center gap-2 pl-4">
+              <div className="flex items-center w-full gap-2 pl-4">
                 <Icons.Coin size="sm" />
                 <input
                   type="text"
@@ -199,7 +199,7 @@ const BetInput = ({
           )}
           <div className="flex gap-2">
             {!disableExtraButtons && (
-              <div className="flex gap-2">
+              <div className="flex gap-2 max-md:hidden">
                 <Divider />
                 <Button variant="secondary" className="px-4" onClick={clear}>
                   <span>Clear</span>
@@ -228,10 +228,10 @@ const BetInput = ({
               <>
                 <Button
                   variant="secondary"
-                  className="w-12"
                   onClick={() => {
                     setAmount(halfAmount);
                   }}
+                  className="w-12"
                 >
                   1/2
                 </Button>
@@ -347,7 +347,7 @@ const BetInput = ({
               <>
                 <Button
                   variant="secondary"
-                  className="w-12"
+                  className="w-12 max-md:px-0 max-md:w-8"
                   onClick={() => {
                     setAmount(betAmount / 2);
                   }}
@@ -356,7 +356,7 @@ const BetInput = ({
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-12"
+                  className="w-12 max-md:px-0 max-md:w-8"
                   onClick={() => {
                     setAmount(betAmount * 2);
                   }}
@@ -365,7 +365,7 @@ const BetInput = ({
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-12"
+                  className="w-12 max-md:px-0 max-md:w-9"
                   onClick={() => {
                     setAmount(Math.min(balance, maxAmount));
                     setTicker(ticker + 1);
