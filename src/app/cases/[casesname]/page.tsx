@@ -7,6 +7,7 @@ import React, { useMemo, useState } from "react";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { CaseContents } from "@/app/cases/components/CaseContent";
 import { Button } from "@/components/ui/button";
+import { VolumeSlider } from "@/components/VolumeSlider";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
@@ -164,6 +165,11 @@ const CaseDetailPage = () => {
                 </div>
               </div>
             </div>
+            <VolumeSlider
+              className="!relative !w-auto"
+              buttonSize="size-10"
+              sliderClassName="right-0"
+            />
           </div>
 
           <div className="h-4 md:h-7" />

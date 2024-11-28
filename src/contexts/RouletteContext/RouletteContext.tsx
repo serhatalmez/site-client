@@ -57,6 +57,8 @@ const RouletteContextProvider = ({
 
   const [betAmount, setBetAmount] = useState<number>(0);
 
+  const [muted, setMuted] = useState<boolean>(false);
+
   const handleLastRoundInfo = useCallback(
     ({
       roundId,
@@ -184,6 +186,8 @@ const RouletteContextProvider = ({
         betAmount,
         setBetAmount,
         placeBet,
+        muted,
+        setMuted,
       }}
     >
       {children}
