@@ -6,6 +6,7 @@ import type {
   IWithdrawCrypto,
 } from "@/contexts/WalletContext/types";
 import type { APIResponse } from "@/types/api";
+import { IMinUser } from "@/features/user/types";
 
 const tipUser = async (amount: number, userId: string) => {
   return api.post("wallet/tip", { amount, userId });
@@ -42,7 +43,12 @@ const getRequiredWager = async () => {
     .data;
 };
 
+const searchUser = async (nameOrId: string) => {
+  return (await api.get<APIResponse<IMinUser>>(`user/users/${nameOrId}`)).data;
+};
+
 export {
+  searchUser,
   getCryptoAddressForMethod,
   getMethods,
   getRequiredWager,

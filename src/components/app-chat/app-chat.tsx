@@ -201,6 +201,7 @@ export function AppChat() {
                     <Button
                       variant="black"
                       className="justify-start text-white/80"
+                      onClick={() => toggleModal(EModalType.TIP, "open")}
                     >
                       <Icons.TipRain />
                       Send a tip

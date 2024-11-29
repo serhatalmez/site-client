@@ -13,7 +13,7 @@ import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import type { IChatMessage } from "@/features/chat/types";
 import { EChatRoom } from "@/features/chat/types";
 import { blockUser } from "@/features/user/domain";
-import { tipUser } from "@/features/wallet/domain";
+import { searchUser, tipUser } from "@/features/wallet/domain";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 
@@ -65,6 +65,10 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const onTipUser = (amount: number, userId: string) => {
     tipUser(amount, userId);
+  };
+
+  const onSearchUser = (usernameOrId: string) => {
+    searchUser(usernameOrId);
   };
 
   const onBlockUser = (userId: string) => {

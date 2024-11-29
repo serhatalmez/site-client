@@ -102,6 +102,9 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.CHAT_RULES_INFO]: {
       data: null,
     },
+    [EModalType.TIP]: {
+      user: null,
+    },
   });
 
   const toggleModal = useCallback(
