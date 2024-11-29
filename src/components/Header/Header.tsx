@@ -2,6 +2,7 @@
 
 import { PlusIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 // import { FaPlus } from "react-icons/fa";
 import { twMerge } from "tailwind-merge";
@@ -150,20 +151,17 @@ const Header = () => {
                     <Icons.Bell />
                   </Button>
                   <div className="flex w-full items-center justify-between">
-                    <div
-                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
-                      onClick={() => {
-                        navigateTo("/profile", false);
-                      }}
-                    >
-                      <div className="cursor-pointer">
-                        <Image
-                          src={me.avatar}
-                          width={40}
-                          height={40}
-                          alt="User Avatar"
-                        />
-                      </div>
+                    <div className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px">
+                      <Link href="/profile">
+                        <div className="cursor-pointer">
+                          <Image
+                            src={me.avatar}
+                            width={40}
+                            height={40}
+                            alt="User Avatar"
+                          />
+                        </div>
+                      </Link>
                     </div>
                   </div>
                 </>
