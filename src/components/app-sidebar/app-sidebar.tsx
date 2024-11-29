@@ -252,7 +252,9 @@ export function AppSidebar() {
                         <span>Vault</span>
                       </span>
                     </SidebarMenuButton>
+                  </SidebarMenuItem>
 
+                  <SidebarMenuItem>
                     <SidebarMenuButton
                       asChild
                       size="lg"
@@ -269,7 +271,10 @@ export function AppSidebar() {
                       </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                  <IntercomWrapper />
+
+                  <SidebarMenuItem>
+                    <IntercomWrapper />
+                  </SidebarMenuItem>
                 </SidebarMenu>
               </>
             )}
