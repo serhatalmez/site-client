@@ -27,7 +27,7 @@ const Referrals = () => {
       <DataTable
         data={data}
         columns={columns}
-        pageSize={20}
+        pageSize={pageSize}
         isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
         totalItems={data.length}

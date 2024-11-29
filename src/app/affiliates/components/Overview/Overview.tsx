@@ -15,7 +15,7 @@ const Overview = () => {
   const { affiliate, claimAffiliate, changeAffiliateCode } =
     useAffiliatesContext();
   const [setCode, setSetCode] = useState("");
-
+  const [selectedTab, setSelectedTab] = useState("all_time");
   useEffect(() => {
     setSetCode(affiliate?.code || "");
   }, [affiliate]);
@@ -27,8 +27,8 @@ const Overview = () => {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex w-full flex-col gap-4">
-        <div className="flex w-full gap-6 rounded-md border border-gray-secondary bg-gray-main p-2">
-          <div className="flex w-32 flex-col items-center gap-2 p-2">
+        <div className="flex w-full flex-col rounded-md border border-gray-secondary bg-gray-main p-2 lg:flex-row lg:gap-6">
+          <div className="flex w-32 items-center gap-4 p-2 lg:flex-col">
             <Image
               src={me?.avatar || "/images/avatar.png"}
               alt="avatar"
@@ -36,9 +36,11 @@ const Overview = () => {
               height={100}
               className="rounded"
             />
-            <div className="text-white">{me?.displayName}</div>
-            <div className="relative w-fit rounded border border-primary px-2 py-0.5 text-sm text-primary">
-              Tier 1
+            <div className="flex flex-col gap-1 lg:flex-row lg:gap-2">
+              <div className="text-white">{me?.displayName}</div>
+              <div className="relative w-fit whitespace-nowrap rounded border border-primary px-2 py-0.5 text-sm text-primary">
+                Tier 1
+              </div>
             </div>
           </div>
           <div className="flex w-full flex-col items-center justify-between gap-2 p-2">
@@ -97,10 +99,10 @@ const Overview = () => {
             <div className="relative flex h-12 w-full items-end justify-center gap-4 px-1 py-3">
               <div className="relative h-1.5 w-full rounded-md bg-[#101012]">
                 <div
-                  className={twMerge(
-                    "relative h-1.5 rounded-md bg-primary",
-                    affiliate?.level && `w-[${(affiliate?.level / 6) * 100}%]`,
-                  )}
+                  className={"relative h-1.5 min-w-8 rounded-md bg-primary"}
+                  style={{
+                    width: `${((affiliate?.level || 1) - 1) * 20}%`,
+                  }}
                 >
                   <div className="flex size-full items-center justify-end blur-sm">
                     <div className="absolute h-px w-1/3 bg-white mix-blend-plus-lighter"></div>
@@ -138,7 +140,7 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 lg:h-full lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:h-full lg:grid-cols-3">
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
@@ -234,7 +236,33 @@ const Overview = () => {
           </div>
         </div>
       </div>
-      <div className="size-full rounded-md border border-gray-secondary bg-gray-main p-2">
+      <div className="flex size-full flex-col gap-2.5 rounded-md border border-gray-secondary bg-gray-main p-2">
+        <div className="flex gap-3">
+          <Button
+            className="h-7 w-24 text-xs"
+            variant={selectedTab === "all_time" ? "default" : "secondary"}
+            size={"sm"}
+            onClick={() => setSelectedTab("all_time")}
+          >
+            All Time
+          </Button>
+          <Button
+            className="h-7 w-24 text-xs"
+            variant={selectedTab === "past_month" ? "default" : "secondary"}
+            size={"sm"}
+            onClick={() => setSelectedTab("past_month")}
+          >
+            Past Month
+          </Button>
+          <Button
+            className="h-7 w-24 text-xs"
+            variant={selectedTab === "past_week" ? "default" : "secondary"}
+            size={"sm"}
+            onClick={() => setSelectedTab("past_week")}
+          >
+            Past Week
+          </Button>
+        </div>
         <Stats />
       </div>
     </div>
