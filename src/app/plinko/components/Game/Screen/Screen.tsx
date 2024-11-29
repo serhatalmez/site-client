@@ -7,19 +7,17 @@ import { Bets } from "@/app/plinko/components/Game/Bets";
 import { createPayoutTexture } from "@/app/plinko/utils/createPayoutTexture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinkoPayoutToColor";
 import { runBallAnimation } from "@/app/plinko/utils/runBallAnimation";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/VolumeSlider";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
 
 import { History } from "../../History";
-import { Button } from "@/components/ui/button";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext";
 
 const ratio = 1.5;
 

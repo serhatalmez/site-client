@@ -1,6 +1,7 @@
 "use client";
+import { AlertTriangle, Ban, MessageCircle, Shield } from "lucide-react";
 import React from "react";
-import { MessageCircle, Shield, AlertTriangle, Ban } from "lucide-react";
+
 import { Modal } from "@/components/Modal";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -49,7 +50,7 @@ const ChatRulesModal = () => {
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">
-            <AlertTriangle className="h-5 w-5 text-dark-main" />
+            <AlertTriangle className="size-5 text-dark-main" />
           </div>
           <h3 className="text-lg font-bold text-white-b">{chatInfo.title}</h3>
         </div>
@@ -69,7 +70,7 @@ const ChatRulesModal = () => {
                 key={index}
                 className="flex items-center gap-2 rounded-md bg-dark-main p-2 transition-colors duration-200 hover:bg-gray-secondary"
               >
-                <feature.icon className="h-4 w-4 text-gold-main" />
+                <feature.icon className="size-4 text-gold-main" />
                 <span className="text-xs text-white-b">{feature.text}</span>
               </div>
             ))}
@@ -100,7 +101,7 @@ const ChatRulesModal = () => {
           <div className="space-y-2">
             {chatInfo.rules.map((rule, index) => (
               <div key={index} className="group flex items-start gap-2">
-                <div className="mt-2 h-1.5 w-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
+                <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
                 <p className="text-sm text-gray-t transition-colors duration-200 group-hover:text-white-b">
                   {rule}
                 </p>

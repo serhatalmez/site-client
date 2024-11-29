@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Intercom from "@intercom/messenger-js-sdk";
+import { HeadphoneOff, Headset } from "lucide-react";
+import { useEffect, useState } from "react";
+
 import { SidebarMenuButton } from "@/components/ui/sidebar";
-import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
-import { Headset, HeadphoneOff } from "lucide-react";
 const IntercomWrapper = () => {
   const { me } = useAppContext();
   const [isOpen, setIsOpen] = useState(false);

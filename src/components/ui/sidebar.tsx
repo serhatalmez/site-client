@@ -92,17 +92,15 @@ const SidebarProvider = React.forwardRef<
     );
 
     React.useEffect(() => {
-      isMobile && setOpenMobile((open) => !open);
+      if (isMobile) {
+        setOpenMobile((open) => !open);
+      }
     }, [isMobile, open]);
-
-
 
     // Helper to toggle the sidebar.
     const toggleSidebar = React.useCallback(() => {
-
       setOpen((open) => !open);
-    }, [isMobile, setOpen, setOpenMobile]);
-    
+    }, [setOpen]);
 
     // Adds a keyboard shortcut to toggle the sidebar.
     React.useEffect(() => {
@@ -119,8 +117,7 @@ const SidebarProvider = React.forwardRef<
       window.addEventListener("keydown", handleKeyDown);
       return () => window.removeEventListener("keydown", handleKeyDown);
     }, [toggleSidebar]);
-  
-    
+
     // We add a state so that we can do data-state="expanded" or "collapsed".
     // This makes it easier to style the sidebar with Tailwind classes.
     const state = open ? "expanded" : "collapsed";
@@ -223,7 +220,7 @@ const Sidebar = React.forwardRef<
             }
             side={side}
           >
-            <div className="flex flex-col size-full">{children}</div>
+            <div className="flex size-full flex-col">{children}</div>
           </SheetContent>
         </Sheet>
       );
@@ -232,7 +229,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="hidden group peer shrink-0 text-sidebar-foreground md:block"
+        className="group peer hidden shrink-0 text-sidebar-foreground md:block"
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
@@ -253,7 +250,7 @@ const Sidebar = React.forwardRef<
         {/* Remove hidden from here to enable the sidebar on mobile */}
         <div
           className={cn(
-            "fixed inset-y-0 z-10 max-md:fixed h-svh w-[--sidebar-width] transition-[left,right,width] duration-300 ease-in-out md:flex",
+            "fixed inset-y-0 z-10 h-svh w-[--sidebar-width] transition-[left,right,width] duration-300 ease-in-out max-md:fixed md:flex",
             side === "left"
               ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
               : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
@@ -690,7 +687,7 @@ const SidebarMenuSkeleton = React.forwardRef<
     >
       {showIcon && (
         <Skeleton
-          className="rounded-md size-4"
+          className="size-4 rounded-md"
           data-sidebar="menu-skeleton-icon"
         />
       )}

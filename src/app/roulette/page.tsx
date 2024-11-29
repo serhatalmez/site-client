@@ -4,8 +4,8 @@ import { BetInput } from "@/app/roulette/components/bet-input";
 import { BetContainer } from "@/app/roulette/components/BetContainer";
 import { Game } from "@/app/roulette/components/Game";
 import { Header } from "@/app/roulette/components/Header";
-import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 import RouletteInfoModal from "@/components/Modals/InfoGame/RoullteInfoCard";
+import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 
 const Roulette = () => {
   return (

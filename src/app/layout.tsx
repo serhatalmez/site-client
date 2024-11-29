@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { AppChat } from "@/components/app-chat/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Header } from "@/components/Header";
+import { ChatRulesModal } from "@/components/Modals/Chat/ChatRulesModal";
 import { Vault } from "@/components/Modals/Vault/Vault";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
@@ -23,7 +24,6 @@ import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import { PageWrapper } from "./pageWrapper";
-import { ChatRulesModal } from "@/components/Modals/Chat/ChatRulesModal";
 
 const aeonik = localFont({
   src: [
@@ -76,15 +76,15 @@ export default function RootLayout({
                       >
                         <RestrictionPage />
                         <SiteLoader />
-                        <div className="flex max-w-screen">
+                        <div className="max-w-screen flex">
                           <Vault />
                           <AppSidebar />
 
-                          <main className="relative min-h-screen size-full">
-                            <div className="sticky top-0 z-50 flex justify-center w-full border-b border-gray-secondary bg-gray-main">
+                          <main className="relative size-full min-h-screen">
+                            <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
                               <Header />
                             </div>
-                            <div className="w-full h-screen overflow-auto hide-scrollbar">
+                            <div className="hide-scrollbar h-screen w-full overflow-auto">
                               <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
                                 <Suspense fallback={<div>Loading...</div>}>
                                   <PageWrapper>{children}</PageWrapper>

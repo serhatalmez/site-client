@@ -66,7 +66,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
   propStyling,
   slots,
   versus,
-  isSolo,
 }) => {
   const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState<number>(0);
@@ -74,10 +73,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
   const [transitionGold, setTransitionGold] = useState<boolean>(false);
 
-  useEffect(() => {
-    console.log(isSolo);
-  }, [isSolo]);
-  // RETARDED AHH fRAmEr MOTION SOLUTION
   const x = useMotionValue(0);
 
   // const dropSound = new Audio("/assets/sounds/drop.wav");

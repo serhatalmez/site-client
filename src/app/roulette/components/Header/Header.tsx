@@ -1,23 +1,22 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Box } from "@/components/Box";
-import { VolumeSlider } from "@/components/VolumeSlider";
-import { useAppContext } from "@/contexts/AppContext";
-import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
-import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { Button } from "@/components/ui/button";
+import { VolumeSlider } from "@/components/VolumeSlider";
+import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
-import { Icons } from "@/constants/icons";
-import { motion } from "framer-motion";
+import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
+import { ERouletteColors } from "@/contexts/RouletteContext/types";
 
 const Header = () => {
-  const { isMobile, getServerTime, isSiteLoading, volume, setVolume } =
-    useAppContext();
+  const { isMobile, getServerTime, isSiteLoading } = useAppContext();
   const { startingAt, history, counts } = useRouletteContext();
 
   const shownHistory = isMobile
@@ -46,25 +45,13 @@ const Header = () => {
     updateTimer();
   }, [getServerTime, startingAt]);
 
-  
   const { toggleModal } = useModalContext();
-  
+
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
     if (roll >= 8 && roll <= 14) return "black";
     return "gold";
   };
-  useEffect(() => {
-    console.log("history", history);
-    const testingFormatting = history.map((entry) => {
-      return {
-        number: entry,
-        color: rollToColor(entry),
-      };
-    })
-
-    console.log("testingFormatting", testingFormatting);
-  }, [history]);
 
   const rollToBgColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "bg-white-card border";
@@ -79,7 +66,7 @@ const Header = () => {
         variant="secondary"
         size="icon"
         onClick={() => toggleModal(EModalType.ROULETTE_INFO, "open")}
-        className="absolute top-0 right-0"
+        className="absolute right-0 top-0"
       >
         <Icons.Info />
       </Button>
@@ -89,7 +76,7 @@ const Header = () => {
             {shownHistory.map((entry, index) => (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, x: 20 }}
-                animate={{ opacity: 1, scale: 1, x: 0 }} 
+                animate={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ duration: 0.2, delay: index * 0.05 }}
                 key={`entry-${index}`}
                 className={twMerge(
@@ -114,9 +101,9 @@ const Header = () => {
             {Array.from({ length: isMobile ? 5 : 10 }).map((_, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center bg-gray-200 rounded-sm size-8 animate-pulse"
+                className="flex size-8 animate-pulse items-center justify-center rounded-sm bg-gray-200"
               >
-                <div className="bg-gray-300 rounded-full size-4" />
+                <div className="size-4 rounded-full bg-gray-300" />
               </div>
             ))}
           </>
@@ -139,7 +126,7 @@ const Header = () => {
                     "bold flex items-center justify-center gap-1",
                   )}
                 >
-                  <span className="text-sm color-white">{counts[color]}</span>
+                  <span className="color-white text-sm">{counts[color]}</span>
                   <Image
                     width={12}
                     height={12}
@@ -158,20 +145,20 @@ const Header = () => {
             {Array.from({ length: 3 }).map((_, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center w-full gap-1 px-2 bold"
+                className="bold flex w-full items-center justify-center gap-1 px-2"
               >
-                <div className="bg-gray-300 rounded-full size-4" />
+                <div className="size-4 rounded-full bg-gray-300" />
               </div>
             ))}
           </>
         )}
       </Box>
 
-      <div className="relative w-full mt-8 max-md:mt-2">
-        <p className="m-0 mb-1 text-lg text-white tabular-nums">{timeLeft}s</p>
+      <div className="relative mt-8 w-full max-md:mt-2">
+        <p className="m-0 mb-1 text-lg tabular-nums text-white">{timeLeft}s</p>
         <div className="relative h-[5px] w-full overflow-hidden rounded bg-gray-main shadow">
           <div
-            className="h-full rounded transation-all duration-50 bg-gold-main"
+            className="transation-all duration-50 h-full rounded bg-gold-main"
             style={{ width: `${timerWidth}%` }}
           />
         </div>

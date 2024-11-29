@@ -1,10 +1,10 @@
 "use client";
 
+import { PlusIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 // import { FaPlus } from "react-icons/fa";
 import { twMerge } from "tailwind-merge";
-
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -18,7 +18,6 @@ import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
 import { Cashier } from "../Modals/Cashier";
 import { Crypto } from "../Modals/Crypto";
-import { PlusIcon } from "lucide-react";
 
 const Header = () => {
   const { me, setTabsState, tabsState } = useAppContext();
@@ -39,7 +38,6 @@ const Header = () => {
   return (
     <>
       <header className="main-padding flex h-[60px] w-full">
-        
         <div
           className={
             "relative flex w-full items-center justify-between lg:hidden"
@@ -48,7 +46,7 @@ const Header = () => {
           <div className="flex items-center gap-2">
             <Button
               onClick={() => {
-                setTabsState("sidebar", !tabsState.sidebar); 
+                setTabsState("sidebar", !tabsState.sidebar);
               }}
               variant="secondary"
             >
@@ -64,9 +62,8 @@ const Header = () => {
             />
           </div>
 
-
           {me && (
-            <div className="absolute flex justify-center gap-0 p-2 font-bold -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 justify-center gap-0 whitespace-nowrap rounded-sm p-2 font-bold">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -83,27 +80,26 @@ const Header = () => {
                 <span className="text-primary">
                   {commafy(me.wallet?.balance)}
                 </span>
-                <PlusIcon className="text-primary"/>
+                <PlusIcon className="text-primary" />
               </Button>
             </div>
           )}
-              <Button
-                onClick={() => {
-                  setTabsState("chat", !tabsState.chat); 
-                }}
-                variant="secondary"
-              >
-                <Icons.ChatToggle className="rotate-180"/>
-              </Button>
+          <Button
+            onClick={() => {
+              setTabsState("chat", !tabsState.chat);
+            }}
+            variant="secondary"
+          >
+            <Icons.ChatToggle className="rotate-180" />
+          </Button>
         </div>
-        
 
-        <div className="flex-col items-center justify-between hidden size-full lg:flex">
-          <div className="flex items-center justify-between size-full">
+        <div className="hidden size-full flex-col items-center justify-between lg:flex">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
-                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
                     {commafy(me.wallet?.balance)}
@@ -153,9 +149,9 @@ const Header = () => {
                   >
                     <Icons.Bell />
                   </Button>
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex w-full items-center justify-between">
                     <div
-                      className="flex items-center justify-center gap-4 p-px border rounded-md border-primary bg-gradient-to-b from-primary/5 to-primary"
+                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
                       onClick={() => {
                         navigateTo("/profile", false);
                       }}

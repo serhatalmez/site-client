@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
+import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 import { Event } from "@/components/Modals/Event"; // Add this import
 import {
   Sidebar,
@@ -26,7 +27,6 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { RedeemAffiliate } from "../Modals/RedeemAffiliate";
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
-import IntercomWrapper from "@/app/intercomWrapper/intercomWrapper";
 
 const items = [
   {

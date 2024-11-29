@@ -70,12 +70,12 @@ interface IModalData {
   [EModalType.VAULT]: {
     amount: string;
   };
-  [EModalType.ROULETTE_INFO]: {};
-  [EModalType.CRASH_INFO]: {};
-  [EModalType.CASE_BATTLES_INFO]: {};
-  [EModalType.COINFLIP_INFO]: {};
-  [EModalType.PLINKO_INFO]: {};
-  [EModalType.CHAT_RULES_INFO]: {};
+  [EModalType.ROULETTE_INFO]: object;
+  [EModalType.CRASH_INFO]: object;
+  [EModalType.CASE_BATTLES_INFO]: object;
+  [EModalType.COINFLIP_INFO]: object;
+  [EModalType.PLINKO_INFO]: object;
+  [EModalType.CHAT_RULES_INFO]: object;
 }
 
 interface EventData {

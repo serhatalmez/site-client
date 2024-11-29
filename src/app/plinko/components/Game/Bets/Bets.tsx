@@ -12,12 +12,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { socialBalls, setSocialBalls, socialBallRound } = usePlinkoContext();
   const { betAmount, setBetAmount, rows, setRows, mode, setMode } =

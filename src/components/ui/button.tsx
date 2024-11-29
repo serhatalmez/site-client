@@ -89,7 +89,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             size,
             shadows: shadows || "default",
             className,
-          }), "active:scale-95 transition-all duration-300 ease-in-out"
+          }),
+          "transition-all duration-300 ease-in-out active:scale-95",
         )}
         ref={ref}
         {...props}
