@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { MessageSquareIcon } from "lucide-react";
 import React, {
   useCallback,
   useEffect,
@@ -118,9 +119,10 @@ export function AppChat() {
         <Button
           onClick={() => handleChatChange(true)}
           variant="outline"
-          className="absolute bottom-12 right-4 h-10 min-w-10 rotate-180 cursor-pointer bg-gray-secondary"
+          className="absolute h-10 rotate-180 cursor-pointer bottom-12 right-4 min-w-10 bg-gray-secondary"
         >
-          <Icons.ChatToggle />
+          {/* <Icons.ChatToggle /> */}
+          <MessageSquareIcon />
         </Button>
       )}
 
@@ -135,7 +137,7 @@ export function AppChat() {
           )}
         >
           <div className="flex-col items-center text-sm">
-            <span className="text-center font-bold text-gold-main">
+            <span className="font-bold text-center text-gold-main">
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">
@@ -148,11 +150,11 @@ export function AppChat() {
             </span>
           </div>
           <SidebarTrigger>
-            <Icons.ChatToggle />
+            <MessageSquareIcon />
           </SidebarTrigger>
         </SidebarHeader>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden p-2">
-          <div className="relative flex w-full flex-col items-center">
+        <SidebarContent className="relative flex flex-col-reverse p-2 overflow-hidden size-full">
+          <div className="relative flex flex-col items-center w-full">
             <div
               ref={chatContainerRef}
               className="hide-scrollbar relative mx-auto mb-12 flex h-[calc(100vh-120px)] w-full flex-col items-end overflow-y-auto overflow-x-hidden"
@@ -165,7 +167,7 @@ export function AppChat() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
                     key={i}
-                    className="flex w-full justify-end"
+                    className="flex justify-end w-full"
                   >
                     <ChatMessage
                       key={i}
@@ -183,7 +185,7 @@ export function AppChat() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
+                    className="absolute flex flex-col w-full gap-1 rounded bottom-16 border-gray-b bg-gray-main/90"
                   >
                     <ChatEmoji insertEmoji={handleEmojiInsert} />
                   </motion.div>
@@ -194,7 +196,7 @@ export function AppChat() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                     key={`options-${isOptionsOpen}`}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
+                    className="absolute flex flex-col w-full gap-1 rounded bottom-16 border-gray-b bg-gray-main/90"
                   >
                     <Button
                       variant="black"
@@ -217,7 +219,7 @@ export function AppChat() {
 
                 <textarea
                   placeholder="Type something..."
-                  className="size-full h-8 resize-none rounded-md bg-gray-main p-1 text-sm text-white/50"
+                  className="h-8 p-1 text-sm rounded-md resize-none size-full bg-gray-main text-white/50"
                   value={inputContent}
                   onChange={(e) => handleInputChange(e.target.value)}
                   // onKeyDown={handleKeyDown}
@@ -232,7 +234,7 @@ export function AppChat() {
                 </Button>
                 <Button
                   variant="outline"
-                  className="flex h-8 w-4 items-center justify-center bg-gray-secondary"
+                  className="flex items-center justify-center w-4 h-8 bg-gray-secondary"
                   onClick={handleOptionsToggle}
                 >
                   <Icons.ThreeDots />

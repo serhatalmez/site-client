@@ -4,22 +4,30 @@ import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext";
 
 import { Button } from "../ui/button";
 
 const Toaster = () => {
+  const { tabsState } = useAppContext();
+
   return (
     <ToasterHot
       position="bottom-right"
       toastOptions={{
-        duration: 10000,
+        duration: 5000,
       }}
     >
       {(t) => {
         const type = t.type === "blank" ? "info" : t.type;
 
         return (
-          <div className="flex w-96 flex-col items-end">
+          <div
+            className={twMerge(
+              "mr-72 flex w-96 flex-col items-end transition-all duration-300",
+              !tabsState.chat && "!mr-12",
+            )}
+          >
             <div
               className={twMerge(
                 "relative w-full max-w-96 overflow-hidden rounded-md border border-gray-b bg-dark-secondary opacity-0 transition-all",

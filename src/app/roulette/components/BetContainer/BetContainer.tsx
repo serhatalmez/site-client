@@ -64,19 +64,19 @@ const BetContainer = () => {
   };
 
   return (
-    <div className="mt-16 flex flex-col gap-3 max-md:mt-3">
-      <div className="grid grid-cols-3 gap-8 max-md:gap-4">
+    <div className="flex flex-col gap-3 mt-16 max-md:mt-3">
+      <div className="grid grid-cols-3 gap-8 max-md:gap-4 max-md:justify-between">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 
           return (
             <div
               key={`bet-container-${color}`}
-              className="margin-0 flex flex-col items-center"
+              className="flex flex-col items-center margin-0"
             >
               <Button
                 onClick={() => placeBet(color)}
-                className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4 max-md:h-[133px] max-md:w-[107px] max-md:flex-col max-md:py-5"
+                className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4 max-md:h-[133px] max-md:w-full  max-md:flex-col max-md:py-5"
                 variant={
                   isSiteLoading
                     ? "skeleton"
@@ -120,7 +120,7 @@ const BetContainer = () => {
 
               {!isMobile && !isSiteLoading && (
                 <div
-                  className="mt-4 w-full rounded-md border border-gray-b bg-dark-secondary p-3"
+                  className="w-full p-3 mt-4 border rounded-md border-gray-b bg-dark-secondary"
                   key={`bets-container-${lowerColor}`}
                 >
                   <div
@@ -180,6 +180,69 @@ const BetContainer = () => {
         })}
       </div>
       {/* {isMobile && <Header />} */}
+
+      {/* MOBILE SECTION */}
+      {isMobile && !isSiteLoading && Object.values(ERouletteColors).map((color) => {
+          const lowerColor = color.toLowerCase();
+
+        return (
+          <div
+          className="w-full p-3 mt-4 border rounded-md border-gray-b bg-dark-secondary"
+          key={`bets-container-${lowerColor}`}
+        >
+          <div
+            className={twMerge(
+              "flex w-full items-center justify-between text-sm",
+              getBetsWithColor(color).length > 0 &&
+                "border-b border-white/10 pb-2",
+            )}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-right text-white">
+                {getBetsWithColor(color).length}
+                &nbsp;Bets
+              </span>
+            </div>
+            <div className="flex items-center gap-1">
+              <span className="text-primary">
+                <BetAnimatedNumber
+                  value={calculateColorTotalAmount(color)}
+                />
+              </span>
+              <Icons.Coin />
+            </div>
+          </div>
+
+          <div
+            className={twMerge(
+              "bets flex flex-col gap-2",
+              getBetsWithColor(color).length > 0 && "mt-2",
+            )}
+          >
+            {getBetsWithColor(color).map((bet) => (
+              <BetItem
+                key={`bet-${color}-${bet.id}`}
+                bet={bet}
+                finalized={round.state === ERouletteStates.FINISHED}
+                blink={round.state === ERouletteStates.FINISHED}
+                mine={
+                  bet.isAnon
+                    ? bet.id === generateSha256Hash(me?.id ?? "")
+                    : bet.id === me?.id
+                }
+                multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
+                won={
+                  round.state === ERouletteStates.FINISHED
+                    ? numberToColor(round.result || 0).toUpperCase() ===
+                      color.toUpperCase()
+                    : false
+                }
+              />
+            ))}
+          </div>
+        </div>
+        )
+      })}
     </div>
   );
 };
