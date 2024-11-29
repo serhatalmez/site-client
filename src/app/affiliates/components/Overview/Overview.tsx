@@ -25,9 +25,9 @@ const Overview = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-4 lg:flex-row">
-        <div className="flex w-full gap-6 rounded-md border border-gray-secondary bg-gray-main p-2 lg:w-3/6">
+    <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex w-full gap-6 rounded-md border border-gray-secondary bg-gray-main p-2">
           <div className="flex w-32 flex-col items-center gap-2 p-2">
             <Image
               src={me?.avatar || "/images/avatar.png"}
@@ -41,10 +41,10 @@ const Overview = () => {
               Tier 1
             </div>
           </div>
-          <div className="flex w-full flex-col items-center gap-3.5 p-2">
-            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-secondary bg-gray-05 p-1">
-              <div className="flex items-center gap-4">
-                <div className="w-fit whitespace-nowrap rounded border border-gray-secondary bg-gray-main p-2 text-sm text-white">
+          <div className="flex w-full flex-col items-center justify-between gap-2 p-2">
+            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-b bg-dark-secondary p-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-fit whitespace-nowrap rounded border border-gray-b bg-gray-secondary p-2 px-4 text-xs text-white">
                   Your code
                 </div>
                 <Divider size={"one-md"} />
@@ -60,33 +60,38 @@ const Overview = () => {
               </div>
               <Button
                 size={"sm"}
-                className="mr-1 h-8 rounded px-4"
+                className="mr-1 h-8 w-24 rounded px-4"
                 onClick={onSubmit}
+                shadows={"gold"}
               >
                 Set Code
               </Button>
             </div>
             <div className="flex w-full items-center justify-between gap-4">
-              <div
-                className="flex h-10 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-3 text-sm text-white/50"
-                onClick={() =>
-                  navigator.clipboard.writeText(
-                    `csgold.bet/r/r${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
-                  )
-                }
-              >
-                csgold.bet/r/
-                {(setCode !== affiliate?.code && setCode) || affiliate?.code}
-              </div>
-              <div
-                className="flex h-10 cursor-pointer items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-8 text-sm font-medium text-white/50"
-                onClick={() =>
-                  navigator.clipboard.writeText(
-                    `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
-                  )
-                }
-              >
-                Copy
+              <div className="flex h-12 w-full items-center justify-between gap-4 rounded-md border border-gray-b bg-dark-secondary p-2 text-sm text-white">
+                <div className="flex items-center">
+                  <div className="mr-1 w-fit whitespace-nowrap rounded p-2 text-xs text-white">
+                    <Icons.Link />
+                  </div>
+                  <Divider size={"one-md"} />
+                  <span className="ml-2">
+                    csgold.bet/r/
+                    {(setCode !== affiliate?.code && setCode) ||
+                      affiliate?.code}
+                  </span>
+                </div>
+                <Button
+                  shadows={"gold"}
+                  size={"sm"}
+                  className="mr-1 h-8 w-24 rounded px-4"
+                  onClick={() =>
+                    navigator.clipboard.writeText(
+                      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
+                    )
+                  }
+                >
+                  Copy
+                </Button>
               </div>
             </div>
             <div className="relative flex h-12 w-full items-end justify-center gap-4 px-1 py-3">
@@ -133,7 +138,7 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 lg:h-full lg:w-3/6 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 lg:h-full lg:grid-cols-3">
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
@@ -164,16 +169,23 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
-            <div className="flex w-2/3 flex-col justify-between">
+          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+            <div className="flex flex-col justify-between gap-1">
               <div className="text-xs text-primary">Available earnings</div>
               <div className="flex items-center text-sm font-bold text-primary">
                 <Icons.Coin className="mr-1 size-4" />
                 {affiliate?.waitingClaimAmount}
               </div>
             </div>
-            <div className="w-1/3" onClick={claimAffiliate}>
-              <Button size="sm">Claim</Button>
+            <div>
+              <Button
+                className="w-24"
+                size="lg"
+                onClick={claimAffiliate}
+                shadows="gold"
+              >
+                Claim
+              </Button>
             </div>
           </div>
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
@@ -210,12 +222,14 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-primary">Affiliate Banners</div>
             </div>
             <div>
-              <Button size="sm">Create</Button>
+              <Button className="w-24" size="lg" shadows="gold">
+                Create
+              </Button>
             </div>
           </div>
         </div>

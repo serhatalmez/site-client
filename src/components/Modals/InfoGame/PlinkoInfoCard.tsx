@@ -17,7 +17,7 @@ const PlinkoInfoModal = () => {
       { icon: Target, text: "Multiple Risk Levels" },
       { icon: Percent, text: "Variable Multipliers" },
     ],
-    difficulties: [
+    cards: [
       {
         name: "Easy",
         description: "More consistent returns, lower maximum multipliers",
@@ -30,14 +30,6 @@ const PlinkoInfoModal = () => {
         name: "Hard",
         description: "Highly volatile, maximum potential returns",
       },
-    ],
-    rules: [
-      "Select your preferred difficulty level to determine potential multipliers",
-      "Choose the number of rows to adjust the multiplier ranges",
-      "Higher difficulties offer larger maximum multipliers but lower minimum values",
-      "More rows increase the possible multiplier variations",
-    ],
-    settings: [
       {
         name: "Difficulty",
         description: "Controls the range of possible multipliers",
@@ -50,6 +42,12 @@ const PlinkoInfoModal = () => {
         name: "Social Balls",
         description: "Check other users balls dropping in real-time",
       },
+    ],
+    rules: [
+      "Select your preferred difficulty level to determine potential multipliers",
+      "Choose the number of rows to adjust the multiplier ranges",
+      "Higher difficulties offer larger maximum multipliers but lower minimum values",
+      "More rows increase the possible multiplier variations",
     ],
   };
 
@@ -74,7 +72,7 @@ const PlinkoInfoModal = () => {
           </p>
 
           {/* Features */}
-          <div className="grid grid-cols-3 gap-2 pt-2">
+          <div className="grid grid-cols-1 gap-2 pt-2 lg:grid-cols-3">
             {gameInfo.features.map((feature, index) => (
               <div
                 key={index}
@@ -88,33 +86,16 @@ const PlinkoInfoModal = () => {
         </div>
 
         {/* Difficulty Levels */}
-        <div className="grid grid-cols-3 gap-3">
-          {gameInfo.difficulties.map((difficulty, index) => (
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+          {gameInfo.cards.map((card, index) => (
             <div
               key={index}
               className="flex flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary p-4 text-center"
             >
               <p className="mb-1 text-sm font-bold text-gold-main">
-                {difficulty.name}
+                {card.name}
               </p>
-              <p className="mb-2 text-xs text-gray-t">
-                {difficulty.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Settings */}
-        <div className="grid grid-cols-3 gap-3">
-          {gameInfo.settings.map((setting, index) => (
-            <div
-              key={index}
-              className="flex flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary p-4 text-center"
-            >
-              <p className="mb-1 text-sm font-bold text-gold-main">
-                {setting.name}
-              </p>
-              <p className="text-xs text-gray-t">{setting.description}</p>
+              <p className="mb-2 text-xs text-gray-t">{card.description}</p>
             </div>
           ))}
         </div>
