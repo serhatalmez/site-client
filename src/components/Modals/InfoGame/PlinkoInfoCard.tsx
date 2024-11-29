@@ -66,7 +66,7 @@ const PlinkoInfoModal = () => {
         </div>
       }
     >
-      <div className="space-y-6 bg-dark-secondary p-6">
+      <div className="space-y-2 bg-gray-main p-4">
         {/* Description & Features */}
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-gray-t">
@@ -78,7 +78,7 @@ const PlinkoInfoModal = () => {
             {gameInfo.features.map((feature, index) => (
               <div
                 key={index}
-                className="flex items-center gap-2 rounded-md bg-dark-main p-2 transition-colors duration-200 hover:bg-gray-secondary"
+                className="flex items-center justify-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2 text-center"
               >
                 <feature.icon className="size-4 text-gold-main" />
                 <span className="text-xs text-white-b">{feature.text}</span>
@@ -92,7 +92,7 @@ const PlinkoInfoModal = () => {
           {gameInfo.difficulties.map((difficulty, index) => (
             <div
               key={index}
-              className="rounded-md border border-gray-light bg-dark-main p-3 text-center transition-colors duration-200 hover:border-gold-main"
+              className="flex flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary p-4 text-center"
             >
               <p className="mb-1 text-sm font-bold text-gold-main">
                 {difficulty.name}
@@ -109,7 +109,7 @@ const PlinkoInfoModal = () => {
           {gameInfo.settings.map((setting, index) => (
             <div
               key={index}
-              className="rounded-md border border-gray-light bg-dark-main p-3 transition-colors duration-200 hover:border-gold-main"
+              className="flex flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary p-4 text-center"
             >
               <p className="mb-1 text-sm font-bold text-gold-main">
                 {setting.name}
@@ -120,13 +120,16 @@ const PlinkoInfoModal = () => {
         </div>
 
         {/* Rules */}
-        <div className="rounded-md border border-gray-light bg-dark-main p-4">
+        <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
           <h4 className="mb-3 text-sm font-medium text-gold-main">
             How to Play
           </h4>
           <div className="space-y-2">
             {gameInfo.rules.map((rule, index) => (
-              <div key={index} className="group flex items-start gap-2">
+              <div
+                key={index}
+                className="group flex cursor-pointer items-start gap-2"
+              >
                 <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
                 <p className="text-sm text-gray-t transition-colors duration-200 group-hover:text-white-b">
                   {rule}

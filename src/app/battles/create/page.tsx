@@ -186,7 +186,7 @@ const CreateBattle = () => {
             </span>
             <span className="text-sm text-white/50">Join Cost</span>
           </div>
-          <div className="flex gap-1.5">
+          <div className="flex gap-2">
             <Button
               shadows="gold"
               className="hidden w-48 md:block"

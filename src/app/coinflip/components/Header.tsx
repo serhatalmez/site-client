@@ -51,7 +51,7 @@ const Header = () => {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-2">
           <Button
             variant={isSiteLoading ? "skeleton" : "default"}
             onClick={() => {
