@@ -37,6 +37,7 @@ import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plinko from "../assets/icons/plinko.svg";
 import rank from "../assets/icons/rank.svg";
+import redeem_code from "../assets/icons/redeem_code.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
 import chat_rules from "../assets/icons/rules.svg";
@@ -53,7 +54,6 @@ import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
@@ -110,6 +110,7 @@ const Icons = {
   Rank: rank,
   ThreeDots: three_dots,
   ChatRules: chat_rules,
+  RedeemCode: redeem_code,
 };
 
 export { Icons };

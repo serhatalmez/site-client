@@ -266,7 +266,7 @@ export function AppSidebar() {
                       tooltip="Redeem Code"
                     >
                       <span>
-                        <Icons.Rewards />
+                        <Icons.RedeemCode />
                         <span>Redeem Code</span>
                       </span>
                     </SidebarMenuButton>

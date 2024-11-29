@@ -60,13 +60,16 @@ const Tiers = () => {
   const { affiliate } = useAffiliatesContext();
 
   return (
-    <div className="grid w-full grid-cols-3 gap-4">
+    <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
       {TierList.map((tier, i) => (
         <div
           key={i}
           className={twMerge(
             "flex w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-gray-main px-6 py-6 text-white/50",
-            affiliate?.level && i < affiliate?.level && "border-primary",
+            affiliate?.level && i < affiliate?.level - 1 && "border-white/30",
+            affiliate?.level &&
+              i === affiliate?.level - 1 &&
+              "border-gold-main",
           )}
         >
           <div className="flex w-full flex-col gap-6 border-b border-gray-b pb-2">

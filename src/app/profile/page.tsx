@@ -19,9 +19,9 @@ const ProfilePage = () => {
     <div className="relative flex w-full items-center justify-center py-4">
       <div className="main-padding w-full text-white">
         <div className="relative flex w-full flex-col gap-4">
-          <div className="relative flex w-fit gap-2 rounded-md border border-gray-secondary bg-gray-main p-1 text-white">
+          <div className="relative grid w-full grid-flow-row grid-cols-3 rounded-md border border-gray-secondary bg-gray-main text-white lg:flex lg:w-fit lg:gap-2 lg:p-1">
             <Button
-              className="w-32 gap-1.5"
+              className="w-full gap-1.5"
               onClick={() => setSelectedTab("overview")}
               variant={selectedTab === "overview" ? "default" : "ghost"}
               size={"sm"}
@@ -30,7 +30,7 @@ const ProfilePage = () => {
               Overview
             </Button>
             <Button
-              className="w-32 gap-1.5"
+              className="w-full gap-1.5"
               onClick={() => setSelectedTab("transactions")}
               variant={selectedTab === "transactions" ? "default" : "ghost"}
               size={"sm"}
@@ -39,7 +39,7 @@ const ProfilePage = () => {
               Transactions
             </Button>
             <Button
-              className="w-32 gap-1.5"
+              className="w-full gap-1.5"
               onClick={() => setSelectedTab("bets")}
               variant={selectedTab === "bets" ? "default" : "ghost"}
               size={"sm"}
@@ -48,7 +48,7 @@ const ProfilePage = () => {
               Bets
             </Button>
             <Button
-              className="w-32 gap-1.5"
+              className="w-full gap-1.5"
               onClick={() => setSelectedTab("safety")}
               variant={selectedTab === "safety" ? "default" : "ghost"}
               size={"sm"}
@@ -57,7 +57,7 @@ const ProfilePage = () => {
               User Safety
             </Button>
             <Button
-              className="w-32 gap-1.5"
+              className="w-full gap-1.5"
               onClick={() => setSelectedTab("verification")}
               variant={selectedTab === "verification" ? "default" : "ghost"}
               size={"sm"}

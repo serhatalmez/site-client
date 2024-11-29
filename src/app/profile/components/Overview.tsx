@@ -96,7 +96,7 @@ const Overview = () => {
               )}
               {error && <span>Error: {error}</span>}
               {statistics && !loading && (
-                <div className="grid size-full min-h-48 grid-cols-3 gap-4">
+                <div className="grid size-full min-h-48 grid-cols-2 gap-4 lg:grid-cols-3">
                   <div className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4 md:w-auto">
                     <span className="text-sm font-light text-white/50">
                       Rewards Claimed
