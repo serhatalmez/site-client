@@ -127,9 +127,7 @@ const Game = () => {
                             src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
                             alt={`${numberToColor(number)} inner`}
                             className={twMerge(
-                              "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
-                              number === highlightedTile && replicator === 5 && "scale-150 blur-md"
-      
+                              "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out scale-150 blur-md",      
                               )
                             }
                           />
