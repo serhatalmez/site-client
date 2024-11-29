@@ -23,9 +23,9 @@ const AffiliatesPage = () => {
       <div className="main-padding w-full">
         {me ? (
           <div className="relative flex w-full flex-col gap-4">
-            <div className="relative flex w-fit gap-2 rounded-md border border-gray-secondary bg-gray-main p-1 text-white">
+            <div className="relative flex w-full gap-2 rounded-md border border-gray-secondary bg-gray-main p-1 text-white lg:w-fit">
               <Button
-                className="w-32 gap-1.5"
+                className="w-full gap-1.5 lg:w-32"
                 onClick={() => setSelectedTab("overview")}
                 variant={selectedTab === "overview" ? "default" : "ghost"}
                 size={"sm"}
@@ -34,7 +34,7 @@ const AffiliatesPage = () => {
                 Overview
               </Button>
               <Button
-                className="w-32 gap-1.5"
+                className="w-full gap-1.5 lg:w-32"
                 onClick={() => setSelectedTab("tiers")}
                 variant={selectedTab === "tiers" ? "default" : "ghost"}
                 size={"sm"}
@@ -43,7 +43,7 @@ const AffiliatesPage = () => {
                 Tiers
               </Button>
               <Button
-                className="w-32 gap-1.5"
+                className="w-full gap-1.5 lg:w-32"
                 onClick={() => setSelectedTab("referrals")}
                 variant={selectedTab === "referrals" ? "default" : "ghost"}
                 size={"sm"}
