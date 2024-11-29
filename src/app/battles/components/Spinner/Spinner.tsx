@@ -264,8 +264,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
         86 +
         Math.floor(rng() * (172 + gap / 2)) -
         (86 + gap);
-
-      await animate(scope.current, { x: -768, at: 0 }, { duration: 0.3 });
+      await animate(scope.current, { opacity: 0 }, { duration: 0.1});
+      await animate(scope.current, { x: -768, opacity: 1, at: 0 }, { duration: 0.3 });
 
       await animate(
         scope.current,
