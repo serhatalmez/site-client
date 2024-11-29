@@ -27,6 +27,7 @@ enum EModalType {
   "COINFLIP_INFO" = "COINFLIP_INFO",
   "PLINKO_INFO" = "PLINKO_INFO",
   "CHAT_RULES_INFO" = "CHAT_RULES_INFO",
+  "TIP" = "TIP",
 }
 
 export { EModalType };

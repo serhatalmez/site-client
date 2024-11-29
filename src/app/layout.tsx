@@ -24,6 +24,7 @@ import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import { PageWrapper } from "./pageWrapper";
+import { ChatTipModal } from "@/components/Modals/Chat/ChatTip";
 
 const aeonik = localFont({
   src: [
@@ -96,6 +97,7 @@ export default function RootLayout({
                           <ChatContextProvider>
                             <RainContextProvider>
                               <ChatRulesModal />
+                              <ChatTipModal />
                               <AppChat />
                             </RainContextProvider>
                           </ChatContextProvider>
