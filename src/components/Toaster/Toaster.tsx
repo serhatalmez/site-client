@@ -2,15 +2,54 @@
 
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
-
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
-
 import { Button } from "../ui/button";
+import { useEffect, useRef, useState } from "react";
+
+const notiDuration = 5000;
+
+// Separate component to handle the timer logic
+const ToastTimer = ({ id, createdAt, type }: { id: string; createdAt: number, type: string }) => {
+  const [remainingTime, setRemainingTime] = useState(5000);
+  const intervalRef = useRef<NodeJS.Timeout>();
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      const remaining = createdAt + notiDuration - Date.now();
+      setRemainingTime(Math.max(0, remaining));
+      
+      if (remaining <= 0) {
+        clearInterval(intervalRef.current);
+      }
+    }, 10);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [id, createdAt]);
+
+  const widthPercentage = (remainingTime / notiDuration) * 100;
+
+  return (
+    <div 
+      className={twMerge("h-px bg-red-500",
+        type === "success" && "bg-success-toast",
+        type === "info" && "bg-info-toast",
+        type === "error" && "bg-error-toast",)
+      } 
+      style={{width: `${widthPercentage}%`}}
+    >
+
+    </div>
+  )
+};
 
 const Toaster = () => {
   const { tabsState } = useAppContext();
-
+  
   return (
     <ToasterHot
       position="bottom-right"
@@ -32,11 +71,10 @@ const Toaster = () => {
               className={twMerge(
                 "relative w-full max-w-96 overflow-hidden rounded-md border border-gray-b bg-dark-secondary opacity-0 transition-all",
                 t.visible ? "opacity-100" : "opacity-0",
-                type === "success" && "border-t-success-toast",
-                type === "info" && "border-t-info-toast",
-                type === "error" && "border-t-error-toast",
+
               )}
             >
+              <ToastTimer id={t.id} createdAt={t.createdAt} type={type} />
               <div
                 className={twMerge(
                   "-z-1 absolute -left-2 -top-2 size-16 rounded-full opacity-20 blur-[20px]",

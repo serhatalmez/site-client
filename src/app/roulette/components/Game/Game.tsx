@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 "use client";
 
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimate, useAnimation, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -18,13 +18,15 @@ const Game = () => {
   ]);
   const [initialPosition, setInitialPosition] = useState<number>(0);
 
-  const controls = useAnimation();
+  const [scope, animate] = useAnimate();
+  const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
+  const x = useMotionValue(0);
+
   const duration = 8; // Duration in seconds
   const size = 126;
-  const spin = (roll: number) => {
-    setInitialPosition(
-      15 * size + spinnerIndexes.indexOf(history[0]) * size + size / 2,
-    );
+  
+  const spin = async(roll: number) => {
+    console.log("spin", roll);
     const resultIndex = spinnerIndexes.indexOf(roll);
     const distance = 75 * size + resultIndex * size + size / 2;
     const elapsedTime = (getServerTime() - startingAt) / 1000;
@@ -34,49 +36,42 @@ const Game = () => {
     const initialX = -(distance * progress) - 15 * size;
     const randomOffset = Math.floor(Math.random() * size) - size / 2;
 
-    // Set initial position before animation starts
-    controls.set({ x: initialX });
     const remainingDuration = Math.max(duration - elapsedTime, 0);
-    let oldPosition: number = 0;
+    x.set(initialX);
 
-    // Start animation
-    controls.start({
-      x: -(distance + randomOffset),
-      transition: {
+    await animate(
+      scope.current,
+      {
+        x: -distance + randomOffset,
+      },
+      {
         duration: remainingDuration,
         ease: [0, 0, 0.28, 1],
-        onUpdate: (t: number) => {
-          if (oldPosition === 0) {
-            oldPosition = t;
-          }
-          const diff = Math.abs(oldPosition - t);
+      }
+    );
 
-          if (diff > 120) {
-            if (!muted) playSound("ROULETTE_TICK");
-            oldPosition = t;
-          }
-        },
-        onComplete: () => {
-          controls.start({
-            x: -distance,
-            // @ts-ignore
-            onComplete: () => {
-              setTimeout(() => {
-                const resetPos = 15 * size + resultIndex * size + size / 2;
-                controls.set({ x: -resetPos });
-              }, 1000);
-            },
-          });
-        },
+    await animate(
+      scope.current,
+      {
+        x: -distance,
       },
-    });
+      {
+        duration: 0.3,
+        ease: [0, 0, 0.28, 1],
+      }
+    );
+
+    setHighlightedTile(roll);
+
+    setTimeout(() => {
+      setHighlightedTile(null);
+    }, 1500);
   };
 
   useEffect(() => {
     if (round.result !== null && round.result !== undefined) {
       spin(round.result);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round.result]);
 
   useEffect(() => {
@@ -84,9 +79,8 @@ const Game = () => {
       15 * size + spinnerIndexes.indexOf(history[0]) * size + size / 2;
 
     if (round.state === "PREPARATION") {
-      controls.set({ x: -offset });
+      x.set(-offset);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [history[0]]);
 
   return (
@@ -94,14 +88,15 @@ const Game = () => {
       <div className="flex items-center justify-center overflow-hidden">
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
-          animate={controls}
-          initial={{ x: -initialPosition }}
+          ref={scope}
+          style={{ x }}
         >
           {[...Array(10)].map((_, replicator) => (
             <div className="items-replicator" key={replicator}>
               {spinnerIndexes.map((number) => (
                 <div
-                  key={`spinner-el${number}`}
+                  key={`spinner-el-${number}`}
+                  id={`spinner-el-${number}`}
                   className={twMerge(
                     "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
                     isSiteLoading
@@ -110,15 +105,37 @@ const Game = () => {
                   )}
                 >
                   {!isSiteLoading && (
-                    <Image
-                      width={48}
-                      height={48}
-                      src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
-                      alt={`${numberToColor(number)} inner`}
-                      className={
-                        "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2"
+                    <>
+                      <Image
+                        width={48}
+                        height={48}
+                        src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                        alt={`${numberToColor(number)} inner`}
+                        className={twMerge(
+                          "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
+                          number === highlightedTile && replicator === 5 && "scale-150"
+
+                          )
+                        }
+                      />
+
+                      {
+                        number === highlightedTile && replicator === 5 && (
+                          <Image
+                            width={48}
+                            height={48}
+                            src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                            alt={`${numberToColor(number)} inner`}
+                            className={twMerge(
+                              "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
+                              number === highlightedTile && replicator === 5 && "scale-150 blur-md"
+      
+                              )
+                            }
+                          />
+                        )
                       }
-                    />
+                    </>
                   )}
                 </div>
               ))}
@@ -128,8 +145,11 @@ const Game = () => {
       </div>
 
       <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
-      <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
-      <div className="z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary" />
+      <div className="absolute inset-y-0 w-2/5 -right-2 -scale-x-100 bg-roulette-gradient" />
+      <div className={twMerge("z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
+          highlightedTile !== null && "hidden"
+
+      )} />
     </div>
   );
 };

@@ -237,6 +237,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
     return useRoundElapseTime;
   }, [winning_item, currentRound, useRoundElapseTime, goldenSpin]);
 
+
+  // RUN SPIN ANIMATION
   useEffect(() => {
     if (
       seat === undefined ||
@@ -299,16 +301,19 @@ const Spinner: React.FC<ISpinnerProps> = ({
         winning_item.ticketEnd - winning_item.ticketStart <= 10000
       ) {
         // Initiate golden spin transition
-
         setTransitionGold(true);
+
+        setTimeout(() => {
+          setTransitionGold(false);
+          
+        }, 2900);
 
         // Play golden spin roller
         setTimeout(async () => {
-          setTransitionGold(false);
-
+          await animate(scope.current, { opacity: 0 }, { duration: 0.1});
           x.set(-968);
           setGeneratedItems(useGenerateGoldenItems as ICaseSkin[]);
-          await animate(scope.current, { x: -768 }, { duration: 0.3 });
+          await animate(scope.current, { x: -768, opacity: 1}, { duration: 0.3 });
 
           await animate(
             scope.current,
@@ -439,15 +444,15 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     } `,
                     transitionGold &&
                       index === winningTile &&
-                      "flex !w-[240px] items-center justify-center",
+                      "flex items-center justify-center relative",
                   )}
                 >
                   {item.id === -1 ? (
                     index === winningTile &&
                     currentTile === index &&
                     transitionGold ? (
-                      <div className="relative flex h-full max-w-[140px] items-center justify-center overflow-hidden">
-                        <div className="gold-spin"></div>
+                      <div className="relative flex items-center justify-center size-[140px] overflow-hidden">
+                        <div className="absolute scale-125 gold-spin"></div>
                       </div>
                     ) : (
                       <div className="relative flex items-center justify-center h-full">
@@ -467,22 +472,27 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     )
                   ) : (
                     <div className="relative flex items-center justify-center h-full">
-                      <Image
-                        src={item.imageUrl ? item.imageUrl : ""}
-                        alt="skin"
-                        className={twMerge(
-                          "absolute z-10 w-[140px] transition-all duration-300 ease-in-out",
-                          `${item.name !== "GOLD" && "z-10 w-[140px]"}`,
-                          currentTile === index &&
-                            index > activateItems &&
-                            "scale-125",
-                          winningItem &&
-                            index === winningTile &&
-                            "invert-(0.02) absolute z-10 rotate-3 scale-150 brightness-125",
-                        )}
-                        width={item.name === "GOLD" ? 72 : 172}
-                        height={item.name === "GOLD" ? 72 : 110}
-                      />
+                      {
+                        item.imageUrl && (
+                          <Image
+                            src={item.imageUrl}
+                            alt="skin"
+                            className={twMerge(
+                              "absolute z-10 w-[140px] transition-all duration-300 ease-in-out",
+                              `${item.name !== "GOLD" && "z-10 w-[140px]"}`,
+                              currentTile === index &&
+                                index > activateItems &&
+                                "scale-125",
+                              winningItem &&
+                                index === winningTile &&
+                                "invert-(0.02) absolute z-10 rotate-3 scale-150 brightness-125",
+                            )}
+                            width={item.name === "GOLD" ? 72 : 172}
+                            height={item.name === "GOLD" ? 72 : 110}
+                          />
+                        )
+                      }
+                    
                       <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
@@ -540,6 +550,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               <Button
                 onClick={onJoinOrCallBots}
                 className="w-[96px] font-semibold uppercase"
+                loading={joinLoading}
               >
                 {isSelf ? "Call Bots" : "Join"}
               </Button>
