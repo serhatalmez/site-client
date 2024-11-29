@@ -69,7 +69,14 @@ interface ICryptoModal {
 
 type IMinUser = Pick<
   IUser,
-  "id" | "avatar" | "displayName" | "xp" | "role" | "isAnon" | "currentLevel"
+  | "steamId"
+  | "id"
+  | "avatar"
+  | "displayName"
+  | "xp"
+  | "role"
+  | "isAnon"
+  | "currentLevel"
 >;
 
 export { EUserRoles };
