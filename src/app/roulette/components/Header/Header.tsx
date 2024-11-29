@@ -64,9 +64,9 @@ const Header = () => {
       <VolumeSlider sliderClassName="top-10" />
       <Button
         variant="secondary"
-        size="icon"
+        size="sm-icon"
         onClick={() => toggleModal(EModalType.ROULETTE_INFO, "open")}
-        className="absolute right-0 top-0"
+        className="absolute right-0 top-0 size-8"
       >
         <Icons.Info />
       </Button>
