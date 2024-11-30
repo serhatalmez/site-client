@@ -137,7 +137,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
     const items = Array.from({ length: numberOfItems }, (_, i) => {
       // Generate a deterministic random number for each position
       // Using the index in the seed ensures different but consistent values
-      const positionSeed = `${seed}-position-${i}`;
+
+      const positionSeed = `${seed}-position-${i}-${isSolo && Math.random()}`;
       const positionRng = seedrandom(positionSeed);
       const randomNumber = positionRng();
 
