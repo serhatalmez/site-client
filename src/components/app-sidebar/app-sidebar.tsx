@@ -234,6 +234,30 @@ export function AppSidebar() {
                         link: "/leaderboard",
                       }}
                     />
+
+                    {/*                 TITTLE christmas event:
+    weekly 15k coins leaderboard 
+    advent calendar 
+    Christmas Inspired cases
+                    snowball raffle leaderboard 5k weekly */}
+                    <EventCard
+                      eventdata={{
+                        title: "Christmas Event",
+                        description: "Celebrate Christmas with us",
+                        endDate: "2024-12-31T23:59:59Z",
+                        items: {
+                          "15k Coins Leaderboard":
+                            "Win a share of 15,000 coins in the weekly leaderboard.",
+                          "Advent Calendar":
+                            "Open a door in the advent calendar every day to win prizes.",
+                          "Christmas Inspired Cases":
+                            "Open cases with Christmas themes.",
+                          "Snowball Raffle Leaderboard":
+                            "Win a share of 5,000 coins in the weekly raffle.",
+                        },
+                        link: "/leaderboard",
+                      }}
+                    />
                   </SidebarMenuItem>
                   {/* Add more EventCards here as needed */}
                 </SidebarMenu>

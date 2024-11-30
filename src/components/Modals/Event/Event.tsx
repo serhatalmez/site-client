@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+
+import { SnowEffect } from "./snow";
 const EventTimer = ({ endDate }: { endDate: string }) => {
   const [timeUnits, setTimeUnits] = React.useState({
     days: "0",
@@ -24,7 +26,6 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
 
   React.useEffect(() => {
     const updateTimer = () => {
-      // Parse ISO date string
       const end = new Date(endDate).getTime();
       const now = new Date().getTime();
       const difference = end - now;
@@ -108,16 +109,21 @@ const Event = () => {
         onClose={() => toggleModal(EModalType.EVENT, "close")}
         showHeader={true}
         title={
-          <div className="flex items-center gap-2">
-            <Icons.Coin className="size-6" />
+          <div className="relative inline-flex items-center gap-2">
+            <div className="relative">
+              <Icons.Coin className="size-6" />
+              <Icons.SantaHat className="absolute -left-1 -top-2 size-5" />
+            </div>
             <span className="text-xl font-bold">
               {eventData?.title || "Lorem ipsum dolor sit amet"}
             </span>
           </div>
         }
       >
+        <SnowEffect />
         <div className="flex flex-col space-y-6 p-4">
           {/* Hero section */}
+
           <div className="relative overflow-hidden rounded-lg border border-gray-17 bg-dark-secondary">
             <div className="absolute right-0 top-0">
               <Icons.Coin className="size-40 opacity-20" />

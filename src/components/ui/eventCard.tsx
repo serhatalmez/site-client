@@ -49,7 +49,10 @@ const EventCard = ({ eventdata }: EventCardProps) => {
     <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-black/40 p-2">
       <div>
         <div className="flex items-center gap-2">
-          <Icons.Coin className="size-3 shrink-0 text-yellow-500" />
+          <div className="relative">
+            <Icons.Coin className="size-4 shrink-0 text-yellow-500" />
+            <Icons.SantaHat className="absolute -left-1 -top-1.5 size-3.5 text-red-500" />
+          </div>
           <h3 className="truncate text-xs font-semibold text-white">
             {eventdata.title}
           </h3>
