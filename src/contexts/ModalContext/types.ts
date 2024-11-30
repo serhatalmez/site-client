@@ -103,6 +103,7 @@ interface EventData {
   title: string;
   description: string;
   endDate: string;
+  link: string;
   items: { [key: string]: string };
 }
 

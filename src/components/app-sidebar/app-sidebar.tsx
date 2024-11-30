@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
@@ -79,14 +79,20 @@ export function AppSidebar() {
   const { toggleModal } = useModalContext();
 
   const [activeView, setActiveView] = useState("games");
+  useEffect(() => {
+    setActiveURL(window.location.pathname);
+    fetchRaffleBoard();
+    fetchRegularLeaderboard();
+  }, []);
 
   const [activeURL, setActiveURL] = useState("");
 
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setActiveURL(pathname);
-  }, [pathname]);
+  const {
+    raffleEndDate,
+    leaderboardEndDate,
+    fetchRaffleBoard,
+    fetchRegularLeaderboard,
+  } = useLeaderboardContext();
 
   const handleSidebarChange = (state: boolean) => {
     setTabsState("sidebar", state);
@@ -196,37 +202,32 @@ export function AppSidebar() {
                           "Gold Nugget":
                             "Win $20,000 if you're the first to reach level 100.",
                         },
+                        link: "/",
                       }}
                     />
                     <EventCard
                       eventdata={{
-                        title: "Treasure Hunt",
-                        description:
-                          "Find hidden treasures and win big rewards",
-                        endDate: "30/11/2024",
+                        title: "Weekly Leaderboard",
+                        description: "Bet and win to climb the leaderboard",
+                        endDate: leaderboardEndDate,
                         items: {
-                          "What is Treasure Hunt?":
-                            "An adventurous event where users search for hidden treasures",
-                          "How to participate":
-                            "Follow the clues and complete tasks to find treasures",
-                          Rewards:
-                            "Exclusive items and bonuses for top treasure hunters",
+                          Prize:
+                            "Win a share of $10,000 in the weekly leaderboard.",
+                          Rules: "You must be KYC verified to participate.",
                         },
+                        link: "/leaderboard",
                       }}
                     />
                     <EventCard
                       eventdata={{
-                        title: "Winter Wonderland",
-                        description:
-                          "Celebrate the winter season with special events",
-                        endDate: "15/01/2025",
+                        title: "Weekly Raffle",
+                        description: "Bet and win tickets to the raffle",
+                        endDate: raffleEndDate,
                         items: {
-                          "What is Winter Wonderland?":
-                            "A festive event with winter-themed activities and rewards",
-                          "How to participate":
-                            "Join daily challenges and collect winter tokens",
-                          Rewards: "Exclusive winter-themed items and bonuses",
+                          Prize: "Win a share of $10,000 in the weekly raffle.",
+                          Rules: "You must be KYC verified to participate.",
                         },
+                        link: "/leaderboard",
                       }}
                     />
                   </SidebarMenuItem>
