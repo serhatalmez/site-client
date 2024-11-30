@@ -88,40 +88,38 @@ const Battle = ({ id }: { id: string }) => {
   // This is used to determine the current round based on the elapsed time (used for gold spin) *** THIS IS CALCULATED CORRECTLY DONT TOUCH ***
   const useRoundTimings = useMemo(() => {
     if (!battle || !useFilledDrops || !useTotalRounds) return;
-
+  
     let previousRoundTime = 0;
-
-    const roundResults = Array(useTotalRounds).fill(false); // Initialize an array for each round, default to false
-    const drops = useFilledDrops; // Get the filled drops
-
-    // Loop through each round index
+    const roundResults = Array(useTotalRounds).fill(false);
+    const drops = useFilledDrops;
+  
     for (let roundIndex = 0; roundIndex < useTotalRounds; roundIndex += 1) {
-      let isAnyDropInRange = SPIN_DURATION + previousRoundTime; // Flag for whether any drop in this round is valid
-
-      // Loop through each user's drops
-      for (
-        let userIndex = 0;
-        userIndex < useFilledDrops.length;
-        userIndex += 1
-      ) {
-        const userDrops = drops[userIndex]; // Get the user's drops
-        const drop = userDrops[roundIndex]; // Get the drop for this user in the current round
-        if (
-          drop &&
-          drop.ticketEnd - drop.ticketStart <= 10000 &&
-          battle.goldenSpin
-        ) {
-          // If the drop exists and has a ticket range <= 10,000, set the flag to true
-          isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime; // Set the flag to true
-          break; // No need to check more users for this round if we already found a valid drop
+      let isAnyDropInRange = SPIN_DURATION + previousRoundTime;
+  
+      for (let userIndex = 0; userIndex < useFilledDrops.length; userIndex += 1) {
+        const userDrops = drops[userIndex];
+        const drop = userDrops[roundIndex];
+        
+        if (drop && battle.goldenSpin) {
+          // Find the original case this item belongs to
+          const originalCase = battle.cases.find(battleCase => 
+            battleCase.skins.some(skin => skin.id === drop.id)
+          );
+  
+          if (originalCase && drop.price >= originalCase.price * 3) {
+            isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime;
+            break;
+          }
         }
       }
-      // Set the round result to true if any drop in this round is valid
+  
       previousRoundTime = isAnyDropInRange;
       roundResults[roundIndex] = isAnyDropInRange;
     }
+  
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
+  
 
   // Calculate Elapsed time since the battle started (THIS CALCULATES THE GLOBAL TIME ROUND ELAPSED IS FURTHER DOWN)
   const elapsedTime = useCallback(() => {

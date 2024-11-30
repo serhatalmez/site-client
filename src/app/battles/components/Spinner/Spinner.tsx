@@ -146,7 +146,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // Handle winning tile separately to ensure consistency
       if (i === winningTile) {
         if (goldenSpin) {
-          return winning_item.ticketEnd - winning_item.ticketStart <= 10000
+          return winning_item.price >= currentCrate.price * 3
             ? goldDummyItem
             : winning_item;
         }
@@ -159,7 +159,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
         if (randomNumber <= cumulativeWeight) {
           if (goldenSpin) {
-            return item.ticketEnd - item.ticketStart <= 10000
+            return item.price >= currentCrate.price * 3
               ? goldDummyItem
               : item;
           }
@@ -188,7 +188,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
     const goldenItems = currentCrate.skins.filter(
-      (item) => item.ticketEnd - item.ticketStart <= 10000,
+      (item) => item.price >= currentCrate.price * 3,
     );
 
     const items = Array.from({ length: numberOfItems }, (_, i) => {
@@ -227,7 +227,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return Math.max(useRoundElapseTime, 10000);
     }
     if (goldenSpin && winning_item) {
-      return winning_item.ticketEnd - winning_item.ticketStart <= 10000
+      return winning_item.price >= currentCrate.price * 3
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
           ? useRoundElapseTime - 10000
@@ -286,7 +286,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
       // Display winning item data on screen
       if (
-        !(winning_item.ticketEnd - winning_item.ticketStart <= 10000) ||
+        !(winning_item.price >= currentCrate.price * 3) ||
         !goldenSpin
       ) {
         setWinningItem(winning_item);
@@ -300,7 +300,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // GOLDEN SPIN LOGIC HERE
       if (
         goldenSpin &&
-        winning_item.ticketEnd - winning_item.ticketStart <= 10000
+        winning_item.price >= currentCrate.price * 3
       ) {
         // Initiate golden spin transition
         setTransitionGold(true);

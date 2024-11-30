@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import React, { useMemo, useState } from "react";
+import React, { use, useEffect, useMemo, useState } from "react";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { CaseContents } from "@/app/cases/components/CaseContent";
@@ -45,13 +45,26 @@ const CaseDetailPage = () => {
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
 
-  const roundDuration = () => {
-    const casePrice = caseData?.price || 0;
-    const isHighValueDrop = drops.some((drop) =>
-      drop.some((item) => item.price >= casePrice * 3)
-    );
-    return isHighValueDrop ? 20000 : 10000;
-  }
+  // const roundDuration = () => {
+  //   const casePrice = caseData?.price || 0;
+  //   const isHighValueDrop = drops.some((drop) =>
+  //     drop.some((item) => item.ticketEnd - item.ticketStart <= 10000),
+  //   );
+  //   return isHighValueDrop ? 20000 : 10000;
+  // }
+
+
+  useEffect(() => { 
+      const isHighValueDrop = caseData ? drops.some((drop) =>
+        drop.some((item) => item.price >= caseData.price * 3),
+      ) : false;
+      const duration = isHighValueDrop ? 20000 : 10000;
+      const timer = setTimeout(() => {
+        setState("COMPLETED");
+        setCurrentRound(-1);
+      }, duration);
+      return () => clearTimeout(timer);
+    }, [drops]);
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
@@ -85,11 +98,6 @@ const CaseDetailPage = () => {
     setDrops(newDrops);
     setCurrentRound(0);
     setState("SPINNING");
-
-    setTimeout(() => {
-      setState("COMPLETED")
-      setCurrentRound(-1)
-    }, roundDuration());
   };
 
 
@@ -105,11 +113,6 @@ const CaseDetailPage = () => {
     setDrops(demoDrop);
     setCurrentRound(0);
     setState("SPINNING");
-
-    setTimeout(() => {
-      setState("COMPLETED")
-      setCurrentRound(-1)
-    }, roundDuration());
   };
 
   const userItems = useMemo(() => {
