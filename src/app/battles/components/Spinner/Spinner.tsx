@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// import "@/app/battles/components/mask-image.css";
 
 import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
@@ -15,6 +14,7 @@ import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+import { getPriceColor } from "@/utils/priceToColor";
 
 type ISpinnerProps = {
   items?: ICaseSkin[];
@@ -451,6 +451,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       "relative flex items-center justify-center",
                   )}
                 >
+                  {/* Gold item image & Animation */}
                   {item.id === -1 ? (
                     index === winningTile &&
                     currentTile === index &&
@@ -476,6 +477,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     )
                   ) : (
                     <div className="relative flex h-full items-center justify-center">
+                      {/* Regular item image  */}
                       {item.imageUrl && (
                         <Image
                           src={item.imageUrl}
@@ -495,13 +497,35 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         />
                       )}
 
-                      <Image
+                      {/* Back item icon */}
+                      {/* <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
-                        className="absolute z-[-1] h-[80px]"
+                        className={twMerge("absolute z-[-1] h-[80px]")}
+                        style={{
+                          background: `${getPriceColor(item.price, currentCrate.skins)}`,
+                        }}
                         width={128}
                         height={128}
+                      /> */}
+                      <Icons.CsgoldVector
+                        className="mask-me-down absolute z-[-1] h-[100px] w-full brightness-150"
+                        style={{
+                          color: `${getPriceColor(item.price, currentCrate.skins)}`,
+                        }}
                       />
+                      <Icons.CsgoldVector
+                        className="absolute z-[-1] h-[100px] w-full opacity-50 blur-md brightness-150"
+                        style={{
+                          color: `${getPriceColor(item.price, currentCrate.skins)}`,
+                        }}
+                      />
+                      {/* <div
+                        className="absolute z-[-2] size-8 opacity-50 blur-xl brightness-150"
+                        style={{
+                          background: `${getPriceColor(item.price, currentCrate.skins)}`,
+                        }}
+                      /> */}
 
                       {winningItem && index === winningTile && (
                         <motion.div

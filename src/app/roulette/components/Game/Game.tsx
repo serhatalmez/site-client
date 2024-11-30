@@ -82,7 +82,7 @@ const Game = () => {
   }, [history[0]]);
 
   return (
-    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap">
+    <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
       <div className="flex items-center justify-center overflow-hidden">
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
@@ -141,7 +141,7 @@ const Game = () => {
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
       <div
         className={twMerge(
-          "z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
+          "z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-[40px] w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
           highlightedTile !== null && "hidden",
         )}
       />

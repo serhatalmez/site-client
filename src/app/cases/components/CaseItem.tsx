@@ -61,7 +61,7 @@ const CaseItem: React.FC<CaseItemProps> = React.memo(
                   : "sm:w-18 h-10 w-16 sm:h-12 md:h-14 md:w-20"
               }`}
             >
-              <Icons.CsgoldVector className="absolute left-0 top-0 size-full" />
+              <Icons.CsgoldVector className="absolute left-0 top-0 size-full text-gray-light" />
               <Image
                 src={item.imageUrl}
                 alt={item.name}

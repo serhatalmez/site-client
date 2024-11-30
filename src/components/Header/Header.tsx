@@ -2,6 +2,7 @@
 
 import { MessageSquareIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -152,11 +153,9 @@ const Header = () => {
                     <Icons.Bell />
                   </Button>
                   <div className="flex w-full items-center justify-between">
-                    <div
+                    <Link
                       className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
-                      onClick={() => {
-                        navigateTo("/profile", false);
-                      }}
+                      href="/profile"
                     >
                       <div className="cursor-pointer">
                         <Image
@@ -166,7 +165,7 @@ const Header = () => {
                           alt="User Avatar"
                         />
                       </div>
-                    </div>
+                    </Link>
                   </div>
                 </>
               ) : (
