@@ -54,7 +54,9 @@ import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+import santa_hat from "../assets/icons/santa-hat.svg";
 const Icons = {
+  SantaHat: santa_hat,
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
   Lock: lock,
