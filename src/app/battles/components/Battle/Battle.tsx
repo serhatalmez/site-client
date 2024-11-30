@@ -88,38 +88,41 @@ const Battle = ({ id }: { id: string }) => {
   // This is used to determine the current round based on the elapsed time (used for gold spin) *** THIS IS CALCULATED CORRECTLY DONT TOUCH ***
   const useRoundTimings = useMemo(() => {
     if (!battle || !useFilledDrops || !useTotalRounds) return;
-  
+
     let previousRoundTime = 0;
     const roundResults = Array(useTotalRounds).fill(false);
     const drops = useFilledDrops;
-  
+
     for (let roundIndex = 0; roundIndex < useTotalRounds; roundIndex += 1) {
       let isAnyDropInRange = SPIN_DURATION + previousRoundTime;
-  
-      for (let userIndex = 0; userIndex < useFilledDrops.length; userIndex += 1) {
+
+      for (
+        let userIndex = 0;
+        userIndex < useFilledDrops.length;
+        userIndex += 1
+      ) {
         const userDrops = drops[userIndex];
         const drop = userDrops[roundIndex];
-        
+
         if (drop && battle.goldenSpin) {
           // Find the original case this item belongs to
-          const originalCase = battle.cases.find(battleCase => 
-            battleCase.skins.some(skin => skin.id === drop.id)
+          const originalCase = battle.cases.find((battleCase) =>
+            battleCase.skins.some((skin) => skin.id === drop.id),
           );
-  
+
           if (originalCase && drop.price >= originalCase.price * 3) {
             isAnyDropInRange = ADDITIONAL_SPIN_DURATION + previousRoundTime;
             break;
           }
         }
       }
-  
+
       previousRoundTime = isAnyDropInRange;
       roundResults[roundIndex] = isAnyDropInRange;
     }
-  
+
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
-  
 
   // Calculate Elapsed time since the battle started (THIS CALCULATES THE GLOBAL TIME ROUND ELAPSED IS FURTHER DOWN)
   const elapsedTime = useCallback(() => {
@@ -249,10 +252,10 @@ const Battle = ({ id }: { id: string }) => {
   };
 
   return (
-    <div className="flex flex-col items-center main-padding mb-36 size-full">
+    <div className="main-padding mb-36 flex size-full flex-col items-center">
       {/* Header */}
       <div className="header mt-8 grid w-full grid-cols-battle-header max-md:mt-1.5 max-md:grid-cols-2 max-md:gap-1.5">
-        <div className="flex items-center left max-md:justify-between">
+        <div className="left flex items-center max-md:justify-between">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
@@ -288,7 +291,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
+          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -330,7 +333,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white max-md:mb-2 max-md:mt-0">
+      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white max-md:mb-2 max-md:mt-0">
         <Box color="gray" className="px-4 text-sm">
           {versus}
         </Box>
@@ -349,7 +352,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="flex flex-col -ml-4 font-semibold">
+            <span className="-ml-4 flex flex-col font-semibold">
               <span>{useCurrentCrate.name}</span>
               <span className="flex items-center gap-2 text-primary">
                 <Icons.Coin />

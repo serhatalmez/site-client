@@ -159,9 +159,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
         if (randomNumber <= cumulativeWeight) {
           if (goldenSpin) {
-            return item.price >= currentCrate.price * 3
-              ? goldDummyItem
-              : item;
+            return item.price >= currentCrate.price * 3 ? goldDummyItem : item;
           }
           return item;
         }
@@ -285,10 +283,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       );
 
       // Display winning item data on screen
-      if (
-        !(winning_item.price >= currentCrate.price * 3) ||
-        !goldenSpin
-      ) {
+      if (!(winning_item.price >= currentCrate.price * 3) || !goldenSpin) {
         setWinningItem(winning_item);
       }
 
@@ -298,10 +293,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // }
 
       // GOLDEN SPIN LOGIC HERE
-      if (
-        goldenSpin &&
-        winning_item.price >= currentCrate.price * 3
-      ) {
+      if (goldenSpin && winning_item.price >= currentCrate.price * 3) {
         // Initiate golden spin transition
         setTransitionGold(true);
 
@@ -437,7 +429,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         />
       )}
       {/* Animated Spinner element */}
-      <div className="relative z-10 flex items-center mask-me size-full">
+      <div className="mask-me relative z-10 flex size-full items-center">
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
@@ -466,10 +458,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     currentTile === index &&
                     transitionGold ? (
                       <div className="relative flex size-[140px] items-center justify-center overflow-hidden">
-                        <div className="absolute scale-125 gold-spin"></div>
+                        <div className="gold-spin absolute scale-125"></div>
                       </div>
                     ) : (
-                      <div className="relative flex items-center justify-center h-full">
+                      <div className="relative flex h-full items-center justify-center">
                         <Image
                           src="/assets/v2/battle/golden_spin.webp"
                           alt="gold"
@@ -485,7 +477,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       </div>
                     )
                   ) : (
-                    <div className="relative flex items-center justify-center h-full">
+                    <div className="relative flex h-full items-center justify-center">
                       {/* Regular item image  */}
                       {item.imageUrl && (
                         <Image
@@ -522,7 +514,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
-                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0"
+                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
                         >
@@ -546,7 +538,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               ))}
           </motion.div>
         )}
-        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
+        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
       </div>
       {/* EOS BLOCK PROMPT */}
       {isPreparing && !isSolo && (
@@ -603,7 +595,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       )}
       {/* Solo Case Prompt  */}
       {isSolo && (isPreparing || useIsEnded) && (
-        <div className="absolute flex items-center justify-center w-full">
+        <div className="absolute flex w-full items-center justify-center">
           <Image
             src={currentCrate.imageUrl}
             alt={currentCrate.name}

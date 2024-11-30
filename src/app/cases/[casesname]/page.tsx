@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import React, { use, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { CaseContents } from "@/app/cases/components/CaseContent";
@@ -53,18 +53,19 @@ const CaseDetailPage = () => {
   //   return isHighValueDrop ? 20000 : 10000;
   // }
 
-
-  useEffect(() => { 
-      const isHighValueDrop = caseData ? drops.some((drop) =>
-        drop.some((item) => item.price >= caseData.price * 3),
-      ) : false;
-      const duration = isHighValueDrop ? 20000 : 10000;
-      const timer = setTimeout(() => {
-        setState("COMPLETED");
-        setCurrentRound(-1);
-      }, duration);
-      return () => clearTimeout(timer);
-    }, [drops]);
+  useEffect(() => {
+    const isHighValueDrop = caseData
+      ? drops.some((drop) =>
+          drop.some((item) => item.price >= caseData.price * 3),
+        )
+      : false;
+    const duration = isHighValueDrop ? 20000 : 10000;
+    const timer = setTimeout(() => {
+      setState("COMPLETED");
+      setCurrentRound(-1);
+    }, duration);
+    return () => clearTimeout(timer);
+  }, [drops]);
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
@@ -99,7 +100,6 @@ const CaseDetailPage = () => {
     setCurrentRound(0);
     setState("SPINNING");
   };
-
 
   const handleDemoSpin = () => {
     const demoDrop = Array(selectedNumber)
@@ -152,9 +152,9 @@ const CaseDetailPage = () => {
       animate={{ opacity: 1 }}
       className="w-full px-4 md:px-6 lg:px-8"
     >
-      <div className="relative w-full mt-4 md:mt-7">
-        <div className="flex flex-col w-full">
-          <div className="flex items-center w-full gap-6">
+      <div className="relative mt-4 w-full md:mt-7">
+        <div className="flex w-full flex-col">
+          <div className="flex w-full items-center gap-6">
             <button
               onClick={() => router.push("/cases")}
               className="flex items-center text-white transition hover:text-gold-main"
@@ -164,7 +164,7 @@ const CaseDetailPage = () => {
             </button>
             <div className="h-5 border-r border-gray-secondary" />
             <div className="flex items-center gap-2">
-              <div className="relative w-20 h-11">
+              <div className="relative h-11 w-20">
                 <Image
                   src={caseData.imageUrl}
                   alt={caseData.name}
@@ -200,14 +200,14 @@ const CaseDetailPage = () => {
       </div>
 
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col w-full gap-4 h-fit lg:flex-row">
+        <div className="flex h-fit w-full flex-col gap-4 lg:flex-row">
           <div
             className={`flex w-full flex-col rounded-lg bg-dark-secondary lg:w-72 ${
               selectedNumber <= 2 ? "h-[384px]" : "h-[768px]" // Same height for both 3 and 4
             }`}
           >
             <div className="flex w-full flex-col p-2.5">
-              <div className="relative w-full transition-transform duration-300 h-36 hover:rotate-1 hover:scale-105">
+              <div className="relative h-36 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105">
                 <Image
                   src={caseData.imageUrl}
                   alt={caseData.name}
@@ -216,13 +216,13 @@ const CaseDetailPage = () => {
                 />
               </div>
               <div className="mb-2 text-center text-white">{caseData.name}</div>
-              <div className="flex items-center justify-center mb-2 text-gold-main">
+              <div className="mb-2 flex items-center justify-center text-gold-main">
                 <Icons.Coin className="mr-2 size-4 md:size-5" />
                 <span className="text-base md:text-lg">
                   {commafy(caseData.price)}
                 </span>
               </div>
-              <div className="flex justify-center gap-1 mb-3">
+              <div className="mb-3 flex justify-center gap-1">
                 {[1, 2, 3, 4].map((num) => (
                   <button
                     key={num}
@@ -261,7 +261,7 @@ const CaseDetailPage = () => {
             </div>
 
             {selectedNumber > 2 && (
-              <div className="overflow-y-auto flex-2">
+              <div className="flex-2 overflow-y-auto">
                 <CaseContents scaleFactor={0.5} caseData={caseData} />
               </div>
             )}
@@ -273,7 +273,7 @@ const CaseDetailPage = () => {
             }`}
           >
             {Array.from({ length: selectedNumber }).map((_, index: number) => (
-              <div key={index} className="relative flex-1 size-full">
+              <div key={index} className="relative size-full flex-1">
                 <Spinner
                   {...spinnerProps}
                   seat={index}
