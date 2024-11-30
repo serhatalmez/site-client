@@ -11,8 +11,7 @@ interface EventCardProps {
 }
 
 const calculateTimeLeft = (endDate: string) => {
-  const [day, month, year] = endDate.split("/").map(Number);
-  const end = new Date(year, month - 1, day).getTime();
+  const end = new Date(endDate).getTime();
   const now = new Date().getTime();
   const difference = end - now;
 
@@ -62,13 +61,15 @@ const EventCard = ({ eventdata }: EventCardProps) => {
       </div>
 
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[10px] text-white">
-          <Icons.Clock className="size-3 shrink-0" />
-          <span>
-            {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
-            {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
-          </span>
-        </div>
+        {eventdata.endDate && (
+          <div className="flex items-center gap-2 text-[10px] text-white">
+            <Icons.Clock className="size-3 shrink-0" />
+            <span>
+              {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
+              {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
+            </span>
+          </div>
+        )}
         <Button
           variant="default"
           className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"

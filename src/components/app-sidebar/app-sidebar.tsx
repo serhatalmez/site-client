@@ -78,11 +78,15 @@ export function AppSidebar() {
   const { tabsState, setTabsState } = useAppContext();
   const { toggleModal } = useModalContext();
 
+  const handleActiveView = (view: string) => {
+    setActiveView(view);
+    if (view === "games") return;
+    fetchRaffleBoard();
+    fetchRegularLeaderboard();
+  };
   const [activeView, setActiveView] = useState("games");
   useEffect(() => {
     setActiveURL(window.location.pathname);
-    fetchRaffleBoard();
-    fetchRegularLeaderboard();
   }, []);
 
   const [activeURL, setActiveURL] = useState("");
@@ -125,7 +129,7 @@ export function AppSidebar() {
               )}
               variant={activeView === "games" ? "sprite" : "secondary"}
               size="sm"
-              onClick={() => setActiveView("games")}
+              onClick={() => handleActiveView("games")}
             >
               Games
             </Button>
@@ -138,7 +142,7 @@ export function AppSidebar() {
               )}
               variant={activeView === "events" ? "sprite" : "secondary"}
               size="sm"
-              onClick={() => setActiveView("events")}
+              onClick={() => handleActiveView("events")}
             >
               Events
             </Button>
@@ -197,7 +201,7 @@ export function AppSidebar() {
                       eventdata={{
                         title: "Goldrush",
                         description: "Figma designer is stupid as fuck",
-                        endDate: "31/12/2024",
+                        endDate: "2024-11-31T23:59:59Z",
                         items: {
                           "Gold Nugget":
                             "Win $20,000 if you're the first to reach level 100.",

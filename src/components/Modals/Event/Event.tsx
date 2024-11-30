@@ -24,6 +24,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
 
   React.useEffect(() => {
     const updateTimer = () => {
+      // Parse ISO date string
       const end = new Date(endDate).getTime();
       const now = new Date().getTime();
       const difference = end - now;
