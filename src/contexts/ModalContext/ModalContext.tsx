@@ -105,6 +105,9 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.TIP]: {
       data: null,
     },
+    [EModalType.XP_BREAKDOWN]: {
+      data: null,
+    },
   });
 
   const toggleModal = useCallback(

@@ -91,6 +91,9 @@ interface IModalData {
   [EModalType.TIP]: {
     data: null;
   };
+  [EModalType.XP_BREAKDOWN]: {
+    data: null;
+  };
 }
 
 interface EventData {
