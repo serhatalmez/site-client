@@ -104,7 +104,7 @@ const Battle = ({ id }: { id: string }) => {
         const userDrops = drops[userIndex];
         const drop = userDrops[roundIndex];
 
-        if (drop && battle.goldenSpin) {
+        if (drop && battle.isGoldenSpin) {
           // Find the original case this item belongs to
           const originalCase = battle.cases.find((battleCase) =>
             battleCase.skins.some((skin) => skin.id === drop.id),
@@ -384,7 +384,7 @@ const Battle = ({ id }: { id: string }) => {
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
           useIsEnded={isEnded as boolean}
-          goldenSpin={battle.goldenSpin}
+          goldenSpin={battle.isGoldenSpin}
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           versus={versus}
