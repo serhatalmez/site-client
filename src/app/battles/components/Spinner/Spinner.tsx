@@ -66,6 +66,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   propStyling,
   slots,
   versus,
+  isSolo,
 }) => {
   const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState<number>(0);
@@ -145,7 +146,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // Handle winning tile separately to ensure consistency
       if (i === winningTile) {
         if (goldenSpin) {
-          return winning_item.ticketEnd - winning_item.ticketStart <= 10000
+          return winning_item.price >= currentCrate.price * 3
             ? goldDummyItem
             : winning_item;
         }
@@ -158,9 +159,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
         if (randomNumber <= cumulativeWeight) {
           if (goldenSpin) {
-            return item.ticketEnd - item.ticketStart <= 10000
-              ? goldDummyItem
-              : item;
+            return item.price >= currentCrate.price * 3 ? goldDummyItem : item;
           }
           return item;
         }
@@ -187,7 +186,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
     const goldenItems = currentCrate.skins.filter(
-      (item) => item.ticketEnd - item.ticketStart <= 10000,
+      (item) => item.price >= currentCrate.price * 3,
     );
 
     const items = Array.from({ length: numberOfItems }, (_, i) => {
@@ -226,7 +225,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       return Math.max(useRoundElapseTime, 10000);
     }
     if (goldenSpin && winning_item) {
-      return winning_item.ticketEnd - winning_item.ticketStart <= 10000
+      return winning_item.price >= currentCrate.price * 3
         ? useRoundElapseTime
         : useRoundElapseTime - 10000 > 0
           ? useRoundElapseTime - 10000
@@ -284,10 +283,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       );
 
       // Display winning item data on screen
-      if (
-        !(winning_item.ticketEnd - winning_item.ticketStart <= 10000) ||
-        !goldenSpin
-      ) {
+      if (!(winning_item.price >= currentCrate.price * 3) || !goldenSpin) {
         setWinningItem(winning_item);
       }
 
@@ -297,10 +293,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // }
 
       // GOLDEN SPIN LOGIC HERE
-      if (
-        goldenSpin &&
-        winning_item.ticketEnd - winning_item.ticketStart <= 10000
-      ) {
+      if (goldenSpin && winning_item.price >= currentCrate.price * 3) {
         // Initiate golden spin transition
         setTransitionGold(true);
 
@@ -417,17 +410,24 @@ const Spinner: React.FC<ISpinnerProps> = ({
         </div>
       )}
       {/* Visible selector for items */}
-      <Icons.SpinnerSelector
-        className={twMerge(
-          "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center max-md:h-8",
-          slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
-          slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
-          ((slots === 4 && seat === 2) || seat === 3) && "-bottom-2.5 top-auto",
-          versus === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
-          versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
-          "max-md:bottom-auto max-md:top-0",
-        )}
-      />
+      {(!useIsEnded || !isPreparing) && (
+        <Icons.SpinnerSelector
+          className={
+            !isSolo
+              ? twMerge(
+                  "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center max-md:h-8",
+                  slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
+                  slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
+                  ((slots === 4 && seat === 2) || seat === 3) &&
+                    "-bottom-2.5 top-auto",
+                  versus === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
+                  versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
+                  "max-md:bottom-auto max-md:top-0",
+                )
+              : "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center max-md:h-8"
+          }
+        />
+      )}
       {/* Animated Spinner element */}
       <div className="mask-me relative z-10 flex size-full items-center">
         {user && (
@@ -439,6 +439,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
             style={{ x }}
           >
             {generatedItems &&
+              !useIsEnded &&
               generatedItems.map((item, index) => (
                 <div
                   key={`spinner-item-${index}-${seat}`}
@@ -498,16 +499,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       )}
 
                       {/* Back item icon */}
-                      {/* <Image
-                        src="/assets/img/games/battles/icon.svg"
-                        alt="icon"
-                        className={twMerge("absolute z-[-1] h-[80px]")}
-                        style={{
-                          background: `${getPriceColor(item.price, currentCrate.skins)}`,
-                        }}
-                        width={128}
-                        height={128}
-                      /> */}
                       <Icons.CsgoldVector
                         className="mask-me-down absolute z-[-1] h-[100px] w-full brightness-150"
                         style={{
@@ -520,13 +511,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
                           color: `${getPriceColor(item.price, currentCrate.skins)}`,
                         }}
                       />
-                      {/* <div
-                        className="absolute z-[-2] size-8 opacity-50 blur-xl brightness-150"
-                        style={{
-                          background: `${getPriceColor(item.price, currentCrate.skins)}`,
-                        }}
-                      /> */}
-
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
@@ -556,9 +540,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
         )}
         <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
       </div>
-
       {/* EOS BLOCK PROMPT */}
-      {isPreparing && (
+      {isPreparing && !isSolo && (
         <div className="absolute z-20 max-md:scale-75">
           {(user && (
             <p className="text-xl font-semibold uppercase text-deposit-green/80">
@@ -584,9 +567,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
           )}
         </div>
       )}
-
       {/* Game ended countup */}
-      {useIsEnded && user && (
+      {useIsEnded && user && !isSolo && (
         <div
           className={twMerge(
             `absolute z-10 flex flex-col items-center justify-center font-bold text-deposit-green`,
@@ -611,28 +593,49 @@ const Spinner: React.FC<ISpinnerProps> = ({
           </span>
         </div>
       )}
-
+      {/* Solo Case Prompt  */}
+      {isSolo && (isPreparing || useIsEnded) && (
+        <div className="absolute flex w-full items-center justify-center">
+          <Image
+            src={currentCrate.imageUrl}
+            alt={currentCrate.name}
+            width={172}
+            height={172}
+          />
+        </div>
+      )}
       {/* Spinner highlight */}
+
       <Image
         src={`/assets/v2/battle/${
-          user && state === "PREPARING"
-            ? "spinner-highlight-ready.webp"
-            : useIsEnded
-              ? amountWon && amountWon(user?.id ?? "") === 0
-                ? "spinner-highlight-lost.webp"
-                : "spinner-highlight-ready.webp"
-              : "spinner-highlight.webp"
+          !isSolo
+            ? user && state === "PREPARING"
+              ? "spinner-highlight-ready.webp"
+              : useIsEnded
+                ? amountWon && amountWon(user?.id ?? "") === 0
+                  ? "spinner-highlight-lost.webp"
+                  : "spinner-highlight-ready.webp"
+                : "spinner-highlight.webp"
+            : "spinner-highlight.webp"
         }`}
         alt="Spinner Highlight"
-        className={twMerge(
-          "absolute -top-6",
-          slots === 2 && seat === 1 && "-bottom-2.5 top-auto rotate-180",
-          slots === 3 && seat === 2 && "-bottom-2.5 top-auto rotate-180",
-          ((slots === 4 && seat === 2) || seat === 3) &&
-            "-bottom-2.5 top-auto rotate-180",
-          versus === "2vs2" && seat === 1 && "-bottom-2.5 top-auto rotate-180",
-          versus === "2vs2" && seat === 2 && "-top-2.5 bottom-auto rotate-0",
-        )}
+        className={
+          !isSolo
+            ? twMerge(
+                "absolute -top-6",
+                slots === 2 && seat === 1 && "-bottom-2.5 top-auto rotate-180",
+                slots === 3 && seat === 2 && "-bottom-2.5 top-auto rotate-180",
+                ((slots === 4 && seat === 2) || seat === 3) &&
+                  "-bottom-2.5 top-auto rotate-180",
+                versus === "2vs2" &&
+                  seat === 1 &&
+                  "-bottom-2.5 top-auto rotate-180",
+                versus === "2vs2" &&
+                  seat === 2 &&
+                  "-top-2.5 bottom-auto rotate-0",
+              )
+            : "absolute -top-6"
+        }
         width={250}
         height={272}
       />

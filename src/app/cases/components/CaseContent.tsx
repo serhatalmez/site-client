@@ -25,7 +25,8 @@ const CaseContents = React.memo(
             gridTemplateColumns:
               scaleFactor === 1
                 ? "repeat(auto-fill, minmax(120px, 1fr))"
-                : `repeat(auto-fill, minmax(${90 * scaleFactor}px, 1fr))`,
+                : `repeat(auto-fill, minmax(${150 * scaleFactor}px, 1fr))`,
+            gap: `${scaleFactor === 1 ? "0.5rem" : "0.25rem"}`,
           }}
         >
           {caseData?.skins?.map((item: ICaseSkin) => (

@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { CaseContents } from "@/app/cases/components/CaseContent";
@@ -45,6 +45,28 @@ const CaseDetailPage = () => {
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
 
+  // const roundDuration = () => {
+  //   const casePrice = caseData?.price || 0;
+  //   const isHighValueDrop = drops.some((drop) =>
+  //     drop.some((item) => item.ticketEnd - item.ticketStart <= 10000),
+  //   );
+  //   return isHighValueDrop ? 20000 : 10000;
+  // }
+
+  useEffect(() => {
+    const isHighValueDrop = caseData
+      ? drops.some((drop) =>
+          drop.some((item) => item.price >= caseData.price * 3),
+        )
+      : false;
+    const duration = isHighValueDrop ? 20000 : 10000;
+    const timer = setTimeout(() => {
+      setState("COMPLETED");
+      setCurrentRound(-1);
+    }, duration);
+    return () => clearTimeout(timer);
+  }, [drops]);
+
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
 
@@ -77,8 +99,6 @@ const CaseDetailPage = () => {
     setDrops(newDrops);
     setCurrentRound(0);
     setState("SPINNING");
-
-    setTimeout(() => setState("COMPLETED"), 10000);
   };
 
   const handleDemoSpin = () => {
@@ -93,8 +113,6 @@ const CaseDetailPage = () => {
     setDrops(demoDrop);
     setCurrentRound(0);
     setState("SPINNING");
-
-    setTimeout(() => setState("COMPLETED"), 10000);
   };
 
   const userItems = useMemo(() => {
@@ -121,10 +139,11 @@ const CaseDetailPage = () => {
     type: "normal",
     propStyling: "h-full w-full",
     currentCrate: caseData,
-    useRoundElapseTime: 10000,
+    useRoundElapseTime: 20000,
     useIsEnded: state === "COMPLETED",
     winning_item: undefined,
     drops: undefined,
+    goldenSpin: true,
   };
 
   return (
@@ -203,7 +222,7 @@ const CaseDetailPage = () => {
                   {commafy(caseData.price)}
                 </span>
               </div>
-              <div className="gap- mb-3 flex justify-center">
+              <div className="mb-3 flex justify-center gap-1">
                 {[1, 2, 3, 4].map((num) => (
                   <button
                     key={num}
@@ -242,7 +261,7 @@ const CaseDetailPage = () => {
             </div>
 
             {selectedNumber > 2 && (
-              <div className="flex-1 overflow-y-auto">
+              <div className="flex-2 overflow-y-auto">
                 <CaseContents scaleFactor={0.5} caseData={caseData} />
               </div>
             )}
@@ -261,6 +280,7 @@ const CaseDetailPage = () => {
                   winning_item={userItems[index]}
                   drops={drops[index]}
                   isSolo={true}
+                  // goldenSpin={true}
                 />
               </div>
             ))}
