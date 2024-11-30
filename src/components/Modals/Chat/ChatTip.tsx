@@ -1,18 +1,19 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import { Checkbox } from "@headlessui/react";
+import { CheckIcon } from "@radix-ui/react-icons";
+import { Gift } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useDebounce } from "use-debounce";
+
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
-import { Checkbox } from "@headlessui/react";
-import { CheckIcon } from "@radix-ui/react-icons";
-import { Gift } from "lucide-react";
+import type { IMinUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
-import { IMinUser } from "@/features/user/types";
-import { useDebounce } from "use-debounce";
-import { useAppContext } from "@/contexts/AppContext";
 
 const ChatTipModal = () => {
   const { openedModals, toggleModal } = useModalContext();
@@ -25,6 +26,7 @@ const ChatTipModal = () => {
   const [showResults, setShowResults] = useState(false);
   const [debouncedSearch] = useDebounce(searchQuery, 500);
   const { me } = useAppContext();
+
   useEffect(() => {
     if (debouncedSearch) {
       handleSearch(debouncedSearch);
@@ -193,8 +195,8 @@ const ChatTipModal = () => {
                 {confirmed && <CheckIcon className="size-4 fill-black" />}
               </Checkbox>
               <label className="cursor-pointer text-xs font-normal leading-4 text-gray-t">
-                I confirm that I've verified the SteamID of the recipient. I
-                understand that users can have similar names and profile
+                I confirm that I&apos;ve verified the SteamID of the recipient.
+                I understand that users can have similar names and profile
                 pictures.
               </label>
             </div>

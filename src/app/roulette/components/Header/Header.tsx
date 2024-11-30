@@ -61,7 +61,7 @@ const Header = () => {
 
   return (
     <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
-      <div className="flex items-center justify-between w-full">
+      <div className="flex w-full items-center justify-between">
         <VolumeSlider className="relative w-max" />
         <div className="flex items-center justify-center gap-1 p-2">
           {!isSiteLoading && (
@@ -94,9 +94,9 @@ const Header = () => {
               {Array.from({ length: isMobile ? 5 : 10 }).map((_, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-center bg-gray-200 rounded-sm size-8 animate-pulse"
+                  className="flex size-8 animate-pulse items-center justify-center rounded-sm bg-gray-200"
                 >
-                  <div className="bg-gray-300 rounded-full size-4" />
+                  <div className="size-4 rounded-full bg-gray-300" />
                 </div>
               ))}
             </>
@@ -106,7 +106,7 @@ const Header = () => {
           variant="secondary"
           size="sm-icon"
           onClick={() => toggleModal(EModalType.ROULETTE_INFO, "open")}
-          className="top-0 right-0 size-8"
+          className="right-0 top-0 size-8"
         >
           <Icons.Info />
         </Button>
@@ -128,7 +128,7 @@ const Header = () => {
                     "bold flex items-center justify-center gap-1",
                   )}
                 >
-                  <span className="text-sm color-white">{counts[color]}</span>
+                  <span className="color-white text-sm">{counts[color]}</span>
                   <Image
                     width={12}
                     height={12}
@@ -147,20 +147,20 @@ const Header = () => {
             {Array.from({ length: 3 }).map((_, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center w-full gap-1 px-2 bold"
+                className="bold flex w-full items-center justify-center gap-1 px-2"
               >
-                <div className="bg-gray-300 rounded-full size-4" />
+                <div className="size-4 rounded-full bg-gray-300" />
               </div>
             ))}
           </>
         )}
       </Box>
 
-      <div className="relative w-full mt-8 max-md:mt-2">
-        <p className="m-0 mb-1 text-lg text-white tabular-nums">{timeLeft}s</p>
+      <div className="relative mt-8 w-full max-md:mt-2">
+        <p className="m-0 mb-1 text-lg tabular-nums text-white">{timeLeft}s</p>
         <div className="relative h-[5px] w-full overflow-hidden rounded bg-gray-main shadow">
           <div
-            className="h-full rounded transation-all duration-50 bg-gold-main"
+            className="transation-all duration-50 h-full rounded bg-gold-main"
             style={{ width: `${timerWidth}%` }}
           />
         </div>

@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 "use client";
 
-import { motion, useAnimate, useAnimation, useMotionValue } from "framer-motion";
+import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -16,7 +16,6 @@ const Game = () => {
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
-  const [initialPosition, setInitialPosition] = useState<number>(0);
 
   const [scope, animate] = useAnimate();
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
@@ -24,9 +23,8 @@ const Game = () => {
 
   const duration = 8; // Duration in seconds
   const size = 126;
-  
-  const spin = async(roll: number) => {
-    console.log("spin", roll);
+
+  const spin = async (roll: number) => {
     const resultIndex = spinnerIndexes.indexOf(roll);
     const distance = 75 * size + resultIndex * size + size / 2;
     const elapsedTime = (getServerTime() - startingAt) / 1000;
@@ -47,7 +45,7 @@ const Game = () => {
       {
         duration: remainingDuration,
         ease: [0, 0, 0.28, 1],
-      }
+      },
     );
 
     await animate(
@@ -58,7 +56,7 @@ const Game = () => {
       {
         duration: 0.3,
         ease: [0, 0, 0.28, 1],
-      }
+      },
     );
 
     setHighlightedTile(roll);
@@ -113,26 +111,23 @@ const Game = () => {
                         alt={`${numberToColor(number)} inner`}
                         className={twMerge(
                           "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
-                          number === highlightedTile && replicator === 5 && "scale-150"
-
-                          )
-                        }
+                          number === highlightedTile &&
+                            replicator === 5 &&
+                            "scale-150",
+                        )}
                       />
 
-                      {
-                        number === highlightedTile && replicator === 5 && (
-                          <Image
-                            width={48}
-                            height={48}
-                            src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
-                            alt={`${numberToColor(number)} inner`}
-                            className={twMerge(
-                              "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out scale-150 blur-md",      
-                              )
-                            }
-                          />
-                        )
-                      }
+                      {number === highlightedTile && replicator === 5 && (
+                        <Image
+                          width={48}
+                          height={48}
+                          src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                          alt={`${numberToColor(number)} inner`}
+                          className={twMerge(
+                            "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 scale-150 blur-md transition-all duration-300 ease-in-out",
+                          )}
+                        />
+                      )}
                     </>
                   )}
                 </div>
@@ -143,11 +138,13 @@ const Game = () => {
       </div>
 
       <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
-      <div className="absolute inset-y-0 w-2/5 -right-2 -scale-x-100 bg-roulette-gradient" />
-      <div className={twMerge("z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
-          highlightedTile !== null && "hidden"
-
-      )} />
+      <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
+      <div
+        className={twMerge(
+          "z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
+          highlightedTile !== null && "hidden",
+        )}
+      />
     </div>
   );
 };

@@ -8,6 +8,7 @@ import { AppChat } from "@/components/app-chat/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
 import { Header } from "@/components/Header";
 import { ChatRulesModal } from "@/components/Modals/Chat/ChatRulesModal";
+import { ChatTipModal } from "@/components/Modals/Chat/ChatTip";
 import { Vault } from "@/components/Modals/Vault/Vault";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
@@ -24,7 +25,6 @@ import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import { PageWrapper } from "./pageWrapper";
-import { ChatTipModal } from "@/components/Modals/Chat/ChatTip";
 
 const aeonik = localFont({
   src: [

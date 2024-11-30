@@ -5,8 +5,8 @@ import type {
   IWalletMethods,
   IWithdrawCrypto,
 } from "@/contexts/WalletContext/types";
+import type { IMinUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
-import { IMinUser } from "@/features/user/types";
 
 const tipUser = async (amount: number, userId: string) => {
   return api.post("wallet/tip", { amount, userId });
@@ -48,10 +48,10 @@ const searchUser = async (nameOrId: string) => {
 };
 
 export {
-  searchUser,
   getCryptoAddressForMethod,
   getMethods,
   getRequiredWager,
   makeCryptoWithdraw,
+  searchUser,
   tipUser,
 };

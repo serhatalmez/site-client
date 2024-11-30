@@ -2,8 +2,6 @@
 
 import { MessageSquareIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-// import { FaPlus } from "react-icons/fa";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -23,9 +21,6 @@ const Header = () => {
   const { me, setTabsState, tabsState } = useAppContext();
   const { setTabVisible, tabVisible } = useNotificationContext();
   const { toggleModal } = useModalContext();
-  // const {} = useAppContext();
-
-  const router = useRouter();
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {
@@ -56,7 +51,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="absolute flex justify-center gap-0 p-2 font-bold scale-90 -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2 font-bold">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -95,18 +90,18 @@ const Header = () => {
                 width={36}
                 height={36}
                 alt="User Avatar"
-                className="border rounded-md size-8 border-primary"
+                className="size-8 rounded-md border border-primary"
               />
             )}
           </div>
         </div>
 
-        <div className="flex-col items-center justify-between hidden size-full lg:flex">
-          <div className="flex items-center justify-between size-full">
+        <div className="hidden size-full flex-col items-center justify-between lg:flex">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
-                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
                     {commafy(me.wallet?.balance)}
@@ -156,9 +151,9 @@ const Header = () => {
                   >
                     <Icons.Bell />
                   </Button>
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex w-full items-center justify-between">
                     <div
-                      className="flex items-center justify-center gap-4 p-px border rounded-md border-primary bg-gradient-to-b from-primary/5 to-primary"
+                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
                       onClick={() => {
                         navigateTo("/profile", false);
                       }}

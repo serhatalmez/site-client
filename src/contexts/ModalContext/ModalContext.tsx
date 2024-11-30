@@ -103,7 +103,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       data: null,
     },
     [EModalType.TIP]: {
-      user: null,
+      data: null,
     },
   });
 

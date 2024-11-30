@@ -26,7 +26,6 @@ import {
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { ICase } from "@/features/battles/types";
-import { set } from "react-hook-form";
 
 const CreateBattle = () => {
   const router = useRouter();
@@ -64,16 +63,17 @@ const CreateBattle = () => {
       selectedMode,
       goldenSpin,
       isPrivate,
-    ).then((res) => {
-      if (res && res.id) {
-        router.push(`/battles/${res.id}`);
-      }
-    }).finally(() => {
-      setTimeout(() => {
-        setCreateLoading(false);
-      }, 800);
-    });
-
+    )
+      .then((res) => {
+        if (res && res.id) {
+          router.push(`/battles/${res.id}`);
+        }
+      })
+      .finally(() => {
+        setTimeout(() => {
+          setCreateLoading(false);
+        }, 800);
+      });
   };
 
   useEffect(() => {
@@ -174,9 +174,9 @@ const CreateBattle = () => {
   }, []);
 
   return (
-    <div className="flex flex-col items-center w-full mt-8 main-padding max-md:mt-2">
+    <div className="main-padding mt-8 flex w-full flex-col items-center max-md:mt-2">
       {/* Header */}
-      <div className="flex items-center justify-between w-full gap-4">
+      <div className="flex w-full items-center justify-between gap-4">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">
             Back
@@ -214,14 +214,14 @@ const CreateBattle = () => {
         </div>
       </div>
       {/* Battle Settings */}
-      <Box className="flex w-full h-auto p-3 mt-8 max-md:mt-2">
-        <div className="grid items-start w-full grid-cols-3 gap-4 max-md:grid-cols-1 xl:grid-cols-3x-auto">
+      <Box className="mt-8 flex h-auto w-full p-3 max-md:mt-2">
+        <div className="grid w-full grid-cols-3 items-start gap-4 max-md:grid-cols-1 xl:grid-cols-3x-auto">
           <div className="flex flex-col items-start gap-2">
             {/* <p className="text-white">Players</p> */}
             <Label htmlFor="Players" variant="private" className="text-white">
               Players
             </Label>
-            <div className="flex items-center w-full gap-2">
+            <div className="flex w-full items-center gap-2">
               {Object.values(EBattlePlayerMode).map((option) => (
                 <Button
                   key={option.toString()}
@@ -244,7 +244,7 @@ const CreateBattle = () => {
             <Label htmlFor="Gamemode" variant="private" className="text-white">
               Gamemode
             </Label>
-            <div className="flex items-center w-full gap-2">
+            <div className="flex w-full items-center gap-2">
               {Object.values(EBattleMode).map((option) => {
                 const Icon = BattleModeIcons[option];
 
@@ -303,7 +303,7 @@ const CreateBattle = () => {
       </Box>
 
       {/* Cases Grid */}
-      <div className="grid items-center w-full gap-6 mt-6 transition-all grid-cols-battle-cases max-md:grid-cols-2 max-md:gap-2">
+      <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all max-md:grid-cols-2 max-md:gap-2">
         <div
           className="transiton-all z-10 flex h-[270px] w-full cursor-pointer flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary duration-300 hover:scale-105 md:w-[210px]"
           onClick={() => toggleModal(EModalType.CASE_SELECTOR, "open")}

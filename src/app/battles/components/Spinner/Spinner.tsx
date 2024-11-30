@@ -15,7 +15,6 @@ import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-import { set } from "react-hook-form";
 
 type ISpinnerProps = {
   items?: ICaseSkin[];
@@ -101,7 +100,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const onJoinOrCallBots = () => {
     setJoinLoading(true);
 
-
     if (type === "normal") {
       return; // Disable the functionality for "normal" type
     }
@@ -110,12 +108,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
       callBots(battleId ?? "").finally(() => {
         setTimeout(() => {
           setJoinLoading(false);
-        }, 800)
+        }, 800);
       });
     } else {
       joinBattle(battleId ?? "", seat).finally(() => {
         setTimeout(() => {
-          setJoinLoading(false);  
+          setJoinLoading(false);
         }, 800);
       });
     }
@@ -237,7 +235,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
     return useRoundElapseTime;
   }, [winning_item, currentRound, useRoundElapseTime, goldenSpin]);
 
-
   // RUN SPIN ANIMATION
   useEffect(() => {
     if (
@@ -264,8 +261,12 @@ const Spinner: React.FC<ISpinnerProps> = ({
         86 +
         Math.floor(rng() * (172 + gap / 2)) -
         (86 + gap);
-      await animate(scope.current, { opacity: 0 }, { duration: 0.1});
-      await animate(scope.current, { x: -768, opacity: 1, at: 0 }, { duration: 0.3 });
+      await animate(scope.current, { opacity: 0 }, { duration: 0.1 });
+      await animate(
+        scope.current,
+        { x: -768, opacity: 1, at: 0 },
+        { duration: 0.3 },
+      );
 
       await animate(
         scope.current,
@@ -305,15 +306,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
         setTimeout(() => {
           setTransitionGold(false);
-          
         }, 2900);
 
         // Play golden spin roller
         setTimeout(async () => {
-          await animate(scope.current, { opacity: 0 }, { duration: 0.1});
+          await animate(scope.current, { opacity: 0 }, { duration: 0.1 });
           x.set(-968);
           setGeneratedItems(useGenerateGoldenItems as ICaseSkin[]);
-          await animate(scope.current, { x: -768, opacity: 1}, { duration: 0.3 });
+          await animate(
+            scope.current,
+            { x: -768, opacity: 1 },
+            { duration: 0.3 },
+          );
 
           await animate(
             scope.current,
@@ -425,7 +429,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         )}
       />
       {/* Animated Spinner element */}
-      <div className="relative z-10 flex items-center mask-me size-full">
+      <div className="mask-me relative z-10 flex size-full items-center">
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
@@ -444,18 +448,18 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     } `,
                     transitionGold &&
                       index === winningTile &&
-                      "flex items-center justify-center relative",
+                      "relative flex items-center justify-center",
                   )}
                 >
                   {item.id === -1 ? (
                     index === winningTile &&
                     currentTile === index &&
                     transitionGold ? (
-                      <div className="relative flex items-center justify-center size-[140px] overflow-hidden">
-                        <div className="absolute scale-125 gold-spin"></div>
+                      <div className="relative flex size-[140px] items-center justify-center overflow-hidden">
+                        <div className="gold-spin absolute scale-125"></div>
                       </div>
                     ) : (
-                      <div className="relative flex items-center justify-center h-full">
+                      <div className="relative flex h-full items-center justify-center">
                         <Image
                           src="/assets/v2/battle/golden_spin.webp"
                           alt="gold"
@@ -471,28 +475,26 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       </div>
                     )
                   ) : (
-                    <div className="relative flex items-center justify-center h-full">
-                      {
-                        item.imageUrl && (
-                          <Image
-                            src={item.imageUrl}
-                            alt="skin"
-                            className={twMerge(
-                              "absolute z-10 w-[140px] transition-all duration-300 ease-in-out",
-                              `${item.name !== "GOLD" && "z-10 w-[140px]"}`,
-                              currentTile === index &&
-                                index > activateItems &&
-                                "scale-125",
-                              winningItem &&
-                                index === winningTile &&
-                                "invert-(0.02) absolute z-10 rotate-3 scale-150 brightness-125",
-                            )}
-                            width={item.name === "GOLD" ? 72 : 172}
-                            height={item.name === "GOLD" ? 72 : 110}
-                          />
-                        )
-                      }
-                    
+                    <div className="relative flex h-full items-center justify-center">
+                      {item.imageUrl && (
+                        <Image
+                          src={item.imageUrl}
+                          alt="skin"
+                          className={twMerge(
+                            "absolute z-10 w-[140px] transition-all duration-300 ease-in-out",
+                            `${item.name !== "GOLD" && "z-10 w-[140px]"}`,
+                            currentTile === index &&
+                              index > activateItems &&
+                              "scale-125",
+                            winningItem &&
+                              index === winningTile &&
+                              "invert-(0.02) absolute z-10 rotate-3 scale-150 brightness-125",
+                          )}
+                          width={item.name === "GOLD" ? 72 : 172}
+                          height={item.name === "GOLD" ? 72 : 110}
+                        />
+                      )}
+
                       <Image
                         src="/assets/img/games/battles/icon.svg"
                         alt="icon"
@@ -500,11 +502,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
                         width={128}
                         height={128}
                       />
-                      
+
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
-                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0"
+                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
                         >
@@ -528,7 +530,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               ))}
           </motion.div>
         )}
-        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
+        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
       </div>
 
       {/* EOS BLOCK PROMPT */}
