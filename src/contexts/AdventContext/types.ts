@@ -1,5 +1,5 @@
 interface IAdventContextType {
-  null: null;
+  redeemAdventPrize: () => Promise<void>;
 }
 
 export type { IAdventContextType };

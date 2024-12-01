@@ -31,12 +31,17 @@ const fetchKeys = async (caseId: number) => {
   return api.get(`/rewards/rank-case/keys/${caseId}`);
 };
 
+const redeemAdventPrize = async () => {
+  return api.get(`/rewards/advent/claim`);
+};
+
 export {
   fetchAllTimeWinsByUserId,
   fetchKeys,
   fetchRakeCase,
   fetchRankcase,
   fetchRankCaseById,
+  redeemAdventPrize,
   redeemRakeCase,
   redeemRankCase,
 };

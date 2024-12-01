@@ -2,14 +2,19 @@
 
 import Image from "next/image";
 import React from "react";
+import toast from "react-hot-toast";
 
-import { AdventContextProvider } from "@/contexts/AdventContext";
+import {
+  AdventContextProvider,
+  useAdventContext,
+} from "@/contexts/AdventContext";
 import { useAppContext } from "@/contexts/AppContext";
 
-import { gridAreas } from "./contants";
+import { gridAreas } from "./constants";
 
 const AdventPage = () => {
   const { isMobile } = useAppContext();
+  const { redeemAdventPrize } = useAdventContext();
   return (
     <div className="relative flex w-full items-center justify-center py-4">
       <div className="absolute left-0 top-0">
@@ -55,14 +60,22 @@ const AdventPage = () => {
       <div className="main-padding flex h-[calc(100vh-95px)] w-full items-center justify-center text-white">
         <div className="z-10 flex h-3/4 w-[98%] flex-col gap-4 rounded-md border border-gray-b bg-dark-secondary p-4 lg:mt-12 lg:w-[45%]">
           <div className="flex h-fit w-full items-center justify-center text-2xl font-bold tracking-widest text-advent-title">
-            ADVENT CALENDER
+            ADVENT CALENDAR
           </div>
           <div className="grid size-full grid-cols-5 grid-rows-6 gap-2">
-            {gridAreas.map((area, index) => (
+            {gridAreas.map((area: string, index: number) => (
               <div
                 key={index}
-                className={`grid-item relative flex items-center justify-center overflow-hidden rounded-md bg-black`}
+                className={`grid-item relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md bg-black transition-shadow duration-300 ease-in-out hover:shadow-lg`}
                 style={{ gridArea: area }}
+                onClick={() => {
+                  const todaysDay = new Date().getDate();
+                  if (index + 1 === todaysDay) {
+                    redeemAdventPrize();
+                  } else {
+                    toast.error("You can only open today's date");
+                  }
+                }}
               >
                 <div className="absolute right-0 top-0 bg-advent-text-gradient bg-clip-text px-2 py-1 text-sm font-semibold tracking-widest text-transparent">
                   {index + 1}

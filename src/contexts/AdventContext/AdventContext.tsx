@@ -1,18 +1,19 @@
 import React, { createContext, useContext } from "react";
 
 import type { IAdventContextType } from "@/contexts/AdventContext/types";
-
+import { redeemAdventPrize as redeemAdventPrizeDomain } from "@/features/reward/domains";
 const AdventContext = createContext<IAdventContextType | null>(null);
 
 const AdventContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const getAdventData = async () => {
-    return null;
+  const redeemAdventPrize = async () => {
+    const res = await redeemAdventPrizeDomain();
+    return res.data;
   };
 
   return (
     <AdventContext.Provider
       value={{
-        null: null,
+        redeemAdventPrize,
       }}
     >
       {children}
