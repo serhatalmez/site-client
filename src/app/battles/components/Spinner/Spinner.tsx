@@ -182,6 +182,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   ]);
 
   // Generate only items below 10000 ticket range for golden spin
+  // Current implementation has potential bias issues:
   const useGenerateGoldenItems = useMemo(() => {
     if (!currentCrate || !user || !winning_item) return;
 
@@ -190,31 +191,40 @@ const Spinner: React.FC<ISpinnerProps> = ({
       (item) => item.price >= currentCrate.price * 3,
     );
 
+    // Current weight calculation may be skewed
+
+    // Improved implementation with proper weight distribution:
     const items = Array.from({ length: numberOfItems }, (_, i) => {
-      // Generate a deterministic random number for each position
-      // Using the index in the seed ensures different but consistent values
-      const positionSeed = `${seed}-position-${i}`;
+      const positionSeed = `${seed}-position-${i}-${isSolo && Math.random()}`;
       const positionRng = seedrandom(positionSeed);
       const randomNumber = positionRng();
 
-      let cumulativeWeight = 0;
-
-      // Handle winning tile separately to ensure consistency
+      // Handle winning tile case
       if (i === winningTile) {
         return winning_item;
       }
 
-      // Regular item selection with weighted probability
+      // Calculate total weight for normalization
+      const totalWeight = goldenItems.reduce(
+        (sum, item) => sum + (item.ticketEnd - item.ticketStart),
+        0,
+      );
+
+      let cumulativeWeight = 0;
+
+      // Normalize weights to ensure fair distribution
       for (const item of goldenItems) {
-        cumulativeWeight += (item.ticketEnd - item.ticketStart) / totalTickets;
+        const itemWeight = (item.ticketEnd - item.ticketStart) / totalWeight;
+        cumulativeWeight += itemWeight;
 
         if (randomNumber <= cumulativeWeight) {
           return item;
         }
       }
 
-      // Fallback return (shouldn't normally reach here)
-      return currentCrate.skins[0];
+      // Improved fallback: select random item instead of first one
+      const fallbackIndex = Math.floor(randomNumber * goldenItems.length);
+      return goldenItems[fallbackIndex];
     });
 
     return items;

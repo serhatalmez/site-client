@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
@@ -159,7 +160,8 @@ const CaseDetailPage = () => {
               onClick={() => router.push("/cases")}
               className="flex items-center text-white transition hover:text-gold-main"
             >
-              <Icons.LeftArrow className="mr-2 size-4 md:size-5" />
+              {/* <Icons.LeftArrow className="mr-2 size-4 md:size-5" /> */}
+              <ArrowLeft className="mr-2 size-4 md:size-5" />
               Back to Cases
             </button>
             <div className="h-5 border-r border-gray-secondary" />

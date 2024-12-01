@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+import { settings } from "@/utils/settings";
+
 const LogoArea = () => {
   const router = useRouter();
 
@@ -14,7 +16,11 @@ const LogoArea = () => {
       onClick={goToHome}
     >
       <Image
-        src="/assets/v2/logo.svg"
+        src={
+          settings.eventMode !== "xmas"
+            ? "/assets/v2/logo.svg"
+            : "/assets/v2/xmas/xmas-logo.svg"
+        }
         alt="CSGOLD.bet"
         width={190}
         height={40}
