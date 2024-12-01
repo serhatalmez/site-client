@@ -359,7 +359,11 @@ const OpenRewardCase = () => {
                 user={mockUser}
                 currentCrate={state.crate}
                 currentRound={state.currentRound}
-                useRoundElapseTime={10000}
+                useRoundElapsedTime={{
+                  currentRoundDuration: 20000,
+                  currentRoundElapsedTime: 0,
+                  timeUntilNextRound: 0,
+                }}
               />
             </div>
           )}

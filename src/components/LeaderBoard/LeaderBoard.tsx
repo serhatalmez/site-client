@@ -24,7 +24,7 @@ const LeaderBoard = () => {
     isTicketScreen,
     toggleTicketScreen,
     ticketInfo,
-    endDate,
+    leaderboardEndDate,
     isRaffle,
   } = useLeaderboardContext();
   const { isMobile } = useAppContext();
@@ -87,7 +87,7 @@ const LeaderBoard = () => {
           <div className="flex items-center gap-6">
             {!isTicketScreen && !isRaffle && (
               <>
-                <LeaderboardTimer endDate={endDate} />
+                <LeaderboardTimer endDate={leaderboardEndDate} />
                 <Button
                   onClick={() =>
                     toggleModal(EModalType.LEADERBOARD_RULES, "open")
@@ -154,7 +154,10 @@ const LeaderBoard = () => {
                     <Icons.Tickets className="h-11 w-16" />
                   </div>
                 </div>
-                <LeaderboardTimer endDate={endDate} variant="boxed" />
+                <LeaderboardTimer
+                  endDate={leaderboardEndDate}
+                  variant="boxed"
+                />
               </div>
 
               <Modal
@@ -192,7 +195,7 @@ const LeaderBoard = () => {
                       <div className="border-b border-gray-17 pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
-                            Raffle Positon
+                            Raffle Position
                           </p>
                           <p className="font-bold text-white">
                             #

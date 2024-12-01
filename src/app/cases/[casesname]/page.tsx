@@ -282,7 +282,11 @@ const CaseDetailPage = () => {
                   winning_item={userItems[index]}
                   drops={drops[index]}
                   isSolo={true}
-                  // goldenSpin={true}
+                  useRoundElapsedTime={{
+                    currentRoundDuration: 20000,
+                    timeUntilNextRound: 0,
+                    currentRoundElapsedTime: 0,
+                  }}
                 />
               </div>
             ))}
