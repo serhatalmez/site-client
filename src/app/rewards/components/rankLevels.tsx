@@ -28,8 +28,8 @@ const RankLevels: React.FC<RankLevelsProps> = ({
             <Image
               src={`/assets/v2/ICONS/${level}.webp`}
               alt={level}
-              width={52}
-              height={46}
+              width={32}
+              height={32}
               className={`transition-opacity duration-200 ${
                 level === selectedRank.toLowerCase() ? "" : "opacity-50"
               }`}

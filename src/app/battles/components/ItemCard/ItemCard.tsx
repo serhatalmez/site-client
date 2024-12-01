@@ -46,7 +46,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               height={item.name === "GOLD" ? 200 : 64}
             />
             {/* <Icons.LogoGradient className="absolute opacity-25 size-12 text-gold-main" /> */}
-            <Icons.BattleTileIcon className="absolute size-[85px]" />
+            <Icons.BattleTileIcon className="absolute size-[85px] text-black" />
           </div>
           {/* <div className="absolute bottom-0 left-0 flex h-[30px] w-full items-center justify-center text-xs text-primary/60">
             <span>{commafy(item.odds * 100)}% DROP CHANCE</span>

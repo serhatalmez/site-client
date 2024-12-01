@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import type { ICaseSkin, RakeCase } from "@/features/battles/types";
+import { getPriceColor } from "@/utils/priceToColor";
 
 const ASSETS = {
-  RAKEBACK_CASE: "/assets/img/rewards/rakeback-case.png",
+  RAKEBACK_CASE: "/assets/v2/rewards/rakecase.png",
   CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
-    `/assets/img/rewards/${rank.toLowerCase()}-case.png`,
+    `/assets/v2/rewards/${rank.toLowerCase()}.png`,
 };
 
 const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
@@ -28,6 +29,7 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
     imageUrl: `/assets/img/rewards/COINS/${item.id}.webp`,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
+    color: item.color,
   };
 };
 
@@ -44,13 +46,21 @@ const InspectRewardCard = () => {
     if (!modalData?.response?.data) return [];
 
     // Handle rank case
-    if (modalData.rank && modalData.response.data.items) {
+    if (modalData.rank && modalData.response.data) {
+      if (modalData.response.data) {
+        const responseData = modalData.response.data;
+        responseData.items.forEach((item: ICaseSkin) => {
+          item.color = getPriceColor(item.price, responseData.items);
+        });
+      }
       return modalData.response.data.items;
     }
 
-    // Handle rake case - cast to RakeCase to access items
     const rakeCase = modalData.response.data.rakeCase as RakeCase;
     if (rakeCase?.items) {
+      rakeCase.items.forEach((item) => {
+        item.color = getPriceColor(item.price, rakeCase.items);
+      });
       return rakeCase.items.map(formatRakeItem);
     }
 
