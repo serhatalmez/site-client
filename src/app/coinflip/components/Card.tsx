@@ -1,7 +1,7 @@
 import "@/app/coinflip/components/Card.css";
 
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import { LevelArea } from "@/components/LevelArea";
 import { SpriteSheetAnimation } from "@/components/SpriteSheetAnimation";
@@ -43,7 +43,7 @@ const UserCard = ({
           joinCoinflip({ id: coinflip.id, side });
         }
       }}
-      className={`${isUserSide ? "" : "hover:cursor-pointer"} flex h-[169px] w-[130px] flex-col items-center justify-center rounded-[11px] border border-gray-17 ${isUserSide ? "bg-gradient-to-b from-[#0A0A0A] to-dark-main" : "bg-dark-secondary"}`}
+      className={`${isUserSide ? "" : "hover:cursor-pointer"} flex size-full max-h-[206px] max-w-[159px] flex-col items-center justify-center rounded-[11px] border border-gray-17 ${isUserSide ? "bg-gradient-to-b from-[#0A0A0A] to-dark-main" : "bg-dark-secondary"}`}
     >
       {isUserSide ? (
         <div className="relative flex flex-col items-center justify-center">
@@ -55,12 +55,22 @@ const UserCard = ({
               alt="Avatar"
               className={`rounded-full border ${user.side === ECoinflipSide.YELLOW ? "border-gold-main" : "border-white"}`}
             />
-            <div className="absolute -bottom-3 left-1/2 size-5 -translate-x-1/2 rounded-full bg-red-500 shadow-[0_-2px_5px_rgba(8,8,8,0.2)]"></div>
+            <div className="absolute -bottom-3 left-1/2 size-5 -translate-x-1/2 rounded-full shadow-[0_-2px_5px_rgba(8,8,8,0.2)]">
+              <Image
+                src={`${user.side === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
+                width={20}
+                height={20}
+                alt="Side"
+                className="rounded-full"
+              />
+            </div>
           </div>
 
           <div className="mt-2 flex w-full items-center justify-evenly">
             <span className="text-sm font-medium capitalize text-white">
-              {user.displayName}
+              {user.displayName.length > 7
+                ? `${user.displayName.slice(0, 7)}...`
+                : user.displayName}
             </span>
             <LevelArea level={user.level.Level} size={"sm"} />
           </div>
@@ -97,6 +107,10 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     (user) => user.id === coinflip.createdBy,
   );
 
+  const passedTime = useMemo(() => {
+    return getServerTime() - (coinflip.timestampCreatedAt ?? 0) * 1000;
+  }, [coinflip.timestampCreatedAt]);
+
   if (!creatorUser) {
     return;
   }
@@ -109,20 +123,12 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     coinflip.state !== ECoinflipState.PREPARING && Boolean(coinflip.publicSeed);
 
   return (
-    <div>
-      <div
-        className="relative flex h-[205px] w-[330px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md"
-        // style={{
-        //   borderImage: `radial-gradient(ellipse at top, red ${progress}%, transparent ${progress}%) 1`,
-        //   borderWidth: "2px",
-        //   borderStyle: "solid",
-        // }}
-      >
+    <div className="flex justify-center">
+      <div className="relative flex size-full max-h-[250px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
         <div
           className={`relative flex size-full items-center justify-between rounded-xl`}
           style={{ filter: `blur(${blurIntensity}px)` }}
         >
-          {/* UserCards */}
           <UserCard
             coinflip={coinflip}
             side={creatorUser.side}
@@ -144,7 +150,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
         {coinflip.eosBlockId !== null && !isPlaying && (
           <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
-            <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
+            <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
               <span>Awaiting EOS block:</span>
               <span>{coinflip.eosBlockId}</span>
             </div>
@@ -154,11 +160,15 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         {isPlaying && (
           <div className="absolute left-1/2 top-1/2 z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
             <SpriteSheetAnimation
-              frameDuration={30.1652892562}
+              frameDuration={30}
               height={256}
-              location="/assets/v2/coinflip/gold_to_gold_256.png"
-              // location="https://cdn.discordapp.com/attachments/1265632297269329970/1309207410014949396/cf_gold_gold.webp?ex=67420f6a&is=6740bdea&hm=63c94d180b414155f8308ae8ef889b5b94253c9ab966527db43c06c5e78679d4&"
-              startFrame={0}
+              location={
+                coinflip.state !== ECoinflipState.PREPARING &&
+                coinflip.result === ECoinflipSide.YELLOW
+                  ? "/assets/v2/coinflip/white_to_gold_256.png"
+                  : "/assets/v2/coinflip/gold_to_white_256.png"
+              }
+              startFrame={Math.min(Math.floor(passedTime / 30), 90)}
               totalFrames={90}
               width={256}
               isLooping={false}

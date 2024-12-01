@@ -5,6 +5,7 @@ const Sounds = {
   PLINKO_PAYOUT: "plinko/payout.mp3",
   BATTLES_CLICK_SOUND: "battles/battles-click-sound.wav",
   GOLD_BAG: "battles/gold-bag.wav",
+  COINFLIP: "coinflip/coinflip.mp3",
 };
 
 export { Sounds };

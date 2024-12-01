@@ -14,7 +14,7 @@ interface IAffiliate {
   createdAt: Date;
 }
 
-interface IAffilateReferral {
+interface IAffiliateReferral {
   id: string;
   user: {
     id: string;
@@ -26,8 +26,20 @@ interface IAffilateReferral {
   wagered: number;
 }
 
+interface IAffiliateHistory {
+  affiliate: string;
+  wagered: number;
+  earned: number;
+  date: string;
+}
+
 interface IAffiliateChangeCodeForm {
   code: string;
 }
 
-export type { IAffilateReferral, IAffiliate, IAffiliateChangeCodeForm };
+export type {
+  IAffiliate,
+  IAffiliateChangeCodeForm,
+  IAffiliateHistory,
+  IAffiliateReferral,
+};

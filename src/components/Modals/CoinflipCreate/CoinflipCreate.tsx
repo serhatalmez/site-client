@@ -2,10 +2,11 @@
 
 import "@/app/coinflip/coinflip.css";
 
+import Image from "next/image";
+
 import { BetInput } from "@/components/BetInput";
 import { Modal } from "@/components/Modal";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useModalContext } from "@/contexts/ModalContext";
@@ -24,7 +25,7 @@ const CoinflipCreate = () => {
       title={
         <div className="text-lg font-bold text-white">Create Coinflip</div>
       }
-      className="w-full !max-w-[540px] !p-6"
+      className="size-full !max-w-[540px] !p-6"
     >
       <div className="mt-6 w-full">
         <div className="mb-6 h-px w-full bg-gradient-to-r from-gray-light to-transparent"></div>
@@ -43,14 +44,26 @@ const CoinflipCreate = () => {
           className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""} bg-gradient-to-b from-[#0A0A0A] to-dark-main`}
           onClick={() => setSide(ECoinflipSide.YELLOW)}
         >
-          <Icons.Coin className="size-[68.54px]" />
+          <Image
+            src="/assets/v2/coinflip/gold_320.png"
+            width={68.54}
+            height={68.54}
+            alt="Side"
+            className="rounded-full"
+          />
         </div>
 
         <div
           onClick={() => setSide(ECoinflipSide.WHITE)}
           className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.WHITE ? "border border-white" : ""} bg-gradient-to-b from-[#0A0A0A] to-dark-main`}
         >
-          <Icons.Coin className="size-[68.54px]" />
+          <Image
+            src="/assets/v2/coinflip/white_320.png"
+            width={68.54}
+            height={68.54}
+            alt="Side"
+            className="rounded-full"
+          />
         </div>
       </div>
 
