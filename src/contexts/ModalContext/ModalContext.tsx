@@ -111,6 +111,12 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.RAFFLE_RULES]: {
       data: null,
     },
+    [EModalType.KYC_INFO]: {
+      data: null,
+    },
+    [EModalType.VISITOR]: {
+      data: null,
+    },
   });
 
   const toggleModal = useCallback(
@@ -134,14 +140,14 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
         });
       }
     },
-    [openedModals, data],
+    [data, openedModals],
   );
 
   useEffect(() => {
     if (!me?.twoFactorNeeded) return;
 
     toggleModal(EModalType.VERIFY_TWO_FACTOR, "open");
-  }, [me?.twoFactorNeeded, toggleModal]);
+  }, [me?.role, me?.twoFactorNeeded, toggleModal]);
 
   return (
     <ModalContext.Provider

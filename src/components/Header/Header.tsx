@@ -65,13 +65,15 @@ const Header = () => {
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
                 )}
                 onClick={() => {
-                  toggleModal(EModalType.CASHIER, "open", {
-                    type: "DEPOSIT",
-                  });
+                  if (me.role === "UNVERIFIED_USER") {
+                    toggleModal(EModalType.KYC_INFO, "open");
+                  } else {
+                    toggleModal(EModalType.CASHIER, "open", {
+                      type: "DEPOSIT",
+                    });
+                  }
                 }}
-                // variant="outline"
                 variant="secondary"
-                // variant="sprite"
               >
                 <Icons.Coin />
                 <span className="text-primary">
@@ -119,9 +121,13 @@ const Header = () => {
                     variant="deposit"
                     shadows="deposit"
                     onClick={() => {
-                      toggleModal(EModalType.CASHIER, "open", {
-                        type: "DEPOSIT",
-                      });
+                      if (me.role === "UNVERIFIED_USER") {
+                        toggleModal(EModalType.KYC_INFO, "open");
+                      } else {
+                        toggleModal(EModalType.CASHIER, "open", {
+                          type: "DEPOSIT",
+                        });
+                      }
                     }}
                   >
                     <div className="flex items-center gap-1">

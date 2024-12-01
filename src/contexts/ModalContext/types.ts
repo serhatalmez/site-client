@@ -97,6 +97,12 @@ interface IModalData {
   [EModalType.RAFFLE_RULES]: {
     data: null;
   };
+  [EModalType.KYC_INFO]: {
+    data: null;
+  };
+  [EModalType.VISITOR]: {
+    data: null;
+  };
 }
 
 interface EventData {

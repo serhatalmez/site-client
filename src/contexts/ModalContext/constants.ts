@@ -30,6 +30,8 @@ enum EModalType {
   "TIP" = "TIP",
   "LEADERBOARD_RULES" = "LEADERBOARD_RULES",
   "RAFFLE_RULES" = "RAFFLE_RULES",
+  "KYC_INFO" = "KYC_INFO",
+  "VISITOR" = "VISITOR",
 }
 
 export { EModalType };

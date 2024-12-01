@@ -9,6 +9,8 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { Header } from "@/components/Header";
 import { ChatRulesModal } from "@/components/Modals/Chat/ChatRulesModal";
 import { ChatTipModal } from "@/components/Modals/Chat/ChatTip";
+import { KYCInfo } from "@/components/Modals/KYC/KYCInfo";
+import { Visitor } from "@/components/Modals/KYC/Visitor";
 import { Vault } from "@/components/Modals/Vault/Vault";
 import { RestrictionPage } from "@/components/RestrictionPage";
 import { SiteLoader } from "@/components/SiteLoader/";
@@ -18,6 +20,7 @@ import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
 import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
+import { ProfileContextProvider } from "@/contexts/ProfileContext";
 import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
@@ -73,38 +76,42 @@ export default function RootLayout({
                   <VaultContextProvider>
                     <ModalContextProvider>
                       <LeaderboardContextProvider>
-                        <body
-                          className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
-                          data-mode="dark"
-                        >
-                          <RestrictionPage />
-                          <SiteLoader />
-                          <div className="max-w-screen flex">
-                            <Vault />
-                            <AppSidebar />
+                        <ProfileContextProvider>
+                          <body
+                            className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
+                            data-mode="dark"
+                          >
+                            <RestrictionPage />
+                            <SiteLoader />
+                            <div className="max-w-screen flex">
+                              <Vault />
+                              <AppSidebar />
+                              <Visitor />
 
-                            <main className="relative size-full min-h-screen">
-                              <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                                <Header />
-                              </div>
-                              <div className="hide-scrollbar h-screen w-full overflow-auto">
-                                <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
-                                  <Suspense fallback={<div>Loading...</div>}>
-                                    <PageWrapper>{children}</PageWrapper>
-                                  </Suspense>
+                              <main className="relative size-full min-h-screen">
+                                <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                                  <KYCInfo />
+                                  <Header />
                                 </div>
-                              </div>
-                              <Toaster />
-                            </main>
-                            <ChatContextProvider>
-                              <RainContextProvider>
-                                <ChatRulesModal />
-                                <ChatTipModal />
-                                <AppChat />
-                              </RainContextProvider>
-                            </ChatContextProvider>
-                          </div>
-                        </body>
+                                <div className="hide-scrollbar h-screen w-full overflow-auto">
+                                  <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
+                                    <Suspense fallback={<div>Loading...</div>}>
+                                      <PageWrapper>{children}</PageWrapper>
+                                    </Suspense>
+                                  </div>
+                                </div>
+                                <Toaster />
+                              </main>
+                              <ChatContextProvider>
+                                <RainContextProvider>
+                                  <ChatRulesModal />
+                                  <ChatTipModal />
+                                  <AppChat />
+                                </RainContextProvider>
+                              </ChatContextProvider>
+                            </div>
+                          </body>
+                        </ProfileContextProvider>
                       </LeaderboardContextProvider>
                     </ModalContextProvider>
                   </VaultContextProvider>
