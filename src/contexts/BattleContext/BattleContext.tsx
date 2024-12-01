@@ -87,8 +87,8 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     joinBattleDomain(id, seat);
   };
 
-  const callBots = async (id: string) => {
-    callBotsDomain(id);
+  const callBots = async (id: string, seat: number) => {
+    callBotsDomain(id, seat);
   };
 
   const openSoloCase = async (id: number, amount: number) => {
