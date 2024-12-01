@@ -11,7 +11,6 @@ import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import { markAsRead } from "@/features/notification/domain";
-import type { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "../app-sidebar/LogoArea";
@@ -22,7 +21,6 @@ import { Crypto } from "../Modals/Crypto";
 const Header = () => {
   const { setTabVisible, tabVisible, notifications, setNotifications } =
     useNotificationContext();
-  const { setTabVisible, tabVisible } = useNotificationContext();
   const { me, setTabsState, tabsState } = useAppContext();
   const { toggleModal } = useModalContext();
 
