@@ -26,4 +26,8 @@ const gridAreas = [
   "5 / 3 / 7 / 6",
 ];
 
-export { gridAreas };
+const InitialAdventDays = Array.from({ length: 25 }, (_) => ({
+  claimed: false,
+}));
+
+export { gridAreas, InitialAdventDays };
