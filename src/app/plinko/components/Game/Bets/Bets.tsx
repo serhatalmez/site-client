@@ -24,8 +24,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { isSiteLoading } = useAppContext();
   return (
     <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-17 bg-dark-secondary px-3 py-6">
-      <div className="relative flex size-full items-center gap-1">
-        <div className="relative flex h-3/4 w-1/3 items-end gap-1">
+      <div className="relative flex size-full items-center gap-5 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
+        <div className="relative flex h-3/4 w-1/3 items-end gap-1 max-md:h-max max-md:w-full">
           <div className="absolute -top-5 left-0 text-xs text-white">
             Difficulty
           </div>
@@ -35,7 +35,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
               onClick={() => setMode(m)}
               size={"md"}
               className={twMerge(
-                "border border-gray-b text-white",
+                "border border-gray-b text-white max-md:w-full",
                 mode !== m && "bg-dark-secondary",
               )}
               variant={
@@ -51,8 +51,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           ))}
         </div>
 
-        <div className="relative flex h-3/4 w-1/3 items-center justify-center">
-          <div className="relative w-2/5">
+        <div className="relative flex h-3/4 w-1/3 items-center justify-center max-md:w-full max-md:items-start">
+          <div className="relative w-2/5 max-md:w-full">
             <div className="absolute -top-5 left-0 flex gap-2 text-xs text-white">
               <span>Rows</span>
             </div>
@@ -84,8 +84,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             disableExtraButtons
           />
         </div>
-        <div className="relative flex h-3/4 w-1/3 items-center justify-center">
-          <div className="relative w-2/5">
+        <div className="relative flex h-3/4 w-1/3 items-center justify-center max-md:w-full">
+          <div className="relative w-2/5 max-md:w-full">
             <div className="absolute -top-5 flex gap-2 text-xs text-white">
               <span>Social Balls</span>
             </div>

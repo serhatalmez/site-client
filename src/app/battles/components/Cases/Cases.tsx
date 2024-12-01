@@ -14,16 +14,14 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
 
   return (
     <div className="relative flex h-24 w-[50rem] gap-0.5">
-      {selector && (
-        <div
-          className="selector"
-          style={{
-            transform: `translateX(${currentRound < 3 ? (84 + 1) * currentRound : 270}px)`,
-          }}
-        />
-      )}
+      {selector && <div className="selector" />}
       <div className="relative flex w-[352px] items-center overflow-hidden">
-        <div className="absolute flex gap-2">
+        <div
+          className="absolute flex gap-2 transition-all duration-300"
+          style={{
+            transform: `translateX(-${currentRound >= 3 ? 84 * (currentRound - 1) : 0}px)`,
+          }}
+        >
           {cases &&
             cases.map((battleCase, index) => {
               const caseElements = Array.from({

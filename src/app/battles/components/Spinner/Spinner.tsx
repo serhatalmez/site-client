@@ -27,7 +27,7 @@ type ISpinnerProps = {
   battleId?: string;
   currentCrate: ICase;
   currentRound: number;
-  useRoundElapseTime: number;
+  useRoundElapsedTime: TRoundElapsedTime;
   joinPrice?: number;
   useIsEnded?: boolean;
   roundDuration?: number;
@@ -39,6 +39,12 @@ type ISpinnerProps = {
   slots?: number;
   versus?: string;
   isSolo?: boolean;
+};
+
+type TRoundElapsedTime = {
+  timeUntilNextRound: number;
+  currentRoundDuration: number;
+  currentRoundElapsedTime: number;
 };
 
 const activateItems = 15;
@@ -56,7 +62,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   battleId,
   currentCrate,
   currentRound,
-  useRoundElapseTime,
+  useRoundElapsedTime,
   joinPrice,
   goldenSpin,
   useIsEnded,
@@ -128,7 +134,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
   // Generate items for the round
   const useGenerateItems = useMemo(() => {
-    if (currentRound === -1 || !currentCrate || !user || !winning_item) return;
+    if (
+      currentRound === -1 ||
+      !currentCrate ||
+      !user ||
+      !winning_item 
+      ||
+      (currentRound > 0 &&
+        useRoundElapsedTime.timeUntilNextRound <=
+          useRoundElapsedTime.currentRoundDuration - 1000)
+    )
+      return;
 
     // Create a deterministic seed string
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
@@ -230,21 +246,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
     return items;
   }, [battleId, currentCrate, currentRound, seat, user, winning_item]);
 
-  // Calculate the time for spin
-  const useSpinnerElapsedTime = useMemo(() => {
-    if (currentRound === 0) {
-      return Math.max(useRoundElapseTime, 10000);
-    }
-    if (goldenSpin && winning_item) {
-      return winning_item.price >= currentCrate.price * 3
-        ? useRoundElapseTime
-        : useRoundElapseTime - 10000 > 0
-          ? useRoundElapseTime - 10000
-          : 0;
-    }
-    return useRoundElapseTime;
-  }, [winning_item, currentRound, useRoundElapseTime, goldenSpin]);
-
   // RUN SPIN ANIMATION
   useEffect(() => {
     if (
@@ -252,7 +253,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
       seat === null ||
       !winning_item ||
       !user ||
-      currentRound === -1
+      currentRound === -1 ||
+      (currentRound > 0 &&
+        useRoundElapsedTime.timeUntilNextRound <=
+          useRoundElapsedTime.currentRoundDuration - 1000)
     )
       return;
 
@@ -350,7 +354,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   // Set generated items on round start
   useEffect(() => {
     setGeneratedItems(useGenerateItems || []);
-  }, [currentRound, useGenerateItems, useSpinnerElapsedTime]);
+  }, [currentRound, useGenerateItems]);
 
   // Highlight (scale up) & play sound when spinner rolling
   const onUpdate = (latest: { x: number }) => {
@@ -441,7 +445,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         />
       )}
       {/* Animated Spinner element */}
-      <div className="mask-me relative z-10 flex size-full items-center">
+      <div className="relative z-10 flex items-center mask-me size-full">
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
@@ -470,10 +474,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
                     currentTile === index &&
                     transitionGold ? (
                       <div className="relative flex size-[140px] items-center justify-center overflow-hidden">
-                        <div className="gold-spin absolute scale-125"></div>
+                        <div className="absolute scale-125 gold-spin"></div>
                       </div>
                     ) : (
-                      <div className="relative flex h-full items-center justify-center">
+                      <div className="relative flex items-center justify-center h-full">
                         <Image
                           src="/assets/v2/battle/golden_spin.webp"
                           alt="gold"
@@ -489,7 +493,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       </div>
                     )
                   ) : (
-                    <div className="relative flex h-full items-center justify-center">
+                    <div className="relative flex items-center justify-center h-full">
                       {/* Regular item image  */}
                       {item.imageUrl && (
                         <Image
@@ -526,7 +530,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                       {winningItem && index === winningTile && (
                         <motion.div
                           id={`winning-item-${seat}`}
-                          className="absolute z-10 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
+                          className="absolute z-10 flex flex-col items-center justify-center w-full font-bold text-white opacity-0"
                           initial={{ y: 0, opacity: 0 }}
                           animate={{ y: 40, opacity: 1 }}
                         >
@@ -550,7 +554,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
               ))}
           </motion.div>
         )}
-        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent"></div>
+        <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent"></div>
       </div>
       {/* EOS BLOCK PROMPT */}
       {isPreparing && !isSolo && (
@@ -607,7 +611,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       )}
       {/* Solo Case Prompt  */}
       {isSolo && (isPreparing || useIsEnded) && (
-        <div className="absolute flex w-full items-center justify-center">
+        <div className="absolute flex items-center justify-center w-full">
           <Image
             src={currentCrate.imageUrl}
             alt={currentCrate.name}

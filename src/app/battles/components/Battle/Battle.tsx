@@ -240,6 +240,35 @@ const Battle = ({ id }: { id: string }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [battle]);
 
+  const useRoundElapsedTime = useMemo(() => {
+    // Handle invalid inputs
+    if (!useRoundTimings || !elapsedTime()) {
+      return {
+        timeUntilNextRound: 0,
+        currentRoundDuration: 0,
+        currentRoundElapsedTime: 0,
+      };
+    }
+
+    // Get current round timing and previous round timing
+    const currentRoundTiming = useRoundTimings[currentRound] || 0;
+    const previousRoundTiming =
+      currentRound > 0 ? useRoundTimings[currentRound - 1] : 0;
+
+    // Calculate round duration and elapsed time within current round
+    const currentRoundDuration = currentRoundTiming - previousRoundTiming;
+    const currentRoundElapsedTime = elapsedTime() - previousRoundTiming;
+
+    // Calculate time until next round
+    const timeUntilNextRound = Math.max(0, currentRoundTiming - elapsedTime());
+
+    return {
+      timeUntilNextRound,
+      currentRoundDuration,
+      currentRoundElapsedTime,
+    };
+  }, [useRoundTimings, elapsedTime, currentRound]);
+
   const amountWon = (id: string) => {
     if (!battle || !battle.winners) return;
     const amount = battle?.winners.winningTeamUsers.find(
@@ -379,7 +408,7 @@ const Battle = ({ id }: { id: string }) => {
           slots={slots}
           currentCrate={useCurrentCrate || ({} as ICase)}
           joinPrice={battle.joinCost}
-          useRoundElapseTime={0}
+          useRoundElapsedTime={useRoundElapsedTime}
           roundDuration={0}
           drops={useFilledDrops as ICaseSkin[][]}
           currentRound={currentRound}
