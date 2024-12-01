@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -84,6 +85,7 @@ const divided_items = [
 export function AppSidebar() {
   const { tabsState, setTabsState } = useAppContext();
   const { toggleModal } = useModalContext();
+  const pathname = usePathname();
 
   const handleActiveView = (view: string) => {
     setActiveView(view);
@@ -93,8 +95,8 @@ export function AppSidebar() {
   };
   const [activeView, setActiveView] = useState("games");
   useEffect(() => {
-    setActiveURL(window.location.pathname);
-  }, []);
+    setActiveURL(pathname);
+  }, [pathname]);
 
   const [activeURL, setActiveURL] = useState("");
 
