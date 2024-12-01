@@ -1,12 +1,49 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import { Icons } from "@/constants/icons";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 
 import { NotificationCard } from "./NotificationCard/NotificationCard";
 
 const NotificationCenter = () => {
-  const { notifications, tabVisible, setTabVisible } = useNotificationContext();
+  const { notifications, tabVisible, setTabVisible, setPage } =
+    useNotificationContext();
+
+  const observerRef = useRef<HTMLDivElement | null>(null);
+
+  const loadMore = () => {
+    setPage((prev) => prev + 1);
+  };
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && notifications.length > 0) {
+          loadMore();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "40px",
+        threshold: 0.1,
+      },
+    );
+
+    if (observerRef.current) {
+      observer.observe(observerRef.current);
+    }
+
+    return () => {
+      if (observerRef.current) {
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        observer.unobserve(observerRef.current); // Cleanup observer
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [notifications]);
+
   return (
     <>
       {tabVisible && (
@@ -18,7 +55,9 @@ const NotificationCenter = () => {
             </div>
             <div
               className="flex size-6 cursor-pointer items-center justify-center bg-gray-secondary"
-              onClick={() => setTabVisible(false)}
+              onClick={() => {
+                setTabVisible(false);
+              }}
             >
               <div className="flex size-3 items-center justify-center text-white/50">
                 <Icons.Close />
@@ -32,6 +71,8 @@ const NotificationCenter = () => {
                 notification={notification}
               />
             ))}
+
+            <div ref={observerRef} className="observer-div" />
           </div>
         </div>
       )}
