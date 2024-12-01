@@ -9,6 +9,7 @@ import battle_tile_icon from "../assets/icons/battle_tile_icon.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
+import calendar from "../assets/icons/calendar.svg";
 import case_icon from "../assets/icons/case_icon.svg";
 import cases from "../assets/icons/cases.svg";
 import chatToggle from "../assets/icons/chat-toggle.svg";
@@ -113,6 +114,7 @@ const Icons = {
   ThreeDots: three_dots,
   ChatRules: chat_rules,
   RedeemCode: redeem_code,
+  Calendar: calendar,
 };
 
 export { Icons };

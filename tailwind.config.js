@@ -26,6 +26,8 @@ module.exports = {
         "success-toast": "#57f77a",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
+        "advent-text": "#F3DC8C",
+        "advent-title": "#F8D07C",
         transparent: "transparent",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -108,6 +110,10 @@ module.exports = {
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
         "roulette-text-gradient-secondary":
           "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
+        "advent-text-gradient":
+          "linear-gradient(180deg, #DDBF75 0%, #9F672C 100%)",
+        "advent-last-day-text-gradient":
+          "linear-gradient(0deg, #C78835 0%, #E0B563 53.81%, #FDE998 87.5%)",
         "battle-item-card-gradient":
           "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
         indicator:
