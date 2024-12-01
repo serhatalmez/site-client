@@ -12,6 +12,7 @@ import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
+import { markAsRead } from "@/features/notification/domain";
 import type { IGame } from "@/types/games";
 import { commafy } from "@/utils/commafy";
 
@@ -21,7 +22,8 @@ import { Box } from "../Box";
 const Header = () => {
   const [showTopMenu, setShowTopMenu] = useState(false);
   const { me, isMobile } = useAppContext();
-  const { setTabVisible, tabVisible } = useNotificationContext();
+  const { setTabVisible, tabVisible, notifications, setNotifications } =
+    useNotificationContext();
   const { toggleModal } = useModalContext();
 
   const router = useRouter();
@@ -42,6 +44,11 @@ const Header = () => {
       window.open(url, "_self")?.focus();
     }
   };
+
+  const readCount = notifications.reduce(
+    (count, n) => count + (!n.isRead ? 1 : 0),
+    0,
+  );
 
   return (
     <>
@@ -126,15 +133,37 @@ const Header = () => {
             <div className="flex items-center gap-2.5 rounded-md">
               {me ? (
                 <>
-                  <Button
-                    variant="secondary"
-                    className="px-3"
-                    onClick={() => {
-                      setTabVisible(!tabVisible);
-                    }}
-                  >
-                    <Icons.Bell />
-                  </Button>
+                  <div className="relative">
+                    <Button
+                      variant="secondary"
+                      className="relative px-3"
+                      onClick={async () => {
+                        setTabVisible(!tabVisible);
+
+                        const { success } = await markAsRead();
+
+                        if (success) {
+                          setNotifications((prevNotifications) => {
+                            return prevNotifications.map((n) => ({
+                              ...n,
+                              isRead: true,
+                            }));
+                          });
+                        }
+                      }}
+                    >
+                      <div className="relative">
+                        <Icons.Bell />
+                      </div>
+                    </Button>
+                    <div className="absolute right-0 top-0 flex size-4 items-center justify-center text-xs font-bold text-gold-main">
+                      {readCount > 0
+                        ? readCount > 25
+                          ? "25+"
+                          : readCount
+                        : ""}
+                    </div>
+                  </div>
                   <div className="flex w-full items-center justify-between">
                     <div
                       className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"

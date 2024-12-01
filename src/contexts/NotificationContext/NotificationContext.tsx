@@ -7,8 +7,10 @@ import { createContext, useContext, useEffect, useState } from "react";
 import {
   type INotification,
   type INotificationContextProps,
-  NotificationType,
 } from "@/contexts/NotificationContext/types";
+import { getPaginatedNotifications } from "@/features/notification/domain";
+
+import { useSocketContext } from "../SocketContext";
 
 const NotificationContext = createContext<INotificationContextProps | null>(
   null,
@@ -17,31 +19,63 @@ const NotificationContext = createContext<INotificationContextProps | null>(
 const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const { socket } = useSocketContext();
   const [notifications, setNotifications] = useState<INotification[]>([]);
   const [tabVisible, setTabVisible] = useState(false);
+  const [page, setPage] = useState(0);
+  const [emptyRequestsCount, setEmptyRequestsCount] = useState(0);
+  const [hasMoreNotifications, setHasMoreNotifications] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchNotifications = async () => {
+    if (isLoading || !hasMoreNotifications) return;
+
+    setIsLoading(true);
+
+    const { success, data } = await getPaginatedNotifications(page);
+
+    if (success) {
+      if (data.length > 0) {
+        setNotifications((prev) => (page === 1 ? data : [...prev, ...data]));
+        setEmptyRequestsCount(0);
+        setHasMoreNotifications(true);
+      } else {
+        const newEmptyCount = emptyRequestsCount + 1;
+        setEmptyRequestsCount(newEmptyCount);
+        if (newEmptyCount >= 3) {
+          setHasMoreNotifications(false);
+        }
+      }
+    }
+
+    setIsLoading(false);
+  };
+
   useEffect(() => {
-    const fetchData = async () => {
-      // Fetch data from the server
-      // Add example data
-      setNotifications([
-        {
-          id: "1",
-          title: "Default Notification",
-          message: "This is a unread default message",
-          type: NotificationType.DEFAULT,
-          read: false,
-          timestamp: Date.now(),
-        },
+    fetchNotifications();
+  }, [page]);
+
+  useEffect(() => {
+    const handleNewNotification = (notification: INotification) => {
+      setNotifications((prevNotifications) => [
+        ...prevNotifications,
+        notification,
       ]);
     };
 
-    fetchData();
-  }, []);
+    socket.on("user:notify:newNotification", handleNewNotification);
+
+    return () => {
+      socket.off("user:notify:newNotification", handleNewNotification);
+    };
+  }, [socket]);
 
   return (
     <NotificationContext.Provider
       value={{
         notifications,
+        page,
+        setPage,
         setNotifications,
         tabVisible,
         setTabVisible,

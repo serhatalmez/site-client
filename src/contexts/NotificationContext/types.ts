@@ -1,21 +1,18 @@
-interface INotification {
-  id: string;
-  title: string;
-  message: string;
-  type: NotificationType;
-  read: boolean;
-  timestamp: number;
-}
+import type { Dispatch, SetStateAction } from "react";
+
+import type { INotification } from "@/features/notification/types";
 
 enum NotificationType {
-  DEFAULT = "default",
-  DEPOSIT = "deposit",
-  WITHDRAW = "withdraw",
+  SUCCESS = "success",
+  INFO = "info",
+  ERROR = "error",
 }
 
 interface INotificationContextProps {
   notifications: INotification[];
-  setNotifications: (notifications: INotification[]) => void;
+  page: number;
+  setPage: Dispatch<SetStateAction<number>>;
+  setNotifications: Dispatch<SetStateAction<INotification[]>>;
   tabVisible: boolean;
   setTabVisible: (tabVisible: boolean) => void;
 }

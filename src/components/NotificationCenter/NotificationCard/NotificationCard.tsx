@@ -14,13 +14,11 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
 }) => {
   const getColorByType = (type: string) => {
     switch (type) {
-      case "success":
+      case "SUCCESS":
         return "text-green-500";
-      case "error":
+      case "ERROR":
         return "text-red-500";
-      case "warning":
-        return "text-yellow-500";
-      case "info":
+      case "INFO":
         return "text-blue-500";
       default:
         return "text-green-500";
@@ -40,8 +38,8 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
         </div>
       </div>
       <div className="flex w-full flex-col">
-        <div className="text-xs font-bold">{notification.title}</div>
-        <div className="text-xs">{notification.message}</div>
+        <div className="text-xs font-bold">{notification.type}</div>
+        <div className="text-xs">{notification.content}</div>
       </div>
     </div>
   );
