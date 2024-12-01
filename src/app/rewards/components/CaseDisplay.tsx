@@ -34,7 +34,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
         <div className="relative mx-auto w-full max-w-[320px] md:mx-0">
           <div className="relative aspect-[307/194] w-full">
             <Image
-              src={`/assets/img/rewards/${selectedRank}-case.png`}
+              src={`/assets/v2/rewards/${selectedRank}.png`}
               alt={`${selectedRank} Case`}
               fill
               className="object-contain drop-shadow-2xl transition-transform hover:scale-105"

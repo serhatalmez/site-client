@@ -18,14 +18,15 @@ import type {
   RankCaseResponse,
   SoloCase,
 } from "@/features/battles/types";
+import { getPriceColor } from "@/utils/priceToColor";
 
 // Constants
 const ASSETS = {
   DEFAULT_IMAGE: "/assets/img/app/chips-large.png",
-  RAKEBACK_CASE: "/assets/img/rewards/rakeback-case.png",
+  RAKEBACK_CASE: "/assets/v2/rewards/rakecase.png",
   CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
-    `/assets/img/rewards/${rank.toLowerCase()}-case.png`,
+    `/assets/v2/rewards/${rank.toLowerCase()}.png`,
 } as const;
 
 // Types
@@ -68,7 +69,10 @@ const formatItemData = (item: any): ICaseSkin => {
 
 const formatCaseData = (caseData: any): ICase => {
   const items = Array.isArray(caseData.items)
-    ? caseData.items.map(formatItemData)
+    ? caseData.items.map((item: { price: number }) => ({
+        ...formatItemData(item),
+        color: getPriceColor(item.price, caseData.items),
+      }))
     : [];
 
   return {
@@ -96,6 +100,7 @@ const formatRankCaseData = (responseData: RankCaseResponse["data"]): ICase => {
     ticketEnd: item.ticketEnd,
     odds: item.odds,
     rarity: "rare",
+    color: getPriceColor(item.price, items),
   }));
 
   return {

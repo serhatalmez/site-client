@@ -8,6 +8,7 @@ interface IBaseItem {
   imageUrl: string;
   ticketStart: number;
   ticketEnd: number;
+  color?: string;
 }
 
 interface IBaseCase {
@@ -23,7 +24,6 @@ interface IBaseCase {
 interface ICaseSkin extends IBaseItem {
   odds: number;
   rarity: string;
-  color?: string;
 }
 
 interface SoloCase {

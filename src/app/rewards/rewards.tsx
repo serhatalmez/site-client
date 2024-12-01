@@ -187,10 +187,10 @@ const Rewards = () => {
       </div>
     );
   }
-
   return (
     <div className="flex w-full items-center justify-center">
       <div className="main-padding w-full px-4 py-12 md:px-0 md:py-12">
+        {/* VIP Banner Section */}
         <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
           <div className="relative w-full overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800">
             <div className="relative aspect-[1433/220] w-full">
@@ -205,57 +205,39 @@ const Rewards = () => {
             </div>
           </div>
         </div>
-      </div>
-      <div className="h-8" />
-      <RakebackSection
-        handleViewRakeCase={handleInspectRakeCase}
-        handleOpenRakeCase={handleViewRakeCase}
-        value={rakeValue}
-      />
-      <InfoDivider />
 
-      <RankLevels
-        selectedRank={selectedRank}
-        onRankSelect={handleRankSelect}
-        levels={levels}
-      />
-      <div className="h-8" />
+        <div className="h-8" />
 
-      <CaseDisplay
-        selectedRank={selectedRank}
-        currentRank={currentRank}
-        handleViewRankCase={handleViewRankCase}
-        handleInspectRankCase={handleInspectRankCase}
-        isSelectedRankHigher={isSelectedRankHigher}
-        keys={currentRankKeys}
-        allTimeWins={allTimeWins}
-      />
-
-      <div className="mt-5 rounded-lg p-3">
-        <ProgressBar
-          progress={progressRank}
-          currentRank={currentRank}
-          nextRank={nextRank}
+        {/* Rakeback Section */}
+        <RakebackSection
+          handleViewRakeCase={handleInspectRakeCase}
+          handleOpenRakeCase={handleViewRakeCase}
+          value={rakeValue}
         />
+
         <InfoDivider />
 
+        {/* Rank Selection Section */}
         <RankLevels
           selectedRank={selectedRank}
           onRankSelect={handleRankSelect}
           levels={levels}
         />
+
         <div className="h-8" />
 
+        {/* Case Display Section */}
         <CaseDisplay
           selectedRank={selectedRank}
           currentRank={currentRank}
           handleViewRankCase={handleViewRankCase}
+          handleInspectRankCase={handleInspectRankCase}
           isSelectedRankHigher={isSelectedRankHigher}
           keys={currentRankKeys}
           allTimeWins={allTimeWins}
-          handleInspectRankCase={handleInspectRankCase}
         />
 
+        {/* Progress Section */}
         <div className="mt-5 rounded-lg p-3">
           <ProgressBar
             progress={progressRank}
@@ -277,10 +259,10 @@ const Rewards = () => {
           </div>
         </div>
 
+        {/* Creator Program Footer */}
         <CreatorProgramFooter />
       </div>
     </div>
   );
 };
-
 export default Rewards;
