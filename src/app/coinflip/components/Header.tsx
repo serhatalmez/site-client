@@ -15,8 +15,8 @@ const Header = () => {
 
   return (
     <div>
-      <div className="relative flex items-center justify-between pt-8">
-        <div className="relative flex flex-1 items-stretch justify-start gap-10">
+      <div className="relative flex items-center justify-between pt-8 max-[510px]:flex-col max-[510px]:gap-4">
+        <div className="relative flex flex-1 items-stretch justify-start gap-10 max-[510px]:w-full max-[510px]:justify-between">
           <div className="relative flex flex-col items-start justify-between">
             <div className="flex items-center">
               <Icons.Coin className="size-5" />
@@ -51,7 +51,7 @@ const Header = () => {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 max-[510px]:w-full">
           <Button
             variant={isSiteLoading ? "skeleton" : "default"}
             onClick={() => {

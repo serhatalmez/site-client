@@ -2,34 +2,85 @@
 
 import { CoinflipCard } from "@/app/coinflip/components/Card";
 import { Header } from "@/app/coinflip/components/Header";
+import { Button } from "@/components/ui/button";
+import { useAppContext } from "@/contexts/AppContext";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
+import { ECoinflipState } from "@/features/coinflip/constants";
+import { generateSha256Hash } from "@/utils/generateSha256Hash";
 
 const Coinflip = () => {
-  // CT Side (YELLOW) https://csgoempire.com/assets/coin-ct-004-BwH4oBJ8.png
-  // T Side (WHITE) https://csgoempire.com/assets/coin-t-004-CQfOgWbU.png
-  const { activeCoinflips } = useCoinflipContext();
+  const { me } = useAppContext();
+  const { activeCoinflips, setActiveCoinflips } = useCoinflipContext();
+
+  const myGames = activeCoinflips
+    .filter((coinflip) => {
+      const isCreatedByMe =
+        coinflip.createdBy === me?.id ||
+        coinflip.createdBy === generateSha256Hash(me?.id ?? "");
+
+      return isCreatedByMe;
+    })
+    .sort((a, b) => {
+      return b.joinCost - a.joinCost;
+    });
+
+  const otherGames = activeCoinflips
+    .filter((coinflip) => {
+      const isCreatedByMe =
+        coinflip.createdBy === me?.id ||
+        coinflip.createdBy === generateSha256Hash(me?.id ?? "");
+
+      return !isCreatedByMe;
+    })
+    .sort((a, b) => {
+      return b.joinCost - a.joinCost;
+    });
 
   return (
-    <div className="flex w-full flex-col px-4 md:px-8 xl:px-24">
+    <div className="main-padding w-full py-4">
       <Header />
 
       <div className="mt-7">
-        {activeCoinflips.map((coinflip) => (
-          <CoinflipCard coinflip={coinflip} key={coinflip.id} />
-        ))}
+        <div className="flex justify-between">
+          <div className="text-xl font-semibold text-white">My Games</div>
+          <Button
+            variant={"secondary"}
+            className="w-[87px]"
+            onClick={() =>
+              setActiveCoinflips((prev) =>
+                prev.filter((coinflip) => {
+                  const isCreatedByMe =
+                    coinflip.createdBy === me?.id ||
+                    coinflip.createdBy === generateSha256Hash(me?.id ?? "");
+
+                  return !(
+                    coinflip.state === ECoinflipState.FINISHED && isCreatedByMe
+                  );
+                }),
+              )
+            }
+          >
+            Clear All
+          </Button>
+        </div>
+
+        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-xl:grid-cols-2 max-md:grid-cols-1">
+          {myGames.map((coinflip) => (
+            <CoinflipCard coinflip={coinflip} key={coinflip.id} />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-7">
+        <div className="text-xl font-semibold text-white">Open Games</div>
+        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-xl:grid-cols-2 max-md:grid-cols-1">
+          {otherGames.map((coinflip) => (
+            <CoinflipCard coinflip={coinflip} key={coinflip.id} />
+          ))}
+        </div>
       </div>
     </div>
   );
 };
-
-// <SpriteSheetAnimation
-//   frameDuration={20}
-//   height={248}
-//   location="https://csgoempire.com/assets/coin-ct-004-BwH4oBJ8.png"
-//   startFrame={0}
-//   totalFrames={51}
-//   width={248}
-//   isLooping={true}
-// />
 
 export default Coinflip;

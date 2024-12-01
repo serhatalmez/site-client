@@ -117,6 +117,7 @@ const CoinflipContextProvider = ({
         amount,
         setAmount,
         activeCoinflips,
+        setActiveCoinflips,
         createCoinflip,
         getActiveCoinflips,
         getCoinflip,
