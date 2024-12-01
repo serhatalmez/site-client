@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
-import type { IAffilateReferral } from "@/features/affiliates/types";
+import type { IAffiliateReferral } from "@/features/affiliates/types";
 
 import { columns } from "./columns";
 
@@ -10,7 +10,7 @@ const Referrals = () => {
   const { getReferrals } = useAffiliatesContext();
 
   const [loading, setLoading] = useState(true);
-  const [data, setData] = useState<IAffilateReferral[]>([]);
+  const [data, setData] = useState<IAffiliateReferral[]>([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
 

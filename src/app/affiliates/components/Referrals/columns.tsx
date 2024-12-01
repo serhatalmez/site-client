@@ -2,9 +2,9 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import Image from "next/image";
 
-import type { IAffilateReferral } from "@/features/affiliates/types";
+import type { IAffiliateReferral } from "@/features/affiliates/types";
 
-export const columns: ColumnDef<IAffilateReferral>[] = [
+export const columns: ColumnDef<IAffiliateReferral>[] = [
   {
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
