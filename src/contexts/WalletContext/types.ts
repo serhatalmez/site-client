@@ -12,12 +12,14 @@ interface IRequiredWager {
   wagerToWithdraw: number;
 }
 
+import type { SkinsbackGame } from "@/features/skinsback/types";
+
 interface IWalletContextProps {
   methods: IWalletMethods[];
   getCryptoAddressForMethod: (
     method: IWalletMethods,
   ) => Promise<ICryptoAddress>;
-  makeSkinsbackDeposit: () => Promise<{
+  makeSkinsbackDeposit: (game: SkinsbackGame) => Promise<{
     success: boolean;
     data: { url: string };
   }>;

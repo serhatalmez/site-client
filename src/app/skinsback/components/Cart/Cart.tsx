@@ -5,7 +5,7 @@ import "@/app/skinsback/components/Cart/Cart.scss";
 import Image from "next/image";
 import { FaCartArrowDown } from "react-icons/fa";
 
-import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
+import { SkinCard } from "@/app/skinsback/components/Market/SkinCard/SkinCard";
 import { Button } from "@/components/Button";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext/SkinsbackContext";
 

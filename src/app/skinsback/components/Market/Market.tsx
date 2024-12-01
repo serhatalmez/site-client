@@ -1,62 +1,57 @@
-import "@/app/skinsback/components/Market/Market.scss";
-
 import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
 
-import { SkinCard } from "@/app/skinsback/components/Market/SkinCard";
-import { DropDown } from "@/components/DropDown";
+import { SkinCard } from "@/app/skinsback/components/Market/SkinCard/SkinCard";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
-import type { SkinsbackSkin } from "@/features/skinsback/types";
+
+function useDebounce<T>(value: T, delay: number): T {
+  const [debouncedValue, setDebouncedValue] = useState<T>(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+}
 
 const Market = () => {
-  const { skins, addToCart, removeFromCart } = useSkinsbackContext();
+  const {
+    skins,
+    addToCart,
+    removeFromCart,
+    setSearch,
+    setMinPrice,
+    setMaxPrice,
+    setPage,
+    sort,
+    setSort,
+    setGame,
+    game,
+  } = useSkinsbackContext();
   const { isMobile } = useAppContext();
-  const [filteredSkins, setFilteredSkins] = useState<SkinsbackSkin[]>([]);
-  const [displayedSkins, setDisplayedSkins] = useState<SkinsbackSkin[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
   const [nameFilter, setNameFilter] = useState("");
-  const [minPrice, setMinPrice] = useState<number | null>(null);
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [sortOrder, setSortOrder] = useState<"Ascending" | "Descending">(
-    "Descending",
-  );
+  const debouncedSearchTerm = useDebounce(nameFilter, 300);
+
   const [priceRange, setPriceRange] = useState<string>("All");
-  const ITEMS_PER_PAGE = 20;
   const { openedModals, toggleModal } = useModalContext();
 
   const observerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const applyFilters = () => {
-      let filtered = skins;
-
-      if (nameFilter) {
-        filtered = filtered.filter((skin) =>
-          skin.name.toLowerCase().includes(nameFilter.toLowerCase()),
-        );
-      }
-
-      if (minPrice !== null && minPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price >= minPrice);
-      }
-
-      if (maxPrice !== null && maxPrice > 0) {
-        filtered = filtered.filter((skin) => skin.price <= maxPrice);
-      }
-
-      filtered = filtered.sort((a, b) =>
-        sortOrder === "Ascending" ? a.price - b.price : b.price - a.price,
-      );
-
-      setFilteredSkins(filtered);
-      setDisplayedSkins(filtered.slice(0, ITEMS_PER_PAGE));
-    };
-
-    applyFilters();
-  }, [skins, nameFilter, minPrice, maxPrice, sortOrder]);
 
   const handlePriceRange = (range: string) => {
     setPriceRange(range);
@@ -89,28 +84,35 @@ const Market = () => {
         setMinPrice(5);
         setMaxPrice(10);
         break;
-      case "0.50 - 5.00":
-        setMinPrice(0.5);
+      case "0.00 - 5.00":
+        setMinPrice(0);
         setMaxPrice(5);
         break;
     }
   };
 
+  useEffect(() => {
+    if (skins.length === 0 && !game) {
+      setGame("cs2");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [skins, game]);
+
   const loadMore = () => {
-    const nextPage = currentPage + 1;
-    const newSkins = filteredSkins.slice(0, nextPage * ITEMS_PER_PAGE);
-    setDisplayedSkins(newSkins);
-    setCurrentPage(nextPage);
+    setPage((prev) => prev + 1);
   };
+
+  useEffect(() => {
+    if (debouncedSearchTerm) {
+      setSearch(debouncedSearchTerm);
+    }
+  }, [debouncedSearchTerm, setSearch]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (
-          entries[0].isIntersecting &&
-          filteredSkins.length > displayedSkins.length
-        ) {
-          loadMore(); // Load more skins when the bottom of the list is visible
+        if (entries[0].isIntersecting && skins.length > 0) {
+          loadMore();
         }
       },
       {
@@ -131,126 +133,99 @@ const Market = () => {
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayedSkins, filteredSkins]);
+  }, [skins]);
 
   return (
-    <div className="market-container">
+    <div className="relative box-border flex min-h-screen w-full flex-col">
       {isMobile && (
-        <div className="market-mobile-only">
+        <div className="block">
           <div
-            className="cart-button"
+            className="fixed bottom-[10vh] right-0 z-[99999] flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-main p-[10px] text-white"
             onClick={() => toggleModal(EModalType.MOBILECART, "open")}
           >
             <FaCartArrowDown size={20} color="#9999BB" />
           </div>
         </div>
       )}
-      <div className="filter-section">
-        {/* <input
-          type="text"
-          id="search"
-          placeholder="Search for items..."
-          value={nameFilter}
-          onChange={(e) => setNameFilter(e.target.value)}
-        /> */}
-        <div className="input-group gradient-border">
-          <label className="gradient-border">Item Name</label>
+
+      <div className="sticky top-5 z-[100] my-2 flex flex-col items-center justify-center gap-4 align-middle md:flex-row">
+        <div className="gradient-border flex w-full flex-col md:w-3/5">
           <input
             type="text"
+            className="rounded-md border border-white/50 bg-dark-secondary px-3 py-2 text-white/50 focus:outline-none"
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
+            onBlur={(e) => setSearch(e.target.value)}
           />
         </div>
-        {/* <input
-          type="text"
-          className="text-number-input"
-          placeholder=">"
-          value={minPriceText}
-          onChange={(e) => {
-            const amount = e.target.value;
 
-            if (!amount || amount.match(/^[0-9]\d*(\.\d{0,2})?$/)) {
-              setMinPriceText(amount);
-            }
-          }}
-          onBlur={() => {
-            const parsedAmount = parseFloat(minPriceText);
-            setMinPrice(isNaN(parsedAmount) ? 0 : parsedAmount);
-          }}
-        />
-        <input
-          type="text"
-          className="text-number-input"
-          placeholder="<"
-          value={maxPriceText}
-          onChange={(e) => {
-            const amount = e.target.value;
+        <Select
+          onValueChange={(value) => handlePriceRange(value)}
+          defaultValue={priceRange.toString()}
+          value={priceRange.toString()}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="Sort Order" />
+          </SelectTrigger>
+          <SelectContent className="z-[100]">
+            {[
+              "All",
+              "500.00+",
+              "250.00 - 500.00",
+              "100.00 - 250.00",
+              "25.00 - 100.00",
+              "10.00 - 25.00",
+              "5.00 - 10.00",
+              "0.00 - 5.00",
+            ].map((row) => (
+              <SelectItem key={row} value={row.toString()}>
+                {row}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
-            if (!amount || amount.match(/^[0-9]\d*(\.\d{0,2})?$/)) {
-              setMaxPriceText(amount);
-            }
-          }}
-          onBlur={() => {
-            const parsedAmount = parseFloat(maxPriceText);
-            setMaxPrice(isNaN(parsedAmount) ? 0 : parsedAmount);
-          }}
-        /> */}
-        {/* <select
-          value={sortOrder}
-          onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
-        >
-          <option value="asc">Ascending</option>
-          <option value="desc">Descending</option>
-        </select> */}
-        <DropDown
-          options={[
-            "All",
-            "500.00+",
-            "250.00 - 500.00",
-            "100.00 - 250.00",
-            "25.00 - 100.00",
-            "10.00 - 25.00",
-            "5.00 - 10.00",
-            "0.50 - 5.00",
-          ]}
-          placeholder="Price Range"
-          onOptionSelected={handlePriceRange}
-          showChevron
-          className="price-range-dropdown"
-        >
-          {priceRange}
-        </DropDown>
-        <DropDown
-          options={["Ascending", "Descending"]}
-          placeholder="Rows"
-          onOptionSelected={(order) =>
-            setSortOrder(order as "Ascending" | "Descending")
+        <Select
+          onValueChange={(value) =>
+            setSort(value === "Descending" ? "desc" : "asc")
           }
-          showChevron
+          defaultValue={sort === "desc" ? "Descending" : "Ascending"}
+          value={sort === "desc" ? "Descending" : "Ascending"}
         >
-          {sortOrder}
-        </DropDown>
+          <SelectTrigger>
+            <SelectValue placeholder="Sort Order" />
+          </SelectTrigger>
+          <SelectContent className="z-[100]">
+            {["Ascending", "Descending"].map((row) => (
+              <SelectItem key={row} value={row.toString()}>
+                {row}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
 
       {skins.length > 0 ? (
-        <div className="skins-list">
-          {displayedSkins.map((skin) => (
-            <SkinCard
-              key={`${skin.id}${skin.price}${skin.name}`}
-              skin={skin}
-              addToCart={addToCart}
-              removeFromCart={removeFromCart}
-              inCart={false}
-            />
-          ))}
-        </div>
+        <>
+          <div className="mt-7 grid grid-cols-4 justify-center gap-5 max-[1915px]:grid-cols-3 max-md:grid-cols-2">
+            {skins.map((skin) => (
+              <SkinCard
+                key={`${skin.id}${skin.price}${skin.name}`}
+                skin={skin}
+                addToCart={addToCart}
+                removeFromCart={removeFromCart}
+                inCart={false}
+              />
+            ))}
+          </div>
+          <div ref={observerRef} className="h-1" />
+        </>
       ) : (
-        <div>Loading</div>
+        <div className="flex size-full items-center justify-center">
+          Loading
+        </div>
       )}
-
-      {/* Invisible div for triggering the intersection observer */}
-      <div ref={observerRef} className="observer-div" />
     </div>
   );
 };

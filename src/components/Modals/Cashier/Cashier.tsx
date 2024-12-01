@@ -10,8 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+import type { SkinsbackGame } from "@/features/skinsback/types";
 
 import { ProviderCard } from "./Components";
 
@@ -28,6 +30,16 @@ const Cashier = () => {
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
   const [wagerLock, setWagerLock] = useState<boolean>(false);
   const [wagerProgress, setWagerProgress] = useState<number>(0);
+
+  const {
+    setGame,
+    setPage,
+    setSearch,
+    setMaxPrice,
+    setMinPrice,
+    setSort,
+    removeAllFromCart,
+  } = useSkinsbackContext();
 
   useEffect(() => {
     if (data.CASHIER?.type === "WITHDRAW") {
@@ -68,9 +80,18 @@ const Cashier = () => {
   const handleSkinsProvider = async (method: IWalletMethods) => {
     toggleModal(EModalType.CASHIER, "close");
     if (data.CASHIER?.type === "DEPOSIT") {
-      const data = await makeSkinsbackDeposit();
+      const data = await makeSkinsbackDeposit(
+        method.key.toLowerCase() as SkinsbackGame,
+      );
       window.open(data.data.url, "_blank");
     } else {
+      setGame(method.key.toLowerCase() as SkinsbackGame);
+      setPage(1);
+      setSearch(null);
+      setMinPrice(null);
+      setMaxPrice(null);
+      setSort("desc");
+      removeAllFromCart();
       router.push(`/withdraw/skins`);
     }
   };
