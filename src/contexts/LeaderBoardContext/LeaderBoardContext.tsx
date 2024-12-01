@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import React, { createContext, useContext, useState } from "react";
 
@@ -41,8 +43,8 @@ export const LeaderboardContextProvider: React.FC<
   const [loading, setLoading] = useState(true);
   const [isRaffle, setIsRaffle] = useState(false);
   const [isTicketScreen, setIsTicketScreen] = useState(false);
-  const [endDate, setEndDate] = useState<string>("");
-
+  const [raffleEndDate, setRaffleEndDate] = useState("");
+  const [leaderboardEndDate, setLeaderboardEndDate] = useState("");
   const fetchTicketInfo = async () => {
     setLoading(true);
 
@@ -65,7 +67,7 @@ export const LeaderboardContextProvider: React.FC<
 
       if (response.success) {
         setLeaderboard(response.data);
-        setEndDate(response.data.endDate);
+        setLeaderboardEndDate(response.data.endDate);
       } else {
         setLeaderboard(null);
       }
@@ -90,7 +92,7 @@ export const LeaderboardContextProvider: React.FC<
         };
 
         setLeaderboard(formattedResponse);
-        setEndDate(response.data.endDate);
+        setRaffleEndDate(response.data.endDate);
       } else {
         setLeaderboard(null);
       }
@@ -113,7 +115,8 @@ export const LeaderboardContextProvider: React.FC<
     ticketInfo,
     isTicketScreen,
     toggleTicketScreen,
-    endDate,
+    raffleEndDate,
+    leaderboardEndDate,
     fetchRaffleBoard,
   };
 

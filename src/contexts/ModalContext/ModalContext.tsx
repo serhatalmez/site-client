@@ -105,6 +105,12 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.TIP]: {
       data: null,
     },
+    [EModalType.LEADERBOARD_RULES]: {
+      data: null,
+    },
+    [EModalType.RAFFLE_RULES]: {
+      data: null,
+    },
   });
 
   const toggleModal = useCallback(

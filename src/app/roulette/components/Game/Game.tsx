@@ -9,6 +9,7 @@ import { twMerge } from "tailwind-merge";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { numberToBgColor, numberToColor } from "@/utils/numberToColor";
+import { settings } from "@/utils/settings";
 
 const Game = () => {
   const { round, history, startingAt, muted } = useRouletteContext();
@@ -82,7 +83,7 @@ const Game = () => {
   }, [history[0]]);
 
   return (
-    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap">
+    <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
       <div className="flex items-center justify-center overflow-hidden">
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
@@ -107,7 +108,11 @@ const Game = () => {
                       <Image
                         width={48}
                         height={48}
-                        src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                        src={
+                          settings.eventMode === "xmas"
+                            ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
+                            : `/assets/v2/roulette/${numberToColor(number)}.svg`
+                        }
                         alt={`${numberToColor(number)} inner`}
                         className={twMerge(
                           "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
@@ -121,7 +126,11 @@ const Game = () => {
                         <Image
                           width={48}
                           height={48}
-                          src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                          src={
+                            settings.eventMode === "xmas"
+                              ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
+                              : `/assets/v2/roulette/${numberToColor(number)}.svg`
+                          }
                           alt={`${numberToColor(number)} inner`}
                           className={twMerge(
                             "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 scale-150 blur-md transition-all duration-300 ease-in-out",
@@ -141,7 +150,7 @@ const Game = () => {
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
       <div
         className={twMerge(
-          "z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-1/2 w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
+          "z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-[40px] w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
           highlightedTile !== null && "hidden",
         )}
       />

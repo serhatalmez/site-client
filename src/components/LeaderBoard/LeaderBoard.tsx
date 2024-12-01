@@ -9,6 +9,8 @@ import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { Modal } from "../Modal";
 import LeaderboardTimer from "./components/LeaderBoardTimer";
@@ -47,6 +49,7 @@ const LeaderBoard = () => {
     fetchRaffleBoard();
     if (isTicketScreen) toggleTicketScreen();
   };
+  const { toggleModal } = useModalContext();
 
   return (
     <div className="flex w-full justify-center">
@@ -83,26 +86,40 @@ const LeaderBoard = () => {
 
           <div className="flex items-center gap-6">
             {!isTicketScreen && !isRaffle && (
-              <LeaderboardTimer endDate={endDate} />
-            )}
-            {isTicketScreen && (
-              <Button
-                onClick={handleViewLastRaffle}
-                disabled={false}
-                variant={"secondary"}
-              >
-                Raffle Rules
-              </Button>
+              <>
+                <LeaderboardTimer endDate={endDate} />
+                <Button
+                  onClick={() =>
+                    toggleModal(EModalType.LEADERBOARD_RULES, "open")
+                  }
+                  disabled={false}
+                  variant={"secondary"}
+                  className="size-8"
+                >
+                  <Icons.Info className="size-4" />
+                </Button>
+              </>
             )}
 
             {!isRaffle && isTicketScreen && (
-              <Button
-                onClick={handleViewLastRaffle}
-                disabled={false}
-                variant={isRaffle ? "gold" : "default"}
-              >
-                Raffle Prizes
-              </Button>
+              <>
+                <Button
+                  onClick={handleViewLastRaffle}
+                  disabled={false}
+                  variant={isRaffle ? "gold" : "default"}
+                  className="h-8"
+                >
+                  Raffle Prizes
+                </Button>
+                <Button
+                  onClick={() => toggleModal(EModalType.RAFFLE_RULES, "open")}
+                  disabled={false}
+                  variant={"secondary"}
+                  className="size-8"
+                >
+                  <Icons.Info className="size-4" />
+                </Button>
+              </>
             )}
             {isRaffle && (
               <Button
@@ -216,4 +233,4 @@ const LeaderBoard = () => {
   );
 };
 
-export default LeaderBoard;
+export { LeaderBoard };

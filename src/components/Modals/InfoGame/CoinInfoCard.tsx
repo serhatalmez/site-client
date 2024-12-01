@@ -106,4 +106,4 @@ const CoinFlipInfoModal = () => {
   );
 };
 
-export default CoinFlipInfoModal;
+export { CoinFlipInfoModal };

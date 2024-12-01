@@ -1,15 +1,21 @@
+"client";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@radix-ui/react-accordion";
+import { ChevronDown } from "lucide-react";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 
+import { SnowEffect } from "./snow";
 const EventTimer = ({ endDate }: { endDate: string }) => {
   const [timeUnits, setTimeUnits] = React.useState({
     days: "0",
@@ -20,8 +26,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
 
   React.useEffect(() => {
     const updateTimer = () => {
-      const [day, month, year] = endDate.split("/").map(Number);
-      const end = new Date(year, month - 1, day).getTime();
+      const end = new Date(endDate).getTime();
       const now = new Date().getTime();
       const difference = end - now;
 
@@ -50,62 +55,139 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
   }, [endDate]);
 
   return (
-    <div className="relative flex h-[70px] w-[360px] flex-row items-center justify-center gap-10 overflow-hidden rounded">
-      <div className="absolute -top-8 left-14 h-6 w-32 rounded-full blur-lg" />
+    <div className="relative flex w-full flex-row items-center justify-between gap-2 overflow-hidden px-4">
       {Object.entries({
         Days: timeUnits.days,
         Hours: timeUnits.hours,
         Mins: timeUnits.minutes,
-        Secs: timeUnits.seconds,
+        Sec: timeUnits.seconds,
       }).map(([label, value]) => (
         <div
           key={label}
-          className="z-10 flex flex-col items-center rounded-lg bg-dark-secondary p-2"
+          className="flex w-20 flex-col items-center justify-center rounded-lg border border-gray-17 bg-dark-secondary p-3"
         >
-          <span className="text-lg font-semibold text-white">{value}</span>
-          <span className="text-sm font-semibold text-white opacity-50">
-            {label}
-          </span>
+          <span className="text-2xl font-bold text-white">{value}</span>
+          <span className="text-sm text-gray-t">{label}</span>
         </div>
       ))}
     </div>
   );
 };
 
+interface CustomAccordionTriggerProps {
+  children: React.ReactNode;
+  _className?: string;
+  [key: string]: unknown;
+}
+
+const CustomAccordionTrigger = React.forwardRef<
+  HTMLButtonElement,
+  CustomAccordionTriggerProps
+>(({ children, _className, ...props }, ref) => (
+  <AccordionTrigger
+    ref={ref}
+    className="group flex w-full items-center justify-between rounded-lg bg-dark-secondary p-4 text-left hover:bg-gray-17"
+    {...props}
+  >
+    <span className="text-white">{children as React.ReactNode}</span>
+    <ChevronDown className="size-5 text-gold-main transition-transform duration-200 group-data-[state=open]:rotate-180" />
+  </AccordionTrigger>
+));
+
+CustomAccordionTrigger.displayName = "CustomAccordionTrigger";
+
 const Event = () => {
   const { openedModals, toggleModal, data } = useModalContext();
   const eventData = data?.EVENT;
+  const router = useRouter();
+
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!h-[360px] !max-h-[360px] !w-[400px] !max-w-[400px] rounded-lg bg-gray-05 text-white"
+        className="!max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] bg-gray-05 text-white"
         isOpen={openedModals.EVENT === true}
         onClose={() => toggleModal(EModalType.EVENT, "close")}
         showHeader={true}
-        title={eventData?.title || "Event"}
+        title={
+          <div className="relative inline-flex items-center gap-2">
+            <div className="relative">
+              <Icons.Coin className="size-6" />
+              <Icons.SantaHat className="absolute -left-1 -top-2 size-5" />
+            </div>
+            <span className="text-xl font-bold">
+              {eventData?.title || "Lorem ipsum dolor sit amet"}
+            </span>
+          </div>
+        }
       >
-        <div className="flex h-full flex-col">
-          <div className="flex flex-1 flex-col items-center justify-center space-y-4 p-4">
-            <div className="w-full bg-dark-secondary p-4">
-              <p className="text-center text-gray-300">
-                {eventData?.description}
+        <SnowEffect />
+        <div className="flex flex-col space-y-6 p-4">
+          {/* Hero section */}
+
+          <div className="relative overflow-hidden rounded-lg border border-gray-17 bg-dark-secondary">
+            <div className="absolute right-0 top-0">
+              <Icons.Coin className="size-40 opacity-20" />
+              <Icons.Coin className="absolute right-2 top-1/2 size-12 -translate-y-1/2 opacity-80" />
+              <Icons.Coin className="absolute right-16 top-16 size-10 -translate-y-1/2 opacity-60 blur-sm" />
+              <Icons.Coin className="absolute right-28 top-14 size-8 -translate-y-1/2 opacity-30 blur-sm" />
+            </div>
+            <div className="relative z-10 p-6">
+              <h2 className="mb-2 text-3xl font-bold text-white">
+                {eventData?.title || "Lorem ipsum dolor sit amet"}
+              </h2>
+              <p className="text-lg leading-relaxed text-gray-t">
+                {eventData?.description ||
+                  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod."}
               </p>
             </div>
-            <Accordion type="single" collapsible className="w-full">
-              {eventData?.items &&
-                Object.entries(eventData.items).map(([title, description]) => (
-                  <AccordionItem key={title} value={title}>
-                    <AccordionTrigger className="text-gold-main">
-                      {title}
-                    </AccordionTrigger>
-                    <AccordionContent>{description}</AccordionContent>
-                  </AccordionItem>
-                ))}
-            </Accordion>
-            <div className="flex items-center justify-center">
-              <EventTimer endDate={eventData?.endDate || "31/12/2024"} />
-            </div>
           </div>
+          {eventData?.endDate && <EventTimer endDate={eventData.endDate} />}
+
+          {/* Accordion section */}
+          <div className="px-4">
+            <Accordion
+              type="single"
+              collapsible
+              className="flex flex-col space-y-2"
+            >
+              {eventData?.items
+                ? Object.entries(eventData.items).map(
+                    ([title, description]) => (
+                      <AccordionItem
+                        key={title}
+                        value={title}
+                        className="rounded-lg border-none"
+                      >
+                        <CustomAccordionTrigger>{title}</CustomAccordionTrigger>
+                        <AccordionContent className="bg-gray-05 px-4 py-3 text-gray-300">
+                          {description}
+                        </AccordionContent>
+                      </AccordionItem>
+                    ),
+                  )
+                : ["Prize Pool", "How to Participate", "Rules"].map((title) => (
+                    <AccordionItem
+                      key={title}
+                      value={title}
+                      className="rounded-lg border-none"
+                    >
+                      <CustomAccordionTrigger>{title}</CustomAccordionTrigger>
+                      <AccordionContent className="bg-gray-05 px-4 py-3 text-gray-300">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+            </Accordion>
+          </div>
+          <Button
+            variant="default"
+            onClick={async () => {
+              router.push(eventData?.link || "/");
+              toggleModal(EModalType.EVENT, "close");
+            }}
+          >
+            Go to {eventData?.title}
+          </Button>
         </div>
       </Modal>
     </div>

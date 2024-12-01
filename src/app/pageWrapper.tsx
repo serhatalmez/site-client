@@ -1,8 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+
+import { settings } from "@/utils/settings";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
@@ -14,9 +17,19 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       transition={{ duration: 0.3 }}
       exit={{ opacity: 0 }}
       key={pathname}
-      className="flex w-full justify-center"
+      className="relative flex w-full justify-center"
     >
       {children}
+
+      {settings.eventMode === "xmas" && (
+        <Image
+          src="/assets/v2/xmas/xmas-bg.webp"
+          width={1920}
+          height={1080}
+          className="absolute -z-10 object-cover opacity-50"
+          alt="xmas-bg"
+        />
+      )}
     </motion.div>
   );
 };

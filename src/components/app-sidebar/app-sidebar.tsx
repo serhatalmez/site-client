@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
+import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
@@ -78,15 +78,25 @@ export function AppSidebar() {
   const { tabsState, setTabsState } = useAppContext();
   const { toggleModal } = useModalContext();
 
+  const handleActiveView = (view: string) => {
+    setActiveView(view);
+    if (view === "games") return;
+    fetchRaffleBoard();
+    fetchRegularLeaderboard();
+  };
   const [activeView, setActiveView] = useState("games");
+  useEffect(() => {
+    setActiveURL(window.location.pathname);
+  }, []);
 
   const [activeURL, setActiveURL] = useState("");
 
-  const pathname = usePathname();
-
-  useEffect(() => {
-    setActiveURL(pathname);
-  }, [pathname]);
+  const {
+    raffleEndDate,
+    leaderboardEndDate,
+    fetchRaffleBoard,
+    fetchRegularLeaderboard,
+  } = useLeaderboardContext();
 
   const handleSidebarChange = (state: boolean) => {
     setTabsState("sidebar", state);
@@ -119,7 +129,7 @@ export function AppSidebar() {
               )}
               variant={activeView === "games" ? "sprite" : "secondary"}
               size="sm"
-              onClick={() => setActiveView("games")}
+              onClick={() => handleActiveView("games")}
             >
               Games
             </Button>
@@ -132,7 +142,7 @@ export function AppSidebar() {
               )}
               variant={activeView === "events" ? "sprite" : "secondary"}
               size="sm"
-              onClick={() => setActiveView("events")}
+              onClick={() => handleActiveView("events")}
             >
               Events
             </Button>
@@ -191,42 +201,61 @@ export function AppSidebar() {
                       eventdata={{
                         title: "Goldrush",
                         description: "Figma designer is stupid as fuck",
-                        endDate: "31/12/2024",
+                        endDate: "2024-11-31T23:59:59Z",
                         items: {
                           "Gold Nugget":
                             "Win $20,000 if you're the first to reach level 100.",
                         },
+                        link: "/",
                       }}
                     />
                     <EventCard
                       eventdata={{
-                        title: "Treasure Hunt",
-                        description:
-                          "Find hidden treasures and win big rewards",
-                        endDate: "30/11/2024",
+                        title: "Weekly Leaderboard",
+                        description: "Bet and win to climb the leaderboard",
+                        endDate: leaderboardEndDate,
                         items: {
-                          "What is Treasure Hunt?":
-                            "An adventurous event where users search for hidden treasures",
-                          "How to participate":
-                            "Follow the clues and complete tasks to find treasures",
-                          Rewards:
-                            "Exclusive items and bonuses for top treasure hunters",
+                          Prize:
+                            "Win a share of $10,000 in the weekly leaderboard.",
+                          Rules: "You must be KYC verified to participate.",
                         },
+                        link: "/leaderboard",
                       }}
                     />
                     <EventCard
                       eventdata={{
-                        title: "Winter Wonderland",
-                        description:
-                          "Celebrate the winter season with special events",
-                        endDate: "15/01/2025",
+                        title: "Weekly Raffle",
+                        description: "Bet and win tickets to the raffle",
+                        endDate: raffleEndDate,
                         items: {
-                          "What is Winter Wonderland?":
-                            "A festive event with winter-themed activities and rewards",
-                          "How to participate":
-                            "Join daily challenges and collect winter tokens",
-                          Rewards: "Exclusive winter-themed items and bonuses",
+                          Prize: "Win a share of $10,000 in the weekly raffle.",
+                          Rules: "You must be KYC verified to participate.",
                         },
+                        link: "/leaderboard",
+                      }}
+                    />
+
+                    {/*                 TITTLE christmas event:
+    weekly 15k coins leaderboard 
+    advent calendar 
+    Christmas Inspired cases
+                    snowball raffle leaderboard 5k weekly */}
+                    <EventCard
+                      eventdata={{
+                        title: "Christmas Event",
+                        description: "Celebrate Christmas with us",
+                        endDate: "2024-12-31T23:59:59Z",
+                        items: {
+                          "15k Coins Leaderboard":
+                            "Win a share of 15,000 coins in the weekly leaderboard.",
+                          "Advent Calendar":
+                            "Open a door in the advent calendar every day to win prizes.",
+                          "Christmas Inspired Cases":
+                            "Open cases with Christmas themes.",
+                          "Snowball Raffle Leaderboard":
+                            "Win a share of 5,000 coins in the weekly raffle.",
+                        },
+                        link: "/leaderboard",
                       }}
                     />
                   </SidebarMenuItem>

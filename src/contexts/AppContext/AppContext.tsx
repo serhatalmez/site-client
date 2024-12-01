@@ -112,11 +112,11 @@ const AppContextProvider = ({
   const playSound = useCallback(
     (sound: keyof typeof Sounds) => {
       if (!sounds[sound]) return;
-
       const audio = new Audio(sounds[sound].src); // Create a new Audio instance
+      audio.volume = volume;
       audio.play(); // Play new instance
     },
-    [sounds],
+    [sounds, volume],
   );
 
   const setTabsStateLocal = (tab: ClosableTabs, state: boolean) => {
