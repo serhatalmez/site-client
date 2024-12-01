@@ -44,6 +44,7 @@ interface IProfileContextType {
   kycStatus: IKYCStatus | null;
   fetchTransactions: () => Promise<void>;
   getSumsubToken: (level: EKYCLevel) => Promise<string>;
+  setAgreedToTerms: () => Promise<boolean>;
 }
 
 export type {

@@ -1,3 +1,4 @@
+"use client";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 import type {
@@ -9,6 +10,7 @@ import type {
 import { useSocketContext } from "@/contexts/SocketContext";
 import type { EKYCLevel } from "@/features/profile/constants";
 import {
+  acceptTerms,
   getCashierTransactions,
   getGameTransactions,
   getKYCStatus as getKYCStatusDomain,
@@ -52,6 +54,15 @@ const ProfileContextProvider = ({
     const response = (await getKYCStatusDomain()).data;
 
     setKycStatus(response.data);
+  };
+
+  const setAgreedToTerms = async (): Promise<boolean> => {
+    try {
+      await acceptTerms();
+      return true;
+    } catch {
+      return false;
+    }
   };
 
   useEffect(() => {
@@ -111,6 +122,7 @@ const ProfileContextProvider = ({
         fetchTransactions,
         getSumsubToken,
         kycStatus,
+        setAgreedToTerms,
       }}
     >
       {children}

@@ -2,6 +2,8 @@ import type { LevelInfo } from "@/types/Level";
 
 enum EUserRoles {
   USER = "USER",
+  VISITOR = "VISITOR",
+  UNVERIFIED = "UNVERIFIED_USER",
   MODERATOR = "MODERATOR",
   ADMINISTRATOR = "ADMINISTRATOR",
   OWNER = "OWNER",
@@ -79,12 +81,20 @@ type IMinUser = Pick<
   | "currentLevel"
 >;
 
+interface IKYCInfo {
+  firstName: string;
+  lastName: string;
+  email: string;
+  dob: string;
+}
+
 export { EUserRoles };
 
 export type {
   ICashier,
   ICryptoModal,
   IEnableTwoFactor,
+  IKYCInfo,
   IMinUser,
   IReedemCodeForm,
   ISetSettings,

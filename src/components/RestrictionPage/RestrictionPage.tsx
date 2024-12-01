@@ -5,6 +5,8 @@ import "@/components/RestrictionPage/RestrictionPage.scss";
 import { useEffect, useState } from "react";
 
 import { useAppContext } from "@/contexts/AppContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { Button } from "../Button";
 
@@ -14,10 +16,13 @@ const RestrictionPage = () => {
   const [isRestricted, setIsRestricted] = useState(false); // TODO: Implement restriction logic
 
   const [banText, setBanText] = useState("");
-
+  const { toggleModal } = useModalContext();
   useEffect(() => {
     if (!isSiteLoading) {
       if (me) {
+        if (me?.role == "VISITOR") {
+          toggleModal(EModalType.VISITOR, "open");
+        }
         if (me.generalRestriction && me.generalRestriction.isRestricted) {
           setIsRestricted(true);
           if (me.generalRestriction.expiresAt) {

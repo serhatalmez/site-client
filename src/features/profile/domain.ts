@@ -7,6 +7,7 @@ import type {
 import type { EKYCLevel } from "@/features/profile/constants";
 import type { APIResponse } from "@/types/api";
 
+import type { IKYCInfo } from "../user/types";
 import type { IKYCStatus } from "./types";
 
 const getGameTransactions = async () => {
@@ -35,10 +36,20 @@ const getKYCStatus = async () => {
   return api.get<APIResponse<IKYCStatus>>("/user/kyc-status");
 };
 
+const setKycInfo = async (data: IKYCInfo) => {
+  return api.post<APIResponse<boolean>>("/user/kyc/set-kyc-info", data);
+};
+
+const acceptTerms = async () => {
+  return api.post<APIResponse<boolean>>("/user/accept-terms");
+};
+
 export {
+  acceptTerms,
   getCashierTransactions,
   getGameTransactions,
   getKYCStatus,
   getStatistics,
   getSumsubToken,
+  setKycInfo,
 };
