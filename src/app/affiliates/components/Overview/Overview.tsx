@@ -12,7 +12,7 @@ import { useAppContext } from "@/contexts/AppContext";
 
 const Overview = () => {
   const { me } = useAppContext();
-  const { affiliate, claimAffiliate, changeAffiliateCode } =
+  const { affiliate, claimAffiliate, changeAffiliateCode, setStart, setEnd } =
     useAffiliatesContext();
   const [setCode, setSetCode] = useState("");
   const [selectedTab, setSelectedTab] = useState("all_time");
@@ -22,6 +22,10 @@ const Overview = () => {
 
   const onSubmit = () => {
     changeAffiliateCode(setCode);
+  };
+
+  const getFormattedDate = (date: Date) => {
+    return date.toISOString().split("T")[0];
   };
 
   return (
@@ -242,7 +246,12 @@ const Overview = () => {
             className="h-7 w-24 text-xs"
             variant={selectedTab === "all_time" ? "default" : "secondary"}
             size={"sm"}
-            onClick={() => setSelectedTab("all_time")}
+            onClick={() => {
+              setStart("2020-1-1");
+              setEnd("2100-1-1");
+
+              setSelectedTab("all_time");
+            }}
           >
             All Time
           </Button>
@@ -250,7 +259,15 @@ const Overview = () => {
             className="h-7 w-24 text-xs"
             variant={selectedTab === "past_month" ? "default" : "secondary"}
             size={"sm"}
-            onClick={() => setSelectedTab("past_month")}
+            onClick={() => {
+              const pastMonthStart = new Date();
+              pastMonthStart.setMonth(pastMonthStart.getMonth() - 1);
+              setStart(getFormattedDate(pastMonthStart));
+
+              setEnd(getFormattedDate(new Date()));
+
+              setSelectedTab("past_month");
+            }}
           >
             Past Month
           </Button>
@@ -258,7 +275,15 @@ const Overview = () => {
             className="h-7 w-24 text-xs"
             variant={selectedTab === "past_week" ? "default" : "secondary"}
             size={"sm"}
-            onClick={() => setSelectedTab("past_week")}
+            onClick={() => {
+              const pastWeekStart = new Date();
+              pastWeekStart.setDate(new Date().getDate() - 7);
+              setStart(getFormattedDate(pastWeekStart));
+
+              setEnd(getFormattedDate(new Date()));
+
+              setSelectedTab("past_week");
+            }}
           >
             Past Week
           </Button>

@@ -5,56 +5,37 @@ import {
   LineElement,
   PointElement,
 } from "chart.js";
+import { useEffect, useState } from "react";
 import { Line } from "react-chartjs-2";
 
+import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { useAppContext } from "@/contexts/AppContext";
+import { getHistory } from "@/features/affiliates/domain";
+import type { IAffiliateHistory } from "@/features/affiliates/types";
 
 Chart.register(LinearScale, CategoryScale, PointElement, LineElement);
 
 const Stats = () => {
   const { fontFamily } = useAppContext();
-  const labels = [
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9",
-    "10",
-    "11",
-    "12",
-    "13",
-    "14",
-    "15",
-    "16",
-    "17",
-    "18",
-    "19",
-    "20",
-    "21",
-    "22",
-    "23",
-    "24",
-    "25",
-    "26",
-    "27",
-    "28",
-    "29",
-    "30",
-  ];
+  const { start, end } = useAffiliatesContext();
+  const [history, setHistory] = useState<IAffiliateHistory[]>([]);
+
+  useEffect(() => {
+    const fetch = async () => {
+      const { data } = await getHistory(start, end);
+      setHistory(data);
+    };
+
+    fetch();
+  }, [start, end]);
+
+  const labels = [history.map((h) => h.date)];
   const data = {
     labels,
     datasets: [
       {
-        data: [
-          0, 100, 300, 200, 600, 400, 500, 700, 800, 900, 1000, 1100, 400, 500,
-          700, 800, 900, 333, 555, 400, 500, 700, 800, 900, 666, 1100, 400, 500,
-          700, 0,
-        ],
-        fill: true,
+        data: [history.map((h) => h.wagered)],
+        fill: false,
         borderColor: "#F6C358",
         borderWidth: 1.5,
         borderDash: [4, 4],
@@ -68,6 +49,7 @@ const Stats = () => {
 
   const options = {
     responsive: true,
+    type: "line",
     scales: {
       x: {
         ticks: {

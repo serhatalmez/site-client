@@ -9,7 +9,7 @@ import { useAppContext } from "@/contexts/AppContext";
 import {
   changeAffiliateCode as changeAffiliateCodeDomain,
   claimAffiliate as claimAffiliateDomain,
-  getMyAffilate,
+  getMyAffiliate,
   getReferrals as getReferralsDomain,
 } from "@/features/affiliates/domain";
 import type { IAffiliate } from "@/features/affiliates/types";
@@ -26,11 +26,13 @@ const AffiliatesContextProvider = ({
   const [affiliate, setAffiliate] = useState<IAffiliate | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedTab, setSelectedTab] = useState("overview");
+  const [start, setStart] = useState("2020-1-1");
+  const [end, setEnd] = useState("2100-1-1");
 
   useEffect(() => {
     if (!me) return;
 
-    getMyAffilate().then((res) => {
+    getMyAffiliate().then((res) => {
       setAffiliate(res.data);
       setLoading(false);
     });
@@ -64,6 +66,10 @@ const AffiliatesContextProvider = ({
         selectedTab,
         setSelectedTab,
         getReferrals,
+        start,
+        setStart,
+        end,
+        setEnd,
       }}
     >
       {children}
