@@ -26,7 +26,7 @@ const RankLevels: React.FC<RankLevelsProps> = ({
             }`}
           >
             <Image
-              src={`/assets/img/rewards/${level}.png`}
+              src={`/assets/v2/ICONS/${level}.webp`}
               alt={level}
               width={52}
               height={46}

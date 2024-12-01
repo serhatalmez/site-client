@@ -181,7 +181,7 @@ const XPBreakdown = () => {
                   <div className="flex items-center gap-2 px-4">
                     <span>
                       <Image
-                        src={`/assets/img/levels/${item.rank.toLowerCase()}.png`}
+                        src={`/assets/v2/ICONS/${item.rank.toLowerCase()}.webp`}
                         alt={item.rank}
                         width={20}
                         height={20}

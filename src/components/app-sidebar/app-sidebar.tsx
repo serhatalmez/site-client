@@ -25,6 +25,7 @@ import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
 import { RedeemAffiliate } from "../Modals/RedeemAffiliate";
+import { SelfBan } from "../Modals/SelfBan";
 import { XPBreakdown } from "../Modals/XPBreakdown";
 import { Button } from "../ui/button";
 import { EventCard } from "../ui/eventCard";
@@ -101,6 +102,7 @@ export function AppSidebar() {
       <Event /> {/* Add the Event modal here */}
       <RedeemAffiliate /> {/* Add the RedeemAffiliate modal here */}
       <XPBreakdown /> {/* Add the XPBreakdown modal here */}
+      <SelfBan /> {/* Add the SelfBan modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"

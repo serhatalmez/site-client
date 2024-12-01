@@ -57,7 +57,7 @@ const Overview = () => {
                 <div className="text-sm text-white/50">Rank</div>
                 <div className="flex gap-1">
                   <Image
-                    src={`/assets/img/levels/${me.currentLevel.Tier.toLowerCase()}.png`}
+                    src={`/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
                     alt=""
                     width={20}
                     height={20}
