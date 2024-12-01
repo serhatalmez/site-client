@@ -28,6 +28,8 @@ enum EModalType {
   "PLINKO_INFO" = "PLINKO_INFO",
   "CHAT_RULES_INFO" = "CHAT_RULES_INFO",
   "TIP" = "TIP",
+  "LEADERBOARD_RULES" = "LEADERBOARD_RULES",
+  "RAFFLE_RULES" = "RAFFLE_RULES",
 }
 
 export { EModalType };

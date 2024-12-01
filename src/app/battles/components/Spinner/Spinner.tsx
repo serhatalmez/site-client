@@ -89,7 +89,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   chipsSound.volume = 0.1;
 
   let joinBattle: (arg0: string, arg1: number) => Promise<any>;
-  let callBots: (arg0: string) => Promise<any>;
+  let callBots: (arg0: string, arg1: number) => Promise<any>;
 
   // WHY ?
   if (type !== "normal") {
@@ -106,7 +106,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
 
     if (isSelf) {
-      callBots(battleId ?? "").finally(() => {
+      callBots(battleId ?? "", seat).finally(() => {
         setTimeout(() => {
           setJoinLoading(false);
         }, 800);
@@ -385,6 +385,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     return wonacc;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, user]);
+
   // Modify the rendering logic to always show items in solo mode
   // const shouldShowItems = useMemo(() => {
   //   return isSolo || (!isPreparing && user);
@@ -572,7 +573,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                 className="w-[96px] font-semibold uppercase"
                 loading={joinLoading}
               >
-                {isSelf ? "Call Bots" : "Join"}
+                {isSelf ? "Call bot" : "Join"}
               </Button>
             </div>
           )}

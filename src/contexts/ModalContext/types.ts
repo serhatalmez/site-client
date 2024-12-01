@@ -91,12 +91,19 @@ interface IModalData {
   [EModalType.TIP]: {
     data: null;
   };
+  [EModalType.LEADERBOARD_RULES]: {
+    data: null;
+  };
+  [EModalType.RAFFLE_RULES]: {
+    data: null;
+  };
 }
 
 interface EventData {
   title: string;
   description: string;
   endDate: string;
+  link: string;
   items: { [key: string]: string };
 }
 

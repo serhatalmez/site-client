@@ -11,8 +11,7 @@ interface EventCardProps {
 }
 
 const calculateTimeLeft = (endDate: string) => {
-  const [day, month, year] = endDate.split("/").map(Number);
-  const end = new Date(year, month - 1, day).getTime();
+  const end = new Date(endDate).getTime();
   const now = new Date().getTime();
   const difference = end - now;
 
@@ -50,7 +49,10 @@ const EventCard = ({ eventdata }: EventCardProps) => {
     <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-black/40 p-2">
       <div>
         <div className="flex items-center gap-2">
-          <Icons.Coin className="size-3 shrink-0 text-yellow-500" />
+          <div className="relative">
+            <Icons.Coin className="size-4 shrink-0 text-yellow-500" />
+            <Icons.SantaHat className="absolute -left-1 -top-1.5 size-3.5 text-red-500" />
+          </div>
           <h3 className="truncate text-xs font-semibold text-white">
             {eventdata.title}
           </h3>
@@ -62,13 +64,15 @@ const EventCard = ({ eventdata }: EventCardProps) => {
       </div>
 
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-[10px] text-white">
-          <Icons.Clock className="size-3 shrink-0" />
-          <span>
-            {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
-            {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
-          </span>
-        </div>
+        {eventdata.endDate && (
+          <div className="flex items-center gap-2 text-[10px] text-white">
+            <Icons.Clock className="size-3 shrink-0" />
+            <span>
+              {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
+              {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
+            </span>
+          </div>
+        )}
         <Button
           variant="default"
           className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"
