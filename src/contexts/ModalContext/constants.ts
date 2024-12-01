@@ -32,6 +32,7 @@ enum EModalType {
   "RAFFLE_RULES" = "RAFFLE_RULES",
   "KYC_INFO" = "KYC_INFO",
   "VISITOR" = "VISITOR",
+  "XP_BREAKDOWN" = "XP_BREAKDOWN",
 }
 
 export { EModalType };

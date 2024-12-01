@@ -53,7 +53,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               </h2>
               <div className="relative h-7 w-8">
                 <Image
-                  src={`/assets/img/rewards/${selectedRank.toLowerCase()}.png`}
+                  src={`/assets/v2/ICONS/${selectedRank.toLowerCase()}.webp`}
                   alt="badge"
                   fill
                   className="object-contain"

@@ -103,6 +103,9 @@ interface IModalData {
   [EModalType.VISITOR]: {
     data: null;
   };
+  [EModalType.XP_BREAKDOWN]: {
+    data: null;
+  };
 }
 
 interface EventData {

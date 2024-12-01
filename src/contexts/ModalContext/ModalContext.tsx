@@ -22,12 +22,12 @@ const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { me } = useAppContext();
 
-  const initalOpenedModals = Object.fromEntries(
+  const initialOpenedModals = Object.fromEntries(
     Object.values(EModalType).map((key) => [key, false]),
   ) as Record<EModalType, boolean>;
 
   const [openedModals, setOpenedModals] =
-    useState<Record<EModalType, boolean>>(initalOpenedModals);
+    useState<Record<EModalType, boolean>>(initialOpenedModals);
 
   const [data, setData] = useState<IModalData>({
     [EModalType.REDEEM_AFFILIATE]: {
@@ -117,6 +117,9 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
     [EModalType.VISITOR]: {
       data: null,
     },
+    [EModalType.XP_BREAKDOWN]: {
+      data: null,
+    },
   });
 
   const toggleModal = useCallback(
@@ -127,7 +130,7 @@ const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
       const state =
         action === "open" ? true : action === "close" ? false : !currentModal;
 
-      // setOpenedModals({ ...initalOpenedModals, [key]: state });
+      // setOpenedModals({ ...initialOpenedModals, [key]: state });
       setOpenedModals((prev) => ({
         ...prev,
         [key]: state,

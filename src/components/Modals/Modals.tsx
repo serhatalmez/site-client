@@ -21,12 +21,11 @@
 // import { MobileCart } from "./MobileCart";
 // import { OpenRewardCase } from "./OpenRewardCase";
 import { Event } from "./Event";
-import { SelfBan } from "./SelfBan";
 import { ShareBattle } from "./ShareBattle";
 const Modals = () => {
   return (
     <>
-      <SelfBan />
+      {/* <SelfBan /> */}
       <ShareBattle />
       {/* <ManualWithdraw />
       <InfoBattle />

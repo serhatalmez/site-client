@@ -57,7 +57,7 @@ const Overview = () => {
                 <div className="text-sm text-white/50">Rank</div>
                 <div className="flex gap-1">
                   <Image
-                    src={`/assets/img/levels/${me.currentLevel.Tier.toLowerCase()}.png`}
+                    src={`/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
                     alt=""
                     width={20}
                     height={20}
@@ -68,10 +68,18 @@ const Overview = () => {
                 </div>
               </div>
               <div className="ml-2 flex h-10 w-full flex-col justify-between gap-1">
-                <div className="flex items-center gap-1 text-sm text-white/50">
-                  <span>Progress</span>
-                  <span className="text-xs text-white">
-                    ({me.xp}/{me.nextLevel.XP} xp)
+                <div className="flex w-full items-center justify-between text-sm text-white/50">
+                  <div className="flex items-center gap-1">
+                    <span>Progress</span>
+                    <span className="text-xs text-white">
+                      ({me.xp}/{me.nextLevel.XP} xp)
+                    </span>
+                  </div>
+                  <span
+                    className="cursor-pointer text-xs text-gold-main"
+                    onClick={() => toggleModal(EModalType.XP_BREAKDOWN, "open")}
+                  >
+                    XP Breakdown
                   </span>
                 </div>
                 <div className="h-2 w-full rounded-md bg-white/20">

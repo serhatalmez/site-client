@@ -16,7 +16,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
     <div className="flex w-full items-center justify-between">
       <div className="size-10 shrink-0 md:size-12">
         <Image
-          src={`/assets/img/rewards/${currentRank.toLowerCase()}.png`}
+          src={`/assets/v2/ICONS/${currentRank.toLowerCase()}.webp`}
           alt={currentRank}
           width={42}
           height={42}
@@ -42,7 +42,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
 
       <div className="size-10 shrink-0 md:size-12">
         <Image
-          src={`/assets/img/rewards/${nextRank.toLowerCase()}.png`}
+          src={`/assets/v2/ICONS/${nextRank.toLowerCase()}.webp`}
           alt={nextRank}
           width={42}
           height={42}
