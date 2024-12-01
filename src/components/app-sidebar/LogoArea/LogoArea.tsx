@@ -19,7 +19,7 @@ const LogoArea = () => {
         src={
           settings.eventMode !== "xmas"
             ? "/assets/v2/logo.svg"
-            : "/assets/v2/xmas/xmas-logo.svg"
+            : "/assets/v2/xmas/xmas-logo-v2.svg"
         }
         alt="CSGOLD.bet"
         width={190}
