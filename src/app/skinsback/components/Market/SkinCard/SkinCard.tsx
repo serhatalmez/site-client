@@ -31,7 +31,7 @@ const SkinCard = ({
 
   if (inCart) {
     return (
-      <div className="relative mb-2 flex h-[75px] items-center justify-between overflow-hidden rounded-lg bg-dark-secondary p-3">
+      <div className="relative mb-2 flex h-[75px] items-center justify-between overflow-hidden rounded-lg border-solid border-white/50 bg-dark-secondary p-3">
         <div className="flex w-[100px] items-center justify-center">
           <Image
             height={

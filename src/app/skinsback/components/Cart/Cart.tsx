@@ -1,12 +1,10 @@
 "use client";
 
-import "@/app/skinsback/components/Cart/Cart.scss";
-
-import Image from "next/image";
 import { FaCartArrowDown } from "react-icons/fa";
 
 import { SkinCard } from "@/app/skinsback/components/Market/SkinCard/SkinCard";
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext/SkinsbackContext";
 
 const Cart = () => {
@@ -20,31 +18,29 @@ const Cart = () => {
   } = useSkinsbackContext();
 
   return (
-    <div className="cart-container">
-      <div className="cart-header">
-        <div className="cart">
-          <FaCartArrowDown style={{ scale: 1.25 }} />
-          <span style={{ marginLeft: "10px" }}>CART</span>
+    <div className="sticky top-5 m-5 flex h-full w-[400px] flex-col items-center rounded-[10px] bg-dark-secondary">
+      <div className="relative flex w-full items-center justify-between p-[10px]">
+        <div className="flex items-center justify-between text-white/50">
+          <FaCartArrowDown />
+          <span className="ml-1">Cart</span>
         </div>
-        <div className="total-price">
-          <Image
-            src="/assets/img/app/coin.svg"
-            alt="Chips"
-            width={16}
-            height={16}
-            style={{ marginRight: 5 }}
-          />
+        <div className="flex items-center gap-1 text-center font-bold text-gold-main">
+          <Icons.Coin />
           {(cart.totalPrice > 0 ? cart.totalPrice : 0).toFixed(2)}
         </div>
       </div>
 
-      <div className="separator" />
+      <div className="my-2 h-px w-full rounded-[4px] bg-gradient-to-r from-gray-light to-transparent"></div>
 
-      <Button className="cart-button" onClick={removeAllFromCart}>
+      <Button
+        variant={"secondary"}
+        className="mb-[10px] w-[90%]"
+        onClick={removeAllFromCart}
+      >
         DESELECT ALL ITEMS
       </Button>
 
-      <div style={{ width: "90%" }}>
+      <div className="w-[90%]">
         {cart.skins.map((skin) => (
           <div key={skin.id}>
             <SkinCard
@@ -58,39 +54,12 @@ const Cart = () => {
         ))}
       </div>
 
-      <Button className="cart-button" type="primary" onClick={makeWithdraw}>
-        {isLoading ? (
-          <svg
-            version="1.1"
-            id="L9"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 100 100"
-            enableBackground="new 0 0 0 0"
-            style={{
-              width: "20px",
-              height: "20px",
-            }}
-          >
-            <path
-              fill="#1D1D30"
-              stroke="#1D1D30"
-              strokeWidth="10"
-              d="M73,50c0-12.7-10.3-23-23-23S27,37.3,27,50 M30.9,50c0-10.5,8.5-19.1,19.1-19.1S69.1,39.5,69.1,50"
-            >
-              <animateTransform
-                attributeName="transform"
-                attributeType="XML"
-                type="rotate"
-                dur="1s"
-                from="0 50 50"
-                to="360 50 50"
-                repeatCount="indefinite"
-              />
-            </path>
-          </svg>
-        ) : (
-          "WITHDRAW SELECTED SKINS"
-        )}
+      <Button
+        className="mb-[10px] w-[90%]"
+        onClick={makeWithdraw}
+        loading={isLoading}
+      >
+        WITHDRAW SELECTED SKINS
       </Button>
     </div>
   );

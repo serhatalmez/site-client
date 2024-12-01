@@ -1,3 +1,5 @@
+/* eslint-disable tailwindcss/classnames-order */
+/* eslint-disable prettier/prettier */
 import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
 
@@ -148,7 +150,7 @@ const Market = () => {
         </div>
       )}
 
-      <div className="sticky top-5 z-[100] my-2 flex flex-col items-center justify-center gap-4 align-middle md:flex-row">
+      <div className="sticky top-5 z-50 my-2 flex flex-col items-center justify-center gap-4 align-middle md:flex-row">
         <div className="gradient-border flex w-full flex-col md:w-3/5">
           <input
             type="text"
