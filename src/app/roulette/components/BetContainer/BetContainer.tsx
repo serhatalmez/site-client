@@ -17,6 +17,7 @@ import {
 } from "@/contexts/RouletteContext/types";
 import { generateSha256Hash } from "@/utils/generateSha256Hash";
 import { numberToColor } from "@/utils/numberToColor";
+import { settings } from "@/utils/settings";
 
 const BetContainer = () => {
   const { me, isMobile, isSiteLoading } = useAppContext();
@@ -76,7 +77,7 @@ const BetContainer = () => {
             >
               <Button
                 onClick={() => placeBet(color)}
-                className="z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4 max-md:h-[133px] max-md:w-full max-md:flex-col max-md:py-5"
+                className="relative z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4 max-md:h-[133px] max-md:w-full max-md:flex-col max-md:py-5"
                 variant={
                   isSiteLoading
                     ? "skeleton"
@@ -95,13 +96,28 @@ const BetContainer = () => {
                         | "black-card",
                     })}
               >
+                {settings.eventMode === "xmas" && (
+                  <div className="absolute -top-3.5 flex w-full items-center justify-center">
+                    <Image
+                      src="/assets/v2/xmas/snow-center.webp"
+                      alt="snow"
+                      width={32}
+                      height={32}
+                      className="z-10 mr-8 w-full max-w-52 self-center justify-self-center"
+                    />
+                  </div>
+                )}
                 {!isSiteLoading && (
                   <>
                     <div className="flex items-center justify-center gap-4 text-base max-md:flex-col">
                       <Image
                         width={32}
                         height={32}
-                        src={`/assets/v2/roulette/${color.toLowerCase()}.svg`}
+                        src={
+                          settings.eventMode === "xmas"
+                            ? `/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
+                            : `/assets/v2/roulette/${color.toLowerCase()}.svg`
+                        }
                         alt={`${color} icon`}
                       />
                       <span>Place Bet</span>

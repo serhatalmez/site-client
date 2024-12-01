@@ -14,6 +14,7 @@ import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { settings } from "@/utils/settings";
 
 const Header = () => {
   const { isMobile, getServerTime, isSiteLoading } = useAppContext();
@@ -82,7 +83,11 @@ const Header = () => {
                     width={isMobile ? 10 : 16}
                     height={isMobile ? 10 : 16}
                     className="inner-image-roulette"
-                    src={`/assets/v2/roulette/${rollToColor(entry).toLowerCase()}.svg`}
+                    src={
+                      settings.eventMode === "xmas"
+                        ? `/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
+                        : `/assets/v2/roulette/${rollToColor(entry).toLowerCase()}.svg`
+                    }
                     alt={`${rollToColor(entry)} circle`}
                   />
                 </motion.div>
@@ -132,7 +137,11 @@ const Header = () => {
                   <Image
                     width={12}
                     height={12}
-                    src={`/assets/v2/roulette/${color.toLocaleLowerCase()}-counter.svg`}
+                    src={
+                      settings.eventMode === "xmas"
+                        ? `/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
+                        : `/assets/v2/roulette/${color.toLowerCase()}-counter.svg`
+                    }
                     alt={`${color.toLocaleLowerCase()} count`}
                     className="h-[20px]"
                   />

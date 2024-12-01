@@ -9,6 +9,7 @@ import { twMerge } from "tailwind-merge";
 import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { numberToBgColor, numberToColor } from "@/utils/numberToColor";
+import { settings } from "@/utils/settings";
 
 const Game = () => {
   const { round, history, startingAt, muted } = useRouletteContext();
@@ -107,7 +108,11 @@ const Game = () => {
                       <Image
                         width={48}
                         height={48}
-                        src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                        src={
+                          settings.eventMode === "xmas"
+                            ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
+                            : `/assets/v2/roulette/${numberToColor(number)}.svg`
+                        }
                         alt={`${numberToColor(number)} inner`}
                         className={twMerge(
                           "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
@@ -121,7 +126,11 @@ const Game = () => {
                         <Image
                           width={48}
                           height={48}
-                          src={`/assets/v2/roulette/${numberToColor(number)}.svg`}
+                          src={
+                            settings.eventMode === "xmas"
+                              ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
+                              : `/assets/v2/roulette/${numberToColor(number)}.svg`
+                          }
                           alt={`${numberToColor(number)} inner`}
                           className={twMerge(
                             "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 scale-150 blur-md transition-all duration-300 ease-in-out",

@@ -81,8 +81,8 @@ const AffiliatesPage = () => {
                     Getting Started
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6">
+                <div className="flex items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
                     <div className="text-primary">Step 1</div>
                     <div className="font-bold text-white">
                       Create An Account
@@ -93,7 +93,7 @@ const AffiliatesPage = () => {
                       ultrices nunc. Phasellus quis nibh magna
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6">
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
                     <div className="text-primary">Step 2</div>
                     <div className="font-bold text-white">Share Your Code</div>
                     <div className="text-white/50">
@@ -102,7 +102,7 @@ const AffiliatesPage = () => {
                       ultrices nunc. Phasellus quis nibh magna
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6">
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
                     <div className="text-primary">Step 2</div>
                     <div className="font-bold text-white">Earn & Cash Out </div>
                     <div className="text-white/50">
@@ -122,7 +122,7 @@ const AffiliatesPage = () => {
                     Affiliate Rewards
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-5">
+                <div className="grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1">
                   {TierList.map((tier, i) => (
                     <div
                       key={i}
