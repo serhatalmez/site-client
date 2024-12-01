@@ -140,7 +140,7 @@ const LeaderBoard = () => {
           {isTicketScreen ? (
             <div className="relative mb-8">
               <Image
-                src="/assets/img/raffle/bk.png"
+                src="/assets/v2/artworks/ticket_case.png"
                 alt="BK"
                 width={434}
                 height={534}
@@ -150,8 +150,8 @@ const LeaderBoard = () => {
               <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
                   <Button onClick={handleShowTicketInfo}>Raffle Info</Button>
-                  <div className="absolute -right-8 -top-6 z-10">
-                    <Icons.Tickets className="h-11 w-16" />
+                  <div className="absolute -right-4 -top-3 z-10">
+                    <Icons.snowball className="size-6" />
                   </div>
                 </div>
                 <LeaderboardTimer endDate={endDate} variant="boxed" />

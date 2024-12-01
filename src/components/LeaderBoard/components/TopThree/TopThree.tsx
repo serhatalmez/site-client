@@ -143,7 +143,7 @@ const TopThreeNormal = () => {
               <LoadingWrapper loading={loading}>
                 <div className="flex h-[250px] items-end">
                   <Image
-                    src={`/assets/img/leaderboard/${position}.webp`}
+                    src={`/assets/v2/lb/${position}.webp`}
                     alt={`Position ${position} background`}
                     width={
                       orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
@@ -260,8 +260,8 @@ const TopThreeRaffle = () => {
                     </div>
                     <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs leading-tight text-white/50">
-                          Tickets
+                        <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
+                          <Icons.snowball /> SnowBalls
                         </span>
                         <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                         <div className="flex items-center gap-2">
@@ -280,7 +280,7 @@ const TopThreeRaffle = () => {
               {/* Podium Image */}
               <div className="flex h-[250px] items-end">
                 <Image
-                  src={`/assets/img/leaderboard/${position}.webp`}
+                  src={`/assets/v2/lb/${position}.webp`}
                   alt={`Position ${position} background`}
                   width={orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208}
                   height={orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192}
