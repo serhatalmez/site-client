@@ -82,6 +82,40 @@ const Game = () => {
     }
   }, [history[0]]);
 
+  type SnowConfig = [number, "left" | "top" | "right"];
+
+  const RandomSnow = ({ number }: { number: number }) => {
+    const positions = {
+      left: { top: "-4px", left: "-4px" },
+      top: { top: "-8px", left: "8px" },
+      right: { top: "-8px", right: "-6px" },
+    };
+
+    const configs: SnowConfig[] = [
+      [3.5, "left"],
+      [2, "top"],
+      [1.5, "right"],
+    ];
+
+    const snowType = configs.find(([mod]) => number % mod === 0);
+
+    return (
+      <>
+        {settings.eventMode === "xmas" && snowType && (
+          <Image
+            key={snowType[1]}
+            src={`/assets/v2/xmas/snow_${snowType[1]}_sm.webp`}
+            alt="snow"
+            width={16}
+            height={16}
+            className={`absolute ${snowType[1] === "top" ? "w-24" : "w-8"} h-8`}
+            style={positions[snowType[1]]}
+          />
+        )}
+      </>
+    );
+  };
+
   return (
     <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
       <div className="flex items-center justify-center overflow-hidden">
@@ -137,6 +171,42 @@ const Game = () => {
                           )}
                         />
                       )}
+
+                      <RandomSnow number={number} />
+                      {/* {
+                        settings.eventMode ===  "xmas" && number % 5 === 0  && (
+                          <Image
+                            src={`/assets/v2/xmas/snow_left_sm.webp`}
+                            alt="snow"
+                            width={16}
+                            height={16}
+                            className="absolute w-8 h-8 -top-1 -left-1"
+                          />
+                        )
+                      }
+                      {
+                        settings.eventMode ===  "xmas" && number % 2 === 0  && (
+                          <Image
+                            src={`/assets/v2/xmas/snow_top_sm.webp`}
+                            alt="snow"
+                            width={16}
+                            height={16}
+                            className="absolute w-24 h-8 -top-2 left-3"
+                          />
+                        )
+                      }
+
+                      {
+                        settings.eventMode ===  "xmas" && number % 7 === 0  && (
+                          <Image
+                            src={`/assets/v2/xmas/snow_right_sm.webp`}
+                            alt="snow"
+                            width={16}
+                            height={16}
+                            className="absolute w-24 h-8 -right-3 -top-2"
+                          />
+                        )
+                      } */}
                     </>
                   )}
                 </div>
