@@ -6,7 +6,7 @@ import "@/app/battles/components/mask-image.css";
 // import "@/app/battles/components/Game/Game.scss";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
@@ -36,7 +36,7 @@ const Game = ({
   drops,
   roundDuration,
   currentRound,
-  useRoundElapseTime,
+  useRoundElapsedTime,
   goldenSpin,
   eosBlockId,
   amountWon,
@@ -52,6 +52,10 @@ const Game = ({
     setSelectedVersus,
   } = useBattleContext();
   const router = useRouter();
+
+  const [countdown, setCountdown] = useState(
+    useRoundElapsedTime.timeUntilNextRound / 1000,
+  );
 
   const userItems = useMemo(() => {
     const currentRoundDrops: ICaseSkin[] = [];
@@ -98,6 +102,36 @@ const Game = ({
 
     router.push("/battles/create");
   };
+
+  useEffect(() => {
+    // Reset countdown when timeUntilNextRound changes
+    setCountdown(useRoundElapsedTime.timeUntilNextRound / 1000);
+
+    // Only start countdown if we're within the 8.5 second window
+    if (
+      currentRound >= 0 &&
+      useRoundElapsedTime.timeUntilNextRound <=
+        useRoundElapsedTime.currentRoundDuration - 1000 &&
+      !useIsEnded
+    ) {
+      const timer = setInterval(() => {
+        setCountdown((prevCount) => {
+          if (prevCount <= 0) {
+            clearInterval(timer);
+            return 0;
+          }
+          return Math.max(0, prevCount - 0.1); // Update every 100ms for smoother countdown
+        });
+      }, 100);
+
+      return () => clearInterval(timer);
+    }
+  }, [
+    useRoundElapsedTime.timeUntilNextRound,
+    useIsEnded,
+    currentRound,
+    useRoundElapsedTime.currentRoundDuration,
+  ]);
 
   // const useTieBreakerUsers = useMemo(() => {
   //  const amountTiles = 50;
@@ -188,7 +222,7 @@ const Game = ({
                 currentRound={currentRound}
                 joinPrice={joinPrice}
                 useIsEnded={useIsEnded}
-                useRoundElapseTime={useRoundElapseTime}
+                useRoundElapsedTime={useRoundElapsedTime}
                 roundDuration={roundDuration}
                 winning_item={userItems[reorderedIndex]}
                 goldenSpin={goldenSpin}
@@ -230,13 +264,24 @@ const Game = ({
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
           </div>
         </div>
       )}
+      {useRoundElapsedTime.timeUntilNextRound <=
+        useRoundElapsedTime.currentRoundDuration - 1000 &&
+        !useIsEnded &&
+        currentRound > 0 && (
+          <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
+            <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
+              <span>Next round in:</span>
+              <span className="tabular-nums">{countdown.toFixed(2)}s</span>
+            </div>
+          </div>
+        )}
     </div>
   );
 };
@@ -251,7 +296,7 @@ interface IGameProps {
   joinPrice: number;
   useIsEnded: boolean;
   drops: ICaseSkin[][];
-  useRoundElapseTime: number;
+  useRoundElapsedTime: TRoundElapsedTime;
   roundDuration: number;
   currentRound: any;
   goldenSpin: boolean;
@@ -259,5 +304,11 @@ interface IGameProps {
   amountWon: (id: string) => number | undefined;
   versus: string;
 }
+
+type TRoundElapsedTime = {
+  timeUntilNextRound: number;
+  currentRoundDuration: number;
+  currentRoundElapsedTime: number;
+};
 
 export { Game };

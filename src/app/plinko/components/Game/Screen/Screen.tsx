@@ -52,6 +52,7 @@ const Screen = () => {
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
   const previousBetRef = useRef<IBetResponse | null>(null);
+  const { isMobile } = useAppContext();
 
   useEffect(() => {
     const width = window.innerWidth;
@@ -429,12 +430,12 @@ const Screen = () => {
           className={twMerge(
             "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
-            tabsState.plinkoHistory && "w-2/3",
+            tabsState.plinkoHistory && !isMobile && "w-2/3",
           )}
         >
           {!isSiteLoading && (
             <>
-              <div className="absolute right-0 top-0 flex-col items-end p-3">
+              <div className="items-en absolute right-0 top-0 flex-col p-3">
                 {userHistory.map((round, index) => {
                   const texture = createPayoutTexture(
                     round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
@@ -492,18 +493,19 @@ const Screen = () => {
             </>
           )}
         </div>
-
-        <div
-          className={twMerge(
-            "relative flex h-full overflow-hidden rounded-xl bg-dark-secondary transition-all duration-500",
-            tabsState.plinkoHistory
-              ? "w-1/3 border border-gray-17 p-2"
-              : "w-0 border-transparent",
-            isSiteLoading && "animate-pulse !bg-skeleton-gray",
-          )}
-        >
-          {!isSiteLoading && <History />}
-        </div>
+        {!isMobile && (
+          <div
+            className={twMerge(
+              "relative flex h-full overflow-hidden rounded-xl bg-dark-secondary transition-all duration-500",
+              tabsState.plinkoHistory
+                ? "w-1/3 border border-gray-17 p-2"
+                : "w-0 border-transparent",
+              isSiteLoading && "animate-pulse !bg-skeleton-gray",
+            )}
+          >
+            {!isSiteLoading && <History />}
+          </div>
+        )}
       </div>
       <Bets placeBet={placeBet} />
     </div>

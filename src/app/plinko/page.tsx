@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 
 import { Game } from "@/app/plinko/components/Game";
-import { History } from "@/app/plinko/components/History";
 import { PlinkoInfoModal } from "@/components/Modals/InfoGame/PlinkoInfoCard";
 import { useAppContext } from "@/contexts/AppContext";
 import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
@@ -25,11 +24,11 @@ const Plinko = () => {
         <Game />
       </div>
 
-      {isMobile && (
+      {/* {isMobile && (
         <div className="history">
           <History />
         </div>
-      )}
+      )} */}
     </PlinkoContextProvider>
   );
 };
