@@ -124,6 +124,10 @@ input[type="number"] {
   display: none;
 }
 
+.scroll-fix {
+  height: calc(100vh - 61px);
+}
+
 .loader {
   width: 24px;
   height: 24px;
