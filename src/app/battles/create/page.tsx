@@ -4,7 +4,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -25,10 +25,12 @@ import {
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
+import { getCases } from "@/features/battles/domain";
 import type { ICase } from "@/features/battles/types";
 
 const CreateBattle = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const {
     selectedCases,
     setSelectedCases,
@@ -166,11 +168,42 @@ const CreateBattle = () => {
     e.preventDefault();
     setDraggedCase(null);
   };
-
   useEffect(() => {
-    return () => {
-      setSelectedCases([]);
+    const configKey = searchParams.get("config");
+    if (!configKey) return;
+    const storedConfig = sessionStorage.getItem(configKey);
+    if (!storedConfig) return;
+
+    const battleConfig = JSON.parse(storedConfig);
+
+    setSelectedMode(battleConfig.mode);
+    setSelectedVersus(battleConfig.playerMode);
+    setIsPrivate(battleConfig.isPrivate);
+    setGoldenSpin(battleConfig.goldenSpin);
+
+    const setupCases = async () => {
+      const availableCases = await getCases();
+      const configuredCases = battleConfig.cases
+        .map((configCase: { id: number; amount: number }) => {
+          const matchingCase = availableCases.data.find(
+            (c) => c.id === configCase.id,
+          );
+          if (matchingCase) {
+            return {
+              ...matchingCase,
+              amount: configCase.amount || 1,
+            };
+          }
+          return null;
+        })
+        .filter(Boolean);
+
+      setSelectedCases(configuredCases);
     };
+
+    setupCases();
+
+    sessionStorage.removeItem(configKey);
   }, []);
 
   return (

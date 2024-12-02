@@ -13,16 +13,7 @@ import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
-import type {
-  EBattleMode,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
-import type {
-  IBattleUser,
-  ICase,
-  ICaseSkin,
-  ICreateBattleCase,
-} from "@/features/battles/types";
+import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 
 const Game = ({
   id,
@@ -76,31 +67,25 @@ const Game = ({
   ) as IBattleUser[];
 
   const handleCreateSame = async () => {
+    // Get current battle configuration
     const currentGame = await getBattle(id);
-    const casesToAdd = [] as ICreateBattleCase[];
-    (currentGame?.cases as ICreateBattleCase[]).forEach(
-      (c: ICreateBattleCase) => {
-        casesToAdd.push({
-          id: c.id,
-          amount: c.amount ?? 1, // Provide a default value for amount
-        });
-      },
-    );
+    if (!currentGame) {
+      throw new Error("Could not fetch battle details");
+    }
 
-    const cases = await getCases();
-    casesToAdd.forEach((item) => {
-      const caseIndex = cases.findIndex((c) => c.id === item.id);
-      if (caseIndex !== -1) {
-        cases[caseIndex].amount = item.amount;
-      }
-    });
+    const storageKey = `recreate_battle_${id}`;
 
-    setIsPrivate(currentGame?.isPrivate as boolean);
-    setSelectedMode(currentGame?.mode as EBattleMode);
-    setSelectedVersus(currentGame?.playerMode as EBattlePlayerMode);
-    setSelectedCases(cases);
+    const battleConfig = {
+      cases: currentGame.cases,
+      isPrivate: currentGame.isPrivate,
+      mode: currentGame.mode,
+      playerMode: currentGame.playerMode,
+      goldenSpin: currentGame.isGoldenSpin,
+    };
 
-    router.push("/battles/create");
+    sessionStorage.setItem(storageKey, JSON.stringify(battleConfig));
+
+    router.push(`/battles/create?config=${storageKey}`);
   };
 
   useEffect(() => {
