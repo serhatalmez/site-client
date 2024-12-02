@@ -283,7 +283,7 @@ const CaseDetailPage = () => {
                   drops={drops[index]}
                   isSolo={true}
                   useRoundElapsedTime={{
-                    currentRoundDuration: 20000,
+                    currentRoundDuration: 10000,
                     timeUntilNextRound: 0,
                     currentRoundElapsedTime: 0,
                   }}

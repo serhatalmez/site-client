@@ -360,7 +360,7 @@ const OpenRewardCase = () => {
                 currentCrate={state.crate}
                 currentRound={state.currentRound}
                 useRoundElapsedTime={{
-                  currentRoundDuration: 20000,
+                  currentRoundDuration: 10000,
                   currentRoundElapsedTime: 0,
                   timeUntilNextRound: 0,
                 }}
