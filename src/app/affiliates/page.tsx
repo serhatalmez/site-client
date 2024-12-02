@@ -166,13 +166,6 @@ const AffiliatesPage = () => {
                             {tier.minimumReferrals} Minimum Referrals
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 text-primary">
-                          <Icons.Checkbox />
-                          <div className="text-sm text-white">
-                            {tier.minimumActiveReferrals} Minimum Active
-                            Referrals
-                          </div>
-                        </div>
                       </div>
                     </div>
                   ))}
