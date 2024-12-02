@@ -58,22 +58,27 @@ const Battle = ({ id }: { id: string }) => {
   const useFilledDrops = useMemo(() => {
     if (!battle) return null;
 
-    const finalDrops = battle.users.map((user) => {
-      const userDrops = user.drops.map((dropId) => {
-        for (const currentCase of battle.cases) {
-          const foundItem = currentCase.skins.find(
-            (item) => item.id === (dropId as unknown as number),
-          );
-          if (foundItem) {
-            foundItem.color = getPriceColor(foundItem.price, currentCase.skins);
-            return foundItem;
+    const finalDrops = battle.users
+      .sort((a, b) => a.seat - b.seat)
+      .map((user) => {
+        const userDrops = user.drops.map((dropId) => {
+          for (const currentCase of battle.cases) {
+            const foundItem = currentCase.skins.find(
+              (item) => item.id === (dropId as unknown as number),
+            );
+            if (foundItem) {
+              foundItem.color = getPriceColor(
+                foundItem.price,
+                currentCase.skins,
+              );
+              return foundItem;
+            }
           }
-        }
-        return null;
-      });
+          return null;
+        });
 
-      return userDrops;
-    });
+        return userDrops;
+      });
 
     return finalDrops;
   }, [battle]);
@@ -280,6 +285,25 @@ const Battle = ({ id }: { id: string }) => {
     return amount as number;
   };
 
+  const orderMapping = {
+    "2vs2": [0, 2, 1, 3],
+    "1vs1": [0, 1],
+    "1vs1vs1": [0, 1, 2],
+    "1vs1vs1vs1": [0, 2, 1, 3],
+  };
+
+  const usersWithSlots = Array.from({ length: slots || 0 }, (_, index) => {
+    const seatOrder = orderMapping[versus as keyof typeof orderMapping];
+    const targetSeat = seatOrder ? seatOrder[index] : index;
+    const user = battle?.users.find((user) => user.seat === targetSeat) ?? null;
+    return (
+      user || {
+        id: `empty-${targetSeat}`,
+        seat: targetSeat,
+      }
+    );
+  }) as IBattleUser[];
+
   return (
     <div className="main-padding mb-36 flex size-full flex-col items-center">
       {/* Header */}
@@ -364,7 +388,20 @@ const Battle = ({ id }: { id: string }) => {
       {/* Sub Header */}
       <div className="mb-8 mt-4 flex w-full items-center justify-between text-white max-md:mb-2 max-md:mt-0">
         <Box color="gray" className="px-4 text-sm">
-          {versus}
+          {(() => {
+            switch (versus) {
+              case "1vs1":
+                return "1vs1";
+              case "2vs2":
+                return "2vs2";
+              case "1vs1vs1":
+                return "3 Way";
+              case "1vs1vs1vs1":
+                return "4 Way";
+              default:
+                return "1vs1";
+            }
+          })()}
         </Box>
         {useCurrentCrate ? (
           <motion.div
@@ -434,19 +471,11 @@ const Battle = ({ id }: { id: string }) => {
         )}
       >
         {battle &&
-          Array.from({ length: slots }, (_, index) => {
-            const user = battle.users.find((user) => user.seat === index) || {
-              id: `empty-${index}`,
-              seat: index,
-              drops: [],
-            };
-
-            const drops = useFilledDrops
-              ? useFilledDrops[battle.users.indexOf(user as IBattleUser)] || []
-              : [];
+          usersWithSlots.map((user, index) => {
+            const drops = useFilledDrops ? useFilledDrops[user.seat] || [] : [];
 
             return (
-              <React.Fragment key={`drop-section-${index}`}>
+              <React.Fragment key={`drop-section-${user.seat}`}>
                 <Drops
                   user={user as IBattleUser}
                   drops={drops as ICaseSkin[]}
@@ -455,13 +484,20 @@ const Battle = ({ id }: { id: string }) => {
                   ended={isEnded}
                   amountWon={amountWon}
                   seat={user.seat}
-                  // propStyling={twMerge(
-                  //   versus === "2vs2" && "order-0",
-                  //   // versus === "2vs2" && index === 0 && "order-0",
-                  //   // versus === "2vs2" && index === 2 && "order-1",
-                  //   // versus === "2vs2" && index === 1 && "order-2",
-                  //   // versus === "2vs2" && index === 3 && "order-3",
-                  // )}
+                  propStyling={twMerge(
+                    (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                      user.seat === 0 &&
+                      "order-0",
+                    (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                      user.seat === 1 &&
+                      "order-1",
+                    (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                      user.seat === 2 &&
+                      "order-2",
+                    (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                      user.seat === 3 &&
+                      "order-3",
+                  )}
                 />
               </React.Fragment>
             );
