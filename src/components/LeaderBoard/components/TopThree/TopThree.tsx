@@ -119,13 +119,17 @@ const TopThreeNormal = () => {
                       <div className="mb-2 flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs leading-tight text-white/50">
-                            Wagered
+                            Points
                           </span>
                           <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                           <div className="flex items-center gap-2">
-                            <Icons.Coin />
                             <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
-                              {entry.totalWager?.toFixed(2)}
+                              {entry.totalWager >= 1_000_000
+                                ? (entry.totalWager / 1_000_000).toFixed(1) +
+                                  "M"
+                                : entry.totalWager >= 1_000
+                                  ? (entry.totalWager / 1_000).toFixed(1) + "K"
+                                  : entry.totalWager}
                             </span>
                           </div>
                         </div>
@@ -255,7 +259,7 @@ const TopThreeRaffle = () => {
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="mb-2 text-xs text-white">
+                    <div className="mb-2 truncate text-xs text-white">
                       {entry.user.displayName}
                     </div>
                     <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
@@ -265,10 +269,12 @@ const TopThreeRaffle = () => {
                         </span>
                         <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                         <div className="flex items-center gap-2">
-                          <Icons.Coin />
-
                           <span className="text-xs font-bold uppercase leading-tight text-gold-main">
-                            {entry.tickets?.toString() ?? "0"}
+                            {entry.tickets >= 1_000_000
+                              ? (entry.tickets / 1_000_000).toFixed(1) + "M"
+                              : entry.tickets >= 1_000
+                                ? (entry.tickets / 1_000).toFixed(1) + "K"
+                                : entry.tickets}
                           </span>
                         </div>
                       </div>

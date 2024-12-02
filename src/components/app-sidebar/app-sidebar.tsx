@@ -167,7 +167,10 @@ export function AppSidebar() {
                   {items.map((item) => (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
-                        isActive={item.url === activeURL}
+                        isActive={
+                          activeURL.startsWith(item.url) ||
+                          (item.url === "/roulette" && activeURL === "/")
+                        }
                         asChild
                         size="lg"
                         tooltip={item.title}
@@ -245,12 +248,6 @@ export function AppSidebar() {
                         link: "/leaderboard",
                       }}
                     />
-
-                    {/*                 TITTLE christmas event:
-    weekly 15k coins leaderboard 
-    advent calendar 
-    Christmas Inspired cases
-                    snowball raffle leaderboard 5k weekly */}
                     <EventCard
                       eventdata={{
                         title: "Christmas Event",

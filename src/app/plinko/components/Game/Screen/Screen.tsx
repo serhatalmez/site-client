@@ -473,7 +473,7 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="relative flex h-[80vh] max-h-[80vh] w-full flex-col items-center justify-center gap-8 rounded-xl">
+    <div className="relative flex w-full flex-col items-center justify-center gap-8 rounded-xl">
       <div className="flex size-full w-full items-center justify-start gap-4">
         <div
           className={twMerge(
@@ -507,6 +507,31 @@ const Screen = () => {
                   );
                 })}
               </div>
+              <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
+                <Image
+                  src="/assets/v2/xmas/snow_left_md.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none z-50"
+                />
+                <Image
+                  src="/assets/v2/xmas/snow_right_md.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none z-50"
+                />
+              </div>
+              <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
+                <Image
+                  src="/assets/v2/xmas/snow_man_plinko.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none z-50"
+                />
+              </div>
               <div className="absolute left-4 top-4 flex items-center gap-1.5">
                 <div className="relative">
                   <VolumeSlider
@@ -514,18 +539,15 @@ const Screen = () => {
                     className="relative left-0 top-0"
                   />
                 </div>
+                <Button
+                  variant="secondary"
+                  size="icon"
+                  onClick={() => toggleModal(EModalType.PLINKO_INFO, "open")}
+                >
+                  <Icons.Info />
+                </Button>
               </div>
-              <div className="absolute right-4 top-4 flex items-center gap-1.5">
-                <div className="relative">
-                  <Button
-                    variant="secondary"
-                    size="icon"
-                    onClick={() => toggleModal(EModalType.PLINKO_INFO, "open")}
-                  >
-                    <Icons.Info />
-                  </Button>
-                </div>
-              </div>
+
               <div
                 className={twMerge(
                   "absolute -right-3 top-2/3 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",

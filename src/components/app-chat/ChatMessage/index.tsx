@@ -142,7 +142,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           </div>
         )}
         {isExpanded && message.type === EMessageType.USER && (
-          <motion.div className="absolute -bottom-24 left-0 z-10 flex h-24 w-full flex-col items-start gap-1 rounded-md bg-dark-secondary p-2">
+          <motion.div className="absolute -bottom-24 left-0 z-10 flex h-24 w-full flex-col items-start gap-1 rounded-md border border-gray-main bg-gray-main p-2">
             {["Block", "Tip"].map((option) => (
               <button
                 key={option}

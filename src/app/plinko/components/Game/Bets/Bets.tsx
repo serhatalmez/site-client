@@ -1,5 +1,5 @@
 "use client";
-
+import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -50,15 +50,21 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </Button>
           ))}
         </div>
-
-        <div className="relative flex h-3/4 w-1/3 items-center justify-center max-md:w-full max-md:items-start">
-          <div className="relative w-2/5 max-md:w-full">
+        <div className="absolute -right-5 bottom-8 flex w-full items-center justify-end"></div>
+        <div className="relative w-48">
+          <Image
+            src="/assets/v2/xmas/snow_spike.webp"
+            alt="snow"
+            width={70}
+            height={50}
+            className="pointer-events-none absolute -left-14 -top-12 z-50 -translate-x-1/2"
+          />
+          <div className="relative">
             <div className="absolute -top-5 left-0 flex gap-2 text-xs text-white">
               <span>Rows</span>
             </div>
             <Select
               onValueChange={(value) => setRows(parseInt(value) as RowCount)}
-              defaultValue={rows.toString()}
               value={rows.toString()}
             >
               <SelectTrigger>
@@ -74,15 +80,24 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </Select>
           </div>
         </div>
-        <div className="rounded-lg border border-gray-b bg-gray-secondary">
-          <BetInput
-            betAmount={betAmount}
-            onBetAmountChange={setBetAmount}
-            type="inside_label"
-            inputClassName="w-full"
-            maxAmount={3000 / multipliers[mode][rows][0]}
-            disableExtraButtons
+        <div className="relative">
+          <Image
+            src="/assets/v2/xmas/snow-center.webp"
+            alt="snow"
+            width={140}
+            height={17}
+            className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
           />
+          <div className="rounded-lg border border-gray-b bg-gray-secondary">
+            <BetInput
+              betAmount={betAmount}
+              onBetAmountChange={setBetAmount}
+              type="inside_label"
+              inputClassName="w-full"
+              maxAmount={3000 / multipliers[mode][rows][0]}
+              disableExtraButtons
+            />
+          </div>
         </div>
         <div className="relative flex h-3/4 w-1/3 items-center justify-center max-md:w-full">
           <div className="relative w-2/5 max-md:w-full">

@@ -152,13 +152,10 @@ const CaseDetailPage = () => {
       <div className="main-padding relative mt-4 w-full md:mt-8">
         <div className="flex w-full flex-col">
           <div className="flex w-full items-center gap-4">
-            <button
-              onClick={() => router.push("/cases")}
-              className="flex items-center text-white transition hover:text-gold-main"
-            >
-              <ArrowLeft className="mr-2 size-4 md:size-5" />
+            <Button onClick={() => router.push("/cases")} variant={"secondary"}>
+              <ArrowLeft className="size-4 md:size-5" />
               Back to Cases
-            </button>
+            </Button>
             <div className="h-5 border-r border-gray-secondary" />
             <div className="flex items-center gap-2">
               <div className="relative h-11 w-20">
