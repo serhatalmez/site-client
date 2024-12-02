@@ -65,7 +65,7 @@ const NotificationCenter = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col gap-2 overflow-y-scroll">
+          <div className="hide-scrollbar flex flex-col gap-2 overflow-y-scroll">
             {notifications.map((notification) => (
               <NotificationCard
                 key={notification.id}
