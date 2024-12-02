@@ -388,7 +388,20 @@ const Battle = ({ id }: { id: string }) => {
       {/* Sub Header */}
       <div className="mb-8 mt-4 flex w-full items-center justify-between text-white max-md:mb-2 max-md:mt-0">
         <Box color="gray" className="px-4 text-sm">
-          {versus}
+          {(() => {
+            switch (versus) {
+              case "1vs1":
+                return "1vs1";
+              case "2vs2":
+                return "2vs2";
+              case "1vs1vs1":
+                return "3 Way";
+              case "1vs1vs1vs1":
+                return "4 Way";
+              default:
+                return "1vs1";
+            }
+          })()}
         </Box>
         {useCurrentCrate ? (
           <motion.div
