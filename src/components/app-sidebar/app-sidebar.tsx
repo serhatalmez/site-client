@@ -25,6 +25,7 @@ import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
+import { KYC } from "../Modals/KYC";
 import { RedeemAffiliate } from "../Modals/RedeemAffiliate";
 import { SelfBan } from "../Modals/SelfBan";
 import { XPBreakdown } from "../Modals/XPBreakdown";
@@ -120,6 +121,7 @@ export function AppSidebar() {
       <RedeemAffiliate /> {/* Add the RedeemAffiliate modal here */}
       <XPBreakdown /> {/* Add the XPBreakdown modal here */}
       <SelfBan /> {/* Add the SelfBan modal here */}
+      <KYC /> {/* Add the KYC modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"

@@ -137,9 +137,13 @@ const Header = () => {
                   className="px-4"
                   variant="secondary"
                   onClick={() => {
-                    toggleModal(EModalType.CASHIER, "open", {
-                      type: "WITHDRAW",
-                    });
+                    if (me.role === "UNVERIFIED_USER") {
+                      toggleModal(EModalType.KYC_INFO, "open");
+                    } else {
+                      toggleModal(EModalType.CASHIER, "open", {
+                        type: "WITHDRAW",
+                      });
+                    }
                   }}
                 >
                   <div className="flex items-center gap-1">

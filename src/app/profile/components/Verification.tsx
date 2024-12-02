@@ -1,6 +1,8 @@
+import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
@@ -41,43 +43,50 @@ const Verification: React.FC = () => {
             With Verification
           </span>
         </div>
-        <div className="flex h-full w-1/2 items-center">
-          <div className="flex size-full items-center justify-center bg-primary">
-            Placeholder for art design
+        <div className="flex h-full w-1/2 items-center justify-end">
+          <div className="relative flex size-full items-center justify-end">
+            <Image
+              src="/assets/v2/KYC.webp"
+              alt="Verification"
+              fill
+              className="object-contain object-right"
+            />
           </div>
         </div>
       </div>
       <div className="box-border flex size-full items-center justify-between gap-4">
         <div className="flex h-32 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-4">
           <div className="flex h-full items-center justify-center">
-            <div className="size-10 bg-primary"></div>
+            <Icons.Unlocked className="size-10" />
           </div>
           <div className="flex h-full flex-col items-start justify-center">
-            <div className="text-white">Lorem Ipsum</div>
+            <div className="text-white">Unlock Rain</div>
             <div className="text-white/50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              You will be able to join the rain. The rain is a feature where you
+              can win free coins.
             </div>
           </div>
         </div>
         <div className="flex h-32 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-4">
           <div className="flex h-full items-center justify-center">
-            <div className="size-10 bg-primary"></div>
+            <Icons.TicketYellow className="size-10" />
           </div>
           <div className="flex h-full flex-col items-start justify-center">
-            <div className="text-white">Lorem Ipsum</div>
+            <div className="text-white">Free raffle tickets</div>
             <div className="text-white/50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              You will win free raffle tickets. Refer to the raffle page for
+              more information.
             </div>
           </div>
         </div>
         <div className="flex h-32 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-4">
           <div className="flex h-full items-center justify-center">
-            <div className="size-10 bg-primary"></div>
+            <Icons.CoinsDollar className="size-10" />
           </div>
           <div className="flex h-full flex-col items-start justify-center">
-            <div className="text-white">Lorem Ipsum</div>
+            <div className="text-white">VIP Rewards</div>
             <div className="text-white/50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              You will be able to tip other users, and get tipped.
             </div>
           </div>
         </div>
@@ -91,10 +100,10 @@ const Verification: React.FC = () => {
         <div className="h-px w-full bg-gray-17" />
         <div className="flex w-full items-center">
           <span className="text-white/50">
-            This step will verify your proof of identify. Identity Cards,
-            Passports and Driving Licenses are accepted. This step also required
-            live face verification. This verification process will be carried
-            out by our verification partner so all data is safely sorted.
+            All verification checks and documents are stored by our verification
+            partner, Sumsub.com. All verifications and documents are analyzed by
+            Sumsub.com and in some, rare cases, an employee from CSGOLD will
+            manually check them. CSGOLD or Sumsub.com will never sell your data.
           </span>
         </div>
         <div className="flex w-full items-center">
