@@ -21,6 +21,7 @@ interface IRouletteBet {
   currentLevel: LevelInfo;
   isAnon: boolean;
   xp: number;
+  role: string;
 }
 
 interface IRouletteRound {

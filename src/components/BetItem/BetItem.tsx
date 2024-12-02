@@ -8,14 +8,7 @@ import { Icons } from "@/constants/icons";
 import type { IRouletteBet } from "@/contexts/RouletteContext/types";
 import { commafy } from "@/utils/commafy";
 
-const BetItem = ({
-  bet,
-  finalized,
-  won,
-  blink,
-  multiplier,
-  disableLevels = false,
-}: BetItemProps) => {
+const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
   return (
     <div
       className={twMerge(
@@ -32,10 +25,13 @@ const BetItem = ({
           className="!h-6 !w-6 rounded-full"
           alt="User Avatar"
         />
+        <LevelArea
+          level={bet.currentLevel.Level}
+          rank={bet.currentLevel.Tier}
+          role={bet.role}
+          useRank={true}
+        />
         <div className="text-sm text-white">{bet.displayName}</div>
-        {!disableLevels && (
-          <LevelArea size="sm" level={bet.currentLevel.Level} />
-        )}
       </div>
       <div className="flex items-center gap-1">
         {!finalized ? (
@@ -71,7 +67,6 @@ interface BetItemProps {
   won: boolean;
   blink: boolean;
   multiplier: number;
-  disableLevels?: boolean;
 }
 
 export { BetItem };
