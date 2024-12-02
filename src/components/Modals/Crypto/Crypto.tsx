@@ -58,7 +58,7 @@ const Crypto = () => {
 
   return (
     <Modal
-      className="flex !max-w-2xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-05"
+      className="flex !max-w-2xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
       isOpen={openedModals.CRYPTO === true}
       onClose={() => toggleModal(EModalType.CRYPTO, "close")}
       showHeader={false}
@@ -79,7 +79,7 @@ const Crypto = () => {
               {data.CRYPTO?.type.toLowerCase()} {data.CRYPTO?.method?.name}
             </span>
           </div>
-          <div className="flex gap-2 rounded-lg border border-gray-main bg-dark-main p-1">
+          <div className="flex gap-2 rounded-lg p-1">
             <Button
               variant="outline"
               size="sm-icon"
@@ -113,7 +113,7 @@ const Crypto = () => {
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    className="w-full rounded-md border border-gray-main bg-dark-main p-2 text-sm text-white/50"
+                    className="w-full rounded-md border border-gray-b bg-dark-secondary p-2 text-sm text-white/50"
                     value={data.CRYPTO?.cryptoAddress?.address}
                     readOnly
                   />
@@ -135,7 +135,7 @@ const Crypto = () => {
               </div>
               <div className="flex items-center gap-4">
                 <div className="flex w-1/2 items-center gap-4">
-                  <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2">
+                  <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2">
                     <div className="text-xl">
                       <Icons.Coin />
                     </div>
@@ -148,7 +148,7 @@ const Crypto = () => {
                     />
                   </div>
                   <div className="text-white">=</div>
-                  <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2.5">
+                  <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2.5">
                     <div className="min-w-1/3 text-xl">
                       <Image
                         src={
@@ -178,7 +178,7 @@ const Crypto = () => {
               <div className="flex w-full items-center gap-4">
                 <input
                   type="text"
-                  className="w-full rounded-md border border-gray-main bg-dark-main p-2 text-sm text-white/50 placeholder:text-white/50"
+                  className="w-full rounded-md border border-gray-b bg-dark-secondary p-2 text-sm text-white/50 placeholder:text-white/50"
                   value={withdrawAddress}
                   placeholder={`Paste ${data.CRYPTO?.method?.name} address to withdraw...`}
                   onChange={(e) => setWithdrawAddress(e.target.value)}
@@ -209,7 +209,7 @@ const Crypto = () => {
                 )}
               </div>
               <div className="flex w-2/5 items-center gap-4">
-                <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2">
+                <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2">
                   <div className="text-xl">
                     <Icons.Coin />
                   </div>
@@ -222,7 +222,7 @@ const Crypto = () => {
                   />
                 </div>
                 <div className="text-white">=</div>
-                <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-main bg-dark-main p-2.5">
+                <div className="flex w-1/2 items-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2.5">
                   <div className="min-w-1/3 text-xl">
                     <Image
                       src={
