@@ -8,51 +8,45 @@ import { commafy } from "@/utils/commafy";
 const TierList = [
   {
     name: "Rookie",
-    icon: "/assets/v2/affiliates/tiers/tier1.svg",
+    icon: "/assets/v2/affiliates/tiers/rank-1.svg",
     commission: "10%",
     wagered: 0,
-    minimumReferrals: 0,
-    minimumActiveReferrals: 0,
+    minimumReferrals: 10,
   },
   {
     name: "High Roller",
-    icon: "/assets/v2/affiliates/tiers/tier1.svg",
+    icon: "/assets/v2/affiliates/tiers/rank-2.svg",
     commission: "10%",
     wagered: 2000,
-    minimumReferrals: 0,
-    minimumActiveReferrals: 0,
+    minimumReferrals: 10,
   },
   {
     name: "Ace",
-    icon: "/assets/v2/affiliates/tiers/tier1.svg",
+    icon: "/assets/v2/affiliates/tiers/rank-3.svg",
     commission: "10%",
     wagered: 15000,
-    minimumReferrals: 0,
-    minimumActiveReferrals: 0,
+    minimumReferrals: 10,
   },
   {
     name: "Pit Boss",
-    icon: "/assets/v2/affiliates/tiers/tier1.svg",
+    icon: "/assets/v2/affiliates/tiers/rank-4.svg",
     commission: "10%",
     wagered: 50000,
-    minimumReferrals: 0,
-    minimumActiveReferrals: 0,
+    minimumReferrals: 10,
   },
   {
     name: "Jackpot",
-    icon: "/assets/v2/affiliates/tiers/tier1.svg",
+    icon: "/assets/v2/affiliates/tiers/rank-5.svg",
     commission: "10%",
     wagered: 250000,
-    minimumReferrals: 0,
-    minimumActiveReferrals: 0,
+    minimumReferrals: 10,
   },
   {
     name: "Legend of Luck",
-    icon: "/assets/v2/affiliates/tiers/tier1.svg",
+    icon: "/assets/v2/affiliates/tiers/rank-6.svg",
     commission: "10%",
     wagered: 1000000,
-    minimumReferrals: 0,
-    minimumActiveReferrals: 0,
+    minimumReferrals: 10,
   },
 ];
 
@@ -105,12 +99,6 @@ const Tiers = () => {
               <Icons.Checkbox />
               <div className="text-sm">
                 {tier.minimumReferrals} Minimum Referrals
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Icons.Checkbox />
-              <div className="text-sm">
-                {tier.minimumActiveReferrals} Minimum Active Referrals
               </div>
             </div>
           </div>
