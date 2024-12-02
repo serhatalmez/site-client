@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 function TOS() {
   return (
-    <div className="w-full px-14 pt-8 text-white [&>p]:mb-4">
+    <div className="main-padding w-full pt-8 text-white [&>p]:mb-4">
       <div className="mb-4 flex items-center gap-2.5 text-white">
         <Icons.Info className="size-5 text-gold-main" />
         <span className="text-xl">Terms of Service</span>

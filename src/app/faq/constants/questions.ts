@@ -7,7 +7,7 @@ No one at the CSGold Bet or team know the outcome of the games before the round 
 `,
   },
   {
-    title: "Why cant I deposit?",
+    title: "Why can't I deposit?",
     answer: `Please make sure that your steam profile is public and that your trade link is updated and valid. if this does not work and you are still having problems, contact one of our staff in the CSGold discord by going to the #support tab and clicking "create a ticket", within the ticket you have created, please post the following so a member of staff can help you straight away: <br />
 Steam profile link / Steam ID 64 - and a detailed explanation of the problem and what has occured.
 `,
@@ -17,7 +17,7 @@ Steam profile link / Steam ID 64 - and a detailed explanation of the problem and
     answer: `If you have deposited items or currency to obtain site tokens and have not recieved them, please create a support ticket on the CSGold discord in #support, describe the situation in the ticket and provide all proof and knowladge, wether this be recipts or recent trades. Please make sure to include your steam ID 64 or steam profile link so that the staff knows which account is having troubles and can fund you the missing tokens.`,
   },
   {
-    title: "Why cant I claim faucet or redeem a code?",
+    title: "Why can't I claim faucet or redeem a code?",
     answer: `This may be due to having a private steam profile or not owning rust, it could also be that you do not have #CSGold in your steam name. once you have updated your steam name, make sure to log out of the site (found in the profile tab) and log back in. If the problem still remains, please create a ticket on the CSGold discord in #support`,
   },
   {
