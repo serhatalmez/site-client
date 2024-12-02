@@ -19,6 +19,7 @@ import clock from "../assets/icons/clock.svg";
 import close from "../assets/icons/close.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
+import coinsdollar from "../assets/icons/coinsdollar.svg";
 import collapse from "../assets/icons/collapse.svg";
 import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
@@ -51,13 +52,18 @@ import spinner_selector from "../assets/icons/spinner_selector.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
+import ticketYellow from "../assets/icons/ticketYellow.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
+import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
+  CoinsDollar: coinsdollar,
+  TicketYellow: ticketYellow,
+  Unlocked: unlocked,
   snowball: snowball,
   SantaHat: santa_hat,
   ArrowDownCircle: arrow_down_circle,
