@@ -24,6 +24,7 @@ const CaseDetailPage = () => {
   );
   const [drops, setDrops] = useState<ICaseSkin[][]>([]);
   const [currentRound, setCurrentRound] = useState(-1);
+  // const [goldenSpin, setGoldenSpin] = useState(false);
 
   const mockUser: IBattleUser = useMemo(
     () => ({
@@ -46,13 +47,13 @@ const CaseDetailPage = () => {
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
 
-  // const roundDuration = () => {
-  //   const casePrice = caseData?.price || 0;
-  //   const isHighValueDrop = drops.some((drop) =>
-  //     drop.some((item) => item.ticketEnd - item.ticketStart <= 10000),
-  //   );
-  //   return isHighValueDrop ? 20000 : 10000;
-  // }
+  const roundDuration = () => {
+    const casePrice = caseData?.price || 0;
+    const isHighValueDrop = drops.some((drop) =>
+      drop.some((item) => item.ticketEnd - item.ticketStart <= 10000),
+    );
+    return isHighValueDrop ? 20000 : 10000;
+  };
 
   useEffect(() => {
     const isHighValueDrop = caseData
@@ -283,7 +284,7 @@ const CaseDetailPage = () => {
                   drops={drops[index]}
                   isSolo={true}
                   useRoundElapsedTime={{
-                    currentRoundDuration: 10000,
+                    currentRoundDuration: roundDuration(),
                     timeUntilNextRound: 0,
                     currentRoundElapsedTime: 0,
                   }}
