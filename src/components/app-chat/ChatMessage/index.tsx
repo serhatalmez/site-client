@@ -68,17 +68,33 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   };
   // const { toggleModal } = useModalContext();
 
-  const messageWithEmojis = message.message
-    // First normalize all whitespace to single spaces
-    .replace(/\s+/g, " ")
-    // Trim any leading/trailing spaces
-    .trim()
-    // Then handle emoji replacement
-    .replace(/:(\w+):/g, (match: string, emojiKey: string) => {
-      const emoji = emojis.find((e) => e.key === emojiKey);
-      if (!emoji) return match;
-      return `<img src="/assets/img/app/sidebar/chat/emojis/${emoji.path}" alt="${emojiKey}" width="24" height="24" />`;
+  const allowedEmojis = emojis.map((emoji) => emoji.key);
+
+  const parseMessageWithEmojis = (message: string) => {
+    const parts = message.split(/(:\w+:)/g);
+
+    return parts.map((part, index) => {
+      const match = part.match(/:(\w+):/);
+
+      if (match) {
+        const emojiKey = match[1];
+        if (allowedEmojis.includes(emojiKey)) {
+          return (
+            <Image
+              key={index}
+              src={`/assets/img/app/sidebar/chat/emojis/${emojis.find((e) => e.key === emojiKey)?.path}`}
+              alt={emojiKey}
+              width="24"
+              height="24"
+              className="inline-block"
+            />
+          );
+        }
+      }
+
+      return <span key={index}>{part}</span>;
     });
+  };
 
   return (
     <div
@@ -128,17 +144,15 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             <span className="font-bold uppercase text-white/40">
               Announcement
             </span>
-            <div
-              className="flex flex-wrap gap-x-2 break-words"
-              dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
-            />
+            <div className="flex flex-wrap gap-x-2 break-words">
+              {parseMessageWithEmojis(message.message)}
+            </div>
           </div>
         ) : (
           <div className="flex max-w-[247px] flex-wrap px-2 pt-2 text-sm text-white/80">
-            <div
-              className="w-full whitespace-pre-wrap break-words [&>img]:inline-block"
-              dangerouslySetInnerHTML={{ __html: messageWithEmojis }}
-            />
+            <div className="w-full whitespace-pre-wrap break-words">
+              {parseMessageWithEmojis(message.message)}
+            </div>
           </div>
         )}
         {isExpanded && message.type === EMessageType.USER && (
