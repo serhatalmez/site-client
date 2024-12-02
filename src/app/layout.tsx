@@ -88,7 +88,7 @@ export default function RootLayout({
                               <AppSidebar />
                               <Visitor />
 
-                              <main className="relative size-full min-h-screen">
+                              <main className="relative flex size-full min-h-screen flex-col">
                                 <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
                                   <KYCInfo />
                                   <Header />
