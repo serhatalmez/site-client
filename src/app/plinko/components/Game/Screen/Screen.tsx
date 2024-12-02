@@ -159,8 +159,57 @@ const Screen = () => {
         },
       });
     });
+    const tooltipBodies = payouts.map((multiplier, index) => {
+      const x = index * pegSpacing + pegSpacing;
+      const y = rows * pegSpacing + pegSpacing - 50;
 
-    World.add(engine.world, [...pegs, ...payoutBodies]);
+      return Bodies.rectangle(x, y, pegSpacing - 5, 40, {
+        isStatic: true,
+        label: `tooltip-${index}`,
+        render: {
+          visible: true,
+        },
+      });
+    });
+
+    const showTooltip = (index: number) => {
+      const tooltip = tooltipBodies[index];
+      if (tooltip) {
+        tooltip.render.visible = true;
+      }
+    };
+
+    const hideTooltip = (index: number) => {
+      const tooltip = tooltipBodies[index];
+      if (tooltip) {
+        // tooltip.render.visible = false;
+      }
+    };
+
+    canvas?.addEventListener("mousemove", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      tooltipBodies.forEach((tooltip, index) => {
+        if (
+          x > tooltip.position.x - pegSpacing / 2 &&
+          x < tooltip.position.x + pegSpacing / 2 &&
+          y > tooltip.position.y - 20 &&
+          y < tooltip.position.y + 20
+        ) {
+          showTooltip(index);
+        } else {
+          hideTooltip(index);
+        }
+      });
+    });
+
+    canvas?.addEventListener("mouseleave", () => {
+      tooltipBodies.forEach((_, index) => hideTooltip(index));
+    });
+
+    World.add(engine.world, [...pegs, ...payoutBodies, ...tooltipBodies]);
 
     const runner = Runner.create({
       isFixed: true,
