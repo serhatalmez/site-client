@@ -2,10 +2,11 @@ import "@/components/LevelArea/LevelArea.scss";
 
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
+import Image from "next/image";
 import React from "react";
 
 const levelAreaVariants = cva(
-  "inline-flex items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-white",
+  "inline-flex items-center justify-center gap-1 rounded-md border border-gray-b bg-gray-secondary text-white",
   {
     variants: {
       size: {
@@ -24,10 +25,12 @@ export interface LevelAreaProps
   extends React.ButtonHTMLAttributes<HTMLDivElement>,
     VariantProps<typeof levelAreaVariants> {
   level: number;
+  rank?: string;
+  useRank?: boolean;
 }
 
 const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
-  ({ className, size, level, ...props }, ref) => {
+  ({ className, size, level, rank, useRank, ...props }, ref) => {
     return (
       <div
         className={levelAreaVariants({
@@ -37,6 +40,14 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
         ref={ref}
         {...props}
       >
+        {useRank && rank && (
+          <Image
+            src={`/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
+            alt=""
+            width={16}
+            height={16}
+          />
+        )}
         {level}
       </div>
     );

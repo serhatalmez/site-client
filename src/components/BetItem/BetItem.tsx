@@ -32,10 +32,14 @@ const BetItem = ({
           className="!h-6 !w-6 rounded-full"
           alt="User Avatar"
         />
-        <div className="text-sm text-white">{bet.displayName}</div>
         {!disableLevels && (
-          <LevelArea size="sm" level={bet.currentLevel.Level} />
+          <LevelArea
+            level={bet.currentLevel.Level}
+            rank={bet.currentLevel.Tier}
+            useRank={true}
+          />
         )}
+        <div className="text-sm text-white">{bet.displayName}</div>
       </div>
       <div className="flex items-center gap-1">
         {!finalized ? (
