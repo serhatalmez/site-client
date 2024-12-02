@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 
@@ -58,8 +59,12 @@ const LeaderBoard = () => {
           <div className="flex flex-col gap-8">
             <div className="flex items-center gap-4">
               {isRaffle && (
-                <Button onClick={fetchRegularLeaderboard} size="icon">
-                  <Icons.LeftArrow />
+                <Button
+                  onClick={fetchRegularLeaderboard}
+                  size="sm-icon"
+                  variant={"secondary"}
+                >
+                  <ArrowLeft className="size-4" />
                 </Button>
               )}
               <div className="text-base font-normal text-white">

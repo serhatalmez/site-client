@@ -171,7 +171,7 @@ const Overview = () => {
             </div>
             <div className="h-px w-full bg-gray-17" />
             <div className="flex w-full flex-col items-center justify-center gap-4">
-              <div className="flex w-full items-center justify-between">
+              <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">Overall Volume</span>
                 </div>
@@ -185,7 +185,7 @@ const Overview = () => {
                   />
                 </div>
               </div>
-              <div className="flex w-full items-center justify-between">
+              <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">Anonymous Mode</span>
                 </div>
@@ -196,7 +196,7 @@ const Overview = () => {
                   />
                 </div>
               </div>
-              <div className="flex w-full items-center justify-between">
+              <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">
                     Two Factor Authentication (2FA)

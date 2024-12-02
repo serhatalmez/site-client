@@ -33,9 +33,7 @@ const Header = () => {
     }
   };
 
-  // const readCount = notifications.filter((n) => !n.isRead).length;
-
-  const readCount = 4;
+  const readCount = notifications.filter((n) => !n.isRead).length;
 
   return (
     <>
@@ -178,27 +176,28 @@ const Header = () => {
                         <Icons.Bell />
                       </div>
                     </Button>
-                    <div className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-md border-gray-main text-xs font-bold text-gold-main">
-                      {readCount > 0
-                        ? readCount > 25
-                          ? "25+"
-                          : readCount
-                        : ""}
-                    </div>
+                    {readCount > 0 && (
+                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-md border border-gold-main bg-gray-secondary p-1 text-xs font-bold text-gold-main">
+                        {readCount > 0
+                          ? readCount > 99
+                            ? "99+"
+                            : readCount
+                          : ""}
+                      </div>
+                    )}
                   </div>
                   <div className="flex w-full items-center justify-between">
                     <Link
-                      className="flex items-center justify-center gap-4 rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                      className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
                       href="/profile"
                     >
-                      <div className="cursor-pointer">
-                        <Image
-                          src={me.avatar}
-                          width={40}
-                          height={40}
-                          alt="User Avatar"
-                        />
-                      </div>
+                      <Image
+                        src={me.avatar}
+                        width={40}
+                        height={40}
+                        alt="User Avatar"
+                        className="rounded-md"
+                      />
                     </Link>
                   </div>
                 </>
