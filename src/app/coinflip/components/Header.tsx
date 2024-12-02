@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -60,6 +61,13 @@ const Header = () => {
             className="w-32"
           >
             Create Coinflip
+            <Image
+              src="/assets/v2/xmas/create_battle_snow.webp"
+              alt="snow"
+              width={70}
+              height={50}
+              className="pointer-events-none absolute -bottom-6 -right-3 z-50"
+            />
           </Button>
           <Button
             variant="secondary"

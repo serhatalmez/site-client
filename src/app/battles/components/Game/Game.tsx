@@ -13,16 +13,7 @@ import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
-import type {
-  EBattleMode,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
-import type {
-  IBattleUser,
-  ICase,
-  ICaseSkin,
-  ICreateBattleCase,
-} from "@/features/battles/types";
+import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 
 const Game = ({
   id,
@@ -58,49 +49,57 @@ const Game = ({
   );
 
   const userItems = useMemo(() => {
-    const currentRoundDrops: ICaseSkin[] = [];
-    users.forEach((user, index) => {
-      currentRoundDrops.push(drops[index][currentRound]);
-    });
+    if (currentRound >= 0) {
+      const currentRoundDrops: ICaseSkin[] = [];
+      users.forEach((user, index) => {
+        currentRoundDrops.push(drops[user.seat][currentRound]);
+      });
 
-    return currentRoundDrops;
+      return currentRoundDrops;
+    }
+
+    return [];
   }, [drops, currentRound, users]);
 
-  const usersWithSlots = Array.from(
-    { length: slots },
-    (_, index) =>
-      users.find((user) => user.seat === index) || {
-        id: `empty-${index}`,
-        seat: index,
-      },
-  ) as IBattleUser[];
+  const orderMapping = {
+    "2vs2": [0, 2, 1, 3],
+    "1vs1": [0, 1],
+    "1vs1vs1": [0, 1, 2],
+    "1vs1vs1vs1": [0, 2, 1, 3],
+  };
+
+  const usersWithSlots = Array.from({ length: slots || 0 }, (_, index) => {
+    const seatOrder = orderMapping[versus as keyof typeof orderMapping];
+    const targetSeat = seatOrder ? seatOrder[index] : index;
+    const user = users.find((user) => user.seat === targetSeat) ?? null;
+    return (
+      user || {
+        id: `empty-${targetSeat}`,
+        seat: targetSeat,
+      }
+    );
+  }) as IBattleUser[];
 
   const handleCreateSame = async () => {
+    // Get current battle configuration
     const currentGame = await getBattle(id);
-    const casesToAdd = [] as ICreateBattleCase[];
-    (currentGame?.cases as ICreateBattleCase[]).forEach(
-      (c: ICreateBattleCase) => {
-        casesToAdd.push({
-          id: c.id,
-          amount: c.amount ?? 1, // Provide a default value for amount
-        });
-      },
-    );
+    if (!currentGame) {
+      throw new Error("Could not fetch battle details");
+    }
 
-    const cases = await getCases();
-    casesToAdd.forEach((item) => {
-      const caseIndex = cases.findIndex((c) => c.id === item.id);
-      if (caseIndex !== -1) {
-        cases[caseIndex].amount = item.amount;
-      }
-    });
+    const storageKey = `recreate_battle_${id}`;
 
-    setIsPrivate(currentGame?.isPrivate as boolean);
-    setSelectedMode(currentGame?.mode as EBattleMode);
-    setSelectedVersus(currentGame?.playerMode as EBattlePlayerMode);
-    setSelectedCases(cases);
+    const battleConfig = {
+      cases: currentGame.cases,
+      isPrivate: currentGame.isPrivate,
+      mode: currentGame.mode,
+      playerMode: currentGame.playerMode,
+      goldenSpin: currentGame.isGoldenSpin,
+    };
 
-    router.push("/battles/create");
+    sessionStorage.setItem(storageKey, JSON.stringify(battleConfig));
+
+    router.push(`/battles/create?config=${storageKey}`);
   };
 
   useEffect(() => {
@@ -207,7 +206,7 @@ const Game = ({
           "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md",
         )}
       >
-        {usersWithSlots.map((user, reorderedIndex) => {
+        {usersWithSlots.map((user, index) => {
           return (
             <React.Fragment
               key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
@@ -217,37 +216,36 @@ const Game = ({
                 user={user}
                 state={state}
                 isSelf={users[0]?.id === me?.id}
-                seat={reorderedIndex}
+                seat={user.seat}
                 currentCrate={currentCrate}
                 currentRound={currentRound}
                 joinPrice={joinPrice}
                 useIsEnded={useIsEnded}
                 useRoundElapsedTime={useRoundElapsedTime}
                 roundDuration={roundDuration}
-                winning_item={userItems[reorderedIndex]}
+                winning_item={userItems[user.seat]}
                 goldenSpin={goldenSpin}
-                drops={drops[reorderedIndex]}
+                drops={drops[user.seat]}
                 amountWon={amountWon}
                 type="game"
                 slots={slots}
+                versus={versus}
                 propStyling={twMerge(
                   slots === 3 && "last:w-full",
                   slots === 2 && "w-full",
-                  versus === "2vs2" && "order-0",
-                  versus === "2vs2" &&
-                    reorderedIndex === 0 &&
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 0 &&
                     "order-0 max-md:order-0",
-                  versus === "2vs2" &&
-                    reorderedIndex === 2 &&
-                    "order-1 max-md:order-0",
-                  versus === "2vs2" &&
-                    reorderedIndex === 1 &&
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 1 &&
                     "order-2 max-md:order-1",
-                  versus === "2vs2" &&
-                    reorderedIndex === 3 &&
-                    "order-3 max-md:order-1",
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 2 &&
+                    "order-1 max-md:order-2",
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 3 &&
+                    "order-3 max-md:order-3",
                 )}
-                versus={versus}
               />
             </React.Fragment>
           );

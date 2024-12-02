@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { CaseContents } from "@/app/cases/components/CaseContent";
+import { SnowEffect } from "@/components/Modals/Event/snow";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/VolumeSlider";
 import { Icons } from "@/constants/icons";
@@ -152,10 +153,22 @@ const CaseDetailPage = () => {
       <div className="main-padding relative mt-4 w-full md:mt-8">
         <div className="flex w-full flex-col">
           <div className="flex w-full items-center gap-4">
-            <Button onClick={() => router.push("/cases")} variant={"secondary"}>
-              <ArrowLeft className="size-4 md:size-5" />
-              Back to Cases
-            </Button>
+            <div className="relative">
+              <Button
+                onClick={() => router.push("/cases")}
+                variant={"secondary"}
+              >
+                <ArrowLeft className="size-4 md:size-5" />
+                Back to Cases
+              </Button>
+              <Image
+                src="/assets/v2/xmas/under_battle_back.webp"
+                alt="snow"
+                width={70}
+                height={50}
+                className="pointer-events-none absolute -bottom-6 left-8 z-50 -translate-x-1/2"
+              />
+            </div>
             <div className="h-5 border-r border-gray-secondary" />
             <div className="flex items-center gap-2">
               <div className="relative h-11 w-20">
@@ -200,57 +213,64 @@ const CaseDetailPage = () => {
               selectedNumber <= 2 ? "h-[384px]" : "h-[768px]" // Same height for both 3 and 4
             }`}
           >
-            <div className="flex w-full flex-col p-2.5">
-              <div className="relative h-36 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105">
-                <Image
-                  src={caseData.imageUrl}
-                  alt={caseData.name}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-              <div className="mb-2 text-center text-white">{caseData.name}</div>
-              <div className="mb-2 flex items-center justify-center text-gold-main">
-                <Icons.Coin className="mr-2 size-4 md:size-5" />
-                <span className="text-base md:text-lg">
-                  {commafy(caseData.price)}
-                </span>
-              </div>
-              <div className="mb-3 flex justify-center gap-1">
-                {[1, 2, 3, 4].map((num) => (
-                  <button
-                    key={num}
-                    onClick={() => setSelectedNumber(num)}
-                    className={`size-6 rounded-md border border-zinc-900 shadow-sm md:size-8 ${
-                      selectedNumber === num
-                        ? "bg-gray-primary text-white"
-                        : "bg-gray-secondary text-white hover:bg-gray-17"
-                    }`}
+            <div className="flex-colounded-lg relative flex w-full bg-dark-secondary">
+              <div className="flex w-full flex-col p-2.5">
+                <SnowEffect />
+
+                <div className="relative h-36 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105">
+                  <Image
+                    src={caseData.imageUrl}
+                    alt={caseData.name}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+
+                <div className="mb-2 text-center text-white">
+                  {caseData.name}
+                </div>
+                <div className="mb-2 flex items-center justify-center text-gold-main">
+                  <Icons.Coin className="mr-2 size-4 md:size-5" />
+                  <span className="text-base md:text-lg">
+                    {commafy(caseData.price)}
+                  </span>
+                </div>
+                <div className="mb-3 flex justify-center gap-1">
+                  {[1, 2, 3, 4].map((num) => (
+                    <button
+                      key={num}
+                      onClick={() => setSelectedNumber(num)}
+                      className={`size-6 rounded-md border border-zinc-900 shadow-sm md:size-8 ${
+                        selectedNumber === num
+                          ? "bg-gray-primary text-white"
+                          : "bg-gray-secondary text-white hover:bg-gray-17"
+                      }`}
+                      disabled={state === "SPINNING"}
+                    >
+                      {num}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-auto space-y-2">
+                  <Button
+                    variant="default"
+                    size="md"
+                    className="w-full"
+                    onClick={handleOpenCase}
                     disabled={state === "SPINNING"}
                   >
-                    {num}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-auto space-y-2">
-                <Button
-                  variant="default"
-                  size="md"
-                  className="w-full"
-                  onClick={handleOpenCase}
-                  disabled={state === "SPINNING"}
-                >
-                  Open for {commafy(caseData.price * selectedNumber)}
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  className="w-full"
-                  onClick={handleDemoSpin}
-                  disabled={state === "SPINNING"}
-                >
-                  Demo Spin
-                </Button>
+                    Open for {commafy(caseData.price * selectedNumber)}
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    className="w-full"
+                    onClick={handleDemoSpin}
+                    disabled={state === "SPINNING"}
+                  >
+                    Demo Spin
+                  </Button>
+                </div>
               </div>
             </div>
 
@@ -268,6 +288,13 @@ const CaseDetailPage = () => {
           >
             {Array.from({ length: selectedNumber }).map((_, index: number) => (
               <div key={index} className="relative size-full flex-1">
+                <Image
+                  src="/assets/v2/xmas/create_battle_snow.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none absolute -bottom-6 -right-4 z-50"
+                />
                 <Spinner
                   {...spinnerProps}
                   seat={index}
