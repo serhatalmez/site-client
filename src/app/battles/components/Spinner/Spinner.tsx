@@ -415,8 +415,10 @@ const Spinner: React.FC<ISpinnerProps> = ({
             seat === 1 && "right-6 top-6",
             seat === 2 && "bottom-6 left-6",
             seat === 3 && "bottom-6 right-6",
-            versus === "2vs2" && seat === 1 && "bottom-6 left-6 top-auto",
-            versus === "2vs2" &&
+            (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+              seat === 1 &&
+              "bottom-6 left-6 top-auto",
+            (versus === "2vs2" || versus === "1vs1vs1vs1") &&
               seat === 2 &&
               "bottom-auto left-auto right-6 top-6",
           )}
@@ -424,6 +426,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
           <Avatar user={user as IBattleUser} total_won={won} seat={seat} />
         </div>
       )}
+      {seat}
       {/* Visible selector for items */}
       {(!useIsEnded || !isPreparing) && (
         <Icons.SpinnerSelector
