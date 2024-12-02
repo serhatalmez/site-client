@@ -215,18 +215,6 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <EventCard
                       eventdata={{
-                        title: "Goldrush",
-                        description: "Figma designer is stupid as fuck",
-                        endDate: "2024-11-31T23:59:59Z",
-                        items: {
-                          "Gold Nugget":
-                            "Win $20,000 if you're the first to reach level 100.",
-                        },
-                        link: "/",
-                      }}
-                    />
-                    <EventCard
-                      eventdata={{
                         title: "Weekly Leaderboard",
                         description: "Bet and win to climb the leaderboard",
                         endDate: leaderboardEndDate,
