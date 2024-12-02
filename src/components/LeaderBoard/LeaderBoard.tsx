@@ -53,10 +53,15 @@ const LeaderBoard = () => {
 
   return (
     <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col px-4 pb-2 pt-10 md:px-0 lg:px-0">
+      <div className="main-padding flex w-full flex-col pb-2 pt-8">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex items-center gap-4">
+              {isRaffle && (
+                <Button onClick={fetchRegularLeaderboard} size="icon">
+                  <Icons.LeftArrow />
+                </Button>
+              )}
               <div className="text-base font-normal text-white">
                 {isTicketScreen
                   ? "Raffle Leaderboard"
@@ -71,7 +76,7 @@ const LeaderBoard = () => {
             </div>
 
             {!isRaffle && (
-              <div className="flex items-center gap-2.5 rounded">
+              <div className="flex items-center gap-2 rounded">
                 <Switch
                   checked={isTicketScreen}
                   onCheckedChange={handleToggleTicketScreen}
@@ -84,7 +89,7 @@ const LeaderBoard = () => {
             )}
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2">
             {!isTicketScreen && !isRaffle && (
               <>
                 <LeaderboardTimer endDate={leaderboardEndDate} />
@@ -120,14 +125,6 @@ const LeaderBoard = () => {
                   <Icons.Info className="size-4" />
                 </Button>
               </>
-            )}
-            {isRaffle && (
-              <Button
-                onClick={fetchRegularLeaderboard}
-                className="rounded border border-gray-b bg-dark-secondary px-6 py-2 text-sm font-normal text-white shadow-sm hover:bg-[#1a1a1a]"
-              >
-                Go back
-              </Button>
             )}
           </div>
         </div>

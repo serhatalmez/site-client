@@ -119,7 +119,7 @@ export function AppChat() {
         <Button
           onClick={() => handleChatChange(true)}
           variant="outline"
-          className="absolute bottom-12 right-4 h-10 min-w-10 rotate-180 cursor-pointer bg-gray-secondary"
+          className="absolute bottom-12 right-4 h-10 min-w-10 cursor-pointer bg-gray-secondary"
         >
           {/* <Icons.ChatToggle /> */}
           <MessageSquareIcon />

@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
@@ -149,19 +148,14 @@ const CaseDetailPage = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="w-full px-4 md:px-6 lg:px-8"
-    >
-      <div className="relative mt-4 w-full md:mt-7">
+    <div className="w-full">
+      <div className="main-padding relative mt-4 w-full md:mt-8">
         <div className="flex w-full flex-col">
-          <div className="flex w-full items-center gap-6">
+          <div className="flex w-full items-center gap-4">
             <button
               onClick={() => router.push("/cases")}
               className="flex items-center text-white transition hover:text-gold-main"
             >
-              {/* <Icons.LeftArrow className="mr-2 size-4 md:size-5" /> */}
               <ArrowLeft className="mr-2 size-4 md:size-5" />
               Back to Cases
             </button>
@@ -196,7 +190,7 @@ const CaseDetailPage = () => {
 
           <div className="h-4 md:h-7" />
           <div className="relative">
-            <div className="absolute left-1/2 w-full -translate-x-1/2 border-t border-gray-secondary md:w-4/5 lg:w-[1251px]" />
+            <div className="absolute left-1/2 w-full -translate-x-1/2 border-t border-gray-secondary md:w-4/5 lg:w-[1250px]" />
           </div>
           <div className="h-4 md:h-6" />
         </div>
@@ -298,7 +292,7 @@ const CaseDetailPage = () => {
           <CaseContents scaleFactor={1} caseData={caseData} />
         )}
       </div>
-    </motion.div>
+    </div>
   );
 };
 

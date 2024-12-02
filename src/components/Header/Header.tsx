@@ -33,10 +33,9 @@ const Header = () => {
     }
   };
 
-  const readCount = notifications.reduce(
-    (count, n) => count + (!n.isRead ? 1 : 0),
-    0,
-  );
+  // const readCount = notifications.filter((n) => !n.isRead).length;
+
+  const readCount = 4;
 
   return (
     <>
@@ -179,7 +178,7 @@ const Header = () => {
                         <Icons.Bell />
                       </div>
                     </Button>
-                    <div className="absolute right-0 top-0 flex size-4 items-center justify-center text-xs font-bold text-gold-main">
+                    <div className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-md border-gray-main text-xs font-bold text-gold-main">
                       {readCount > 0
                         ? readCount > 25
                           ? "25+"
