@@ -11,6 +11,7 @@ import type {
   IWalletMethods,
 } from "@/contexts/WalletContext/types";
 import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
+import type { SkinsbackGame } from "@/features/skinsback/types";
 import {
   getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
   getMethods,
@@ -35,8 +36,8 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   };
 
-  const makeSkinsbackDeposit = async () => {
-    const response = await makeSkinsbackDepositDomain();
+  const makeSkinsbackDeposit = async (methodKey: SkinsbackGame) => {
+    const response = await makeSkinsbackDepositDomain(methodKey);
     return {
       success: response.success,
       data: {

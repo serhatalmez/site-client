@@ -1,4 +1,4 @@
-const rarityToColor = (rarity: string, quality: string) => {
+const rarityToColor = (rarity: string, quality: string, price?: number) => {
   switch (rarity.toLowerCase()) {
     case "industrial grade": {
       return "#90d5ff";
@@ -32,8 +32,35 @@ const rarityToColor = (rarity: string, quality: string) => {
 
       return "#F6C358";
     }
-    default: {
+  }
+
+  if (price) {
+    if (price < 5) {
       return "#D2D2D2";
+    }
+
+    if (price < 10) {
+      return "#90d5ff";
+    }
+
+    if (price < 25) {
+      return "#111184";
+    }
+
+    if (price < 100) {
+      return "#9d00ff";
+    }
+
+    if (price < 250) {
+      return "#ff00ff";
+    }
+
+    if (price < 500) {
+      return "#FF8181";
+    }
+
+    if (price > 500) {
+      return "#F6C358";
     }
   }
 
