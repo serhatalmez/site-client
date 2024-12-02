@@ -37,7 +37,11 @@ const RedeemAffiliate = () => {
   }, [affiliateCode]);
 
   const onSubmit = handleSubmit(async (data) => {
-    await useAffiliate(data.code);
+    const { success } = await useAffiliate(data.code);
+
+    if (success) {
+      toggleModal(EModalType.REDEEM_AFFILIATE, "close");
+    }
   });
 
   return (

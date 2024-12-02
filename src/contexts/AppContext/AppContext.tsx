@@ -159,7 +159,7 @@ const AppContextProvider = ({
   };
 
   const useAffiliate = async (code: string) => {
-    await affiliateUse(code);
+    return await affiliateUse(code);
   };
 
   const logout = () => {
