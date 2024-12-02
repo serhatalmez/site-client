@@ -249,41 +249,31 @@ const Cashier = () => {
           </div>
         )}
         {data.CASHIER?.type === "WITHDRAW" && wagerLock && (
-          <div className="wager-required-container">
+          <div className="flex flex-col gap-1 px-4">
             <div className="wager-required-title">Wager Required</div>
             <div className="wager-required-content">
-              <span>
+              <span className="">
                 We require you to wager this amount one time before withdrawing
                 to prevent abuse. For example if you deposit 50 gems you must
                 play through with 50 gems before withdraws are available. For
                 any questions please contact support.
               </span>
 
-              <div className="required-container">
-                <div className="required-progress">
-                  <div className="wagered">
-                    <Image
-                      src="/assets/img/app/coin.svg"
-                      alt="Chips Icon"
-                      width={16}
-                      height={16}
-                    />
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center justify-center gap-1">
+                  <div className="flex items-center gap-1">
+                    <Icons.Coin />
                     <span>{wagered.toFixed(2)}</span>
                   </div>
                   <span>/</span>
-                  <div className="wagerToWithdraw">
-                    <Image
-                      src="/assets/img/app/coin.svg"
-                      alt="Chips Icon"
-                      width={16}
-                      height={16}
-                    />
+                  <div className="flex items-center gap-1">
+                    <Icons.Coin />
                     <span>{wagerToWithdraw.toFixed(2)}</span>
                   </div>
                 </div>
-                <div className="required-progress-bar">
+                <div className="h-2 w-full rounded-md bg-dark-main">
                   <div
-                    className="required-progress-bar-inner"
+                    className="h-full rounded-md bg-primary"
                     style={{ width: `${wagerProgress}%` }}
                   />
                 </div>
