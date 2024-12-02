@@ -32,6 +32,13 @@ const CreationCase = ({
 
   return (
     <div className="relative z-10 flex h-[270px] w-full flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition md:w-[210px]">
+      <Image
+        src="/assets/v2/xmas/snow-center.webp"
+        alt="snow"
+        width={140}
+        height={17}
+        className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+      />{" "}
       {amount > 0 && (
         <Button
           variant="secondary"
@@ -57,7 +64,6 @@ const CreationCase = ({
           draggable={false}
         />
       </div>
-
       <div className="relative bottom-0 flex flex-col items-center gap-1">
         <span className="font-semibold text-white">{_case.name}</span>
         <span className="flex items-center justify-end font-semibold text-gold-main">
@@ -66,7 +72,6 @@ const CreationCase = ({
           {commafy(_case.price)}
         </span>
       </div>
-
       <div className="relative bottom-0 flex h-12 items-center justify-center pb-4">
         {amount === undefined || amount <= 0 ? (
           <Button
