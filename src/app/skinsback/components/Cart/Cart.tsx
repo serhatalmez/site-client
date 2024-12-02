@@ -18,7 +18,7 @@ const Cart = () => {
   } = useSkinsbackContext();
 
   return (
-    <div className="sticky top-5 m-5 flex h-full w-[400px] flex-col items-center rounded-[10px] bg-dark-secondary">
+    <div className="sticky top-5 m-5 flex h-[90vh] w-[400px] flex-col items-center rounded-[10px] bg-dark-secondary">
       <div className="relative flex w-full items-center justify-between p-[10px]">
         <div className="flex items-center justify-between text-white/50">
           <FaCartArrowDown />
@@ -40,7 +40,7 @@ const Cart = () => {
         DESELECT ALL ITEMS
       </Button>
 
-      <div className="w-[90%]">
+      <div className="max-h-[80%] w-[90%] overflow-scroll">
         {cart.skins.map((skin) => (
           <div key={skin.id}>
             <SkinCard

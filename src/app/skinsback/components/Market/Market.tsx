@@ -210,7 +210,7 @@ const Market = () => {
 
       {skins.length > 0 ? (
         <>
-          <div className="mt-7 grid grid-cols-4 justify-center gap-5 max-[1915px]:grid-cols-3 max-md:grid-cols-2">
+          <div className="mt-7 grid grid-cols-4 justify-center overflow-hidden gap-5 max-[1915px]:grid-cols-3 max-md:grid-cols-2">
             {skins.map((skin) => (
               <SkinCard
                 key={`${skin.id}${skin.price}${skin.name}`}
