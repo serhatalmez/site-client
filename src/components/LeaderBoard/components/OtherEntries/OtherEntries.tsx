@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import React from "react";
 
-import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
@@ -76,7 +75,7 @@ const LeaderboardEntryComponent = ({
 
           {/* Username and Level */}
           <div className="flex flex-row items-center gap-2">
-            <span className="text-sm text-white">{displayName}</span>
+            <span className="truncate text-sm text-white">{displayName}</span>
             <div className="flex items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
               {isRaffleEntry(entry)
                 ? entry.user.currentLevel.Level
@@ -90,14 +89,16 @@ const LeaderboardEntryComponent = ({
           {" "}
           <div className="flex items-center gap-1.5">
             <span className="text-xs leading-tight text-white/50">
-              {isRaffle ? "SnowBalls" : "Wagered"}
+              {isRaffle ? "SnowBalls" : "Points"}
             </span>
             <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
             <div className="flex items-center gap-2">
-              <Icons.Coin />
-
               <span className="text-xs font-bold uppercase leading-tight text-gold-main">
-                {wagered.toFixed(2)}
+                {wagered >= 1_000_000
+                  ? (wagered / 1_000_000).toFixed(2) + "M"
+                  : wagered >= 1_000
+                    ? (wagered / 1_000).toFixed(2) + "K"
+                    : wagered}
               </span>
             </div>
           </div>

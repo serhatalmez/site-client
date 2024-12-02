@@ -99,12 +99,9 @@ const CaseBattlesInfoModal = () => {
           </h4>
           <div className="space-y-2">
             {gameInfo.rules.map((rule, index) => (
-              <div
-                key={index}
-                className="group flex cursor-pointer items-start gap-2"
-              >
-                <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
-                <p className="text-sm text-gray-t transition-colors duration-200 group-hover:text-white-b">
+              <div key={index} className="group flex items-start gap-2">
+                <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200" />
+                <p className="text-sm text-gray-t transition-colors duration-200">
                   {rule}
                 </p>
               </div>

@@ -57,7 +57,7 @@ const LeaderBoard = () => {
       <div className="main-padding flex w-full flex-col pb-2 pt-8">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col gap-4">
               {isRaffle && (
                 <Button
                   onClick={fetchRegularLeaderboard}
@@ -78,6 +78,16 @@ const LeaderBoard = () => {
                         : "Leaderboard"
                       : "Leaderboard"}
               </div>
+              {isRaffle && (
+                <Button
+                  onClick={fetchRegularLeaderboard}
+                  variant={"secondary"}
+                  className="h-8"
+                >
+                  <ArrowLeft className="size-4 md:size-5" />
+                  Go Back
+                </Button>
+              )}
             </div>
 
             {!isRaffle && (
@@ -117,7 +127,7 @@ const LeaderBoard = () => {
                   onClick={handleViewLastRaffle}
                   disabled={false}
                   variant={isRaffle ? "gold" : "default"}
-                  className="h-8"
+                  className="h-7"
                 >
                   Raffle Prizes
                 </Button>
@@ -165,7 +175,7 @@ const LeaderBoard = () => {
               <Modal
                 isOpen={showTicketInfo}
                 onClose={() => setShowTicketInfo(false)}
-                title="Ticket Info"
+                title="Snowballs Info"
                 className="border border-gray-17 bg-dark-secondary"
               >
                 <div className="space-y-4 p-4">
@@ -174,10 +184,10 @@ const LeaderBoard = () => {
                       <div className="border-b border-gray-17 pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
-                            Ticket Claimed
+                            Snowballs Claimed
                           </p>
-                          <p className="font-bold text-white">
-                            {ticketInfo.tickets}
+                          <p className="flex items-center gap-2 font-bold text-white">
+                            <Icons.snowball /> {ticketInfo.tickets}
                           </p>
                         </div>
                       </div>
@@ -194,7 +204,7 @@ const LeaderBoard = () => {
                           </div>
                         </div>
                       </div>
-                      <div className="border-b border-gray-17 pb-4">
+                      <div className="pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Raffle Position
