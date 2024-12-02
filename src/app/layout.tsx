@@ -28,6 +28,7 @@ import { SocketContextProvider } from "@/contexts/SocketContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
+import Footer from "./footer/page";
 import { PageWrapper } from "./pageWrapper";
 
 const aeonik = localFont({
@@ -98,6 +99,7 @@ export default function RootLayout({
                                     <Suspense fallback={<div>Loading...</div>}>
                                       <PageWrapper>{children}</PageWrapper>
                                     </Suspense>
+                                    <Footer />
                                   </div>
                                 </div>
                                 <Toaster />
