@@ -263,7 +263,7 @@ export function AppSidebar() {
                           "Snowball Raffle Leaderboard":
                             "Win a share of 5,000 coins in the weekly raffle.",
                         },
-                        link: "/leaderboard",
+                        link: "/advent",
                       }}
                     />
                   </SidebarMenuItem>
