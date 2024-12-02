@@ -90,7 +90,7 @@ const LeaderboardEntryComponent = ({
           {" "}
           <div className="flex items-center gap-1.5">
             <span className="text-xs leading-tight text-white/50">
-              {isRaffle ? "Tickets" : "Wagered"}
+              {isRaffle ? "SnowBalls" : "Wagered"}
             </span>
             <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
             <div className="flex items-center gap-2">

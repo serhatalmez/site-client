@@ -46,6 +46,7 @@ import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
+import snowball from "../assets/icons/snowball.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import three_dots from "../assets/icons/three_dots.svg";
@@ -57,6 +58,7 @@ import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
+  snowball: snowball,
   SantaHat: santa_hat,
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
