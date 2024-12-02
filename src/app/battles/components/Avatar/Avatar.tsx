@@ -7,6 +7,7 @@ import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+import { XpToLevel } from "@/utils/xpToLevel";
 
 const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
   total_won = total_won || 0;
@@ -48,7 +49,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
               <span className="font-thin">
                 {user.id.includes("bot") ? botToName(seat) : user.displayName}
               </span>
-              <LevelArea size={"sm"} level={user.xp} />
+              <LevelArea size={"sm"} level={XpToLevel(user.xp)} />
             </div>
 
             <span className="flex items-center gap-1 text-gold-main">

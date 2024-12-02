@@ -284,6 +284,7 @@ const Battle = ({ id }: { id: string }) => {
 
     return amount as number;
   };
+  const [showTooltip, setShowTooltip] = useState(false);
 
   const orderMapping = {
     "2vs2": [0, 2, 1, 3],
@@ -349,18 +350,26 @@ const Battle = ({ id }: { id: string }) => {
           </Box>
         </div>
         <div className="flex items-center justify-end gap-4">
-          {/* <span>BATTLE - {battle?.id}</span> */}
-          <Button
-            variant={"secondary"}
-            size={"icon"}
-            onClick={() =>
-              toggleModal(EModalType.SHARE_BATTLE, "open", {
-                battleId: battle?.id,
-              })
-            }
-          >
-            <Icons.Share className="size-5" />
-          </Button>
+          <div className="relative">
+            <Button
+              variant={"secondary"}
+              size={"icon"}
+              onClick={() => {
+                navigator.clipboard.writeText(window.location.href);
+                setShowTooltip(true);
+                setTimeout(() => {
+                  setShowTooltip(false);
+                }, 2000);
+              }}
+            >
+              <Icons.Share className="size-5" />
+            </Button>
+            {showTooltip && (
+              <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-17 px-3 py-1.5 text-sm font-medium text-gold-main shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-17">
+                Link copied
+              </div>
+            )}
+          </div>
           <Button
             variant={"secondary"}
             size={"icon"}

@@ -1,18 +1,16 @@
-"use client";
-
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useMemo } from "react";
 
 import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-
 interface CaseCardProps {
   case: ICase;
 }
-
 const CaseCard = ({ case: crate }: CaseCardProps) => {
   const router = useRouter();
+  const showSnow = useMemo(() => Math.random() > 0.5, []);
 
   const handleInspector = () => {
     const safeCaseName = encodeURIComponent(crate.name.toLowerCase());
@@ -25,10 +23,17 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && handleInspector()}
-      style={{
-        transformStyle: "preserve-3d",
-      }}
+      style={{ transformStyle: "preserve-3d" }}
     >
+      {showSnow && (
+        <Image
+          src="/assets/v2/xmas/snow_top_sm.webp"
+          alt="snow"
+          width={70}
+          height={50}
+          className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+        />
+      )}
       <div
         className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all duration-300 ease-out hover:-translate-y-1 group-hover:scale-105"
         onClick={handleInspector}
