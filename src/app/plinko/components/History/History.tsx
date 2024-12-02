@@ -13,7 +13,7 @@ const History = () => {
   const { history } = usePlinkoContext();
 
   return (
-    <div className="flex size-full flex-col gap-2.5 transition-all duration-500">
+    <div className="flex size-full flex-col justify-between transition-all duration-500">
       {history.map((round, index) => {
         return (
           <div
@@ -29,7 +29,7 @@ const History = () => {
                 className="rounded-full border border-gray-21"
               />
               <div className="text-white">
-                <p>j.doe</p>
+                <p>{round.displayName}</p>
               </div>
               <div
                 className={twMerge(

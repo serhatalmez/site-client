@@ -20,6 +20,7 @@ interface IRoundResponse {
   rowCount: number;
   position: number;
   isAnon: boolean;
+  displayName: string;
 }
 
 type IUserLastRoundsResponse = { multiplier: number | null }[];

@@ -18,7 +18,7 @@ import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
-  const { socialBalls, setSocialBalls, socialBallRound } = usePlinkoContext();
+  const { socialBalls, setSocialBalls } = usePlinkoContext();
   const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
     usePlinkoContext();
   const { isSiteLoading } = useAppContext();
@@ -74,6 +74,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </Select>
           </div>
         </div>
+
         <div className="rounded-lg border border-gray-b bg-gray-secondary">
           <BetInput
             betAmount={betAmount}
@@ -82,6 +83,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             inputClassName="w-full"
             maxAmount={3000 / multipliers[mode][rows][0]}
             disableExtraButtons
+            className="min-w-[300px]"
           />
         </div>
         <div className="relative flex h-3/4 w-1/3 items-center justify-center max-md:w-full">

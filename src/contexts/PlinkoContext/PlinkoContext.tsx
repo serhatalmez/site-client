@@ -27,17 +27,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { me, isSiteLoading } = useAppContext();
   const [bet, setBet] = useState<IBetResponse | null>(null);
   const [socialBalls, setSocialBalls] = useState(true);
-  const [history, setHistory] = useState<IRoundResponse[]>(
-    new Array(9).fill(null).map(() => ({
-      amount: 1,
-      avatar: "/assets/img/avatars/anonymous.jpg",
-      isAnon: false,
-      multiplier: 1,
-      position: 0,
-      rowCount: 0,
-      userId: Math.random().toString(),
-    })),
-  );
+  const [history, setHistory] = useState<IRoundResponse[]>([]);
   const [userHistory, setUserHistory] = useState<IUserLastRoundsResponse>([]);
   const [betAmount, setBetAmount] = useState(0);
   const [mode, setMode] = useState<EPlinkoMode>(EPlinkoMode.EASY);
@@ -98,9 +88,10 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   useEffect(() => {
-    if (isSiteLoading === false) {
-      socket.off("game:plinko:lastRoundsInfo");
-      socket.off("game:plinko:endRound");
+    const setup = () => {
+      if (isSiteLoading) {
+        return;
+      }
 
       const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
         const newHistory = plinkoRounds.filter((round) =>
@@ -109,7 +100,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
             : round.userId !== me?.id,
         );
 
-        const placeholders: IRoundResponse[] = new Array(9 - newHistory.length)
+        const placeholders: IRoundResponse[] = new Array(10 - newHistory.length)
           .fill(null)
           .map(() => ({
             amount: 1,
@@ -119,6 +110,7 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
             position: 0,
             rowCount: 0,
             userId: Math.random().toString(),
+            displayName: "Anonymous",
           }));
 
         const filledEntries = [...newHistory, ...placeholders];
@@ -140,9 +132,13 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
         }
       };
 
+      socket.emit("game:plinko:getLastRoundsInfo");
+
       socket.on("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
       socket.on("game:plinko:endRound", handleEndRound);
-    }
+    };
+
+    setup();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSiteLoading, me, socialBalls, rows, socket]);
 
