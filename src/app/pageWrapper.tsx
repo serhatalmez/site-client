@@ -17,7 +17,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       transition={{ duration: 0.3 }}
       exit={{ opacity: 0 }}
       key={pathname}
-      className="relative flex w-full justify-center"
+      className="relative flex min-h-screen w-full justify-center"
     >
       {children}
 
