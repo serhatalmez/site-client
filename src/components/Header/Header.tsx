@@ -18,11 +18,12 @@ import { LogoArea } from "../app-sidebar/LogoArea";
 import { Box } from "../Box";
 import { Cashier } from "../Modals/Cashier";
 import { Crypto } from "../Modals/Crypto";
+import { NotificationCenter } from "../NotificationCenter";
 
 const Header = () => {
-  const { setTabVisible, tabVisible, notifications, setNotifications } =
+  const { setTabVisible, notifications, setNotifications } =
     useNotificationContext();
-  const { me, setTabsState, tabsState } = useAppContext();
+  const { me, setTabsState, tabsState, isMobile } = useAppContext();
   const { toggleModal } = useModalContext();
 
   const navigateTo = (url: string, newTab = true) => {
@@ -82,6 +83,30 @@ const Header = () => {
           )}
           {/* Chat Button */}
           <div className="[&_svg]:scale-80 flex items-center gap-2">
+            {me && (
+              <Button
+                variant="secondary"
+                className="size-8"
+                onClick={async () => {
+                  setTabVisible((prev) => !prev);
+
+                  const { success } = await markAsRead();
+
+                  if (success) {
+                    setNotifications((prevNotifications) => {
+                      return prevNotifications.map((n) => ({
+                        ...n,
+                        isRead: true,
+                      }));
+                    });
+                  }
+                }}
+              >
+                <div className="relative">
+                  <Icons.Bell />
+                </div>
+              </Button>
+            )}
             <Button
               onClick={() => {
                 setTabsState("chat", !tabsState.chat);
@@ -91,14 +116,33 @@ const Header = () => {
             >
               <MessageSquareIcon />
             </Button>
-            {me && (
-              <Image
-                src={me.avatar}
-                width={36}
-                height={36}
-                alt="User Avatar"
-                className="size-8 rounded-md border border-primary"
-              />
+            {me ? (
+              <Link
+                className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                href="/profile"
+              >
+                <Image
+                  src={me.avatar}
+                  width={36}
+                  height={36}
+                  alt="User Avatar"
+                  className="size-8 rounded-md"
+                />
+              </Link>
+            ) : (
+              <Button
+                variant="default"
+                shadows="gold"
+                className="px-4"
+                onClick={() =>
+                  navigateTo(
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+                    false,
+                  )
+                }
+              >
+                Sign In
+              </Button>
             )}
           </div>
         </div>
@@ -158,7 +202,7 @@ const Header = () => {
                       variant="secondary"
                       className="relative px-3"
                       onClick={async () => {
-                        setTabVisible(!tabVisible);
+                        setTabVisible((prev) => !prev);
 
                         const { success } = await markAsRead();
 
@@ -185,6 +229,7 @@ const Header = () => {
                           : ""}
                       </div>
                     )}
+                    {!isMobile && <NotificationCenter />}
                   </div>
                   <div className="flex w-full items-center justify-between">
                     <Link
@@ -220,6 +265,7 @@ const Header = () => {
           </div>
         </div>
       </header>
+      {isMobile && <NotificationCenter />}
       <Cashier />
       <Crypto />
     </>

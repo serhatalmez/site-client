@@ -14,7 +14,7 @@ interface INotificationContextProps {
   setPage: Dispatch<SetStateAction<number>>;
   setNotifications: Dispatch<SetStateAction<INotification[]>>;
   tabVisible: boolean;
-  setTabVisible: (tabVisible: boolean) => void;
+  setTabVisible: Dispatch<SetStateAction<boolean>>;
 }
 
 export { type INotification, type INotificationContextProps, NotificationType };
