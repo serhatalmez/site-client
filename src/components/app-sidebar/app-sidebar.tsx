@@ -38,11 +38,11 @@ const items = [
     url: "/roulette",
     icon: Icons.Roulette,
   },
-  // {
-  //   title: "Plinko",
-  //   url: "/plinko",
-  //   icon: Icons.Plinko,
-  // },
+  {
+    title: "Plinko",
+    url: "/plinko",
+    icon: Icons.Plinko,
+  },
   {
     title: "Cases",
     url: "/cases",
