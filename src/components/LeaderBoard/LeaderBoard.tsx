@@ -58,15 +58,6 @@ const LeaderBoard = () => {
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
-              {isRaffle && (
-                <Button
-                  onClick={fetchRegularLeaderboard}
-                  size="sm-icon"
-                  variant={"secondary"}
-                >
-                  <ArrowLeft className="size-4" />
-                </Button>
-              )}
               <div className="text-base font-normal text-white">
                 {isTicketScreen
                   ? "Raffle Leaderboard"

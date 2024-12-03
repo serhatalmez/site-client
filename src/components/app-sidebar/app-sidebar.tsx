@@ -215,6 +215,24 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <EventCard
                       eventdata={{
+                        title: "Christmas Event",
+                        description: "Celebrate Christmas with us",
+                        endDate: "2024-12-31T23:59:59Z",
+                        items: {
+                          "15k Coins Leaderboard":
+                            "Win a share of 15,000 coins in the weekly leaderboard.",
+                          "Advent Calendar":
+                            "Open a door in the advent calendar every day to win prizes.",
+                          "Christmas Inspired Cases":
+                            "Open cases with Christmas themes.",
+                          "Snowball Raffle Leaderboard":
+                            "Win a share of 5,000 coins in the weekly raffle.",
+                        },
+                        link: "/advent",
+                      }}
+                    />
+                    <EventCard
+                      eventdata={{
                         title: "Weekly Leaderboard",
                         description: "Bet and win to climb the leaderboard",
                         endDate: leaderboardEndDate,
@@ -236,24 +254,6 @@ export function AppSidebar() {
                           Rules: "You must be KYC verified to participate.",
                         },
                         link: "/leaderboard",
-                      }}
-                    />
-                    <EventCard
-                      eventdata={{
-                        title: "Christmas Event",
-                        description: "Celebrate Christmas with us",
-                        endDate: "2024-12-31T23:59:59Z",
-                        items: {
-                          "15k Coins Leaderboard":
-                            "Win a share of 15,000 coins in the weekly leaderboard.",
-                          "Advent Calendar":
-                            "Open a door in the advent calendar every day to win prizes.",
-                          "Christmas Inspired Cases":
-                            "Open cases with Christmas themes.",
-                          "Snowball Raffle Leaderboard":
-                            "Win a share of 5,000 coins in the weekly raffle.",
-                        },
-                        link: "/advent",
                       }}
                     />
                   </SidebarMenuItem>

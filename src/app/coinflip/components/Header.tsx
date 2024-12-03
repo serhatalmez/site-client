@@ -64,9 +64,9 @@ const Header = () => {
             <Image
               src="/assets/v2/xmas/create_battle_snow.webp"
               alt="snow"
-              width={70}
+              width={40}
               height={50}
-              className="pointer-events-none absolute -bottom-6 -right-3 z-50"
+              className="pointer-events-none absolute -bottom-3 -right-2 z-50"
             />
           </Button>
           <Button
