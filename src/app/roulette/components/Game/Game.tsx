@@ -173,40 +173,6 @@ const Game = () => {
                       )}
 
                       <RandomSnow number={number} />
-                      {/* {
-                        settings.eventMode ===  "xmas" && number % 5 === 0  && (
-                          <Image
-                            src={`/assets/v2/xmas/snow_left_sm.webp`}
-                            alt="snow"
-                            width={16}
-                            height={16}
-                            className="absolute w-8 h-8 -top-1 -left-1"
-                          />
-                        )
-                      }
-                      {
-                        settings.eventMode ===  "xmas" && number % 2 === 0  && (
-                          <Image
-                            src={`/assets/v2/xmas/snow_top_sm.webp`}
-                            alt="snow"
-                            width={16}
-                            height={16}
-                            className="absolute w-24 h-8 -top-2 left-3"
-                          />
-                        )
-                      }
-
-                      {
-                        settings.eventMode ===  "xmas" && number % 7 === 0  && (
-                          <Image
-                            src={`/assets/v2/xmas/snow_right_sm.webp`}
-                            alt="snow"
-                            width={16}
-                            height={16}
-                            className="absolute w-24 h-8 -right-3 -top-2"
-                          />
-                        )
-                      } */}
                     </>
                   )}
                 </div>

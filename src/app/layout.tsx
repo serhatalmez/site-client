@@ -28,6 +28,7 @@ import { SocketContextProvider } from "@/contexts/SocketContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
+import Footer from "./footer/page";
 import { PageWrapper } from "./pageWrapper";
 
 const aeonik = localFont({
@@ -88,16 +89,17 @@ export default function RootLayout({
                               <AppSidebar />
                               <Visitor />
 
-                              <main className="relative flex size-full min-h-screen flex-col">
-                                <div className="sticky top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                              <main className="relative flex size-full min-h-screen flex-col overflow-x-hidden">
+                                <div className="absolute top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
                                   <KYCInfo />
                                   <Header />
                                 </div>
-                                <div className="hide-scrollbar h-screen w-full overflow-auto">
-                                  <div className="flex min-h-[calc(100vh)] w-full flex-col items-center">
+                                <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
+                                  <div className="flex w-full flex-col items-center">
                                     <Suspense fallback={<div>Loading...</div>}>
                                       <PageWrapper>{children}</PageWrapper>
                                     </Suspense>
+                                    <Footer />
                                   </div>
                                 </div>
                                 <Toaster />
