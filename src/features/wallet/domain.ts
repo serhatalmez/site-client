@@ -1,11 +1,11 @@
 import { api } from "@/config/api";
 import type {
-  EWithdrawSpeed,
   ICryptoAddress,
   IRequiredWager,
   IWalletMethods,
   IWithdrawCrypto,
 } from "@/contexts/WalletContext/types";
+import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import type { IMinUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
@@ -31,12 +31,28 @@ const makeCryptoWithdraw = async (
   address: string,
   feeLevel: EWithdrawSpeed,
 ) => {
+  let realFeeLevel: string;
+
+  switch (feeLevel) {
+    case EWithdrawSpeed.FAST:
+      realFeeLevel = "HIGH";
+      break;
+    case EWithdrawSpeed.NORMAL:
+      realFeeLevel = "MEDIUM";
+      break;
+    case EWithdrawSpeed.SLOW:
+      realFeeLevel = "LOW";
+      break;
+    default:
+      realFeeLevel = "MEDIUM";
+  }
+
   return (
     await api.post<APIResponse<IWithdrawCrypto>>(`/fireblocks/withdraw`, {
       amount,
       address,
       method: method.key,
-      feeLevel,
+      feeLevel: realFeeLevel,
     })
   ).data;
 };
