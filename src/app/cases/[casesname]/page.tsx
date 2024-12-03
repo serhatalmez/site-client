@@ -325,9 +325,7 @@ const CaseDetailPage = () => {
           </div>
         </div>
 
-        {shouldShowBottomDrops && (
-          <CaseContents scaleFactor={1} caseData={caseData} />
-        )}
+        <CaseContents scaleFactor={1} caseData={caseData} />
       </div>
     </div>
   );
