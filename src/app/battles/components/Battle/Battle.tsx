@@ -131,7 +131,6 @@ const Battle = ({ id }: { id: string }) => {
       roundResults.push(previousRoundTime + 8000); // New 5s round after the last round
     }
 
-    console.log(roundResults);
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
