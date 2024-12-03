@@ -42,7 +42,6 @@ const CaseDetailPage = () => {
       xp: 0,
       isBot: false,
       seat: 0,
-      role: "user",
     }),
     [],
   );
