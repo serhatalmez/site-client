@@ -3,10 +3,10 @@
 import Image from "next/image";
 import React from "react";
 
-import { AdventContextProvider } from "@/contexts/AdventContext";
 import { useAppContext } from "@/contexts/AppContext";
 
 import { gridAreas } from "./contants";
+import { AdventContextProvider } from "@/contexts/AdventContext";
 
 const AdventPage = () => {
   const { isMobile } = useAppContext();
@@ -14,7 +14,7 @@ const AdventPage = () => {
     <div className="relative flex w-full items-center justify-center py-4">
       <div className="absolute left-0 top-0">
         <Image
-          src="/assets/v2/advent/top-left.svg"
+          src="/assets/v2/advent/webp_output/top-left.webp"
           alt="Advent Item"
           width={isMobile ? 333 / 2 : 333}
           height={214}
@@ -22,7 +22,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute right-0 top-0">
         <Image
-          src="/assets/v2/advent/top-right.svg"
+          src="/assets/v2/advent/webp_output/top-right.webp"
           alt="Advent Item"
           width={isMobile ? 305 / 2 : 305}
           height={259}
@@ -30,7 +30,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute bottom-0 left-0">
         <Image
-          src="/assets/v2/advent/bottom-left.svg"
+          src="/assets/v2/advent/webp_output/bottom-left.webp"
           alt="Advent Item"
           width={isMobile ? 282 / 2 : 282}
           height={341}
@@ -38,7 +38,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute bottom-0 right-0">
         <Image
-          src="/assets/v2/advent/bottom-right.svg"
+          src="/assets/v2/advent/webp_output/bottom-right.webp"
           alt="Advent Item"
           width={isMobile ? 218 / 2 : 218}
           height={273}
@@ -46,7 +46,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute left-1/2 top-0 -translate-x-1/2">
         <Image
-          src="/assets/v2/advent/top-center.svg"
+          src="/assets/v2/advent/webp_output/top-center.webp"
           alt="Advent Item"
           width={isMobile ? 548 / 2 : 548}
           height={156}
@@ -80,7 +80,7 @@ const AdventPage = () => {
                     </div>
                     <div className="absolute -bottom-6 left-1/2 h-8 w-16 -translate-x-1/2 bg-gold-main/20 blur-md"></div>
                     <Image
-                      src={`/assets/v2/advent/calendar/${index + 1}.svg`}
+                      src={`/assets/v2/advent/calendar/webp_output/${index + 1}.webp`}
                       alt="Advent Item"
                       width={35}
                       height={30}
@@ -100,7 +100,7 @@ const AdventPage = () => {
                     </div>
                     <div className="absolute size-full">
                       <Image
-                        src="/assets/v2/advent/calendar/last-day.svg"
+                        src="/assets/v2/advent/calendar/webp_output/last-day.webp"
                         alt="Advent Item"
                         width={311}
                         height={180}
