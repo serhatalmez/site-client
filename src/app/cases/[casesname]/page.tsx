@@ -24,6 +24,7 @@ const CaseDetailPage = () => {
   );
   const [drops, setDrops] = useState<ICaseSkin[][]>([]);
   const [currentRound, setCurrentRound] = useState(-1);
+  const [isMobile, setIsMobile] = useState(false);
   // const [goldenSpin, setGoldenSpin] = useState(false);
 
   const mockUser: IBattleUser = useMemo(
@@ -40,9 +41,21 @@ const CaseDetailPage = () => {
       xp: 0,
       isBot: false,
       seat: 0,
+      role: "user",
     }),
     [],
   );
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const caseName = decodeURIComponent(params.casesname as string).replace(
     /-/g,
@@ -72,7 +85,7 @@ const CaseDetailPage = () => {
       setCurrentRound(-1);
     }, duration);
     return () => clearTimeout(timer);
-  }, [drops]);
+  }, [drops, caseData]);
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
@@ -153,9 +166,12 @@ const CaseDetailPage = () => {
     goldenSpin: true,
   };
 
+  const shouldShowSidebarDrops = selectedNumber > 2 && !isMobile;
+  const shouldShowBottomDrops = selectedNumber <= 2 || !isMobile;
+
   return (
     <div className="w-full">
-      <div className="main-padding relative mt-4 w-full md:mt-8">
+      <div className="main-padding relative mt-2 w-full md:mt-8">
         <div className="flex w-full flex-col">
           <div className="flex w-full items-center gap-4">
             <div className="relative">
@@ -176,7 +192,7 @@ const CaseDetailPage = () => {
             </div>
             <div className="h-5 border-r border-gray-secondary" />
             <div className="flex items-center gap-2">
-              <div className="relative h-11 w-20">
+              <div className="relative h-8 w-16 md:h-11 md:w-20">
                 <Image
                   src={caseData.imageUrl}
                   alt={caseData.name}
@@ -203,11 +219,11 @@ const CaseDetailPage = () => {
             />
           </div>
 
-          <div className="h-4 md:h-7" />
+          <div className="h-2 md:h-7" />
           <div className="relative">
             <div className="absolute left-1/2 w-full -translate-x-1/2 border-t border-gray-secondary md:w-4/5 lg:w-[1250px]" />
           </div>
-          <div className="h-4 md:h-6" />
+          <div className="h-2 md:h-6" />
         </div>
       </div>
 
@@ -215,14 +231,16 @@ const CaseDetailPage = () => {
         <div className="flex h-fit w-full flex-col gap-4 lg:flex-row">
           <div
             className={`flex w-full flex-col rounded-lg bg-dark-secondary lg:w-72 ${
-              selectedNumber <= 2 ? "h-[384px]" : "h-[768px]" // Same height for both 3 and 4
+              selectedNumber <= 2
+                ? "h-[280px] md:h-[384px]"
+                : "h-[280px] md:h-[768px]"
             }`}
           >
             <div className="flex-colounded-lg relative flex w-full bg-dark-secondary">
               <div className="flex w-full flex-col p-2.5">
                 <SnowEffect />
 
-                <div className="relative h-36 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105">
+                <div className="relative h-24 w-full transition-transform duration-300 hover:rotate-1 hover:scale-105 md:h-36">
                   <Image
                     src={caseData.imageUrl}
                     alt={caseData.name}
@@ -231,16 +249,16 @@ const CaseDetailPage = () => {
                   />
                 </div>
 
-                <div className="mb-2 text-center text-white">
+                <div className="mb-1 text-center text-white md:mb-2">
                   {caseData.name}
                 </div>
-                <div className="mb-2 flex items-center justify-center text-gold-main">
-                  <Icons.Coin className="mr-2 size-4 md:size-5" />
-                  <span className="text-base md:text-lg">
+                <div className="mb-1 flex items-center justify-center text-gold-main md:mb-2">
+                  <Icons.Coin className="mr-1 size-4 md:mr-2 md:size-5" />
+                  <span className="text-sm md:text-base lg:text-lg">
                     {commafy(caseData.price)}
                   </span>
                 </div>
-                <div className="mb-3 flex justify-center gap-1">
+                <div className="mb-2 flex justify-center gap-1 md:mb-3">
                   {[1, 2, 3, 4].map((num) => (
                     <button
                       key={num}
@@ -256,11 +274,11 @@ const CaseDetailPage = () => {
                     </button>
                   ))}
                 </div>
-                <div className="mt-auto space-y-2">
+                <div className="mt-auto space-y-1 md:space-y-2">
                   <Button
                     variant="default"
-                    size="md"
-                    className="w-full"
+                    size="sm"
+                    className="md:size-md w-full"
                     onClick={handleOpenCase}
                     disabled={state === "SPINNING"}
                   >
@@ -268,8 +286,8 @@ const CaseDetailPage = () => {
                   </Button>
                   <Button
                     variant="secondary"
-                    size="md"
-                    className="w-full"
+                    size="sm"
+                    className="md:size-md w-full"
                     onClick={handleDemoSpin}
                     disabled={state === "SPINNING"}
                   >
@@ -279,7 +297,7 @@ const CaseDetailPage = () => {
               </div>
             </div>
 
-            {selectedNumber > 2 && (
+            {shouldShowSidebarDrops && (
               <div className="flex-2 overflow-y-auto">
                 <CaseContents scaleFactor={0.5} caseData={caseData} />
               </div>
@@ -287,19 +305,14 @@ const CaseDetailPage = () => {
           </div>
 
           <div
-            className={`flex w-full flex-col gap-4 lg:max-w-5xl ${
-              selectedNumber <= 2 ? "h-[384px]" : "h-[768px]"
+            className={`flex w-full flex-col gap-2 md:gap-4 lg:max-w-5xl ${
+              selectedNumber <= 2
+                ? "h-[280px] md:h-[384px]"
+                : "h-[560px] md:h-[768px]"
             }`}
           >
             {Array.from({ length: selectedNumber }).map((_, index: number) => (
               <div key={index} className="relative size-full flex-1">
-                <Image
-                  src="/assets/v2/xmas/create_battle_snow.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none absolute -bottom-6 -right-4 z-50"
-                />
                 <Spinner
                   {...spinnerProps}
                   seat={index}
@@ -317,9 +330,7 @@ const CaseDetailPage = () => {
           </div>
         </div>
 
-        {selectedNumber <= 2 && (
-          <CaseContents scaleFactor={1} caseData={caseData} />
-        )}
+        <CaseContents scaleFactor={1} caseData={caseData} />
       </div>
     </div>
   );

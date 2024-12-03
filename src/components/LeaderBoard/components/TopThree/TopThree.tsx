@@ -136,7 +136,7 @@ const TopThreeNormal = () => {
                       </div>
                       <div className="h-6" />
                       <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
-                        {`${getPrizeForPosition(leaderboard?.prize ?? 20000, orderIndex)} Coins`}
+                        {`${getPrizeForPosition(leaderboard?.prize ?? 3000, orderIndex)} Coins`}
                       </div>
                     </div>
                   </div>
@@ -182,7 +182,7 @@ const TopThreeRaffle = () => {
     .fill(null)
     .map(() => ({
       user: {
-        avatar: "/assets/img/222/anonymous.jpg",
+        avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
           Level: 0,
           Tier: "Gladiator",
@@ -192,8 +192,8 @@ const TopThreeRaffle = () => {
         isAnon: false,
         xp: 0,
       },
-      tickets: 0,
-      totalWageredDuring: 0,
+      tickets: 1,
+      totalWageredDuring: 1,
       userId: Math.random().toString(),
     }));
 
@@ -278,6 +278,10 @@ const TopThreeRaffle = () => {
                           </span>
                         </div>
                       </div>
+                    </div>
+                    <div className="h-6" />
+                    <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                      {`${getPrizeForPosition(leaderboard?.prize ?? 3000, orderIndex)} Coins`}
                     </div>
                   </div>
                 </div>
