@@ -36,7 +36,7 @@ const CaseDetailPage = () => {
         Level: 1,
         Tier: "Gladiator",
       },
-      team: 1
+      team: 1,
       avatar: "",
       drops: [],
       xp: 0,
