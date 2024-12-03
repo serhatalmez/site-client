@@ -135,7 +135,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               <span className="mr-1 text-xs font-bold tracking-wider text-white">
                 {message.user.displayName.toUpperCase()}
               </span>
-              <LevelArea level={message.user.currentLevel.Level} />
+              <LevelArea
+                level={message.user.currentLevel.Level}
+                rank={message.user.currentLevel.Tier}
+                role={message.user.role}
+                useRank
+              />
             </>
           )}
         </div>
