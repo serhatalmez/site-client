@@ -181,7 +181,11 @@ const AdventPage = () => {
           </span>
         );
       case "DEPOSIT_BONUS":
-        return "x" + commafy(claimedResponse?.prizeAmount) + " Deposit Bonus";
+        return (
+          commafy((claimedResponse?.prizeAmount ?? 0) * 100) +
+          "%" +
+          " Deposit Bonus"
+        );
       case "SNOWBALLS":
         return (
           <span className="flex items-center gap-2 text-lg font-semibold">
