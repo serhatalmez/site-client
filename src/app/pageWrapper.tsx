@@ -17,16 +17,15 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       transition={{ duration: 0.3 }}
       exit={{ opacity: 0 }}
       key={pathname}
-      className="relative flex min-h-screen w-full justify-center"
+      className="relative flex flex-col items-center w-full min-h-screen"
     >
       {children}
-
       {settings.eventMode === "xmas" && (
         <Image
           src="/assets/v2/xmas/xmas-bg.webp"
           width={1920}
           height={1080}
-          className="mask-me-down absolute -z-10 h-screen w-screen bg-repeat object-cover opacity-50"
+          className="absolute object-cover w-screen h-screen bg-repeat opacity-50 mask-me-down -z-10"
           alt="xmas-bg"
         />
       )}
