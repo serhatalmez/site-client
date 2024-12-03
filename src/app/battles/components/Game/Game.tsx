@@ -14,6 +14,9 @@ import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
+import { Icons } from "@/constants/icons";
+import seedrandom from "seedrandom";
+import { motion, useAnimate, useMotionValue } from "framer-motion";
 
 const Game = ({
   id,
@@ -32,6 +35,10 @@ const Game = ({
   eosBlockId,
   amountWon,
   versus,
+  isTie,
+  tieBreaker,
+  tieTeamsIndexes,
+  winningTeam
 }: IGameProps) => {
   const { me } = useAppContext();
   const {
@@ -44,6 +51,10 @@ const Game = ({
   } = useBattleContext();
   const router = useRouter();
 
+  // ref={tieBreakerScope}
+  // style={{ tieBreakerX }}
+  const tieBreakerX = useMotionValue(0);
+  const [scope, animate] = useAnimate()
   const [countdown, setCountdown] = useState(
     useRoundElapsedTime.timeUntilNextRound / 1000,
   );
@@ -137,15 +148,40 @@ const Game = ({
 
   // }, [users, state, versus]);
 
-  // const useTieBreakerUsers = useMemo(() => {
-  //   const amountTiles = 50;
-  //   const randomUsers = [];
-  //   for (let i = 0; i < amountTiles; i++) {
-  //     const randomIndex = Math.floor(Math.random() * users.length);
-  //     randomUsers.push(users[randomIndex]);
-  //   }
-  //   return randomUsers;
-  // }, [users]);
+  const useTieBreakerUsers = useMemo(() => {
+    if (!tieBreaker) return
+    const amountTiles = 100;
+    const randomUsers = [];
+
+    const tiedUsers = tieTeamsIndexes.flatMap(teamIndex => 
+      users.filter(user => user.team === teamIndex)
+    );
+
+    const seed = `${currentCrate.id}-${currentRound}-${id}`;
+    const rng = seedrandom(seed);
+
+    for (let i = 0; i < amountTiles; i++) {
+      const randomIndex = Math.floor(rng() * tiedUsers.length);
+      randomUsers.push(tiedUsers[randomIndex]);
+    }
+
+    // Implement so that same teams randomly choose between each player in the team
+    randomUsers[69] = tiedUsers.find(user => user.team === winningTeam);
+    
+    return randomUsers;
+  }, [users, tieBreaker]);
+
+  useEffect(() => {
+    if (tieBreaker && scope.current && useTieBreakerUsers) {
+      const totalDistance = (70 * 40) - 20;
+
+      tieBreakerX.set(-600);
+
+      setTimeout(() => {
+        animate(scope.current, { x: -totalDistance}, { duration: 6, ease: [0.28, 0.75, 0.38, 0.99]})
+      }, 1000)
+    }
+  }, [tieBreaker])
 
   return (
     <div
@@ -163,44 +199,48 @@ const Game = ({
             }}
           >
             Create Same Battle
-            {/* <Image
-              src={"/assets/img/app/coin.svg"}
-              width={16}
-              height={16}
-              alt="coins"
-            />
-            {joinPrice} */}
           </Button>
         </div>
       )}
-      {/* {useIsEnded && (
+
+      {tieBreaker && (
         <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden mask-me rounded-r-md bg-gray-light/40">
           <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85" />
-          <div className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2">
-            {useTieBreakerUsers.map((user, index) => (
+          <motion.div
+            className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2"
+            id="tie-breaker-tiles"
+            ref={scope}
+            style={{ x: tieBreakerX }}
+            >
+            {useTieBreakerUsers && useTieBreakerUsers.map((user, index) => (
               <div
                 key={`tie-breaker-tile-${index}`}
                 className="flex items-center justify-center"
                 id={`tie-breaker-tile-${index}`}
               >
                 <div className="flex items-center justify-center rounded-full size-8 bg-gray-light/40">
-                  <Image
-                    src={
-                      user.avatar
-                        ? user.avatar
-                        : `/assets/v2/battle/bot-${user.seat}.webp`
-                    }
-                    alt="Avatar"
-                    className="rounded-full"
-                    width={28}
-                    height={28}
-                  />
+                  {
+                    user && (
+                      <Image
+                        src={
+                          user.avatar
+                            ? user.avatar
+                            : `/assets/v2/battle/bot-${user.seat}.webp`
+                        }
+                        alt="Avatar"
+                        className="rounded-full"
+                        width={28}
+                        height={28}
+                      />
+                    )
+                  }
+
                 </div>
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
-      )} */}
+      )}
       <div
         className={twMerge(
           "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md",
@@ -262,7 +302,7 @@ const Game = ({
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
@@ -273,7 +313,7 @@ const Game = ({
         useRoundElapsedTime.currentRoundDuration - 1000 &&
         !useIsEnded &&
         currentRound > 0 && (
-          <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+          <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
             <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
               <span>Next round in:</span>
               <span className="tabular-nums">{countdown.toFixed(2)}s</span>
@@ -301,6 +341,10 @@ interface IGameProps {
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
   versus: string;
+  isTie: boolean;
+  tieBreaker: boolean;
+  tieTeamsIndexes: number[];
+  winningTeam: number;
 }
 
 type TRoundElapsedTime = {

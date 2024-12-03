@@ -59,6 +59,7 @@ interface IBattleUser {
   xp: number;
   isBot: boolean;
   role: string;
+  team: number;
   currentLevel: {
     Level: number;
     Tier: LevelTier;
@@ -84,6 +85,9 @@ interface ICaseBattle {
   serverSeed: string;
   publicSeed: string | null;
   isPrivate: boolean;
+  isTie: boolean;
+  tieTeamsIndexes: number[];
+  winningTeam: number;
 }
 
 interface ICaseBattleWinners {

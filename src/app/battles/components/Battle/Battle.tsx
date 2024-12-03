@@ -94,6 +94,7 @@ const Battle = ({ id }: { id: string }) => {
   const useRoundTimings = useMemo(() => {
     if (!battle || !useFilledDrops || !useTotalRounds) return;
 
+
     let previousRoundTime = 0;
     const roundResults = Array(useTotalRounds).fill(false);
     const drops = useFilledDrops;
@@ -122,10 +123,18 @@ const Battle = ({ id }: { id: string }) => {
         }
       }
 
+
+
       previousRoundTime = isAnyDropInRange;
       roundResults[roundIndex] = isAnyDropInRange;
     }
 
+    // Add an extra round with 5s duration if it's a tie
+    if (battle.isTie) {
+      roundResults.push(previousRoundTime + 8000); // New 5s round after the last round
+    }
+
+    console.log(roundResults)
     return roundResults;
   }, [battle, useFilledDrops, useTotalRounds]);
 
@@ -305,11 +314,17 @@ const Battle = ({ id }: { id: string }) => {
     );
   }) as IBattleUser[];
 
+  const useIsTieBreaker = useMemo(() => {
+    if (!battle) return false;
+    return battle.isTie && currentRound === useTotalRounds;
+  }, [battle, currentRound, useTotalRounds]);
+  
+
   return (
-    <div className="main-padding mb-36 flex size-full flex-col items-center">
+    <div className="flex flex-col items-center main-padding mb-36 size-full">
       {/* Header */}
       <div className="header mt-8 grid w-full grid-cols-battle-header max-md:mt-1.5 max-md:grid-cols-2 max-md:gap-1.5">
-        <div className="left flex items-center max-md:justify-between">
+        <div className="flex items-center left max-md:justify-between">
           <Link href="/battles/">
             <Button className="min-w-24" variant={"secondary"}>
               Back
@@ -345,7 +360,7 @@ const Battle = ({ id }: { id: string }) => {
             currentRound={currentRound}
             selector={false}
           />
-          <Box color="gray" className="text-thin px-4 text-sm text-gold-main">
+          <Box color="gray" className="px-4 text-sm text-thin text-gold-main">
             {currentRound + 1}/{useTotalRounds}
           </Box>
         </div>
@@ -395,7 +410,7 @@ const Battle = ({ id }: { id: string }) => {
       {/* Seperator */}
       <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
       {/* Sub Header */}
-      <div className="mb-8 mt-4 flex w-full items-center justify-between text-white max-md:mb-2 max-md:mt-0">
+      <div className="flex items-center justify-between w-full mt-4 mb-8 text-white max-md:mb-2 max-md:mt-0">
         <Box color="gray" className="px-4 text-sm">
           {(() => {
             switch (versus) {
@@ -427,7 +442,7 @@ const Battle = ({ id }: { id: string }) => {
               className="h-[86px] w-[152px]"
               alt="crate"
             />
-            <span className="-ml-4 flex flex-col font-semibold">
+            <span className="flex flex-col -ml-4 font-semibold">
               <span>{useCurrentCrate.name}</span>
               <span className="flex items-center gap-2 text-primary">
                 <Icons.Coin />
@@ -460,9 +475,13 @@ const Battle = ({ id }: { id: string }) => {
           currentRound={currentRound}
           useIsEnded={isEnded as boolean}
           goldenSpin={battle.isGoldenSpin}
+          tieBreaker={useIsTieBreaker}
           amountWon={amountWon}
           eosBlockId={battle ? battle.eosBlockId : null}
           versus={versus}
+          tieTeamsIndexes={battle.tieTeamsIndexes}
+          isTie={battle.isTie}
+          winningTeam={battle.winningTeam}
         />
       )}
       {/* Drops */}
