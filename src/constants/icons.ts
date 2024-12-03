@@ -38,6 +38,7 @@ import logout from "../assets/icons/logout.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plinko from "../assets/icons/plinko.svg";
+import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
 import redeem_code from "../assets/icons/redeem_code.svg";
 import rewards from "../assets/icons/rewards.svg";
@@ -117,6 +118,7 @@ const Icons = {
   BattleTileIcon: battle_tile_icon,
   Logout: logout,
   Eye: eye,
+  ProbFair: probfair,
   Users: users,
   Rank: rank,
   ThreeDots: three_dots,
