@@ -5,6 +5,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 import type {
+  EWithdrawSpeed,
   ICryptoAddress,
   IRequiredWager,
   IWalletContextProps,
@@ -50,8 +51,14 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
     method: IWalletMethods,
     amount: number,
     address: string,
+    feeLevel: EWithdrawSpeed,
   ) => {
-    const response = await makeCryptoWithdrawDomain(method, amount, address);
+    const response = await makeCryptoWithdrawDomain(
+      method,
+      amount,
+      address,
+      feeLevel,
+    );
     return {
       success: response.success,
     };

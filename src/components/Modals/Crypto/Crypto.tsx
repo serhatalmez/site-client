@@ -9,13 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
-
-enum EWithdrawSpeed {
-  FAST = "FAST",
-  NORMAL = "NORMAL",
-  SLOW = "SLOW",
-}
 
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalContext();
@@ -42,6 +37,7 @@ const Crypto = () => {
       method,
       coinAmount / rate,
       withdrawAddress,
+      withdrawSpeed,
     );
     if (response.success) {
       toggleModal(EModalType.CRYPTO, "close");

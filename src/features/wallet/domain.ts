@@ -1,5 +1,6 @@
 import { api } from "@/config/api";
 import type {
+  EWithdrawSpeed,
   ICryptoAddress,
   IRequiredWager,
   IWalletMethods,
@@ -28,12 +29,14 @@ const makeCryptoWithdraw = async (
   method: IWalletMethods,
   amount: number,
   address: string,
+  feeLevel: EWithdrawSpeed,
 ) => {
   return (
     await api.post<APIResponse<IWithdrawCrypto>>(`/fireblocks/withdraw`, {
       amount,
       address,
       method: method.key,
+      feeLevel,
     })
   ).data;
 };
