@@ -3,20 +3,20 @@
 
 import "@/app/battles/components/mask-image.css";
 
+import { motion, useAnimate, useMotionValue } from "framer-motion";
 // import "@/app/battles/components/Game/Game.scss";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
+import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
-import { Icons } from "@/constants/icons";
-import seedrandom from "seedrandom";
-import { motion, useAnimate, useMotionValue } from "framer-motion";
 
 const Game = ({
   id,
@@ -38,7 +38,7 @@ const Game = ({
   isTie,
   tieBreaker,
   tieTeamsIndexes,
-  winningTeam
+  winningTeam,
 }: IGameProps) => {
   const { me } = useAppContext();
   const {
@@ -54,7 +54,7 @@ const Game = ({
   // ref={tieBreakerScope}
   // style={{ tieBreakerX }}
   const tieBreakerX = useMotionValue(0);
-  const [scope, animate] = useAnimate()
+  const [scope, animate] = useAnimate();
   const [countdown, setCountdown] = useState(
     useRoundElapsedTime.timeUntilNextRound / 1000,
   );
@@ -149,12 +149,12 @@ const Game = ({
   // }, [users, state, versus]);
 
   const useTieBreakerUsers = useMemo(() => {
-    if (!tieBreaker) return
+    if (!tieBreaker) return;
     const amountTiles = 100;
     const randomUsers = [];
 
-    const tiedUsers = tieTeamsIndexes.flatMap(teamIndex => 
-      users.filter(user => user.team === teamIndex)
+    const tiedUsers = tieTeamsIndexes.flatMap((teamIndex) =>
+      users.filter((user) => user.team === teamIndex),
     );
 
     const seed = `${currentCrate.id}-${currentRound}-${id}`;
@@ -166,22 +166,26 @@ const Game = ({
     }
 
     // Implement so that same teams randomly choose between each player in the team
-    randomUsers[69] = tiedUsers.find(user => user.team === winningTeam);
-    
+    randomUsers[69] = tiedUsers.find((user) => user.team === winningTeam);
+
     return randomUsers;
   }, [users, tieBreaker]);
 
   useEffect(() => {
     if (tieBreaker && scope.current && useTieBreakerUsers) {
-      const totalDistance = (70 * 40) - 20;
+      const totalDistance = 70 * 40 - 20;
 
       tieBreakerX.set(-600);
 
       setTimeout(() => {
-        animate(scope.current, { x: -totalDistance}, { duration: 6, ease: [0.28, 0.75, 0.38, 0.99]})
-      }, 1000)
+        animate(
+          scope.current,
+          { x: -totalDistance },
+          { duration: 6, ease: [0.28, 0.75, 0.38, 0.99] },
+        );
+      }, 1000);
     }
-  }, [tieBreaker])
+  }, [tieBreaker]);
 
   return (
     <div
@@ -204,23 +208,23 @@ const Game = ({
       )}
 
       {tieBreaker && (
-        <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden mask-me rounded-r-md bg-gray-light/40">
+        <div className="mask-me relative mb-4 flex h-12 w-full items-center justify-center overflow-hidden rounded-r-md bg-gray-light/40">
           <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85" />
           <motion.div
             className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2"
             id="tie-breaker-tiles"
             ref={scope}
             style={{ x: tieBreakerX }}
-            >
-            {useTieBreakerUsers && useTieBreakerUsers.map((user, index) => (
-              <div
-                key={`tie-breaker-tile-${index}`}
-                className="flex items-center justify-center"
-                id={`tie-breaker-tile-${index}`}
-              >
-                <div className="flex items-center justify-center rounded-full size-8 bg-gray-light/40">
-                  {
-                    user && (
+          >
+            {useTieBreakerUsers &&
+              useTieBreakerUsers.map((user, index) => (
+                <div
+                  key={`tie-breaker-tile-${index}`}
+                  className="flex items-center justify-center"
+                  id={`tie-breaker-tile-${index}`}
+                >
+                  <div className="flex size-8 items-center justify-center rounded-full bg-gray-light/40">
+                    {user && (
                       <Image
                         src={
                           user.avatar
@@ -232,12 +236,10 @@ const Game = ({
                         width={28}
                         height={28}
                       />
-                    )
-                  }
-
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </motion.div>
         </div>
       )}
@@ -302,7 +304,7 @@ const Game = ({
         height={327}
       />
       {eosBlockId !== null && currentRound === -1 && !useIsEnded && (
-        <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
+        <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
           <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
             <span>Awaiting EOS block:</span>
             <span>{eosBlockId}</span>
@@ -313,7 +315,7 @@ const Game = ({
         useRoundElapsedTime.currentRoundDuration - 1000 &&
         !useIsEnded &&
         currentRound > 0 && (
-          <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
+          <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
             <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
               <span>Next round in:</span>
               <span className="tabular-nums">{countdown.toFixed(2)}s</span>
