@@ -12,4 +12,4 @@ interface IAdventContextType {
   fetchAdvent: () => Promise<FetchAdventResponse[]>;
 }
 
-export type { IAdventContextType, FetchAdventResponse };
+export type { FetchAdventResponse, IAdventContextType };

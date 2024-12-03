@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "@/config/api";
-import { FetchAdventResponse } from "@/contexts/AdventContext/types";
+import type { FetchAdventResponse } from "@/contexts/AdventContext/types";
 import type { APIResponse } from "@/types/api";
 
 const fetchRakeCase = async () => {
