@@ -88,23 +88,26 @@ const Cases = () => {
 
   return (
     <div className="relative w-full">
-      <div className="mt-8 w-full">
+      <div className="mx-auto mt-8 w-full max-w-[1900px] px-4">
         <CasesHeader
           onSortChange={setSortOption}
           onSearchChange={setSearchTerm}
           onPriceRangeChange={setPriceRange}
         />
-        <div className="mt-8 grid auto-rows-fr grid-cols-1 gap-6 min-[870px]:grid-cols-1 min-[900px]:grid-cols-2 min-[1200px]:grid-cols-3 min-[1800px]:grid-cols-4 min-[1900px]:grid-cols-5">
-          {filteredAndSortedCases.map((case_, index) => (
-            <motion.div
-              key={`${case_.id}-${sortOption}-${index}`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-            >
-              <CaseCard case={case_} />
-            </motion.div>
-          ))}
+        <div className="mt-8 w-full">
+          <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(280px,1fr))] place-items-center gap-6">
+            {filteredAndSortedCases.map((case_, index) => (
+              <motion.div
+                key={`${case_.id}-${sortOption}-${index}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.1 }}
+                className="w-[280px]"
+              >
+                <CaseCard case={case_} />
+              </motion.div>
+            ))}
+          </div>
         </div>
         {filteredAndSortedCases.length === 0 && (
           <div className="mt-8 text-center text-gray-400">
