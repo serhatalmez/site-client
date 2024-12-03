@@ -51,8 +51,8 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
               </span>
               <LevelArea
                 level={XpToLevel(user.xp)}
-                rank={user.currentLevel.Tier}
-                role={user.role}
+                rank={user.isBot ? "Gladiator" : user.currentLevel.Tier}
+                role={user.isBot ? "BOT" : user.role}
                 useRank
               />
             </div>
