@@ -11,12 +11,12 @@ const TierList = [
     icon: "/assets/v2/affiliates/tiers/rank-1.png",
     commission: "10%",
     wagered: 0,
-    minimumReferrals: 10,
+    minimumReferrals: 0,
   },
   {
     name: "High Roller",
     icon: "/assets/v2/affiliates/tiers/rank-2.png",
-    commission: "10%",
+    commission: "10%",§
     wagered: 2000,
     minimumReferrals: 10,
   },
