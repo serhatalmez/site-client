@@ -63,12 +63,11 @@ const AffiliatesPage = () => {
             <div className="main-padding flex w-full flex-col gap-5">
               <div className="mb-4 flex w-2/4 flex-col gap-4">
                 <div className="text-2xl font-bold text-white">
-                  Earn Up To 15% On Friend Referrals!
+                  Invite your friends and earn up to 30% on referrals!
                 </div>
                 <div className="text-white/50">
-                  Invite your friends and earn up to 30% on referrals! Gift your
-                  friends a 5% bonus on all their cash deposits and earn with
-                  CSGOLD&apos;s Affiliate Program!
+                  Gift your friends a 5% bonus on all their cash deposits and
+                  earn with CSGOLD&apos;s Affiliate Program!
                 </div>
                 <Button className="w-fit px-4">Get Started</Button>
               </div>
