@@ -10,7 +10,7 @@ const AdventContext = createContext<IAdventContextType | null>(null);
 const AdventContextProvider = ({ children }: { children: React.ReactNode }) => {
   const redeemAdventPrize = async () => {
     const res = await redeemAdventPrizeDomain();
-    return res.data;
+    return res.data.data;
   };
 
   const fetchAdvent = async () => {
