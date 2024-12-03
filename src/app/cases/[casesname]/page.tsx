@@ -30,6 +30,11 @@ const CaseDetailPage = () => {
     () => ({
       id: "solo-user",
       displayName: "Player",
+      role: "user",
+      currentLevel: {
+        Level: 1,
+        Tier: "Gladiator",
+      },
       avatar: "",
       drops: [],
       xp: 0,
