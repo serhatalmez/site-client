@@ -36,7 +36,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                     : `/assets/v2/battle/bot-${seat}.webp`
                 }
                 alt="Avatar"
-                className="size-10 rounded-md"
+                className="size-12 rounded-md"
                 width={48}
                 height={48}
               />
@@ -45,11 +45,16 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
             )}
           </div>
           <div className="flex flex-col">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               <span className="font-thin">
                 {user.id.includes("bot") ? botToName(seat) : user.displayName}
               </span>
-              <LevelArea size={"sm"} level={XpToLevel(user.xp)} />
+              <LevelArea
+                level={XpToLevel(user.xp)}
+                rank={user.currentLevel.Tier}
+                role={user.role}
+                useRank
+              />
             </div>
 
             <span className="flex items-center gap-1 text-gold-main">

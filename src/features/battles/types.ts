@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { LevelTier } from "@/components/Modals/XPBreakdown/level";
+
 import type { EBattlePlayerMode } from "./constants";
 
 interface IBaseItem {
@@ -57,6 +59,10 @@ interface IBattleUser {
   xp: number;
   isBot: boolean;
   role: string;
+  currentLevel: {
+    Level: number;
+    Tier: LevelTier;
+  };
 }
 
 interface ICaseBattle {
