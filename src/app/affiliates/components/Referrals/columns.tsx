@@ -2,6 +2,7 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import Image from "next/image";
 
+import { Icons } from "@/constants/icons";
 import type { IAffiliateReferral } from "@/features/affiliates/types";
 
 export const columns: ColumnDef<IAffiliateReferral>[] = [
@@ -21,12 +22,25 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
     header: "User",
   },
   {
-    cell: ({ row }) => (row.original.deposited ? "Yes" : "No"),
+    cell: ({ row }) =>
+      row.original.deposited ? (
+        <span className="text-green-500">Yes</span>
+      ) : (
+        <span className="text-red-500">No</span>
+      ),
     header: "Deposited",
   },
   {
-    cell: ({ row }) => <span>{row.original.wagered}</span>,
+    cell: ({ row }) => (
+      <div className="flex items-center gap-1">
+        <span>
+          <Icons.Coin />
+        </span>
+        <span>{row.original.wagered}</span>
+      </div>
+    ),
     header: "Wagered",
+    accessorKey: "wagered",
   },
   {
     cell: ({ row }) => (
