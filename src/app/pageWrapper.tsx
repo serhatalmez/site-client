@@ -17,10 +17,9 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       transition={{ duration: 0.3 }}
       exit={{ opacity: 0 }}
       key={pathname}
-      className="relative flex min-h-screen w-full justify-center"
+      className="relative flex min-h-screen w-full flex-col items-center"
     >
       {children}
-
       {settings.eventMode === "xmas" && (
         <Image
           src="/assets/v2/xmas/xmas-bg.webp"

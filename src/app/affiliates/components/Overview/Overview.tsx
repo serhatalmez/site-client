@@ -41,7 +41,9 @@ const Overview = () => {
               className="rounded"
             />
             <div className="flex flex-col gap-1 lg:flex-row lg:gap-2">
-              <div className="text-white">{me?.displayName}</div>
+              <div className="max-w-[55px] overflow-hidden truncate text-white">
+                {me?.displayName}
+              </div>
               <div className="relative w-fit whitespace-nowrap rounded border border-primary px-2 py-0.5 text-sm text-primary">
                 Tier 1
               </div>

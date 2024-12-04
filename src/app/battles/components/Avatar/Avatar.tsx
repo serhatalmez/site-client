@@ -7,6 +7,7 @@ import { LevelArea } from "@/components/LevelArea";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+import { XpToLevel } from "@/utils/xpToLevel";
 
 const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
   total_won = total_won || 0;
@@ -35,7 +36,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                     : `/assets/v2/battle/bot-${seat}.webp`
                 }
                 alt="Avatar"
-                className="size-10 rounded-md"
+                className="size-12 rounded-md"
                 width={48}
                 height={48}
               />
@@ -44,11 +45,18 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
             )}
           </div>
           <div className="flex flex-col">
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-2">
               <span className="font-thin">
                 {user.id.includes("bot") ? botToName(seat) : user.displayName}
               </span>
-              <LevelArea size={"sm"} level={user.xp} />
+              {user.currentLevel && (
+                <LevelArea
+                  level={XpToLevel(user.xp)}
+                  rank={user.isBot ? "Gladiator" : user.currentLevel.Tier}
+                  role={user.isBot ? "BOT" : user.role}
+                  useRank
+                />
+              )}
             </div>
 
             <span className="flex items-center gap-1 text-gold-main">

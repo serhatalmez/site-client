@@ -63,12 +63,11 @@ const AffiliatesPage = () => {
             <div className="main-padding flex w-full flex-col gap-5">
               <div className="mb-4 flex w-2/4 flex-col gap-4">
                 <div className="text-2xl font-bold text-white">
-                  Earn Up To 15% On Friend Referrals!
+                  Invite your friends and earn up to 30% on referrals!
                 </div>
                 <div className="text-white/50">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-                  sit amet feugiat eros, quis luctus orci. Aliquam erat
-                  volutpat. Ut vitae.
+                  Gift your friends a 5% bonus on all their cash deposits and
+                  earn with CSGOLD&apos;s Affiliate Program!
                 </div>
                 <Button className="w-fit px-4">Get Started</Button>
               </div>
@@ -88,27 +87,25 @@ const AffiliatesPage = () => {
                       Create An Account
                     </div>
                     <div className="text-white/50">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                      Donec arcu urna, consectetur sit amet nibh et, auctor
-                      ultrices nunc. Phasellus quis nibh magna
+                      Signing up at csgold.bet and create your unique referral
+                      code to start your journey.
                     </div>
                   </div>
                   <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
                     <div className="text-primary">Step 2</div>
                     <div className="font-bold text-white">Share Your Code</div>
                     <div className="text-white/50">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                      Donec arcu urna, consectetur sit amet nibh et, auctor
-                      ultrices nunc. Phasellus quis nibh magna
+                      Encourage your friends to use your unique code, unlocking
+                      special bonuses for them. Easily track your progress in
+                      your affiliate dashboard
                     </div>
                   </div>
                   <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
                     <div className="text-primary">Step 2</div>
                     <div className="font-bold text-white">Earn & Cash Out </div>
                     <div className="text-white/50">
-                      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                      Donec arcu urna, consectetur sit amet nibh et, auctor
-                      ultrices nunc. Phasellus quis nibh magna
+                      Profit from each friend&apos;s wager under your code and
+                      withdraw at any time.
                     </div>
                   </div>
                 </div>
@@ -166,13 +163,6 @@ const AffiliatesPage = () => {
                           <Icons.Checkbox />
                           <div className="text-sm text-white">
                             {tier.minimumReferrals} Minimum Referrals
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1 text-primary">
-                          <Icons.Checkbox />
-                          <div className="text-sm text-white">
-                            {tier.minimumActiveReferrals} Minimum Active
-                            Referrals
                           </div>
                         </div>
                       </div>

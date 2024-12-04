@@ -299,14 +299,12 @@ const OpenRewardCase = () => {
             <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
             <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
-              <h2 className="text-xl font-bold text-white sm:text-2xl">
+              <h2 className="text-xl text-yellow-400 sm:text-2xl">
                 {data[EModalType.OPEN_REWARD_CASE]?.rank
                   ? data[EModalType.OPEN_REWARD_CASE].rank
                       .charAt(0)
                       .toUpperCase() +
-                    data[EModalType.OPEN_REWARD_CASE].rank
-                      .slice(1)
-                      .toLowerCase()
+                    data[EModalType.OPEN_REWARD_CASE].rank.slice(1)
                   : "Rakeback Case"}
               </h2>
               <Image

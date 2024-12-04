@@ -1,12 +1,12 @@
 "use client";
 
-import "@/app/provably-fair/page.scss";
-
 import React, { useState } from "react";
 
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 
-const PROBFAIR: React.FC = () => {
+const ProbablyFair: React.FC = () => {
   const [currentVerifierIndex, setCurrentVerifierIndex] = useState(0);
 
   const createMarkup = (html: string) => {
@@ -16,52 +16,40 @@ const PROBFAIR: React.FC = () => {
   const currentVerifier = verifiers[currentVerifierIndex];
 
   return (
-    <div className="scoped-class-pages-probfair">
-      <div className="container">
-        <div className="header">
-          <div className="icon" />
-          <h1>PROVABLY FAIR</h1>
+    <div className="relative flex w-full justify-center py-4">
+      <div className="main-padding flex w-full flex-col gap-3 text-white lg:gap-6 lg:py-4">
+        <div className="flex items-center gap-2 text-white">
+          <span className="text-2xl text-gold-main">
+            <Icons.ProbFair />
+          </span>
+          <span className="text-lg">Provably Fair</span>
         </div>
-        <div className="content-verifier-wrapper">
-          <div className="content">
-            <h2>What is provably fair?</h2>
-            <p>
-              Provably Fair is a system allowing players to verify that the site
-              operates legitimately and doesn&apos;t tamper with game results.
-              It leverages cryptography and third-party input to generate random
-              values. At the end of the game, players can verify that the
-              outcome was indeed determined by the original seed and inputs,
-              thus proving that the game was fair.
-            </p>
-          </div>
-          <div className="verifier">
-            <div className="verifier-nav">
-              {verifiers.map((verifier, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentVerifierIndex(index)}
-                  className={currentVerifierIndex === index ? "active" : ""}
-                >
-                  {verifier.title}
-                </button>
-              ))}
-            </div>
-            <div className="verifier-content">
-              <p
-                dangerouslySetInnerHTML={createMarkup(
-                  currentVerifier.description,
-                )}
-              />
-              <div
-                className="iframe-container"
-                dangerouslySetInnerHTML={createMarkup(currentVerifier.iframe)}
-              />
-            </div>
-          </div>
+        <div className="h-px w-full bg-gray-secondary" />
+        <div className="relative grid w-full grid-flow-row grid-cols-3 gap-2 rounded-md border border-gray-secondary bg-gray-main text-white lg:flex lg:w-fit lg:gap-2 lg:p-1">
+          {verifiers.map((verifier, index) => (
+            <Button
+              variant={currentVerifierIndex === index ? "default" : "ghost"}
+              size={"sm"}
+              key={index}
+              onClick={() => setCurrentVerifierIndex(index)}
+            >
+              {verifier.title}
+            </Button>
+          ))}
+        </div>
+        <div className="flex min-h-[70vh] w-full flex-col gap-4 rounded-md border border-gray-17 bg-dark-secondary p-6 lg:flex-row">
+          <div
+            className="h-1/2 w-full text-white/50 lg:h-full lg:w-1/2"
+            dangerouslySetInnerHTML={createMarkup(currentVerifier.description)}
+          />
+          <div
+            className="iframe-container h-1/2 w-full lg:h-full lg:w-1/2"
+            dangerouslySetInnerHTML={createMarkup(currentVerifier.iframe)}
+          />
         </div>
       </div>
     </div>
   );
 };
 
-export default PROBFAIR;
+export default ProbablyFair;

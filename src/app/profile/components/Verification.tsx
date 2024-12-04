@@ -1,6 +1,8 @@
+import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
@@ -11,99 +13,131 @@ const Verification: React.FC = () => {
   const { getSumsubToken, kycStatus } = useProfileContext();
 
   let level = EKYCLevel.LEVEL_1;
+  let currentLevel = "Not Verified";
+  const isVerified = kycStatus?.status === EKYCStatus.APPROVED;
 
   if (kycStatus?.status === EKYCStatus.APPROVED) {
     if (kycStatus?.levelName === EKYCLevel.LEVEL_1) {
       level = EKYCLevel.LEVEL_2;
+      currentLevel = "Level 1";
     }
-
     if (kycStatus?.levelName === EKYCLevel.LEVEL_2) {
       level = EKYCLevel.LEVEL_3;
+      currentLevel = "Level 2";
     }
-
     if (kycStatus?.levelName === EKYCLevel.LEVEL_3) {
       level = EKYCLevel.NONE;
+      currentLevel = "Level 3 (Max)";
     }
   }
 
   const openKYCModal = async () => {
     const token = await getSumsubToken(level);
-
     toggleModal(EModalType.KYC, "open", { token });
   };
 
+  const benefits = [
+    {
+      icon: <Icons.Unlocked className="size-8 md:size-10" />,
+      title: "Unlock Rain",
+      description:
+        "You will be able to join the rain. The rain is a feature where you can win free coins.",
+    },
+    {
+      icon: <Icons.TicketYellow className="size-8 md:size-10" />,
+      title: "Free raffle tickets",
+      description:
+        "You will win free raffle tickets. Refer to the raffle page for more information.",
+    },
+    {
+      icon: <Icons.CoinsDollar className="size-8 md:size-10" />,
+      title: "VIP Rewards",
+      description: "You will be able to tip other users, and get tipped.",
+    },
+  ];
+
   return (
-    <div className="flex flex-col gap-4">
-      <div className="box-border flex size-full h-48 items-center gap-4 rounded-md border border-gray-secondary bg-gray-main">
-        <div className="flex w-1/2 flex-col items-start justify-between px-6">
-          <span className="text-4xl font-bold text-white">Free Play</span>
-          <span className="text-4xl font-bold text-white/50">
+    <div className="flex flex-col gap-4 pb-20">
+      {/* Hero Section */}
+      <div className="relative flex h-32 w-full overflow-hidden rounded-md border border-gray-secondary bg-gray-main md:h-48">
+        <div className="z-10 flex w-full flex-col justify-center p-4 md:w-1/2 md:px-6">
+          <span className="text-2xl font-bold text-white md:text-4xl">
+            Free Play
+          </span>
+          <span className="text-xl font-bold text-white/50 md:text-4xl">
             With Verification
           </span>
         </div>
-        <div className="flex h-full w-1/2 items-center">
-          <div className="flex size-full items-center justify-center bg-primary">
-            Placeholder for art design
-          </div>
+        <div className="absolute right-0 top-0 h-full w-1/2 md:relative md:w-1/2">
+          <Image
+            src="/assets/v2/KYC.webp"
+            alt="Verification"
+            fill
+            className="object-contain object-right"
+          />
         </div>
       </div>
-      <div className="box-border flex size-full items-center justify-between gap-4">
-        <div className="flex h-32 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-4">
-          <div className="flex h-full items-center justify-center">
-            <div className="size-10 bg-primary"></div>
-          </div>
-          <div className="flex h-full flex-col items-start justify-center">
-            <div className="text-white">Lorem Ipsum</div>
-            <div className="text-white/50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+
+      {/* Benefits Grid */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {benefits.map((benefit, index) => (
+          <div
+            key={index}
+            className="flex items-start gap-4 rounded-md border border-gray-secondary bg-gray-main p-4"
+          >
+            <div className="flex items-center justify-center">
+              {benefit.icon}
+            </div>
+            <div className="flex flex-col">
+              <div className="font-medium text-white">{benefit.title}</div>
+              <div className="text-sm text-white/50">{benefit.description}</div>
             </div>
           </div>
-        </div>
-        <div className="flex h-32 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-4">
-          <div className="flex h-full items-center justify-center">
-            <div className="size-10 bg-primary"></div>
-          </div>
-          <div className="flex h-full flex-col items-start justify-center">
-            <div className="text-white">Lorem Ipsum</div>
-            <div className="text-white/50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </div>
-          </div>
-        </div>
-        <div className="flex h-32 w-full items-center gap-4 rounded-md border border-gray-secondary bg-gray-main px-4">
-          <div className="flex h-full items-center justify-center">
-            <div className="size-10 bg-primary"></div>
-          </div>
-          <div className="flex h-full flex-col items-start justify-center">
-            <div className="text-white">Lorem Ipsum</div>
-            <div className="text-white/50">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
-      <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
-        <div className="flex w-full items-center justify-between">
-          <div className="flex items-center justify-center gap-3">
+
+      {/* Verification Section */}
+      <div className="flex flex-col gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
             <span className="font-medium">KYC Verification</span>
           </div>
         </div>
         <div className="h-px w-full bg-gray-17" />
-        <div className="flex w-full items-center">
-          <span className="text-white/50">
-            This step will verify your proof of identify. Identity Cards,
-            Passports and Driving Licenses are accepted. This step also required
-            live face verification. This verification process will be carried
-            out by our verification partner so all data is safely sorted.
+        <div className="text-sm text-white/50">
+          All verification checks and documents are stored by our verification
+          partner, Sumsub.com. All verifications and documents are analyzed by
+          Sumsub.com and in some, rare cases, an employee from CSGOLD will
+          manually check them. CSGOLD or Sumsub.com will never sell your data.
+        </div>
+        <div className="flex justify-end">
+          <Button
+            className="w-full font-bold md:w-40"
+            onClick={openKYCModal}
+            disabled={level === EKYCLevel.NONE}
+          >
+            {level === EKYCLevel.NONE ? "Fully Verified" : "Start Verification"}
+          </Button>
+        </div>
+      </div>
+      {/* Status Banner */}
+      <div className="flex items-center justify-between rounded-md border border-gray-secondary bg-gray-main p-4">
+        <div className="flex items-center gap-2">
+          <div
+            className={`size-3 rounded-full ${isVerified ? "bg-green-500" : "bg-red-500"}`}
+          />
+          <span className="font-medium">Current Status:</span>
+          <span
+            className={`font-bold ${isVerified ? "text-green-500" : "text-red-500"}`}
+          >
+            {currentLevel}
           </span>
         </div>
-        <div className="flex w-full items-center">
-          <div className="flex w-40 justify-end">
-            <Button className="w-full font-bold" onClick={() => openKYCModal()}>
-              Start Verification
-            </Button>
+        {level !== EKYCLevel.NONE && (
+          <div className="text-sm text-white">
+            Next Level: {level.replace("_", " ")}
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

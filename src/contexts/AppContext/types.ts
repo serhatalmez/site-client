@@ -23,7 +23,7 @@ interface IAppContextProps {
   enableTwoFactor: () => Promise<IEnableTwoFactor | undefined>;
   verifyTwoFactor: (otp: string) => Promise<boolean>;
   logout: () => void;
-  useAffiliate: (code: string) => Promise<void>;
+  useAffiliate: (code: string) => Promise<{ success: boolean; data: boolean }>;
   playSound: (sound: keyof typeof Sounds) => void;
   setVolume: (volume: number) => void;
   selfBan: (duration: number) => Promise<void>;

@@ -86,7 +86,7 @@ const Game = () => {
 
   const RandomSnow = ({ number }: { number: number }) => {
     const positions = {
-      left: { top: "-4px", left: "-4px" },
+      left: { top: "-8px", left: "-4px" },
       top: { top: "-8px", left: "8px" },
       right: { top: "-8px", right: "-6px" },
     };

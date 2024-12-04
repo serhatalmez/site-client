@@ -36,7 +36,7 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
     if (success) {
       if (data.length > 0) {
-        setNotifications((prev) => (page === 1 ? data : [...prev, ...data]));
+        setNotifications((prev) => (page === 1 ? data : [...data, ...prev]));
         setEmptyRequestsCount(0);
         setHasMoreNotifications(true);
       } else {
