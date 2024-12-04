@@ -9,7 +9,7 @@ const TierList = [
   {
     name: "Rookie",
     icon: "/assets/v2/affiliates/tiers/tier1.svg",
-    commission: "10%",
+    commission: "5%",
     wagered: 0,
     minimumReferrals: 0,
     minimumActiveReferrals: 0,
@@ -25,7 +25,7 @@ const TierList = [
   {
     name: "Ace",
     icon: "/assets/v2/affiliates/tiers/tier1.svg",
-    commission: "10%",
+    commission: "15%",
     wagered: 15000,
     minimumReferrals: 0,
     minimumActiveReferrals: 0,
@@ -33,7 +33,7 @@ const TierList = [
   {
     name: "Pit Boss",
     icon: "/assets/v2/affiliates/tiers/tier1.svg",
-    commission: "10%",
+    commission: "20%",
     wagered: 50000,
     minimumReferrals: 0,
     minimumActiveReferrals: 0,
@@ -41,7 +41,7 @@ const TierList = [
   {
     name: "Jackpot",
     icon: "/assets/v2/affiliates/tiers/tier1.svg",
-    commission: "10%",
+    commission: "25%",
     wagered: 250000,
     minimumReferrals: 0,
     minimumActiveReferrals: 0,
@@ -49,7 +49,7 @@ const TierList = [
   {
     name: "Legend of Luck",
     icon: "/assets/v2/affiliates/tiers/tier1.svg",
-    commission: "10%",
+    commission: "30%",
     wagered: 1000000,
     minimumReferrals: 0,
     minimumActiveReferrals: 0,
