@@ -1,4 +1,4 @@
-import { Box } from "@/components/Box";
+import { Box } from "@/components/box";
 import { Icons } from "@/constants/icons";
 
 const BattleModeBadge = ({ mode }: BattleModeBadgeProps) => {

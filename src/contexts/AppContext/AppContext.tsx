@@ -25,7 +25,7 @@ import {
   verifyTwoFactor as verifyTwoFactorDomain,
 } from "@/features/user/domain";
 import type { ISetSettings, IUser } from "@/features/user/types";
-import { isBrowser } from "@/utils/isBrowser";
+import { isBrowser } from "@/utils/is-browser";
 
 import { useSocketContext } from "../SocketContext";
 import { Sounds } from "./constants";

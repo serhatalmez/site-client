@@ -5,10 +5,10 @@ const nextConfig = {
       test: /\.svg$/,
       use: [
         {
-          loader: '@svgr/webpack',
+          loader: "@svgr/webpack",
           options: {
             icon: true,
-            expandProps: 'start', // Enables passing className and other props
+            expandProps: "start", // Enables passing className and other props
           },
         },
       ],
@@ -29,7 +29,7 @@ const nextConfig = {
       "steamcdn-a.akamaihd.net",
     ],
     loader: "custom",
-    loaderFile: "./src/utils/imageLoader.ts",
+    loaderFile: "./src/utils/image-loader.ts",
   },
   rewrites: async () => {
     return [

@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 
-import { CaseCard } from "@/app/cases/components/CaseCard";
-import { CasesHeader } from "@/app/cases/components/CaseHeader";
+import { CaseCard } from "@/app/cases/components/case-card";
+import { CasesHeader } from "@/app/cases/components/case-header";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { ICase } from "@/features/battles/types";
 

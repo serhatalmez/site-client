@@ -1,4 +1,4 @@
-import type { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/level";
 
 enum ERouletteColors {
   BLACK = "BLACK",

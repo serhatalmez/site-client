@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import toast, { CheckmarkIcon, ErrorIcon } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
-import { Modal } from "@/components/Modal";
+import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import {
   AdventContextProvider,

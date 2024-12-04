@@ -4,11 +4,11 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 
-import Spinner from "@/app/battles/components/Spinner/Spinner";
-import { CaseContents } from "@/app/cases/components/CaseContent";
-import { SnowEffect } from "@/components/Modals/Event/snow";
+import Spinner from "@/app/battles/components/spinner";
+import { CaseContents } from "@/app/cases/components/case-content";
+import { SnowEffect } from "@/components/modals/event-snow";
 import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/VolumeSlider";
+import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";

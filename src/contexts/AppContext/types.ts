@@ -3,7 +3,7 @@ import type {
   ISetSettings,
   IUser,
 } from "@/features/user/types";
-import type { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/level";
 
 import type { Sounds } from "./constants";
 type ClosableTabs = "chat" | "sidebar" | "plinkoHistory";

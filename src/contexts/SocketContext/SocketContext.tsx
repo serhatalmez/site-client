@@ -4,7 +4,7 @@ import { createContext, useContext } from "react";
 import { io } from "socket.io-client";
 
 import type { ISocketContextProps } from "@/contexts/SocketContext/types";
-import { isBrowser } from "@/utils/isBrowser";
+import { isBrowser } from "@/utils/is-browser";
 
 const SocketContext = createContext<ISocketContextProps | null>(null);
 

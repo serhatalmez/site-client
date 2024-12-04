@@ -1,12 +1,12 @@
 "use client";
 
-import { CoinflipCard } from "@/app/coinflip/components/Card";
-import { Header } from "@/app/coinflip/components/Header";
+import { CoinflipCard } from "@/app/coinflip/components/card";
+import { Header } from "@/app/coinflip/components/header";
 import { Button } from "@/components/ui/button";
 import { useAppContext } from "@/contexts/AppContext";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { ECoinflipState } from "@/features/coinflip/constants";
-import { generateSha256Hash } from "@/utils/generateSha256Hash";
+import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 
 const Coinflip = () => {
   const { me } = useAppContext();

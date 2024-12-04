@@ -8,9 +8,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { CreationCase } from "@/app/battles/create/components/CreationCase";
+import { CreationCase } from "@/app/battles/create/components/creation-case";
 import PlusIcon from "@/assets/icons/plus.svg";
-import { Box } from "@/components/Box";
+import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";

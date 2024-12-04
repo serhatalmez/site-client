@@ -1,6 +1,6 @@
 "use client";
 
-import { BetInput as BetInputInside } from "@/components/BetInput";
+import { BetInput as BetInputInside } from "@/components/bet-input";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 
 const BetInput = () => {

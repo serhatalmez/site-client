@@ -1,10 +1,10 @@
-import "@/app/coinflip/components/Card.css";
+import "@/app/coinflip/components/card.css";
 
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
-import { LevelArea } from "@/components/LevelArea";
-import { SpriteSheetAnimation } from "@/components/SpriteSheetAnimation";
+import { LevelArea } from "@/components/level-area";
+import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
@@ -12,7 +12,7 @@ import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { commafy } from "@/utils/commafy";
-import { generateSha256Hash } from "@/utils/generateSha256Hash";
+import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 
 const UserCard = ({
   coinflip,

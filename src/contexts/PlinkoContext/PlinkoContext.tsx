@@ -18,7 +18,7 @@ import type {
   IRoundResponse,
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
-import { generateSha256Hash } from "@/utils/generateSha256Hash";
+import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 
 const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
 

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { LevelTier } from "@/components/Modals/XPBreakdown/level";
+import type { LevelTier } from "@/constants/level";
 
 import type { EBattlePlayerMode } from "./constants";
 

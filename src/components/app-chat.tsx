@@ -1,0 +1,250 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { MessageSquareIcon } from "lucide-react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { twMerge } from "tailwind-merge";
+
+import { Button } from "@/components/ui/button";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+import { Icons } from "@/constants/icons";
+import { useAppContext } from "@/contexts/AppContext";
+import { useChatContext } from "@/contexts/ChatContext/ChatContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useRainContext } from "@/contexts/RainContext/RainContext";
+import type { IEmoji } from "@/types/emoji";
+
+import { ChatEmoji } from "./app-chat-emoji";
+import { ChatMessage } from "./app-chat-message";
+import { ChatRain } from "./app-chat-rain";
+
+export function AppChat() {
+  const { messages, onSendMessage, onlineCount } = useChatContext();
+  const { me, tabsState, setTabsState } = useAppContext();
+  const { rain, onJoinRain, onTipRain } = useRainContext();
+
+  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
+  const [isOptionsOpen, setIsOptionsOpen] = useState(false);
+  const [inputContent, setInputContent] = useState("");
+
+  const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  const mentionAddedRef = useRef(false);
+  const { toggleModal } = useModalContext();
+
+  // Scroll to bottom whenever messages change
+  useEffect(() => {
+    const scrollToBottom = () => {
+      if (chatContainerRef.current) {
+        const container = chatContainerRef.current;
+        // Smooth scroll to bottom
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+    };
+
+    // Small delay to ensure content is rendered
+    const timeoutId = setTimeout(scrollToBottom, 100);
+    return () => clearTimeout(timeoutId);
+  }, [messages]);
+
+  const handleInputChange = useCallback((newContent: string) => {
+    setInputContent(newContent);
+  }, []);
+
+  const handleOptionsToggle = () => {
+    setIsOptionsOpen(!isOptionsOpen);
+    setIsEmojisOpen(false);
+  };
+
+  const handleSendMessage = useCallback(() => {
+    onSendMessage(inputContent);
+    setInputContent("");
+  }, [inputContent, onSendMessage]);
+
+  const handleToggleEmojis = () => {
+    setIsEmojisOpen(!isEmojisOpen);
+    setIsOptionsOpen(false);
+  };
+
+  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
+  }, []);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && inputContent.trim()) {
+      handleSendMessage();
+      mentionAddedRef.current = false;
+    }
+  };
+
+  const MemoizedChatRain = useMemo(
+    () => (
+      <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
+    ),
+    [rain, onJoinRain, onTipRain],
+  );
+
+  const handleChatChange = (state: boolean) => {
+    setTabsState("chat", state);
+  };
+
+  return (
+    <SidebarProvider
+      style={{
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        // @ts-ignore
+        "--sidebar-width": "280px",
+        "--sidebar-width-mobile": "280px",
+      }}
+      open={tabsState.chat}
+      onOpenChange={handleChatChange}
+    >
+      {!tabsState.chat && (
+        <Button
+          onClick={() => handleChatChange(true)}
+          variant="outline"
+          className="absolute bottom-12 right-4 h-10 min-w-10 cursor-pointer bg-gray-secondary"
+        >
+          {/* <Icons.ChatToggle /> */}
+          <MessageSquareIcon />
+        </Button>
+      )}
+
+      <Sidebar
+        className="overflow-hidden !border-gray-secondary"
+        collapsible="offcanvas"
+        side="right"
+      >
+        <SidebarHeader
+          className={twMerge(
+            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
+          )}
+        >
+          <div className="flex-col items-center text-sm">
+            <span className="text-center font-bold text-gold-main">
+              GENERAL CHAT
+            </span>
+            <span className="flex items-center gap-2.5">
+              <div className="drop- relative flex size-2 items-center justify-center rounded-full bg-gradient-to-b from-[#5AEA01] to-[#2F7A01] p-px drop-shadow">
+                <div className="absolute size-[7px] rounded-full bg-[#5AEA01]"></div>
+              </div>
+              <span className="text-center text-white/80">
+                Players: {onlineCount}
+              </span>
+            </span>
+          </div>
+          <SidebarTrigger>
+            <MessageSquareIcon />
+          </SidebarTrigger>
+        </SidebarHeader>
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden p-2">
+          <div className="relative flex w-full flex-col items-center">
+            <div
+              ref={chatContainerRef}
+              className="hide-scrollbar relative mx-auto mb-12 flex h-[calc(100vh-120px)] w-full flex-col items-end overflow-y-auto overflow-x-hidden"
+            >
+              {MemoizedChatRain}
+              {messages.map((message, i) => {
+                return (
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3 }}
+                    key={i}
+                    className="flex w-full justify-end"
+                  >
+                    <ChatMessage
+                      key={i}
+                      message={message}
+                      currentUserId={me?.id ?? ""}
+                    />
+                  </motion.div>
+                );
+              })}
+            </div>
+            <div className="fixed bottom-2 flex w-[247px] items-center rounded-md border border-gray-b bg-gray-main p-1">
+              <div className="relative flex w-full gap-1">
+                {isEmojisOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
+                  >
+                    <ChatEmoji insertEmoji={handleEmojiInsert} />
+                  </motion.div>
+                )}
+                {isOptionsOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                    key={`options-${isOptionsOpen}`}
+                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
+                  >
+                    <Button
+                      variant="black"
+                      className="justify-start text-white/80"
+                      onClick={() => toggleModal(EModalType.TIP, "open")}
+                    >
+                      <Icons.TipRain />
+                      Send a tip
+                    </Button>
+                    <Button
+                      variant="black"
+                      className="justify-start text-white/80"
+                      onClick={() =>
+                        toggleModal(EModalType.CHAT_RULES_INFO, "open")
+                      }
+                    >
+                      <Icons.ChatRules /> Chat rules
+                    </Button>
+                  </motion.div>
+                )}
+
+                <textarea
+                  placeholder="Type something..."
+                  className="size-full h-8 resize-none rounded-md bg-gray-main p-1 text-sm text-white/50"
+                  value={inputContent}
+                  onChange={(e) => handleInputChange(e.target.value)}
+                  // onKeyDown={handleKeyDown}
+                  onKeyDown={handleKeyDown}
+                />
+                <Button
+                  variant="outline"
+                  className="size-8 bg-gray-secondary"
+                  onClick={() => me && handleToggleEmojis()}
+                >
+                  <Icons.Emoji />
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex h-8 w-4 items-center justify-center bg-gray-secondary"
+                  onClick={handleOptionsToggle}
+                >
+                  <Icons.ThreeDots />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </SidebarContent>
+      </Sidebar>
+    </SidebarProvider>
+  );
+}

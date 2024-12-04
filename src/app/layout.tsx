@@ -4,17 +4,16 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 
-import { AppChat } from "@/components/app-chat/app-chat";
+import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import { Header } from "@/components/Header";
-import { ChatRulesModal } from "@/components/Modals/Chat/ChatRulesModal";
-import { ChatTipModal } from "@/components/Modals/Chat/ChatTip";
-import { KYCInfo } from "@/components/Modals/KYC/KYCInfo";
-import { Visitor } from "@/components/Modals/KYC/Visitor";
-import { Vault } from "@/components/Modals/Vault/Vault";
-import { RestrictionPage } from "@/components/RestrictionPage";
-import { SiteLoader } from "@/components/SiteLoader/";
-import { Toaster } from "@/components/Toaster";
+import { Header } from "@/components/header";
+import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
+import { ChatTipModal } from "@/components/modals/chat-tip";
+import { KYCInfo } from "@/components/modals/kyc-info";
+import { Visitor } from "@/components/modals/kyc-visitor";
+import { Vault } from "@/components/modals/vault";
+import { SiteLoader } from "@/components/site-loader";
+import { Toaster } from "@/components/toaster";
 import { AppContextProvider } from "@/contexts/AppContext";
 import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
 import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
@@ -29,7 +28,7 @@ import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import Footer from "./footer/page";
-import { PageWrapper } from "./pageWrapper";
+import { PageWrapper } from "./page-wrapper";
 
 const aeonik = localFont({
   src: [
@@ -82,7 +81,6 @@ export default function RootLayout({
                             className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
                             data-mode="dark"
                           >
-                            <RestrictionPage />
                             <SiteLoader />
                             <div className="max-w-screen flex">
                               <Vault />
