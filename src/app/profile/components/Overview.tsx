@@ -1,7 +1,8 @@
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
@@ -15,9 +16,27 @@ const Overview = () => {
   const { statistics, loading, error } = useProfileContext();
   const { volume, setVolume, me, logout, setUserSettings } = useAppContext();
   const { toggleModal } = useModalContext();
+  const [tradeLink, setTradeLink] = useState("");
+
+  useEffect(() => {
+    if (me) {
+      setTradeLink(me.tradeUrl);
+    }
+  }, [me]);
 
   const updateIsAnon = async (isAnon: boolean) => {
     setUserSettings({ isAnon });
+  };
+
+  const updateTradeUrl = async () => {
+    setUserSettings({ tradeUrl: tradeLink });
+  };
+
+  const findMyTradeUrl = () => {
+    window.open(
+      "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
+      "_blank",
+    );
   };
 
   return (
@@ -183,6 +202,34 @@ const Overview = () => {
                     step={1}
                     onValueChange={(value) => setVolume(value[0] / 100)}
                   />
+                </div>
+              </div>
+              <div className="flex h-8 w-full items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="flex flex-col text-white/50">
+                    Trade URL
+                    <span
+                      className="text-sm text-white/25 hover:cursor-pointer hover:text-gold-main"
+                      onClick={findMyTradeUrl}
+                    >
+                      Find your trade url here
+                    </span>
+                  </span>
+                </div>
+                <div className="flex w-3/4 justify-end gap-2">
+                  <Input
+                    className="h-10 w-full"
+                    onChange={(e) => setTradeLink(e.target.value)}
+                    value={tradeLink}
+                  />
+                  <Button
+                    onClick={updateTradeUrl}
+                    variant="secondary"
+                    size="lg"
+                    className="w-[18.5%]"
+                  >
+                    Save
+                  </Button>
                 </div>
               </div>
               <div className="flex h-8 w-full items-center justify-between">
