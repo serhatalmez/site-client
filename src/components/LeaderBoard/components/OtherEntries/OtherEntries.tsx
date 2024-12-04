@@ -173,7 +173,7 @@ const OtherEntriesNormal = () => {
             isRaffle={false}
             prize={getPrizeForPosition(
               leaderboard?.prize ?? 3000,
-              index + (isMobile ? 0 : 3) + 1,
+              index + (isMobile ? 0 : 3),
             )}
           />
         </motion.div>
@@ -225,7 +225,7 @@ const OtherEntriesRaffle = () => {
           isRaffle
           prize={getPrizeForPosition(
             leaderboard?.prize ?? 3000,
-            index + (isMobile ? 0 : 3) + 1,
+            index + (isMobile ? 0 : 3),
           )}
         />
       ))}
