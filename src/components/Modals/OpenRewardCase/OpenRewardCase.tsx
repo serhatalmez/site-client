@@ -6,8 +6,8 @@ import React, { useEffect, useReducer, useState } from "react";
 
 import ItemCard from "@/app/battles/components/ItemCard/ItemCard";
 import Spinner from "@/app/battles/components/Spinner/Spinner";
-import { Button } from "@/components/Button";
 import { Modal } from "@/components/Modal";
+import { Button } from "@/components/ui/button";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
@@ -299,10 +299,15 @@ const OpenRewardCase = () => {
             <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
             <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
-              <h2 className="text-xl text-yellow-400 sm:text-2xl">
+              <h2 className="text-xl font-bold text-white sm:text-2xl">
                 {data[EModalType.OPEN_REWARD_CASE]?.rank
-                  ? data[EModalType.OPEN_REWARD_CASE].rank.toUpperCase()
-                  : "RAKEBACK CASE"}
+                  ? data[EModalType.OPEN_REWARD_CASE].rank
+                      .charAt(0)
+                      .toUpperCase() +
+                    data[EModalType.OPEN_REWARD_CASE].rank
+                      .slice(1)
+                      .toLowerCase()
+                  : "Rakeback Case"}
               </h2>
               <Image
                 src={getCaseImage()}
@@ -319,7 +324,6 @@ const OpenRewardCase = () => {
                       : openRakebackCase
                   }
                   disabled={state.isLoading || timeLeftRake > 0}
-                  className="mt-4 h-10 w-full max-w-[200px] text-sm font-semibold sm:h-11"
                 >
                   {state.isLoading
                     ? "OPENING..."
@@ -327,7 +331,7 @@ const OpenRewardCase = () => {
                       ? `COOLDOWN: ${Math.floor(timeLeftRake / 3600)}H ${Math.floor(
                           (timeLeftRake % 3600) / 60,
                         )}M`
-                      : "OPEN CASE"}
+                      : "Open case"}
                 </Button>
               )}
               {state.spinnerState === "FINISHED" && (
@@ -335,7 +339,6 @@ const OpenRewardCase = () => {
                   onClick={() =>
                     toggleModal(EModalType.OPEN_REWARD_CASE, "close")
                   }
-                  className="mt-4 h-10 w-full max-w-[200px] text-sm font-semibold sm:h-11"
                 >
                   CLOSE
                 </Button>
