@@ -26,6 +26,11 @@ interface IAffiliateReferral {
   wagered: number;
 }
 
+interface IAffiliateReferralResponse {
+  users: IAffiliateReferral[];
+  total: number;
+}
+
 interface IAffiliateHistory {
   affiliate: string;
   wagered: number;
@@ -42,4 +47,5 @@ export type {
   IAffiliateChangeCodeForm,
   IAffiliateHistory,
   IAffiliateReferral,
+  IAffiliateReferralResponse,
 };

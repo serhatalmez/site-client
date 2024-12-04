@@ -36,6 +36,7 @@ interface IWalletContextProps {
     feeLevel: EWithdrawSpeed,
   ) => Promise<{ success: boolean }>;
   getRequiredWager: () => Promise<IRequiredWager>;
+  getEstimatedFee: (key: string, feeLevel: EWithdrawSpeed) => Promise<number>;
 }
 
 interface IWalletMethods {

@@ -5,16 +5,17 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
 import type {
-  EWithdrawSpeed,
   ICryptoAddress,
   IRequiredWager,
   IWalletContextProps,
   IWalletMethods,
 } from "@/contexts/WalletContext/types";
+import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { makeSkinsbackDeposit as makeSkinsbackDepositDomain } from "@/features/skinsback/domains";
 import type { SkinsbackGame } from "@/features/skinsback/types";
 import {
   getCryptoAddressForMethod as getCryptoAddressForMethodDomain,
+  getEstimatedFee as getEstimatedFeeDomain,
   getMethods,
   getRequiredWager as getRequiredWagerDomain,
   makeCryptoWithdraw as makeCryptoWithdrawDomain,
@@ -35,6 +36,26 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
       address: response.data.address,
       qrCode: response.data.qrCode,
     };
+  };
+
+  const getEstimatedFee = async (key: string, feeLevel: EWithdrawSpeed) => {
+    const response = await getEstimatedFeeDomain(key);
+    let realFeeLevel: string;
+
+    switch (feeLevel) {
+      case EWithdrawSpeed.FAST:
+        realFeeLevel = "HIGH";
+        break;
+      case EWithdrawSpeed.NORMAL:
+        realFeeLevel = "MEDIUM";
+        break;
+      case EWithdrawSpeed.SLOW:
+        realFeeLevel = "LOW";
+        break;
+      default:
+        realFeeLevel = "MEDIUM";
+    }
+    return response.data[realFeeLevel];
   };
 
   const makeSkinsbackDeposit = async (methodKey: SkinsbackGame) => {
@@ -87,6 +108,7 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
         methods,
         getCryptoAddressForMethod,
         makeSkinsbackDeposit,
+        getEstimatedFee,
         makeCryptoWithdraw,
         getRequiredWager,
       }}

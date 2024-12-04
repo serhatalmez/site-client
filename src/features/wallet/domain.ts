@@ -62,12 +62,21 @@ const getRequiredWager = async () => {
     .data;
 };
 
+const getEstimatedFee = async (key: string) => {
+  return (
+    await api.get<APIResponse<Record<string, number>>>(
+      `/fireblocks/estimated-fees?assetId=${key}`,
+    )
+  ).data;
+};
+
 const searchUser = async (nameOrId: string) => {
   return (await api.get<APIResponse<IMinUser>>(`user/users/${nameOrId}`)).data;
 };
 
 export {
   getCryptoAddressForMethod,
+  getEstimatedFee,
   getMethods,
   getRequiredWager,
   makeCryptoWithdraw,
