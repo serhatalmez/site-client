@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 import type {
   IAffiliate,
-  IAffiliateReferral,
+  IAffiliateReferralResponse,
 } from "@/features/affiliates/types";
 
 interface IAffiliatesContextProps {
@@ -19,7 +19,7 @@ interface IAffiliatesContextProps {
   getReferrals: (
     page: number,
     pageSize: number,
-  ) => Promise<IAffiliateReferral[]>;
+  ) => Promise<IAffiliateReferralResponse>;
 }
 
 export type { IAffiliatesContextProps };

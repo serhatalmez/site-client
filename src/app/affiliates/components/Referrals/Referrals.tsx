@@ -13,11 +13,12 @@ const Referrals = () => {
   const [data, setData] = useState<IAffiliateReferral[]>([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
-
+  const [totalItems, setTotalItems] = useState(0);
   useEffect(() => {
     setLoading(true);
     getReferrals(page, pageSize).then((res) => {
-      setData(res);
+      setData(res.users);
+      setTotalItems(res.total);
       setLoading(false);
     });
   }, [getReferrals, page, pageSize]);
@@ -30,7 +31,7 @@ const Referrals = () => {
         pageSize={pageSize}
         isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={data.length}
+        totalItems={totalItems}
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}

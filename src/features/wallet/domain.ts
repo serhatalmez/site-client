@@ -5,6 +5,7 @@ import type {
   IWalletMethods,
   IWithdrawCrypto,
 } from "@/contexts/WalletContext/types";
+import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import type { IMinUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
@@ -28,12 +29,30 @@ const makeCryptoWithdraw = async (
   method: IWalletMethods,
   amount: number,
   address: string,
+  feeLevel: EWithdrawSpeed,
 ) => {
+  let realFeeLevel: string;
+
+  switch (feeLevel) {
+    case EWithdrawSpeed.FAST:
+      realFeeLevel = "HIGH";
+      break;
+    case EWithdrawSpeed.NORMAL:
+      realFeeLevel = "MEDIUM";
+      break;
+    case EWithdrawSpeed.SLOW:
+      realFeeLevel = "LOW";
+      break;
+    default:
+      realFeeLevel = "MEDIUM";
+  }
+
   return (
     await api.post<APIResponse<IWithdrawCrypto>>(`/fireblocks/withdraw`, {
       amount,
       address,
       method: method.key,
+      feeLevel: realFeeLevel,
     })
   ).data;
 };
@@ -43,12 +62,21 @@ const getRequiredWager = async () => {
     .data;
 };
 
+const getEstimatedFee = async (key: string) => {
+  return (
+    await api.get<APIResponse<Record<string, number>>>(
+      `/fireblocks/estimated-fees?assetId=${key}`,
+    )
+  ).data;
+};
+
 const searchUser = async (nameOrId: string) => {
   return (await api.get<APIResponse<IMinUser>>(`user/users/${nameOrId}`)).data;
 };
 
 export {
   getCryptoAddressForMethod,
+  getEstimatedFee,
   getMethods,
   getRequiredWager,
   makeCryptoWithdraw,

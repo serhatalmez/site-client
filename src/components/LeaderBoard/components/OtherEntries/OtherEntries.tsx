@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import React from "react";
 
-import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+import { getPrizeForPosition } from "@/utils/getPrizeForPosition";
 
 const LoadingWrapper = ({
   loading,
@@ -59,11 +59,11 @@ const LeaderboardEntryComponent = ({
   return (
     <LoadingWrapper loading={loading}>
       <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
-        {/* Rank Number */}
-        <div className="w-6 text-center text-sm text-white">{rank}</div>
+        {/* Left section with fixed elements */}
+        <div className="flex shrink-0 items-center gap-6">
+          {/* Rank Number */}
+          <div className="w-6 text-center text-sm text-white">{rank}</div>
 
-        {/* User Info Section */}
-        <div className="flex flex-row items-center gap-6">
           {/* Avatar */}
           <div className="relative size-8 overflow-hidden rounded-full border border-gray-21">
             <Image
@@ -73,39 +73,55 @@ const LeaderboardEntryComponent = ({
               className="object-cover"
             />
           </div>
+        </div>
 
-          {/* Username and Level */}
-          <div className="flex flex-row items-center gap-2">
-            <span className="text-sm text-white">{displayName}</span>
-            <div className="flex items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
-              {isRaffleEntry(entry)
-                ? entry.user.currentLevel.Level
-                : entry.currentLevel.Level}
-            </div>
+        {/* Middle section with name and level */}
+        <div className="flex min-w-0 items-center gap-2">
+          {/* Username with truncate */}
+          <span className="truncate text-sm text-white" title={displayName}>
+            {displayName}
+          </span>
+          {/* Level Badge */}
+          <div className="flex shrink-0 items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
+            {isRaffleEntry(entry)
+              ? entry.user.currentLevel.Level
+              : entry.currentLevel.Level}
           </div>
         </div>
 
-        {/* Wagered Section */}
-        <div className="ml-auto flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
-          {" "}
-          <div className="flex items-center gap-1.5">
-            <span className="text-xs leading-tight text-white/50">
-              {isRaffle ? "SnowBalls" : "Wagered"}
-            </span>
-            <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
-            <div className="flex items-center gap-2">
-              <Icons.Coin />
-
-              <span className="text-xs font-bold uppercase leading-tight text-gold-main">
-                {wagered.toFixed(2)}
+        {/* Right section with fixed content */}
+        <div className="ml-auto flex shrink-0 items-center gap-3">
+          {/* Wagered Section */}
+          <div className="flex h-6 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs leading-tight text-white/50">
+                {isRaffle ? "SnowBalls" : "Points"}
               </span>
+              <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                  {wagered >= 1_000_000
+                    ? (wagered / 1_000_000).toFixed(2) + "M"
+                    : wagered >= 1_000
+                      ? (wagered / 1_000).toFixed(2) + "K"
+                      : wagered}
+                </span>
+              </div>
             </div>
           </div>
+
+          {/* Prize Section */}
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase leading-tight text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
+              {prize >= 1_000_000
+                ? (prize / 1_000_000).toFixed(2) + "M"
+                : prize >= 1_000
+                  ? (prize / 1_000).toFixed(2) + "K"
+                  : prize}{" "}
+              Coins
+            </span>
+          </div>
         </div>
-        <span className="text-xs font-bold uppercase leading-tight text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
-          {" "}
-          Coins
-        </span>
       </div>
     </LoadingWrapper>
   );
@@ -155,7 +171,10 @@ const OtherEntriesNormal = () => {
             entry={entry}
             rank={index + (isMobile ? 0 : 3) + 1}
             isRaffle={false}
-            prize={leaderboard?.prize ?? 20000}
+            prize={getPrizeForPosition(
+              leaderboard?.prize ?? 3000,
+              index + (isMobile ? 0 : 3) + 1,
+            )}
           />
         </motion.div>
       ))}
@@ -178,8 +197,8 @@ const OtherEntriesRaffle = () => {
   )
     .fill(null)
     .map(() => ({
-      tickets: 0,
-      totalWageredDuring: 0,
+      tickets: 1,
+      totalWageredDuring: 1,
       user: {
         avatar: "/assets/img/avatars/anonymous.jpg",
         currentLevel: {
@@ -204,7 +223,10 @@ const OtherEntriesRaffle = () => {
           entry={entry}
           rank={index + (isMobile ? 0 : 3) + 1}
           isRaffle
-          prize={leaderboard?.prize ?? 20000}
+          prize={getPrizeForPosition(
+            leaderboard?.prize ?? 3000,
+            index + (isMobile ? 0 : 3) + 1,
+          )}
         />
       ))}
     </>

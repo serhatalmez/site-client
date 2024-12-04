@@ -25,6 +25,7 @@ import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 
+import { KYC } from "../Modals/KYC";
 import { RedeemAffiliate } from "../Modals/RedeemAffiliate";
 import { SelfBan } from "../Modals/SelfBan";
 import { XPBreakdown } from "../Modals/XPBreakdown";
@@ -120,6 +121,7 @@ export function AppSidebar() {
       <RedeemAffiliate /> {/* Add the RedeemAffiliate modal here */}
       <XPBreakdown /> {/* Add the XPBreakdown modal here */}
       <SelfBan /> {/* Add the SelfBan modal here */}
+      <KYC /> {/* Add the KYC modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"
@@ -167,7 +169,10 @@ export function AppSidebar() {
                   {items.map((item) => (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
-                        isActive={item.url === activeURL}
+                        isActive={
+                          activeURL.startsWith(item.url) ||
+                          (item.url === "/roulette" && activeURL === "/")
+                        }
                         asChild
                         size="lg"
                         tooltip={item.title}
@@ -210,14 +215,20 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <EventCard
                       eventdata={{
-                        title: "Goldrush",
-                        description: "Figma designer is stupid as fuck",
-                        endDate: "2024-11-31T23:59:59Z",
+                        title: "Christmas Event",
+                        description: "Celebrate Christmas with us",
+                        endDate: "2024-12-31T23:59:59Z",
                         items: {
-                          "Gold Nugget":
-                            "Win $20,000 if you're the first to reach level 100.",
+                          "15k Coins Leaderboard":
+                            "Win a share of 15,000 coins in the weekly leaderboard.",
+                          "Advent Calendar":
+                            "Open a door in the advent calendar every day to win prizes.",
+                          "Christmas Inspired Cases":
+                            "Open cases with Christmas themes.",
+                          "Snowball Raffle Leaderboard":
+                            "Win a share of 5,000 coins in the weekly raffle.",
                         },
-                        link: "/",
+                        link: "/advent",
                       }}
                     />
                     <EventCard
@@ -241,30 +252,6 @@ export function AppSidebar() {
                         items: {
                           Prize: "Win a share of $10,000 in the weekly raffle.",
                           Rules: "You must be KYC verified to participate.",
-                        },
-                        link: "/leaderboard",
-                      }}
-                    />
-
-                    {/*                 TITTLE christmas event:
-    weekly 15k coins leaderboard 
-    advent calendar 
-    Christmas Inspired cases
-                    snowball raffle leaderboard 5k weekly */}
-                    <EventCard
-                      eventdata={{
-                        title: "Christmas Event",
-                        description: "Celebrate Christmas with us",
-                        endDate: "2024-12-31T23:59:59Z",
-                        items: {
-                          "15k Coins Leaderboard":
-                            "Win a share of 15,000 coins in the weekly leaderboard.",
-                          "Advent Calendar":
-                            "Open a door in the advent calendar every day to win prizes.",
-                          "Christmas Inspired Cases":
-                            "Open cases with Christmas themes.",
-                          "Snowball Raffle Leaderboard":
-                            "Win a share of 5,000 coins in the weekly raffle.",
                         },
                         link: "/leaderboard",
                       }}

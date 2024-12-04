@@ -2,6 +2,7 @@
 
 // import {useEffect} from "react";
 import CreateBattle from "@/app/battles/create/page";
+import { BattleInfoModal } from "@/components/Modals/InfoGame/BalltleInformation";
 import { useAppContext } from "@/contexts/AppContext";
 
 import { Battle } from "../components/Battle/Battle";
@@ -16,7 +17,10 @@ const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {
   return params.BattleWrapper === "create" ? (
     <CreateBattle />
   ) : (
-    <Battle id={params.BattleWrapper} />
+    <>
+      <Battle id={params.BattleWrapper} />
+      <BattleInfoModal />
+    </>
   );
 };
 

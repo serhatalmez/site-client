@@ -101,6 +101,7 @@ const UserCard = ({
 
 const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   const { getServerTime } = useAppContext();
+  const showSnow = useMemo(() => Math.random() > 0.5, []);
 
   const [blurIntensity, setBlurIntensity] = useState(0);
   const creatorUser = coinflip.users.find(
@@ -123,8 +124,18 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     coinflip.state !== ECoinflipState.PREPARING && Boolean(coinflip.publicSeed);
 
   return (
-    <div className="flex justify-center">
-      <div className="relative flex size-full max-h-[250px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
+    <div className="flex h-[200px] justify-center">
+      <div className="relative flex size-full max-h-[500px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
+        {showSnow && (
+          <Image
+            src="/assets/v2/xmas/snow_top_sm.webp"
+            alt="snow"
+            width={90}
+            height={30}
+            className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+          />
+        )}
+
         <div
           className={`relative flex size-full items-center justify-between rounded-xl`}
           style={{ filter: `blur(${blurIntensity}px)` }}

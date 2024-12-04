@@ -82,7 +82,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
 
     return filledUsers;
   }, [users, newSlots]);
-
+  const showSnow = useMemo(() => Math.random() > 0.5, []);
   return (
     <div
       className={cn(
@@ -92,6 +92,16 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     >
       {/* Users */}
       <div className="flex h-full items-center justify-start gap-2 max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
+        {showSnow && (
+          <Image
+            src="/assets/v2/xmas/snow-center.webp"
+            alt="snow"
+            width={200}
+            height={30}
+            className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+          />
+        )}
+
         {formatedUsers.map((user, index) => (
           <div
             className="flex items-center gap-2"

@@ -4,7 +4,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -25,10 +25,12 @@ import {
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
+import { getCases } from "@/features/battles/domain";
 import type { ICase } from "@/features/battles/types";
 
 const CreateBattle = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const {
     selectedCases,
     setSelectedCases,
@@ -166,22 +168,62 @@ const CreateBattle = () => {
     e.preventDefault();
     setDraggedCase(null);
   };
-
   useEffect(() => {
-    return () => {
-      setSelectedCases([]);
+    const configKey = searchParams.get("config");
+    if (!configKey) return;
+    const storedConfig = sessionStorage.getItem(configKey);
+    if (!storedConfig) return;
+
+    const battleConfig = JSON.parse(storedConfig);
+
+    setSelectedMode(battleConfig.mode);
+    setSelectedVersus(battleConfig.playerMode);
+    setIsPrivate(battleConfig.isPrivate);
+    setGoldenSpin(battleConfig.goldenSpin);
+
+    const setupCases = async () => {
+      const availableCases = await getCases();
+      const configuredCases = battleConfig.cases
+        .map((configCase: { id: number; amount: number }) => {
+          const matchingCase = availableCases.data.find(
+            (c) => c.id === configCase.id,
+          );
+          if (matchingCase) {
+            return {
+              ...matchingCase,
+              amount: configCase.amount || 1,
+            };
+          }
+          return null;
+        })
+        .filter(Boolean);
+
+      setSelectedCases(configuredCases);
     };
+
+    setupCases();
+
+    sessionStorage.removeItem(configKey);
   }, []);
 
   return (
     <div className="main-padding mt-8 flex w-full flex-col items-center max-md:mt-2">
       {/* Header */}
       <div className="flex w-full items-center justify-between gap-4">
-        <Link href="/battles">
-          <Button className="px-4" variant="secondary">
-            Back
-          </Button>
-        </Link>
+        <div className="relative">
+          <Link href="/battles">
+            <Button className="px-4" variant="secondary">
+              Back
+            </Button>
+          </Link>
+          <Image
+            src="/assets/v2/xmas/under_battle_back.webp"
+            alt="snow"
+            width={70}
+            height={50}
+            className="pointer-events-none absolute -bottom-6 left-1/2 z-50 -translate-x-1/2"
+          />
+        </div>
         <div className="flex gap-4 xl:gap-8">
           <div className="flex flex-col text-center xl:text-end">
             <span className="text-gold-main">{totalRounds}</span>
@@ -194,14 +236,21 @@ const CreateBattle = () => {
             </span>
             <span className="text-sm text-white/50">Join Cost</span>
           </div>
-          <div className="flex gap-2">
+          <div className="relative flex gap-2">
             <Button
               shadows="gold"
-              className="hidden w-48 md:block"
+              className="hidden w-28 md:block"
               onClick={onCreateBattle}
               loading={createLoading}
             >
               Create Battle
+              <Image
+                src="/assets/v2/xmas/create_battle_snow.webp"
+                alt="snow"
+                width={36}
+                height={32}
+                className="pointer-events-none absolute -bottom-3 -right-1 z-50"
+              />
             </Button>
             <Button
               variant="secondary"

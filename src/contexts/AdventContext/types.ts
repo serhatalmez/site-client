@@ -4,11 +4,12 @@ interface FetchAdventResponse {
   prize: number;
   prizeType: string;
   userId: string;
+  prizeAmount?: number;
 }
 
 interface IAdventContextType {
-  redeemAdventPrize: () => Promise<void>;
+  redeemAdventPrize: () => Promise<FetchAdventResponse>;
   fetchAdvent: () => Promise<FetchAdventResponse[]>;
 }
 
-export type { IAdventContextType };
+export type { FetchAdventResponse, IAdventContextType };

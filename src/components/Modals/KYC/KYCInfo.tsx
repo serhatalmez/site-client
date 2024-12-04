@@ -53,7 +53,6 @@ const KYCInfo = () => {
         className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-17 bg-gray-main p-2"
         isOpen={openedModals.KYC_INFO === true}
         onClose={() => toggleModal(EModalType.KYC_INFO, "close")}
-        disableXButton
         title={
           <div className="w-full border-b border-gray-main pb-4">
             <div className="flex h-8 w-full items-center gap-2">
@@ -134,15 +133,6 @@ const KYCInfo = () => {
               disabled={!isValid()}
             >
               Register
-            </Button>
-
-            {/* Cancel Button */}
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => toggleModal(EModalType.KYC_INFO, "close")}
-            >
-              Cancel
             </Button>
           </div>
         </form>

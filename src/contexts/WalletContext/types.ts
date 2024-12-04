@@ -1,3 +1,9 @@
+export enum EWithdrawSpeed {
+  FAST = "FAST",
+  NORMAL = "NORMAL",
+  SLOW = "SLOW",
+}
+
 interface ICryptoAddress {
   address: string;
   qrCode: string;
@@ -27,8 +33,10 @@ interface IWalletContextProps {
     method: IWalletMethods,
     amount: number,
     address: string,
+    feeLevel: EWithdrawSpeed,
   ) => Promise<{ success: boolean }>;
   getRequiredWager: () => Promise<IRequiredWager>;
+  getEstimatedFee: (key: string, feeLevel: EWithdrawSpeed) => Promise<number>;
 }
 
 interface IWalletMethods {

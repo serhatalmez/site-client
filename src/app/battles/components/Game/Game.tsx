@@ -3,26 +3,20 @@
 
 import "@/app/battles/components/mask-image.css";
 
+import { motion, useAnimate, useMotionValue } from "framer-motion";
 // import "@/app/battles/components/Game/Game.scss";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
+import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/components/Spinner/Spinner";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
-import type {
-  EBattleMode,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
-import type {
-  IBattleUser,
-  ICase,
-  ICaseSkin,
-  ICreateBattleCase,
-} from "@/features/battles/types";
+import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 
 const Game = ({
   id,
@@ -41,6 +35,10 @@ const Game = ({
   eosBlockId,
   amountWon,
   versus,
+  isTie,
+  tieBreaker,
+  tieTeamsIndexes,
+  winningTeam,
 }: IGameProps) => {
   const { me } = useAppContext();
   const {
@@ -53,54 +51,66 @@ const Game = ({
   } = useBattleContext();
   const router = useRouter();
 
+  // ref={tieBreakerScope}
+  // style={{ tieBreakerX }}
+  const tieBreakerX = useMotionValue(0);
+  const [scope, animate] = useAnimate();
   const [countdown, setCountdown] = useState(
     useRoundElapsedTime.timeUntilNextRound / 1000,
   );
 
   const userItems = useMemo(() => {
-    const currentRoundDrops: ICaseSkin[] = [];
-    users.forEach((user, index) => {
-      currentRoundDrops.push(drops[index][currentRound]);
-    });
+    if (currentRound >= 0) {
+      const currentRoundDrops: ICaseSkin[] = [];
+      users.forEach((user, index) => {
+        currentRoundDrops.push(drops[user.seat][currentRound]);
+      });
 
-    return currentRoundDrops;
+      return currentRoundDrops;
+    }
+
+    return [];
   }, [drops, currentRound, users]);
 
-  const usersWithSlots = Array.from(
-    { length: slots },
-    (_, index) =>
-      users.find((user) => user.seat === index) || {
-        id: `empty-${index}`,
-        seat: index,
-      },
-  ) as IBattleUser[];
+  const orderMapping = {
+    "2vs2": [0, 2, 1, 3],
+    "1vs1": [0, 1],
+    "1vs1vs1": [0, 1, 2],
+    "1vs1vs1vs1": [0, 2, 1, 3],
+  };
+
+  const usersWithSlots = Array.from({ length: slots || 0 }, (_, index) => {
+    const seatOrder = orderMapping[versus as keyof typeof orderMapping];
+    const targetSeat = seatOrder ? seatOrder[index] : index;
+    const user = users.find((user) => user.seat === targetSeat) ?? null;
+    return (
+      user || {
+        id: `empty-${targetSeat}`,
+        seat: targetSeat,
+      }
+    );
+  }) as IBattleUser[];
 
   const handleCreateSame = async () => {
+    // Get current battle configuration
     const currentGame = await getBattle(id);
-    const casesToAdd = [] as ICreateBattleCase[];
-    (currentGame?.cases as ICreateBattleCase[]).forEach(
-      (c: ICreateBattleCase) => {
-        casesToAdd.push({
-          id: c.id,
-          amount: c.amount ?? 1, // Provide a default value for amount
-        });
-      },
-    );
+    if (!currentGame) {
+      throw new Error("Could not fetch battle details");
+    }
 
-    const cases = await getCases();
-    casesToAdd.forEach((item) => {
-      const caseIndex = cases.findIndex((c) => c.id === item.id);
-      if (caseIndex !== -1) {
-        cases[caseIndex].amount = item.amount;
-      }
-    });
+    const storageKey = `recreate_battle_${id}`;
 
-    setIsPrivate(currentGame?.isPrivate as boolean);
-    setSelectedMode(currentGame?.mode as EBattleMode);
-    setSelectedVersus(currentGame?.playerMode as EBattlePlayerMode);
-    setSelectedCases(cases);
+    const battleConfig = {
+      cases: currentGame.cases,
+      isPrivate: currentGame.isPrivate,
+      mode: currentGame.mode,
+      playerMode: currentGame.playerMode,
+      goldenSpin: currentGame.isGoldenSpin,
+    };
 
-    router.push("/battles/create");
+    sessionStorage.setItem(storageKey, JSON.stringify(battleConfig));
+
+    router.push(`/battles/create?config=${storageKey}`);
   };
 
   useEffect(() => {
@@ -138,15 +148,44 @@ const Game = ({
 
   // }, [users, state, versus]);
 
-  // const useTieBreakerUsers = useMemo(() => {
-  //   const amountTiles = 50;
-  //   const randomUsers = [];
-  //   for (let i = 0; i < amountTiles; i++) {
-  //     const randomIndex = Math.floor(Math.random() * users.length);
-  //     randomUsers.push(users[randomIndex]);
-  //   }
-  //   return randomUsers;
-  // }, [users]);
+  const useTieBreakerUsers = useMemo(() => {
+    if (!tieBreaker) return;
+    const amountTiles = 100;
+    const randomUsers = [];
+
+    const tiedUsers = tieTeamsIndexes.flatMap((teamIndex) =>
+      users.filter((user) => user.team === teamIndex),
+    );
+
+    const seed = `${currentCrate.id}-${currentRound}-${id}`;
+    const rng = seedrandom(seed);
+
+    for (let i = 0; i < amountTiles; i++) {
+      const randomIndex = Math.floor(rng() * tiedUsers.length);
+      randomUsers.push(tiedUsers[randomIndex]);
+    }
+
+    // Implement so that same teams randomly choose between each player in the team
+    randomUsers[69] = tiedUsers.find((user) => user.team === winningTeam);
+
+    return randomUsers;
+  }, [users, tieBreaker]);
+
+  useEffect(() => {
+    if (tieBreaker && scope.current && useTieBreakerUsers) {
+      const totalDistance = 70 * 40 - 20;
+
+      tieBreakerX.set(-600);
+
+      setTimeout(() => {
+        animate(
+          scope.current,
+          { x: -totalDistance },
+          { duration: 6, ease: [0.28, 0.75, 0.38, 0.99] },
+        );
+      }, 1000);
+    }
+  }, [tieBreaker]);
 
   return (
     <div
@@ -164,50 +203,52 @@ const Game = ({
             }}
           >
             Create Same Battle
-            {/* <Image
-              src={"/assets/img/app/coin.svg"}
-              width={16}
-              height={16}
-              alt="coins"
-            />
-            {joinPrice} */}
           </Button>
         </div>
       )}
-      {/* {useIsEnded && (
-        <div className="relative flex items-center justify-center w-full h-12 mb-4 overflow-hidden mask-me rounded-r-md bg-gray-light/40">
+
+      {tieBreaker && (
+        <div className="mask-me relative mb-4 flex h-12 w-full items-center justify-center overflow-hidden rounded-r-md bg-gray-light/40">
           <Icons.SpinnerSelector className="absolute top-0 z-20 size-12 opacity-85" />
-          <div className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2">
-            {useTieBreakerUsers.map((user, index) => (
-              <div
-                key={`tie-breaker-tile-${index}`}
-                className="flex items-center justify-center"
-                id={`tie-breaker-tile-${index}`}
-              >
-                <div className="flex items-center justify-center rounded-full size-8 bg-gray-light/40">
-                  <Image
-                    src={
-                      user.avatar
-                        ? user.avatar
-                        : `/assets/v2/battle/bot-${user.seat}.webp`
-                    }
-                    alt="Avatar"
-                    className="rounded-full"
-                    width={28}
-                    height={28}
-                  />
+          <motion.div
+            className="absolute left-1/2 flex -translate-x-[800px] items-center gap-2"
+            id="tie-breaker-tiles"
+            ref={scope}
+            style={{ x: tieBreakerX }}
+          >
+            {useTieBreakerUsers &&
+              useTieBreakerUsers.map((user, index) => (
+                <div
+                  key={`tie-breaker-tile-${index}`}
+                  className="flex items-center justify-center"
+                  id={`tie-breaker-tile-${index}`}
+                >
+                  <div className="flex size-8 items-center justify-center rounded-full bg-gray-light/40">
+                    {user && (
+                      <Image
+                        src={
+                          user.avatar
+                            ? user.avatar
+                            : `/assets/v2/battle/bot-${user.seat}.webp`
+                        }
+                        alt="Avatar"
+                        className="rounded-full"
+                        width={28}
+                        height={28}
+                      />
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+          </motion.div>
         </div>
-      )} */}
+      )}
       <div
         className={twMerge(
           "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md",
         )}
       >
-        {usersWithSlots.map((user, reorderedIndex) => {
+        {usersWithSlots.map((user, index) => {
           return (
             <React.Fragment
               key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
@@ -217,37 +258,36 @@ const Game = ({
                 user={user}
                 state={state}
                 isSelf={users[0]?.id === me?.id}
-                seat={reorderedIndex}
+                seat={user.seat}
                 currentCrate={currentCrate}
                 currentRound={currentRound}
                 joinPrice={joinPrice}
                 useIsEnded={useIsEnded}
                 useRoundElapsedTime={useRoundElapsedTime}
                 roundDuration={roundDuration}
-                winning_item={userItems[reorderedIndex]}
+                winning_item={userItems[user.seat]}
                 goldenSpin={goldenSpin}
-                drops={drops[reorderedIndex]}
+                drops={drops[user.seat]}
                 amountWon={amountWon}
                 type="game"
                 slots={slots}
+                versus={versus}
                 propStyling={twMerge(
                   slots === 3 && "last:w-full",
                   slots === 2 && "w-full",
-                  versus === "2vs2" && "order-0",
-                  versus === "2vs2" &&
-                    reorderedIndex === 0 &&
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 0 &&
                     "order-0 max-md:order-0",
-                  versus === "2vs2" &&
-                    reorderedIndex === 2 &&
-                    "order-1 max-md:order-0",
-                  versus === "2vs2" &&
-                    reorderedIndex === 1 &&
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 1 &&
                     "order-2 max-md:order-1",
-                  versus === "2vs2" &&
-                    reorderedIndex === 3 &&
-                    "order-3 max-md:order-1",
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 2 &&
+                    "order-1 max-md:order-2",
+                  (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+                    user.seat === 3 &&
+                    "order-3 max-md:order-3",
                 )}
-                versus={versus}
               />
             </React.Fragment>
           );
@@ -303,6 +343,10 @@ interface IGameProps {
   eosBlockId: number | null;
   amountWon: (id: string) => number | undefined;
   versus: string;
+  isTie: boolean;
+  tieBreaker: boolean;
+  tieTeamsIndexes: number[];
+  winningTeam: number;
 }
 
 type TRoundElapsedTime = {

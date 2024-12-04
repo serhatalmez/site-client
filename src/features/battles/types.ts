@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { LevelTier } from "@/components/Modals/XPBreakdown/level";
+
 import type { EBattlePlayerMode } from "./constants";
 
 interface IBaseItem {
@@ -56,6 +58,12 @@ interface IBattleUser {
   drops: ICaseSkin[];
   xp: number;
   isBot: boolean;
+  role: string;
+  team: number;
+  currentLevel: {
+    Level: number;
+    Tier: LevelTier;
+  };
 }
 
 interface ICaseBattle {
@@ -77,6 +85,9 @@ interface ICaseBattle {
   serverSeed: string;
   publicSeed: string | null;
   isPrivate: boolean;
+  isTie: boolean;
+  tieTeamsIndexes: number[];
+  winningTeam: number;
 }
 
 interface ICaseBattleWinners {

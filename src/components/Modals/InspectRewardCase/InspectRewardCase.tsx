@@ -80,10 +80,13 @@ const InspectRewardCard = () => {
           <div className="pointer-events-none absolute -left-8 top-0 size-[182%] bg-[url('/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
           <div className="z-20 flex flex-col items-center justify-center space-y-4">
-            <h2 className="text-2xl text-yellow-400">
+            <h2 className="text-2xl font-bold text-white">
               {data[EModalType.INSPECT_REWARD_CASE]?.rank
-                ? data[EModalType.INSPECT_REWARD_CASE].rank.toUpperCase()
-                : "RAKEBACK CASE"}
+                ? data[EModalType.INSPECT_REWARD_CASE].rank
+                    .charAt(0)
+                    .toUpperCase() +
+                  data[EModalType.INSPECT_REWARD_CASE].rank.slice(1)
+                : "Rakeback Case"}
             </h2>
             <Image
               src={getCaseImage()}

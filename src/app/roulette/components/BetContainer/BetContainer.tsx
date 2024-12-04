@@ -97,13 +97,13 @@ const BetContainer = () => {
                     })}
               >
                 {settings.eventMode === "xmas" && (
-                  <div className="absolute -top-3.5 flex w-full items-center justify-center">
+                  <div className="absolute -top-1.5 flex w-full items-center justify-center lg:-top-3.5">
                     <Image
                       src="/assets/v2/xmas/snow-center.webp"
                       alt="snow"
                       width={32}
                       height={32}
-                      className="z-10 mr-8 w-full max-w-52 self-center justify-self-center"
+                      className="z-10 w-full self-center justify-self-center lg:mr-8 lg:max-w-52"
                     />
                   </div>
                 )}

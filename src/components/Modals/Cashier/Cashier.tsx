@@ -30,7 +30,7 @@ const Cashier = () => {
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
   const [wagerLock, setWagerLock] = useState<boolean>(false);
   const [wagerProgress, setWagerProgress] = useState<number>(0);
-
+  const [redeemCode, setRedeemCode] = useState<string>("");
   const {
     setGame,
     setPage,
@@ -96,6 +96,13 @@ const Cashier = () => {
     }
   };
 
+  const handleRedeemCodeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.replace(/[^a-zA-Z0-9]/g, "");
+    value = value.slice(0, 16);
+    const formattedValue = value.match(/.{1,4}/g)?.join("-") || value;
+    setRedeemCode(formattedValue);
+  };
+
   return (
     <Modal
       className="flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
@@ -113,11 +120,11 @@ const Cashier = () => {
               width={30}
               height={12}
             />
-            <span className="font-bold">Wallet</span>
+            <span className="hidden font-bold md:block">Wallet</span>
           </div>
           <div className="flex gap-2">
             <Button
-              variant="outline"
+              variant="secondary"
               size="md"
               className={twMerge(
                 "rounded-md",
@@ -144,7 +151,7 @@ const Cashier = () => {
               </span>
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               size="md"
               className={twMerge(
                 "rounded-md",
@@ -171,6 +178,14 @@ const Cashier = () => {
                 Withdraw
               </span>
             </Button>
+            <Button
+              variant="secondary"
+              size="icon"
+              className="block rounded-md md:hidden"
+              onClick={() => toggleModal(EModalType.CASHIER, "close")}
+            >
+              X
+            </Button>
           </div>
         </div>
         <div className="h-px w-full px-4">
@@ -180,7 +195,7 @@ const Cashier = () => {
           <div className="flex w-full flex-col gap-3 px-4 text-sm">
             <div className="flex flex-col gap-3 pt-2">
               <span className="text-xs">Steam Skins</span>
-              <div className="flex items-center gap-4">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                 {methods.map((method) => {
                   if (method.providerKey === "STEAM") {
                     return (
@@ -204,7 +219,7 @@ const Cashier = () => {
             {data.CASHIER?.type === "DEPOSIT" && (
               <div className="flex flex-col gap-3 pt-2">
                 <span className="text-xs">Fiat Currency</span>
-                <div className="grid grid-cols-3 items-center gap-4">
+                <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                   {methods.map((method) => {
                     if (method.providerKey === "FIAT") {
                       return (
@@ -228,7 +243,7 @@ const Cashier = () => {
             )}
             <div className="flex flex-col gap-3 pt-2">
               <span className="text-xs">Crypto Currencies</span>
-              <div className="grid grid-cols-3 items-center gap-4">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
                 {methods.map((method) => {
                   if (method.providerKey === "CRYPTO") {
                     return (
@@ -252,19 +267,26 @@ const Cashier = () => {
           </div>
         )}
         {data.CASHIER?.type === "DEPOSIT" && (
-          <div className="flex h-[70px] w-full flex-col gap-1 px-4">
+          <div className="mt-auto flex h-[70px] w-full flex-col gap-1 px-4">
             <span>Enter Code</span>
             <div className="flex size-full gap-4">
               <div className="flex size-full items-center rounded-md border border-gray-light bg-gray-main px-2">
                 <input
                   type="text"
                   className="size-full text-xs"
-                  placeholder="XXXX - XXXX - XXXX - XXXX"
+                  placeholder="XXXX-XXXX-XXXX-XXXX"
                   color="#9999BB"
+                  value={redeemCode}
+                  onChange={handleRedeemCodeInput}
                 />
               </div>
-              <Button size="lg" className="h-full px-4">
-                <span>Redeem Giftcard</span>
+              <Button
+                variant="sprite"
+                shadows="gold"
+                size="lg"
+                className="h-full px-4"
+              >
+                Redeem Giftcard
               </Button>
             </div>
           </div>

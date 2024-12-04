@@ -55,7 +55,6 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const getBattle = async (id: string) => {
     const res = await getBattleWithId(id);
-
     return res.data;
   };
 
