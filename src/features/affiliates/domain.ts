@@ -2,7 +2,7 @@ import { api } from "@/config/api";
 import type {
   IAffiliate,
   IAffiliateHistory,
-  IAffiliateReferral,
+  IAffiliateReferralResponse,
 } from "@/features/affiliates/types";
 import type { APIResponse } from "@/types/api";
 
@@ -21,7 +21,7 @@ const claimAffiliate = async () => {
 
 const getReferrals = async (page: number, limit: number) => {
   return (
-    await api.get<APIResponse<IAffiliateReferral[]>>(
+    await api.get<APIResponse<IAffiliateReferralResponse>>(
       `/affiliate/referrals?page=${page}&limit=${limit}`,
     )
   ).data;
