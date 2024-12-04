@@ -277,7 +277,7 @@ const OpenRewardCase = () => {
 
   const mockUser: IBattleUser = {
     id: "0",
-    displayName: "a",
+    displayName: "user",
     avatar: "",
     xp: 1,
     team: 0,
@@ -299,7 +299,7 @@ const OpenRewardCase = () => {
             <div className="pointer-events-none absolute -left-8 top-0 size-full bg-[url('/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
             <div className="z-20 flex flex-col items-center justify-center space-y-4 p-4">
-              <h2 className="text-xl text-yellow-400 sm:text-2xl">
+              <h2 className="text-xl font-bold text-white sm:text-2xl">
                 {data[EModalType.OPEN_REWARD_CASE]?.rank
                   ? data[EModalType.OPEN_REWARD_CASE].rank
                       .charAt(0)
@@ -310,9 +310,8 @@ const OpenRewardCase = () => {
               <Image
                 src={getCaseImage()}
                 alt="Rakeback Case"
-                width={200}
-                height={150}
-                className="w-40 sm:w-48 lg:w-64"
+                width={400}
+                height={300}
               />
               {state.hasViewedContents && state.spinnerState !== "FINISHED" && (
                 <Button
@@ -347,9 +346,6 @@ const OpenRewardCase = () => {
 
         {/* Right Section with Spinner and Items */}
         <div className="flex flex-1 flex-col overflow-y-auto">
-          {state.error && (
-            <div className="my-2 text-center text-red-500">{state.error}</div>
-          )}
           {state.crate && (
             <div className="z-10 flex w-full items-center justify-center bg-black/20 p-2 sm:p-4">
               <Spinner
@@ -380,12 +376,6 @@ const OpenRewardCase = () => {
           </div>
         </div>
       </div>
-      <Button
-        onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
-        className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white sm:right-4 sm:top-4"
-      >
-        &times;
-      </Button>
     </Modal>
   );
 };
