@@ -28,7 +28,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tipAmount, setTipAmount] = useState<string>("");
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
-
+  const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
   useEffect(() => {
     if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
       if (rain.entries.includes(me.id)) {
@@ -109,7 +109,16 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   return (
     <div className="fixed top-16 z-10 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-17 bg-gray-secondary/85 backdrop-blur-md">
       <div className="ml-2 flex items-center gap-2">
-        <Icons.Coin className="size-10" />
+        <button
+          className="relative flex items-center justify-center"
+          aria-label="Rain Prize Pool Info"
+          onClick={() => setIsInfoModalOpen(true)}
+        >
+          <Icons.Coin className="size-10" />
+          <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-17 opacity-0 transition-opacity hover:opacity-70">
+            ?
+          </span>
+        </button>
         <span className="flex flex-col font-normal">
           <span className="text-lg text-white">
             {" "}
@@ -181,6 +190,93 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               >
                 Confirm
               </Button>
+            </div>
+          </div>
+        </div>
+      </Modal>
+      <Modal
+        isOpen={isInfoModalOpen}
+        onClose={() => setIsInfoModalOpen(false)}
+        title={
+          <div className="w-full border-b border-gray-main pb-4">
+            <div className="flex h-8 w-full items-center gap-2">
+              <Icons.Coin className="size-4 text-gold-main" />
+              <span className="text-sm font-normal text-white">
+                Rain Entry Tiers
+              </span>
+            </div>
+          </div>
+        }
+        className="!h-[380px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
+      >
+        <div className="flex size-full flex-col px-3 pb-3 pt-4">
+          <div className="flex h-10 w-full flex-col gap-4">
+            {/* Tiers Section */}
+            <div className="flex flex-col gap-3">
+              {/* Base Tier */}
+              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
+                <span className="text-xs font-normal text-gray-t">
+                  0 deposited
+                </span>
+                <div className="flex items-center gap-2">
+                  <Icons.Clock className="size-3.5 text-gold-main" />
+                  <span className="text-xs font-normal text-gold-main">
+                    1 rain per 24 hrs
+                  </span>
+                </div>
+              </div>
+
+              {/* Tier 2 */}
+              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
+                <span className="text-xs font-normal text-gray-t">
+                  0 - 30 deposited
+                </span>
+                <div className="flex items-center gap-2">
+                  <Icons.Clock className="size-3.5 text-gold-main" />
+                  <span className="text-xs font-normal text-gold-main">
+                    2 rains per 24 hrs
+                  </span>
+                </div>
+              </div>
+
+              {/* Tier 3 */}
+              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
+                <span className="text-xs font-normal text-gray-t">
+                  30 - 100 deposited
+                </span>
+                <div className="flex items-center gap-2">
+                  <Icons.Clock className="size-3.5 text-gold-main" />
+                  <span className="text-xs font-normal text-gold-main">
+                    3 rains per 24 hrs
+                  </span>
+                </div>
+              </div>
+
+              {/* Tier 4 */}
+              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
+                <span className="text-xs font-normal text-gray-t">
+                  Over 100 deposited
+                </span>
+                <div className="flex items-center gap-2">
+                  <Icons.Clock className="size-3.5 text-gold-main" />
+                  <span className="text-xs font-normal text-gold-main">
+                    Min 4 rains per 24 hrs
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Bonus Info */}
+            <div className="mt-2 flex flex-col gap-2 rounded-md border border-gray-17 bg-gray-main p-3">
+              <span className="text-xs font-normal text-gray-t">
+                Each additional 100 deposited = +1 entry
+              </span>
+              <div className="flex items-center gap-2">
+                <Icons.Info className="size-3.5 text-gold-main" />
+                <span className="text-xs font-normal text-white">
+                  Examples: 500 = 5 entries, 600 = 6 entries
+                </span>
+              </div>
             </div>
           </div>
         </div>

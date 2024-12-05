@@ -138,10 +138,34 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   const showSnow = useMemo(() => Math.random() > 0.5, []);
   const [spriteUrl, setSpriteUrl] = useState<string | null>(null);
   const [blurIntensity, setBlurIntensity] = useState(0);
+  const [animationStartTime, setAnimationStartTime] = useState<number | null>(
+    null,
+  );
   const creatorUser = coinflip.users.find(
     (user) => user.id === coinflip.createdBy,
   );
   const soundPlayedRef = useRef(false);
+
+  // Track when the animation should start
+  useEffect(() => {
+    const isPlaying =
+      coinflip.state !== ECoinflipState.PREPARING &&
+      Boolean(coinflip.publicSeed);
+
+    if (isPlaying && !animationStartTime) {
+      setAnimationStartTime(getServerTime());
+    } else if (!isPlaying) {
+      setAnimationStartTime(null);
+    }
+  }, [coinflip.state, coinflip.publicSeed, getServerTime]);
+
+  // Calculate the current frame based on time elapsed since animation started
+  const currentFrame = useMemo(() => {
+    if (!animationStartTime) return 0;
+
+    const elapsed = getServerTime() - animationStartTime;
+    return Math.min(Math.floor(elapsed / 34), 90);
+  }, [animationStartTime, getServerTime]);
 
   useEffect(() => {
     const shouldPlaySound =
@@ -179,17 +203,14 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
     loadSpriteFromCache();
   }, [coinflip.state, coinflip.publicSeed, coinflip.result]);
-  // Reset the ref when the game is reset or a new game starts
+
   useEffect(() => {
     soundPlayedRef.current = false;
-  }, [coinflip.id]); // Reset when game changes
-
-  const passedTime = useMemo(() => {
-    return getServerTime() - (coinflip.timestampCreatedAt ?? 0) * 1000;
-  }, [coinflip.timestampCreatedAt]);
+    setAnimationStartTime(null);
+  }, [coinflip.id]);
 
   if (!creatorUser) {
-    return;
+    return null;
   }
 
   const otherUser = coinflip.users.find(
@@ -250,7 +271,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
               frameDuration={34}
               height={256}
               location={spriteUrl ?? ""}
-              startFrame={Math.min(Math.floor(passedTime / 34), 90)}
+              startFrame={currentFrame}
               totalFrames={90}
               width={256}
               isLooping={false}
