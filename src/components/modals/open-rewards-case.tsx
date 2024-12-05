@@ -3,6 +3,7 @@
 
 import Image from "next/image";
 import React, { useEffect, useReducer, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/components/item-card";
 import Spinner from "@/app/battles/components/spinner";
@@ -11,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
+import { useAppStore } from "@/features/app/store";
 import type {
   IBattleUser,
   ICase,
@@ -190,7 +192,9 @@ const OpenRewardCase = () => {
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
   const timeLeftRake = Math.max(0, Math.floor(rakebackTimerMS / 1000));
-
+  const { playSound } = useAppStore(
+    useShallow((state) => ({ me: state.me, playSound: state.playSound })),
+  );
   const [state, dispatch] = useReducer(caseReducer, {
     currentRound: -1,
     spinnerState: "PREPARING",
@@ -367,6 +371,7 @@ const OpenRewardCase = () => {
                   currentRoundElapsedTime: 0,
                   timeUntilNextRound: 0,
                 }}
+                playSound={playSound}
               />
             </div>
           )}

@@ -1,7 +1,7 @@
 import "./Card.css";
 
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
@@ -12,8 +12,35 @@ import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import type { ICoinflip } from "@/features/coinflip/types";
+import { SOUND_KEYS } from "@/features/sound/type";
 import { commafy } from "@/utils/commafy";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
+const SPRITE_SHEETS = {
+  GOLD_TO_WHITE: "/assets/v2/coinflip/gold_to_white_512.png",
+  WHITE_TO_GOLD: "/assets/v2/coinflip/white_to_gold_512.png",
+};
+const SpriteCacheInitializer = () => {
+  useEffect(() => {
+    const cacheSprites = async () => {
+      const cache = await caches.open("coinflip-sprites");
+
+      // Cache both sprite sheets
+      await Promise.all(
+        Object.values(SPRITE_SHEETS).map(async (url) => {
+          const isCached = await cache.match(url);
+          if (!isCached) {
+            const response = await fetch(url);
+            await cache.put(url, response);
+          }
+        }),
+      );
+    };
+
+    cacheSprites();
+  }, []);
+
+  return null;
+};
 
 const UserCard = ({
   coinflip,
@@ -101,15 +128,61 @@ const UserCard = ({
 };
 
 const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
-  const { getServerTime } = useAppStore(
-    useShallow((state) => ({ getServerTime: state.getServerTime })),
+  const { getServerTime, playSound, me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      getServerTime: state.getServerTime,
+      playSound: state.playSound,
+    })),
   );
   const showSnow = useMemo(() => Math.random() > 0.5, []);
-
+  const [spriteUrl, setSpriteUrl] = useState<string | null>(null);
   const [blurIntensity, setBlurIntensity] = useState(0);
   const creatorUser = coinflip.users.find(
     (user) => user.id === coinflip.createdBy,
   );
+  const soundPlayedRef = useRef(false);
+
+  useEffect(() => {
+    const shouldPlaySound =
+      coinflip.state !== ECoinflipState.PREPARING &&
+      Boolean(coinflip.publicSeed) &&
+      coinflip.users.some((user) => user.id === me?.id);
+
+    if (shouldPlaySound && !soundPlayedRef.current) {
+      soundPlayedRef.current = true;
+      playSound(SOUND_KEYS.COINFLIP);
+    }
+  }, [coinflip.state, coinflip.publicSeed]);
+
+  useEffect(() => {
+    const loadSpriteFromCache = async () => {
+      if (
+        coinflip.state !== ECoinflipState.PREPARING &&
+        Boolean(coinflip.publicSeed)
+      ) {
+        const url =
+          coinflip.result === ECoinflipSide.YELLOW
+            ? SPRITE_SHEETS.WHITE_TO_GOLD
+            : SPRITE_SHEETS.GOLD_TO_WHITE;
+
+        const cache = await caches.open("coinflip-sprites");
+        const response = await cache.match(url);
+        if (response) {
+          const blob = await response.blob();
+          setSpriteUrl(URL.createObjectURL(blob));
+        } else {
+          setSpriteUrl(url);
+        }
+      }
+    };
+
+    loadSpriteFromCache();
+  }, [coinflip.state, coinflip.publicSeed, coinflip.result]);
+  // Reset the ref when the game is reset or a new game starts
+  useEffect(() => {
+    soundPlayedRef.current = false;
+  }, [coinflip.id]); // Reset when game changes
 
   const passedTime = useMemo(() => {
     return getServerTime() - (coinflip.timestampCreatedAt ?? 0) * 1000;
@@ -174,15 +247,10 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         {isPlaying && (
           <div className="absolute left-1/2 top-1/2 z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
             <SpriteSheetAnimation
-              frameDuration={30}
+              frameDuration={34}
               height={256}
-              location={
-                coinflip.state !== ECoinflipState.PREPARING &&
-                coinflip.result === ECoinflipSide.YELLOW
-                  ? "/assets/v2/coinflip/white_to_gold_256.png"
-                  : "/assets/v2/coinflip/gold_to_white_256.png"
-              }
-              startFrame={Math.min(Math.floor(passedTime / 30), 90)}
+              location={spriteUrl ?? ""}
+              startFrame={Math.min(Math.floor(passedTime / 34), 90)}
               totalFrames={90}
               width={256}
               isLooping={false}

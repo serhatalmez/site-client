@@ -1,9 +1,7 @@
 import { Howl } from "howler";
 
-import { SOUND_PATHS } from "@/contexts/AppContext/constants";
-
 import type { SoundConfig } from "./type";
-import { SOUND_KEYS } from "./type";
+import { SOUND_KEYS, SOUND_PATHS } from "./type";
 
 const Path = (path: string) => `/assets/sound/${path}`;
 
