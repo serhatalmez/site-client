@@ -1,4 +1,4 @@
-import "./Card.css";
+import "./card.css";
 
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
