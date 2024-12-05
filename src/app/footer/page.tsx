@@ -40,7 +40,7 @@ function Footer() {
                 <a href="https://bsky.app/profile/csgold.bsky.social">
                   Bluesky
                 </a>
-                <a href="https://discord.com/invite/wdkQZ5EkaG">Discord</a>
+                <a href="https://discord.com/invite/csgoldbet">Discord</a>
               </div>
             </div>
           </div>
