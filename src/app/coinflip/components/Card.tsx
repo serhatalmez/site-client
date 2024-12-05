@@ -1,4 +1,4 @@
-import "@/app/coinflip/components/card.css";
+import "./Card.css";
 
 import Image from "next/image";
 import React, { useMemo, useState } from "react";

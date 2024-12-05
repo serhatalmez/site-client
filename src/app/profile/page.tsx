@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { ProfileContextProvider } from "@/contexts/ProfileContext";
 
-import Bets from "./components/bets";
-import Overview from "./components/overview";
-import Safety from "./components/safety";
-import Transactions from "./components/transactions";
-import Verification from "./components/verification";
+import Bets from "./components/Bets";
+import Overview from "./components/Overview";
+import Safety from "./components/Safety";
+import Transactions from "./components/Transactions";
+import Verification from "./components/Verification";
 
 const ProfilePage = () => {
   const [selectedTab, setSelectedTab] = useState("overview");

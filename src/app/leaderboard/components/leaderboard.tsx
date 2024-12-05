@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { OtherEntries } from "@/app/leaderboard/components/other-entries";
 import { TopThree } from "@/app/leaderboard/components/top-three";
@@ -12,6 +13,7 @@ import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppStore } from "@/features/app/store";
 
 import LeaderboardTimer from "./leaderboard-timer";
 
@@ -28,14 +30,15 @@ const LeaderBoard = () => {
     isRaffle,
   } = useLeaderboardContext();
 
-  
-
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   useEffect(() => {
     fetchRegularLeaderboard();
   }, []);
 
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
   const handleShowTicketInfo = () => {
     fetchTicketInfo();
     setShowTicketInfo(true);

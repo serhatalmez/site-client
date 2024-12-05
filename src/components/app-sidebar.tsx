@@ -115,7 +115,7 @@ export function AppSidebar() {
   } = useLeaderboardContext();
 
   const handleSidebarChange = (state: boolean) => {
-    console.log("sidebar state", tabsState, state);
+    // console.log("sidebar state", tabsState, state);
     setTabsState("sidebar", state);
   };
 

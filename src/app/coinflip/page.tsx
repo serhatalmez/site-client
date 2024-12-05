@@ -2,8 +2,8 @@
 
 import { useShallow } from "zustand/react/shallow";
 
-import { CoinflipCard } from "@/app/coinflip/components/card";
-import { Header } from "@/app/coinflip/components/header";
+import { CoinflipCard } from "@/app/coinflip/components/Card";
+import { Header } from "@/app/coinflip/components/Header";
 import { Button } from "@/components/ui/button";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";

@@ -40,6 +40,7 @@ type ISpinnerProps = {
   slots?: number;
   versus?: string;
   isSolo?: boolean;
+  goldSpinSoundSeat?: number;
   playSound: (sound: keyof typeof SOUND_KEYS) => void;
 };
 
@@ -76,6 +77,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   slots,
   versus,
   isSolo,
+  goldSpinSoundSeat,
 }) => {
   const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState<number>(0);
@@ -83,8 +85,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
   const [transitionGold, setTransitionGold] = useState<boolean>(false);
   const [joinLoading, setJoinLoading] = useState<boolean>(false);
-  const [isGoldenSpinButNotZero, setIsGoldenSpinButNotZero] =
-    useState<boolean>(false);
   const x = useMotionValue(0);
 
   // const dropSound = new Audio("/assets/sounds/drop.wav");
@@ -142,10 +142,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
       currentRound === -1 ||
       !currentCrate ||
       !user ||
-      !winning_item ||
-      (currentRound > 0 &&
-        useRoundElapsedTime.timeUntilNextRound <=
-          useRoundElapsedTime.currentRoundDuration - 1000)
+      !winning_item
+      // ||
+      // (currentRound > 0 &&
+      //   useRoundElapsedTime.timeUntilNextRound <=
+      //     useRoundElapsedTime.currentRoundDuration - 1000)
     )
       return;
 
@@ -247,7 +248,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
     });
 
     return items;
-  }, [battleId, currentCrate, currentRound, seat, user, winning_item]);
+  }, [battleId, currentCrate, currentRound, seat, user, winning_item, isSolo]);
 
   // RUN SPIN ANIMATION
   useEffect(() => {
@@ -256,10 +257,11 @@ const Spinner: React.FC<ISpinnerProps> = ({
       seat === null ||
       !winning_item ||
       !user ||
-      currentRound === -1 ||
-      (currentRound > 0 &&
-        useRoundElapsedTime.timeUntilNextRound <=
-          useRoundElapsedTime.currentRoundDuration - 1000)
+      currentRound === -1
+      // ||
+      // (currentRound > 0 &&
+      //   useRoundElapsedTime.timeUntilNextRound <=
+      //     useRoundElapsedTime.currentRoundDuration - 1000)
     )
       return;
 
@@ -315,16 +317,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
       if (goldenSpin && winning_item.price >= currentCrate.price * 3) {
         // Initiate golden spin transition
         setTransitionGold(true);
-        if (seat !== 0) {
-          setIsGoldenSpinButNotZero(true);
-        }
+
+        // if (seat !== 0) {
+        //   setIsGoldenSpinButNotZero(true);
+        // }
         playSound(SOUND_KEYS.GOLD_SPIN);
         setTimeout(() => {
           setTransitionGold(false);
         }, 3422);
-        setTimeout(() => {
-          setIsGoldenSpinButNotZero(false);
-        }, 7000);
+        // setTimeout(() => {
+        //   setIsGoldenSpinButNotZero(false);
+        // }, 7000);
 
         // Play golden spin roller
         setTimeout(async () => {
@@ -360,6 +363,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
     runSpinnerAnimation();
   }, [currentRound]);
+
   const [lastSoundTime, setLastSoundTime] = useState<number>(0);
 
   const throttledPlaySound = useCallback(
@@ -385,7 +389,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
     if (currentTile !== newTile) {
       // Play sound only if it's seat 0 OR if another seat is in golden spin mode (but not both)
-      if (seat === 0 || (!goldenSpin && isGoldenSpinButNotZero)) {
+      if (seat === 0 || goldSpinSoundSeat === seat) {
         throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
       }
 
@@ -450,7 +454,6 @@ const Spinner: React.FC<ISpinnerProps> = ({
           <Avatar user={user as IBattleUser} total_won={won} seat={seat} />
         </div>
       )}
-      {seat}
       {/* Visible selector for items */}
       {(!useIsEnded || !isPreparing) && (
         <Icons.SpinnerSelector
