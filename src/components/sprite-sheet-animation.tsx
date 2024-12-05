@@ -25,7 +25,6 @@ const SpriteSheetAnimation = ({
   columns,
   onBlurChange,
 }: SpriteSheetAnimationProps) => {
-  // const { playSound } = useAppContext();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
 

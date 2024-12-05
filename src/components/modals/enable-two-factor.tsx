@@ -2,18 +2,24 @@
 
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { OTPInput } from "@/components/otp-input";
 import { Button } from "@/components/ui/button";
-import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useAppStore } from "@/features/app/store";
 import type { IEnableTwoFactor } from "@/features/user/types";
 
 const EnableTwoFactor = () => {
   const { openedModals, toggleModal } = useModalContext();
-  const { enableTwoFactor, verifyTwoFactor } = useAppContext();
+  const { enableTwoFactor, verifyTwoFactor } = useAppStore(
+    useShallow((state) => ({
+      enableTwoFactor: state.enableTwoFactor,
+      verifyTwoFactor: state.verifyTwoFactor,
+    })),
+  );
 
   const [otp, setOtp] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(true);

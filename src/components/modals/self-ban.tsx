@@ -3,6 +3,7 @@
 import { Hammer } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -13,13 +14,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useAppStore } from "@/features/app/store";
 
 const SelfBan = () => {
   const { openedModals, toggleModal } = useModalContext();
-  const { selfBan } = useAppContext();
+  const { selfBan } = useAppStore(
+    useShallow((state) => ({
+      selfBan: state.selfBan,
+    })),
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [duration, setDuration] = useState(0);
 

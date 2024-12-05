@@ -127,7 +127,7 @@ export function AppChat() {
       {!tabsState.chat && (
         <Button
           onClick={() => handleChatChange(true)}
-          variant="outline"
+          variant="secondary"
           className="absolute bottom-12 right-4 h-10 min-w-10 cursor-pointer bg-gray-secondary"
         >
           {/* <Icons.ChatToggle /> */}
@@ -208,7 +208,7 @@ export function AppChat() {
                     className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
                   >
                     <Button
-                      variant="black"
+                      variant="secondary"
                       className="justify-start text-white/80"
                       onClick={() => toggleModal(EModalType.TIP, "open")}
                     >
@@ -216,7 +216,7 @@ export function AppChat() {
                       Send a tip
                     </Button>
                     <Button
-                      variant="black"
+                      variant="secondary"
                       className="justify-start text-white/80"
                       onClick={() =>
                         toggleModal(EModalType.CHAT_RULES_INFO, "open")
@@ -236,15 +236,15 @@ export function AppChat() {
                   onKeyDown={handleKeyDown}
                 />
                 <Button
-                  variant="outline"
-                  className="size-8 bg-gray-secondary"
+                  variant="secondary"
+                  className="size-8"
                   onClick={() => me && handleToggleEmojis()}
                 >
                   <Icons.Emoji />
                 </Button>
                 <Button
-                  variant="outline"
-                  className="flex h-8 w-4 items-center justify-center bg-gray-secondary"
+                  variant="secondary"
+                  className="flex h-8 w-4 items-center justify-center"
                   onClick={handleOptionsToggle}
                 >
                   <Icons.ThreeDots />

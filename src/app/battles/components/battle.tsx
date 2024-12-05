@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Cases } from "@/app/battles/components/cases";
 import { Game } from "@/app/battles/components/game";
@@ -12,11 +13,11 @@ import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppStore } from "@/features/app/store";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
@@ -35,8 +36,10 @@ const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for golden spin
 
 const Battle = ({ id }: { id: string }) => {
   const { socket } = useSocketContext();
-  const { getServerTime } = useAppContext();
   const { toggleModal } = useModalContext();
+  const { getServerTime } = useAppStore(
+    useShallow((state) => ({ getServerTime: state.getServerTime })),
+  );
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);
   const [currentRound, setCurrentRound] = useState<number>(-1);

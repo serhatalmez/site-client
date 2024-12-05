@@ -1,20 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 // import "@/app/battles/components/Tile/BattleTile.scss";
 import { Cases } from "@/app/battles/components/cases";
 import Loader from "@/app/battles/components/loader";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 import { EBattlePlayerMode } from "@/features/battles/constants";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 const BattleTile = ({ battle }: IBattleTileProps) => {
-  const { getServerTime } = useAppContext();
+  const { getServerTime } = useAppStore(
+    useShallow((state) => ({ getServerTime: state.getServerTime })),
+  );
+
   const [currentCrate, setCurrentCrate] = useState(0);
   const previousCrate = useRef(0);
   const users = battle.users.flat();

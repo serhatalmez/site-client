@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useEffect } from "react";
 
 import type {
   ClosableTabs,
@@ -14,7 +8,7 @@ import type {
   INewBalance,
   INewXp,
 } from "@/contexts/AppContext/types";
-import { getServerInfo } from "@/features/server/domain";
+import { getServerInfo } from "@/features/site/domain";
 import {
   affiliateUse,
   enableTwoFactor as enableTwoFactorDomain,
@@ -24,7 +18,7 @@ import {
   setSettings,
   verifyTwoFactor as verifyTwoFactorDomain,
 } from "@/features/user/domain";
-import type { ISetSettings, IUser } from "@/features/user/types";
+import type { ISetSettings } from "@/features/user/types";
 import { isBrowser } from "@/utils/is-browser";
 
 import { useSocketContext } from "../SocketContext";
@@ -40,7 +34,6 @@ const AppContextProvider = ({
   fontFamily: string;
 }) => {
   const { socket } = useSocketContext();
-
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {

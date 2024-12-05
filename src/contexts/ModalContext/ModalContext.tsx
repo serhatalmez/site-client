@@ -7,17 +7,15 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { EModalType } from "@/contexts/ModalContext/constants";
 import type {
   IModalContextProps,
   IModalData,
 } from "@/contexts/ModalContext/types";
-import type { ICase } from "@/features/battles/types";
-
-import { useAppContext } from "../AppContext";
 import { useAppStore } from "@/features/app/store";
-import { useShallow } from "zustand/react/shallow";
+import type { ICase } from "@/features/battles/types";
 
 const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 

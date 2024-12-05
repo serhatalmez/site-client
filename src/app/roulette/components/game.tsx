@@ -5,19 +5,24 @@ import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
-import { useAppContext } from "@/contexts/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
+import { useAppStore } from "@/features/app/store";
 import { numberToBgColor, numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 const Game = () => {
-  const { round, history, startingAt, muted } = useRouletteContext();
-  const { playSound, getServerTime, isSiteLoading } = useAppContext();
-  
+  const { round, history, startingAt } = useRouletteContext();
   const [spinnerIndexes] = useState<number[]>([
     1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
   ]);
+  const { getServerTime, isSiteLoading } = useAppStore(
+    useShallow((state) => ({
+      getServerTime: state.getServerTime,
+      isSiteLoading: state.isSiteLoading,
+    })),
+  );
 
   const [scope, animate] = useAnimate();
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);

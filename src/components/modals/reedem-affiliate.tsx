@@ -6,20 +6,23 @@
 import Image from "next/image";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useAppStore } from "@/features/app/store";
 import type { IReedemCodeForm } from "@/features/user/types";
 
 const RedeemAffiliate = () => {
   const { openedModals, toggleModal, data } = useModalContext();
-
+  const { useAffiliate } = useAppStore(
+    useShallow((state) => ({
+      useAffiliate: state.useAffiliate,
+    })),
+  );
   const affiliateCode = data?.REDEEM_AFFILIATE.code;
-
-  const { useAffiliate } = useAppContext();
 
   const {
     register,

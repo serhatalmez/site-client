@@ -2,7 +2,7 @@ import "@/app/globals.css";
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Suspense } from "react";
+import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -12,9 +12,9 @@ import { ChatTipModal } from "@/components/modals/chat-tip";
 import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
+import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import { AppContextProvider } from "@/contexts/AppContext";
 import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
 import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
@@ -68,7 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <SocketContextProvider>
-        <AppContextProvider fontFamily={aeonik.style.fontFamily}>
+        <Providers>
           <SkinsbackContextProvider>
             <NotificationContextProvider>
               <RewardContextProvider>
@@ -120,7 +120,7 @@ export default function RootLayout({
               </RewardContextProvider>
             </NotificationContextProvider>
           </SkinsbackContextProvider>
-        </AppContextProvider>
+        </Providers>
       </SocketContextProvider>
     </html>
   );

@@ -4,20 +4,28 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { useAppStore } from "@/features/app/store";
 import { settings } from "@/utils/settings";
 
 const Header = () => {
-  const { isMobile, getServerTime, isSiteLoading } = useAppContext();
+  const { isMobile, getServerTime, isSiteLoading } = useAppStore(
+    useShallow((state) => ({
+      isMobile: state.isMobile,
+      getServerTime: state.getServerTime,
+      isSiteLoading: state.isSiteLoading,
+    })),
+  );
+
   const { startingAt, history, counts } = useRouletteContext();
 
   const shownHistory = isMobile

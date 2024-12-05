@@ -55,6 +55,11 @@ interface ISetSettings {
   isAnon?: boolean;
 }
 
+interface ISetSettingsResponse {
+  tradeUrl: string;
+  isAnon: boolean;
+}
+
 interface IEnableTwoFactor {
   qrCode: string;
   secret: string;
@@ -98,6 +103,7 @@ export type {
   IMinUser,
   IReedemCodeForm,
   ISetSettings,
+  ISetSettingsResponse,
   ITradeURLForm,
   IUser,
 };

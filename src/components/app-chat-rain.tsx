@@ -128,12 +128,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         <Button variant="secondary" className="size-8" onClick={handleTipClick}>
           <Icons.TipRain />
         </Button>
-        <Button
-          variant="spriteSecondary"
-          shadows="gold"
-          className="h-8 w-[60px]"
-          onClick={onJoinRain}
-        >
+        <Button shadows="gold" className="h-8 w-[60px]" onClick={onJoinRain}>
           {playerJoined ? "Joined" : "Join"}
         </Button>
       </div>

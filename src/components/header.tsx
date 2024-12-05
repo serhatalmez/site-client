@@ -1,8 +1,10 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { MessageSquareIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -13,6 +15,10 @@ import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import { useAppStore } from "@/features/app/store";
 import { markAsRead } from "@/features/notification/domain";
+import { SITE_QUERY_KEYS } from "@/features/site/constants";
+import { getServerInfo } from "@/features/site/domain";
+import { USER_QUERY_KEYS } from "@/features/user/constants";
+import { getMe } from "@/features/user/domain";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
@@ -27,14 +33,83 @@ const Header = () => {
 
   const { toggleModal } = useModalContext();
 
-  const { me, isMobile, tabsState, setTabsState } = useAppStore(
+  const {
+    me,
+    isMobile,
+    tabsState,
+    setTabsState,
+    setMe,
+    setIsSiteLoading,
+    setServerTime,
+  } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       isMobile: state.isMobile,
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
+      setMe: state.setMe,
+      setIsSiteLoading: state.setIsSiteLoading,
+      setServerTime: state.setServerTime,
     })),
   );
+
+  const getMeQuery = useQuery({
+    queryKey: [USER_QUERY_KEYS.GET_ME],
+    queryFn: getMe,
+  });
+
+  const getServerInfoQuery = useQuery({
+    queryKey: [SITE_QUERY_KEYS.GET_SERVER_INFO],
+    queryFn: getServerInfo,
+  });
+
+  // Set isMobile to true if the window width is less than 1024px
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        useAppStore.setState({ isMobile: true });
+      } else {
+        useAppStore.setState({ isMobile: false });
+      }
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    setIsSiteLoading(getMeQuery.isPending);
+  }, [getMeQuery.isPending, setIsSiteLoading]);
+
+  useEffect(() => {
+    const startRequestTime = Date.now();
+
+    const response = getServerInfoQuery.data;
+
+    if (response) {
+      const serverEpochTime = response.data.serverTime;
+
+      const endRequestTime = Date.now();
+
+      const roundTripLatency = (endRequestTime - startRequestTime) / 2;
+
+      const timeDifference = serverEpochTime - Date.now() + roundTripLatency;
+
+      setServerTime({
+        serverTime: Date.now() + timeDifference,
+        lastServerTimeRequest: Date.now(),
+      });
+    }
+  }, [getServerInfoQuery.data, setServerTime]);
+
+  useEffect(() => {
+    if (getMeQuery.data) {
+      setMe(getMeQuery.data.data);
+    }
+  }, [getMeQuery.data, setMe]);
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {

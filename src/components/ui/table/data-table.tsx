@@ -197,7 +197,7 @@ export function DataTable<TData, TValue>({
           <div className="flex items-center space-x-2">
             <Button
               aria-label="Go to first page"
-              variant="outline"
+              variant="secondary"
               className="hidden size-8 p-0 lg:flex"
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
@@ -206,7 +206,7 @@ export function DataTable<TData, TValue>({
             </Button>
             <Button
               aria-label="Go to previous page"
-              variant="outline"
+              variant="secondary"
               className="size-8 p-0"
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
@@ -215,7 +215,7 @@ export function DataTable<TData, TValue>({
             </Button>
             <Button
               aria-label="Go to next page"
-              variant="outline"
+              variant="secondary"
               className="size-8 p-0"
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
@@ -224,7 +224,7 @@ export function DataTable<TData, TValue>({
             </Button>
             <Button
               aria-label="Go to last page"
-              variant="outline"
+              variant="secondary"
               className="hidden size-8 p-0 lg:flex"
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}

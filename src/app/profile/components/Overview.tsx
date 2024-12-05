@@ -1,3 +1,4 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -11,18 +12,20 @@ import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
 import { useAppStore } from "@/features/app/store";
+import { setUserSettings } from "@/features/user/domain";
 import { commafy } from "@/utils/commafy";
 
 const Overview = () => {
   const { statistics, loading, error } = useProfileContext();
+  const queryClient = useQueryClient();
 
-  const { volume, setVolume, me, logout, setUserSettings } = useAppStore(
+  const { volume, setVolume, me, setMe, logout } = useAppStore(
     useShallow((state) => ({
       volume: state.volume,
       setVolume: state.setVolume,
       me: state.me,
+      setMe: state.setMe,
       logout: state.logout,
-      setUserSettings: state.setUserSettings,
     })),
   );
 
@@ -35,12 +38,27 @@ const Overview = () => {
     }
   }, [me]);
 
-  const updateIsAnon = async (isAnon: boolean) => {
-    setUserSettings({ isAnon });
+  const setUserSettingsMutation = useMutation({
+    mutationFn: setUserSettings,
+    onSuccess: (res) => {
+      if (!me || !res.data) return;
+      setMe({ ...me, ...res.data });
+    },
+  });
+
+  if (!me) return null;
+
+  const updateTradeUrl = () => {
+    setUserSettingsMutation.mutate({
+      tradeUrl: tradeLink,
+    });
   };
 
-  const updateTradeUrl = async () => {
-    setUserSettings({ tradeUrl: tradeLink });
+  const updateIsAnon = (isAnon: boolean) => {
+    setMe({ ...me, isAnon });
+    setUserSettingsMutation.mutate({
+      isAnon,
+    });
   };
 
   const findMyTradeUrl = () => {
@@ -132,7 +150,6 @@ const Overview = () => {
               {loading && (
                 <span className="whitespace-nowrap">Loading statistics...</span>
               )}
-              {error && <span>Error: {error}</span>}
               {statistics && !loading && (
                 <div className="grid size-full min-h-48 grid-cols-2 gap-4 lg:grid-cols-3">
                   <div className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4 md:w-auto">
@@ -203,20 +220,6 @@ const Overview = () => {
             <div className="flex w-full flex-col items-center justify-center gap-4">
               <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="text-white/50">Overall Volume</span>
-                </div>
-                <div className="w-1/4">
-                  <Slider
-                    value={[volume * 100]}
-                    max={100}
-                    min={0}
-                    step={1}
-                    onValueChange={(value) => setVolume(value[0] / 100)}
-                  />
-                </div>
-              </div>
-              <div className="flex h-8 w-full items-center justify-between">
-                <div className="flex items-center gap-3">
                   <span className="flex flex-col text-white/50">
                     Trade URL
                     <span
@@ -232,17 +235,34 @@ const Overview = () => {
                     className="h-10 w-full"
                     onChange={(e) => setTradeLink(e.target.value)}
                     value={tradeLink}
+                    placeholder="Enter your trade URL"
                   />
                   <Button
                     onClick={updateTradeUrl}
-                    variant="secondary"
                     size="lg"
+                    variant={"secondary"}
                     className="w-[18.5%]"
+                    loading={setUserSettingsMutation.isPending}
                   >
                     Save
                   </Button>
                 </div>
               </div>
+              <div className="flex h-8 w-full items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="text-white/50">Overall Volume</span>
+                </div>
+                <div className="w-1/4">
+                  <Slider
+                    value={[volume * 100]}
+                    max={100}
+                    min={0}
+                    step={1}
+                    onValueChange={(value) => setVolume(value[0] / 100)}
+                  />
+                </div>
+              </div>
+
               <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">Anonymous Mode</span>

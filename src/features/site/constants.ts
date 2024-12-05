@@ -1,0 +1,3 @@
+export const SITE_QUERY_KEYS = {
+  GET_SERVER_INFO: "GET_SERVER_INFO",
+};
