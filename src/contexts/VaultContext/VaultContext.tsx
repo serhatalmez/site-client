@@ -43,49 +43,33 @@ const VaultContextProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   const fetchVault = useCallback(async () => {
-    try {
-      const response = await getVault();
-      setVault(response);
-      isLocked(response.lockUntil);
-    } catch (error) {
-      // Handle error silently
-    }
+    const response = await getVault();
+    setVault(response);
+    isLocked(response.lockUntil);
   }, [isLocked]);
 
   const depositVault = useCallback(async (amount: string) => {
-    try {
-      const response = await depositVaultApi(amount);
-      setVault(response);
-    } catch (error) {
-      // Handle error silently
-    }
+    const response = await depositVaultApi(amount);
+    setVault(response);
   }, []);
 
   const withdrawVault = useCallback(
     async (amount: string) => {
-      try {
-        if (isLocked(vault.lockUntil)) {
-          return;
-        }
-
-        const response = await withdrawVaultApi(amount);
-        setVault(response);
-      } catch (error) {
-        // Handle error silently
+      if (isLocked(vault.lockUntil)) {
+        return;
       }
+
+      const response = await withdrawVaultApi(amount);
+      setVault(response);
     },
     [vault.lockUntil, isLocked],
   );
 
   const lockVault = useCallback(
     async (lockUntil: string) => {
-      try {
-        const response = await lockVaultApi(lockUntil);
-        setVault(response);
-        isLocked(response.lockUntil);
-      } catch (error) {
-        // Handle error silently
-      }
+      const response = await lockVaultApi(lockUntil);
+      setVault(response);
+      isLocked(response.lockUntil);
     },
     [isLocked],
   );

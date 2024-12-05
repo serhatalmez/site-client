@@ -39,7 +39,7 @@ const RouletteContextProvider = ({
       getServerTime: state.getServerTime,
     })),
   );
-  
+
   const [round, setRound] = useState<IRouletteRound>({
     id: 0,
     state: ERouletteStates.PREPARATION,
