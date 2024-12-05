@@ -3,24 +3,32 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { rouletteColors } from "@/app/roulette/constants/colors";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { BetItem } from "@/components/bet-item";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import {
   ERouletteColors,
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
+import { useAppStore } from "@/features/app/store";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 import { numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 const BetContainer = () => {
-  const { me, isMobile, isSiteLoading } = useAppContext();
+  const { me, isMobile, isSiteLoading } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      isMobile: state.isMobile,
+      isSiteLoading: state.isSiteLoading,
+    })),
+  );
+
   const { round, placeBet, betAmount } = useRouletteContext();
 
   const [winningColor, setWinningColor] = useState<string>("");

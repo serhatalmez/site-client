@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 
 import { Button } from "./ui/button";
 
@@ -57,7 +58,9 @@ const ToastTimer = ({
 };
 
 const Toaster = () => {
-  const { tabsState } = useAppContext();
+  const { tabsState } = useAppStore(
+    useShallow((state) => ({ tabsState: state.tabsState })),
+  );
 
   return (
     <ToasterHot

@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
+import { useAppStore } from "@/features/app/store";
 
 import { Divider } from "./ui/divider";
 
@@ -27,7 +28,14 @@ const BetInput = ({
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
 
-  const { me, isMobile, isSiteLoading } = useAppContext();
+  const { me, isMobile, isSiteLoading } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      isMobile: state.isMobile,
+      isSiteLoading: state.isSiteLoading,
+    })),
+  );
+
   const balance = me?.wallet.balance || 0.0;
   const [displayBetAmount, setDisplayBetAmount] = useState<string>("0.00");
   // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";

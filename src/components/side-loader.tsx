@@ -1,11 +1,14 @@
 "use client";
 
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 
 const SiteLoader = () => {
-  const { isSiteLoading } = useAppContext();
+  const { isSiteLoading } = useAppStore(
+    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
+  );
 
   if (!isSiteLoading) {
     return null;

@@ -2,13 +2,14 @@ import "@/app/coinflip/components/card.css";
 
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
+import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { commafy } from "@/utils/commafy";
@@ -23,7 +24,7 @@ const UserCard = ({
   side: ECoinflipSide;
   user?: ICoinflip["users"][0];
 }) => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { callBot, joinCoinflip } = useCoinflipContext();
 
   const isCreatedByMe =
@@ -100,7 +101,9 @@ const UserCard = ({
 };
 
 const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
-  const { getServerTime } = useAppContext();
+  const { getServerTime } = useAppStore(
+    useShallow((state) => ({ getServerTime: state.getServerTime })),
+  );
   const showSnow = useMemo(() => Math.random() > 0.5, []);
 
   const [blurIntensity, setBlurIntensity] = useState(0);

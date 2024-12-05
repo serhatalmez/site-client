@@ -1,13 +1,16 @@
 "use client";
 
+import { useShallow } from "zustand/react/shallow";
+
 import CreateBattle from "@/app/battles/create/page";
 import { BattleInfoModal } from "@/components/modals/battle-info";
-import { useAppContext } from "@/contexts/AppContext";
 
 import { Battle } from "../components/battle";
 
 const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {
-  const { isSiteLoading } = useAppContext();
+  const { isSiteLoading } = useAppStore(
+    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
+  );
 
   if (isSiteLoading) {
     return null;

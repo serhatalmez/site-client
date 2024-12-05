@@ -10,12 +10,13 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import Spinner from "@/app/battles/components/spinner";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useBattleContext } from "@/contexts/BattleContext";
+import { useAppStore } from "@/features/app/store";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 
 const Game = ({
@@ -40,7 +41,7 @@ const Game = ({
   tieTeamsIndexes,
   winningTeam,
 }: IGameProps) => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const {
     getCases,
     setSelectedCases,

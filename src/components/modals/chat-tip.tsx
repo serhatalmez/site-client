@@ -4,14 +4,15 @@ import { CheckIcon } from "@radix-ui/react-icons";
 import { Gift } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useAppStore } from "@/features/app/store";
 import type { IMinUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
 
@@ -25,7 +26,7 @@ const ChatTipModal = () => {
   const [searchResults, setSearchResults] = useState<IMinUser[]>([]);
   const [showResults, setShowResults] = useState(false);
   const [debouncedSearch] = useDebounce(searchQuery, 500);
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   useEffect(() => {
     if (debouncedSearch) {

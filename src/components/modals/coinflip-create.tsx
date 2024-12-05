@@ -3,18 +3,22 @@
 import "@/app/coinflip/coinflip.css";
 
 import Image from "next/image";
+import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { useAppContext } from "@/contexts/AppContext";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide } from "@/features/coinflip/constants";
 
 const CoinflipCreate = () => {
-  const { isSiteLoading } = useAppContext();
+  const { isSiteLoading } = useAppStore(
+    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
+  );
+
   const { openedModals, toggleModal } = useModalContext();
   const { amount, setAmount, side, setSide, placeBet } = useCoinflipContext();
 

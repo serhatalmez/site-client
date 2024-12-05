@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import IntercomWrapper from "@/components/intercom-wrapper"; //
 import { Event } from "@/components/modals/event";
@@ -20,10 +21,10 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppStore } from "@/features/app/store";
 
 import { KYC } from "./modals/kyc";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
@@ -84,7 +85,12 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState } = useAppContext();
+  const { tabsState, setTabsState } = useAppStore(
+    useShallow((state) => ({
+      tabsState: state.tabsState,
+      setTabsState: state.setTabsState,
+    })),
+  );
   const { toggleModal } = useModalContext();
   const pathname = usePathname();
 

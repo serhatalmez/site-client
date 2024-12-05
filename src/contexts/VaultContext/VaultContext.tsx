@@ -7,8 +7,9 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 import {
   depositVault as depositVaultApi,
   getVault,
@@ -30,7 +31,7 @@ const VaultContextProvider: React.FC<{ children: React.ReactNode }> = ({
     vaultId: "",
   });
 
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const balance = me?.wallet.balance || 0.0;
   const [lock, setLock] = useState(false);
 

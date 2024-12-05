@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 
 const VolumeSlider = ({
   className,
@@ -16,7 +17,13 @@ const VolumeSlider = ({
   sliderClassName?: string;
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
-  const { volume, setVolume } = useAppContext();
+  const { volume, setVolume } = useAppStore(
+    useShallow((state) => ({
+      volume: state.volume,
+      setVolume: state.setVolume,
+    })),
+  );
+
   return (
     <>
       <div

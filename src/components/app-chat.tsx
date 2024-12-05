@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -20,11 +21,11 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
+import { useAppStore } from "@/features/app/store";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./app-chat-emoji";
@@ -33,7 +34,15 @@ import { ChatRain } from "./app-chat-rain";
 
 export function AppChat() {
   const { messages, onSendMessage, onlineCount } = useChatContext();
-  const { me, tabsState, setTabsState } = useAppContext();
+
+  const { me, tabsState, setTabsState } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      tabsState: state.tabsState,
+      setTabsState: state.setTabsState,
+    })),
+  );
+
   const { rain, onJoinRain, onTipRain } = useRainContext();
 
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);

@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import CaseDisplay from "@/app/rewards/components/case-display";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
@@ -15,14 +16,15 @@ import InfoDivider from "@/app/rewards/components/info-diveder";
 import ProgressBar from "@/app/rewards/components/progress-bar";
 import RakebackSection from "@/app/rewards/components/rake-case";
 import RankLevels from "@/app/rewards/components/rank-levels";
-import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
+import { useAppStore } from "@/features/app/store";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+
   const {
     fetchRakeCaseForUser,
     fetchRankcaseForUser,

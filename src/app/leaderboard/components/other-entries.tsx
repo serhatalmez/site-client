@@ -3,13 +3,14 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+import { useAppStore } from "@/features/app/store";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
 const LoadingWrapper = ({
@@ -129,7 +130,9 @@ const LeaderboardEntryComponent = ({
 
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardContext();
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -184,7 +187,9 @@ const OtherEntriesNormal = () => {
 
 const OtherEntriesRaffle = () => {
   const { leaderboard } = useLeaderboardContext();
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
 
   const entries: LeaderboardRaffleEntry[] = (
     leaderboard && leaderboard.entries.length > 0

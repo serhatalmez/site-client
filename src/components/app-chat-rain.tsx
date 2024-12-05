@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
 
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import type { IRain } from "@/contexts/RainContext/types";
+import { useAppStore } from "@/features/app/store";
 
 interface ChatRainProps {
   rain: IRain;
@@ -16,7 +17,12 @@ interface ChatRainProps {
 }
 
 const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
-  const { me, getServerTime } = useAppContext();
+  const { me, getServerTime } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      getServerTime: state.getServerTime,
+    })),
+  );
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);

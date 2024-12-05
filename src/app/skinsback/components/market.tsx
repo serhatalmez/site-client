@@ -2,6 +2,7 @@
 /* eslint-disable prettier/prettier */
 import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
+import { useShallow } from "zustand/react/shallow";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
 import {
@@ -11,10 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
+import { useAppStore } from "@/features/app/store";
 
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -46,7 +47,9 @@ const Market = () => {
     setGame,
     game,
   } = useSkinsbackContext();
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
   const [nameFilter, setNameFilter] = useState("");
   const debouncedSearchTerm = useDebounce(nameFilter, 300);
 

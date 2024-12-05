@@ -4,13 +4,14 @@ import { MessageSquareIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext/AppContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
+import { useAppStore } from "@/features/app/store";
 import { markAsRead } from "@/features/notification/domain";
 import { commafy } from "@/utils/commafy";
 
@@ -23,8 +24,17 @@ import { NotificationCenter } from "./notification-center";
 const Header = () => {
   const { setTabVisible, notifications, setNotifications } =
     useNotificationContext();
-  const { me, setTabsState, tabsState, isMobile } = useAppContext();
+
   const { toggleModal } = useModalContext();
+
+  const { me, isMobile, tabsState, setTabsState } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      isMobile: state.isMobile,
+      tabsState: state.tabsState,
+      setTabsState: state.setTabsState,
+    })),
+  );
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {

@@ -41,43 +41,6 @@ const AppContextProvider = ({
 }) => {
   const { socket } = useSocketContext();
 
-  const [width, setWidth] = useState<number>(
-    typeof window !== "undefined" ? window.innerWidth : 1920,
-  );
-
-  const [me, setMe] = useState<IUser | null>(null);
-  const [isSiteLoading, setIsSiteLoading] = useState<boolean>(true);
-  const [sounds, setSounds] = useState<Record<string, HTMLAudioElement>>({});
-  const [volume, setVolume] = useState<number>(
-    typeof window !== "undefined"
-      ? parseFloat(localStorage.getItem("volume") || "1")
-      : 1,
-  );
-  const [serverTime, setServerTime] = useState(0);
-  const [lastServerTimeRequest, setLastServerTimeRequest] = useState(0);
-  const [tabsState, setTabsState] = useState<Record<ClosableTabs, boolean>>({
-    chat: true,
-    sidebar: true,
-    plinkoHistory: false,
-  });
-
-  const isStaff =
-    (me?.role && ["ADMINISTRATOR", "MODERATOR", "OWNER"].includes(me.role)) ||
-    false;
-
-  const isOwner = me?.role === "OWNER";
-  const isMobile = width < 1200;
-
-  const handleWindowSizeChange = () => {
-    setWidth(window.innerWidth);
-  };
-
-  useEffect(() => {
-    window.addEventListener("resize", handleWindowSizeChange);
-    return () => {
-      window.removeEventListener("resize", handleWindowSizeChange);
-    };
-  }, []);
 
   useEffect(() => {
     for (const [key, value] of Object.entries(Sounds)) {

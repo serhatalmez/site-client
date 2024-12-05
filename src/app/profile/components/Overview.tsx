@@ -1,20 +1,31 @@
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
+import { useAppStore } from "@/features/app/store";
 import { commafy } from "@/utils/commafy";
 
 const Overview = () => {
   const { statistics, loading, error } = useProfileContext();
-  const { volume, setVolume, me, logout, setUserSettings } = useAppContext();
+
+  const { volume, setVolume, me, logout, setUserSettings } = useAppStore(
+    useShallow((state) => ({
+      volume: state.volume,
+      setVolume: state.setVolume,
+      me: state.me,
+      logout: state.logout,
+      setUserSettings: state.setUserSettings,
+    })),
+  );
+
   const { toggleModal } = useModalContext();
   const [tradeLink, setTradeLink] = useState("");
 

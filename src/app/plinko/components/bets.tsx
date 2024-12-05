@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
 import { Button } from "@/components/ui/button";
@@ -13,15 +14,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { useAppContext } from "@/contexts/AppContext";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import type { RowCount } from "@/contexts/PlinkoContext/types";
+import { useAppStore } from "@/features/app/store";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
+
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { socialBalls, setSocialBalls } = usePlinkoContext();
   const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
     usePlinkoContext();
-  const { isSiteLoading } = useAppContext();
+
+  const { isSiteLoading } = useAppStore(
+    useShallow((state) => ({ me: state.isSiteLoading })),
+  );
+
   return (
     <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-17 bg-dark-secondary px-3 py-6">
       <div className="relative flex size-full items-center gap-5 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">

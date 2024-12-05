@@ -1,13 +1,14 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import { useAppContext } from "@/contexts/AppContext";
 import type {
   IPlinkoContextProps,
   RowCount,
 } from "@/contexts/PlinkoContext/types";
 import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppStore } from "@/features/app/store";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import {
   getLastRounds,
@@ -24,7 +25,13 @@ const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
   const { socket } = useSocketContext();
-  const { me, isSiteLoading } = useAppContext();
+  const { me, isSiteLoading } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      isSiteLoading: state.isSiteLoading,
+    })),
+  );
+
   const [bet, setBet] = useState<IBetResponse | null>(null);
   const [socialBalls, setSocialBalls] = useState(true);
   const [history, setHistory] = useState<IRoundResponse[]>([]);

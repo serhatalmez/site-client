@@ -3,11 +3,13 @@
 import Intercom from "@intercom/messenger-js-sdk";
 import { HeadphoneOff, Headset } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { SidebarMenuButton } from "@/components/ui/sidebar";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
+
 const IntercomWrapper = () => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {

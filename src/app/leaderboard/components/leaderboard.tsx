@@ -9,7 +9,6 @@ import { Modal } from "@/components//modal";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
@@ -28,7 +27,8 @@ const LeaderBoard = () => {
     leaderboardEndDate,
     isRaffle,
   } = useLeaderboardContext();
-  const { isMobile } = useAppContext();
+
+  
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 

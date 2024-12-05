@@ -2,6 +2,7 @@ import Matter from "matter-js";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Bets } from "@/app/plinko/components/bets";
 import { createPayoutTexture } from "@/app/plinko/utils/create-payout-texture";
@@ -10,10 +11,10 @@ import { runBallAnimation } from "@/app/plinko/utils/run-ball-animation";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import { useAppStore } from "@/features/app/store";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
 
@@ -35,7 +36,16 @@ const Screen = () => {
   const { toggleModal } = useModalContext();
 
   const { fontFamily, playSound, isSiteLoading, tabsState, setTabsState } =
-    useAppContext();
+    useAppStore(
+      useShallow((state) => ({
+        fontFamily: state.fontFamily,
+        playSound: state.playSound,
+        isSiteLoading: state.isSiteLoading,
+        tabsState: state.tabsState,
+        setTabsState: state.setTabsState,
+      })),
+    );
+
   const {
     placeBet,
     bet,
@@ -53,7 +63,9 @@ const Screen = () => {
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
   const previousBetRef = useRef<IBetResponse | null>(null);
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
 
   useEffect(() => {
     const width = window.innerWidth;

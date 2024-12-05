@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Stats } from "@/app/affiliates/components/stats";
 import { Button } from "@/components/ui/button";
@@ -8,10 +9,10 @@ import { Divider } from "@/components/ui/divider";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
 import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 
 const Overview = () => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { affiliate, claimAffiliate, changeAffiliateCode, setStart, setEnd } =
     useAffiliatesContext();
   const [setCode, setSetCode] = useState("");

@@ -1,16 +1,19 @@
 "use client";
 import Image from "next/image";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppStore } from "@/features/app/store";
 import { commafy } from "@/utils/commafy";
 
 const Header = () => {
-  const { isSiteLoading } = useAppContext();
+  const { isSiteLoading } = useAppStore(
+    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
+  );
   const { toggleModal } = useModalContext();
   const { activeCoinflips } = useCoinflipContext();
 
