@@ -1,5 +1,6 @@
 import type { ClosableTabs } from "@/contexts/AppContext/types";
 
+import type { SOUND_KEYS } from "../sound/type";
 import type { IUser } from "../user/types";
 
 interface ServerTime {
@@ -17,6 +18,8 @@ interface AppStore {
   serverTime: ServerTime;
   getServerTime: () => number;
   setTabsState: (tab: ClosableTabs, state: boolean) => void;
+  setVolume: (volume: number) => void;
+  playSound: (sound: keyof typeof SOUND_KEYS) => void;
 }
 
 export type { AppStore };

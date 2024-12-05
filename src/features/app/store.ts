@@ -1,7 +1,9 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import { soundManager } from "../sound/sound-manager";
 import type { AppStore } from "./types";
+
 const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
   persist(
     (set, get) => ({
@@ -25,6 +27,13 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       },
       setTabsState: (tab, tabsState) =>
         set({ tabsState: { ...get().tabsState, [tab]: tabsState } }),
+      setVolume: (volume: number) => {
+        soundManager.setGlobalVolume(volume);
+        set({ volume });
+      },
+      playSound: (sound) => {
+        soundManager.play(sound);
+      },
     }),
     {
       name: "app-store",
@@ -36,5 +45,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
     },
   ),
 );
+
+soundManager.setGlobalVolume(useAppStore.getState().volume);
 
 export { useAppStore };

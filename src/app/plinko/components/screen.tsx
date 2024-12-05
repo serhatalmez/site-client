@@ -17,6 +17,7 @@ import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { useAppStore } from "@/features/app/store";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
+import { useSound } from "@/features/sound/use-sound";
 
 import { History } from "./history";
 
@@ -35,16 +36,19 @@ const maxRows = 16;
 const Screen = () => {
   const { toggleModal } = useModalContext();
 
-  const { fontFamily, playSound, isSiteLoading, tabsState, setTabsState } =
+  const { playSound, fontFamily, isSiteLoading, tabsState, setTabsState } =
     useAppStore(
       useShallow((state) => ({
         fontFamily: state.fontFamily,
-        playSound: state.playSound,
         isSiteLoading: state.isSiteLoading,
         tabsState: state.tabsState,
         setTabsState: state.setTabsState,
+        playSound: state.playSound,
       })),
     );
+
+  // Add this separate hook for sound
+  const { play } = useSound();
 
   const {
     placeBet,

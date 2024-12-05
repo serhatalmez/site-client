@@ -2,7 +2,7 @@
 
 import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
 
@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
+import { SOUND_KEYS } from "@/features/sound/type";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/price-to-color";
 
@@ -39,6 +40,7 @@ type ISpinnerProps = {
   slots?: number;
   versus?: string;
   isSolo?: boolean;
+  playSound: (sound: keyof typeof SOUND_KEYS) => void;
 };
 
 type TRoundElapsedTime = {
@@ -70,6 +72,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   type,
   amountWon,
   propStyling,
+  playSound,
   slots,
   versus,
   isSolo,
@@ -299,6 +302,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       // Display winning item data on screen
       if (!(winning_item.price >= currentCrate.price * 3) || !goldenSpin) {
         setWinningItem(winning_item);
+        playSound(SOUND_KEYS.GOLD_BAG);
       }
 
       // if (seat === 0 || seat === undefined) {
@@ -310,6 +314,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
       if (goldenSpin && winning_item.price >= currentCrate.price * 3) {
         // Initiate golden spin transition
         setTransitionGold(true);
+        playSound(SOUND_KEYS.GOLD_SPIN);
 
         setTimeout(() => {
           setTransitionGold(false);
@@ -342,13 +347,26 @@ const Spinner: React.FC<ISpinnerProps> = ({
           );
 
           setWinningItem(winning_item);
+          playSound(SOUND_KEYS.GOLD_BAG);
         }, 3000);
       }
     };
 
     runSpinnerAnimation();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound]);
+  const [lastSoundTime, setLastSoundTime] = useState<number>(0);
+
+  const throttledPlaySound = useCallback(
+    (soundKey: keyof typeof SOUND_KEYS) => {
+      const now = Date.now();
+      if (now - lastSoundTime >= 60) {
+        // 100ms minimum delay between sounds
+        playSound(soundKey);
+        setLastSoundTime(now);
+      }
+    },
+    [lastSoundTime, playSound],
+  );
 
   // Set generated items on round start
   useEffect(() => {
@@ -364,14 +382,13 @@ const Spinner: React.FC<ISpinnerProps> = ({
     }
     if (currentTile !== newTile) {
       if (seat == 0) {
-        // tickSound.play();
+        throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
       }
       if (newTile > activateItems) {
         setCurrentTile(newTile);
       }
       if (newTile >= 35) {
-        // tickSound.currentTime = 0;
-        // tickSound.play();
+        playSound(SOUND_KEYS.BATTLES_CLICK);
       }
     }
   };

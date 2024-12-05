@@ -4,10 +4,11 @@ import { useShallow } from "zustand/react/shallow";
 
 import CreateBattle from "@/app/battles/create/page";
 import { BattleInfoModal } from "@/components/modals/battle-info";
+import { useAppStore } from "@/features/app/store";
 
 import { Battle } from "../components/battle";
 
-const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {
+const BattleWrapper = ({ params }: { params: { wrapper: string } }) => {
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
@@ -16,11 +17,15 @@ const BattleWrapper = ({ params }: { params: { BattleWrapper: string } }) => {
     return null;
   }
 
-  return params.BattleWrapper === "wrapper" ? (
+  if (!params.wrapper) {
+    return <div>Invalid Battle ID</div>;
+  }
+
+  return params.wrapper === "create" ? (
     <CreateBattle />
   ) : (
     <>
-      <Battle id={params.BattleWrapper} />
+      <Battle id={params.wrapper} />
       <BattleInfoModal />
     </>
   );

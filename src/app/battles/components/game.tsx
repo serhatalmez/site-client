@@ -41,7 +41,9 @@ const Game = ({
   tieTeamsIndexes,
   winningTeam,
 }: IGameProps) => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { me, playSound } = useAppStore(
+    useShallow((state) => ({ me: state.me, playSound: state.playSound })),
+  );
   const {
     getCases,
     setSelectedCases,
@@ -289,6 +291,7 @@ const Game = ({
                     user.seat === 3 &&
                     "order-3 max-md:order-3",
                 )}
+                playSound={playSound}
               />
             </React.Fragment>
           );
