@@ -83,7 +83,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const [generatedItems, setGeneratedItems] = useState<ICaseSkin[]>([]);
   const [transitionGold, setTransitionGold] = useState<boolean>(false);
   const [joinLoading, setJoinLoading] = useState<boolean>(false);
-
+  const [isGoldenSpinButNotZero, setIsGoldenSpinButNotZero] =
+    useState<boolean>(false);
   const x = useMotionValue(0);
 
   // const dropSound = new Audio("/assets/sounds/drop.wav");
@@ -314,11 +315,16 @@ const Spinner: React.FC<ISpinnerProps> = ({
       if (goldenSpin && winning_item.price >= currentCrate.price * 3) {
         // Initiate golden spin transition
         setTransitionGold(true);
+        if (seat !== 0) {
+          setIsGoldenSpinButNotZero(true);
+        }
         playSound(SOUND_KEYS.GOLD_SPIN);
-
         setTimeout(() => {
           setTransitionGold(false);
-        }, 2900);
+        }, 3422);
+        setTimeout(() => {
+          setIsGoldenSpinButNotZero(false);
+        }, 7000);
 
         // Play golden spin roller
         setTimeout(async () => {
@@ -348,7 +354,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
           setWinningItem(winning_item);
           playSound(SOUND_KEYS.GOLD_BAG);
-        }, 3000);
+        }, 3480);
       }
     };
 
@@ -377,16 +383,17 @@ const Spinner: React.FC<ISpinnerProps> = ({
   const onUpdate = (latest: { x: number }) => {
     const newTile = Math.floor(Math.abs(latest.x) / (172 + gap));
 
-    if (currentTile !== newTile && newTile >= activateItems) {
-      setCurrentTile(newTile);
-    }
     if (currentTile !== newTile) {
-      if (seat == 0) {
+      // Play sound only if it's seat 0 OR if another seat is in golden spin mode (but not both)
+      if (seat === 0 || (!goldenSpin && isGoldenSpinButNotZero)) {
         throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
       }
+
       if (newTile > activateItems) {
         setCurrentTile(newTile);
       }
+
+      // Final tick always plays for all seats
       if (newTile >= 35) {
         playSound(SOUND_KEYS.BATTLES_CLICK);
       }
@@ -501,7 +508,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                           src="/assets/v2/battle/golden_spin.webp"
                           alt="gold"
                           className={twMerge(
-                            "w-[140px] transition-all duration-300 ease-in-out",
+                            "w-[140px] transition-all duration-500 ease-in-out",
                             currentTile === index &&
                               index > activateItems &&
                               "scale-125",
