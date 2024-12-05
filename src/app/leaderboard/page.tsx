@@ -1,12 +1,10 @@
 "use client";
 
-import "@/app/leaderboard/page.scss";
-
 import React from "react";
 
-import { LeaderBoard } from "@/components/LeaderBoard/LeaderBoard";
-import { LeaderboardRulesModal } from "@/components/Modals/InfoBoards/LeaderBoardRules";
-import { RaffleLeaderboardModal } from "@/components/Modals/InfoBoards/RaffleBoardRules";
+import { LeaderBoard } from "@/app/leaderboard/components/leaderboard";
+import { LeaderboardRulesModal } from "@/components/modals/leaderboard-info";
+import { RaffleLeaderboardModal } from "@/components/modals/raffleboard-info";
 import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 
 function LeaderBoardPage() {

@@ -1,22 +1,32 @@
+import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
-import { useAppContext } from "@/contexts/AppContext";
 import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
+import { useAppStore } from "@/features/app/store";
+import { logout, setUserSettings } from "@/features/user/domain";
 import { commafy } from "@/utils/commafy";
 
 const Overview = () => {
-  const { statistics, loading, error } = useProfileContext();
-  const { volume, setVolume, me, logout, setUserSettings } = useAppContext();
-  const { toggleModal } = useModalContext();
+  const { statistics, loading } = useProfileContext();
   const [tradeLink, setTradeLink] = useState("");
+
+  const { volume, me } = useAppStore(
+    useShallow((state) => ({
+      volume: state.volume,
+      me: state.me,
+    })),
+  );
+
+  const { toggleModal } = useModalContext();
 
   useEffect(() => {
     if (me) {
@@ -24,12 +34,31 @@ const Overview = () => {
     }
   }, [me]);
 
-  const updateIsAnon = async (isAnon: boolean) => {
-    setUserSettings({ isAnon });
+  const logoutMutation = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      useAppStore.setState({ me: null });
+    },
+  });
+
+  const setUserSettingsMutation = useMutation({
+    mutationFn: setUserSettings,
+    onSuccess: (res) => {
+      if (!me || !res.data) return;
+      useAppStore.setState({ me: { ...me, ...res.data } });
+    },
+  });
+
+  const updateTradeUrl = () => {
+    setUserSettingsMutation.mutate({
+      tradeUrl: tradeLink,
+    });
   };
 
-  const updateTradeUrl = async () => {
-    setUserSettings({ tradeUrl: tradeLink });
+  const updateIsAnon = (isAnon: boolean) => {
+    setUserSettingsMutation.mutate({
+      isAnon,
+    });
   };
 
   const findMyTradeUrl = () => {
@@ -58,7 +87,8 @@ const Overview = () => {
               <Button
                 variant="secondary"
                 className="flex items-center gap-2 hover:text-red-500"
-                onClick={logout}
+                onClick={() => logoutMutation.mutate()}
+                loading={logoutMutation.isPending}
                 size="sm"
               >
                 Log Out <Icons.Logout />
@@ -121,7 +151,6 @@ const Overview = () => {
               {loading && (
                 <span className="whitespace-nowrap">Loading statistics...</span>
               )}
-              {error && <span>Error: {error}</span>}
               {statistics && !loading && (
                 <div className="grid size-full min-h-48 grid-cols-2 gap-4 lg:grid-cols-3">
                   <div className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4 md:w-auto">
@@ -192,20 +221,6 @@ const Overview = () => {
             <div className="flex w-full flex-col items-center justify-center gap-4">
               <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="text-white/50">Overall Volume</span>
-                </div>
-                <div className="w-1/4">
-                  <Slider
-                    value={[volume * 100]}
-                    max={100}
-                    min={0}
-                    step={1}
-                    onValueChange={(value) => setVolume(value[0] / 100)}
-                  />
-                </div>
-              </div>
-              <div className="flex h-8 w-full items-center justify-between">
-                <div className="flex items-center gap-3">
                   <span className="flex flex-col text-white/50">
                     Trade URL
                     <span
@@ -221,17 +236,36 @@ const Overview = () => {
                     className="h-10 w-full"
                     onChange={(e) => setTradeLink(e.target.value)}
                     value={tradeLink}
+                    placeholder="Enter your trade URL"
                   />
                   <Button
                     onClick={updateTradeUrl}
-                    variant="secondary"
                     size="lg"
+                    variant={"secondary"}
                     className="w-[18.5%]"
+                    loading={setUserSettingsMutation.isPending}
                   >
                     Save
                   </Button>
                 </div>
               </div>
+              <div className="flex h-8 w-full items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="text-white/50">Overall Volume</span>
+                </div>
+                <div className="w-1/4">
+                  <Slider
+                    value={[volume * 100]}
+                    max={100}
+                    min={0}
+                    step={1}
+                    onValueChange={(value) => {
+                      useAppStore.setState({ volume: value[0] / 100 });
+                    }}
+                  />
+                </div>
+              </div>
+
               <div className="flex h-8 w-full items-center justify-between">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">Anonymous Mode</span>

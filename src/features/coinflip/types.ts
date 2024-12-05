@@ -3,7 +3,7 @@ import type {
   ECoinflipSide,
   ECoinflipState,
 } from "@/features/coinflip/constants";
-import type { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/level";
 
 interface Player {
   id: string;

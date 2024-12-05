@@ -1,7 +1,7 @@
 "use client";
 
-import { CoinflipCreate } from "@/components/Modals/CoinflipCreate/CoinflipCreate";
-import { CoinFlipInfoModal } from "@/components/Modals/InfoGame/CoinInfoCard";
+import { CoinflipCreate } from "@/components/modals/coinflip-create";
+import { CoinFlipInfoModal } from "@/components/modals/coinflip-info";
 import { CoinflipContextProvider } from "@/contexts/CoinflipContext";
 import { useModalContext } from "@/contexts/ModalContext";
 

@@ -7,8 +7,8 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import { useAppContext } from "@/contexts/AppContext";
 import type {
   IRouletteBet,
   IRouletteContextProps,
@@ -19,6 +19,7 @@ import {
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
 import { useSocketContext } from "@/contexts/SocketContext";
+import { useAppStore } from "@/features/app/store";
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
 import type {
   IRouletteRoundResponse,
@@ -33,7 +34,11 @@ const RouletteContextProvider = ({
   children: React.ReactNode;
 }) => {
   const { socket } = useSocketContext();
-  const { getServerTime } = useAppContext();
+  const { getServerTime } = useAppStore(
+    useShallow((state) => ({
+      getServerTime: state.getServerTime,
+    })),
+  );
 
   const [round, setRound] = useState<IRouletteRound>({
     id: 0,

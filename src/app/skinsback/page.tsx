@@ -1,11 +1,15 @@
 "use client";
 
-import { Cart } from "@/app/skinsback/components/Cart";
-import { Market } from "@/app/skinsback/components/Market";
-import { useAppContext } from "@/contexts/AppContext";
+import { useShallow } from "zustand/react/shallow";
+
+import { Cart } from "@/app/skinsback/components/cart";
+import { Market } from "@/app/skinsback/components/market";
+import { useAppStore } from "@/features/app/store";
 
 const Skinsback = () => {
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
 
   return (
     <div className="main-padding flex">

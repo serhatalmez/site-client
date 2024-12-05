@@ -2,6 +2,7 @@ import { api } from "@/config/api";
 import type {
   IEnableTwoFactor,
   ISetSettings,
+  ISetSettingsResponse,
   IUser,
 } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
@@ -14,8 +15,13 @@ const logout = async () => {
   return (await api.post<APIResponse<null>>("auth/logout")).data;
 };
 
-const setSettings = async (settings: ISetSettings) => {
-  return (await api.patch<APIResponse<IUser>>("user/settings", settings)).data;
+const setUserSettings = async (settings: ISetSettings) => {
+  return (
+    await api.patch<APIResponse<ISetSettingsResponse>>(
+      "user/settings",
+      settings,
+    )
+  ).data;
 };
 
 const affiliateUse = async (code: string) => {
@@ -55,6 +61,6 @@ export {
   getMe,
   logout,
   selfBan,
-  setSettings,
+  setUserSettings,
   verifyTwoFactor,
 };

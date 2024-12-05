@@ -1,6 +1,7 @@
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { twMerge } from "tailwind-merge";
 
 import { cn } from "@/lib/utils";
 
@@ -14,22 +15,14 @@ const buttonVariants = cva(
         deposit:
           "relative z-10 bg-deposit-green text-primary-foreground hover:bg-deposit-green/90",
         sprite: "relative z-10 bg-gold-stripe text-primary-foreground",
-        spriteSecondary:
-          "relative z-10 bg-gold-stripe-2 text-primary-foreground",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "border border-input bg-background !text-white/50",
         secondary:
           "border border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
         ghost: "bg-transparent text-white/50  hover:text-gold-main",
-        link: "text-primary underline-offset-4 hover:underline",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",
-        black:
-          "border-2 border-[#1F1F1F] bg-[#121212] text-white transition-shadow",
         skeleton:
           "!animate-pulse !border-none !bg-skeleton-gray text-skeleton-gray !shadow-none",
-        betbutton: "bg-gold-main font-bold text-primary-foreground",
       },
       size: {
         default: "h-10 p-2",
@@ -104,7 +97,21 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             props.onClick(e);
           }
         }}
-      />
+      >
+        <div className="flex size-full items-center justify-center gap-2">
+          {loading && (
+            <div
+              className={twMerge(
+                "size-3 animate-spin rounded-full border-b",
+                variant === "gold" || !variant || variant === "default"
+                  ? "border-black"
+                  : "border-white",
+              )}
+            />
+          )}
+          {props.children}
+        </div>
+      </Comp>
     );
   },
 );

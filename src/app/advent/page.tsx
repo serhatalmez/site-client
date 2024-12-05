@@ -4,15 +4,16 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import toast, { CheckmarkIcon, ErrorIcon } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
-import { Modal } from "@/components/Modal";
+import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import {
   AdventContextProvider,
   useAdventContext,
 } from "@/contexts/AdventContext";
 import type { FetchAdventResponse } from "@/contexts/AdventContext/types";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
 import { commafy } from "@/utils/commafy";
 
 import { gridAreas, InitialAdventDays } from "./constants";
@@ -135,7 +136,10 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
 };
 
 const AdventPage = () => {
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
+
   const { redeemAdventPrize, fetchAdvent } = useAdventContext();
   const [claimedResponse, setClaimedResponse] = useState<FetchAdventResponse>();
   const [isModal, setIsMobile] = useState(false);

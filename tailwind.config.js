@@ -55,10 +55,6 @@ module.exports = {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -102,8 +98,6 @@ module.exports = {
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
-        "gold-stripe-2":
-          "repeating-linear-gradient(-65deg, #F5BA3D, #F5BA3D 2px, #F4B620 2px, #F4B620 7px)",
         "gold-stripe-announcement":
           "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
         "roulette-text-gradient":

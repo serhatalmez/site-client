@@ -7,20 +7,20 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { EModalType } from "@/contexts/ModalContext/constants";
 import type {
   IModalContextProps,
   IModalData,
 } from "@/contexts/ModalContext/types";
+import { useAppStore } from "@/features/app/store";
 import type { ICase } from "@/features/battles/types";
-
-import { useAppContext } from "../AppContext";
 
 const ModalContext = createContext<IModalContextProps | undefined>(undefined);
 
 const ModalContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const initialOpenedModals = Object.fromEntries(
     Object.values(EModalType).map((key) => [key, false]),

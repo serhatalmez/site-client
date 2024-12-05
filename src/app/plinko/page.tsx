@@ -1,7 +1,7 @@
 "use client";
 
-import { Game } from "@/app/plinko/components/Game";
-import { PlinkoInfoModal } from "@/components/Modals/InfoGame/PlinkoInfoCard";
+import { Game } from "@/app/plinko/components/game";
+import { PlinkoInfoModal } from "@/components/modals/plinko-info";
 import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
 
 const Plinko = () => {

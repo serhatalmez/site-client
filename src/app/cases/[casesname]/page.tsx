@@ -3,18 +3,24 @@ import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import Spinner from "@/app/battles/components/Spinner/Spinner";
-import { CaseContents } from "@/app/cases/components/CaseContent";
-import { SnowEffect } from "@/components/Modals/Event/snow";
+import Spinner from "@/app/battles/components/spinner";
+import { CaseContents } from "@/app/cases/components/case-content";
+import { SnowEffect } from "@/components/modals/event-snow";
 import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/VolumeSlider";
+import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
+import { useAppStore } from "@/features/app/store";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 const CaseDetailPage = () => {
+  const { me, playSound } = useAppStore(
+    useShallow((state) => ({ me: state.me, playSound: state.playSound })),
+  );
+
   const router = useRouter();
   const params = useParams();
   const { allCases, getCases, openSoloCase } = useBattleContext();
@@ -25,6 +31,7 @@ const CaseDetailPage = () => {
   const [drops, setDrops] = useState<ICaseSkin[][]>([]);
   const [currentRound, setCurrentRound] = useState(-1);
   const [isMobile, setIsMobile] = useState(false);
+  const [goldFix, setGoldFix] = useState<number>(-1);
   // const [goldenSpin, setGoldenSpin] = useState(false);
 
   const mockUser: IBattleUser = useMemo(
@@ -144,6 +151,14 @@ const CaseDetailPage = () => {
         currentRoundDrops.push(drop[currentRound]);
       }
     });
+
+    if (caseData) {
+      const goldSpinSeat = currentRoundDrops.findIndex(
+        (item) => item.price >= caseData.price * 3,
+      );
+      setGoldFix(goldSpinSeat);
+    }
+
     return currentRoundDrops;
   }, [drops, currentRound]);
 
@@ -324,6 +339,8 @@ const CaseDetailPage = () => {
                     timeUntilNextRound: 0,
                     currentRoundElapsedTime: 0,
                   }}
+                  playSound={playSound}
+                  goldSpinSoundSeat={goldFix}
                 />
               </div>
             ))}

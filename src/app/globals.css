@@ -36,8 +36,6 @@ body {
     --muted-foreground: 240 5% 64.9%;
     --accent: 42 90% 59%;
     --accent-foreground: 0 0% 0%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
     --ring: 240 4.9% 83.9%;
@@ -176,7 +174,7 @@ input[type="number"] {
   background-image: url("/assets/v2/battle/gold-spin-transition.webp");
   background-repeat: no-repeat;
   background-size: 1400px 1400px;
-  animation: gold-transition 2.5s steps(1);
+  animation: gold-transition 3.7s steps(1);
 }
 
 @keyframes gold-transition {

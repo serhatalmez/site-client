@@ -3,19 +3,21 @@
 
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
-import { Overview } from "@/app/affiliates/components/Overview";
-import { Referrals } from "@/app/affiliates/components/Referrals";
-import { TierList, Tiers } from "@/app/affiliates/components/Tiers";
+import { Overview } from "@/app/affiliates/components/overview";
+import { Referrals } from "@/app/affiliates/components/referrals";
+import { TierList, Tiers } from "@/app/affiliates/components/tiers";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import {
   AffiliatesContextProvider,
   useAffiliatesContext,
 } from "@/contexts/AffiliatesContext";
-import { useAppContext } from "@/contexts/AppContext";
+import { useAppStore } from "@/features/app/store";
+
 const AffiliatesPage = () => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { selectedTab, setSelectedTab } = useAffiliatesContext();
 
   return (

@@ -3,9 +3,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import type { IAffiliatesContextProps } from "@/contexts/AffiliatesContext/types";
-import { useAppContext } from "@/contexts/AppContext";
 import {
   changeAffiliateCode as changeAffiliateCodeDomain,
   claimAffiliate as claimAffiliateDomain,
@@ -13,6 +13,7 @@ import {
   getReferrals as getReferralsDomain,
 } from "@/features/affiliates/domain";
 import type { IAffiliate } from "@/features/affiliates/types";
+import { useAppStore } from "@/features/app/store";
 
 const AffiliatesContext = createContext<IAffiliatesContextProps | null>(null);
 
@@ -21,7 +22,7 @@ const AffiliatesContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { me } = useAppContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const [affiliate, setAffiliate] = useState<IAffiliate | null>(null);
   const [loading, setLoading] = useState(true);

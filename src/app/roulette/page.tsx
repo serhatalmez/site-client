@@ -1,10 +1,10 @@
 import Head from "next/head";
 
+import { BetContainer } from "@/app/roulette/components/bet-container";
 import { BetInput } from "@/app/roulette/components/bet-input";
-import { BetContainer } from "@/app/roulette/components/BetContainer";
-import { Game } from "@/app/roulette/components/Game";
-import { Header } from "@/app/roulette/components/Header";
-import RouletteInfoModal from "@/components/Modals/InfoGame/RoullteInfoCard";
+import { Game } from "@/app/roulette/components/game";
+import { Header } from "@/app/roulette/components/header";
+import RouletteInfoModal from "@/components/modals/roulette-info-card";
 import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 
 const Roulette = () => {

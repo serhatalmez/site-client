@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 
-import BattleTile from "@/app/battles/components/Tile/BattleTile";
+import BattleTile from "@/app/battles/components/battle-tile";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
