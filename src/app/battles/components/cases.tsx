@@ -34,11 +34,6 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 const isActive = cumulativeIndex + subIndex === currentRound;
 
                 const viewCase = (crate: ICase) => {
-                  // console.log(crate);
-                  // toggleModal(EModalType.CASE_INSPECTOR, "open", {
-                  //   _case: crate,
-                  //   previous: "BATTLE",
-                  // });
                   setInspectingCrate(crate);
                   setIsOpen(true);
                 };
