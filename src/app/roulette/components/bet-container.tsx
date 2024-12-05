@@ -21,11 +21,10 @@ import { numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 const BetContainer = () => {
-  const { me, isMobile, isSiteLoading } = useAppStore(
+  const { me, isMobile } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       isMobile: state.isMobile,
-      isSiteLoading: state.isSiteLoading,
     })),
   );
 
@@ -85,12 +84,8 @@ const BetContainer = () => {
             >
               <Button
                 onClick={() => placeBet(color)}
-                className="relative z-0 flex h-[66px] w-full items-center justify-between rounded-md px-4 max-md:h-[133px] max-md:w-full max-md:flex-col max-md:py-5"
-                variant={
-                  isSiteLoading
-                    ? "skeleton"
-                    : (color.toLowerCase() as "gold" | "red" | "black")
-                }
+                className="relative z-0 flex h-[60px] w-full items-center justify-between rounded-md px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full"
+                variant={color.toLowerCase() as "gold"}
                 {...(round.state !== ERouletteStates.PREPARATION ||
                 !betAmount ||
                 betAmount <= 0
@@ -115,34 +110,31 @@ const BetContainer = () => {
                     />
                   </div>
                 )}
-                {!isSiteLoading && (
-                  <>
-                    <div className="flex items-center justify-center gap-4 text-base max-md:flex-col">
-                      <Image
-                        width={32}
-                        height={32}
-                        src={
-                          settings.eventMode === "xmas"
-                            ? `/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
-                            : `/assets/v2/roulette/${color.toLowerCase()}.svg`
-                        }
-                        alt={`${color} icon`}
-                      />
-                      <span>Place Bet</span>
-                    </div>
-                    <div
-                      className={twMerge(
-                        "rounded-md text-base font-bold max-md:font-normal",
-                        getTextColorForColor(color),
-                      )}
-                    >
-                      Win x{rouletteColors[color].multiplier}
-                    </div>
-                  </>
-                )}
+
+                <div className="flex items-center justify-center gap-4 text-base max-md:flex-col">
+                  <Image
+                    width={32}
+                    height={32}
+                    src={
+                      settings.eventMode === "xmas"
+                        ? `/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
+                        : `/assets/v2/roulette/${color.toLowerCase()}.svg`
+                    }
+                    alt={`${color} icon`}
+                  />
+                  <span>Place Bet</span>
+                </div>
+                <div
+                  className={twMerge(
+                    "rounded-md text-base font-bold max-md:font-normal",
+                    getTextColorForColor(color),
+                  )}
+                >
+                  Win x{rouletteColors[color].multiplier}
+                </div>
               </Button>
 
-              {!isMobile && !isSiteLoading && (
+              {!isMobile && (
                 <div
                   className="mt-4 w-full rounded-md border border-gray-b bg-dark-secondary p-3"
                   key={`bets-container-${lowerColor}`}
@@ -203,11 +195,9 @@ const BetContainer = () => {
           );
         })}
       </div>
-      {/* {isMobile && <Header />} */}
 
       {/* MOBILE SECTION */}
       {isMobile &&
-        !isSiteLoading &&
         Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 

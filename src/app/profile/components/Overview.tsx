@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -12,25 +12,21 @@ import { useModalContext } from "@/contexts/ModalContext";
 import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
 import { useAppStore } from "@/features/app/store";
-import { setUserSettings } from "@/features/user/domain";
+import { logout, setUserSettings } from "@/features/user/domain";
 import { commafy } from "@/utils/commafy";
 
 const Overview = () => {
-  const { statistics, loading, error } = useProfileContext();
-  const queryClient = useQueryClient();
+  const { statistics, loading } = useProfileContext();
+  const [tradeLink, setTradeLink] = useState("");
 
-  const { volume, setVolume, me, setMe, logout } = useAppStore(
+  const { volume, me } = useAppStore(
     useShallow((state) => ({
       volume: state.volume,
-      setVolume: state.setVolume,
       me: state.me,
-      setMe: state.setMe,
-      logout: state.logout,
     })),
   );
 
   const { toggleModal } = useModalContext();
-  const [tradeLink, setTradeLink] = useState("");
 
   useEffect(() => {
     if (me) {
@@ -38,15 +34,20 @@ const Overview = () => {
     }
   }, [me]);
 
+  const logoutMutation = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      useAppStore.setState({ me: null });
+    },
+  });
+
   const setUserSettingsMutation = useMutation({
     mutationFn: setUserSettings,
     onSuccess: (res) => {
       if (!me || !res.data) return;
-      setMe({ ...me, ...res.data });
+      useAppStore.setState({ me: { ...me, ...res.data } });
     },
   });
-
-  if (!me) return null;
 
   const updateTradeUrl = () => {
     setUserSettingsMutation.mutate({
@@ -55,7 +56,6 @@ const Overview = () => {
   };
 
   const updateIsAnon = (isAnon: boolean) => {
-    setMe({ ...me, isAnon });
     setUserSettingsMutation.mutate({
       isAnon,
     });
@@ -87,7 +87,8 @@ const Overview = () => {
               <Button
                 variant="secondary"
                 className="flex items-center gap-2 hover:text-red-500"
-                onClick={logout}
+                onClick={() => logoutMutation.mutate()}
+                loading={logoutMutation.isPending}
                 size="sm"
               >
                 Log Out <Icons.Logout />
@@ -258,7 +259,9 @@ const Overview = () => {
                     max={100}
                     min={0}
                     step={1}
-                    onValueChange={(value) => setVolume(value[0] / 100)}
+                    onValueChange={(value) => {
+                      useAppStore.setState({ volume: value[0] / 100 });
+                    }}
                   />
                 </div>
               </div>

@@ -33,23 +33,12 @@ const Header = () => {
 
   const { toggleModal } = useModalContext();
 
-  const {
-    me,
-    isMobile,
-    tabsState,
-    setTabsState,
-    setMe,
-    setIsSiteLoading,
-    setServerTime,
-  } = useAppStore(
+  const { me, isMobile, tabsState, setTabsState } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       isMobile: state.isMobile,
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
-      setMe: state.setMe,
-      setIsSiteLoading: state.setIsSiteLoading,
-      setServerTime: state.setServerTime,
     })),
   );
 
@@ -63,10 +52,9 @@ const Header = () => {
     queryFn: getServerInfo,
   });
 
-  // Set isMobile to true if the window width is less than 1024px
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 1024) {
+      if (window.innerWidth < 1200) {
         useAppStore.setState({ isMobile: true });
       } else {
         useAppStore.setState({ isMobile: false });
@@ -81,8 +69,8 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
-    setIsSiteLoading(getMeQuery.isPending);
-  }, [getMeQuery.isPending, setIsSiteLoading]);
+    useAppStore.setState({ isSiteLoading: getMeQuery.isPending });
+  }, [getMeQuery.isPending]);
 
   useEffect(() => {
     const startRequestTime = Date.now();
@@ -98,18 +86,20 @@ const Header = () => {
 
       const timeDifference = serverEpochTime - Date.now() + roundTripLatency;
 
-      setServerTime({
-        serverTime: Date.now() + timeDifference,
-        lastServerTimeRequest: Date.now(),
+      useAppStore.setState({
+        serverTime: {
+          serverTime: Date.now() + timeDifference,
+          lastServerTimeRequest: Date.now(),
+        },
       });
     }
-  }, [getServerInfoQuery.data, setServerTime]);
+  }, [getServerInfoQuery.data]);
 
   useEffect(() => {
     if (getMeQuery.data) {
-      setMe(getMeQuery.data.data);
+      useAppStore.setState({ me: getMeQuery.data.data });
     }
-  }, [getMeQuery.data, setMe]);
+  }, [getMeQuery.data]);
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {

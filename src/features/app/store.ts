@@ -8,10 +8,8 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       me: null,
       isSiteLoading: true,
       volume: 0.5,
-      fontFamily: "Roboto",
-      isStaff: false,
+      fontFamily: "",
       isMobile: false,
-      isOwner: false,
       tabsState: {
         chat: true,
         sidebar: true,
@@ -21,21 +19,10 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         serverTime: 0,
         lastServerTimeRequest: 0,
       },
-      setServerTime: (time) => set({ serverTime: time }),
       getServerTime: (): number => {
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
       },
-      setMe: (user) => set({ me: user }),
-      enableTwoFactor: () => Promise.resolve(undefined),
-      verifyTwoFactor: () => Promise.resolve(false),
-      logout: () => {},
-      useAffiliate: () => Promise.resolve({ success: false, data: false }),
-      playSound: () => {},
-      setVolume: (volume) => set({ volume }),
-      selfBan: () => Promise.resolve(),
-      setIsSiteLoading: (isLoading: boolean) =>
-        set({ isSiteLoading: isLoading }),
       setTabsState: (tab, tabsState) =>
         set({ tabsState: { ...get().tabsState, [tab]: tabsState } }),
     }),
