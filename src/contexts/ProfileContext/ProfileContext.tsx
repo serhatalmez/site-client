@@ -1,9 +1,8 @@
 "use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import React, { createContext, useContext } from "react";
 
 import type {
-  ICashierTransaction,
-  IGameTransaction,
   IProfileContextType,
   IStatistics,
 } from "@/contexts/ProfileContext/types";
@@ -17,9 +16,15 @@ import {
   getStatistics,
   getSumsubToken as getSumsubTokenDomain,
 } from "@/features/profile/domain";
-import type { IKYCStatus } from "@/features/profile/types";
 
 const ProfileContext = createContext<IProfileContextType | null>(null);
+
+const QUERY_KEYS = {
+  KYC_STATUS: "kycStatus",
+  STATISTICS: "statistics",
+  CASHIER_TRANSACTIONS: "cashierTransactions",
+  GAME_TRANSACTIONS: "gameTransactions",
+} as const;
 
 const ProfileContextProvider = ({
   children,
@@ -27,107 +32,124 @@ const ProfileContextProvider = ({
   children: React.ReactNode;
 }) => {
   const { socket } = useSocketContext();
+  const queryClient = useQueryClient();
 
-  const [statistics, setStatistics] = useState<IStatistics>({
-    affiliateClaims: 0,
-    affiliateRevenue: 0,
-    biggestWin: 0,
-    rewardsClaimed: 0,
-    totalDeposited: 0,
-    totalWagered: 0,
+  const { data: kycStatus = null } = useQuery({
+    queryKey: [QUERY_KEYS.KYC_STATUS],
+    queryFn: async () => {
+      const response = await getKYCStatusDomain();
+      return response.data.data;
+    },
   });
 
-  const [cashierTransactions, setCashierTransactions] = useState<
-    ICashierTransaction[]
-  >([]);
+  const { data: statistics = defaultStatistics, refetch: refetchStatistics } =
+    useQuery({
+      queryKey: [QUERY_KEYS.STATISTICS],
+      queryFn: async () => {
+        const response = await getStatistics();
+        return response.data;
+      },
+    });
 
-  const [gameTransactions, setGameTransactions] = useState<IGameTransaction[]>(
-    [],
-  );
+  const {
+    data: cashierTransactions = [],
+    isLoading: cashierLoading,
+    error: cashierError,
+    refetch: refetchCashierTransactions,
+  } = useQuery({
+    queryKey: [QUERY_KEYS.CASHIER_TRANSACTIONS],
+    queryFn: async () => {
+      const response = await getCashierTransactions();
+      return response.data;
+    },
+  });
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data: gameTransactions = [],
+    isLoading: gameLoading,
+    error: gameError,
+    refetch: refetchGameTransactions,
+  } = useQuery({
+    queryKey: [QUERY_KEYS.GAME_TRANSACTIONS],
+    queryFn: async () => {
+      const response = await getGameTransactions();
+      return response.data;
+    },
+  });
 
-  const [kycStatus, setKycStatus] = useState<IKYCStatus | null>(null);
+  React.useEffect(() => {
+    const handleKycRefetch = () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.KYC_STATUS] });
+    };
 
-  const getKYCStatus = async () => {
-    const response = (await getKYCStatusDomain()).data;
+    socket.on("refetch_kyc", handleKycRefetch);
 
-    setKycStatus(response.data);
-  };
+    return () => {
+      socket.off("refetch_kyc", handleKycRefetch);
+    };
+  }, [socket, queryClient]);
 
-  const setAgreedToTerms = async (): Promise<boolean> => {
+  const getSumsubToken = React.useCallback(async (level: EKYCLevel) => {
+    return (await getSumsubTokenDomain(level)).data.data;
+  }, []);
+
+  const setAgreedToTerms = React.useCallback(async (): Promise<boolean> => {
     try {
       await acceptTerms();
       return true;
     } catch {
       return false;
     }
-  };
-
-  useEffect(() => {
-    socket.on("refetch_kyc", getKYCStatus);
-
-    getKYCStatus();
-
-    return () => {
-      socket.off("refetch_kyc", getKYCStatus);
-    };
-  }, [socket]);
-
-  const getSumsubToken = async (level: EKYCLevel) => {
-    return (await getSumsubTokenDomain(level)).data.data;
-  };
-
-  const fetchTransactions = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [cashierResponse, gameResponse, statisticsResponse] =
-        await Promise.all([
-          getCashierTransactions(),
-          getGameTransactions(),
-          getStatistics(),
-        ]);
-
-      if (
-        cashierResponse.success &&
-        gameResponse.success &&
-        statisticsResponse.success
-      ) {
-        setCashierTransactions(cashierResponse.data);
-        setGameTransactions(gameResponse.data);
-        setStatistics(statisticsResponse.data);
-      } else {
-        setError("Failed to fetch transactions");
-      }
-    } catch {
-      setError("An error occurred while fetching transactions");
-    }
-    setLoading(false);
-  };
-
-  useEffect(() => {
-    fetchTransactions();
   }, []);
 
-  return (
-    <ProfileContext.Provider
-      value={{
-        statistics,
-        cashierTransactions,
-        gameTransactions,
-        loading,
-        error,
-        fetchTransactions,
-        getSumsubToken,
-        kycStatus,
-        setAgreedToTerms,
-      }}
-    >
-      {children}
-    </ProfileContext.Provider>
+  const fetchTransactions = React.useCallback(async () => {
+    await Promise.all([
+      refetchStatistics(),
+      refetchCashierTransactions(),
+      refetchGameTransactions(),
+    ]);
+  }, [refetchStatistics, refetchCashierTransactions, refetchGameTransactions]);
+
+  const loading = cashierLoading || gameLoading;
+  const error = cashierError || gameError;
+
+  const value: IProfileContextType = React.useMemo(
+    () => ({
+      statistics,
+      cashierTransactions,
+      gameTransactions,
+      loading,
+      error: error ? "An error occurred while fetching data" : null,
+      getSumsubToken,
+      kycStatus,
+      setAgreedToTerms,
+      fetchTransactions,
+    }),
+    [
+      statistics,
+      cashierTransactions,
+      gameTransactions,
+      loading,
+      error,
+      getSumsubToken,
+      kycStatus,
+      setAgreedToTerms,
+      fetchTransactions,
+    ],
   );
+
+  return (
+    <ProfileContext.Provider value={value}>{children}</ProfileContext.Provider>
+  );
+};
+
+const defaultStatistics: IStatistics = {
+  affiliateClaims: 0,
+  affiliateRevenue: 0,
+  biggestWin: 0,
+  rewardsClaimed: 0,
+  totalDeposited: 0,
+  totalWagered: 0,
 };
 
 const useProfileContext = () => {
