@@ -2,7 +2,10 @@
 
 import { useShallow } from "zustand/react/shallow";
 
-import { CoinflipCard } from "@/app/coinflip/components/card";
+import {
+  CoinflipCard,
+  SpriteCacheInitializer,
+} from "@/app/coinflip/components/card";
 import { Header } from "@/app/coinflip/components/header";
 import { Button } from "@/components/ui/button";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
@@ -41,7 +44,7 @@ const Coinflip = () => {
   return (
     <div className="main-padding w-full py-4">
       <Header />
-
+      <SpriteCacheInitializer />
       <div className="mt-7">
         <div className="flex justify-between">
           <div className="text-xl font-semibold text-white">My Games</div>

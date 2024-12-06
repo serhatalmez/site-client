@@ -16,8 +16,8 @@ import { SOUND_KEYS } from "@/features/sound/type";
 import { commafy } from "@/utils/commafy";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 const SPRITE_SHEETS = {
-  GOLD_TO_WHITE: "/assets/v2/coinflip/gold_to_white_512.png",
-  WHITE_TO_GOLD: "/assets/v2/coinflip/white_to_gold_512.png",
+  GOLD_TO_WHITE: "/assets/v2/coinflip/gold_to_white_512.webp",
+  WHITE_TO_GOLD: "/assets/v2/coinflip/white_to_gold_512.webp",
 };
 const SpriteCacheInitializer = () => {
   useEffect(() => {
@@ -286,4 +286,4 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   );
 };
 
-export { CoinflipCard };
+export { CoinflipCard, SpriteCacheInitializer };
