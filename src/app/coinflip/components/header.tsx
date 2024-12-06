@@ -1,0 +1,90 @@
+"use client";
+import Image from "next/image";
+import { useShallow } from "zustand/react/shallow";
+
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import { useCoinflipContext } from "@/contexts/CoinflipContext";
+import { useModalContext } from "@/contexts/ModalContext";
+import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppStore } from "@/features/app/store";
+import { commafy } from "@/utils/commafy";
+
+const Header = () => {
+  const { isSiteLoading } = useAppStore(
+    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
+  );
+  const { toggleModal } = useModalContext();
+  const { activeCoinflips } = useCoinflipContext();
+
+  return (
+    <div>
+      <div className="relative flex items-center justify-between pt-8 max-[510px]:flex-col max-[510px]:gap-4">
+        <div className="relative flex flex-1 items-stretch justify-start gap-10 max-[510px]:w-full max-[510px]:justify-between">
+          <div className="relative flex flex-col items-start justify-between">
+            <div className="flex items-center">
+              <Icons.Coin className="size-5" />
+              <div className="ml-2 text-lg font-bold text-primary">
+                {commafy(
+                  activeCoinflips.reduce(
+                    (sum, current) => (sum += current.joinCost),
+                    0,
+                  ),
+                )}
+              </div>
+            </div>
+            <div className="whitespace-nowrap text-white opacity-80">
+              Total Amount
+            </div>
+          </div>
+          <div className="relative flex flex-col items-start justify-between">
+            <div className="text-lg font-bold text-white">
+              {activeCoinflips.length}
+            </div>
+            <div className="whitespace-nowrap text-white opacity-80">Games</div>
+          </div>
+          <div className="relative flex flex-col items-start justify-between">
+            <div className="text-lg font-bold text-white">
+              {
+                activeCoinflips.filter((coinflip) => coinflip.users.length < 2)
+                  .length
+              }
+            </div>
+            <div className="whitespace-nowrap text-white opacity-80">
+              Joinable
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center justify-between gap-2 max-[510px]:w-full">
+          <Button
+            variant={isSiteLoading ? "skeleton" : "default"}
+            onClick={() => {
+              toggleModal(EModalType.COINFLIP_CREATE, "open");
+            }}
+            className="w-32"
+          >
+            Create Coinflip
+            <Image
+              src="/assets/v2/xmas/create_battle_snow.webp"
+              alt="snow"
+              width={40}
+              height={50}
+              className="pointer-events-none absolute -bottom-3 -right-2 z-50"
+            />
+          </Button>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => toggleModal(EModalType.COINFLIP_INFO, "open")}
+          >
+            <Icons.Info />
+          </Button>
+        </div>
+      </div>
+
+      <div className="mt-8 h-px w-full rounded-[4px] bg-gradient-to-r from-gray-light to-transparent"></div>
+    </div>
+  );
+};
+
+export { Header };
