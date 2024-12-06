@@ -24,6 +24,7 @@ import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { SocketContextProvider } from "@/contexts/SocketContext";
+import { SocketInitializer } from "@/contexts/SocketContext/SocketInitializer";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
@@ -68,6 +69,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <SocketContextProvider>
+        <SocketInitializer />
         <Providers>
           <SkinsbackContextProvider>
             <NotificationContextProvider>
