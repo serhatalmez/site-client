@@ -216,7 +216,7 @@ export function AppSidebar() {
             )}
 
             {activeView === "events" && (
-              <div className="hidden group-data-[state=expanded]:block">
+              <div className="block group-data-[state=expanded]:block md:hidden">
                 <span className="px-2 py-1 text-sm text-white">Events</span>
                 <SidebarMenu>
                   <SidebarMenuItem>
@@ -264,7 +264,6 @@ export function AppSidebar() {
                       }}
                     />
                   </SidebarMenuItem>
-                  {/* Add more EventCards here as needed */}
                 </SidebarMenu>
               </div>
             )}
