@@ -142,7 +142,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       currentRound === -1 ||
       !currentCrate ||
       !user ||
-      !winning_item
+      !winning_item ||
+      !currentCrate.price
       // ||
       // (currentRound > 0 &&
       //   useRoundElapsedTime.timeUntilNextRound <=
@@ -166,7 +167,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
 
       // Handle winning tile separately to ensure consistency
       if (i === winningTile) {
-        if (goldenSpin) {
+        if (goldenSpin && currentCrate.price) {
           return winning_item.price >= currentCrate.price * 3
             ? goldDummyItem
             : winning_item;
@@ -204,7 +205,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
   // Generate only items below 10000 ticket range for golden spin
   // Current implementation has potential bias issues:
   const useGenerateGoldenItems = useMemo(() => {
-    if (!currentCrate || !user || !winning_item) return;
+    if (!currentCrate || !user || !winning_item || !currentCrate.price) return;
 
     const seed = `${battleId}-${currentCrate.id}-${currentRound}-${seat}`;
     const goldenItems = currentCrate.skins.filter(
@@ -257,11 +258,8 @@ const Spinner: React.FC<ISpinnerProps> = ({
       seat === null ||
       !winning_item ||
       !user ||
-      currentRound === -1
-      // ||
-      // (currentRound > 0 &&
-      //   useRoundElapsedTime.timeUntilNextRound <=
-      //     useRoundElapsedTime.currentRoundDuration - 1000)
+      currentRound === -1 ||
+      !currentCrate.price
     )
       return;
 

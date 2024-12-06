@@ -190,7 +190,7 @@ const Game = ({
   }, [tieBreaker]);
 
   const useGoldSpinSoundSeat = useMemo(() => {
-    if (!userItems) return;
+    if (!userItems || !currentCrate.price) return;
     const goldSpinSeat = userItems.findIndex(
       (item) => item.price >= currentCrate.price * 3,
     );
