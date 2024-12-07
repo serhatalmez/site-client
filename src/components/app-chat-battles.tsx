@@ -15,6 +15,7 @@ import {
   BattleContextProvider,
   useBattleContext,
 } from "@/contexts/BattleContext";
+import type { ICase } from "@/features/battles/types";
 const ChatBattles = ({ battleId }: IChatBattleProps) => {
   const { getBattle } = useBattleContext();
   const [validBattle, setValidBattle] = useState(false);
@@ -30,7 +31,12 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
         setValidBattle(true);
         setGameMode(battle.mode);
         setPrice(battle.joinCost);
-        setRounds(battle.cases.length);
+        // for each battle.cases add amount to rounds
+        let totalRounds = 0;
+        battle.cases.forEach((c: ICase) => {
+          totalRounds += c.amount || 0;
+        });
+        setRounds(totalRounds);
         setPlayerMode(battle.playerMode);
       }
     });
