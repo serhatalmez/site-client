@@ -105,7 +105,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             />
           </div>
         </div>
-        <div className="relative flex h-3/4 w-1/3 items-center justify-center max-md:w-full">
+        <div className="relative flex h-3/4 w-1/4 items-center justify-center max-md:w-full">
           <div className="relative w-2/5 max-md:w-full">
             <div className="absolute -top-5 flex gap-2 text-xs text-white">
               <span>Social Balls</span>
