@@ -1,7 +1,4 @@
-import type {
-  ERouletteColors,
-  IRouletteBet,
-} from "@/contexts/RouletteContext/types";
+import type { LevelInfo } from "@/types/Level";
 
 interface IRouletteRoundResponse {
   timestamp: number;
@@ -33,9 +30,60 @@ interface IBet {
   };
 }
 
+enum ERouletteColors {
+  BLACK = "BLACK",
+  GOLD = "GOLD",
+  RED = "RED",
+}
+
+enum ERouletteStates {
+  PREPARATION = "PREPARATION",
+  SPINNING = "SPINNING",
+  FINISHED = "FINISHED",
+}
+
+interface IRouletteBet {
+  id: string;
+  color: ERouletteColors;
+  amount: number;
+  avatar: string;
+  displayName: string;
+  currentLevel: LevelInfo;
+  isAnon: boolean;
+  xp: number;
+  role: string;
+}
+
+interface IRouletteRound {
+  id: number;
+  result: number | null;
+  wobble: number;
+  bets: Record<ERouletteColors, Record<string, IRouletteBet>>;
+  state: ERouletteStates;
+}
+interface RouletteStore {
+  round: IRouletteRound;
+  startingAt: number;
+  history: number[];
+  counts: Record<ERouletteColors, number>;
+  betAmount: number;
+  muted: boolean;
+  setBetAmount: (amount: number) => void;
+  placeBet: (color: ERouletteColors) => void;
+  setMuted: (muted: boolean) => void;
+  setHistory: (history: number[]) => void;
+  setCounts: (counts: Record<ERouletteColors, number>) => void;
+  setRound: (round: IRouletteRound) => void;
+  setStartingAt: (startingAt: number) => void;
+}
+
+export { ERouletteColors, ERouletteStates };
 export type {
   IBet,
+  IRouletteBet,
+  IRouletteRound,
   IRouletteRoundResponse,
   IRoundHashedInfo,
   IRoundPreparation,
+  RouletteStore,
 };
