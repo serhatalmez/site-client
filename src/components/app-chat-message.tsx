@@ -3,6 +3,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { ChatBattlesWrapper } from "@/components/app-chat-battles";
 // import { Button } from "@/components/Button";
 import { LevelArea } from "@/components/level-area";
 import { Modal } from "@/components/modal";
@@ -89,6 +90,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               className="inline-block"
             />
           );
+        }
+      }
+
+      if (part.includes("/battles/")) {
+        // find battle id
+        const battleId = part.split("/battles/")[1];
+        if (battleId) {
+          return <ChatBattlesWrapper key={index} battleId={battleId} />;
         }
       }
 
