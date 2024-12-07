@@ -8,10 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { logout, setUserSettings } from "@/features/user/domain";
 import { commafy } from "@/utils/commafy";
 
@@ -26,7 +26,11 @@ const Overview = () => {
     })),
   );
 
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
 
   useEffect(() => {
     if (me) {

@@ -22,10 +22,10 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./app-chat-emoji";
@@ -52,8 +52,11 @@ export function AppChat() {
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const mentionAddedRef = useRef(false);
-  const { toggleModal } = useModalContext();
-
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   // Scroll to bottom whenever messages change
   useEffect(() => {
     const scrollToBottom = () => {

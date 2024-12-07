@@ -1,15 +1,20 @@
 import Image from "next/image";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useProfileContext } from "@/contexts/ProfileContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
 const Verification: React.FC = () => {
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { getSumsubToken, kycStatus } = useProfileContext();
 
   let level = EKYCLevel.LEVEL_1;

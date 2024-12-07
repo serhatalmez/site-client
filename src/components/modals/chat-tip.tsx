@@ -10,14 +10,19 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import type { IMinUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
 
 const ChatTipModal = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const [isSearching, setIsSearching] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [amount, setAmount] = useState(0);

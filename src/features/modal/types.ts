@@ -1,11 +1,48 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { EModalType } from "@/contexts/ModalContext/constants";
+import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 import type { IMinUser } from "@/features/user/types";
 
-import type { IWalletMethods } from "../WalletContext/types";
+enum EModalType {
+  "CASE_SELECTOR" = "CASE_SELECTOR",
+  "REDEEM_AFFILIATE" = "REDEEM_AFFILIATE",
+  "KYC" = "KYC",
+  "PROFILE" = "PROFILE",
+  "ENABLE_TWO_FACTOR" = "ENABLE_TWO_FACTOR",
+  "VERIFY_TWO_FACTOR" = "VERIFY_TWO_FACTOR",
+  "OPEN_REWARD_CASE" = "OPEN_REWARD_CASE",
+  "TIP_USER" = "TIP_USER",
+  "BLOCK_USER" = "BLOCK_USER",
+  "CASHIER" = "CASHIER",
+  "CRYPTO" = "CRYPTO",
+  "SELFBAN" = "SELFBAN",
+  "MOBILECART" = "MOBILECART",
+  "CASE_INSPECTOR" = "CASE_INSPECTOR",
+  "SHARE_BATTLE" = "SHARE_BATTLE",
+  "INFO_BATTLE" = "INFO_BATTLE",
+  "OPEN_RANK_CASE" = "OPEN_RANK_CASE",
+  "MANUAL_WITHDRAW" = "MANUAL_WITHDRAW",
+  "COINFLIP_CREATE" = "COINFLIP_CREATE",
+  "INSPECT_REWARD_CASE" = "INSPECT_REWARD_CASE",
+  "EVENT" = "EVENT",
+  "VAULT" = "VAULT",
+  "CASE_BATTLES_INFO" = "CASE_BATTLES_INFO",
+  "CRASH_INFO" = "CRASH_INFO",
+  "ROULETTE_INFO" = "ROULETTE_INFO",
+  "COINFLIP_INFO" = "COINFLIP_INFO",
+  "PLINKO_INFO" = "PLINKO_INFO",
+  "CHAT_RULES_INFO" = "CHAT_RULES_INFO",
+  "TIP" = "TIP",
+  "LEADERBOARD_RULES" = "LEADERBOARD_RULES",
+  "RAFFLE_RULES" = "RAFFLE_RULES",
+  "KYC_INFO" = "KYC_INFO",
+  "VISITOR" = "VISITOR",
+  "XP_BREAKDOWN" = "XP_BREAKDOWN",
+}
 
-interface IModalData {
+type IModalData = {
+  [key in EModalType]: any;
+} & {
   [EModalType.REDEEM_AFFILIATE]: {
     code: string;
   };
@@ -67,46 +104,7 @@ interface IModalData {
     rank: string | null;
   };
   [EModalType.EVENT]?: EventData;
-  [EModalType.VAULT]: {
-    amount: string;
-  };
-  [EModalType.ROULETTE_INFO]: {
-    data: null;
-  };
-  [EModalType.CRASH_INFO]: {
-    data: null;
-  };
-  [EModalType.CASE_BATTLES_INFO]: {
-    data: null;
-  };
-  [EModalType.COINFLIP_INFO]: {
-    data: null;
-  };
-  [EModalType.PLINKO_INFO]: {
-    data: null;
-  };
-  [EModalType.CHAT_RULES_INFO]: {
-    data: null;
-  };
-  [EModalType.TIP]: {
-    data: null;
-  };
-  [EModalType.LEADERBOARD_RULES]: {
-    data: null;
-  };
-  [EModalType.RAFFLE_RULES]: {
-    data: null;
-  };
-  [EModalType.KYC_INFO]: {
-    data: null;
-  };
-  [EModalType.VISITOR]: {
-    data: null;
-  };
-  [EModalType.XP_BREAKDOWN]: {
-    data: null;
-  };
-}
+};
 
 interface EventData {
   title: string;
@@ -116,14 +114,15 @@ interface EventData {
   items: { [key: string]: string };
 }
 
-interface IModalContextProps {
+interface ModalStore {
   openedModals: Record<EModalType, boolean>;
   toggleModal: (
     name: EModalType,
     action?: "open" | "close",
     data?: any,
   ) => void;
-  data: IModalData;
+  data: Record<EModalType, any>;
+  setData: (name: EModalType, data: any) => void;
 }
 
-export type { EventData, IModalContextProps, IModalData };
+export { EModalType, type EventData, type IModalData, type ModalStore };

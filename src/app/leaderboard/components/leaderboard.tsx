@@ -10,8 +10,9 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 import LeaderboardTimer from "./leaderboard-timer";
 
@@ -50,7 +51,12 @@ const LeaderBoard = () => {
     fetchRaffleBoard();
     if (isTicketScreen) toggleTicketScreen();
   };
-  const { toggleModal } = useModalContext();
+
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
 
   return (
     <div className="flex w-full justify-center">

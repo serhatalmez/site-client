@@ -66,7 +66,6 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     onTipUser(tipAmount, message.user.id);
     setIsTipOpen(false);
   };
-  // const { toggleModal } = useModalContext();
 
   const allowedEmojis = emojis.map((emoji) => emoji.key);
 

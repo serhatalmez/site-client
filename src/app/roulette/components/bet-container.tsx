@@ -63,11 +63,11 @@ const BetContainer = () => {
   const getTextColorForColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
-        return "text-[#FBE5B6]";
+        return "text-[#000000]";
       case ERouletteColors.RED:
-        return "text-[#ABABAB]";
+        return "text-[#000000]";
       case ERouletteColors.BLACK:
-        return "text-[#404040]";
+        return "text-[#FFFFFF]";
     }
   };
 
@@ -111,26 +111,34 @@ const BetContainer = () => {
                   </div>
                 )}
 
-                <div className="flex items-center justify-center gap-4 text-base max-md:flex-col">
-                  <Image
-                    width={32}
-                    height={32}
-                    src={
-                      settings.eventMode === "xmas"
-                        ? `/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
-                        : `/assets/v2/roulette/${color.toLowerCase()}.svg`
-                    }
-                    alt={`${color} icon`}
-                  />
-                  <span>Place Bet</span>
-                </div>
-                <div
-                  className={twMerge(
-                    "rounded-md text-base font-bold max-md:font-normal",
-                    getTextColorForColor(color),
-                  )}
-                >
-                  Win x{rouletteColors[color].multiplier}
+                <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
+                  {/* Left section - Icon and Place Bet text */}
+                  <div className="flex w-[33%] items-center gap-4 pl-[13px] text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
+                    <Image
+                      width={32}
+                      height={32}
+                      src={
+                        settings.eventMode === "xmas"
+                          ? `/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
+                          : `/assets/v2/roulette/${color.toLowerCase()}.svg`
+                      }
+                      alt={`${color} icon`}
+                      className="max-md:mb-1"
+                    />
+                    <span className={getTextColorForColor(color)}>
+                      Place Bet
+                    </span>
+                  </div>
+
+                  {/* Right section - Win text */}
+                  <div
+                    className={twMerge(
+                      "w-[33%] pr-[13px] text-right text-base font-bold max-md:mt-2 max-md:w-auto max-md:pr-0 max-md:text-center max-md:font-normal",
+                      getTextColorForColor(color),
+                    )}
+                  >
+                    Win x{rouletteColors[color].multiplier}
+                  </div>
                 </div>
               </Button>
 

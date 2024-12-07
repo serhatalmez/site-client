@@ -2,17 +2,23 @@
 
 import Image from "next/image";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { getPriceColor } from "@/utils/price-to-color";
 
 const CaseInspector = () => {
-  const { openedModals, toggleModal, data } = useModalContext();
-
+  const { openedModals, toggleModal, data } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+      data: state.data,
+    })),
+  );
   return (
     <Modal
       isOpen={openedModals.CASE_INSPECTOR === true}

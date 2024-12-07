@@ -11,10 +11,10 @@ import { runBallAnimation } from "@/app/plinko/utils/run-ball-animation";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
 
@@ -33,9 +33,12 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const { toggleModal } = useModalContext();
-
-  const { fontFamily, playSound, isSiteLoading, tabsState, setTabsState } =
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
+  const { playSound, fontFamily, isSiteLoading, tabsState, setTabsState } =
     useAppStore(
       useShallow((state) => ({
         fontFamily: state.fontFamily,

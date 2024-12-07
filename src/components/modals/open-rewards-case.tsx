@@ -8,8 +8,6 @@ import ItemCard from "@/app/battles/components/item-card";
 import Spinner from "@/app/battles/components/spinner";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import type {
   IBattleUser,
@@ -18,6 +16,8 @@ import type {
   RankCaseResponse,
   SoloCase,
 } from "@/features/battles/types";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { getPriceColor } from "@/utils/price-to-color";
 
 // Constants
@@ -186,7 +186,13 @@ const OpenRewardCase = () => {
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
   };
 
-  const { openedModals, toggleModal, data } = useModalContext();
+  const { openedModals, toggleModal, data } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+      data: state.data,
+    })),
+  );
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
   const timeLeftRake = Math.max(0, Math.floor(rakebackTimerMS / 1000));

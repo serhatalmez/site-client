@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { CreationCase } from "@/app/battles/create/components/creation-case";
 import { Modal } from "@/components/modal";
@@ -16,9 +17,9 @@ import {
 } from "@/components/ui/select";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import type { ICase } from "@/features/battles/types";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const PRICE_RANGES = [
   "All",
@@ -37,8 +38,13 @@ const CaseSelector = () => {
   const [cases, setCases] = useState<ICase[]>([]);
 
   const { getCases, selectedCases, setSelectedCases } = useBattleContext();
-  const { openedModals, toggleModal } = useModalContext();
 
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const [nameFilter, setNameFilter] = useState("");
   const [minPrice, setMinPrice] = useState<number | null>(null);
   const [maxPrice, setMaxPrice] = useState<number | null>(null);

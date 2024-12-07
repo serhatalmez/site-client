@@ -14,8 +14,6 @@ import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useSocketContext } from "@/contexts/SocketContext";
 import { useAppStore } from "@/features/app/store";
 import { EBattlePlayerMode } from "@/features/battles/constants";
@@ -25,6 +23,8 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/price-to-color";
 
@@ -36,7 +36,11 @@ const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for golden spin
 
 const Battle = ({ id }: { id: string }) => {
   const { socket } = useSocketContext();
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { getServerTime } = useAppStore(
     useShallow((state) => ({ getServerTime: state.getServerTime })),
   );

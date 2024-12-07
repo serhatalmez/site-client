@@ -2,13 +2,20 @@
 
 import SumsubWebSdk from "@sumsub/websdk-react";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const KYC = () => {
-  const { openedModals, toggleModal, data } = useModalContext();
+  const { openedModals, toggleModal, data } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+      data: state.data,
+    })),
+  );
 
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">

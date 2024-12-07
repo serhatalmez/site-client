@@ -7,11 +7,11 @@ import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { settings } from "@/utils/settings";
 
 import HeaderHistoryTile from "./header-history-tile";
@@ -30,7 +30,11 @@ const Header = () => {
     ? [...history].reverse().slice(-5)
     : [...history].reverse();
 
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
 
   return (
     <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
@@ -68,7 +72,7 @@ const Header = () => {
               key={`count-${index}`}
               className={"bold flex items-center justify-center gap-1"}
             >
-              <span className="color-white text-sm">{counts[color]}</span>
+              <span className="text-sm text-white">{counts[color]}</span>
               <Image
                 width={12}
                 height={12}

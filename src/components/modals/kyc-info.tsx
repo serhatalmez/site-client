@@ -1,17 +1,23 @@
 "use client";
 import { UserCircle } from "lucide-react";
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { setKycInfo } from "@/features/profile/domain";
 import type { IKYCInfo } from "@/features/user/types";
 
 const KYCInfo = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const [formData, setFormData] = useState<IKYCInfo>({
     firstName: "",
     lastName: "",

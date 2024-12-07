@@ -3,17 +3,24 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const Crypto = () => {
-  const { openedModals, toggleModal, data } = useModalContext();
+  const { openedModals, toggleModal, data } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+      openedModals: state.openedModals,
+      data: state.data,
+    })),
+  );
   const { makeCryptoWithdraw, getEstimatedFee } = useWalletContext();
 
   const rate = data.CRYPTO?.method?.coinData?.coinPrice || 1;
