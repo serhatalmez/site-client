@@ -1,13 +1,18 @@
 import { Info, Rocket, Shield, Target, TrendingUp, Zap } from "lucide-react";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const CrashInfoModal = () => {
-  const { openedModals, toggleModal } = useModalContext();
-
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const gameInfo = {
     title: "Crash Game",
     description:

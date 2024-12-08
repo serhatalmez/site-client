@@ -1,10 +1,15 @@
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 const Safety: React.FC = () => {
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   return (
     <div className="mb-12 box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
       <div className="flex w-full items-center justify-between">

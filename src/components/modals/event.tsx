@@ -8,12 +8,13 @@ import {
 import { ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 import { SnowEffect } from "./event-snow";
 const EventTimer = ({ endDate }: { endDate: string }) => {
@@ -97,7 +98,13 @@ const CustomAccordionTrigger = React.forwardRef<
 CustomAccordionTrigger.displayName = "CustomAccordionTrigger";
 
 const Event = () => {
-  const { openedModals, toggleModal, data } = useModalContext();
+  const { openedModals, toggleModal, data } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+      data: state.data,
+    })),
+  );
   const eventData = data?.EVENT;
   const router = useRouter();
 

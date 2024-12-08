@@ -14,12 +14,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const SelfBan = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { selfBan } = useAppStore(
     useShallow((state) => ({
       selfBan: state.selfBan,

@@ -12,10 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -54,8 +54,11 @@ const Market = () => {
   const debouncedSearchTerm = useDebounce(nameFilter, 300);
 
   const [priceRange, setPriceRange] = useState<string>("All");
-  const { openedModals, toggleModal } = useModalContext();
-
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const handlePriceRange = (range: string) => {

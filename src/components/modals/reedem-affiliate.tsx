@@ -10,13 +10,19 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import type { IReedemCodeForm } from "@/features/user/types";
 
 const RedeemAffiliate = () => {
-  const { openedModals, toggleModal, data } = useModalContext();
+  const { openedModals, toggleModal, data } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+      data: state.data,
+    })),
+  );
   const { useAffiliate } = useAppStore(
     useShallow((state) => ({
       useAffiliate: state.useAffiliate,

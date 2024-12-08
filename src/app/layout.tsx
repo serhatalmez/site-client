@@ -17,7 +17,6 @@ import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
 import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
-import { ModalContextProvider } from "@/contexts/ModalContext/ModalContext";
 import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
 import { ProfileContextProvider } from "@/contexts/ProfileContext";
 import { RainContextProvider } from "@/contexts/RainContext/RainContext";
@@ -76,47 +75,45 @@ export default function RootLayout({
               <RewardContextProvider>
                 <WalletContextProvider>
                   <VaultContextProvider>
-                    <ModalContextProvider>
-                      <LeaderboardContextProvider>
-                        <ProfileContextProvider>
-                          <body
-                            className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
-                            data-mode="dark"
-                          >
-                            <SiteLoader />
-                            <div className="max-w-screen flex">
-                              <Vault />
-                              <AppSidebar />
-                              <Visitor />
+                    <LeaderboardContextProvider>
+                      <ProfileContextProvider>
+                        <body
+                          className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
+                          data-mode="dark"
+                        >
+                          <SiteLoader />
+                          <div className="max-w-screen flex">
+                            <Vault />
+                            <AppSidebar />
+                            <Visitor />
 
-                              <main className="relative flex size-full min-h-screen flex-col overflow-x-hidden">
-                                <div className="absolute top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                                  <KYCInfo />
-                                  <Header />
+                            <main className="relative flex size-full min-h-screen flex-col overflow-x-hidden">
+                              <div className="absolute top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                                <KYCInfo />
+                                <Header />
+                              </div>
+                              <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
+                                <div className="flex w-full flex-col items-center">
+                                  <Suspense fallback={<div>Loading...</div>}>
+                                    <PageWrapper>{children}</PageWrapper>
+                                  </Suspense>
+                                  <Footer />
                                 </div>
-                                <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
-                                  <div className="flex w-full flex-col items-center">
-                                    <Suspense fallback={<div>Loading...</div>}>
-                                      <PageWrapper>{children}</PageWrapper>
-                                    </Suspense>
-                                    <Footer />
-                                  </div>
-                                </div>
-                                <Toaster />
-                              </main>
-                              <ChatContextProvider>
-                                <RainContextProvider>
-                                  <ChatRulesModal />
-                                  <ChatTipModal />
-                                  <ChatTipModal />
-                                  <AppChat />
-                                </RainContextProvider>
-                              </ChatContextProvider>
-                            </div>
-                          </body>
-                        </ProfileContextProvider>
-                      </LeaderboardContextProvider>
-                    </ModalContextProvider>
+                              </div>
+                              <Toaster />
+                            </main>
+                            <ChatContextProvider>
+                              <RainContextProvider>
+                                <ChatRulesModal />
+                                <ChatTipModal />
+                                <ChatTipModal />
+                                <AppChat />
+                              </RainContextProvider>
+                            </ChatContextProvider>
+                          </div>
+                        </body>
+                      </ProfileContextProvider>
+                    </LeaderboardContextProvider>
                   </VaultContextProvider>
                 </WalletContextProvider>
               </RewardContextProvider>

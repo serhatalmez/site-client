@@ -1,17 +1,23 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useVaultContext } from "@/contexts/VaultContext/VaultContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const Vault = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { balance, vault, depositVault, withdrawVault, lockVault, fetchVault } =
     useVaultContext();
   const [amount, setAmount] = useState("20");

@@ -5,16 +5,21 @@ import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { commafy } from "@/utils/commafy";
 
 const Header = () => {
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
-  const { toggleModal } = useModalContext();
+
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { activeCoinflips } = useCoinflipContext();
 
   return (

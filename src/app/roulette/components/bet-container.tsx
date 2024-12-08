@@ -63,11 +63,11 @@ const BetContainer = () => {
   const getTextColorForColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
-        return "text-[#FBE5B6]";
+        return "text-[#000000]";
       case ERouletteColors.RED:
-        return "text-[#ABABAB]";
+        return "text-[#000000]";
       case ERouletteColors.BLACK:
-        return "text-[#404040]";
+        return "text-[#FFFFFF]";
     }
   };
 
@@ -84,7 +84,7 @@ const BetContainer = () => {
             >
               <Button
                 onClick={() => placeBet(color)}
-                className="relative z-0 h-[60px] w-full max-md:h-[140px] md:w-full"
+                className="relative z-0 flex h-[60px] w-full items-center justify-between rounded-md px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full"
                 variant={color.toLowerCase() as "gold"}
                 {...(round.state !== ERouletteStates.PREPARATION ||
                 !betAmount ||
@@ -125,7 +125,9 @@ const BetContainer = () => {
                       alt={`${color} icon`}
                       className="max-md:mb-1"
                     />
-                    <span>Place Bet</span>
+                    <span className={getTextColorForColor(color)}>
+                      Place Bet
+                    </span>
                   </div>
 
                   {/* Right section - Win text */}

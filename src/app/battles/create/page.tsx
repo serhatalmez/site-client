@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { CreationCase } from "@/app/battles/create/components/creation-case";
 import PlusIcon from "@/assets/icons/plus.svg";
@@ -16,8 +17,6 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useBattleContext } from "@/contexts/BattleContext/BattleContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import {
   BattleModeIcons,
   BattleModeTexts,
@@ -27,6 +26,8 @@ import {
 } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import type { ICase } from "@/features/battles/types";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const CreateBattle = () => {
   const router = useRouter();
@@ -43,8 +44,11 @@ const CreateBattle = () => {
     setIsPrivate,
   } = useBattleContext();
 
-  const { toggleModal } = useModalContext();
-
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [totalRounds, setTotalRounds] = useState(0);
   const [totalCost, setTotalCost] = useState(0);

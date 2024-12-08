@@ -9,17 +9,22 @@ import { BetInput } from "@/components/bet-input";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide } from "@/features/coinflip/constants";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const CoinflipCreate = () => {
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { amount, setAmount, side, setSide, placeBet } = useCoinflipContext();
 
   return (

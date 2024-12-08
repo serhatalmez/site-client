@@ -16,10 +16,10 @@ import InfoDivider from "@/app/rewards/components/info-diveder";
 import ProgressBar from "@/app/rewards/components/progress-bar";
 import RakebackSection from "@/app/rewards/components/rake-case";
 import RankLevels from "@/app/rewards/components/rank-levels";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
@@ -33,7 +33,12 @@ const Rewards = () => {
     fetchAllTimeWins,
   } = useRewardContext();
 
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
+
   const rankInitialized = useRef(false);
 
   const levels = [

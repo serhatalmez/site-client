@@ -3,14 +3,19 @@ import { Checkbox } from "@headlessui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { UserCircle } from "lucide-react";
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useProfileContext } from "@/contexts/ProfileContext";
-
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 const Visitor = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { setAgreedToTerms } = useProfileContext();
   const [agreedToTermsCheck, setAgreedToTermsCheck] = useState(false);
   const [confirmedAge, setConfirmedAge] = useState(false);

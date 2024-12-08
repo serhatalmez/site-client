@@ -22,9 +22,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 import { KYC } from "./modals/kyc";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
@@ -91,7 +91,11 @@ export function AppSidebar() {
       setTabsState: state.setTabsState,
     })),
   );
-  const { toggleModal } = useModalContext();
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
   const pathname = usePathname();
 
   const handleActiveView = (view: string) => {

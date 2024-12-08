@@ -3,13 +3,14 @@
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import type { IXPBreakdownItem, LevelInfo } from "@/constants/level";
 import { levelData } from "@/constants/level";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 
 const TableHeader = ({ levelNumber }: { levelNumber: number }) => (
   <div className="flex h-16 w-28 flex-col items-center justify-center rounded-md bg-gold-main text-[8px] text-black sm:text-[10px] md:text-xs lg:text-sm">
@@ -69,7 +70,12 @@ const RankCell = ({
 );
 
 const XPBreakdown = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const [data, setData] = React.useState<IXPBreakdownItem[]>([]);
   const [currentPage, setCurrentPage] = React.useState(0);
   const levelsPerPage = 5;

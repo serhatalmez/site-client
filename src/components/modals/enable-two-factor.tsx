@@ -7,13 +7,18 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { OTPInput } from "@/components/otp-input";
 import { Button } from "@/components/ui/button";
-import { EModalType } from "@/contexts/ModalContext/constants";
-import { useModalContext } from "@/contexts/ModalContext/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import type { IEnableTwoFactor } from "@/features/user/types";
 
 const EnableTwoFactor = () => {
-  const { openedModals, toggleModal } = useModalContext();
+  const { openedModals, toggleModal } = useModalStore(
+    useShallow((state) => ({
+      openedModals: state.openedModals,
+      toggleModal: state.toggleModal,
+    })),
+  );
   const { enableTwoFactor, verifyTwoFactor } = useAppStore(
     useShallow((state) => ({
       enableTwoFactor: state.enableTwoFactor,

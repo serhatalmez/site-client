@@ -2,15 +2,16 @@
 "use client";
 
 import Image from "next/image";
+import { useShallow } from "zustand/react/shallow";
 
 import MinusIcon from "@/assets/icons/minus.svg";
 import PlusIcon from "@/assets/icons/plus.svg";
 import XIcon from "@/assets/icons/x.svg";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useModalContext } from "@/contexts/ModalContext";
-import { EModalType } from "@/contexts/ModalContext/constants";
 import type { ICase } from "@/features/battles/types";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
 import { commafy } from "@/utils/commafy";
 
 const CreationCase = ({
@@ -21,7 +22,12 @@ const CreationCase = ({
   _case,
 }: ICreationCaseProps) => {
   amount = amount || 0;
-  const { toggleModal } = useModalContext();
+
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
 
   const handleInspector = () => {
     toggleModal(EModalType.CASE_INSPECTOR, "open", {
