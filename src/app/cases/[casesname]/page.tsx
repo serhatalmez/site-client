@@ -17,13 +17,13 @@ import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
 
 const CaseDetailPage = () => {
-  const { me, playSound } = useAppStore(
+  const { playSound } = useAppStore(
     useShallow((state) => ({ me: state.me, playSound: state.playSound })),
   );
 
   const router = useRouter();
   const params = useParams();
-  const { allCases, getCases, openSoloCase } = useBattleContext();
+  const { allCases, getCases, openSoloCase, openDemoCase } = useBattleContext();
   const [selectedNumber, setSelectedNumber] = useState(1);
   const [state, setState] = useState<"PREPARING" | "SPINNING" | "COMPLETED">(
     "PREPARING",
@@ -128,16 +128,36 @@ const CaseDetailPage = () => {
     setState("SPINNING");
   };
 
-  const handleDemoSpin = () => {
-    const demoDrop = Array(selectedNumber)
-      .fill([])
-      .map(() => {
-        const randomItem =
-          caseData?.skins[Math.floor(Math.random() * caseData.skins.length)];
-        return randomItem ? [randomItem] : [];
-      });
+  const handleDemoSpin = async () => {
+    if (!caseData?.id) return;
 
-    setDrops(demoDrop);
+    const res = await openDemoCase(caseData.id, selectedNumber);
+    if (!res?.data) return;
+
+    const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
+      (result) => {
+        const wonItem = result.items[0];
+        const matchedSkin = caseData.skins.find(
+          (skin) => skin.id === wonItem.id,
+        );
+
+        const finalItem: ICaseSkin = {
+          ...(matchedSkin || {}),
+          id: wonItem.id,
+          name: wonItem.name,
+          price: wonItem.price,
+          imageUrl: wonItem.imageUrl,
+          ticketStart: wonItem.ticketStart,
+          ticketEnd: wonItem.ticketEnd,
+          odds: matchedSkin?.odds || 0,
+          rarity: matchedSkin?.rarity || "consumer",
+          color: matchedSkin?.color,
+        };
+        return [finalItem];
+      },
+    );
+
+    setDrops(newDrops);
     setCurrentRound(0);
     setState("SPINNING");
   };
@@ -182,7 +202,6 @@ const CaseDetailPage = () => {
   };
 
   const shouldShowSidebarDrops = selectedNumber > 2 && !isMobile;
-  const shouldShowBottomDrops = selectedNumber <= 2 || !isMobile;
 
   return (
     <div className="w-full">

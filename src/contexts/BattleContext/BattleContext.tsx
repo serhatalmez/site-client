@@ -14,6 +14,7 @@ import {
   getBattleWithId,
   getCases as getCasesDomain,
   joinBattle as joinBattleDomain,
+  openDemoCaseDomain,
   openSoloCaseDomain,
 } from "@/features/battles/domain";
 import type { ICase, ICreateBattleCase } from "@/features/battles/types";
@@ -96,6 +97,12 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
     return res;
   };
 
+  const openDemoCase = async (id: number, amount: number) => {
+    const res = await openDemoCaseDomain(id, amount);
+
+    return res;
+  };
+
   return (
     <BattleContext.Provider
       value={{
@@ -115,6 +122,7 @@ const BattleContextProvider = ({ children }: { children: React.ReactNode }) => {
         setIsPrivate,
         allCases,
         openSoloCase,
+        openDemoCase,
       }}
     >
       {children}
