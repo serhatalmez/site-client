@@ -23,7 +23,6 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
       role="button"
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && handleInspector()}
-      style={{ transformStyle: "preserve-3d" }}
     >
       {showSnow && (
         <Image

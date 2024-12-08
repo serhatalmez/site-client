@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import "@/app/battles/components/mask-image.css";
-
 import { motion, useAnimate, useMotionValue } from "framer-motion";
 // import "@/app/battles/components/Game/Game.scss";
 import Image from "next/image";
@@ -41,7 +39,10 @@ const Game = ({
   tieTeamsIndexes,
   winningTeam,
 }: IGameProps) => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { me, playSound } = useAppStore(
+    useShallow((state) => ({ me: state.me, playSound: state.playSound })),
+  );
+
   const {
     getCases,
     setSelectedCases,
@@ -188,6 +189,15 @@ const Game = ({
     }
   }, [tieBreaker]);
 
+  const useGoldSpinSoundSeat = useMemo(() => {
+    if (!userItems || !currentCrate.price) return;
+    const goldSpinSeat = userItems.findIndex(
+      (item) => item.price >= currentCrate.price * 3,
+    );
+
+    return goldSpinSeat;
+  }, [currentCrate, userItems]);
+
   return (
     <div
       className={twMerge(
@@ -289,6 +299,8 @@ const Game = ({
                     user.seat === 3 &&
                     "order-3 max-md:order-3",
                 )}
+                playSound={playSound}
+                goldSpinSoundSeat={useGoldSpinSoundSeat}
               />
             </React.Fragment>
           );
@@ -312,17 +324,17 @@ const Game = ({
           </div>
         </div>
       )}
-      {useRoundElapsedTime.timeUntilNextRound <=
+      {/* {useRoundElapsedTime.timeUntilNextRound <=
         useRoundElapsedTime.currentRoundDuration - 1000 &&
         !useIsEnded &&
         currentRound > 0 && (
-          <div className="absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm">
+          <div className="absolute z-10 flex items-center justify-center rounded-md size-full bg-dark-secondary/60 backdrop-blur-sm">
             <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
               <span>Next round in:</span>
               <span className="tabular-nums">{countdown.toFixed(2)}s</span>
             </div>
           </div>
-        )}
+        )} */}
     </div>
   );
 };

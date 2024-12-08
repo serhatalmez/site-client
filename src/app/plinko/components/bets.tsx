@@ -25,7 +25,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
     usePlinkoContext();
 
   const { isSiteLoading } = useAppStore(
-    useShallow((state) => ({ me: state.isSiteLoading })),
+    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
   return (

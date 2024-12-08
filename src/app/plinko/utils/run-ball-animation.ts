@@ -2,9 +2,9 @@ import * as Matter from "matter-js";
 
 import { lightUpPeg } from "@/app/plinko/utils/light-up-peg";
 import { movePayoutDown } from "@/app/plinko/utils/move-payout-down";
-import type { Sounds } from "@/contexts/AppContext/constants";
 import { claimPayout } from "@/features/plinko/domain";
 import type { IBetResponse, IRoundResponse } from "@/features/plinko/types";
+import { SOUND_KEYS } from "@/features/sound/type";
 
 const generateRandomColorWithOpacity = () => {
   const hue = Math.floor(Math.random() * 360);
@@ -26,7 +26,7 @@ const runBallAnimation = async (
   horizontalFriction: number,
   verticalFriction: number,
   engine: Matter.Engine,
-  playSound: (sound: keyof typeof Sounds) => void,
+  playSound: (sound: keyof typeof SOUND_KEYS) => void,
   updateUserHistory: (multiplier: number) => void,
   updateHistory: (round: IRoundResponse) => void,
   bet?: IBetResponse,
@@ -131,7 +131,7 @@ const runBallAnimation = async (
         movePayoutDown(payout, rows * pegSpacing + pegSpacing);
 
         if (isBallMine) {
-          playSound("PLINKO_PAYOUT");
+          playSound(SOUND_KEYS.PLINKO_PAYOUT);
 
           updateUserHistory(bet?.ticket.multiplier as number);
 

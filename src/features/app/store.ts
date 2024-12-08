@@ -1,7 +1,16 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import {
+  affiliateUse,
+  enableTwoFactor as enable2FA,
+  selfBan,
+  verifyTwoFactor as verify2FA,
+} from "@/features/user/domain";
+
+import { soundManager } from "../sound/sound-manager";
 import type { AppStore } from "./types";
+
 const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
   persist(
     (set, get) => ({
@@ -10,6 +19,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       volume: 0.5,
       fontFamily: "",
       isMobile: false,
+      isTwoFactorEnabled: false,
       tabsState: {
         chat: true,
         sidebar: true,
@@ -25,6 +35,32 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       },
       setTabsState: (tab, tabsState) =>
         set({ tabsState: { ...get().tabsState, [tab]: tabsState } }),
+      setVolume: (volume: number) => {
+        soundManager.setGlobalVolume(volume);
+        set({ volume });
+      },
+      playSound: (sound) => {
+        soundManager.play(sound);
+      },
+      enableTwoFactor: async () => {
+        const response = await enable2FA();
+        return response.data;
+      },
+      verifyTwoFactor: async (code: string) => {
+        const response = await verify2FA(code);
+        if (response.success) {
+          set({ isTwoFactorEnabled: true });
+        }
+        return response.success;
+      },
+      useAffiliate: async (code: string) => {
+        const response = await affiliateUse(code);
+        return response;
+      },
+      selfBan: async (duration: number) => {
+        const response = await selfBan(duration);
+        return response.data;
+      },
     }),
     {
       name: "app-store",
@@ -32,9 +68,12 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       partialize: (state) => ({
         volume: state.volume,
         tabsState: state.tabsState,
+        isTwoFactorEnabled: state.isTwoFactorEnabled,
       }),
     },
   ),
 );
+
+soundManager.setGlobalVolume(useAppStore.getState().volume);
 
 export { useAppStore };

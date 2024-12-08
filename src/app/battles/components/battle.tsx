@@ -42,7 +42,9 @@ const Battle = ({ id }: { id: string }) => {
     })),
   );
   const { getServerTime } = useAppStore(
-    useShallow((state) => ({ getServerTime: state.getServerTime })),
+    useShallow((state) => ({
+      getServerTime: state.getServerTime,
+    })),
   );
 
   const [battle, setBattle] = useState<ICaseBattle | null>(null);

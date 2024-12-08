@@ -1,6 +1,22 @@
-import type { ClosableTabs } from "@/contexts/AppContext/types";
+import type { APIResponse } from "@/types/api";
+import type { LevelInfo } from "@/types/level";
 
-import type { IUser } from "../user/types";
+import type { SOUND_KEYS } from "../sound/type";
+import type { IEnableTwoFactor, IUser } from "../user/types";
+
+type ClosableTabs = "chat" | "sidebar" | "plinkoHistory";
+
+interface INewBalance {
+  balance: number;
+  isWin: boolean;
+}
+
+interface INewXp {
+  xp: number;
+  currentLevel: LevelInfo;
+  nextLevel: LevelInfo;
+  levelProgress: number;
+}
 
 interface ServerTime {
   serverTime: number;
@@ -17,6 +33,13 @@ interface AppStore {
   serverTime: ServerTime;
   getServerTime: () => number;
   setTabsState: (tab: ClosableTabs, state: boolean) => void;
+  setVolume: (volume: number) => void;
+  playSound: (sound: keyof typeof SOUND_KEYS) => void;
+  isTwoFactorEnabled: boolean;
+  enableTwoFactor: () => Promise<IEnableTwoFactor | null>;
+  verifyTwoFactor: (code: string) => Promise<boolean>;
+  useAffiliate: (code: string) => Promise<APIResponse<boolean>>;
+  selfBan: (duration: number) => Promise<APIResponse<boolean>>;
 }
 
-export type { AppStore };
+export type { AppStore, INewBalance, INewXp, ServerTime };

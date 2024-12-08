@@ -17,15 +17,12 @@ const VolumeSlider = ({
   sliderClassName?: string;
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
-  const { volume } = useAppStore(
+  const { volume, setVolume } = useAppStore(
     useShallow((state) => ({
       volume: state.volume,
+      setVolume: state.setVolume,
     })),
   );
-
-  const setVolume = (volume: number) => {
-    useAppStore.setState({ volume });
-  };
 
   return (
     <>

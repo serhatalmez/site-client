@@ -174,7 +174,7 @@ input[type="number"] {
   background-image: url("/assets/v2/battle/gold-spin-transition.webp");
   background-repeat: no-repeat;
   background-size: 1400px 1400px;
-  animation: gold-transition 2.5s steps(1);
+  animation: gold-transition 3.7s steps(1);
 }
 
 @keyframes gold-transition {

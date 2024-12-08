@@ -1,3 +1,5 @@
+import "@/app/battles/components/battle.css";
+
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
