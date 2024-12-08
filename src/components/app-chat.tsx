@@ -100,6 +100,7 @@ export function AppChat() {
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === "Enter" && inputContent.trim()) {
+      event.preventDefault();
       handleSendMessage();
       mentionAddedRef.current = false;
     }
