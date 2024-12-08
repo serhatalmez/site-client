@@ -29,6 +29,15 @@ const openSoloCase = async (caseId: number, amount: number) => {
   ).data;
 };
 
+const openDemoCase = async (caseId: number, amount: number) => {
+  return (
+    await api.post<APIResponse<ICaseSkin[]>>(`/cases/open-demo`, {
+      caseId,
+      amount,
+    })
+  ).data;
+};
+
 const createBattle = async (
   cases: ICreateBattleCase[],
   playerMode: EBattlePlayerMode,
@@ -76,5 +85,6 @@ export {
   getBattleWithId,
   getCases,
   joinBattle,
+  openDemoCase as openDemoCaseDomain,
   openSoloCase as openSoloCaseDomain,
 };

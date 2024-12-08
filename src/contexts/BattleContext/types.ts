@@ -40,6 +40,10 @@ interface IBattleContextProps {
     id: number,
     amount: number,
   ) => Promise<APIResponse<ICaseSkin[]>>;
+  openDemoCase: (
+    id: number,
+    amount: number,
+  ) => Promise<APIResponse<ICaseSkin[]>>;
 }
 
 export type { IBattleContextProps };
