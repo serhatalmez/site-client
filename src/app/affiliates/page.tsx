@@ -8,6 +8,7 @@ import { useShallow } from "zustand/react/shallow";
 import { Overview } from "@/app/affiliates/components/overview";
 import { Referrals } from "@/app/affiliates/components/referrals";
 import { TierList, Tiers } from "@/app/affiliates/components/tiers";
+import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import {
@@ -18,48 +19,30 @@ import { useAppStore } from "@/features/app/store";
 
 const AffiliatesPage = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const { selectedTab, setSelectedTab } = useAffiliatesContext();
 
   return (
-    <div className="relative flex w-full items-center justify-center py-8">
+    <div className="relative flex w-full items-center justify-center py-4">
       <div className="main-padding w-full">
         {me ? (
-          <div className="relative flex w-full flex-col gap-4">
-            <div className="relative flex w-full gap-2 rounded-md border border-gray-secondary bg-gray-main p-1 text-white lg:w-fit">
-              <Button
-                className="w-full gap-1.5 lg:w-32"
-                onClick={() => setSelectedTab("overview")}
-                variant={selectedTab === "overview" ? "default" : "ghost"}
-                size={"sm"}
-              >
-                <Icons.Eye />
-                Overview
-              </Button>
-              <Button
-                className="w-full gap-1.5 lg:w-32"
-                onClick={() => setSelectedTab("tiers")}
-                variant={selectedTab === "tiers" ? "default" : "ghost"}
-                size={"sm"}
-              >
-                <Icons.Rank />
-                Tiers
-              </Button>
-              <Button
-                className="w-full gap-1.5 lg:w-32"
-                onClick={() => setSelectedTab("referrals")}
-                variant={selectedTab === "referrals" ? "default" : "ghost"}
-                size={"sm"}
-              >
-                <Icons.Users />
-                Referrals
-              </Button>
-            </div>
-            <div className="w-full">
-              {selectedTab === "overview" && <Overview />}
-              {selectedTab === "tiers" && <Tiers />}
-              {selectedTab === "referrals" && <Referrals />}
-            </div>
-          </div>
+          <Tabs
+            tabs={[
+              {
+                name: "Overview",
+                icon: <Icons.Eye />,
+                content: <Overview />,
+              },
+              {
+                name: "Tiers",
+                icon: <Icons.Rank />,
+                content: <Tiers />,
+              },
+              {
+                name: "Referrals",
+                icon: <Icons.Users />,
+                content: <Referrals />,
+              },
+            ]}
+          />
         ) : (
           <div className="flex size-full justify-center py-4">
             <div className="main-padding flex w-full flex-col gap-5">

@@ -280,6 +280,7 @@ const CreateBattle = () => {
                   key={option.toString()}
                   onClick={() => setSelectedVersus(option)}
                   variant="secondary"
+                  size={"sm"}
                   className={twMerge(
                     "w-full xl:w-24",
                     selectedVersus !== option
@@ -312,6 +313,7 @@ const CreateBattle = () => {
                         ? "bg-gray-secondary/50"
                         : "text-white",
                     )}
+                    size={"sm"}
                   >
                     <Icon className="size-4" />
                     {BattleModeTexts[option]}
@@ -333,13 +335,6 @@ const CreateBattle = () => {
                 variant="private"
                 className="flex items-center text-white"
               >
-                <Image
-                  src="/assets/v2/battle/golden_spin.webp"
-                  width={20}
-                  height={20}
-                  alt="Golden Spin"
-                  className="mt-0.5"
-                />
                 <span>Gold spin</span>
               </Label>
               <Switch checked={goldenSpin} onCheckedChange={handleGoldenSpin} />

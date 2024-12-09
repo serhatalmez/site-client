@@ -11,8 +11,7 @@ const labelVariants = cva(
   {
     variants: {
       variant: {
-        private:
-          "rounded border border-gray-17 bg-gray-secondary px-2 py-1 text-sm",
+        private: "",
       },
     },
   },

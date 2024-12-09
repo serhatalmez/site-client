@@ -26,7 +26,6 @@ const AffiliatesContextProvider = ({
 
   const [affiliate, setAffiliate] = useState<IAffiliate | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedTab, setSelectedTab] = useState("overview");
   const [start, setStart] = useState("2020-1-1");
   const [end, setEnd] = useState("2100-1-1");
 
@@ -64,8 +63,6 @@ const AffiliatesContextProvider = ({
         loading,
         changeAffiliateCode,
         claimAffiliate,
-        selectedTab,
-        setSelectedTab,
         getReferrals,
         start,
         setStart,
