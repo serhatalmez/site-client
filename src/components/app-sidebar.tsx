@@ -249,7 +249,7 @@ export function AppSidebar() {
                         endDate: leaderboardEndDate,
                         items: {
                           Prize:
-                            "Win a share of $10,000 in the weekly leaderboard.",
+                            "Win a share of 10,000 gold in the weekly leaderboard.",
                           Rules: "You must be KYC verified to participate.",
                         },
                         link: "/leaderboard",
@@ -261,7 +261,8 @@ export function AppSidebar() {
                         description: "Bet and win tickets to the raffle",
                         endDate: raffleEndDate,
                         items: {
-                          Prize: "Win a share of $10,000 in the weekly raffle.",
+                          Prize:
+                            "Win a share of 2,000 gold in the weekly raffle.",
                           Rules: "You must be KYC verified to participate.",
                         },
                         link: "/leaderboard",

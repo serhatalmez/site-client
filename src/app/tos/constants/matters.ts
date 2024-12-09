@@ -253,7 +253,6 @@ const tosMatters = [
       <br /><br />
       <strong>Legal Use</strong><br />
       Members agree not to utilize CSGOLD.bet or any of its services in any way that is illegal or breaches this Agreement.
-
       <strong>Forbidden Activities</strong><br />
       Members are expressly forbidden from engaging in the following:
       <ul>
@@ -271,14 +270,12 @@ const tosMatters = [
         <li>• Interfering with the management of a contest or attempting to disrupt the software, security
         protocols, or any related systems of a contest. </li>
       </ul>
-
       Forbidden behavior and misuse encompass, but are not limited to, the systematic exploitation of
       rewards in a manner inconsistent with their intended use. This includes actions such as
       accumulating free rewards in an unauthorized manner.
       <br /><br />
       Utilizing CSGOLD.bet in a manner that is abusive, deviating from its intended purpose, not in
       alignment with CSGOLD.bet's policies and guidelines, or contrary to any relevant laws.
-
       <strong>Consequences of Breaching the Guidelines</strong><br />
       Breaching any part of these guidelines may lead to
       the suspension or termination of a member's account and could result in legal proceedings if
@@ -752,5 +749,4 @@ const tosMatters = [
     `,
   },
 ];
-
 export { tosMatters };

@@ -126,7 +126,7 @@ const LeaderBoard = () => {
                   variant={isRaffle ? "gold" : "default"}
                   className="h-7"
                 >
-                  Raffle Prizes
+                  Show last raffle
                 </Button>
                 <Button
                   onClick={() => toggleModal(EModalType.RAFFLE_RULES, "open")}

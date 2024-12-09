@@ -198,7 +198,7 @@ const OtherEntriesRaffle = () => {
   ) as LeaderboardRaffleEntry[];
 
   const placeholders: LeaderboardRaffleEntry[] = new Array(
-    isMobile ? 20 : 17 - entries.length,
+    isMobile ? 7 : 4 - entries.length,
   )
     .fill(null)
     .map(() => ({
