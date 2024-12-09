@@ -370,7 +370,6 @@ const tosMatters = [
       <br /><br />
       Please direct your written communication to our copyright agent via both email and regular mail to:
       <br />
-      • Mailing address: 6 Fern Road, Sandyford Business Park, Dublin, D18 FP98, Ireland.
       • Mailing address: Kalymnou 1, 6037, Larnaca, Cyprus.
       <br />
       • Email address: support@csgold.bet.
@@ -453,7 +452,6 @@ const tosMatters = [
     title: "Governing Law; Disputes",
     explanation: `
       Any questions regarding the creation, validity, implementation, and interpretation of these Terms
-      will be regulated by and interpreted and enforced in line with the laws of Ireland.
       will be regulated by and interpreted and enforced in line with the laws of Cyprus.
     `,
   },
@@ -575,12 +573,10 @@ const tosMatters = [
   {
     title: "Disputes",
     explanation: `
-      In any disagreement arising between Make It Entertainment Limited and you, both parties will
       In any disagreement arising between Opuline LTD and you, both parties will
       strive to amicably resolve the dispute in good faith within a reasonable timeframe. If CSGOLD.bet
       and you fail to find a mutually agreeable solution within a reasonable period (not less than 30 days
       from the start of the amicable dispute resolution process), either party may seek legal resolution in
-      the competent courts located in Ireland, which will have exclusive jurisdiction over such disputes.
       the competent courts located in Cyprus, which will have exclusive jurisdiction over such disputes.
     `,
   },
@@ -599,7 +595,6 @@ const tosMatters = [
       <br /><br />
       If an amicable resolution is not achieved, you agree that all disputes will be settled through
       arbitration. Nonetheless, CSGOLD.bet retains the right to seek injunctive or equitable relief in the
-      state and federal courts of Ireland and any other court with jurisdiction over the parties. Seeking
       state and federal courts of Cyprus and any other court with jurisdiction over the parties. Seeking
       such injunctive or equitable relief by CSGOLD.bet does not waive its right to pursue monetary
       damages.
@@ -615,8 +610,6 @@ const tosMatters = [
       successor's Arbitration Rules and Procedures. If JAMS is unable or unwilling to set a hearing date
       within fourteen (14) days of filing a "Demand for Arbitration," then either party can choose to have
       the arbitration administered by the American Arbitration Association (“AAA”) or another mutually
-      agreeable arbitration service. Should an in-person hearing be necessary, it will occur in Ireland.
-      Ireland's federal or state law applicable to these Terms of Service will also apply during arbitration.
       agreeable arbitration service. Should an in-person hearing be necessary, it will occur in Cyprus.
       Cyprus's federal or state law applicable to these Terms of Service will also apply during arbitration.
       Disputes will be arbitrated individually and not consolidated with any other proceedings involving
