@@ -253,7 +253,6 @@ const tosMatters = [
       <br /><br />
       <strong>Legal Use</strong><br />
       Members agree not to utilize CSGOLD.bet or any of its services in any way that is illegal or breaches this Agreement.
-
       <strong>Forbidden Activities</strong><br />
       Members are expressly forbidden from engaging in the following:
       <ul>
@@ -271,14 +270,12 @@ const tosMatters = [
         <li>• Interfering with the management of a contest or attempting to disrupt the software, security
         protocols, or any related systems of a contest. </li>
       </ul>
-
       Forbidden behavior and misuse encompass, but are not limited to, the systematic exploitation of
       rewards in a manner inconsistent with their intended use. This includes actions such as
       accumulating free rewards in an unauthorized manner.
       <br /><br />
       Utilizing CSGOLD.bet in a manner that is abusive, deviating from its intended purpose, not in
       alignment with CSGOLD.bet's policies and guidelines, or contrary to any relevant laws.
-
       <strong>Consequences of Breaching the Guidelines</strong><br />
       Breaching any part of these guidelines may lead to
       the suspension or termination of a member's account and could result in legal proceedings if
@@ -374,6 +371,7 @@ const tosMatters = [
       Please direct your written communication to our copyright agent via both email and regular mail to:
       <br />
       • Mailing address: 6 Fern Road, Sandyford Business Park, Dublin, D18 FP98, Ireland.
+      • Mailing address: Kalymnou 1, 6037, Larnaca, Cyprus.
       <br />
       • Email address: support@csgold.bet.
       <br /><br />
@@ -456,6 +454,7 @@ const tosMatters = [
     explanation: `
       Any questions regarding the creation, validity, implementation, and interpretation of these Terms
       will be regulated by and interpreted and enforced in line with the laws of Ireland.
+      will be regulated by and interpreted and enforced in line with the laws of Cyprus.
     `,
   },
   {
@@ -577,10 +576,12 @@ const tosMatters = [
     title: "Disputes",
     explanation: `
       In any disagreement arising between Make It Entertainment Limited and you, both parties will
+      In any disagreement arising between Opuline LTD and you, both parties will
       strive to amicably resolve the dispute in good faith within a reasonable timeframe. If CSGOLD.bet
       and you fail to find a mutually agreeable solution within a reasonable period (not less than 30 days
       from the start of the amicable dispute resolution process), either party may seek legal resolution in
       the competent courts located in Ireland, which will have exclusive jurisdiction over such disputes.
+      the competent courts located in Cyprus, which will have exclusive jurisdiction over such disputes.
     `,
   },
   {
@@ -599,6 +600,7 @@ const tosMatters = [
       If an amicable resolution is not achieved, you agree that all disputes will be settled through
       arbitration. Nonetheless, CSGOLD.bet retains the right to seek injunctive or equitable relief in the
       state and federal courts of Ireland and any other court with jurisdiction over the parties. Seeking
+      state and federal courts of Cyprus and any other court with jurisdiction over the parties. Seeking
       such injunctive or equitable relief by CSGOLD.bet does not waive its right to pursue monetary
       damages.
       <br /><br />
@@ -615,6 +617,8 @@ const tosMatters = [
       the arbitration administered by the American Arbitration Association (“AAA”) or another mutually
       agreeable arbitration service. Should an in-person hearing be necessary, it will occur in Ireland.
       Ireland's federal or state law applicable to these Terms of Service will also apply during arbitration.
+      agreeable arbitration service. Should an in-person hearing be necessary, it will occur in Cyprus.
+      Cyprus's federal or state law applicable to these Terms of Service will also apply during arbitration.
       Disputes will be arbitrated individually and not consolidated with any other proceedings involving
       other parties' claims, including class actions; however, if a court or arbitrator deems this restriction
       unconscionable or unenforceable, the agreement to arbitrate does not apply, and the dispute must be
@@ -733,6 +737,10 @@ const tosMatters = [
     `,
   },
   {
+    title: "Advantage Play",
+    explanation: `Should the Casino become aware of any user who has accepted the bonus or a promotion with sole purpose of creating a positive expected value on bonus return by using known practices aimed at securing a cash out of said bonus or at any way try to take advantage of bonuses received by CSGOLD.bet, then CSGOLD.bet will enforce immediate confiscation of winnings and/or closure of the account with the right to withhold any further withdrawals. In the interests of fair gaming, equal, zero or low margin bets or hedge betting, shall all be considered irregular gaming for bonus play- through requirement purposes. Should CSGOLD.bet deem that irregular game play has occurred, it reserves the right to withhold any withdrawals and/or ban the user immediately.`,
+  },
+  {
     title: "Additional Regulations",
     explanation: `
       CSGOLD.bet may introduce further policies relating to specific services like contests, tournaments,
@@ -748,5 +756,4 @@ const tosMatters = [
     `,
   },
 ];
-
 export { tosMatters };
