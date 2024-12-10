@@ -1,56 +1,51 @@
 import { Dice1, Info, Shield, Users } from "lucide-react";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { EModalType } from "@/contexts/ModalContext";
+import { useModal } from "@/hooks/useModal";
+
+const gameInfo = {
+  title: "Case Battles",
+  description:
+    "Compete in thrilling case openings against other players. Choose from multiple battle modes and test your luck in 1v1, 1v1v1, or team battles. Each mode offers a unique twist on the classic case opening experience.",
+  features: [
+    { icon: Users, text: "Multiple Battle Types" },
+    { icon: Shield, text: "Provably Fair" },
+    { icon: Dice1, text: "Battle your friends" },
+  ],
+  modes: [
+    {
+      name: "Normal",
+      description: "Classic head-to-head battles where highest value wins",
+      formats: "1v1, 1v1v1, 1v1v1v1, 2v2",
+    },
+    {
+      name: "Cursed",
+      description: "Reverse battles where lowest value wins",
+      formats: "1v1, 1v1v1, 1v1v1v1, 2v2",
+    },
+    {
+      name: "Group",
+      description: "All drops combined and split between players",
+      formats: "Free-for-all",
+    },
+  ],
+  rules: [
+    "Select your preferred battle mode and team size",
+    "Choose your cases to open in the battle",
+    "All participants must confirm to start the battle",
+    "Winners are determined based on the battle mode rules",
+  ],
+};
 
 const CaseBattlesInfoModal = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
-  const gameInfo = {
-    title: "Case Battles",
-    description:
-      "Compete in thrilling case openings against other players. Choose from multiple battle modes and test your luck in 1v1, 1v1v1, or team battles. Each mode offers a unique twist on the classic case opening experience.",
-    features: [
-      { icon: Users, text: "Multiple Battle Types" },
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Dice1, text: "Battle your friends" },
-    ],
-    modes: [
-      {
-        name: "Normal",
-        description: "Classic head-to-head battles where highest value wins",
-        formats: "1v1, 1v1v1, 1v1v1v1, 2v2",
-      },
-      {
-        name: "Cursed",
-        description: "Reverse battles where lowest value wins",
-        formats: "1v1, 1v1v1, 1v1v1v1, 2v2",
-      },
-      {
-        name: "Group",
-        description: "All drops combined and split between players",
-        formats: "Free-for-all",
-      },
-    ],
-    rules: [
-      "Select your preferred battle mode and team size",
-      "Choose your cases to open in the battle",
-      "All participants must confirm to start the battle",
-      "Winners are determined based on the battle mode rules",
-    ],
-  };
+  const { isOpen, closeModal } = useModal(EModalType.CASE_BATTLES_INFO);
 
   return (
     <Modal
-      isOpen={openedModals.CASE_BATTLES_INFO === true}
-      onClose={() => toggleModal(EModalType.CASE_BATTLES_INFO, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">

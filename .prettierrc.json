@@ -1,8 +1,9 @@
 {
   "trailingComma": "all",
-  "semi": true,
   "tabWidth": 2,
-  "singleQuote": false,
-  "jsxSingleQuote": false,
-  "plugins": ["prettier-plugin-tailwindcss"]
+  "semi": true,
+  "bracketSpacing": true,
+  "endOfLine": "auto",
+  "arrowParens": "always",
+  "jsxSingleQuote": false
 }

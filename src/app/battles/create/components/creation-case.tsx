@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import MinusIcon from "@/assets/icons/minus.svg";
@@ -9,31 +10,39 @@ import PlusIcon from "@/assets/icons/plus.svg";
 import XIcon from "@/assets/icons/x.svg";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
-const CreationCase = ({
-  amount,
-  updateAmount,
-  removeCase,
-  addCase,
-  _case,
-}: ICreationCaseProps) => {
-  amount = amount || 0;
+const CreationCase = ({ content }: ICreationCaseProps) => {
+  const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { openModal } = useModal(EModalType.CASE_INSPECTOR);
 
-  const handleInspector = () => {
-    toggleModal(EModalType.CASE_INSPECTOR, "open", {
-      _case: _case,
-      previous: "CREATE",
+  const amount = useMemo(() => {
+    return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
+  }, [selectedCases, content.id]);
+
+  const addCase = (newCrate: ICase) => {
+    const newCases = [...selectedCases, newCrate];
+    useBattlesStore.setState({ selectedCases: newCases });
+  };
+
+  const removeCase = () => {
+    const newCases = selectedCases.filter((c) => c.id !== content.id);
+    useBattlesStore.setState({ selectedCases: newCases });
+  };
+
+  const updateAmount = (newAmount: number) => {
+    const newCases = selectedCases.map((battleCase) => {
+      if (battleCase.id === content.id) {
+        return { ...battleCase, amount: newAmount };
+      }
+      return battleCase;
     });
+    useBattlesStore.setState({ selectedCases: newCases });
   };
 
   return (
@@ -58,24 +67,27 @@ const CreationCase = ({
       <div
         className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all hover:rotate-6 hover:scale-105"
         onClick={() => {
-          handleInspector();
+          openModal({
+            content: content,
+            previous: "CREATE",
+          });
         }}
       >
         <Image
           className="z-1 absolute"
-          src={_case.imageUrl}
-          alt={_case.name}
+          src={content.imageUrl}
+          alt={content.name}
           width={240}
           height={145}
           draggable={false}
         />
       </div>
       <div className="relative bottom-0 flex flex-col items-center gap-1">
-        <span className="font-semibold text-white">{_case.name}</span>
+        <span className="font-semibold text-white">{content.name}</span>
         <span className="flex items-center justify-end font-semibold text-gold-main">
           <Icons.Coin className="mr-1.5 size-5" />
 
-          {commafy(_case.price)}
+          {commafy(content.price)}
         </span>
       </div>
       <div className="relative bottom-0 flex h-12 items-center justify-center pb-4">
@@ -85,7 +97,7 @@ const CreationCase = ({
             className="w-32"
             onClick={() => {
               addCase({
-                ..._case,
+                ...content,
                 amount: 1,
               });
             }}
@@ -134,12 +146,7 @@ const CreationCase = ({
 };
 
 interface ICreationCaseProps {
-  updateAmount: (amount: number) => void;
-  removeCase: () => void;
-  addCase: (newCase: ICase) => void;
-  amount?: number;
-  type: string;
-  _case: ICase;
+  content: ICase;
 }
 
 export { CreationCase };

@@ -22,10 +22,10 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
+import { EModalType } from "@/contexts/ModalContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./app-chat-emoji";
@@ -52,11 +52,9 @@ export function AppChat() {
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const mentionAddedRef = useRef(false);
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const tipModal = useModal(EModalType.TIP);
+  const chatRulesModal = useModal(EModalType.CHAT_RULES_INFO);
+
   // Scroll to bottom whenever messages change
   useEffect(() => {
     const scrollToBottom = () => {
@@ -214,7 +212,7 @@ export function AppChat() {
                     <Button
                       variant="secondary"
                       className="justify-start text-white/80"
-                      onClick={() => toggleModal(EModalType.TIP, "open")}
+                      onClick={() => tipModal.openModal()}
                     >
                       <Icons.TipRain />
                       Send a tip
@@ -222,9 +220,7 @@ export function AppChat() {
                     <Button
                       variant="secondary"
                       className="justify-start text-white/80"
-                      onClick={() =>
-                        toggleModal(EModalType.CHAT_RULES_INFO, "open")
-                      }
+                      onClick={() => chatRulesModal.openModal()}
                     >
                       <Icons.ChatRules /> Chat rules
                     </Button>

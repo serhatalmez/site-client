@@ -1,23 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
 import { useVaultContext } from "@/contexts/VaultContext/VaultContext";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const Vault = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.VAULT);
   const { balance, vault, depositVault, withdrawVault, lockVault, fetchVault } =
     useVaultContext();
   const [amount, setAmount] = useState("20");
@@ -58,11 +52,12 @@ const Vault = () => {
 
     setAmount("0");
   };
+
   useEffect(() => {
-    if (openedModals.VAULT) {
+    if (isOpen) {
       fetchVault();
     }
-  }, [openedModals.VAULT, fetchVault]);
+  }, [fetchVault, isOpen]);
 
   const handleLock = async () => {
     if (!days && !hours) return;
@@ -89,8 +84,8 @@ const Vault = () => {
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!h-[315px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
-        isOpen={openedModals.VAULT === true}
-        onClose={() => toggleModal(EModalType.VAULT, "close")}
+        isOpen={isOpen}
+        onClose={closeModal}
         disableXButton
         title={
           <div className="w-full border-b border-gray-main pb-4">

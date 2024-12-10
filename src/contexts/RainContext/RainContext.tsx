@@ -7,8 +7,8 @@ import React, {
   useState,
 } from "react";
 
+import { socket } from "@/config/socket";
 import type { IRain, IRainContext } from "@/contexts/RainContext/types";
-import { useSocketContext } from "@/contexts/SocketContext/SocketContext";
 import { joinRain, tipRain } from "@/features/rain/domain";
 
 const RainContext = createContext<IRainContext | null>(null);
@@ -20,8 +20,6 @@ const RainContextProvider = ({ children }: { children: React.ReactNode }) => {
     serverSeed: "",
     entries: [],
   });
-
-  const { socket } = useSocketContext();
 
   useEffect(() => {
     const handleNewRain = (rainUpdate: IRain) => {

@@ -4,6 +4,7 @@ import * as React from "react";
 import { twMerge } from "tailwind-merge";
 
 import { cn } from "@/lib/utils";
+import { Loader2 } from "lucide-react";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -73,6 +74,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     const Comp = asChild ? Slot : "button";
     disabled = loading || disabled;
+    const isIcon = size === "icon" || size === "sm-icon" || size === "xs-icon";
 
     return (
       <Comp
@@ -88,28 +90,30 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         {...props}
         disabled={disabled}
-        onClick={(e) => {
-          if (disabled) {
-            e.preventDefault();
-            e.stopPropagation();
-          }
-          if (props.onClick) {
-            props.onClick(e);
-          }
-        }}
+        {...(props.onClick && {
+          onClick: (e) => {
+            if (disabled) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            if (props.onClick) {
+              props.onClick(e);
+            }
+          },
+        })}
       >
         <div className="flex size-full items-center justify-center gap-2">
           {loading && (
-            <div
+            <Loader2
               className={twMerge(
-                "size-3 animate-spin rounded-full border-b",
+                "size-3 animate-spin",
                 variant === "gold" || !variant || variant === "default"
-                  ? "border-black"
-                  : "border-white",
+                  ? "text-black"
+                  : "text-white",
               )}
             />
           )}
-          {props.children}
+          {loading && isIcon ? null : props.children}
         </div>
       </Comp>
     );

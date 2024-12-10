@@ -38,13 +38,19 @@ const openDemoCase = async (caseId: number, amount: number) => {
   ).data;
 };
 
-const createBattle = async (
-  cases: ICreateBattleCase[],
-  playerMode: EBattlePlayerMode,
-  mode: EBattleMode,
-  goldenSpin: boolean,
-  isPrivate: boolean,
-) => {
+const createBattle = async ({
+  cases,
+  playerMode,
+  mode,
+  goldenSpin,
+  isPrivate,
+}: {
+  cases: ICreateBattleCase[];
+  playerMode: EBattlePlayerMode;
+  mode: EBattleMode;
+  goldenSpin: boolean;
+  isPrivate: boolean;
+}) => {
   return (
     await api.post<
       APIResponse<{

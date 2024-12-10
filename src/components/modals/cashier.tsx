@@ -4,28 +4,23 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
 import type { SkinsbackGame } from "@/features/skinsback/types";
+import { useModal } from "@/hooks/useModal";
 
 import { ProviderCard } from "./cashier-provider-card";
 
 const Cashier = () => {
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-      openedModals: state.openedModals,
-      data: state.data,
-    })),
-  );
+  const cashierModal = useModal(EModalType.CASHIER);
+  const cryptoModal = useModal(EModalType.CRYPTO);
+
   const {
     methods,
     getCryptoAddressForMethod,
@@ -49,7 +44,7 @@ const Cashier = () => {
   } = useSkinsbackContext();
 
   useEffect(() => {
-    if (data.CASHIER?.type === "WITHDRAW") {
+    if (cashierModal.data?.type === "WITHDRAW") {
       const fetchData = async () => {
         const response = await getRequiredWager();
         setWagered(response.wagered);
@@ -59,7 +54,13 @@ const Cashier = () => {
 
       fetchData();
     }
-  }, [data, wagered, wagerToWithdraw, wagerLock]);
+  }, [
+    wagered,
+    wagerToWithdraw,
+    wagerLock,
+    cashierModal.data?.type,
+    getRequiredWager,
+  ]);
 
   useEffect(() => {
     if (wagered > 0 && wagerToWithdraw > 0) {
@@ -69,24 +70,17 @@ const Cashier = () => {
 
   const handleCryptoProvider = async (method: IWalletMethods) => {
     const cryptoAddress = await getCryptoAddressForMethod(method);
-    if (data.CASHIER?.type === "DEPOSIT") {
-      toggleModal(EModalType.CRYPTO, "open", {
-        type: data.CASHIER?.type,
-        method,
-        cryptoAddress,
-      });
-    } else if (data.CASHIER?.type === "WITHDRAW") {
-      toggleModal(EModalType.CRYPTO, "open", {
-        type: data.CASHIER?.type,
-        method,
-        cryptoAddress,
-      });
-    }
+
+    cryptoModal.openModal({
+      type: cashierModal.data?.type,
+      method,
+      cryptoAddress,
+    });
   };
 
   const handleSkinsProvider = async (method: IWalletMethods) => {
-    toggleModal(EModalType.CASHIER, "close");
-    if (data.CASHIER?.type === "DEPOSIT") {
+    cashierModal.closeModal();
+    if (cashierModal.data?.type === "DEPOSIT") {
       const data = await makeSkinsbackDeposit(
         method.key.toLowerCase() as SkinsbackGame,
       );
@@ -113,8 +107,8 @@ const Cashier = () => {
   return (
     <Modal
       className="flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
-      isOpen={openedModals.CASHIER === true}
-      onClose={() => toggleModal(EModalType.CASHIER, "close")}
+      isOpen={cashierModal.isOpen}
+      onClose={() => cashierModal.closeModal()}
       showHeader={false}
       title="Wallet"
     >
@@ -135,15 +129,13 @@ const Cashier = () => {
               size="md"
               className={twMerge(
                 "rounded-md",
-                data.CASHIER?.type === "DEPOSIT" && "border-primary",
+                cashierModal.data?.type === "DEPOSIT" && "border-primary",
               )}
-              onClick={() =>
-                toggleModal(EModalType.CASHIER, "open", { type: "DEPOSIT" })
-              }
+              onClick={() => cashierModal.openModal({ type: "DEPOSIT" })}
             >
               <span
                 className={twMerge(
-                  data.CASHIER?.type === "DEPOSIT" && "text-primary",
+                  cashierModal.data?.type === "DEPOSIT" && "text-primary",
                 )}
               >
                 <Icons.Deposit />
@@ -151,7 +143,7 @@ const Cashier = () => {
               <span
                 className={twMerge(
                   "font-normal",
-                  data.CASHIER?.type === "DEPOSIT" && "text-white",
+                  cashierModal.data?.type === "DEPOSIT" && "text-white",
                 )}
               >
                 Deposit
@@ -162,16 +154,14 @@ const Cashier = () => {
               size="md"
               className={twMerge(
                 "rounded-md",
-                data.CASHIER?.type === "WITHDRAW" && "border-primary",
+                cashierModal.data?.type === "WITHDRAW" && "border-primary",
               )}
-              onClick={() =>
-                toggleModal(EModalType.CASHIER, "open", { type: "WITHDRAW" })
-              }
+              onClick={() => cashierModal.openModal({ type: "WITHDRAW" })}
             >
               <span
                 className={twMerge(
                   "rotate-180",
-                  data.CASHIER?.type === "WITHDRAW" && "text-primary",
+                  cashierModal.data?.type === "WITHDRAW" && "text-primary",
                 )}
               >
                 <Icons.Deposit />
@@ -179,7 +169,7 @@ const Cashier = () => {
               <span
                 className={twMerge(
                   "font-normal",
-                  data.CASHIER?.type === "WITHDRAW" && "text-white",
+                  cashierModal.data?.type === "WITHDRAW" && "text-white",
                 )}
               >
                 Withdraw
@@ -189,7 +179,7 @@ const Cashier = () => {
               variant="secondary"
               size="icon"
               className="block rounded-md md:hidden"
-              onClick={() => toggleModal(EModalType.CASHIER, "close")}
+              onClick={() => cashierModal.closeModal()}
             >
               X
             </Button>
@@ -198,7 +188,7 @@ const Cashier = () => {
         <div className="h-px w-full px-4">
           <div className="size-full bg-gray-light"></div>
         </div>
-        {(!wagerLock || data.CASHIER?.type === "DEPOSIT") && (
+        {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
           <div className="flex w-full flex-col gap-3 px-4 text-sm">
             <div className="flex flex-col gap-3 pt-2">
               <span className="text-xs">Steam Skins</span>
@@ -214,7 +204,7 @@ const Cashier = () => {
                         multiplier={1}
                         color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
-                          data.CASHIER?.type,
+                          cashierModal.data?.type,
                         )}
                         onClick={() => handleSkinsProvider(method)}
                       />
@@ -223,7 +213,7 @@ const Cashier = () => {
                 })}
               </div>
             </div>
-            {data.CASHIER?.type === "DEPOSIT" && (
+            {cashierModal.data?.type === "DEPOSIT" && (
               <div className="flex flex-col gap-3 pt-2">
                 <span className="text-xs">Fiat Currency</span>
                 <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -238,7 +228,7 @@ const Cashier = () => {
                           multiplier={1}
                           color="#FFFFFF"
                           disabled={method.disabledCashierMethods.includes(
-                            data.CASHIER?.type,
+                            cashierModal.data?.type,
                           )}
                           onClick={() => handleSkinsProvider(method)}
                         />
@@ -262,7 +252,7 @@ const Cashier = () => {
                         multiplier={1}
                         color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
-                          data.CASHIER?.type,
+                          cashierModal.data?.type,
                         )}
                         onClick={() => handleCryptoProvider(method)}
                       />
@@ -273,7 +263,7 @@ const Cashier = () => {
             </div>
           </div>
         )}
-        {data.CASHIER?.type === "DEPOSIT" && (
+        {cashierModal.data?.type === "DEPOSIT" && (
           <div className="mt-auto flex h-[70px] w-full flex-col gap-1 px-4">
             <span>Enter Code</span>
             <div className="flex size-full gap-4">
@@ -298,7 +288,7 @@ const Cashier = () => {
             </div>
           </div>
         )}
-        {data.CASHIER?.type === "WITHDRAW" && wagerLock && (
+        {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
           <div className="flex flex-col gap-1 px-4">
             <div className="wager-required-title">Wager Required</div>
             <div className="wager-required-content">

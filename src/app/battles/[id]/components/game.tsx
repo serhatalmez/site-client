@@ -13,7 +13,6 @@ import { useShallow } from "zustand/react/shallow";
 import Spinner from "@/app/battles/components/spinner";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useBattleContext } from "@/contexts/BattleContext";
 import { useAppStore } from "@/features/app/store";
 import type { IBattleUser, ICase, ICaseSkin } from "@/features/battles/types";
 
@@ -43,14 +42,6 @@ const Game = ({
     useShallow((state) => ({ me: state.me, playSound: state.playSound })),
   );
 
-  const {
-    getCases,
-    setSelectedCases,
-    getBattle,
-    setIsPrivate,
-    setSelectedMode,
-    setSelectedVersus,
-  } = useBattleContext();
   const router = useRouter();
 
   // ref={tieBreakerScope}
@@ -93,27 +84,7 @@ const Game = ({
     );
   }) as IBattleUser[];
 
-  const handleCreateSame = async () => {
-    // Get current battle configuration
-    const currentGame = await getBattle(id);
-    if (!currentGame) {
-      throw new Error("Could not fetch battle details");
-    }
-
-    const storageKey = `recreate_battle_${id}`;
-
-    const battleConfig = {
-      cases: currentGame.cases,
-      isPrivate: currentGame.isPrivate,
-      mode: currentGame.mode,
-      playerMode: currentGame.playerMode,
-      goldenSpin: currentGame.isGoldenSpin,
-    };
-
-    sessionStorage.setItem(storageKey, JSON.stringify(battleConfig));
-
-    router.push(`/battles/create?config=${storageKey}`);
-  };
+  const handleCreateSame = async () => {};
 
   useEffect(() => {
     // Reset countdown when timeUntilNextRound changes

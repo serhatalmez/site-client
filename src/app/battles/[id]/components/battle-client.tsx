@@ -1,66 +1,80 @@
 "use client";
 
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
-import { Cases } from "@/app/battles/components/cases";
-import { Game } from "@/app/battles/components/game";
+import { BattleModeBadge } from "@/app/battles/[id]/components/battle-mode-badge";
+import { Cases } from "@/app/battles/[id]/components/cases";
+import { Drops } from "@/app/battles/[id]/components/drops";
+import { Game } from "@/app/battles/[id]/components/game";
 import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
+import { socket } from "@/config/socket";
 import { Icons } from "@/constants/icons";
-import { useBattleContext } from "@/contexts/BattleContext";
-import { useSocketContext } from "@/contexts/SocketContext";
-import { useAppStore } from "@/features/app/store";
-import { EBattlePlayerMode } from "@/features/battles/constants";
+import { useServerTime } from "@/features/app/hooks/useServerTime";
+import {
+  BattlePlayerModeTexts,
+  BATTLES_QUERY_KEYS,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
+import { getBattleWithId } from "@/features/battles/domain";
 import type {
   IBattleUser,
   ICase,
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import type { APIResponse } from "@/types/api";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/price-to-color";
-
-import { BattleModeBadge } from "./battle-mode-badge";
-import Drops from "./drops";
 
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
 const ADDITIONAL_SPIN_DURATION = 20000; // additional duration for golden spin
 
-const Battle = ({ id }: { id: string }) => {
-  const { socket } = useSocketContext();
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
-  const { getServerTime } = useAppStore(
-    useShallow((state) => ({
-      getServerTime: state.getServerTime,
-    })),
-  );
+const Battle = ({
+  id,
+  initialData,
+}: {
+  id: string;
+  initialData: APIResponse<ICaseBattle>;
+}) => {
+  const queryClient = useQueryClient();
 
-  const [battle, setBattle] = useState<ICaseBattle | null>(null);
-  const [currentRound, setCurrentRound] = useState<number>(-1);
-  const [isEnded, setIsEnded] = useState<boolean>(false);
+  const { openModal } = useModal(EModalType.INFO_BATTLE);
 
-  const { getBattle } = useBattleContext();
+  const getServerTime = useServerTime();
 
-  // Update battle data callback
-  const useUpdateBattle = useCallback(
+  const {
+    data: { data: battle },
+  } = useQuery({
+    queryKey: [BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id],
+    queryFn: () => getBattleWithId(id),
+    initialData: initialData,
+  });
+
+  const currentRound = useMemo(() => {
+    return battle.users[0].drops.length;
+  }, [battle]);
+
+  const isEnded = useMemo(() => {
+    return battle.users[0].drops.length === battle.cases.length;
+  }, [battle]);
+
+  const updateBattle = useCallback(
     (updatedBattle: ICaseBattle) => {
-      if (updatedBattle.id === id) {
-        setBattle(updatedBattle);
-      }
+      queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
+        data: updatedBattle,
+        success: true,
+      });
     },
-    [id],
+    [id, queryClient],
   );
 
   // Transforms id's to drops
@@ -198,66 +212,46 @@ const Battle = ({ id }: { id: string }) => {
   }, [battle]);
 
   const versus = useMemo(() => {
-    if (!battle) return "";
-
-    switch (battle.playerMode) {
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
-        return "1vs1vs1vs1";
-      case EBattlePlayerMode.TWO_V_TWO:
-        return "2vs2";
-      case EBattlePlayerMode.ONE_V_ONE_V_ONE:
-        return "1vs1vs1";
-      case EBattlePlayerMode.ONE_V_ONE:
-      default:
-        return "1vs1";
-    }
+    return BattlePlayerModeTexts[battle?.playerMode];
   }, [battle]);
 
-  // Battle update listener
   useEffect(() => {
-    socket.on("game:battles:update", useUpdateBattle);
-    getBattle(id).then((battle) => {
-      if (!battle) return;
-
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      useUpdateBattle(battle);
-    });
+    socket.on("game:battles:update", updateBattle);
 
     return () => {
       socket.off("game:battles:update");
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id, getBattle, useUpdateBattle]);
+  }, [id, updateBattle]);
 
   // Update current round and isEnded based on 1000ms interval
-  useEffect(() => {
-    if (!useCurrentRound || !useRoundTimings || !currentRound) return;
-    const interval = setInterval(() => {
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      if (useCurrentRound() !== currentRound) {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        setCurrentRound(useCurrentRound());
-      }
-      if (battle?.timestampCreatedAt !== null) {
-        if (
-          isEnded !==
-            elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
-          (battle?.users[0].drops[0] !== undefined) !== isEnded
-        ) {
-          setIsEnded(
-            isEnded !==
-              elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
-              (battle?.users[0].drops[0] !== undefined) !== isEnded,
-          );
-        }
-      }
-    }, 1000);
+  // useEffect(() => {
+  //   if (!useCurrentRound || !useRoundTimings || !currentRound) return;
+  //   const interval = setInterval(() => {
+  //     // eslint-disable-next-line react-hooks/rules-of-hooks
+  //     if (useCurrentRound() !== currentRound) {
+  //       // eslint-disable-next-line react-hooks/rules-of-hooks
+  //       setCurrentRound(useCurrentRound());
+  //     }
+  //     if (battle?.timestampCreatedAt !== null) {
+  //       if (
+  //         isEnded !==
+  //           elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
+  //         (battle?.users[0].drops[0] !== undefined) !== isEnded
+  //       ) {
+  //         setIsEnded(
+  //           isEnded !==
+  //             elapsedTime() > useRoundTimings[useRoundTimings.length - 1] &&
+  //             (battle?.users[0].drops[0] !== undefined) !== isEnded,
+  //         );
+  //       }
+  //     }
+  //   }, 1000);
 
-    return () => {
-      clearInterval(interval);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [battle]);
+  //   return () => {
+  //     clearInterval(interval);
+  //   };
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [battle]);
 
   const useRoundElapsedTime = useMemo(() => {
     // Handle invalid inputs
@@ -393,7 +387,7 @@ const Battle = ({ id }: { id: string }) => {
             variant={"secondary"}
             size={"icon"}
             onClick={() =>
-              toggleModal(EModalType.INFO_BATTLE, "open", {
+              openModal({
                 battleId: battle?.id,
                 eosBlockId: battle?.eosBlockId,
                 serverSeed: battle?.serverSeed,

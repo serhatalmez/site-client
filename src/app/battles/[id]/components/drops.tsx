@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import Avatar from "@/app/battles/components/avatar";
+import Avatar from "@/app/battles/[id]/components/avatar";
 import ItemCard from "@/app/battles/components/item-card";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 
@@ -76,4 +76,4 @@ interface DropsProps {
   propStyling?: string;
 }
 
-export default Drops;
+export { Drops };

@@ -22,16 +22,16 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
+import { EventCard } from "./event-card";
 import { KYC } from "./modals/kyc";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
-import { EventCard } from "./ui/eventCard";
 
 const items = [
   {
@@ -91,11 +91,10 @@ export function AppSidebar() {
       setTabsState: state.setTabsState,
     })),
   );
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+
+  const reedemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
+  const vaultModal = useModal(EModalType.VAULT);
+
   const pathname = usePathname();
 
   const handleActiveView = (view: string) => {
@@ -280,9 +279,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       size="lg"
-                      onClick={() =>
-                        toggleModal(EModalType.VAULT, "open", { amount: "20" })
-                      }
+                      onClick={() => vaultModal.openModal({ amount: "20" })}
                       tooltip="Vault"
                     >
                       <span>
@@ -297,9 +294,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() =>
-                        toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
-                          code: "",
-                        })
+                        reedemAffiliateModal.openModal({ code: "" })
                       }
                       tooltip="Redeem Code"
                     >

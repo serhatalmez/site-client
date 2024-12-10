@@ -14,6 +14,10 @@ body {
   overflow-x: hidden !important;
 }
 
+.app-h {
+  height: calc(100vh - 60px);
+}
+
 * {
   box-sizing: border-box;
   outline: none !important;

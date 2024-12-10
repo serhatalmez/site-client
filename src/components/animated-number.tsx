@@ -1,16 +1,16 @@
-// animated-number.tsx
-
 "use client";
 
 import { motion, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
 
+import { commafy } from "@/utils/commafy";
+
 export default function AnimatedNumber({
   value,
-  formatter,
+  formatter = commafy,
 }: {
   value: number;
-  formatter?: (value: number) => string;
+  formatter?: ((value: number) => string) | false;
 }) {
   const [displayValue, setDisplayValue] = useState(0);
 
@@ -19,8 +19,9 @@ export default function AnimatedNumber({
     stiffness: 75,
     damping: 15,
   });
+
   const display = useTransform(spring, (current) =>
-    formatter ? formatter(current) : Math.floor(current).toLocaleString(),
+    formatter ? formatter(current) : current.toFixed(0),
   );
 
   useEffect(() => {
@@ -35,5 +36,7 @@ export default function AnimatedNumber({
     return () => clearInterval(interval);
   }, [value]);
 
-  return <motion.span>{display}</motion.span>;
+  return (
+    <motion.span className="inline-block tabular-nums">{display}</motion.span>
+  );
 }

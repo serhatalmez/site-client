@@ -10,9 +10,7 @@ export default function HeaderTimer() {
 
   const { startingAt } = useRouletteContext();
 
-  const { getServerTime } = useAppStore(
-    useShallow((state) => ({ getServerTime: state.getServerTime })),
-  );
+  const getServerTime = useAppStore(useShallow((state) => state.getServerTime));
 
   useEffect(() => {
     const updateTimer = (): void => {

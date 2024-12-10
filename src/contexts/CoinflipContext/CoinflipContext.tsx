@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { socket } from "@/config/socket";
 import type { ICoinflipContextProps } from "@/contexts/CoinflipContext/types";
 import { ECoinflipMode, ECoinflipSide } from "@/features/coinflip/constants";
 import {
@@ -17,8 +18,6 @@ import type {
   IJoinCoinflip,
 } from "@/features/coinflip/types";
 
-import { useSocketContext } from "../SocketContext";
-
 const CoinflipContext = createContext<ICoinflipContextProps | null>(null);
 
 const CoinflipContextProvider = ({
@@ -26,7 +25,6 @@ const CoinflipContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { socket } = useSocketContext();
   const [mode, setMode] = useState<ECoinflipMode>(ECoinflipMode.NORMAL);
   const [side, setSide] = useState<ECoinflipSide>(ECoinflipSide.YELLOW);
   const [isPrivate, setIsPrivate] = useState(false);

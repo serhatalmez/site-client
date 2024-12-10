@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useModalStore } from "@/features/modal/store";
-import type { EventData } from "@/features/modal/types";
-import { EModalType } from "@/features/modal/types";
+import { EModalType } from "@/contexts/ModalContext";
+import { useModal } from "@/hooks/useModal";
 
 interface EventCardProps {
-  eventdata: EventData;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  eventdata: any;
 }
 
 const calculateTimeLeft = (endDate: string) => {
@@ -36,11 +35,9 @@ const EventCard = ({ eventdata }: EventCardProps) => {
   const [timeLeft, setTimeLeft] = useState(
     calculateTimeLeft(eventdata.endDate),
   );
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+
+  const { openModal } = useModal(EModalType.EVENT);
+
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft(eventdata.endDate));
@@ -80,7 +77,7 @@ const EventCard = ({ eventdata }: EventCardProps) => {
         <Button
           variant="default"
           className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"
-          onClick={() => toggleModal(EModalType.EVENT, "open", eventdata)}
+          onClick={() => openModal(eventdata)}
         >
           Learn More
         </Button>

@@ -10,19 +10,14 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
 import type { IMinUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
+import { useModal } from "@/hooks/useModal";
 
 const ChatTipModal = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.TIP);
   const [isSearching, setIsSearching] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [amount, setAmount] = useState(0);
@@ -88,8 +83,8 @@ const ChatTipModal = () => {
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-17 bg-gray-main"
-        isOpen={openedModals.TIP === true}
-        onClose={() => toggleModal(EModalType.TIP, "close")}
+        isOpen={isOpen}
+        onClose={closeModal}
         disableXButton
         title={
           <div className="w-full border-b border-gray-main pb-4">
@@ -216,10 +211,7 @@ const ChatTipModal = () => {
               Send Tip
             </Button>
             {/*Cancel Button*/}
-            <Button
-              variant="secondary"
-              onClick={() => toggleModal(EModalType.TIP, "close")}
-            >
+            <Button variant="secondary" onClick={closeModal}>
               Cancel
             </Button>
           </div>

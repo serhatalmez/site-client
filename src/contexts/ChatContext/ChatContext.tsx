@@ -7,8 +7,8 @@ import React, {
   useState,
 } from "react";
 
+import { socket } from "@/config/socket";
 import type { IChatContextProps } from "@/contexts/ChatContext/types";
-import { useSocketContext } from "@/contexts/SocketContext";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import type { IChatMessage } from "@/features/chat/types";
 import { EChatRoom } from "@/features/chat/types";
@@ -24,8 +24,6 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [inputContent, setInputContent] = useState("");
   const [onlineCount, setOnlineCount] = useState(0);
-
-  const { socket } = useSocketContext();
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
@@ -46,7 +44,7 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       socket.off("chat:newMessage", handleNewMessage);
       socket.off("chat:onlineCount", handleOnlineCount);
     };
-  }, [socket]);
+  }, []);
 
   useEffect(() => {
     getChatMessages(currentRoom).then(({ data }) => {

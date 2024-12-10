@@ -10,25 +10,19 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
 import type { IReedemCodeForm } from "@/features/user/types";
+import { useModal } from "@/hooks/useModal";
 
 const RedeemAffiliate = () => {
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-      data: state.data,
-    })),
-  );
+  const { isOpen, closeModal, data } = useModal(EModalType.REDEEM_AFFILIATE);
   const { useAffiliate } = useAppStore(
     useShallow((state) => ({
       useAffiliate: state.useAffiliate,
     })),
   );
-  const affiliateCode = data?.REDEEM_AFFILIATE.code;
+  const affiliateCode = data?.code || "";
 
   const {
     register,
@@ -49,15 +43,15 @@ const RedeemAffiliate = () => {
     const { success } = await useAffiliate(data.code);
 
     if (success) {
-      toggleModal(EModalType.REDEEM_AFFILIATE, "close");
+      closeModal();
     }
   });
 
   return (
     <Modal
       className="flex !max-w-xl flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-gray-main"
-      isOpen={openedModals.REDEEM_AFFILIATE === true}
-      onClose={() => toggleModal(EModalType.REDEEM_AFFILIATE, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       showHeader={false}
     >
       {/* Slot content replacement in React */}

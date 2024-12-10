@@ -3,11 +3,11 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { socket } from "@/config/socket";
 import type {
   IPlinkoContextProps,
   RowCount,
 } from "@/contexts/PlinkoContext/types";
-import { useSocketContext } from "@/contexts/SocketContext";
 import { useAppStore } from "@/features/app/store";
 import { EPlinkoMode } from "@/features/plinko/constants";
 import {
@@ -24,7 +24,6 @@ import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
 
 const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const { socket } = useSocketContext();
   const { me, isSiteLoading } = useAppStore(
     useShallow((state) => ({
       me: state.me,

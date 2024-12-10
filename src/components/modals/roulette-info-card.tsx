@@ -1,19 +1,14 @@
 "use client";
 import { Info, Shield, Sparkles, Timer } from "lucide-react";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { EModalType } from "@/contexts/ModalContext";
+import { useModal } from "@/hooks/useModal";
 
 const RouletteInfoModal = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.ROULETTE_INFO);
+
   const gameInfo = {
     title: "Classic Roulette",
     description:
@@ -37,8 +32,8 @@ const RouletteInfoModal = () => {
 
   return (
     <Modal
-      isOpen={openedModals.ROULETTE_INFO === true}
-      onClose={() => toggleModal(EModalType.ROULETTE_INFO, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">

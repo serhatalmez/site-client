@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
 
-import Avatar from "@/app/battles/components/avatar";
+import Avatar from "@/app/battles/[id]/components/avatar";
 import ChipsIcon from "@/assets/icons/coin.svg";
 import AnimatedNumber from "@/components/animated-number";
 import { Button } from "@/components/ui/button";
@@ -567,10 +567,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
                           <span className="flex items-center justify-center gap-2 text-base text-primary">
                             <ChipsIcon />
                             <span>
-                              <AnimatedNumber
-                                value={winningItem.price}
-                                formatter={commafy}
-                              />
+                              <AnimatedNumber value={winningItem.price} />
                             </span>
                           </span>
                         </motion.div>
@@ -624,10 +621,7 @@ const Spinner: React.FC<ISpinnerProps> = ({
         >
           <span className="flex items-center gap-1">
             <Icons.Coin />
-            <AnimatedNumber
-              value={amountWon ? (amountWon(user.id) ?? 0) : 0}
-              formatter={commafy}
-            />
+            <AnimatedNumber value={amountWon ? (amountWon(user.id) ?? 0) : 0} />
           </span>
           <span>
             {useIsEnded && user && ((amountWon && amountWon(user.id)) ?? 0) > 0

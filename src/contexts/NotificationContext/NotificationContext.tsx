@@ -4,13 +4,12 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { socket } from "@/config/socket";
 import {
   type INotification,
   type INotificationContextProps,
 } from "@/contexts/NotificationContext/types";
 import { getPaginatedNotifications } from "@/features/notification/domain";
-
-import { useSocketContext } from "../SocketContext";
 
 const NotificationContext = createContext<INotificationContextProps | null>(
   null,
@@ -19,7 +18,6 @@ const NotificationContext = createContext<INotificationContextProps | null>(
 const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const { socket } = useSocketContext();
   const [notifications, setNotifications] = useState<INotification[]>([]);
   const [tabVisible, setTabVisible] = useState(false);
   const [page, setPage] = useState(0);

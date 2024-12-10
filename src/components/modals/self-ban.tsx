@@ -14,17 +14,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const SelfBan = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.SELFBAN);
   const { selfBan } = useAppStore(
     useShallow((state) => ({
       selfBan: state.selfBan,
@@ -34,7 +29,7 @@ const SelfBan = () => {
   const [duration, setDuration] = useState(0);
 
   useEffect(() => {
-    if (!openedModals.SELFBAN) return;
+    if (!selfBan) return;
 
     const fetchData = async () => {
       setIsLoading(true);
@@ -44,13 +39,13 @@ const SelfBan = () => {
     };
 
     fetchData();
-  }, [openedModals.SELFBAN]);
+  }, [selfBan]);
 
   const handleConfirm = async () => {
     if (duration <= 0) return;
 
     await selfBan(duration);
-    toggleModal(EModalType.SELFBAN, "close");
+    closeModal();
     toast.success(`You have been self-banned for ${duration} days.`);
   };
 
@@ -60,8 +55,8 @@ const SelfBan = () => {
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!h-[250px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
-        isOpen={openedModals.SELFBAN === true}
-        onClose={() => toggleModal(EModalType.SELFBAN, "close")}
+        isOpen={isOpen}
+        onClose={closeModal}
         disableXButton
         title={
           <div className="w-full border-b border-gray-main pb-4">

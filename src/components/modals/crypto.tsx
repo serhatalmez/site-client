@@ -11,7 +11,6 @@ import { Icons } from "@/constants/icons";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
 
 const Crypto = () => {
   const { openedModals, toggleModal, data } = useModalStore(

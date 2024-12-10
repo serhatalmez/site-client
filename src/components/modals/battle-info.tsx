@@ -1,21 +1,14 @@
 import { Check, Clock, Copy, Info, Wallet } from "lucide-react";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { EModalType } from "@/contexts/ModalContext";
+import { useModal } from "@/hooks/useModal";
 
 const BattleInfoModal = () => {
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-      data: state.data,
-    })),
-  );
-  const battleData = data[EModalType.INFO_BATTLE];
+  const { isOpen, closeModal, data } = useModal(EModalType.INFO_BATTLE);
+
   const [copiedField, setCopiedField] = React.useState<string | null>(null);
 
   const formatDate = (date: string) => {
@@ -46,8 +39,8 @@ const BattleInfoModal = () => {
 
   return (
     <Modal
-      isOpen={openedModals[EModalType.INFO_BATTLE]}
-      onClose={() => toggleModal(EModalType.INFO_BATTLE, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">
@@ -67,7 +60,7 @@ const BattleInfoModal = () => {
                 Battle ID
               </span>
             </div>
-            <CopyableField text={battleData.battleId} label="battleId" />
+            <CopyableField text={data.battleId} label="battleId" />
           </div>
 
           <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
@@ -78,9 +71,7 @@ const BattleInfoModal = () => {
               </span>
             </div>
             <CopyableField
-              text={
-                battleData.eosBlockId ? battleData.eosBlockId.toString() : ""
-              }
+              text={data.eosBlockId ? data.eosBlockId.toString() : ""}
               label="blockId"
             />
           </div>
@@ -94,14 +85,11 @@ const BattleInfoModal = () => {
           <div className="space-y-3">
             <div className="group">
               <p className="text-xs text-gray-t">Server Seed</p>
-              <CopyableField text={battleData.serverSeed} label="serverSeed" />
+              <CopyableField text={data.serverSeed} label="serverSeed" />
             </div>
             <div className="group">
               <p className="text-xs text-gray-t">Public Seed</p>
-              <CopyableField
-                text={battleData.publicSeed ?? ""}
-                label="publicSeed"
-              />
+              <CopyableField text={data.publicSeed ?? ""} label="publicSeed" />
             </div>
           </div>
         </div>
@@ -115,7 +103,7 @@ const BattleInfoModal = () => {
             </span>
           </div>
           <CopyableField
-            text={battleData.createdAt ? formatDate(battleData.createdAt) : ""}
+            text={data.createdAt ? formatDate(data.createdAt) : ""}
             label="createdAt"
           />
         </div>

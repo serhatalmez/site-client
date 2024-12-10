@@ -10,15 +10,16 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
 import { markAsRead } from "@/features/notification/domain";
 import { SITE_QUERY_KEYS } from "@/features/site/constants";
 import { getServerInfo } from "@/features/site/domain";
 import { USER_QUERY_KEYS } from "@/features/user/constants";
 import { getMe } from "@/features/user/domain";
+import { useModal } from "@/hooks/useModal";
+import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
@@ -28,14 +29,12 @@ import { Crypto } from "./modals/crypto";
 import { NotificationCenter } from "./notification-center";
 
 const Header = () => {
+  useSocketListeners();
   const { setTabVisible, notifications, setNotifications } =
     useNotificationContext();
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const kycModal = useModal(EModalType.KYC_INFO);
+  const cashierModal = useModal(EModalType.CASHIER);
 
   const { me, isMobile, tabsState, setTabsState } = useAppStore(
     useShallow((state) => ({
@@ -143,9 +142,9 @@ const Header = () => {
                 )}
                 onClick={() => {
                   if (me.role === "UNVERIFIED_USER") {
-                    toggleModal(EModalType.KYC_INFO, "open");
+                    kycModal.openModal();
                   } else {
-                    toggleModal(EModalType.CASHIER, "open", {
+                    cashierModal.openModal({
                       type: "DEPOSIT",
                     });
                   }
@@ -242,9 +241,9 @@ const Header = () => {
                     shadows="deposit"
                     onClick={() => {
                       if (me.role === "UNVERIFIED_USER") {
-                        toggleModal(EModalType.KYC_INFO, "open");
+                        kycModal.openModal();
                       } else {
-                        toggleModal(EModalType.CASHIER, "open", {
+                        cashierModal.openModal({
                           type: "DEPOSIT",
                         });
                       }
@@ -261,9 +260,9 @@ const Header = () => {
                   variant="secondary"
                   onClick={() => {
                     if (me.role === "UNVERIFIED_USER") {
-                      toggleModal(EModalType.KYC_INFO, "open");
+                      kycModal.openModal();
                     } else {
-                      toggleModal(EModalType.CASHIER, "open", {
+                      cashierModal.openModal({
                         type: "WITHDRAW",
                       });
                     }

@@ -1,11 +1,18 @@
 import { Icons } from "@/constants/icons";
 
+import type { SortOption, SortOptionConfig } from "./types";
+
+export const BATTLES_QUERY_KEYS = {
+  GET_CASES: "GET_CASES",
+  GET_ACTIVE_BATTLES: "GET_ACTIVE_BATTLES",
+  GET_BATTLE_WITH_ID: "GET_BATTLE_WITH_ID",
+};
+
 enum EBattlePlayerMode {
   "ONE_V_ONE" = "ONE_V_ONE",
   "ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE",
   "ONE_V_ONE_V_ONE_V_ONE" = "ONE_V_ONE_V_ONE_V_ONE",
   "TWO_V_TWO" = "TWO_V_TWO",
-  // ONE_V_ONE_V_ONE_V_ONE,
 }
 
 enum EBattleMode {
@@ -18,7 +25,7 @@ const BattlePlayerModeTexts = {
   [EBattlePlayerMode.ONE_V_ONE]: "2 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "3 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: "4 Way",
-  [EBattlePlayerMode.TWO_V_TWO]: "2 v 2",
+  [EBattlePlayerMode.TWO_V_TWO]: "2v2",
 };
 
 const BattleModeTexts = {
@@ -33,10 +40,32 @@ const BattleModeIcons = {
   [EBattleMode.GROUP]: Icons.BattleGroup,
 };
 
+const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
+  LATEST: {
+    name: "Latest",
+    sortFunction: (a, b) =>
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  },
+  OLDEST: {
+    name: "Oldest",
+    sortFunction: (a, b) =>
+      new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+  },
+  PRICE_DESC: {
+    name: "Price Desc",
+    sortFunction: (a, b) => b.joinCost - a.joinCost,
+  },
+  PRICE_ASC: {
+    name: "Price Asc",
+    sortFunction: (a, b) => a.joinCost - b.joinCost,
+  },
+};
+
 export {
   BattleModeIcons,
   BattleModeTexts,
   BattlePlayerModeTexts,
   EBattleMode,
   EBattlePlayerMode,
+  SORT_OPTIONS,
 };

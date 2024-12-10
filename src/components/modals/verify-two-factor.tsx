@@ -6,17 +6,13 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { OTPInput } from "@/components/otp-input";
 import { Button } from "@/components/ui/button";
+import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
-import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const VerifyTwoFactor = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.VERIFY_TWO_FACTOR);
+
   const { verifyTwoFactor } = useAppStore(
     useShallow((state) => ({ verifyTwoFactor: state.verifyTwoFactor })),
   );
@@ -32,7 +28,7 @@ const VerifyTwoFactor = () => {
     verifyTwoFactor(otp)
       .then((success) => {
         if (success) {
-          toggleModal(EModalType.VERIFY_TWO_FACTOR, "close");
+          closeModal();
         }
 
         setIsSubmitting(false);
@@ -49,8 +45,8 @@ const VerifyTwoFactor = () => {
   return (
     <Modal
       className="scoped-class-modal-verify-two-factor"
-      isOpen={openedModals.VERIFY_TWO_FACTOR === true}
-      onClose={() => {}}
+      isOpen={isOpen}
+      onClose={closeModal}
       showHeader={false}
     >
       <div className="verify-two-factor">

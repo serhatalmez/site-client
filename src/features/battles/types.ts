@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { LevelTier } from "@/constants/level";
 
-import type { EBattlePlayerMode } from "./constants";
+import type { EBattleMode, EBattlePlayerMode } from "./constants";
 
 interface IBaseItem {
   id: number;
@@ -107,7 +107,23 @@ interface RankCaseResponse {
   };
 }
 
+interface BattlesStore {
+  selectedCases: ICase[];
+  selectedVersus: EBattlePlayerMode;
+  selectedMode: EBattleMode;
+  isPrivate: boolean;
+  isGoldenSpin: boolean;
+}
+
+export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
+
+export interface SortOptionConfig {
+  name: string;
+  sortFunction: (a: ICaseBattle, b: ICaseBattle) => number;
+}
+
 export type {
+  BattlesStore,
   IBaseCase,
   IBaseItem,
   IBattleUser,

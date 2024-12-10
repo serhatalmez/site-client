@@ -1,13 +1,18 @@
 import { useEffect } from "react";
+import { useShallow } from "zustand/react/shallow";
 
-import { useSocketContext } from "@/contexts/SocketContext";
-
-import { useAppStore } from "../../features/app/store";
-import type { INewBalance, INewXp } from "../../features/app/types";
+import { socket } from "@/config/socket";
+import { useAppStore } from "@/features/app/store";
+import type { INewBalance, INewXp } from "@/features/app/types";
 
 export const useSocketListeners = () => {
-  const { socket } = useSocketContext();
-  const { me, playSound } = useAppStore();
+  const { me, playSound } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      playSound: state.playSound,
+    })),
+  );
+
   const setState = useAppStore.setState;
 
   useEffect(() => {
@@ -48,5 +53,5 @@ export const useSocketListeners = () => {
       socket.off("user:notify:newBalance");
       socket.off("user:notify:newXp");
     };
-  }, [socket, me, setState, playSound]);
+  }, [me, setState, playSound]);
 };

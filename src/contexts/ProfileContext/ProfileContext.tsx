@@ -2,11 +2,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { createContext, useContext } from "react";
 
+import { socket } from "@/config/socket";
 import type {
   IProfileContextType,
   IStatistics,
 } from "@/contexts/ProfileContext/types";
-import { useSocketContext } from "@/contexts/SocketContext";
 import type { EKYCLevel } from "@/features/profile/constants";
 import {
   acceptTerms,
@@ -31,7 +31,6 @@ const ProfileContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { socket } = useSocketContext();
   const queryClient = useQueryClient();
 
   const { data: kycStatus = null } = useQuery({

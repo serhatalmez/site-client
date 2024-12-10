@@ -17,7 +17,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       transition={{ duration: 0.3 }}
       exit={{ opacity: 0 }}
       key={pathname}
-      className="relative flex min-h-screen w-full flex-col items-center"
+      className="app-h relative flex w-full flex-col items-center"
     >
       {children}
       {settings.eventMode === "xmas" && (

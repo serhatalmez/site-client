@@ -41,6 +41,7 @@ import plinko from "../assets/icons/plinko.svg";
 import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
 import redeem_code from "../assets/icons/redeem_code.svg";
+import refresh from "../assets/icons/refresh.svg";
 import rewards from "../assets/icons/rewards.svg";
 import roulette from "../assets/icons/roulette.svg";
 import chat_rules from "../assets/icons/rules.svg";
@@ -61,6 +62,7 @@ import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   CoinsDollar: coinsdollar,
   TicketYellow: ticketYellow,
@@ -125,6 +127,7 @@ const Icons = {
   ChatRules: chat_rules,
   RedeemCode: redeem_code,
   Calendar: calendar,
+  Refresh: refresh,
 };
 
 export { Icons };

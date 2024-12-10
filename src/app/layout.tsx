@@ -1,5 +1,6 @@
 import "@/app/globals.css";
 
+import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
@@ -22,8 +23,6 @@ import { ProfileContextProvider } from "@/contexts/ProfileContext";
 import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
-import { SocketContextProvider } from "@/contexts/SocketContext";
-import { SocketInitializer } from "@/contexts/SocketContext/SocketInitializer";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
@@ -56,8 +55,19 @@ const aeonik = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "CSGOLD",
-  description: "The most rewarding and transparent skins site",
+  title: {
+    template: "%s | CSGOLD",
+    default: "CSGOLD",
+  },
+  description: "The most rewarding and transparent skins site.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://csgold.gg",
+    siteName: "CSGOLD",
+    title: "CSGOLD",
+    description: "The most rewarding and transparent skins site.",
+  },
 };
 
 export default function RootLayout({
@@ -67,60 +77,62 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <SocketContextProvider>
-        <SocketInitializer />
-        <Providers>
-          <SkinsbackContextProvider>
-            <NotificationContextProvider>
-              <RewardContextProvider>
-                <WalletContextProvider>
-                  <VaultContextProvider>
-                    <LeaderboardContextProvider>
-                      <ProfileContextProvider>
-                        <body
-                          className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
-                          data-mode="dark"
-                        >
-                          <SiteLoader />
-                          <div className="max-w-screen flex">
-                            <Vault />
-                            <AppSidebar />
-                            <Visitor />
+      <Providers>
+        <SkinsbackContextProvider>
+          <NotificationContextProvider>
+            <RewardContextProvider>
+              <WalletContextProvider>
+                <VaultContextProvider>
+                  <LeaderboardContextProvider>
+                    <ProfileContextProvider>
+                      <body
+                        className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
+                        data-mode="dark"
+                      >
+                        <SiteLoader />
+                        <div className="max-w-screen flex">
+                          <Vault />
+                          <AppSidebar />
+                          <Visitor />
 
-                            <main className="relative flex size-full min-h-screen flex-col overflow-x-hidden">
-                              <div className="absolute top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                                <KYCInfo />
-                                <Header />
+                          <main className="relative flex size-full min-h-screen flex-col overflow-x-hidden">
+                            <div className="absolute top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                              <KYCInfo />
+                              <Header />
+                            </div>
+                            <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
+                              <div className="flex w-full flex-col items-center">
+                                <Suspense
+                                  fallback={
+                                    <div className="app-h flex size-full animate-spin items-center justify-center">
+                                      <Loader2 className="size-12 text-primary" />
+                                    </div>
+                                  }
+                                >
+                                  <PageWrapper>{children}</PageWrapper>
+                                </Suspense>
+                                <Footer />
                               </div>
-                              <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
-                                <div className="flex w-full flex-col items-center">
-                                  <Suspense fallback={<div>Loading...</div>}>
-                                    <PageWrapper>{children}</PageWrapper>
-                                  </Suspense>
-                                  <Footer />
-                                </div>
-                              </div>
-                              <Toaster />
-                            </main>
-                            <ChatContextProvider>
-                              <RainContextProvider>
-                                <ChatRulesModal />
-                                <ChatTipModal />
-                                <ChatTipModal />
-                                <AppChat />
-                              </RainContextProvider>
-                            </ChatContextProvider>
-                          </div>
-                        </body>
-                      </ProfileContextProvider>
-                    </LeaderboardContextProvider>
-                  </VaultContextProvider>
-                </WalletContextProvider>
-              </RewardContextProvider>
-            </NotificationContextProvider>
-          </SkinsbackContextProvider>
-        </Providers>
-      </SocketContextProvider>
+                            </div>
+                            <Toaster />
+                          </main>
+                          <ChatContextProvider>
+                            <RainContextProvider>
+                              <ChatRulesModal />
+                              <ChatTipModal />
+                              <AppChat />
+                            </RainContextProvider>
+                          </ChatContextProvider>
+                        </div>
+                      </body>
+                    </ProfileContextProvider>
+                  </LeaderboardContextProvider>
+                </VaultContextProvider>
+              </WalletContextProvider>
+            </RewardContextProvider>
+          </NotificationContextProvider>
+        </SkinsbackContextProvider>
+      </Providers>
     </html>
   );
 }

@@ -17,7 +17,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
-import { useIsMobile } from "@/hooks/useMobile";
+import { useIsMobile } from "@/features/app/hooks/useMobile";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";

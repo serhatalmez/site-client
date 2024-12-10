@@ -1,5 +1,3 @@
-import "@/app/battles/components/battle.css";
-
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
@@ -34,7 +32,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
             </span>
             <span className="flex items-center gap-1.5 font-semibold text-primary">
               <ChipsIcon />
-              <AnimatedNumber value={item.price} formatter={commafy} />
+              <AnimatedNumber value={item.price} />
             </span>
           </div>
           <div className="relative z-10 flex w-[70px] items-center justify-center">

@@ -6,18 +6,13 @@ import {
 interface IChatBattleProps {
   battleId: string;
 }
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-import { BattleModeBadge } from "@/app/battles/components/battle-mode-badge";
+import { BattleModeBadge } from "@/app/battles/[id]/components/battle-mode-badge";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import {
-  BattleContextProvider,
-  useBattleContext,
-} from "@/contexts/BattleContext";
-import type { ICase } from "@/features/battles/types";
+
 const ChatBattles = ({ battleId }: IChatBattleProps) => {
-  const { getBattle } = useBattleContext();
   const [validBattle, setValidBattle] = useState(false);
   const [gameMode, setGameMode] = useState("");
   const [price, setPrice] = useState(0);
@@ -25,22 +20,22 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
   const [playerMode, setPlayerMode] = useState<EBattlePlayerMode>(
     EBattlePlayerMode.ONE_V_ONE_V_ONE,
   );
-  useEffect(() => {
-    getBattle(battleId).then((battle) => {
-      if (battle) {
-        setValidBattle(true);
-        setGameMode(battle.mode);
-        setPrice(battle.joinCost);
-        // for each battle.cases add amount to rounds
-        let totalRounds = 0;
-        battle.cases.forEach((c: ICase) => {
-          totalRounds += c.amount || 0;
-        });
-        setRounds(totalRounds);
-        setPlayerMode(battle.playerMode);
-      }
-    });
-  }, [battleId, getBattle]);
+  // useEffect(() => {
+  //   getBattle(battleId).then((battle) => {
+  //     if (battle) {
+  //       setValidBattle(true);
+  //       setGameMode(battle.mode);
+  //       setPrice(battle.joinCost);
+  //       // for each battle.cases add amount to rounds
+  //       let totalRounds = 0;
+  //       battle.cases.forEach((c: ICase) => {
+  //         totalRounds += c.amount || 0;
+  //       });
+  //       setRounds(totalRounds);
+  //       setPlayerMode(battle.playerMode);
+  //     }
+  //   });
+  // }, [battleId, getBattle]);
 
   return (
     <div className="flex w-full flex-col items-center gap-2 rounded-md border border-gray-17 bg-gray-secondary py-2">
@@ -78,12 +73,4 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
   );
 };
 
-const ChatBattlesWrapper = ({ battleId }: IChatBattleProps) => {
-  return (
-    <BattleContextProvider>
-      <ChatBattles battleId={battleId} />
-    </BattleContextProvider>
-  );
-};
-
-export { ChatBattlesWrapper };
+export { ChatBattles };

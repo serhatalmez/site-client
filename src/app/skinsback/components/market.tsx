@@ -144,7 +144,7 @@ const Market = () => {
   }, [skins]);
 
   return (
-    <div className="relative box-border flex min-h-screen w-full flex-col">
+    <div className="relative box-border flex  w-full flex-col">
       {isMobile && (
         <div className="block">
           <div

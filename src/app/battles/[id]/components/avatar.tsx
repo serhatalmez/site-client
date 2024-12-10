@@ -6,7 +6,6 @@ import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
-import { commafy } from "@/utils/commafy";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
@@ -61,7 +60,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
 
             <span className="flex items-center gap-1 text-gold-main">
               <Icons.Coin />
-              <AnimatedNumber value={total_won} formatter={commafy} />
+              <AnimatedNumber value={total_won} />
             </span>
           </div>
         </div>

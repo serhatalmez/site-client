@@ -1,5 +1,3 @@
-// import "@/app/battles/components/Loader/Loader.scss";
-
 const Loader = ({ type }: { type?: string }) => {
   return (
     <div
