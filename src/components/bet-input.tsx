@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -27,7 +27,6 @@ const BetInput = ({
   inputClassName = "",
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
-
   const { me, isMobile, isSiteLoading } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -37,135 +36,23 @@ const BetInput = ({
   );
 
   const balance = me?.wallet.balance || 0.0;
-  const [displayBetAmount, setDisplayBetAmount] = useState<string>("0.00");
-  // const displaybetAmount = betAmount !== 0 ? betAmount.toString() : "";
-  // Ensure two decimal places
+
   const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    onBetAmountChange(parseFloat(displayBetAmount));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [displayBetAmount]);
 
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value } = e.target;
-    const inputElement = e.target as HTMLInputElement;
-
-    // if (value.split(".")[1].length > 2) {
-    //   console.log('split')
-    // }
-    // Handle the case where the input is empty
-    if (value === "") {
-      setDisplayBetAmount("0.00");
-      return;
-    }
-
-    // Handle cases where the input is a number
-    let newValue = value;
-
-    // Append .00 if the number is valid and does not have decimal places
-    if (/^\d+$/.test(value)) {
-      newValue = `${value}.00`;
-    } else if (/^\d*\.\d*$/.test(value)) {
-      // Ensure there's no extra decimal places if value is valid
-      const parts = value.split(".");
-      if (parts[1]?.length > 2) {
-        newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
-      }
-    }
-
-    // Validate input using regex and ensure it's within the maxAmount
-    if (
-      /^\d*(\.\d{0,2})?$/.test(newValue) &&
-      (newValue === "" || parseFloat(newValue) <= maxAmount)
-    ) {
-      setDisplayBetAmount(newValue);
-
-      // Adjust cursor position
-      setTimeout(() => {
-        if (inputElement.selectionStart !== null) {
-          // Position cursor just before ".00" otherwise
-          inputElement.selectionStart = newValue.length - 3; // Position cursor just before ".00"
-          inputElement.selectionEnd = newValue.length - 3; // Ensure cursor position is correct
-        }
-      }, 0);
+    // maximum 2 decimal places
+    const amount = parseFloat(value);
+    if (amount > maxAmount) {
+      setAmount(maxAmount);
+    } else {
+      setAmount(amount);
     }
   };
 
   const setAmount = (amount: number) => {
-    const value = amount.toString();
-    let newValue = value;
-    // Append .00 if the number is valid and does not have decimal places
-    if (/^\d+$/.test(value)) {
-      newValue = `${value}.00`;
-    } else if (/^\d*\.\d*$/.test(value)) {
-      // Ensure there's no extra decimal places if value is valid
-      const parts = value.split(".");
-      if (parts[1]?.length > 2) {
-        newValue = `${parts[0]}.${parts[1].slice(0, 2)}`;
-      }
-    }
-
-    if (isNaN(amount)) {
-      newValue = "0.00";
-    }
-
-    setDisplayBetAmount(newValue);
-    onBetAmountChange(parseFloat(newValue));
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const inputElement = e.target as HTMLInputElement;
-    const { selectionStart } = inputElement;
-
-    if (
-      inputElement.value.split(".")[1]?.length > 2 &&
-      selectionStart &&
-      selectionStart >= inputElement.value.length - 2
-    ) {
-      e.preventDefault();
-    }
-
-    if (e.key === ".") {
-      e.preventDefault();
-      inputRef.current?.setSelectionRange(
-        inputElement.value.length - 2,
-        inputElement.value.length - 2,
-      );
-    }
-
-    if (e.key === "Backspace" && inputElement.value.includes(".")) {
-      if (selectionStart === inputElement.value.length - 2) {
-        e.preventDefault();
-        inputElement.setSelectionRange(
-          inputElement.value.length - 3,
-          inputElement.value.length - 3,
-        );
-      } else if (
-        selectionStart &&
-        selectionStart > inputElement.value.length - 2
-      ) {
-        e.preventDefault();
-        // replace the char to the left with 0 of selectionStart and move selectionStart to one left
-        inputElement.value = `${inputElement.value.slice(
-          0,
-          selectionStart - 1,
-        )}0${inputElement.value.slice(selectionStart)}`;
-        inputElement.setSelectionRange(selectionStart - 1, selectionStart - 1);
-      }
-    }
-    if (
-      /^[0-9]$/.test(e.key) &&
-      selectionStart &&
-      selectionStart >= inputElement.value.length - 2
-    ) {
-      e.preventDefault();
-      // set one character to right of selectionStart to e.key and move selectionStart to one right
-      inputElement.value =
-        inputElement.value.slice(0, selectionStart) +
-        e.key +
-        inputElement.value.slice(selectionStart + 1);
-      inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
-    }
+    const value = parseFloat(amount.toFixed(2));
+    onBetAmountChange(value);
   };
 
   const clear = () => {
@@ -192,14 +79,14 @@ const BetInput = ({
               <div className="flex w-full items-center gap-2 pl-4">
                 <Icons.Coin size="sm" />
                 <input
-                  type="text"
+                  type="number"
                   className={twMerge(
-                    "font-semibold text-gold-main",
+                    "font-semibold text-gold-main placeholder:font-normal placeholder:text-gold-main/50",
                     inputClassName && inputClassName,
                   )}
                   onChange={handleInput}
-                  onKeyDown={handleKeyDown}
-                  value={displayBetAmount}
+                  placeholder="Enter bet amount..."
+                  value={betAmount > 0 ? betAmount : ""}
                   ref={inputRef}
                 />
               </div>
