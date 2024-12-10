@@ -68,7 +68,7 @@ const Header = () => {
               key={`count-${index}`}
               className={"bold flex items-center justify-center gap-1"}
             >
-              <span className="color-white text-sm">{counts[color]}</span>
+              <span className="text-sm text-white">{counts[color]}</span>
               <Image
                 width={12}
                 height={12}
