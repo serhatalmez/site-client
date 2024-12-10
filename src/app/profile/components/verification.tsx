@@ -40,19 +40,17 @@ const Verification: React.FC = () => {
     {
       icon: <Icons.Unlocked className="size-8 md:size-10" />,
       title: "Unlock Rain",
-      description:
-        "You will be able to join the rain. The rain is a feature where you can win free coins.",
+      description: "Join the rain and win free coins.",
     },
     {
       icon: <Icons.TicketYellow className="size-8 md:size-10" />,
       title: "Free raffle tickets",
-      description:
-        "You will win free raffle tickets. Refer to the raffle page for more information.",
+      description: "Win free raffle tickets. See raffle page for details.",
     },
     {
       icon: <Icons.CoinsDollar className="size-8 md:size-10" />,
       title: "VIP Rewards",
-      description: "You will be able to tip other users, and get tipped.",
+      description: "Tip other users and get tipped.",
     },
   ];
 
@@ -83,12 +81,12 @@ const Verification: React.FC = () => {
         {benefits.map((benefit, index) => (
           <div
             key={index}
-            className="flex items-start gap-4 rounded-md border border-gray-secondary bg-gray-main p-4"
+            className="flex items-center gap-8 rounded-md border border-gray-secondary bg-gray-main p-4"
           >
-            <div className="flex items-center justify-center">
+            <div className="ml-4 flex items-center justify-center">
               {benefit.icon}
             </div>
-            <div className="flex flex-col">
+            <div className="flex w-2/3 flex-col">
               <div className="font-medium text-white">{benefit.title}</div>
               <div className="text-sm text-white/50">{benefit.description}</div>
             </div>
@@ -110,7 +108,7 @@ const Verification: React.FC = () => {
           Sumsub.com and in some, rare cases, an employee from CSGOLD will
           manually check them. CSGOLD or Sumsub.com will never sell your data.
         </div>
-        <div className="flex justify-end">
+        <div className="flex justify-start">
           <Button
             className="w-full font-bold md:w-40"
             onClick={openKYCModal}
