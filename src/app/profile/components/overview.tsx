@@ -17,6 +17,8 @@ import { logout, setUserSettings } from "@/features/user/domain";
 import useClipboard from "@/hooks/useClipboard";
 import { commafy } from "@/utils/commafy";
 
+import OverviewConnectAccounts from "./overview-connect-accounts";
+
 const Overview = () => {
   const { statistics, loading } = useProfileContext();
   const [tradeLink, setTradeLink] = useState("");
@@ -235,16 +237,15 @@ const Overview = () => {
               )}
             </div>
           </div>
-          <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
-            <div className="flex w-full items-center justify-between">
+          {/* <div className="box-border flex flex-col items-center gap-4 p-4 border rounded-md size-full border-gray-secondary bg-gray-main">
+            <div className="flex items-center justify-between w-full">
               <div className="flex items-center justify-center gap-3">
                 <span className="font-medium">Connected Accounts</span>
               </div>
             </div>
-            <div className="h-px w-full bg-gray-17" />
-            <div className="flex w-full flex-col items-center justify-center gap-4">
+            <div className="w-full h-px bg-gray-17" />
+            <div className="flex flex-col items-center justify-center w-full gap-4">
               <div className="grid w-full grid-cols-3 gap-4">
-                {/* Steam */}
                 <div className="flex items-center justify-between rounded-lg border border-gray-b bg-gradient-to-r from-[#1b2838]/10 to-gray-secondary p-4 hover:from-[#1b2838]/20">
                   <div className="flex items-center gap-3">
                     <Icons.Steam className="size-5 text-[#1b2838]/50" />
@@ -262,7 +263,6 @@ const Overview = () => {
                   </Button>
                 </div>
 
-                {/* Discord */}
                 <div className="flex items-center justify-between rounded-lg border border-gray-b bg-gradient-to-r from-[#5865F2]/10 to-gray-secondary p-4 hover:from-[#5865F2]/20">
                   <div className="flex items-center gap-3">
                     <Icons.Discord className="size-5 text-[#5865F2]/50" />
@@ -280,7 +280,6 @@ const Overview = () => {
                   </Button>
                 </div>
 
-                {/* Twitter */}
                 <div className="flex items-center justify-between rounded-lg border border-gray-b bg-gradient-to-r from-[#1DA1F2]/10 to-gray-secondary p-4 hover:from-[#1DA1F2]/20">
                   <div className="flex items-center gap-3">
                     <Icons.Twitter className="size-5 text-[#1DA1F2]/50" />
@@ -299,28 +298,29 @@ const Overview = () => {
                 </div>
               </div>
             </div>
-          </div>
-          {/* <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
-            <div className="flex w-full items-center justify-between">
+          </div> */}
+          <OverviewConnectAccounts />
+          {/* <div className="box-border flex flex-col items-center gap-4 p-4 border rounded-md size-full border-gray-secondary bg-gray-main">
+            <div className="flex items-center justify-between w-full">
               <div className="flex items-center justify-center gap-3">
                 <span className="font-medium">Notifications</span>
               </div>
             </div>
-            <div className="h-px w-full bg-gray-17" />
-            <div className="flex w-full flex-col items-center justify-center gap-4">
-              <div className="flex h-8 w-full items-center justify-between">
+            <div className="w-full h-px bg-gray-17" />
+            <div className="flex flex-col items-center justify-center w-full gap-4">
+              <div className="flex items-center justify-between w-full h-8">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">Email Notifications</span>
                 </div>
-                <div className="flex w-1/4 justify-end">
+                <div className="flex justify-end w-1/4">
                   <Switch checked={me?.emailNotifications} />
                 </div>
               </div>
-              <div className="flex h-8 w-full items-center justify-between">
+              <div className="flex items-center justify-between w-full h-8">
                 <div className="flex items-center gap-3">
                   <span className="text-white/50">Push Notifications</span>
                 </div>
-                <div className="flex w-1/4 justify-end">
+                <div className="flex justify-end w-1/4">
                   <Switch checked={me?.pushNotifications} />
                 </div>
               </div>
