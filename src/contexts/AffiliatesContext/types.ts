@@ -14,8 +14,6 @@ interface IAffiliatesContextProps {
   setEnd: Dispatch<SetStateAction<string>>;
   changeAffiliateCode: (code: string) => Promise<void>;
   claimAffiliate: () => Promise<void>;
-  selectedTab: string;
-  setSelectedTab: (tab: string) => void;
   getReferrals: (
     page: number,
     pageSize: number,

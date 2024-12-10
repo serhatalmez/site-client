@@ -285,7 +285,7 @@ const SidebarTrigger = React.forwardRef<
     <Button
       ref={ref}
       data-sidebar="trigger"
-      variant="secondary"
+      variant="ghost"
       size="icon"
       className="transition"
       onClick={(event) => {
@@ -539,9 +539,9 @@ const sidebarMenuButtonVariants = cva(
     variants: {
       variant: {
         default:
-          "text-gray-t hover:border hover:border-gray-b hover:bg-gray-main hover:text-gold-main",
+          "text-gray-t hover:border hover:border-gray-b  hover:text-gold-main",
         outline:
-          "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
+          "bg-background shadow-[0_0_0_1px_hsl(var(--sidebar-border))]  hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_hsl(var(--sidebar-accent))]",
       },
       size: {
         default: "h-8 text-sm",

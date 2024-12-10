@@ -23,6 +23,7 @@ import coinsdollar from "../assets/icons/coinsdollar.svg";
 import collapse from "../assets/icons/collapse.svg";
 import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
+import discord from "../assets/icons/discord.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
@@ -51,11 +52,13 @@ import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
 import snowball from "../assets/icons/snowball.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
+import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
+import twitter from "../assets/icons/twitter.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
@@ -128,6 +131,9 @@ const Icons = {
   RedeemCode: redeem_code,
   Calendar: calendar,
   Refresh: refresh,
+  Twitter: twitter,
+  Steam: steam,
+  Discord: discord,
 };
 
 export { Icons };

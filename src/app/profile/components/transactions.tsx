@@ -47,20 +47,20 @@ const columns: ColumnDef<IDisplayedTransaction>[] = [
     ),
     header: "Amount",
   },
-  {
-    cell: ({ row }) => (
-      <span
-        className={
-          row.original.way === "INCOMING" ? "text-green-500" : "text-red-500"
-        }
-      >
-        {row.original.way
-          .toLowerCase()
-          .replace(/\b\w/g, (char) => char.toUpperCase())}
-      </span>
-    ),
-    header: "Result",
-  },
+  // {
+  //   cell: ({ row }) => (
+  //     <span
+  //       className={
+  //         row.original.way === "INCOMING" ? "text-green-500" : "text-red-500"
+  //       }
+  //     >
+  //       {row.original.way
+  //         .toLowerCase()
+  //         .replace(/\b\w/g, (char) => char.toUpperCase())}
+  //     </span>
+  //   ),
+  //   header: "Result",
+  // },
   {
     cell: ({ row }) => (
       <span

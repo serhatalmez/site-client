@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 
-import { Button } from "@/components/ui/button";
+import { Tabs } from "@/components/tabs";
 import { Icons } from "@/constants/icons";
 import { ProfileContextProvider } from "@/contexts/ProfileContext";
 
@@ -12,68 +12,39 @@ import Safety from "./components/safety";
 import Transactions from "./components/transactions";
 import Verification from "./components/verification";
 
-const ProfilePage = () => {
-  const [selectedTab, setSelectedTab] = useState("overview");
+const ProfileTabs = [
+  {
+    name: "Overview",
+    icon: <Icons.Eye />,
+    content: <Overview />,
+  },
+  {
+    name: "Transactions",
+    icon: <Icons.Rank />,
+    content: <Transactions />,
+  },
+  {
+    name: "Bets",
+    icon: <Icons.Users />,
+    content: <Bets />,
+  },
+  {
+    name: "User Safety",
+    icon: <Icons.Users />,
+    content: <Safety />,
+  },
+  {
+    name: "Verification",
+    icon: <Icons.Users />,
+    content: <Verification />,
+  },
+];
 
+const ProfilePage = () => {
   return (
-    <div className="relative flex w-full items-center justify-center py-4">
-      <div className="main-padding w-full text-white">
-        <div className="relative flex w-full flex-col gap-4">
-          <div className="relative grid w-full grid-flow-row grid-cols-3 rounded-md border border-gray-secondary bg-gray-main text-white lg:flex lg:w-fit lg:gap-2 lg:p-1">
-            <Button
-              className="w-full gap-1.5"
-              onClick={() => setSelectedTab("overview")}
-              variant={selectedTab === "overview" ? "default" : "ghost"}
-              size={"sm"}
-            >
-              <Icons.Eye />
-              Overview
-            </Button>
-            <Button
-              className="w-full gap-1.5"
-              onClick={() => setSelectedTab("transactions")}
-              variant={selectedTab === "transactions" ? "default" : "ghost"}
-              size={"sm"}
-            >
-              <Icons.Rank />
-              Transactions
-            </Button>
-            <Button
-              className="w-full gap-1.5"
-              onClick={() => setSelectedTab("bets")}
-              variant={selectedTab === "bets" ? "default" : "ghost"}
-              size={"sm"}
-            >
-              <Icons.Users />
-              Bets
-            </Button>
-            <Button
-              className="w-full gap-1.5"
-              onClick={() => setSelectedTab("safety")}
-              variant={selectedTab === "safety" ? "default" : "ghost"}
-              size={"sm"}
-            >
-              <Icons.Users />
-              User Safety
-            </Button>
-            <Button
-              className="w-full gap-1.5"
-              onClick={() => setSelectedTab("verification")}
-              variant={selectedTab === "verification" ? "default" : "ghost"}
-              size={"sm"}
-            >
-              <Icons.Users />
-              Verification
-            </Button>
-          </div>
-          <div className="w-full">
-            {selectedTab === "overview" && <Overview />}
-            {selectedTab === "transactions" && <Transactions />}
-            {selectedTab === "bets" && <Bets />}
-            {selectedTab === "safety" && <Safety />}
-            {selectedTab === "verification" && <Verification />}
-          </div>
-        </div>
+    <div className="relative flex size-full items-center justify-center py-4">
+      <div className="main-padding size-full h-full text-white">
+        <Tabs tabs={ProfileTabs} />
       </div>
     </div>
   );

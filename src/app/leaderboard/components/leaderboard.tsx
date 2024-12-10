@@ -15,6 +15,7 @@ import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 
 import LeaderboardTimer from "./leaderboard-timer";
+import { useShallow } from "zustand/react/shallow";
 
 const LeaderBoard = () => {
   const {
@@ -28,8 +29,6 @@ const LeaderBoard = () => {
     leaderboardEndDate,
     isRaffle,
   } = useLeaderboardContext();
-
-  
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
@@ -51,6 +50,12 @@ const LeaderBoard = () => {
     fetchRaffleBoard();
     if (isTicketScreen) toggleTicketScreen();
   };
+
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({
+      isMobile: state.isMobile,
+    })),
+  );
 
   const { toggleModal } = useModalStore(
     useShallow((state) => ({
