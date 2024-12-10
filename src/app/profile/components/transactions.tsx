@@ -82,14 +82,17 @@ const columns: ColumnDef<IDisplayedTransaction>[] = [
 ];
 
 const Transactions: React.FC = () => {
-  const { cashierTransactions, loading } = useProfileContext();
+  const { getCashierTransactions } = useProfileContext();
   const [data, setData] = React.useState<IDisplayedTransaction[]>([]);
   const [page, setPage] = React.useState(1);
+  const [loading, setLoading] = React.useState(false);
   const [pageSize, setPageSize] = React.useState(20);
+  const [totalItems, setTotalItems] = React.useState(0);
 
   React.useEffect(() => {
-    if (cashierTransactions) {
-      const transactions = cashierTransactions.map((transaction) => ({
+    setLoading(true);
+    getCashierTransactions(page, pageSize).then((response) => {
+      const transactions = response.data.transactions.map((transaction) => ({
         id: transaction.id,
         type: transaction.type,
         way: transaction.way,
@@ -98,8 +101,10 @@ const Transactions: React.FC = () => {
         time: timeFormatter(transaction.createdAt),
       }));
       setData(transactions);
-    }
-  }, [cashierTransactions]);
+      setTotalItems(response.data.total);
+      setLoading(false);
+    });
+  }, [getCashierTransactions, page, pageSize]);
 
   const timeFormatter = (time: string) => {
     const date = new Date(time);
@@ -114,7 +119,7 @@ const Transactions: React.FC = () => {
         pageSize={pageSize}
         isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={data.length}
+        totalItems={totalItems}
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}

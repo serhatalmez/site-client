@@ -1,7 +1,7 @@
 import { api } from "@/config/api";
 import type {
-  ICashierTransaction,
-  IGameTransaction,
+  ICashierTransactionResponse,
+  IGameTransactionResponse,
   IStatistics,
 } from "@/contexts/ProfileContext/types";
 import type { EKYCLevel } from "@/features/profile/constants";
@@ -10,16 +10,20 @@ import type { APIResponse } from "@/types/api";
 import type { IKYCInfo } from "../user/types";
 import type { IKYCStatus } from "./types";
 
-const getGameTransactions = async () => {
+const getGameTransactions = async (page: number, pageSize: number) => {
   return (
-    await api.get<APIResponse<IGameTransaction[]>>("/user/transactions/games")
+    await api.get<APIResponse<IGameTransactionResponse>>(
+      "/user/transactions/games" +
+        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
+    )
   ).data;
 };
 
-const getCashierTransactions = async () => {
+const getCashierTransactions = async (page: number, pageSize: number) => {
   return (
-    await api.get<APIResponse<ICashierTransaction[]>>(
-      "/user/transactions/cashier",
+    await api.get<APIResponse<ICashierTransactionResponse>>(
+      "/user/transactions/cashier" +
+        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
     )
   ).data;
 };
