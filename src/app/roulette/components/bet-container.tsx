@@ -63,11 +63,11 @@ const BetContainer = () => {
   const getTextColorForColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
-        return "text-[#FBE5B6]";
+        return "text-black/50";
       case ERouletteColors.RED:
-        return "text-[#ABABAB]";
+        return "text-black/50";
       case ERouletteColors.BLACK:
-        return "text-[#404040]";
+        return "text-white/50";
     }
   };
 
@@ -125,7 +125,9 @@ const BetContainer = () => {
                       alt={`${color} icon`}
                       className="max-md:mb-1"
                     />
-                    <span>Place Bet</span>
+                    <span className={getTextColorForColor(color)}>
+                      Place Bet
+                    </span>
                   </div>
 
                   {/* Right section - Win text */}
