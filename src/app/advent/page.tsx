@@ -247,8 +247,8 @@ const AdventPage = () => {
         <Image
           src="/assets/v2/advent/bottom-right.svg"
           alt="Advent Item"
-          width={isMobile ? 218 / 2 : 218}
-          height={273}
+          width={isMobile ? 282 / 2 : 282}
+          height={341}
         />
       </div>
       <div className="absolute left-1/2 top-0 -translate-x-1/2">

@@ -63,11 +63,11 @@ const BetContainer = () => {
   const getTextColorForColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
-        return "text-[#000000]";
+        return "text-black/50";
       case ERouletteColors.RED:
-        return "text-[#000000]";
+        return "text-black/50";
       case ERouletteColors.BLACK:
-        return "text-[#FFFFFF]";
+        return "text-white/50";
     }
   };
 
