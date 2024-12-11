@@ -21,12 +21,8 @@ const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
   const cryptoModal = useModal(EModalType.CRYPTO);
 
-  const {
-    methods,
-    getCryptoAddressForMethod,
-    makeSkinsbackDeposit,
-    getRequiredWager,
-  } = useWalletContext();
+  const { methods, makeSkinsbackDeposit, getRequiredWager } =
+    useWalletContext();
   const router = useRouter();
   const [wagered, setWagered] = useState<number>(0);
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
@@ -69,12 +65,9 @@ const Cashier = () => {
   }, [wagered, wagerToWithdraw]);
 
   const handleCryptoProvider = async (method: IWalletMethods) => {
-    const cryptoAddress = await getCryptoAddressForMethod(method);
-
     cryptoModal.openModal({
       type: cashierModal.data?.type,
       method,
-      cryptoAddress,
     });
   };
 

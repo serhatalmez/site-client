@@ -152,10 +152,10 @@ const Header = () => {
                 variant="secondary"
               >
                 <Icons.Coin />
-                <span className="text-primary">
+                <span className="text-white">
                   {commafy(me.wallet?.balance)}
                 </span>
-                <PlusIcon className="text-primary" />
+                <PlusIcon className="text-white" />
               </Button>
             </div>
           )}
@@ -232,7 +232,7 @@ const Header = () => {
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
                 <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
-                  <span className="ml-1.5 mr-3 text-[16px] font-semibold text-gold-main">
+                  <span className="ml-1.5 mr-3 text-[16px] font-semibold text-white">
                     {commafy(me.wallet?.balance)}
                   </span>
                   <Button
@@ -303,7 +303,7 @@ const Header = () => {
                       </div>
                     </Button>
                     {readCount > 0 && (
-                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-md border border-gold-main bg-gray-secondary p-1 text-xs font-bold text-gold-main">
+                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-md border border-gold-main bg-gray-secondary p-1 text-xs font-bold text-white">
                         {readCount > 0
                           ? readCount > 99
                             ? "99+"

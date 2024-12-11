@@ -41,12 +41,12 @@ const chatInfo = {
 };
 
 const ChatRulesModal = () => {
-  const { isOpen, close } = useModal(EModalType.CHAT_RULES_INFO);
+  const { isOpen, closeModal } = useModal(EModalType.CHAT_RULES_INFO);
 
   return (
     <Modal
       isOpen={isOpen}
-      onClose={close}
+      onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">

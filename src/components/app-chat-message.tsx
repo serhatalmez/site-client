@@ -3,7 +3,7 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { ChatBattlesWrapper } from "@/components/app-chat-battles";
+import { ChatBattles } from "@/components/app-chat-battles";
 // import { Button } from "@/components/Button";
 import { LevelArea } from "@/components/level-area";
 import { Modal } from "@/components/modal";
@@ -14,6 +14,8 @@ import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
+
+import { ChatRainMessage } from "./app-rain-message";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -70,8 +72,18 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
 
   const allowedEmojis = emojis.map((emoji) => emoji.key);
 
-  const parseMessageWithEmojis = (message: string) => {
-    const parts = message.split(/(:\w+:)/g);
+  const parseMessageWithEmojis = (message: IChatMessage) => {
+    const content = message.message || "";
+    const parts = content.split(/(:\w+:)/g);
+
+    if (message.type === EMessageType.RAIN) {
+      return (
+        <ChatRainMessage
+          participants={message.additionalData?.participants || 0}
+          prize={message.additionalData?.prize || 0}
+        />
+      );
+    }
 
     return parts.map((part, index) => {
       const match = part.match(/:(\w+):/);
@@ -96,11 +108,15 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         // find battle id
         const battleId = part.split("/battles/")[1];
         if (battleId) {
-          return <ChatBattlesWrapper key={index} battleId={battleId} />;
+          return <ChatBattles key={index} battleId={battleId} />;
         }
       }
 
-      return <span key={index}>{part}</span>;
+      return (
+        <span key={index} className="pl-1">
+          {part}
+        </span>
+      );
     });
   };
 
@@ -112,12 +128,14 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         }`,
         message.type === EMessageType.SYSTEM &&
           "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement px-4 text-sm",
+        message.type === EMessageType.RAIN && "!p-0",
       )}
       onClick={handleUserClick}
     >
       <div className="relative grow">
         <div className="flex items-center gap-2 text-xs">
-          {message.type === EMessageType.SYSTEM ? (
+          {message.type === EMessageType.SYSTEM ||
+          message.type === EMessageType.RAIN ? (
             <span className="text-4xl text-red-500">
               <i className="fas fa-exclamation-circle" />
             </span>
@@ -158,13 +176,18 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               Announcement
             </span>
             <div className="flex flex-wrap gap-x-2 break-words">
-              {parseMessageWithEmojis(message.message)}
+              {parseMessageWithEmojis(message)}
             </div>
           </div>
         ) : (
-          <div className="flex max-w-[247px] flex-wrap px-2 pt-2 text-sm text-white/80">
+          <div
+            className={twMerge(
+              "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
+              message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
+            )}
+          >
             <div className="w-full whitespace-pre-wrap break-words">
-              {parseMessageWithEmojis(message.message)}
+              {parseMessageWithEmojis(message)}
             </div>
           </div>
         )}

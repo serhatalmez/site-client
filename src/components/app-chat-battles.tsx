@@ -1,48 +1,37 @@
 import {
   BattlePlayerModeTexts,
-  EBattlePlayerMode,
+  BATTLES_QUERY_KEYS,
 } from "@/features/battles/constants";
 
 interface IChatBattleProps {
   battleId: string;
 }
+
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { BattleModeBadge } from "@/app/battles/[id]/components/battle-mode-badge";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { getBattleWithId } from "@/features/battles/domain";
 
 const ChatBattles = ({ battleId }: IChatBattleProps) => {
-  const [validBattle, setValidBattle] = useState(false);
-  const [gameMode, setGameMode] = useState("");
-  const [price, setPrice] = useState(0);
-  const [rounds, setRounds] = useState<number>(0);
-  const [playerMode, setPlayerMode] = useState<EBattlePlayerMode>(
-    EBattlePlayerMode.ONE_V_ONE_V_ONE,
-  );
-  // useEffect(() => {
-  //   getBattle(battleId).then((battle) => {
-  //     if (battle) {
-  //       setValidBattle(true);
-  //       setGameMode(battle.mode);
-  //       setPrice(battle.joinCost);
-  //       // for each battle.cases add amount to rounds
-  //       let totalRounds = 0;
-  //       battle.cases.forEach((c: ICase) => {
-  //         totalRounds += c.amount || 0;
-  //       });
-  //       setRounds(totalRounds);
-  //       setPlayerMode(battle.playerMode);
-  //     }
-  //   });
-  // }, [battleId, getBattle]);
+  const [rounds, setRounds] = useState(0);
+  const {
+    data: battle,
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: [BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, battleId],
+    queryFn: () => getBattleWithId(battleId),
+  });
 
   return (
     <div className="flex w-full flex-col items-center gap-2 rounded-md border border-gray-17 bg-gray-secondary py-2">
-      {validBattle ? (
+      {!isLoading && !isError && battle ? (
         <>
           <div className="flex w-full items-center justify-between">
-            <BattleModeBadge mode={gameMode} />
+            <BattleModeBadge mode={battle.data.mode} />
             <span className="pr-2 text-right text-white/50">
               {rounds} Rounds
             </span>
@@ -51,12 +40,12 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
           <div className="flex w-full items-center justify-between p-1 px-2">
             <div className="flex items-center gap-2">
               <Icons.Coin />
-              <span className="text-white/50">{price}</span>
+              <span className="text-white/50">{battle.data.joinCost}</span>
             </div>
             <div className="flex items-center gap-2">
               <Icons.Battles />
               <span className="text-white/50">
-                {BattlePlayerModeTexts[playerMode]}
+                {BattlePlayerModeTexts[battle.data.playerMode]}
               </span>
             </div>
           </div>
