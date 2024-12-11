@@ -1,11 +1,14 @@
 "use client";
+import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import React from "react";
+import React, { useEffect } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
-import { useProfileContext } from "@/contexts/ProfileContext";
+import type { IGameTransaction } from "@/contexts/ProfileContext/types";
+import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
+import { getGameTransactions } from "@/features/profile/domain";
 
 type IBetsData = {
   game: string;
@@ -88,39 +91,49 @@ const columns: ColumnDef<IBetsData>[] = [
 ];
 
 const Bets: React.FC = () => {
-  const { getGameTransactions } = useProfileContext();
   const [loading, setLoading] = React.useState(false);
-  const [data, setData] = React.useState<IBetsData[]>([]);
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [totalItems, setTotalItems] = React.useState(0);
+  const [gameTransactions, setGameTransactions] = React.useState<IBetsData[]>(
+    [],
+  );
+
+  const { data } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize],
+    queryFn: () => getGameTransactions(page, pageSize),
+  });
+
+  useEffect(() => {
+    if (data) {
+      setLoading(false);
+      const gameTransactions = data.data.transactions.map(
+        (transaction: IGameTransaction) => ({
+          game: transaction.transactionGameType,
+          id: transaction.id,
+          bet: transaction.amount,
+          result: transaction.status,
+          profit:
+            transaction.way === "INCOMING"
+              ? transaction.amount
+              : -transaction.amount,
+          createdAt: timeFormatter(transaction.createdAt),
+        }),
+      );
+      setGameTransactions(gameTransactions);
+      setTotalItems(data.data.total);
+      setLoading(true);
+    }
+  }, [data]);
 
   const timeFormatter = (time: string) => {
     const date = new Date(time);
     return date.toLocaleString();
   };
-
-  React.useEffect(() => {
-    setLoading(true);
-    getGameTransactions(page, pageSize).then((response) => {
-      const bets = response.data.transactions.map((bet) => ({
-        game: bet.transactionGameType,
-        id: bet.id,
-        bet: bet.amount,
-        result: bet.status,
-        profit: bet.way === "INCOMING" ? bet.amount : -bet.amount,
-        createdAt: timeFormatter(bet.createdAt),
-      }));
-      setData(bets);
-      setTotalItems(response.data.total);
-      setLoading(false);
-    });
-  }, [getGameTransactions, page, pageSize]);
-
   return (
     <div className="size-full">
       <DataTable
-        data={data}
+        data={gameTransactions}
         columns={columns}
         pageSize={pageSize}
         isLoading={loading}

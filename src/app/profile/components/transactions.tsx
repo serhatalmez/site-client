@@ -1,11 +1,14 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import React from "react";
+import React, { useEffect } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { Icons } from "@/constants/icons";
 import { useProfileContext } from "@/contexts/ProfileContext";
+import type { ICashierTransaction } from "@/contexts/ProfileContext/types";
+import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 
 interface IDisplayedTransaction {
   id: number;
@@ -71,28 +74,37 @@ const columns: ColumnDef<IDisplayedTransaction>[] = [
 
 const Transactions: React.FC = () => {
   const { getCashierTransactions } = useProfileContext();
-  const [data, setData] = React.useState<IDisplayedTransaction[]>([]);
   const [page, setPage] = React.useState(1);
   const [loading, setLoading] = React.useState(false);
   const [pageSize, setPageSize] = React.useState(20);
   const [totalItems, setTotalItems] = React.useState(0);
+  const [cashierTransactions, setCashierTransactions] = React.useState<
+    IDisplayedTransaction[]
+  >([]);
 
-  React.useEffect(() => {
-    setLoading(true);
-    getCashierTransactions(page, pageSize).then((response) => {
-      const transactions = response.data.transactions.map((transaction) => ({
-        id: transaction.id,
-        type: transaction.type,
-        way: transaction.way,
-        amount: transaction.amount,
-        status: transaction.status,
-        time: timeFormatter(transaction.createdAt),
-      }));
-      setData(transactions);
-      setTotalItems(response.data.total);
+  const { data } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize],
+    queryFn: () => getCashierTransactions(page, pageSize),
+  });
+
+  useEffect(() => {
+    if (data) {
       setLoading(false);
-    });
-  }, [getCashierTransactions, page, pageSize]);
+      const cashierTransactions = data.data.transactions.map(
+        (transaction: ICashierTransaction) => ({
+          id: transaction.id,
+          type: transaction.type,
+          way: transaction.way,
+          amount: transaction.amount,
+          status: transaction.status,
+          time: timeFormatter(transaction.createdAt),
+        }),
+      );
+      setCashierTransactions(cashierTransactions);
+      setTotalItems(data.data.total);
+      setLoading(true);
+    }
+  }, [data]);
 
   const timeFormatter = (time: string) => {
     const date = new Date(time);
@@ -102,7 +114,7 @@ const Transactions: React.FC = () => {
   return (
     <div className="size-full">
       <DataTable
-        data={data}
+        data={cashierTransactions}
         columns={columns}
         pageSize={pageSize}
         isLoading={loading}
