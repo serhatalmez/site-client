@@ -50,32 +50,6 @@ const ProfileContextProvider = ({
       },
     });
 
-  const {
-    data: cashierTransactions = [],
-    isLoading: cashierLoading,
-    error: cashierError,
-    refetch: refetchCashierTransactions,
-  } = useQuery({
-    queryKey: [QUERY_KEYS.CASHIER_TRANSACTIONS],
-    queryFn: async () => {
-      const response = await getCashierTransactions();
-      return response.data;
-    },
-  });
-
-  const {
-    data: gameTransactions = [],
-    isLoading: gameLoading,
-    error: gameError,
-    refetch: refetchGameTransactions,
-  } = useQuery({
-    queryKey: [QUERY_KEYS.GAME_TRANSACTIONS],
-    queryFn: async () => {
-      const response = await getGameTransactions();
-      return response.data;
-    },
-  });
-
   React.useEffect(() => {
     const handleKycRefetch = () => {
       queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.KYC_STATUS] });
@@ -102,23 +76,14 @@ const ProfileContextProvider = ({
   }, []);
 
   const fetchTransactions = React.useCallback(async () => {
-    await Promise.all([
-      refetchStatistics(),
-      refetchCashierTransactions(),
-      refetchGameTransactions(),
-    ]);
-  }, [refetchStatistics, refetchCashierTransactions, refetchGameTransactions]);
-
-  const loading = cashierLoading || gameLoading;
-  const error = cashierError || gameError;
+    await Promise.all([refetchStatistics()]);
+  }, [refetchStatistics]);
 
   const value: IProfileContextType = React.useMemo(
     () => ({
       statistics,
-      cashierTransactions,
-      gameTransactions,
-      loading,
-      error: error ? "An error occurred while fetching data" : null,
+      getGameTransactions,
+      getCashierTransactions,
       getSumsubToken,
       kycStatus,
       setAgreedToTerms,
@@ -126,10 +91,6 @@ const ProfileContextProvider = ({
     }),
     [
       statistics,
-      cashierTransactions,
-      gameTransactions,
-      loading,
-      error,
       getSumsubToken,
       kycStatus,
       setAgreedToTerms,

@@ -1,5 +1,6 @@
 import type { EKYCLevel } from "@/features/profile/constants";
 import type { IKYCStatus } from "@/features/profile/types";
+import type { APIResponse } from "@/types/api";
 
 interface IGameTransaction {
   id: number;
@@ -13,6 +14,11 @@ interface IGameTransaction {
   transactionGameType: string;
 }
 
+interface IGameTransactionResponse {
+  transactions: IGameTransaction[];
+  total: number;
+}
+
 interface ICashierTransaction {
   id: number;
   type: string;
@@ -20,6 +26,11 @@ interface ICashierTransaction {
   amount?: number;
   status: string;
   createdAt: string;
+}
+
+interface ICashierTransactionResponse {
+  transactions: ICashierTransaction[];
+  total: number;
 }
 
 interface ITransactionTableProps {
@@ -37,10 +48,14 @@ interface IStatistics {
 
 interface IProfileContextType {
   statistics: IStatistics;
-  cashierTransactions: ICashierTransaction[];
-  gameTransactions: IGameTransaction[];
-  loading: boolean;
-  error: string | null;
+  getGameTransactions: (
+    page: number,
+    pageSize: number,
+  ) => Promise<APIResponse<IGameTransactionResponse>>;
+  getCashierTransactions: (
+    page: number,
+    pageSize: number,
+  ) => Promise<APIResponse<ICashierTransactionResponse>>;
   kycStatus: IKYCStatus | null;
   fetchTransactions: () => Promise<void>;
   getSumsubToken: (level: EKYCLevel) => Promise<string>;
@@ -49,7 +64,9 @@ interface IProfileContextType {
 
 export type {
   ICashierTransaction,
+  ICashierTransactionResponse,
   IGameTransaction,
+  IGameTransactionResponse,
   IProfileContextType,
   IStatistics,
   ITransactionTableProps,

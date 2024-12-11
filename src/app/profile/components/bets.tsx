@@ -87,42 +87,34 @@ const columns: ColumnDef<IBetsData>[] = [
 ];
 
 const Bets: React.FC = () => {
-  const { gameTransactions, loading } = useProfileContext();
+  const { getGameTransactions } = useProfileContext();
+  const [loading, setLoading] = React.useState(false);
   const [data, setData] = React.useState<IBetsData[]>([]);
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
+  const [totalItems, setTotalItems] = React.useState(0);
+
   const timeFormatter = (time: string) => {
     const date = new Date(time);
     return date.toLocaleString();
   };
 
   React.useEffect(() => {
-    if (gameTransactions) {
-      const bets = gameTransactions.map((bet) => ({
+    setLoading(true);
+    getGameTransactions(page, pageSize).then((response) => {
+      const bets = response.data.transactions.map((bet) => ({
         game: bet.transactionGameType,
         id: bet.id,
         bet: bet.amount,
         result: bet.status,
         profit: bet.way === "INCOMING" ? bet.amount : -bet.amount,
         createdAt: timeFormatter(bet.createdAt),
-
-        // game: gameComponent(transaction.transactionGameType),
-        // id: transaction.id,
-        // bet: transaction.amount,
-        // result: transaction.status,
-        // profit:
-        //   transaction.way === "INCOMING"
-        //     ? transaction.amount
-        //     : -transaction.amount,
-        // time: timeFormatter(transaction.createdAt),
       }));
       setData(bets);
-    }
-  }, [gameTransactions]);
-
-  React.useEffect(() => {
-    // page and pageSize
-  }, [page, pageSize]);
+      setTotalItems(response.data.total);
+      setLoading(false);
+    });
+  }, [getGameTransactions, page, pageSize]);
 
   return (
     <div className="size-full">
@@ -132,7 +124,7 @@ const Bets: React.FC = () => {
         pageSize={pageSize}
         isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={data.length}
+        totalItems={totalItems}
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}

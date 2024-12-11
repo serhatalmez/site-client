@@ -294,8 +294,8 @@ const Cashier = () => {
             <div className="wager-required-content">
               <span className="">
                 We require you to wager this amount one time before withdrawing
-                to prevent abuse. For example if you deposit 50 gems you must
-                play through with 50 gems before withdraws are available. For
+                to prevent abuse. For example if you deposit 50 gold you must
+                play through with 50 gold before withdraws are available. For
                 any questions please contact support.
               </span>
 
