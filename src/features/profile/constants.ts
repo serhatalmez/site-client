@@ -12,4 +12,9 @@ enum EKYCStatus {
   REJECTED = "REJECTED",
 }
 
-export { EKYCLevel, EKYCStatus };
+const PROFILE_QUERY_KEYS = {
+  GET_STATISTICS: "GET_STATISTICS",
+  GET_TRANSACTIONS: "GET_TRANSACTIONS",
+};
+
+export { EKYCLevel, EKYCStatus, PROFILE_QUERY_KEYS };
