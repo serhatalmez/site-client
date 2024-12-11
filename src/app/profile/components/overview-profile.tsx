@@ -1,0 +1,124 @@
+"use client";
+
+import { useMutation } from "@tanstack/react-query";
+import Image from "next/image";
+import { useShallow } from "zustand/react/shallow";
+
+import { LevelArea } from "@/components/level-area";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
+import { logout } from "@/features/user/domain";
+import type { IUser } from "@/features/user/types";
+import useClipboard from "@/hooks/useClipboard";
+
+interface OverviewProfileProps {
+  me: IUser;
+}
+
+const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
+  const { copy } = useClipboard();
+
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
+
+  const logoutMutation = useMutation({
+    mutationFn: logout,
+    onSuccess: () => {
+      useAppStore.setState({ me: null });
+    },
+  });
+
+  return (
+    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
+      <div className="flex w-full items-center justify-between">
+        <div className="flex items-center justify-center gap-3">
+          <Image
+            width={32}
+            height={32}
+            src={me.avatar}
+            alt="User Avatar"
+            className="rounded-md"
+          />
+          <div className="flex flex-col">
+            <span className="font-medium">{me.displayName}</span>
+            <span
+              className="cursor-pointer text-xs text-white/50 transition-colors hover:text-gold-main"
+              onClick={() => copy(me.steamId)}
+            >
+              @{me.steamId}
+            </span>
+          </div>
+        </div>
+        <Button
+          variant="secondary"
+          className="flex items-center gap-2 hover:text-red-500"
+          onClick={() => logoutMutation.mutate()}
+          loading={logoutMutation.isPending}
+          size="sm"
+        >
+          Log Out <Icons.Logout />
+        </Button>
+      </div>
+      <div className="h-px w-full bg-gray-17" />
+      <div className="flex w-full items-center gap-6">
+        <div className="flex flex-col justify-between gap-1">
+          <div className="text-sm text-white/50">Level</div>
+
+          <div className="flex items-center gap-1.5">
+            <LevelArea
+              level={me.currentLevel.Level}
+              rank={me.currentLevel.Tier}
+              role={me.role}
+              useRank={true}
+              size={"sm"}
+              className="h-6 px-4"
+            />
+          </div>
+        </div>
+        <div className="flex h-12 flex-col justify-between gap-1">
+          <div className="text-sm text-white/50">Rank</div>
+          <div className="flex items-center gap-1.5">
+            <Image
+              src={`/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
+              alt=""
+              width={12}
+              height={8}
+              className="size-4"
+            />
+            <span className="text-sm text-white">{me.currentLevel.Tier}</span>
+          </div>
+        </div>
+        <div className="ml-2 flex h-12 w-full flex-col justify-between gap-1">
+          <div className="flex w-full items-center justify-between text-sm text-white/50">
+            <div className="flex items-center gap-1">
+              <span>Progress</span>
+              <span className="text-xs text-white">
+                ({me.xp}/{me.nextLevel.XP} xp)
+              </span>
+            </div>
+            <span
+              className="cursor-pointer text-xs text-gold-main"
+              onClick={() => toggleModal(EModalType.XP_BREAKDOWN, "open")}
+            >
+              XP Breakdown
+            </span>
+          </div>
+          <div className="h-2 w-full rounded-md bg-white/20">
+            <div
+              className="h-full rounded-md bg-gold-main transition-all"
+              style={{ width: `${me.levelProgress}%` }}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default OverviewProfile;
