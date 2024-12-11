@@ -7,7 +7,7 @@ import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
-import type { ICaseSkin } from "@/features/battles/types";
+import type { ICaseInspectorSkin, ICaseSkin } from "@/features/battles/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColor } from "@/utils/price-to-color";
 
@@ -19,22 +19,17 @@ const CaseInspector = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title={
-        <div className="flex">
+        <div className="flex items-center">
           <Image
-            src={data?._case?.imageUrl}
+            src={data?.content?.imageUrl}
             alt="Cases"
-            width={90}
-            height={54}
+            width={60}
+            height={30}
           />
-          <div className="flex items-center gap-2 text-sm">
-            <span className="flex items-center uppercase text-white/50">
-              {data?._case?.name}
-            </span>
-            <span className="flex items-center gap-2">
-              <Icons.Coin />
-              {data?._case?.price}
-            </span>
-          </div>
+
+          <span className="flex items-center text-lg text-white">
+            {data?.content?.name}
+          </span>
         </div>
       }
     >
@@ -43,16 +38,27 @@ const CaseInspector = () => {
           <div className="case-inspector-header">
             <div className="case-inspector-left-header"></div>
           </div>
-          <div className="grid max-h-[500px] grid-cols-battle-cases gap-4 p-4">
-            {data._case.skins?.map((item: ICaseSkin, index: number) => {
-              item.color = getPriceColor(item.price, data._case.skins);
+          <div className="grid max-h-[500px] grid-cols-case-items gap-4 p-4">
+            {data.content.skins?.map(
+              (item: ICaseInspectorSkin, index: number) => {
+                item.color = getPriceColor(item.price, data.content?.skins);
 
-              return (
-                <React.Fragment key={index}>
-                  <ItemCard item={item} />
-                </React.Fragment>
-              );
-            })}
+                return (
+                  <React.Fragment key={index}>
+                    <ItemCard
+                      item={{
+                        ...item,
+                        imageUrl: item.skin.imageUrl,
+                        name: item.skin.name,
+                        odds: item.odds,
+                        price: item.price,
+                        color: item.color,
+                      }}
+                    />
+                  </React.Fragment>
+                );
+              },
+            )}
           </div>
         </div>
       )}

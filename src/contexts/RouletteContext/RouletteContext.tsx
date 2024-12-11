@@ -32,7 +32,7 @@ const RouletteContextProvider = ({
 }: {
   children: React.ReactNode;
 }) => {
-  const { getServerTime } = useServerTime();
+  const getServerTime = useServerTime();
 
   const [round, setRound] = useState<IRouletteRound>({
     id: 0,

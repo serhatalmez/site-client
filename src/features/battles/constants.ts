@@ -21,6 +21,13 @@ enum EBattleMode {
   "GROUP" = "GROUP",
 }
 
+const BattleSlots = {
+  [EBattlePlayerMode.ONE_V_ONE]: 2,
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+  [EBattlePlayerMode.TWO_V_TWO]: 4,
+};
+
 const BattlePlayerModeTexts = {
   [EBattlePlayerMode.ONE_V_ONE]: "2 Way",
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "3 Way",
@@ -67,5 +74,6 @@ export {
   BattlePlayerModeTexts,
   EBattleMode,
   EBattlePlayerMode,
+  BattleSlots,
   SORT_OPTIONS,
 };

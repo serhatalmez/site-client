@@ -7,73 +7,78 @@ import Avatar from "@/app/battles/[id]/components/avatar";
 import ItemCard from "@/app/battles/components/item-card";
 import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 
-const Drops = ({
+interface DropsProps {
+  user: IBattleUser;
+  totalRounds: number;
+  currentCase: number;
+  drops: ICaseSkin[];
+  isEnded: boolean;
+  amountWon: number;
+  seat: number;
+  className?: string;
+}
+
+const Drops: React.FC<DropsProps> = ({
   user,
-  total_rounds,
-  currentCrate,
+  totalRounds,
+  currentCase,
   drops,
-  ended,
+  isEnded,
   amountWon,
-  propStyling,
-}: DropsProps) => {
-  const won = useMemo(() => {
+  seat,
+  className,
+}) => {
+  // Calculate total winnings for current user
+  const totalWinnings = useMemo(() => {
     if (!user || !drops) return 0;
-    let wonacc = 0;
 
-    drops.forEach((drop, index) => {
-      if (index - 1 < (ended ? drops.length : currentCrate)) {
-        wonacc += drop.price;
-      }
+    return drops.reduce((total, drop, index) => {
+      const isDropCountable =
+        index - 1 < (isEnded ? drops.length : currentCase);
+      return isDropCountable ? total + drop.price : total;
+    }, 0);
+  }, [currentCase, drops, isEnded, user]);
+
+  // Generate array of items to display
+  const displayItems = useMemo(() => {
+    return Array.from({ length: totalRounds }, (_, index) => {
+      const isItemVisible = index - 1 < currentCase || isEnded;
+      return isItemVisible && drops ? drops[index] : undefined;
     });
+  }, [totalRounds, currentCase, isEnded, drops]);
 
-    return wonacc;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentCrate, user, ended]);
+  // Check if user lost (no winnings when isEnded)
+  const hasLost = isEnded && amountWon === 0;
 
   return (
-    <div
-      className={twMerge(
-        ended && amountWon(user.id) === 0 && "opacity-50",
-        propStyling,
-      )}
-    >
-      <div className="flex h-16 w-full items-center justify-start rounded-t-md bg-dark-secondary px-4">
+    <div className={twMerge(hasLost && "opacity-50", className)}>
+      {/* User Avatar Header */}
+      <div className="flex h-16 w-full items-center justify-start rounded-t-md border border-gray-b bg-gray-secondary px-4">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
-          total_won={won}
-          seat={user && user.seat ? user.seat : 0}
+          totalWon={totalWinnings}
+          seat={seat}
         />
       </div>
+
+      {/* Items Grid */}
       <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">
-        {Array.from({ length: total_rounds }, (_, index) => {
-          let drop;
-
-          if (user && drops) {
-            if (index - 1 < currentCrate || ended) {
-              drop = drops[index];
-            }
-          }
-
-          return (
-            <React.Fragment key={`item-card-${index}`}>
-              <ItemCard item={drop} />
-            </React.Fragment>
-          );
-        })}
+        {displayItems.map((drop, index) => (
+          <ItemCard key={`item-card-${user.id}-${index}`} item={drop} />
+        ))}
       </div>
     </div>
   );
 };
 
-interface DropsProps {
-  user: IBattleUser;
-  total_rounds: number;
-  currentCrate: number;
-  drops: ICaseSkin[];
-  ended: boolean;
-  amountWon: (userId: string) => number | undefined;
-  seat: number;
-  propStyling?: string;
-}
-
-export { Drops };
+// Memoize the entire component to prevent unnecessary re-renders
+export default React.memo(Drops, (prevProps, nextProps) => {
+  // Custom comparison for props to determine if re-render is needed
+  return (
+    prevProps.currentCase === nextProps.currentCase &&
+    prevProps.isEnded === nextProps.isEnded &&
+    prevProps.totalRounds === nextProps.totalRounds &&
+    prevProps.user.id === nextProps.user.id &&
+    JSON.stringify(prevProps.drops) === JSON.stringify(nextProps.drops)
+  );
+});

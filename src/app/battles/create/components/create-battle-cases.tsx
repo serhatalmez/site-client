@@ -1,10 +1,9 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import PlusIcon from "@/assets/icons/plus.svg";
-import { Button } from "@/components/ui/button";
 import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
@@ -47,27 +46,27 @@ export function CreateBattleCases() {
     const draggedIndex = selectedCases.findIndex(
       (item) => item.id === draggedCase?.id,
     );
+
     if (draggedIndex !== undefined && hoverIndex !== null) {
       const updatedCases = [...selectedCases];
       const [movedCase] = updatedCases.splice(draggedIndex, 1);
       updatedCases.splice(hoverIndex, 0, movedCase);
       useBattlesStore.setState({ selectedCases: updatedCases });
     }
-  }, [draggedCase?.id, hoverIndex]);
+  }, [draggedCase?.id, hoverIndex, selectedCases]);
 
   return (
     <>
       <CaseSelector />
-      <div className="mt-6 grid w-full grid-cols-battle-cases items-center gap-6 transition-all max-md:grid-cols-2 max-md:gap-2">
+      <div className="grid size-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
         <div
-          className="transiton-all z-10 flex h-[270px] w-full cursor-pointer flex-col items-center justify-center rounded-md border border-gray-17 bg-dark-secondary duration-300 hover:scale-105 md:w-[210px]"
+          className="relative z-10 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-b bg-gray-main transition"
           onClick={() => openModal("open")}
         >
-          <div className="flex flex-col items-center justify-center gap-2">
-            <Button variant="secondary" size="icon">
-              <PlusIcon />
-            </Button>
-            <span className="text-gold-main">Add Case</span>
+          <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-white/60 transition-all hover:text-white">
+            <Plus />
+
+            <span>Add Case</span>
           </div>
         </div>
         {selectedCases.map((battleCase, index) => (

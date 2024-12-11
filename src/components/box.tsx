@@ -4,9 +4,8 @@ const Box = ({ children, color = "dark", className }: IBoxProps) => {
   return (
     <div
       className={twMerge(
-        "border-1 text-thin rounded-md p-1",
-        color === "gray" && "border-gray-b bg-gray-secondary",
-        color === "dark" && "border-gray-main bg-dark-secondary",
+        "border text-thin rounded-md p-1 border-gray-b",
+        color === "dark" && "border-gray-b bg-gray-main",
         className,
       )}
     >

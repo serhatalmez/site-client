@@ -52,29 +52,17 @@ const RedeemAffiliate = () => {
       className="flex !max-w-xl flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-gray-main"
       isOpen={isOpen}
       onClose={closeModal}
-      showHeader={false}
+      title="Reedem Code"
     >
       {/* Slot content replacement in React */}
       <div className="flex flex-col">
         <Image
           src="/assets/v2/affiliates/coin-bg.png"
-          className="absolute right-0 top-0 z-0 size-full object-cover"
+          className="absolute right-0 top-0 z-0 size-full object-cover pointer-events-none"
           alt="Coin Background"
           width={1000}
           height={1000}
         />
-        <div className="z-10 flex items-center justify-between px-4 pt-2">
-          <span className="font-bold capitalize">Redeem Affiliate Code</span>
-          <div className="flex gap-2 rounded-lg">
-            <Button
-              variant="secondary"
-              size="sm-icon"
-              onClick={() => toggleModal(EModalType.REDEEM_AFFILIATE, "close")}
-            >
-              <span className="text-white">X</span>
-            </Button>
-          </div>
-        </div>
 
         <div className="z-10 flex size-full flex-col gap-4 px-4 py-6">
           <div className="flex flex-col gap-1">
@@ -102,7 +90,7 @@ const RedeemAffiliate = () => {
           <div className="flex w-full items-center justify-center">
             <Button
               size="lg"
-              className="font-normal"
+              shadows={"gold"}
               onClick={onSubmit}
               loading={isSubmitting}
             >

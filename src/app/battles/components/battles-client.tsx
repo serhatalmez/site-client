@@ -1,6 +1,5 @@
 "use client";
 
-import { SelectTrigger } from "@radix-ui/react-select";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -11,6 +10,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
 import { socket } from "@/config/socket";

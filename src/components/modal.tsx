@@ -1,4 +1,5 @@
 import { Dialog, DialogPanel, Transition } from "@headlessui/react";
+import { XIcon } from "lucide-react";
 import { Fragment } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -28,7 +29,7 @@ const Modal = ({
         >
           <DialogPanel
             className={twMerge(
-              "!max-w-screen relative m-auto h-screen w-screen bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
+              "!max-w-screen relative overflow-hidden m-auto h-screen w-screen border border-gray-b bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
               title === "Select your cases" && "md:max-w-[1000px]",
               className,
             )}
@@ -36,13 +37,11 @@ const Modal = ({
             <div className="flex size-full flex-col">
               {showHeader && (
                 <div className="flex items-center justify-between px-4 pt-4">
-                  <span className="text-xl font-semibold text-white">
-                    {title}
-                  </span>
+                  <span className="text-lg text-white">{title}</span>
                   {!disableXButton && (
                     <Button
                       size="sm-icon"
-                      variant="secondary"
+                      variant="ghost"
                       onClick={() => {
                         if (!onClickOutsideFunction) {
                           onClose();
@@ -51,7 +50,7 @@ const Modal = ({
                         }
                       }}
                     >
-                      X
+                      <XIcon className="size-6" />
                     </Button>
                   )}
                 </div>

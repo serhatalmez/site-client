@@ -18,7 +18,7 @@ import { commafy } from "@/utils/commafy";
 
 const CaseDetailPage = () => {
   const { playSound } = useAppStore(
-    useShallow((state) => ({ me: state.me, playSound: state.playSound })),
+    useShallow((state) => ({ playSound: state.playSound })),
   );
 
   const router = useRouter();
@@ -192,7 +192,7 @@ const CaseDetailPage = () => {
     currentRound,
     state,
     type: "normal",
-    propStyling: "h-full w-full",
+    className: "h-full w-full",
     currentCrate: caseData,
     useRoundElapseTime: 20000,
     useIsEnded: state === "COMPLETED",
