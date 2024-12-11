@@ -1,0 +1,154 @@
+"use client";
+
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { useAppStore } from "@/features/app/store";
+import { useModalStore } from "@/features/modal/store";
+import { EModalType } from "@/features/modal/types";
+import { setUserSettings } from "@/features/user/domain";
+import type { IUser } from "@/features/user/types";
+
+interface OverviewSettingsProps {
+  me: IUser;
+  volume: number;
+}
+
+const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
+  const [tradeLink, setTradeLink] = useState("");
+
+  const { toggleModal } = useModalStore(
+    useShallow((state) => ({
+      toggleModal: state.toggleModal,
+    })),
+  );
+
+  useEffect(() => {
+    if (me) {
+      setTradeLink(me.tradeUrl);
+    }
+  }, [me]);
+
+  const setUserSettingsMutation = useMutation({
+    mutationFn: setUserSettings,
+    onSuccess: (res) => {
+      if (!me || !res.data) return;
+      useAppStore.setState({ me: { ...me, ...res.data } });
+    },
+  });
+
+  const updateTradeUrl = () => {
+    setUserSettingsMutation.mutate({
+      tradeUrl: tradeLink,
+    });
+  };
+
+  const updateIsAnon = (isAnon: boolean) => {
+    setUserSettingsMutation.mutate({
+      isAnon,
+    });
+  };
+
+  const findMyTradeUrl = () => {
+    window.open(
+      "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
+      "_blank",
+    );
+  };
+
+  return (
+    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
+      <div className="flex w-full items-center justify-between">
+        <div className="flex items-center justify-center gap-3">
+          <span className="font-medium">Account Settings</span>
+        </div>
+      </div>
+      <div className="h-px w-full bg-gray-17" />
+      <div className="flex w-full flex-col items-center justify-center gap-4">
+        <div className="flex h-8 w-full items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="flex flex-col text-white/50">
+              Trade URL
+              <span
+                className="text-sm text-white/25 hover:cursor-pointer hover:text-gold-main"
+                onClick={findMyTradeUrl}
+              >
+                Find your trade url here
+              </span>
+            </span>
+          </div>
+          <div className="flex w-3/4 justify-end gap-2">
+            <Input
+              className="h-10 w-full"
+              onChange={(e) => setTradeLink(e.target.value)}
+              value={tradeLink}
+              placeholder="Enter your trade URL"
+            />
+            <Button
+              onClick={updateTradeUrl}
+              size="lg"
+              variant={"secondary"}
+              className="w-[18.5%]"
+              loading={setUserSettingsMutation.isPending}
+            >
+              Save
+            </Button>
+          </div>
+        </div>
+        <div className="flex h-8 w-full items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-white/50">Overall Volume</span>
+          </div>
+          <div className="w-1/4">
+            <Slider
+              value={[volume * 100]}
+              max={100}
+              min={0}
+              step={1}
+              onValueChange={(value) => {
+                useAppStore.setState({ volume: value[0] / 100 });
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="flex h-8 w-full items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-white/50">Anonymous Mode</span>
+          </div>
+          <div className="flex w-1/4 justify-end">
+            <Switch
+              checked={me?.isAnon}
+              onCheckedChange={() => updateIsAnon(!me?.isAnon)}
+            />
+          </div>
+        </div>
+        <div className="flex h-8 w-full items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-white/50">
+              Two Factor Authentication (2FA)
+            </span>
+          </div>
+          <div className="flex w-1/4 justify-end">
+            <Button
+              variant="secondary"
+              size="lg"
+              className="w-2/4"
+              onClick={() => toggleModal(EModalType.ENABLE_TWO_FACTOR, "open")}
+              disabled={me?.twoFactorEnabled}
+            >
+              {me?.twoFactorEnabled ? "Enabled" : "Enable 2FA"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default OverviewSettings;
