@@ -1,10 +1,8 @@
-"use client";
-
+import type { Metadata } from "next";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
 import { Icons } from "@/constants/icons";
-import { ProfileContextProvider } from "@/contexts/ProfileContext";
 
 import Bets from "./components/bets";
 import Overview from "./components/overview";
@@ -40,6 +38,19 @@ const ProfileTabs = [
   },
 ];
 
+export const metadata: Metadata = {
+  title: "Profile",
+  description: "Manage and view your CSGOLD profile.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://csgold.gg/profile",
+    siteName: "CSGOLD",
+    title: "Profile",
+    description: "Manage and view your CSGOLD profile.",
+  },
+};
+
 const ProfilePage = () => {
   return (
     <div className="relative flex size-full items-center justify-center py-4">
@@ -52,9 +63,9 @@ const ProfilePage = () => {
 
 const ProfilePageWrapper = () => {
   return (
-    <ProfileContextProvider>
-      <ProfilePage />
-    </ProfileContextProvider>
+    // <ProfileContextProvider>
+    <ProfilePage />
+    // </ProfileContextProvider>
   );
 };
 
