@@ -3,33 +3,43 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
+import type { ICryptoAddress } from "@/contexts/WalletContext/types";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
-import { useModalStore } from "@/features/modal/store";
+import { useModal } from "@/hooks/useModal";
 
 const Crypto = () => {
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-      openedModals: state.openedModals,
-      data: state.data,
-    })),
-  );
-  const { makeCryptoWithdraw, getEstimatedFee } = useWalletContext();
+  const { data, closeModal, isOpen } = useModal(EModalType.CRYPTO);
+  const { makeCryptoWithdraw, getEstimatedFee, getCryptoAddressForMethod } =
+    useWalletContext();
 
-  const rate = data.CRYPTO?.method?.coinData?.coinPrice || 1;
-
+  const [rate, setRate] = useState<number>(1);
   const [coinAmount, setCoinAmount] = useState<number>(0);
   const [withdrawSpeed, setWithdrawSpeed] = useState<EWithdrawSpeed>(
     EWithdrawSpeed.NORMAL,
   );
   const [withdrawAddress, setWithdrawAddress] = useState<string>("");
   const [estimatedFee, setEstimatedFee] = useState<number>(0);
+  const [cryptoAddress, setCryptoAddress] = useState<ICryptoAddress | null>(
+    null,
+  );
+
+  useEffect(() => {
+    const fetchCryptoAddress = async () => {
+      if (!data?.method) return;
+      const method = data?.method;
+      const cryptoAddress = await getCryptoAddressForMethod(method);
+      setRate(method.coindata?.coinPrice);
+      setCryptoAddress(cryptoAddress);
+    };
+
+    fetchCryptoAddress();
+  }, [data?.method, getCryptoAddressForMethod]);
 
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCoinAmount(parseFloat(e.target.value));
@@ -37,18 +47,15 @@ const Crypto = () => {
 
   useEffect(() => {
     const fetchEstimatedFee = async () => {
-      if (!data.CRYPTO?.method) return;
-      const response = await getEstimatedFee(
-        data.CRYPTO.method.key,
-        withdrawSpeed,
-      );
+      if (!data?.method) return;
+      const response = await getEstimatedFee(data?.method.key, withdrawSpeed);
       setEstimatedFee(response);
     };
     fetchEstimatedFee();
-  }, [withdrawSpeed, data.CRYPTO?.method]);
+  }, [withdrawSpeed, data?.method, getEstimatedFee]);
 
   const handleWithdraw = async () => {
-    const method = data.CRYPTO?.method;
+    const method = data?.method;
     if (!method) return;
     if (!withdrawAddress) return;
     if (!coinAmount) return;
@@ -59,12 +66,12 @@ const Crypto = () => {
       withdrawSpeed,
     );
     if (response.success) {
-      toggleModal(EModalType.CRYPTO, "close");
+      closeModal();
       if (coinAmount > 1640) {
-        toggleModal(EModalType.MANUAL_WITHDRAW, "open", {
-          title: "Manual approval required",
-          type: "REQUESTED",
-        });
+        // toggleModal(EModalType.MANUAL_WITHDRAW, "open", {
+        //   title: "Manual approval required",
+        //   type: "REQUESTED",
+        // });
       } else {
         toast.success("Withdrawal request sent successfully");
       }
@@ -74,8 +81,8 @@ const Crypto = () => {
   return (
     <Modal
       className="flex !max-w-2xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-gray-main"
-      isOpen={openedModals.CRYPTO === true}
-      onClose={() => toggleModal(EModalType.CRYPTO, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       showHeader={false}
     >
       <div className="flex size-full flex-col gap-3 py-4">
@@ -83,7 +90,7 @@ const Crypto = () => {
           <div className="flex items-center gap-2">
             <Image
               src={
-                `${data.CRYPTO?.method?.icon}` ||
+                `${data?.method?.icon}` ||
                 "/assets/img/modal/cashier/wallet.png"
               }
               alt="Chips Icon"
@@ -91,15 +98,11 @@ const Crypto = () => {
               height={12}
             />
             <span className="font-bold capitalize">
-              {data.CRYPTO?.type.toLowerCase()} {data.CRYPTO?.method?.name}
+              {data?.type.toLowerCase()} {data?.method?.name}
             </span>
           </div>
           <div className="flex gap-2 rounded-lg p-1">
-            <Button
-              variant="secondary"
-              size="icon"
-              onClick={() => toggleModal(EModalType.CRYPTO, "close")}
-            >
+            <Button variant="secondary" size="icon" onClick={closeModal}>
               X
             </Button>
           </div>
@@ -107,12 +110,12 @@ const Crypto = () => {
         <div className="h-px w-full px-4">
           <div className="size-full bg-gray-light"></div>
         </div>
-        {data.CRYPTO?.type === "DEPOSIT" && (
+        {data?.type === "DEPOSIT" && (
           <div className="flex h-36 w-full gap-4 px-4">
             <div className="flex min-h-36 min-w-36 items-center justify-center bg-transparent">
               <Image
                 src={
-                  data.CRYPTO?.cryptoAddress?.qrCode ||
+                  cryptoAddress?.qrCode ||
                   "/assets/img/modal/cashier/crypto/qr-code.png"
                 }
                 alt="QR Code"
@@ -127,7 +130,7 @@ const Crypto = () => {
                   <input
                     type="text"
                     className="w-full rounded-md border border-gray-b bg-dark-secondary p-2 text-sm text-white/50"
-                    value={data.CRYPTO?.cryptoAddress?.address}
+                    value={cryptoAddress?.address}
                     readOnly
                   />
                   <Button
@@ -135,7 +138,7 @@ const Crypto = () => {
                     className="border border-gray-17 bg-gray-main px-4 font-normal"
                     onClick={() =>
                       navigator.clipboard.writeText(
-                        data.CRYPTO?.cryptoAddress?.address || "",
+                        cryptoAddress?.address || "",
                       )
                     }
                   >
@@ -143,7 +146,7 @@ const Crypto = () => {
                   </Button>
                 </div>
                 <span className="text-xs text-white/50">
-                  Only send {data.CRYPTO?.method?.name} to this address.
+                  Only send {data?.method?.name} to this address.
                 </span>
               </div>
               <div className="flex items-center gap-4">
@@ -165,7 +168,7 @@ const Crypto = () => {
                     <div className="min-w-1/3 text-xl">
                       <Image
                         src={
-                          data.CRYPTO?.method?.icon ||
+                          data?.method?.icon ||
                           "/assets/img/modal/cashier/wallet.png"
                         }
                         alt="Chips"
@@ -184,7 +187,7 @@ const Crypto = () => {
             </div>
           </div>
         )}
-        {data.CRYPTO?.type === "WITHDRAW" && (
+        {data?.type === "WITHDRAW" && (
           <div className="flex w-full flex-col gap-5 px-4 text-sm">
             <div className="flex flex-col gap-2">
               <div>Withdraw Address</div>
@@ -193,7 +196,7 @@ const Crypto = () => {
                   type="text"
                   className="w-full rounded-md border border-gray-b bg-dark-secondary p-2 text-sm text-white/50 placeholder:text-white/50"
                   value={withdrawAddress}
-                  placeholder={`Paste ${data.CRYPTO?.method?.name} address to withdraw...`}
+                  placeholder={`Paste ${data?.method?.name} address to withdraw...`}
                   onChange={(e) => setWithdrawAddress(e.target.value)}
                 />
                 <Button
@@ -238,7 +241,7 @@ const Crypto = () => {
                   <div className="min-w-1/3 text-xl">
                     <Image
                       src={
-                        data.CRYPTO?.method?.icon ||
+                        data?.method?.icon ||
                         "/assets/img/modal/cashier/wallet.png"
                       }
                       alt="Chips"
