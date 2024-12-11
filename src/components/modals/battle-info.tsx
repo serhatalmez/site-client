@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, Clock, Copy, Info, Wallet } from "lucide-react";
 import React from "react";
 
@@ -60,7 +62,7 @@ const BattleInfoModal = () => {
                 Battle ID
               </span>
             </div>
-            <CopyableField text={data.battleId} label="battleId" />
+            <CopyableField text={data?.battleId} label="battleId" />
           </div>
 
           <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
@@ -71,7 +73,7 @@ const BattleInfoModal = () => {
               </span>
             </div>
             <CopyableField
-              text={data.eosBlockId ? data.eosBlockId.toString() : ""}
+              text={data?.eosBlockId?.toString() || ""}
               label="blockId"
             />
           </div>
@@ -85,11 +87,11 @@ const BattleInfoModal = () => {
           <div className="space-y-3">
             <div className="group">
               <p className="text-xs text-gray-t">Server Seed</p>
-              <CopyableField text={data.serverSeed} label="serverSeed" />
+              <CopyableField text={data?.serverSeed ?? ""} label="serverSeed" />
             </div>
             <div className="group">
               <p className="text-xs text-gray-t">Public Seed</p>
-              <CopyableField text={data.publicSeed ?? ""} label="publicSeed" />
+              <CopyableField text={data?.publicSeed ?? ""} label="publicSeed" />
             </div>
           </div>
         </div>
@@ -103,7 +105,7 @@ const BattleInfoModal = () => {
             </span>
           </div>
           <CopyableField
-            text={data.createdAt ? formatDate(data.createdAt) : ""}
+            text={data?.createdAt ? formatDate(data.createdAt) : ""}
             label="createdAt"
           />
         </div>

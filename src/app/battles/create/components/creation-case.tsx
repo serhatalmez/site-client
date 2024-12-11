@@ -1,13 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import MinusIcon from "@/assets/icons/minus.svg";
-import PlusIcon from "@/assets/icons/plus.svg";
-import XIcon from "@/assets/icons/x.svg";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattlesStore } from "@/features/battles/store";
@@ -30,42 +28,36 @@ const CreationCase = ({ content }: ICreationCaseProps) => {
     useBattlesStore.setState({ selectedCases: newCases });
   };
 
-  const removeCase = () => {
-    const newCases = selectedCases.filter((c) => c.id !== content.id);
-    useBattlesStore.setState({ selectedCases: newCases });
-  };
-
   const updateAmount = (newAmount: number) => {
+    if (newAmount === 0) {
+      const newCases = selectedCases.filter(
+        (battleCase) => battleCase.id !== content.id,
+      );
+      useBattlesStore.setState({ selectedCases: newCases });
+      return;
+    }
+
     const newCases = selectedCases.map((battleCase) => {
       if (battleCase.id === content.id) {
         return { ...battleCase, amount: newAmount };
       }
       return battleCase;
     });
+
     useBattlesStore.setState({ selectedCases: newCases });
   };
 
   return (
-    <div className="relative z-10 flex h-[270px] w-full flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary transition md:w-[210px]">
+    <div className="relative z-10 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-17 bg-dark-secondary transition">
       <Image
         src="/assets/v2/xmas/snow-center.webp"
         alt="snow"
         width={140}
         height={17}
         className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-      />{" "}
-      {amount > 0 && (
-        <Button
-          variant="secondary"
-          size="sm-icon"
-          className="absolute right-2 top-2 z-20 max-md:scale-75"
-          onClick={removeCase}
-        >
-          <XIcon />
-        </Button>
-      )}
+      />
       <div
-        className="relative mt-2.5 flex size-[200px] cursor-pointer items-center justify-center transition-all hover:rotate-6 hover:scale-105"
+        className="relative mt-2.5 flex size-[300px] cursor-pointer items-center justify-center transition-all  hover:scale-105"
         onClick={() => {
           openModal({
             content: content,
@@ -82,19 +74,19 @@ const CreationCase = ({ content }: ICreationCaseProps) => {
           draggable={false}
         />
       </div>
-      <div className="relative bottom-0 flex flex-col items-center gap-1">
-        <span className="font-semibold text-white">{content.name}</span>
-        <span className="flex items-center justify-end font-semibold text-gold-main">
-          <Icons.Coin className="mr-1.5 size-5" />
+      <div className="relative bottom-0 flex flex-col items-center">
+        <span className="text-sm text-white/80">{content.name}</span>
+        <span className="flex items-center justify-center gap-1 font-bold text-white">
+          <Icons.Coin className="size-4" />
 
           {commafy(content.price)}
         </span>
       </div>
-      <div className="relative bottom-0 flex h-12 items-center justify-center pb-4">
+      <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-2 pb-2">
         {amount === undefined || amount <= 0 ? (
           <Button
-            variant="secondary"
-            className="w-32"
+            size={"sm"}
+            className="w-full"
             onClick={() => {
               addCase({
                 ...content,
@@ -105,15 +97,15 @@ const CreationCase = ({ content }: ICreationCaseProps) => {
             Add Case
           </Button>
         ) : (
-          <div className="flex rounded-md border border-gray-17 p-1">
+          <div className="flex w-full items-center justify-between rounded-md border border-gray-b/50 bg-gray-secondary">
             <Button
-              variant="secondary"
+              variant="ghost"
               size="sm-icon"
               onClick={() => {
                 updateAmount(amount !== 0 ? amount - 1 : 0);
               }}
             >
-              <MinusIcon />
+              <Minus />
             </Button>
             <input
               type="number"
@@ -130,13 +122,13 @@ const CreationCase = ({ content }: ICreationCaseProps) => {
               }}
             />
             <Button
+              variant="ghost"
               size="sm-icon"
-              variant="secondary"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
             >
-              <PlusIcon />
+              <Plus />
             </Button>
           </div>
         )}

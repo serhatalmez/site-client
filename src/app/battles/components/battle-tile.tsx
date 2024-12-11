@@ -91,7 +91,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       )}
     >
       {/* Users */}
-      <div className="flex h-full items-center justify-start gap-2 max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
+      <div className="relative flex h-full items-center justify-start gap-2 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
         {showSnow && (
           <Image
             src="/assets/v2/xmas/snow-center.webp"
@@ -127,7 +127,9 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
                   height={40}
                 />
               ) : (
-                <Loader type="list" />
+                <Link href={`/battles/${battle.id}`} className="size-10">
+                  <Loader type="list" />
+                </Link>
               )}
             </div>
           </div>
@@ -139,20 +141,20 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       </div>
       {/* Join & Price */}
       <div className="flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
-        <div className="flex flex-col items-center gap-2 uppercase text-white/50 max-md:gap-0 max-md:pb-1">
-          <span className="flex items-center justify-center gap-2 text-left font-semibold text-primary">
+        <div className="flex flex-col items-center max-md:pb-1">
+          <span className="flex items-center justify-center gap-2 text-left text-white">
             {/* <ChipsIcon className=""/> */}
-            <Icons.Coin className="size-4.5 text-primary" />
+            <Icons.Coin className="size-5" />
             <span>{commafy(battle.joinCost)}</span>
           </span>
-          <span className="font-bold">join cost</span>
+          <span className="text-white/50">Join Cost</span>
         </div>
 
         <Link href={`/battles/${battle.id}`}>
           <Button
             className="h-9 w-[114px]"
             variant={isRunning ? "secondary" : "default"}
-            shadows={isRunning ? "gold" : "default"}
+            shadows={isRunning ? "default" : "gold"}
           >
             {isRunning ? "Join Battle" : "View Battle"}
           </Button>

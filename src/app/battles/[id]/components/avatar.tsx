@@ -8,8 +8,8 @@ import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
 import { XpToLevel } from "@/utils/xp-to-level";
 
-const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
-  total_won = total_won || 0;
+const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat }) => {
+  totalWon = totalWon || 0;
 
   const botToName = (seat: number) => {
     switch (seat) {
@@ -35,7 +35,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                     : `/assets/v2/battle/bot-${seat}.webp`
                 }
                 alt="Avatar"
-                className="size-12 rounded-md"
+                className="size-12 rounded-md "
                 width={48}
                 height={48}
               />
@@ -53,6 +53,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
                   level={XpToLevel(user.xp)}
                   rank={user.isBot ? "Gladiator" : user.currentLevel.Tier}
                   role={user.isBot ? "BOT" : user.role}
+                  size="sm"
                   useRank
                 />
               )}
@@ -60,7 +61,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
 
             <span className="flex items-center gap-1 text-gold-main">
               <Icons.Coin />
-              <AnimatedNumber value={total_won} />
+              <AnimatedNumber value={totalWon} />
             </span>
           </div>
         </div>
@@ -85,7 +86,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, total_won, seat }) => {
 
 interface AvatarProps {
   user?: IBattleUser;
-  total_won?: number;
+  totalWon?: number;
   seat: number;
 }
 

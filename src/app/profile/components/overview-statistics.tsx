@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Icons } from "@/constants/icons";
 import { commafy } from "@/utils/commafy";
+import { LoadingWrapper } from "@/components/loading-wrapper";
 
 interface IStatsConfig {
   label: string;
@@ -69,28 +70,27 @@ const OverviewStatistics = () => {
         </div>
       </div>
       <div className="h-px w-full bg-gray-17" />
-      <div className="flex w-full">
-        {loading && (
-          <span className="whitespace-nowrap">Loading statistics...</span>
-        )}
-        {statsConfig !== null && !loading && (
-          <div className="grid size-full min-h-48 grid-cols-2 gap-4 lg:grid-cols-3">
-            {statsConfig.map((statistic, index) => (
-              <div
-                key={index}
-                className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4 md:w-auto"
-              >
-                <span className="text-sm font-light text-white/50">
-                  {statistic.label}
-                </span>
-                <span className="flex items-center gap-1 text-lg font-semibold">
-                  <Icons.Coin />
-                  {commafy(statistic.value)}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
+      <div className="flex w-full items-center justify-center min-h-[250px]">
+        <LoadingWrapper loading={loading}>
+          {statsConfig !== null && (
+            <div className="grid size-full min-h-48 grid-cols-2 gap-4 lg:grid-cols-3">
+              {statsConfig.map((statistic, index) => (
+                <div
+                  key={index}
+                  className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4 md:w-auto"
+                >
+                  <span className="text-sm font-light text-white/50">
+                    {statistic.label}
+                  </span>
+                  <span className="flex items-center gap-1 text-lg font-semibold">
+                    <Icons.Coin />
+                    {commafy(statistic.value)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </LoadingWrapper>
       </div>
     </div>
   );

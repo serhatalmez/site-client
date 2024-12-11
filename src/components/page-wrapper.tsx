@@ -5,8 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { settings } from "@/utils/settings";
-
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
@@ -20,15 +18,6 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       className="app-h relative flex w-full flex-col items-center"
     >
       {children}
-      {settings.eventMode === "xmas" && (
-        <Image
-          src="/assets/v2/xmas/xmas-bg.webp"
-          width={1920}
-          height={1080}
-          className="mask-me-down absolute -z-10 h-screen w-screen bg-repeat object-cover opacity-50"
-          alt="xmas-bg"
-        />
-      )}
     </motion.div>
   );
 };

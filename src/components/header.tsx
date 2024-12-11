@@ -116,7 +116,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="main-padding flex h-[60px] w-full">
+      <header className="main-padding flex h-[59px] w-full">
         {/* Moblie Header */}
         <div
           className={

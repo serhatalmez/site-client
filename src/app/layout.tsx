@@ -26,8 +26,8 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
-import Footer from "./footer/page";
-import { PageWrapper } from "./page-wrapper";
+import { PageWrapper } from "@/components/page-wrapper";
+import Footer from "@/components/footer";
 
 const aeonik = localFont({
   src: [

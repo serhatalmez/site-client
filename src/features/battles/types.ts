@@ -28,6 +28,54 @@ interface ICaseSkin extends IBaseItem {
   rarity: string;
 }
 
+// color
+// :
+// "#8F0FFF"
+// id
+// :
+// 84
+// odds
+// :
+// 0.07
+// price
+// :
+// 1.64
+// skin
+// :
+// id
+// :
+// 11955
+// imageUrl
+// :
+// "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXQ9QVcJY8gulRcQljHQva9hZ-BARJnLANosLS9FA9v3_z3fTxQ69n4ktXewfWla-2DxD0B68Agj-uXpdn3iQCw-BA4NWmgINCcIwc8aQ3Wq0_-n7nyet_4mg"
+// name
+// :
+// "Sticker | fnx (Holo) | Antwerp 2022"
+// [[Prototype]]
+// :
+// Object
+// ticketEnd
+// :
+// 10000
+// ticketStart
+// :
+// 3000
+
+interface ICaseInspectorSkin {
+  id: number;
+  skin: {
+    id: number;
+    imageUrl: string;
+    name: string;
+  };
+  price: number;
+  odds: number;
+  rarity: string;
+  color: string;
+  ticketStart: number;
+  ticketEnd: number;
+}
+
 interface SoloCase {
   totalWin: number;
   items: Array<IBaseItem & { ticketValue: number }>;
@@ -55,7 +103,7 @@ interface IBattleUser {
   id: string;
   displayName: string;
   avatar: string;
-  drops: ICaseSkin[];
+  drops: number[];
   xp: number;
   isBot: boolean;
   role: string;
@@ -135,4 +183,5 @@ export type {
   RakeCase,
   RankCaseResponse,
   SoloCase,
+  ICaseInspectorSkin,
 };

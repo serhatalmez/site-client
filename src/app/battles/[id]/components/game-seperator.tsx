@@ -1,0 +1,18 @@
+import Image from "next/image";
+
+const GameSeparator: React.FC<{ slots: number; mode: string }> = ({
+  slots,
+  mode,
+}) => (
+  <Image
+    src={`/assets/img/games/battles/spinner-seperator-${slots}${
+      mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""
+    }.png`}
+    alt="Separator"
+    className="absolute z-10 w-[327px] max-md:hidden"
+    width={327}
+    height={327}
+  />
+);
+
+export { GameSeparator };

@@ -62,19 +62,18 @@ export function CreateBattleForm() {
   };
 
   return (
-    <Box className="mt-8 flex h-auto w-full p-3 max-md:mt-2">
-      <div className="grid w-full grid-cols-3 items-start gap-4 max-md:grid-cols-1 xl:grid-cols-3x-auto">
-        <div className="flex flex-col items-start gap-2">
-          <Label htmlFor="Players" variant="private" className="text-white">
-            Players
-          </Label>
-          <div className="flex w-full items-center gap-2">
+    <Box className="h-auto w-full flex items-center p-4 max-md:w-full my-4">
+      <div className="flex w-full gap-4">
+        <div className="flex flex-col items-start gap-1">
+          <Label htmlFor="Players">Players</Label>
+          <div className="flex w-full items-center gap-1">
             {Object.values(EBattlePlayerMode).map((option) => (
               <Button
                 key={option.toString()}
                 onClick={() =>
                   useBattlesStore.setState({ selectedVersus: option })
                 }
+                size={"sm"}
                 variant="secondary"
                 className={twMerge(
                   "w-full xl:w-24",
@@ -88,11 +87,9 @@ export function CreateBattleForm() {
             ))}
           </div>
         </div>
-        <div className="flex flex-col items-start gap-2">
-          <Label htmlFor="Gamemode" variant="private" className="text-white">
-            Gamemode
-          </Label>
-          <div className="flex w-full items-center gap-2">
+        <div className="flex flex-col items-start gap-1">
+          <Label htmlFor="gamemode">Gamemode</Label>
+          <div className="flex w-full items-center gap-1">
             {Object.values(EBattleMode).map((option) => {
               const Icon = BattleModeIcons[option];
 
@@ -103,6 +100,7 @@ export function CreateBattleForm() {
                   onClick={() =>
                     useBattlesStore.setState({ selectedMode: option })
                   }
+                  size={"sm"}
                   className={twMerge(
                     "w-full xl:w-24",
                     selectedMode !== option
@@ -117,38 +115,30 @@ export function CreateBattleForm() {
             })}
           </div>
         </div>
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex flex-col items-start gap-2">
-            <Label htmlFor="private" variant="private" className="text-white">
-              Private battle
-            </Label>
-            <div className="flex h-10 items-center">
-              <Switch
-                checked={isPrivate}
-                onCheckedChange={(checked) =>
-                  useBattlesStore.setState({ isPrivate: checked })
-                }
-              />
-            </div>
+
+        <div className="flex gap-2 justify-between items-center w-full">
+          <div className="flex flex-col items-start gap-1 w-full">
+            <Label htmlFor="private">Private battle</Label>
+
+            <Switch
+              checked={isPrivate}
+              onCheckedChange={(checked) =>
+                useBattlesStore.setState({ isPrivate: checked })
+              }
+            />
           </div>
-          <div className="flex flex-col items-start gap-2">
-            <Label
-              htmlFor="private"
-              variant="private"
-              className="flex items-center text-white"
-            >
-              Golden Spin
-            </Label>
-            <div className="flex h-10 items-center">
-              <Switch
-                checked={isGoldenSpin}
-                onCheckedChange={(checked) =>
-                  useBattlesStore.setState({ isGoldenSpin: checked })
-                }
-              />
-            </div>
+          <div className="flex flex-col items-start gap-1 w-full">
+            <Label htmlFor="golden-spin">Golden Spin</Label>
+
+            <Switch
+              checked={isGoldenSpin}
+              onCheckedChange={(checked) =>
+                useBattlesStore.setState({ isGoldenSpin: checked })
+              }
+            />
           </div>
         </div>
+
         <Button
           shadows="gold"
           className="w-full md:hidden"

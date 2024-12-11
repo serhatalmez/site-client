@@ -87,11 +87,11 @@ export function CreateBattleHeader() {
       </div>
       <div className="flex gap-4 xl:gap-8">
         <div className="flex flex-col text-center xl:text-end">
-          <span className="text-gold-main">{totalRounds}</span>
+          <span className="text-white">{totalRounds}</span>
           <span className="text-sm text-white/50">Rounds</span>
         </div>
         <div className="flex flex-col text-center xl:text-end">
-          <span className="flex items-center justify-end text-gold-main">
+          <span className="flex items-center justify-end text-white">
             <Icons.Coin className="mr-1.5 size-[18px]" />
             {totalCost.toFixed(2)}
           </span>
@@ -100,7 +100,7 @@ export function CreateBattleHeader() {
         <div className="relative flex gap-2">
           <Button
             shadows="gold"
-            className="hidden w-28 md:block"
+            className="hidden w-36 md:block"
             onClick={onCreateBattle}
             loading={loading}
           >

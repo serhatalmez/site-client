@@ -1,3 +1,5 @@
+"use client";
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useModalContext } from "@/contexts/ModalContext";
 import type { EModalType } from "@/features/modal/types";

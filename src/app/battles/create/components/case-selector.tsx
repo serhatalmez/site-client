@@ -65,15 +65,15 @@ const CaseSummary = memo(
   ({ totalCost, totalRounds }: { totalCost: number; totalRounds: number }) => (
     <div className="flex items-center gap-8">
       <div className="flex items-center gap-2">
-        <span className="text-sm font-thin text-white/50">Join cost</span>
-        <span className="flex items-center gap-1 font-bold text-gold-main">
+        <span className="text-sm text-white/50">Join cost</span>
+        <span className="flex items-center gap-1 font-bold">
           <Icons.Coin className="size-4" />
           {commafy(totalCost)}
         </span>
       </div>
       <div className="flex items-center gap-2">
-        <span className="text-sm font-thin text-white/50">Rounds</span>
-        <span className="font-bold text-gold-main">{totalRounds}</span>
+        <span className="text-sm text-white/50">Rounds</span>
+        <span className="font-bold">{totalRounds}</span>
       </div>
     </div>
   ),
@@ -172,7 +172,7 @@ const CaseSelector = () => {
       title="Select your cases"
     >
       <div className="flex w-full flex-col items-center">
-        <div className="mt-3 flex w-full gap-4 px-4">
+        <div className="mt-2 flex w-full gap-4 px-4">
           <div className="flex w-1/2 flex-col gap-1 md:w-full">
             <Label
               htmlFor="search"
@@ -193,11 +193,7 @@ const CaseSelector = () => {
           </div>
 
           <div className="flex w-1/2 flex-col gap-1">
-            <Label
-              htmlFor="price-range"
-              variant="private"
-              className="w-fit text-white"
-            >
+            <Label htmlFor="price-range" className="w-fit text-white">
               Price Range
             </Label>
             <Select
@@ -223,11 +219,7 @@ const CaseSelector = () => {
           </div>
 
           <div className="flex w-1/2 flex-col gap-1">
-            <Label
-              htmlFor="sort-order"
-              variant="private"
-              className="w-fit text-white"
-            >
+            <Label htmlFor="sort-order" className="w-fit text-white">
               Sort Order
             </Label>
             <Select
@@ -250,7 +242,7 @@ const CaseSelector = () => {
           </div>
         </div>
 
-        <div className="md:h-[500px relative my-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-8 overflow-y-auto overflow-x-hidden pl-4 max-md:grid-cols-2 max-md:gap-2 max-md:pl-0">
+        <div className="md:h-[500px relative mt-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden pl-4 max-md:grid-cols-2 max-md:gap-2 max-md:pl-0">
           {filteredCases.map((battleCase) => (
             <CreationCase key={battleCase.id} content={battleCase} />
           ))}

@@ -1,5 +1,3 @@
-import "./page.css";
-
 import type { Metadata } from "next";
 
 import { getActiveBattles } from "@/features/battles/domain";
