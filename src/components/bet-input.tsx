@@ -81,7 +81,7 @@ const BetInput = ({
                 <input
                   type="number"
                   className={twMerge(
-                    "font-semibold text-gold-main placeholder:font-normal placeholder:text-gold-main/50",
+                    "text-sm text-gold-main placeholder:font-normal placeholder:text-gold-main/50",
                     inputClassName && inputClassName,
                   )}
                   onChange={handleInput}

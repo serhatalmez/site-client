@@ -148,28 +148,32 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
       <Modal
         isOpen={isModalOpen}
         onClose={handleModalClose}
-        title="Rain Tip"
-        className="flex w-full !max-w-[512px]"
+        title={<div className="text-lg font-bold text-white">Rain Tip</div>}
+        className="flex !max-w-[460px] p-2"
       >
-        <div className="flex flex-col items-center pb-8 pt-4">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.2 }}
+          className="flex flex-col items-center"
+        >
           <div className="flex flex-col gap-3">
             <div className="relative flex flex-col items-start">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                key={`${tipAmount.length < 1}-tipAmount`}
-              >
-                {tipAmount && (
-                  <label
-                    htmlFor="tipAmount"
-                    className="absolute -top-4 w-[200px] text-xs uppercase text-white/50"
-                  >
-                    Enter tip amount:
-                  </label>
-                )}
-              </motion.div>
-              <input
+              {tipAmount && (
+                <motion.label
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.15 }}
+                  htmlFor="tipAmount"
+                  className="absolute -top-4 w-[200px] text-xs uppercase text-white/50"
+                >
+                  Enter tip amount:
+                </motion.label>
+              )}
+              <motion.input
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.15 }}
                 type="text"
                 id="tipAmount"
                 value={tipAmount}
@@ -179,20 +183,33 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
                 className="w-full rounded-md bg-gray-light/50 p-2"
               />
             </div>
-            <div className="px-2 text-gray-t/50">
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.15 }}
+              className="px-2 text-gray-t/50"
+            >
               <p>Tip the rain pool to increase the prize pool for everyone!</p>
-            </div>
-            <div className="w-full">
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.15 }}
+              className="w-full"
+            >
               <Button
                 shadows="gold"
                 className="h-10 w-full font-bold uppercase"
                 onClick={handleTipSubmit}
+                disabled={Number(tipAmount) < 0.01}
               >
                 Confirm
               </Button>
-            </div>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </Modal>
       <Modal
         isOpen={isInfoModalOpen}
