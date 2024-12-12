@@ -21,14 +21,14 @@ interface IChatMessage {
   room: EChatRoom;
   message: string;
   createdAt: string;
-  additionalData?: AdditionalData;
+  additionalData: AdditionalData[];
 }
 
 interface AdditionalData {
   participants?: number;
   prize?: number;
   game?: string;
-  userId: string;
+  userId?: string;
 }
 
 export { EChatRoom, EMessageType };
