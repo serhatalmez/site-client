@@ -61,12 +61,4 @@ const ProfilePage = () => {
   );
 };
 
-const ProfilePageWrapper = () => {
-  return (
-    // <ProfileContextProvider>
-    <ProfilePage />
-    // </ProfileContextProvider>
-  );
-};
-
-export default ProfilePageWrapper;
+export default ProfilePage;

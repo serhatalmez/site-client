@@ -7,12 +7,16 @@ import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
-import type { ICaseInspectorSkin, ICaseSkin } from "@/features/battles/types";
+import type { ICaseSkin } from "@/features/battles/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColor } from "@/utils/price-to-color";
 
 const CaseInspector = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.CASE_INSPECTOR);
+
+  const sortedSkins = data?.content?.skins?.sort(
+    (a: ICaseSkin, b: ICaseSkin) => a.price - b.price,
+  );
 
   return (
     <Modal
@@ -34,31 +38,25 @@ const CaseInspector = () => {
       }
     >
       {isOpen && data && (
-        <div className="case-inspector">
-          <div className="case-inspector-header">
-            <div className="case-inspector-left-header"></div>
-          </div>
-          <div className="grid max-h-[500px] grid-cols-case-items gap-4 p-4">
-            {data.content.skins?.map(
-              (item: ICaseInspectorSkin, index: number) => {
-                item.color = getPriceColor(item.price, data.content?.skins);
+        <div className=" max-h-[520px] ">
+          <div className="grid grid-cols-case-items gap-4 mb-4 p-4">
+            {sortedSkins?.map((item: ICaseSkin, index: number) => {
+              item.color = getPriceColor(item.price, data.content?.skins);
 
-                return (
-                  <React.Fragment key={index}>
-                    <ItemCard
-                      item={{
-                        ...item,
-                        imageUrl: item.skin.imageUrl,
-                        name: item.skin.name,
-                        odds: item.odds,
-                        price: item.price,
-                        color: item.color,
-                      }}
-                    />
-                  </React.Fragment>
-                );
-              },
-            )}
+              return (
+                <ItemCard
+                  key={index}
+                  item={{
+                    ...item,
+                    imageUrl: item.imageUrl,
+                    name: item.name,
+                    odds: item.odds,
+                    price: item.price,
+                    color: item.color,
+                  }}
+                />
+              );
+            })}
           </div>
         </div>
       )}

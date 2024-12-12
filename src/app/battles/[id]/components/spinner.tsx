@@ -23,6 +23,7 @@ import { SpinnerHighlight } from "./spinner-highlight";
 import { SpinnerItem } from "./spinner-item";
 import { SpinnerSelector } from "./spinner-selector";
 import { SpinnerUserDetails } from "./spinner-user-details";
+import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 
 // Constants moved to top level
 const CONSTANTS = {
@@ -42,21 +43,13 @@ const CONSTANTS = {
 interface SpinnerProps {
   type: "BATTLE" | "SOLO";
   winningItemIndex?: number;
-  currentCase: ICase;
   user?: IBattleUser;
   battle?: ICaseBattle;
-  state: string;
+  drops?: ICaseSkin[];
   seat: number;
   currentRound: number;
-  useRoundElapsedTime: {
-    timeUntilNextRound: number;
-    currentRoundDuration: number;
-    currentRoundElapsedTime: number;
-  };
-  isEnded: boolean;
   amountWon?: (id: string) => number | undefined;
   className?: string;
-  slots?: number;
 }
 
 // Separate utility functions
@@ -90,21 +83,20 @@ const GOLD_DUMMY_ITEM: ICaseSkin = {
 const Spinner: React.FC<SpinnerProps> = ({
   winningItemIndex,
   user,
-  state,
   seat,
   battle,
-  currentCase,
-  currentRound,
-  isEnded,
   type,
   amountWon,
   className,
-  slots,
+  drops,
 }) => {
-  const { playSound } = useAppStore(
-    useShallow((state) => ({ playSound: state.playSound })),
+  const { playSound, me } = useAppStore(
+    useShallow((state) => ({ playSound: state.playSound, me: state.me })),
   );
 
+  const state = battle?.state || "PREPARING";
+
+  const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState(0);
   const [transitionGold, setTransitionGold] = useState(false);
@@ -112,11 +104,19 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
+  const currentRound = useMemo(() => {
+    return battle?.users[0].drops.length || 0;
+  }, [battle?.users]);
+
+  const currentCase = useMemo(() => {
+    return battle?.cases[currentRound - 1] as ICase;
+  }, [battle?.cases, currentRound]);
+
   const isPreparing = state === "PREPARING";
-  const isSelf = user?.seat === seat;
+  const isSelf = battle?.createdBy === me?.id;
   const isSolo = type === "SOLO";
   const isGoldenSpinEnabled = battle?.isGoldenSpin;
-  const drops = currentCase.skins;
+  const isEnded = state === "ENDED";
 
   const winningItem = useMemo(() => {
     if (!winningItemIndex || !currentCase) return null;
@@ -206,12 +206,15 @@ const Spinner: React.FC<SpinnerProps> = ({
   );
 
   // Calculate won amount
-  const wonAmount = useMemo(() => {
+  const totalWon = useMemo(() => {
     if (!user || !drops) return 0;
-    return drops
-      .slice(0, currentRound - 1)
-      .reduce((acc, drop) => acc + drop.price, 0);
-  }, [currentRound, drops, user]);
+
+    return drops.reduce((total, drop, index) => {
+      const isDropCountable =
+        index - 1 < (isEnded ? drops.length : currentRound);
+      return isDropCountable ? total + drop.price : total;
+    }, 0);
+  }, [currentCase, drops, isEnded, user]);
 
   // Run spin animation
   useEffect(() => {
@@ -269,7 +272,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       {type === "BATTLE" && (
         <SpinnerUserDetails
           user={user}
-          totalWon={wonAmount}
+          totalWon={totalWon}
           seat={seat}
           playerMode={battle?.playerMode}
         />
@@ -278,7 +281,6 @@ const Spinner: React.FC<SpinnerProps> = ({
       <SpinnerSelector
         isEnded={isEnded}
         isPreparing={isPreparing}
-        slots={slots}
         seat={seat}
         playerMode={battle?.playerMode}
       />
@@ -302,7 +304,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 winningTile={CONSTANTS.WINNING_TILE}
                 transitionGold={transitionGold}
                 activateItems={CONSTANTS.ACTIVE_ITEMS}
-                currentCrate={currentCase}
+                currentCase={currentCase}
                 seat={seat}
               />
             ))}
@@ -313,6 +315,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       {isPreparing && !isSolo && (
         <PreparingState
+          id={battle?.id}
           user={user}
           isSelf={isSelf}
           joinPrice={battle?.joinCost}

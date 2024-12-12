@@ -24,7 +24,7 @@ const Safety: React.FC = () => {
         <div className="flex items-center gap-3">
           <span className="text-white/50">Withdraw Lock</span>
         </div>
-        <div className="flex w-24 justify-end">
+        <div className="flex w-32 justify-end">
           <Button variant="secondary" className="w-full">
             Coming soon
           </Button>{" "}
@@ -34,7 +34,7 @@ const Safety: React.FC = () => {
         <div className="flex items-center gap-3">
           <span className="text-white/50">Take a Break</span>
         </div>
-        <div className="flex w-24 justify-end">
+        <div className="flex w-32 justify-end">
           <Button
             variant="secondary"
             className="w-full"

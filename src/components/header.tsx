@@ -57,7 +57,7 @@ const Header = () => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 1200) {
+      if (window.innerWidth < 1280) {
         useAppStore.setState({ isMobile: true });
       } else {
         useAppStore.setState({ isMobile: false });
@@ -120,7 +120,7 @@ const Header = () => {
         {/* Moblie Header */}
         <div
           className={
-            "relative flex w-full items-center justify-between lg:hidden"
+            "relative flex w-full items-center justify-between xl:hidden"
           }
         >
           <div className="flex items-center gap-2 [&_svg]:scale-75">
@@ -135,7 +135,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2 font-bold">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -225,14 +225,14 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="hidden size-full flex-col items-center justify-between lg:flex">
+        <div className="hidden size-full flex-col items-center justify-between xl:flex">
           <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
                 <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
-                  <span className="ml-1.5 mr-3 text-[16px] font-semibold text-white">
+                  <span className="ml-1.5 mr-3 text-[16px] text-white">
                     {commafy(me.wallet?.balance)}
                   </span>
                   <Button
@@ -303,7 +303,7 @@ const Header = () => {
                       </div>
                     </Button>
                     {readCount > 0 && (
-                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-md border border-gold-main bg-gray-secondary p-1 text-xs font-bold text-white">
+                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-md border border-gold-main bg-gray-secondary p-1 text-xs font-thin text-white">
                         {readCount > 0
                           ? readCount > 99
                             ? "99+"

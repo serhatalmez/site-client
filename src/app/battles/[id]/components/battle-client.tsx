@@ -7,6 +7,7 @@ import { twMerge } from "tailwind-merge";
 // Types and constants
 import {
   BATTLES_QUERY_KEYS,
+  BattleSlots,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import { getBattleWithId } from "@/features/battles/domain";
@@ -18,6 +19,7 @@ import { getPriceColor } from "@/utils/price-to-color";
 import { BattleHeader } from "./battle-header";
 import { BattleSubHeader } from "./battle-subheader";
 import Drops from "./drops";
+import { Game } from "./game";
 
 const ANIMATION_CONSTANTS = {
   SPIN_DURATION: 10000,
@@ -42,17 +44,17 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     initialData,
   });
 
-  const slots = battle?.users.length;
+  const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   const isEnded = battle?.state === "ended";
 
   const totalRounds = useMemo(() => {
-    if (!battle) return null;
+    if (!battle) return 0;
 
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
   const currentRound = useMemo(() => {
-    return battle?.users[0].drops.length || 0;
+    return battle?.users[0].drops.length - 1 || 0;
   }, [battle?.users]);
 
   const currentCase = useMemo(() => {
@@ -100,6 +102,8 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       if (!user) return 0;
 
       const userDrops = filledDrops[user.seat];
+
+      if (!userDrops) return 0;
 
       return userDrops.reduce((total, drop, index) => {
         const isDropCountable =
@@ -162,7 +166,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   if (!battle) return null;
 
   return (
-    <div className="main-padding mb-36 flex size-full flex-col items-center">
+    <div className="main-padding flex size-full flex-col items-center gap-4">
       <BattleHeader
         battle={battle}
         isEnded={isEnded}
@@ -170,46 +174,32 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         totalRounds={totalRounds}
       />
 
-      <div className="mx-8 mb-3 mt-2 h-0.5 w-full bg-gray-secondary" />
-
       <BattleSubHeader
         currentCase={currentCase}
         isEnded={isEnded}
         battle={battle}
       />
 
-      {/* {battle && (
-        <Game
-          id={battle.id.toString()}
-          users={battle.users}
-          state={battle.state}
-          mode={battle.mode}
-          slots={slots}
-          currentCrate={useCurrentCrate}
-          joinPrice={battle.joinCost}
-          useRoundElapsedTime={useRoundElapsedTime}
-          roundDuration={0}
-          drops={filledDrops}
-          currentRound={currentRound}
-          useIsEnded={isEnded}
-          goldenSpin={battle.isGoldenSpin}
-          tieBreaker={useIsTieBreaker}
-          amountWon={amountWon}
-          eosBlockId={battle.eosBlockId}
-          tieTeamsIndexes={battle.tieTeamsIndexes}
-          isTie={battle.isTie}
-          winningTeam={battle.winningTeam}
-        />
-      )} */}
+      <Game
+        users={battle.users}
+        currentCase={currentCase}
+        drops={filledDrops || []}
+        battle={battle}
+        currentRound={currentRound}
+        amountWon={2}
+        tieBreaker={false}
+        tieTeamsIndexes={battle.tieTeamsIndexes}
+        winningTeam={battle.winningTeam}
+      />
 
-      <div className={twMerge("mt-4 grid w-full gap-8", getGridColumns())}>
+      <div className={twMerge("grid w-full gap-4", getGridColumns())}>
         {usersWithSlots.map((user) => (
           <Drops
             key={`drop-section-${user.seat}`}
             user={user}
             drops={filledDrops?.[user.seat] || []}
-            totalRounds={filledDrops?.length || 0}
-            currentCase={currentRound - 1}
+            totalRounds={totalRounds}
+            currentRound={currentRound}
             isEnded={isEnded}
             seat={user.seat}
             amountWon={calculateAmountWon(user.id)}

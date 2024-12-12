@@ -9,21 +9,20 @@ import type {
 } from "@/features/battles/types";
 import { useAppStore } from "@/features/app/store";
 import { useShallow } from "zustand/react/shallow";
+import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 
 interface SpinnerGridProps {
   battle: ICaseBattle;
   users: IBattleUser[];
-  currentCrate: ICase;
   currentRound: number;
-  amountWon: (id: string) => number | undefined;
+  drops: ICaseSkin[][];
 }
 
 export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   battle,
   users,
-  currentCrate,
+  drops,
   currentRound,
-  amountWon,
 }) => {
   const { me, playSound } = useAppStore(
     useShallow((state) => ({
@@ -32,37 +31,51 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
     })),
   );
 
+  // propStyling={twMerge(
+  //             slots === 3 && "last:w-full",
+  //             slots === 2 && "w-full",
+  //             (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+  //               user.seat === 0 &&
+  //               "order-0 max-md:order-0",
+  //             (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+  //               user.seat === 1 &&
+  //               "order-2 max-md:order-1",
+  //             (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+  //               user.seat === 2 &&
+  //               "order-1 max-md:order-2",
+  //             (versus === "2vs2" || versus === "1vs1vs1vs1") &&
+  //               user.seat === 3 &&
+  //               "order-3 max-md:order-3",
+  //           )}
 
   // Get spinner class based on user seat and battle mode
   const getSpinnerClass = (seat: number): string => {
     const baseClass = "relative flex items-center justify-center";
-    const slotClasses = {
+    const slotClasses: Record<number, string> = {
       2: "w-full",
-      3: seat === 2 ? "w-full" : "",
-      4: "",
+      3: "last:w-full",
     };
 
-    const versusClasses = {
-      "2vs2": {
-        0: "order-0 max-md:order-0",
-        1: "order-2 max-md:order-1",
-        2: "order-1 max-md:order-2",
-        3: "order-3 max-md:order-3",
-      },
-      "1vs1vs1vs1": {
-        0: "order-0 max-md:order-0",
-        1: "order-2 max-md:order-1",
-        2: "order-1 max-md:order-2",
-        3: "order-3 max-md:order-3",
-      },
+    const versus = battle.playerMode as EBattlePlayerMode;
+
+    const slotClass = slotClasses[BattleSlots[versus]];
+
+    const seatClasses: Record<number, string> = {
+      0: "order-0 max-md:order-0",
+      1: "order-2 max-md:order-1",
+      2: "order-1 max-md:order-2",
+      3: "order-3 max-md:order-3",
     };
+
+    const seatClass = seatClasses[seat];
 
     return twMerge(
       baseClass,
-      slotClasses[battle.users.length as keyof typeof slotClasses],
-      versusClasses[battle.versus as keyof typeof versusClasses]?.[
-        seat as keyof (typeof versusClasses)["2vs2"]
-      ],
+      slotClass,
+      ...(versus === EBattlePlayerMode.TWO_V_TWO ||
+      versus === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE
+        ? [seatClass]
+        : []),
     );
   };
 
@@ -73,21 +86,11 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
           battle={battle}
           user={user}
-          isSelf={user.id === me?.id}
           seat={user.seat}
-          currentCrate={currentCrate}
           currentRound={currentRound}
-          useIsEnded={battle.isEnded}
-          winning_item={userItems[user.seat]}
-          drops={battle.drops?.[user.seat]}
-          amountWon={amountWon}
           type="BATTLE"
-          slots={battle.slots}
-          versus={battle.versus}
           className={getSpinnerClass(user.seat)}
-          playSound={playSound}
-          isGoldenSpin={battle.isGoldenSpin}
-          roundElapsedTime={battle.roundElapsedTime}
+          drops={drops[user.seat]}
         />
       ))}
     </div>

@@ -55,7 +55,7 @@ const Modal = ({
                   )}
                 </div>
               )}
-              <div className="flex size-full flex-col overflow-y-auto">
+              <div className="flex size-full flex-col overflow-y-auto hide-scrollbar">
                 {children}
               </div>
             </div>

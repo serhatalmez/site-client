@@ -23,15 +23,15 @@ export const GameEndState = ({
   return (
     <div
       className={twMerge(
-        "absolute z-10 flex flex-col items-center justify-center font-bold text-deposit-green",
-        !hasWon && "text-skeleton-gray/50",
+        "absolute z-10 flex flex-col items-center justify-center text-deposit-green",
+        !hasWon && "text-white/40",
       )}
     >
       <span className="flex items-center gap-1">
         <Icons.Coin />
         <AnimatedNumber value={wonAmount} />
       </span>
-      <span>{hasWon ? "WON" : "LOST"}</span>
+      <span>{hasWon ? "Won" : "Lost"}</span>
     </div>
   );
 };

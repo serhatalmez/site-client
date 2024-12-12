@@ -29,6 +29,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { LoadingWrapper } from "@/components/loading-wrapper";
+import { Loader } from "@/components/loader";
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -51,6 +53,7 @@ export function DataTable<TData, TValue>({
   pageSize,
   onCurrentPageChange,
   onPageSizeChange,
+  isLoading = false,
 }: DataTableProps<TData, TValue>) {
   const setPageSize = onPageSizeChange;
   const setCurrentPage = onCurrentPageChange;
@@ -133,7 +136,7 @@ export function DataTable<TData, TValue>({
                   colSpan={columns.length}
                   className="text-whote h-24 text-center"
                 >
-                  No results.
+                  {isLoading ? <Loader /> : "No data found"}
                 </TableCell>
               </TableRow>
             )}

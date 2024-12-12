@@ -1,12 +1,14 @@
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
+import {
+  BattlePlayerIsOnTop,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
 
 interface SpinnerSelectorProps {
   isEnded?: boolean;
   isPreparing: boolean;
-  slots?: number;
   seat: number;
   playerMode?: EBattlePlayerMode;
 }
@@ -14,7 +16,6 @@ interface SpinnerSelectorProps {
 export const SpinnerSelector = ({
   isEnded,
   isPreparing,
-  slots,
   seat,
   playerMode,
 }: SpinnerSelectorProps) => {
@@ -23,16 +24,12 @@ export const SpinnerSelector = ({
   return (
     <Icons.SpinnerSelector
       className={
-        !playerMode
+        playerMode
           ? twMerge(
-              "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center max-md:h-8",
-              slots === 2 && seat === 1 && "-bottom-2.5 top-auto",
-              slots === 3 && seat === 2 && "-bottom-2.5 top-auto",
-              ((slots === 4 && seat === 2) || seat === 3) &&
-                "-bottom-2.5 top-auto",
-              playerMode === "2vs2" && seat === 1 && "-bottom-2.5 top-auto",
-              playerMode === "2vs2" && seat === 2 && "-top-2.5 bottom-auto",
-              "max-md:bottom-auto max-md:top-0",
+              "absolute z-40 h-[50px] self-center max-md:h-8 max-md:!-top-2.5 max-md:rotate-180",
+              BattlePlayerIsOnTop[playerMode][seat] === true
+                ? "-top-2.5 rotate-180"
+                : "md:-bottom-2.5",
             )
           : "absolute -top-2.5 z-40 h-[50px] rotate-180 self-center max-md:h-8"
       }

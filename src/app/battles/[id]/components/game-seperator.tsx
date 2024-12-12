@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const GameSeparator: React.FC<{ slots: number; mode: string }> = ({
+const SpinnerSeparator: React.FC<{ slots: number; mode: string }> = ({
   slots,
   mode,
 }) => (
@@ -15,4 +15,4 @@ const GameSeparator: React.FC<{ slots: number; mode: string }> = ({
   />
 );
 
-export { GameSeparator };
+export { SpinnerSeparator };

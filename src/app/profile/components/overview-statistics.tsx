@@ -1,66 +1,54 @@
 "use client";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Icons } from "@/constants/icons";
 import { commafy } from "@/utils/commafy";
 import { LoadingWrapper } from "@/components/loading-wrapper";
+import { getStatistics } from "@/features/profile/domain";
+import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
+import { IStatisticsResponse } from "@/features/profile/types";
 
 interface IStatsConfig {
   label: string;
-  value: number;
+  key: keyof IStatisticsResponse;
 }
 
+const statsConfig: IStatsConfig[] = [
+  {
+    label: "Rewards Claimed",
+    key: "rewardsClaimed",
+  },
+  {
+    label: "Affiliate Revenue",
+    key: "affiliateRevenue",
+  },
+  {
+    label: "Deposited",
+    key: "totalDeposited",
+  },
+  {
+    label: "Biggest Win",
+    key: "biggestWin",
+  },
+  {
+    label: "Wagered",
+    key: "totalWagered",
+  },
+  {
+    label: "Affiliate Claims",
+    key: "affiliateClaims",
+  },
+];
+
 const OverviewStatistics = () => {
-  const queryClient = useQueryClient();
-  // const [statistics, setStatistics] = useState<IStatistics | null>(null);
-  const [statsConfig, setStatsConfig] = useState<IStatsConfig[] | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  // const fetchStatistics = useCallback((statistics: IStatistics) => {
-  //   queryClient.setQueryData<APIResponse<IStatistics>>(
-  //     ["statistics"],
-  //     ([PROFILE_QUERY_KEYS.GET_STATISTICS],
-  //     (data) => {
-  //       if (!data) return data;
-
-  //       return {
-  //         ...data,
-  //         data: statistics,
-  //       };
-  //     }),
-  //   );
-  // });
-
-  // const fetchStatistics = useCallback()
-  // useEffect(() => {
-
-  // const statsConfig = [
-  //   {
-  //     label: "Rewards Claimed",å
-  //     value: statistics.rewardsClaimed,
-  //   },
-  //   {å
-  //     label: "Affiliate Revenue",
-  //     value: statistics.affiliateRevenue,
-  //   },
-  //   {
-  //     label: "Deposited",
-  //     value: statistics.totalDåeposited,
-  //   },
-  //   {
-  //     label: "Biggest Win",
-  //     value: statistics.biggestWin,
-  //   },
-  //   {
-  //     label: "Wagered",
-  //     value: statistics.totalWagered,
-  //   },
-  //   {
-  //     label: "Affiliate Claims",
-  //     value: statistics.affiliateClaims,
-  //   },
-  // ];
+  const { data, isFetching } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_STATISTICS],
+    queryFn: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+      return getStatistics();
+    },
+  });
 
   return (
     <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
@@ -70,21 +58,21 @@ const OverviewStatistics = () => {
         </div>
       </div>
       <div className="h-px w-full bg-gray-17" />
-      <div className="flex w-full items-center justify-center min-h-[250px]">
-        <LoadingWrapper loading={loading}>
+      <div className="flex w-full items-center justify-center min-h-44">
+        <LoadingWrapper loading={isFetching} className="size-full relative">
           {statsConfig !== null && (
-            <div className="grid size-full min-h-48 grid-cols-2 gap-4 lg:grid-cols-3">
+            <div className="grid size-full grid-cols-2 gap-4 lg:grid-cols-3">
               {statsConfig.map((statistic, index) => (
                 <div
                   key={index}
-                  className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4 md:w-auto"
+                  className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4"
                 >
                   <span className="text-sm font-light text-white/50">
                     {statistic.label}
                   </span>
                   <span className="flex items-center gap-1 text-lg font-semibold">
                     <Icons.Coin />
-                    {commafy(statistic.value)}
+                    {commafy(data?.data[statistic.key])}
                   </span>
                 </div>
               ))}

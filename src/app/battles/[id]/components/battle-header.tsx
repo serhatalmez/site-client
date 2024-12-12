@@ -12,6 +12,7 @@ import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
 import { Cases } from "./cases";
+import { ChevronLeft, XIcon } from "lucide-react";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
@@ -36,19 +37,17 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="header mt-8 grid w-full grid-cols-battle-header max-md:mt-1.5 max-md:grid-cols-2 max-md:gap-1.5">
+    <div className="grid w-full grid-cols-battle-header max-md:grid-cols-2 max-md:gap-2">
       <div className="left flex items-center max-md:justify-between">
         <Link href="/battles/">
-          <Button className="min-w-24" variant="secondary">
-            Back
+          <Button size={"icon"} variant="secondary">
+            <ChevronLeft className="size-5" />
           </Button>
         </Link>
-        <div className="flex flex-col items-end justify-center gap-1 max-md:visible md:hidden">
-          <span className="flex items-center justify-end gap-1 text-end">
-            <Icons.Coin className="size-5" />
-            <span className="font-semibold text-gold-main">
-              {commafy(battle?.joinCost)}
-            </span>
+        <div className="flex flex-col items-end justify-center max-md:visible md:hidden">
+          <span className="flex items-center justify-end text-end gap-1">
+            <Icons.Coin className="size-4" />
+            <span className="text-white">{commafy(battle?.joinCost)}</span>
           </span>
           <span className="text-xs font-thin text-white/50">Join cost</span>
         </div>
@@ -83,7 +82,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             <Icons.Share className="size-5" />
           </Button>
           {showTooltip && (
-            <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-17 px-3 py-1.5 text-sm font-medium text-gold-main shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-17">
+            <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-17 px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-17">
               Link copied
             </div>
           )}

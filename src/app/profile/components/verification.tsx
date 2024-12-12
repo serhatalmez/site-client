@@ -5,10 +5,15 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useProfileContext } from "@/contexts/ProfileContext";
 import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
-import { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
+import {
+  EKYCLevel,
+  EKYCStatus,
+  PROFILE_QUERY_KEYS,
+} from "@/features/profile/constants";
+import { useQuery } from "@tanstack/react-query";
+import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
 
 const Verification: React.FC = () => {
   const { toggleModal } = useModalStore(
@@ -16,7 +21,19 @@ const Verification: React.FC = () => {
       toggleModal: state.toggleModal,
     })),
   );
-  const { getSumsubToken, kycStatus } = useProfileContext();
+
+  const { data: kycResponse } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_KYC_STATUS],
+    queryFn: getKYCStatus,
+  });
+
+  const { data: sumsubToken, refetch: fetchSumsubtoKEN  } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_SUMSUB_TOKEN],
+    queryFn: getSumsubToken,
+    enabled: false,
+  });
+
+  const kycStatus = kycResponse?.data.data;
 
   let level = EKYCLevel.LEVEL_1;
   let currentLevel = "Not Verified";
@@ -39,6 +56,7 @@ const Verification: React.FC = () => {
 
   const openKYCModal = async () => {
     const token = await getSumsubToken(level);
+
     toggleModal(EModalType.KYC, "open", { token });
   };
 

@@ -7,8 +7,10 @@ import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
 import { XpToLevel } from "@/utils/xp-to-level";
+import { Loader2 } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
-const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat }) => {
+const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
   totalWon = totalWon || 0;
 
   const botToName = (seat: number) => {
@@ -24,62 +26,69 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat }) => {
 
   return (
     <div className="flex items-center gap-4 text-white">
-      {user ? (
-        <div className="flex items-center gap-2">
-          <div className="flex items-center justify-between rounded-md">
-            {user ? (
-              <Image
-                src={
-                  user.avatar
-                    ? user.avatar
-                    : `/assets/v2/battle/bot-${seat}.webp`
-                }
-                alt="Avatar"
-                className="size-12 rounded-md "
-                width={48}
-                height={48}
+      <div
+        className={twMerge(
+          "flex items-center gap-2 relative justify-end",
+          reverse ? "md:flex-row-reverse" : "flex-row",
+        )}
+      >
+        <div className="flex items-center justify-between rounded-md">
+          {user?.displayName ? (
+            <Image
+              src={
+                user.avatar ? user.avatar : `/assets/v2/battle/bot-${seat}.webp`
+              }
+              alt="Avatar"
+              className="size-10 rounded-md"
+              width={48}
+              height={48}
+            />
+          ) : (
+            <div className="relative size-10 flex items-center justify-center rounded-md overflow-hidden border border-gray-b">
+              <Loader2 className="size-4 text-white/40 animate-spin" />
+            </div>
+          )}
+        </div>
+        <div className="flex flex-col ml-auto">
+          <div
+            className={twMerge(
+              "flex items-center justify-center gap-1.5",
+              reverse ? "md:flex-row-reverse" : "flex-row",
+            )}
+          >
+            <span
+              className={twMerge(
+                "truncate max-w-40",
+                reverse ? "md:text-right" : "text-left",
+              )}
+            >
+              {user?.isBot
+                ? botToName(seat)
+                : user?.displayName || "Waiting for player..."}
+            </span>
+
+            {user?.displayName && (
+              <LevelArea
+                level={XpToLevel(user?.xp || 0)}
+                rank={user?.isBot ? "Gladiator" : user?.currentLevel?.Tier}
+                role={user?.isBot ? "BOT" : user?.role}
+                size="sm"
+                useRank
               />
-            ) : (
-              <Loader type="list" />
             )}
           </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="font-thin">
-                {user.id.includes("bot") ? botToName(seat) : user.displayName}
-              </span>
-              {user.currentLevel && (
-                <LevelArea
-                  level={XpToLevel(user.xp)}
-                  rank={user.isBot ? "Gladiator" : user.currentLevel.Tier}
-                  role={user.isBot ? "BOT" : user.role}
-                  size="sm"
-                  useRank
-                />
-              )}
-            </div>
 
-            <span className="flex items-center gap-1 text-gold-main">
-              <Icons.Coin />
-              <AnimatedNumber value={totalWon} />
-            </span>
+          <div
+            className={twMerge(
+              "flex items-center font-thin gap-0.5 -mt-1 text-sm",
+              reverse ? "md:justify-end" : "justify-start",
+            )}
+          >
+            <Icons.Coin className="size-3" />
+            <AnimatedNumber value={totalWon} />
           </div>
         </div>
-      ) : (
-        <div className="flex items-center gap-2">
-          <div className="">
-            <div className="loader" />
-          </div>
-          <div className="info">
-            <span>Waiting for player...</span>
-
-            <span className="flex items-center gap-1 text-gold-main">
-              <Icons.Coin />
-              0.00
-            </span>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 };
@@ -88,6 +97,7 @@ interface AvatarProps {
   user?: IBattleUser;
   totalWon?: number;
   seat: number;
+  reverse?: boolean;
 }
 
 export default Avatar;

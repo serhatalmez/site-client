@@ -6,25 +6,30 @@ import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useProfileContext } from "@/contexts/ProfileContext";
 import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useMutation } from "@tanstack/react-query";
+import { acceptTerms } from "@/features/profile/domain";
+import { Button } from "../ui/button";
+
 const Visitor = () => {
+  const [agreedToTermsCheck, setAgreedToTermsCheck] = useState(false);
+  const [confirmedAge, setConfirmedAge] = useState(false);
+
   const { openedModals, toggleModal } = useModalStore(
     useShallow((state) => ({
       openedModals: state.openedModals,
       toggleModal: state.toggleModal,
     })),
   );
-  const { setAgreedToTerms } = useProfileContext();
-  const [agreedToTermsCheck, setAgreedToTermsCheck] = useState(false);
-  const [confirmedAge, setConfirmedAge] = useState(false);
-  const handleAgreedToTerms = async () => {
-    const result = await setAgreedToTerms();
-    if (result) {
+
+  const { mutate } = useMutation({
+    mutationFn: acceptTerms,
+    onSuccess: () => {
       toggleModal(EModalType.VISITOR, "close");
-    }
-  };
+    },
+  });
+
   const CheckboxWithLabel = ({
     checked,
     onChange,
@@ -87,16 +92,14 @@ const Visitor = () => {
           </div>
         </div>
         <div className="flex w-full justify-center p-4">
-          <button
-            className={`${
-              agreedToTermsCheck && confirmedAge
-                ? "bg-gold-main"
-                : "bg-gray-secondary"
-            } w-full rounded-md py-2 text-sm font-medium text-black`}
-            onClick={handleAgreedToTerms}
+          <Button
+            disabled={!agreedToTermsCheck || !confirmedAge}
+            className="w-full"
+            variant={"primary"}
+            onClick={() => mutate()}
           >
             Continue
-          </button>
+          </Button>
         </div>
       </Modal>
     </div>

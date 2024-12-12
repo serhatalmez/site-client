@@ -10,7 +10,7 @@ import type { IBattleUser, ICaseSkin } from "@/features/battles/types";
 interface DropsProps {
   user: IBattleUser;
   totalRounds: number;
-  currentCase: number;
+  currentRound: number;
   drops: ICaseSkin[];
   isEnded: boolean;
   amountWon: number;
@@ -21,7 +21,7 @@ interface DropsProps {
 const Drops: React.FC<DropsProps> = ({
   user,
   totalRounds,
-  currentCase,
+  currentRound,
   drops,
   isEnded,
   amountWon,
@@ -34,18 +34,18 @@ const Drops: React.FC<DropsProps> = ({
 
     return drops.reduce((total, drop, index) => {
       const isDropCountable =
-        index - 1 < (isEnded ? drops.length : currentCase);
+        index - 1 < (isEnded ? drops.length : currentRound);
       return isDropCountable ? total + drop.price : total;
     }, 0);
-  }, [currentCase, drops, isEnded, user]);
+  }, [currentRound, drops, isEnded, user]);
 
   // Generate array of items to display
   const displayItems = useMemo(() => {
     return Array.from({ length: totalRounds }, (_, index) => {
-      const isItemVisible = index - 1 < currentCase || isEnded;
-      return isItemVisible && drops ? drops[index] : undefined;
+      const isItemVisible = index < (isEnded ? drops.length : currentRound + 1);
+      return isItemVisible ? drops[index] : undefined;
     });
-  }, [totalRounds, currentCase, isEnded, drops]);
+  }, [totalRounds, currentRound, isEnded, drops]);
 
   // Check if user lost (no winnings when isEnded)
   const hasLost = isEnded && amountWon === 0;
@@ -53,7 +53,7 @@ const Drops: React.FC<DropsProps> = ({
   return (
     <div className={twMerge(hasLost && "opacity-50", className)}>
       {/* User Avatar Header */}
-      <div className="flex h-16 w-full items-center justify-start rounded-t-md border border-gray-b bg-gray-secondary px-4">
+      <div className="flex h-16 w-full items-center justify-start rounded-t-md bg-gray-main px-2">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           totalWon={totalWinnings}
@@ -75,7 +75,7 @@ const Drops: React.FC<DropsProps> = ({
 export default React.memo(Drops, (prevProps, nextProps) => {
   // Custom comparison for props to determine if re-render is needed
   return (
-    prevProps.currentCase === nextProps.currentCase &&
+    prevProps.currentRound === nextProps.currentRound &&
     prevProps.isEnded === nextProps.isEnded &&
     prevProps.totalRounds === nextProps.totalRounds &&
     prevProps.user.id === nextProps.user.id &&

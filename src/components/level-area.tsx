@@ -6,7 +6,7 @@ import React from "react";
 import type { LevelTier } from "@/constants/level";
 
 const levelAreaVariants = cva(
-  "inline-flex items-center justify-center gap-1 rounded-md font-medium",
+  "flex items-center justify-center gap-1 rounded-md font-medium",
   {
     variants: {
       variant: {
@@ -20,10 +20,11 @@ const levelAreaVariants = cva(
         moderator: "border border-gray-b bg-gray-secondary text-[#00B2FF]",
         administrator: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
         owner: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
+        bot: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
       },
       size: {
         default: "px-2 py-0.5 text-sm",
-        sm: "px-1.5 text-xs",
+        sm: "px-1.5 text-[11px]",
         sidebar: "text-md !size-10",
       },
     },
@@ -46,7 +47,9 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
   ({ className, size, level, rank, useRank, role, ...props }, ref) => {
     const isStaff =
       role &&
-      ["ADMINISTRATOR", "OWNER", "MODERATOR"].includes(role.toUpperCase());
+      ["ADMINISTRATOR", "OWNER", "MODERATOR", "BOT"].includes(
+        role.toUpperCase(),
+      );
     return (
       <div
         className={levelAreaVariants({
@@ -64,12 +67,12 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
           <Image
             src={`/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
             alt=""
-            width={14}
-            height={16}
+            width={size === "sm" ? 10 : 16}
+            height={size === "sm" ? 8 : 16}
           />
         )}
         {!isStaff ? (
-          <span>{level}</span>
+          <span>{role?.toLowerCase() === "bot" ? "Bot" : `${level}`}</span>
         ) : (
           <span className="capitalize">
             {role?.toLowerCase() === "administrator"

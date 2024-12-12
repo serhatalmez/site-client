@@ -73,7 +73,9 @@ const BattleInfoModal = () => {
               </span>
             </div>
             <CopyableField
-              text={data?.eosBlockId?.toString() || ""}
+              text={
+                data?.eosBlockId?.toString() || "Waiting for starting game..."
+              }
               label="blockId"
             />
           </div>
@@ -91,7 +93,10 @@ const BattleInfoModal = () => {
             </div>
             <div className="group">
               <p className="text-xs text-gray-t">Public Seed</p>
-              <CopyableField text={data?.publicSeed ?? ""} label="publicSeed" />
+              <CopyableField
+                text={data?.publicSeed ?? "Waiting for starting game..."}
+                label="publicSeed"
+              />
             </div>
           </div>
         </div>

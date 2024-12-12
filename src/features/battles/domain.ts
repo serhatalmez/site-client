@@ -66,7 +66,7 @@ const createBattle = async ({
   ).data;
 };
 
-const joinBattle = async (id: string, seat: number) => {
+const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join`, {
       seat,
@@ -75,7 +75,7 @@ const joinBattle = async (id: string, seat: number) => {
   ).data;
 };
 
-const callBots = async (id: string, seat: number) => {
+const callBot = async ({ id, seat }: { id: string; seat: number }) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bot`, {
       seatIndex: seat,
@@ -85,7 +85,7 @@ const callBots = async (id: string, seat: number) => {
 };
 
 export {
-  callBots,
+  callBot,
   createBattle,
   getActiveBattles,
   getBattleWithId,

@@ -1,19 +1,14 @@
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
-
-import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
-import { getPriceColor } from "@/utils/price-to-color";
-
-import ItemCard from "../../components/item-card";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [inspectingCrate, setInspectingCrate] = React.useState<ICase | null>(
-    null,
-  );
+  const { openModal } = useModal(EModalType.CASE_INSPECTOR);
+
   let cumulativeIndex = 0;
 
   return (
@@ -34,8 +29,9 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 const isActive = cumulativeIndex + subIndex === currentRound;
 
                 const viewCase = (crate: ICase) => {
-                  setInspectingCrate(crate);
-                  setIsOpen(true);
+                  openModal({
+                    content: crate,
+                  });
                 };
 
                 return (
@@ -69,50 +65,6 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
             })}
         </div>
       </div>
-      <Modal
-        isOpen={isOpen}
-        onClose={() => {
-          setIsOpen(false);
-          setInspectingCrate(null);
-        }}
-        // disableXButton
-        title={
-          <div className="flex">
-            <Image
-              src={inspectingCrate?.imageUrl ? inspectingCrate.imageUrl : ""}
-              alt="Cases"
-              width={90}
-              height={54}
-            />
-            <div className="flex items-center gap-2 text-sm">
-              <span className="flex items-center uppercase text-white/50">
-                {inspectingCrate?.name}
-              </span>
-              <span className="flex items-center gap-2">
-                <Icons.Coin />
-                {inspectingCrate?.price}
-              </span>
-            </div>
-          </div>
-        }
-      >
-        <div className="case-inspector">
-          <div className="case-inspector-header">
-            <div className="case-inspector-left-header"></div>
-          </div>
-          <div className="grid max-h-[500px] grid-cols-battle-cases gap-4 p-4">
-            {inspectingCrate?.skins.map((item, index) => {
-              item.color = getPriceColor(item.price, inspectingCrate.skins);
-
-              return (
-                <React.Fragment key={index}>
-                  <ItemCard item={item} />
-                </React.Fragment>
-              );
-            })}
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 };

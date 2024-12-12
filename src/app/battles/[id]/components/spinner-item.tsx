@@ -1,7 +1,6 @@
 import { twMerge } from "tailwind-merge";
 
-import type { ICaseSkin } from "@/features/battles/types";
-import type { ICase } from "@/features/reward/types";
+import type { ICase, ICaseSkin } from "@/features/battles/types";
 
 // SpinnerItem.tsx
 interface SpinnerItemProps {
@@ -12,7 +11,7 @@ interface SpinnerItemProps {
   winningTile: number;
   transitionGold: boolean;
   activateItems: number;
-  currentCrate: ICase;
+  currentCase: ICase;
   seat: number;
 }
 
@@ -24,7 +23,7 @@ export const SpinnerItem = ({
   winningTile,
   transitionGold,
   activateItems,
-  currentCrate,
+  currentCase,
   seat,
 }: SpinnerItemProps) => {
   return (
@@ -37,7 +36,7 @@ export const SpinnerItem = ({
           "relative flex items-center justify-center",
       )}
     >
-      {item.id === -1 ? (
+      {/* {item.id === -1 ? (
         <GoldenSpinItem
           index={index}
           winningTile={winningTile}
@@ -53,10 +52,10 @@ export const SpinnerItem = ({
           winningItem={winningItem}
           winningTile={winningTile}
           activateItems={activateItems}
-          currentCrate={currentCrate}
+          currentCase={currentCase}
           seat={seat}
         />
-      )}
+      )} */}
     </div>
   );
 };

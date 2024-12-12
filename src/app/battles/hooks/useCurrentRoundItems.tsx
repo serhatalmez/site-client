@@ -10,7 +10,7 @@ export const useCurrentRoundItems = (
   const userItems = useMemo(() => {
     if (currentRound < 0) return [];
 
-    return users.map((user) => drops[user.seat][currentRound]);
+    return users.map((user) => drops[user.seat]?.[currentRound] || []);
   }, [drops, currentRound, users]);
 
   return { userItems };

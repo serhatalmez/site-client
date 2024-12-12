@@ -185,7 +185,7 @@ const Cashier = () => {
           <div className="flex w-full flex-col gap-3 px-4 text-sm">
             <div className="flex flex-col gap-3 pt-2">
               <span className="text-xs">Steam Skins</span>
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
                 {methods.map((method) => {
                   if (method.providerKey === "STEAM") {
                     return (
@@ -209,7 +209,7 @@ const Cashier = () => {
             {cashierModal.data?.type === "DEPOSIT" && (
               <div className="flex flex-col gap-3 pt-2">
                 <span className="text-xs">Fiat Currency</span>
-                <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+                <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
                   {methods.map((method) => {
                     if (method.providerKey === "FIAT") {
                       return (
@@ -233,7 +233,7 @@ const Cashier = () => {
             )}
             <div className="flex flex-col gap-3 pt-2">
               <span className="text-xs">Crypto Currencies</span>
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
                 {methods.map((method) => {
                   if (method.providerKey === "CRYPTO") {
                     return (

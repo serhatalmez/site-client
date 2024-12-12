@@ -21,6 +21,60 @@ enum EBattleMode {
   "GROUP" = "GROUP",
 }
 
+const BattlePlayerIsOnTop: Record<
+  EBattlePlayerMode,
+  Record<number, boolean>
+> = {
+  [EBattlePlayerMode.ONE_V_ONE]: {
+    0: true,
+    1: true,
+  },
+  [EBattlePlayerMode.TWO_V_TWO]: {
+    0: true,
+    1: true,
+    2: false,
+    3: false,
+  },
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
+    0: true,
+    1: true,
+    2: false,
+  },
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: {
+    0: true,
+    1: false,
+    2: true,
+    3: false,
+  },
+};
+
+const BattlePlayerIsOnRight: Record<
+  EBattlePlayerMode,
+  Record<number, boolean>
+> = {
+  [EBattlePlayerMode.ONE_V_ONE]: {
+    0: false,
+    1: true,
+  },
+  [EBattlePlayerMode.TWO_V_TWO]: {
+    0: false,
+    1: true,
+    2: false,
+    3: true,
+  },
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
+    0: false,
+    1: true,
+    2: false,
+  },
+  [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: {
+    0: false,
+    1: false,
+    2: true,
+    3: true,
+  },
+};
+
 const BattleSlots = {
   [EBattlePlayerMode.ONE_V_ONE]: 2,
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
@@ -76,4 +130,6 @@ export {
   EBattlePlayerMode,
   BattleSlots,
   SORT_OPTIONS,
+  BattlePlayerIsOnTop,
+  BattlePlayerIsOnRight,
 };

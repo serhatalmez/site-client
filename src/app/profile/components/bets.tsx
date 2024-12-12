@@ -1,14 +1,14 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
-import type { IGameTransaction } from "@/contexts/ProfileContext/types";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
+import { IGameTransaction } from "@/features/profile/types";
 
 type IBetsData = {
   game: string;
@@ -19,7 +19,6 @@ type IBetsData = {
   createdAt: string;
 };
 
-// ["Game", "ID", "Bet", "Result", "Profit", "Time"]}
 const getGameIcon = (gameType: string) => {
   const game = games.find((g) => g.name.toUpperCase() === gameType);
   if (game) {
@@ -90,46 +89,36 @@ const columns: ColumnDef<IBetsData>[] = [
   },
 ];
 
+const timeFormatter = (time: string) => {
+  const date = new Date(time);
+  return date.toLocaleString();
+};
+
 const Bets: React.FC = () => {
-  const [loading, setLoading] = React.useState(false);
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
-  const [totalItems, setTotalItems] = React.useState(0);
-  const [gameTransactions, setGameTransactions] = React.useState<IBetsData[]>(
-    [],
-  );
 
-  const { data } = useQuery({
+  const { data, isFetching: loading } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize],
     queryFn: () => getGameTransactions(page, pageSize),
   });
 
-  useEffect(() => {
-    if (data) {
-      setLoading(false);
-      const gameTransactions = data.data.transactions.map(
-        (transaction: IGameTransaction) => ({
-          game: transaction.transactionGameType,
-          id: transaction.id,
-          bet: transaction.amount,
-          result: transaction.status,
-          profit:
-            transaction.way === "INCOMING"
-              ? transaction.amount
-              : -transaction.amount,
-          createdAt: timeFormatter(transaction.createdAt),
-        }),
-      );
-      setGameTransactions(gameTransactions);
-      setTotalItems(data.data.total);
-      setLoading(true);
-    }
+  const gameTransactions = useMemo(() => {
+    return (
+      data?.data.transactions.map((transaction: IGameTransaction) => ({
+        game: transaction.transactionGameType,
+        id: transaction.id,
+        bet: transaction.amount,
+        result: transaction.status,
+        profit:
+          transaction.way === "INCOMING"
+            ? transaction.amount
+            : -transaction.amount,
+        createdAt: timeFormatter(transaction.createdAt),
+      })) ?? []
+    );
   }, [data]);
 
-  const timeFormatter = (time: string) => {
-    const date = new Date(time);
-    return date.toLocaleString();
-  };
   return (
     <div className="size-full">
       <DataTable
@@ -138,7 +127,7 @@ const Bets: React.FC = () => {
         pageSize={pageSize}
         isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={totalItems}
+        totalItems={data?.data.total || 0}
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}

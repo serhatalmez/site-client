@@ -37,7 +37,10 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     refetch,
   } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
-    queryFn: getActiveBattles,
+    queryFn: async () => {
+      const response = await getActiveBattles();
+      return response;
+    },
     initialData: initialData,
   });
 
@@ -96,15 +99,15 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       <div className="mt-8 flex w-full items-center justify-between">
         <div className="flex items-center gap-2 rounded-md border border-gray-17 bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
           <Icons.Battles className="size-4 text-primary" />
-          <span>{sortedBattles.length ?? 0} Active</span>
+          <span>{sortedBattles.length ?? 0} Battles</span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <Select
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
-            <SelectTrigger className="h-10 min-w-32">
+            <SelectTrigger className="h-10 min-w-32 max-md:hidden">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -116,7 +119,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
             </SelectContent>
           </Select>
           <Link href="/battles/create">
-            <Button shadows="gold" className="w-48">
+            <Button shadows="gold" className="w-48 max-md:w-32">
               Create Battle
             </Button>
           </Link>
@@ -130,7 +133,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           </Button>
         </div>
       </div>
-      <div className="my-6 h-px w-full bg-gray-secondary" />
+      <div className="my-4 h-px w-full bg-gray-secondary" />
       <LoadingWrapper loading={loading}>
         <BattlesList battles={sortedBattles} />
       </LoadingWrapper>

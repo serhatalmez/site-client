@@ -2,13 +2,13 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { Icons } from "@/constants/icons";
-import { useProfileContext } from "@/contexts/ProfileContext";
-import type { ICashierTransaction } from "@/contexts/ProfileContext/types";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
+import { getCashierTransactions } from "@/features/profile/domain";
+import { ICashierTransaction } from "@/features/profile/types";
 
 interface IDisplayedTransaction {
   id: number;
@@ -25,7 +25,6 @@ const StatusColors = {
   FAILED: "text-red-500",
 };
 
-// "Type", "ID", "Amount", "Way", "Time", "Status"
 const columns: ColumnDef<IDisplayedTransaction>[] = [
   {
     cell: ({ row }) => (row.original.id ? row.original.id : "N/A"),
@@ -72,44 +71,31 @@ const columns: ColumnDef<IDisplayedTransaction>[] = [
   },
 ];
 
-const Transactions: React.FC = () => {
-  const { getCashierTransactions } = useProfileContext();
-  const [page, setPage] = React.useState(1);
-  const [loading, setLoading] = React.useState(false);
-  const [pageSize, setPageSize] = React.useState(20);
-  const [totalItems, setTotalItems] = React.useState(0);
-  const [cashierTransactions, setCashierTransactions] = React.useState<
-    IDisplayedTransaction[]
-  >([]);
+const timeFormatter = (time: string) => {
+  const date = new Date(time);
+  return date.toLocaleString();
+};
 
-  const { data } = useQuery({
-    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize],
+const Transactions = () => {
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+
+  const { data, isFetching: loading } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
     queryFn: () => getCashierTransactions(page, pageSize),
   });
 
-  useEffect(() => {
-    if (data) {
-      setLoading(false);
-      const cashierTransactions = data.data.transactions.map(
-        (transaction: ICashierTransaction) => ({
-          id: transaction.id,
-          type: transaction.type,
-          way: transaction.way,
-          amount: transaction.amount,
-          status: transaction.status,
-          time: timeFormatter(transaction.createdAt),
-        }),
-      );
-      setCashierTransactions(cashierTransactions);
-      setTotalItems(data.data.total);
-      setLoading(true);
-    }
+  const cashierTransactions = useMemo(() => {
+    if (!data) return [];
+    return data.data.transactions.map((transaction: ICashierTransaction) => ({
+      id: transaction.id,
+      type: transaction.type,
+      way: transaction.way,
+      amount: transaction.amount,
+      status: transaction.status,
+      time: timeFormatter(transaction.createdAt),
+    }));
   }, [data]);
-
-  const timeFormatter = (time: string) => {
-    const date = new Date(time);
-    return date.toLocaleString();
-  };
 
   return (
     <div className="size-full">
@@ -119,7 +105,7 @@ const Transactions: React.FC = () => {
         pageSize={pageSize}
         isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={totalItems}
+        totalItems={data?.data.total || 0}
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}

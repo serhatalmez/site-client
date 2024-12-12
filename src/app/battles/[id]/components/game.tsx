@@ -7,17 +7,23 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
-import { IBattleUser, ICaseBattle, ICaseSkin } from "@/features/battles/types";
+import {
+  IBattleUser,
+  ICase,
+  ICaseBattle,
+  ICaseSkin,
+} from "@/features/battles/types";
 import { useCurrentRoundItems } from "../../hooks/useCurrentRoundItems";
 import { TieBreaker } from "./tie-breaker";
-import { GameSeparator } from "./game-seperator";
+import { SpinnerSeparator } from "./game-seperator";
 import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 import { AnimatedGameOverlay } from "./game-overlay";
+import { SpinnerGrid } from "./spinner-grid";
 
 type GameProps = {
   users: IBattleUser[];
   battle: ICaseBattle;
-  currentCrate: ICaseSkin;
+  currentCase: ICase;
   drops: ICaseSkin[][];
   currentRound: number;
   amountWon: number;
@@ -29,7 +35,7 @@ type GameProps = {
 export const Game: React.FC<GameProps> = ({
   users,
   battle,
-  currentCrate,
+  currentCase,
   drops,
   currentRound,
   amountWon,
@@ -73,37 +79,12 @@ export const Game: React.FC<GameProps> = ({
       return (
         battle?.users.find((user) => user.seat === targetSeat) || {
           id: `empty-${targetSeat}`,
+          empty: true,
           seat: targetSeat,
         }
       );
     }) as IBattleUser[];
   }, [battle, slots]);
-
-  const { tieBreakerUsers, handleTieBreakerAnimation } = useTieBreaker({
-    tieBreaker,
-    users,
-    currentCrate,
-    currentRound,
-    id,
-    tieTeamsIndexes,
-    winningTeam,
-    scope,
-    tieBreakerX,
-    animate,
-  });
-
-  const { countdown } = useCountdown({
-    useRoundElapsedTime,
-    currentRound,
-    useIsEnded,
-  });
-
-  // Run tiebreaker animation
-  useEffect(() => {
-    if (tieBreaker) {
-      handleTieBreakerAnimation();
-    }
-  }, [tieBreaker, handleTieBreakerAnimation]);
 
   return (
     <div
@@ -119,31 +100,35 @@ export const Game: React.FC<GameProps> = ({
         </div>
       )}
 
-      {tieBreaker && (
+      {/* {tieBreaker && (
         <TieBreaker scope={scope} tieBreakerX={0} users={tieBreakerUsers} />
-      )}
+      )} */}
 
       <div
-        className={twMerge(
-          "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md",
-        )}
+        className={
+          "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md"
+        }
       >
         <SpinnerGrid
           battle={battle}
           users={usersWithSlots}
-          currentCrate={currentCrate}
           currentRound={currentRound}
-          amountWon={amountWon}
+          drops={drops}
         />
       </div>
 
-      <GameSeparator slots={slots} mode={"SOLO"} />
+      <SpinnerSeparator slots={slots} mode={battle.mode} />
 
       <AnimatedGameOverlay
         eosBlockId={battle.eosBlockId}
         currentRound={currentRound}
         isEnded={isEnded}
-        countdown={countdown}
+        countdown={10}
+        useRoundElapsedTime={{
+          timeUntilNextRound: 0,
+          currentRoundDuration: 0,
+          currentRoundElapsedTime: 0,
+        }}
       />
     </div>
   );

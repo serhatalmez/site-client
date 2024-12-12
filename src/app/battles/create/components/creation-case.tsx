@@ -66,7 +66,7 @@ const CreationCase = ({ content }: ICreationCaseProps) => {
         }}
       >
         <Image
-          className="z-1 absolute"
+          className="z-1 absolute w-[150px]"
           src={content.imageUrl}
           alt={content.name}
           width={240}
