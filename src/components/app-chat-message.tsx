@@ -15,6 +15,7 @@ import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 
+import { ChatUserWon } from "./app-chat-user-won";
 import { ChatRainMessage } from "./app-rain-message";
 
 interface ChatMessageProps {
@@ -75,12 +76,21 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const parseMessageWithEmojis = (message: IChatMessage) => {
     const content = message.message || "";
     const parts = content.split(/(:\w+:)/g);
-
     if (message.type === EMessageType.RAIN) {
       return (
         <ChatRainMessage
-          participants={message.additionalData?.participants || 0}
-          prize={message.additionalData?.prize || 0}
+          participants={message.additionalData[0].participants || 0}
+          prize={message.additionalData[0].prize || 0}
+        />
+      );
+    }
+
+    if (message.type === EMessageType.USER_WON) {
+      return (
+        <ChatUserWon
+          user={message.user}
+          game={message.additionalData[0].game || ""}
+          prize={message.additionalData[0].prize || 0}
         />
       );
     }
@@ -129,13 +139,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         message.type === EMessageType.SYSTEM &&
           "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement px-4 text-sm",
         message.type === EMessageType.RAIN && "!p-0",
+        message.type === EMessageType.USER_WON && "!p-0",
       )}
       onClick={handleUserClick}
     >
       <div className="relative grow">
         <div className="flex items-center gap-2 text-xs">
-          {message.type === EMessageType.SYSTEM ||
-          message.type === EMessageType.RAIN ? (
+          {message.type !== EMessageType.USER ? (
             <span className="text-4xl text-red-500">
               <i className="fas fa-exclamation-circle" />
             </span>
@@ -184,6 +194,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             className={twMerge(
               "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
               message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
+              message.type === EMessageType.USER_WON &&
+                "!p-0 !w-full !max-w-full",
             )}
           >
             <div className="w-full whitespace-pre-wrap break-words">
