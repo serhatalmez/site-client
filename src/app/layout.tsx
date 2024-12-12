@@ -26,6 +26,7 @@ import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 import { PageWrapper } from "./page-wrapper";
+import Footer from "@/components/footer";
 
 const aeonik = localFont({
   src: [
@@ -92,25 +93,24 @@ export default function RootLayout({
                         <AppSidebar />
                         <Visitor />
 
-                        <main className="relative flex size-full min-h-screen flex-col overflow-x-hidden">
-                          <div className="absolute top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+                        <main className="relative flex size-full flex-col overflow-x-hidden overflow-y-visible h-screen hide-scrollbar">
+                          <div className="relative top-0 z-50 flex w-full justify-center border-b border-gray-secondary bg-gray-main">
                             <KYCInfo />
                             <Header />
                           </div>
-                          <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
-                            <div className="flex w-full flex-col items-center">
-                              <Suspense
-                                fallback={
-                                  <div className="app-h flex size-full animate-spin items-center justify-center">
-                                    <Loader2 className="size-12 text-primary" />
-                                  </div>
-                                }
-                              >
-                                <PageWrapper>{children}</PageWrapper>
-                              </Suspense>
-                              {/* <Footer /> */}
-                            </div>
-                          </div>
+
+                          <Suspense
+                            fallback={
+                              <div className="flex size-full animate-spin items-center justify-center">
+                                <Loader2 className="size-12 text-primary" />
+                              </div>
+                            }
+                          >
+                            <PageWrapper>{children}</PageWrapper>
+                          </Suspense>
+
+                          <Footer />
+
                           <Toaster />
                         </main>
                         <ChatContextProvider>

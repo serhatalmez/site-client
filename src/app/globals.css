@@ -16,8 +16,7 @@ body {
 }
 
 .app-h {
-  height: calc(100vh + 400px);
-  min-height: calc(100vh + 400px);
+  min-height: calc(100vh - 61px);
 }
 
 * {
@@ -126,10 +125,6 @@ input[type="number"] {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-.scroll-fix {
-  height: calc(100vh - 61px);
 }
 
 .loader {

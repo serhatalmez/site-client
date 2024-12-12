@@ -11,7 +11,25 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   return (
- 
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      exit={{ opacity: 0 }}
+      key={pathname}
+      className="app-h"
+    >
+      {settings.eventMode === "xmas" && (
+        <Image
+          src="/assets/v2/xmas/xmas-bg.webp"
+          width={1920}
+          height={1080}
+          className="mask-me-down absolute -z-10 h-screen w-screen bg-repeat object-cover opacity-30"
+          alt="xmas-bg"
+        />
+      )}
+      {children}
+    </motion.div>
   );
 };
 
