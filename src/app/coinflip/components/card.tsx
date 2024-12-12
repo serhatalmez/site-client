@@ -148,18 +148,16 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
   // Track when the animation should start
   useEffect(() => {
-    const isPlayings =
+    const isPlaying =
       coinflip.state !== ECoinflipState.PREPARING &&
-      Boolean(coinflip.publicSeed) &&
-      coinflip.timestampCreatedAt &&
-      getServerTime() / 1000 - coinflip.timestampCreatedAt < 4;
+      Boolean(coinflip.publicSeed);
 
-    if (isPlayings && !animationStartTime) {
+    if (isPlaying && !animationStartTime) {
       setAnimationStartTime(getServerTime());
-    } else if (!isPlayings) {
+    } else if (!isPlaying) {
       setAnimationStartTime(null);
     }
-  }, [coinflip.timestampCreatedAt]);
+  }, [coinflip.state, coinflip.publicSeed, getServerTime]);
 
   // Calculate the current frame based on time elapsed since animation started
   const currentFrame = useMemo(() => {
@@ -202,14 +200,12 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         }
       }
     };
-    console.log(coinflip.result);
 
     loadSpriteFromCache();
-  }, [coinflip.result]);
+  }, [coinflip.state, coinflip.publicSeed, coinflip.result]);
 
   useEffect(() => {
     soundPlayedRef.current = false;
-
     setAnimationStartTime(null);
   }, [coinflip.id]);
 
@@ -221,24 +217,11 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     (user) => user.side !== creatorUser?.side,
   );
 
-  const isPlaying = Boolean(
-    coinflip.state !== ECoinflipState.PREPARING &&
-      coinflip.publicSeed &&
-      coinflip.timestampCreatedAt &&
-      getServerTime() / 1000 - (coinflip.timestampCreatedAt || 0) < 4,
-  );
-
-  const isEnded = Boolean(
-    coinflip.timestampCreatedAt &&
-      getServerTime() / 1000 - coinflip.timestampCreatedAt > 4,
-  );
-
-  // useEffect(() => {
-  //   console.log(isPlaying, currentFrame);
-  // }, [isPlaying, currentFrame]);
+  const isPlaying =
+    coinflip.state !== ECoinflipState.PREPARING && Boolean(coinflip.publicSeed);
 
   return (
-    <div className="relative flex h-[200px] justify-center">
+    <div className="flex h-[200px] justify-center">
       <div className="relative flex size-full max-h-[500px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
         {showSnow && (
           <Image
@@ -273,7 +256,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
           />
         </div>
 
-        {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
+        {coinflip.eosBlockId !== null && !isPlaying && (
           <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
             <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
               <span>Awaiting EOS block:</span>
@@ -298,18 +281,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
             />
           </div>
         )}
-
-        {isEnded && (
-          <Image
-            src={`${coinflip.result === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
-            alt="white"
-            className="absolute left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2"
-            width={64}
-            height={64}
-          />
-        )}
       </div>
-      {/* <div className="absolute flex items-center justify-center size-full rounded-xl"></div> */}
     </div>
   );
 };
