@@ -2,115 +2,136 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getCashierTransactions } from "@/features/profile/domain";
-import { ICashierTransaction } from "@/features/profile/types";
+import type { ICashierTransaction } from "@/features/profile/types";
+
+// Strong typing for transaction status
+type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
+type TransactionWay = "INCOMING" | "OUTGOING";
 
 interface IDisplayedTransaction {
   id: number;
   type: string;
-  way: "INCOMING" | "OUTGOING";
-  amount?: number;
-  status: string;
+  way: TransactionWay;
+  amount: number | null;
+  status: TransactionStatus;
   time: string;
 }
 
-const StatusColors = {
+const STATUS_COLORS: Record<TransactionStatus, string> = {
   COMPLETED: "text-green-500",
   PENDING: "text-yellow-500",
   FAILED: "text-red-500",
+} as const;
+
+// Separate component for amount display
+const TransactionAmount = ({ amount }: { amount: number | null }) => {
+  if (amount === null) return <span>N/A</span>;
+
+  return (
+    <div className="flex items-center gap-1.5">
+      <Icons.Coin className="size-4" />
+      <span>{amount.toLocaleString()}</span>
+    </div>
+  );
 };
+
+// Separate component for status display
+const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
+  <span className={`font-medium ${STATUS_COLORS[status]}`}>
+    {status.charAt(0) + status.slice(1).toLowerCase()}
+  </span>
+);
 
 const columns: ColumnDef<IDisplayedTransaction>[] = [
   {
-    cell: ({ row }) => (row.original.id ? row.original.id : "N/A"),
+    accessorKey: "id",
     header: "ID",
   },
   {
-    cell: ({ row }) => (
-      <span>
-        {row.original.type
-          .toLowerCase()
-          .replace(/\b\w/g, (char) => char.toUpperCase())}
-      </span>
-    ),
+    accessorKey: "type",
     header: "Type",
+    cell: ({ row }) => {
+      const type = row.getValue<string>("type");
+      return type
+        .split("_")
+        .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
+        .join(" ");
+    },
   },
   {
-    cell: ({ row }) => (
-      <div className="flex items-center gap-1">
-        <span>
-          <Icons.Coin />
-        </span>
-        <span>{row.original.amount}</span>
-      </div>
-    ),
+    accessorKey: "amount",
     header: "Amount",
+    cell: ({ row }) => <TransactionAmount amount={row.getValue("amount")} />,
   },
   {
-    cell: ({ row }) => (
-      <span
-        className={
-          StatusColors[row.original.status as keyof typeof StatusColors]
-        }
-      >
-        {row.original.status
-          .toLowerCase()
-          .replace(/\b\w/g, (char) => char.toUpperCase())}
-      </span>
-    ),
+    accessorKey: "status",
     header: "Result",
+    cell: ({ row }) => (
+      <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
+    ),
   },
   {
-    cell: ({ row }) => (row.original.time ? row.original.time : "N/A"),
+    accessorKey: "time",
     header: "Time",
   },
 ];
 
-const timeFormatter = (time: string) => {
-  const date = new Date(time);
-  return date.toLocaleString();
+const formatTransactionTime = (time: string): string => {
+  return new Date(time).toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 };
 
-const Transactions = () => {
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(20);
+const DEFAULT_PAGE_SIZE = 20;
+const PAGE_SIZE_OPTIONS = [5, 10, 15, 20];
 
-  const { data, isFetching: loading } = useQuery({
+const Transactions = () => {
+  const [page, setPage] = React.useState(1);
+  const [pageSize, setPageSize] =
+    React.useState<(typeof PAGE_SIZE_OPTIONS)[number]>(DEFAULT_PAGE_SIZE);
+
+  const { data, isFetching } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
     queryFn: () => getCashierTransactions(page, pageSize),
   });
 
-  const cashierTransactions = useMemo(() => {
-    if (!data) return [];
-    return data.data.transactions.map((transaction: ICashierTransaction) => ({
-      id: transaction.id,
-      type: transaction.type,
-      way: transaction.way,
-      amount: transaction.amount,
-      status: transaction.status,
-      time: timeFormatter(transaction.createdAt),
-    }));
+  const transactions = React.useMemo(() => {
+    if (!data?.data.transactions) return [];
+
+    return data.data.transactions.map(
+      (transaction: ICashierTransaction): IDisplayedTransaction => ({
+        id: transaction.id,
+        type: transaction.type,
+        way: transaction.way,
+        amount: transaction.amount ?? null,
+        status: transaction.status as TransactionStatus,
+        time: formatTransactionTime(transaction.createdAt),
+      }),
+    );
   }, [data]);
 
   return (
-    <div className="size-full">
-      <DataTable
-        data={cashierTransactions}
-        columns={columns}
-        pageSize={pageSize}
-        isLoading={loading}
-        pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={data?.data.total || 0}
-        currentPage={page}
-        onCurrentPageChange={setPage}
-        onPageSizeChange={setPageSize}
-      />
-    </div>
+    <DataTable
+      data={transactions}
+      columns={columns}
+      pageSize={pageSize}
+      isLoading={isFetching}
+      pageSizeOptions={PAGE_SIZE_OPTIONS}
+      totalItems={data?.data.total ?? 0}
+      currentPage={page}
+      onCurrentPageChange={setPage}
+      onPageSizeChange={setPageSize}
+    />
   );
 };
 

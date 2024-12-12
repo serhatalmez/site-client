@@ -58,7 +58,7 @@ const Verification: React.FC = () => {
     if (!sumsubToken) return;
 
     openModal({
-      data: sumsubToken.data.data,
+      token: sumsubToken.data.data,
     });
   }, [sumsubToken]);
 

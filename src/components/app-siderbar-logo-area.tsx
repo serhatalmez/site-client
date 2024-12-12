@@ -22,8 +22,8 @@ const LogoArea = () => {
             : "/assets/v2/xmas/xmas-logo-v2.svg"
         }
         alt="CSGOLD.bet"
-        width={190}
-        height={40}
+        width={164}
+        height={32}
       />
     </div>
   );

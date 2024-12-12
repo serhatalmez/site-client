@@ -9,6 +9,15 @@ import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
 import { IGameTransaction } from "@/features/profile/types";
+import { commafy } from "@/utils/commafy";
+
+type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
+
+const STATUS_COLORS: Record<TransactionStatus, string> = {
+  COMPLETED: "text-green-500",
+  PENDING: "text-yellow-500",
+  FAILED: "text-red-500",
+} as const;
 
 type IBetsData = {
   game: string;
@@ -33,8 +42,8 @@ const columns: ColumnDef<IBetsData>[] = [
   },
   {
     cell: ({ row }) => (
-      <div className="flex items-center gap-2 text-gold-main">
-        <span>{getGameIcon(row.original.game)}</span>
+      <div className="flex items-center gap-1.5">
+        <span className="text-gold-main">{getGameIcon(row.original.game)}</span>
         {row.original.game
           .toLowerCase()
           .replace(/_/g, " ")
@@ -45,11 +54,11 @@ const columns: ColumnDef<IBetsData>[] = [
   },
   {
     cell: ({ row }) => (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         <span>
           <Icons.Coin />
         </span>
-        <span>{row.original.bet}</span>
+        <span>{commafy(row.original.bet)}</span>
       </div>
     ),
     header: "Bet",
@@ -57,7 +66,9 @@ const columns: ColumnDef<IBetsData>[] = [
   {
     cell: ({ row }) => (
       <span
-        className={row.original.result === "COMPLETED" ? "text-green-500" : ""}
+        className={
+          STATUS_COLORS[row.original.result as TransactionStatus] || ""
+        }
       >
         {row.original.result
           .toLowerCase()
@@ -68,16 +79,15 @@ const columns: ColumnDef<IBetsData>[] = [
   },
   {
     cell: ({ row }) => (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         <span>
           <Icons.Coin />
         </span>
         <span
-          className={
-            row.original.profit < 0 ? "text-red-500" : "text-green-500"
-          }
+          className={row.original.profit < 0 ? "text-white" : "text-green-500"}
         >
-          {row.original.profit}
+          {row.original.profit > 0 ? "+" : ""}
+          {commafy(row.original.profit)}
         </span>
       </div>
     ),

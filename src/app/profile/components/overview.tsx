@@ -19,7 +19,7 @@ const Overview = () => {
 
   return (
     <>
-    {me && (
+      {me && (
         <div className="flex flex-col gap-4">
           <OverviewProfile me={me} />
           <OverviewStatistics />
