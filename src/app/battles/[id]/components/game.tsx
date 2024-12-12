@@ -23,7 +23,7 @@ import { SpinnerGrid } from "./spinner-grid";
 type GameProps = {
   users: IBattleUser[];
   battle: ICaseBattle;
-  currentCase: ICase;
+  currentCase: ICase | null;
   drops: ICaseSkin[][];
   currentRound: number;
   amountWon: number;

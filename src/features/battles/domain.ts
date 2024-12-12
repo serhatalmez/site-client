@@ -16,11 +16,26 @@ const getCases = async () => {
 };
 
 const getActiveBattles = async () => {
-  return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles")).data;
+  try {
+    return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles")).data;
+  } catch {
+    return {
+      success: false,
+      data: [],
+    };
+  }
 };
 
 const getBattleWithId = async (id: string) => {
-  return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`)).data;
+  try {
+    return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`))
+      .data;
+  } catch {
+    return {
+      success: false,
+      data: null,
+    };
+  }
 };
 
 const openSoloCase = async (caseId: number, amount: number) => {

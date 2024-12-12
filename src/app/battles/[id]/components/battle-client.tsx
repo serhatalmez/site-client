@@ -54,11 +54,13 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   }, [battle]);
 
   const currentRound = useMemo(() => {
+    if (!battle?.users) return 0;
+
     return battle?.users[0].drops.length - 1 || 0;
-  }, [battle?.users]);
+  }, [battle, battle?.users]);
 
   const currentCase = useMemo(() => {
-    return battle?.cases[currentRound - 1];
+    return battle?.cases[currentRound - 1] || null;
   }, [battle?.cases, currentRound]);
 
   const filledDrops = useMemo(() => {

@@ -8,7 +8,6 @@ interface IChatBattleProps {
 }
 
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 
 import { BattleModeBadge } from "@/app/battles/[id]/components/battle-mode-badge";
 import { Button } from "@/components/ui/button";
@@ -16,9 +15,8 @@ import { Icons } from "@/constants/icons";
 import { getBattleWithId } from "@/features/battles/domain";
 
 const ChatBattles = ({ battleId }: IChatBattleProps) => {
-  const [rounds, setRounds] = useState(0);
   const {
-    data: battle,
+    data: { data: battle } = {},
     isLoading,
     isError,
   } = useQuery({
@@ -31,21 +29,21 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
       {!isLoading && !isError && battle ? (
         <>
           <div className="flex w-full items-center justify-between">
-            <BattleModeBadge mode={battle.data.mode} />
+            <BattleModeBadge mode={battle?.mode} />
             <span className="pr-2 text-right text-white/50">
-              {rounds} Rounds
+              {battle.cases.length} Cases
             </span>
           </div>
           <div className="h-px w-full bg-gray-b"></div>
           <div className="flex w-full items-center justify-between p-1 px-2">
             <div className="flex items-center gap-2">
               <Icons.Coin />
-              <span className="text-white/50">{battle.data.joinCost}</span>
+              <span className="text-white/50">{battle.joinCost}</span>
             </div>
             <div className="flex items-center gap-2">
               <Icons.Battles />
               <span className="text-white/50">
-                {BattlePlayerModeTexts[battle.data.playerMode]}
+                {BattlePlayerModeTexts[battle.playerMode]}
               </span>
             </div>
           </div>

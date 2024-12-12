@@ -12,6 +12,10 @@ export default async function BattlePage({
 
   const initalData = await getBattleWithId(battleId);
 
+  if (!initalData.success || !initalData.data) {
+    return null;
+  }
+
   return (
     <>
       <Battle initialData={initalData} id={battleId} />
