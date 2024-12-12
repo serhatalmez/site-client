@@ -19,7 +19,7 @@ const Modal = ({
     <Transition appear show={isOpen} as={Fragment}>
       <Dialog
         as="div"
-        className="fixed inset-0 z-50 overflow-y-auto text-white"
+        className="fixed inset-0 z-[199] overflow-y-auto text-white"
         onClose={onClose}
         open={isOpen}
       >
