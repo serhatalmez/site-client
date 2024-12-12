@@ -1,23 +1,17 @@
 "use client";
 import { UserCircle } from "lucide-react";
 import React, { useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 import { setKycInfo } from "@/features/profile/domain";
 import type { IKYCInfo } from "@/features/user/types";
+import { useModal } from "@/hooks/useModal";
 
 const KYCInfo = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.KYC_INFO);
   const [formData, setFormData] = useState<IKYCInfo>({
     firstName: "",
     lastName: "",
@@ -57,8 +51,8 @@ const KYCInfo = () => {
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-17 bg-gray-main p-2"
-        isOpen={openedModals.KYC_INFO === true}
-        onClose={() => toggleModal(EModalType.KYC_INFO, "close")}
+        isOpen={isOpen}
+        onClose={closeModal}
         title={
           <div className="w-full border-b border-gray-main pb-4">
             <div className="flex h-8 w-full items-center gap-2">

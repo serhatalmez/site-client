@@ -12,8 +12,8 @@ import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 import LeaderboardTimer from "./leaderboard-timer";
 
@@ -57,11 +57,8 @@ const LeaderBoard = () => {
     })),
   );
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const leaderboardRulesModal = useModal(EModalType.LEADERBOARD_RULES);
+  const raffleRulesModal = useModal(EModalType.RAFFLE_RULES);
 
   return (
     <div className="flex w-full justify-center">
@@ -111,9 +108,7 @@ const LeaderBoard = () => {
               <>
                 <LeaderboardTimer endDate={leaderboardEndDate} />
                 <Button
-                  onClick={() =>
-                    toggleModal(EModalType.LEADERBOARD_RULES, "open")
-                  }
+                  onClick={leaderboardRulesModal.openModal}
                   disabled={false}
                   variant={"secondary"}
                   className="size-8"
@@ -134,7 +129,7 @@ const LeaderBoard = () => {
                   Show last raffle
                 </Button>
                 <Button
-                  onClick={() => toggleModal(EModalType.RAFFLE_RULES, "open")}
+                  onClick={raffleRulesModal.openModal}
                   disabled={false}
                   variant={"secondary"}
                   className="size-8"

@@ -1,18 +1,12 @@
 import { Calculator, Calendar, Crown, Trophy } from "lucide-react";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const LeaderboardRulesModal = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.LEADERBOARD_RULES);
   const leaderboardInfo = {
     title: "Weekly Leaderboard",
     description:
@@ -46,8 +40,8 @@ const LeaderboardRulesModal = () => {
 
   return (
     <Modal
-      isOpen={openedModals.LEADERBOARD_RULES === true}
-      onClose={() => toggleModal(EModalType.LEADERBOARD_RULES, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">

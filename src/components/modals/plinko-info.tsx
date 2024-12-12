@@ -1,18 +1,12 @@
 import { Info, Percent, Settings, Target } from "lucide-react";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const PlinkoInfoModal = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.PLINKO_INFO);
   const gameInfo = {
     title: "Plinko",
     description:
@@ -58,8 +52,8 @@ const PlinkoInfoModal = () => {
 
   return (
     <Modal
-      isOpen={openedModals.PLINKO_INFO === true}
-      onClose={() => toggleModal(EModalType.PLINKO_INFO, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
           <div className="rounded-md bg-gold-main p-2">

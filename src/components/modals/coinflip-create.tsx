@@ -11,26 +11,21 @@ import { Button } from "@/components/ui/button";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide } from "@/features/coinflip/constants";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const CoinflipCreate = () => {
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.COINFLIP_CREATE);
   const { amount, setAmount, side, setSide, placeBet } = useCoinflipContext();
 
   return (
     <Modal
-      isOpen={openedModals.COINFLIP_CREATE === true}
-      onClose={() => toggleModal(EModalType.COINFLIP_CREATE, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       title={
         <div className="text-lg font-bold text-white">Create Coinflip</div>
       }
@@ -82,7 +77,7 @@ const CoinflipCreate = () => {
           variant={isSiteLoading ? "skeleton" : "default"}
           onClick={() => {
             placeBet();
-            toggleModal(EModalType.COINFLIP_CREATE, "close");
+            closeModal();
           }}
           className="mt-4 w-full"
         >

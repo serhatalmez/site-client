@@ -4,25 +4,18 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useShallow } from "zustand/react/shallow";
 
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const AffiliateCodePage = () => {
   const { code } = useParams<{ code: string }>();
   const router = useRouter();
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
 
   useEffect(() => {
-    toggleModal(EModalType.REDEEM_AFFILIATE, "open", {
-      code,
-    });
+    redeemAffiliateModal.openModal({ code });
 
     router.push("/");
   }, [code]);
