@@ -27,27 +27,46 @@ const SpriteSheetAnimation = ({
 }: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
-
+  
   useEffect(() => {
     const image = new Image();
     image.src = location;
-
+    
     const canvas = canvasRef.current;
     if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
+    
+    const ctx = canvas.getContext("2d", {
+      // Enable image smoothing options
+      alpha: true,
+      antialias: true,
+    }) as CanvasRenderingContext2D;
     if (!ctx) return;
+
+    // Set image smoothing properties
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
 
     let currentFrame = startFrame;
     let isImageLoaded = false;
 
-    // playSound("COINFLIP");
-
     const handleImageLoad = () => {
       isImageLoaded = true;
-
+      
+      // Calculate frame dimensions
       const frameWidth = image.width / columns;
       const frameHeight = image.height / rows;
+
+      // Set canvas dimensions to device pixel ratio for sharper rendering
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      
+      // Scale canvas CSS dimensions
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      
+      // Scale context according to device pixel ratio
+      ctx.scale(dpr, dpr);
 
       const drawFrame = () => {
         if (!isImageLoaded || !ctx) return;
@@ -56,30 +75,30 @@ const SpriteSheetAnimation = ({
         const col = (currentFrame - 1) % columns;
 
         ctx.clearRect(0, 0, width, height);
-
+        
+        // Use crisp edges for pixel art, or remove for smooth scaling
+        ctx.imageSmoothingEnabled = false; // Comment this line for smooth scaling
+        
         ctx.drawImage(
           image,
           col * frameWidth,
           row * frameHeight,
           frameWidth,
           frameHeight,
-          (canvas.width - width) / 2,
-          (canvas.height - height) / 2,
+          (canvas.width / dpr - width) / 2,
+          (canvas.height / dpr - height) / 2,
           width,
           height,
         );
 
         if (onBlurChange) {
           const progress = currentFrame / totalFrames;
-
           const easedProgress = Math.sin(Math.PI * progress);
           const intensityFactor =
             progress < 0.5
               ? Math.pow(easedProgress, 1)
               : Math.pow(easedProgress, 10);
-
-          const blurIntensity = intensityFactor * 10;
-
+          const blurIntensity = intensityFactor * 0;
           onBlurChange(blurIntensity);
         }
 
@@ -93,7 +112,7 @@ const SpriteSheetAnimation = ({
         }
 
         animationFrameId.current = requestAnimationFrame(() =>
-          setTimeout(drawFrame, frameDuration),
+          setTimeout(drawFrame, frameDuration)
         );
       };
 
@@ -120,7 +139,7 @@ const SpriteSheetAnimation = ({
     onBlurChange,
   ]);
 
-  return <canvas ref={canvasRef} width={width} height={height} />;
+  return <canvas ref={canvasRef} style={{ imageRendering: "pixelated" }} />;
 };
 
 export { SpriteSheetAnimation };
