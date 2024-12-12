@@ -56,8 +56,8 @@ const PlinkoInfoModal = () => {
       onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
-          <div className="rounded-md bg-gold-main p-2">
-            <Info className="size-5 text-dark-main" />
+          <div className="rounded-md p-1">
+            <Info className="size-5 text-gold-main" />
           </div>
           <h3 className="text-lg font-bold text-white-b">{gameInfo.title}</h3>
         </div>
