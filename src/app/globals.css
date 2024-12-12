@@ -16,7 +16,8 @@ body {
 }
 
 .app-h {
-  height: calc(100vh - 60px);
+  height: calc(100vh + 400px);
+  min-height: calc(100vh + 400px);
 }
 
 * {

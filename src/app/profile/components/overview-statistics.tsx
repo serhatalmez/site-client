@@ -3,6 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 
 import { Icons } from "@/constants/icons";
+import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
+import { getStatistics } from "@/features/profile/domain";
+import type { IStatistics } from "@/features/profile/types";
+import type { APIResponse } from "@/types/api";
 import { commafy } from "@/utils/commafy";
 import { LoadingWrapper } from "@/components/loading-wrapper";
 import { getStatistics } from "@/features/profile/domain";
