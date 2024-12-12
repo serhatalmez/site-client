@@ -55,7 +55,7 @@ export const useSocket = <T>({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [event, enabled, ...dependencies]);
+  }, [event, enabled, ...dependencies, handlerRef.current]);
 
   // Return functions to manually emit events and manage connection
   return {

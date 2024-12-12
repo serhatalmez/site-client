@@ -21,6 +21,7 @@ import type { ICaseBattle, SortOption } from "@/features/battles/types";
 import type { APIResponse } from "@/types/api";
 
 import { BattlesList } from "./battles-list";
+import { useSocket } from "@/hooks/useSocket";
 
 interface BattlesClientProps {
   initialData: APIResponse<ICaseBattle[]>;
@@ -78,15 +79,15 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     [queryClient],
   );
 
-  useEffect(() => {
-    socket.on("game:battles:update", updateBattle);
-    socket.on("game:battles:create", addBattle);
+  useSocket({
+    event: "game:battles:update",
+    handler: updateBattle,
+  });
 
-    return () => {
-      socket.off("game:battles:update", updateBattle);
-      socket.off("game:battles:create", addBattle);
-    };
-  }, [updateBattle, addBattle]);
+  useSocket({
+    event: "game:battles:create",
+    handler: addBattle,
+  });
 
   const sortedBattles = useMemo(() => {
     if (!battles) return [];
@@ -96,7 +97,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
   return (
     <div>
-      <div className="mt-8 flex w-full items-center justify-between">
+      <div className="flex w-full items-center justify-between">
         <div className="flex items-center gap-2 rounded-md border border-gray-17 bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
           <Icons.Battles className="size-4 text-primary" />
           <span>{sortedBattles.length ?? 0} Battles</span>

@@ -45,10 +45,7 @@ const statsConfig: IStatsConfig[] = [
 const OverviewStatistics = () => {
   const { data, isFetching } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_STATISTICS],
-    queryFn: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      return getStatistics();
-    },
+    queryFn: getStatistics,
   });
 
   return (

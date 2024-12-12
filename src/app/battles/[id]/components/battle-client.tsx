@@ -166,7 +166,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   if (!battle) return null;
 
   return (
-    <div className="main-padding flex size-full flex-col items-center gap-4">
+    <div className="main-padding flex size-full flex-col items-center gap-4 relative">
       <BattleHeader
         battle={battle}
         isEnded={isEnded}

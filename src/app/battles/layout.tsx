@@ -13,7 +13,6 @@ export default function RootLayout({
     <>
       <CaseInspector />
       <CaseBattlesInfoModal />
-
       {children}
     </>
   );

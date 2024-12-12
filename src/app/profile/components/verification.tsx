@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -14,51 +14,79 @@ import {
 } from "@/features/profile/constants";
 import { useQuery } from "@tanstack/react-query";
 import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
+import { useModal } from "@/hooks/useModal";
+
+const formatLevel = (level: EKYCLevel) => {
+  if (level === EKYCLevel.LEVEL_1) return "Level 1";
+  if (level === EKYCLevel.LEVEL_2) return "Level 2";
+  if (level === EKYCLevel.LEVEL_3) return "Level 3";
+
+  return "None";
+};
 
 const Verification: React.FC = () => {
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const [nextLevel, setNextLevel] = useState(EKYCLevel.LEVEL_1);
+  const [level, setLevel] = useState(EKYCLevel.NONE);
+
+  const nextLevelName = useMemo(() => {
+    return formatLevel(nextLevel);
+  }, [nextLevel]);
+
+  const { openModal } = useModal(EModalType.KYC);
 
   const { data: kycResponse } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_KYC_STATUS],
     queryFn: getKYCStatus,
   });
 
-  const { data: sumsubToken, refetch: fetchSumsubtoKEN  } = useQuery({
-    queryKey: [PROFILE_QUERY_KEYS.GET_SUMSUB_TOKEN],
-    queryFn: getSumsubToken,
+  const {
+    data: sumsubToken,
+    refetch: fetchSumsubToken,
+    isFetching: loading,
+  } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_SUMSUB_TOKEN, { nextLevel }],
+    queryFn: () => getSumsubToken({ level: nextLevel }),
     enabled: false,
   });
 
   const kycStatus = kycResponse?.data.data;
 
-  let level = EKYCLevel.LEVEL_1;
-  let currentLevel = "Not Verified";
   const isVerified = kycStatus?.status === EKYCStatus.APPROVED;
 
-  if (kycStatus?.status === EKYCStatus.APPROVED) {
-    if (kycStatus?.levelName === EKYCLevel.LEVEL_1) {
-      level = EKYCLevel.LEVEL_2;
-      currentLevel = "Level 1";
-    }
-    if (kycStatus?.levelName === EKYCLevel.LEVEL_2) {
-      level = EKYCLevel.LEVEL_3;
-      currentLevel = "Level 2";
-    }
-    if (kycStatus?.levelName === EKYCLevel.LEVEL_3) {
-      level = EKYCLevel.NONE;
-      currentLevel = "Level 3 (Max)";
-    }
-  }
+  useEffect(() => {
+    if (!kycStatus) return;
+    if (!sumsubToken) return;
 
-  const openKYCModal = async () => {
-    const token = await getSumsubToken(level);
+    openModal({
+      data: sumsubToken.data.data,
+    });
+  }, [sumsubToken]);
 
-    toggleModal(EModalType.KYC, "open", { token });
-  };
+  useEffect(() => {
+    if (!kycStatus) return;
+
+    if (kycStatus.status === EKYCStatus.APPROVED) {
+      if (kycStatus.levelName === EKYCLevel.NONE) {
+        setNextLevel(EKYCLevel.LEVEL_1);
+        setLevel(EKYCLevel.NONE);
+      }
+
+      if (kycStatus.levelName === EKYCLevel.LEVEL_1) {
+        setNextLevel(EKYCLevel.LEVEL_2);
+        setLevel(EKYCLevel.LEVEL_1);
+      }
+
+      if (kycStatus.levelName === EKYCLevel.LEVEL_2) {
+        setNextLevel(EKYCLevel.LEVEL_3);
+        setLevel(EKYCLevel.LEVEL_2);
+      }
+
+      if (kycStatus.levelName === EKYCLevel.LEVEL_3) {
+        setLevel(EKYCLevel.LEVEL_3);
+        setNextLevel(EKYCLevel.NONE);
+      }
+    }
+  }, [kycStatus]);
 
   const benefits = [
     {
@@ -135,10 +163,13 @@ const Verification: React.FC = () => {
         <div className="flex justify-start">
           <Button
             className="w-full font-bold md:w-40"
-            onClick={openKYCModal}
-            disabled={level === EKYCLevel.NONE}
+            onClick={() => fetchSumsubToken()}
+            disabled={level === EKYCLevel.LEVEL_3}
+            loading={loading}
           >
-            {level === EKYCLevel.NONE ? "Fully Verified" : "Start Verification"}
+            {level === EKYCLevel.LEVEL_3
+              ? "Fully Verified"
+              : "Start Verification"}
           </Button>
         </div>
       </div>
@@ -152,13 +183,11 @@ const Verification: React.FC = () => {
           <span
             className={`font-bold ${isVerified ? "text-green-500" : "text-red-500"}`}
           >
-            {currentLevel}
+            {isVerified ? "Verified" : "Not Verified"}
           </span>
         </div>
         {level !== EKYCLevel.NONE && (
-          <div className="text-sm text-white">
-            Next Level: {level.replace("_", " ")}
-          </div>
+          <div className="text-sm text-white">Next Level: {nextLevelName}</div>
         )}
       </div>
     </div>

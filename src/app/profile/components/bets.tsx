@@ -125,7 +125,7 @@ const Bets: React.FC = () => {
         data={gameTransactions}
         columns={columns}
         pageSize={pageSize}
-        isLoading={isLoading}
+        isLoading={loading}
         pageSizeOptions={[5, 10, 15, 20]}
         totalItems={data?.data.total || 0}
         currentPage={page}

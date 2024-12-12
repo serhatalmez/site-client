@@ -21,7 +21,7 @@ export default async function BattlesPage() {
   const initialBattles = await getActiveBattles();
 
   return (
-    <div className="main-padding flex w-full flex-col justify-center">
+    <div className="main-padding flex w-full flex-col items-center justify-center py-4">
       <BattlesClient initialData={initialBattles} />
     </div>
   );
