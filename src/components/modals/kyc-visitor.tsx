@@ -4,12 +4,11 @@ import { CheckIcon } from "@radix-ui/react-icons";
 import { useMutation } from "@tanstack/react-query";
 import { UserCircle } from "lucide-react";
 import React, { useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 import { acceptTerms } from "@/features/profile/domain";
+import { useModal } from "@/hooks/useModal";
 
 import { Button } from "../ui/button";
 
@@ -17,17 +16,12 @@ const Visitor = () => {
   const [agreedToTermsCheck, setAgreedToTermsCheck] = useState(false);
   const [confirmedAge, setConfirmedAge] = useState(false);
 
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { isOpen, closeModal } = useModal(EModalType.VISITOR);
 
   const { mutate } = useMutation({
     mutationFn: acceptTerms,
     onSuccess: () => {
-      toggleModal(EModalType.VISITOR, "close");
+      closeModal();
     },
   });
 
@@ -58,8 +52,8 @@ const Visitor = () => {
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-17 bg-gray-main p-2"
-        isOpen={openedModals.VISITOR === true}
-        onClose={() => toggleModal(EModalType.VISITOR, "open")}
+        isOpen={isOpen}
+        onClose={closeModal}
         disableXButton
         title={
           <div className="w-full border-b border-gray-main pb-4">

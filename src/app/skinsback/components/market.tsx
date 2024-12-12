@@ -14,8 +14,8 @@ import {
 } from "@/components/ui/select";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -54,11 +54,7 @@ const Market = () => {
   const debouncedSearchTerm = useDebounce(nameFilter, 300);
 
   const [priceRange, setPriceRange] = useState<string>("All");
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const mobileCartModal = useModal(EModalType.MOBILECART);
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const handlePriceRange = (range: string) => {
@@ -149,7 +145,7 @@ const Market = () => {
         <div className="block">
           <div
             className="fixed bottom-[10vh] right-0 z-[99999] flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-main p-[10px] text-white"
-            onClick={() => toggleModal(EModalType.MOBILECART, "open")}
+            onClick={mobileCartModal.openModal}
           >
             <FaCartArrowDown size={20} color="#9999BB" />
           </div>

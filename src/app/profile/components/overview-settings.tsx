@@ -2,17 +2,16 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 import { setUserSettings } from "@/features/user/domain";
 import type { IUser } from "@/features/user/types";
+import { useModal } from "@/hooks/useModal";
 
 interface OverviewSettingsProps {
   me: IUser;
@@ -22,11 +21,7 @@ interface OverviewSettingsProps {
 const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
   const [tradeLink, setTradeLink] = useState("");
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
 
   useEffect(() => {
     if (me) {
@@ -139,7 +134,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
               variant="secondary"
               size="lg"
               className="w-2/4"
-              onClick={() => toggleModal(EModalType.ENABLE_TWO_FACTOR, "open")}
+              onClick={enableTwoFactorModal.openModal}
               disabled={me?.twoFactorEnabled}
             >
               {me?.twoFactorEnabled ? "Enabled" : "Enable 2FA"}

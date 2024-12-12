@@ -8,13 +8,12 @@ import {
 import { ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 import { SnowEffect } from "./event-snow";
 const EventTimer = ({ endDate }: { endDate: string }) => {
@@ -98,13 +97,7 @@ const CustomAccordionTrigger = React.forwardRef<
 CustomAccordionTrigger.displayName = "CustomAccordionTrigger";
 
 const Event = () => {
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-      data: state.data,
-    })),
-  );
+  const { isOpen, closeModal, data } = useModal(EModalType.EVENT);
   const eventData = data?.EVENT;
   const router = useRouter();
 
@@ -112,8 +105,8 @@ const Event = () => {
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
         className="!max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] bg-gray-05 text-white"
-        isOpen={openedModals.EVENT === true}
-        onClose={() => toggleModal(EModalType.EVENT, "close")}
+        isOpen={isOpen}
+        onClose={closeModal}
         showHeader={true}
         title={
           <div className="relative inline-flex items-center gap-2">
@@ -190,7 +183,7 @@ const Event = () => {
             variant="default"
             onClick={async () => {
               router.push(eventData?.link || "/");
-              toggleModal(EModalType.EVENT, "close");
+              closeModal();
             }}
           >
             Go to {eventData?.title}

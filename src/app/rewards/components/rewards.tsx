@@ -18,8 +18,8 @@ import RakebackSection from "@/app/rewards/components/rake-case";
 import RankLevels from "@/app/rewards/components/rank-levels";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
@@ -33,11 +33,8 @@ const Rewards = () => {
     fetchAllTimeWins,
   } = useRewardContext();
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const openRewardCaseModal = useModal(EModalType.OPEN_REWARD_CASE);
+  const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
   const rankInitialized = useRef(false);
 
@@ -130,22 +127,17 @@ const Rewards = () => {
 
   const handleViewRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
-    toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
-      response,
-    });
+    openRewardCaseModal.openModal({ response });
   };
   const handleInspectRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
-    toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
-      response,
-    });
+    inspectRewardCaseModal.openModal({ response });
   };
 
   const handleViewRankCase = async () => {
     if (!isLoadingRankData && currentRankCaseId) {
       const response = await fetchRankcaseForUser(currentRankCaseId);
-      // Now we can pass this response directly to the modal
-      toggleModal(EModalType.OPEN_REWARD_CASE, "open", {
+      openRewardCaseModal.openModal({
         response,
         rank: selectedRank,
         keys: currentRankKeys,
@@ -156,8 +148,7 @@ const Rewards = () => {
   const handleInspectRankCase = async () => {
     if (!isLoadingRankData && currentRankCaseId) {
       const response = await fetchRankcaseForUser(currentRankCaseId);
-      // Now we can pass this response directly to the modal
-      toggleModal(EModalType.INSPECT_REWARD_CASE, "open", {
+      inspectRewardCaseModal.openModal({
         response,
         rank: selectedRank,
         keys: currentRankKeys,
@@ -184,7 +175,7 @@ const Rewards = () => {
         levels.indexOf(current.toLowerCase())
       );
     },
-    [levels],
+    [],
   );
 
   if (isLoadingRankData) {

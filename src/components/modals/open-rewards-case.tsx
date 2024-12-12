@@ -17,8 +17,8 @@ import type {
   RankCaseResponse,
   SoloCase,
 } from "@/features/battles/types";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { getPriceColor } from "@/utils/price-to-color";
 
 // Constants
@@ -187,13 +187,7 @@ const OpenRewardCase = () => {
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
   };
 
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-      data: state.data,
-    })),
-  );
+  const { closeModal, isOpen, data } = useModal(EModalType.OPEN_REWARD_CASE);
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
   const [rakebackTimerMS, setRakeBackTimerMS] = useState<number>(0);
   const timeLeftRake = Math.max(0, Math.floor(rakebackTimerMS / 1000));
@@ -296,8 +290,8 @@ const OpenRewardCase = () => {
   return (
     <Modal
       className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[95vw] -translate-x-1/2 -translate-y-1/2 md:max-w-[90vw] lg:max-w-[1640px]"
-      isOpen={openedModals.OPEN_REWARD_CASE === true}
-      onClose={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       showHeader={false}
     >
       <div className="flex flex-col overflow-hidden lg:flex-row lg:items-stretch">
@@ -341,13 +335,7 @@ const OpenRewardCase = () => {
                 </Button>
               )}
               {state.spinnerState === "FINISHED" && (
-                <Button
-                  onClick={() =>
-                    toggleModal(EModalType.OPEN_REWARD_CASE, "close")
-                  }
-                >
-                  CLOSE
-                </Button>
+                <Button onClick={closeModal}>CLOSE</Button>
               )}
             </div>
           </div>

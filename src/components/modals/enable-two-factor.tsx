@@ -8,17 +8,12 @@ import { Modal } from "@/components/modal";
 import { OTPInput } from "@/components/otp-input";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 import type { IEnableTwoFactor } from "@/features/user/types";
+import { useModal } from "@/hooks/useModal";
 
 const EnableTwoFactor = () => {
-  const { openedModals, toggleModal } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const { closeModal, isOpen } = useModal(EModalType.ENABLE_TWO_FACTOR);
   const { enableTwoFactor, verifyTwoFactor } = useAppStore(
     useShallow((state) => ({
       enableTwoFactor: state.enableTwoFactor,
@@ -32,7 +27,7 @@ const EnableTwoFactor = () => {
   const [data, setData] = useState<IEnableTwoFactor | null>(null);
 
   useEffect(() => {
-    if (!openedModals.ENABLE_TWO_FACTOR) return;
+    if (!isOpen) return;
 
     const fetchData = async () => {
       setIsLoading(true);
@@ -48,7 +43,7 @@ const EnableTwoFactor = () => {
     };
 
     fetchData();
-  }, [enableTwoFactor, openedModals.ENABLE_TWO_FACTOR]);
+  }, [enableTwoFactor, isOpen]);
 
   const handleEnableTwoFactor = () => {
     if (isSubmitting) return;
@@ -58,7 +53,7 @@ const EnableTwoFactor = () => {
     verifyTwoFactor(otp)
       .then((success) => {
         if (success) {
-          toggleModal(EModalType.ENABLE_TWO_FACTOR, "close");
+          closeModal();
         }
 
         setIsSubmitting(false);
@@ -75,8 +70,8 @@ const EnableTwoFactor = () => {
   return (
     <Modal
       className="scoped-class-modal-enable-two-factor"
-      isOpen={openedModals.ENABLE_TWO_FACTOR === true}
-      onClose={() => toggleModal(EModalType.ENABLE_TWO_FACTOR, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       showHeader={false}
     >
       <div className="enable-two-factor">

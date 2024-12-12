@@ -1,13 +1,12 @@
 import Image from "next/image";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import type { ICaseSkin, RakeCase } from "@/features/battles/types";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { getPriceColor } from "@/utils/price-to-color";
 
 const ASSETS = {
@@ -35,13 +34,7 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
 };
 
 const InspectRewardCard = () => {
-  const { openedModals, toggleModal, data } = useModalStore(
-    useShallow((state) => ({
-      openedModals: state.openedModals,
-      toggleModal: state.toggleModal,
-      data: state.data,
-    })),
-  );
+  const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
 
   const getCaseImage = () => {
     const rankData = data[EModalType.INSPECT_REWARD_CASE]?.rank;
@@ -77,8 +70,8 @@ const InspectRewardCard = () => {
   return (
     <Modal
       className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[1028px] -translate-x-1/2 -translate-y-1/2"
-      isOpen={openedModals.INSPECT_REWARD_CASE === true}
-      onClose={() => toggleModal(EModalType.INSPECT_REWARD_CASE, "close")}
+      isOpen={isOpen}
+      onClose={closeModal}
       showHeader={false}
     >
       <div className="rewards-container">
@@ -115,7 +108,7 @@ const InspectRewardCard = () => {
         </div>
       </div>
       <Button
-        onClick={() => toggleModal(EModalType.OPEN_REWARD_CASE, "close")}
+        onClick={closeModal}
         className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white"
       >
         &times;

@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
 const Header = () => {
@@ -15,11 +15,9 @@ const Header = () => {
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
-  const { toggleModal } = useModalStore(
-    useShallow((state) => ({
-      toggleModal: state.toggleModal,
-    })),
-  );
+  const coinflipCreateModal = useModal(EModalType.COINFLIP_CREATE);
+  const coinflipInfoModal = useModal(EModalType.COINFLIP_INFO);
+
   const { activeCoinflips } = useCoinflipContext();
 
   return (
@@ -63,9 +61,7 @@ const Header = () => {
         <div className="flex items-center justify-between gap-2 max-[510px]:w-full">
           <Button
             variant={isSiteLoading ? "skeleton" : "default"}
-            onClick={() => {
-              toggleModal(EModalType.COINFLIP_CREATE, "open");
-            }}
+            onClick={coinflipCreateModal.openModal}
             className="w-32"
           >
             Create Coinflip
@@ -80,7 +76,7 @@ const Header = () => {
           <Button
             variant="secondary"
             size="icon"
-            onClick={() => toggleModal(EModalType.COINFLIP_INFO, "open")}
+            onClick={coinflipInfoModal.openModal}
           >
             <Icons.Info />
           </Button>
