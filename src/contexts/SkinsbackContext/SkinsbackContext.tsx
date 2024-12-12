@@ -1,20 +1,18 @@
 "use client";
 
+import type { AxiosError } from "axios";
 import { createContext, useContext, useEffect, useState } from "react";
-import { AxiosError } from "axios";
 import toast from "react-hot-toast";
 
-import {
+import type {
   ISkinsbackCart,
   ISkinsbackContextProps,
 } from "@/contexts/SkinsbackContext/types";
-
-import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
-
 import {
   getSkinsbackWithdraw,
   makeSkinsbackWithdraw,
 } from "@/features/skinsback/domains";
+import type { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
 
 const SkinsbackContext = createContext<ISkinsbackContextProps | null>(null);
 
@@ -81,13 +79,13 @@ const SkinsbackContextProvider = ({
       sort,
       minPrice,
       maxPrice,
-      search
+      search,
     );
 
     if (success) {
       if (data.items.length > 0) {
         setSkins((prev) =>
-          page === 1 ? data.items : [...prev, ...data.items]
+          page === 1 ? data.items : [...prev, ...data.items],
         );
         setEmptyRequestsCount(0);
         setHasMoreSkins(true);
@@ -140,7 +138,7 @@ const SkinsbackContextProvider = ({
     try {
       const { success, data } = await makeSkinsbackWithdraw(
         game,
-        cart.skins.map((skin) => Number(skin.id))
+        cart.skins.map((skin) => Number(skin.id)),
       );
 
       if (success) {

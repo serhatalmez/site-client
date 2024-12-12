@@ -1,12 +1,11 @@
 import { api } from "@/config/api";
-
-import { APIResponse } from "@/types/api";
-import {
+import type {
   SkinsbackGame,
   SkinsbackGetWithdrawResponse,
   SkinsbackMakeDepositResponse,
   SkinsbackPostWithdrawResponse,
 } from "@/features/skinsback/types";
+import type { APIResponse } from "@/types/api";
 
 const getSkinsbackWithdraw = async (
   game: SkinsbackGame,
@@ -14,7 +13,7 @@ const getSkinsbackWithdraw = async (
   sort: "asc" | "desc",
   minPrice: number | null,
   maxPrice: number | null,
-  search: string | null
+  search: string | null,
 ) => {
   const params = new URLSearchParams({ game, page: page.toString(), sort });
 
@@ -24,14 +23,14 @@ const getSkinsbackWithdraw = async (
 
   return (
     await api.get<APIResponse<SkinsbackGetWithdrawResponse>>(
-      `/skinsback/withdraw?${params.toString()}`
+      `/skinsback/withdraw?${params.toString()}`,
     )
   ).data;
 };
 
 const makeSkinsbackWithdraw = async (
   game: SkinsbackGame,
-  skinIds: number[]
+  skinIds: number[],
 ) => {
   return (
     await api.post<APIResponse<SkinsbackPostWithdrawResponse>>(
@@ -39,7 +38,7 @@ const makeSkinsbackWithdraw = async (
       {
         game,
         skinIds,
-      }
+      },
     )
   ).data;
 };
@@ -48,9 +47,9 @@ const makeSkinsbackDeposit = async (game: SkinsbackGame) => {
   return (
     await api.post<APIResponse<SkinsbackMakeDepositResponse>>(
       `/skinsback/deposit`,
-      { game }
+      { game },
     )
   ).data;
 };
 
-export { getSkinsbackWithdraw, makeSkinsbackWithdraw, makeSkinsbackDeposit };
+export { getSkinsbackWithdraw, makeSkinsbackDeposit, makeSkinsbackWithdraw };

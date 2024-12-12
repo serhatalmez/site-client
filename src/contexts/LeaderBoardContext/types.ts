@@ -1,4 +1,4 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/level";
 
 interface LeaderboardEntry {
   userId: string;
@@ -47,8 +47,9 @@ interface LeaderboardContextType {
   isTicketScreen: boolean;
   toggleTicketScreen: () => void;
   ticketInfo: TicketInfo | null;
-  endDate: string;
   loading: boolean;
+  raffleEndDate: string;
+  leaderboardEndDate: string;
 }
 
 interface TicketInfo {
@@ -60,9 +61,9 @@ interface TicketInfo {
 
 export type {
   Leaderboard,
-  LeaderboardEntry,
   LeaderboardContextType,
-  LeaderboardRaffleEntry,
+  LeaderboardEntry,
   LeaderboardRaffle,
+  LeaderboardRaffleEntry,
   TicketInfo,
 };

@@ -1,4 +1,8 @@
-import { SkinsbackGame } from "@/features/skinsback/types";
+export enum EWithdrawSpeed {
+  FAST = "FAST",
+  NORMAL = "NORMAL",
+  SLOW = "SLOW",
+}
 
 interface ICryptoAddress {
   address: string;
@@ -14,10 +18,12 @@ interface IRequiredWager {
   wagerToWithdraw: number;
 }
 
+import type { SkinsbackGame } from "@/features/skinsback/types";
+
 interface IWalletContextProps {
   methods: IWalletMethods[];
   getCryptoAddressForMethod: (
-    method: IWalletMethods
+    method: IWalletMethods,
   ) => Promise<ICryptoAddress>;
   makeSkinsbackDeposit: (game: SkinsbackGame) => Promise<{
     success: boolean;
@@ -26,9 +32,11 @@ interface IWalletContextProps {
   makeCryptoWithdraw: (
     method: IWalletMethods,
     amount: number,
-    address: string
+    address: string,
+    feeLevel: EWithdrawSpeed,
   ) => Promise<{ success: boolean }>;
   getRequiredWager: () => Promise<IRequiredWager>;
+  getEstimatedFee: (key: string, feeLevel: EWithdrawSpeed) => Promise<number>;
 }
 
 interface IWalletMethods {
@@ -54,13 +62,12 @@ interface IWalletMethods {
     networkFee: number;
     coinPrice: number;
   };
-  isOmniBus: boolean;
 }
 
 export type {
-  IWalletMethods,
-  IWalletContextProps,
   ICryptoAddress,
-  IWithdrawCrypto,
   IRequiredWager,
+  IWalletContextProps,
+  IWalletMethods,
+  IWithdrawCrypto,
 };

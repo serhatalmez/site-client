@@ -1,27 +1,29 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+"use client";
 
+import type { ReactNode } from "react";
+import React, { createContext, useContext, useState } from "react";
+
+import type {
+  Leaderboard,
+  LeaderboardContextType,
+  LeaderboardRaffle,
+  TicketInfo,
+} from "@/contexts/LeaderBoardContext/types";
 import {
   getLeaderboard,
   getRaffleBoard,
   getTicketInfo,
 } from "@/features/leaderboard/domain";
 
-import {
-  Leaderboard,
-  LeaderboardRaffle,
-  LeaderboardContextType,
-  TicketInfo,
-} from "@/contexts/LeaderBoardContext/types";
-
 const LeaderboardContext = createContext<LeaderboardContextType | undefined>(
-  undefined
+  undefined,
 );
 
 export const useLeaderboardContext = () => {
   const context = useContext(LeaderboardContext);
   if (!context) {
     throw new Error(
-      "useLeaderboardContext must be used within a LeaderboardContextProvider"
+      "useLeaderboardContext must be used within a LeaderboardContextProvider",
     );
   }
   return context;
@@ -41,8 +43,8 @@ export const LeaderboardContextProvider: React.FC<
   const [loading, setLoading] = useState(true);
   const [isRaffle, setIsRaffle] = useState(false);
   const [isTicketScreen, setIsTicketScreen] = useState(false);
-  const [endDate, setEndDate] = useState<string>("");
-
+  const [raffleEndDate, setRaffleEndDate] = useState("");
+  const [leaderboardEndDate, setLeaderboardEndDate] = useState("");
   const fetchTicketInfo = async () => {
     setLoading(true);
 
@@ -52,8 +54,6 @@ export const LeaderboardContextProvider: React.FC<
       if (response.success) {
         setTicketInfo(response.data);
       }
-    } catch {
-      console.log("Could not fetch ticket info");
     } finally {
       setLoading(false);
     }
@@ -67,13 +67,10 @@ export const LeaderboardContextProvider: React.FC<
 
       if (response.success) {
         setLeaderboard(response.data);
-        setEndDate(response.data.endDate);
+        setLeaderboardEndDate(response.data.endDate);
       } else {
         setLeaderboard(null);
       }
-    } catch {
-      console.log("Could not fetch regular leaderboard");
-      setLeaderboard(null);
     } finally {
       setIsRaffle(false);
       setLoading(false);
@@ -95,12 +92,11 @@ export const LeaderboardContextProvider: React.FC<
         };
 
         setLeaderboard(formattedResponse);
-        setEndDate(response.data.endDate);
+        setRaffleEndDate(response.data.endDate);
       } else {
         setLeaderboard(null);
       }
     } catch {
-      console.log("Could not fetch raffle leaderboard");
       setLeaderboard(null);
     } finally {
       setIsRaffle(true);
@@ -119,7 +115,8 @@ export const LeaderboardContextProvider: React.FC<
     ticketInfo,
     isTicketScreen,
     toggleTicketScreen,
-    endDate,
+    raffleEndDate,
+    leaderboardEndDate,
     fetchRaffleBoard,
   };
 

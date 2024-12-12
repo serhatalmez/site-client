@@ -1,15 +1,18 @@
 "use client";
 
-import "@/app/skinsback/page.scss";
-import { Cart } from "@/app/skinsback/components/Cart";
-import { Market } from "@/app/skinsback/components/Market";
-import { useAppContext } from "@/contexts/AppContext";
+import { useShallow } from "zustand/react/shallow";
+
+import { Cart } from "@/app/skinsback/components/cart";
+import { Market } from "@/app/skinsback/components/market";
+import { useAppStore } from "@/features/app/store";
 
 const Skinsback = () => {
-  const { isMobile } = useAppContext();
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
 
   return (
-    <div style={{ display: "flex" }}>
+    <div className="main-padding flex">
       <Market />
       {!isMobile && <Cart />}
     </div>
@@ -17,11 +20,7 @@ const Skinsback = () => {
 };
 
 const Wrapper = () => {
-  return (
-    <Skinsback />
-    // <SkinsbackContextProvider>
-    // </SkinsbackContextProvider>
-  );
+  return <Skinsback />;
 };
 
 export default Wrapper;

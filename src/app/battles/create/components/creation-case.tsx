@@ -1,0 +1,144 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+
+import { Minus, Plus } from "lucide-react";
+import Image from "next/image";
+import { useMemo } from "react";
+import { useShallow } from "zustand/react/shallow";
+
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import { useBattlesStore } from "@/features/battles/store";
+import type { ICase } from "@/features/battles/types";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import { commafy } from "@/utils/commafy";
+
+const CreationCase = ({ content }: ICreationCaseProps) => {
+  const { selectedCases } = useBattlesStore(useShallow((state) => state));
+
+  const { openModal } = useModal(EModalType.CASE_INSPECTOR);
+
+  const amount = useMemo(() => {
+    return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
+  }, [selectedCases, content.id]);
+
+  const addCase = (newCrate: ICase) => {
+    const newCases = [...selectedCases, newCrate];
+    useBattlesStore.setState({ selectedCases: newCases });
+  };
+
+  const updateAmount = (newAmount: number) => {
+    if (newAmount === 0) {
+      const newCases = selectedCases.filter(
+        (battleCase) => battleCase.id !== content.id,
+      );
+      useBattlesStore.setState({ selectedCases: newCases });
+      return;
+    }
+
+    const newCases = selectedCases.map((battleCase) => {
+      if (battleCase.id === content.id) {
+        return { ...battleCase, amount: newAmount };
+      }
+      return battleCase;
+    });
+
+    useBattlesStore.setState({ selectedCases: newCases });
+  };
+
+  return (
+    <div className="relative z-10 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-17 bg-dark-secondary transition">
+      <Image
+        src="/assets/v2/xmas/snow-center.webp"
+        alt="snow"
+        width={140}
+        height={17}
+        className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+      />
+      <div
+        className="relative mt-2.5 flex size-[300px] cursor-pointer items-center justify-center transition-all  hover:scale-105"
+        onClick={() => {
+          openModal({
+            content: content,
+            previous: "CREATE",
+          });
+        }}
+      >
+        <Image
+          className="z-1 absolute w-[150px]"
+          src={content.imageUrl}
+          alt={content.name}
+          width={240}
+          height={145}
+          draggable={false}
+        />
+      </div>
+      <div className="relative bottom-0 flex flex-col items-center">
+        <span className="text-sm text-white/80">{content.name}</span>
+        <span className="flex items-center justify-center gap-1 font-bold text-white">
+          <Icons.Coin className="size-4" />
+
+          {commafy(content.price)}
+        </span>
+      </div>
+      <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-2 pb-2">
+        {amount === undefined || amount <= 0 ? (
+          <Button
+            size={"sm"}
+            className="w-full"
+            onClick={() => {
+              addCase({
+                ...content,
+                amount: 1,
+              });
+            }}
+          >
+            Add Case
+          </Button>
+        ) : (
+          <div className="flex w-full items-center justify-between rounded-md border border-gray-b/50 bg-gray-secondary">
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={() => {
+                updateAmount(amount !== 0 ? amount - 1 : 0);
+              }}
+            >
+              <Minus />
+            </Button>
+            <input
+              type="number"
+              value={amount}
+              className="w-12 text-center text-white"
+              onChange={(e) => {
+                const newAmount = parseInt(e.target.value, 10);
+
+                if (newAmount < 0 || newAmount > 100) {
+                  return;
+                }
+
+                updateAmount(newAmount);
+              }}
+            />
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={() => {
+                updateAmount(amount + 1);
+              }}
+            >
+              <Plus />
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+interface ICreationCaseProps {
+  content: ICase;
+}
+
+export { CreationCase };

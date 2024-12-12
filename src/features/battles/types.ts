@@ -1,31 +1,19 @@
-import { EBattlePlayerMode } from "./constants";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import type { LevelTier } from "@/constants/level";
 
-interface ICaseSkin {
+import type { EBattleMode, EBattlePlayerMode } from "./constants";
+
+interface IBaseItem {
   id: number;
-  ticketStart: number;
-  ticketEnd: number;
-  imageUrl: string;
   name: string;
   price: number;
-  odds: number;
-  rarity: string;
+  imageUrl: string;
+  ticketStart: number;
+  ticketEnd: number;
+  color?: string;
 }
 
-interface RankCaseApiResponse {
-  totalWin: number;
-  items: Array<{
-    id: number;
-    name: string;
-    price: number;
-    imageUrl: string;
-    ticketStart: number;
-    ticketEnd: number;
-    ticketValue: number;
-  }>;
-}
-
-interface ICase {
-  [x: string]: any;
+interface IBaseCase {
   id: number;
   name: string;
   imageUrl: string;
@@ -33,6 +21,25 @@ interface ICase {
   type: string;
   createdAt: string;
   updatedAt: string;
+}
+
+interface ICaseSkin extends IBaseItem {
+  odds: number;
+  rarity: string;
+}
+
+interface SoloCase {
+  totalWin: number;
+  items: Array<IBaseItem & { ticketValue: number }>;
+}
+
+interface RakeCase {
+  id: string;
+  price: number;
+  items: Omit<IBaseItem, "imageUrl">[];
+}
+
+interface ICase extends IBaseCase {
   skins: ICaseSkin[];
   amount?: number;
   rarity?: string;
@@ -44,13 +51,19 @@ interface ICreateBattleCase {
 }
 
 interface IBattleUser {
+  seat: number;
   id: string;
   displayName: string;
   avatar: string;
-  drops: ICaseSkin[];
+  drops: number[];
   xp: number;
   isBot: boolean;
-  seat?: number;
+  role: string;
+  team: number;
+  currentLevel: {
+    Level: number;
+    Tier: LevelTier;
+  };
 }
 
 interface ICaseBattle {
@@ -66,12 +79,15 @@ interface ICaseBattle {
   createdAt: string;
   updatedAt: string;
   timestampCreatedAt: number;
-  goldenSpin: boolean;
+  isGoldenSpin: boolean;
   eosBlockId: number;
   winners: ICaseBattleWinners;
   serverSeed: string;
   publicSeed: string | null;
   isPrivate: boolean;
+  isTie: boolean;
+  tieTeamsIndexes: number[];
+  winningTeam: number;
 }
 
 interface ICaseBattleWinners {
@@ -79,12 +95,44 @@ interface ICaseBattleWinners {
   winningTeamUsers: string[];
 }
 
+interface RankCaseResponse {
+  success: boolean;
+  data: {
+    caseInfo: IBaseCase & {
+      isRankCase: boolean;
+      cooldownPeriod: number | null;
+    };
+    timer: string;
+    items: Array<IBaseItem & { odds: number }>;
+  };
+}
+
+interface BattlesStore {
+  selectedCases: ICase[];
+  selectedVersus: EBattlePlayerMode;
+  selectedMode: EBattleMode;
+  isPrivate: boolean;
+  isGoldenSpin: boolean;
+}
+
+export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
+
+export interface SortOptionConfig {
+  name: string;
+  sortFunction: (a: ICaseBattle, b: ICaseBattle) => number;
+}
+
 export type {
+  BattlesStore,
+  IBaseCase,
+  IBaseItem,
+  IBattleUser,
   ICase,
+  ICaseBattle,
+  ICaseBattleWinners,
   ICaseSkin,
   ICreateBattleCase,
-  ICaseBattle,
-  IBattleUser,
-  ICaseBattleWinners,
-  RankCaseApiResponse,
+  RakeCase,
+  RankCaseResponse,
+  SoloCase,
 };

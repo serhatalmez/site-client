@@ -1,20 +1,19 @@
+"use client";
 import React, {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useState,
-  useCallback,
 } from "react";
 
-import { useSocketContext } from "@/contexts/SocketContext";
-
-import { IChatContextProps } from "@/contexts/ChatContext/types";
-
-import { EChatRoom, IChatMessage } from "@/features/chat/types";
-
-import { tipUser } from "@/features/wallet/domain";
+import { socket } from "@/config/socket";
+import type { IChatContextProps } from "@/contexts/ChatContext/types";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import type { IChatMessage } from "@/features/chat/types";
+import { EChatRoom } from "@/features/chat/types";
 import { blockUser } from "@/features/user/domain";
+import { tipUser } from "@/features/wallet/domain";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 
@@ -23,11 +22,8 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [messages, setMessages] = useState<IChatMessage[]>([]);
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
-  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
   const [onlineCount, setOnlineCount] = useState(0);
-
-  const { socket } = useSocketContext();
 
   useEffect(() => {
     const handleNewMessage = (message: IChatMessage) => {
@@ -38,6 +34,9 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       setOnlineCount(count);
     };
 
+    socket.emit("chat:rain:getLastInfo");
+    socket.emit("chat:onlineCount:getInfo");
+
     socket.on("chat:newMessage", handleNewMessage);
     socket.on("chat:onlineCount", handleOnlineCount);
 
@@ -45,7 +44,7 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       socket.off("chat:newMessage", handleNewMessage);
       socket.off("chat:onlineCount", handleOnlineCount);
     };
-  }, [socket]);
+  }, []);
 
   useEffect(() => {
     getChatMessages(currentRoom).then(({ data }) => {
@@ -55,21 +54,18 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const onSendMessage = useCallback(
     (message: string) => {
-      sendChatMessage(currentRoom, message).then(({ data }) => {
+      sendChatMessage(currentRoom, message).then(() => {
         setInputContent("");
-        console.log(data);
       });
     },
-    [currentRoom]
+    [currentRoom],
   );
 
   const onTipUser = (amount: number, userId: string) => {
-    console.log("Tipping User");
     tipUser(amount, userId);
   };
 
   const onBlockUser = (userId: string) => {
-    console.log("Blocking User");
     blockUser(userId);
   };
 
@@ -78,11 +74,9 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
       value={{
         messages,
         currentRoom,
-        isEmojisOpen,
         inputContent,
         setCurrentRoom,
         setInputContent,
-        setIsEmojisOpen,
         onSendMessage,
         onTipUser,
         onBlockUser,
@@ -95,9 +89,5 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
 };
 
 export const useChatContext = (): IChatContextProps => {
-  const context = useContext(ChatContext);
-  if (context === null) {
-    throw new Error("useChatContext must be used within a ChatContextProvider");
-  }
-  return context;
+  return useContext(ChatContext) as IChatContextProps;
 };

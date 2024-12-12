@@ -1,14 +1,17 @@
 "use client";
 
 import React from "react";
-import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
-import "@/app/leaderboard/page.scss";
 
-import LeaderBoard from "@/components/LeaderBoard/LeaderBoard";
+import { LeaderBoard } from "@/app/leaderboard/components/leaderboard";
+import { LeaderboardRulesModal } from "@/components/modals/leaderboard-info";
+import { RaffleLeaderboardModal } from "@/components/modals/raffleboard-info";
+import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 
 function LeaderBoardPage() {
   return (
     <LeaderboardContextProvider>
+      <RaffleLeaderboardModal />
+      <LeaderboardRulesModal />
       <LeaderBoard />
     </LeaderboardContextProvider>
   );

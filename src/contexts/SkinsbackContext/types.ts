@@ -1,5 +1,6 @@
-import { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
-import { Dispatch, SetStateAction } from "react";
+import type { Dispatch, SetStateAction } from "react";
+
+import type { SkinsbackGame, SkinsbackSkin } from "@/features/skinsback/types";
 
 interface ISkinsbackCart {
   skins: SkinsbackSkin[];

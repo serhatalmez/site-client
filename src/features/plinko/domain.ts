@@ -1,20 +1,16 @@
 import { api } from "@/config/api";
-
-import { APIResponse } from "@/types/api";
-
-import {
+import type { EPlinkoMode } from "@/features/plinko/constants";
+import type {
   IBetResponse,
   IClaimPayout,
-  IGetRoundResponse,
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
-
-import { EPlinkoMode } from "@/features/plinko/constants";
+import type { APIResponse } from "@/types/api";
 
 const placeBet = async (
   amount: number,
   rowCount: number,
-  mode: EPlinkoMode
+  mode: EPlinkoMode,
 ) => {
   return (
     await api.post<APIResponse<IBetResponse>>("plinko/place-bet", {
@@ -25,25 +21,17 @@ const placeBet = async (
   ).data;
 };
 
-const getRound = async () => {
-  return (await api.get<APIResponse<IGetRoundResponse>>("plinko/get-round"))
-    .data;
-};
-
 const getLastRounds = async () => {
   return (
     await api.get<APIResponse<IUserLastRoundsResponse>>(
-      "plinko/get-last-rounds"
+      "plinko/get-last-rounds",
     )
   ).data;
 };
 
-const claimPayout = async (serverSeed: string, publicSeed: string) => {
+const claimPayout = async (id: number) => {
   return (
-    await api.post<APIResponse<IClaimPayout>>("plinko/claim-payout", {
-      serverSeed,
-      publicSeed,
-    })
+    await api.post<APIResponse<IClaimPayout>>("plinko/claim-payout", { id })
   ).data;
 };
 
@@ -64,4 +52,4 @@ const claimPayout = async (serverSeed: string, publicSeed: string) => {
 //   ).data;
 // };
 
-export { placeBet, getRound, getLastRounds, claimPayout };
+export { claimPayout, getLastRounds, placeBet };

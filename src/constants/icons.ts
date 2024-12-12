@@ -1,0 +1,139 @@
+import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
+import arrow_down from "../assets/icons/arrow_down.svg";
+import arrow_down_circle from "../assets/icons/arrow_down_circle.svg";
+import arrow_up_circle from "../assets/icons/arrow_up_circle.svg";
+import battle_cursed from "../assets/icons/battle_cursed.svg";
+import battle_group from "../assets/icons/battle_group.svg";
+import battle_normal from "../assets/icons/battle_normal.svg";
+import battle_tile_icon from "../assets/icons/battle_tile_icon.svg";
+import battles from "../assets/icons/battles.svg";
+import bell from "../assets/icons/bell.svg";
+import blackjack from "../assets/icons/blackjack.svg";
+import calendar from "../assets/icons/calendar.svg";
+import case_icon from "../assets/icons/case_icon.svg";
+import cases from "../assets/icons/cases.svg";
+import chatToggle from "../assets/icons/chat-toggle.svg";
+import check from "../assets/icons/check.svg";
+import chevron from "../assets/icons/chevron.svg";
+import clock from "../assets/icons/clock.svg";
+import close from "../assets/icons/close.svg";
+import coin from "../assets/icons/coin.svg";
+import coinflip from "../assets/icons/coinflip.svg";
+import coinsdollar from "../assets/icons/coinsdollar.svg";
+import collapse from "../assets/icons/collapse.svg";
+import csgoldVector from "../assets/icons/csgold_vector.svg";
+import deposit from "../assets/icons/deposit.svg";
+import discord from "../assets/icons/discord.svg";
+import emoji from "../assets/icons/emoji.svg";
+import error_toaster from "../assets/icons/error_toaster.svg";
+import eye from "../assets/icons/eye.svg";
+import get_started from "../assets/icons/get_started.svg";
+import info from "../assets/icons/info.svg";
+import info_toaster from "../assets/icons/info_toaster.svg";
+import leaderboard from "../assets/icons/leaderboard.svg";
+import left_arrow from "../assets/icons/left_arrow.svg";
+import link from "../assets/icons/link_white.svg";
+import lock from "../assets/icons/lock.svg";
+import logo_gradient from "../assets/icons/logo_gradient.svg";
+import logout from "../assets/icons/logout.svg";
+import mute from "../assets/icons/mute.svg";
+import notification from "../assets/icons/notification.svg";
+import plinko from "../assets/icons/plinko.svg";
+import probfair from "../assets/icons/probfair.svg";
+import rank from "../assets/icons/rank.svg";
+import redeem_code from "../assets/icons/redeem_code.svg";
+import refresh from "../assets/icons/refresh.svg";
+import rewards from "../assets/icons/rewards.svg";
+import roulette from "../assets/icons/roulette.svg";
+import chat_rules from "../assets/icons/rules.svg";
+import santa_hat from "../assets/icons/santa-hat.svg";
+import search from "../assets/icons/search.svg";
+import share from "../assets/icons/share.svg";
+import sidebar from "../assets/icons/sidebar.svg";
+import snowball from "../assets/icons/snowball.svg";
+import spinner_selector from "../assets/icons/spinner_selector.svg";
+import steam from "../assets/icons/steam.svg";
+import success_toaster from "../assets/icons/success_toaster.svg";
+import three_dots from "../assets/icons/three_dots.svg";
+import tickets from "../assets/icons/tickets.svg";
+import ticketYellow from "../assets/icons/ticketYellow.svg";
+import tipRain from "../assets/icons/tip-rain.svg";
+import twitter from "../assets/icons/twitter.svg";
+import unlocked from "../assets/icons/unlocked.svg";
+import unmute from "../assets/icons/unmute.svg";
+import upgrader from "../assets/icons/upgrader.svg";
+import users from "../assets/icons/users.svg";
+import vault from "../assets/icons/vault.svg";
+import withdraw from "../assets/icons/withdraw.svg";
+
+const Icons = {
+  CoinsDollar: coinsdollar,
+  TicketYellow: ticketYellow,
+  Unlocked: unlocked,
+  snowball: snowball,
+  SantaHat: santa_hat,
+  ArrowDownCircle: arrow_down_circle,
+  ArrowUpCircle: arrow_up_circle,
+  Lock: lock,
+  Vault: vault,
+  Clock: clock,
+  LeftArrow: left_arrow,
+  CsgoldVector: csgoldVector,
+  Close: close,
+  Notification: notification,
+  CaseIcon: case_icon,
+  Mute: mute,
+  Unmute: unmute,
+  Cases: cases,
+  AffiliateRewards: affiliate_rewards,
+  GetStarted: get_started,
+  Tickets: tickets,
+  Share: share,
+  ArrowDown: arrow_down,
+  Search: search,
+  Info: info,
+  LogoGradient: logo_gradient,
+  BattleNormal: battle_normal,
+  BattleCursed: battle_cursed,
+  BattleGroup: battle_group,
+  Collapse: collapse,
+  Chevron: chevron,
+  Checkbox: check,
+  Deposit: deposit,
+  Withdraw: withdraw,
+  Coin: coin,
+  Sidebar: sidebar,
+  Battles: battles,
+  Bell: bell,
+  Blackjack: blackjack,
+  Coinflip: coinflip,
+  Leaderboard: leaderboard,
+  Link: link,
+  Plinko: plinko,
+  Rewards: rewards,
+  Roulette: roulette,
+  Upgrader: upgrader,
+  SuccessToaster: success_toaster,
+  ErrorToaster: error_toaster,
+  InfoToaster: info_toaster,
+  ChatToggle: chatToggle,
+  TipRain: tipRain,
+  Emoji: emoji,
+  SpinnerSelector: spinner_selector,
+  BattleTileIcon: battle_tile_icon,
+  Logout: logout,
+  Eye: eye,
+  ProbFair: probfair,
+  Users: users,
+  Rank: rank,
+  ThreeDots: three_dots,
+  ChatRules: chat_rules,
+  RedeemCode: redeem_code,
+  Calendar: calendar,
+  Refresh: refresh,
+  Twitter: twitter,
+  Steam: steam,
+  Discord: discord,
+};
+
+export { Icons };

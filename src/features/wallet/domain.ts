@@ -1,14 +1,16 @@
 import { api } from "@/config/api";
-import {
+import type {
   ICryptoAddress,
+  IRequiredWager,
   IWalletMethods,
   IWithdrawCrypto,
-  IRequiredWager,
 } from "@/contexts/WalletContext/types";
-import { APIResponse } from "@/types/api";
+import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
+import type { IMinUser } from "@/features/user/types";
+import type { APIResponse } from "@/types/api";
 
 const tipUser = async (amount: number, userId: string) => {
-  return await api.post("wallet/tip", { amount, userId });
+  return api.post("wallet/tip", { amount, userId });
 };
 
 const getMethods = async () => {
@@ -18,7 +20,7 @@ const getMethods = async () => {
 const getCryptoAddressForMethod = async (method: IWalletMethods) => {
   return (
     await api.get<APIResponse<ICryptoAddress>>(
-      `fireblocks/${method.key}/address`
+      `fireblocks/${method.key}/address`,
     )
   ).data;
 };
@@ -27,14 +29,30 @@ const makeCryptoWithdraw = async (
   method: IWalletMethods,
   amount: number,
   address: string,
-  feeLevel: "LOW" | "MEDIUM" | "HIGH"
+  feeLevel: EWithdrawSpeed,
 ) => {
+  let realFeeLevel: string;
+
+  switch (feeLevel) {
+    case EWithdrawSpeed.FAST:
+      realFeeLevel = "HIGH";
+      break;
+    case EWithdrawSpeed.NORMAL:
+      realFeeLevel = "MEDIUM";
+      break;
+    case EWithdrawSpeed.SLOW:
+      realFeeLevel = "LOW";
+      break;
+    default:
+      realFeeLevel = "MEDIUM";
+  }
+
   return (
     await api.post<APIResponse<IWithdrawCrypto>>(`/fireblocks/withdraw`, {
       amount,
       address,
       method: method.key,
-      feeLevel,
+      feeLevel: realFeeLevel,
     })
   ).data;
 };
@@ -44,10 +62,24 @@ const getRequiredWager = async () => {
     .data;
 };
 
+const getEstimatedFee = async (key: string) => {
+  return (
+    await api.get<APIResponse<Record<string, number>>>(
+      `/fireblocks/estimated-fees?assetId=${key}`,
+    )
+  ).data;
+};
+
+const searchUser = async (nameOrId: string) => {
+  return (await api.get<APIResponse<IMinUser>>(`user/users/${nameOrId}`)).data;
+};
+
 export {
-  tipUser,
-  getMethods,
   getCryptoAddressForMethod,
-  makeCryptoWithdraw,
+  getEstimatedFee,
+  getMethods,
   getRequiredWager,
+  makeCryptoWithdraw,
+  searchUser,
+  tipUser,
 };

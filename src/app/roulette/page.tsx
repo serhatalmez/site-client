@@ -1,53 +1,28 @@
-"use client";
-
 import Head from "next/head";
-import { useEffect } from "react";
 
-import { Header } from "@/app/roulette/components/Header";
-import { Game } from "@/app/roulette/components/Game";
-import { BetContainer } from "@/app/roulette/components/BetContainer";
-import { BetInput } from "@/components/BetInput";
-
-import {
-  RouletteContextProvider,
-  useRouletteContext,
-} from "@/contexts/RouletteContext/RouletteContext";
-
-import "@/app/roulette/page.scss";
-import { useSocketContext } from "@/contexts/SocketContext";
-import { useAppContext } from "@/contexts/AppContext";
+import { BetContainer } from "@/app/roulette/components/bet-container";
+import { BetInput } from "@/app/roulette/components/bet-input";
+import { Game } from "@/app/roulette/components/game";
+import { Header } from "@/app/roulette/components/header";
+import RouletteInfoModal from "@/components/modals/roulette-info-card";
+import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 
 const Roulette = () => {
-  const { isMobile } = useAppContext();
-  const { socket } = useSocketContext();
-
-  const { betAmount, setBetAmount } = useRouletteContext();
-
-  useEffect(() => {
-    socket.emit("game:roulette:getLastRoundInfo");
-  }, [socket]);
-
   return (
-    <div className="scoped-class-games-roulette">
-      <Head>
-        <title>CSGOLD | Roulette</title>
-      </Head>
+    <div className="flex w-full justify-center">
+      <div className="main-padding mt-8 w-full">
+        <Head>
+          <title>CSGOLD | Roulette</title>
+        </Head>
 
-      {!isMobile && <Header />}
+        <Header />
 
-      <Game />
+        <Game />
 
-      <div className="bet-input-area mt-12">
-        <BetInput
-          betAmount={betAmount}
-          onBetAmountChange={setBetAmount}
-          onlyClear={false}
-          type="inside_label"
-          maxAmount={1000}
-        />
+        <BetInput />
+
+        <BetContainer />
       </div>
-
-      <BetContainer />
     </div>
   );
 };
@@ -55,6 +30,7 @@ const Roulette = () => {
 const Wrapper = () => {
   return (
     <RouletteContextProvider>
+      <RouletteInfoModal />
       <Roulette />
     </RouletteContextProvider>
   );

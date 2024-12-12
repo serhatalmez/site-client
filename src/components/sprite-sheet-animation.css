@@ -1,0 +1,8 @@
+@keyframes spriteAnimation {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+  to {
+    transform: translateX(-100%) translateY(-100%);
+  }
+}

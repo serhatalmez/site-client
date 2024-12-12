@@ -1,12 +1,7 @@
-<svg
-  width="18"
-  height="24"
-  viewBox="0 0 18 24"
-  xmlns="http://www.w3.org/2000/svg"
-  v-else-if="gamemode.name.toUpperCase() == 'UPGRADER'"
->
-  <path d="M9 0L16.7942 7.5H1.20577L9 0Z" fill="black" />
-  <rect x="6" y="6" width="6" height="6" fill="black" />
-  <rect x="6" y="15" width="6" height="4" fill="black" />
-  <rect x="6" y="22" width="6" height="2" fill="black" />
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="19" viewBox="0 0 13 19" fill="none">
+<path d="M6.57603 0.517578L12.5503 6.26628H8.87551H8.4134H4.27655H0.601807L6.57603 0.517578Z" fill="currentColor" />
+<path d="M4.27655 12.015H8.87551V15.0809H4.27655V12.015Z" fill="currentColor" />
+<path d="M4.27655 17.3804H8.87551V18.9134H4.27655V17.3804Z" fill="currentColor" />
+<path d="M4.27655 9.71549H8.87551V6.26628H8.4134H4.27655V9.71549Z" fill="currentColor" />
 </svg>

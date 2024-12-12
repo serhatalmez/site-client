@@ -1,5 +1,8 @@
-import { BattleContextProvider } from "@/contexts/BattleContext";
-import { CaseSelector } from "@/app/battles/create/components/CaseSelector";
+"use client";
+
+import { CaseSelector } from "@/app/battles/create/components/case-selector";
+import { CaseBattlesInfoModal } from "@/components/modals/battle-info-card";
+import { CaseInspector } from "@/components/modals/case-inspector";
 
 export default function RootLayout({
   children,
@@ -7,9 +10,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <BattleContextProvider>
-      <CaseSelector />
+    <>
+      <CaseInspector />
+      <CaseBattlesInfoModal />
       {children}
-    </BattleContextProvider>
+    </>
   );
 }

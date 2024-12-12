@@ -1,46 +1,60 @@
 import { api } from "@/config/api";
+import type { EKYCLevel } from "@/features/profile/constants";
+import type { APIResponse } from "@/types/api";
 
-import {
-  ICashierTransaction,
-  IGameTransaction,
-  IStatistics,
-} from "@/contexts/ProfileContext/types";
+import type { IKYCInfo } from "../user/types";
+import type {
+  ICashierTransactionResponse,
+  IGameTransactionResponse,
+  IKYCStatusResponse,
+  IStatisticsResponse,
+} from "./types";
 
-import { APIResponse } from "@/types/api";
-
-import { EKYCLevel } from "@/features/profile/constants";
-import { IKYCStatus } from "./types";
-
-const getGameTransactions = async () => {
+const getGameTransactions = async (page: number, pageSize: number) => {
   return (
-    await api.get<APIResponse<IGameTransaction[]>>("/user/transactions/games")
+    await api.get<APIResponse<IGameTransactionResponse>>(
+      "/user/transactions/games" +
+        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
+    )
   ).data;
 };
 
-const getCashierTransactions = async () => {
+const getCashierTransactions = async (page: number, pageSize: number) => {
   return (
-    await api.get<APIResponse<ICashierTransaction[]>>(
-      "/user/transactions/cashier"
+    await api.get<APIResponse<ICashierTransactionResponse>>(
+      "/user/transactions/cashier" +
+        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
     )
   ).data;
 };
 
 const getStatistics = async () => {
-  return (await api.get<APIResponse<IStatistics>>("/user/statistics")).data;
+  return (await api.get<APIResponse<IStatisticsResponse>>("/user/statistics"))
+    .data;
 };
 
-const getSumsubToken = async (level: EKYCLevel) => {
-  return await api.get<APIResponse<string>>(`/user/kyc-token?level=${level}`);
+const getSumsubToken = async ({ level }: { level: EKYCLevel }) => {
+  return api.get<APIResponse<string>>(`/user/kyc-token?level=${level}`);
 };
 
 const getKYCStatus = async () => {
-  return await api.get<APIResponse<IKYCStatus>>("/user/kyc-status");
+  return api.get<APIResponse<IKYCStatusResponse>>("/user/kyc-status");
+};
+
+const setKycInfo = async (data: IKYCInfo) => {
+  return api.post<APIResponse<boolean>>("/user/kyc/set-kyc-info", data);
+};
+
+const acceptTerms = async () => {
+  return api.post<APIResponse<boolean>>("/user/accept-terms");
 };
 
 export {
-  getGameTransactions,
+  acceptTerms,
   getCashierTransactions,
-  getSumsubToken,
+  getGameTransactions,
   getKYCStatus,
   getStatistics,
+  getSumsubToken,
+  setKycInfo,
 };

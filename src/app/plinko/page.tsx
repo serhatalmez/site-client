@@ -1,45 +1,17 @@
 "use client";
 
-import { History } from "@/app/plinko/components/History";
-import { Game } from "@/app/plinko/components/Game";
-
+import { Game } from "@/app/plinko/components/game";
+import { PlinkoInfoModal } from "@/components/modals/plinko-info";
 import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
 
-import "@/app/plinko/page.scss";
-import { useEffect } from "react";
-import { useSocketContext } from "@/contexts/SocketContext";
-import { useAppContext } from "@/contexts/AppContext";
-
 const Plinko = () => {
-  const { socket } = useSocketContext();
-  const { isMobile } = useAppContext();
-  useEffect(() => {
-    socket.emit("game:plinko:getLastRoundsInfo");
-  }, [socket]);
-
   return (
     <PlinkoContextProvider>
-      <div
-        style={{
-          fontSize: "100px",
-          justifyContent: "center",
-          display: "flex",
-          alignItems: "center",
-          minHeight: "1000px",
-          color: "#F6C358",
-        }}
-      >
-        IN MAINTENANCE
-      </div>
-      {/* <div className="scoped-class-games-plinko">
+      <PlinkoInfoModal />
+
+      <div className="flex w-full items-center justify-center gap-4 pt-8">
         <Game />
       </div>
-
-      {isMobile && (
-        <div className="history">
-          <History />
-        </div>
-      )} */}
     </PlinkoContextProvider>
   );
 };

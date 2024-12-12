@@ -9,11 +9,8 @@ import { api } from "@/config/api";
 // }
 
 const rakeCaseRedeemableAmount = async () => {
-    return (
-        await api.get("rewards/rake-case/redeemable-amount")
-    ).data;
-}
-
+  return (await api.get("rewards/rake-case/redeemable-amount")).data;
+};
 
 // const rankCaseRedeem = async (id: number) => {
 //     return (
@@ -28,4 +25,3 @@ const rakeCaseRedeemableAmount = async () => {
 // }
 
 export { rakeCaseRedeemableAmount };
-

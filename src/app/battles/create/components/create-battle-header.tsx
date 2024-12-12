@@ -1,0 +1,123 @@
+"use client";
+
+import { useMutation } from "@tanstack/react-query";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useShallow } from "zustand/react/shallow";
+
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import { createBattle } from "@/features/battles/domain";
+import { useBattlesStore } from "@/features/battles/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+
+export function CreateBattleHeader() {
+  const router = useRouter();
+
+  const {
+    selectedCases,
+    selectedVersus,
+    selectedMode,
+    isPrivate,
+    isGoldenSpin,
+  } = useBattlesStore(
+    useShallow((state) => ({
+      selectedCases: state.selectedCases,
+      selectedVersus: state.selectedVersus,
+      selectedMode: state.selectedMode,
+      isPrivate: state.isPrivate,
+      isGoldenSpin: state.isGoldenSpin,
+    })),
+  );
+
+  const { openModal } = useModal(EModalType.CASE_BATTLES_INFO);
+
+  const totalRounds = selectedCases.reduce(
+    (acc, curr) => acc + (curr.amount ? curr.amount : 0),
+    0,
+  );
+
+  const totalCost = selectedCases.reduce(
+    (acc, curr) =>
+      acc + (curr.amount && curr.price ? curr.price * curr.amount : curr.price),
+    0,
+  );
+
+  const { mutate, isPending: loading } = useMutation({
+    mutationFn: createBattle,
+    onSuccess: (res) => {
+      if (res && res.data.id) {
+        router.push(`/battles/${res.data.id}`);
+      }
+    },
+  });
+
+  const onCreateBattle = () => {
+    const battleCases = selectedCases.map((item) => ({
+      id: item.id,
+      amount: item.amount ? item.amount : 0,
+    }));
+
+    mutate({
+      cases: battleCases,
+      playerMode: selectedVersus,
+      mode: selectedMode,
+      isPrivate: isPrivate,
+      goldenSpin: isGoldenSpin,
+    });
+  };
+
+  return (
+    <div className="flex w-full items-center justify-between gap-4">
+      <div className="relative">
+        <Link href="/battles">
+          <Button className="px-4" variant="secondary">
+            Back
+          </Button>
+        </Link>
+        <Image
+          src="/assets/v2/xmas/under_battle_back.webp"
+          alt="snow"
+          width={70}
+          height={50}
+          className="pointer-events-none absolute -bottom-6 left-1/2 z-50 -translate-x-1/2"
+        />
+      </div>
+      <div className="flex gap-4 xl:gap-8">
+        <div className="flex flex-col text-center xl:text-end">
+          <span className="text-white">{totalRounds}</span>
+          <span className="text-sm text-white/50">Rounds</span>
+        </div>
+        <div className="flex flex-col text-center xl:text-end">
+          <span className="flex items-center justify-end text-white">
+            <Icons.Coin className="mr-1.5 size-[18px]" />
+            {totalCost.toFixed(2)}
+          </span>
+          <span className="text-sm text-white/50">Join Cost</span>
+        </div>
+        <div className="relative flex gap-2">
+          <Button
+            shadows="gold"
+            className="hidden w-36 md:block"
+            onClick={onCreateBattle}
+            loading={loading}
+          >
+            Create Battle
+            <Image
+              src="/assets/v2/xmas/create_battle_snow.webp"
+              alt="snow"
+              width={36}
+              height={32}
+              className="pointer-events-none absolute -bottom-3 -right-1 z-50"
+            />
+          </Button>
+          <Button variant="secondary" size="icon" onClick={() => openModal()}>
+            <Icons.Info />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}

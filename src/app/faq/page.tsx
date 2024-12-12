@@ -1,58 +1,60 @@
 /* eslint-disable react-hooks/rules-of-hooks */
+
 "use client";
+
 import React, { useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { questions } from "@/app/faq/constants/questions";
-
-import "@/app/faq/page.scss";
-import { Button } from "@/components/Button";
-import Head from "next/head";
+import { Icons } from "@/constants/icons";
 
 function FAQ() {
+  const [selectedQuestion, setSelectedQuestion] = useState<
+    (typeof questions)[0] | null
+  >(null);
+
   return (
-    <div className="scoped-class-pages-faq">
-      <h5>FREQUENTLY ASKED QUESTIONS</h5>
+    <div className="main-padding w-full pt-8">
+      <div className="flex items-center gap-2.5 text-white">
+        <Icons.Info className="size-5 text-gold-main" />
+        <span className="text-xl">Frequently Asked Questions</span>
+      </div>
 
-      <Head>
-        <title>CSGOLD | FAQ</title>
-      </Head>
-
-      {questions.map((question, tindex) => (
-        <div
-          className="questions"
-          key={`questionQA-${tindex}`}
-          id={`questionQA-${tindex}`}
-        >
-          {question.questions.map((question, qindex) => {
-            const [isActive, setIsActive] = useState(false);
-
-            return (
+      <div className="flex size-full flex-col gap-4 pt-4">
+        {questions.map((question, index) => (
+          <div
+            key={index}
+            className={twMerge(
+              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded-md border border-gray-b bg-dark-secondary px-6 py-4",
+              "transition-all duration-200 ease-in-out",
+              selectedQuestion === questions[index] ? "h-auto" : "max-h-14",
+            )}
+            onClick={() =>
+              setSelectedQuestion(
+                selectedQuestion === questions[index] ? null : questions[index],
+              )
+            }
+          >
+            <div className="flex w-full items-center justify-between text-white">
+              <span>{question.title}</span>
               <div
-                key={`questionQA-${tindex}-a-${qindex}`}
-                id={`questionQA-${tindex}-a-${qindex}`}
-              >
-                <Button
-                  className={`w-full ${isActive ? "question-active" : ""}`}
-                  onClick={() => setIsActive(!isActive)}
-                >
-                  <div className="q-title">{question.title}</div>
-                  <div className="q-toggler">{/* LOOPY LOOK HERE */}</div>
-                </Button>
-
-                {isActive && (
-                  <div id={`q${tindex}-a${qindex}`} className="answer">
-                    <div className="splitter"></div>
-                    <div
-                      className="ans-content"
-                      dangerouslySetInnerHTML={{ __html: question.answer }}
-                    />
-                  </div>
+                className={twMerge(
+                  "flex items-center justify-center",
+                  selectedQuestion === questions[index]
+                    ? "rotate-180 transform"
+                    : "rotate-0 transform",
                 )}
+              >
+                <Icons.Chevron />
               </div>
-            );
-          })}
-        </div>
-      ))}
+            </div>
+            <div
+              className="w-full text-white/50"
+              dangerouslySetInnerHTML={{ __html: question.answer }}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

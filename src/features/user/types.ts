@@ -1,7 +1,9 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/level";
 
 enum EUserRoles {
   USER = "USER",
+  VISITOR = "VISITOR",
+  UNVERIFIED = "UNVERIFIED_USER",
   MODERATOR = "MODERATOR",
   ADMINISTRATOR = "ADMINISTRATOR",
   OWNER = "OWNER",
@@ -38,7 +40,6 @@ interface IUser {
   isAnon: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
-  
 }
 
 interface ITradeURLForm {
@@ -52,6 +53,11 @@ interface IReedemCodeForm {
 interface ISetSettings {
   tradeUrl?: string;
   isAnon?: boolean;
+}
+
+interface ISetSettingsResponse {
+  tradeUrl: string;
+  isAnon: boolean;
 }
 
 interface IEnableTwoFactor {
@@ -70,18 +76,34 @@ interface ICryptoModal {
 
 type IMinUser = Pick<
   IUser,
-  "id" | "avatar" | "displayName" | "xp" | "role" | "isAnon" | "currentLevel"
+  | "steamId"
+  | "id"
+  | "avatar"
+  | "displayName"
+  | "xp"
+  | "role"
+  | "isAnon"
+  | "currentLevel"
 >;
+
+interface IKYCInfo {
+  firstName: string;
+  lastName: string;
+  email: string;
+  dob: string;
+}
 
 export { EUserRoles };
 
 export type {
-  ITradeURLForm,
-  IUser,
+  ICashier,
+  ICryptoModal,
+  IEnableTwoFactor,
+  IKYCInfo,
   IMinUser,
   IReedemCodeForm,
   ISetSettings,
-  IEnableTwoFactor,
-  ICashier,
-  ICryptoModal,
+  ISetSettingsResponse,
+  ITradeURLForm,
+  IUser,
 };

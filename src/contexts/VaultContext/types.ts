@@ -1,0 +1,18 @@
+interface Vault {
+  userId: string;
+  vaultId: string;
+  balanceLocked: string;
+  lockUntil: string;
+}
+
+interface IVaultContextProps {
+  vault: Vault;
+  balance: number;
+  setVault: (vault: Vault) => void;
+  lockVault: (lockUntil: string) => void;
+  fetchVault: () => void;
+  withdrawVault: (balance: string) => void;
+  depositVault: (balance: string) => void;
+}
+
+export type { IVaultContextProps, Vault };

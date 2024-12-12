@@ -1,0 +1,126 @@
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+import * as React from "react";
+import { twMerge } from "tailwind-merge";
+
+import { cn } from "@/lib/utils";
+import { Loader2 } from "lucide-react";
+
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default:
+          "relative z-10 bg-gold-main text-primary-foreground hover:bg-gold-main/90",
+        deposit:
+          "relative z-10 bg-deposit-green text-primary-foreground hover:bg-deposit-green/90",
+        sprite: "relative z-10 bg-gold-stripe text-primary-foreground",
+        outline: "border border-input bg-background !text-white/50",
+        secondary:
+          "border border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
+        ghost: "bg-transparent text-white/50  hover:text-gold-main",
+        gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
+        red: "border-2 border-white bg-white-card text-black transition-shadow",
+        black:
+          "border-2 border-gray-b bg-dark-secondary text-white transition-shadow",
+        skeleton:
+          "!animate-pulse !border-none !bg-skeleton-gray text-skeleton-gray !shadow-none",
+      },
+      size: {
+        default: "h-10 p-2",
+        sm: "h-9 px-3",
+        md: "h-10 px-4",
+        lg: "h-10 px-8",
+        icon: "aspect-square h-10",
+        "sm-icon": "aspect-square h-9 text-sm",
+        "xs-icon": "aspect-square h-6 text-sm",
+        gradient: "h-8 px-4 py-2",
+      },
+      shadows: {
+        default: "shadow-none",
+        gold: "shadow-gold active:shadow-gold-reverse",
+        "gold-card": "shadow-gold-card",
+        "red-card": "shadow-red-card",
+        "black-card": "shadow-black-card",
+        deposit: "shadow-deposit active:shadow-deposit-reverse",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  },
+);
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean;
+  loading?: boolean;
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      shadows,
+      loading,
+      disabled,
+      ...props
+    },
+    ref,
+  ) => {
+    const Comp = asChild ? Slot : "button";
+    disabled = loading || disabled;
+    const isIcon = size === "icon" || size === "sm-icon" || size === "xs-icon";
+
+    return (
+      <Comp
+        className={cn(
+          buttonVariants({
+            variant,
+            size,
+            shadows: shadows || "default",
+            className,
+          }),
+          "transition-all duration-200 ease-in-out active:scale-95",
+        )}
+        ref={ref}
+        {...props}
+        disabled={disabled}
+        {...(props.onClick && {
+          onClick: (e) => {
+            if (disabled) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            if (props.onClick) {
+              props.onClick(e);
+            }
+          },
+        })}
+      >
+        <div className="flex size-full items-center justify-center gap-2">
+          {loading && (
+            <Loader2
+              className={twMerge(
+                "size-3 animate-spin",
+                variant === "gold" || !variant || variant === "default"
+                  ? "text-black"
+                  : "text-white",
+              )}
+            />
+          )}
+          {loading && isIcon ? null : props.children}
+        </div>
+      </Comp>
+    );
+  },
+);
+Button.displayName = "Button";
+
+export { Button, buttonVariants };

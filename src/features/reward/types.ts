@@ -43,16 +43,10 @@ interface ICase {
   cooldownPeriod: number | null;
 }
 
-interface IRankCaseTimer {
-  caseInfo: ICase;
-  timer: Date;
-}
-
 export type {
-  IRedeemRakeCase,
+  ICase,
   IRakeCaseInfo,
   IRakeCaseSkin,
-  ICase,
-  IRankCaseTimer,
+  IRedeemRakeCase,
   IResultRankSkin,
 };

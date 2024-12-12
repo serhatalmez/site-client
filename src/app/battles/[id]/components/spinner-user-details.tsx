@@ -1,0 +1,43 @@
+import { twMerge } from "tailwind-merge";
+
+import {
+  BattlePlayerIsOnRight,
+  BattlePlayerIsOnTop,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
+import type { IBattleUser } from "@/features/battles/types";
+
+import Avatar from "./avatar";
+
+interface SpinnerUserDetailsProps {
+  user?: IBattleUser;
+  seat: number;
+  totalWon?: number;
+  playerMode?: EBattlePlayerMode;
+}
+
+export const SpinnerUserDetails = ({
+  user,
+  seat,
+  playerMode,
+  totalWon,
+}: SpinnerUserDetailsProps) => {
+  if (!playerMode) return null;
+
+  return (
+    <div
+      className={twMerge(
+        "absolute bg-dark-secondary/60 max-md:!top-4 max-md:!left-4",
+        BattlePlayerIsOnTop[playerMode][seat] === true ? "top-4" : "bottom-4",
+        BattlePlayerIsOnRight[playerMode][seat] === true ? "right-4" : "left-4",
+      )}
+    >
+      <Avatar
+        user={user}
+        seat={seat}
+        totalWon={totalWon}
+        reverse={BattlePlayerIsOnRight[playerMode][seat]}
+      />
+    </div>
+  );
+};

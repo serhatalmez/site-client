@@ -1,16 +1,16 @@
-import { EPlinkoMode } from "@/features/plinko/constants";
-import {
+import type { SetStateAction } from "react";
+
+import type { EPlinkoMode } from "@/features/plinko/constants";
+import type {
   IBetResponse,
   IRoundResponse,
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
-import { SetStateAction } from "react";
 
 type RowCount = 16;
 
 interface IPlinkoContextProps {
   bet: IBetResponse | null;
-  hashedServerSeed: string;
   socialBalls: boolean;
   setSocialBalls: React.Dispatch<SetStateAction<boolean>>;
   updateUserHistory: (multiplier: number) => void;

@@ -2,9 +2,16 @@
 const nextConfig = {
   webpack(config) {
     config.module.rules.push({
-      test: /\.svg$/i,
-      issuer: /\.[jt]sx?$/,
-      use: ["@svgr/webpack"],
+      test: /\.svg$/,
+      use: [
+        {
+          loader: "@svgr/webpack",
+          options: {
+            icon: true,
+            expandProps: "start", // Enables passing className and other props
+          },
+        },
+      ],
     });
 
     return config;
@@ -14,7 +21,6 @@ const nextConfig = {
     domains: [
       "avatars.steamstatic.com",
       "community.akamai.steamstatic.com",
-      "test.jf.je",
       "cdn.csgold.bet",
       "cdn.discordapp.com",
       "steamcommunity-a.akamaihd.net",
@@ -23,7 +29,7 @@ const nextConfig = {
       "steamcdn-a.akamaihd.net",
     ],
     loader: "custom",
-    loaderFile: "./src/utils/imageLoader.ts",
+    loaderFile: "./src/utils/image-loader.ts",
   },
   rewrites: async () => {
     return [
@@ -38,10 +44,6 @@ const nextConfig = {
       {
         source: "/",
         destination: "/roulette",
-      },
-      {
-        source: "/crash",
-        destination: "/crash",
       },
       {
         source: "/upgrader",

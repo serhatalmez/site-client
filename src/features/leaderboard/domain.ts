@@ -1,11 +1,10 @@
 import { api } from "@/config/api";
-import {
+import type {
   Leaderboard,
   LeaderboardRaffle,
   TicketInfo,
 } from "@/contexts/LeaderBoardContext/types";
-
-import { APIResponse } from "@/types/api";
+import type { APIResponse } from "@/types/api";
 
 const getLeaderboard = async () => {
   return (await api.get<APIResponse<Leaderboard>>("/leaderboard/top")).data;

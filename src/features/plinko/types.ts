@@ -1,7 +1,5 @@
 interface IBetResponse {
   ticket: {
-    serverSeed: string;
-    clientSeed: string;
     multiplier: number;
     position: number;
   };
@@ -22,20 +20,14 @@ interface IRoundResponse {
   rowCount: number;
   position: number;
   isAnon: boolean;
+  displayName: string;
 }
 
 type IUserLastRoundsResponse = { multiplier: number | null }[];
 
-interface IGetRoundResponse {
-  gameId: number;
-  userId: string;
-  serverSeed: string;
-}
-
 export type {
   IBetResponse,
-  IRoundResponse,
-  IGetRoundResponse,
-  IUserLastRoundsResponse,
   IClaimPayout,
+  IRoundResponse,
+  IUserLastRoundsResponse,
 };

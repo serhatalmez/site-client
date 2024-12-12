@@ -1,8 +1,11 @@
 import { api } from "@/config/api";
-
-import { IEnableTwoFactor, ISetSettings, IUser } from "@/features/user/types";
-
-import { APIResponse } from "@/types/api";
+import type {
+  IEnableTwoFactor,
+  ISetSettings,
+  ISetSettingsResponse,
+  IUser,
+} from "@/features/user/types";
+import type { APIResponse } from "@/types/api";
 
 const getMe = async () => {
   return (await api.get<APIResponse<IUser>>("user")).data;
@@ -12,8 +15,13 @@ const logout = async () => {
   return (await api.post<APIResponse<null>>("auth/logout")).data;
 };
 
-const setSettings = async (settings: ISetSettings) => {
-  return (await api.patch<APIResponse<IUser>>("user/settings", settings)).data;
+const setUserSettings = async (settings: ISetSettings) => {
+  return (
+    await api.patch<APIResponse<ISetSettingsResponse>>(
+      "user/settings",
+      settings,
+    )
+  ).data;
 };
 
 const affiliateUse = async (code: string) => {
@@ -37,23 +45,22 @@ const verifyTwoFactor = async (otp: string) => {
 };
 
 const blockUser = async (userId: string) => {
-  console.log(userId);
-  return await api.post<APIResponse<boolean>>("user/block", { userId });
+  return api.post<APIResponse<boolean>>("user/block", { userId });
 };
 
 const selfBan = async (duration: number) => {
-  return await api.post<APIResponse<boolean>>("user/self-ban", {
+  return api.post<APIResponse<boolean>>("user/self-ban", {
     banDuration: duration,
   });
 };
 
 export {
+  affiliateUse,
+  blockUser,
+  enableTwoFactor,
   getMe,
   logout,
-  setSettings,
-  affiliateUse,
-  enableTwoFactor,
-  verifyTwoFactor,
-  blockUser,
   selfBan,
+  setUserSettings,
+  verifyTwoFactor,
 };

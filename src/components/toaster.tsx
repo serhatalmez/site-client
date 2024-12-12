@@ -1,0 +1,146 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
+import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
+
+import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
+
+import { Button } from "./ui/button";
+
+const notiDuration = 5000;
+
+// Separate component to handle the timer logic
+const ToastTimer = ({
+  id,
+  createdAt,
+  type,
+}: {
+  id: string;
+  createdAt: number;
+  type: string;
+}) => {
+  const [remainingTime, setRemainingTime] = useState(5000);
+  const intervalRef = useRef<NodeJS.Timeout>();
+
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      const remaining = createdAt + notiDuration - Date.now();
+      setRemainingTime(Math.max(0, remaining));
+
+      if (remaining <= 0) {
+        clearInterval(intervalRef.current);
+      }
+    }, 10);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [id, createdAt]);
+
+  const widthPercentage = (remainingTime / notiDuration) * 100;
+
+  return (
+    <div
+      className={twMerge(
+        "h-px bg-red-500",
+        type === "success" && "bg-success-toast",
+        type === "info" && "bg-info-toast",
+        type === "error" && "bg-error-toast",
+      )}
+      style={{ width: `${widthPercentage}%` }}
+    ></div>
+  );
+};
+
+const Toaster = () => {
+  const { tabsState } = useAppStore(
+    useShallow((state) => ({ tabsState: state.tabsState })),
+  );
+
+  return (
+    <ToasterHot
+      position="bottom-right"
+      toastOptions={{
+        duration: 5000,
+      }}
+    >
+      {(t) => {
+        const type = t.type === "blank" ? "info" : t.type;
+
+        return (
+          <div
+            className={twMerge(
+              "mr-72 flex w-96 flex-col items-end transition-all duration-300",
+              !tabsState.chat && "!mr-12",
+            )}
+          >
+            <div
+              className={twMerge(
+                "relative w-full max-w-96 overflow-hidden rounded-md border border-gray-b bg-dark-secondary opacity-0 transition-all",
+                t.visible ? "opacity-100" : "opacity-0",
+              )}
+            >
+              <ToastTimer id={t.id} createdAt={t.createdAt} type={type} />
+              <div
+                className={twMerge(
+                  "-z-1 absolute -left-2 -top-2 size-16 rounded-full opacity-20 blur-[20px]",
+                  type === "success" && "bg-success-toast",
+                  type === "info" && "bg-info-toast",
+                  type === "error" && "bg-error-toast",
+                )}
+              />
+
+              <div className="z-10 flex justify-between p-3">
+                <div className="flex flex-col items-start gap-1">
+                  <div className={`flex items-center justify-center gap-2`}>
+                    {type === "success" && (
+                      <Icons.SuccessToaster className="size-4" />
+                    )}
+
+                    {type === "info" && (
+                      <Icons.InfoToaster className="size-4" />
+                    )}
+
+                    {type === "error" && (
+                      <Icons.ErrorToaster className="size-4" />
+                    )}
+
+                    <p
+                      className={twMerge(
+                        "text-sm font-semibold",
+                        type === "success" && "text-success-toast",
+                        type === "info" && "text-info-toast",
+                        type === "error" && "text-error-toast",
+                      )}
+                    >
+                      {type.toUpperCase()}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col items-start text-sm">
+                    <p className="text-white">{resolveValue(t.message, t)}</p>
+                  </div>
+                </div>
+
+                <Button
+                  variant="secondary"
+                  size="xs-icon"
+                  onClick={() => toast.dismiss(t.id)}
+                >
+                  X
+                </Button>
+              </div>
+            </div>
+          </div>
+        );
+      }}
+    </ToasterHot>
+  );
+};
+
+export { Toaster };

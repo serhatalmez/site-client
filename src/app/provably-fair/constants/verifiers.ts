@@ -6,7 +6,7 @@ interface Verifier {
 
 const verifiers: Verifier[] = [
   {
-    title: "Roulette Verifier",
+    title: "Roulette",
     description: `Our roulette game uses a combination of server-generated randomness and public blockchain data to ensure fair and verifiable outcomes.<br /><br />
 When a new round starts, our server creates a random seed. We immediately create a hash of this seed and share it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
 Next, we wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the roulette spin.<br /><br />
@@ -19,7 +19,7 @@ In our roulette game:<br />
 </iframe>',
   },
   {
-    title: "Plinko Verifier",
+    title: "Plinko",
     description: `Our Plinko game ensures fairness by using a combination of server-generated randomness and chosen client seed.<br /><br />
 When a new round starts, our server creates a random seed receives the set client seed. We combine our secret server seed with this public seed to generate the final random number for the Plinko drop.<br /><br />
 In our Plinko game:<br />
@@ -29,19 +29,12 @@ In our Plinko game:<br />
 </iframe>',
   },
   {
-    title: "Crash Verifier",
-    description: `Our Crash Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
-When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
-We then wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the Crash Multiplier.<br /><br />`,
-    iframe:
-      "<iframe src='https://codepen.io/zntj/embed/jOgBwZq?default-tab=js%2Cresult&theme-id=dark'></iframe>",
-  },
-  {
-    title: "Cases Verifier",
+    title: "Cases",
     description: `Our Case Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
 When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
 We then wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the Case drop.<br /><br />`,
-    iframe: "<iframe src='https://codepen.io/zntj/embed/zYgwooV?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/zYgwooV?default-tab=html%2Cresult&theme-id=dark' </iframe>",
   },
 ];
 

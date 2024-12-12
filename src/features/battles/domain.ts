@@ -1,13 +1,15 @@
 import { api } from "@/config/api";
-
-import { APIResponse } from "@/types/api";
-
-import {
+import type {
+  EBattleMode,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
+import type {
   ICase,
   ICaseBattle,
+  ICaseSkin,
   ICreateBattleCase,
 } from "@/features/battles/types";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import type { APIResponse } from "@/types/api";
 
 const getCases = async () => {
   return (await api.get<APIResponse<ICase[]>>("/cases")).data;
@@ -21,13 +23,34 @@ const getBattleWithId = async (id: string) => {
   return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`)).data;
 };
 
-const createBattle = async (
-  cases: ICreateBattleCase[],
-  playerMode: EBattlePlayerMode,
-  mode: EBattleMode,
-  goldenSpin: boolean,
-  isPrivate: boolean
-) => {
+const openSoloCase = async (caseId: number, amount: number) => {
+  return (
+    await api.post<APIResponse<ICaseSkin[]>>(`/cases/open`, { caseId, amount })
+  ).data;
+};
+
+const openDemoCase = async (caseId: number, amount: number) => {
+  return (
+    await api.post<APIResponse<ICaseSkin[]>>(`/cases/open-demo`, {
+      caseId,
+      amount,
+    })
+  ).data;
+};
+
+const createBattle = async ({
+  cases,
+  playerMode,
+  mode,
+  goldenSpin,
+  isPrivate,
+}: {
+  cases: ICreateBattleCase[];
+  playerMode: EBattlePlayerMode;
+  mode: EBattleMode;
+  goldenSpin: boolean;
+  isPrivate: boolean;
+}) => {
   return (
     await api.post<
       APIResponse<{
@@ -43,28 +66,31 @@ const createBattle = async (
   ).data;
 };
 
-const joinBattle = async (id: string, seat: number) => {
+const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
   return (
     await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join`, {
       seat,
-      id: id,
+      id,
     })
   ).data;
 };
 
-const callBots = async (id: string) => {
+const callBot = async ({ id, seat }: { id: string; seat: number }) => {
   return (
-    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bots`, {
-      id: id,
+    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bot`, {
+      seatIndex: seat,
+      id,
     })
   ).data;
 };
 
 export {
-  getCases,
+  callBot,
+  createBattle,
   getActiveBattles,
   getBattleWithId,
-  createBattle,
+  getCases,
   joinBattle,
-  callBots,
+  openDemoCase as openDemoCaseDomain,
+  openSoloCase as openSoloCaseDomain,
 };

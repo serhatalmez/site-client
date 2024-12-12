@@ -1,65 +1,69 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
-import { IRewardContextType } from "./types";
+import React, { createContext, useContext } from "react";
+
+import type { RankCaseResponse } from "@/features/battles/types";
 import {
+  fetchAllTimeWinsByUserId,
+  fetchKeys,
   fetchRakeCase,
   fetchRankcase,
+  fetchRankCaseById,
   redeemRakeCase,
   redeemRankCase,
 } from "@/features/reward/domains";
-import { APIResponse } from "@/types/api";
-import { IRakeCaseInfo, IRankCaseTimer } from "@/features/reward/types";
+import type { IRakeCaseInfo } from "@/features/reward/types";
+import type { APIResponse } from "@/types/api";
+
+import type { IRewardContextType } from "./types";
 
 const RewardContext = createContext<IRewardContextType | null>(null);
 
 const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
-  const [loading, setLoading] = useState(false);
-
   const fetchRakeCaseForUser = async (): Promise<
     APIResponse<IRakeCaseInfo>
   > => {
-    setLoading(true);
-    try {
-      const response = await fetchRakeCase();
-      return response.data;
-    } finally {
-      setLoading(false);
-    }
+    const response = await fetchRakeCase();
+    return response.data;
   };
 
-  const redeemRakeCaseForUser = async (): Promise<APIResponse<any>> => {
-    setLoading(true);
-    try {
-      const response = await redeemRakeCase();
-      return response.data;
-    } finally {
-      setLoading(false);
-    }
+  const redeemRakeCaseForUser = async (): Promise<
+    APIResponse<RankCaseResponse>
+  > => {
+    const response = await redeemRakeCase();
+    return response.data;
   };
 
   const redeemRankCaseForUser = async (
-    caseId: number
-  ): Promise<APIResponse<any>> => {
-    setLoading(true);
-    try {
-      const response = await redeemRankCase(caseId);
-      return response.data;
-    } finally {
-      setLoading(false);
-    }
+    caseId: number,
+  ): Promise<APIResponse<RankCaseResponse>> => {
+    const response = await redeemRankCase(caseId);
+    return response.data;
   };
 
   const fetchRankcaseForUser = async (
-    caseId: number
-  ): Promise<APIResponse<IRankCaseTimer>> => {
-    setLoading(true);
-    try {
-      const response = await fetchRankcase(caseId);
-      return response.data;
-    } finally {
-      setLoading(false);
-    }
+    caseId: number,
+  ): Promise<APIResponse<RankCaseResponse>> => {
+    const response = await fetchRankcase(caseId);
+    return response.data;
+  };
+
+  const fetchKeysForUser = async (
+    caseId: number,
+  ): Promise<APIResponse<number>> => {
+    const response = await fetchKeys(caseId);
+    return response.data;
+  };
+
+  const fetchRankCaseId = async (
+    caseName: string,
+  ): Promise<APIResponse<number>> => {
+    const response = await fetchRankCaseById(caseName);
+    return response.data;
+  };
+  const fetchAllTimeWins = async (): Promise<APIResponse<number>> => {
+    const response = await fetchAllTimeWinsByUserId();
+    return response.data;
   };
 
   return (
@@ -69,6 +73,9 @@ const RewardContextProvider = ({ children }: { children: React.ReactNode }) => {
         redeemRakeCaseForUser,
         redeemRankCaseForUser,
         fetchRankcaseForUser,
+        fetchKeysForUser,
+        fetchRankCaseId,
+        fetchAllTimeWins,
       }}
     >
       {children}

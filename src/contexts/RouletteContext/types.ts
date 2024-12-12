@@ -1,9 +1,9 @@
-import { LevelInfo } from "@/types/Level";
+import type { LevelInfo } from "@/types/level";
 
 enum ERouletteColors {
-  RED = "RED",
-  GOLD = "GOLD",
   BLACK = "BLACK",
+  GOLD = "GOLD",
+  RED = "RED",
 }
 
 enum ERouletteStates {
@@ -21,6 +21,7 @@ interface IRouletteBet {
   currentLevel: LevelInfo;
   isAnon: boolean;
   xp: number;
+  role: string;
 }
 
 interface IRouletteRound {
@@ -37,10 +38,12 @@ interface IRouletteContextProps {
   history: number[];
   counts: Record<ERouletteColors, number>;
   betAmount: number;
+  muted: boolean;
   setBetAmount: (amount: number) => void;
   placeBet: (color: ERouletteColors) => void;
+  setMuted: (muted: boolean) => void;
 }
 
 export { ERouletteColors, ERouletteStates };
 
-export type { IRouletteContextProps, IRouletteRound, IRouletteBet };
+export type { IRouletteBet, IRouletteContextProps, IRouletteRound };
