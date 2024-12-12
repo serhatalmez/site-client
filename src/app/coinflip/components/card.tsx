@@ -1,11 +1,10 @@
 import "./card.css";
 
 import Image from "next/image";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { use, useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
-import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
@@ -15,6 +14,8 @@ import type { ICoinflip } from "@/features/coinflip/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 import { commafy } from "@/utils/commafy";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
+import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
+import { twMerge } from "tailwind-merge";
 const SPRITE_SHEETS = {
   GOLD_TO_WHITE: "/assets/v2/coinflip/gold_to_white_512.webp",
   WHITE_TO_GOLD: "/assets/v2/coinflip/white_to_gold_512.webp",
@@ -94,8 +95,8 @@ const UserCard = ({
             </div>
           </div>
 
-          <div className="mt-2 flex w-full items-center justify-evenly">
-            <span className="text-sm font-medium capitalize text-white">
+          <div className="flex items-center w-full mt-2 justify-evenly">
+            <span className="text-sm font-medium text-white capitalize">
               {user.displayName.length > 7
                 ? `${user.displayName.slice(0, 7)}...`
                 : user.displayName}
@@ -113,7 +114,7 @@ const UserCard = ({
         <Button>Call Bot</Button>
       ) : (
         <>
-          <span className="text-xs font-bold uppercase text-white">Join</span>
+          <span className="text-xs font-bold text-white uppercase">Join</span>
 
           <div className="mt-[10px] flex items-center rounded-[4px] border border-gray-17 bg-gradient-to-b from-[#0A0A0A] to-dark-main p-1">
             <Icons.Coin className="size-4" />
@@ -141,6 +142,9 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   const [animationStartTime, setAnimationStartTime] = useState<number | null>(
     null,
   );
+
+  const [ended, setEnded] = useState(false);
+
   const creatorUser = coinflip.users.find(
     (user) => user.id === coinflip.createdBy,
   );
@@ -202,7 +206,6 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         }
       }
     };
-    console.log(coinflip.result);
 
     loadSpriteFromCache();
   }, [coinflip.result]);
@@ -228,62 +231,96 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       getServerTime() / 1000 - (coinflip.timestampCreatedAt || 0) < 4,
   );
 
+  const [updatePlay, setUpdatePlay] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const shouldUpdatePlay =
+        coinflip.state !== ECoinflipState.PREPARING &&
+        coinflip.publicSeed &&
+        coinflip.timestampCreatedAt &&
+        getServerTime() / 1000 - coinflip.timestampCreatedAt < 3.5 &&
+        getServerTime() / 1000 - coinflip.timestampCreatedAt > 3;
+
+      if (shouldUpdatePlay) {
+        setUpdatePlay(true);
+        clearInterval(interval);
+      }
+    }, 100);
+
+    return () => clearInterval(interval);
+  }, [coinflip.state, coinflip.publicSeed, coinflip.timestampCreatedAt, getServerTime]);
+
   const isEnded = Boolean(
     coinflip.timestampCreatedAt &&
+      !isPlaying &&
       getServerTime() / 1000 - coinflip.timestampCreatedAt > 4,
   );
 
-  // useEffect(() => {
-  //   console.log(isPlaying, currentFrame);
-  // }, [isPlaying, currentFrame]);
-
   return (
     <div className="relative flex h-[200px] justify-center">
-      <div className="relative flex size-full max-h-[500px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
-        {showSnow && (
-          <Image
-            src="/assets/v2/xmas/snow_top_sm.webp"
-            alt="snow"
-            width={90}
-            height={30}
-            className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-          />
-        )}
+      {/* <div className="absolute flex items-center justify-center bg-red-400 size-full rounded-xl"> */}
+      <div className="flex flex-col items-center justify-center size-full ">
+        <div className={twMerge("size-full", updatePlay && `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-white" : "coinflip-card-wrapper"}`)} >
+          <div className="flex items-center justify-center text-xs coinflip-card-content">
+            <div className="relative flex size-full max-h-[500px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
+              {showSnow && (
+                <Image
+                  src="/assets/v2/xmas/snow_top_sm.webp"
+                  alt="snow"
+                  width={90}
+                  height={30}
+                  className="absolute z-50 -translate-x-1/2 pointer-events-none -top-2 left-1/2"
+                />
+              )}
 
-        <div
-          className={`relative flex size-full items-center justify-between rounded-xl`}
-          style={{ filter: `blur(${blurIntensity}px)` }}
-        >
-          <UserCard
-            coinflip={coinflip}
-            side={creatorUser.side}
-            user={creatorUser}
-          />
+              <div
+                className={`relative flex size-full items-center justify-between rounded-xl`}
+                style={{ filter: `blur(${blurIntensity}px)` }}
+              >
+                <UserCard
+                  coinflip={coinflip}
+                  side={creatorUser.side}
+                  user={creatorUser}
+                />
 
-          <div className="h-3/4 w-px bg-gray-light"></div>
+                <div className="w-px h-3/4 bg-gray-light"></div>
 
-          <UserCard
-            coinflip={coinflip}
-            side={
-              creatorUser.side === ECoinflipSide.YELLOW
-                ? ECoinflipSide.WHITE
-                : ECoinflipSide.YELLOW
-            }
-            user={otherUser}
-          />
-        </div>
+                <UserCard
+                  coinflip={coinflip}
+                  side={
+                    creatorUser.side === ECoinflipSide.YELLOW
+                      ? ECoinflipSide.WHITE
+                      : ECoinflipSide.YELLOW
+                  }
+                  user={otherUser}
+                />
+              </div>
 
-        {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
-          <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
-            <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
-              <span>Awaiting EOS block:</span>
-              <span>{coinflip.eosBlockId}</span>
+              {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
+                <div className="absolute z-10 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-md left-1/2 top-1/2 size-full bg-dark-secondary/60">
+                  <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
+                    <span>Awaiting EOS block:</span>
+                    <span>{coinflip.eosBlockId}</span>
+                  </div>
+                </div>
+              )}
+
+              {isEnded && (
+                <Image
+                  src={`${coinflip.result === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
+                  alt="white"
+                  className="absolute z-50 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2"
+                  width={64}
+                  height={64}
+                />
+              )}
             </div>
           </div>
-        )}
-
-        {isPlaying && (
-          <div className="absolute left-1/2 top-1/2 z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+        </div>
+      </div>
+      {isPlaying && (
+          <div className="absolute z-50 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 size-full">
             <SpriteSheetAnimation
               frameDuration={34}
               height={256}
@@ -298,18 +335,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
             />
           </div>
         )}
-
-        {isEnded && (
-          <Image
-            src={`${coinflip.result === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
-            alt="white"
-            className="absolute left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2"
-            width={64}
-            height={64}
-          />
-        )}
-      </div>
-      {/* <div className="absolute flex items-center justify-center size-full rounded-xl"></div> */}
+      {/* </div> */}
     </div>
   );
 };
