@@ -44,7 +44,7 @@ const RouletteInfoModal = () => {
       className="md:max-w-[550px]" // Reduced from 650px
       disableXButton
     >
-      <div className="mx-auto w-full space-y-4 bg-gray-main p-4">
+      <div className="mx-auto w-full space-y-4 bg-gray-main p-3">
         {/* Description & Features */}
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-gray-t">
@@ -70,16 +70,16 @@ const RouletteInfoModal = () => {
           {gameInfo.multipliers.map((mult, index) => (
             <div
               key={index}
-              className="rounded-md border border-gray-b bg-dark-secondary p-3 text-center"
+              className="rounded-md border border-gray-b bg-dark-secondary p-2 text-center"
             >
-              <p className="mb-1 text-xs text-gray-t">{mult.name}</p>
+              <p className="mb-1 text-sm text-gray-t">{mult.name}</p>
               <p className="text-l text-gold-main">{mult.value}</p>
             </div>
           ))}
         </div>
 
         {/* Rules */}
-        <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
+        <div className="rounded-md border border-gray-b bg-dark-secondary p-2">
           <h4 className="mb-3 text-sm  text-gold-main">Game Rules</h4>
           <div className="space-y-2">
             {gameInfo.rules.map((rule, index) => (
