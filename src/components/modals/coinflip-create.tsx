@@ -29,10 +29,10 @@ const CoinflipCreate = () => {
       title={
         <div className="text-lg font-bold text-white">Create Coinflip</div>
       }
-      className="size-full !max-w-[540px] !p-6"
+      className="size-full !max-w-[540px] !p-3"
     >
-      <div className="mt-6 w-full">
-        <div className="mb-6 h-px w-full bg-gradient-to-r from-gray-light to-transparent"></div>
+      <div className="w-full">
+        <div className="mb-3 h-px w-full bg-gradient-to-r from-gray-light to-transparent"></div>
 
         <BetInput
           type="inside-label"
@@ -43,7 +43,7 @@ const CoinflipCreate = () => {
           inputClassName="w-3/4"
         />
       </div>
-      <div className="mt-[18px] flex h-[141px] w-full justify-between rounded-xl border border-gray-17 bg-dark-secondary p-3">
+      <div className="mt-3 flex h-[141px] w-full justify-between rounded-xl border border-gray-17 bg-dark-secondary p-3">
         <div
           className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""} bg-gradient-to-b from-[#0A0A0A] to-dark-main`}
           onClick={() => setSide(ECoinflipSide.YELLOW)}
@@ -74,7 +74,7 @@ const CoinflipCreate = () => {
       <div className="flex w-full justify-center align-middle">
         <Button
           // onClick={placeBet}
-          variant={isSiteLoading ? "skeleton" : "default"}
+          variant={isSiteLoading ? "skeleton" : "gold"}
           onClick={() => {
             placeBet();
             closeModal();
