@@ -1,18 +1,16 @@
 "use client";
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 import {
   EKYCLevel,
   EKYCStatus,
   PROFILE_QUERY_KEYS,
 } from "@/features/profile/constants";
-import { useQuery } from "@tanstack/react-query";
 import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { XIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { Icons } from "@/constants/icons";
@@ -7,7 +8,6 @@ import { useNotificationContext } from "@/contexts/NotificationContext/Notificat
 
 import { NotificationCard } from "./notification-card";
 import { Button } from "./ui/button";
-import { XIcon } from "lucide-react";
 
 const NotificationCenter = () => {
   const { notifications, tabVisible, setTabVisible, setPage } =

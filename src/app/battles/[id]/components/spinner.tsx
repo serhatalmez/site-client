@@ -7,6 +7,7 @@ import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
+import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICase,
@@ -23,7 +24,6 @@ import { SpinnerHighlight } from "./spinner-highlight";
 import { SpinnerItem } from "./spinner-item";
 import { SpinnerSelector } from "./spinner-selector";
 import { SpinnerUserDetails } from "./spinner-user-details";
-import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 
 // Constants moved to top level
 const CONSTANTS = {

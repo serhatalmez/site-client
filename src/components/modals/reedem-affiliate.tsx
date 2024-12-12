@@ -58,7 +58,7 @@ const RedeemAffiliate = () => {
       <div className="flex flex-col">
         <Image
           src="/assets/v2/affiliates/coin-bg.png"
-          className="absolute right-0 top-0 z-0 size-full object-cover pointer-events-none"
+          className="pointer-events-none absolute right-0 top-0 z-0 size-full object-cover"
           alt="Coin Background"
           width={1000}
           height={1000}

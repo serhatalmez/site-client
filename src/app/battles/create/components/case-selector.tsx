@@ -174,11 +174,7 @@ const CaseSelector = () => {
       <div className="flex w-full flex-col items-center">
         <div className="mt-2 flex w-full gap-4 px-4">
           <div className="flex w-1/2 flex-col gap-1 md:w-full">
-            <Label
-              htmlFor="search"
-              variant="private"
-              className="w-fit text-white"
-            >
+            <Label htmlFor="search" className="w-fit text-white">
               Search
             </Label>
             <Input

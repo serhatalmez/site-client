@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { OtherEntries } from "@/app/leaderboard/components/other-entries";
 import { TopThree } from "@/app/leaderboard/components/top-three";
@@ -15,7 +16,6 @@ import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
 
 import LeaderboardTimer from "./leaderboard-timer";
-import { useShallow } from "zustand/react/shallow";
 
 const LeaderBoard = () => {
   const {

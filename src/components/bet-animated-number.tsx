@@ -1,5 +1,3 @@
-import { commafy } from "@/utils/commafy";
-
 import AnimatedNumber from "./animated-number";
 
 const BetAnimatedNumber = ({ value }: BetAnimatedNumberProps) => {

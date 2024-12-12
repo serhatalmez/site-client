@@ -1,14 +1,12 @@
 "use client";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
+import { LoadingWrapper } from "@/components/loading-wrapper";
 import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getStatistics } from "@/features/profile/domain";
+import type { IStatisticsResponse } from "@/features/profile/types";
 import { commafy } from "@/utils/commafy";
-import { LoadingWrapper } from "@/components/loading-wrapper";
-
-import { IStatisticsResponse } from "@/features/profile/types";
 
 interface IStatsConfig {
   label: string;
@@ -56,8 +54,8 @@ const OverviewStatistics = () => {
         </div>
       </div>
       <div className="h-px w-full bg-gray-17" />
-      <div className="flex w-full items-center justify-center min-h-44">
-        <LoadingWrapper loading={isFetching} className="size-full relative">
+      <div className="flex min-h-44 w-full items-center justify-center">
+        <LoadingWrapper loading={isFetching} className="relative size-full">
           {statsConfig !== null && (
             <div className="grid size-full grid-cols-2 gap-4 lg:grid-cols-3">
               {statsConfig.map((statistic, index) => (

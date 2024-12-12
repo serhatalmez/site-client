@@ -1,6 +1,7 @@
 "use client";
 import { Checkbox } from "@headlessui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
+import { useMutation } from "@tanstack/react-query";
 import { UserCircle } from "lucide-react";
 import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -8,8 +9,8 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { useModalStore } from "@/features/modal/store";
 import { EModalType } from "@/features/modal/types";
-import { useMutation } from "@tanstack/react-query";
 import { acceptTerms } from "@/features/profile/domain";
+
 import { Button } from "../ui/button";
 
 const Visitor = () => {
@@ -95,7 +96,6 @@ const Visitor = () => {
           <Button
             disabled={!agreedToTermsCheck || !confirmedAge}
             className="w-full"
-            variant={"primary"}
             onClick={() => mutate()}
           >
             Continue

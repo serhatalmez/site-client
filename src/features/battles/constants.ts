@@ -125,11 +125,11 @@ const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
 export {
   BattleModeIcons,
   BattleModeTexts,
+  BattlePlayerIsOnRight,
+  BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
+  BattleSlots,
   EBattleMode,
   EBattlePlayerMode,
-  BattleSlots,
   SORT_OPTIONS,
-  BattlePlayerIsOnTop,
-  BattlePlayerIsOnRight,
 };

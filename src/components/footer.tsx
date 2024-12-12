@@ -5,7 +5,7 @@ import React from "react";
 function Footer() {
   return (
     <div className="relative flex min-h-72 w-full items-center justify-center bg-gradient-to-b from-[#0A0A0A] to-[#080808] py-4">
-      <div className="flex h-auto min-h-24 main-padding w-full items-center justify-center text-white/60">
+      <div className="main-padding flex h-auto min-h-24 w-full items-center justify-center text-white/60">
         <div className="flex w-full flex-col gap-12 lg:flex-row lg:gap-0">
           <div className="font-sm flex flex-col justify-between gap-2 lg:w-[1000px]">
             <Image

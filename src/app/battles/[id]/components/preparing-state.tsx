@@ -1,10 +1,10 @@
+import { useMutation } from "@tanstack/react-query";
+
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { callBot, joinBattle } from "@/features/battles/domain";
 import type { IBattleUser } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
-import { useMutation } from "@tanstack/react-query";
-import { useMemo } from "react";
 
 interface PreparingStateProps {
   id?: string;

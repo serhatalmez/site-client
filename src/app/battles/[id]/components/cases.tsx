@@ -1,6 +1,7 @@
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
+
 import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";

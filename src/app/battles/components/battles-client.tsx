@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 import { LoadingWrapper } from "@/components/loading-wrapper";
 import { Button } from "@/components/ui/button";
@@ -13,15 +13,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { socket } from "@/config/socket";
 import { Icons } from "@/constants/icons";
 import { BATTLES_QUERY_KEYS, SORT_OPTIONS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
 import type { ICaseBattle, SortOption } from "@/features/battles/types";
+import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
 
 import { BattlesList } from "./battles-list";
-import { useSocket } from "@/hooks/useSocket";
 
 interface BattlesClientProps {
   initialData: APIResponse<ICaseBattle[]>;

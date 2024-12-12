@@ -1,4 +1,4 @@
-import { IBattleUser } from "@/features/battles/types";
+import type { IBattleUser } from "@/features/battles/types";
 
 const calculateTotalWon = (user: IBattleUser) => {
   return user.drops.reduce((acc, drop) => {

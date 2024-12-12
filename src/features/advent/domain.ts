@@ -1,6 +1,7 @@
 import { api } from "@/config/api";
-import type { IGameTransaction } from "@/contexts/ProfileContext/types";
 import type { APIResponse } from "@/types/api";
+
+import type { IGameTransaction } from "../profile/types";
 
 const getAdventData = async () => {
   return (

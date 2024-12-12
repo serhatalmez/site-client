@@ -1,14 +1,14 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef } from "@tanstack/react-table";
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
-import { IGameTransaction } from "@/features/profile/types";
+import type { IGameTransaction } from "@/features/profile/types";
 import { commafy } from "@/utils/commafy";
 
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";

@@ -1,9 +1,9 @@
 import { twMerge } from "tailwind-merge";
 
+import type { EBattlePlayerMode } from "@/features/battles/constants";
 import {
   BattlePlayerIsOnRight,
   BattlePlayerIsOnTop,
-  EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { IBattleUser } from "@/features/battles/types";
 

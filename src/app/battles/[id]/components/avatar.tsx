@@ -1,14 +1,13 @@
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import React from "react";
+import { twMerge } from "tailwind-merge";
 
-import Loader from "@/app/battles/components/loader";
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
 import type { IBattleUser } from "@/features/battles/types";
 import { XpToLevel } from "@/utils/xp-to-level";
-import { Loader2 } from "lucide-react";
-import { twMerge } from "tailwind-merge";
 
 const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
   totalWon = totalWon || 0;
@@ -44,12 +43,12 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
               height={48}
             />
           ) : (
-            <div className="relative size-10 flex items-center justify-center rounded-md overflow-hidden border border-gray-b">
-              <Loader2 className="size-4 text-white/40 animate-spin" />
+            <div className="relative flex size-10 items-center justify-center overflow-hidden rounded-md border border-gray-b">
+              <Loader2 className="size-4 animate-spin text-white/40" />
             </div>
           )}
         </div>
-        <div className="flex flex-col ml-auto">
+        <div className="ml-auto flex flex-col">
           <div
             className={twMerge(
               "flex items-center justify-center gap-1.5",

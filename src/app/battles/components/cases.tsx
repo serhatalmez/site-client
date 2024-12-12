@@ -2,14 +2,10 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
-import { getPriceColor } from "@/utils/price-to-color";
-
-import ItemCard from "./item-card";
-import { useModal } from "@/hooks/useModal";
 import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);

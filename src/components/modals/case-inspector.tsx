@@ -5,7 +5,6 @@ import React from "react";
 
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
-import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
 import type { ICaseSkin } from "@/features/battles/types";
 import { useModal } from "@/hooks/useModal";
@@ -39,7 +38,7 @@ const CaseInspector = () => {
     >
       {isOpen && data && (
         <div className=" max-h-[520px] ">
-          <div className="grid grid-cols-case-items gap-4 mb-4 p-4">
+          <div className="mb-4 grid grid-cols-case-items gap-4 p-4">
             {sortedSkins?.map((item: ICaseSkin, index: number) => {
               item.color = getPriceColor(item.price, data.content?.skins);
 

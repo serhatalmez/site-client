@@ -7,6 +7,7 @@ import { twMerge } from "tailwind-merge";
 import AnimatedNumber from "@/components/animated-number";
 import { Icons } from "@/constants/icons";
 import type { ICaseSkin } from "@/features/battles/types";
+
 import { ItemName } from "./item-name";
 
 interface ItemCardProps {
@@ -41,13 +42,13 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
                 className="text-white"
               />
             </span>
-            <span className="flex items-center gap-1 text-white text-sm">
+            <span className="flex items-center gap-1 text-sm text-white">
               <Icons.Coin className="size-3" />
               <AnimatedNumber value={item.price} />
             </span>
           </div>
 
-          <div className="relative z-10 flex w-[70px] items-center justify-center mr-4">
+          <div className="relative z-10 mr-4 flex w-[70px] items-center justify-center">
             <Image
               src={item.imageUrl ? item.imageUrl : ""}
               alt="item"

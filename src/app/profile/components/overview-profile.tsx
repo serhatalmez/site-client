@@ -64,7 +64,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
       <div className="flex w-full items-center gap-8">
         <div className="flex h-12 flex-col justify-between gap-1">
           <div className="text-sm text-white/50">Level</div>
-          <div className="h-10 items-center flex">
+          <div className="flex h-10 items-center">
             <LevelArea
               level={me.currentLevel.Level}
               rank={me.currentLevel.Tier}
@@ -77,7 +77,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
         </div>
         <div className="flex h-12 flex-col justify-between gap-1">
           <div className="text-sm text-white/50">Rank</div>
-          <div className="h-10 items-center flex">
+          <div className="flex h-10 items-center">
             <div className="flex items-center gap-1.5">
               <Image
                 src={`/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
@@ -105,7 +105,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
               XP Breakdown
             </span>
           </div>
-          <div className="h-10 items-center flex">
+          <div className="flex h-10 items-center">
             <div className="h-2 w-full rounded-md bg-white/20">
               <div
                 className="h-full rounded-md bg-gold-main transition-all"

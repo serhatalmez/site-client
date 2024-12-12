@@ -6,7 +6,6 @@ import React, { useEffect, useReducer, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/components/item-card";
-import Spinner from "@/app/battles/components/spinner";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
@@ -358,7 +357,7 @@ const OpenRewardCase = () => {
         <div className="flex flex-1 flex-col overflow-y-auto">
           {state.crate && (
             <div className="z-10 flex w-full items-center justify-center bg-black/20 p-2 sm:p-4">
-              <Spinner
+              {/* <Spinner
                 type="normal"
                 state={state.spinnerState}
                 seat={0}
@@ -372,7 +371,7 @@ const OpenRewardCase = () => {
                   timeUntilNextRound: 0,
                 }}
                 playSound={playSound}
-              />
+              /> */}
             </div>
           )}
           <span className="block p-3 text-center text-sm text-gray-300 sm:p-4 sm:text-base">

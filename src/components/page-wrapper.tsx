@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { settings } from "@/utils/settings";
+
 import Footer from "./footer";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
@@ -28,7 +29,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
           alt="xmas-bg"
         />
       )}
-      <div className="app-h flex items-center flex-col">{children}</div>
+      <div className="app-h flex flex-col items-center">{children}</div>
       <Footer />
     </motion.div>
   );

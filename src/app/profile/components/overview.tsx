@@ -4,7 +4,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 
-import OverviewConnectAccounts from "./overview-connect-accounts";
 import OverviewProfile from "./overview-profile";
 import OverviewSettings from "./overview-settings";
 import OverviewStatistics from "./overview-statistics";

@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { Button } from "./ui/button";
 
@@ -16,15 +16,7 @@ interface TabsProps {
 const Tabs = ({ tabs, defaultIndex = 0 }: TabsProps) => {
   const [selectedTab, setSelectedTab] = useState(tabs[defaultIndex].name);
   const [direction, setDirection] = useState(0);
-  const [position, setPosition] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const index = tabs.findIndex((tab) => tab.name === selectedTab);
-    const buttonWidth = containerRef.current?.children[index].clientWidth ?? 0;
-    const gap = 10; // gap-2 = 0.5rem = 8px
-    setPosition(index * (buttonWidth + gap));
-  }, [selectedTab, tabs]);
 
   const handleTabChange = (tabName: string, index: number) => {
     const currentIndex = tabs.findIndex((tab) => tab.name === selectedTab);

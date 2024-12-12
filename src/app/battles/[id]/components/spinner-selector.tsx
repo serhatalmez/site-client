@@ -1,10 +1,8 @@
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
-import {
-  BattlePlayerIsOnTop,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
+import type { EBattlePlayerMode } from "@/features/battles/constants";
+import { BattlePlayerIsOnTop } from "@/features/battles/constants";
 
 interface SpinnerSelectorProps {
   isEnded?: boolean;

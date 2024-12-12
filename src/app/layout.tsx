@@ -13,6 +13,7 @@ import { ChatTipModal } from "@/components/modals/chat-tip";
 import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
+import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
@@ -24,8 +25,6 @@ import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext"
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
-
-import { PageWrapper } from "@/components/page-wrapper";
 
 const aeonik = localFont({
   src: [
@@ -92,7 +91,7 @@ export default function RootLayout({
                         <AppSidebar />
                         <Visitor />
 
-                        <main className="relative flex size-full flex-col overflow-x-hidden h-screen hide-scrollbar">
+                        <main className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden">
                           <div className="sticky top-0 z-[100] flex w-full justify-center border-b border-gray-secondary bg-gray-main">
                             <KYCInfo />
                             <Header />

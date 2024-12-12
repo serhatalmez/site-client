@@ -167,7 +167,7 @@ const Event = () => {
                       >
                         <CustomAccordionTrigger>{title}</CustomAccordionTrigger>
                         <AccordionContent className="bg-gray-05 px-4 py-3 text-gray-300">
-                          {description}
+                          {description as string}
                         </AccordionContent>
                       </AccordionItem>
                     ),

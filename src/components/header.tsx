@@ -232,7 +232,7 @@ const Header = () => {
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
                 <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
                   <Icons.Coin />
-                  <span className="ml-1.5 mr-3 text-[16px] text-white font-semibold">
+                  <span className="ml-1.5 mr-3 text-[16px] font-semibold text-white">
                     {commafy(me.wallet?.balance)}
                   </span>
                   <Button

@@ -1,23 +1,23 @@
 "use client";
 
 import { useAnimate, useMotionValue } from "framer-motion";
-import React, { useEffect, useMemo } from "react";
+import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
-import {
+import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
+import type {
   IBattleUser,
   ICase,
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+
 import { useCurrentRoundItems } from "../../hooks/useCurrentRoundItems";
-import { TieBreaker } from "./tie-breaker";
-import { SpinnerSeparator } from "./game-seperator";
-import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 import { AnimatedGameOverlay } from "./game-overlay";
+import { SpinnerSeparator } from "./game-seperator";
 import { SpinnerGrid } from "./spinner-grid";
 
 type GameProps = {

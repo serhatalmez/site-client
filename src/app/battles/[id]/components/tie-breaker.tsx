@@ -22,13 +22,13 @@ export const TieBreaker: React.FC<TieBreakerProps> = ({
       ref={scope}
       style={{ x: tieBreakerX }}
     >
-      {users?.map((user, index) => (
+      {/* {users?.map((user, index) => (
         <TieBreakerTile
           key={`tie-breaker-tile-${index}`}
           user={user}
           index={index}
         />
-      ))}
+      ))} */}
     </motion.div>
   </div>
 );

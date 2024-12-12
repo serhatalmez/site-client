@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
+import { EBattlePlayerMode } from "@/features/battles/constants";
 import type { IBattleUser } from "@/features/battles/types";
-import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 
 interface SpinnerHighlightProps {
   user?: IBattleUser;

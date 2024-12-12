@@ -1,3 +1,4 @@
+import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -12,7 +13,6 @@ import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
 import { Cases } from "./cases";
-import { ChevronLeft, XIcon } from "lucide-react";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
@@ -45,7 +45,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </Button>
         </Link>
         <div className="flex flex-col items-end justify-center max-md:visible md:hidden">
-          <span className="flex items-center justify-end text-end gap-1">
+          <span className="flex items-center justify-end gap-1 text-end">
             <Icons.Coin className="size-4" />
             <span className="text-white">{commafy(battle?.joinCost)}</span>
           </span>
@@ -71,7 +71,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           currentRound={currentRound}
           selector={false}
         />
-        <Box className="text-thin px-4 text-white text-sm">
+        <Box className="text-thin px-4 text-sm text-white">
           {currentRound + 1}/{totalRounds}
         </Box>
       </div>

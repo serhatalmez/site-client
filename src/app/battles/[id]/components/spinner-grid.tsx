@@ -1,15 +1,15 @@
-import React, { useMemo } from "react";
+import React from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
+
 import Spinner from "@/app/battles/[id]/components/spinner";
+import { useAppStore } from "@/features/app/store";
+import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
-  ICase,
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
-import { useAppStore } from "@/features/app/store";
-import { useShallow } from "zustand/react/shallow";
-import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 
 interface SpinnerGridProps {
   battle: ICaseBattle;

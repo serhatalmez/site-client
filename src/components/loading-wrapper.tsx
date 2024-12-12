@@ -1,8 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
 import type { ReactNode } from "react";
+
 import { Loader } from "./loader";
-import { twMerge } from "tailwind-merge";
 
 const LoadingWrapper = ({
   loading,

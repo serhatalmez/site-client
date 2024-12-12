@@ -50,11 +50,11 @@ interface IStatisticsResponse {
 }
 
 export type {
-  IKYCStatusResponse,
-  IGameTransaction,
-  IGameTransactionResponse,
   ICashierTransaction,
   ICashierTransactionResponse,
-  ITransactionTableProps,
+  IGameTransaction,
+  IGameTransactionResponse,
+  IKYCStatusResponse,
   IStatisticsResponse,
+  ITransactionTableProps,
 };
