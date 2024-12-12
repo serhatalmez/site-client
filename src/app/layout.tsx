@@ -26,8 +26,7 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
-import { PageWrapper } from "@/components/page-wrapper";
-import Footer from "@/components/footer";
+import { PageWrapper } from "./page-wrapper";
 
 const aeonik = localFont({
   src: [
@@ -100,8 +99,8 @@ export default function RootLayout({
                               <KYCInfo />
                               <Header />
                             </div>
-                            <div className="hide-scrollbar scroll-fix mt-[60px] w-full overflow-y-auto overflow-x-hidden">
-                              <div className="flex w-full flex-col items-center">
+                            <div className=" mt-[60px] w-full">
+                              <div className="hide-scrollbar scroll-fix flex w-full flex-col items-center overflow-y-auto overflow-x-hidden">
                                 <Suspense
                                   fallback={
                                     <div className="app-h flex size-full animate-spin items-center justify-center">
@@ -111,7 +110,6 @@ export default function RootLayout({
                                 >
                                   <PageWrapper>{children}</PageWrapper>
                                 </Suspense>
-                                <Footer />
                               </div>
                             </div>
                             <Toaster />

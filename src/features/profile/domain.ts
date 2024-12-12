@@ -1,16 +1,31 @@
 import { api } from "@/config/api";
+import type { IStatistics } from "@/contexts/ProfileContext/types";
+import type { EKYCLevel } from "@/features/profile/constants";
 import type {
   ICashierTransactionResponse,
   IGameTransactionResponse,
-  IStatistics,
-} from "@/contexts/ProfileContext/types";
-import type { EKYCLevel } from "@/features/profile/constants";
+  IKYCStatus,
+} from "@/features/profile/types";
 import type { APIResponse } from "@/types/api";
 
 import type { IKYCInfo } from "../user/types";
-import type { IKYCStatus } from "./types";
 
-const getGameTransactions = async (page: number, pageSize: number) => {
+// const getGameTransactions = async (page: number, pageSize: number) => {
+//   return (
+//     await api.get<APIResponse<IGameTransactionResponse>>(
+// "/user/transactions/games" +
+//   `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
+//     )
+//   ).data;
+// };
+
+const getGameTransactions = async ({
+  page,
+  pageSize,
+}: {
+  page: number;
+  pageSize: number;
+}) => {
   return (
     await api.get<APIResponse<IGameTransactionResponse>>(
       "/user/transactions/games" +
@@ -19,11 +34,20 @@ const getGameTransactions = async (page: number, pageSize: number) => {
   ).data;
 };
 
-const getCashierTransactions = async (page: number, pageSize: number) => {
+const getCashierTransactions = async ({
+  page,
+  pageSize,
+}: {
+  page: number;
+  pageSize: number;
+}) => {
   return (
-    await api.get<APIResponse<ICashierTransactionResponse>>(
-      "/user/transactions/cashier" +
-        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
+    await api.post<APIResponse<ICashierTransactionResponse>>(
+      "/user/transactions/cashier",
+      {
+        page,
+        pageSize,
+      },
     )
   ).data;
 };
