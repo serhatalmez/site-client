@@ -21,7 +21,6 @@ const RouletteInfoModal = () => {
     rules: [
       "Minimum bet: 0.10 coins. Maximum bet varies by bet type",
       "Roulette wheel with numbers 0-36",
-      "Winning bets are paid out based on the odds of the bet type",
     ],
     multipliers: [
       { name: "Black", value: "2x" },
@@ -36,14 +35,16 @@ const RouletteInfoModal = () => {
       onClose={closeModal}
       title={
         <div className="flex items-center gap-3">
-          <div className="rounded-md bg-gold-main p-2">
-            <Info className="size-5 text-dark-main" />
+          <div className="rounded-md p-1">
+            <Info className="size-5 text-gold-main" />
           </div>
-          <h3 className="text-lg font-bold text-white-b">{gameInfo.title}</h3>
+          <h3 className="text-lg text-white-b">{gameInfo.title}</h3>
         </div>
       }
+      className="md:max-w-[550px]" // Reduced from 650px
+      disableXButton
     >
-      <div className="space-y-2 bg-gray-main p-4">
+      <div className="mx-auto w-full space-y-4 bg-gray-main p-3">
         {/* Description & Features */}
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-gray-t">
@@ -51,11 +52,11 @@ const RouletteInfoModal = () => {
           </p>
 
           {/* Features */}
-          <div className="grid grid-cols-1 gap-2 pt-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {gameInfo.features.map((feature, index) => (
               <div
                 key={index}
-                className="flex items-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2"
+                className="flex items-center justify-center gap-2 rounded-md border border-gray-b bg-dark-secondary px-3 py-1.5"
               >
                 <feature.icon className="size-4 text-gold-main" />
                 <span className="text-xs text-white-b">{feature.text}</span>
@@ -65,23 +66,21 @@ const RouletteInfoModal = () => {
         </div>
 
         {/* Multipliers */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-2">
           {gameInfo.multipliers.map((mult, index) => (
             <div
               key={index}
-              className="rounded-md border border-gray-b bg-dark-secondary p-4 text-center"
+              className="rounded-md border border-gray-b bg-dark-secondary p-2 text-center"
             >
-              <p className="mb-1 text-xs text-gray-t">{mult.name}</p>
-              <p className="text-lg font-bold text-gold-main">{mult.value}</p>
+              <p className="mb-1 text-sm text-gray-t">{mult.name}</p>
+              <p className="text-l text-gold-main">{mult.value}</p>
             </div>
           ))}
         </div>
 
         {/* Rules */}
-        <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
-          <h4 className="mb-3 text-sm font-medium text-gold-main">
-            Game Rules
-          </h4>
+        <div className="rounded-md border border-gray-b bg-dark-secondary p-2">
+          <h4 className="mb-3 text-sm  text-gold-main">Game Rules</h4>
           <div className="space-y-2">
             {gameInfo.rules.map((rule, index) => (
               <div
