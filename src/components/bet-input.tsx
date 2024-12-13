@@ -81,11 +81,11 @@ const BetInput = ({
                 <input
                   type="number"
                   className={twMerge(
-                    "font-semibold text-gold-main placeholder:font-normal placeholder:text-gold-main/50",
+                    "font-semibold text-white placeholder:font-normal placeholder:text-white/60",
                     inputClassName && inputClassName,
                   )}
                   onChange={handleInput}
-                  placeholder="Enter bet amount..."
+                  placeholder="10.00"
                   value={betAmount > 0 ? betAmount : ""}
                   ref={inputRef}
                 />

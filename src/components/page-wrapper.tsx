@@ -29,7 +29,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
           alt="xmas-bg"
         />
       )}
-      <div className="app-h flex flex-col items-center">{children}</div>
+      <div className="app-h flex flex-col items-center py-4">{children}</div>
       <Footer />
     </motion.div>
   );

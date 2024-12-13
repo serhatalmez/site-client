@@ -169,7 +169,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           {message.type === EMessageType.USER && message.user && (
             <>
               <span className="mr-1 text-xs font-bold tracking-wider text-white">
-                {message.user.displayName.toUpperCase()}
+                {message.user?.displayName?.toUpperCase()}
               </span>
               <LevelArea
                 level={message.user.currentLevel.Level}

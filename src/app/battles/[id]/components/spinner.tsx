@@ -302,8 +302,8 @@ const Spinner: React.FC<SpinnerProps> = ({
                 currentTile={currentTile}
                 winningItem={winningItem}
                 winningTile={CONSTANTS.WINNING_TILE}
-                transitionGold={transitionGold}
                 activateItems={CONSTANTS.ACTIVE_ITEMS}
+                transitionGold={transitionGold}
                 currentCase={currentCase}
                 seat={seat}
               />

@@ -2,6 +2,9 @@ import { twMerge } from "tailwind-merge";
 
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 
+import { GoldenSpinItem } from "./gold-spin-item";
+import { SpinItem } from "./spin-item";
+
 // SpinnerItem.tsx
 interface SpinnerItemProps {
   item: ICaseSkin;
@@ -36,7 +39,7 @@ export const SpinnerItem = ({
           "relative flex items-center justify-center",
       )}
     >
-      {/* {item.id === -1 ? (
+      {item.id === -1 ? (
         <GoldenSpinItem
           index={index}
           winningTile={winningTile}
@@ -45,7 +48,7 @@ export const SpinnerItem = ({
           activateItems={activateItems}
         />
       ) : (
-        <RegularSpinItem
+        <SpinItem
           item={item}
           index={index}
           currentTile={currentTile}
@@ -55,7 +58,7 @@ export const SpinnerItem = ({
           currentCase={currentCase}
           seat={seat}
         />
-      )} */}
+      )}
     </div>
   );
 };

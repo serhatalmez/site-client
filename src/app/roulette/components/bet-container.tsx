@@ -55,9 +55,13 @@ const BetContainer = () => {
   const getBetsWithColor = (color: ERouletteColors) => {
     const bets = round.bets[color];
 
+    // sorting by is user owner of the bet and after that it should be based on the amount
     return Object.keys(bets)
       .map((key) => bets[key])
-      .sort((a, b) => b.amount - a.amount);
+      .sort((a, b) => {
+        if (a.id === me?.id) return -1;
+        return b.amount - a.amount;
+      });
   };
 
   const getTextColorForColor = (color: ERouletteColors) => {
@@ -112,8 +116,7 @@ const BetContainer = () => {
                 )}
 
                 <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
-                  {/* Left section - Icon and Place Bet text */}
-                  <div className="flex w-[33%] items-center gap-4 pl-[13px] text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
+                  <div className="flex  items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
                     <Image
                       width={32}
                       height={32}
@@ -130,10 +133,9 @@ const BetContainer = () => {
                     </span>
                   </div>
 
-                  {/* Right section - Win text */}
                   <div
                     className={twMerge(
-                      "w-[33%] pr-[13px] text-right text-base font-bold max-md:mt-2 max-md:w-auto max-md:pr-0 max-md:text-center max-md:font-normal",
+                      "text-right text-base max-md:w-auto max-md:pr-0 max-md:text-center",
                       getTextColorForColor(color),
                     )}
                   >

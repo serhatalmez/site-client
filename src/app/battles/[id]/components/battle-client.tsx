@@ -57,7 +57,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     if (!battle?.users) return 0;
 
     return battle?.users[0].drops.length - 1 || 0;
-  }, [battle, battle?.users]);
+  }, [battle]);
 
   const currentCase = useMemo(() => {
     return battle?.cases[currentRound - 1] || null;
@@ -168,7 +168,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   if (!battle) return null;
 
   return (
-    <div className="main-padding relative flex size-full flex-col items-center gap-4">
+    <div className="main-padding relative flex size-full flex-col items-center gap-4 pb-8 pt-4">
       <BattleHeader
         battle={battle}
         isEnded={isEnded}

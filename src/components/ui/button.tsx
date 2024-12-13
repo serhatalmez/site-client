@@ -23,7 +23,7 @@ const buttonVariants = cva(
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",
         black:
-          "border-2 border-gray-b bg-dark-secondary text-white transition-shadow",
+          "border-2 border-white/80 bg-dark-secondary text-white transition-shadow",
         skeleton:
           "!animate-pulse !border-none !bg-skeleton-gray text-skeleton-gray !shadow-none",
       },

@@ -82,7 +82,7 @@ module.exports = {
         deposit: "inset 0px -3px 0px 0px #51d600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
         "deposit-reverse": "inset 0px 0px 0px 0px #51d600",
-        "black-card": "0px 5px 0px 0px #161616",
+        "black-card": "0px 5px 0px 0px #706f6f",
         "red-card": "0px 5px 0px 0px #B8B8B8",
         "gold-card": "0px 5px 0px 0px #C7900A",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
@@ -93,9 +93,10 @@ module.exports = {
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
-          "linear-gradient(90deg, #0A0A0A 0%, transparent 100%)",
+          "linear-gradient(90deg, #060606 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
+        "dark-card": "linear-gradient(180deg, #0D0D0D 0%, #141414 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
         "gold-stripe-announcement":

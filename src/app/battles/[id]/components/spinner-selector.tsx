@@ -24,7 +24,7 @@ export const SpinnerSelector = ({
       className={
         playerMode
           ? twMerge(
-              "absolute z-40 h-[50px] self-center max-md:h-8 max-md:!-top-2.5 max-md:rotate-180",
+              "absolute z-10 h-[50px] self-center max-md:h-8 max-md:!-top-2.5 max-md:rotate-180",
               BattlePlayerIsOnTop[playerMode][seat] === true
                 ? "-top-2.5 rotate-180"
                 : "md:-bottom-2.5",

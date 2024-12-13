@@ -43,6 +43,7 @@ const Header = () => {
                 key={`entry-${index}`}
                 entry={entry}
                 index={index}
+                active={index === shownHistory.length - 1}
               />
             );
           })}

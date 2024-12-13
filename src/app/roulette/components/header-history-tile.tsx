@@ -11,9 +11,11 @@ import { settings } from "@/utils/settings";
 export default function HeaderHistoryTile({
   entry,
   index,
+  active,
 }: {
   entry: number;
   index: number;
+  active: boolean;
 }) {
   const { isMobile } = useAppStore(
     useShallow((state) => ({ isMobile: state.isMobile })),
@@ -27,7 +29,7 @@ export default function HeaderHistoryTile({
 
   const rollToBgColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "bg-white-card border";
-    if (roll >= 8 && roll <= 14) return "bg-dark-card border !border-gray-main";
+    if (roll >= 8 && roll <= 14) return "bg-dark-card border !border-white/80";
     return "bg-gold-card border border border-gold-main";
   };
 
@@ -40,7 +42,7 @@ export default function HeaderHistoryTile({
       className={twMerge(
         "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
         rollToBgColor(entry),
-        index === history.length - 1 && "brightness-[0.9]",
+        active && "brightness-[0.9]",
       )}
     >
       <Image
