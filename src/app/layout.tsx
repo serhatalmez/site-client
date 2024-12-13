@@ -54,16 +54,38 @@ const aeonik = localFont({
 export const metadata: Metadata = {
   title: {
     template: "%s | CSGOLD",
-    default: "CSGOLD",
+    default: "CSGOLD - Premium Gaming & Trading Platform",
   },
-  description: "The most rewarding and transparent skins site.",
+  description:
+    "Experience the future of CS gaming at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted gaming community.",
+  keywords:
+    "CSGOLD, CS skins, gaming platform, provably fair, instant withdrawals, trading platform, CS rewards, trusted gaming",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://csgold.gg",
     siteName: "CSGOLD",
-    title: "CSGOLD",
-    description: "The most rewarding and transparent skins site.",
+    title: "CSGOLD - Premium Gaming & Trading Platform",
+    description:
+      "Experience the future of CS gaming at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join our trusted gaming community today.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CSGOLD - Premium Gaming & Trading Platform",
+    description:
+      "Experience the future of CS gaming at CSGOLD. Provably fair games, instant withdrawals, and the most rewarding bonuses await.",
+    creator: "@CSGOLD",
+  },
+  alternates: {
+    canonical: "https://csgold.gg",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 

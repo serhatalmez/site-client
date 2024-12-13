@@ -39,18 +39,38 @@ const ProfileTabs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Profile",
-  description: "Manage and view your CSGOLD profile.",
+  title: "My Gaming Profile | CSGOLD Dashboard",
+  description:
+    "Access your CSGOLD gaming profile. View your stats, manage your inventory, track your battle history, and customize your experience. Secure profile management for CSGOLD players.",
+  keywords:
+    "CSGOLD profile, gaming stats, player dashboard, battle history, inventory management",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://csgold.gg/profile",
     siteName: "CSGOLD",
-    title: "Profile",
-    description: "Manage and view your CSGOLD profile.",
+    title: "My Gaming Profile | CSGOLD Dashboard",
+    description:
+      "Access your personal CSGOLD dashboard. View stats, manage inventory, and track your gaming journey. Your complete gaming profile in one secure place.",
+  },
+  twitter: {
+    card: "summary",
+    title: "My Gaming Profile | CSGOLD Dashboard",
+    description:
+      "Access your personal CSGOLD dashboard. View stats, manage inventory, and track your gaming journey.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+  alternates: {
+    canonical: "https://csgold.gg/profile",
   },
 };
-
 const ProfilePage = () => {
   return (
     <div className="relative flex size-full items-center justify-center py-4">
