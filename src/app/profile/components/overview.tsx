@@ -4,6 +4,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 
+import OverviewConnectAccounts from "./overview-connect-accounts";
 import OverviewProfile from "./overview-profile";
 import OverviewSettings from "./overview-settings";
 import OverviewStatistics from "./overview-statistics";
@@ -22,7 +23,7 @@ const Overview = () => {
         <div className="flex flex-col gap-4">
           <OverviewProfile me={me} />
           <OverviewStatistics />
-          {/* <OverviewConnectAccounts /> */}
+          <OverviewConnectAccounts />
           <OverviewSettings me={me} volume={volume} />
         </div>
       )}

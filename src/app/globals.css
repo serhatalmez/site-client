@@ -72,6 +72,55 @@ body {
   }
 }
 
+@layer utilities {
+  .coinflip-card-wrapper, .coinflip-card-wrapper-white {
+    @apply relative overflow-hidden rounded-xl ;
+  }
+
+  /* Gradient */
+  .coinflip-card-wrapper::before, .coinflip-card-wrapper-white::before {
+    background: conic-gradient(
+      #f5ba3d 0deg,
+      transparent 80deg
+    );
+
+    @apply absolute left-[-25%] top-[-75%] h-[250%] w-[150%] animate-border-spin content-[''] opacity-0;
+  }
+
+  .coinflip-card-wrapper::after, .coinflip-card-wrapper-white::after {
+    background: conic-gradient(
+      transparent 0deg,
+      transparent 280deg,
+      #f5ba3d 359deg,
+      transparent 360deg
+    );
+
+    @apply absolute left-[-25%] top-[-75%] h-[250%] w-[150%] animate-border-spin-reverse content-[''] opacity-0 -z-10;
+  }
+
+  .coinflip-card-wrapper-white::after {
+    background: conic-gradient(
+      transparent 0deg,
+      transparent 280deg,
+      #fff 359deg,
+      transparent 360deg
+    ) !important;
+  }
+
+  .coinflip-card-wrapper-white::before {
+    background: conic-gradient(
+      #fff 0deg,
+      transparent 80deg
+    ) !important;
+  }
+
+  /* Body */
+  .coinflip-card-content {
+    @apply absolute left-[1px] top-[1px] h-[calc(100%-2px)] w-[calc(100%-2px)] rounded-2xl ;
+  }
+}
+
+
 @keyframes stripes {
   0% {
     background-position: 0 0;
