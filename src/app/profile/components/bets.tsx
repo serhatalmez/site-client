@@ -86,7 +86,9 @@ const columns: ColumnDef<IBetsData>[] = [
           <Icons.Coin />
         </span>
         <span
-          className={row.original.profit < 0 ? "text-white" : "text-green-500"}
+          className={
+            row.original.profit < 0 ? "text-white" : STATUS_COLORS.COMPLETED
+          }
         >
           {row.original.profit > 0 ? "+" : ""}
           {commafy(row.original.profit)}

@@ -18,8 +18,13 @@ const getGameTransactions = async (
   sortFields: SortingState,
 ) => {
   const sortColumn = sortFields[0]?.id || "createdAt";
-  const sortOrder = sortFields[0]?.desc ? "desc" : "asc";
-
+  const sortOrder =
+    sortFields[0]?.desc === undefined
+      ? "desc"
+      : sortFields[0].desc
+        ? "desc"
+        : "asc";
+  console.log(sortColumn, sortOrder);
   return (
     await api.get<APIResponse<IGameTransactionResponse>>(
       "/user/transactions/games" +
