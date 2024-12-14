@@ -3,8 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { ChatBattles } from "@/components/app-chat-battles";
 // import { Button } from "@/components/Button";
+import { ChatBattles } from "@/components/app-chat-battles";
 import { LevelArea } from "@/components/level-area";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -14,9 +14,6 @@ import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
-
-import { ChatUserWon } from "./app-chat-user-won";
-import { ChatRainMessage } from "./app-rain-message";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -32,7 +29,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const [tipAmount, setTipAmount] = useState<number>(0);
   const { onTipUser } = useChatContext();
 
-  const isCurrentUser = message.user?.id === currentUserId;
+  const isCurrentUser =
+    message.type === EMessageType.USER && message.user?.id === currentUserId;
 
   const handleUserClick = (e: React.MouseEvent) => {
     if (isCurrentUser) return;
@@ -67,33 +65,19 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
     // dispatch(tipUser({ userId: user.id, amount }));
     // setTipAmount("");
     // setIsTipOpen(false
-    onTipUser(tipAmount, message.user.id);
-    setIsTipOpen(false);
+    if (message.type === EMessageType.USER) {
+      onTipUser(tipAmount, message.user.id);
+      setIsTipOpen(false);
+    }
   };
 
   const allowedEmojis = emojis.map((emoji) => emoji.key);
 
   const parseMessageWithEmojis = (message: IChatMessage) => {
-    const content = message.message || "";
-    const parts = content.split(/(:\w+:)/g);
-    if (message.type === EMessageType.RAIN) {
-      return (
-        <ChatRainMessage
-          participants={message.additionalData[0].participants || 0}
-          prize={message.additionalData[0].prize || 0}
-        />
-      );
-    }
+    const content =
+      (message.type === EMessageType.USER && message.message) || "";
 
-    if (message.type === EMessageType.USER_WON) {
-      return (
-        <ChatUserWon
-          user={message.user}
-          game={message.additionalData[0].game || ""}
-          prize={message.additionalData[0].prize || 0}
-        />
-      );
-    }
+    const parts = content.split(/(:\w+:)/g);
 
     return parts.map((part, index) => {
       const match = part.match(/:(\w+):/);
@@ -139,11 +123,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
         message.type === EMessageType.SYSTEM &&
           "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement px-4 text-sm",
         message.type === EMessageType.RAIN && "!p-0",
-        message.type === EMessageType.USER_WON && "!p-0",
+        message.type === EMessageType.BIG_WIN && "!p-0",
       )}
       onClick={handleUserClick}
     >
       <div className="relative grow">
+        {/* Why do we need this separated? */}
         <div className="flex items-center gap-2 text-xs">
           {message.type !== EMessageType.USER ? (
             <span className="text-4xl text-red-500">
@@ -166,7 +151,9 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               )}
             />
           )}
-          {message.type === EMessageType.USER && message.user && (
+
+          {/* If user message, render normally */}
+          {message.type === EMessageType.USER && (
             <>
               <span className="mr-1 text-xs font-bold tracking-wider text-white">
                 {message.user?.displayName?.toUpperCase()}
@@ -180,29 +167,18 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             </>
           )}
         </div>
-        {message.type === EMessageType.SYSTEM ? (
-          <div className="gold-stripe flex min-h-[50px] flex-col gap-1 px-2 pt-2">
-            <span className="font-bold uppercase text-white/40">
-              Announcement
-            </span>
-            <div className="flex flex-wrap gap-x-2 break-words">
-              {parseMessageWithEmojis(message)}
-            </div>
+        <div
+          className={twMerge(
+            "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
+            message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
+            message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
+          )}
+        >
+          <div className="w-full whitespace-pre-wrap break-words">
+            {parseMessageWithEmojis(message)}
           </div>
-        ) : (
-          <div
-            className={twMerge(
-              "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
-              message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
-              message.type === EMessageType.USER_WON &&
-                "!p-0 !w-full !max-w-full",
-            )}
-          >
-            <div className="w-full whitespace-pre-wrap break-words">
-              {parseMessageWithEmojis(message)}
-            </div>
-          </div>
-        )}
+        </div>
+
         {isExpanded && message.type === EMessageType.USER && (
           <motion.div className="absolute -bottom-24 left-0 z-10 flex h-24 w-full flex-col items-start gap-1 rounded-md border border-gray-main bg-gray-main p-2">
             {["Block", "Tip"].map((option) => (
@@ -216,10 +192,11 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             ))}
           </motion.div>
         )}
+
         <Modal
           isOpen={isTipOpen}
           onClose={() => setIsTipOpen(false)}
-          title={`Tip: ${message.user?.displayName}`}
+          title={`Tip: ${message.type === EMessageType.USER && message.user.displayName}`}
           className="!max-w-[512px]"
         >
           <div className="flex w-full flex-col gap-4 p-4">
@@ -239,6 +216,35 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             </Button>
           </div>
         </Modal>
+
+        {/* If system message forward to system message component or in place */}
+        {message.type === EMessageType.SYSTEM &&
+          message.additionalData.type === "SYSTEM" && (
+            <div className="gold-stripe flex min-h-[50px] flex-col gap-1 px-2 pt-2">
+              <span className="font-bold uppercase text-white/40">
+                Announcement
+              </span>
+              <div className="flex flex-wrap gap-x-2 break-words">
+                {parseMessageWithEmojis(message)}
+              </div>
+            </div>
+          )}
+
+        {message.type === EMessageType.RAIN &&
+          message.additionalData.type === "RAIN" &&
+          (message.additionalData.tip ? (
+            // Rain was tipped by somebody
+            <div>Rain tipped by {message.additionalData.user.displayName}</div>
+          ) : (
+            // Display end of rain component
+            <div>Rain ended: {message.additionalData.participants}</div>
+          ))}
+
+        {message.type === EMessageType.BIG_WIN &&
+          message.additionalData.type === "BIG_WIN" && <div>Big win</div>}
+
+        {message.type === EMessageType.BIG_GAME &&
+          message.additionalData.type === "BIG_GAME" && <div>Big game</div>}
       </div>
     </div>
   );

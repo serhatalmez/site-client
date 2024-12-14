@@ -1,3 +1,4 @@
+import type { NotificationType } from "@/contexts/NotificationContext/types";
 import type { IMinUser } from "@/features/user/types";
 
 enum EChatRoom {
@@ -11,25 +12,70 @@ enum EMessageType {
   USER = "USER",
   SYSTEM = "SYSTEM",
   RAIN = "RAIN",
-  USER_WON = "USER_WON",
+  BIG_WIN = "BIG_WIN",
+  BIG_GAME = "BIG_GAME",
 }
 
-interface IChatMessage {
+type IChatMessage = {
   id: string;
-  user: IMinUser;
   type: EMessageType;
   room: EChatRoom;
-  message: string;
   createdAt: string;
-  additionalData: AdditionalData[];
-}
+} & (
+  | {
+      type: EMessageType.USER;
+      user: IMinUser;
+      message: string;
+    }
+  | {
+      type:
+        | EMessageType.SYSTEM
+        | EMessageType.RAIN
+        | EMessageType.BIG_WIN
+        | EMessageType.BIG_GAME;
+      additionalData: MessageAdditionalData;
+    }
+);
 
-interface AdditionalData {
-  participants?: number;
-  prize?: number;
-  game?: string;
-  userId?: string;
-}
+type GameType = "ROULETTE" | "CASE_BATTLES" | "COINFLIP" | "PLINKO" | "CASES";
+
+type MessageAdditionalData =
+  | {
+      type: "SYSTEM";
+      notificationType: NotificationType;
+      message: string;
+    }
+  | ({
+      type: "RAIN";
+      tip: boolean;
+    } & (
+      | {
+          tip: true;
+          user: IMinUser;
+          amount: number;
+        }
+      | {
+          tip: false;
+          participants: number;
+          prize: number;
+        }
+    ))
+  | {
+      type: "BIG_WIN";
+      game: {
+        id?: number | string;
+        type: GameType;
+        caseName?: string;
+      };
+      users: IMinUser[];
+      prize: number;
+    }
+  | {
+      type: "BIG_GAME";
+      id?: number | string;
+      gameType: GameType;
+      user: IMinUser;
+    };
 
 export { EChatRoom, EMessageType };
 
