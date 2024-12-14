@@ -183,6 +183,9 @@ const formatRankWinningItem = (item: SoloCase["items"][0]): ICaseSkin => {
 
 const OpenRewardCase = () => {
   const getCaseImage = () => {
+    if (!data || !data[EModalType.OPEN_REWARD_CASE])
+      return ASSETS.DEFAULT_IMAGE;
+
     const rankData = data[EModalType.OPEN_REWARD_CASE]?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
   };
@@ -203,7 +206,7 @@ const OpenRewardCase = () => {
   });
 
   useEffect(() => {
-    if (!data[EModalType.OPEN_REWARD_CASE]) return;
+    if (!data || !data[EModalType.OPEN_REWARD_CASE]) return;
 
     dispatch({ type: "RESET_STATE" });
 
@@ -255,6 +258,8 @@ const OpenRewardCase = () => {
       dispatch({ type: "SET_LOADING", payload: false });
     }
   };
+
+  if (!data || !data[EModalType.OPEN_REWARD_CASE]) return null;
 
   const openRakebackCase = async () => {
     if (!state.crate || state.isLoading) return;

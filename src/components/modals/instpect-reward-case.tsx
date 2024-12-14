@@ -36,6 +36,8 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
 const InspectRewardCard = () => {
   const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
 
+  if (!data || !data[EModalType.INSPECT_REWARD_CASE]) return null;
+
   const getCaseImage = () => {
     const rankData = data[EModalType.INSPECT_REWARD_CASE]?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;

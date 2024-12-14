@@ -182,14 +182,20 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
   return (
     <div className="main-padding relative flex size-full flex-col items-center gap-4 pb-8 pt-4">
-      <BattleHeader
-        battle={battle}
-        isEnded={isEnded}
-        currentRound={currentRound}
-        totalRounds={totalRounds}
-      />
+      <div
+        className={twMerge(
+          "w-full flex items-center justify-between gap-2 flex-col bg-gray-main px-4 py-2 rounded-md border-gray-b",
+        )}
+      >
+        <BattleHeader
+          battle={battle}
+          isEnded={isEnded}
+          currentRound={currentRound}
+          totalRounds={totalRounds}
+        />
 
-      <BattleSubHeader currentCase={currentCase} battle={battle} />
+        <BattleSubHeader currentCase={currentCase} battle={battle} />
+      </div>
 
       <Game
         users={battle.users}

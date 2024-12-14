@@ -19,15 +19,15 @@ type BattleState = "PREPARING" | "FINISHED" | "PLAYING";
 const States: Record<BattleState, { label: string; color: string }> = {
   PREPARING: {
     label: "Preparing",
-    color: "text-white/40 text-glow-white/40",
+    color: "text-white/40",
   },
   FINISHED: {
     label: "Finished",
-    color: "text-white/40 text-glow-white/40",
+    color: "text-white/40",
   },
   PLAYING: {
     label: "Playing",
-    color: "text-white text-glow-white",
+    color: "text-white/40",
   },
 } as const;
 
@@ -38,7 +38,7 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
   const state = States[battle.state as BattleState];
 
   return (
-    <div className="flex h-16 w-full items-center justify-between rounded-md border-gray-b bg-dark-secondary px-4 text-white">
+    <div className="flex w-full items-center justify-between pt-4 text-white">
       <div className="text-sm font-thin">
         {BattlePlayerModeTexts[battle.playerMode]}
       </div>
@@ -68,9 +68,7 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
             </span>
           </motion.div>
         ) : (
-          <div
-            className={twMerge("text-lg font-semibold", States.PLAYING.color)}
-          >
+          <div className={twMerge("text-lg", States.PLAYING.color)}>
             {state.label}
           </div>
         )}

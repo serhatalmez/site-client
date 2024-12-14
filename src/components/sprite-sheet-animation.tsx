@@ -27,14 +27,14 @@ const SpriteSheetAnimation = ({
 }: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animationFrameId = useRef<number | null>(null);
-  
+
   useEffect(() => {
     const image = new Image();
     image.src = location;
-    
+
     const canvas = canvasRef.current;
     if (!canvas) return;
-    
+
     const ctx = canvas.getContext("2d", {
       // Enable image smoothing options
       alpha: true,
@@ -51,7 +51,7 @@ const SpriteSheetAnimation = ({
 
     const handleImageLoad = () => {
       isImageLoaded = true;
-      
+
       // Calculate frame dimensions
       const frameWidth = image.width / columns;
       const frameHeight = image.height / rows;
@@ -60,11 +60,11 @@ const SpriteSheetAnimation = ({
       const dpr = window.devicePixelRatio || 1;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
-      
+
       // Scale canvas CSS dimensions
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      
+
       // Scale context according to device pixel ratio
       ctx.scale(dpr, dpr);
 
@@ -75,10 +75,10 @@ const SpriteSheetAnimation = ({
         const col = (currentFrame - 1) % columns;
 
         ctx.clearRect(0, 0, width, height);
-        
+
         // Use crisp edges for pixel art, or remove for smooth scaling
         ctx.imageSmoothingEnabled = false; // Comment this line for smooth scaling
-        
+
         ctx.drawImage(
           image,
           col * frameWidth,
@@ -112,7 +112,7 @@ const SpriteSheetAnimation = ({
         }
 
         animationFrameId.current = requestAnimationFrame(() =>
-          setTimeout(drawFrame, frameDuration)
+          setTimeout(drawFrame, frameDuration),
         );
       };
 

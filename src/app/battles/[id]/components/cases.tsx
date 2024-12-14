@@ -13,9 +13,9 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
   let cumulativeIndex = 0;
 
   return (
-    <div className="relative flex h-24 w-[50rem] gap-0.5">
+    <div className="relative flex h-16 w-[210px] gap-0.5">
       {selector && <div className="selector" />}
-      <div className="relative flex w-[354px] items-center overflow-hidden">
+      <div className="relative flex h-16 w-[calc(4.5rem*3)]  items-center overflow-hidden">
         <div
           className="absolute flex gap-2 transition-all duration-300"
           style={{
@@ -38,7 +38,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 return (
                   <div
                     className={twMerge(
-                      "relative flex size-20 items-center justify-center overflow-hidden rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
+                      "relative flex size-16 items-center justify-center overflow-hidden rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
                       isActive && "border-gold-main",
                     )}
                     key={`case-${index.toString()}-${subIndex.toString()}`}

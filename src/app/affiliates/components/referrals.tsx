@@ -35,6 +35,7 @@ const Referrals = () => {
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}
+        onSortingChange={() => {}}
       />
     </div>
   );

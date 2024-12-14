@@ -24,7 +24,7 @@ const getGameTransactions = async (
       : sortFields[0].desc
         ? "desc"
         : "asc";
-  console.log(sortColumn, sortOrder);
+
   return (
     await api.get<APIResponse<IGameTransactionResponse>>(
       "/user/transactions/games" +

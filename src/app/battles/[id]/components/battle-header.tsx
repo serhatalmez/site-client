@@ -3,10 +3,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
+import { useIsMobile } from "@/features/app/hooks/useMobile";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -29,6 +29,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.INFO_BATTLE);
+  const isMobile = useIsMobile();
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -37,7 +38,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="grid w-full grid-cols-battle-header max-md:grid-cols-2 max-md:gap-2">
+    <div className="relative flex min-h-16 w-full justify-between">
       <div className="left flex items-center max-md:justify-between">
         <Link href="/battles/">
           <Button size={"icon"} variant="secondary">
@@ -55,13 +56,14 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 
       <div
         className={twMerge(
-          "flex items-center gap-4 max-md:hidden",
+          "flex items-center justify-center gap-4 max-md:hidden",
           isEnded && "opacity-25",
+          !isMobile && "absolute inset-x-0 top-1/2 transform -translate-y-1/2",
         )}
       >
         <div className="flex flex-col items-end justify-center">
           <span className="flex items-center justify-end gap-1 text-end">
-            <Icons.Coin className="size-5" />
+            <Icons.Coin className="size-4" />
             <span className="text-white">{commafy(battle?.joinCost)}</span>
           </span>
           <span className="text-xs font-thin text-white/50">Join cost</span>
@@ -71,9 +73,9 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           currentRound={currentRound}
           selector={false}
         />
-        <Box className="text-thin px-4 text-sm text-white">
+        <div className="text-thin text-sm text-white">
           {currentRound + 1}/{totalRounds}
-        </Box>
+        </div>
       </div>
 
       <div className="flex items-center justify-end gap-4">
