@@ -12,16 +12,6 @@ import type { ICashierTransaction } from "@/features/profile/types";
 
 // Strong typing for transaction status
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
-type TransactionWay = "INCOMING" | "OUTGOING";
-
-interface IDisplayedTransaction {
-  id: number;
-  type: string;
-  way: TransactionWay;
-  amount: number | null;
-  status: TransactionStatus;
-  time: string;
-}
 
 const STATUS_COLORS: Record<TransactionStatus, string> = {
   COMPLETED: "text-green-500",
@@ -48,7 +38,7 @@ const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
   </span>
 );
 
-const columns: ColumnDef<IDisplayedTransaction>[] = [
+const columns: ColumnDef<ICashierTransaction>[] = [
   {
     accessorKey: "id",
     header: "ID",
@@ -77,6 +67,9 @@ const columns: ColumnDef<IDisplayedTransaction>[] = [
     ),
   },
   {
+    cell: ({ row }) => (
+      <span>{formatTransactionTime(row.getValue("time"))}</span>
+    ),
     accessorKey: "time",
     header: "Time",
   },
@@ -104,21 +97,6 @@ const Transactions = () => {
     queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
     queryFn: () => getCashierTransactions(page, pageSize),
   });
-
-  const transactions = React.useMemo(() => {
-    if (!data?.data.transactions) return [];
-
-    return data.data.transactions.map(
-      (transaction: ICashierTransaction): IDisplayedTransaction => ({
-        id: transaction.id,
-        type: transaction.type,
-        way: transaction.way,
-        amount: transaction.amount ?? null,
-        status: transaction.status as TransactionStatus,
-        time: formatTransactionTime(transaction.createdAt),
-      }),
-    );
-  }, [data]);
 
   return (
     <DataTable

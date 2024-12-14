@@ -159,9 +159,7 @@ const LeaderBoard = () => {
               <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
                   <Button onClick={handleShowTicketInfo}>Raffle Info</Button>
-                  <div className="absolute -right-4 -top-3 z-10">
-                    <Icons.snowball className="size-6" />
-                  </div>
+                  <div className="absolute -right-4 -top-3 z-10"></div>
                 </div>
                 <LeaderboardTimer
                   endDate={leaderboardEndDate}
@@ -184,7 +182,7 @@ const LeaderBoard = () => {
                             Snowballs Claimed
                           </p>
                           <p className="flex items-center gap-2 font-bold text-white">
-                            <Icons.snowball /> {ticketInfo.tickets}
+                            {ticketInfo.tickets}
                           </p>
                         </div>
                       </div>

@@ -24,6 +24,7 @@ const LogoArea = () => {
         alt="CSGOLD.bet"
         width={164}
         height={32}
+        priority
       />
     </div>
   );

@@ -265,7 +265,7 @@ const TopThreeRaffle = () => {
                     <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
                       <div className="flex items-center gap-1.5">
                         <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
-                          <Icons.snowball /> SnowBalls
+                          SnowBalls
                         </span>
                         <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                         <div className="flex items-center gap-2">

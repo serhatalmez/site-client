@@ -1,7 +1,7 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import React, { useMemo } from "react";
+import React from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
@@ -92,7 +92,7 @@ const columns: ColumnDef<IGameTransaction>[] = [
   {
     cell: ({ row }) => (
       <span className="text-white/60">
-        {timeFormatter(row.original.createdAt)}
+        {formatTransactionTime(row.original.createdAt)}
       </span>
     ),
     header: "Time",
@@ -101,9 +101,14 @@ const columns: ColumnDef<IGameTransaction>[] = [
   },
 ];
 
-const timeFormatter = (time: number) => {
-  const date = new Date(time);
-  return date.toLocaleString();
+const formatTransactionTime = (time: number): string => {
+  return new Date(time).toLocaleString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 };
 
 const Bets: React.FC = () => {

@@ -49,8 +49,7 @@ import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
-import sidebar from "../assets/icons/sidebar.svg";
-import snowball from "../assets/icons/snowball.svg";
+import sidebar from "../assets/icons/sidebar.svg";;
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
@@ -70,7 +69,6 @@ const Icons = {
   CoinsDollar: coinsdollar,
   TicketYellow: ticketYellow,
   Unlocked: unlocked,
-  snowball: snowball,
   SantaHat: santa_hat,
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
