@@ -3,7 +3,11 @@ import {
   DoubleArrowLeftIcon,
   DoubleArrowRightIcon,
 } from "@radix-ui/react-icons";
-import type { ColumnDef, PaginationState } from "@tanstack/react-table";
+import type {
+  ColumnDef,
+  PaginationState,
+  SortingState,
+} from "@tanstack/react-table";
 import {
   flexRender,
   getCoreRowModel,
@@ -41,6 +45,8 @@ interface DataTableProps<TData, TValue> {
   isLoading?: boolean;
   onCurrentPageChange: (page: number) => void;
   onPageSizeChange: (pageSize: number) => void;
+  onSortingChange: (sortFields: SortingState) => void;
+  sortFields?: SortingState;
 }
 
 export function DataTable<TData, TValue>({
@@ -52,7 +58,9 @@ export function DataTable<TData, TValue>({
   pageSize,
   onCurrentPageChange,
   onPageSizeChange,
+  onSortingChange,
   isLoading = false,
+  sortFields = [], // Default value for sortFields
 }: DataTableProps<TData, TValue>) {
   const setPageSize = onPageSizeChange;
   const setCurrentPage = onCurrentPageChange;
@@ -78,35 +86,61 @@ export function DataTable<TData, TValue>({
     setPageSize(pagination.pageSize);
   };
 
+  const handleSortingChange = (
+    updaterOrValue: SortingState | ((old: SortingState) => SortingState),
+  ) => {
+    const newSortingState =
+      typeof updaterOrValue === "function"
+        ? updaterOrValue(sortFields)
+        : updaterOrValue;
+
+    onSortingChange(newSortingState);
+  };
+
   const table = useReactTable({
     data,
     columns,
     pageCount: pageCount,
     state: {
       pagination: paginationState,
+      sorting: sortFields, // Add sorting state
     },
     onPaginationChange: handlePaginationChange,
+    onSortingChange: handleSortingChange, // Add sorting change handler
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
     manualPagination: true,
-    manualFiltering: true,
+    manualSorting: true, // Enable manual sorting
   });
 
   return (
     <div className="w-full space-y-4 text-white">
-      <ScrollArea className="h-[calc(80vh-220px)] rounded-md border border-gray-secondary bg-dark-secondary md:h-[calc(90dvh-240px)]">
+      <ScrollArea className="border-gray-secondary bg-dark-secondary h-[calc(80vh-220px)] rounded-md border md:h-[calc(90dvh-240px)]">
         <Table className="relative">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
                   <TableHead key={header.id}>
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
+                    {header.isPlaceholder ? null : (
+                      <div
+                        {...{
+                          className: header.column.getCanSort()
+                            ? "cursor-pointer select-none"
+                            : "",
+                          onClick: header.column.getToggleSortingHandler(),
+                        }}
+                      >
+                        {flexRender(
                           header.column.columnDef.header,
                           header.getContext(),
                         )}
+                        {{
+                          asc: " ↑",
+                          desc: " ↓",
+                        }[header.column.getIsSorted() as string] ?? null}
+                      </div>
+                    )}
                   </TableHead>
                 ))}
               </TableRow>
@@ -144,9 +178,9 @@ export function DataTable<TData, TValue>({
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      <div className="flex flex-col items-center justify-end gap-2 space-x-2 rounded-md border border-gray-secondary bg-dark-secondary p-4 sm:flex-row">
+      <div className="border-gray-secondary bg-dark-secondary flex flex-col items-center justify-end gap-2 space-x-2 rounded-md border p-4 sm:flex-row">
         <div className="flex w-full items-center justify-between">
-          <div className="flex-1 text-sm text-muted-foreground">
+          <div className="text-muted-foreground flex-1 text-sm">
             {totalItems > 0 ? (
               <>
                 Showing{" "}

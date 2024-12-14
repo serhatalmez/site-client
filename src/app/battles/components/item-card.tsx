@@ -38,7 +38,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               <ItemName
                 breakLine
                 useShortWear
-                name={item.name}
+                name={item.name || ""}
                 className="text-white"
               />
             </span>

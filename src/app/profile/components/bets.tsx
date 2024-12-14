@@ -1,7 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import type { ColumnDef } from "@tanstack/react-table";
-import { CheckIcon, XCircle } from "lucide-react";
+import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React, { useMemo } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
@@ -14,29 +13,10 @@ import { commafy } from "@/utils/commafy";
 
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
 
-const STATUSES: Record<
-  TransactionStatus,
-  {
-    text: string;
-    className: string;
-    icon: React.FC;
-  }
-> = {
-  COMPLETED: {
-    text: "Completed",
-    className: "text-green-500",
-    icon: CheckIcon,
-  },
-  PENDING: {
-    text: "Pending",
-    className: "text-white/40",
-    icon: Icons.Clock,
-  },
-  FAILED: {
-    text: "Failed",
-    className: "text-red-500",
-    icon: XCircle,
-  },
+const STATUS_COLORS: Record<TransactionStatus, string> = {
+  COMPLETED: "text-green-500",
+  PENDING: "text-yellow-500",
+  FAILED: "text-red-500",
 } as const;
 
 type IBetsData = {
@@ -82,18 +62,23 @@ const columns: ColumnDef<IBetsData>[] = [
       </div>
     ),
     header: "Bet",
+    accessorKey: "amount", // Add accessorKey for sorting
+    enableSorting: true, // Enable sorting
   },
   {
     cell: ({ row }) => (
       <span
-        className={row.original.profit > 0 ? "text-green-500" : "text-red-500"}
+        className={
+          STATUS_COLORS[row.original.result as TransactionStatus] || ""
+        }
       >
-        {row.original.profit > 0 ? "Win" : "Lose"}
+        {row.original.result
+          .toLowerCase()
+          .replace(/\b\w/g, (char) => char.toUpperCase())}
       </span>
     ),
     header: "Result",
   },
-
   {
     cell: ({ row }) => (
       <div className="flex items-center gap-1.5">
@@ -102,7 +87,7 @@ const columns: ColumnDef<IBetsData>[] = [
         </span>
         <span
           className={
-            row.original.profit < 0 ? "text-white/40" : "text-green-500"
+            row.original.profit < 0 ? "text-white" : STATUS_COLORS.COMPLETED
           }
         >
           {row.original.profit > 0 ? "+" : ""}
@@ -111,17 +96,8 @@ const columns: ColumnDef<IBetsData>[] = [
       </div>
     ),
     header: "Profit",
-  },
-  {
-    cell: ({ row }) => {
-      const status = STATUSES[row.original.result as TransactionStatus];
-      return (
-        <span className={status.className}>
-          <status.icon />
-        </span>
-      );
-    },
-    header: "Status",
+    accessorKey: "profit", // Add accessorKey for sorting
+    enableSorting: true, // Enable sorting
   },
   {
     cell: ({ row }) => <span>{row.original.createdAt}</span>,
@@ -137,12 +113,12 @@ const timeFormatter = (time: string) => {
 const Bets: React.FC = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
+  const [sortFields, setSortFields] = React.useState<SortingState>([]); // Add sorting state
 
   const { data, isFetching: loading } = useQuery({
-    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize],
-    queryFn: () => getGameTransactions(page, pageSize),
+    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize, sortFields],
+    queryFn: () => getGameTransactions(page, pageSize, sortFields),
   });
-
   const gameTransactions = useMemo(() => {
     return (
       data?.data.transactions.map((transaction: IGameTransaction) => ({
@@ -159,6 +135,10 @@ const Bets: React.FC = () => {
     );
   }, [data]);
 
+  const onSortingChange = (newSortFields: SortingState) => {
+    setSortFields(newSortFields);
+  };
+
   return (
     <div className="size-full">
       <DataTable
@@ -171,6 +151,8 @@ const Bets: React.FC = () => {
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}
+        onSortingChange={onSortingChange}
+        sortFields={sortFields}
       />
     </div>
   );

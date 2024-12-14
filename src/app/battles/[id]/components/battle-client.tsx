@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { useServerTime } from "@/features/app/hooks/useServerTime";
 // Types and constants
 import {
   BATTLES_QUERY_KEYS,
@@ -33,7 +34,7 @@ interface BattleProps {
 
 export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   const queryClient = useQueryClient();
-  // const getServerTime = useServerTime();
+  const getServerTime = useServerTime();
 
   // Query hook for battle data
   const {
@@ -53,11 +54,23 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
-  const currentRound = useMemo(() => {
-    if (!battle?.users) return 0;
+  // calculate current round based on server time and battle start time
 
-    return battle?.users[0].drops.length - 1 || 0;
-  }, [battle]);
+  const currentRound = useMemo(() => {
+    if (!battle) return 0;
+    if (!battle.timestampCreatedAt) return totalRounds;
+
+    const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
+
+    if (elapsedTime < 0) return 0;
+
+    return Math.min(
+      Math.floor(
+        elapsedTime / (ANIMATION_CONSTANTS.SPIN_DURATION * totalRounds),
+      ),
+      totalRounds,
+    );
+  }, [battle, getServerTime, totalRounds]);
 
   const currentCase = useMemo(() => {
     return battle?.cases[currentRound - 1] || null;
@@ -120,7 +133,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   useSocket({
     event: "game:battles:update",
     handler: (updatedBattle: ICaseBattle) => {
-      console.log("updatedBattle", updatedBattle);
       queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
         data: updatedBattle,
         success: true,

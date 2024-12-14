@@ -87,7 +87,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
     <div
       className={cn(
         "relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2",
-        battle.state === "FINISHED" && "opacity-50",
+        battle.state === "FINISHED" && "brightness-80",
       )}
     >
       {/* Users */}

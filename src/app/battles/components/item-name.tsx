@@ -89,6 +89,7 @@ const extractComponents = (str: string): ItemComponents => {
     components.weaponName = parts[0]
       .replace("StatTrak™", "")
       .replace("Souvenir", "")
+      .replace("★", "")
       .trim();
 
     const wearMatch = parts[1].match(/\((.*?)\)/);
@@ -130,7 +131,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
         className,
       )}
     >
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 text-xs">
         {components.isKnife && <span className="text-[#FFD700]">★</span>}
         {components.isStatTrak && (
           <span className="text-[#CF6A32]">StatTrak™</span>
@@ -138,7 +139,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
         {components.isSouvenir && (
           <span className="text-[#FFD700]">Souvenir</span>
         )}
-        <span className={"text-xs text-white/60"}>{components.weaponName}</span>
+        <span className={"text-white/60"}>{components.weaponName}</span>
       </div>
 
       {!breakLine && <span className="text-white/40">|</span>}
@@ -151,7 +152,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       >
         <span
           className={twMerge(
-            "max-w-[220px] truncate text-lg text-white/80",
+            "max-w-[180px] truncate text-lg text-white/80",
             color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
           )}
         >

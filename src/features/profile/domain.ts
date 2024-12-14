@@ -1,3 +1,5 @@
+import type { SortingState } from "@tanstack/react-table";
+
 import { api } from "@/config/api";
 import type { EKYCLevel } from "@/features/profile/constants";
 import type { APIResponse } from "@/types/api";
@@ -10,11 +12,24 @@ import type {
   IStatisticsResponse,
 } from "./types";
 
-const getGameTransactions = async (page: number, pageSize: number) => {
+const getGameTransactions = async (
+  page: number,
+  pageSize: number,
+  sortFields: SortingState,
+) => {
+  const sortColumn = sortFields[0]?.id || "createdAt";
+  const sortOrder =
+    sortFields[0]?.desc === undefined
+      ? "desc"
+      : sortFields[0].desc
+        ? "desc"
+        : "asc";
+  console.log(sortColumn, sortOrder);
   return (
     await api.get<APIResponse<IGameTransactionResponse>>(
       "/user/transactions/games" +
-        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
+        `?limit=${pageSize}&offset=${(page - 1) * pageSize}` +
+        `&sortColumn=${sortColumn}&sortOrder=${sortOrder}`,
     )
   ).data;
 };
