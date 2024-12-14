@@ -3,6 +3,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { LoadingWrapper } from "@/components/loading-wrapper";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS, SORT_OPTIONS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
 import type { ICaseBattle, SortOption } from "@/features/battles/types";
@@ -30,6 +32,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   const queryClient = useQueryClient();
 
   const [currentSort, setCurrentSort] = useState<SortOption>("LATEST");
+
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const {
     data: { data: battles },
@@ -97,8 +101,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   return (
     <div className="w-full flex-col">
       <div className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-2 rounded-md border border-gray-17 bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
-          <Icons.Battles className="size-4 text-primary" />
+        <div className="border-gray-17 bg-dark-secondary flex items-center gap-2 rounded-md border px-4 py-1.5 text-base font-normal text-white">
+          <Icons.Battles className="text-primary size-4" />
           <span>{sortedBattles.length ?? 0} Battles</span>
         </div>
 
@@ -118,11 +122,17 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               ))}
             </SelectContent>
           </Select>
-          <Link href="/battles/create">
-            <Button shadows="gold" className="w-48 max-md:w-32">
+          {me ? (
+            <Link href="/battles/create">
+              <Button shadows="gold" className="w-48 max-md:w-32">
+                Create Battle
+              </Button>
+            </Link>
+          ) : (
+            <Button shadows="gold" className="w-48 max-md:w-32" disabled>
               Create Battle
             </Button>
-          </Link>
+          )}
           <Button
             shadows="gold"
             size={"icon"}
@@ -133,7 +143,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           </Button>
         </div>
       </div>
-      <div className="my-4 h-px w-full bg-gray-secondary" />
+      <div className="bg-gray-secondary my-4 h-px w-full" />
       <LoadingWrapper loading={loading}>
         <BattlesList battles={sortedBattles} />
       </LoadingWrapper>
