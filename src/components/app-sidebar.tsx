@@ -27,6 +27,7 @@ import { useAppStore } from "@/features/app/store";
 import { useModal } from "@/hooks/useModal";
 
 import { EventCard } from "./event-card";
+import { BigWin } from "./modals/big-win";
 import { KYC } from "./modals/kyc";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
@@ -132,8 +133,9 @@ export function AppSidebar() {
       <XPBreakdown /> {/* Add the XPBreakdown modal here */}
       <SelfBan /> {/* Add the SelfBan modal here */}
       <KYC /> {/* Add the KYC modal here */}
+      <BigWin /> {/* Add the BigWin modal here */}
       <Sidebar
-        className="overflow-hidden !border-gray-secondary"
+        className="!border-gray-secondary overflow-hidden"
         collapsible="icon"
       >
         <SidebarHeader
