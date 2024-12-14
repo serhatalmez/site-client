@@ -1,15 +1,11 @@
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
 interface IGameTransaction {
-  id: number;
-  type: string;
-  way: "INCOMING" | "OUTGOING";
-  amount: number;
-  status: string;
-  xpGained: number;
   gameId: number;
-  createdAt: string;
-  transactionGameType: string;
+  gameType: string;
+  profit: number;
+  betAmount: number;
+  createdAt: number;
 }
 
 interface IGameTransactionResponse {

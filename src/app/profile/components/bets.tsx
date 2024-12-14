@@ -19,15 +19,6 @@ const STATUS_COLORS: Record<TransactionStatus, string> = {
   FAILED: "text-red-500",
 } as const;
 
-type IBetsData = {
-  game: string;
-  id: number;
-  bet: number;
-  result: string;
-  profit: number;
-  createdAt: string;
-};
-
 const getGameIcon = (gameType: string) => {
   const game = games.find((g) => g.name.toUpperCase() === gameType);
   if (game) {
@@ -35,19 +26,22 @@ const getGameIcon = (gameType: string) => {
   }
 };
 
-const columns: ColumnDef<IBetsData>[] = [
-  {
-    cell: ({ row }) => (row.original.id ? row.original.id : "N/A"),
-    header: "ID",
-  },
+const columns: ColumnDef<IGameTransaction>[] = [
   {
     cell: ({ row }) => (
       <div className="flex items-center gap-1.5">
-        <span className="text-gold-main">{getGameIcon(row.original.game)}</span>
-        {row.original.game
-          .toLowerCase()
-          .replace(/_/g, " ")
-          .replace(/\b\w/g, (char) => char.toUpperCase())}
+        <span className="text-gold-main">
+          {getGameIcon(row.original.gameType)}
+        </span>
+        <span>
+          {row.original.gameType
+            .toLowerCase()
+            .replace(/_/g, " ")
+            .replace(/\b\w/g, (char) => char.toUpperCase())}
+        </span>
+        <span className="text-xs text-white/40">
+          (ID: <span className="text-white/60">{row.original.gameId}</span>)
+        </span>
       </div>
     ),
     header: "Game",
@@ -58,23 +52,19 @@ const columns: ColumnDef<IBetsData>[] = [
         <span>
           <Icons.Coin />
         </span>
-        <span>{commafy(row.original.bet)}</span>
+        <span>{commafy(row.original.betAmount)}</span>
       </div>
     ),
-    header: "Bet",
-    accessorKey: "amount", // Add accessorKey for sorting
+    header: "Bet Amount",
+    accessorKey: "betAmount", // Add accessorKey for sorting
     enableSorting: true, // Enable sorting
   },
   {
     cell: ({ row }) => (
       <span
-        className={
-          STATUS_COLORS[row.original.result as TransactionStatus] || ""
-        }
+        className={row.original.profit < 0 ? "text-white" : "text-green-500"}
       >
-        {row.original.result
-          .toLowerCase()
-          .replace(/\b\w/g, (char) => char.toUpperCase())}
+        {row.original.profit > 0 ? "Won" : "Lost"}
       </span>
     ),
     header: "Result",
@@ -87,10 +77,10 @@ const columns: ColumnDef<IBetsData>[] = [
         </span>
         <span
           className={
-            row.original.profit < 0 ? "text-white" : STATUS_COLORS.COMPLETED
+            row.original.profit <= 0 ? "text-white" : STATUS_COLORS.COMPLETED
           }
         >
-          {row.original.profit > 0 ? "+" : ""}
+          {row.original.profit >= 0 ? "+" : ""}
           {commafy(row.original.profit)}
         </span>
       </div>
@@ -100,12 +90,18 @@ const columns: ColumnDef<IBetsData>[] = [
     enableSorting: true, // Enable sorting
   },
   {
-    cell: ({ row }) => <span>{row.original.createdAt}</span>,
+    cell: ({ row }) => (
+      <span className="text-white/60">
+        {timeFormatter(row.original.createdAt)}
+      </span>
+    ),
     header: "Time",
+    accessorKey: "createdAt", // Add accessorKey for sorting
+    enableSorting: true, // Enable sorting
   },
 ];
 
-const timeFormatter = (time: string) => {
+const timeFormatter = (time: number) => {
   const date = new Date(time);
   return date.toLocaleString();
 };
@@ -119,21 +115,6 @@ const Bets: React.FC = () => {
     queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize, sortFields],
     queryFn: () => getGameTransactions(page, pageSize, sortFields),
   });
-  const gameTransactions = useMemo(() => {
-    return (
-      data?.data.transactions.map((transaction: IGameTransaction) => ({
-        game: transaction.transactionGameType,
-        id: transaction.id,
-        bet: transaction.amount,
-        result: transaction.status,
-        profit:
-          transaction.way === "INCOMING"
-            ? transaction.amount
-            : -transaction.amount,
-        createdAt: timeFormatter(transaction.createdAt),
-      })) ?? []
-    );
-  }, [data]);
 
   const onSortingChange = (newSortFields: SortingState) => {
     setSortFields(newSortFields);
@@ -142,7 +123,7 @@ const Bets: React.FC = () => {
   return (
     <div className="size-full">
       <DataTable
-        data={gameTransactions}
+        data={data?.data?.transactions || []}
         columns={columns}
         pageSize={pageSize}
         isLoading={loading}

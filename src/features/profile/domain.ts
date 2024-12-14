@@ -3,10 +3,10 @@ import type { SortingState } from "@tanstack/react-table";
 import { api } from "@/config/api";
 import type { EKYCLevel } from "@/features/profile/constants";
 import type { APIResponse } from "@/types/api";
+import { isBrowser } from "@/utils/is-browser";
 
 import type { IKYCInfo } from "../user/types";
 import type {
-  ICashierTransactionResponse,
   IGameTransactionResponse,
   IKYCStatusResponse,
   IStatisticsResponse,
@@ -17,28 +17,47 @@ const getGameTransactions = async (
   pageSize: number,
   sortFields: SortingState,
 ) => {
-  const sortColumn = sortFields[0]?.id || "createdAt";
-  const sortOrder =
-    sortFields[0]?.desc === undefined
-      ? "desc"
-      : sortFields[0].desc
-        ? "desc"
-        : "asc";
+  if (!isBrowser()) {
+    return;
+  }
+
+  const searchParams = new URLSearchParams({
+    limit: pageSize.toString(),
+    page: page.toString(),
+    ...(sortFields.length > 0 && {
+      sortField: sortFields[0].id,
+      sortOrder: sortFields[0].desc ? "desc" : "asc",
+    }),
+  });
 
   return (
     await api.get<APIResponse<IGameTransactionResponse>>(
-      "/user/transactions/games" +
-        `?limit=${pageSize}&offset=${(page - 1) * pageSize}` +
-        `&sortColumn=${sortColumn}&sortOrder=${sortOrder}`,
+      `/user/transactions/games?${searchParams}`,
     )
   ).data;
 };
 
-const getCashierTransactions = async (page: number, pageSize: number) => {
+const getCashierTransactions = async (
+  page: number,
+  pageSize: number,
+  sortFields: SortingState,
+) => {
+  if (!isBrowser()) {
+    return;
+  }
+
+  const searchParams = new URLSearchParams({
+    limit: pageSize.toString(),
+    page: page.toString(),
+    ...(sortFields.length > 0 && {
+      sortField: sortFields[0].id,
+      sortOrder: sortFields[0].desc ? "desc" : "asc",
+    }),
+  });
+
   return (
-    await api.get<APIResponse<ICashierTransactionResponse>>(
-      "/user/transactions/cashier" +
-        `?limit=${pageSize}&offset=${(page - 1) * pageSize}`,
+    await api.get<APIResponse<IGameTransactionResponse>>(
+      `/user/transactions/cashier?${searchParams}`,
     )
   ).data;
 };
