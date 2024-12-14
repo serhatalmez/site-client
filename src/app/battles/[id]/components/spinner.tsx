@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useAnimate, useMotionValue } from "framer-motion";
+import { motion, useAnimationControls, useMotionValue } from "framer-motion";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import seedrandom from "seedrandom";
 import { twMerge } from "tailwind-merge";
@@ -42,7 +42,6 @@ const CONSTANTS = {
 // Separate types into their own interfaces
 interface SpinnerProps {
   type: "BATTLE" | "SOLO";
-  winningItemIndex?: number;
   user?: IBattleUser;
   battle?: ICaseBattle;
   drops?: ICaseSkin[];
@@ -81,7 +80,6 @@ const GOLD_DUMMY_ITEM: ICaseSkin = {
 };
 
 const Spinner: React.FC<SpinnerProps> = ({
-  winningItemIndex,
   user,
   seat,
   battle,
@@ -97,10 +95,10 @@ const Spinner: React.FC<SpinnerProps> = ({
   const state = battle?.state || "PREPARING";
 
   const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
-  const [scope, animate] = useAnimate();
   const [currentTile, setCurrentTile] = useState(0);
   const [transitionGold, setTransitionGold] = useState(false);
   const [lastSoundTime, setLastSoundTime] = useState(0);
+  const controls = useAnimationControls();
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
@@ -117,12 +115,18 @@ const Spinner: React.FC<SpinnerProps> = ({
   const isSolo = type === "SOLO";
   const isGoldenSpinEnabled = battle?.isGoldenSpin;
   const isEnded = state === "ENDED";
+  const isRunning = state === "RUNNING";
+
+  const winningItemIndex = user?.drops?.[currentRound - 1];
 
   const winningItem = useMemo(() => {
-    if (!winningItemIndex || !currentCase) return null;
+    if (!winningItemIndex) return null;
+    if (!currentCase?.skins) return null;
 
-    return currentCase.skins[winningItemIndex];
-  }, [winningItemIndex, currentCase]);
+    return (
+      currentCase.skins.find((skin) => skin.id === winningItemIndex) || null
+    );
+  }, [currentCase?.skins, winningItemIndex]);
 
   // Memoized items generation
   const generatedItems = useMemo(() => {
@@ -214,7 +218,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         index - 1 < (isEnded ? drops.length : currentRound);
       return isDropCountable ? total + drop.price : total;
     }, 0);
-  }, [currentCase, drops, isEnded, user]);
+  }, [currentRound, drops, isEnded, user]);
 
   // Run spin animation
   useEffect(() => {
@@ -232,22 +236,26 @@ const Spinner: React.FC<SpinnerProps> = ({
       const rng = seedrandom(seed);
       const totalDistance = calculateTotalDistance(rng);
 
-      await animate(scope.current, { opacity: 0 }, { duration: 0.1 });
-      await animate(
-        scope.current,
-        { x: CONSTANTS.START_X, opacity: 1 },
-        { duration: 0.3 },
+      await controls.start(
+        {
+          x: -totalDistance,
+        },
+        {
+          duration: 9,
+          ease: [0.2, 0.8, 0.36, 1],
+        },
       );
-      await animate(
-        scope.current,
-        { x: -totalDistance },
-        { duration: 7, ease: [0.28, 0.75, 0.38, 0.99] },
+      await controls.start(
+        {
+          x: -((172 + CONSTANTS.GAP) * CONSTANTS.WINNING_TILE + 86),
+        },
+        {
+          duration: 0.2,
+          ease: "easeIn",
+        },
       );
-      await animate(
-        scope.current,
-        { x: -((172 + CONSTANTS.GAP) * CONSTANTS.WINNING_TILE + 86) },
-        { duration: 0.2, ease: "easeIn" },
-      );
+
+      controls.stop();
 
       handleWinningAnimation({
         winningItem: winningItem as ICaseSkin,
@@ -265,7 +273,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "grow-1 relative flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-32 max-md:w-full",
+        "grow-1 flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-48 max-md:w-full",
         className,
       )}
     >
@@ -278,20 +286,15 @@ const Spinner: React.FC<SpinnerProps> = ({
         />
       )}
 
-      <SpinnerSelector
-        isEnded={isEnded}
-        isPreparing={isPreparing}
-        seat={seat}
-        playerMode={battle?.playerMode}
-      />
+      <SpinnerSelector isRunning={isRunning} />
 
-      <div className="mask-me relative z-10 flex size-full items-center">
+      <div className="mask-me relative flex size-full items-center">
         {user && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
             onUpdate={handleUpdate}
             id={`spinner-tape-${seat}`}
-            ref={scope}
+            animate={controls}
             style={{ x }}
           >
             {generatedItems?.map((item, index) => (

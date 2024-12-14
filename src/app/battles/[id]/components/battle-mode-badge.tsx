@@ -1,4 +1,3 @@
-import { Box } from "@/components/box";
 import { Icons } from "@/constants/icons";
 
 const BattleModeBadge = ({ mode }: BattleModeBadgeProps) => {
@@ -21,10 +20,10 @@ const BattleModeBadge = ({ mode }: BattleModeBadgeProps) => {
   }
 
   return (
-    <Box className="flex items-center px-2">
+    <div className="flex items-center justify-center gap-1">
       {icon}
-      <span className="ml-1.5 text-sm font-thin">{text}</span>
-    </Box>
+      <p className="text-sm font-thin">{text}</p>
+    </div>
   );
 };
 

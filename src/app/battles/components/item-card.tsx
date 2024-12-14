@@ -21,8 +21,8 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
       className={twMerge(
         "transition-all duration-300 ease-in-out",
         item
-          ? "border border-gray-b card-content relative z-10 flex h-[110px] w-full items-center justify-between overflow-hidden rounded-md bg-clip-padding p-4"
-          : "flex h-[105px] w-full items-center justify-center rounded-md bg-gradient-to-t border-gray-b from-dark-secondary to-gray-secondary",
+          ? "card-content relative z-10 flex h-[110px] w-full items-center justify-between overflow-hidden rounded-md border border-gray-b bg-clip-padding p-4"
+          : "flex h-[105px] w-full items-center justify-center rounded-md border-gray-b bg-gradient-to-t from-dark-secondary to-gray-secondary",
       )}
       style={
         {

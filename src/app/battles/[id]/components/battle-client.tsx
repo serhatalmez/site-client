@@ -120,6 +120,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   useSocket({
     event: "game:battles:update",
     handler: (updatedBattle: ICaseBattle) => {
+      console.log("updatedBattle", updatedBattle);
       queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
         data: updatedBattle,
         success: true,
@@ -176,11 +177,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         totalRounds={totalRounds}
       />
 
-      <BattleSubHeader
-        currentCase={currentCase}
-        isEnded={isEnded}
-        battle={battle}
-      />
+      <BattleSubHeader currentCase={currentCase} battle={battle} />
 
       <Game
         users={battle.users}

@@ -122,8 +122,8 @@ module.exports = {
         "play-sprite": "play-sprite 2s steps(120) infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        'border-spin': 'border-spin 1s  ease-out forwards',
-        'border-spin-reverse': 'border-spin-reverse 1s ease-out forwards',
+        "border-spin": "border-spin 1s  ease-out forwards",
+        "border-spin-reverse": "border-spin-reverse 1s ease-out forwards",
       },
       keyframes: {
         "play-sprite": {
@@ -150,32 +150,31 @@ module.exports = {
             height: "0",
           },
         },
-        'border-spin': {
-          '0%': {
+        "border-spin": {
+          "0%": {
             opacity: 0,
-            transform: 'rotate(0deg)',
+            transform: "rotate(0deg)",
           },
-          '5%': {
+          "5%": {
             opacity: 1,
           },
-          '100%': {
-            transform: 'rotate(-180deg)',
+          "100%": {
+            transform: "rotate(-180deg)",
             opacity: 1,
           },
         },
-        'border-spin-reverse': {
-          '0%': {
+        "border-spin-reverse": {
+          "0%": {
             opacity: 0,
-            transform: 'rotate(0deg)',
+            transform: "rotate(0deg)",
           },
-          '5%': {
+          "5%": {
             opacity: 1,
           },
-          '100%': {
-            transform: 'rotate(180deg)',
+          "100%": {
+            transform: "rotate(180deg)",
             opacity: 1,
           },
-
         },
       },
       gridTemplateColumns: {
@@ -197,6 +196,7 @@ module.exports = {
   plugins: [
     require("tailwindcss-mixins"),
     require("tailwindcss-animate"),
+    require("twglow"),
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
     },

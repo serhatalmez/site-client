@@ -9,7 +9,7 @@ const SpinnerSeparator: React.FC<{ slots: number; mode: string }> = ({
       mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""
     }.png`}
     alt="Separator"
-    className="absolute z-[15] w-[327px] max-md:hidden"
+    className="pointer-events-none absolute z-[15] w-[327px] max-md:hidden"
     width={327}
     height={327}
   />

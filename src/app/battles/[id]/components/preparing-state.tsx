@@ -32,11 +32,9 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   if (!user) return null;
 
   return (
-    <div className="absolute z-20 max-md:scale-75">
+    <div className="absolute z-20">
       {user?.displayName ? (
-        <Button className="w-32" variant="deposit" shadows="deposit" disabled>
-          Ready
-        </Button>
+        <p className="text-xl text-green-500/80">Ready</p>
       ) : (
         <div className="flex flex-col items-center justify-center gap-4">
           {!isSelf && (

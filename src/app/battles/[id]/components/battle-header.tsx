@@ -62,7 +62,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         <div className="flex flex-col items-end justify-center">
           <span className="flex items-center justify-end gap-1 text-end">
             <Icons.Coin className="size-5" />
-            <span className=" text-white">{commafy(battle?.joinCost)}</span>
+            <span className="text-white">{commafy(battle?.joinCost)}</span>
           </span>
           <span className="text-xs font-thin text-white/50">Join cost</span>
         </div>

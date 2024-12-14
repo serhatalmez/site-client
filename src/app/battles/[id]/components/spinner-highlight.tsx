@@ -65,7 +65,7 @@ export const SpinnerHighlight = ({
     <Image
       src={`/assets/v2/battle/${getHighlightImage()}`}
       className={twMerge(
-        "absolute z-10",
+        "pointer-events-none absolute z-10",
         highlightClasses[versus ?? EBattlePlayerMode.ONE_V_ONE][seat],
       )}
       alt="Spinner Highlight"
