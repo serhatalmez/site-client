@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -86,10 +87,11 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState } = useAppStore(
+  const { tabsState, setTabsState, me } = useAppStore(
     useShallow((state) => ({
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
+      me: state.me,
     })),
   );
 
@@ -135,7 +137,7 @@ export function AppSidebar() {
       <KYC /> {/* Add the KYC modal here */}
       <BigWin /> {/* Add the BigWin modal here */}
       <Sidebar
-        className="!border-gray-secondary overflow-hidden"
+        className="overflow-hidden !border-gray-secondary"
         collapsible="icon"
       >
         <SidebarHeader
@@ -281,7 +283,10 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       size="lg"
-                      onClick={() => vaultModal.openModal({ amount: "20" })}
+                      onClick={() => {
+                        if (!me) return toast.error("You must be logged in");
+                        vaultModal.openModal({ amount: "20" });
+                      }}
                       tooltip="Vault"
                     >
                       <span>
@@ -295,9 +300,10 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       size="lg"
-                      onClick={() =>
-                        reedemAffiliateModal.openModal({ code: "" })
-                      }
+                      onClick={() => {
+                        if (!me) return toast.error("You must be logged in");
+                        reedemAffiliateModal.openModal({ code: "" });
+                      }}
                       tooltip="Redeem Code"
                     >
                       <span>

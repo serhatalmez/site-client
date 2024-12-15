@@ -51,9 +51,10 @@ const LeaderBoard = () => {
     if (isTicketScreen) toggleTicketScreen();
   };
 
-  const { isMobile } = useAppStore(
+  const { isMobile, me } = useAppStore(
     useShallow((state) => ({
       isMobile: state.isMobile,
+      me: state.me,
     })),
   );
 
@@ -158,7 +159,12 @@ const LeaderBoard = () => {
 
               <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
-                  <Button onClick={handleShowTicketInfo}>Raffle Info</Button>
+                  <Button
+                    onClick={handleShowTicketInfo}
+                    {...(!me && { disabled: true })}
+                  >
+                    Raffle Info
+                  </Button>
                   <div className="absolute -right-4 -top-3 z-10">
                     <Icons.snowball className="size-6" />
                   </div>

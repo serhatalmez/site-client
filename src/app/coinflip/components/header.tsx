@@ -11,8 +11,11 @@ import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
 const Header = () => {
-  const { isSiteLoading } = useAppStore(
-    useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
+  const { isSiteLoading, me } = useAppStore(
+    useShallow((state) => ({
+      isSiteLoading: state.isSiteLoading,
+      me: state.me,
+    })),
   );
 
   const coinflipCreateModal = useModal(EModalType.COINFLIP_CREATE);
@@ -63,6 +66,7 @@ const Header = () => {
             variant={isSiteLoading ? "skeleton" : "default"}
             onClick={coinflipCreateModal.openModal}
             className="w-32"
+            {...(!me && { disabled: true })}
           >
             Create Coinflip
             <Image
