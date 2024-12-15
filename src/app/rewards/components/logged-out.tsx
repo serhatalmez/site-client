@@ -16,7 +16,18 @@ const RewardsLoggedOut = () => {
             progress through levels and unlock daily, weekly, and monthly
             chests, while earning gems to access exclusive rewards.
           </div>
-          <Button className="w-fit" size="md">
+          <Button
+            className="w-fit"
+            size="md"
+            onClick={() =>
+              window
+                .open(
+                  `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+                  "_self",
+                )
+                ?.focus()
+            }
+          >
             Get Started
           </Button>
         </div>
