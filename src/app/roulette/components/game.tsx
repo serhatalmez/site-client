@@ -1,9 +1,6 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-"use client";
-
-import { motion, useAnimate, useMotionValue } from "framer-motion";
+import { motion, useAnimate, useSpring } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -12,115 +9,159 @@ import { useAppStore } from "@/features/app/store";
 import { numberToBgColor, numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
+// Enhanced constants for better animation feel
+const DURATION = 8; // Base duration in seconds
+const TILE_SIZE = 126;
+const REPLICATOR_COUNT = 10;
+const HIGHLIGHT_DURATION = 1500;
+const SPRING_CONFIG = { stiffness: 150, damping: 20 };
+const BOUNCE_STRENGTH = 0.15;
+
+// Existing types and configs remain the same
+type SnowConfig = [number, "left" | "top" | "right"];
+interface SnowProps {
+  number: number;
+}
+
+const SNOW_POSITIONS = {
+  left: { top: "-8px", left: "-4px" },
+  top: { top: "-8px", left: "8px" },
+  right: { top: "-8px", right: "-6px" },
+} as const;
+
+const SNOW_CONFIGS: SnowConfig[] = [
+  [3.5, "left"],
+  [2, "top"],
+  [1.5, "right"],
+];
+
+// Enhanced SpinnerTile with spring animation
+const SpinnerTile = memo(
+  ({ number, isHighlighted }: { number: number; isHighlighted: boolean }) => {
+    const imagePath =
+      settings.eventMode === "xmas"
+        ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
+        : `/assets/v2/roulette/${numberToColor(number)}.svg`;
+
+    return (
+      <div
+        className={twMerge(
+          "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
+          numberToBgColor(number),
+        )}
+      >
+        <motion.div
+          className={twMerge(
+            "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
+            isHighlighted && "drop-shadow-lg scale-150",
+          )}
+        >
+          <Image
+            width={48}
+            height={48}
+            src={imagePath}
+            alt={`${numberToColor(number)} inner`}
+            className="w-8"
+          />
+        </motion.div>
+        <RandomSnow number={number} />
+      </div>
+    );
+  },
+);
+
+SpinnerTile.displayName = "SpinnerTile";
+
+// RandomSnow component remains the same
+const RandomSnow = memo(({ number }: SnowProps) => {
+  if (settings.eventMode !== "xmas") return null;
+
+  const snowType = SNOW_CONFIGS.find(([mod]) => number % mod === 0);
+  if (!snowType) return null;
+
+  const [, position] = snowType;
+  return (
+    <Image
+      key={position}
+      src={`/assets/v2/xmas/snow_${position}_sm.webp`}
+      alt="snow"
+      width={256}
+      height={256}
+      className={`absolute ${position === "top" ? "w-24" : "w-8"} h-8`}
+      style={SNOW_POSITIONS[position]}
+    />
+  );
+});
+
+RandomSnow.displayName = "RandomSnow";
+
 const Game = () => {
   const { round, history, startingAt } = useRouletteContext();
-  const [spinnerIndexes] = useState<number[]>([
-    1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8,
-  ]);
-  const { getServerTime, isSiteLoading } = useAppStore(
+  const spinnerIndexes = useMemo(
+    () => [1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8],
+    [],
+  );
+
+  const { getServerTime } = useAppStore(
     useShallow((state) => ({
       getServerTime: state.getServerTime,
-      isSiteLoading: state.isSiteLoading,
     })),
   );
 
   const [scope, animate] = useAnimate();
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
-  const x = useMotionValue(0);
+  const x = useSpring(0, { damping: 20, stiffness: 100 });
 
-  const duration = 8; // Duration in seconds
-  const size = 126;
+  const spin = useCallback(
+    async (roll: number) => {
+      const resultIndex = spinnerIndexes.indexOf(roll);
+      const elapsedTime = (getServerTime() - startingAt) / 1000;
+      const remainingDuration = Math.max(DURATION - elapsedTime, 0);
+      const distance = 75 * TILE_SIZE + resultIndex * TILE_SIZE + TILE_SIZE / 2;
 
-  const spin = async (roll: number) => {
-    const resultIndex = spinnerIndexes.indexOf(roll);
-    const distance = 75 * size + resultIndex * size + size / 2;
-    const elapsedTime = (getServerTime() - startingAt) / 1000;
+      const randomOffset =
+        Math.floor(Math.random() * TILE_SIZE) - TILE_SIZE / 2;
 
-    const progress = Math.min(elapsedTime / duration, 1);
+      const progress = Math.min(elapsedTime / DURATION, 1);
 
-    const initialX = -(distance * progress) - 15 * size;
-    const randomOffset = Math.floor(Math.random() * size) - size / 2;
+      const initialX = -(distance * progress) - 15 * TILE_SIZE;
 
-    const remainingDuration = Math.max(duration - elapsedTime, 0);
-    x.set(initialX);
+      x.set(initialX);
 
-    await animate(
-      scope.current,
-      {
-        x: -distance + randomOffset,
-      },
-      {
+      // Main spin animation
+      await animate(x, -distance, {
         duration: remainingDuration,
-        ease: [0, 0, 0.28, 1],
-      },
-    );
+        ease: "easeOut",
+      });
 
-    await animate(
-      scope.current,
-      {
-        x: -distance,
-      },
-      {
-        duration: 0.3,
-        ease: [0, 0, 0.28, 1],
-      },
-    );
+      setHighlightedTile(roll);
 
-    setHighlightedTile(roll);
+      const timeoutId = setTimeout(
+        () => setHighlightedTile(null),
+        HIGHLIGHT_DURATION,
+      );
 
-    setTimeout(() => {
-      setHighlightedTile(null);
-    }, 1500);
-  };
+      return () => clearTimeout(timeoutId);
+    },
+    [animate, getServerTime, spinnerIndexes, startingAt, x],
+  );
 
   useEffect(() => {
     if (round.result !== null && round.result !== undefined) {
       spin(round.result);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [round.result]);
 
   useEffect(() => {
-    const offset =
-      15 * size + spinnerIndexes.indexOf(history[0]) * size + size / 2;
-
     if (round.state === "PREPARATION") {
+      const offset =
+        15 * TILE_SIZE +
+        spinnerIndexes.indexOf(history[0]) * TILE_SIZE +
+        TILE_SIZE / 2;
       x.set(-offset);
     }
-  }, [history[0]]);
-
-  type SnowConfig = [number, "left" | "top" | "right"];
-
-  const RandomSnow = ({ number }: { number: number }) => {
-    const positions = {
-      left: { top: "-8px", left: "-4px" },
-      top: { top: "-8px", left: "8px" },
-      right: { top: "-8px", right: "-6px" },
-    };
-
-    const configs: SnowConfig[] = [
-      [3.5, "left"],
-      [2, "top"],
-      [1.5, "right"],
-    ];
-
-    const snowType = configs.find(([mod]) => number % mod === 0);
-
-    return (
-      <>
-        {settings.eventMode === "xmas" && snowType && (
-          <Image
-            key={snowType[1]}
-            src={`/assets/v2/xmas/snow_${snowType[1]}_sm.webp`}
-            alt="snow"
-            width={16}
-            height={16}
-            className={`absolute ${snowType[1] === "top" ? "w-24" : "w-8"} h-8`}
-            style={positions[snowType[1]]}
-          />
-        )}
-      </>
-    );
-  };
+  }, [history, round.state, spinnerIndexes, x]);
 
   return (
     <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
@@ -130,58 +171,14 @@ const Game = () => {
           ref={scope}
           style={{ x }}
         >
-          {[...Array(10)].map((_, replicator) => (
+          {Array.from({ length: REPLICATOR_COUNT }, (_, replicator) => (
             <div className="items-replicator" key={replicator}>
               {spinnerIndexes.map((number) => (
-                <div
+                <SpinnerTile
                   key={`spinner-el-${number}`}
-                  id={`spinner-el-${number}`}
-                  className={twMerge(
-                    "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
-                    isSiteLoading
-                      ? "animate-pulse border-gray-17 bg-skeleton-gray"
-                      : numberToBgColor(number),
-                  )}
-                >
-                  {!isSiteLoading && (
-                    <>
-                      <Image
-                        width={48}
-                        height={48}
-                        src={
-                          settings.eventMode === "xmas"
-                            ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
-                            : `/assets/v2/roulette/${numberToColor(number)}.svg`
-                        }
-                        alt={`${numberToColor(number)} inner`}
-                        className={twMerge(
-                          "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-in-out",
-                          number === highlightedTile &&
-                            replicator === 5 &&
-                            "scale-150",
-                        )}
-                      />
-
-                      {number === highlightedTile && replicator === 5 && (
-                        <Image
-                          width={48}
-                          height={48}
-                          src={
-                            settings.eventMode === "xmas"
-                              ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
-                              : `/assets/v2/roulette/${numberToColor(number)}.svg`
-                          }
-                          alt={`${numberToColor(number)} inner`}
-                          className={twMerge(
-                            "absolute left-1/2 top-1/2 w-8 -translate-x-1/2 -translate-y-1/2 scale-150 blur-md transition-all duration-300 ease-in-out",
-                          )}
-                        />
-                      )}
-
-                      <RandomSnow number={number} />
-                    </>
-                  )}
-                </div>
+                  number={number}
+                  isHighlighted={number === highlightedTile}
+                />
               ))}
             </div>
           ))}
