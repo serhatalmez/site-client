@@ -1,8 +1,9 @@
 "use client";
 
+import type { AnimationPlaybackControls } from "framer-motion";
 import { motion, useAnimate, useSpring } from "framer-motion";
 import Image from "next/image";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -16,8 +17,6 @@ const DURATION = 8; // Base duration in seconds
 const TILE_SIZE = 126;
 const REPLICATOR_COUNT = 10;
 const HIGHLIGHT_DURATION = 1500;
-const SPRING_CONFIG = { stiffness: 150, damping: 20 };
-const BOUNCE_STRENGTH = 0.15;
 
 // Existing types and configs remain the same
 type SnowConfig = [number, "left" | "top" | "right"];
@@ -98,7 +97,9 @@ const RandomSnow = memo(({ number }: SnowProps) => {
 RandomSnow.displayName = "RandomSnow";
 
 const Game = () => {
-  const { round, history, startingAt } = useRouletteContext();
+  const { round, startingAt, history } = useRouletteContext();
+  const [showSelector, setShowSelector] = useState(false);
+
   const spinnerIndexes = useMemo(
     () => [1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8],
     [],
@@ -113,40 +114,93 @@ const Game = () => {
   const [scope, animate] = useAnimate();
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
   const x = useSpring(0, { damping: 20, stiffness: 100 });
+  const animationRef = useRef<AnimationPlaybackControls | null>(null);
 
-  const spin = useCallback(
-    async (roll: number) => {
-      const resultIndex = spinnerIndexes.indexOf(roll);
-      const elapsedTime = (getServerTime() - startingAt) / 1000;
-      const remainingDuration = Math.max(DURATION - elapsedTime, 0);
-      const distance = 75 * TILE_SIZE + resultIndex * TILE_SIZE + TILE_SIZE / 2;
+  const spin = async (roll: number) => {
+    if (animationRef.current) {
+      animationRef.current.stop();
+    }
 
-      const randomOffset =
-        Math.floor(Math.random() * TILE_SIZE) - TILE_SIZE / 2;
+    const resultIndex = spinnerIndexes.indexOf(roll);
+    const distance = 75 * TILE_SIZE + resultIndex * TILE_SIZE + TILE_SIZE / 2;
+    const elapsedTime = (getServerTime() - startingAt) / 1000;
 
-      const progress = Math.min(elapsedTime / DURATION, 1);
+    const progress = Math.min(elapsedTime / DURATION, 1);
 
-      const initialX = -(distance * progress) - 15 * TILE_SIZE;
+    const initialX = -(distance * progress) - 15 * TILE_SIZE;
+    const randomOffset = Math.floor(Math.random() * TILE_SIZE) - TILE_SIZE / 2;
 
-      x.set(initialX);
+    const remainingDuration = Math.max(DURATION - elapsedTime, 0);
 
-      // Main spin animation
-      await animate(x, -distance, {
+    if (remainingDuration < 1) {
+      x.set(-distance);
+
+      return;
+    }
+
+    setShowSelector(true);
+
+    x.set(initialX);
+
+    animationRef.current = animate(
+      scope.current,
+      {
+        x: -distance + randomOffset,
+      },
+      {
         duration: remainingDuration,
-        ease: "easeOut",
-      });
+        ease: [0, 0, 0.28, 1],
+      },
+    );
 
-      setHighlightedTile(roll);
+    animationRef.current.play();
 
-      const timeoutId = setTimeout(
-        () => setHighlightedTile(null),
-        HIGHLIGHT_DURATION,
-      );
+    // await animate
+    //   scope.current,
+    //   {
+    //     x: -distance,
+    //   },
+    //   {
+    //     duration: 0.3,
+    //     ease: [0, 0, 0.28, 1],
+    //   },
+    // );
 
-      return () => clearTimeout(timeoutId);
-    },
-    [animate, getServerTime, spinnerIndexes, startingAt, x],
-  );
+    setHighlightedTile(roll);
+    setShowSelector(false);
+
+    const timeoutId = setTimeout(() => {
+      setHighlightedTile(null);
+    }, HIGHLIGHT_DURATION);
+
+    return () => clearTimeout(timeoutId);
+  };
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (!document.hidden && round.result) {
+        spin(round.result);
+      } else if (document.hidden && animationRef.current) {
+        animationRef.current?.stop();
+      }
+    };
+
+    const handleFocus = () => {
+      if (round.result) {
+        spin(round.result);
+      }
+    };
+
+    // Add event listeners
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("focus", handleFocus);
+
+    // Cleanup
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [round.result]);
 
   useEffect(() => {
     if (round.result !== null && round.result !== undefined) {
@@ -161,6 +215,7 @@ const Game = () => {
         15 * TILE_SIZE +
         spinnerIndexes.indexOf(history[0]) * TILE_SIZE +
         TILE_SIZE / 2;
+
       x.set(-offset);
     }
   }, [history, round.state, spinnerIndexes, x]);
@@ -191,8 +246,8 @@ const Game = () => {
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
       <div
         className={twMerge(
-          "z-100 shadow-[0px 0px 10px rgba(0,0,0,0.5)] absolute -top-0 left-1/2 h-[40px] w-0.5 -translate-x-1/2 rounded-md bg-gradient-to-b from-primary to-primary",
-          highlightedTile !== null && "hidden",
+          "z-100 absolute top-1/2 left-1/2 h-[135px] w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-main opacity-1ransition-all duration-300 drop-shadow-lg",
+          !showSelector && "opacity-0",
         )}
       />
     </div>

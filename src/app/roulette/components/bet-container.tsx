@@ -16,7 +16,6 @@ import {
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
-import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 import { numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
@@ -184,11 +183,6 @@ const BetContainer = () => {
                         bet={bet}
                         finalized={round.state === ERouletteStates.FINISHED}
                         blink={round.state === ERouletteStates.FINISHED}
-                        mine={
-                          bet.isAnon
-                            ? bet.id === generateSha256Hash(me?.id ?? "")
-                            : bet.id === me?.id
-                        }
                         multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                         won={
                           round.state === ERouletteStates.FINISHED
@@ -251,11 +245,6 @@ const BetContainer = () => {
                     bet={bet}
                     finalized={round.state === ERouletteStates.FINISHED}
                     blink={round.state === ERouletteStates.FINISHED}
-                    mine={
-                      bet.isAnon
-                        ? bet.id === generateSha256Hash(me?.id ?? "")
-                        : bet.id === me?.id
-                    }
                     multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                     won={
                       round.state === ERouletteStates.FINISHED

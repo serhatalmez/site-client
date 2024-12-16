@@ -56,8 +56,6 @@ const RouletteContextProvider = ({
 
   const [betAmount, setBetAmount] = useState<number>(0);
 
-  const [muted, setMuted] = useState<boolean>(false);
-
   const handleLastRoundInfo = useCallback(
     ({
       roundId,
@@ -109,6 +107,7 @@ const RouletteContextProvider = ({
       ...prev,
       id: roundId,
       state: ERouletteStates.PREPARATION,
+      result: null,
       bets: {
         [ERouletteColors.RED]: {},
         [ERouletteColors.BLACK]: {},
@@ -185,8 +184,6 @@ const RouletteContextProvider = ({
         betAmount,
         setBetAmount,
         placeBet,
-        muted,
-        setMuted,
       }}
     >
       {children}
