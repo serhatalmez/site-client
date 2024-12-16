@@ -41,7 +41,7 @@ const GameNameToType = ({ gameName }: { gameName: string }) => {
 };
 
 interface IChatUserWon {
-  user: IMinUser;
+  user: IMinUser | undefined;
   game: string;
   prize: number;
 }
@@ -52,12 +52,12 @@ const ChatUserWon = ({ game, user, prize }: IChatUserWon) => {
       <div className="flex flex-wrap gap-x-1 break-words p-4 font-medium text-white/50">
         <span className="flex w-fit items-center gap-1 text-white">
           <Image
-            src={`/assets/v2/ICONS/${user.currentLevel.Tier.toLowerCase()}.webp`}
+            src={`/assets/v2/ICONS/${user?.currentLevel.Tier.toLowerCase()}.webp`}
             alt=""
             width={14}
             height={16}
           />
-          {user.displayName}
+          {user?.displayName}
         </span>
         <span>won</span>
         <span className="flex w-fit items-center gap-0.5 break-words text-white">

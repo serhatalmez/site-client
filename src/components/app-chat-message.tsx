@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 // import { Button } from "@/components/Button";
-import { ChatBattles } from "@/components/app-chat-battles";
+import { ChatBattles } from "@/components/chat/app-chat-battles";
 import { LevelArea } from "@/components/level-area";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,9 @@ import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
+
+import { ChatRainTipMessage } from "./chat/app-chat-rain-tip";
+import { ChatRainMessage } from "./chat/app-rain-message";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -167,18 +170,17 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             </>
           )}
         </div>
-        <div
-          className={twMerge(
-            "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
-            message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
-            message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
-          )}
-        >
-          <div className="w-full whitespace-pre-wrap break-words">
-            {parseMessageWithEmojis(message)}
+        {message.type === EMessageType.USER && (
+          <div
+            className={
+              "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80"
+            }
+          >
+            <div className="w-full whitespace-pre-wrap break-words">
+              {parseMessageWithEmojis(message)}
+            </div>
           </div>
-        </div>
-
+        )}
         {isExpanded && message.type === EMessageType.USER && (
           <motion.div className="absolute -bottom-24 left-0 z-10 flex h-24 w-full flex-col items-start gap-1 rounded-md border border-gray-main bg-gray-main p-2">
             {["Block", "Tip"].map((option) => (
@@ -234,10 +236,18 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           message.additionalData.type === "RAIN" &&
           (message.additionalData.tip ? (
             // Rain was tipped by somebody
-            <div>Rain tipped by {message.additionalData.user.displayName}</div>
+            // <div>Rain tipped by {message.additionalData.}</div>
+            <ChatRainTipMessage
+              user={message.additionalData.user}
+              prize={message.additionalData.amount}
+            />
           ) : (
             // Display end of rain component
-            <div>Rain ended: {message.additionalData.participants}</div>
+            // <div>Rain ended: {message.additionalData.participants}</div>
+            <ChatRainMessage
+              participants={message.additionalData.participants}
+              prize={message.additionalData.prize}
+            />
           ))}
 
         {message.type === EMessageType.BIG_WIN &&
