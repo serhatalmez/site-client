@@ -94,7 +94,7 @@ module.exports = {
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
-          "linear-gradient(90deg, #060606 0%, transparent 20%)",
+          "linear-gradient(90deg, #080808 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "dark-card": "linear-gradient(180deg, #0D0D0D 0%, #141414 100%)",
