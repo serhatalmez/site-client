@@ -91,6 +91,7 @@ module.exports = {
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
+        "profile-banner": 'url("/assets/v2/artworks/profile_banner.webp")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":

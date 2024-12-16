@@ -30,6 +30,7 @@ import { useModal } from "@/hooks/useModal";
 import { EventCard } from "./event-card";
 import { BigWin } from "./modals/big-win";
 import { KYC } from "./modals/kyc";
+import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
 import { XPBreakdown } from "./modals/xp-breakdown";
@@ -136,6 +137,7 @@ export function AppSidebar() {
       <SelfBan /> {/* Add the SelfBan modal here */}
       <KYC /> {/* Add the KYC modal here */}
       <BigWin /> {/* Add the BigWin modal here */}
+      <OtherProfile /> {/* Add the OtherProfile modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"

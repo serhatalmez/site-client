@@ -39,6 +39,7 @@ enum EModalType {
   "VISITOR" = "VISITOR",
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
   "BIG_WIN" = "BIG_WIN",
+  "OTHER_PROFILE" = "OTHER_PROFILE",
 }
 
 type IModalData = {
@@ -105,6 +106,9 @@ type IModalData = {
     rank: string | null;
   };
   [EModalType.EVENT]?: EventData;
+  [EModalType.OTHER_PROFILE]: {
+    userId: string;
+  };
 };
 
 interface EventData {

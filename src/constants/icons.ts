@@ -9,6 +9,7 @@ import battle_tile_icon from "../assets/icons/battle_tile_icon.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
+import block from "../assets/icons/block.svg";
 import calendar from "../assets/icons/calendar.svg";
 import case_icon from "../assets/icons/case_icon.svg";
 import cases from "../assets/icons/cases.svg";
@@ -49,7 +50,7 @@ import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
-import sidebar from "../assets/icons/sidebar.svg";;
+import sidebar from "../assets/icons/sidebar.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
@@ -63,8 +64,9 @@ import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
+import wagered from "../assets/icons/wagered.svg";
+import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
   CoinsDollar: coinsdollar,
   TicketYellow: ticketYellow,
@@ -73,7 +75,10 @@ const Icons = {
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
   Lock: lock,
+  Win: win,
+  Block: block,
   Vault: vault,
+  Wagered: wagered,
   Clock: clock,
   LeftArrow: left_arrow,
   CsgoldVector: csgoldVector,
