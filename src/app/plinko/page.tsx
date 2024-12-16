@@ -9,7 +9,7 @@ const Plinko = () => {
     <PlinkoContextProvider>
       <PlinkoInfoModal />
 
-      <div className="flex w-full items-center justify-center gap-4 pt-8">
+      <div className="flex w-full items-center justify-center gap-4">
         <Game />
       </div>
     </PlinkoContextProvider>

@@ -2,15 +2,14 @@ import "@/app/globals.css";
 
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import { Header } from "@/components/header";
 import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
 import { ChatTipModal } from "@/components/modals/chat-tip";
-import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
 import { PageWrapper } from "@/components/page-wrapper";
@@ -94,8 +93,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+
   return (
     <html lang="en">
+      <CrispWithNoSSR />
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>
@@ -113,12 +115,7 @@ export default function RootLayout({
                         <AppSidebar />
                         <Visitor />
 
-                        <main className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden">
-                          <div className="sticky top-0 z-[100] flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                            <KYCInfo />
-                            <Header />
-                          </div>
-
+                        <main className="relative flex size-full h-screen flex-col overflow-hidden">
                           <Suspense
                             fallback={
                               <div className="flex size-full animate-spin items-center justify-center">

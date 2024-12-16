@@ -63,7 +63,7 @@ const LeaderBoard = () => {
 
   return (
     <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col pb-2 pt-8">
+      <div className="main-padding flex w-full flex-col pb-2">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -159,10 +159,8 @@ const LeaderBoard = () => {
 
               <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
-                  <Button
-                    onClick={handleShowTicketInfo}
-                  >
-                    {...(!me && { disabled: true })}
+                  <Button onClick={handleShowTicketInfo}>
+                    {...!me && { disabled: true }}
                     Raffle Info
                   </Button>
                   <div className="absolute -right-4 -top-3 z-10"></div>

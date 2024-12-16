@@ -42,7 +42,7 @@ const Coinflip = () => {
     });
 
   return (
-    <div className="main-padding w-full py-4">
+    <div className="main-padding w-full">
       <Header />
       <SpriteCacheInitializer />
       <div className="mt-7">

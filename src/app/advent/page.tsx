@@ -218,7 +218,7 @@ const AdventPage = () => {
   };
 
   return (
-    <div className="relative flex w-full items-center justify-center py-4">
+    <div className="flex w-full items-center justify-center py-4">
       <div className="absolute left-0 top-0">
         <Image
           src="/assets/v2/advent/top-left.svg"

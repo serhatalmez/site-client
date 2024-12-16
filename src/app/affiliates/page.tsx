@@ -21,7 +21,7 @@ const AffiliatesPage = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   return (
-    <div className="relative flex w-full items-center justify-center py-4">
+    <div className="relative flex w-full items-center justify-center">
       <div className="main-padding w-full">
         {me ? (
           <Tabs
