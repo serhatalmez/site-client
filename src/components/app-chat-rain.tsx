@@ -134,10 +134,20 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         </span>
       </div>
       <div className="mr-2 flex items-center gap-2">
-        <Button variant="secondary" className="size-8" onClick={handleTipClick}>
+        <Button
+          variant="secondary"
+          className="size-8"
+          onClick={handleTipClick}
+          {...(!me && { disabled: true })}
+        >
           <Icons.TipRain />
         </Button>
-        <Button shadows="gold" className="h-8 w-[60px]" onClick={onJoinRain}>
+        <Button
+          shadows="gold"
+          className="h-8 w-[60px]"
+          onClick={onJoinRain}
+          {...(!me && { disabled: true })}
+        >
           {playerJoined ? "Joined" : "Join"}
         </Button>
       </div>

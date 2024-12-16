@@ -17,6 +17,7 @@ module.exports = {
         "gray-b": "#242424",
         "gray-1a": "#1A1A1A",
         "gray-05": "#050505",
+        "gray-11": "#111111",
         "white-b": "#E6E6E6",
         "deposit-green": "#71E42A",
         "skeleton-gray": "#e5e7eb",

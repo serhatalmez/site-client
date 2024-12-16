@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -27,6 +28,7 @@ import { useAppStore } from "@/features/app/store";
 import { useModal } from "@/hooks/useModal";
 
 import { EventCard } from "./event-card";
+import { BigWin } from "./modals/big-win";
 import { KYC } from "./modals/kyc";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
@@ -85,10 +87,11 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState } = useAppStore(
+  const { tabsState, setTabsState, me } = useAppStore(
     useShallow((state) => ({
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
+      me: state.me,
     })),
   );
 
@@ -132,6 +135,7 @@ export function AppSidebar() {
       <XPBreakdown /> {/* Add the XPBreakdown modal here */}
       <SelfBan /> {/* Add the SelfBan modal here */}
       <KYC /> {/* Add the KYC modal here */}
+      <BigWin /> {/* Add the BigWin modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary"
         collapsible="icon"
@@ -279,7 +283,10 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       size="lg"
-                      onClick={() => vaultModal.openModal({ amount: "20" })}
+                      onClick={() => {
+                        if (!me) return toast.error("You must be logged in");
+                        vaultModal.openModal({ amount: "20" });
+                      }}
                       tooltip="Vault"
                     >
                       <span>
@@ -293,9 +300,10 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       size="lg"
-                      onClick={() =>
-                        reedemAffiliateModal.openModal({ code: "" })
-                      }
+                      onClick={() => {
+                        if (!me) return toast.error("You must be logged in");
+                        reedemAffiliateModal.openModal({ code: "" });
+                      }}
                       tooltip="Redeem Code"
                     >
                       <span>
