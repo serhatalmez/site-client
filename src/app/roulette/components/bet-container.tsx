@@ -224,7 +224,7 @@ const BetContainer = () => {
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-primary">
+                  <span className="text-sm text-primary">
                     <BetAnimatedNumber
                       value={calculateColorTotalAmount(color)}
                     />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
@@ -58,6 +58,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     accessorKey: "amount",
     header: "Amount",
     cell: ({ row }) => <TransactionAmount amount={row.getValue("amount")} />,
+    enableSorting: true,
   },
   {
     accessorKey: "status",
@@ -92,15 +93,16 @@ const Transactions = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] =
     React.useState<(typeof PAGE_SIZE_OPTIONS)[number]>(DEFAULT_PAGE_SIZE);
+  const [sortFields, setSortFields] = React.useState<SortingState>([]);
 
   const { data, isFetching } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
-    queryFn: () => getCashierTransactions(page, pageSize),
+    queryFn: () => getCashierTransactions(page, pageSize, sortFields),
   });
 
   return (
     <DataTable
-      data={transactions}
+      data={data?.data.transactions ?? []}
       columns={columns}
       pageSize={pageSize}
       isLoading={isFetching}
@@ -109,7 +111,8 @@ const Transactions = () => {
       currentPage={page}
       onCurrentPageChange={setPage}
       onPageSizeChange={setPageSize}
-      onSortingChange={() => {}}
+      onSortingChange={setSortFields}
+      sortFields={sortFields}
     />
   );
 };
