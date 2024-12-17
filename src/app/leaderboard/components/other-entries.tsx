@@ -179,7 +179,7 @@ const OtherEntriesNormal = () => {
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.3, delay: index * 0.05 }}
-          key={entry.userId}
+          key={index}
         >
           <LeaderboardEntryComponent
             key={entry.userId}

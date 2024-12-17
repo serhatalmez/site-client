@@ -62,8 +62,8 @@ const LeaderBoard = () => {
   const raffleRulesModal = useModal(EModalType.RAFFLE_RULES);
 
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col pb-2">
+    <div className="flex justify-center w-full">
+      <div className="flex flex-col w-full pb-2 main-padding">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -157,13 +157,12 @@ const LeaderBoard = () => {
                 className="mx-auto"
               />
 
-              <div className="mt- flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-4 mt-">
                 <div className="relative inline-block">
-                  <Button onClick={handleShowTicketInfo}>
-                    {...!me && { disabled: true }}
+                  <Button onClick={handleShowTicketInfo} disabled={!me}>
                     Raffle Info
                   </Button>
-                  <div className="absolute -right-4 -top-3 z-10"></div>
+                  <div className="absolute z-10 -right-4 -top-3"></div>
                 </div>
                 <LeaderboardTimer
                   endDate={leaderboardEndDate}
@@ -177,10 +176,10 @@ const LeaderBoard = () => {
                 title="Snowballs Info"
                 className="border border-gray-17 bg-dark-secondary"
               >
-                <div className="space-y-4 p-4">
+                <div className="p-4 space-y-4">
                   {ticketInfo ? (
                     <>
-                      <div className="border-b border-gray-17 pb-4">
+                      <div className="pb-4 border-b border-gray-17">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Snowballs Claimed
@@ -190,7 +189,7 @@ const LeaderBoard = () => {
                           </p>
                         </div>
                       </div>
-                      <div className="border-b border-gray-17 pb-4">
+                      <div className="pb-4 border-b border-gray-17">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Amount Wagered

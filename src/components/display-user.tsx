@@ -1,11 +1,9 @@
 "use client";
-
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import type { LevelTier } from "@/constants/level";
 
-// import type { IMinUser } from "@/features/user/types";
 import { LevelArea } from "./level-area";
 
 type IShortUser = {
@@ -58,16 +56,20 @@ const DisplayUser = ({
           height={avatarSize || 32}
           className={twMerge(
             "overflow-hidden rounded-md",
-            borderColor && ` border border-${borderColor}`,
+            borderColor && `border border-${borderColor}`,
           )}
           onClick={onClick}
         />
       )}
-
       {!avatarOnly && (
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-sm font-semibold text-white">
+        <div className="flex flex-col min-w-0">
+          <div
+            className={twMerge(
+              "flex items-center min-w-0 gap-2 text-xs",
+              type === "vertical" && "mt-3",
+            )}
+          >
+            <span className="flex-1 text-sm font-semibold text-white truncate">
               {user.displayName}
             </span>
             {!noLevel && user.currentLevel && (
