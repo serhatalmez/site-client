@@ -38,10 +38,8 @@ interface IRouletteContextProps {
   history: number[];
   counts: Record<ERouletteColors, number>;
   betAmount: number;
-  muted: boolean;
   setBetAmount: (amount: number) => void;
   placeBet: (color: ERouletteColors) => void;
-  setMuted: (muted: boolean) => void;
 }
 
 export { ERouletteColors, ERouletteStates };

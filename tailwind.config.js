@@ -8,6 +8,7 @@ module.exports = {
         "gold-main": "#F5BA3D",
         "dark-main": "#080808",
         "dark-secondary": "#0D0D0D",
+        "dark-0a": "#0A0A0A",
         "gray-main": "#0F0F0F",
         "gray-secondary": "#141414",
         "gray-light": "#1C1C1C",
@@ -17,6 +18,7 @@ module.exports = {
         "gray-b": "#242424",
         "gray-1a": "#1A1A1A",
         "gray-05": "#050505",
+        "gray-11": "#111111",
         "white-b": "#E6E6E6",
         "deposit-green": "#71E42A",
         "skeleton-gray": "#e5e7eb",
@@ -28,6 +30,8 @@ module.exports = {
         "error-toast": "#ff2d30",
         "advent-text": "#F3DC8C",
         "advent-title": "#F8D07C",
+        "secondary-100": "#B1B1B1",
+        "secondary-300": "#626262",
         transparent: "transparent",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -90,10 +94,11 @@ module.exports = {
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
+        "profile-banner": 'url("/assets/v2/artworks/profile_banner.webp")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
-          "linear-gradient(90deg, #060606 0%, transparent 20%)",
+          "linear-gradient(90deg, #080808 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #F5BA3D 0%, #F8D07C 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #E8E8E8 100%)",
         "dark-card": "linear-gradient(180deg, #0D0D0D 0%, #141414 100%)",

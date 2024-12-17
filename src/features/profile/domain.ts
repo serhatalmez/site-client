@@ -7,6 +7,7 @@ import { isBrowser } from "@/utils/is-browser";
 
 import type { IKYCInfo } from "../user/types";
 import type {
+  ICashierTransactionResponse,
   IGameTransactionResponse,
   IKYCStatusResponse,
   IStatisticsResponse,
@@ -56,7 +57,7 @@ const getCashierTransactions = async (
   });
 
   return (
-    await api.get<APIResponse<IGameTransactionResponse>>(
+    await api.get<APIResponse<ICashierTransactionResponse>>(
       `/user/transactions/cashier?${searchParams}`,
     )
   ).data;

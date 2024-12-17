@@ -1,7 +1,51 @@
 interface IServerInfo {
-  serverTime: number;
-  serverTimeISO: string;
-  diff: number;
+  time: {
+    serverTime: number;
+    serverTimeISO: string;
+    diff: number;
+  };
+  minBet: {
+    ROULETTE: number;
+    COINFLIP: number;
+    PLINKO: number;
+  };
+  maxBet: {
+    ROULETTE: {
+      GOLD: number;
+      "RED/BLACK": number;
+    };
+    BATTLES: {
+      USER: number;
+      ROUND: number;
+    };
+    COINFLIP: {
+      USER: number;
+      ROUND: number;
+    };
+    PLINKO: {
+      EASY: {
+        "8": number;
+        "10": number;
+        "12": number;
+        "14": number;
+        "16": number;
+      };
+      MEDIUM: {
+        "8": number;
+        "10": number;
+        "12": number;
+        "14": number;
+        "16": number;
+      };
+      HARD: {
+        "8": number;
+        "10": number;
+        "12": number;
+        "14": number;
+        "16": number;
+      };
+    };
+  };
 }
 
 export type { IServerInfo };

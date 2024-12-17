@@ -14,6 +14,8 @@ import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 
 import { ChatRainTipMessage } from "./chat/app-chat-rain-tip";
 import { ChatRainMessage } from "./chat/app-rain-message";
@@ -31,7 +33,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   const [isTipOpen, setIsTipOpen] = useState<boolean>(false);
   const [tipAmount, setTipAmount] = useState<number>(0);
   const { onTipUser } = useChatContext();
-
+  const userProfileModal = useModal(EModalType.OTHER_PROFILE);
   const isCurrentUser =
     message.type === EMessageType.USER && message.user?.id === currentUserId;
 
@@ -144,6 +146,11 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
                 "/assets/img/app/sidebar/chat/avatar.png"
               }
               alt="User Avatar"
+              onClick={() =>
+                userProfileModal.openModal({
+                  userId: message.user.id,
+                })
+              }
               width={32}
               height={32}
               className={twMerge(

@@ -81,7 +81,7 @@ const Header = () => {
     const response = getServerInfoQuery.data;
 
     if (response) {
-      const serverEpochTime = response.data.serverTime;
+      const serverEpochTime = response.data.time.serverTime;
 
       const endRequestTime = Date.now();
 

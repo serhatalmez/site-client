@@ -1,3 +1,4 @@
+import type { IProfileUser } from "@/components/modals/other-profile";
 import { api } from "@/config/api";
 import type {
   IEnableTwoFactor,
@@ -36,6 +37,11 @@ const enableTwoFactor = async () => {
   return (await api.get<APIResponse<IEnableTwoFactor>>("user/2fa/enable")).data;
 };
 
+const fetchUserByUserId = async (userId: string) => {
+  return (await api.get<APIResponse<IProfileUser>>(`user/profile/${userId}`))
+    .data;
+};
+
 const verifyTwoFactor = async (otp: string) => {
   return (
     await api.post<APIResponse<boolean>>("user/2fa/verify", {
@@ -58,6 +64,7 @@ export {
   affiliateUse,
   blockUser,
   enableTwoFactor,
+  fetchUserByUserId,
   getMe,
   logout,
   selfBan,

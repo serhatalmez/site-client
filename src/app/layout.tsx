@@ -104,7 +104,7 @@ export default function RootLayout({
                 <VaultContextProvider>
                   <LeaderboardContextProvider>
                     <body
-                      className={`${aeonik.className} size-full overflow-hidden bg-dark-main  tracking-wide`}
+                      className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
                       data-mode="dark"
                     >
                       <SiteLoader />

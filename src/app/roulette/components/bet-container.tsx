@@ -16,7 +16,6 @@ import {
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
-import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 import { numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
@@ -108,8 +107,8 @@ const BetContainer = () => {
                     <Image
                       src="/assets/v2/xmas/snow-center.webp"
                       alt="snow"
-                      width={32}
-                      height={32}
+                      width={256}
+                      height={256}
                       className="z-10 w-full self-center justify-self-center lg:mr-8 lg:max-w-52"
                     />
                   </div>
@@ -163,7 +162,7 @@ const BetContainer = () => {
                       </span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <span className="text-primary">
+                      <span className="text-white">
                         <BetAnimatedNumber
                           value={calculateColorTotalAmount(color)}
                         />
@@ -184,11 +183,6 @@ const BetContainer = () => {
                         bet={bet}
                         finalized={round.state === ERouletteStates.FINISHED}
                         blink={round.state === ERouletteStates.FINISHED}
-                        mine={
-                          bet.isAnon
-                            ? bet.id === generateSha256Hash(me?.id ?? "")
-                            : bet.id === me?.id
-                        }
                         multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                         won={
                           round.state === ERouletteStates.FINISHED
@@ -230,7 +224,7 @@ const BetContainer = () => {
                   </span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-primary">
+                  <span className="text-sm text-primary">
                     <BetAnimatedNumber
                       value={calculateColorTotalAmount(color)}
                     />
@@ -251,11 +245,6 @@ const BetContainer = () => {
                     bet={bet}
                     finalized={round.state === ERouletteStates.FINISHED}
                     blink={round.state === ERouletteStates.FINISHED}
-                    mine={
-                      bet.isAnon
-                        ? bet.id === generateSha256Hash(me?.id ?? "")
-                        : bet.id === me?.id
-                    }
                     multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
                     won={
                       round.state === ERouletteStates.FINISHED
