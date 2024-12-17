@@ -7,7 +7,7 @@ interface IChatRainProps {
 
 const ChatRainMessage = ({ participants, prize }: IChatRainProps) => {
   return (
-    <div className="my-1 flex w-full flex-col items-center gap-2 rounded-md bg-gray-secondary bg-gold-stripe-rain p-2 py-4">
+    <div className="my-1 flex w-full flex-col items-center gap-2 rounded-md border border-dashed border-gold-main bg-dark-0a bg-gold-stripe-rain p-2 py-4">
       <div className="flex flex-wrap gap-x-1 break-words px-2 font-medium text-white/50">
         <span>Rain completed!</span>
         <span className="text-white">{participants}</span>

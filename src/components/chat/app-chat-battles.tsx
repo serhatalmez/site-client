@@ -8,6 +8,7 @@ interface IChatBattleProps {
 }
 
 import { useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 import { BattleModeBadge } from "@/app/battles/[id]/components/battle-mode-badge";
 import { Button } from "@/components/ui/button";
@@ -24,11 +25,13 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
     queryFn: () => getBattleWithId(battleId),
   });
 
+  const router = useRouter();
+
   return (
     <div className="flex w-full flex-col items-center gap-2 rounded-md border border-gray-17 bg-gray-secondary py-2">
       {!isLoading && !isError && battle ? (
         <>
-          <div className="flex w-full items-center justify-between">
+          <div className="flex w-full items-center justify-between px-2">
             <BattleModeBadge mode={battle?.mode} />
             <span className="pr-2 text-right text-white/50">
               {battle.cases.length} Cases
@@ -48,7 +51,12 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
             </div>
           </div>
           <div className="flex w-full items-center gap-2 px-2">
-            <Button className="w-full">View Battle</Button>
+            <Button
+              className="w-full"
+              onClick={() => router.push(`/battles/${battle.id}`)}
+            >
+              View Battle
+            </Button>
           </div>
         </>
       ) : (

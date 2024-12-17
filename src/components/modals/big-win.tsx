@@ -12,7 +12,7 @@ const BigWin = () => {
 
   return (
     <Modal
-      className="border-gray-b bg-gray-main flex !max-w-lg flex-col items-center justify-center rounded-xl border"
+      className="flex !max-w-lg flex-col items-center justify-center rounded-xl border border-gray-b bg-gray-main"
       isOpen={bigWinModal.isOpen}
       onClose={bigWinModal.closeModal}
       showHeader={false}
@@ -20,7 +20,7 @@ const BigWin = () => {
     >
       <div className="flex size-full flex-col gap-4 px-4 py-5">
         <div className="flex flex-col items-center justify-center gap-2">
-          <div className="text-gold-main text-xl font-semibold">Big Win💰</div>
+          <div className="text-xl font-semibold text-gold-main">Big Win💰</div>
           <div className="text-center">
             Remember, playing smart means knowing when to take your profits.
             Ready to <span className="text-gold-main">cash out?</span>

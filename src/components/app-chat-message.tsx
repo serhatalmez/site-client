@@ -18,6 +18,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import { ChatRainTipMessage } from "./chat/app-chat-rain-tip";
+import { ChatUserWon } from "./chat/app-chat-user-won";
 import { ChatRainMessage } from "./chat/app-rain-message";
 
 interface ChatMessageProps {
@@ -243,14 +244,12 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           message.additionalData.type === "RAIN" &&
           (message.additionalData.tip ? (
             // Rain was tipped by somebody
-            // <div>Rain tipped by {message.additionalData.}</div>
             <ChatRainTipMessage
               user={message.additionalData.user}
               prize={message.additionalData.amount}
             />
           ) : (
             // Display end of rain component
-            // <div>Rain ended: {message.additionalData.participants}</div>
             <ChatRainMessage
               participants={message.additionalData.participants}
               prize={message.additionalData.prize}
@@ -258,7 +257,13 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           ))}
 
         {message.type === EMessageType.BIG_WIN &&
-          message.additionalData.type === "BIG_WIN" && <div>Big win</div>}
+          message.additionalData.type === "BIG_WIN" && (
+            <ChatUserWon
+              users={message.additionalData.users}
+              game={message.additionalData.game.type}
+              prize={message.additionalData.prize}
+            />
+          )}
 
         {message.type === EMessageType.BIG_GAME &&
           message.additionalData.type === "BIG_GAME" && <div>Big game</div>}
