@@ -2,12 +2,12 @@ import "@/app/globals.css";
 
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
+import CrispChat from "@/components/crisp";
 import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
@@ -93,11 +93,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
-
   return (
     <html lang="en">
-      <CrispWithNoSSR />
+      <CrispChat />
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>

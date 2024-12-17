@@ -1,10 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import DisplayUser from "@/components/display-user";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
@@ -61,46 +61,58 @@ const LeaderboardEntryComponent = ({
     <LoadingWrapper loading={loading}>
       <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
         {/* Left section with fixed elements */}
-        <div className="flex shrink-0 items-center gap-6">
+        <div className="flex items-center gap-6 shrink-0">
           {/* Rank Number */}
-          <div className="w-6 text-center text-sm text-white">{rank}</div>
+          <div className="w-6 text-sm text-center text-white">{rank}</div>
 
           {/* Avatar */}
-          <div className="relative size-8 overflow-hidden rounded-full border border-gray-21">
+          {/* <div className="relative overflow-hidden border rounded-full size-8 border-gray-21">
             <Image
               src={avatar}
               alt={`${displayName}'s avatar`}
               fill
               className="object-cover"
             />
-          </div>
+          </div> */}
+          <DisplayUser
+            user={{
+              avatar,
+              displayName,
+              // currentLevel: entry.currentLevel,
+              currentLevel: isRaffleEntry(entry)
+                ? entry.user.currentLevel
+                : entry.currentLevel,
+            }}
+            levelSize="sm"
+            avatarSize={32}
+          />
         </div>
 
         {/* Middle section with name and level */}
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex items-center min-w-0 gap-2">
           {/* Username with truncate */}
-          <span className="truncate text-sm text-white" title={displayName}>
+          {/* <span className="text-sm text-white truncate" title={displayName}>
             {displayName}
-          </span>
+          </span> */}
           {/* Level Badge */}
-          <div className="flex shrink-0 items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
+          {/* <div className="flex shrink-0 items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
             {isRaffleEntry(entry)
               ? entry.user.currentLevel.Level
               : entry.currentLevel.Level}
-          </div>
+          </div> */}
         </div>
 
         {/* Right section with fixed content */}
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <div className="flex items-center gap-3 ml-auto shrink-0">
           {/* Wagered Section */}
           <div className="flex h-6 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
                 {isRaffle ? "SnowBalls" : "Points"}
               </span>
-              <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+              <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                <span className="text-xs font-bold leading-tight uppercase text-gold-main">
                   {wagered >= 1_000_000
                     ? (wagered / 1_000_000).toFixed(2) + "M"
                     : wagered >= 1_000

@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://csgold.gg/profile",
+    url: "https://csgold.gg/profile/bets",
     siteName: "CSGOLD",
     title: "My Gaming Profile | CSGOLD Dashboard",
     description:

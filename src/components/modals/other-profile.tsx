@@ -1,7 +1,6 @@
 "use client";
 
 import { XIcon } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 import { Modal } from "@/components/modal";
@@ -13,6 +12,7 @@ import { fetchUserByUserId } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
+import DisplayUser from "../display-user";
 import { LevelArea } from "../level-area";
 import { Loader } from "../loader";
 
@@ -58,8 +58,8 @@ const OtherProfile = () => {
       title="Other Profile"
     >
       {isLoading && !profile ? (
-        <div className="flex size-full h-64 items-center justify-center">
-          <div className="absolute right-2 top-2 z-10">
+        <div className="flex items-center justify-center h-64 size-full">
+          <div className="absolute z-10 right-2 top-2">
             <Button variant="ghost" size="sm-icon" onClick={closeModal}>
               <XIcon className="size-6" />
             </Button>
@@ -67,27 +67,30 @@ const OtherProfile = () => {
           <Loader />
         </div>
       ) : (
-        <div className="flex size-full flex-col">
-          <div className="absolute right-2 top-2 z-10">
+        <div className="flex flex-col size-full">
+          <div className="absolute z-10 right-2 top-2">
             <Button variant="ghost" size="sm-icon" onClick={closeModal}>
               <XIcon className="size-6" />
             </Button>
           </div>
-          <div className="bg-pos h-32 w-full -scale-x-100 border-b border-gray-b bg-profile-banner bg-cover bg-center opacity-20" />
-          <div className="h-px w-full bg-gray-b"></div>
-          <div className="relative flex w-full items-end gap-2">
-            <div className="absolute -top-20 flex w-full justify-between px-4">
+          <div className="w-full h-32 bg-center bg-cover border-b bg-pos -scale-x-100 border-gray-b bg-profile-banner opacity-20" />
+          <div className="w-full h-px bg-gray-b"></div>
+          <div className="relative flex items-end w-full gap-2">
+            <div className="absolute -top-[75px] flex w-full justify-between px-4">
               <div className="flex items-center gap-2">
-                <Image
+                {/* <Image
                   src={profile?.avatar || ""}
                   width={112}
                   height={112}
                   alt="avatar"
-                  className="rounded-full border-2 border-gold-main"
+                  className="border-2 rounded-full border-gold-main"
                 />
                 <span className="text-lg font-semibold">
                   {profile?.isPrivate ? "Private" : profile?.displayName}
-                </span>
+                </span> */}
+                {profile && (
+                  <DisplayUser user={profile} avatarSize={96} noLevel />
+                )}
               </div>
               <div className="flex items-center gap-1">
                 <LevelArea
@@ -108,9 +111,9 @@ const OtherProfile = () => {
               </div>
             </div>
           </div>
-          <div className="mt-8 flex w-full flex-col gap-5 p-4">
+          <div className="flex flex-col w-full gap-5 p-4 mt-8">
             <div className="grid grid-cols-2 gap-4">
-              <div className="flex h-16 w-full items-center gap-5 rounded-md border border-gray-b bg-gray-secondary px-4">
+              <div className="flex items-center w-full h-16 gap-5 px-4 border rounded-md border-gray-b bg-gray-secondary">
                 <Icons.Battles className="size-8 text-gold-main" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Bets</span>
@@ -119,7 +122,7 @@ const OtherProfile = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex h-16 w-full items-center gap-5 rounded-md border border-gray-b bg-gray-secondary px-4">
+              <div className="flex items-center w-full h-16 gap-5 px-4 border rounded-md border-gray-b bg-gray-secondary">
                 <Icons.Wagered className="size-8 text-gold-main" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Wagered</span>

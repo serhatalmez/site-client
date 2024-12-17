@@ -4,6 +4,7 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
+import DisplayUser from "@/components/display-user";
 import { Icons } from "@/constants/icons";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 
@@ -14,13 +15,13 @@ const History = () => {
 
   return (
     <div className="relative flex size-full flex-col gap-2.5 overflow-visible transition-all duration-500">
-      <div className="absolute inset-x-0 -top-2 flex justify-center">
+      <div className="absolute inset-x-0 flex justify-center -top-2">
         <Image
           src="/assets/v2/xmas/snow_mid_plinko_history.webp"
           alt="snow"
           width={145}
           height={100}
-          className="pointer-events-none z-50"
+          className="z-50 pointer-events-none"
         />
       </div>
       {history.map((round, index) => {
@@ -30,16 +31,7 @@ const History = () => {
             key={index}
           >
             <div className="flex w-full items-center gap-2.5">
-              <Image
-                src={round.avatar}
-                alt="avatar"
-                width={32}
-                height={32}
-                className="rounded-full border border-gray-21"
-              />
-              <div className="text-white">
-                <p>{round.displayName}</p>
-              </div>
+              <DisplayUser user={round} noLevel />
               <div
                 className={twMerge(
                   "flex items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2 py-1 text-sm",
@@ -49,7 +41,7 @@ const History = () => {
                 <p>{round.multiplier.toFixed(2)}</p>
               </div>
             </div>
-            <div className="flex w-full items-center justify-end gap-1">
+            <div className="flex items-center justify-end w-full gap-1">
               <div className="text-primary">{round.amount.toFixed(2)}</div>
               <Icons.Coin />
             </div>
