@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 // import { Button } from "@/components/Button";
-import { ChatBattles } from "@/components/app-chat-battles";
+import { ChatBattles } from "@/components/chat/app-chat-battles";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,9 @@ import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import { ChatRainTipMessage } from "./chat/app-chat-rain-tip";
+import { ChatUserWon } from "./chat/app-chat-user-won";
+import { ChatRainMessage } from "./chat/app-rain-message";
 import DisplayUser from "./display-user";
 
 interface ChatMessageProps {
@@ -150,6 +153,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             />
           )}
         </div>
+
         <div
           className={twMerge(
             "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
@@ -157,17 +161,17 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
             message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
           )}
         >
-          <div className="w-full break-words whitespace-pre-wrap">
+          <div className="w-full whitespace-pre-wrap break-words">
             {parseMessageWithEmojis(message)}
           </div>
         </div>
 
         {isExpanded && message.type === EMessageType.USER && (
-          <motion.div className="absolute left-0 z-10 flex flex-col items-start w-full h-24 gap-1 p-2 border rounded-md -bottom-24 border-gray-main bg-gray-main">
+          <motion.div className="absolute -bottom-24 left-0 z-10 flex h-24 w-full flex-col items-start gap-1 rounded-md border border-gray-main bg-gray-main p-2">
             {["Block", "Tip"].map((option) => (
               <button
                 key={option}
-                className="text-gray-400 transition-colors duration-200 text-md hover:text-red-500"
+                className="text-md text-gray-400 transition-colors duration-200 hover:text-red-500"
                 onClick={() => handleOptionClick(option)}
               >
                 {option}
@@ -182,8 +186,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           title={`Tip: ${message.type === EMessageType.USER && message.user.displayName}`}
           className="!max-w-[512px]"
         >
-          <div className="flex flex-col w-full gap-4 p-4">
-            <div className="flex items-center h-12 p-1 border rounded-md border-white/10">
+          <div className="flex w-full flex-col gap-4 p-4">
+            <div className="flex h-12 items-center rounded-md border border-white/10 p-1">
               <Icons.Coin className="size-8 text-gold-main" />
               <Input
                 type="number"
@@ -207,7 +211,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
               <span className="font-bold uppercase text-white/40">
                 Announcement
               </span>
-              <div className="flex flex-wrap break-words gap-x-2">
+              <div className="flex flex-wrap gap-x-2 break-words">
                 {parseMessageWithEmojis(message)}
               </div>
             </div>
@@ -217,14 +221,26 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
           message.additionalData.type === "RAIN" &&
           (message.additionalData.tip ? (
             // Rain was tipped by somebody
-            <div>Rain tipped by {message.additionalData.user.displayName}</div>
+            <ChatRainTipMessage
+              user={message.additionalData.user}
+              prize={message.additionalData.amount}
+            />
           ) : (
             // Display end of rain component
-            <div>Rain ended: {message.additionalData.participants}</div>
+            <ChatRainMessage
+              participants={message.additionalData.participants}
+              prize={message.additionalData.prize}
+            />
           ))}
 
         {message.type === EMessageType.BIG_WIN &&
-          message.additionalData.type === "BIG_WIN" && <div>Big win</div>}
+          message.additionalData.type === "BIG_WIN" && (
+            <ChatUserWon
+              users={message.additionalData.users}
+              game={message.additionalData.game.type}
+              prize={message.additionalData.prize}
+            />
+          )}
 
         {message.type === EMessageType.BIG_GAME &&
           message.additionalData.type === "BIG_GAME" && <div>Big game</div>}

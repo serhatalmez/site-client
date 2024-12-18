@@ -1,4 +1,5 @@
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
+import announcement from "../assets/icons/announcement.svg";
 import arrow_down from "../assets/icons/arrow_down.svg";
 import arrow_down_circle from "../assets/icons/arrow_down_circle.svg";
 import arrow_up_circle from "../assets/icons/arrow_up_circle.svg";
@@ -77,6 +78,7 @@ const Icons = {
   Lock: lock,
   Win: win,
   Block: block,
+  Announcement: announcement,
   Vault: vault,
   Wagered: wagered,
   Clock: clock,

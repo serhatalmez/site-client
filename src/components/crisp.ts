@@ -8,6 +8,7 @@ import { useAppStore } from "@/features/app/store";
 
 const CrispChat = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+
   useEffect(() => {
     if (!me) return;
     Crisp.configure("dd8a7bfd-d9a9-4ade-9d2c-eaad22774b55");

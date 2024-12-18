@@ -7,7 +7,6 @@ import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import IntercomWrapper from "@/components/intercom-wrapper"; //
 import { Event } from "@/components/modals/event";
 import {
   Sidebar,
@@ -315,9 +314,9 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
-                  <SidebarMenuItem>
+                  {/* <SidebarMenuItem>
                     <IntercomWrapper />
-                  </SidebarMenuItem>
+                  </SidebarMenuItem> */}
                 </SidebarMenu>
               </>
             )}

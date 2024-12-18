@@ -79,4 +79,4 @@ type MessageAdditionalData =
 
 export { EChatRoom, EMessageType };
 
-export type { IChatMessage };
+export type { GameType, IChatMessage, MessageAdditionalData };
