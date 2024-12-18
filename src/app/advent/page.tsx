@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import toast, { CheckmarkIcon, ErrorIcon } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
@@ -13,6 +14,7 @@ import {
 } from "@/contexts/AdventContext";
 import type { FetchAdventResponse } from "@/contexts/AdventContext/types";
 import { useIsMobile } from "@/features/app/hooks/useMobile";
+import { useAppStore } from "@/features/app/store";
 import { commafy } from "@/utils/commafy";
 
 import { gridAreas, InitialAdventDays } from "./constants";
@@ -39,6 +41,12 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
     return index + 1 < todaysDay && !claimedDays[index].claimed;
   };
 
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
   return (
     <div
       key={index}
@@ -46,6 +54,7 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
         "grid-item [&_img]:ase-in-out relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md bg-black transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg [&_img]:transition-all [&_img]:duration-500",
         (claimedDays[index].claimed || checkIfPastDate(index)) &&
           "pointer-events-none",
+        !me && "pointer-events-none",
       )}
       style={{ gridArea: area }}
       onClick={() => {
@@ -59,16 +68,26 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
     >
       <div className="absolute right-0 top-0 bg-advent-text-gradient bg-clip-text px-2 py-1 text-sm font-semibold tracking-widest text-transparent">
         <div className="relative flex size-full items-center justify-center">
-          {index + 1}
-          {claimedDays[index].claimed && (
-            <span className="absolute scale-75 brightness-75">
-              <CheckmarkIcon />
-            </span>
-          )}
-          {checkIfPastDate(index) && (
-            <span className="absolute scale-75 brightness-75">
-              <ErrorIcon />
-            </span>
+          {me ? (
+            <>
+              {index + 1}
+              {claimedDays[index].claimed && (
+                <span className="absolute scale-75 brightness-75">
+                  <CheckmarkIcon />
+                </span>
+              )}
+              {checkIfPastDate(index) && (
+                <span className="absolute scale-75 brightness-75">
+                  <ErrorIcon />
+                </span>
+              )}
+            </>
+          ) : (
+            <>
+              <span className="absolute -right-1 top-0.5 scale-75 brightness-75">
+                <ErrorIcon />
+              </span>
+            </>
           )}
         </div>
       </div>
