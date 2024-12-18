@@ -159,10 +159,7 @@ const LeaderBoard = () => {
 
               <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
-                  <Button
-                    onClick={handleShowTicketInfo}
-                  >
-                    {...(!me && { disabled: true })}
+                  <Button onClick={handleShowTicketInfo} disabled={!me}>
                     Raffle Info
                   </Button>
                   <div className="absolute -right-4 -top-3 z-10"></div>
