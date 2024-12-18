@@ -52,7 +52,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
   const otherProfile = useModal(EModalType.OTHER_PROFILE);
   const gameMode = games.find((g) => g.name.toUpperCase() === game);
   return (
-    <div className="my-1 flex w-full flex-col items-center rounded-md bg-gray-secondary bg-gold-stripe-rain">
+    <div className="my-1 flex w-full flex-col items-center rounded-md border border-gold-main bg-dark-0a bg-gold-stripe-rain">
       <div className="flex flex-wrap gap-x-1 break-words p-4 font-medium text-white/50">
         {users?.map((user, index) => (
           <span

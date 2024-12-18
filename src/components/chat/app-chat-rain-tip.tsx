@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Icons } from "@/constants/icons";
 import type { IMinUser } from "@/features/user/types";
+import { commafy } from "@/utils/commafy";
 
 import { LevelArea } from "../level-area";
 
@@ -35,7 +36,10 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
             useRank
           />
         </div>
-        <span>Tipped {prize} to the Rain Pool</span>
+        <span>
+          Tipped <span className="text-gold-main">{commafy(prize)}</span> to the
+          Rain Pool
+        </span>
       </div>
     </div>
   );
