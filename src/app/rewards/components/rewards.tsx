@@ -187,7 +187,7 @@ const Rewards = () => {
   }
   return (
     <div className="flex w-full items-center justify-center">
-      <div className="main-padding w-full px-4 py-12 md:px-0 md:py-12">
+      <div className="main-padding w-full px-4">
         {/* VIP Banner Section */}
         <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
           <div className="relative w-full overflow-hidden rounded-lg border border-yellow-500/30 bg-gray-800">

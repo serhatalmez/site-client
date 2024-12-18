@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { LevelArea } from "@/components/level-area";
+import DisplayUser from "@/components/display-user";
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -75,16 +75,15 @@ const UserCard = ({
       className={`${isUserSide ? "" : "hover:cursor-pointer"} flex size-full max-h-[206px] max-w-[159px] flex-col items-center justify-center rounded-[11px] border border-gray-17 ${isUserSide ? "bg-gradient-to-b from-[#0A0A0A] to-dark-main" : "bg-dark-secondary"}`}
     >
       {isUserSide ? (
-        <div className="relative flex w-full flex-col items-center justify-between px-8">
-          <div className="relative mb-2">
-            <Image
-              src={user?.avatar}
-              width={64}
-              height={64}
-              alt="Avatar"
-              className={`rounded-full border ${user.side === ECoinflipSide.YELLOW ? "border-gold-main" : "border-white"}`}
+        <div className="relative flex flex-col items-center justify-between w-full px-8">
+          <div className="relative flex items-center justify-center">
+            <DisplayUser
+              user={{ ...user, currentLevel: user.level }}
+              type="vertical"
+              levelSize="sm"
+              avatarSize={64}
             />
-            <div className="absolute -bottom-3 left-1/2 size-5 -translate-x-1/2 rounded-full shadow-[0_-2px_5px_rgba(8,8,8,0.2)]">
+            <div className="absolute bottom-7 left-1/2 size-5 -translate-x-1/2 rounded-full shadow-[0_-2px_5px_rgba(8,8,8,0.2)]">
               <Image
                 src={`${user.side === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
                 width={20}
@@ -95,15 +94,26 @@ const UserCard = ({
             </div>
           </div>
 
-          <div className="mt-2 flex w-full items-center justify-evenly">
-            <span className="text-sm font-medium capitalize text-white">
+          {/* <div className="relative mb-2">
+            <Image
+              src={user?.avatar}
+              width={64}
+              height={64}
+              alt="Avatar"
+              className={`rounded-full border ${user.side === ECoinflipSide.YELLOW ? "border-gold-main" : "border-white"}`}
+            />
+
+          </div> */}
+
+          {/* <div className="flex items-center w-full justify-evenly"> */}
+          {/* <span className="text-sm font-medium text-white capitalize">
               {user.displayName.length > 7
                 ? `${user.displayName.slice(0, 7)}...`
                 : user.displayName}
-            </span>
-            <LevelArea level={user.level.Level} size={"sm"} />
-          </div>
-          <div className="mt-3 flex w-full items-center justify-center rounded-[4px] border border-gray-17 p-1">
+            </span> */}
+          {/* <LevelArea level={user.level.Level} size={"sm"} /> */}
+          {/* </div> */}
+          <div className="mt-1 flex w-full items-center justify-center rounded-[4px] border border-gray-17 p-1">
             <Icons.Coin className="size-4" />
             <div className="leading-2 -mt-0.5 ml-2 flex items-center text-sm font-semibold text-primary">
               {commafy(coinflip.joinCost)}
@@ -114,7 +124,7 @@ const UserCard = ({
         <Button>Call Bot</Button>
       ) : (
         <>
-          <span className="text-xs font-bold uppercase text-white">Join</span>
+          <span className="text-xs font-bold text-white uppercase">Join</span>
 
           <div className="mt-[10px] flex items-center rounded-[4px] border border-gray-17 bg-gradient-to-b from-[#0A0A0A] to-dark-main p-1 ">
             <Icons.Coin className="size-4" />
@@ -142,6 +152,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   const [animationStartTime, setAnimationStartTime] = useState<number | null>(
     null,
   );
+  const [updatePlay, setUpdatePlay] = useState(false);
 
   const [ended, setEnded] = useState(false);
 
@@ -170,7 +181,8 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     if (!animationStartTime) return 0;
 
     const elapsed = getServerTime() - animationStartTime;
-    return Math.min(Math.floor(elapsed / 34), 90);
+
+    return Math.min(Math.floor(elapsed / 26), 90);
   }, [animationStartTime, getServerTime]);
 
   useEffect(() => {
@@ -184,6 +196,14 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     if (shouldPlaySound && !soundPlayedRef.current) {
       soundPlayedRef.current = true;
       playSound(SOUND_KEYS.COINFLIP);
+      if (coinflip.timestampCreatedAt) {
+        setTimeout(
+          () => {
+            setUpdatePlay(true);
+          },
+          coinflip.timestampCreatedAt + 2500 - getServerTime() / 1000,
+        );
+      }
     }
   }, [coinflip.state, coinflip.publicSeed, coinflip.timestampCreatedAt]);
 
@@ -229,30 +249,28 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       getServerTime() / 1000 - (coinflip.timestampCreatedAt || 0) < 4,
   );
 
-  const [updatePlay, setUpdatePlay] = useState(false);
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     const shouldUpdatePlay =
+  //       coinflip.state !== ECoinflipState.PREPARING &&
+  //       coinflip.publicSeed &&
+  //       coinflip.timestampCreatedAt &&
+  //       getServerTime() / 1000 - coinflip.timestampCreatedAt < 3.5 &&
+  //       getServerTime() / 1000 - coinflip.timestampCreatedAt > 3;
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const shouldUpdatePlay =
-        coinflip.state !== ECoinflipState.PREPARING &&
-        coinflip.publicSeed &&
-        coinflip.timestampCreatedAt &&
-        getServerTime() / 1000 - coinflip.timestampCreatedAt < 3.5 &&
-        getServerTime() / 1000 - coinflip.timestampCreatedAt > 3;
+  //     if (shouldUpdatePlay) {
+  //       setUpdatePlay(true);
+  //       clearInterval(interval);
+  //     }
+  //   }, 100);
 
-      if (shouldUpdatePlay) {
-        setUpdatePlay(true);
-        clearInterval(interval);
-      }
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, [
-    coinflip.state,
-    coinflip.publicSeed,
-    coinflip.timestampCreatedAt,
-    getServerTime,
-  ]);
+  //   return () => clearInterval(interval);
+  // }, [
+  //   coinflip.state,
+  //   coinflip.publicSeed,
+  //   coinflip.timestampCreatedAt,
+  //   getServerTime,
+  // ]);
 
   const isEnded = Boolean(
     coinflip.timestampCreatedAt &&
@@ -267,15 +285,17 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   return (
     <div className="relative flex h-[200px] justify-center">
       {/* <div className="absolute flex items-center justify-center bg-red-400 size-full rounded-xl"> */}
-      <div className="flex size-full flex-col items-center justify-center ">
+      <div className="flex flex-col items-center justify-center size-full ">
         <div
           className={twMerge(
             "size-full",
             updatePlay &&
               `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-white" : "coinflip-card-wrapper"}`,
+            isEnded &&
+              `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-ended coinflip-card-wrapper-ended-white" : "coinflip-card-wrapper-ended"} !animate-none`,
           )}
         >
-          <div className="coinflip-card-content flex items-center justify-center text-xs">
+          <div className="flex items-center justify-center text-xs coinflip-card-content">
             <div className="relative flex size-full max-h-[500px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
               {showSnow && (
                 <Image
@@ -283,7 +303,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   alt="snow"
                   width={90}
                   height={30}
-                  className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                  className="absolute z-50 -translate-x-1/2 pointer-events-none -top-2 left-1/2"
                 />
               )}
 
@@ -297,7 +317,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   user={creatorUser}
                 />
 
-                <div className="h-3/4 w-px bg-gray-light"></div>
+                <div className="w-px h-3/4 bg-gray-light"></div>
 
                 <UserCard
                   coinflip={coinflip}
@@ -311,7 +331,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
               </div>
 
               {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
-                <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
+                <div className="absolute z-10 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-md left-1/2 top-1/2 size-full bg-dark-secondary/60">
                   <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
                     <span>Awaiting EOS block:</span>
                     <span>{coinflip.eosBlockId}</span>
@@ -323,7 +343,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                 <Image
                   src={`${coinflip.result === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
                   alt="white"
-                  className="absolute left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2"
+                  className="absolute z-50 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2"
                   width={64}
                   height={64}
                 />
@@ -333,9 +353,9 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         </div>
       </div>
       {isPlaying && (
-        <div className="absolute left-1/2 top-1/2 z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+        <div className="absolute z-50 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 size-full">
           <SpriteSheetAnimation
-            frameDuration={34}
+            frameDuration={26}
             height={256}
             location={spriteUrl ?? ""}
             startFrame={currentFrame}

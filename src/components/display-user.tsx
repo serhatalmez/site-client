@@ -1,0 +1,92 @@
+"use client";
+import Image from "next/image";
+import { twMerge } from "tailwind-merge";
+
+import type { LevelTier } from "@/constants/level";
+
+import { LevelArea } from "./level-area";
+
+type IShortUser = {
+  displayName?: string;
+  avatar?: string;
+  currentLevel?: {
+    Level: number;
+    Tier: LevelTier;
+  };
+  role?: string;
+};
+
+const DisplayUser = ({
+  user,
+  avatarOnly,
+  noLevel,
+  levelSize,
+  type,
+  withDisplayName,
+  withLevel,
+  avatarSize,
+  onClick,
+  borderColor,
+  extra,
+}: {
+  user: IShortUser;
+  avatarOnly?: boolean;
+  noLevel?: boolean;
+  levelSize?: "sm" | "sidebar";
+  type?: "vertical" | "horizontal";
+  withDisplayName?: boolean;
+  withLevel?: boolean;
+  avatarSize?: number;
+  onClick?: () => void;
+  extra?: React.ReactNode;
+  borderColor?: "gold-main" | "gray-800";
+}) => {
+  return (
+    <div
+      className={twMerge(
+        "flex items-center gap-2",
+        type === "vertical" && "flex-col",
+      )}
+    >
+      {user.avatar && user.displayName && (
+        <Image
+          src={user.avatar}
+          alt={user.displayName}
+          width={avatarSize || 32}
+          height={avatarSize || 32}
+          className={twMerge(
+            "overflow-hidden rounded-md",
+            borderColor && `border border-${borderColor}`,
+          )}
+          onClick={onClick}
+        />
+      )}
+      {!avatarOnly && (
+        <div className="flex flex-col min-w-0">
+          <div
+            className={twMerge(
+              "flex items-center min-w-0 gap-2 text-xs",
+              type === "vertical" && "mt-3",
+            )}
+          >
+            <span className="flex-1 text-sm font-semibold text-white truncate">
+              {user.displayName}
+            </span>
+            {!noLevel && user.currentLevel && (
+              <LevelArea
+                level={user.currentLevel.Level}
+                rank={user.currentLevel.Tier}
+                role={user.role}
+                size={levelSize}
+                useRank
+              />
+            )}
+          </div>
+          {extra}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default DisplayUser;

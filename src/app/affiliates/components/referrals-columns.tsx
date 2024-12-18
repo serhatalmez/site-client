@@ -1,7 +1,7 @@
 "use client";
 import type { ColumnDef } from "@tanstack/react-table";
-import Image from "next/image";
 
+import DisplayUser from "@/components/display-user";
 import { Icons } from "@/constants/icons";
 import type { IAffiliateReferral } from "@/features/affiliates/types";
 
@@ -9,14 +9,15 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
   {
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
-        <Image
+        {/* <Image
           src={row.original.user.avatar}
           alt={row.original.user.displayName}
           width={32}
           height={32}
           className="rounded-full"
         />
-        <span>{row.original.user.displayName}</span>
+        <span>{row.original.user.displayName}</span> */}
+        <DisplayUser user={row.original.user} noLevel />
       </div>
     ),
     header: "User",

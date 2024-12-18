@@ -24,6 +24,7 @@ import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
 import { Box } from "./box";
+import DisplayUser from "./display-user";
 import { Cashier } from "./modals/cashier";
 import { Crypto } from "./modals/crypto";
 import { NotificationCenter } from "./notification-center";
@@ -135,7 +136,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2">
+            <div className="absolute flex justify-center gap-0 p-2 scale-90 -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -196,7 +197,7 @@ const Header = () => {
             </Button>
             {me ? (
               <Link
-                className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                className="relative flex items-center justify-center p-px overflow-hidden border rounded-md cursor-pointer border-primary bg-gradient-to-b from-primary/5 to-primary"
                 href="/profile"
               >
                 <Image
@@ -204,7 +205,7 @@ const Header = () => {
                   width={36}
                   height={36}
                   alt="User Avatar"
-                  className="size-8 rounded-md"
+                  className="rounded-md size-8"
                 />
               </Link>
             ) : (
@@ -225,12 +226,12 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="hidden size-full flex-col items-center justify-between xl:flex">
-          <div className="flex size-full items-center justify-between">
+        <div className="flex-col items-center justify-between hidden size-full xl:flex">
+          <div className="flex items-center justify-between size-full">
             <LogoArea />
             {me && (
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-                <Box className="flex items-center rounded-lg border border-gray-b bg-dark-secondary p-1 pl-3">
+              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-semibold text-white">
                     {commafy(me.wallet?.balance)}
@@ -313,17 +314,16 @@ const Header = () => {
                     )}
                     {!isMobile && <NotificationCenter />}
                   </div>
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <Link
-                      className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
+                      className="relative flex items-center justify-center p-px overflow-hidden rounded-md cursor-pointer from-primary/5 to-primary"
                       href="/profile"
                     >
-                      <Image
-                        src={me.avatar}
-                        width={40}
-                        height={40}
-                        alt="User Avatar"
-                        className="rounded-md"
+                      <DisplayUser
+                        user={me}
+                        avatarOnly
+                        avatarSize={39}
+                        borderColor="gold-main"
                       />
                     </Link>
                   </div>

@@ -7,10 +7,9 @@ import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import { Header } from "@/components/header";
+import CrispChat from "@/components/crisp";
 import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
 import { ChatTipModal } from "@/components/modals/chat-tip";
-import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
 import { PageWrapper } from "@/components/page-wrapper";
@@ -96,6 +95,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <CrispChat />
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>
@@ -113,12 +113,7 @@ export default function RootLayout({
                         <AppSidebar />
                         <Visitor />
 
-                        <main className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden">
-                          <div className="sticky top-0 z-[100] flex w-full justify-center border-b border-gray-secondary bg-gray-main">
-                            <KYCInfo />
-                            <Header />
-                          </div>
-
+                        <main className="relative flex size-full h-screen flex-col overflow-hidden">
                           <Suspense
                             fallback={
                               <div className="flex size-full animate-spin items-center justify-center">
