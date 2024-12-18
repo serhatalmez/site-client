@@ -39,7 +39,7 @@ const overviewConnectAccounts = () => {
       </div>
       <div className="h-px w-full bg-gray-17" />
       <div className="flex w-full flex-col items-center justify-center gap-4">
-        <div className="grid w-full grid-cols-3 gap-4">
+        <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
           {accounts.map((account) => (
             <div
               className={twMerge(

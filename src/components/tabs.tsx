@@ -45,7 +45,7 @@ const Tabs = ({ tabs, defaultIndex = 0 }: TabsProps) => {
     <div className="flex w-full flex-col gap-4">
       <div
         ref={containerRef}
-        className="relative h-12 w-full overflow-hidden rounded-md border border-gray-secondary bg-gray-main text-white lg:flex lg:gap-2 lg:p-1"
+        className="relative grid w-full grid-cols-2 overflow-hidden rounded-md border border-gray-secondary bg-gray-main text-white lg:flex lg:h-12 lg:gap-2 lg:p-1"
       >
         {tabs.map((tab, index) => (
           <Button
