@@ -43,7 +43,7 @@ const RouletteInfoModal = () => {
       }
       className="md:max-w-[550px]" // Reduced from 650px
     >
-      <div className="mx-auto w-full space-y-4 bg-gray-main p-3">
+      <div className="mx-auto w-full space-y-4 p-3">
         {/* Description & Features */}
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-gray-t">
