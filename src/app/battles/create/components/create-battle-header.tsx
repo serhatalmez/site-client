@@ -73,7 +73,7 @@ export function CreateBattleHeader() {
   };
 
   return (
-    <div className="flex w-full items-center justify-between gap-4">
+    <div className="z-0 flex w-full items-center justify-between gap-4">
       <div className="relative">
         <Link href="/battles">
           <Button className="px-4" variant="secondary">

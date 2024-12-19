@@ -124,14 +124,19 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           </Select>
           {me ? (
             <Link href="/battles/create">
-              <Button className="w-48 max-md:w-32">Create Battle</Button>
+              <Button className="z-0 w-48 max-md:w-32">Create Battle</Button>
             </Link>
           ) : (
             <Button className="w-48 max-md:w-32" disabled>
               Create Battle
             </Button>
           )}
-          <Button size={"icon"} loading={loading} onClick={() => refetch()}>
+          <Button
+            size={"icon"}
+            className="z-0"
+            loading={loading}
+            onClick={() => refetch()}
+          >
             <Icons.Refresh className="size-4" />
           </Button>
         </div>

@@ -126,6 +126,8 @@ module.exports = {
           "linear-gradient(0deg, #C78835 0%, #E0B563 53.81%, #FDE998 87.5%)",
         "battle-item-card-gradient":
           "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
+        "fade-to-background":
+          "linear-gradient(180deg, rgba(19, 20, 27, 0) 0%, #13141b 100%)",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },

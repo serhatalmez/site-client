@@ -62,8 +62,8 @@ const LeaderBoard = () => {
   const raffleRulesModal = useModal(EModalType.RAFFLE_RULES);
 
   return (
-    <div className="flex justify-center w-full">
-      <div className="flex flex-col w-full pb-2 main-padding">
+    <div className="flex w-full justify-center">
+      <div className="main-padding flex w-full flex-col pb-2">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -157,12 +157,12 @@ const LeaderBoard = () => {
                 className="mx-auto"
               />
 
-              <div className="flex flex-col items-center gap-4 mt-">
+              <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
                   <Button onClick={handleShowTicketInfo} disabled={!me}>
                     Raffle Info
                   </Button>
-                  <div className="absolute z-10 -right-4 -top-3"></div>
+                  <div className="absolute -right-4 -top-3 z-10"></div>
                 </div>
                 <LeaderboardTimer
                   endDate={leaderboardEndDate}
@@ -176,10 +176,10 @@ const LeaderBoard = () => {
                 title="Snowballs Info"
                 className="border border-gray-secondary bg-dark-secondary"
               >
-                <div className="p-4 space-y-4">
+                <div className="space-y-4 p-4">
                   {ticketInfo ? (
                     <>
-                      <div className="pb-4 border-b border-gray-b">
+                      <div className="border-b border-gray-b pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Snowballs Claimed
@@ -189,7 +189,7 @@ const LeaderBoard = () => {
                           </p>
                         </div>
                       </div>
-                      <div className="pb-4 border-b border-gray-b">
+                      <div className="border-b border-gray-b pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Amount Wagered
@@ -236,7 +236,7 @@ const LeaderBoard = () => {
               <div className="h-8" />
               <div className="flex flex-col gap-5">
                 <OtherEntries />
-                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.9)] to-100%" />
+                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
               </div>
             </div>
           )}

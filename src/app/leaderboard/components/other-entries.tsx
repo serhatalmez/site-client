@@ -5,6 +5,7 @@ import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import DisplayUser from "@/components/display-user";
+import { Icons } from "@/constants/icons";
 import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
@@ -12,7 +13,6 @@ import type {
 } from "@/contexts/LeaderBoardContext/types";
 import { useAppStore } from "@/features/app/store";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
-import { Icons } from "@/constants/icons";
 
 const LoadingWrapper = ({
   loading,
@@ -62,9 +62,9 @@ const LeaderboardEntryComponent = ({
     <LoadingWrapper loading={loading}>
       <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-secondary bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
         {/* Left section with fixed elements */}
-        <div className="flex items-center gap-6 shrink-0">
+        <div className="flex shrink-0 items-center gap-6">
           {/* Rank Number */}
-          <div className="w-6 text-sm text-center text-white">{rank}</div>
+          <div className="w-6 text-center text-sm text-white">{rank}</div>
 
           {/* Avatar */}
           {/* <div className="relative overflow-hidden border rounded-full size-8 border-gray-21">
@@ -90,7 +90,7 @@ const LeaderboardEntryComponent = ({
         </div>
 
         {/* Middle section with name and level */}
-        <div className="flex items-center min-w-0 gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           {/* Username with truncate */}
           {/* <span className="text-sm text-white truncate" title={displayName}>
             {displayName}
@@ -104,16 +104,16 @@ const LeaderboardEntryComponent = ({
         </div>
 
         {/* Right section with fixed content */}
-        <div className="flex items-center gap-3 ml-auto shrink-0">
+        <div className="ml-auto flex shrink-0 items-center gap-3">
           {/* Wagered Section */}
           <div className="flex h-6 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
                 {isRaffle ? "SnowBalls" : "Points"}
               </span>
-              <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
+              <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold leading-tight uppercase text-gold-main">
+                <span className="text-xs font-bold uppercase leading-tight text-gold-main">
                   {wagered >= 1_000_000
                     ? (wagered / 1_000_000).toFixed(2) + "M"
                     : wagered >= 1_000
@@ -126,7 +126,7 @@ const LeaderboardEntryComponent = ({
 
           {/* Prize Section */}
           <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center gap-1 text-sm font-thin bg-gray-secondary px-2 py-1 text-center w-32 rounded-md text-foreground shadow-inner-sm">
+            <div className="flex w-32 items-center justify-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
               <Icons.Coin className="size-3.5" />
               <span className="text-white">
                 {prize >= 1_000_000

@@ -103,7 +103,7 @@ BattleUsers.displayName = "BattleUsers";
 
 const BattleInfo = memo(
   ({ battle, isRunning }: { battle: ICaseBattle; isRunning: boolean }) => (
-    <div className="flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
+    <div className="z-0 flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
       <div className="flex flex-col items-center max-md:pb-1">
         <span className="flex items-center justify-center gap-1.5 text-left text-white">
           <Icons.Coin className="size-4" />

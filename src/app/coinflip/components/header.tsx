@@ -25,7 +25,7 @@ const Header = () => {
 
   return (
     <div>
-      <div className="relative flex items-center justify-between max-[510px]:flex-col max-[510px]:gap-4">
+      <div className="relative z-0 flex items-center justify-between max-[510px]:flex-col  max-[510px]:gap-4">
         <div className="relative flex flex-1 items-stretch justify-start gap-10 max-[510px]:w-full max-[510px]:justify-between">
           <div className="relative flex flex-col items-start justify-between">
             <div className="flex items-center">
