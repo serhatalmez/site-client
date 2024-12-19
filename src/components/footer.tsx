@@ -20,7 +20,7 @@ const Community = [
 
 function Footer() {
   return (
-    <div className="relative flex min-h-80 justify-center bg-gray-main py-12">
+    <div className="relative flex justify-center bg-gray-main py-12 lg:min-h-80">
       <div className="main-padding flex size-full text-foreground">
         <div className="flex size-full flex-col-reverse justify-between gap-6 lg:flex-row lg:gap-0">
           <div className="font-sm flex w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
@@ -56,7 +56,7 @@ function Footer() {
             </div>
           </div>
           <div className="flex w-auto justify-between lg:gap-24">
-            <div className="flex  w-[120px] flex-col gap-2 ">
+            <div className="flex w-[120px] flex-col gap-2">
               <div className="font-medium text-white">Links</div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
                 {Links.map((link) => (
@@ -70,7 +70,7 @@ function Footer() {
                 ))}
               </div>
             </div>
-            <div className="flex  w-[120px] flex-col gap-2 ">
+            <div className="flex w-[120px] flex-col gap-2">
               <div className="font-medium text-white">Community</div>
               <div className="flex flex-col gap-1 text-sm text-foreground">
                 {Community.map((link) => (
