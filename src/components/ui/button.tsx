@@ -12,7 +12,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
+          "relative bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
         deposit:
           "relative z-10 bg-deposit-green text-black shadow-deposit hover:bg-deposit-green/90 active:shadow-deposit-reverse",
         sprite:

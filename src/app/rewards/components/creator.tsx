@@ -62,12 +62,15 @@ const CreatorProgramFooter = () => {
                   </div>
                 </div>
 
-                {/* Button Section with improved positioning */}
                 <div className="absolute inset-x-0 bottom-4 px-4 lg:left-auto lg:right-4 lg:px-0">
                   <div className="relative isolate mx-auto max-w-[300px] lg:max-w-none">
                     <div className="absolute -z-10 size-full rounded-sm bg-white/5 blur-lg" />
-                    <Button className="relative w-full min-w-[140px] bg-white/5 px-6 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_4px_rgba(255,255,255,0.1)] backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:shadow-[inset_0_2px_8px_rgba(255,255,255,0.2)] lg:w-auto">
-                      Join Now
+                    <Button
+                      variant={"ghost"}
+                      className="relative w-full overflow-hidden border border-white/25 bg-white/5 px-6 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:text-white/50 lg:w-auto"
+                    >
+                      <span>Join Now</span>
+                      <div className="absolute -bottom-4 h-8 w-16 rounded-full bg-white/25 blur-md"></div>
                     </Button>
                   </div>
                 </div>
