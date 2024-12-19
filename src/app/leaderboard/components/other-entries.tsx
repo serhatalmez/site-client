@@ -12,6 +12,7 @@ import type {
 } from "@/contexts/LeaderBoardContext/types";
 import { useAppStore } from "@/features/app/store";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
+import { Icons } from "@/constants/icons";
 
 const LoadingWrapper = ({
   loading,
@@ -125,14 +126,17 @@ const LeaderboardEntryComponent = ({
 
           {/* Prize Section */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase leading-tight text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.3)]">
-              {prize >= 1_000_000
-                ? (prize / 1_000_000).toFixed(2) + "M"
-                : prize >= 1_000
-                  ? (prize / 1_000).toFixed(2) + "K"
-                  : prize}{" "}
+            <div className="flex items-center justify-center gap-1 text-sm font-thin bg-gray-secondary px-2 py-1 text-center w-32 rounded-md text-foreground shadow-inner-sm">
+              <Icons.Coin className="size-3.5" />
+              <span className="text-white">
+                {prize >= 1_000_000
+                  ? (prize / 1_000_000).toFixed(2) + "M"
+                  : prize >= 1_000
+                    ? (prize / 1_000).toFixed(2) + "K"
+                    : prize}{" "}
+              </span>
               Coins
-            </span>
+            </div>
           </div>
         </div>
       </div>

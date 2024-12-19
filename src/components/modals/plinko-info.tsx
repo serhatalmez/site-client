@@ -63,7 +63,7 @@ const PlinkoInfoModal = () => {
         </div>
       }
     >
-      <div className="space-y-2 bg-gray-main p-4">
+      <div className="space-y-2 p-4">
         {/* Description & Features */}
         <div className="space-y-4">
           <p className="text-sm leading-relaxed text-gray-t">
