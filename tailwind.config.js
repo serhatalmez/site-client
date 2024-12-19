@@ -94,10 +94,11 @@ module.exports = {
           "inset 0px 2px 0px 0px #51D600, 0px 2px 6px 0px rgba(0, 0, 0, 0.1)",
         "deposit-reverse": "inset 0px -2px 0px 0px #51D600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
-        "black-card": "0px 5px 0px 0px #12161C",
+        "black-card": "0px 5px 0px 0px #14181F",
         "red-card": "0px 5px 0px 0px #A3A3A3",
         "gold-card": "0px 5px 0px 0px #F6BC00",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
+        "card-counter": "inset 0px 3px 0px #191B24"
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
@@ -109,7 +110,7 @@ module.exports = {
           "linear-gradient(90deg, #080808 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%)",
-        "dark-card": "linear-gradient(180deg, #191E26 0%, #191E26 100%)",
+        "dark-card": "linear-gradient(180deg, #1B1F28 0%, #1B1F28 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
         "gold-stripe-announcement":

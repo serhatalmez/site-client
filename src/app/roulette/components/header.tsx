@@ -4,7 +4,6 @@ import Image from "next/image";
 import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Box } from "@/components/box";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
@@ -28,13 +27,13 @@ const ColorCounter = memo(
 
     return (
       <>
-        <div className="bold flex items-center justify-center gap-1">
-          <span className="text-sm text-white">{count}</span>
+        <div className="bold flex items-center justify-center gap-1 rounded-md border border-gray-secondary bg-gray-main px-3 py-2 shadow-card-counter">
+          <span className="text-sm font-medium text-foreground">{count}</span>
           <Image
             width={12}
             height={12}
             src={imagePath}
-            alt={`${color.toLowerCase()} count`}
+            alt={`a`}
             className="h-[20px]"
           />
         </div>
@@ -71,7 +70,7 @@ HistorySection.displayName = "HistorySection";
 
 const ColorCounters = memo(
   ({ counts }: { counts: Record<ERouletteColors, number> }) => (
-    <Box className="flex items-center justify-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-3.5 py-1.5">
+    <div className="flex items-center justify-center gap-4 rounded-md border-none bg-transparent px-3.5 py-1.5">
       {Object.values(ERouletteColors).map((color, index) => (
         <ColorCounter
           key={`count-${color}`}
@@ -80,7 +79,7 @@ const ColorCounters = memo(
           showDivider={index < 2}
         />
       ))}
-    </Box>
+    </div>
   ),
 );
 
