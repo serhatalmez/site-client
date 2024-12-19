@@ -26,7 +26,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-14 w-full items-center gap-4 rounded-md bg-gray-1a text-white">
+    <div className="relative flex min-h-14 w-full items-center gap-4 rounded-md bg-gray-b text-white">
       <div className="flex size-full min-h-14 w-14 items-center justify-center rounded-l-md bg-gray-21">
         <div
           className={twMerge(

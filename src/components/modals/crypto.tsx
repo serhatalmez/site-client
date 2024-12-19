@@ -135,7 +135,7 @@ const Crypto = () => {
                   />
                   <Button
                     variant="secondary"
-                    className="border border-gray-17 bg-gray-main px-4 font-normal"
+                    className="border border-gray-b bg-gray-main px-4 font-normal"
                     onClick={() =>
                       navigator.clipboard.writeText(
                         cryptoAddress?.address || "",
@@ -259,7 +259,7 @@ const Crypto = () => {
               <div className="flex w-full items-center gap-4 lg:w-2/5">
                 <Button
                   variant="secondary"
-                  className="w-full border border-gray-17 bg-gray-main"
+                  className="w-full border border-gray-b bg-gray-main"
                   onClick={() => setWithdrawSpeed(EWithdrawSpeed.SLOW)}
                 >
                   <span
@@ -274,7 +274,7 @@ const Crypto = () => {
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-full border border-gray-17 bg-gray-main"
+                  className="w-full border border-gray-b bg-gray-main"
                   onClick={() => setWithdrawSpeed(EWithdrawSpeed.NORMAL)}
                 >
                   <span
@@ -289,7 +289,7 @@ const Crypto = () => {
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-full border border-gray-17 bg-gray-main"
+                  className="w-full border border-gray-b bg-gray-main"
                   onClick={() => setWithdrawSpeed(EWithdrawSpeed.FAST)}
                 >
                   <span

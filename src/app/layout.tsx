@@ -117,7 +117,7 @@ export default function RootLayout({
                           <Suspense
                             fallback={
                               <div className="flex size-full animate-spin items-center justify-center">
-                                <Loader2 className="size-12 text-primary" />
+                                <Loader2 className="size-12 text-gold-main" />
                               </div>
                             }
                           >

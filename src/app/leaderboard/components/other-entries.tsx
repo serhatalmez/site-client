@@ -59,7 +59,7 @@ const LeaderboardEntryComponent = ({
 
   return (
     <LoadingWrapper loading={loading}>
-      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-17 bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
+      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-b bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
         {/* Left section with fixed elements */}
         <div className="flex items-center gap-6 shrink-0">
           {/* Rank Number */}

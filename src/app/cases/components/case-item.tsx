@@ -29,7 +29,7 @@ const CaseItem: React.FC<CaseItemProps> = React.memo(
 
     return (
       <div
-        className={`group relative flex w-full flex-col items-center justify-between overflow-hidden rounded-lg border bg-gray-17/[.4] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-gold-main hover:shadow-lg ${
+        className={`group relative flex w-full flex-col items-center justify-between overflow-hidden rounded-lg border bg-gray-b/[.4] transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-gold-main hover:shadow-lg ${
           scaleFactor === 1
             ? "h-28 min-h-28 sm:h-32 sm:min-h-32 md:h-36 md:min-h-36 lg:h-44 lg:min-h-44"
             : "h-24 min-h-24 sm:h-28 sm:min-h-28 md:h-32 md:min-h-32"

@@ -72,7 +72,7 @@ const UserCard = ({
           joinCoinflip({ id: coinflip.id, side });
         }
       }}
-      className={`${isUserSide ? "" : "hover:cursor-pointer"} flex size-full max-h-[206px] max-w-[159px] flex-col items-center justify-center rounded-[11px] border border-gray-17 ${isUserSide ? "bg-gradient-to-b from-[#0A0A0A] to-dark-main" : "bg-dark-secondary"}`}
+      className={`${isUserSide ? "" : "hover:cursor-pointer"} flex size-full max-h-[206px] max-w-[159px] flex-col items-center justify-center rounded-[11px] border border-gray-b ${isUserSide ? "bg-gradient-to-b from-[#0A0A0A] to-dark-main" : "bg-dark-secondary"}`}
     >
       {isUserSide ? (
         <div className="relative flex flex-col items-center justify-between w-full px-8">
@@ -113,9 +113,9 @@ const UserCard = ({
             </span> */}
           {/* <LevelArea level={user.level.Level} size={"sm"} /> */}
           {/* </div> */}
-          <div className="mt-1 flex w-full items-center justify-center rounded-[4px] border border-gray-17 p-1">
+          <div className="mt-1 flex w-full items-center justify-center rounded-[4px] border border-gray-b p-1">
             <Icons.Coin className="size-4" />
-            <div className="leading-2 -mt-0.5 ml-2 flex items-center text-sm font-semibold text-primary">
+            <div className="leading-2 -mt-0.5 ml-2 flex items-center text-sm font-semibold text-gold-main">
               {commafy(coinflip.joinCost)}
             </div>
           </div>
@@ -126,9 +126,9 @@ const UserCard = ({
         <>
           <span className="text-xs font-bold text-white uppercase">Join</span>
 
-          <div className="mt-[10px] flex items-center rounded-[4px] border border-gray-17 bg-gradient-to-b from-[#0A0A0A] to-dark-main p-1 ">
+          <div className="mt-[10px] flex items-center rounded-[4px] border border-gray-b bg-gradient-to-b from-[#0A0A0A] to-dark-main p-1 ">
             <Icons.Coin className="size-4" />
-            <div className="ml-2 text-sm font-semibold text-primary">
+            <div className="ml-2 text-sm font-semibold text-gold-main">
               {commafy(coinflip.joinCost)}
             </div>
           </div>

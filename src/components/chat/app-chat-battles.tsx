@@ -28,7 +28,7 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
   const router = useRouter();
 
   return (
-    <div className="flex w-full flex-col items-center gap-2 rounded-md border border-gray-17 bg-gray-secondary py-2">
+    <div className="flex w-full flex-col items-center gap-2 rounded-md border border-gray-b bg-gray-secondary py-2">
       {!isLoading && !isError && battle ? (
         <>
           <div className="flex w-full items-center justify-between px-2">

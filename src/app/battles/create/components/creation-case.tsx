@@ -48,7 +48,7 @@ const CreationCase = ({ content }: ICreationCaseProps) => {
   };
 
   return (
-    <div className="relative z-10 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-17 bg-dark-secondary transition">
+    <div className="relative z-10 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-b bg-dark-secondary transition">
       <Image
         src="/assets/v2/xmas/snow-center.webp"
         alt="snow"

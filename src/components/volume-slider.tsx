@@ -39,7 +39,7 @@ const VolumeSlider = ({
           className={twMerge("size-8", buttonSize)}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
-          <Icons.Unmute className="text-white/50" />
+          <Icons.Unmute />
         </Button>
         {volumeSliderOpen && (
           <div
@@ -49,7 +49,7 @@ const VolumeSlider = ({
             )}
           >
             <div
-              className="cursor-pointer text-white/50"
+              className="cursor-pointer text-foreground"
               onClick={() => (volume === 0 ? setVolume(0.5) : setVolume(0))}
             >
               {(volume === 0 && <Icons.Mute className="text-white/50" />) || (

@@ -63,7 +63,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
           <span className="font-medium">Account Settings</span>
         </div>
       </div>
-      <div className="h-px w-full bg-gray-17" />
+      <div className="h-px w-full bg-gray-b" />
       <div className="flex w-full flex-col items-center justify-center gap-4">
         <div className="flex h-8 w-full items-center justify-between">
           <div className="flex items-center gap-3">

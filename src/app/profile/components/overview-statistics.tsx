@@ -53,7 +53,7 @@ const OverviewStatistics = () => {
           <span className="font-medium">Statistics</span>
         </div>
       </div>
-      <div className="h-px w-full bg-gray-17" />
+      <div className="h-px w-full bg-gray-b" />
       <div className="flex min-h-44 w-full items-center justify-center">
         <LoadingWrapper loading={isFetching} className="relative size-full">
           {statsConfig !== null && (

@@ -94,7 +94,7 @@ export const Game: React.FC<GameProps> = ({
     >
       {isEnded && (
         <div className="absolute left-0 top-0 z-50 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
-          <Button shadows="gold" className="px-4" onClick={() => {}}>
+          <Button className="px-4" onClick={() => {}}>
             Create Same Battle
           </Button>
         </div>

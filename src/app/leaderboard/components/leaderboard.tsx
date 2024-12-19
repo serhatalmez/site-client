@@ -95,7 +95,7 @@ const LeaderBoard = () => {
                 <Switch
                   checked={isTicketScreen}
                   onCheckedChange={handleToggleTicketScreen}
-                  className="data-[state=checked]:bg-gold-main data-[state=unchecked]:bg-gray-17"
+                  className="data-[state=checked]:bg-gold-main data-[state=unchecked]:bg-gray-b"
                 />
                 <span className="text-sm text-white/50">
                   Raffle Leaderboard
@@ -174,12 +174,12 @@ const LeaderBoard = () => {
                 isOpen={showTicketInfo}
                 onClose={() => setShowTicketInfo(false)}
                 title="Snowballs Info"
-                className="border border-gray-17 bg-dark-secondary"
+                className="border border-gray-b bg-dark-secondary"
               >
                 <div className="p-4 space-y-4">
                   {ticketInfo ? (
                     <>
-                      <div className="pb-4 border-b border-gray-17">
+                      <div className="pb-4 border-b border-gray-b">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Snowballs Claimed
@@ -189,7 +189,7 @@ const LeaderBoard = () => {
                           </p>
                         </div>
                       </div>
-                      <div className="pb-4 border-b border-gray-17">
+                      <div className="pb-4 border-b border-gray-b">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Amount Wagered

@@ -79,8 +79,8 @@ const RedeemAffiliate = () => {
 
           <div className="flex flex-col items-center justify-center text-sm">
             <p>
-              Redeem an <span className="text-primary">affiliate code</span> to
-              support your favorite creator!
+              Redeem an <span className="text-gold-main">affiliate code</span>{" "}
+              to support your favorite creator!
             </p>
             <p className="text-white/50">
               Can only be redeemed once every five days.

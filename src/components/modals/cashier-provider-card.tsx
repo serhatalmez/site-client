@@ -25,7 +25,7 @@ const ProviderCard = ({
   return (
     <div
       className={twMerge(
-        "flex h-16 max-h-16 min-h-16 w-full items-center justify-between overflow-hidden rounded-md border border-gray-17 bg-dark-secondary p-1 px-4",
+        "flex h-16 max-h-16 min-h-16 w-full items-center justify-between overflow-hidden rounded-md border border-gray-b bg-dark-secondary p-1 px-4",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
       )}
       onClick={() => !disabled && onClick && onClick()}

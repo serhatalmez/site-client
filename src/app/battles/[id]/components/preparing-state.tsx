@@ -38,7 +38,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       ) : (
         <div className="flex flex-col items-center justify-center gap-4">
           {!isSelf && (
-            <span className="flex items-center justify-center gap-2 font-semibold text-primary">
+            <span className="flex items-center justify-center gap-2 font-semibold text-gold-main">
               <Icons.Coin />
               <span>{commafy(joinPrice)}</span>
             </span>

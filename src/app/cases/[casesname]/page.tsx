@@ -258,7 +258,7 @@ const CaseDetailPage = () => {
   //                     className={`size-6 rounded-md border border-zinc-900 shadow-sm md:size-8 ${
   //                       selectedNumber === num
   //                         ? "bg-gray-primary text-white"
-  //                         : "bg-gray-secondary text-white hover:bg-gray-17"
+  //                         : "bg-gray-secondary text-white hover:bg-gray-b"
   //                     }`}
   //                     disabled={state === "SPINNING"}
   //                   >

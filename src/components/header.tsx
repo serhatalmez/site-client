@@ -23,7 +23,6 @@ import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
-import { Box } from "./box";
 import DisplayUser from "./display-user";
 import { Cashier } from "./modals/cashier";
 import { Crypto } from "./modals/crypto";
@@ -136,7 +135,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="absolute flex justify-center gap-0 p-2 scale-90 -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -197,7 +196,7 @@ const Header = () => {
             </Button>
             {me ? (
               <Link
-                className="relative flex items-center justify-center p-px overflow-hidden border rounded-md cursor-pointer border-primary bg-gradient-to-b from-primary/5 to-primary"
+                className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
                 href="/profile"
               >
                 <Image
@@ -205,13 +204,12 @@ const Header = () => {
                   width={36}
                   height={36}
                   alt="User Avatar"
-                  className="rounded-md size-8"
+                  className="size-8 rounded-md"
                 />
               </Link>
             ) : (
               <Button
                 variant="default"
-                shadows="gold"
                 className="px-4"
                 onClick={() =>
                   navigateTo(
@@ -226,19 +224,20 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="flex-col items-center justify-between hidden size-full xl:flex">
-          <div className="flex items-center justify-between size-full">
+        <div className="hidden size-full flex-col items-center justify-between xl:flex">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
-                <Box className="flex items-center p-1 pl-3 border rounded-lg border-gray-b bg-dark-secondary">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+                <div className="flex items-center rounded-lg bg-[#0F1015] p-1 pl-3 shadow-inner">
                   <Icons.Coin />
-                  <span className="ml-1.5 mr-3 text-[16px] font-semibold text-white">
+                  <span className="ml-1.5 mr-3 text-[16px] font-medium text-white">
                     {commafy(me.wallet?.balance)}
                   </span>
                   <Button
                     size="sm"
                     variant="deposit"
+                    className="px-4"
                     shadows="deposit"
                     onClick={() => {
                       if (me.role === "UNVERIFIED_USER") {
@@ -255,7 +254,7 @@ const Header = () => {
                       Deposit
                     </div>
                   </Button>
-                </Box>
+                </div>
                 <Button
                   className="px-4"
                   variant="secondary"
@@ -314,9 +313,9 @@ const Header = () => {
                     )}
                     {!isMobile && <NotificationCenter />}
                   </div>
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex w-full items-center justify-between">
                     <Link
-                      className="relative flex items-center justify-center p-px overflow-hidden rounded-md cursor-pointer from-primary/5 to-primary"
+                      className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md from-primary/5 to-primary p-px"
                       href="/profile"
                     >
                       <DisplayUser
@@ -331,7 +330,6 @@ const Header = () => {
               ) : (
                 <Button
                   variant="default"
-                  shadows="gold"
                   className="px-4"
                   onClick={() =>
                     navigateTo(

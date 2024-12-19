@@ -51,7 +51,7 @@ const Visitor = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-17 bg-gray-main p-2"
+        className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-b bg-gray-main p-2"
         isOpen={isOpen}
         onClose={closeModal}
         disableXButton

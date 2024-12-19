@@ -19,7 +19,7 @@ const CaseCard = ({ case: crate }: CaseCardProps) => {
 
   return (
     <div
-      className="hover:translate-z-0 perspective-1000 group relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-17 bg-dark-secondary pb-2.5 transition-all duration-300 ease-out hover:border-gold-main hover:shadow-xl"
+      className="hover:translate-z-0 perspective-1000 group relative flex h-[270px] w-[210px] flex-col items-center justify-center gap-3 rounded-md border border-gray-b bg-dark-secondary pb-2.5 transition-all duration-300 ease-out hover:border-gold-main hover:shadow-xl"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => e.key === "Enter" && handleInspector()}

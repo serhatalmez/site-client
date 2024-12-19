@@ -27,7 +27,7 @@ const History = () => {
       {history.map((round, index) => {
         return (
           <div
-            className="flex h-12 w-full items-center justify-between rounded-lg border border-gray-1a px-2.5 py-1.5"
+            className="flex h-12 w-full items-center justify-between rounded-lg border border-gray-b px-2.5 py-1.5"
             key={index}
           >
             <div className="flex w-full items-center gap-2.5">
@@ -42,7 +42,7 @@ const History = () => {
               </div>
             </div>
             <div className="flex items-center justify-end w-full gap-1">
-              <div className="text-primary">{round.amount.toFixed(2)}</div>
+              <div className="text-gold-main">{round.amount.toFixed(2)}</div>
               <Icons.Coin />
             </div>
           </div>

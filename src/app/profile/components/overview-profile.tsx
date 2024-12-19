@@ -60,7 +60,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
           Log Out <Icons.Logout />
         </Button>
       </div>
-      <div className="h-px w-full bg-gray-17" />
+      <div className="h-px w-full bg-gray-b" />
       <div className="flex w-full items-center gap-8">
         <div className="flex h-12 flex-col justify-between gap-1">
           <div className="text-sm text-white/50">Level</div>

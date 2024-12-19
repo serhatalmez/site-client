@@ -128,7 +128,7 @@ const Cashier = () => {
             >
               <span
                 className={twMerge(
-                  cashierModal.data?.type === "DEPOSIT" && "text-primary",
+                  cashierModal.data?.type === "DEPOSIT" && "text-gold-main",
                 )}
               >
                 <Icons.Deposit />
@@ -154,7 +154,7 @@ const Cashier = () => {
               <span
                 className={twMerge(
                   "rotate-180",
-                  cashierModal.data?.type === "WITHDRAW" && "text-primary",
+                  cashierModal.data?.type === "WITHDRAW" && "text-gold-main",
                 )}
               >
                 <Icons.Deposit />
@@ -270,12 +270,7 @@ const Cashier = () => {
                   onChange={handleRedeemCodeInput}
                 />
               </div>
-              <Button
-                variant="sprite"
-                shadows="gold"
-                size="lg"
-                className="h-full px-4"
-              >
+              <Button variant="sprite" size="lg" className="h-full px-4">
                 Redeem Giftcard
               </Button>
             </div>

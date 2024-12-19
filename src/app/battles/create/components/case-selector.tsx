@@ -253,11 +253,7 @@ const CaseSelector = () => {
             <Button variant="secondary" onClick={resetFilters}>
               Clear Selection
             </Button>
-            <Button
-              shadows="gold"
-              className="w-full md:w-32"
-              onClick={() => closeModal()}
-            >
+            <Button className="w-full md:w-32" onClick={() => closeModal()}>
               Confirm
             </Button>
           </div>

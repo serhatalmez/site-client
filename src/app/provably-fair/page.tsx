@@ -37,7 +37,7 @@ const ProbablyFair: React.FC = () => {
             </Button>
           ))}
         </div>
-        <div className="flex min-h-[70vh] w-full flex-col gap-4 rounded-md border border-gray-17 bg-dark-secondary p-6 lg:flex-row">
+        <div className="flex min-h-[70vh] w-full flex-col gap-4 rounded-md border border-gray-b bg-dark-secondary p-6 lg:flex-row">
           <div
             className="h-1/2 w-full text-white/50 lg:h-full lg:w-1/2"
             dangerouslySetInnerHTML={createMarkup(currentVerifier.description)}

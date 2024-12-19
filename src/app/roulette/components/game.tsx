@@ -222,7 +222,7 @@ const Game = () => {
 
   return (
     <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
-      <div className="flex items-center justify-center overflow-hidden">
+      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner">
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
           ref={scope}
@@ -242,12 +242,11 @@ const Game = () => {
         </motion.div>
       </div>
 
-      <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
-      <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" />
+      {/* <div className="absolute inset-y-0 left-0 w-2/5 bg-roulette-gradient" />
+      <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" /> */}
       <div
         className={twMerge(
           "z-100 absolute top-1/2 left-1/2 h-[135px] w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-main opacity-1ransition-all duration-300 drop-shadow-lg",
-          !showSelector && "opacity-0",
         )}
       />
     </div>

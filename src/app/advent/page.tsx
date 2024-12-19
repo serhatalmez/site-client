@@ -322,7 +322,7 @@ const AdventPage = () => {
             </div>
           )}
           <div className="flex flex-col items-center justify-center gap-1">
-            <div className="text-3xl font-semibold text-primary">
+            <div className="text-3xl font-semibold text-gold-main">
               Congrats! You Won
             </div>
             <div>{formatWinnings()}</div>

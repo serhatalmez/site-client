@@ -38,7 +38,7 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
   const state = States[battle.state as BattleState];
 
   return (
-    <div className="flex w-full items-center justify-between pt-4 text-white">
+    <div className="flex h-20 w-full items-center justify-between text-white">
       <div className="text-sm font-thin">
         {BattlePlayerModeTexts[battle.playerMode]}
       </div>

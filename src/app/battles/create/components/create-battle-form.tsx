@@ -140,7 +140,6 @@ export function CreateBattleForm() {
         </div>
 
         <Button
-          shadows="gold"
           className="w-full md:hidden"
           onClick={onCreateBattle}
           loading={false}

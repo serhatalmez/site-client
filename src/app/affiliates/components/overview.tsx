@@ -45,7 +45,7 @@ const Overview = () => {
               <div className="max-w-[55px] overflow-hidden truncate text-white">
                 {me?.displayName}
               </div>
-              <div className="relative w-fit whitespace-nowrap rounded border border-primary px-2 py-0.5 text-sm text-primary">
+              <div className="relative w-fit whitespace-nowrap rounded border border-primary px-2 py-0.5 text-sm text-gold-main">
                 Tier 1
               </div>
             </div>
@@ -123,7 +123,7 @@ const Overview = () => {
                         "size-fit h-full w-px text-sm text-white",
                         affiliate?.level &&
                           i < affiliate?.level &&
-                          "text-primary",
+                          "text-gold-main",
                       )}
                     ></div>
                   ))}
@@ -137,7 +137,7 @@ const Overview = () => {
                       "size-fit text-sm text-white",
                       affiliate?.level &&
                         i < affiliate?.level &&
-                        "text-primary",
+                        "text-gold-main",
                     )}
                   >
                     Tier {i + 1}
@@ -180,19 +180,14 @@ const Overview = () => {
           </div>
           <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
             <div className="flex flex-col justify-between gap-1">
-              <div className="text-xs text-primary">Available earnings</div>
-              <div className="flex items-center text-sm font-bold text-primary">
+              <div className="text-xs text-gold-main">Available earnings</div>
+              <div className="flex items-center text-sm font-bold text-gold-main">
                 <Icons.Coin className="mr-1 size-4" />
                 {affiliate?.waitingClaimAmount}
               </div>
             </div>
             <div>
-              <Button
-                className="w-24"
-                size="lg"
-                onClick={claimAffiliate}
-                shadows="gold"
-              >
+              <Button className="w-24" size="lg" onClick={claimAffiliate}>
                 Claim
               </Button>
             </div>
@@ -233,10 +228,10 @@ const Overview = () => {
           </div>
           <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
-              <div className="text-xs text-primary">Affiliate Banners</div>
+              <div className="text-xs text-gold-main">Affiliate Banners</div>
             </div>
             <div>
-              <Button className="w-24" size="lg" shadows="gold">
+              <Button className="w-24" size="lg">
                 Create
               </Button>
             </div>

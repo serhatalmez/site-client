@@ -123,7 +123,7 @@ const ChatMessage: React.FC<ChatMessageProps> = ({
   return (
     <div
       className={twMerge(
-        `relative flex w-full cursor-pointer border-b border-b-gray-1a px-4 py-4 transition-all duration-300 ease-in-out ${
+        `relative flex w-full cursor-pointer border-b border-b-gray-b px-4 py-4 transition-all duration-300 ease-in-out ${
           isExpanded ? "bg-opacity-10" : ""
         }`,
         message.type === EMessageType.SYSTEM &&

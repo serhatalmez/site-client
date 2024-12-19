@@ -82,7 +82,7 @@ const ChatTipModal = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-17 bg-gray-main"
+        className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-b bg-gray-main"
         isOpen={isOpen}
         onClose={closeModal}
         disableXButton
@@ -100,7 +100,7 @@ const ChatTipModal = () => {
             {/* Search Section */}
             <div className="search-container relative">
               <div
-                className="flex h-9 cursor-pointer items-center rounded-md border border-gray-17 bg-gray-secondary p-3"
+                className="flex h-9 cursor-pointer items-center rounded-md border border-gray-b bg-gray-secondary p-3"
                 onClick={handleSearchBarClick}
               >
                 {isSearching ? (
@@ -143,7 +143,7 @@ const ChatTipModal = () => {
 
               {/* Search Results Dropdown */}
               {showResults && searchResults.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full rounded-md border border-gray-17 bg-gray-secondary py-1 shadow-lg">
+                <div className="absolute z-10 mt-1 w-full rounded-md border border-gray-b bg-gray-secondary py-1 shadow-lg">
                   {searchResults.map((user) => (
                     <div
                       key={user.steamId}
@@ -171,7 +171,7 @@ const ChatTipModal = () => {
 
             {/* Amount Input */}
             <div className="flex gap-2">
-              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-17 bg-gray-secondary p-3">
+              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
                 <Icons.Coin className="mr-2 size-5 text-gold-main" />
                 <Input
                   value={amount}

@@ -12,14 +12,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "relative z-10 bg-gold-main text-primary-foreground hover:bg-gold-main/90",
+          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
         deposit:
-          "relative z-10 bg-deposit-green text-primary-foreground hover:bg-deposit-green/90",
-        sprite: "relative z-10 bg-gold-stripe text-primary-foreground",
-        outline: "border border-input bg-background !text-white/50",
+          "relative z-10 bg-deposit-green text-black hover:bg-deposit-green/90",
+        sprite:
+          "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
+        outline: "border border-input bg-background !text-foreground",
         secondary:
-          "border border-gray-b bg-gray-secondary text-gray-t hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
-        ghost: "bg-transparent text-white/50  hover:text-gold-main",
+          "bg-gray-secondary text-foreground hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
+        ghost: "bg-transparent text-foreground  hover:text-gold-main",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",
         black:
@@ -38,7 +39,8 @@ const buttonVariants = cva(
         gradient: "h-8 px-4 py-2",
       },
       shadows: {
-        default: "shadow-none",
+        default: "",
+        secondary: "shadow-gray active:shadow-gray-reverse",
         gold: "shadow-gold active:shadow-gold-reverse",
         "gold-card": "shadow-gold-card",
         "red-card": "shadow-red-card",
@@ -84,7 +86,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           buttonVariants({
             variant,
             size,
-            shadows: shadows || "default",
+            shadows:
+              shadows || variant === "secondary" ? "secondary" : "default",
             className,
           }),
           "transition-all duration-200 ease-in-out active:scale-95",

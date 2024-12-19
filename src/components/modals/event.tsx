@@ -64,7 +64,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
       }).map(([label, value]) => (
         <div
           key={label}
-          className="flex w-20 flex-col items-center justify-center rounded-lg border border-gray-17 bg-dark-secondary p-3"
+          className="flex w-20 flex-col items-center justify-center rounded-lg border border-gray-b bg-dark-secondary p-3"
         >
           <span className="text-2xl font-bold text-white">{value}</span>
           <span className="text-sm text-gray-t">{label}</span>
@@ -86,7 +86,7 @@ const CustomAccordionTrigger = React.forwardRef<
 >(({ children, _className, ...props }, ref) => (
   <AccordionTrigger
     ref={ref}
-    className="group flex w-full items-center justify-between rounded-lg bg-dark-secondary p-4 text-left hover:bg-gray-17"
+    className="group flex w-full items-center justify-between rounded-lg bg-dark-secondary p-4 text-left hover:bg-gray-b"
     {...props}
   >
     <span className="text-white">{children as React.ReactNode}</span>
@@ -124,7 +124,7 @@ const Event = () => {
         <div className="flex flex-col space-y-6 p-4">
           {/* Hero section */}
 
-          <div className="relative overflow-hidden rounded-lg border border-gray-17 bg-dark-secondary">
+          <div className="relative overflow-hidden rounded-lg border border-gray-b bg-dark-secondary">
             <div className="absolute right-0 top-0">
               <Icons.Coin className="size-40 opacity-20" />
               <Icons.Coin className="absolute right-2 top-1/2 size-12 -translate-y-1/2 opacity-80" />

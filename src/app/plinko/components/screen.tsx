@@ -503,7 +503,7 @@ const Screen = () => {
       <div className="flex size-full w-full items-center justify-start gap-4">
         <div
           className={twMerge(
-            "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-17 bg-dark-secondary transition-all duration-500",
+            "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-b bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
             tabsState.plinkoHistory && !isMobile && "w-2/3",
           )}
@@ -576,7 +576,7 @@ const Screen = () => {
 
               <div
                 className={twMerge(
-                  "absolute -right-3 top-2/3 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-17 bg-gray-secondary text-white transition-all duration-500",
+                  "absolute -right-3 top-2/3 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-b bg-gray-secondary text-white transition-all duration-500",
                   tabsState.plinkoHistory ? "-right-3" : "-right-4 rotate-180",
                 )}
                 onClick={() => {
@@ -595,7 +595,7 @@ const Screen = () => {
             className={twMerge(
               "relative flex h-full overflow-hidden rounded-xl bg-dark-secondary transition-all duration-500",
               tabsState.plinkoHistory
-                ? "w-1/3 border border-gray-17 p-2"
+                ? "w-1/3 border border-gray-b p-2"
                 : "w-0 border-transparent",
               isSiteLoading && "animate-pulse !bg-skeleton-gray",
             )}

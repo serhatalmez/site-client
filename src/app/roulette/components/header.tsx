@@ -76,7 +76,7 @@ HistorySection.displayName = "HistorySection";
 
 const ColorCounters = memo(
   ({ counts }: { counts: Record<ERouletteColors, number> }) => (
-    <Box className="flex items-center justify-center gap-4 rounded-md border border-gray-17 bg-dark-secondary px-3.5 py-1.5">
+    <Box className="flex items-center justify-center gap-4 rounded-md border border-gray-b bg-dark-secondary px-3.5 py-1.5">
       {Object.values(ERouletteColors).map((color, index) => (
         <ColorCounter
           key={`count-${color}`}

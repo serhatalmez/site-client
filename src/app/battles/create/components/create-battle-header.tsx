@@ -99,7 +99,6 @@ export function CreateBattleHeader() {
         </div>
         <div className="relative flex gap-2">
           <Button
-            shadows="gold"
             className="hidden w-36 md:block"
             onClick={onCreateBattle}
             loading={loading}

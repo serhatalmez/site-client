@@ -57,7 +57,7 @@ const AffiliatesPage = () => {
                 <Button className="w-fit px-4">Get Started</Button>
               </div>
               <div className="flex w-full flex-col gap-4">
-                <div className="flex items-center gap-1 text-primary">
+                <div className="flex items-center gap-1 text-gold-main">
                   <div className="mt-0.5 flex size-5 items-center justify-center">
                     <Icons.GetStarted />
                   </div>
@@ -66,8 +66,8 @@ const AffiliatesPage = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
-                    <div className="text-primary">Step 1</div>
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-b bg-gray-main p-6 max-md:w-full">
+                    <div className="text-gold-main">Step 1</div>
                     <div className="font-bold text-white">
                       Create An Account
                     </div>
@@ -76,8 +76,8 @@ const AffiliatesPage = () => {
                       code to start your journey.
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
-                    <div className="text-primary">Step 2</div>
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-b bg-gray-main p-6 max-md:w-full">
+                    <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Share Your Code</div>
                     <div className="text-white/50">
                       Encourage your friends to use your unique code, unlocking
@@ -85,8 +85,8 @@ const AffiliatesPage = () => {
                       your affiliate dashboard
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-17 bg-gray-main p-6 max-md:w-full">
-                    <div className="text-primary">Step 2</div>
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-b bg-gray-main p-6 max-md:w-full">
+                    <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Earn & Cash Out </div>
                     <div className="text-white/50">
                       Profit from each friend&apos;s wager under your code and
@@ -96,7 +96,7 @@ const AffiliatesPage = () => {
                 </div>
               </div>
               <div className="flex w-full flex-col gap-5">
-                <div className="flex items-center gap-1 text-primary">
+                <div className="flex items-center gap-1 text-gold-main">
                   <div className="mt-0.5 flex size-5 items-center justify-center">
                     <Icons.AffiliateRewards />
                   </div>
@@ -109,7 +109,7 @@ const AffiliatesPage = () => {
                     <div
                       key={i}
                       className={twMerge(
-                        "flex flex-col items-center justify-center gap-4 rounded-md border border-gray-17 bg-gray-main px-5 py-5 text-white",
+                        "flex flex-col items-center justify-center gap-4 rounded-md border border-gray-b bg-gray-main px-5 py-5 text-white",
                       )}
                     >
                       <div className="flex h-3/6 w-full flex-col gap-6">
@@ -138,13 +138,13 @@ const AffiliatesPage = () => {
                         </div>
                       </div>
                       <div className="flex h-4/6 w-full flex-col justify-center gap-4 py-2">
-                        <div className="flex items-center gap-1 text-primary">
+                        <div className="flex items-center gap-1 text-gold-main">
                           <Icons.Checkbox />
                           <div className="text-sm text-white">
                             {tier.commission} Commission
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 text-primary">
+                        <div className="flex items-center gap-1 text-gold-main">
                           <Icons.Checkbox />
                           <div className="text-sm text-white">
                             {tier.minimumReferrals} Minimum Referrals

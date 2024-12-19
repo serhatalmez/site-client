@@ -138,7 +138,7 @@ export function AppSidebar() {
       <BigWin /> {/* Add the BigWin modal here */}
       <OtherProfile /> {/* Add the OtherProfile modal here */}
       <Sidebar
-        className="overflow-hidden !border-gray-secondary"
+        className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
       >
         <SidebarHeader
@@ -162,12 +162,7 @@ export function AppSidebar() {
               Games
             </Button>
             <Button
-              className={twMerge(
-                "w-full",
-                activeView === "events"
-                  ? "shadows-gold"
-                  : "hover:bg-gray-secondary/40",
-              )}
+              className={twMerge("w-full")}
               variant={activeView === "events" ? "sprite" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("events")}
@@ -192,8 +187,11 @@ export function AppSidebar() {
                         size="lg"
                         tooltip={item.title}
                       >
-                        <Link href={item.url}>
-                          <item.icon />
+                        <Link
+                          href={item.url}
+                          className="flex items-center gap-2"
+                        >
+                          <item.icon className="size-5" />
                           <span>{item.title}</span>
                         </Link>
                       </SidebarMenuButton>
@@ -212,8 +210,11 @@ export function AppSidebar() {
                         size="lg"
                         tooltip={item.title}
                       >
-                        <Link href={item.url}>
-                          <item.icon />
+                        <Link
+                          href={item.url}
+                          className="flex items-center gap-2"
+                        >
+                          <item.icon className="size-5" />
                           <span>{item.title}</span>
                         </Link>
                       </SidebarMenuButton>

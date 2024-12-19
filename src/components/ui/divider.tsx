@@ -42,9 +42,9 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
         ref={ref}
         {...props}
       >
-        <div className="w-[2px] bg-gray-17" />
+        <div className="w-[2px] bg-gray-b" />
         <div className="w-[2px] bg-gray-21" />
-        <div className="w-[2px] bg-gray-17" />
+        <div className="w-[2px] bg-gray-b" />
       </div>
     );
   },

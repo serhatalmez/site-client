@@ -24,7 +24,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       ref={containerRef}
       className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden"
     >
-      <div className="sticky top-0 z-[100] flex w-full justify-center border-b border-gray-secondary bg-gray-main">
+      <div className="sticky top-0 z-[2] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
         <KYCInfo />
         <Header />
       </div>
@@ -40,8 +40,8 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         </div>
       </motion.div>
       <Footer />
-      <div className="pointer-events-none fixed inset-0 -z-50 opacity-25">
-        <Snowfall style={{ background: "transparent" }} snowflakeCount={200} />
+      <div className="pointer-events-none fixed inset-0 -z-50 opacity-30">
+        <Snowfall style={{ background: "transparent" }} snowflakeCount={150} />
       </div>
     </div>
   );

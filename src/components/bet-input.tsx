@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
@@ -62,9 +61,9 @@ const BetInput = ({
   const halfAmount = betAmount / 2;
 
   return (
-    <Box
+    <div
       className={twMerge(
-        "flex justify-between rounded-[10px] border-gray-17 p-1",
+        "flex justify-between rounded-md p-1 bg-gray-main !shadow-bet-inner border border-gray-b",
         isSiteLoading && "min-h-[48px] !animate-pulse !bg-skeleton-gray",
         className && className,
       )}
@@ -73,15 +72,15 @@ const BetInput = ({
         <>
           {type !== "no-label" && (
             <div className="flex w-full">
-              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-lg border border-gray-b bg-gray-secondary px-4 text-sm font-light text-white">
+              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-md border border-gray-b bg-dark-secondary px-4 text-sm text-foreground">
                 {isMobile || type === "inside_label" ? "Bet" : "Bet Amount"}
               </div>
               <div className="flex w-full items-center gap-2 pl-4">
-                <Icons.Coin size="sm" />
+                <Icons.Coin size="size-8" />
                 <input
                   type="number"
                   className={twMerge(
-                    "font-semibold text-white placeholder:font-normal placeholder:text-white/60",
+                    "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
                     inputClassName && inputClassName,
                   )}
                   onChange={handleInput}
@@ -273,7 +272,7 @@ const BetInput = ({
           </div>
         </>
       )}
-    </Box>
+    </div>
   );
 };
 

@@ -30,7 +30,7 @@ const Header = () => {
           <div className="relative flex flex-col items-start justify-between">
             <div className="flex items-center">
               <Icons.Coin className="size-5" />
-              <div className="ml-2 text-lg font-bold text-primary">
+              <div className="ml-2 text-lg font-bold text-gold-main">
                 {commafy(
                   activeCoinflips.reduce(
                     (sum, current) => (sum += current.joinCost),

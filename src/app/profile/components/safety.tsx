@@ -14,7 +14,7 @@ const Safety: React.FC = () => {
           <span className="font-medium">User Safety</span>
         </div>
       </div>
-      <div className="h-px w-full bg-gray-17" />
+      <div className="h-px w-full bg-gray-b" />
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center gap-3">
           <span className="text-white/50">Withdraw Lock</span>

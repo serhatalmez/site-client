@@ -77,15 +77,17 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
             )}
           </div>
 
-          <div
-            className={twMerge(
-              "flex items-center font-thin gap-0.5 -mt-1 text-sm",
-              reverse ? "md:justify-end" : "justify-start",
-            )}
-          >
-            <Icons.Coin className="size-3" />
-            <AnimatedNumber value={totalWon} />
-          </div>
+          {user?.displayName && (
+            <div
+              className={twMerge(
+                "flex items-center font-thin gap-0.5 -mt-1 text-sm",
+                reverse ? "md:justify-end" : "justify-start",
+              )}
+            >
+              <Icons.Coin className="size-3" />
+              <AnimatedNumber value={totalWon} />
+            </div>
+          )}
         </div>
       </div>
     </div>

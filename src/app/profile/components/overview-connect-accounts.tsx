@@ -37,7 +37,7 @@ const overviewConnectAccounts = () => {
           <span className="font-medium">Connect Accounts</span>
         </div>
       </div>
-      <div className="h-px w-full bg-gray-17" />
+      <div className="h-px w-full bg-gray-b" />
       <div className="flex w-full flex-col items-center justify-center gap-4">
         <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
           {accounts.map((account) => (

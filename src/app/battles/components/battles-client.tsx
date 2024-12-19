@@ -101,8 +101,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   return (
     <div className="w-full flex-col">
       <div className="flex w-full items-center justify-between">
-        <div className="border-gray-17 bg-dark-secondary flex items-center gap-2 rounded-md border px-4 py-1.5 text-base font-normal text-white">
-          <Icons.Battles className="text-primary size-4" />
+        <div className="flex items-center gap-2 rounded-md border border-gray-b bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
+          <Icons.Battles className="size-4 text-gold-main" />
           <span>{sortedBattles.length ?? 0} Battles</span>
         </div>
 
@@ -124,26 +124,19 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           </Select>
           {me ? (
             <Link href="/battles/create">
-              <Button shadows="gold" className="w-48 max-md:w-32">
-                Create Battle
-              </Button>
+              <Button className="w-48 max-md:w-32">Create Battle</Button>
             </Link>
           ) : (
-            <Button shadows="gold" className="w-48 max-md:w-32" disabled>
+            <Button className="w-48 max-md:w-32" disabled>
               Create Battle
             </Button>
           )}
-          <Button
-            shadows="gold"
-            size={"icon"}
-            loading={loading}
-            onClick={() => refetch()}
-          >
+          <Button size={"icon"} loading={loading} onClick={() => refetch()}>
             <Icons.Refresh className="size-4" />
           </Button>
         </div>
       </div>
-      <div className="bg-gray-secondary my-4 h-px w-full" />
+      <div className="my-4 h-px w-full bg-gray-secondary" />
       <LoadingWrapper loading={loading}>
         <BattlesList battles={sortedBattles} />
       </LoadingWrapper>

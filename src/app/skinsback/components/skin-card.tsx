@@ -73,7 +73,7 @@ const SkinCard = ({
             }}
           ></span>
         </div>
-        <div className="mr-3 flex items-center font-bold text-primary">
+        <div className="mr-3 flex items-center font-bold text-gold-main">
           <Image
             src="/assets/img/app/chips.svg"
             alt="Chips"
@@ -164,7 +164,7 @@ const SkinCard = ({
           </div>
         )}
 
-        <div className="flex flex-1 items-center justify-end font-bold text-primary">
+        <div className="flex flex-1 items-center justify-end font-bold text-gold-main">
           <Image
             src="/assets/img/app/chips.svg"
             alt="Chips"

@@ -137,7 +137,7 @@ export function AppChat() {
       )}
 
       <Sidebar
-        className="overflow-hidden !border-gray-secondary"
+        className="overflow-hidden !border-gray-b !shadow-chat"
         collapsible="offcanvas"
         side="right"
       >

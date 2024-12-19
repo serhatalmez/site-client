@@ -151,7 +151,7 @@ const Verification: React.FC = () => {
             <span className="font-medium">KYC Verification</span>
           </div>
         </div>
-        <div className="h-px w-full bg-gray-17" />
+        <div className="h-px w-full bg-gray-b" />
         <div className="text-sm text-white/50">
           All verification checks and documents are stored by our verification
           partner, Sumsub.com. All verifications and documents are analyzed by

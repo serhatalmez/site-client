@@ -86,8 +86,8 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
   return (
     <div
       className={cn(
-        "relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg border border-gray-17 bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2",
-        battle.state === "FINISHED" && "brightness-80",
+        "relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg shadow-inner-sm bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2",
+        battle.state === "FINISHED" && "",
       )}
     >
       {/* Users */}
@@ -108,9 +108,9 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
             key={`battle-${battle.id}-avatar-${index}`}
           >
             {index > 0 && battle.playerMode !== EBattlePlayerMode.TWO_V_TWO ? (
-              <Icons.Battles className="w-3.5 text-primary" />
+              <Icons.Battles className="w-3.5 text-gold-main" />
             ) : (
-              index === 2 && <Icons.Battles className="w-3.5 text-primary" />
+              index === 2 && <Icons.Battles className="w-3.5 text-gold-main" />
             )}
             {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
             <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
@@ -142,19 +142,18 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       {/* Join & Price */}
       <div className="flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
         <div className="flex flex-col items-center max-md:pb-1">
-          <span className="flex items-center justify-center gap-2 text-left text-white">
+          <span className="flex items-center justify-center gap-1.5 text-left text-white">
             {/* <ChipsIcon className=""/> */}
-            <Icons.Coin className="size-5" />
+            <Icons.Coin className="size-4" />
             <span>{commafy(battle.joinCost)}</span>
           </span>
-          <span className="text-white/50">Join Cost</span>
+          <span className="text-foreground">Join Cost</span>
         </div>
 
         <Link href={`/battles/${battle.id}`}>
           <Button
             className="h-9 w-[114px]"
             variant={isRunning ? "secondary" : "default"}
-            shadows={isRunning ? "default" : "gold"}
           >
             {isRunning ? "Join Battle" : "View Battle"}
           </Button>
@@ -162,7 +161,7 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
       </div>
       {/* Mode TAG */}
       <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
-        <Icons.Battles className="size-3 text-primary" />
+        <Icons.Battles className="size-3 text-gold-main" />
         {battle.mode.toLocaleLowerCase()}
       </div>
     </div>
