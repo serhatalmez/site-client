@@ -140,7 +140,7 @@ const Game = () => {
 
     setShowSelector(true);
 
-    x.set(initialX);
+    x.set(Math.min(initialX, -distance));
 
     animationRef.current = animate(
       scope.current,
