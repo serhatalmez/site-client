@@ -112,7 +112,7 @@ const LeaderBoard = () => {
                   onClick={leaderboardRulesModal.openModal}
                   disabled={false}
                   variant={"secondary"}
-                  className="size-8"
+                  size={"icon"}
                 >
                   <Icons.Info className="size-4" />
                 </Button>
@@ -124,8 +124,8 @@ const LeaderBoard = () => {
                 <Button
                   onClick={handleViewLastRaffle}
                   disabled={false}
-                  variant={isRaffle ? "gold" : "default"}
-                  className="h-7"
+                  variant={"secondary"}
+                  className="min-w-32"
                 >
                   Show last raffle
                 </Button>
@@ -133,7 +133,7 @@ const LeaderBoard = () => {
                   onClick={raffleRulesModal.openModal}
                   disabled={false}
                   variant={"secondary"}
-                  className="size-8"
+                  size={"icon"}
                 >
                   <Icons.Info className="size-4" />
                 </Button>
