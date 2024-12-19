@@ -5,9 +5,11 @@ const numberToColor = (num: number): "red" | "black" | "gold" => {
 };
 
 const numberToBgColor = (num: number) => {
-  if (num >= 1 && num <= 7) return "bg-white-card border border-white-b";
-  if (num >= 8 && num <= 14) return "bg-dark-card border border-white/80";
-  return "bg-gold-card border border-gold-main";
+  if (num >= 1 && num <= 7)
+    return "bg-white-card border border-[#D6D6D6] shadow-red-card";
+  if (num >= 8 && num <= 14)
+    return "bg-dark-card border border-[#20232C] shadow-black-card";
+  return "bg-gold-card border border-[#FEDF78] shadow-gold-card";
 };
 
 export { numberToBgColor, numberToColor };

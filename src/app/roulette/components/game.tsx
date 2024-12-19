@@ -47,7 +47,7 @@ const SpinnerTile = memo(
     return (
       <div
         className={twMerge(
-          "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-lg",
+          "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-sm",
           numberToBgColor(number),
         )}
       >
