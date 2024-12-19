@@ -94,7 +94,7 @@ module.exports = {
           "inset 0px 2px 0px 0px #51D600, 0px 2px 6px 0px rgba(0, 0, 0, 0.1)",
         "deposit-reverse": "inset 0px -2px 0px 0px #51D600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
-        "black-card": "0px 5px 0px 0px #1a1c24",
+        "black-card": "0px 5px 0px 0px #12161C",
         "red-card": "0px 5px 0px 0px #A3A3A3",
         "gold-card": "0px 5px 0px 0px #F6BC00",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
