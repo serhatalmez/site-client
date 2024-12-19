@@ -59,26 +59,40 @@ const createBattle = async ({
   mode,
   goldenSpin,
   isPrivate,
+  isFunded,
 }: {
   cases: ICreateBattleCase[];
   playerMode: EBattlePlayerMode;
   mode: EBattleMode;
   goldenSpin: boolean;
   isPrivate: boolean;
+  isFunded: boolean;
 }) => {
-  return (
-    await api.post<
-      APIResponse<{
-        id: string;
-      }>
-    >("/cases/battle/create", {
-      cases,
-      playerMode,
-      mode,
-      goldenSpin,
-      isPrivate,
-    })
-  ).data;
+  if (isFunded) {
+    return (
+      await api.post<APIResponse<ICaseBattle>>(`/cases/battle/create-funded`, {
+        cases,
+        playerMode,
+        mode,
+        goldenSpin,
+        isPrivate,
+      })
+    ).data;
+  } else {
+    return (
+      await api.post<
+        APIResponse<{
+          id: string;
+        }>
+      >("/cases/battle/create", {
+        cases,
+        playerMode,
+        mode,
+        goldenSpin,
+        isPrivate,
+      })
+    ).data;
+  }
 };
 
 const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {

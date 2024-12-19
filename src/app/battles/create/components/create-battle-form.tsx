@@ -9,6 +9,7 @@ import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { useAppStore } from "@/features/app/store";
 import {
   BattleModeIcons,
   BattleModeTexts,
@@ -27,6 +28,7 @@ export function CreateBattleForm() {
     selectedMode,
     isPrivate,
     isGoldenSpin,
+    isFunded,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -34,6 +36,13 @@ export function CreateBattleForm() {
       selectedMode: state.selectedMode,
       isPrivate: state.isPrivate,
       isGoldenSpin: state.isGoldenSpin,
+      isFunded: state.isFunded,
+    })),
+  );
+
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
     })),
   );
 
@@ -41,7 +50,7 @@ export function CreateBattleForm() {
     mutationFn: createBattle,
     onSuccess: (res) => {
       if (res && res.data.id) {
-        router.push(`/battles/${res.data.id}`);
+        // router.push(`/battles/${res.data.id}`);
       }
     },
   });
@@ -51,13 +60,13 @@ export function CreateBattleForm() {
       id: item.id,
       amount: item.amount ? item.amount : 0,
     }));
-
     mutate({
       cases: battleCases,
       playerMode: selectedVersus,
       mode: selectedMode,
       isPrivate: isPrivate,
       goldenSpin: isGoldenSpin,
+      isFunded: isFunded,
     });
   };
 
@@ -137,12 +146,24 @@ export function CreateBattleForm() {
               }
             />
           </div>
+          {me?.role === "YOUTUBER" && (
+            <div className="flex w-full flex-col items-start gap-2">
+              <Label htmlFor="funded-battles">Funded Battles</Label>
+
+              <Switch
+                checked={isFunded}
+                onCheckedChange={(checked) =>
+                  useBattlesStore.setState({ isFunded: checked })
+                }
+              />
+            </div>
+          )}
         </div>
 
         <Button
           className="w-full md:hidden"
           onClick={onCreateBattle}
-          loading={false}
+          loading={loading}
         >
           Create Battle
         </Button>

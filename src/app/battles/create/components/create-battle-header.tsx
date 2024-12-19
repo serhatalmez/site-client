@@ -22,6 +22,7 @@ export function CreateBattleHeader() {
     selectedMode,
     isPrivate,
     isGoldenSpin,
+    isFunded,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -29,6 +30,7 @@ export function CreateBattleHeader() {
       selectedMode: state.selectedMode,
       isPrivate: state.isPrivate,
       isGoldenSpin: state.isGoldenSpin,
+      isFunded: state.isFunded,
     })),
   );
 
@@ -66,6 +68,7 @@ export function CreateBattleHeader() {
       mode: selectedMode,
       isPrivate: isPrivate,
       goldenSpin: isGoldenSpin,
+      isFunded: isFunded,
     });
   };
 

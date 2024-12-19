@@ -80,6 +80,7 @@ interface ICaseBattle {
   updatedAt: string;
   timestampCreatedAt: number;
   isGoldenSpin: boolean;
+  isFunded: boolean;
   eosBlockId: number;
   winners: ICaseBattleWinners;
   serverSeed: string;
@@ -113,6 +114,7 @@ interface BattlesStore {
   selectedMode: EBattleMode;
   isPrivate: boolean;
   isGoldenSpin: boolean;
+  isFunded: boolean;
 }
 
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";

@@ -9,6 +9,7 @@ const useBattlesStore = create<BattlesStore>(() => ({
   selectedMode: EBattleMode.NORMAL,
   isPrivate: false,
   isGoldenSpin: true,
+  isFunded: false,
 }));
 
 export { useBattlesStore };

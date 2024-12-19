@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
+
 import { Cases } from "@/app/battles/components/cases";
 import Loader from "@/app/battles/components/loader";
 import { Button } from "@/components/ui/button";
@@ -106,7 +107,11 @@ const BattleInfo = memo(
       <div className="flex flex-col items-center max-md:pb-1">
         <span className="flex items-center justify-center gap-1.5 text-left text-white">
           <Icons.Coin className="size-4" />
-          <span>{commafy(battle.joinCost)}</span>
+          {battle.isFunded ? (
+            <span>Free</span>
+          ) : (
+            <span>{commafy(battle.joinCost)}</span>
+          )}
         </span>
         <span className="text-foreground">Join Cost</span>
       </div>
@@ -126,7 +131,7 @@ const BattleInfo = memo(
 BattleInfo.displayName = "BattleInfo";
 
 const ModeTag = memo(({ mode }: { mode: string }) => (
-  <div className="absolute top-1 left-1 flex items-center gap-1 text-sm capitalize font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-white shadow-inner-sm">
+  <div className="absolute left-1 top-1 flex min-w-10 items-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin capitalize text-white shadow-inner-sm">
     <Icons.Battles className="size-3 text-gold-main" />
     {mode.toLowerCase()}
   </div>
