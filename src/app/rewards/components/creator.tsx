@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/button";
 
 const CreatorProgramFooter = () => {
   return (
-    <div className="mt-6 w-full px-4 sm:mt-8 sm:px-6 md:mt-12 lg:px-8">
-      <div className="main-padding mx-auto">
+    <div className="mt-6 w-full sm:mt-8 md:mt-12">
+      <div className="mx-auto">
         <div className="relative h-[400px] sm:h-[350px] md:h-[300px] lg:h-[248px]">
           <div className="absolute inset-0 rounded-lg border border-dashed border-white/40 sm:rounded-xl">
-            <div className="absolute inset-[10px] overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm sm:inset-[14px]">
+            <div className="absolute inset-[10px] overflow-hidden rounded-lg border border-gray-secondary bg-gray-main backdrop-blur-sm sm:inset-[14px]">
               <Image
                 src="/assets/v2/rewards/rewards/creatorbanner.webp"
                 alt="Creator Program Background"

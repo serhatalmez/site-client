@@ -23,7 +23,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   handleInspectRankCase,
 }) => {
   return (
-    <div className="relative order-1 min-h-[250px] w-full flex-none self-stretch overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] p-6 backdrop-blur">
+    <div className="relative order-1 min-h-[250px] w-full flex-none self-stretch overflow-hidden rounded-xl border border-gray-secondary bg-gray-main p-6 backdrop-blur">
       {/* Background effects */}
       <div className="absolute left-0 top-20 size-48 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-30 blur-2xl" />
       <div className="absolute left-8 top-24 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#F5BE39_0%,rgba(245,190,57,0)_100%)] opacity-40 blur-xl" />

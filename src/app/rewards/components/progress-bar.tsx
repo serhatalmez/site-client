@@ -24,7 +24,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
       </div>
 
       <div className="relative mx-2 grow">
-        <div className="relative h-2 w-full rounded-[21px] bg-[#101012]">
+        <div className="relative h-2 w-full rounded-[21px] bg-gray-secondary">
           <div
             className={`absolute h-full rounded-[21px] bg-[#F6C358] blur-lg`}
             style={{ width: `${progress}%` }}

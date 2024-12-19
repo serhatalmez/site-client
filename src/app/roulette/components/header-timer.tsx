@@ -45,7 +45,7 @@ export default function HeaderTimer() {
   }, [openModal]);
 
   return (
-    <div className="relative z-50 mt-8 flex w-full flex-col gap-2 max-md:mt-2">
+    <div className="relative mt-8 flex w-full flex-col gap-2 max-md:mt-2">
       <div className="flex justify-between">
         <p className="m-0 text-lg tabular-nums text-white">{timeLeft}s</p>
         {Right}

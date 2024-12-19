@@ -15,7 +15,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
   value,
 }) => {
   return (
-    <div className="relative min-h-[250px] w-full overflow-hidden rounded-xl bg-gradient-to-r from-[rgba(10,10,10,0.85)] to-[rgba(8,8,8,0.85)] p-4 backdrop-blur sm:p-6">
+    <div className="relative min-h-[250px] w-full overflow-hidden rounded-xl border border-gray-secondary bg-gray-main p-4 backdrop-blur sm:p-6">
       {/* Decorative gradients */}
       <div className="absolute left-0 top-20 size-48 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-30 blur-2xl" />
       <div className="absolute left-8 top-24 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-40 blur-xl" />
