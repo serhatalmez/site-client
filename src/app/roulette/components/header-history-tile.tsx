@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
+import { numberToBgColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 export default function HeaderHistoryTile({
@@ -27,12 +28,6 @@ export default function HeaderHistoryTile({
     return "gold";
   };
 
-  const rollToBgColor = (roll: number): string => {
-    if (roll >= 1 && roll <= 7) return "bg-white-card border";
-    if (roll >= 8 && roll <= 14) return "bg-dark-card border !border-white/80";
-    return "bg-gold-card border border border-gold-main";
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9, x: 20 }}
@@ -41,7 +36,7 @@ export default function HeaderHistoryTile({
       key={`entry-${index}`}
       className={twMerge(
         "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
-        rollToBgColor(entry),
+        numberToBgColor(entry),
         active && "brightness-[0.9]",
       )}
     >

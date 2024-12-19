@@ -22,23 +22,23 @@ const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
           width={32}
           height={32}
           src={bet.avatar}
-          className="!h-6 !w-6 rounded-md"
+          className="!h-8 !w-8 rounded-full"
           alt="User Avatar"
         />
-        <div className="text-sm text-white">{bet.displayName}</div>
         <LevelArea
           level={bet.currentLevel.Level}
           rank={bet.currentLevel.Tier}
           role={bet.role}
           useRank={true}
-          size={"sm"}
+          // size={"sm"}
         />
+        <div className="text-sm text-foreground">{bet.displayName}</div>
       </div>
       <div className="flex items-center gap-1">
         {!finalized ? (
           <span
             className={twMerge(
-              "text-sm text-white transition-colors",
+              "text-sm text-foreground transition-colors",
               finalized && won ? "text-green-500" : "",
             )}
           >
@@ -48,7 +48,7 @@ const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
           <span
             className={twMerge(
               "text-sm",
-              won ? "text-green-500" : "text-white/60",
+              won ? "text-green-500" : "text-foreground",
             )}
           >
             {won ? "+" : "-"}

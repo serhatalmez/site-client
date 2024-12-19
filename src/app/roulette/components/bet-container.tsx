@@ -145,14 +145,14 @@ const BetContainer = () => {
 
               {!isMobile && (
                 <div
-                  className="mt-4 w-full rounded-md border border-gray-secondary bg-dark-secondary p-3"
+                  className="mt-4 w-full rounded-md border border-gray-secondary bg-gray-main p-3"
                   key={`bets-container-${lowerColor}`}
                 >
                   <div
                     className={twMerge(
                       "flex w-full items-center justify-between text-sm",
                       getBetsWithColor(color).length > 0 &&
-                        "border-b border-white/10 pb-2",
+                        "border-b border-dashed border-white/10 pb-2",
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -162,12 +162,12 @@ const BetContainer = () => {
                       </span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <span className="text-white">
+                      <span className="text-gold-main">
                         <BetAnimatedNumber
                           value={calculateColorTotalAmount(color)}
                         />
                       </span>
-                      <Icons.Coin />
+                      <Icons.Coin className="text-2xl" />
                     </div>
                   </div>
 
