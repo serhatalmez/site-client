@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
@@ -38,8 +37,8 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
   const state = States[battle.state as BattleState];
 
   return (
-    <div className="flex py-2 w-full items-center justify-between text-white">
-      <div className="text-sm font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-foreground shadow-inner-sm">
+    <div className="flex w-full items-center justify-between py-2 text-white">
+      <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
         {BattlePlayerModeTexts[battle.playerMode]}
       </div>
 
@@ -67,9 +66,9 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
         )}
       </div>
 
-      <div className="flex gap-2 items-center">
+      <div className="flex items-center gap-2">
         <div className="flex flex-col items-end justify-center">
-          <span className="flex items-center justify-center gap-1 text-sm font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-foreground shadow-inner-sm">
+          <span className="flex min-w-10 items-center justify-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
             <Icons.Coin className="size-3.5" />
             <span className="text-white">{commafy(battle?.joinCost)}</span>
           </span>

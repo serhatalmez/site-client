@@ -20,9 +20,9 @@ const BattleModeBadge = ({ mode }: BattleModeBadgeProps) => {
   }
 
   return (
-    <div className="flex items-center justify-center gap-1 text-sm font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-foreground shadow-inner-sm">
+    <div className="flex min-w-10 items-center justify-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
       {icon}
-      <p className="text-sm font-thin">{text}</p>
+      <p className="text-sm">{text}</p>
     </div>
   );
 };

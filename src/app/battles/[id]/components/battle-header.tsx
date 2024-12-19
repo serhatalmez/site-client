@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -6,12 +7,13 @@ import { twMerge } from "tailwind-merge";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useIsMobile } from "@/features/app/hooks/useMobile";
+import { BattlePlayerModeTexts } from "@/features/battles/constants";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
+import { BattleModeBadge } from "./battle-mode-badge";
 import { Cases } from "./cases";
 
 interface BattleHeaderProps {
@@ -19,17 +21,36 @@ interface BattleHeaderProps {
   isEnded: boolean;
   currentRound: number;
   totalRounds: number | null;
+  currentCase: ICase | null;
 }
+
+type BattleState = "PREPARING" | "FINISHED" | "PLAYING";
+
+const States: Record<BattleState, { label: string; color: string }> = {
+  PREPARING: {
+    label: "Preparing",
+    color: "text-foreground",
+  },
+  FINISHED: {
+    label: "Finished",
+    color: "text-foreground",
+  },
+  PLAYING: {
+    label: "Playing",
+    color: "text-foreground",
+  },
+} as const;
 
 export const BattleHeader: React.FC<BattleHeaderProps> = ({
   battle,
   isEnded,
   currentRound,
   totalRounds,
+  currentCase,
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.INFO_BATTLE);
-  const isMobile = useIsMobile();
+  const state = States[battle.state as BattleState];
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -38,64 +59,113 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex w-full justify-between">
-      <div className="left flex items-center max-md:justify-between relative z-10">
-        <Link href="/battles/" className="relative">
-          <Button size={"icon"} variant="secondary" className="relative">
-            <ChevronLeft className="size-5" />
-          </Button>
-        </Link>
-      </div>
+    <div className="relative flex w-full flex-col justify-between gap-4 bg-dark-secondary p-4">
+      <div className="flex w-full justify-between">
+        <div className="left relative z-10 flex items-center max-md:justify-between">
+          <Link href="/battles/" className="relative">
+            <Button size={"icon"} variant="secondary" className="relative">
+              <ChevronLeft className="size-5" />
+            </Button>
+          </Link>
+        </div>
 
-      <div
-        className={twMerge(
-          "flex items-center justify-center gap-4 max-md:hidden",
-          isEnded && "opacity-25",
-          !isMobile && "absolute inset-x-0 top-1/2 transform -translate-y-1/2",
-        )}
-      >
-        <Cases
-          cases={battle?.cases as ICase[]}
-          currentRound={currentRound}
-          selector={false}
-        />
-        <div className="text-thin text-sm text-white">
+        <div
+          className={twMerge(
+            "flex items-center justify-center gap-4 max-md:hidden",
+            isEnded && "opacity-25",
+          )}
+        >
+          <div className="flex flex-col items-center text-sm">
+            <div className="flex items-center gap-1 font-semibold text-gold-main">
+              <Icons.Coin />
+              {battle?.joinCost}
+            </div>
+            <span className="text-white">Join Cost</span>
+          </div>
+
+          <Cases
+            cases={battle?.cases as ICase[]}
+            currentRound={currentRound}
+            selector={false}
+          />
+          {/* <div className="text-sm text-white">
           {currentRound + 1}/{totalRounds}
+        </div> */}
+        </div>
+
+        <div className="flex items-center justify-end gap-4">
+          <div className="relative">
+            <Button variant="secondary" size="icon" onClick={handleCopyLink}>
+              <Icons.Share className="size-5" />
+            </Button>
+            {showTooltip && (
+              <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-b px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-b">
+                Link copied
+              </div>
+            )}
+          </div>
+          <Button
+            variant="secondary"
+            size="icon"
+            className="relative"
+            onClick={() =>
+              openModal({
+                battleId: battle?.id,
+                eosBlockId: battle?.eosBlockId,
+                serverSeed: battle?.serverSeed,
+                publicSeed: battle?.publicSeed,
+                createdAt: battle?.createdAt,
+              })
+            }
+          >
+            <Icons.Info className="size-5" />
+          </Button>
+          <VolumeSlider
+            className="!relative !w-auto"
+            buttonSize="size-10"
+            sliderClassName="right-0"
+          />
         </div>
       </div>
+      <div className="h-px w-full bg-gray-secondary"></div>
+      <div className="flex w-full justify-between">
+        <div className="flex gap-4">
+          <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+            {BattlePlayerModeTexts[battle.playerMode]}
+          </div>
+          <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+            {currentRound + 1}/{totalRounds}
+          </div>
+        </div>
 
-      <div className="flex items-center justify-end gap-4">
-        <div className="relative">
-          <Button variant="secondary" size="icon" onClick={handleCopyLink}>
-            <Icons.Share className="size-5" />
-          </Button>
-          {showTooltip && (
-            <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-b px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-b">
-              Link copied
+        <div className="absolute inset-x-0 flex items-center justify-center">
+          {currentCase ? (
+            <motion.div
+              key={`${currentCase.id}-currentCase`}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              className="flex items-center gap-2"
+            >
+              <span className="-ml-4 flex flex-col">
+                <span className="text-sm text-white/60">
+                  {currentCase.name}
+                </span>
+                <span className="flex items-center gap-1 text-white">
+                  <Icons.Coin />
+                  {commafy(currentCase.price)}
+                </span>
+              </span>
+            </motion.div>
+          ) : (
+            <div className={twMerge("text-lg", States.PLAYING.color)}>
+              {state.label}
             </div>
           )}
         </div>
-        <Button
-          variant="secondary"
-          size="icon"
-          className="relative"
-          onClick={() =>
-            openModal({
-              battleId: battle?.id,
-              eosBlockId: battle?.eosBlockId,
-              serverSeed: battle?.serverSeed,
-              publicSeed: battle?.publicSeed,
-              createdAt: battle?.createdAt,
-            })
-          }
-        >
-          <Icons.Info className="size-5" />
-        </Button>
-        <VolumeSlider
-          className="!relative !w-auto"
-          buttonSize="size-10"
-          sliderClassName="right-0"
-        />
+        <div className="flex items-center gap-2">
+          <BattleModeBadge mode={battle?.mode ?? ""} />
+        </div>
       </div>
     </div>
   );

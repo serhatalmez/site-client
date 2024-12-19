@@ -18,7 +18,6 @@ import type { APIResponse } from "@/types/api";
 import { getPriceColor } from "@/utils/price-to-color";
 
 import { BattleHeader } from "./battle-header";
-import { BattleSubHeader } from "./battle-subheader";
 import Drops from "./drops";
 import { Game } from "./game";
 
@@ -192,9 +191,10 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
           isEnded={isEnded}
           currentRound={currentRound}
           totalRounds={totalRounds}
+          currentCase={currentCase}
         />
 
-        <BattleSubHeader currentCase={currentCase} battle={battle} />
+        {/* <BattleSubHeader currentCase={currentCase} battle={battle} /> */}
       </div>
 
       <Game
