@@ -503,7 +503,7 @@ const Screen = () => {
       <div className="flex size-full w-full items-center justify-start gap-4">
         <div
           className={twMerge(
-            "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-b bg-dark-secondary transition-all duration-500",
+            "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-secondary bg-dark-secondary transition-all duration-500",
             isSiteLoading && "animate-pulse !bg-skeleton-gray",
             tabsState.plinkoHistory && !isMobile && "w-2/3",
           )}

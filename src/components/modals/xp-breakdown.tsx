@@ -129,7 +129,7 @@ const XPBreakdown = () => {
 
   return (
     <Modal
-      className="flex w-[560px] flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-gray-main"
+      className="flex w-[560px] flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}

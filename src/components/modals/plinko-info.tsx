@@ -75,7 +75,7 @@ const PlinkoInfoModal = () => {
             {gameInfo.features.map((feature, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center gap-2 rounded-md border border-gray-b bg-dark-secondary p-2 text-center"
+                className="flex items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary p-2 text-center"
               >
                 <feature.icon className="size-4 text-gold-main" />
                 <span className="text-xs text-white-b">{feature.text}</span>
@@ -89,7 +89,7 @@ const PlinkoInfoModal = () => {
           {gameInfo.cards.map((card, index) => (
             <div
               key={index}
-              className="flex flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary p-4 text-center"
+              className="flex flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary p-4 text-center"
             >
               <p className="mb-1 text-sm font-bold text-gold-main">
                 {card.name}
@@ -100,7 +100,7 @@ const PlinkoInfoModal = () => {
         </div>
 
         {/* Rules */}
-        <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
+        <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
           <h4 className="mb-3 text-sm font-medium text-gold-main">
             How to Play
           </h4>

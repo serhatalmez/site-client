@@ -14,7 +14,7 @@ function FAQ() {
   >(null);
 
   return (
-    <div className="main-padding w-full pt-8">
+    <div className="main-padding w-full">
       <div className="flex items-center gap-2.5 text-white">
         <Icons.Info className="size-5 text-gold-main" />
         <span className="text-xl">Frequently Asked Questions</span>
@@ -25,7 +25,7 @@ function FAQ() {
           <div
             key={index}
             className={twMerge(
-              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded-md border border-gray-b bg-dark-secondary px-6 py-4",
+              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary px-6 py-4",
               "transition-all duration-200 ease-in-out",
               selectedQuestion === questions[index] ? "h-auto" : "max-h-14",
             )}
@@ -37,19 +37,9 @@ function FAQ() {
           >
             <div className="flex w-full items-center justify-between text-white">
               <span>{question.title}</span>
-              <div
-                className={twMerge(
-                  "flex items-center justify-center",
-                  selectedQuestion === questions[index]
-                    ? "rotate-180 transform"
-                    : "rotate-0 transform",
-                )}
-              >
-                <Icons.Chevron />
-              </div>
             </div>
             <div
-              className="w-full text-white/50"
+              className="w-full text-foreground"
               dangerouslySetInnerHTML={{ __html: question.answer }}
             />
           </div>

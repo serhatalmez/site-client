@@ -1,115 +1,144 @@
 "use client";
 
+import { useMemo, useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+
+import { CasesHeader } from "./components/case-header";
+import { LoadingWrapper } from "@/components/loading-wrapper";
+import { CreationCase } from "../battles/create/components/creation-case";
+import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import { getCases } from "@/features/battles/domain";
+import { ICase } from "@/features/battles/types";
+
+// Constants
+const ANIMATION_CONFIG = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  duration: 0.1,
+  delayPerItem: 0.05,
+};
+
+// Helper functions
+const parsePriceRange = (range: string): [number, number] => {
+  if (range === "All") return [0, Infinity];
+
+  const [min, max] = range
+    .split("-")
+    .map((str) => parseFloat(str.replace(/[^0-9.]/g, "")));
+  return [min || 0, max || Infinity];
+};
+
+const applySortOption = (a: ICase, b: ICase, sortOption: string): number => {
+  switch (sortOption) {
+    case "Price Descending":
+      return b.price - a.price;
+    case "Price Ascending":
+      return a.price - b.price;
+    default:
+      return 0;
+  }
+};
+
+// Memoized components
+const EmptyState = () => (
+  <div className="mt-8 text-center text-xl text-foreground">
+    No cases found matching your criteria.
+  </div>
+);
+
+const CasesGrid = ({
+  cases,
+  sortOption,
+  onCaseClick,
+}: {
+  cases: ICase[];
+  sortOption: string;
+  onCaseClick: (caseName: string) => void;
+}) => (
+  <div className="grid w-full grid-cols-cases-page gap-4">
+    {cases.map((caseItem, index) => (
+      <motion.div
+        key={`${caseItem.id}-${sortOption}-${index}`}
+        initial={ANIMATION_CONFIG.initial}
+        animate={ANIMATION_CONFIG.animate}
+        transition={{
+          duration: ANIMATION_CONFIG.duration,
+          delay: index * ANIMATION_CONFIG.delayPerItem,
+        }}
+      >
+        <CreationCase
+          content={caseItem}
+          onClick={() => onCaseClick(caseItem.name)}
+        />
+      </motion.div>
+    ))}
+  </div>
+);
+
 const Cases = () => {
-  return <div>s</div>;
+  // State
+  const [sortOption, setSortOption] = useState<string>("Price Ascending");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [priceRange, setPriceRange] = useState("All");
+  const router = useRouter();
 
-  // const [cases, setCases] = useState<ICase[]>([]);
-  // const [sortOption, setSortOption] = useState<string>("Price Ascending");
-  // const [searchTerm, setSearchTerm] = useState("");
-  // const [priceRange, setPriceRange] = useState("All");
-  // const [isLoading, setIsLoading] = useState(true);
-  // const [areImagesLoaded, setAreImagesLoaded] = useState(false);
+  // Query
+  const { data: casesData, isLoading } = useQuery({
+    queryKey: [BATTLES_QUERY_KEYS.GET_CASES],
+    queryFn: getCases,
+  });
 
-  // useEffect(() => {
-  //   let mounted = true;
+  // Handlers
+  const handleCaseClick = useCallback(
+    (caseName: string) => {
+      const safeCaseName = encodeURIComponent(caseName.toLowerCase());
+      router.push(`/cases/${safeCaseName}`);
+    },
+    [router],
+  );
 
-  //   const loadCases = async () => {
-  //     try {
-  //       const fetchedCases = await getCases();
+  // Filtered and sorted cases
+  const filteredAndSortedCases = useMemo(() => {
+    const cases = casesData?.data || [];
+    const searchTermLower = searchTerm.toLowerCase();
+    const [minPrice, maxPrice] = parsePriceRange(priceRange);
 
-  //       if (!mounted) return;
-  //       setCases(fetchedCases);
+    return cases
+      .filter((crate) => {
+        const nameMatch = crate.name.toLowerCase().includes(searchTermLower);
+        if (priceRange === "All") return nameMatch;
+        return nameMatch && crate.price >= minPrice && crate.price <= maxPrice;
+      })
+      .sort((a, b) => applySortOption(a, b, sortOption));
+  }, [casesData?.data, searchTerm, priceRange, sortOption]);
 
-  //       const imagePromises = fetchedCases.slice(0, 15).map((case_) => {
-  //         return new Promise((resolve) => {
-  //           const img = new Image();
-  //           img.onload = resolve;
-  //           img.onerror = resolve;
-  //           img.src = case_.imageUrl;
-  //         });
-  //       });
+  return (
+    <div className="main-padding relative w-full">
+      <div className="mx-auto w-full">
+        <CasesHeader
+          onSortChange={setSortOption}
+          onSearchChange={setSearchTerm}
+          onPriceRangeChange={setPriceRange}
+        />
 
-  //       await Promise.all(imagePromises);
-  //       if (!mounted) return;
-  //       setAreImagesLoaded(true);
-  //     } catch (error) {
-  //       if (!mounted) return;
-  //     } finally {
-  //       if (!mounted) return;
-  //       setIsLoading(false);
-  //     }
-  //   };
-
-  //   loadCases();
-
-  //   return () => {
-  //     mounted = false;
-  //   };
-  // }, []);
-
-  // const filteredAndSortedCases = useMemo(() => {
-  //   return cases
-  //     .filter((crate) => {
-  //       const nameMatch = crate.name
-  //         .toLowerCase()
-  //         .includes(searchTerm.toLowerCase());
-
-  //       if (priceRange === "All") return nameMatch;
-
-  //       const [min, max] = priceRange.split("-").map(Number);
-  //       return nameMatch && crate.price >= min && crate.price <= max;
-  //     })
-  //     .sort((a, b) => {
-  //       switch (sortOption) {
-  //         case "Price Descending":
-  //           return b.price - a.price;
-  //         case "Price Ascending":
-  //           return a.price - b.price;
-  //         default:
-  //           return 0;
-  //       }
-  //     });
-  // }, [cases, searchTerm, priceRange, sortOption]);
-
-  // if (isLoading || !areImagesLoaded) {
-  //   return (
-  //     <div className="flex h-96 items-center justify-center">
-  //       <div className="size-32 animate-spin rounded-full border-b-2 border-gray-900" />
-  //     </div>
-  //   );
-  // }
-
-  // return (
-  //   <div className="relative w-full">
-  //     <div className="mx-auto mt-8 w-full max-w-[1900px] px-4">
-  //       <CasesHeader
-  //         onSortChange={setSortOption}
-  //         onSearchChange={setSearchTerm}
-  //         onPriceRangeChange={setPriceRange}
-  //       />
-  //       <div className="mt-8 w-full">
-  //         <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(280px,1fr))] place-items-center gap-6">
-  //           {filteredAndSortedCases.map((case_, index) => (
-  //             <motion.div
-  //               key={`${case_.id}-${sortOption}-${index}`}
-  //               initial={{ opacity: 0, y: 20 }}
-  //               animate={{ opacity: 1, y: 0 }}
-  //               transition={{ duration: 0.3, delay: index * 0.1 }}
-  //               className="w-[280px]"
-  //             >
-  //               <CaseCard case={case_} />
-  //             </motion.div>
-  //           ))}
-  //         </div>
-  //       </div>
-  //       {filteredAndSortedCases.length === 0 && (
-  //         <div className="mt-8 text-center text-gray-400">
-  //           No cases found matching your criteria.
-  //         </div>
-  //       )}
-  //     </div>
-  //   </div>
-  // );
+        <div className="mt-8 w-full">
+          <LoadingWrapper loading={isLoading}>
+            {filteredAndSortedCases.length > 0 ? (
+              <CasesGrid
+                cases={filteredAndSortedCases}
+                sortOption={sortOption}
+                onCaseClick={handleCaseClick}
+              />
+            ) : (
+              <EmptyState />
+            )}
+          </LoadingWrapper>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Cases;

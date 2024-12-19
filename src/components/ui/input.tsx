@@ -9,7 +9,7 @@ const inputVariants = cva(
   {
     variants: {
       variant: {
-        default: "!border border-gray-b bg-dark-secondary",
+        default: "!border border-gray-secondary bg-dark-secondary",
         transparent: "bg-transparent",
       },
       inputSize: {

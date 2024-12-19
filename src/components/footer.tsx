@@ -4,12 +4,26 @@ import React from "react";
 
 const Providers = ["ltc", "btc", "eth", "usdt", "usdc"];
 
+const Links = [
+  { name: "Affiliates", href: "/affiliates" },
+  { name: "Rewards", href: "/rewards" },
+  { name: "Provably Fair", href: "/provably-fair" },
+  { name: "TOS", href: "/tos" },
+  { name: "FAQ", href: "/faq" },
+];
+
+const Community = [
+  { name: "X (Twitter)", href: "https://x.com/csgoldbet" },
+  { name: "Bluesky", href: "https://bsky.app/profile/csgold.bsky.social" },
+  { name: "Discord", href: "https://discord.com/invite/csgoldbet" },
+];
+
 function Footer() {
   return (
-    <div className="relative flex min-h-80 justify-center bg-dark-0a py-12">
-      <div className="main-padding flex size-full text-secondary-100">
+    <div className="relative flex min-h-80 justify-center bg-gray-main py-12">
+      <div className="main-padding flex size-full text-foreground">
         <div className="flex size-full flex-col-reverse justify-between gap-6 lg:flex-row lg:gap-0">
-          <div className="font-sm flex h-56 w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
+          <div className="font-sm flex w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
             <div className="flex flex-col gap-4">
               <Image
                 src="/assets/logo-full.svg"
@@ -37,30 +51,37 @@ function Footer() {
                 ))}
               </div>
             </div>
-            <div className="flex items-center gap-1 text-sm text-secondary-100">
-              <span className="text-lg text-gold-main">&copy;</span>
-              <span>2025 CSGold. All rights reserved.</span>
+            <div className="text-sm text-foreground">
+              <span>&copy; 2025 CSGold. All rights reserved.</span>
             </div>
           </div>
           <div className="flex w-auto justify-between lg:gap-24">
-            <div className="flex h-[170px] w-[120px] flex-col gap-2 lg:h-[150px]">
+            <div className="flex  w-[120px] flex-col gap-2 ">
               <div className="font-medium text-white">Links</div>
-              <div className="flex flex-col gap-1 text-sm text-secondary-300">
-                <a href="/affiliates">Affiliates</a>
-                <a href="/rewards">Rewards</a>
-                <a href="/provably-fair">Provably Fair</a>
-                <a href="/tos">TOS</a>
-                <a href="/faq">FAQ</a>
+              <div className="flex flex-col gap-1 text-sm text-foreground">
+                {Links.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    className="transition-colors hover:text-gold-main"
+                  >
+                    {link.name}
+                  </a>
+                ))}
               </div>
             </div>
-            <div className="flex h-[170px] w-[120px] flex-col gap-2 lg:h-[150px]">
+            <div className="flex  w-[120px] flex-col gap-2 ">
               <div className="font-medium text-white">Community</div>
-              <div className="flex flex-col gap-1 text-sm text-secondary-300">
-                <a href="https://x.com/csgoldbet">X (Twitter)</a>
-                <a href="https://bsky.app/profile/csgold.bsky.social">
-                  Bluesky
-                </a>
-                <a href="https://discord.com/invite/csgoldbet">Discord</a>
+              <div className="flex flex-col gap-1 text-sm text-foreground">
+                {Community.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    className="transition-colors hover:text-gold-main"
+                  >
+                    {link.name}
+                  </a>
+                ))}
               </div>
             </div>
           </div>

@@ -6,13 +6,16 @@ module.exports = {
     extend: {
       colors: {
         "gold-main": "#FFC91A",
+        "gold-light": "#FFD94A",
         "dark-main": "#13141b",
         "dark-secondary": "#181A22",
+        "gray-light": "#1D1E25",
         foreground: "#5A6071",
         "dark-0a": "#0A0A0A",
         "gray-main": "#111218",
         "gray-secondary": "#202430",
         "gray-b": "#1D1E25",
+        "light-b": "#191B24",
         "white-b": "#E6E6E6",
         "deposit-green": "#71E42A",
         "skeleton-gray": "#e5e7eb",
@@ -74,6 +77,7 @@ module.exports = {
         },
       },
       boxShadow: {
+        timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
           "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
@@ -87,8 +91,8 @@ module.exports = {
         "gold-reverse":
           "0px -1.5px 0px 0px #FFDA63 inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #E4A50C",
         deposit:
-          "inset 0px 2px 0px 0px #51D600, 0px 2px 5.9px 0px rgba(0, 0, 0, 0.1)",
-        "deposit-reverse": "inset 0px 0px 0px 0px #51D600",
+          "inset 0px 2px 0px 0px #51D600, 0px 2px 6px 0px rgba(0, 0, 0, 0.1)",
+        "deposit-reverse": "inset 0px -2px 0px 0px #51D600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
         "black-card": "0px 5px 0px 0px #706f6f",
         "red-card": "0px 5px 0px 0px #B8B8B8",
@@ -190,6 +194,7 @@ module.exports = {
         drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(11rem, 1fr))",
         "case-items": "repeat(auto-fill, minmax(14rem, 1fr))",
+        "cases-page": "repeat(auto-fill, minmax(14rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",

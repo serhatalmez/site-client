@@ -16,16 +16,16 @@ const ProbablyFair: React.FC = () => {
   const currentVerifier = verifiers[currentVerifierIndex];
 
   return (
-    <div className="relative flex w-full justify-center py-4">
-      <div className="main-padding flex w-full flex-col gap-3 text-white lg:gap-6 lg:py-4">
+    <div className="relative flex w-full justify-center">
+      <div className="main-padding flex w-full flex-col gap-2 text-white lg:gap-4">
         <div className="flex items-center gap-2 text-white">
-          <span className="text-2xl text-gold-main">
+          <span className="text-xl text-gold-main">
             <Icons.ProbFair />
           </span>
           <span className="text-lg">Provably Fair</span>
         </div>
         <div className="h-px w-full bg-gray-secondary" />
-        <div className="relative grid w-full grid-flow-row grid-cols-3 gap-2 rounded-md border border-gray-secondary bg-gray-main text-white lg:flex lg:w-fit lg:gap-2 lg:p-1">
+        <div className="relative grid w-full grid-flow-row grid-cols-3 gap-2 rounded-md border border-gray-secondary bg-dark-secondary text-white lg:flex lg:w-fit lg:gap-2 lg:p-1">
           {verifiers.map((verifier, index) => (
             <Button
               variant={currentVerifierIndex === index ? "default" : "ghost"}
@@ -37,7 +37,7 @@ const ProbablyFair: React.FC = () => {
             </Button>
           ))}
         </div>
-        <div className="flex min-h-[70vh] w-full flex-col gap-4 rounded-md border border-gray-b bg-dark-secondary p-6 lg:flex-row">
+        <div className="flex min-h-[70vh] w-full flex-col gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-6 lg:flex-row">
           <div
             className="h-1/2 w-full text-white/50 lg:h-full lg:w-1/2"
             dangerouslySetInnerHTML={createMarkup(currentVerifier.description)}

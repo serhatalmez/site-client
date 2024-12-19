@@ -332,7 +332,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
               {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
                 <div className="absolute z-10 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-md left-1/2 top-1/2 size-full bg-dark-secondary/60">
-                  <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
+                  <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary text-sm text-white/40">
                     <span>Awaiting EOS block:</span>
                     <span>{coinflip.eosBlockId}</span>
                   </div>

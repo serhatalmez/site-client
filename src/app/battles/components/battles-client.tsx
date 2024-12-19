@@ -101,7 +101,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   return (
     <div className="w-full flex-col">
       <div className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-2 rounded-md border border-gray-b bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
+        <div className="flex items-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
           <Icons.Battles className="size-4 text-gold-main" />
           <span>{sortedBattles.length ?? 0} Battles</span>
         </div>

@@ -139,24 +139,24 @@ export const ItemName: React.FC<ItemNameProps> = ({
         {components.isSouvenir && (
           <span className="text-[#FFD700]">Souvenir</span>
         )}
-        <span className={"text-white/60"}>{components.weaponName}</span>
+        <span className={"text-foreground"}>{components.weaponName}</span>
       </div>
 
-      {!breakLine && <span className="text-white/40">|</span>}
+      {!breakLine && <span className="text-foreground">|</span>}
       <div
         className={twMerge(
-          "flex -space-y-1",
+          "flex",
           breakLine ? "flex-col" : "flex-row gap-1",
           spinItem && "items-center justify-center",
         )}
       >
         <span
           className={twMerge(
-            "max-w-[180px] truncate text-lg text-white/80",
+            "max-w-[180px] h-full truncate text-[16px] text-white",
             color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
           )}
         >
-          {components.skinName}{" "}
+          {components.skinName}
         </span>
         {!spinItem && !breakLine && (
           <>

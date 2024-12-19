@@ -38,20 +38,13 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-16 w-full justify-between">
-      <div className="left flex items-center max-md:justify-between">
-        <Link href="/battles/">
-          <Button size={"icon"} variant="secondary">
+    <div className="relative flex w-full justify-between">
+      <div className="left flex items-center max-md:justify-between relative z-10">
+        <Link href="/battles/" className="relative">
+          <Button size={"icon"} variant="secondary" className="relative">
             <ChevronLeft className="size-5" />
           </Button>
         </Link>
-        <div className="flex flex-col items-end justify-center max-md:visible md:hidden">
-          <span className="flex items-center justify-end gap-1 text-end">
-            <Icons.Coin className="size-4" />
-            <span className="text-white">{commafy(battle?.joinCost)}</span>
-          </span>
-          <span className="text-xs font-thin text-white/50">Join cost</span>
-        </div>
       </div>
 
       <div
@@ -61,13 +54,6 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           !isMobile && "absolute inset-x-0 top-1/2 transform -translate-y-1/2",
         )}
       >
-        <div className="flex flex-col items-end justify-center">
-          <span className="flex items-center justify-end gap-1 text-end">
-            <Icons.Coin className="size-4" />
-            <span className="text-white">{commafy(battle?.joinCost)}</span>
-          </span>
-          <span className="text-xs font-thin text-white/50">Join cost</span>
-        </div>
         <Cases
           cases={battle?.cases as ICase[]}
           currentRound={currentRound}
@@ -92,6 +78,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         <Button
           variant="secondary"
           size="icon"
+          className="relative"
           onClick={() =>
             openModal({
               battleId: battle?.id,

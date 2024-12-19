@@ -117,7 +117,7 @@ const Modal = memo(
               <Dialog.Panel
                 as={motion.div}
                 className={twMerge(
-                  "!max-w-screen relative m-auto h-screen w-screen overflow-hidden border border-gray-b bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
+                  "!max-w-screen relative m-auto h-screen w-screen overflow-hidden border border-gray-secondary bg-dark-secondary md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
                   title === "Select your cases" && "md:max-w-[1000px]",
                   className,
                 )}

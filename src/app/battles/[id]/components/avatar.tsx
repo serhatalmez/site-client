@@ -31,7 +31,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
           reverse ? "md:flex-row-reverse" : "flex-row",
         )}
       >
-        <div className="flex items-center justify-between rounded-md">
+        <div className="flex items-center justify-between rounded-md bg-gray-main">
           {user?.displayName ? (
             <Image
               src={
@@ -59,6 +59,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
               className={twMerge(
                 "truncate max-w-40",
                 reverse ? "md:text-right" : "text-left",
+                user?.displayName ? "text-white" : "text-foreground",
               )}
             >
               {user?.isBot

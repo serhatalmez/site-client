@@ -279,7 +279,7 @@ const AdventPage = () => {
         />
       </div>
       <div className="main-padding flex h-[calc(100vh-95px)] w-full items-center justify-center text-white">
-        <div className="z-10 flex h-3/4 w-[98%] flex-col gap-4 overflow-hidden rounded-md border border-gray-b bg-dark-secondary p-4 lg:mt-12 lg:w-[45%]">
+        <div className="z-10 flex h-3/4 w-[98%] flex-col gap-4 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary p-4 lg:mt-12 lg:w-[45%]">
           <div className="flex h-fit w-full items-center justify-center text-2xl font-bold tracking-widest text-advent-title">
             ADVENT CALENDAR
           </div>

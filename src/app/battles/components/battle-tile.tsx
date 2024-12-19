@@ -1,7 +1,8 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, memo } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useEffect, useMemo, useRef, useState } from "react";
-
 import { Cases } from "@/app/battles/components/cases";
 import Loader from "@/app/battles/components/loader";
 import { Button } from "@/components/ui/button";
@@ -12,85 +13,67 @@ import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
-const BattleTile = ({ battle }: IBattleTileProps) => {
-  const getServerTime = useServerTime();
+// Constants
+const SPIN_DURATION = 10000; // duration of each roll in milliseconds
+const UPDATE_INTERVAL = 100;
 
-  const [currentCrate, setCurrentCrate] = useState(0);
-  const previousCrate = useRef(0);
-  const users = battle.users.flat();
+interface BattleUserProps {
+  user: IBattleUser;
+  battle: ICaseBattle;
+  index: number;
+  showDivider: boolean;
+}
 
-  const isRunning = battle && battle.timestampCreatedAt > getServerTime();
-
-  const newSlots =
-    battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE
-      ? 3
-      : battle.playerMode === EBattlePlayerMode.ONE_V_ONE
-        ? 2
-        : battle.playerMode === EBattlePlayerMode.TWO_V_TWO ||
-            battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE
-          ? 4
-          : 2;
-
-  useEffect(() => {
-    if (!battle || !battle.timestampCreatedAt) return;
-
-    const totalCaseAmount = battle.cases.reduce(
-      (acc, battleCase) => acc + (battleCase.amount ?? 1),
-      0,
-    );
-    const spinDuration = 10000; // duration of each roll in milliseconds
-    const totalDuration = totalCaseAmount * spinDuration;
-
-    const interval = setInterval(() => {
-      const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
-      let crateCount = 0;
-      let currentCrate = 0;
-
-      for (let i = 0; i < battle.cases.length; i++) {
-        const caseAmount = battle.cases[i].amount ?? 0;
-        const caseDuration = caseAmount * spinDuration;
-
-        if (elapsedTime < crateCount + caseDuration) {
-          currentCrate = i;
-          break;
-        }
-
-        crateCount += caseDuration;
-      }
-
-      if (elapsedTime >= totalDuration) {
-        clearInterval(interval);
-      } else if (currentCrate !== previousCrate.current) {
-        setCurrentCrate(currentCrate);
-
-        previousCrate.current = currentCrate;
-      }
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, [battle, getServerTime]);
-
-  const formatedUsers = useMemo(() => {
-    const filledUsers = Array.from(
-      { length: newSlots },
-      (_, index) =>
-        users.find((user) => user.seat === index) || {
-          id: `empty-${index}`,
-          seat: index,
-        },
-    ) as IBattleUser[];
-
-    return filledUsers;
-  }, [users, newSlots]);
-  const showSnow = useMemo(() => Math.random() > 0.5, []);
-  return (
-    <div
-      className={cn(
-        "relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg shadow-inner-sm bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2",
-        battle.state === "FINISHED" && "",
+const BattleUser = memo(
+  ({ user, battle, index, showDivider }: BattleUserProps) => (
+    <div className="flex items-center gap-2">
+      {showDivider && battle.playerMode !== EBattlePlayerMode.TWO_V_TWO && (
+        <Icons.Battles className="w-3.5 text-gold-main" />
       )}
-    >
-      {/* Users */}
+      <div className="flex size-10 items-center justify-center overflow-hidden rounded-md bg-gray-main">
+        {!user.id.includes("empty") ? (
+          <Image
+            src={user.avatar || `/assets/v2/battle/bot-${index}.webp`}
+            alt="Avatar"
+            className="rounded-md border border-gold-main"
+            width={40}
+            height={40}
+          />
+        ) : (
+          <Link href={`/battles/${battle.id}`} className="size-10">
+            <Loader type="list" />
+          </Link>
+        )}
+      </div>
+    </div>
+  ),
+);
+
+BattleUser.displayName = "BattleUser";
+
+const BattleUsers = memo(
+  ({
+    battle,
+    users,
+    newSlots,
+  }: {
+    battle: ICaseBattle;
+    users: IBattleUser[];
+    newSlots: number;
+  }) => {
+    const showSnow = useMemo(() => Math.random() > 0.5, []);
+    const formatedUsers = useMemo(() => {
+      return Array.from(
+        { length: newSlots },
+        (_, index) =>
+          users.find((user) => user.seat === index) || {
+            id: `empty-${index}`,
+            seat: index,
+          },
+      ) as IBattleUser[];
+    }, [users, newSlots]);
+
+    return (
       <div className="relative flex h-full items-center justify-start gap-2 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
         {showSnow && (
           <Image
@@ -101,75 +84,131 @@ const BattleTile = ({ battle }: IBattleTileProps) => {
             className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
           />
         )}
-
         {formatedUsers.map((user, index) => (
-          <div
-            className="flex items-center gap-2"
+          <BattleUser
             key={`battle-${battle.id}-avatar-${index}`}
-          >
-            {index > 0 && battle.playerMode !== EBattlePlayerMode.TWO_V_TWO ? (
-              <Icons.Battles className="w-3.5 text-gold-main" />
-            ) : (
-              index === 2 && <Icons.Battles className="w-3.5 text-gold-main" />
-            )}
-            {/* <div className={`scoped-avatar ${user && "avatar-border"}`}> */}
-            <div className="flex size-10 items-center justify-center overflow-hidden rounded-md">
-              {!user.id.includes("empty") ? (
-                <Image
-                  src={
-                    user.avatar
-                      ? user.avatar
-                      : `/assets/v2/battle/bot-${index}.webp`
-                  }
-                  alt="Avatar"
-                  className="rounded-md border border-gold-main"
-                  width={40}
-                  height={40}
-                />
-              ) : (
-                <Link href={`/battles/${battle.id}`} className="size-10">
-                  <Loader type="list" />
-                </Link>
-              )}
-            </div>
-          </div>
+            user={user}
+            battle={battle}
+            index={index}
+            showDivider={index > 0 && index !== 2}
+          />
         ))}
       </div>
-      {/* Cases */}
+    );
+  },
+);
+
+BattleUsers.displayName = "BattleUsers";
+
+const BattleInfo = memo(
+  ({ battle, isRunning }: { battle: ICaseBattle; isRunning: boolean }) => (
+    <div className="flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
+      <div className="flex flex-col items-center max-md:pb-1">
+        <span className="flex items-center justify-center gap-1.5 text-left text-white">
+          <Icons.Coin className="size-4" />
+          <span>{commafy(battle.joinCost)}</span>
+        </span>
+        <span className="text-foreground">Join Cost</span>
+      </div>
+
+      <Link href={`/battles/${battle.id}`}>
+        <Button
+          className="h-9 w-[114px]"
+          variant={isRunning ? "secondary" : "default"}
+        >
+          {isRunning ? "Join Battle" : "View Battle"}
+        </Button>
+      </Link>
+    </div>
+  ),
+);
+
+BattleInfo.displayName = "BattleInfo";
+
+const ModeTag = memo(({ mode }: { mode: string }) => (
+  <div className="absolute top-1 left-1 flex items-center gap-1 text-sm capitalize font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-white shadow-inner-sm">
+    <Icons.Battles className="size-3 text-gold-main" />
+    {mode.toLowerCase()}
+  </div>
+));
+
+ModeTag.displayName = "ModeTag";
+
+const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
+  const getServerTime = useServerTime();
+  const [currentCrate, setCurrentCrate] = useState(0);
+  const previousCrate = useRef(0);
+
+  const users = battle.users.flat();
+  const isRunning = battle && battle.timestampCreatedAt > getServerTime();
+
+  const newSlots = useMemo(() => {
+    switch (battle.playerMode) {
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE:
+        return 3;
+      case EBattlePlayerMode.ONE_V_ONE:
+        return 2;
+      case EBattlePlayerMode.TWO_V_TWO:
+      case EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE:
+        return 4;
+      default:
+        return 2;
+    }
+  }, [battle.playerMode]);
+
+  useEffect(() => {
+    if (!battle?.timestampCreatedAt) return;
+
+    const totalCaseAmount = battle.cases.reduce(
+      (acc, battleCase) => acc + (battleCase.amount ?? 1),
+      0,
+    );
+    const totalDuration = totalCaseAmount * SPIN_DURATION;
+
+    const interval = setInterval(() => {
+      const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
+      let crateCount = 0;
+
+      for (let i = 0; i < battle.cases.length; i++) {
+        const caseAmount = battle.cases[i].amount ?? 0;
+        const caseDuration = caseAmount * SPIN_DURATION;
+
+        if (elapsedTime < crateCount + caseDuration) {
+          if (i !== previousCrate.current) {
+            setCurrentCrate(i);
+            previousCrate.current = i;
+          }
+          break;
+        }
+
+        crateCount += caseDuration;
+      }
+
+      if (elapsedTime >= totalDuration) {
+        clearInterval(interval);
+      }
+    }, UPDATE_INTERVAL);
+
+    return () => clearInterval(interval);
+  }, [battle, getServerTime]);
+
+  return (
+    <div
+      className={cn(
+        "relative grid h-[120px] w-full grid-cols-3 items-center rounded-lg shadow-inner-sm bg-dark-secondary px-6 max-md:h-auto max-md:grid-cols-1 max-md:px-2",
+        battle.state === "FINISHED" && "",
+      )}
+    >
+      <BattleUsers battle={battle} users={users} newSlots={newSlots} />
+
       <div className="flex max-md:scale-90 max-md:justify-center">
         <Cases cases={battle.cases} selector currentRound={currentCrate} />
       </div>
-      {/* Join & Price */}
-      <div className="flex w-full items-center justify-end gap-10 max-md:scale-90 max-md:items-center max-md:justify-between">
-        <div className="flex flex-col items-center max-md:pb-1">
-          <span className="flex items-center justify-center gap-1.5 text-left text-white">
-            {/* <ChipsIcon className=""/> */}
-            <Icons.Coin className="size-4" />
-            <span>{commafy(battle.joinCost)}</span>
-          </span>
-          <span className="text-foreground">Join Cost</span>
-        </div>
 
-        <Link href={`/battles/${battle.id}`}>
-          <Button
-            className="h-9 w-[114px]"
-            variant={isRunning ? "secondary" : "default"}
-          >
-            {isRunning ? "Join Battle" : "View Battle"}
-          </Button>
-        </Link>
-      </div>
-      {/* Mode TAG */}
-      <div className="absolute left-3 top-3 flex items-center justify-center gap-2 text-xs capitalize text-white">
-        <Icons.Battles className="size-3 text-gold-main" />
-        {battle.mode.toLocaleLowerCase()}
-      </div>
+      <BattleInfo battle={battle} isRunning={isRunning} />
+      <ModeTag mode={battle.mode} />
     </div>
   );
 };
 
-interface IBattleTileProps {
-  battle: ICaseBattle;
-}
-
-export default BattleTile;
+export default memo(BattleTile);

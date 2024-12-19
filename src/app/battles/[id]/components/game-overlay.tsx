@@ -28,7 +28,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
       className,
     )}
   >
-    <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-b bg-dark-secondary text-sm text-white/40">
+    <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary text-sm text-white/40">
       {children}
     </div>
   </div>

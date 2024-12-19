@@ -279,7 +279,7 @@ const Header = () => {
             <div className="flex items-center gap-2.5 rounded-md">
               {me ? (
                 <>
-                  <div className="relative">
+                  <div className="relative z-[100]">
                     <Button
                       variant="secondary"
                       className="relative px-3"

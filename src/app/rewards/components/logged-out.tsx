@@ -37,7 +37,7 @@ const RewardsLoggedOut = () => {
             <div>Ranking System</div>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-4 ">
-            <div className="flex size-full flex-col gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full flex-col gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <div className="flex w-full flex-col items-center gap-2">
                 <div className="flex w-full items-center gap-2">
                   <Image
@@ -80,7 +80,7 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full flex-col gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full flex-col gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <div className="flex w-full flex-col items-center gap-2">
                 <div className="flex w-full items-center gap-2">
                   <Image
@@ -123,7 +123,7 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full flex-col gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full flex-col gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <div className="flex w-full flex-col items-center gap-2">
                 <div className="flex w-full items-center gap-2">
                   <Image
@@ -166,7 +166,7 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full flex-col gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full flex-col gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <div className="flex w-full flex-col items-center gap-2">
                 <div className="flex w-full items-center gap-2">
                   <Image
@@ -217,7 +217,7 @@ const RewardsLoggedOut = () => {
             <div>The Advantages</div>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="flex size-full items-center gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full items-center gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <Icons.Battles className="size-16" />
               <div className="flex flex-col">
                 <div className="font-semibold text-white">Lorem Ipsum</div>
@@ -228,7 +228,7 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full items-center gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <Icons.Battles className="size-16" />
               <div className="flex flex-col">
                 <div className="font-semibold text-white">Lorem Ipsum</div>
@@ -239,7 +239,7 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full items-center gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <Icons.Battles className="size-16" />
               <div className="flex flex-col">
                 <div className="font-semibold text-white">Lorem Ipsum</div>
@@ -250,7 +250,7 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 border border-gray-b bg-gray-main px-6 py-5">
+            <div className="flex size-full items-center gap-6 border border-gray-secondary bg-dark-secondary px-6 py-5">
               <Icons.Battles className="size-16" />
               <div className="flex flex-col">
                 <div className="font-semibold text-white">Lorem Ipsum</div>

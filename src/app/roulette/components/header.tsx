@@ -5,14 +5,9 @@ import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Box } from "@/components/box";
-import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/volume-slider";
-import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
-import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
 import HeaderHistoryTile from "./header-history-tile";
@@ -43,7 +38,7 @@ const ColorCounter = memo(
             className="h-[20px]"
           />
         </div>
-        {showDivider && <div className="h-4 w-[2px] bg-gray-21" />}
+        {showDivider && <div className="bg-gray-21 h-4 w-[2px]" />}
       </>
     );
   },
@@ -76,7 +71,7 @@ HistorySection.displayName = "HistorySection";
 
 const ColorCounters = memo(
   ({ counts }: { counts: Record<ERouletteColors, number> }) => (
-    <Box className="flex items-center justify-center gap-4 rounded-md border border-gray-b bg-dark-secondary px-3.5 py-1.5">
+    <Box className="flex items-center justify-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-3.5 py-1.5">
       {Object.values(ERouletteColors).map((color, index) => (
         <ColorCounter
           key={`count-${color}`}
@@ -91,23 +86,6 @@ const ColorCounters = memo(
 
 ColorCounters.displayName = "ColorCounters";
 
-const InfoButton = memo(() => {
-  const { openModal } = useModal(EModalType.ROULETTE_INFO);
-
-  return (
-    <Button
-      variant="secondary"
-      size="sm-icon"
-      onClick={openModal}
-      className="right-0 top-0 size-8"
-    >
-      <Icons.Info />
-    </Button>
-  );
-});
-
-InfoButton.displayName = "InfoButton";
-
 const Header = () => {
   const { isMobile } = useAppStore(
     useShallow((state) => ({
@@ -119,10 +97,8 @@ const Header = () => {
 
   return (
     <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
-      <div className="flex w-full items-center justify-between">
-        <VolumeSlider className="relative w-max" />
+      <div className="flex w-full items-center justify-center">
         <HistorySection history={history} isMobile={isMobile} />
-        <InfoButton />
       </div>
       <ColorCounters counts={counts} />
       <HeaderTimer />

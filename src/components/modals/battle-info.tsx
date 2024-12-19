@@ -52,10 +52,10 @@ const BattleInfoModal = () => {
         </div>
       }
     >
-      <div className="space-y-4 bg-gray-main p-4">
+      <div className="space-y-4 p-4">
         {/* Battle ID and Block ID */}
         <div className="grid grid-cols-1 gap-3">
-          <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
+          <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
             <div className="mb-2 flex items-center gap-2">
               <Icons.Battles className="size-4 text-gold-main" />
               <span className="text-sm font-medium text-gold-main">
@@ -65,7 +65,7 @@ const BattleInfoModal = () => {
             <CopyableField text={data?.battleId} label="battleId" />
           </div>
 
-          <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
+          <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
             <div className="mb-2 flex items-center gap-2">
               <Wallet className="size-4 text-gold-main" />
               <span className="text-sm font-medium text-gold-main">
@@ -82,7 +82,7 @@ const BattleInfoModal = () => {
         </div>
 
         {/* Seeds */}
-        <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
+        <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
           <h4 className="mb-3 text-sm font-medium text-gold-main">
             Verification Seeds
           </h4>
@@ -102,7 +102,7 @@ const BattleInfoModal = () => {
         </div>
 
         {/* Timestamp */}
-        <div className="rounded-md border border-gray-b bg-dark-secondary p-4">
+        <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
           <div className="flex items-center gap-2">
             <Clock className="size-4 text-gold-main" />
             <span className="text-sm font-medium text-gold-main">

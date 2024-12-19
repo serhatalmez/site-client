@@ -32,7 +32,7 @@ const Overview = () => {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex w-full flex-col gap-4">
-        <div className="flex w-full flex-col rounded-md border border-gray-secondary bg-gray-main p-2 lg:flex-row lg:gap-6">
+        <div className="flex w-full flex-col rounded-md border border-gray-secondary bg-dark-secondary p-2 lg:flex-row lg:gap-6">
           <div className="flex w-32 items-center gap-4 p-2 lg:flex-col">
             <Image
               src={me?.avatar || "/images/avatar.png"}
@@ -51,7 +51,7 @@ const Overview = () => {
             </div>
           </div>
           <div className="flex w-full flex-col items-center justify-between gap-2 p-2">
-            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-b bg-dark-secondary p-2">
+            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-secondary bg-dark-secondary p-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-fit whitespace-nowrap rounded border border-gray-b bg-gray-secondary p-2 px-4 text-xs text-white">
                   Your code
@@ -71,13 +71,12 @@ const Overview = () => {
                 size={"sm"}
                 className="mr-1 h-8 w-24 rounded px-4"
                 onClick={onSubmit}
-                shadows={"gold"}
               >
                 Set Code
               </Button>
             </div>
             <div className="flex w-full items-center justify-between gap-4">
-              <div className="flex h-12 w-full items-center justify-between gap-4 rounded-md border border-gray-b bg-dark-secondary p-2 text-sm text-white">
+              <div className="flex h-12 w-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-2 text-sm text-white">
                 <div className="flex items-center">
                   <div className="mr-1 w-fit whitespace-nowrap rounded p-2 text-xs text-white">
                     <Icons.Link />
@@ -90,7 +89,6 @@ const Overview = () => {
                   </span>
                 </div>
                 <Button
-                  shadows={"gold"}
                   size={"sm"}
                   className="mr-1 h-8 w-24 rounded px-4"
                   onClick={() =>
@@ -148,7 +146,7 @@ const Overview = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4 lg:h-full lg:grid-cols-3">
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/affiliates.svg"}
@@ -162,7 +160,7 @@ const Overview = () => {
               <div className="text-sm text-white">{affiliate?.usersCount}</div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/wagered.svg"}
@@ -178,7 +176,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex flex-col justify-between gap-1">
               <div className="text-xs text-gold-main">Available earnings</div>
               <div className="flex items-center text-sm font-bold text-gold-main">
@@ -192,7 +190,7 @@ const Overview = () => {
               </Button>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/deposited.svg"}
@@ -209,7 +207,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Image
                 src={"/assets/v2/affiliates/earned.svg"}
@@ -226,7 +224,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-gray-main px-5 py-4">
+          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-gold-main">Affiliate Banners</div>
             </div>
@@ -238,7 +236,7 @@ const Overview = () => {
           </div>
         </div>
       </div>
-      <div className="flex size-full flex-col gap-2.5 rounded-md border border-gray-secondary bg-gray-main p-2">
+      <div className="flex size-full flex-col gap-2.5 rounded-md border border-gray-secondary bg-dark-secondary p-2">
         <div className="flex gap-3">
           <Button
             className="h-7 w-24 text-xs"

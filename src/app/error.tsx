@@ -31,7 +31,7 @@ export default function Error({
           toast.success("Error copied to clipboard");
           navigator.clipboard.writeText(error.stack ?? "");
         }}
-        className="mt-4 flex cursor-pointer items-center gap-1 text-sm text-white/40 transition-colors hover:text-white/60"
+        className="mt-4 flex cursor-pointer items-center gap-1 text-sm text-foreground transition-colors hover:text-white"
       >
         Copy the error
         <Copy className="ml-1 size-4" />

@@ -31,7 +31,7 @@ export default function TOSClient() {
   ];
 
   return (
-    <div className="main-padding w-full p-8">
+    <div className="main-padding w-full">
       <div className="mb-4 flex items-center gap-2.5 text-white">
         <Icons.Info className="size-5 text-gold-main" />
         <span className="text-xl">Terms of Service</span>
@@ -62,21 +62,12 @@ export default function TOSClient() {
           >
             <div className="flex w-full items-center justify-between text-white">
               <span className="text-gold-main">
-                {index + 1}. {matter.title}
+                {index + 1}.
+                <span className="ml-2 text-white">{matter.title}</span>
               </span>
-              <div
-                className={twMerge(
-                  "flex items-center justify-center",
-                  selectedSection === index
-                    ? "rotate-180 transform"
-                    : "rotate-0 transform",
-                )}
-              >
-                <Icons.Chevron />
-              </div>
             </div>
             <div
-              className="w-full text-white/50"
+              className="w-full text-foreground"
               dangerouslySetInnerHTML={{ __html: matter.explanation }}
             />
           </div>

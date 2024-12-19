@@ -49,7 +49,7 @@ const RedeemAffiliate = () => {
 
   return (
     <Modal
-      className="flex !max-w-xl flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-gray-main"
+      className="flex !max-w-xl flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary"
       isOpen={isOpen}
       onClose={closeModal}
       title="Reedem Code"
@@ -88,12 +88,7 @@ const RedeemAffiliate = () => {
           </div>
 
           <div className="flex w-full items-center justify-center">
-            <Button
-              size="lg"
-              shadows={"gold"}
-              onClick={onSubmit}
-              loading={isSubmitting}
-            >
+            <Button size="lg" onClick={onSubmit} loading={isSubmitting}>
               Redeem Code
             </Button>
           </div>

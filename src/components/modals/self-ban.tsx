@@ -77,7 +77,7 @@ const SelfBan = () => {
               </span>
               <div className="w-40">
                 <Select onValueChange={(value) => setDuration(Number(value))}>
-                  <SelectTrigger className="h-8 border border-gray-b bg-gray-main text-xs font-normal text-white">
+                  <SelectTrigger className="h-8 border border-gray-secondary bg-dark-secondary text-xs font-normal text-white">
                     <SelectValue placeholder="Select days" />
                   </SelectTrigger>
                   <SelectContent>

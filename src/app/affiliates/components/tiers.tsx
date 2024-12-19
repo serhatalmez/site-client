@@ -59,7 +59,7 @@ const Tiers = () => {
         <div
           key={i}
           className={twMerge(
-            "flex w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-gray-main px-6 py-6 text-white/50",
+            "flex w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary px-6 py-6 text-white/50",
             affiliate?.level && i < affiliate?.level - 1 && "border-white/30",
             affiliate?.level &&
               i === affiliate?.level - 1 &&

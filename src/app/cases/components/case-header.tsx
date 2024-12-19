@@ -1,15 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
+import { useEffect, useState, useCallback, memo } from "react";
 import { Icons } from "@/constants/icons";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
+// Types
 interface CasesHeaderProps {
   onSearchChange: (value: string) => void;
   onPriceRangeChange: (value: string) => void;
   onSortChange: (value: string) => void;
 }
 
+// Constants
 const PRICE_RANGES = [
   "All",
   "500.00+",
@@ -19,142 +27,109 @@ const PRICE_RANGES = [
   "10.00 - 25.00",
   "5.00 - 10.00",
   "0.50 - 5.00",
-];
+] as const;
 
-const sortOptions = ["Price Ascending", "Price Descending"];
+const SORT_OPTIONS = ["Price Ascending", "Price Descending"] as const;
 
+const DEBOUNCE_DELAY = 300;
+
+// Memoized Components
+const SearchInput = memo(
+  ({ onChange }: { onChange: (value: string) => void }) => (
+    <div className="relative w-full">
+      <input
+        type="text"
+        placeholder="Search Cases"
+        className="h-9 w-full rounded-md border border-gray-light bg-gray-main p-2.5 pl-8 text-sm text-white placeholder:text-foreground"
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <Icons.Search className="absolute left-2.5 top-2.5 size-4 text-foreground" />
+    </div>
+  ),
+);
+
+SearchInput.displayName = "SearchInput";
+
+const PriceRangeSelect = memo(
+  ({ onChange }: { onChange: (value: string) => void }) => (
+    <Select onValueChange={onChange}>
+      <SelectTrigger className="h-9 border-gray-light bg-gray-main">
+        <SelectValue placeholder="Price Range" />
+      </SelectTrigger>
+      <SelectContent>
+        {PRICE_RANGES.map((range) => (
+          <SelectItem key={range} value={range}>
+            {range}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ),
+);
+
+PriceRangeSelect.displayName = "PriceRangeSelect";
+
+const SortSelect = memo(
+  ({ onChange }: { onChange: (value: string) => void }) => (
+    <Select onValueChange={onChange}>
+      <SelectTrigger className="h-9 border-gray-light bg-gray-main">
+        <SelectValue placeholder="Sort By" />
+      </SelectTrigger>
+      <SelectContent>
+        {SORT_OPTIONS.map((option) => (
+          <SelectItem key={option} value={option}>
+            {option}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  ),
+);
+
+SortSelect.displayName = "SortSelect";
+
+// Main Component
 export const CasesHeader = ({
   onSearchChange,
   onPriceRangeChange,
   onSortChange,
 }: CasesHeaderProps) => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [isPriceDropdownOpen, setIsPriceDropdownOpen] = useState(false);
-  const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
-  const [selectedPrice, setSelectedPrice] = useState("Price Range");
-  const [selectedSort, setSelectedSort] = useState("Sort By");
 
-  const priceDropdownRef = useRef<HTMLDivElement>(null);
-  const sortDropdownRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        priceDropdownRef.current &&
-        !priceDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsPriceDropdownOpen(false);
-      }
-      if (
-        sortDropdownRef.current &&
-        !sortDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsSortDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+  // Handlers
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchTerm(value);
   }, []);
 
+  const handlePriceSelect = useCallback(
+    (value: string) => {
+      onPriceRangeChange(value);
+    },
+    [onPriceRangeChange],
+  );
+
+  const handleSortSelect = useCallback(
+    (value: string) => {
+      onSortChange(value);
+    },
+    [onSortChange],
+  );
+
+  // Search debounce
   useEffect(() => {
     const delayDebounce = setTimeout(() => {
       onSearchChange(searchTerm);
-    }, 300);
+    }, DEBOUNCE_DELAY);
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm, onSearchChange]);
 
   return (
-    <div className="flex h-9 w-full flex-row items-center gap-3.5">
-      {/* Search Bar */}
-      <div className="relative flex h-8 w-full flex-row items-center rounded-md border border-gray-light bg-gray-secondary shadow-search-bar">
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full bg-transparent px-2.5 text-sm text-white/50 outline-none placeholder:text-white/50"
-        />
-        <div className="pointer-events-none absolute left-2.5 flex items-center opacity-50">
-          {!searchTerm && (
-            <>
-              <Icons.Search className="h-13 w-13" />
-              <span className="ml-2 text-xs font-normal text-white">
-                Search
-              </span>
-            </>
-          )}
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="flex h-9 flex-row items-start gap-4">
-        {/* Price Range Dropdown */}
-        <div className="relative" ref={priceDropdownRef}>
-          <button
-            onClick={() => setIsPriceDropdownOpen(!isPriceDropdownOpen)}
-            className="flex h-9 w-[175px] flex-row items-center justify-between rounded-md border border-gray-light bg-gray-main p-2.5 shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]"
-          >
-            <span className="text-sm font-normal text-white/50">
-              {selectedPrice}
-            </span>
-            <Icons.ArrowDown className={`size-2`} />
-          </button>
-
-          {isPriceDropdownOpen && (
-            <div className="absolute top-full z-50 mt-1 w-full rounded-md border border-gray-light bg-gray-main shadow-lg">
-              {PRICE_RANGES.map((range) => (
-                <div
-                  key={range}
-                  className="flex items-center hover:bg-gray-light"
-                >
-                  <Icons.Coin className="ml-2.5 size-4 text-white/50" />
-                  <button
-                    className="w-full px-2.5 py-2 text-left text-sm text-white/50 hover:text-white"
-                    onClick={() => {
-                      setSelectedPrice(range);
-                      onPriceRangeChange(range);
-                      setIsPriceDropdownOpen(false);
-                    }}
-                  >
-                    {range}
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Sort Dropdown */}
-        <div className="relative" ref={sortDropdownRef}>
-          <button
-            onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
-            className="flex h-9 w-[146px] flex-row items-center justify-between rounded-md border border-gray-light bg-gray-main p-2.5 shadow-[0px_3px_4px_-2px_rgba(0,0,0,0.15)]"
-          >
-            <span className="text-sm font-normal text-white/50">
-              {selectedSort}
-            </span>
-            <Icons.ArrowDown className={`size-2`} />
-          </button>
-
-          {isSortDropdownOpen && (
-            <div className="absolute top-full z-50 mt-1 w-full rounded-md border border-gray-light bg-gray-main shadow-lg">
-              {sortOptions.map((option) => (
-                <button
-                  key={option}
-                  className="w-full px-2.5 py-2 text-left text-sm text-white/50 hover:bg-gray-light hover:text-white"
-                  onClick={() => {
-                    setSelectedSort(option);
-                    onSortChange(option);
-                    setIsSortDropdownOpen(false);
-                  }}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+    <div className="flex flex-col lg:flex-row w-full  items-center gap-2">
+      <SearchInput onChange={handleSearchChange} />
+      <div className="flex w-full gap-2">
+        <PriceRangeSelect onChange={handlePriceSelect} />
+        <SortSelect onChange={handleSortSelect} />
       </div>
     </div>
   );

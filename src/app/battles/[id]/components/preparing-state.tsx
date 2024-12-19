@@ -56,7 +56,6 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             }}
             className="w-32 font-semibold"
             loading={loading}
-            shadows={"gold"}
           >
             {isSelf ? "Call Bot" : "Join"}
           </Button>

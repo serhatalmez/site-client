@@ -107,7 +107,7 @@ const Verification: React.FC = () => {
   return (
     <div className="flex flex-col gap-4 pb-20">
       {/* Hero Section */}
-      <div className="relative flex h-32 w-full overflow-hidden rounded-md border border-gray-secondary bg-gray-main md:h-48">
+      <div className="relative flex h-32 w-full overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary md:h-48">
         <div className="z-10 flex w-full flex-col justify-center p-4 md:w-1/2 md:px-6">
           <span className="text-2xl font-bold text-white md:text-4xl">
             Free Play
@@ -131,7 +131,7 @@ const Verification: React.FC = () => {
         {benefits.map((benefit, index) => (
           <div
             key={index}
-            className="flex items-center gap-8 rounded-md border border-gray-secondary bg-gray-main p-4"
+            className="flex items-center gap-8 rounded-md border border-gray-secondary bg-dark-secondary p-4"
           >
             <div className="ml-4 flex items-center justify-center">
               {benefit.icon}
@@ -145,7 +145,7 @@ const Verification: React.FC = () => {
       </div>
 
       {/* Verification Section */}
-      <div className="flex flex-col gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
+      <div className="flex flex-col gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="font-medium">KYC Verification</span>
@@ -172,7 +172,7 @@ const Verification: React.FC = () => {
         </div>
       </div>
       {/* Status Banner */}
-      <div className="flex items-center justify-between rounded-md border border-gray-secondary bg-gray-main p-4">
+      <div className="flex items-center justify-between rounded-md border border-gray-secondary bg-dark-secondary p-4">
         <div className="flex items-center gap-2">
           <div
             className={`size-3 rounded-full ${isVerified ? "bg-green-500" : "bg-red-500"}`}

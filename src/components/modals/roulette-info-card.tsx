@@ -55,7 +55,7 @@ const RouletteInfoModal = () => {
             {gameInfo.features.map((feature, index) => (
               <div
                 key={index}
-                className="flex items-center justify-center gap-2 rounded-md border border-gray-b bg-dark-secondary px-3 py-1.5"
+                className="flex items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary px-3 py-1.5"
               >
                 <feature.icon className="size-4 text-gold-main" />
                 <span className="text-xs text-white-b">{feature.text}</span>
@@ -69,7 +69,7 @@ const RouletteInfoModal = () => {
           {gameInfo.multipliers.map((mult, index) => (
             <div
               key={index}
-              className="rounded-md border border-gray-b bg-dark-secondary p-2 text-center"
+              className="rounded-md border border-gray-secondary bg-dark-secondary p-2 text-center"
             >
               <p className="mb-1 text-sm text-gray-t">{mult.name}</p>
               <p className="text-l text-gold-main">{mult.value}</p>
@@ -78,7 +78,7 @@ const RouletteInfoModal = () => {
         </div>
 
         {/* Rules */}
-        <div className="rounded-md border border-gray-b bg-dark-secondary p-2">
+        <div className="rounded-md border border-gray-secondary bg-dark-secondary p-2">
           <h4 className="mb-3 text-sm  text-gold-main">Game Rules</h4>
           <div className="space-y-2">
             {gameInfo.rules.map((rule, index) => (

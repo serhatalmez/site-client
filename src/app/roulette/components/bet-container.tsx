@@ -145,7 +145,7 @@ const BetContainer = () => {
 
               {!isMobile && (
                 <div
-                  className="mt-4 w-full rounded-md border border-gray-b bg-dark-secondary p-3"
+                  className="mt-4 w-full rounded-md border border-gray-secondary bg-dark-secondary p-3"
                   key={`bets-container-${lowerColor}`}
                 >
                   <div
@@ -207,7 +207,7 @@ const BetContainer = () => {
 
           return (
             <div
-              className="mt-4 w-full rounded-md border border-gray-b bg-dark-secondary p-3"
+              className="mt-4 w-full rounded-md border border-gray-secondary bg-dark-secondary p-3"
               key={`bets-container-${lowerColor}`}
             >
               <div

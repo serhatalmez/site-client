@@ -43,7 +43,7 @@ const CoinflipCreate = () => {
           inputClassName="w-3/4"
         />
       </div>
-      <div className="mt-3 flex h-[141px] w-full justify-between rounded-xl border border-gray-b bg-dark-secondary p-3">
+      <div className="mt-3 flex h-[141px] w-full justify-between rounded-xl border border-gray-secondary bg-dark-secondary p-3">
         <div
           className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""} bg-gradient-to-b from-[#0A0A0A] to-dark-main`}
           onClick={() => setSide(ECoinflipSide.YELLOW)}

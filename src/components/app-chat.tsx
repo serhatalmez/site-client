@@ -96,7 +96,7 @@ export function AppChat() {
     setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
   }, []);
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && inputContent.trim()) {
       event.preventDefault();
       handleSendMessage();
@@ -154,7 +154,7 @@ export function AppChat() {
               <div className="drop- relative flex size-2 items-center justify-center rounded-full bg-gradient-to-b from-[#5AEA01] to-[#2F7A01] p-px drop-shadow">
                 <div className="absolute size-[7px] rounded-full bg-[#5AEA01]"></div>
               </div>
-              <span className="text-center text-white/80">
+              <span className="text-center text-foreground">
                 Players: {onlineCount}
               </span>
             </span>
@@ -167,7 +167,7 @@ export function AppChat() {
           <div className="relative flex w-full flex-col items-center">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto mb-12 flex h-[calc(100vh-120px)] w-full flex-col items-end overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col items-end overflow-y-auto overflow-x-hidden"
             >
               {MemoizedChatRain}
               {messages.map((message, i) => {
@@ -188,14 +188,14 @@ export function AppChat() {
                 );
               })}
             </div>
-            <div className="fixed bottom-2 flex w-[247px] items-center rounded-md border border-gray-b bg-gray-main p-1">
-              <div className="relative flex w-full gap-1">
+            <div className="bottom-2 w-full flex items-center">
+              <div className="relative flex w-full gap-1 items-center">
                 {isEmojisOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
+                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
                   >
                     <ChatEmoji insertEmoji={handleEmojiInsert} />
                   </motion.div>
@@ -206,11 +206,11 @@ export function AppChat() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                     key={`options-${isOptionsOpen}`}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-b bg-gray-main/90"
+                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
                   >
                     <Button
                       variant="secondary"
-                      className="justify-start text-white/80"
+                      className="justify-start text-foreground"
                       onClick={() => tipModal.openModal()}
                     >
                       <Icons.TipRain />
@@ -218,7 +218,7 @@ export function AppChat() {
                     </Button>
                     <Button
                       variant="secondary"
-                      className="justify-start text-white/80"
+                      className="justify-start text-foreground"
                       onClick={() => chatRulesModal.openModal()}
                     >
                       <Icons.ChatRules /> Chat rules
@@ -226,12 +226,11 @@ export function AppChat() {
                   </motion.div>
                 )}
 
-                <textarea
+                <input
                   placeholder="Type something..."
-                  className="size-full h-8 resize-none rounded-md bg-gray-main p-1 text-sm text-white/50"
+                  className="size-full h-10 flex resize-none rounded-md bg-gray-main text-sm px-2 text-white placeholder:text-foreground"
                   value={inputContent}
                   onChange={(e) => handleInputChange(e.target.value)}
-                  // onKeyDown={handleKeyDown}
                   onKeyDown={handleKeyDown}
                 />
                 <Button

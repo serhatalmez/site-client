@@ -11,10 +11,12 @@ const VolumeSlider = ({
   className,
   buttonSize,
   sliderClassName,
+  left,
 }: {
   className?: string;
   buttonSize?: string;
   sliderClassName?: string;
+  left?: boolean;
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
 
@@ -44,15 +46,16 @@ const VolumeSlider = ({
         {volumeSliderOpen && (
           <div
             className={twMerge(
-              "absolute top-12 z-10 flex !w-48 items-center gap-2 rounded-md border border-gray-b bg-gray-secondary p-3",
+              "absolute top-12 z-20 flex !w-48 items-center gap-2 rounded-md border border-gray-b bg-gray-secondary p-3",
               sliderClassName,
+              left ? "right-0" : "left-0",
             )}
           >
             <div
-              className="cursor-pointer text-foreground"
+              className="cursor-pointer text-foreground hover:text-gold-main transition-colors"
               onClick={() => (volume === 0 ? setVolume(0.5) : setVolume(0))}
             >
-              {(volume === 0 && <Icons.Mute className="text-white/50" />) || (
+              {(volume === 0 && <Icons.Mute className="text-foreground" />) || (
                 <Icons.Unmute />
               )}
             </div>

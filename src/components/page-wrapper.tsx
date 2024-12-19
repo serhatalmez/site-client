@@ -35,7 +35,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         exit={{ opacity: 0 }}
         key={pathname}
       >
-        <div className="app-h relative flex flex-col items-center py-8">
+        <div className="app-h relative flex flex-col items-center py-4 lg:py-8">
           {children}
         </div>
       </motion.div>

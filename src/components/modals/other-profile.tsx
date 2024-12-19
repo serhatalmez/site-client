@@ -51,7 +51,7 @@ const OtherProfile = () => {
 
   return (
     <Modal
-      className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-gray-b bg-dark-secondary"
+      className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-gray-secondary bg-dark-secondary"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}

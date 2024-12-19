@@ -19,15 +19,15 @@ type BattleState = "PREPARING" | "FINISHED" | "PLAYING";
 const States: Record<BattleState, { label: string; color: string }> = {
   PREPARING: {
     label: "Preparing",
-    color: "text-white/40",
+    color: "text-foreground",
   },
   FINISHED: {
     label: "Finished",
-    color: "text-white/40",
+    color: "text-foreground",
   },
   PLAYING: {
     label: "Playing",
-    color: "text-white/40",
+    color: "text-foreground",
   },
 } as const;
 
@@ -38,8 +38,8 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
   const state = States[battle.state as BattleState];
 
   return (
-    <div className="flex h-20 w-full items-center justify-between text-white">
-      <div className="text-sm font-thin">
+    <div className="flex py-2 w-full items-center justify-between text-white">
+      <div className="text-sm font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-foreground shadow-inner-sm">
         {BattlePlayerModeTexts[battle.playerMode]}
       </div>
 
@@ -52,13 +52,6 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
             exit={{ opacity: 0, x: -40 }}
             className="flex items-center gap-2"
           >
-            <Image
-              src={currentCase.imageUrl}
-              width={72}
-              height={120}
-              className="h-[50px] w-auto"
-              alt="crate"
-            />
             <span className="-ml-4 flex flex-col">
               <span className="text-sm text-white/60">{currentCase.name}</span>
               <span className="flex items-center gap-1 text-white">
@@ -74,7 +67,15 @@ export const BattleSubHeader: React.FC<BattleSubHeaderProps> = ({
         )}
       </div>
 
-      <BattleModeBadge mode={battle?.mode ?? ""} />
+      <div className="flex gap-2 items-center">
+        <div className="flex flex-col items-end justify-center">
+          <span className="flex items-center justify-center gap-1 text-sm font-thin bg-gray-secondary px-2 py-1 text-center min-w-10 rounded-md text-foreground shadow-inner-sm">
+            <Icons.Coin className="size-3.5" />
+            <span className="text-white">{commafy(battle?.joinCost)}</span>
+          </span>
+        </div>
+        <BattleModeBadge mode={battle?.mode ?? ""} />
+      </div>
     </div>
   );
 };

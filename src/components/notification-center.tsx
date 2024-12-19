@@ -50,11 +50,11 @@ const NotificationCenter = () => {
     <>
       {tabVisible && (
         // eslint-disable-next-line tailwindcss/classnames-order
-        <div className="absolute right-0 top-16 flex h-72 w-96 flex-col gap-4 rounded-md bg-gray-main border border-gray-b p-2 text-white max-[1200px]:w-[90%]">
-          <div className="flex w-full justify-between">
-            <div className="flex items-center gap-2 text-white">
-              <Icons.Bell />
-              <span className="font-bold">Notifications</span>
+        <div className="absolute right-0 top-16 flex h-72 w-96 flex-col rounded-md bg-gray-main border border-gray-b p-2 text-white max-[1200px]:w-[90%] z-[102]">
+          <div className="flex w-full justify-between pb-2">
+            <div className="flex items-center gap-1.5 text-white text-sm">
+              <Icons.Bell className="size-4" />
+              Notifications
             </div>
             <Button
               variant="ghost"

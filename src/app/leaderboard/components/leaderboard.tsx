@@ -174,7 +174,7 @@ const LeaderBoard = () => {
                 isOpen={showTicketInfo}
                 onClose={() => setShowTicketInfo(false)}
                 title="Snowballs Info"
-                className="border border-gray-b bg-dark-secondary"
+                className="border border-gray-secondary bg-dark-secondary"
               >
                 <div className="p-4 space-y-4">
                   {ticketInfo ? (

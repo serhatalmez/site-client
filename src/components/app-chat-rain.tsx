@@ -107,7 +107,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   }, [isModalOpen]);
 
   return (
-    <div className="fixed top-16 z-10 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-b bg-dark-secondary shadow-inner-sm">
+    <div className="fixed top-16 z-10 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary shadow-inner-sm">
       <div className="ml-2 flex items-center gap-2">
         <button
           className="relative flex items-center justify-center"
@@ -292,7 +292,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             </div>
 
             {/* Bonus Info */}
-            <div className="mt-2 flex flex-col gap-2 rounded-md border border-gray-b bg-gray-main p-3">
+            <div className="mt-2 flex flex-col gap-2 rounded-md border border-gray-secondary bg-dark-secondary p-3">
               <span className="text-gray-t text-xs font-normal">
                 Each additional 100 deposited = +1 entry
               </span>

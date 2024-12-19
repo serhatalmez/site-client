@@ -66,7 +66,7 @@ const AffiliatesPage = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-b bg-gray-main p-6 max-md:w-full">
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
                     <div className="text-gold-main">Step 1</div>
                     <div className="font-bold text-white">
                       Create An Account
@@ -76,7 +76,7 @@ const AffiliatesPage = () => {
                       code to start your journey.
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-b bg-gray-main p-6 max-md:w-full">
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
                     <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Share Your Code</div>
                     <div className="text-white/50">
@@ -85,7 +85,7 @@ const AffiliatesPage = () => {
                       your affiliate dashboard
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-b bg-gray-main p-6 max-md:w-full">
+                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
                     <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Earn & Cash Out </div>
                     <div className="text-white/50">
@@ -109,7 +109,7 @@ const AffiliatesPage = () => {
                     <div
                       key={i}
                       className={twMerge(
-                        "flex flex-col items-center justify-center gap-4 rounded-md border border-gray-b bg-gray-main px-5 py-5 text-white",
+                        "flex flex-col items-center justify-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-5 text-white",
                       )}
                     >
                       <div className="flex h-3/6 w-full flex-col gap-6">

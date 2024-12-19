@@ -29,7 +29,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
   );
 
   return (
-    <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-b bg-dark-secondary px-3 py-6">
+    <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-secondary bg-dark-secondary px-3 py-6">
       <div className="relative flex size-full items-center gap-5 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
         <div className="relative flex h-3/4 w-1/3 items-end gap-1 max-md:h-max max-md:w-full">
           <div className="absolute -top-5 left-0 text-xs text-white">

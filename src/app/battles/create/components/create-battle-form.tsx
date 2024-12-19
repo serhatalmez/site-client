@@ -63,7 +63,7 @@ export function CreateBattleForm() {
 
   return (
     <Box className="my-4 flex h-auto w-full items-center p-4 max-md:w-full">
-      <div className="flex w-full gap-4">
+      <div className="flex w-full flex-col gap-4 md:flex-row">
         <div className="flex flex-col items-start gap-1">
           <Label htmlFor="Players">Players</Label>
           <div className="flex w-full items-center gap-1">
@@ -116,8 +116,8 @@ export function CreateBattleForm() {
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex w-full flex-col items-start gap-1">
+        <div className="flex w-full items-start justify-between gap-2">
+          <div className="flex w-full flex-col items-start gap-2">
             <Label htmlFor="private">Private battle</Label>
 
             <Switch
@@ -127,7 +127,7 @@ export function CreateBattleForm() {
               }
             />
           </div>
-          <div className="flex w-full flex-col items-start gap-1">
+          <div className="flex w-full flex-col items-start gap-2">
             <Label htmlFor="golden-spin">Golden Spin</Label>
 
             <Switch

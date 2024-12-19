@@ -72,7 +72,7 @@ const BetInput = ({
         <>
           {type !== "no-label" && (
             <div className="flex w-full">
-              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-md border border-gray-b bg-dark-secondary px-4 text-sm text-foreground">
+              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-md border border-gray-secondary bg-dark-secondary px-4 text-sm text-foreground">
                 {isMobile || type === "inside_label" ? "Bet" : "Bet Amount"}
               </div>
               <div className="flex w-full items-center gap-2 pl-4">

@@ -82,7 +82,7 @@ const ChatTipModal = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-b bg-gray-main"
+        className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-secondary bg-dark-secondary"
         isOpen={isOpen}
         onClose={closeModal}
         disableXButton
