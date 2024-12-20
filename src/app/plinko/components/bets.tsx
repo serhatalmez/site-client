@@ -59,7 +59,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         <div className="absolute -right-5 bottom-8 flex w-full items-center justify-end"></div>
         <div className="relative w-48">
           <Image
-            src="/assets/v2/xmas/snow_spike.webp"
+            src="https://cdn.csgold.bet/assets/v2/xmas/snow_spike.webp"
             alt="snow"
             width={70}
             height={50}
@@ -88,7 +88,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         </div>
         <div className="relative">
           <Image
-            src="/assets/v2/xmas/snow-center.webp"
+            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
             alt="snow"
             width={140}
             height={17}

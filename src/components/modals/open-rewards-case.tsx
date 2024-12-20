@@ -24,7 +24,7 @@ import { getPriceColor } from "@/utils/price-to-color";
 // Constants
 const ASSETS = {
   DEFAULT_IMAGE: "/assets/img/app/chips-large.png",
-  RAKEBACK_CASE: "/assets/v2/rewards/rakecase.png",
+  RAKEBACK_CASE: "https://cdn.csgold.bet/assets/v2/rewards/rakecase.png",
   CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
     `/assets/v2/rewards/${rank.toLowerCase()}.png`,

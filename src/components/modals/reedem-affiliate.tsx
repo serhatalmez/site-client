@@ -57,7 +57,7 @@ const RedeemAffiliate = () => {
       {/* Slot content replacement in React */}
       <div className="flex flex-col">
         <Image
-          src="/assets/v2/affiliates/coin-bg.png"
+          src="https://cdn.csgold.bet/assets/v2/affiliates/coin-bg.png"
           className="pointer-events-none absolute right-0 top-0 z-0 size-full object-cover"
           alt="Coin Background"
           width={1000}

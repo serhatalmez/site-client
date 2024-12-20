@@ -49,7 +49,7 @@ const CoinflipCreate = () => {
           onClick={() => setSide(ECoinflipSide.YELLOW)}
         >
           <Image
-            src="/assets/v2/coinflip/gold_320.png"
+            src="https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png"
             width={68.54}
             height={68.54}
             alt="Side"
@@ -62,7 +62,7 @@ const CoinflipCreate = () => {
           className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.WHITE ? "border border-white" : ""} bg-gradient-to-b from-dark-main to-dark-secondary`}
         >
           <Image
-            src="/assets/v2/coinflip/white_320.png"
+            src="https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"
             width={68.54}
             height={68.54}
             alt="Side"

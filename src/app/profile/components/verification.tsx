@@ -118,7 +118,7 @@ const Verification: React.FC = () => {
         </div>
         <div className="absolute right-0 top-0 h-full w-1/2 md:relative md:w-1/2">
           <Image
-            src="/assets/v2/KYC.webp"
+            src="https://cdn.csgold.bet/assets/v2/KYC.webp"
             alt="Verification"
             fill
             className="object-contain object-right"

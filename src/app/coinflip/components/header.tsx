@@ -70,7 +70,7 @@ const Header = () => {
           >
             Create Coinflip
             <Image
-              src="/assets/v2/xmas/create_battle_snow.webp"
+              src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
               alt="snow"
               width={40}
               height={50}

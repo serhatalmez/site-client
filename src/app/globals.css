@@ -249,10 +249,10 @@ input[type="number"] {
 .gold-spin {
   width: 140px;
   height: 140px;
-  background-image: url("/assets/v2/battle/gold-spin-transition.webp");
+  background-image: url("https://cdn.csgold.bet/assets/v2/battle/gold-spin-transition.webp");
   background-repeat: no-repeat;
   background-size: 1400px 1400px;
-  animation: gold-transition 3.7s steps(1);
+animation: gold-transition 3.7s steps(1);
 }
 
 @keyframes gold-transition {

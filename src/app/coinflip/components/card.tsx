@@ -17,8 +17,10 @@ import type { ICoinflip } from "@/features/coinflip/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 const SPRITE_SHEETS = {
-  GOLD_TO_WHITE: "/assets/v2/coinflip/gold_to_white_512.webp",
-  WHITE_TO_GOLD: "/assets/v2/coinflip/white_to_gold_512.webp",
+  GOLD_TO_WHITE:
+    "https://cdn.csgold.bet/assets/v2/coinflip/gold_to_white_512.webp",
+  WHITE_TO_GOLD:
+    "https://cdn.csgold.bet/assets/v2/coinflip/white_to_gold_512.webp",
 };
 const SpriteCacheInitializer = () => {
   useEffect(() => {
@@ -91,7 +93,7 @@ const UserCard = ({
                 className="absolute -top-6 z-50 flex items-center justify-center"
               >
                 <Image
-                  src="/assets/v2/coinflip/crown.svg"
+                  src="https://cdn.csgold.bet/assets/v2/coinflip/crown.svg"
                   width={48}
                   height={48}
                   alt="crown"
@@ -112,7 +114,7 @@ const UserCard = ({
               )}
             >
               <Image
-                src={`${user.side === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
+                src={`${user.side === ECoinflipSide.YELLOW ? "https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png" : "https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"}`}
                 width={20}
                 height={20}
                 alt="Side"
@@ -316,7 +318,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
             <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] shadow-md">
               {showSnow && (
                 <Image
-                  src="/assets/v2/xmas/snow_top_sm.webp"
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_top_sm.webp"
                   alt="snow"
                   width={90}
                   height={30}
@@ -337,7 +339,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                 />
 
                 <Image
-                  src="/assets/v2/coinflip/vs.webp"
+                  src="https://cdn.csgold.bet/assets/v2/coinflip/vs.webp"
                   width={64}
                   height={18}
                   alt="vs"
@@ -373,7 +375,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
               {isEnded && (
                 <Image
-                  src={`${coinflip.result === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
+                  src={`${coinflip.result === ECoinflipSide.YELLOW ? "https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png" : "https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"}`}
                   alt="white"
                   className="absolute left-1/2 top-[60px] z-50 -translate-x-1/2 -translate-y-1/2"
                   width={64}

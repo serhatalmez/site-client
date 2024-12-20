@@ -81,7 +81,7 @@ export function CreateBattleHeader() {
           </Button>
         </Link>
         <Image
-          src="/assets/v2/xmas/under_battle_back.webp"
+          src="https://cdn.csgold.bet/assets/v2/xmas/under_battle_back.webp"
           alt="snow"
           width={70}
           height={50}
@@ -108,7 +108,7 @@ export function CreateBattleHeader() {
           >
             Create Battle
             <Image
-              src="/assets/v2/xmas/create_battle_snow.webp"
+              src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
               alt="snow"
               width={36}
               height={32}

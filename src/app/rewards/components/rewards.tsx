@@ -193,7 +193,7 @@ const Rewards = () => {
           <div className="relative w-full overflow-hidden rounded-lg border border-gray-secondary bg-gray-main">
             <div className="relative aspect-[1433/220] w-full">
               <Image
-                src="/assets/v2/rewards/rewards/vipbanner.webp"
+                src="https://cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp"
                 alt="VIP Banner"
                 fill
                 priority

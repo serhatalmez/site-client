@@ -84,7 +84,7 @@ module.exports = {
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
           "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
-        "counter":
+        counter:
           "0px 5px 7.4px -2px rgba(0, 0, 0, 0.1), inset 0px 1.5px 0px #191B24",
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         chat: "-5px 0px 10px 0px rgba(0, 0, 0, 0.1)",
@@ -110,7 +110,8 @@ module.exports = {
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
-        "profile-banner": 'url("/assets/v2/artworks/profile_banner.webp")',
+        "profile-banner":
+          'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":

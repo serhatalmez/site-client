@@ -10,7 +10,7 @@ import { useModal } from "@/hooks/useModal";
 import { getPriceColor } from "@/utils/price-to-color";
 
 const ASSETS = {
-  RAKEBACK_CASE: "/assets/v2/rewards/rakecase.png",
+  RAKEBACK_CASE: "https://cdn.csgold.bet/assets/v2/rewards/rakecase.png",
   CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
     `/assets/v2/rewards/${rank.toLowerCase()}.png`,

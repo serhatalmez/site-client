@@ -87,7 +87,7 @@ const BetContainer = () => {
 
   return (
     <div className="mt-16 flex flex-col gap-3 max-md:mt-3">
-      <div className="grid grid-cols-3 gap-24 max-md:justify-between max-md:gap-4">
+      <div className="grid grid-cols-3 gap-1 max-md:justify-between max-md:gap-4">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 
@@ -113,7 +113,7 @@ const BetContainer = () => {
                 {settings.eventMode === "xmas" && (
                   <div className="absolute -top-1.5 flex w-full items-center justify-center lg:-top-3.5">
                     <Image
-                      src="/assets/v2/xmas/snow-center.webp"
+                      src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
                       alt="snow"
                       width={256}
                       height={256}

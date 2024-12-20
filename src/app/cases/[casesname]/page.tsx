@@ -35,7 +35,7 @@ import { VolumeSlider } from "@/components/volume-slider";
 //           Back to Cases
 //         </Button>
 //         <Image
-//           src="/assets/v2/xmas/under_battle_back.webp"
+//           src="https://cdn.csgold.bet/assets/v2/xmas/under_battle_back.webp"
 //           alt="snow"
 //           width={70}
 //           height={50}

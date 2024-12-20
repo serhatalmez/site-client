@@ -57,7 +57,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
       )}
     >
       <Image
-        src="/assets/v2/xmas/snow-center.webp"
+        src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
         alt="snow"
         width={140}
         height={17}

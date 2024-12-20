@@ -78,7 +78,7 @@ const BattleUsers = memo(
       <div className="relative flex h-full items-center justify-start gap-2 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
         {showSnow && (
           <Image
-            src="/assets/v2/xmas/snow-center.webp"
+            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
             alt="snow"
             width={200}
             height={30}

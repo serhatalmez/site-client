@@ -21,7 +21,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
     >
       {settings.eventMode === "xmas" && (
         <Image
-          src="/assets/v2/xmas/xmas-bg.webp"
+          src="https://cdn.csgold.bet/assets/v2/xmas/xmas-bg.webp"
           width={1920}
           height={1080}
           className="mask-me-down absolute -z-10 h-screen w-screen bg-repeat object-cover opacity-30"

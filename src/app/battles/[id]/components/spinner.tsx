@@ -75,7 +75,7 @@ const GOLD_DUMMY_ITEM: ICaseSkin = {
   ticketStart: 0,
   id: -1,
   name: "Gold",
-  imageUrl: "/assets/v2/battle/golden_spin.webp",
+  imageUrl: "https://cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
   rarity: "rare",
   price: 0,
 };
@@ -201,6 +201,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     (soundKey: keyof typeof SOUND_KEYS) => {
       const now = Date.now();
       if (now - lastSoundTime >= CONSTANTS.SOUND_THROTTLE) {
+        if (isEnded) return;
         playSound(soundKey);
         setLastSoundTime(now);
       }
@@ -211,6 +212,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Animation update handler
   const handleUpdate = useCallback(
     ({ x: latest }: { x: number }) => {
+      if (isEnded) return;
       const newTile = Math.floor(Math.abs(latest) / (172 + CONSTANTS.GAP));
 
       if (currentTile === newTile) return;
@@ -234,6 +236,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   useEffect(() => {
     if (!winningItem) return;
     if (!currentCase) return;
+    if (isEnded) return;
     setIsGoldenSpin(false);
 
     const runSpinnerAnimation = async () => {

@@ -535,14 +535,14 @@ const Screen = () => {
               </div>
               <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
                 <Image
-                  src="/assets/v2/xmas/snow_left_md.webp"
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
                   alt="snow"
                   width={70}
                   height={50}
                   className="pointer-events-none z-50"
                 />
                 <Image
-                  src="/assets/v2/xmas/snow_right_md.webp"
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
                   alt="snow"
                   width={70}
                   height={50}
@@ -551,7 +551,7 @@ const Screen = () => {
               </div>
               <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
                 <Image
-                  src="/assets/v2/xmas/snow_man_plinko.webp"
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
                   alt="snow"
                   width={70}
                   height={50}

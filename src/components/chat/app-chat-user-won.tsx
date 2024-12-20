@@ -59,8 +59,8 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           <Image
             src={
               settings.eventMode !== "xmas"
-                ? "/assets/v2/logo.svg"
-                : "/assets/v2/xmas/xmas-logo-v2.svg"
+                ? "https://cdn.csgold.bet/assets/v2/logo.svg"
+                : "https://cdn.csgold.bet/assets/v2/xmas/xmas-logo-v2.svg"
             }
             alt="CSGOLD.bet"
             width={78}

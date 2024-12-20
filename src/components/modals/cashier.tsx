@@ -109,7 +109,7 @@ const Cashier = () => {
         <div className="flex items-center justify-between px-4">
           <div className="flex gap-2">
             <Image
-              src="/assets/v2/cashier/wallet.svg"
+              src="https://cdn.csgold.bet/assets/v2/cashier/wallet.svg"
               alt="Chips Icon"
               width={30}
               height={12}

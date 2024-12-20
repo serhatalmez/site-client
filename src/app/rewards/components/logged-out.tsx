@@ -15,35 +15,35 @@ const RANK_DATA: RankInfo[] = [
   {
     id: "gladiator",
     name: "Gladiator",
-    imageUrl: "/assets/v2/ICONS/gladiator.webp",
+    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/gladiator.webp",
     xpAmount: 0,
     topics: ["Exclusive Gladiator Case", "15% Rakeback Case"],
   },
   {
     id: "archer",
     name: "Archer",
-    imageUrl: "/assets/v2/ICONS/archer.webp",
+    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/archer.webp",
     xpAmount: 58000,
     topics: ["Exclusive Archer Case", "15% Rakeback Case"],
   },
   {
     id: "centurion",
     name: "Centurion",
-    imageUrl: "/assets/v2/ICONS/centurion.webp",
+    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/centurion.webp",
     xpAmount: 878000,
     topics: ["Exclusive Centurion Case", "15% Rakeback Case"],
   },
   {
     id: "senator",
     name: "Senator",
-    imageUrl: "/assets/v2/ICONS/senator.webp",
+    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/senator.webp",
     xpAmount: 9500000,
     topics: ["Exclusive Senator Case", "15% Rakeback Case", "Tailored Bonuses"],
   },
   {
     id: "amethyst",
     name: "Amethyst",
-    imageUrl: "/assets/v2/ICONS/amethyst.webp",
+    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/amethyst.webp",
     xpAmount: 40000000,
     topics: [
       "Exclusive Amethyst Case",
@@ -56,7 +56,7 @@ const RANK_DATA: RankInfo[] = [
   {
     id: "emperor",
     name: "Emperor",
-    imageUrl: "/assets/v2/ICONS/emperor.webp",
+    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/emperor.webp",
     xpAmount: 300000000,
     topics: [
       "Exclusive Emperor Case",

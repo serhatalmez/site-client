@@ -104,7 +104,7 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
         >
           <div className="absolute size-full">
             <Image
-              src="/assets/v2/advent/calendar/bg-effect.svg"
+              src="https://cdn.csgold.bet/assets/v2/advent/calendar/bg-effect.svg"
               alt="Advent Item"
               className={twMerge(
                 (claimedDays[index].claimed || checkIfPastDate(index)) &&
@@ -141,7 +141,7 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
           </div>
           <div className="absolute size-full">
             <Image
-              src="/assets/v2/advent/calendar/last-day.svg"
+              src="https://cdn.csgold.bet/assets/v2/advent/calendar/last-day.svg"
               alt="Advent Item"
               width={311}
               height={180}
@@ -210,7 +210,7 @@ const AdventPage = () => {
         return (
           <span className="flex items-center gap-2 text-lg font-semibold">
             <Image
-              src="/assets/v2/xmas/snowball.webp"
+              src="https://cdn.csgold.bet/assets/v2/xmas/snowball.webp"
               alt="Snowball"
               width={22}
               height={22}
@@ -240,7 +240,7 @@ const AdventPage = () => {
     <div className="z-0 flex w-full items-center justify-center py-4">
       <div className="absolute left-0 top-0">
         <Image
-          src="/assets/v2/advent/top-left.svg"
+          src="https://cdn.csgold.bet/assets/v2/advent/top-left.svg"
           alt="Advent Item"
           width={isMobile ? 333 / 2 : 333}
           height={214}
@@ -248,7 +248,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute right-0 top-0">
         <Image
-          src="/assets/v2/advent/top-right.svg"
+          src="https://cdn.csgold.bet/assets/v2/advent/top-right.svg"
           alt="Advent Item"
           width={isMobile ? 305 / 2 : 305}
           height={259}
@@ -256,7 +256,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute bottom-0 left-0">
         <Image
-          src="/assets/v2/advent/bottom-left.svg"
+          src="https://cdn.csgold.bet/assets/v2/advent/bottom-left.svg"
           alt="Advent Item"
           width={isMobile ? 282 / 2 : 282}
           height={341}
@@ -264,7 +264,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute bottom-0 right-0">
         <Image
-          src="/assets/v2/advent/bottom-right.svg"
+          src="https://cdn.csgold.bet/assets/v2/advent/bottom-right.svg"
           alt="Advent Item"
           width={isMobile ? 282 / 2 : 282}
           height={341}
@@ -272,7 +272,7 @@ const AdventPage = () => {
       </div>
       <div className="absolute left-1/2 top-0 -translate-x-1/2">
         <Image
-          src="/assets/v2/advent/top-center.svg"
+          src="https://cdn.csgold.bet/assets/v2/advent/top-center.svg"
           alt="Advent Item"
           width={isMobile ? 548 / 2 : 548}
           height={156}

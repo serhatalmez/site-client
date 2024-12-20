@@ -30,7 +30,7 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   return (
     <div className="relative flex h-full items-center justify-center">
       <Image
-        src="/assets/v2/battle/golden_spin.webp"
+        src="https://cdn.csgold.bet/assets/v2/battle/golden_spin.webp"
         alt="gold"
         className={twMerge(
           "w-[140px] transition-all duration-500 ease-in-out",
