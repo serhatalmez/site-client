@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { memo, useCallback, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
@@ -95,27 +95,17 @@ const CaseSelector = () => {
 
   const { closeModal, isOpen } = useModal(EModalType.CASE_SELECTOR);
 
-  // Use refs for filter values to prevent unnecessary re-renders
-  const filterRef = useRef<{
-    nameFilter: string;
-    priceRange: number;
-    sortOrder: number;
-  }>({
+  // Replace the useRef for filter values with useState
+  const [filters, setFilters] = useState({
     nameFilter: "",
     priceRange: 0,
     sortOrder: 0,
   });
 
-  // Force re-render when filters change
-  const [, forceUpdate] = useState({});
-
+  // Update the updateFilter function to use setFilters
   const updateFilter = useCallback(
-    <K extends keyof typeof filterRef.current>(
-      key: K,
-      value: (typeof filterRef.current)[K],
-    ) => {
-      filterRef.current[key] = value;
-      forceUpdate({});
+    <K extends keyof typeof filters>(key: K, value: (typeof filters)[K]) => {
+      setFilters((prevFilters) => ({ ...prevFilters, [key]: value }));
     },
     [],
   );
@@ -125,12 +115,11 @@ const CaseSelector = () => {
     () =>
       filterCases(
         cases,
-        filterRef.current.nameFilter,
-        filterRef.current.priceRange,
-        filterRef.current.sortOrder,
+        filters.nameFilter,
+        filters.priceRange,
+        filters.sortOrder,
       ),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cases, filterRef.current],
+    [cases, filters],
   );
 
   // Memoize totals
@@ -148,21 +137,14 @@ const CaseSelector = () => {
     [selectedCases],
   );
 
+  // Update the resetFilters function to use setFilters
   const resetFilters = useCallback(() => {
-    filterRef.current = {
+    setFilters({
       nameFilter: "",
       priceRange: 0,
       sortOrder: 0,
-    };
-
-    forceUpdate({});
+    });
   }, []);
-
-  const selectedCasesMap = useMemo(
-    () =>
-      Object.fromEntries(selectedCases.map((item) => [item.id, item.amount])),
-    [selectedCases],
-  );
 
   return (
     <Modal
@@ -181,7 +163,7 @@ const CaseSelector = () => {
               type="text"
               id="search"
               placeholder="e.g. Hellfire"
-              value={filterRef.current.nameFilter}
+              value={filters.nameFilter}
               onChange={(e) => updateFilter("nameFilter", e.target.value)}
               className="input w-full"
               autoComplete="off"
@@ -196,7 +178,7 @@ const CaseSelector = () => {
               onValueChange={(value) =>
                 updateFilter("priceRange", parseInt(value))
               }
-              value={filterRef.current.priceRange.toString()}
+              value={filters.priceRange.toString()}
             >
               <SelectTrigger>
                 <SelectValue placeholder="Price Range" />
@@ -222,7 +204,7 @@ const CaseSelector = () => {
               onValueChange={(value) =>
                 updateFilter("sortOrder", parseInt(value))
               }
-              value={filterRef.current.sortOrder.toString()}
+              value={filters.sortOrder.toString()}
             >
               <SelectTrigger>
                 <SelectValue placeholder="Sort Order" />
@@ -240,7 +222,7 @@ const CaseSelector = () => {
 
         <div className="md:h-[500px relative mt-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden pl-4 max-md:grid-cols-2 max-md:gap-2 max-md:pl-0">
           {filteredCases.map((battleCase) => (
-            <CreationCase key={battleCase.id} content={battleCase} />
+            <CreationCase key={battleCase.id} content={battleCase} lightBg />
           ))}
         </div>
 

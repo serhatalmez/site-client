@@ -99,7 +99,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex !max-w-xl flex-col items-center justify-center rounded-xl border border-gray-secondary bg-dark-secondary"
+      className="flex !max-w-xl flex-col !justify-start rounded-xl border border-gray-secondary bg-dark-secondary"
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
       showHeader={false}

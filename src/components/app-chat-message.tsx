@@ -72,6 +72,10 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
       message.type === EMessageType.BIG_WIN && "!p-0",
     );
 
+    if (message.type === EMessageType.BIG_GAME) {
+      return null;
+    }
+
     return (
       <div className={messageClassNames} onClick={handleUserClick}>
         <div className="relative grow">
@@ -137,8 +141,8 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
               />
             )}
 
-          {message.type === EMessageType.BIG_GAME &&
-            message.additionalData.type === "BIG_GAME" && <div>Big game</div>}
+          {/* {message.type === EMessageType.BIG_GAME &&
+            message.additionalData.type === "BIG_GAME" && <div>Big game</div>} */}
         </div>
       </div>
     );

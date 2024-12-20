@@ -15,6 +15,7 @@ interface SpinnerItemProps {
   transitionGold: boolean;
   activateItems: number;
   currentCase: ICase;
+  highlightItem: boolean;
   seat: number;
 }
 
@@ -27,6 +28,7 @@ export const SpinnerItem = ({
   transitionGold,
   activateItems,
   currentCase,
+  highlightItem,
   seat,
 }: SpinnerItemProps) => {
   return (
@@ -52,8 +54,8 @@ export const SpinnerItem = ({
           item={item}
           index={index}
           currentTile={currentTile}
-          winningItem={winningItem}
-          winningTile={winningTile}
+          winningItem={highlightItem ? winningItem : null}
+          winningTile={highlightItem ? winningTile : -1}
           activateItems={activateItems}
           currentCase={currentCase}
           seat={seat}

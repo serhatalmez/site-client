@@ -102,7 +102,7 @@ const Modal = memo(
         {isOpen && (
           <Dialog
             as="div"
-            className="z-[101] fixed inset-0 overflow-y-auto text-white"
+            className="fixed inset-0 z-[101] overflow-y-auto text-white"
             onClose={onClose}
             open={isOpen}
           >

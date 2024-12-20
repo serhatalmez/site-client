@@ -52,7 +52,7 @@ const shouldUseGoldItem = (
   isGoldenSpinEnabled?: boolean,
 ): boolean => {
   if (!isGoldenSpinEnabled) return false;
-  return item.price >= cratePrice * 3;
+  return item.price >= cratePrice * 1;
 };
 
 /**
@@ -98,7 +98,6 @@ const generateItems = ({
       }
     }
 
-    // Fallback to first item if nothing was selected (shouldn't normally happen)
     return currentCase.skins[0];
   });
 };
@@ -115,7 +114,7 @@ const generateGoldenItems = ({
 
   // Filter items that qualify for golden spin
   const goldenItems = currentCase.skins.filter(
-    (item) => item.price >= currentCase.price! * 3,
+    (item) => item.price >= currentCase.price! * 1,
   );
 
   if (goldenItems.length === 0) return [];
@@ -153,38 +152,6 @@ const generateGoldenItems = ({
     const fallbackIndex = Math.floor(randomNumber * goldenItems.length);
     return goldenItems[fallbackIndex];
   });
-};
-
-/**
- * Handles the winning animation sequence including golden transitions
- */
-const handleWinningAnimation = async ({
-  winningItem,
-  currentCasePrice,
-  isGoldenSpinEnabled = false,
-  setTransitionGold,
-  playSound,
-}: WinningAnimationConfig): Promise<void> => {
-  // Regular win (non-golden or not qualifying for golden)
-  if (!isGoldenSpinEnabled || !(winningItem.price >= currentCasePrice * 3)) {
-    playSound(SOUND_KEYS.GOLD_BAG);
-    return;
-  }
-
-  // Golden spin sequence
-  setTransitionGold(true);
-  playSound(SOUND_KEYS.GOLD_SPIN);
-
-  // // Reset golden transition after animation
-  // setTimeout(() => {
-  //   setTransitionGold(false);
-  // }, ANIMATION_TIMING.GOLDEN_TRANSITION);
-
-  // // Show final winning item after golden spin
-  // setTimeout(() => {
-  //   setWinningItem(winningItem);
-  //   playSound(SOUND_KEYS.GOLD_BAG);
-  // }, ANIMATION_TIMING.GOLDEN_SPIN);
 };
 
 /**
@@ -240,5 +207,4 @@ export {
   type GenerateItemsConfig,
   GOLD_DUMMY_ITEM,
   handleSpinnerSounds,
-  handleWinningAnimation,
 };

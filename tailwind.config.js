@@ -84,6 +84,8 @@ module.exports = {
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
           "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
+        "counter":
+          "0px 5px 7.4px -2px rgba(0, 0, 0, 0.1), inset 0px 1.5px 0px #191B24",
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         chat: "-5px 0px 10px 0px rgba(0, 0, 0, 0.1)",
         inner: "inset 0 qx 2px 5.9px 0px #00000080",
@@ -103,7 +105,7 @@ module.exports = {
         "gold-card": "0px 5px 0px 0px #F6BC00",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
         "card-counter": "inset 0px 3px 0px #191B24",
-        "neutral": "0px 1px 4px rgba(0, 0, 0, 0.15)"
+        neutral: "0px 1px 4px rgba(0, 0, 0, 0.15)",
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
@@ -134,6 +136,8 @@ module.exports = {
           "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
         "fade-to-background":
           "linear-gradient(180deg, rgba(19, 20, 27, 0) 0%, #13141b 100%)",
+        "white-fade-to-background":
+          "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, #13141b 100%)",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },

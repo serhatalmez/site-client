@@ -50,7 +50,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.INFO_BATTLE);
-  const state = States[battle.state as BattleState];
+  const state = isEnded ? States.FINISHED : States[battle.state as BattleState];
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -144,8 +144,8 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               exit={{ opacity: 0, x: -40 }}
               className="flex items-center gap-2"
             >
-              <span className="-ml-4 flex flex-col">
-                <span className="text-sm text-white/60">
+              <span className="flex flex-row items-center gap-2">
+                <span className="text-sm text-foreground">
                   {currentCase.name}
                 </span>
                 <span className="flex items-center gap-1 text-white">

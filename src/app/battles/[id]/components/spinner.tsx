@@ -17,7 +17,7 @@ import type {
 } from "@/features/battles/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 
-import { generateItems, handleWinningAnimation } from "../../lib/spinner";
+import { generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
 import SoloCasePrompt from "./solo-case-prompt";
@@ -48,8 +48,8 @@ interface SpinnerProps {
   drops?: ICaseSkin[];
   seat: number;
   currentRound: number;
-  amountWon?: (id: string) => number | undefined;
   className?: string;
+  isEnded?: boolean;
 }
 
 // Separate utility functions
@@ -85,9 +85,9 @@ const Spinner: React.FC<SpinnerProps> = ({
   seat,
   battle,
   type,
-  amountWon,
   className,
   drops,
+  isEnded = false,
 }) => {
   const { playSound, me } = useAppStore(
     useShallow((state) => ({ playSound: state.playSound, me: state.me })),
@@ -100,6 +100,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   const [transitionGold, setTransitionGold] = useState(false);
   const [lastSoundTime, setLastSoundTime] = useState(0);
   const controls = useAnimationControls();
+  const [highlightItem, setHighlightItem] = useState(false);
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
@@ -108,25 +109,40 @@ const Spinner: React.FC<SpinnerProps> = ({
   );
 
   const currentCase = useMemo(() => {
-    return battle?.cases[currentRound] as ICase;
+    if (!battle?.cases) return null;
+
+    const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
+      return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+    }, []);
+    
+    return flatCases[currentRound] || null;
   }, [battle?.cases, currentRound]);
+
+  const totalWon = useMemo(() => {
+    if (!user || !drops) return 0;
+
+    return drops.reduce((acc, drop) => acc + drop.price, 0);
+  }, [drops, user]);
 
   const isPreparing = state === "PREPARING";
   const isSelf = battle?.createdBy === me?.id;
   const isSolo = type === "SOLO";
   const isGoldenSpinEnabled = battle?.isGoldenSpin;
-  const isEnded = state === "ENDED";
-  const isRunning = state === "RUNNING";
+  const isRunning = currentRound > 0 && !isEnded;
+  const wonAmountPerPlayer = battle?.winners?.winningTeamUsers?.includes(
+    user?.id || "",
+  )
+    ? battle.winners.amountPerPlayer
+    : 0;
 
   const winningItem = useMemo(() => {
     if (!currentCase?.skins || currentRound < 0) return null;
-
     return (
       currentCase.skins.find(
         (skin) => skin.id === user?.drops?.[currentRound],
       ) || null
     );
-  }, [currentCase?.skins, currentRound]);
+  }, [currentCase?.skins, currentRound, user?.drops]);
 
   // Memoized items generation
   const generatedItems = useMemo(() => {
@@ -209,22 +225,12 @@ const Spinner: React.FC<SpinnerProps> = ({
     [currentTile, seat, throttledPlaySound, playSound],
   );
 
-  // Calculate won amount
-  const totalWon = useMemo(() => {
-    if (!user || !drops) return 0;
-
-    return drops.reduce((total, drop, index) => {
-      const isDropCountable =
-        index - 1 < (isEnded ? drops.length : currentRound);
-      return isDropCountable ? total + drop.price : total;
-    }, 0);
-  }, [currentRound, drops, isEnded, user]);
-
   // Run spin animation
   useEffect(() => {
     if (!winningItem) return;
 
     const runSpinnerAnimation = async () => {
+      setHighlightItem(false);
       x.set(CONSTANTS.INITIAL_X);
 
       const seed = generateSeed(
@@ -257,18 +263,31 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       controls.stop();
 
-      handleWinningAnimation({
-        winningItem: winningItem as ICaseSkin,
-        currentCasePrice: currentCase.price!,
-        isGoldenSpinEnabled,
-        setTransitionGold,
-        playSound,
-      });
+      if (
+        !isGoldenSpinEnabled ||
+        !(winningItem.price >= currentCase.price! * 1)
+      ) {
+        playSound(SOUND_KEYS.GOLD_BAG);
+        setHighlightItem(true);
+        return;
+      }
+
+      playSound(SOUND_KEYS.GOLD_SPIN);
     };
 
     runSpinnerAnimation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentRound]);
+  }, [
+    currentRound,
+    winningItem,
+    battle?.id,
+    currentCase,
+    seat,
+    controls,
+    x,
+    isGoldenSpinEnabled,
+    playSound,
+  ]);
 
   return (
     <div
@@ -286,10 +305,10 @@ const Spinner: React.FC<SpinnerProps> = ({
         />
       )}
 
-      <SpinnerSelector isRunning={isRunning} />
+      <SpinnerSelector isRunning={isRunning && !highlightItem} />
 
       <div className="mask-me relative flex size-full items-center">
-        {user && (
+        {user && !isEnded && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
             onUpdate={handleUpdate}
@@ -303,6 +322,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 item={item}
                 index={index}
                 currentTile={currentTile}
+                highlightItem={highlightItem}
                 winningItem={winningItem}
                 winningTile={CONSTANTS.WINNING_TILE}
                 activateItems={CONSTANTS.ACTIVE_ITEMS}
@@ -326,7 +346,11 @@ const Spinner: React.FC<SpinnerProps> = ({
       )}
 
       {!isSolo && (
-        <GameEndState isEnded={isEnded} user={user} amountWon={amountWon} />
+        <GameEndState
+          isEnded={isEnded}
+          user={user}
+          amountWon={wonAmountPerPlayer}
+        />
       )}
 
       {isSolo && (isPreparing || isEnded) && (
@@ -340,7 +364,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         user={user}
         state={state}
         isEnded={isEnded}
-        amountWon={amountWon}
+        totalWon={wonAmountPerPlayer}
         slots={slots}
         seat={seat}
         versus={battle?.playerMode}

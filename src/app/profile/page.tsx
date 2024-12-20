@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 };
 const ProfilePage = () => {
   return (
-    <div className="relative flex size-full items-center justify-center py-4">
+    <div className="relative flex size-full items-center justify-center">
       <div className="main-padding size-full h-full text-white">
         <Tabs tabs={ProfileTabs} />
       </div>

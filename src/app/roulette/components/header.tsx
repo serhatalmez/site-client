@@ -27,7 +27,7 @@ const ColorCounter = memo(
 
     return (
       <>
-        <div className="bold flex items-center justify-center gap-1 rounded-md bg-gray-secondary px-3 py-2 shadow-inner-sm">
+        <div className="bold flex items-center justify-center gap-1 rounded-md bg-gray-main px-3 py-2 shadow-counter">
           <span className="text-sm font-medium text-foreground">{count}</span>
           <Image
             width={12}

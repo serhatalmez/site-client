@@ -8,7 +8,7 @@ interface SpinnerHighlightProps {
   user?: IBattleUser;
   state: string;
   isEnded: boolean;
-  amountWon?: (id: string) => number | undefined;
+  totalWon?: number;
   slots?: number;
   seat: number;
   versus?: EBattlePlayerMode;
@@ -18,7 +18,7 @@ export const SpinnerHighlight = ({
   user,
   state,
   isEnded,
-  amountWon,
+  totalWon,
   seat,
   versus,
 }: SpinnerHighlightProps) => {
@@ -29,7 +29,7 @@ export const SpinnerHighlight = ({
       return "spinner-highlight-ready.webp";
 
     if (isEnded) {
-      return amountWon && amountWon(user?.id ?? "") === 0
+      return totalWon && totalWon <= 0
         ? "spinner-highlight-lost.webp"
         : "spinner-highlight-ready.webp";
     }
