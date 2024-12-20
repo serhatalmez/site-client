@@ -27,6 +27,7 @@ import { useAppStore } from "@/features/app/store";
 import { useModal } from "@/hooks/useModal";
 
 import { EventCard } from "./event-card";
+import IntercomWrapper from "./intercom-wrapper";
 import { BigWin } from "./modals/big-win";
 import { KYC } from "./modals/kyc";
 import { OtherProfile } from "./modals/other-profile";
@@ -315,9 +316,9 @@ export function AppSidebar() {
                     </SidebarMenuButton>
                   </SidebarMenuItem>
 
-                  {/* <SidebarMenuItem>
+                  <SidebarMenuItem>
                     <IntercomWrapper />
-                  </SidebarMenuItem> */}
+                  </SidebarMenuItem>
                 </SidebarMenu>
               </>
             )}
