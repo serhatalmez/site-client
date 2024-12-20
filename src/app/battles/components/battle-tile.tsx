@@ -34,7 +34,7 @@ const BattleUser = memo(
       <div className="flex size-10 items-center justify-center overflow-hidden rounded-md bg-gray-main">
         {!user.id.includes("empty") ? (
           <Image
-            src={user.avatar || `/assets/v2/battle/bot-${index}.webp`}
+            src={user.avatar || `/assets/v2/battle/bot-profile.svg`}
             alt="Avatar"
             className="rounded-md border border-gold-main"
             width={40}
