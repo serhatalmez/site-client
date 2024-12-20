@@ -16,7 +16,7 @@ import {
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
-import { numberToColor } from "@/utils/number-to-color";
+import { colorToClassName, numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 const BetContainer = () => {
@@ -87,20 +87,17 @@ const BetContainer = () => {
             >
               <Button
                 onClick={() => placeBet(color)}
-                className="relative z-0 flex h-[60px] w-full items-center justify-between rounded-md px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full"
-                variant={color.toLowerCase() as "gold"}
-                {...(round.state !== ERouletteStates.PREPARATION ||
-                !betAmount ||
-                betAmount <= 0
-                  ? {
-                      disabled: true,
-                    }
-                  : {
-                      shadows: `${color.toLowerCase()}-card` as
-                        | "gold-card"
-                        | "red-card"
-                        | "black-card",
-                    })}
+                className={twMerge(
+                  "relative z-0 flex h-[60px] w-full items-center justify-between rounded-md px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full",
+                  colorToClassName(
+                    color.toLowerCase() as "red" | "black" | "gold",
+                  ),
+                )}
+                disabled={
+                  round.state !== ERouletteStates.PREPARATION ||
+                  !betAmount ||
+                  betAmount <= 0
+                }
               >
                 {settings.eventMode === "xmas" && (
                   <div className="absolute -top-1.5 flex w-full items-center justify-center lg:-top-3.5">
@@ -162,12 +159,12 @@ const BetContainer = () => {
                       </span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <span className="text-gold-main">
+                      <span className="text-white">
                         <BetAnimatedNumber
                           value={calculateColorTotalAmount(color)}
                         />
                       </span>
-                      <Icons.Coin className="text-2xl" />
+                      <Icons.Coin className="size-8" />
                     </div>
                   </div>
 

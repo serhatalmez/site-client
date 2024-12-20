@@ -5,11 +5,19 @@ const numberToColor = (num: number): "red" | "black" | "gold" => {
 };
 
 const numberToBgColor = (num: number) => {
-  if (num >= 1 && num <= 7)
-    return "bg-white-card border border-[#bbbbbb] shadow-red-card";
-  if (num >= 8 && num <= 14)
-    return "bg-dark-card border border-[#20232C] shadow-black-card";
-  return "bg-gold-card border border-[#FEDF78] shadow-gold-card";
+  const color = numberToColor(num);
+
+  return colorToClassName(color);
 };
 
-export { numberToBgColor, numberToColor };
+const colorToClassName = (color: "red" | "black" | "gold") => {
+  if (color === "red")
+    return "bg-white-card border border-[#bbbbbb] shadow-red-card";
+  if (color === "black")
+    return "bg-dark-card border border-[#20232C] shadow-black-card";
+  if (color === "gold")
+    return "bg-gold-card border border-[#FEDF78] shadow-gold-card";
+  return "";
+};
+
+export { colorToClassName, numberToBgColor, numberToColor };
