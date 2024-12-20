@@ -51,7 +51,7 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
     <div
       key={index}
       className={twMerge(
-        "grid-item [&_img]:ase-in-out relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md bg-black transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg [&_img]:transition-all [&_img]:duration-500",
+        "grid-item [&_img]:ase-in-out relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md bg-gray-main transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg [&_img]:transition-all [&_img]:duration-500",
         (claimedDays[index].claimed || checkIfPastDate(index)) &&
           "pointer-events-none",
         !me && "pointer-events-none",

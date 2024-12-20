@@ -148,12 +148,7 @@ const Overview = () => {
         <div className="grid grid-cols-1 gap-4 lg:h-full lg:grid-cols-3">
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
-              <Image
-                src={"/assets/v2/affiliates/affiliates.svg"}
-                alt="affiliates"
-                width={40}
-                height={40}
-              ></Image>
+              <Icons.Link className="size-6 text-gold-main" />
             </div>
             <div className="flex flex-col justify-between">
               <div className="text-xs text-white/50">Affiliates</div>
@@ -162,12 +157,7 @@ const Overview = () => {
           </div>
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
-              <Image
-                src={"/assets/v2/affiliates/wagered.svg"}
-                alt="affiliates"
-                width={40}
-                height={40}
-              ></Image>
+              <Icons.Wagered className="size-6 text-gold-main" />
             </div>
             <div className="flex flex-col justify-between">
               <div className="text-xs text-white/50">Total Wagered</div>
@@ -192,12 +182,7 @@ const Overview = () => {
           </div>
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
-              <Image
-                src={"/assets/v2/affiliates/deposited.svg"}
-                alt="affiliates"
-                width={40}
-                height={40}
-              ></Image>
+              <Icons.Deposit className="size-6 text-gold-main" />
             </div>
             <div className="flex flex-col justify-between">
               <div className="text-xs text-white/50">Total Deposited</div>
@@ -209,12 +194,7 @@ const Overview = () => {
           </div>
           <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
-              <Image
-                src={"/assets/v2/affiliates/earned.svg"}
-                alt="affiliates"
-                width={40}
-                height={40}
-              ></Image>
+              <Icons.AffiliateRewards className="size-6 text-gold-main" />
             </div>
             <div className="flex flex-col justify-between">
               <div className="text-xs text-white/50">Total Earned</div>
