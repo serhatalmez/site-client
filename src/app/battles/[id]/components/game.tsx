@@ -16,7 +16,7 @@ import type {
 } from "@/features/battles/types";
 
 import { useCurrentRoundItems } from "../../hooks/useCurrentRoundItems";
-import { AnimatedGameOverlay } from "./game-overlay";
+import { AnimatedGameOverlay, GameOverlay } from "./game-overlay";
 import { SpinnerSeparator } from "./game-seperator";
 import { SpinnerGrid } from "./spinner-grid";
 
@@ -30,6 +30,7 @@ type GameProps = {
   tieBreaker: boolean;
   tieTeamsIndexes: number[];
   winningTeam: number;
+  timeElapsed: number;
 };
 
 export const Game: React.FC<GameProps> = ({
@@ -42,6 +43,7 @@ export const Game: React.FC<GameProps> = ({
   tieBreaker,
   tieTeamsIndexes,
   winningTeam,
+  timeElapsed,
 }) => {
   const { me, playSound } = useAppStore(
     useShallow((state) => ({ me: state.me, playSound: state.playSound })),
@@ -119,16 +121,28 @@ export const Game: React.FC<GameProps> = ({
 
       <SpinnerSeparator slots={slots} mode={battle.mode} />
 
+      <GameOverlay
+        eosBlockId={battle.eosBlockId}
+        currentRound={currentRound}
+        isEnded={isEnded}
+        useRoundElapsedTime={{
+          timeUntilNextRound: 0,
+          currentRoundDuration: 0,
+          currentRoundElapsedTime: timeElapsed,
+        }}
+        countdown={10}
+      />
+
       <AnimatedGameOverlay
         eosBlockId={battle.eosBlockId}
         currentRound={currentRound}
         isEnded={isEnded}
-        countdown={10}
         useRoundElapsedTime={{
           timeUntilNextRound: 0,
           currentRoundDuration: 0,
-          currentRoundElapsedTime: 0,
+          currentRoundElapsedTime: timeElapsed,
         }}
+        countdown={10}
       />
     </div>
   );

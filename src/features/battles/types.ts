@@ -115,6 +115,8 @@ interface BattlesStore {
   isPrivate: boolean;
   isGoldenSpin: boolean;
   isFunded: boolean;
+  currentRound: number;
+  setCurrentRound: (round: number) => void;
 }
 
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";

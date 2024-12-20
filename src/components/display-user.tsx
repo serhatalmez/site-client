@@ -41,6 +41,8 @@ const DisplayUser = ({
   extra?: React.ReactNode;
   borderColor?: "gold-main" | "gray-800";
 }) => {
+  if (!user) return null;
+
   return (
     <div
       className={twMerge(
@@ -62,14 +64,14 @@ const DisplayUser = ({
         />
       )}
       {!avatarOnly && (
-        <div className="flex flex-col min-w-0">
+        <div className="flex min-w-0 flex-col">
           <div
             className={twMerge(
               "flex items-center min-w-0 gap-2 text-xs",
               type === "vertical" && "mt-3",
             )}
           >
-            <span className="flex-1 text-sm font-semibold text-white truncate">
+            <span className="flex-1 truncate text-sm font-semibold text-white">
               {user.displayName}
             </span>
             {!noLevel && user.currentLevel && (

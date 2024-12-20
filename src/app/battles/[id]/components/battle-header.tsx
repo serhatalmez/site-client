@@ -88,9 +88,6 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             currentRound={currentRound}
             selector={false}
           />
-          {/* <div className="text-sm text-white">
-          {currentRound + 1}/{totalRounds}
-        </div> */}
         </div>
 
         <div className="flex items-center justify-end gap-4">

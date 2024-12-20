@@ -24,7 +24,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
 }) => (
   <div
     className={twMerge(
-      "absolute z-10 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm",
+      "absolute z-50 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm",
       className,
     )}
   >
