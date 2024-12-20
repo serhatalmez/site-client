@@ -107,7 +107,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             onSubmit={handleTipSubmit}
             userName={
               message.type === EMessageType.USER
-                ? message.user.displayName
+                ? message.user?.displayName
                 : undefined
             }
           />

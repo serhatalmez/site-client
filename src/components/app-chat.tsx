@@ -188,8 +188,8 @@ export function AppChat() {
                 );
               })}
             </div>
-            <div className="bottom-2 w-full flex items-center">
-              <div className="relative flex w-full gap-1 items-center">
+            <div className="bottom-2 flex w-full items-center">
+              <div className="relative flex w-full items-center gap-1">
                 {isEmojisOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
@@ -228,7 +228,7 @@ export function AppChat() {
 
                 <input
                   placeholder="Type something..."
-                  className="size-full h-10 flex resize-none rounded-md bg-gray-main text-sm px-2 text-white placeholder:text-foreground"
+                  className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
                   value={inputContent}
                   onChange={(e) => handleInputChange(e.target.value)}
                   onKeyDown={handleKeyDown}

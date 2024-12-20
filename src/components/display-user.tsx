@@ -37,6 +37,8 @@ const DisplayUser = ({
   extra?: React.ReactNode;
   borderColor?: "gold-main" | "gray-800";
 }) => {
+  if (!user) return null;
+
   return (
     <div
       className={twMerge(

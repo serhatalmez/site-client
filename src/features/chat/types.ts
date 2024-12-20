@@ -21,6 +21,7 @@ type IChatMessage = {
   type: EMessageType;
   room: EChatRoom;
   createdAt: string;
+  user?: IMinUser;
 } & (
   | {
       type: EMessageType.USER;

@@ -46,7 +46,7 @@ const RouletteInfoModal = () => {
       <div className="mx-auto w-full space-y-4 p-3">
         {/* Description & Features */}
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-gray-t">
+          <p className="text-gray-t text-sm leading-relaxed">
             {gameInfo.description}
           </p>
 
@@ -71,7 +71,7 @@ const RouletteInfoModal = () => {
               key={index}
               className="rounded-md border border-gray-secondary bg-dark-secondary p-2 text-center"
             >
-              <p className="mb-1 text-sm text-gray-t">{mult.name}</p>
+              <p className="text-gray-t mb-1 text-sm">{mult.name}</p>
               <p className="text-l text-gold-main">{mult.value}</p>
             </div>
           ))}
@@ -87,7 +87,7 @@ const RouletteInfoModal = () => {
                 className="group flex cursor-pointer items-start gap-2"
               >
                 <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
-                <p className="text-sm text-gray-t transition-colors duration-200 group-hover:text-white-b">
+                <p className="text-gray-t text-sm transition-colors duration-200 group-hover:text-white-b">
                   {rule}
                 </p>
               </div>

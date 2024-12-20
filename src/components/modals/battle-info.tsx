@@ -25,10 +25,10 @@ const BattleInfoModal = () => {
 
   const CopyableField = ({ text, label }: { text: string; label: string }) => (
     <div className="group flex items-center justify-between gap-2">
-      <p className="break-all text-sm text-gray-t">{text}</p>
+      <p className="text-gray-t break-all text-sm">{text}</p>
       <button
         onClick={() => handleCopy(text, label)}
-        className="flex items-center justify-center rounded-md p-1 text-gray-t hover:text-white-b"
+        className="text-gray-t flex items-center justify-center rounded-md p-1 hover:text-white-b"
       >
         {copiedField === label ? (
           <Check className="size-4" />
@@ -88,11 +88,11 @@ const BattleInfoModal = () => {
           </h4>
           <div className="space-y-3">
             <div className="group">
-              <p className="text-xs text-gray-t">Server Seed</p>
+              <p className="text-gray-t text-xs">Server Seed</p>
               <CopyableField text={data?.serverSeed ?? ""} label="serverSeed" />
             </div>
             <div className="group">
-              <p className="text-xs text-gray-t">Public Seed</p>
+              <p className="text-gray-t text-xs">Public Seed</p>
               <CopyableField
                 text={data?.publicSeed ?? "Waiting for starting game..."}
                 label="publicSeed"

@@ -67,7 +67,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
           className="flex w-20 flex-col items-center justify-center rounded-lg border border-gray-secondary bg-dark-secondary p-3"
         >
           <span className="text-2xl font-bold text-white">{value}</span>
-          <span className="text-sm text-gray-t">{label}</span>
+          <span className="text-gray-t text-sm">{label}</span>
         </div>
       ))}
     </div>
@@ -104,7 +104,7 @@ const Event = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] bg-gray-05 text-white"
+        className="bg-gray-05 !max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] text-white"
         isOpen={isOpen}
         onClose={closeModal}
         showHeader={true}
@@ -135,7 +135,7 @@ const Event = () => {
               <h2 className="mb-2 text-3xl font-bold text-white">
                 {eventData?.title || "Lorem ipsum dolor sit amet"}
               </h2>
-              <p className="text-lg leading-relaxed text-gray-t">
+              <p className="text-gray-t text-lg leading-relaxed">
                 {eventData?.description ||
                   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod."}
               </p>

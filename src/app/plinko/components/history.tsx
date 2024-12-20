@@ -15,13 +15,13 @@ const History = () => {
 
   return (
     <div className="relative flex size-full flex-col gap-2.5 overflow-visible transition-all duration-500">
-      <div className="absolute inset-x-0 flex justify-center -top-2">
+      <div className="absolute inset-x-0 -top-2 flex justify-center">
         <Image
           src="/assets/v2/xmas/snow_mid_plinko_history.webp"
           alt="snow"
           width={145}
           height={100}
-          className="z-50 pointer-events-none"
+          className="pointer-events-none z-50"
         />
       </div>
       {history.map((round, index) => {
@@ -41,7 +41,7 @@ const History = () => {
                 <p>{round.multiplier.toFixed(2)}</p>
               </div>
             </div>
-            <div className="flex items-center justify-end w-full gap-1">
+            <div className="flex w-full items-center justify-end gap-1">
               <div className="text-gold-main">{round.amount.toFixed(2)}</div>
               <Icons.Coin />
             </div>

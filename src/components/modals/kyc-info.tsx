@@ -69,7 +69,7 @@ const KYCInfo = () => {
             <div className="text-xs font-normal text-white">
               Why do we need this information?
             </div>
-            <div className="text-xs font-normal text-gray-t">
+            <div className="text-gray-t text-xs font-normal">
               We need this information to verify your identity and to ensure
               that you are eligible to use our services.
             </div>

@@ -28,6 +28,13 @@ export const useSocket = <T>({
     handlerRef.current = handler;
   }, [handler]);
 
+  // Ensure socket is connected only once
+  useEffect(() => {
+    if (!socket.connected) {
+      socket.connect();
+    }
+  }, []);
+
   // Setup socket event listener
   useEffect(() => {
     if (!enabled) return;
@@ -36,11 +43,6 @@ export const useSocket = <T>({
     const stableHandler = (data: T) => {
       handlerRef.current(data);
     };
-
-    // Connect if not connected
-    if (!socket.connected) {
-      socket.connect();
-    }
 
     // Add event listener
     socket.on(event, stableHandler);
@@ -55,7 +57,7 @@ export const useSocket = <T>({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [event, enabled, ...dependencies, handlerRef.current]);
+  }, [event, enabled, ...dependencies]);
 
   // Return functions to manually emit events and manage connection
   return {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { useServerTime } from "@/features/app/hooks/useServerTime";
@@ -12,6 +12,7 @@ import {
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import { getBattleWithId } from "@/features/battles/domain";
+import { useBattlesStore } from "@/features/battles/store";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
@@ -23,7 +24,7 @@ import { Game } from "./game";
 
 const ANIMATION_CONSTANTS = {
   SPIN_DURATION: 10000,
-  ADDITIONAL_SPIN_DURATION: 20000,
+  GOLDENSPIN_DURATION: 20000,
 } as const;
 
 interface BattleProps {
@@ -45,35 +46,75 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   });
 
   const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
-  const isEnded = battle?.state === "ended";
 
   const totalRounds = useMemo(() => {
     if (!battle) return 0;
-
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
-  // calculate current round based on server time and battle start time
+  const [timeElapsed, setTimeElapsed] = useState(0);
+  const [isEnded, setIsEnded] = useState(false);
+  const [localCurrentRound, setLocalCurrentRound] = useState(0);
 
-  const currentRound = useMemo(() => {
-    if (!battle) return 0;
-    if (!battle.timestampCreatedAt) return totalRounds;
+  const setCurrentRound = useBattlesStore((state) => state.setCurrentRound);
 
-    const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
+  useEffect(() => {
+    if (!battle?.timestampCreatedAt) {
+      setTimeElapsed(0);
+      setIsEnded(true);
+      setLocalCurrentRound(totalRounds);
+      return;
+    }
 
-    if (elapsedTime < 0) return 0;
+    const updateRound = () => {
+      const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
 
-    return Math.min(
-      Math.floor(
-        elapsedTime / (ANIMATION_CONSTANTS.SPIN_DURATION * totalRounds),
-      ),
-      totalRounds,
-    );
-  }, [battle, getServerTime, totalRounds]);
+      const isGoldenSpin =
+        battle.isGoldenSpin &&
+        battle.users.some((user) =>
+          user.drops.some((dropId) => {
+            const currentCase = battle.cases[localCurrentRound];
+            const foundItem = currentCase.skins.find(
+              (item) => item.id === dropId,
+            );
+            return (
+              foundItem && foundItem.price > (currentCase.price || 1200) * 3
+            );
+          }),
+        );
+
+      const currentSpinDuration = isGoldenSpin
+        ? ANIMATION_CONSTANTS.GOLDENSPIN_DURATION
+        : ANIMATION_CONSTANTS.SPIN_DURATION;
+
+      const roundStartTime =
+        Math.floor(elapsedTime / currentSpinDuration) * currentSpinDuration;
+
+      setTimeElapsed(elapsedTime - roundStartTime);
+
+      setIsEnded(elapsedTime >= currentSpinDuration * totalRounds);
+
+      const roundNumber = Math.floor(elapsedTime / currentSpinDuration);
+      setLocalCurrentRound(Math.min(roundNumber, totalRounds - 1));
+      setCurrentRound(Math.min(roundNumber, totalRounds - 1));
+    };
+
+    updateRound();
+    const intervalId = setInterval(updateRound, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [
+    battle?.timestampCreatedAt,
+    getServerTime,
+    totalRounds,
+    battle,
+    localCurrentRound,
+  ]);
 
   const currentCase = useMemo(() => {
-    return battle?.cases[currentRound - 1] || null;
-  }, [battle?.cases, currentRound]);
+    if (isEnded) return null;
+    return battle?.cases[localCurrentRound] || null;
+  }, [battle?.cases, localCurrentRound, isEnded]);
 
   const filledDrops = useMemo(() => {
     if (!battle) return null;
@@ -121,11 +162,11 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
       return userDrops.reduce((total, drop, index) => {
         const isDropCountable =
-          index - 1 < (isEnded ? userDrops.length : currentRound);
+          index - 1 < (isEnded ? userDrops.length : localCurrentRound);
         return isDropCountable ? total + drop.price : total;
       }, 0);
     },
-    [battle, currentRound, filledDrops, isEnded],
+    [battle, localCurrentRound, filledDrops, isEnded],
   );
 
   // Socket connection for real-time updates
@@ -189,7 +230,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         <BattleHeader
           battle={battle}
           isEnded={isEnded}
-          currentRound={currentRound}
+          currentRound={localCurrentRound}
           totalRounds={totalRounds}
           currentCase={currentCase}
         />
@@ -202,11 +243,12 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         currentCase={currentCase}
         drops={filledDrops || []}
         battle={battle}
-        currentRound={currentRound}
+        currentRound={localCurrentRound}
         amountWon={2}
         tieBreaker={false}
         tieTeamsIndexes={battle.tieTeamsIndexes}
         winningTeam={battle.winningTeam}
+        timeElapsed={timeElapsed}
       />
 
       <div className={twMerge("grid w-full gap-4", getGridColumns())}>
@@ -216,7 +258,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
             user={user}
             drops={filledDrops?.[user.seat] || []}
             totalRounds={totalRounds}
-            currentRound={currentRound}
+            currentRound={localCurrentRound}
             isEnded={isEnded}
             seat={user.seat}
             amountWon={calculateAmountWon(user.id)}

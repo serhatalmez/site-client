@@ -66,7 +66,7 @@ const PlinkoInfoModal = () => {
       <div className="space-y-2 p-4">
         {/* Description & Features */}
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-gray-t">
+          <p className="text-gray-t text-sm leading-relaxed">
             {gameInfo.description}
           </p>
 
@@ -94,7 +94,7 @@ const PlinkoInfoModal = () => {
               <p className="mb-1 text-sm font-bold text-gold-main">
                 {card.name}
               </p>
-              <p className="mb-2 text-xs text-gray-t">{card.description}</p>
+              <p className="text-gray-t mb-2 text-xs">{card.description}</p>
             </div>
           ))}
         </div>
@@ -108,7 +108,7 @@ const PlinkoInfoModal = () => {
             {gameInfo.rules.map((rule, index) => (
               <div key={index} className="group flex items-start gap-2">
                 <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200" />
-                <p className="text-sm text-gray-t transition-colors duration-200">
+                <p className="text-gray-t text-sm transition-colors duration-200">
                   {rule}
                 </p>
               </div>

@@ -1,16 +1,17 @@
 "use client";
 
-import { useMemo, useState, useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { useCallback, useMemo, useState } from "react";
 
-import { CasesHeader } from "./components/case-header";
 import { LoadingWrapper } from "@/components/loading-wrapper";
-import { CreationCase } from "../battles/create/components/creation-case";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
-import { ICase } from "@/features/battles/types";
+import type { ICase } from "@/features/battles/types";
+
+import { CreationCase } from "../battles/create/components/creation-case";
+import { CasesHeader } from "./components/case-header";
 
 // Constants
 const ANIMATION_CONFIG = {

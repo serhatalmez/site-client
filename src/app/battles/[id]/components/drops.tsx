@@ -33,8 +33,7 @@ const Drops: React.FC<DropsProps> = ({
     if (!user || !drops) return 0;
 
     return drops.reduce((total, drop, index) => {
-      const isDropCountable =
-        index - 1 < (isEnded ? drops.length : currentRound);
+      const isDropCountable = index < (isEnded ? drops.length : currentRound);
       return isDropCountable ? total + drop.price : total;
     }, 0);
   }, [currentRound, drops, isEnded, user]);
@@ -42,7 +41,7 @@ const Drops: React.FC<DropsProps> = ({
   // Generate array of items to display
   const displayItems = useMemo(() => {
     return Array.from({ length: totalRounds }, (_, index) => {
-      const isItemVisible = index < (isEnded ? drops.length : currentRound + 1);
+      const isItemVisible = index < (isEnded ? drops.length : currentRound);
       return isItemVisible ? drops[index] : undefined;
     });
   }, [totalRounds, currentRound, isEnded, drops]);

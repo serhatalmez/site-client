@@ -8,6 +8,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
+import { useBattlesStore } from "@/features/battles/store";
 import type {
   IBattleUser,
   ICase,
@@ -102,12 +103,12 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
-  const currentRound = useMemo(() => {
-    return battle?.users[0].drops.length || 0;
-  }, [battle?.users]);
+  const currentRound = useBattlesStore(
+    useShallow((state) => state.currentRound),
+  );
 
   const currentCase = useMemo(() => {
-    return battle?.cases[currentRound - 1] as ICase;
+    return battle?.cases[currentRound] as ICase;
   }, [battle?.cases, currentRound]);
 
   const isPreparing = state === "PREPARING";
@@ -117,20 +118,19 @@ const Spinner: React.FC<SpinnerProps> = ({
   const isEnded = state === "ENDED";
   const isRunning = state === "RUNNING";
 
-  const winningItemIndex = user?.drops?.[currentRound - 1];
-
   const winningItem = useMemo(() => {
-    if (!winningItemIndex) return null;
-    if (!currentCase?.skins) return null;
+    if (!currentCase?.skins || currentRound < 0) return null;
 
     return (
-      currentCase.skins.find((skin) => skin.id === winningItemIndex) || null
+      currentCase.skins.find(
+        (skin) => skin.id === user?.drops?.[currentRound],
+      ) || null
     );
-  }, [currentCase?.skins, winningItemIndex]);
+  }, [currentCase?.skins, currentRound]);
 
   // Memoized items generation
   const generatedItems = useMemo(() => {
-    if (currentRound === -1) return [];
+    if (currentRound < 0) return [];
     if (!user) return [];
     if (!winningItem) return [];
 

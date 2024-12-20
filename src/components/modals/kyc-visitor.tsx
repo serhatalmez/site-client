@@ -42,7 +42,7 @@ const Visitor = () => {
       >
         {checked && <CheckIcon className="size-icon fill-black" />}
       </Checkbox>
-      <label className="text-xs font-normal leading-4 text-gray-t">
+      <label className="text-gray-t text-xs font-normal leading-4">
         {label}
       </label>
     </div>
@@ -67,7 +67,7 @@ const Visitor = () => {
         }
       >
         <div className="flex size-full flex-col px-3">
-          <div className="pb-4 text-xs font-normal text-gray-t">
+          <div className="text-gray-t pb-4 text-xs font-normal">
             To continue using CSGOLD, take a moment to read and familiarize your
             self with ours Terms of Service and Privacy Policy.
           </div>
