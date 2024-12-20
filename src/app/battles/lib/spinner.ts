@@ -64,7 +64,6 @@ const generateItems = ({
   currentCase,
   isGoldenSpinEnabled = false,
 }: GenerateItemsConfig): ICaseSkin[] => {
-
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.WINNING_TILE) {

@@ -12,7 +12,7 @@ import Avatar from "./avatar";
 interface SpinnerUserDetailsProps {
   user?: IBattleUser;
   seat: number;
-  totalWon?: number;
+  amountWon?: number;
   playerMode?: EBattlePlayerMode;
 }
 
@@ -20,7 +20,7 @@ export const SpinnerUserDetails = ({
   user,
   seat,
   playerMode,
-  totalWon,
+  amountWon,
 }: SpinnerUserDetailsProps) => {
   if (!playerMode) return null;
 
@@ -35,7 +35,7 @@ export const SpinnerUserDetails = ({
       <Avatar
         user={user}
         seat={seat}
-        totalWon={totalWon}
+        totalWon={amountWon}
         reverse={BattlePlayerIsOnRight[playerMode][seat]}
       />
     </div>

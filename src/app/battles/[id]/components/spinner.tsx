@@ -100,6 +100,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   const [lastSoundTime, setLastSoundTime] = useState(0);
   const controls = useAnimationControls();
   const [highlightItem, setHighlightItem] = useState(false);
+  const [isGoldenSpin, setIsGoldenSpin] = useState(false);
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
@@ -233,6 +234,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   useEffect(() => {
     if (!winningItem) return;
     if (!currentCase) return;
+    setIsGoldenSpin(false);
 
     const runSpinnerAnimation = async () => {
       setHighlightItem(false);
@@ -278,6 +280,50 @@ const Spinner: React.FC<SpinnerProps> = ({
       }
 
       playSound(SOUND_KEYS.GOLD_SPIN);
+
+      if (winningItem && winningItem.price >= currentCase.price! * 1) {
+        const runGoldenSpinnerAnimation = async () => {
+          setIsGoldenSpin(true);
+          setHighlightItem(false);
+          x.set(CONSTANTS.INITIAL_X);
+
+          const seed = generateSeed(
+            battle?.id || "",
+            currentCase.id.toString(),
+            currentRound,
+            seat,
+          );
+          const rng = seedrandom(seed);
+          const totalDistance = calculateTotalDistance(rng);
+
+          await controls.start(
+            {
+              x: -totalDistance,
+            },
+            {
+              duration: 9,
+              ease: [0.2, 0.8, 0.36, 1],
+            },
+          );
+          await controls.start(
+            {
+              x: -((172 + CONSTANTS.GAP) * CONSTANTS.WINNING_TILE + 86),
+            },
+            {
+              duration: 0.2,
+              ease: "easeIn",
+            },
+          );
+
+          controls.stop();
+          setHighlightItem(true);
+        };
+
+        setTimeout(() => {
+          runGoldenSpinnerAnimation();
+        }, 2000);
+      } else {
+      }
     };
 
     runSpinnerAnimation();
@@ -294,6 +340,15 @@ const Spinner: React.FC<SpinnerProps> = ({
     playSound,
   ]);
 
+  const totalWinnings = useMemo(() => {
+    if (!user || !drops) return 0;
+
+    return drops.reduce((total, drop, index) => {
+      const isDropCountable = index < (isEnded ? drops.length : currentRound);
+      return isDropCountable ? total + drop.price : total;
+    }, 0);
+  }, [currentRound, drops, isEnded, user]);
+
   return (
     <div
       className={twMerge(
@@ -304,7 +359,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       {type === "BATTLE" && (
         <SpinnerUserDetails
           user={user}
-          totalWon={totalWon}
+          amountWon={totalWinnings}
           seat={seat}
           playerMode={battle?.playerMode}
         />
@@ -321,20 +376,35 @@ const Spinner: React.FC<SpinnerProps> = ({
             animate={controls}
             style={{ x }}
           >
-            {generatedItems?.map((item, index) => (
-              <SpinnerItem
-                key={`${item.id}-${index}`}
-                item={item}
-                index={index}
-                currentTile={currentTile}
-                highlightItem={highlightItem}
-                winningItem={winningItem}
-                winningTile={CONSTANTS.WINNING_TILE}
-                activateItems={CONSTANTS.ACTIVE_ITEMS}
-                currentCase={currentCase}
-                seat={seat}
-              />
-            ))}
+            {isGoldenSpin
+              ? generatedGoldenItems.map((item, index) => (
+                  <SpinnerItem
+                    key={`${item.id}-${index}`}
+                    item={item}
+                    index={index}
+                    currentTile={currentTile}
+                    highlightItem={highlightItem}
+                    winningItem={winningItem}
+                    winningTile={CONSTANTS.WINNING_TILE}
+                    activateItems={CONSTANTS.ACTIVE_ITEMS}
+                    currentCase={currentCase}
+                    seat={seat}
+                  />
+                ))
+              : generatedItems.map((item, index) => (
+                  <SpinnerItem
+                    key={`${item.id}-${index}`}
+                    item={item}
+                    index={index}
+                    currentTile={currentTile}
+                    highlightItem={highlightItem}
+                    winningItem={winningItem}
+                    winningTile={CONSTANTS.WINNING_TILE}
+                    activateItems={CONSTANTS.ACTIVE_ITEMS}
+                    currentCase={currentCase}
+                    seat={seat}
+                  />
+                ))}
           </motion.div>
         )}
         <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent" />

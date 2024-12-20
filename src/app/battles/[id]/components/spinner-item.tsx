@@ -35,6 +35,7 @@ export const SpinnerItem = ({
       className={twMerge(
         "w-[172px]",
         highlightItem &&
+          item.id === -1 &&
           index === winningTile &&
           "relative flex items-center justify-center",
       )}
