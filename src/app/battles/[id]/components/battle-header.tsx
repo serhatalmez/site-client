@@ -50,7 +50,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.INFO_BATTLE);
-  const state = States[battle.state as BattleState];
+  const state = isEnded ? States.FINISHED : States[battle.state as BattleState];
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);

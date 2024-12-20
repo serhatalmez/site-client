@@ -156,38 +156,6 @@ const generateGoldenItems = ({
 };
 
 /**
- * Handles the winning animation sequence including golden transitions
- */
-const handleWinningAnimation = async ({
-  winningItem,
-  currentCasePrice,
-  isGoldenSpinEnabled = false,
-  setTransitionGold,
-  playSound,
-}: WinningAnimationConfig): Promise<void> => {
-  // Regular win (non-golden or not qualifying for golden)
-  if (!isGoldenSpinEnabled || !(winningItem.price >= currentCasePrice * 3)) {
-    playSound(SOUND_KEYS.GOLD_BAG);
-    return;
-  }
-
-  // Golden spin sequence
-  setTransitionGold(true);
-  playSound(SOUND_KEYS.GOLD_SPIN);
-
-  // // Reset golden transition after animation
-  // setTimeout(() => {
-  //   setTransitionGold(false);
-  // }, ANIMATION_TIMING.GOLDEN_TRANSITION);
-
-  // // Show final winning item after golden spin
-  // setTimeout(() => {
-  //   setWinningItem(winningItem);
-  //   playSound(SOUND_KEYS.GOLD_BAG);
-  // }, ANIMATION_TIMING.GOLDEN_SPIN);
-};
-
-/**
  * Creates a debounced version of the sound playing function
  */
 const createDebouncedSound = (
@@ -240,5 +208,4 @@ export {
   type GenerateItemsConfig,
   GOLD_DUMMY_ITEM,
   handleSpinnerSounds,
-  handleWinningAnimation,
 };

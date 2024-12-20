@@ -5,12 +5,6 @@ interface GameOverlayProps {
   eosBlockId: number | null;
   currentRound: number;
   isEnded: boolean;
-  useRoundElapsedTime: {
-    timeUntilNextRound: number;
-    currentRoundDuration: number;
-    currentRoundElapsedTime: number;
-  };
-  countdown: number;
 }
 
 interface OverlayContainerProps {
@@ -38,10 +32,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({
   eosBlockId,
   currentRound,
   isEnded,
-  useRoundElapsedTime,
-  countdown,
 }) => {
-  // Show EOS block waiting state
   if (eosBlockId !== null && currentRound === -1 && !isEnded) {
     return (
       <OverlayContainer>
@@ -52,20 +43,20 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({
   }
 
   // Show countdown state
-  const showCountdown =
-    useRoundElapsedTime.timeUntilNextRound <=
-      useRoundElapsedTime.currentRoundDuration - 1000 &&
-    !isEnded &&
-    currentRound > 0;
+  // const showCountdown =
+  //   useRoundElapsedTime.timeUntilNextRound <=
+  //     useRoundElapsedTime.currentRoundDuration - 1000 &&
+  //   !isEnded &&
+  //   currentRound > 0;
 
-  if (showCountdown) {
-    return (
-      <OverlayContainer>
-        <span>Next round in:</span>
-        <span className="tabular-nums">{countdown.toFixed(2)}s</span>
-      </OverlayContainer>
-    );
-  }
+  // if (showCountdown) {
+  //   return (
+  //     <OverlayContainer>
+  //       <span>Next round in:</span>
+  //       <span className="tabular-nums">{countdown.toFixed(2)}s</span>
+  //     </OverlayContainer>
+  //   );
+  // }
 
   return null;
 };

@@ -240,7 +240,7 @@ const CaseSelector = () => {
 
         <div className="md:h-[500px relative mt-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden pl-4 max-md:grid-cols-2 max-md:gap-2 max-md:pl-0">
           {filteredCases.map((battleCase) => (
-            <CreationCase key={battleCase.id} content={battleCase} />
+            <CreationCase key={battleCase.id} content={battleCase} lightBg />
           ))}
         </div>
 

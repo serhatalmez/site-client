@@ -7,7 +7,7 @@ import type { IBattleUser } from "@/features/battles/types";
 interface GameEndStateProps {
   isEnded: boolean;
   user?: IBattleUser;
-  amountWon?: (id: string) => number | undefined;
+  amountWon?: number;
 }
 
 export const GameEndState = ({
@@ -17,8 +17,7 @@ export const GameEndState = ({
 }: GameEndStateProps) => {
   if (!isEnded || !user) return null;
 
-  const wonAmount = amountWon ? (amountWon(user.id) ?? 0) : 0;
-  const hasWon = wonAmount > 0;
+  const hasWon = amountWon > 0;
 
   return (
     <div
@@ -29,7 +28,7 @@ export const GameEndState = ({
     >
       <span className="flex items-center gap-1">
         <Icons.Coin />
-        <AnimatedNumber value={wonAmount} />
+        <AnimatedNumber value={amountWon} />
       </span>
       <span>{hasWon ? "Won" : "Lost"}</span>
     </div>

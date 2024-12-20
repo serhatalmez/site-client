@@ -15,7 +15,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
-const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
+const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
@@ -51,7 +51,10 @@ const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
   return (
     <div
       onClick={onClick}
-      className="z-5 relative flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition"
+      className={twMerge(
+        "z-5 relative flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition",
+        lightBg && "bg-gray-secondary border-dark-secondary",
+      )}
     >
       <Image
         src="/assets/v2/xmas/snow-center.webp"
@@ -107,7 +110,12 @@ const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
               Add Case
             </Button>
           ) : (
-            <div className="flex w-full items-center justify-between rounded-md border border-gray-b/50 bg-gray-secondary">
+            <div
+              className={twMerge(
+                "flex w-full items-center justify-between rounded-md border border-gray-b/50 bg-gray-secondary",
+                lightBg && "border-dark-secondary bg-dark-secondary",
+              )}
+            >
               <Button
                 variant="ghost"
                 size="sm-icon"
@@ -151,6 +159,7 @@ const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
 interface ICreationCaseProps {
   content: ICase;
   onClick?: () => void;
+  lightBg?: boolean;
 }
 
 export { CreationCase };
