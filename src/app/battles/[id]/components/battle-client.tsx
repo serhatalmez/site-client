@@ -1,11 +1,13 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { useServerTime } from "@/features/app/hooks/useServerTime";
 // Types and constants
+import type { EBattleMode } from "@/features/battles/constants";
 import {
   BATTLES_QUERY_KEYS,
   BattleSlots,
@@ -36,6 +38,7 @@ interface BattleProps {
 export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   const queryClient = useQueryClient();
   const getServerTime = useServerTime();
+  const router = useRouter();
 
   // Query hook for battle data
   const {
@@ -53,7 +56,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
-  const [timeElapsed, setTimeElapsed] = useState(0);
   const [isEnded, setIsEnded] = useState(false);
   const [localCurrentRound, setLocalCurrentRound] = useState(0);
 
@@ -110,7 +112,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
   useEffect(() => {
     if (!battle?.timestampCreatedAt) {
-      setTimeElapsed(0);
       setIsEnded(false);
       setLocalCurrentRound(-1);
       setCurrentRound(-1);
@@ -228,6 +229,19 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return columns[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   }, [battle?.playerMode]);
 
+  const createSameBattle = () => {
+    if (!battle) return;
+
+    useBattlesStore.setState({
+      selectedCases: battle.cases || [],
+      selectedVersus: battle.playerMode,
+      selectedMode: battle.mode as EBattleMode,
+      isGoldenSpin: battle.isGoldenSpin,
+    });
+
+    router.push(`/battles/create`);
+  };
+
   if (!battle) return null;
 
   return (
@@ -247,17 +261,11 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       </div>
 
       <Game
-        users={battle.users}
-        currentCase={currentCase}
         drops={filledDrops || []}
         battle={battle}
         currentRound={localCurrentRound}
-        amountWon={2}
-        tieBreaker={false}
-        tieTeamsIndexes={battle.tieTeamsIndexes}
-        winningTeam={battle.winningTeam}
-        timeElapsed={timeElapsed}
         isEnded={isEnded}
+        createSameBattle={createSameBattle}
       />
 
       <div className={twMerge("grid w-full gap-4", getGridColumns())}>

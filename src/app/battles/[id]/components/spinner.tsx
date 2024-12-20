@@ -257,18 +257,16 @@ const Spinner: React.FC<SpinnerProps> = ({
       );
 
       controls.stop();
-      // Regular win (non-golden or not qualifying for golden)
+
       if (
         !isGoldenSpinEnabled ||
-        !(winningItem.price >= currentCase.price! * 3)
+        !(winningItem.price >= currentCase.price! * 1)
       ) {
         playSound(SOUND_KEYS.GOLD_BAG);
         setHighlightItem(true);
         return;
       }
 
-      // Golden spin sequence
-      setTransitionGold(true);
       playSound(SOUND_KEYS.GOLD_SPIN);
     };
 
@@ -302,7 +300,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         />
       )}
 
-      <SpinnerSelector isRunning={isRunning} />
+      <SpinnerSelector isRunning={isRunning && !highlightItem} />
 
       <div className="mask-me relative flex size-full items-center">
         {user && !isEnded && (

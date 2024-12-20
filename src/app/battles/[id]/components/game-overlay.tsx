@@ -60,27 +60,3 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({
 
   return null;
 };
-
-// Optional HOC for overlay animations
-export const withOverlayAnimation = (
-  WrappedComponent: React.ComponentType<GameOverlayProps>,
-) => {
-  const WithOverlayAnimation: React.FC<GameOverlayProps> = (props) => {
-    const overlayClasses = twMerge(
-      "transition-all duration-300 ease-in-out",
-      props.isEnded ? "opacity-0" : "opacity-100",
-    );
-
-    return (
-      <div className={overlayClasses}>
-        <WrappedComponent {...props} />
-      </div>
-    );
-  };
-
-  WithOverlayAnimation.displayName = "WithOverlayAnimation";
-  return WithOverlayAnimation;
-};
-
-// Export animated version if needed
-export const AnimatedGameOverlay = withOverlayAnimation(GameOverlay);

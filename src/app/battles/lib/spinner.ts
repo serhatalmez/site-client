@@ -52,7 +52,7 @@ const shouldUseGoldItem = (
   isGoldenSpinEnabled?: boolean,
 ): boolean => {
   if (!isGoldenSpinEnabled) return false;
-  return item.price >= cratePrice * 3;
+  return item.price >= cratePrice * 1;
 };
 
 /**
@@ -67,6 +67,12 @@ const generateItems = ({
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.WINNING_TILE) {
+      console.log(
+        "winning item",
+        winningItem,
+        isGoldenSpinEnabled,
+        currentCase.price,
+      );
       if (isGoldenSpinEnabled && currentCase.price) {
         return shouldUseGoldItem(winningItem, currentCase.price)
           ? GOLD_DUMMY_ITEM
@@ -98,7 +104,6 @@ const generateItems = ({
       }
     }
 
-    // Fallback to first item if nothing was selected (shouldn't normally happen)
     return currentCase.skins[0];
   });
 };
@@ -115,7 +120,7 @@ const generateGoldenItems = ({
 
   // Filter items that qualify for golden spin
   const goldenItems = currentCase.skins.filter(
-    (item) => item.price >= currentCase.price! * 3,
+    (item) => item.price >= currentCase.price! * 1,
   );
 
   if (goldenItems.length === 0) return [];

@@ -144,8 +144,8 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               exit={{ opacity: 0, x: -40 }}
               className="flex items-center gap-2"
             >
-              <span className="-ml-4 flex flex-col">
-                <span className="text-sm text-white/60">
+              <span className="flex flex-row items-center gap-2">
+                <span className="text-sm text-foreground">
                   {currentCase.name}
                 </span>
                 <span className="flex items-center gap-1 text-white">
