@@ -101,7 +101,7 @@ module.exports = {
         "gold-card": "0px 5px 0px 0px #F6BC00",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
         "card-counter": "inset 0px 3px 0px #191B24",
-        "neutral": "0px 1px 4px rgba(0, 0, 0, 0.15)"
+        neutral: "0px 1px 4px rgba(0, 0, 0, 0.15)",
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
@@ -132,6 +132,8 @@ module.exports = {
           "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
         "fade-to-background":
           "linear-gradient(180deg, rgba(19, 20, 27, 0) 0%, #13141b 100%)",
+        "white-fade-to-background":
+          "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, #13141b 100%)",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
       },

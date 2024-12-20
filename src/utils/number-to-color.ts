@@ -14,7 +14,7 @@ const colorToClassName = (color: "red" | "black" | "gold") => {
   if (color === "red")
     return "bg-white-card border border-[#bbbbbb] shadow-red-card";
   if (color === "black")
-    return "bg-dark-card border border-[#20232C] shadow-black-card";
+    return "bg-dark-card border border-[#2f3441] shadow-black-card";
   if (color === "gold")
     return "bg-gold-card border border-[#FEDF78] shadow-gold-card";
   return "";
