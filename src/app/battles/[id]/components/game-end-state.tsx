@@ -13,7 +13,7 @@ interface GameEndStateProps {
 export const GameEndState = ({
   isEnded,
   user,
-  amountWon,
+  amountWon = 0,
 }: GameEndStateProps) => {
   if (!isEnded || !user) return null;
 

@@ -196,7 +196,7 @@ const RewardsLoggedOut = () => {
               <div className="flex flex-col">
                 <div className="font-semibold text-white"> Bonuses</div>
                 <div className="text-sm text-white/50">
-                  Claim the industry's highest percentage bonuses, with our
+                  Claim the industry&apos;s highest percentage bonuses, with our
                   market-leading rates that increase even further as you
                   progress through higher membership tiers on CSGOLD.
                 </div>

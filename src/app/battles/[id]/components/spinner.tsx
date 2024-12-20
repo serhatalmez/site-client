@@ -109,7 +109,13 @@ const Spinner: React.FC<SpinnerProps> = ({
   );
 
   const currentCase = useMemo(() => {
-    return battle?.cases[currentRound] as ICase;
+    if (!battle?.cases) return null;
+
+    const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
+      return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+    }, []);
+    
+    return flatCases[currentRound] || null;
   }, [battle?.cases, currentRound]);
 
   const totalWon = useMemo(() => {
@@ -131,7 +137,6 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const winningItem = useMemo(() => {
     if (!currentCase?.skins || currentRound < 0) return null;
-
     return (
       currentCase.skins.find(
         (skin) => skin.id === user?.drops?.[currentRound],
