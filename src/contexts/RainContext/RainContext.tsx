@@ -1,15 +1,9 @@
 "use client";
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import React, { createContext, useCallback, useContext, useState } from "react";
 
-import { socket } from "@/config/socket";
 import type { IRain, IRainContext } from "@/contexts/RainContext/types";
 import { joinRain, tipRain } from "@/features/rain/domain";
+import { useSocket } from "@/hooks/useSocket";
 
 const RainContext = createContext<IRainContext | null>(null);
 
@@ -21,16 +15,14 @@ const RainContextProvider = ({ children }: { children: React.ReactNode }) => {
     entries: [],
   });
 
-  useEffect(() => {
-    const handleNewRain = (rainUpdate: IRain) => {
-      setRain(rainUpdate);
-    };
+  const handleNewRain = (rainUpdate: IRain) => {
+    setRain(rainUpdate);
+  };
 
-    socket.on("chat:rain:update", handleNewRain);
-    return () => {
-      socket.off("chat:rain:update", handleNewRain);
-    };
-  }, [socket]);
+  useSocket({
+    event: "chat:rain:update",
+    handler: handleNewRain,
+  });
 
   const onJoinRain = useCallback(() => {
     joinRain();

@@ -4,12 +4,12 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { socket } from "@/config/socket";
 import {
   type INotification,
   type INotificationContextProps,
 } from "@/contexts/NotificationContext/types";
 import { getPaginatedNotifications } from "@/features/notification/domain";
+import { useSocket } from "@/hooks/useSocket";
 
 const NotificationContext = createContext<INotificationContextProps | null>(
   null,
@@ -53,20 +53,17 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
     fetchNotifications();
   }, [page]);
 
-  useEffect(() => {
-    const handleNewNotification = (notification: INotification) => {
-      setNotifications((prevNotifications) => [
-        ...prevNotifications,
-        notification,
-      ]);
-    };
+  const handleNewNotification = (notification: INotification) => {
+    setNotifications((prevNotifications) => [
+      ...prevNotifications,
+      notification,
+    ]);
+  };
 
-    socket.on("user:notify:newNotification", handleNewNotification);
-
-    return () => {
-      socket.off("user:notify:newNotification", handleNewNotification);
-    };
-  }, [socket]);
+  useSocket({
+    event: "user:notify:newNotification",
+    handler: handleNewNotification,
+  });
 
   return (
     <NotificationContext.Provider

@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { socket } from "@/config/socket";
 import type { ICoinflipContextProps } from "@/contexts/CoinflipContext/types";
 import { ECoinflipMode, ECoinflipSide } from "@/features/coinflip/constants";
 import {
@@ -17,6 +16,7 @@ import type {
   ICreateCoinflip,
   IJoinCoinflip,
 } from "@/features/coinflip/types";
+import { useSocket } from "@/hooks/useSocket";
 
 const CoinflipContext = createContext<ICoinflipContextProps | null>(null);
 
@@ -77,20 +77,21 @@ const CoinflipContextProvider = ({
     });
   };
 
-  useEffect(() => {
-    socket.on("game:coinflips:update", updateCoinflip);
+  useSocket({
+    event: "game:coinflips:update",
+    handler: updateCoinflip,
+  });
 
+  useSocket({
+    event: "game:coinflips:create",
+    handler: addCoinflip,
+  });
+
+  useEffect(() => {
     getActiveCoinflips().then((coinflips) => {
       setActiveCoinflips(coinflips);
     });
-
-    socket.on("game:coinflips:create", addCoinflip);
-
-    return () => {
-      socket.off("game:coinflips:update", updateCoinflip);
-      socket.off("game:coinflips:create", addCoinflip);
-    };
-  }, [socket]);
+  }, []);
 
   const placeBet = async () => {
     const response = await createCoinflipDomain({

@@ -13,6 +13,7 @@ const gameNameParse = {
   Plinko: ["while", "dropping", "%GAME%", "balls"],
   CASE_BATTLES: ["during", "%GAME%"],
   Cases: ["during", "opening", "%GAME%"],
+  Coinflip: ["while", "flipping", "%GAME%"],
 };
 
 const GameNameToType = ({ gameName }: { gameName: string }) => {

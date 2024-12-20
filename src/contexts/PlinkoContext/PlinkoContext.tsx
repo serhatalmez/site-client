@@ -19,6 +19,7 @@ import type {
   IRoundResponse,
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
+import { useSocket } from "@/hooks/useSocket";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 
 const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
@@ -93,59 +94,57 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  useEffect(() => {
-    const setup = () => {
-      if (isSiteLoading) {
-        return;
+  const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
+    const newHistory = plinkoRounds.filter((round) =>
+      round.isAnon
+        ? round.userId !== generateSha256Hash(me?.id ?? "")
+        : round.userId !== me?.id,
+    );
+
+    const placeholders: IRoundResponse[] = new Array(10 - newHistory.length)
+      .fill(null)
+      .map(() => ({
+        amount: 1,
+        avatar: "/assets/img/avatars/anonymous.jpg",
+        isAnon: false,
+        multiplier: 1,
+        position: 0,
+        rowCount: 0,
+        userId: Math.random().toString(),
+        displayName: "Anonymous",
+      }));
+
+    const filledEntries = [...newHistory, ...placeholders];
+
+    setHistory(filledEntries);
+  };
+
+  const handleEndRound = (plinkoRound: IRoundResponse) => {
+    if (
+      plinkoRound.isAnon
+        ? plinkoRound.userId !== generateSha256Hash(me?.id ?? "")
+        : plinkoRound.userId !== me?.id
+    ) {
+      if (socialBalls && rows === plinkoRound.rowCount) {
+        setSocialBallRound(plinkoRound);
+      } else {
+        updateHistory(plinkoRound);
       }
+    }
+  };
 
-      const handleLastRoundsInfo = (plinkoRounds: IRoundResponse[]) => {
-        const newHistory = plinkoRounds.filter((round) =>
-          round.isAnon
-            ? round.userId !== generateSha256Hash(me?.id ?? "")
-            : round.userId !== me?.id,
-        );
+  useSocket({
+    event: "game:plinko:endRound",
+    handler: handleEndRound,
+  });
 
-        const placeholders: IRoundResponse[] = new Array(10 - newHistory.length)
-          .fill(null)
-          .map(() => ({
-            amount: 1,
-            avatar: "/assets/img/avatars/anonymous.jpg",
-            isAnon: false,
-            multiplier: 1,
-            position: 0,
-            rowCount: 0,
-            userId: Math.random().toString(),
-            displayName: "Anonymous",
-          }));
+  useSocket({
+    event: "game:plinko:lastRoundsInfo",
+    handler: handleLastRoundsInfo,
+  });
 
-        const filledEntries = [...newHistory, ...placeholders];
-
-        setHistory(filledEntries);
-      };
-
-      const handleEndRound = (plinkoRound: IRoundResponse) => {
-        if (
-          plinkoRound.isAnon
-            ? plinkoRound.userId !== generateSha256Hash(me?.id ?? "")
-            : plinkoRound.userId !== me?.id
-        ) {
-          if (socialBalls && rows === plinkoRound.rowCount) {
-            setSocialBallRound(plinkoRound);
-          } else {
-            updateHistory(plinkoRound);
-          }
-        }
-      };
-
-      socket.emit("game:plinko:getLastRoundsInfo");
-
-      socket.on("game:plinko:lastRoundsInfo", handleLastRoundsInfo);
-      socket.on("game:plinko:endRound", handleEndRound);
-    };
-
-    setup();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    socket.emit("game:plinko:getLastRoundsInfo");
   }, [isSiteLoading, me, socialBalls, rows, socket]);
 
   return (

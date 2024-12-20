@@ -1,9 +1,9 @@
-import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { socket } from "@/config/socket";
 import { useAppStore } from "@/features/app/store";
 import type { INewBalance, INewXp } from "@/features/app/types";
+
+import { useSocket } from "./useSocket";
 
 export const useSocketListeners = () => {
   const { me, playSound } = useAppStore(
@@ -15,43 +15,41 @@ export const useSocketListeners = () => {
 
   const setState = useAppStore.setState;
 
-  useEffect(() => {
-    if (!socket || !me) return;
+  const handleNewBalance = (data: INewBalance) => {
+    setState((state) => ({
+      me: state.me
+        ? {
+            ...state.me,
+            wallet: {
+              ...state.me.wallet,
+              balance: data.balance,
+            },
+          }
+        : null,
+    }));
+  };
 
-    socket.on("user:notify:newBalance", (data: INewBalance) => {
-      setState((state) => ({
-        me: state.me
-          ? {
-              ...state.me,
-              wallet: {
-                ...state.me.wallet,
-                balance: data.balance,
-              },
-            }
-          : null,
-      }));
-    });
+  useSocket({
+    event: "user:notify:newBalance",
+    handler: handleNewBalance,
+  });
 
-    socket.on("user:notify:newXp", (data: INewXp) => {
-      setState((state) => {
-        if (!state.me) return { me: null };
-
-        return {
-          me: {
+  const handleNewXp = (data: INewXp) => {
+    setState((state) => ({
+      me: state.me
+        ? {
             ...state.me,
             xp: data.xp,
             currentLevel: data.currentLevel,
             nextLevel: data.nextLevel,
             levelProgress: data.levelProgress,
-          },
-        };
-      });
-    });
+          }
+        : null,
+    }));
+  };
 
-    // Cleanup
-    return () => {
-      socket.off("user:notify:newBalance");
-      socket.off("user:notify:newXp");
-    };
-  }, [me, setState, playSound]);
+  useSocket({
+    event: "user:notify:newXp",
+    handler: handleNewXp,
+  });
 };

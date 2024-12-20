@@ -24,6 +24,7 @@ import type {
   IRouletteRoundResponse,
   IRoundPreparation,
 } from "@/features/roulette/types";
+import { useSocket } from "@/hooks/useSocket";
 
 const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
@@ -154,21 +155,29 @@ const RouletteContextProvider = ({
     }, 8000);
   };
 
+  useSocket({
+    event: "game:roulette:lastRoundInfo",
+    handler: handleLastRoundInfo,
+  });
+
+  useSocket({
+    event: "game:roulette:preparation",
+    handler: handleRoundPreparation,
+  });
+
+  useSocket({
+    event: "game:roulette:pushBet",
+    handler: handlePushBet,
+  });
+
+  useSocket({
+    event: "game:roulette:endRound",
+    handler: handleEndRound,
+  });
+
   useEffect(() => {
-    socket.on("game:roulette:lastRoundInfo", handleLastRoundInfo);
-    socket.on("game:roulette:preparation", handleRoundPreparation);
-    socket.on("game:roulette:pushBet", handlePushBet);
-    socket.on("game:roulette:endRound", handleEndRound);
-
     socket.emit("game:roulette:getLastRoundInfo");
-
-    return () => {
-      socket.off("game:roulette:lastRoundInfo", handleLastRoundInfo);
-      socket.off("game:roulette:preparation", handleRoundPreparation);
-      socket.off("game:roulette:pushBet", handlePushBet);
-      socket.off("game:roulette:endRound", handleEndRound);
-    };
-  }, [handleLastRoundInfo, socket]);
+  }, []);
 
   const placeBet = (color: ERouletteColors) => {
     placeRouletteBet(betAmount, color);

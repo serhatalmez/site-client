@@ -14,6 +14,7 @@ import type { IChatMessage } from "@/features/chat/types";
 import { EChatRoom } from "@/features/chat/types";
 import { blockUser } from "@/features/user/domain";
 import { tipUser } from "@/features/wallet/domain";
+import { useSocket } from "@/hooks/useSocket";
 
 const ChatContext = createContext<IChatContextProps | null>(null);
 
@@ -25,25 +26,27 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const [inputContent, setInputContent] = useState("");
   const [onlineCount, setOnlineCount] = useState(0);
 
+  const handleNewMessage = (message: IChatMessage) => {
+    setMessages((prevMessages) => [...prevMessages, message]);
+  };
+
+  const handleOnlineCount = (count: number) => {
+    setOnlineCount(count);
+  };
+
+  useSocket({
+    event: "chat:newMessage",
+    handler: handleNewMessage,
+  });
+
+  useSocket({
+    event: "chat:onlineCount",
+    handler: handleOnlineCount,
+  });
+
   useEffect(() => {
-    const handleNewMessage = (message: IChatMessage) => {
-      setMessages((prevMessages) => [...prevMessages, message]);
-    };
-
-    const handleOnlineCount = (count: number) => {
-      setOnlineCount(count);
-    };
-
     socket.emit("chat:rain:getLastInfo");
     socket.emit("chat:onlineCount:getInfo");
-
-    socket.on("chat:newMessage", handleNewMessage);
-    socket.on("chat:onlineCount", handleOnlineCount);
-
-    return () => {
-      socket.off("chat:newMessage", handleNewMessage);
-      socket.off("chat:onlineCount", handleOnlineCount);
-    };
   }, []);
 
   useEffect(() => {
