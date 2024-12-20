@@ -35,7 +35,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
           {user?.displayName ? (
             <Image
               src={
-                user.avatar ? user.avatar : `/assets/v2/battle/bot-${seat}.webp`
+                user.avatar ? user.avatar : `/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
               className="size-10 rounded-md"
