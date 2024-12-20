@@ -11,7 +11,6 @@ import { getPriceColor } from "@/utils/price-to-color";
 
 const ASSETS = {
   RAKEBACK_CASE: "https://cdn.csgold.bet/assets/v2/rewards/rakecase.png",
-  CASE_IMAGE: "/assets/img/rewards/case-image.png",
   getRankCaseImage: (rank: string) =>
     `https://cdn.csgold.bet/assets/v2/rewards/${rank.toLowerCase()}.png`,
 };
@@ -36,31 +35,29 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
 const InspectRewardCard = () => {
   const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
 
-  if (!data || !data[EModalType.INSPECT_REWARD_CASE]) return null;
+  if (!data?.response?.data) return null;
 
   const getCaseImage = () => {
-    const rankData = data[EModalType.INSPECT_REWARD_CASE]?.rank;
+    const rankData = data?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
   };
 
   const getItems = () => {
-    const modalData = data[EModalType.INSPECT_REWARD_CASE];
-    if (!modalData?.response?.data) return [];
+    const responseData = data.response.data;
 
-    // Handle rank case
-    if (modalData.rank && modalData.response.data) {
-      if (modalData.response.data) {
-        const responseData = modalData.response.data;
-        responseData.items.forEach((item: ICaseSkin) => {
-          item.color = getPriceColor(item.price, responseData.items);
-        });
-      }
-      return modalData.response.data.items;
+    if (data.rank && responseData.items) {
+      const items = responseData.items;
+      items.forEach((item: ICaseSkin) => {
+        if (item && item.price !== null) {
+          item.color = getPriceColor(item.price, items);
+        }
+      });
+      return items.filter((item: { id: null }) => item && item.id !== null);
     }
 
-    const rakeCase = modalData.response.data.rakeCase as RakeCase;
+    const rakeCase = responseData.rakeCase;
     if (rakeCase?.items) {
-      rakeCase.items.forEach((item) => {
+      rakeCase.items.forEach((item: { color: string; price: number }) => {
         item.color = getPriceColor(item.price, rakeCase.items);
       });
       return rakeCase.items.map(formatRakeItem);
@@ -71,39 +68,37 @@ const InspectRewardCard = () => {
 
   return (
     <Modal
-      className="md:animate-popup fixed left-1/2 top-1/2 z-50 w-full max-w-[1028px] -translate-x-1/2 -translate-y-1/2"
+      className="md:h-[70vh] md:w-full md:max-w-xl"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
     >
-      <div className="rewards-container">
-        <div className="relative flex h-60 w-full items-center justify-center overflow-hidden">
+      <div className="relative flex h-full flex-col">
+        <div className="relative flex h-40 w-full shrink-0 items-center justify-center overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
           <div className="pointer-events-none absolute -left-8 top-0 size-[182%] bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
 
           <div className="z-20 flex flex-col items-center justify-center space-y-4">
             <h2 className="text-2xl font-bold text-white">
-              {data[EModalType.INSPECT_REWARD_CASE]?.rank
-                ? data[EModalType.INSPECT_REWARD_CASE].rank
-                    .charAt(0)
-                    .toUpperCase() +
-                  data[EModalType.INSPECT_REWARD_CASE].rank.slice(1)
+              {data?.rank
+                ? data.rank.charAt(0).toUpperCase() + data.rank.slice(1)
                 : "Rakeback Case"}
             </h2>
             <Image
               src={getCaseImage()}
-              alt="Rakeback Case"
-              width={200}
-              height={150}
+              alt="Case"
+              width={160}
+              height={120}
+              priority
             />
           </div>
         </div>
 
-        <span className="drops-info block pt-4 text-center text-gray-300">
+        <span className="block shrink-0 pt-2 text-center text-gray-300">
           You have a chance at unboxing one of the items listed below
         </span>
 
-        <div className="drops-holder grid w-full grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4 p-4">
+        <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4 overflow-y-auto p-4">
           {getItems().map((item: ICaseSkin, index: number) => (
             <ItemCard key={`${item?.id}-${index}`} item={item} />
           ))}
@@ -111,7 +106,7 @@ const InspectRewardCard = () => {
       </div>
       <Button
         onClick={closeModal}
-        className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white"
+        className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
       >
         &times;
       </Button>
