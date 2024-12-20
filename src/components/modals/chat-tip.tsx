@@ -105,7 +105,7 @@ const ChatTipModal = () => {
               >
                 {isSearching ? (
                   <>
-                    <Icons.Search className="mr-2 size-4 text-gray-t" />
+                    <Icons.Search className="text-gray-t mr-2 size-4" />
                     <Input
                       value={searchQuery}
                       onChange={(e) => {
@@ -131,12 +131,12 @@ const ChatTipModal = () => {
                         <span className="text-sm font-normal text-white">
                           {selectedUser?.displayName}
                         </span>
-                        <span className="text-xs font-normal text-gray-t">
+                        <span className="text-gray-t text-xs font-normal">
                           {selectedUser?.steamId}
                         </span>
                       </div>
                     </div>
-                    <Icons.Search className="size-4 text-gray-t" />
+                    <Icons.Search className="text-gray-t size-4" />
                   </div>
                 )}
               </div>
@@ -159,7 +159,7 @@ const ChatTipModal = () => {
                         <span className="text-sm font-normal text-white">
                           {user.displayName}
                         </span>
-                        <span className="text-xs font-normal text-gray-t">
+                        <span className="text-gray-t text-xs font-normal">
                           {user.steamId}
                         </span>
                       </div>
@@ -195,7 +195,7 @@ const ChatTipModal = () => {
               >
                 {confirmed && <CheckIcon className="size-4 fill-black" />}
               </Checkbox>
-              <label className="cursor-pointer text-xs font-normal leading-4 text-gray-t">
+              <label className="text-gray-t cursor-pointer text-xs font-normal leading-4">
                 I confirm that I&apos;ve verified the SteamID of the recipient.
                 I understand that users can have similar names and profile
                 pictures.

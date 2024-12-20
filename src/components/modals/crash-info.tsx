@@ -44,7 +44,7 @@ const CrashInfoModal = () => {
       <div className="space-y-6 bg-dark-secondary p-6">
         {/* Description & Features */}
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-gray-t">
+          <p className="text-gray-t text-sm leading-relaxed">
             {gameInfo.description}
           </p>
 
@@ -71,7 +71,7 @@ const CrashInfoModal = () => {
             >
               <stat.icon className="mx-auto mb-2 size-5 text-gold-main" />
               <p className="text-sm font-medium text-white-b">{stat.title}</p>
-              <p className="text-xs text-gray-t">{stat.desc}</p>
+              <p className="text-gray-t text-xs">{stat.desc}</p>
             </div>
           ))}
         </div>
@@ -85,7 +85,7 @@ const CrashInfoModal = () => {
             {gameInfo.rules.map((rule, index) => (
               <div key={index} className="group flex items-start gap-2">
                 <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
-                <p className="text-sm text-gray-t transition-colors duration-200 group-hover:text-white-b">
+                <p className="text-gray-t text-sm transition-colors duration-200 group-hover:text-white-b">
                   {rule}
                 </p>
               </div>

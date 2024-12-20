@@ -189,7 +189,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
                 onChange={handleInputChange}
                 inputMode="decimal"
                 placeholder="Enter tip amount"
-                className="bg-gray-light/50 w-full rounded-md p-2"
+                className="w-full rounded-md bg-gray-light/50 p-2"
               />
             </div>
 

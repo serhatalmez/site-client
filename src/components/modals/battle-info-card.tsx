@@ -58,7 +58,7 @@ const CaseBattlesInfoModal = () => {
       <div className="space-y-4 p-4">
         {/* Description & Features */}
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-gray-t">
+          <p className="text-gray-t text-sm leading-relaxed">
             {gameInfo.description}
           </p>
 
@@ -86,7 +86,7 @@ const CaseBattlesInfoModal = () => {
               <p className="mb-1 text-sm font-bold text-gold-main">
                 {mode.name}
               </p>
-              <p className="mb-2 text-xs text-gray-t">{mode.description}</p>
+              <p className="text-gray-t mb-2 text-xs">{mode.description}</p>
               <p className="text-xs text-gold-main">{mode.formats}</p>
             </div>
           ))}
@@ -101,7 +101,7 @@ const CaseBattlesInfoModal = () => {
             {gameInfo.rules.map((rule, index) => (
               <div key={index} className="group flex items-start gap-2">
                 <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200" />
-                <p className="text-sm text-gray-t transition-colors duration-200">
+                <p className="text-gray-t text-sm transition-colors duration-200">
                   {rule}
                 </p>
               </div>

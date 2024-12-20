@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useCallback, memo } from "react";
-import { Icons } from "@/constants/icons";
+import { memo, useCallback, useEffect, useState } from "react";
+
 import {
   Select,
   SelectContent,
@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Icons } from "@/constants/icons";
 
 // Types
 interface CasesHeaderProps {
@@ -125,7 +126,7 @@ export const CasesHeader = ({
   }, [searchTerm, onSearchChange]);
 
   return (
-    <div className="flex flex-col lg:flex-row w-full  items-center gap-2">
+    <div className="flex w-full flex-col items-center  gap-2 lg:flex-row">
       <SearchInput onChange={handleSearchChange} />
       <div className="flex w-full gap-2">
         <PriceRangeSelect onChange={handlePriceSelect} />

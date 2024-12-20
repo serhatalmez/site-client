@@ -104,7 +104,7 @@ const SelfBan = () => {
             </Button>
 
             <div className="mt-4">
-              <p className="text-xs font-normal leading-3 text-gray-t">
+              <p className="text-gray-t text-xs font-normal leading-3">
                 Once confirmed, you will be unable to access your account until
                 the selected time period ends. This action cannot be undone.
               </p>

@@ -102,8 +102,8 @@ const Vault = () => {
                   variant="secondary"
                   className={`h-7 border p-3 text-xs font-normal ${
                     isDeposit
-                      ? "border-gold-main bg-gray-05 text-gold-main"
-                      : "border-gray-main bg-gray-05 text-gray-t"
+                      ? "bg-gray-05 border-gold-main text-gold-main"
+                      : "bg-gray-05 text-gray-t border-gray-main"
                   }`}
                   onClick={() => handleModeToggle("deposit")}
                 >
@@ -114,8 +114,8 @@ const Vault = () => {
                   variant="secondary"
                   className={`h-7 border p-3 text-xs font-normal ${
                     !isDeposit
-                      ? "border-gold-main bg-gray-05 text-white"
-                      : "border-gray-main bg-gray-05 text-gray-t"
+                      ? "bg-gray-05 border-gold-main text-white"
+                      : "bg-gray-05 text-gray-t border-gray-main"
                   }`}
                   onClick={() => handleModeToggle("withdraw")}
                 >
@@ -132,7 +132,7 @@ const Vault = () => {
             <div className="flex w-full flex-col gap-2">
               {isDeposit && (
                 <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
-                  <span className="text-xs font-normal text-gray-t">
+                  <span className="text-gray-t text-xs font-normal">
                     Account balance
                   </span>
                   <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ const Vault = () => {
 
               {!isDeposit && (
                 <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
-                  <span className="text-xs font-normal text-gray-t">
+                  <span className="text-gray-t text-xs font-normal">
                     Vault balance
                   </span>
                   <div className="flex items-center gap-2">
@@ -172,7 +172,7 @@ const Vault = () => {
                 />
                 <Button
                   variant="ghost"
-                  className="h-7 border border-gray-secondary bg-dark-secondary p-3 text-xs font-normal text-gray-t"
+                  className="text-gray-t h-7 border border-gray-secondary bg-dark-secondary p-3 text-xs font-normal"
                   onClick={handleMaxClick}
                 >
                   Max
@@ -199,7 +199,7 @@ const Vault = () => {
                 <span className="text-xs font-normal text-white opacity-50">
                   Lock Vault
                 </span>
-                <span className="text-xs font-normal text-gray-t">
+                <span className="text-gray-t text-xs font-normal">
                   30 Days Max
                 </span>
               </div>
@@ -237,7 +237,7 @@ const Vault = () => {
                   </Button>
                 </div>
               )}
-              <p className="mt-6 text-xs font-normal leading-3 text-gray-t">
+              <p className="text-gray-t mt-6 text-xs font-normal leading-3">
                 Your vault will be locked until the selected time period ends.
                 You won&apos;t be able to withdraw your funds.
                 {isLocked() && (

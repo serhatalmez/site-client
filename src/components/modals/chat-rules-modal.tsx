@@ -59,7 +59,7 @@ const ChatRulesModal = () => {
       <div className="space-y-4 p-4">
         {/* Description & Features */}
         <div className="space-y-2">
-          <p className="text-sm leading-relaxed text-gray-t">
+          <p className="text-gray-t text-sm leading-relaxed">
             {chatInfo.description}
           </p>
 
@@ -87,7 +87,7 @@ const ChatRulesModal = () => {
               <p className="mb-1 text-sm font-bold text-gold-main">
                 {category.name}
               </p>
-              <p className="mb-2 text-xs text-gray-t">{category.description}</p>
+              <p className="text-gray-t mb-2 text-xs">{category.description}</p>
               <p className="text-xs text-white-b">{category.guidelines}</p>
             </div>
           ))}
@@ -102,7 +102,7 @@ const ChatRulesModal = () => {
             {chatInfo.rules.map((rule, index) => (
               <div key={index} className="group flex items-start gap-2">
                 <div className="mt-2 size-1.5 cursor-pointer rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
-                <p className="text-sm text-gray-t transition-colors duration-200 group-hover:text-white-b">
+                <p className="text-gray-t text-sm transition-colors duration-200 group-hover:text-white-b">
                   {rule}
                 </p>
               </div>

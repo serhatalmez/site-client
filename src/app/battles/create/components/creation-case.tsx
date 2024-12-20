@@ -4,6 +4,7 @@
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
-import { twMerge } from "tailwind-merge";
 
 const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
@@ -51,14 +51,14 @@ const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
   return (
     <div
       onClick={onClick}
-      className="relative z-5 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition"
+      className="z-5 relative flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition"
     >
       <Image
         src="/assets/v2/xmas/snow-center.webp"
         alt="snow"
         width={140}
         height={17}
-        className="pointer-events-none absolute -top-2 left-1/2 z-5 -translate-x-1/2"
+        className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
       />
       <div
         className="relative mt-2.5 flex size-[300px] cursor-pointer items-center justify-center transition-all  hover:scale-105"
@@ -84,7 +84,7 @@ const CreationCase = ({ content, onClick }: ICreationCaseProps) => {
           onClick ? "pb-4" : "",
         )}
       >
-        <span className=" text-white text-sm">{content.name}</span>
+        <span className=" text-sm text-white">{content.name}</span>
         <span className="flex items-center justify-center gap-1.5 font-bold text-white">
           <Icons.Coin className="size-4" />
 

@@ -87,10 +87,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         ? ANIMATION_CONSTANTS.GOLDENSPIN_DURATION
         : ANIMATION_CONSTANTS.SPIN_DURATION;
 
-      console.log("Elapsed Time:", elapsedTime);
-      console.log("Current Spin Duration:", currentSpinDuration);
-      console.log("Total Rounds:", totalRounds);
-
       const roundStartTime =
         Math.floor(elapsedTime / currentSpinDuration) * currentSpinDuration;
 
