@@ -30,6 +30,13 @@ const nextConfig = {
       "steamcdn-a.akamaihd.net",
     ],
     loader: "default",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.csgold.bet",
+        pathname: "/assets/**",
+      },
+    ],
   },
   rewrites: async () => {
     return [
