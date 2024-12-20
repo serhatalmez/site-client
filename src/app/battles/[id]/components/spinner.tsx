@@ -17,7 +17,7 @@ import type {
 } from "@/features/battles/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 
-import { generateItems } from "../../lib/spinner";
+import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
 import SoloCasePrompt from "./solo-case-prompt";
@@ -97,7 +97,6 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   const [currentTile, setCurrentTile] = useState(0);
-  const [transitionGold, setTransitionGold] = useState(false);
   const [lastSoundTime, setLastSoundTime] = useState(0);
   const controls = useAnimationControls();
   const [highlightItem, setHighlightItem] = useState(false);
@@ -114,7 +113,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
       return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
     }, []);
-    
+
     return flatCases[currentRound] || null;
   }, [battle?.cases, currentRound]);
 
@@ -137,6 +136,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const winningItem = useMemo(() => {
     if (!currentCase?.skins || currentRound < 0) return null;
+
     return (
       currentCase.skins.find(
         (skin) => skin.id === user?.drops?.[currentRound],
@@ -146,13 +146,15 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   // Memoized items generation
   const generatedItems = useMemo(() => {
+    if (!currentCase) return [];
+
     if (currentRound < 0) return [];
     if (!user) return [];
     if (!winningItem) return [];
 
     const seed = generateSeed(
       battle?.id || "",
-      currentCase.id.toString(),
+      currentCase?.id.toString(),
       currentRound,
       seat,
       isSolo,
@@ -175,21 +177,23 @@ const Spinner: React.FC<SpinnerProps> = ({
     winningItem,
   ]);
 
-  // Memoized golden items generation
-  // // const generatedGoldenItems = useMemo(() => {
-  // //   if (!currentCrate) return false;
-  // //   if (!user) return false;
-  // //   if (!winning_item) return false;
+  const generatedGoldenItems = useMemo(() => {
+    if (!currentCase) return [];
 
-  // //   const seed = generateSeed(
-  // //     battleId,
-  // //     currentCrate.id.toString(),
-  // //     currentRound,
-  // //     seat,
-  // //     isSolo,
-  // //   );
-  // //   return generateGoldenItems({ seed, winning_item, currentCrate });
-  // // }, [battleId, currentCrate, currentRound, seat, user, winning_item, isSolo]);
+    if (currentRound < 0) return [];
+    if (!user) return [];
+    if (!winningItem) return [];
+
+    const seed = generateSeed(
+      battle?.id || "",
+      currentCase?.id.toString(),
+      currentRound,
+      seat,
+      isSolo,
+    );
+
+    return generateGoldenItems({ seed, winningItem, currentCase });
+  }, [battle?.id, currentCase, currentRound, seat, user, winningItem, isSolo]);
 
   // Throttled sound playing
   const throttledPlaySound = useCallback(
@@ -228,6 +232,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Run spin animation
   useEffect(() => {
     if (!winningItem) return;
+    if (!currentCase) return;
 
     const runSpinnerAnimation = async () => {
       setHighlightItem(false);
@@ -308,7 +313,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       <SpinnerSelector isRunning={isRunning && !highlightItem} />
 
       <div className="mask-me relative flex size-full items-center">
-        {user && !isEnded && (
+        {user && !isEnded && currentCase && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
             onUpdate={handleUpdate}
@@ -326,7 +331,6 @@ const Spinner: React.FC<SpinnerProps> = ({
                 winningItem={winningItem}
                 winningTile={CONSTANTS.WINNING_TILE}
                 activateItems={CONSTANTS.ACTIVE_ITEMS}
-                transitionGold={transitionGold}
                 currentCase={currentCase}
                 seat={seat}
               />
@@ -353,7 +357,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         />
       )}
 
-      {isSolo && (isPreparing || isEnded) && (
+      {isSolo && (isPreparing || isEnded) && currentCase && (
         <SoloCasePrompt
           imageUrl={currentCase.imageUrl}
           name={currentCase.name}

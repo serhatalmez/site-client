@@ -5,19 +5,18 @@ interface GoldenSpinItemProps {
   index: number;
   winningTile: number;
   currentTile: number;
-  transitionGold: boolean;
   activateItems: number;
+  highlightItem: boolean;
 }
 
 export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   index,
   winningTile,
   currentTile,
-  transitionGold,
   activateItems,
+  highlightItem,
 }) => {
-  const isWinningTransition =
-    index === winningTile && currentTile === index && transitionGold;
+  const isWinningTransition = highlightItem && index === winningTile;
   const isActive = currentTile === index && index > activateItems;
 
   if (isWinningTransition) {

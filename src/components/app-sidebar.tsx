@@ -29,10 +29,12 @@ import { useModal } from "@/hooks/useModal";
 import { EventCard } from "./event-card";
 import IntercomWrapper from "./intercom-wrapper";
 import { BigWin } from "./modals/big-win";
+import { BlockModal } from "./modals/BlockModal";
 import { KYC } from "./modals/kyc";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
+import { TipModal } from "./modals/TipModal";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
 
@@ -138,6 +140,8 @@ export function AppSidebar() {
       <KYC /> {/* Add the KYC modal here */}
       <BigWin /> {/* Add the BigWin modal here */}
       <OtherProfile /> {/* Add the OtherProfile modal here */}
+      <TipModal /> {/* Add the TipModal modal here */}
+      <BlockModal /> {/* Add the BlockModal modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"

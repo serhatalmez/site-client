@@ -12,7 +12,6 @@ interface SpinnerItemProps {
   currentTile: number;
   winningItem: ICaseSkin | null;
   winningTile: number;
-  transitionGold: boolean;
   activateItems: number;
   currentCase: ICase;
   highlightItem: boolean;
@@ -25,7 +24,6 @@ export const SpinnerItem = ({
   currentTile,
   winningItem,
   winningTile,
-  transitionGold,
   activateItems,
   currentCase,
   highlightItem,
@@ -36,7 +34,7 @@ export const SpinnerItem = ({
       key={`spinner-item-${index}-${seat}`}
       className={twMerge(
         "w-[172px]",
-        transitionGold &&
+        highlightItem &&
           index === winningTile &&
           "relative flex items-center justify-center",
       )}
@@ -46,8 +44,8 @@ export const SpinnerItem = ({
           index={index}
           winningTile={winningTile}
           currentTile={currentTile}
-          transitionGold={transitionGold}
           activateItems={activateItems}
+          highlightItem={highlightItem}
         />
       ) : (
         <SpinItem

@@ -21,7 +21,6 @@ interface BattleHeaderProps {
   isEnded: boolean;
   currentRound: number;
   totalRounds: number | null;
-  currentCase: ICase | null;
 }
 
 type BattleState = "PREPARING" | "FINISHED" | "PLAYING";
@@ -46,11 +45,16 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   isEnded,
   currentRound,
   totalRounds,
-  currentCase,
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.INFO_BATTLE);
   const state = isEnded ? States.FINISHED : States[battle.state as BattleState];
+
+  const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
+    return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+  }, []);
+
+  const currentCase = flatCases[currentRound];
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -84,7 +88,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </div>
 
           <Cases
-            cases={battle?.cases as ICase[]}
+            cases={battle.cases}
             currentRound={currentRound}
             selector={false}
           />
