@@ -59,7 +59,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between gap-4 bg-dark-secondary p-4">
+    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md bg-dark-secondary p-4">
       <div className="flex w-full justify-between">
         <div className="left relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">

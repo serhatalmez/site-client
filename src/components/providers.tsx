@@ -14,7 +14,6 @@ export default function Providers({ children }: { children: ReactNode }) {
         defaultOptions: {
           queries: {
             refetchOnWindowFocus: false,
-            refetchOnMount: false,
             refetchOnReconnect: false,
             retry: false,
           },

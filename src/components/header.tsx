@@ -303,7 +303,7 @@ const Header = () => {
                       </div>
                     </Button>
                     {readCount > 0 && (
-                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-foreground bg-gray-secondary p-1 text-xs font-thin text-foreground text-white">
+                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-foreground bg-gray-secondary p-1 text-[10px] font-thin text-white">
                         {readCount > 0
                           ? readCount > 99
                             ? "99+"

@@ -164,7 +164,7 @@ const BetContainer = () => {
                           value={calculateColorTotalAmount(color)}
                         />
                       </span>
-                      <Icons.Coin className="size-8" />
+                      <Icons.Coin className="size-4" />
                     </div>
                   </div>
 
@@ -226,7 +226,7 @@ const BetContainer = () => {
                       value={calculateColorTotalAmount(color)}
                     />
                   </span>
-                  <Icons.Coin />
+                  <Icons.Coin className="size-4" />
                 </div>
               </div>
 

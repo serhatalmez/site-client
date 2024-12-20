@@ -27,7 +27,7 @@ const ColorCounter = memo(
 
     return (
       <>
-        <div className="bold flex items-center justify-center gap-1 rounded-md border border-gray-secondary bg-gray-main px-3 py-2 shadow-card-counter">
+        <div className="bold flex items-center justify-center gap-1 rounded-md bg-gray-secondary px-3 py-2 shadow-inner-sm">
           <span className="text-sm font-medium text-foreground">{count}</span>
           <Image
             width={12}
@@ -70,7 +70,7 @@ HistorySection.displayName = "HistorySection";
 
 const ColorCounters = memo(
   ({ counts }: { counts: Record<ERouletteColors, number> }) => (
-    <div className="flex items-center justify-center gap-4 rounded-md border-none bg-transparent px-3.5 py-1.5">
+    <div className="flex items-center justify-center gap-2 rounded-md border-none bg-transparent px-3.5 py-1.5">
       {Object.values(ERouletteColors).map((color, index) => (
         <ColorCounter
           key={`count-${color}`}

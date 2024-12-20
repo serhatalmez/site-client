@@ -1,9 +1,8 @@
 "use client";
 
-import type { AnimationPlaybackControls } from "framer-motion";
-import { motion, useAnimate, useSpring } from "framer-motion";
+import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -113,14 +112,10 @@ const Game = () => {
 
   const [scope, animate] = useAnimate();
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
-  const x = useSpring(0, { damping: 20, stiffness: 100 });
-  const animationRef = useRef<AnimationPlaybackControls | null>(null);
+  const x = useMotionValue(0);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const spin = async (roll: number) => {
-    if (animationRef.current) {
-      animationRef.current.stop();
-    }
-
     const resultIndex = spinnerIndexes.indexOf(roll);
     const distance = 75 * TILE_SIZE + resultIndex * TILE_SIZE + TILE_SIZE / 2;
     const elapsedTime = (getServerTime() - startingAt) / 1000;
@@ -132,17 +127,11 @@ const Game = () => {
 
     const remainingDuration = Math.max(DURATION - elapsedTime, 0);
 
-    if (remainingDuration < 1) {
-      x.set(-distance);
-
-      return;
-    }
+    x.set(initialX);
 
     setShowSelector(true);
 
-    x.set(Math.min(initialX, -distance));
-
-    animationRef.current = animate(
+    await animate(
       scope.current,
       {
         x: -distance + randomOffset,
@@ -153,18 +142,16 @@ const Game = () => {
       },
     );
 
-    animationRef.current.play();
-
-    // await animate
-    //   scope.current,
-    //   {
-    //     x: -distance,
-    //   },
-    //   {
-    //     duration: 0.3,
-    //     ease: [0, 0, 0.28, 1],
-    //   },
-    // );
+    await animate(
+      scope.current,
+      {
+        x: -distance,
+      },
+      {
+        duration: 0.3,
+        ease: [0, 0, 0.28, 1],
+      },
+    );
 
     setHighlightedTile(roll);
     setShowSelector(false);
@@ -173,34 +160,10 @@ const Game = () => {
       setHighlightedTile(null);
     }, HIGHLIGHT_DURATION);
 
-    return () => clearTimeout(timeoutId);
-  };
-
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (!document.hidden && round.result) {
-        spin(round.result);
-      } else if (document.hidden && animationRef.current) {
-        animationRef.current?.stop();
-      }
-    };
-
-    const handleFocus = () => {
-      if (round.result) {
-        spin(round.result);
-      }
-    };
-
-    // Add event listeners
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("focus", handleFocus);
-
-    // Cleanup
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("focus", handleFocus);
+      clearTimeout(timeoutId);
     };
-  }, [round.result]);
+  };
 
   useEffect(() => {
     if (round.result !== null && round.result !== undefined) {
@@ -210,15 +173,15 @@ const Game = () => {
   }, [round.result]);
 
   useEffect(() => {
-    if (round.state === "PREPARATION") {
-      const offset =
-        15 * TILE_SIZE +
-        spinnerIndexes.indexOf(history[0]) * TILE_SIZE +
-        TILE_SIZE / 2;
+    const offset =
+      15 * TILE_SIZE +
+      spinnerIndexes.indexOf(history[0]) * TILE_SIZE +
+      TILE_SIZE / 2;
 
+    if (round.state === "PREPARATION") {
       x.set(-offset);
     }
-  }, [history, round.state, spinnerIndexes, x]);
+  }, [history[0]]);
 
   return (
     <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
@@ -246,7 +209,7 @@ const Game = () => {
       <div className="absolute inset-y-0 -right-2 w-2/5 -scale-x-100 bg-roulette-gradient" /> */}
       <div
         className={twMerge(
-          "z-100 absolute top-1/2 left-1/2 h-[135px] w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-main opacity-1ransition-all duration-300 drop-shadow-lg",
+          "z-100 absolute top-1/2 left-1/2 h-[135px] w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-main opacity-1 ransition-all duration-300 drop-shadow-lg",
         )}
       />
     </div>
