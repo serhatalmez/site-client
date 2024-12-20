@@ -1,24 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/features/modal/types";
+import { tipUser } from "@/features/wallet/domain";
+import { useModal } from "@/hooks/useModal";
 
-interface TipModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSubmit: (amount: number) => void;
-  userName?: string;
-}
-
-const TipModal: React.FC<TipModalProps> = ({
-  isOpen,
-  onClose,
-  onSubmit,
-  userName,
-}) => {
+const TipModal = () => {
+  const { isOpen, closeModal, data } = useModal(EModalType.TIP_USER);
   const [tipAmount, setTipAmount] = useState<number>(0);
+  const [userName, setUserName] = useState<string>("");
+  const [userId, setUserId] = useState<string>("");
+  const onSubmit = (amount: number) => {
+    tipUser(amount, userId).then((res) => {
+      if (res) {
+        if (res.status === 200) {
+          toast.success(`Successfully tipped ${userName}`);
+          closeModal();
+        } else {
+          toast.error(res.data.message);
+        }
+      }
+    });
+  };
 
   const handleSubmit = () => {
     if (tipAmount > 0) {
@@ -27,10 +34,17 @@ const TipModal: React.FC<TipModalProps> = ({
     }
   };
 
+  useEffect(() => {
+    if (data) {
+      setUserName(data.userName);
+      setUserId(data.userId);
+    }
+  }, [data]);
+
   return (
     <Modal
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={closeModal}
       title={`Tip: ${userName}`}
       className="!max-w-[512px]"
     >

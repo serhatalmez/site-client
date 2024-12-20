@@ -6,10 +6,7 @@ import { ChatUserWon } from "@/components/chat/app-chat-user-won";
 import { ChatRainMessage } from "@/components/chat/app-rain-message";
 import { MessageContent } from "@/components/chat/MessageContent";
 import { SystemMessage } from "@/components/chat/SystemMessage";
-import { UserOptions } from "@/components/chat/UserOptions";
 import DisplayUser from "@/components/display-user";
-import { TipModal } from "@/components/modals/TipModal";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
@@ -23,8 +20,6 @@ interface ChatMessageProps {
 const ChatMessage: React.FC<ChatMessageProps> = React.memo(
   ({ message, currentUserId }) => {
     const [isExpanded, setIsExpanded] = useState(false);
-    const [isTipOpen, setIsTipOpen] = useState<boolean>(false);
-    const { onTipUser } = useChatContext();
     const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
     const isCurrentUser = useMemo(
@@ -41,25 +36,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
         setIsExpanded((prev) => !prev);
       },
       [isCurrentUser],
-    );
-
-    const handleOptionClick = useCallback((option: string) => {
-      switch (option) {
-        case "Tip":
-          setIsTipOpen(true);
-          break;
-      }
-      setIsExpanded(false);
-    }, []);
-
-    const handleTipSubmit = useCallback(
-      (amount: number) => {
-        if (message.type === EMessageType.USER) {
-          onTipUser(amount, message.user.id);
-          setIsTipOpen(false);
-        }
-      },
-      [message.type, message.user?.id, onTipUser],
     );
 
     const messageClassNames = twMerge(
@@ -97,24 +73,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
           </div>
 
           <MessageContent message={message} />
-
-          {message.type === EMessageType.USER && (
-            <UserOptions
-              isExpanded={isExpanded}
-              onOptionClick={handleOptionClick}
-            />
-          )}
-
-          <TipModal
-            isOpen={isTipOpen}
-            onClose={() => setIsTipOpen(false)}
-            onSubmit={handleTipSubmit}
-            userName={
-              message.type === EMessageType.USER
-                ? message.user?.displayName
-                : undefined
-            }
-          />
 
           <SystemMessage message={message} />
 

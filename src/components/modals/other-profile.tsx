@@ -31,11 +31,13 @@ export interface IProfileUser {
 }
 
 const OtherProfile = () => {
-  const { isOpen, closeModal, data } = useModal(EModalType.OTHER_PROFILE);
+  const otherProfileModal = useModal(EModalType.OTHER_PROFILE);
+  const tipModal = useModal(EModalType.TIP_USER);
+  const blockModal = useModal(EModalType.BLOCK_USER);
   const [isLoading, setIsLoading] = useState(true);
   const [profile, setProfile] = useState<IProfileUser>();
   useEffect(() => {
-    if (!data) return;
+    if (!otherProfileModal.data) return;
     const fetchProfile = async (userId: string) => {
       setIsLoading(true);
       try {
@@ -46,21 +48,38 @@ const OtherProfile = () => {
       }
     };
 
-    fetchProfile(data.userId);
-  }, [data]);
+    fetchProfile(otherProfileModal.data.userId);
+  }, [otherProfileModal.data]);
+
+  const handleTip = () => {
+    otherProfileModal.closeModal();
+    tipModal.openModal({ userName: profile?.displayName, userId: profile?.id });
+  };
+
+  const handleBlock = () => {
+    otherProfileModal.closeModal();
+    blockModal.openModal({
+      userName: profile?.displayName,
+      userId: profile?.id,
+    });
+  };
 
   return (
     <Modal
       className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-gray-secondary bg-dark-secondary"
-      isOpen={isOpen}
-      onClose={closeModal}
+      isOpen={otherProfileModal.isOpen}
+      onClose={otherProfileModal.closeModal}
       showHeader={false}
       title="Other Profile"
     >
       {isLoading && !profile ? (
         <div className="flex size-full h-64 items-center justify-center">
           <div className="absolute right-2 top-2 z-10">
-            <Button variant="ghost" size="sm-icon" onClick={closeModal}>
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={otherProfileModal.closeModal}
+            >
               <XIcon className="size-6" />
             </Button>
           </div>
@@ -69,7 +88,11 @@ const OtherProfile = () => {
       ) : (
         <div className="flex size-full flex-col">
           <div className="absolute right-2 top-2 z-10">
-            <Button variant="ghost" size="sm-icon" onClick={closeModal}>
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={otherProfileModal.closeModal}
+            >
               <XIcon className="size-6" />
             </Button>
           </div>
@@ -102,10 +125,20 @@ const OtherProfile = () => {
                   useRank={true}
                   className="h-8"
                 />
-                <Button variant={"secondary"} size={"sm-icon"} className="h-8">
+                <Button
+                  variant={"secondary"}
+                  size={"sm-icon"}
+                  className="h-8"
+                  onClick={handleTip}
+                >
                   <Icons.TipRain />
                 </Button>
-                <Button variant={"secondary"} size={"sm-icon"} className="h-8">
+                <Button
+                  variant={"secondary"}
+                  size={"sm-icon"}
+                  className="h-8"
+                  onClick={handleBlock}
+                >
                   <Icons.Block />
                 </Button>
               </div>
