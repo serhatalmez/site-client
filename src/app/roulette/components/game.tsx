@@ -202,7 +202,7 @@ const Game = () => {
   );
 
   return (
-    <div className="relative mt-2 h-[142px] w-full overflow-hidden whitespace-nowrap">
+    <div className="relative mt-9 h-[142px] w-full overflow-hidden whitespace-nowrap">
       <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner">
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"

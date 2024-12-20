@@ -82,6 +82,8 @@ module.exports = {
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
           "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
+        "counter":
+          "0px 5px 7.4px -2px rgba(0, 0, 0, 0.1), inset 0px 1.5px 0px #191B24",
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         chat: "-5px 0px 10px 0px rgba(0, 0, 0, 0.1)",
         inner: "inset 0 qx 2px 5.9px 0px #00000080",

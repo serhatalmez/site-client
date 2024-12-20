@@ -66,17 +66,28 @@ const BetContainer = () => {
   const getTextColorForColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
-        return "text-black/50";
+        return "text-[#302100]";
       case ERouletteColors.RED:
-        return "text-black/50";
+        return "text-black";
       case ERouletteColors.BLACK:
-        return "text-white/50";
+        return "text-white";
+    }
+  };
+
+  const getMultiplierColor = (color: ERouletteColors) => {
+    switch (color) {
+      case ERouletteColors.GOLD:
+        return "text-[#302100]";
+      case ERouletteColors.RED:
+        return "text-black";
+      case ERouletteColors.BLACK:
+        return "text-foreground";
     }
   };
 
   return (
     <div className="mt-16 flex flex-col gap-3 max-md:mt-3">
-      <div className="grid grid-cols-3 gap-8 max-md:justify-between max-md:gap-4">
+      <div className="grid grid-cols-3 gap-24 max-md:justify-between max-md:gap-4">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 
@@ -88,7 +99,7 @@ const BetContainer = () => {
               <Button
                 onClick={() => placeBet(color)}
                 className={twMerge(
-                  "relative z-0 flex h-[60px] w-full items-center justify-between rounded-md px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full",
+                  "relative z-0 flex h-[60px] w-full items-center justify-between rounded-[4px] px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full",
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold",
                   ),
@@ -124,15 +135,20 @@ const BetContainer = () => {
                       alt={`${color} icon`}
                       className="max-md:mb-1"
                     />
-                    <span className={getTextColorForColor(color)}>
+                    <span
+                      className={twMerge(
+                        "text-sm",
+                        getTextColorForColor(color),
+                      )}
+                    >
                       Place Bet
                     </span>
                   </div>
 
                   <div
                     className={twMerge(
-                      "text-right text-base max-md:w-auto max-md:pr-0 max-md:text-center",
-                      getTextColorForColor(color),
+                      "text-right text-sm font-semibold max-md:w-auto max-md:pr-0 max-md:text-center",
+                      getMultiplierColor(color),
                     )}
                   >
                     Win x{rouletteColors[color].multiplier}
@@ -204,7 +220,7 @@ const BetContainer = () => {
 
           return (
             <div
-              className="mt-4 w-full rounded-md border border-gray-secondary bg-dark-secondary p-3"
+              className="mt-4 w-full rounded-[4px] border border-gray-secondary bg-dark-secondary p-3"
               key={`bets-container-${lowerColor}`}
             >
               <div
