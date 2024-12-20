@@ -45,7 +45,7 @@ const CoinflipCreate = () => {
       </div>
       <div className="mt-3 flex h-[141px] w-full justify-between rounded-xl border border-gray-secondary bg-dark-secondary p-3">
         <div
-          className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""} bg-gradient-to-b from-[#0A0A0A] to-dark-main`}
+          className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""} bg-gradient-to-b from-dark-main to-dark-secondary`}
           onClick={() => setSide(ECoinflipSide.YELLOW)}
         >
           <Image
@@ -59,7 +59,7 @@ const CoinflipCreate = () => {
 
         <div
           onClick={() => setSide(ECoinflipSide.WHITE)}
-          className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.WHITE ? "border border-white" : ""} bg-gradient-to-b from-[#0A0A0A] to-dark-main`}
+          className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.WHITE ? "border border-white" : ""} bg-gradient-to-b from-dark-main to-dark-secondary`}
         >
           <Image
             src="/assets/v2/coinflip/white_320.png"

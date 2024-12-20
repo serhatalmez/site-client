@@ -26,6 +26,7 @@ const DisplayUser = ({
   onClick,
   borderColor,
   extra,
+  truncateAt,
 }: {
   user: IShortUser;
   avatarOnly?: boolean;
@@ -36,6 +37,7 @@ const DisplayUser = ({
   onClick?: () => void;
   extra?: React.ReactNode;
   borderColor?: "gold-main" | "gray-800";
+  truncateAt?: number;
 }) => {
   if (!user) return null;
 
@@ -65,6 +67,7 @@ const DisplayUser = ({
             className={twMerge(
               "flex items-center min-w-0 gap-2 text-xs",
               type === "vertical" && "mt-3",
+              truncateAt && `max-w-[${truncateAt}px]`,
             )}
           >
             <span className="flex-1 truncate text-sm text-white">

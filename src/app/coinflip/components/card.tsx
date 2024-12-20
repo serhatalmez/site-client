@@ -1,20 +1,20 @@
 import "./card.css";
 
+import { motion } from "framer-motion";
+import { PlusIcon } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import DisplayBalance from "@/components/display-balance";
 import DisplayUser from "@/components/display-user";
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
-import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { SOUND_KEYS } from "@/features/sound/type";
-import { commafy } from "@/utils/commafy";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 const SPRITE_SHEETS = {
   GOLD_TO_WHITE: "/assets/v2/coinflip/gold_to_white_512.webp",
@@ -47,10 +47,16 @@ const UserCard = ({
   coinflip,
   side,
   user,
+  right,
+  updatePlay,
+  isEnded,
 }: {
   coinflip: ICoinflip;
   side: ECoinflipSide;
   user?: ICoinflip["users"][0];
+  right?: boolean;
+  updatePlay?: boolean;
+  isEnded?: boolean;
 }) => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { callBot, joinCoinflip } = useCoinflipContext();
@@ -72,18 +78,39 @@ const UserCard = ({
           joinCoinflip({ id: coinflip.id, side });
         }
       }}
-      className={`${isUserSide ? "" : "hover:cursor-pointer"} flex size-full max-h-[206px] max-w-[159px] flex-col items-center justify-center rounded-[11px] border border-gray-b ${isUserSide ? "bg-gradient-to-b from-[#0A0A0A] to-dark-main" : "bg-dark-secondary"}`}
+      className={`${isUserSide ? "" : "hover:cursor-pointer"} flex size-full max-h-[206px] max-w-[96px] flex-col items-center justify-center rounded-[11px]`}
     >
       {isUserSide ? (
-        <div className="relative flex w-full flex-col items-center justify-between px-8">
-          <div className="relative flex items-center justify-center">
+        <div className="relative flex h-[120px] w-full flex-col items-center justify-between">
+          <div className="relative flex max-w-[96px] items-center justify-center text-base font-semibold">
+            {coinflip.result === side && (updatePlay || isEnded) && (
+              <motion.div
+                initial={{ scale: 0.8, translateY: 10 }}
+                animate={{ scale: 1, translateY: 0 }}
+                transition={{ duration: 0.5 }}
+                className="absolute -top-6 z-50 flex items-center justify-center"
+              >
+                <Image
+                  src="/assets/v2/coinflip/crown.svg"
+                  width={48}
+                  height={48}
+                  alt="crown"
+                />
+              </motion.div>
+            )}
             <DisplayUser
               user={{ ...user, currentLevel: user.level }}
               type="vertical"
               levelSize="sm"
-              avatarSize={64}
+              avatarSize={72}
+              truncateAt={96}
             />
-            <div className="absolute bottom-7 left-1/2 size-5 -translate-x-1/2 rounded-full shadow-[0_-2px_5px_rgba(8,8,8,0.2)]">
+            <div
+              className={twMerge(
+                "absolute left-0 top-[28px] size-5 rounded-full shadow-[0_-2px_5px_rgba(8,8,8,0.2)]",
+                right && "left-auto -right-2",
+              )}
+            >
               <Image
                 src={`${user.side === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
                 width={20}
@@ -93,46 +120,36 @@ const UserCard = ({
               />
             </div>
           </div>
-
-          {/* <div className="relative mb-2">
-            <Image
-              src={user?.avatar}
-              width={64}
-              height={64}
-              alt="Avatar"
-              className={`rounded-full border ${user.side === ECoinflipSide.YELLOW ? "border-gold-main" : "border-white"}`}
-            />
-
-          </div> */}
-
-          {/* <div className="flex items-center w-full justify-evenly"> */}
-          {/* <span className="text-sm font-medium text-white capitalize">
-              {user.displayName.length > 7
-                ? `${user.displayName.slice(0, 7)}...`
-                : user.displayName}
-            </span> */}
-          {/* <LevelArea level={user.level.Level} size={"sm"} /> */}
-          {/* </div> */}
-          <div className="mt-1 flex w-full items-center justify-center rounded-[4px] border border-gray-b p-1">
-            <Icons.Coin className="size-4" />
-            <div className="leading-2 -mt-0.5 ml-2 flex items-center text-sm font-semibold text-gold-main">
-              {commafy(coinflip.joinCost)}
-            </div>
-          </div>
         </div>
       ) : isCreatedByMe ? (
-        <Button>Call Bot</Button>
-      ) : (
-        <>
-          <span className="text-xs font-bold uppercase text-white">Join</span>
-
-          <div className="mt-[10px] flex items-center rounded-[4px] border border-gray-b bg-gradient-to-b from-[#0A0A0A] to-dark-main p-1 ">
-            <Icons.Coin className="size-4" />
-            <div className="ml-2 text-sm font-semibold text-gold-main">
-              {commafy(coinflip.joinCost)}
-            </div>
+        // <Button>Call Bot</Button>
+        <div className="flex h-[120px] flex-col">
+          <div className="flex size-[72px] items-center justify-center rounded-md border border-foreground">
+            <PlusIcon size={32} className="text-foreground" />
           </div>
-        </>
+          <span className="mt-3 w-full text-center text-base font-medium text-foreground">
+            Call Bot
+          </span>
+        </div>
+      ) : (
+        // <>
+        //   <span className="text-xs font-bold text-white uppercase">Join</span>
+
+        //   {/* <div className="mt-[10px] flex items-center rounded-[4px] border border-gray-b p-1 ">
+        //     <Icons.Coin className="size-4" />
+        //     <div className="ml-2 text-sm font-semibold text-gold-main">
+        //       {commafy(coinflip.joinCost)}
+        //     </div>
+        //   </div> */}
+        // </>
+        <div className="flex h-[120px] flex-col">
+          <div className="flex size-[72px] items-center justify-center rounded-md border border-foreground">
+            <PlusIcon size={32} className="text-foreground" />
+          </div>
+          <span className="mt-3 w-full text-center text-base font-medium text-foreground">
+            Join
+          </span>
+        </div>
       )}
     </div>
   );
@@ -283,9 +300,9 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   }
 
   return (
-    <div className="relative flex h-[200px] justify-center">
+    <div className="relative flex h-[158px] justify-center">
       {/* <div className="absolute flex items-center justify-center bg-red-400 size-full rounded-xl"> */}
-      <div className="flex size-full flex-col items-center justify-center ">
+      <div className="flex size-full max-w-[356px] flex-col items-center justify-center">
         <div
           className={twMerge(
             "size-full",
@@ -295,8 +312,8 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
               `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-ended coinflip-card-wrapper-ended-white" : "coinflip-card-wrapper-ended"} !animate-none`,
           )}
         >
-          <div className="coinflip-card-content flex items-center justify-center text-xs">
-            <div className="relative flex size-full max-h-[500px] max-w-[402px] items-center justify-between rounded-xl bg-gradient-to-b from-dark-secondary to-dark-main p-[18px] shadow-md">
+          <div className="coinflip-card-content flex items-center justify-center text-xs ">
+            <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] shadow-md">
               {showSnow && (
                 <Image
                   src="/assets/v2/xmas/snow_top_sm.webp"
@@ -315,9 +332,21 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   coinflip={coinflip}
                   side={creatorUser.side}
                   user={creatorUser}
+                  updatePlay={updatePlay}
+                  isEnded={isEnded}
                 />
 
-                <div className="h-3/4 w-px bg-gray-light"></div>
+                <Image
+                  src="/assets/v2/coinflip/vs.webp"
+                  width={64}
+                  height={18}
+                  alt="vs"
+                  className="absolute left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                />
+
+                <div className="absolute -bottom-6 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
+                  <DisplayBalance balance={coinflip.joinCost} />
+                </div>
 
                 <UserCard
                   coinflip={coinflip}
@@ -327,6 +356,9 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                       : ECoinflipSide.YELLOW
                   }
                   user={otherUser}
+                  updatePlay={updatePlay}
+                  isEnded={isEnded}
+                  right
                 />
               </div>
 
@@ -343,7 +375,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                 <Image
                   src={`${coinflip.result === ECoinflipSide.YELLOW ? "/assets/v2/coinflip/gold_320.png" : "/assets/v2/coinflip/white_320.png"}`}
                   alt="white"
-                  className="absolute left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2"
+                  className="absolute left-1/2 top-[60px] z-50 -translate-x-1/2 -translate-y-1/2"
                   width={64}
                   height={64}
                 />
@@ -353,7 +385,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         </div>
       </div>
       {isPlaying && (
-        <div className="absolute left-1/2 top-1/2 z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+        <div className="absolute left-1/2 top-[60px] z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
           <SpriteSheetAnimation
             frameDuration={26}
             height={256}
