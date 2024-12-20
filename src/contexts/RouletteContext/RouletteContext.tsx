@@ -1,14 +1,7 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 
-import { socket } from "@/config/socket";
 import type {
   IRouletteBet,
   IRouletteContextProps,
@@ -175,9 +168,9 @@ const RouletteContextProvider = ({
     handler: handleEndRound,
   });
 
-  useEffect(() => {
-    socket.emit("game:roulette:getLastRoundInfo");
-  }, []);
+  useSocket({
+    emit: "game:roulette:getLastRoundInfo",
+  });
 
   const placeBet = (color: ERouletteColors) => {
     placeRouletteBet(betAmount, color);

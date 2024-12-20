@@ -3,8 +3,9 @@ import { useEffect, useRef } from "react";
 import { socket } from "@/config/socket";
 
 interface SocketConfig<T> {
-  event: string;
-  handler: (data: T) => void;
+  event?: string;
+  handler?: (data: T) => void;
+  emit?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   dependencies?: any[];
   enabled?: boolean;
@@ -17,6 +18,7 @@ interface SocketConfig<T> {
 export const useSocket = <T>({
   event,
   handler,
+  emit,
   dependencies = [],
   enabled = true,
 }: SocketConfig<T>) => {
@@ -39,9 +41,16 @@ export const useSocket = <T>({
   useEffect(() => {
     if (!enabled) return;
 
+    if (emit) {
+      socket.emit(emit);
+    }
+
+    if (!event) return;
+    if (!handlerRef.current) return;
+
     // Create stable callback that uses latest handler
     const stableHandler = (data: T) => {
-      handlerRef.current(data);
+      handlerRef.current?.(data);
     };
 
     // Add event listener

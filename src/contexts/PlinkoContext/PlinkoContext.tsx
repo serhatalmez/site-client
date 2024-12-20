@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { socket } from "@/config/socket";
 import type {
   IPlinkoContextProps,
   RowCount,
@@ -143,9 +142,9 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
     handler: handleLastRoundsInfo,
   });
 
-  useEffect(() => {
-    socket.emit("game:plinko:getLastRoundsInfo");
-  }, [isSiteLoading, me, socialBalls, rows, socket]);
+  useSocket({
+    emit: "game:plinko:getLastRoundsInfo",
+  });
 
   return (
     <PlinkoContext.Provider
