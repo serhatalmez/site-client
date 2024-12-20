@@ -26,7 +26,7 @@ export const SpinnerHighlight = ({
     if (!versus) return "spinner-highlight.webp";
 
     if (isEnded) {
-      return totalWon <= 0
+      return (totalWon ?? 1 <= 0)
         ? "spinner-highlight-lost.webp"
         : "spinner-highlight-ready.webp";
     }
