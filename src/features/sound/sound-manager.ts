@@ -3,7 +3,7 @@ import { Howl } from "howler";
 import type { SoundConfig } from "./type";
 import { SOUND_KEYS, SOUND_PATHS } from "./type";
 
-const Path = (path: string) => `https://cdn.csgold.bet/assets/sound/${path}`;
+const Path = (path: string) => `/assets/sound/${path}`;
 
 class SoundManager {
   private sounds: Map<string, Howl> = new Map();
