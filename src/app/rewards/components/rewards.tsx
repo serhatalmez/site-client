@@ -26,6 +26,8 @@ const Rewards = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const {
+    redeemRakeCaseForUser,
+    redeemRankCaseForUser,
     fetchRakeCaseForUser,
     fetchRankcaseForUser,
     fetchKeysForUser,
@@ -126,8 +128,9 @@ const Rewards = () => {
   }, [handlefetchRakeCaseForUser]);
 
   const handleViewRakeCase = async () => {
-    const response = await fetchRakeCaseForUser();
-    openRewardCaseModal.openModal({ response });
+    /* const response = await fetchRakeCaseForUser();
+    openRewardCaseModal.openModal({ response }); */
+    await redeemRakeCaseForUser();
   };
   const handleInspectRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
@@ -135,14 +138,15 @@ const Rewards = () => {
   };
 
   const handleViewRankCase = async () => {
-    if (!isLoadingRankData && currentRankCaseId) {
+    /* if (!isLoadingRankData && currentRankCaseId) {
       const response = await fetchRankcaseForUser(currentRankCaseId);
       openRewardCaseModal.openModal({
         response,
         rank: selectedRank,
         keys: currentRankKeys,
       });
-    }
+    } */
+    await redeemRankCaseForUser(currentRankCaseId ?? 0);
   };
 
   const handleInspectRankCase = async () => {
