@@ -24,7 +24,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       ref={containerRef}
       className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden"
     >
-      <div className="sticky top-0 z-[200] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
+      <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
         <KYCInfo />
         <Header />
       </div>

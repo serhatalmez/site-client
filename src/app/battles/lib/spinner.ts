@@ -67,12 +67,6 @@ const generateItems = ({
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.WINNING_TILE) {
-      console.log(
-        "winning item",
-        winningItem,
-        isGoldenSpinEnabled,
-        currentCase.price,
-      );
       if (isGoldenSpinEnabled && currentCase.price) {
         return shouldUseGoldItem(winningItem, currentCase.price)
           ? GOLD_DUMMY_ITEM
