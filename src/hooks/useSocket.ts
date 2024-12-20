@@ -59,11 +59,6 @@ export const useSocket = <T>({
     // Cleanup function
     return () => {
       socket.off(event, stableHandler);
-
-      // If this was the last socket event listener, disconnect
-      if (socket.listeners(event).length === 0) {
-        socket.disconnect();
-      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [event, enabled, ...dependencies]);
