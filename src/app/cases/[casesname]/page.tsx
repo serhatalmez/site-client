@@ -1,5 +1,12 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+
+import { Button } from "@/components/ui/button";
+import { VolumeSlider } from "@/components/volume-slider";
+
 // // Types
 // type SpinState = "PREPARING" | "SPINNING" | "COMPLETED";
 // interface CaseData {
@@ -96,7 +103,49 @@
 // );
 
 const CaseDetailPage = () => {
-  return <></>;
+  const params = useParams();
+  const caseName = decodeURIComponent(params.casesname as string).replace(
+    /-/g,
+    " ",
+  );
+  return (
+    <>
+      <div className="z-0 flex w-full items-center justify-center">
+        <div className="main-padding flex w-full flex-col items-center gap-4 text-white">
+          <div className="relative flex w-full items-center justify-between gap-4 rounded-md bg-dark-secondary p-4">
+            <div className="left relative z-10 flex items-center max-md:justify-between">
+              <Link href="/cases/" className="relative">
+                <Button size={"icon"} variant="secondary" className="relative">
+                  <ChevronLeft className="size-5" />
+                </Button>
+              </Link>
+            </div>
+            <div className="flex">
+              <div className="flex flex-col items-center">
+                <span className="font-medium capitalize text-foreground">
+                  {caseName}
+                </span>
+              </div>
+            </div>
+            <div className="flex">
+              <VolumeSlider
+                className="relative w-max"
+                buttonSize="size-10"
+                left
+              />
+            </div>
+          </div>
+          <div className="relative flex w-full items-center justify-between gap-4 rounded-md bg-dark-secondary p-4">
+            <div className="relative flex w-full items-center justify-center p-4">
+              <span className="text-sm font-medium text-foreground">
+                Cases feature is currently disabled, please check back later.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 
   // State and hooks
   // const [state, setState] = useState<SpinState>("PREPARING");
