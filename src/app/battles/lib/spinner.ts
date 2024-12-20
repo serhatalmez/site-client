@@ -64,11 +64,12 @@ const generateItems = ({
   currentCase,
   isGoldenSpinEnabled = false,
 }: GenerateItemsConfig): ICaseSkin[] => {
+
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.WINNING_TILE) {
       if (isGoldenSpinEnabled && currentCase.price) {
-        return shouldUseGoldItem(winningItem, currentCase.price)
+        return winningItem.price >= currentCase.price! * 1
           ? GOLD_DUMMY_ITEM
           : winningItem;
       }

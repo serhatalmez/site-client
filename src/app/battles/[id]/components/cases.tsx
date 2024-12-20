@@ -13,13 +13,13 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
   let cumulativeIndex = 0;
 
   return (
-    <div className="relative flex h-16 w-[210px] gap-0.5">
+    <div className="relative flex h-16 w-[calc(88px*3)] gap-0.5">
       {selector && <div className="selector" />}
-      <div className="relative flex h-16 w-[calc(4.5rem*3)]  items-center overflow-hidden">
+      <div className="relative flex h-16 w-[calc(88px*3)]  items-center overflow-hidden">
         <div
           className="absolute flex gap-2 transition-all duration-300"
           style={{
-            transform: `translateX(-${currentRound >= 3 ? 88 * (currentRound - 3) : 0}px)`,
+            transform: `translateX(-${currentRound >= 2 ? 88 * (currentRound - 2) : 0}px)`,
           }}
         >
           {cases &&

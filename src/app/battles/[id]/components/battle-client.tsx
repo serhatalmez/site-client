@@ -15,7 +15,7 @@ import {
 } from "@/features/battles/constants";
 import { getBattleWithId } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
-import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
+import type { IBattleUser, ICase, ICaseBattle } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
 import { getPriceColor } from "@/utils/price-to-color";
@@ -99,7 +99,22 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     if (!battle || !filledDrops) return [];
 
     for (let roundIndex = 0; roundIndex < totalRounds; roundIndex += 1) {
-      oldTimings += ANIMATION_CONSTANTS.SPIN_DURATION + 3000;
+      const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
+        return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+      }, []);
+
+      const currentCasePrice = flatCases[roundIndex]?.price ?? 0;
+
+      const isGoldenSpin = filledDrops.some(
+        (userDrops) => userDrops[roundIndex]?.price >= currentCasePrice * 1,
+      );
+
+      if (isGoldenSpin && battle.isGoldenSpin) {
+        oldTimings += ANIMATION_CONSTANTS.GOLDENSPIN_DURATION + 1500;
+      } else {
+        oldTimings += ANIMATION_CONSTANTS.SPIN_DURATION + 1500;
+      }
+
       roundTimings.push(oldTimings);
     }
 
@@ -152,11 +167,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     roundTimings,
     setCurrentRound,
   ]);
-
-  const currentCase = useMemo(() => {
-    if (isEnded) return null;
-    return battle?.cases[localCurrentRound] || null;
-  }, [battle?.cases, localCurrentRound, isEnded]);
 
   const calculateAmountWon = useCallback(
     (userId: string) => {
@@ -256,7 +266,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
           isEnded={isEnded}
           currentRound={localCurrentRound}
           totalRounds={totalRounds}
-          currentCase={currentCase}
         />
       </div>
 
