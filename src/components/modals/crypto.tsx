@@ -34,7 +34,7 @@ const Crypto = () => {
       if (!data?.method) return;
       const method = data?.method;
       const cryptoAddress = await getCryptoAddressForMethod(method);
-      setRate(method.coindata?.coinPrice);
+      setRate(method.coinData?.coinPrice);
       setCryptoAddress(cryptoAddress);
     };
 
@@ -187,6 +187,7 @@ const Crypto = () => {
             </div>
           </div>
         )}
+
         {data?.type === "WITHDRAW" && (
           <div className="flex w-full flex-col gap-5 px-4 text-sm">
             <div className="flex flex-col gap-2">
