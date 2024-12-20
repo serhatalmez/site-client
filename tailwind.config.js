@@ -29,6 +29,8 @@ module.exports = {
         "advent-title": "#F8D07C",
         "secondary-100": "#B1B1B1",
         "secondary-300": "#626262",
+        "secondary-500": "#13151B",
+        "secondary-b": "#171921",
         transparent: "transparent",
         background: "hsl(var(--background))",
         card: {
@@ -98,7 +100,8 @@ module.exports = {
         "red-card": "0px 5px 0px 0px #A3A3A3",
         "gold-card": "0px 5px 0px 0px #F6BC00",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
-        "card-counter": "inset 0px 3px 0px #191B24"
+        "card-counter": "inset 0px 3px 0px #191B24",
+        "neutral": "0px 1px 4px rgba(0, 0, 0, 0.15)"
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',

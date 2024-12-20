@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Icons } from "@/constants/icons";
 import type { IMinUser } from "@/features/user/types";
 import { commafy } from "@/utils/commafy";
+import { settings } from "@/utils/settings";
 
 import { LevelArea } from "../level-area";
 
@@ -13,33 +14,43 @@ interface IChatRainTipProps {
 
 const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
   return (
-    <div className="my-1 flex w-full flex-col items-center gap-2 rounded-md border border-gold-main bg-dark-0a bg-gold-stripe-rain p-4">
-      <div className="flex w-full flex-col gap-1 text-sm font-medium text-white">
-        <div className="flex items-center gap-1.5">
-          <Icons.Announcement className="text-lg text-gold-main" />
-          <span className="font-semibold text-secondary-300">ANNOUNCEMENT</span>
-        </div>
-        <div className="flex items-center gap-2">
+    <div className="my-1 flex w-full flex-col items-center rounded-md py-2">
+      <div className="flex h-10 w-full justify-between border border-secondary-b bg-secondary-500 px-4 py-2 shadow-neutral">
+        <div className="flex">
           <Image
-            src={user.avatar}
-            width={24}
-            height={24}
-            className="rounded-full"
-            alt="User Avatar"
-          />
-          <span>{user.displayName}</span>
-          <LevelArea
-            level={user.currentLevel.Level}
-            rank={user.currentLevel.Tier}
-            role={user.role}
-            size={"sm"}
-            useRank
+            src={
+              settings.eventMode !== "xmas"
+                ? "/assets/v2/logo.svg"
+                : "/assets/v2/xmas/xmas-logo-v2.svg"
+            }
+            alt="CSGOLD.bet"
+            width={78}
+            height={22}
+            className="size-full"
+            priority
           />
         </div>
-        <span>
-          Tipped <span className="text-gold-main">{commafy(prize)}</span> to the
-          Rain Pool
+        <div className="flex items-center gap-1.5">
+          <Icons.Announcement className="text-sm text-gold-main" />
+          <span className="text-sm text-secondary-300">Announcement</span>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-gray-main p-4 text-sm text-white shadow-neutral">
+        <span>{user.displayName}</span>
+        <LevelArea
+          level={user.currentLevel.Level}
+          rank={user.currentLevel.Tier}
+          role={user.role}
+          size={"sm"}
+          useRank
+        />
+        <span>tipped</span>
+        <span className="flex w-fit items-center gap-0.5 font-medium text-gold-main">
+          <Icons.Coin />
+          {commafy(prize)}
         </span>
+        <span>to the</span>
+        <span>rain pool</span>
       </div>
     </div>
   );

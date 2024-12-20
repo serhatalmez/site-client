@@ -22,8 +22,6 @@ const DisplayUser = ({
   noLevel,
   levelSize,
   type,
-  withDisplayName,
-  withLevel,
   avatarSize,
   onClick,
   borderColor,
@@ -34,8 +32,6 @@ const DisplayUser = ({
   noLevel?: boolean;
   levelSize?: "sm" | "sidebar";
   type?: "vertical" | "horizontal";
-  withDisplayName?: boolean;
-  withLevel?: boolean;
   avatarSize?: number;
   onClick?: () => void;
   extra?: React.ReactNode;
@@ -62,14 +58,14 @@ const DisplayUser = ({
         />
       )}
       {!avatarOnly && (
-        <div className="flex flex-col min-w-0">
+        <div className="flex min-w-0 flex-col">
           <div
             className={twMerge(
               "flex items-center min-w-0 gap-2 text-xs",
               type === "vertical" && "mt-3",
             )}
           >
-            <span className="flex-1 text-sm font-semibold text-white truncate">
+            <span className="flex-1 truncate text-sm text-white">
               {user.displayName}
             </span>
             {!noLevel && user.currentLevel && (

@@ -88,7 +88,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 onClick={() =>
                   userProfileModal.openModal({ userId: message.user.id })
                 }
-                levelSize="sm"
               />
             )}
           </div>
