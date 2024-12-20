@@ -153,7 +153,7 @@ const TopThreeNormal = () => {
               <LoadingWrapper loading={loading}>
                 <div className="flex h-[250px] items-end">
                   <Image
-                    src={`/assets/v2/lb/${position}.webp`}
+                    src={`https://cdn.csgold.bet/assets/v2/lb/${position}.webp`}
                     alt={`Position ${position} background`}
                     width={
                       orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
@@ -296,7 +296,7 @@ const TopThreeRaffle = () => {
               {/* Podium Image */}
               <div className="flex h-[250px] items-end">
                 <Image
-                  src={`/assets/v2/lb/${position}.webp`}
+                  src={`https://cdn.csgold.bet/assets/v2/lb/${position}.webp`}
                   alt={`Position ${position} background`}
                   width={orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208}
                   height={orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192}

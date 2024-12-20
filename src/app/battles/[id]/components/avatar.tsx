@@ -35,7 +35,9 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
           {user?.displayName ? (
             <Image
               src={
-                user.avatar ? user.avatar : `/assets/v2/battle/bot-profile.svg`
+                user.avatar
+                  ? user.avatar
+                  : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
               className="size-10 rounded-md"

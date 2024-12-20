@@ -5,7 +5,7 @@ const SpinnerSeparator: React.FC<{ slots: number; mode: string }> = ({
   mode,
 }) => (
   <Image
-    src={`/assets/img/games/battles/spinner-seperator-${slots}${
+    src={`https://cdn.csgold.bet/assets/img/games/battles/spinner-seperator-${slots}${
       mode !== "NORMAL" ? `-${mode.toLowerCase()}` : ""
     }.png`}
     alt="Separator"

@@ -63,7 +63,7 @@ export const SpinnerHighlight = ({
 
   return (
     <Image
-      src={`/assets/v2/battle/${getHighlightImage()}`}
+      src={`https://cdn.csgold.bet/assets/v2/battle/${getHighlightImage()}`}
       className={twMerge(
         "pointer-events-none absolute z-10",
         highlightClasses[versus ?? EBattlePlayerMode.ONE_V_ONE][seat],

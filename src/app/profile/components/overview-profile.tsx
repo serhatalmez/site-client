@@ -80,7 +80,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
           <div className="flex h-10 items-center">
             <div className="flex items-center gap-1.5">
               <Image
-                src={`/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
+                src={`https://cdn.csgold.bet/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
                 alt=""
                 width={12}
                 height={8}

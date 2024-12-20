@@ -65,7 +65,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
       >
         {useRank && rank && !isStaff && (
           <Image
-            src={`/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
+            src={`https://cdn.csgold.bet/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
             alt=""
             width={size === "sm" ? 10 : 16}
             height={size === "sm" ? 8 : 16}

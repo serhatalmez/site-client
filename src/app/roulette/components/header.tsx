@@ -22,8 +22,8 @@ const ColorCounter = memo(
   ({ color, count, showDivider = false }: ColorCounterProps) => {
     const imagePath =
       settings.eventMode === "xmas"
-        ? `/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
-        : `/assets/v2/roulette/${color.toLowerCase()}-counter.svg`;
+        ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
+        : `https://cdn.csgold.bet/assets/v2/roulette/${color.toLowerCase()}-counter.svg`;
 
     return (
       <>

@@ -275,7 +275,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       if (
         !isGoldenSpinEnabled ||
-        !(winningItem.price >= currentCase.price! * 1)
+        !(winningItem.price >= currentCase.price! * 3)
       ) {
         playSound(SOUND_KEYS.GOLD_BAG);
         setHighlightItem(true);
@@ -284,7 +284,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       playSound(SOUND_KEYS.GOLD_SPIN);
 
-      if (winningItem && winningItem.price >= currentCase.price! * 1) {
+      if (winningItem && winningItem.price >= currentCase.price! * 3) {
         const runGoldenSpinnerAnimation = async () => {
           setIsGoldenSpin(true);
           setHighlightItem(false);

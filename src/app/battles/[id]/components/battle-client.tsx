@@ -106,7 +106,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       const currentCasePrice = flatCases[roundIndex]?.price ?? 0;
 
       const isGoldenSpin = filledDrops.some(
-        (userDrops) => userDrops[roundIndex]?.price >= currentCasePrice * 1,
+        (userDrops) => userDrops[roundIndex]?.price >= currentCasePrice * 3,
       );
 
       if (isGoldenSpin && battle.isGoldenSpin) {

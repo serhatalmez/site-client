@@ -36,8 +36,8 @@ const SNOW_CONFIGS: SnowConfig[] = [
 // Pre-compute image paths
 const getImagePath = (number: number) => {
   return settings.eventMode === "xmas"
-    ? `/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
-    : `/assets/v2/roulette/${numberToColor(number)}.svg`;
+    ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
+    : `https://cdn.csgold.bet/assets/v2/roulette/${numberToColor(number)}.svg`;
 };
 
 const IMAGE_PATHS = SPINNER_INDEXES.reduce(
@@ -61,7 +61,7 @@ const RandomSnow = memo(({ number }: { number: number }) => {
   return (
     <Image
       key={position}
-      src={`/assets/v2/xmas/snow_${position}_sm.webp`}
+      src={`https://cdn.csgold.bet/assets/v2/xmas/snow_${position}_sm.webp`}
       alt="snow"
       width={256}
       height={256}

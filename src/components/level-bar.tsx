@@ -13,7 +13,7 @@ const LevelBarCard = ({
     <div className="relative h-auto w-full rounded-md border border-gray-b bg-gray-secondary px-4 py-3">
       <div className="mb-2 flex items-center gap-2 font-medium">
         <Image
-          src={`/assets/v2/ICONS/${currentRankname}.webp`}
+          src={`https://cdn.csgold.bet/assets/v2/ICONS/${currentRankname}.webp`}
           alt=""
           width={24}
           height={24}
@@ -34,7 +34,7 @@ const LevelBarCard = ({
         </div>
         <div className="flex items-center gap-1 text-sm text-white/50">
           <Image
-            src={`/assets/v2/ICONS/${nextRankname}.webp`}
+            src={`https://cdn.csgold.bet/assets/v2/ICONS/${nextRankname}.webp`}
             alt=""
             width={24}
             height={24}

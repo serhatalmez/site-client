@@ -116,7 +116,7 @@ const StickerPeel: React.FC<StickerPeelProps> = ({
           </div>
           <div className="absolute -bottom-6 left-1/2 h-8 w-16 -translate-x-1/2 bg-gold-main/20 blur-md"></div>
           <Image
-            src={`/assets/v2/advent/calendar/${index + 1}.svg`}
+            src={`https://cdn.csgold.bet/assets/v2/advent/calendar/${index + 1}.svg`}
             alt="Advent Item"
             className={twMerge(
               (claimedDays[index].claimed || checkIfPastDate(index)) &&
@@ -307,7 +307,7 @@ const AdventPage = () => {
         <div className="flex h-56 w-full flex-col items-center justify-center gap-1 rounded-md p-4">
           {formatImg() !== "NONE" && (
             <Image
-              src={`/assets/v2/rewards/${formatImg()}.webp`}
+              src={`https://cdn.csgold.bet/assets/v2/rewards/${formatImg()}.webp`}
               alt="Snowball"
               width={96}
               height={96}

@@ -93,7 +93,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           >
             {user.displayName}
             <Image
-              src={`/assets/v2/ICONS/${user.currentLevel.Tier.toLowerCase()}.webp`}
+              src={`https://cdn.csgold.bet/assets/v2/ICONS/${user.currentLevel.Tier.toLowerCase()}.webp`}
               alt=""
               width={14}
               height={16}

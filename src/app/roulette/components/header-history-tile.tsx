@@ -46,8 +46,8 @@ export default function HeaderHistoryTile({
         className="inner-image-roulette"
         src={
           settings.eventMode === "xmas"
-            ? `/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
-            : `/assets/v2/roulette/${rollToColor(entry).toLowerCase()}.svg`
+            ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
+            : `https://cdn.csgold.bet/assets/v2/roulette/${rollToColor(entry).toLowerCase()}.svg`
         }
         alt={`${rollToColor(entry)} circle`}
       />

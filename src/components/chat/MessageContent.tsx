@@ -33,7 +33,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
             return (
               <Image
                 key={index}
-                src={`/assets/img/app/sidebar/chat/emojis/${emojiPath}`}
+                src={`https://cdn.csgold.bet/assets/img/app/sidebar/chat/emojis/${emojiPath}`}
                 alt={emojiKey}
                 width="24"
                 height="24"
