@@ -1,7 +1,6 @@
 "use client";
 
 import { CaseBattlesInfoModal } from "@/components/modals/battle-info-card";
-import { CaseInspector } from "@/components/modals/case-inspector";
 
 export default function RootLayout({
   children,
@@ -10,7 +9,6 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <CaseInspector />
       <CaseBattlesInfoModal />
       {children}
     </>

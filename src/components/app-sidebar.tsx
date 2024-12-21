@@ -30,6 +30,7 @@ import { EventCard } from "./event-card";
 import IntercomWrapper from "./intercom-wrapper";
 import { BigWin } from "./modals/big-win";
 import { BlockModal } from "./modals/BlockModal";
+import { CaseInspector } from "./modals/case-inspector";
 import { KYC } from "./modals/kyc";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
@@ -142,6 +143,7 @@ export function AppSidebar() {
       <OtherProfile /> {/* Add the OtherProfile modal here */}
       <TipModal /> {/* Add the TipModal modal here */}
       <BlockModal /> {/* Add the BlockModal modal here */}
+      <CaseInspector /> {/* Add the CaseInspector modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"

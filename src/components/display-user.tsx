@@ -23,6 +23,7 @@ const DisplayUser = ({
   levelSize,
   type,
   avatarSize,
+  avatarRounded,
   onClick,
   borderColor,
   extra,
@@ -34,6 +35,7 @@ const DisplayUser = ({
   levelSize?: "sm" | "sidebar";
   type?: "vertical" | "horizontal";
   avatarSize?: number;
+  avatarRounded?: string;
   onClick?: () => void;
   extra?: React.ReactNode;
   borderColor?: "gold-main" | "gray-800";
@@ -58,8 +60,9 @@ const DisplayUser = ({
           width={avatarSize || 32}
           height={avatarSize || 32}
           className={twMerge(
-            "overflow-hidden rounded-md",
+            "overflow-hidden",
             borderColor && `border border-${borderColor}`,
+            avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
           )}
           onClick={onClick}
         />

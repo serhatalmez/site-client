@@ -229,7 +229,7 @@ const Header = () => {
             <LogoArea />
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-                <div className="flex items-center rounded-lg bg-[#0F1015] p-1 pl-3 shadow-inner">
+                <div className="flex items-center rounded-lg bg-gray-dark p-1 pl-3 shadow-inner">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-medium text-white">
                     {commafy(me.wallet?.balance)}
@@ -303,7 +303,7 @@ const Header = () => {
                       </div>
                     </Button>
                     {readCount > 0 && (
-                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-foreground bg-gray-secondary p-1 text-[10px] font-thin text-white">
+                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-gold-main p-1 text-[10px] font-thin text-white">
                         {readCount > 0
                           ? readCount > 99
                             ? "99+"
