@@ -107,7 +107,6 @@ const TopThreeNormal = () => {
                           user={entry}
                           noLevel
                           avatarSize={50}
-                          avatarRounded="full"
                           type="vertical"
                         />
                       </div>

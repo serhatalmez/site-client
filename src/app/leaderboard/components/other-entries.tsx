@@ -86,7 +86,6 @@ const LeaderboardEntryComponent = ({
             }}
             levelSize="sm"
             avatarSize={32}
-            avatarRounded="full"
           />
         </div>
 
