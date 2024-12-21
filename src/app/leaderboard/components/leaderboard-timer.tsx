@@ -51,46 +51,43 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
   if (variant === "boxed") {
     return (
-      <div className="relative flex h-12 w-60 flex-row items-center justify-center gap-8 overflow-hidden rounded bg-black/20 p-2 shadow-sm">
-        {/* Glow effect */}
-        <div className="absolute -top-8 left-14 h-6 w-32 rounded-full bg-gold-main/[0.2] blur-lg" />
-
+      <div className="relative flex h-12 items-center justify-center gap-8 rounded bg-gray-secondary p-2 px-4 shadow-top-three">
         {/* Days */}
-        <div className="z-10 flex h-7 w-9 flex-col items-center gap-0.5">
+        <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
             {timeUnits.days}
           </span>
-          <span className="text-xs font-semibold leading-3 tracking-tight text-white">
+          <span className="text-xs leading-3 tracking-tight text-white">
             Days
           </span>
         </div>
 
         {/* Hours */}
-        <div className="z-10 flex size-7 flex-col items-center gap-0.5">
+        <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
             {timeUnits.hours}
           </span>
-          <span className="text-xs font-semibold leading-3 tracking-tight text-white">
+          <span className="text-xs leading-3 tracking-tight text-white">
             Hours
           </span>
         </div>
 
         {/* Minutes */}
-        <div className="z-10 flex h-7 w-6 flex-col items-center gap-0.5">
+        <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
             {timeUnits.minutes}
           </span>
-          <span className="text-xs font-semibold leading-3 tracking-tight text-white">
+          <span className="text-xs leading-3 tracking-tight text-white">
             Mins
           </span>
         </div>
 
         {/* Seconds */}
-        <div className="z-10 flex h-7 w-10 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-white/40">
+        <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
+          <span className="w-full text-center text-sm font-medium uppercase leading-4 text-white/40">
             {timeUnits.seconds}
           </span>
-          <span className="text-xs font-semibold leading-3 tracking-tight text-white">
+          <span className="text-xs leading-3 tracking-tight text-white">
             Seconds
           </span>
         </div>
@@ -99,9 +96,11 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   }
 
   return (
-    <div className="flex flex-row items-center gap-4 rounded-md border border-gray-b bg-gray-secondary px-4 py-2.5 shadow-inner-sm">
-      <span className="text-xs font-bold uppercase text-white">DAILY</span>
-      <span className="text-xs font-bold text-foreground">
+    <div className="flex flex-row items-center gap-2 rounded-md border border-gray-b bg-gray-secondary px-4 py-2.5 shadow-inner-sm">
+      <span className="text-xs font-semibold uppercase text-gold-main">
+        DAILY
+      </span>
+      <span className="text-xs font-semibold tracking-widest text-white">
         {`${timeUnits.days}:${timeUnits.hours}:${timeUnits.minutes}:${timeUnits.seconds}`}
       </span>
     </div>

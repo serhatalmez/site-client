@@ -57,16 +57,16 @@ const TopThreeNormal = () => {
     // Base styles for vertical positioning
     const baseStyles =
       {
-        0: "translate-y-[-128px]", // First place (taller)
-        1: "translate-y-[-64px]", // Second place
-        2: "translate-y-[-80px]", // Third place
+        0: "translate-y-[-140px]", // First place (taller)
+        1: "translate-y-[-90px]", // Second place
+        2: "translate-y-[-70px]", // Third place
       }[orderIndex] || "";
 
     // Calculate width adjustments based on podium sizes
     const podiumWidths = {
       0: 256, // First place width
-      1: 192, // Second place width
-      2: 208, // Third place width
+      1: 208, // Second place width
+      2: 192, // Third place width
     };
 
     // Calculate the width class
@@ -93,12 +93,12 @@ const TopThreeNormal = () => {
                   <div className="flex flex-col items-center">
                     <div className="relative">
                       {isFirstPlace && (
-                        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2">
                           <Image
-                            src="/assets/img/leaderboard/crown.png"
+                            src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
                             alt="Crown"
-                            width={62}
-                            height={62}
+                            width={128}
+                            height={128}
                           />
                         </div>
                       )}
@@ -107,22 +107,13 @@ const TopThreeNormal = () => {
                           user={entry}
                           noLevel
                           avatarSize={50}
+                          avatarRounded="full"
                           type="vertical"
                         />
-                        {/* <Image
-                          src={entry.avatar}
-                          alt={`${entry.displayName}'s avatar`}
-                          className="object-cover rounded-full"
-                          width={50}
-                          height={50}
-                        /> */}
                       </div>
                     </div>
                     <div className="text-center">
-                      {/* <div className="mb-2 text-xs text-white">
-                        {entry.displayName}
-                      </div> */}
-                      <div className="mb-2 flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+                      <div className="mb- flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-top-three">
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs leading-tight text-white/50">
                             Points
@@ -156,10 +147,10 @@ const TopThreeNormal = () => {
                     src={`https://cdn.csgold.bet/assets/v2/lb/${position}.webp`}
                     alt={`Position ${position} background`}
                     width={
-                      orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
+                      orderIndex === 0 ? 256 : orderIndex === 1 ? 208 : 192
                     }
                     height={
-                      orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192
+                      orderIndex === 0 ? 240 : orderIndex === 1 ? 192 : 160
                     }
                     className="object-contain"
                     priority
@@ -247,10 +238,10 @@ const TopThreeRaffle = () => {
                     {isFirstPlace && (
                       <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                         <Image
-                          src="/assets/img/leaderboard/crown.png"
+                          src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
                           alt="Crown"
-                          width={62}
-                          height={62}
+                          width={128}
+                          height={128}
                         />
                       </div>
                     )}
@@ -271,7 +262,7 @@ const TopThreeRaffle = () => {
                     <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
                       <div className="flex items-center gap-1.5">
                         <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
-                          SnowBalls
+                          Snowballs
                         </span>
                         <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                         <div className="flex items-center gap-2">

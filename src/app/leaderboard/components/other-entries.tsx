@@ -60,7 +60,7 @@ const LeaderboardEntryComponent = ({
 
   return (
     <LoadingWrapper loading={loading}>
-      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md border border-gray-secondary bg-dark-secondary p-2 px-4 shadow-sm transition-transform duration-200 ease-out hover:scale-[1.02]">
+      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md bg-gray-secondary p-2 px-4 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02]">
         {/* Left section with fixed elements */}
         <div className="flex shrink-0 items-center gap-6">
           {/* Rank Number */}
@@ -86,6 +86,7 @@ const LeaderboardEntryComponent = ({
             }}
             levelSize="sm"
             avatarSize={32}
+            avatarRounded="full"
           />
         </div>
 
@@ -106,10 +107,10 @@ const LeaderboardEntryComponent = ({
         {/* Right section with fixed content */}
         <div className="ml-auto flex shrink-0 items-center gap-3">
           {/* Wagered Section */}
-          <div className="flex h-6 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary px-2.5 shadow-sm">
+          <div className="flex h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
-                {isRaffle ? "SnowBalls" : "Points"}
+                {isRaffle ? "Snowballs" : "Points"}
               </span>
               <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
               <div className="flex items-center gap-2">
@@ -126,9 +127,9 @@ const LeaderboardEntryComponent = ({
 
           {/* Prize Section */}
           <div className="flex items-center gap-2">
-            <div className="flex w-32 items-center justify-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+            <div className="flex w-32 items-center justify-end gap-1 px-2 py-1 text-right text-sm font-semibold text-gold-main">
               <Icons.Coin className="size-3.5" />
-              <span className="text-white">
+              <span className="text-gold-main">
                 {prize >= 1_000_000
                   ? (prize / 1_000_000).toFixed(2) + "M"
                   : prize >= 1_000
