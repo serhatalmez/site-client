@@ -154,7 +154,7 @@ const TopThreeNormal = () => {
                     className="object-contain"
                     priority
                   />
-                  <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.8)] to-100%" />
+                  <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(10,10,10,0.2)] to-[#13141b]" />
                 </div>
               </LoadingWrapper>
             </div>
@@ -293,7 +293,7 @@ const TopThreeRaffle = () => {
                   className="object-contain"
                   priority
                 />
-                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent from-0% via-[rgba(10,10,10,0.2)] via-25% to-[rgba(10,10,10,0.8)]/80 to-100%" />
+                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(10,10,10,0.2)] to-[#13141b]" />
               </div>
             </div>
           );
