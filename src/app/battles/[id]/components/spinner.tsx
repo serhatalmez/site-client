@@ -128,7 +128,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   const isSelf = battle?.createdBy === me?.id;
   const isSolo = type === "SOLO";
   const isGoldenSpinEnabled = battle?.isGoldenSpin;
-  const isRunning = currentRound > 0 && !isEnded;
+  const isRunning = currentRound >= 0 && !isEnded;
   const wonAmountPerPlayer = battle?.winners?.winningTeamUsers?.includes(
     user?.id || "",
   )
