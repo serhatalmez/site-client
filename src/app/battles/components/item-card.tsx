@@ -46,6 +46,9 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
               <Icons.Coin className="size-3" />
               <AnimatedNumber value={item.price} />
             </span>
+            <span className="w-full items-center overflow-hidden truncate text-xs text-foreground">
+              {(item.odds * 100).toFixed(2)}%
+            </span>
           </div>
 
           <div className="relative z-10 mr-4 flex w-[70px] items-center justify-center">

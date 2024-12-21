@@ -14,7 +14,7 @@ const CaseInspector = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.CASE_INSPECTOR);
 
   const sortedSkins = data?.content?.skins?.sort(
-    (a: ICaseSkin, b: ICaseSkin) => a.price - b.price,
+    (a: ICaseSkin, b: ICaseSkin) => b.price - a.price,
   );
 
   return (
@@ -47,8 +47,10 @@ const CaseInspector = () => {
                   key={index}
                   item={{
                     ...item,
-                    imageUrl: item.imageUrl,
-                    name: item.name,
+                    imageUrl: item.imageUrl
+                      ? item.imageUrl
+                      : (item.skin?.imageUrl ?? ""),
+                    name: item.name ? item.name : (item.skin?.name ?? ""),
                     odds: item.odds,
                     price: item.price,
                     color: item.color,
