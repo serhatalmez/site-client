@@ -24,7 +24,6 @@ const RewardPage = () => {
         <>
           <InspectRewardCard />
           <OpenRewardCase />
-          <CaseInspector />
           <Rewards />
         </>
       ) : (
