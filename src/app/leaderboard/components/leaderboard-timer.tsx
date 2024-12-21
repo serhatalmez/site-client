@@ -98,7 +98,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   return (
     <div className="flex flex-row items-center gap-2 rounded-md border border-gray-b bg-gray-secondary px-4 py-2.5 shadow-inner-sm">
       <span className="text-xs font-semibold uppercase text-gold-main">
-        DAILY
+        WEEKLY
       </span>
       <span className="text-xs font-semibold tracking-widest text-white">
         {`${timeUnits.days}:${timeUnits.hours}:${timeUnits.minutes}:${timeUnits.seconds}`}
