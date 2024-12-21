@@ -6,6 +6,7 @@ import { EModalType } from "@/contexts/ModalContext";
 import type { GameType } from "@/features/chat/types";
 import type { IMinUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
+import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
 
 const gameNameParse = {
@@ -107,7 +108,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
         <span>won</span>
         <span className="flex w-fit items-center gap-0.5 break-words text-white">
           <Icons.Coin />
-          {prize}
+          {commafy(prize)}
         </span>
         <GameNameToType gameName={gameMode?.name || "Unknown Game"} />
       </div>
