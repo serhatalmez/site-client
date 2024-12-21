@@ -24,6 +24,11 @@ interface IBaseCase {
 }
 
 interface ICaseSkin extends IBaseItem {
+  skin?: {
+    id: number;
+    name: string;
+    imageUrl: string;
+  };
   odds: number;
   rarity: string;
 }
