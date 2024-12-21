@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
@@ -13,6 +14,7 @@ import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import type { SkinsbackGame } from "@/features/skinsback/types";
+import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 
 import { ProviderCard } from "./cashier-provider-card";
@@ -95,6 +97,17 @@ const Cashier = () => {
     value = value.slice(0, 16);
     const formattedValue = value.match(/.{1,4}/g)?.join("-") || value;
     setRedeemCode(formattedValue);
+  };
+
+  const handleRedeemCode = async () => {
+    if (redeemCode.length === 19) {
+      const response = await redeemPromoCode(redeemCode);
+      if (response.success) {
+        toast.success("Promo code redeemed successfully");
+        cashierModal.closeModal();
+      }
+      setRedeemCode("");
+    }
   };
 
   return (
@@ -270,7 +283,12 @@ const Cashier = () => {
                   onChange={handleRedeemCodeInput}
                 />
               </div>
-              <Button variant="sprite" size="lg" className="h-full px-4">
+              <Button
+                variant="sprite"
+                size="lg"
+                className="h-full px-4"
+                onClick={handleRedeemCode}
+              >
                 Redeem Giftcard
               </Button>
             </div>
