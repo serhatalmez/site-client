@@ -2,7 +2,6 @@
 
 import { useShallow } from "zustand/react/shallow";
 
-import { CaseInspector } from "@/components/modals/case-inspector";
 import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
 import { OpenRewardCase } from "@/components/modals/open-rewards-case";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
