@@ -52,7 +52,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
     <div
       onClick={onClick}
       className={twMerge(
-        "z-5 relative flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition",
+        "z-5 relative flex h-[290px] w-full flex-col items-center cursor-pointer justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition",
         lightBg && "bg-gray-secondary border-dark-secondary",
       )}
     >

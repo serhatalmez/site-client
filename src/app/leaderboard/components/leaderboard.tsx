@@ -148,9 +148,9 @@ const LeaderBoard = () => {
           key={isTicketScreen ? "raffle" : "leaderboard"}
         >
           {isTicketScreen ? (
-            <div className="relative mb-8">
+            <div className="relative mt-32">
               <Image
-                src="https://cdn.csgold.bet/assets/v2/artworks/ticket_case.png"
+                src="https://cdn.csgold.bet/assets/v2/artworks/ticket-case-v2.png"
                 alt="BK"
                 width={434}
                 height={534}
@@ -159,7 +159,11 @@ const LeaderBoard = () => {
 
               <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
-                  <Button onClick={handleShowTicketInfo} disabled={!me}>
+                  <Button
+                    onClick={handleShowTicketInfo}
+                    disabled={!me}
+                    size={"md"}
+                  >
                     Raffle Info
                   </Button>
                   <div className="absolute -right-4 -top-3 z-10"></div>

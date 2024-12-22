@@ -106,6 +106,8 @@ module.exports = {
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
         "card-counter": "inset 0px 3px 0px #191B24",
         neutral: "0px 1px 4px rgba(0, 0, 0, 0.15)",
+        "top-three": "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
+        "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',

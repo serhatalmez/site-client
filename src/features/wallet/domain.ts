@@ -74,12 +74,17 @@ const searchUser = async (nameOrId: string) => {
   return (await api.get<APIResponse<IMinUser>>(`user/users/${nameOrId}`)).data;
 };
 
+const redeemPromoCode = async (code: string) => {
+  return (await api.post<APIResponse<null>>(`promocode/redeem`, { code })).data;
+};
+
 export {
   getCryptoAddressForMethod,
   getEstimatedFee,
   getMethods,
   getRequiredWager,
   makeCryptoWithdraw,
+  redeemPromoCode,
   searchUser,
   tipUser,
 };
