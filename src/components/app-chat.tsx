@@ -126,16 +126,6 @@ export function AppChat() {
       open={tabsState.chat}
       onOpenChange={handleChatChange}
     >
-      {!tabsState.chat && (
-        <Button
-          onClick={() => handleChatChange(true)}
-          variant="ghost"
-          className="absolute bottom-4 right-4 h-10 min-w-10 cursor-pointer"
-        >
-          <MessageSquareIcon size={48} />
-        </Button>
-      )}
-
       <Sidebar
         className="overflow-hidden !border-gray-b !shadow-chat"
         collapsible="offcanvas"
