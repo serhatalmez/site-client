@@ -5,10 +5,13 @@ import { twMerge } from "tailwind-merge";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
 import type { IRouletteBet } from "@/contexts/RouletteContext/types";
+import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
 const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
+  const otherProfile = useModal(EModalType.OTHER_PROFILE);
   return (
     <div
       className={twMerge(
@@ -17,7 +20,10 @@ const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
         blink && won ? "blink-animation" : "",
       )}
     >
-      <div className="flex items-center gap-2">
+      <div
+        className="flex cursor-pointer items-center gap-2"
+        onClick={() => otherProfile.openModal({ userId: bet.id })}
+      >
         <Image
           width={32}
           height={32}
