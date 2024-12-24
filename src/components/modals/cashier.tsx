@@ -112,7 +112,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex !max-w-xl flex-col !justify-start rounded-xl border border-gray-secondary bg-dark-secondary"
+      className="flex flex-col !justify-start border border-modal-b bg-gray-main lg:!max-w-md lg:rounded-xl"
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
       showHeader={false}
@@ -124,18 +124,19 @@ const Cashier = () => {
             <Image
               src="https://cdn.csgold.bet/assets/v2/cashier/wallet.svg"
               alt="Chips Icon"
-              width={30}
-              height={12}
+              width={14}
+              height={10}
             />
             <span className="hidden font-bold md:block">Wallet</span>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-1 rounded-lg border border-gray-lighter bg-gray-dark p-1">
             <Button
               variant="secondary"
               size="md"
               className={twMerge(
-                "rounded-md",
-                cashierModal.data?.type === "DEPOSIT" && "border-primary",
+                "rounded-md h-8 shadow-none",
+                cashierModal.data?.type !== "DEPOSIT" &&
+                  "bg-[#15161E] border border-[#282B39]",
               )}
               onClick={() => cashierModal.openModal({ type: "DEPOSIT" })}
             >
@@ -159,8 +160,9 @@ const Cashier = () => {
               variant="secondary"
               size="md"
               className={twMerge(
-                "rounded-md",
-                cashierModal.data?.type === "WITHDRAW" && "border-primary",
+                "rounded-md h-8 shadow-none",
+                cashierModal.data?.type !== "WITHDRAW" &&
+                  "bg-[#15161E] border border-[#282B39]",
               )}
               onClick={() => cashierModal.openModal({ type: "WITHDRAW" })}
             >
@@ -184,21 +186,21 @@ const Cashier = () => {
             <Button
               variant="secondary"
               size="icon"
-              className="block rounded-md md:hidden"
+              className="block h-8 rounded-md md:hidden"
               onClick={() => cashierModal.closeModal()}
             >
               X
             </Button>
           </div>
         </div>
-        <div className="h-px w-full px-4">
-          <div className="size-full bg-gray-light"></div>
-        </div>
         {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-          <div className="flex w-full flex-col gap-3 px-4 text-sm">
-            <div className="flex flex-col gap-3 pt-2">
-              <span className="text-xs">Steam Skins</span>
-              <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
+          <div className="flex w-full flex-col gap-3 px-4">
+            <div className="flex flex-col pt-2">
+              <span className="font-medium text-foreground">Steam Skins</span>
+              <span className="mb-3 text-sm text-foreground/50">
+                Provided by Skinsback
+              </span>
+              <div className="grid grid-cols-3 gap-4">
                 {methods.map((method) => {
                   if (method.providerKey === "STEAM") {
                     return (
@@ -206,9 +208,6 @@ const Cashier = () => {
                         key={method.id}
                         logo={method.icon}
                         name={method.name}
-                        description="Skinsback"
-                        multiplier={1}
-                        color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
                           cashierModal.data?.type,
                         )}
@@ -221,8 +220,10 @@ const Cashier = () => {
             </div>
             {cashierModal.data?.type === "DEPOSIT" && (
               <div className="flex flex-col gap-3 pt-2">
-                <span className="text-xs">Fiat Currency</span>
-                <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
+                <span className="font-medium text-foreground">
+                  Fiat Currency
+                </span>
+                <div className="grid grid-cols-3 gap-4">
                   {methods.map((method) => {
                     if (method.providerKey === "FIAT") {
                       return (
@@ -230,9 +231,6 @@ const Cashier = () => {
                           key={method.id}
                           logo={method.icon}
                           name={method.name}
-                          description=""
-                          multiplier={1}
-                          color="#FFFFFF"
                           disabled={method.disabledCashierMethods.includes(
                             cashierModal.data?.type,
                           )}
@@ -245,8 +243,10 @@ const Cashier = () => {
               </div>
             )}
             <div className="flex flex-col gap-3 pt-2">
-              <span className="text-xs">Crypto Currencies</span>
-              <div className="grid grid-cols-2 gap-4 xl:grid-cols-3">
+              <span className="font-medium text-foreground">
+                Crypto Currencies
+              </span>
+              <div className="grid grid-cols-3 gap-4">
                 {methods.map((method) => {
                   if (method.providerKey === "CRYPTO") {
                     return (
@@ -254,9 +254,6 @@ const Cashier = () => {
                         key={method.id}
                         logo={method.icon}
                         name={method.name}
-                        description=""
-                        multiplier={1}
-                        color="#FFFFFF"
                         disabled={method.disabledCashierMethods.includes(
                           cashierModal.data?.type,
                         )}
@@ -270,8 +267,10 @@ const Cashier = () => {
           </div>
         )}
         {cashierModal.data?.type === "DEPOSIT" && (
-          <div className="mt-auto flex h-[70px] w-full flex-col gap-1 px-4">
-            <span>Enter Code</span>
+          <div className="mb-2 mt-auto flex h-[50px] w-full flex-col gap-1 px-4 lg:my-2">
+            <span className="text-xs font-medium text-foreground">
+              Enter Code
+            </span>
             <div className="flex size-full gap-4">
               <div className="flex size-full items-center rounded-md border border-gray-light bg-gray-main px-2">
                 <input
@@ -283,12 +282,7 @@ const Cashier = () => {
                   onChange={handleRedeemCodeInput}
                 />
               </div>
-              <Button
-                variant="sprite"
-                size="lg"
-                className="h-full px-4"
-                onClick={handleRedeemCode}
-              >
+              <Button size="md" variant={"gold"} onClick={handleRedeemCode}>
                 Redeem Giftcard
               </Button>
             </div>

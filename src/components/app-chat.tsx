@@ -128,9 +128,9 @@ export function AppChat() {
     >
       {!tabsState.chat && (
         <Button
+          variant={"secondary"}
           onClick={() => handleChatChange(true)}
-          variant="ghost"
-          className="absolute bottom-4 right-4 h-10 min-w-10 cursor-pointer"
+          className="absolute right-4 top-2.5 z-[10000] h-10 min-w-10 cursor-pointer"
         >
           <MessageSquareIcon size={48} />
         </Button>

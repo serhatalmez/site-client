@@ -229,7 +229,7 @@ const Header = () => {
             <LogoArea />
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-                <div className="flex items-center rounded-lg bg-gray-dark p-1 pl-3 shadow-inner">
+                <div className="flex items-center rounded-lg border border-gray-lighter bg-gray-dark p-1 pb-1.5 pl-3 pr-1.5 shadow-inner">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-medium text-white">
                     {commafy(me.wallet?.balance)}
@@ -237,7 +237,7 @@ const Header = () => {
                   <Button
                     size="sm"
                     variant="deposit"
-                    className="px-4"
+                    className="h-8 px-4"
                     shadows="deposit"
                     onClick={() => {
                       if (me.role === "UNVERIFIED_USER") {
@@ -256,7 +256,7 @@ const Header = () => {
                   </Button>
                 </div>
                 <Button
-                  className="px-4"
+                  className="h-9 px-4"
                   variant="secondary"
                   onClick={() => {
                     if (me.role === "UNVERIFIED_USER") {

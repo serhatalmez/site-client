@@ -7,6 +7,8 @@ import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+import { EModalType } from "@/contexts/ModalContext";
+import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 const LoadingWrapper = ({
   loading,
@@ -33,6 +35,8 @@ const TopThreeNormal = () => {
       ? [...leaderboard.entries].splice(0, 3)
       : []
   ) as LeaderboardEntry[];
+
+  const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
   const placeholders: LeaderboardEntry[] = new Array(3 - entries.length)
     .fill(null)
@@ -108,6 +112,13 @@ const TopThreeNormal = () => {
                           noLevel
                           avatarSize={50}
                           type="vertical"
+                          onClick={() => {
+                            if (!entry.isAnon) {
+                              userProfileModal.openModal({
+                                userId: entry.userId,
+                              });
+                            }
+                          }}
                         />
                       </div>
                     </div>

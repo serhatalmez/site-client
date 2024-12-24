@@ -104,11 +104,7 @@ const BetContainer = () => {
                     color.toLowerCase() as "red" | "black" | "gold",
                   ),
                 )}
-                disabled={
-                  round.state !== ERouletteStates.PREPARATION ||
-                  !betAmount ||
-                  betAmount <= 0
-                }
+                disabled={round.state !== ERouletteStates.PREPARATION}
               >
                 {settings.eventMode === "xmas" && (
                   <div className="absolute -top-1.5 flex w-full items-center justify-center lg:-top-3.5">

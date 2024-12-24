@@ -63,6 +63,7 @@ const DisplayUser = ({
             "overflow-hidden",
             borderColor && `border border-${borderColor}`,
             avatarRounded ? `rounded-${avatarRounded}` : "rounded-md",
+            onClick && "cursor-pointer",
           )}
           onClick={onClick}
         />
@@ -76,7 +77,13 @@ const DisplayUser = ({
               truncateAt && `max-w-[${truncateAt}px]`,
             )}
           >
-            <span className="flex-1 truncate text-sm text-white">
+            <span
+              className={twMerge(
+                "flex-1 truncate text-sm text-white",
+                onClick && "cursor-pointer",
+              )}
+              onClick={onClick}
+            >
               {user.displayName}
             </span>
             {!noLevel && user.currentLevel && (

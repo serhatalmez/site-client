@@ -12,6 +12,8 @@ import type {
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
 const LoadingWrapper = ({
@@ -57,55 +59,34 @@ const LeaderboardEntryComponent = ({
     ? entry.totalWageredDuring
     : entry.totalWager;
   const { loading } = useLeaderboardContext();
+  const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
   return (
     <LoadingWrapper loading={loading}>
-      <div className="flex h-12 w-full flex-row items-center gap-3 rounded-md bg-gray-secondary p-2 px-4 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02]">
-        {/* Left section with fixed elements */}
-        <div className="flex shrink-0 items-center gap-6">
-          {/* Rank Number */}
-          <div className="w-6 text-center text-sm text-white">{rank}</div>
-
-          {/* Avatar */}
-          {/* <div className="relative overflow-hidden border rounded-full size-8 border-gray-21">
-            <Image
-              src={avatar}
-              alt={`${displayName}'s avatar`}
-              fill
-              className="object-cover"
-            />
-          </div> */}
+      <div className="flex h-12 w-full justify-between rounded-md bg-gray-secondary p-2 px-3 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02] lg:gap-3 lg:px-4">
+        <div className="flex max-w-36 shrink-0 items-center gap-2 lg:max-w-full lg:gap-6">
+          <div className="text-center text-sm text-white lg:w-6">{rank}</div>
           <DisplayUser
             user={{
               avatar,
               displayName,
-              // currentLevel: entry.currentLevel,
               currentLevel: isRaffleEntry(entry)
                 ? entry.user.currentLevel
                 : entry.currentLevel,
             }}
             levelSize="sm"
             avatarSize={32}
+            truncateAt={120}
+            onClick={() => {
+              if (isRaffleEntry(entry) && !entry.user.isAnon) {
+                userProfileModal.openModal({ userId: entry.userId });
+              } else if (!isRaffleEntry(entry) && !entry.isAnon) {
+                userProfileModal.openModal({ userId: entry.userId });
+              }
+            }}
           />
         </div>
-
-        {/* Middle section with name and level */}
-        <div className="flex min-w-0 items-center gap-2">
-          {/* Username with truncate */}
-          {/* <span className="text-sm text-white truncate" title={displayName}>
-            {displayName}
-          </span> */}
-          {/* Level Badge */}
-          {/* <div className="flex shrink-0 items-center justify-center rounded border border-gray-b bg-gray-secondary px-2.5 py-1 text-xs text-white shadow-sm">
-            {isRaffleEntry(entry)
-              ? entry.user.currentLevel.Level
-              : entry.currentLevel.Level}
-          </div> */}
-        </div>
-
-        {/* Right section with fixed content */}
-        <div className="ml-auto flex shrink-0 items-center gap-3">
-          {/* Wagered Section */}
+        <div className="flex items-center lg:gap-3">
           <div className="flex h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
@@ -118,22 +99,22 @@ const LeaderboardEntryComponent = ({
                     ? (wagered / 1_000_000).toFixed(2) + "M"
                     : wagered >= 1_000
                       ? (wagered / 1_000).toFixed(2) + "K"
-                      : wagered}
+                      : wagered.toFixed(2)}
                 </span>
               </div>
             </div>
           </div>
 
           {/* Prize Section */}
-          <div className="flex items-center gap-2">
-            <div className="flex w-32 items-center justify-end gap-1 px-2 py-1 text-right text-sm font-semibold text-gold-main">
+          <div className="flex w-fit items-center gap-2">
+            <div className="flex items-center justify-end gap-1 px-2 py-1 text-right text-sm font-semibold text-gold-main lg:w-32">
               <Icons.Coin className="size-3.5" />
               <span className="text-gold-main">
                 {prize >= 1_000_000
                   ? (prize / 1_000_000).toFixed(2) + "M"
                   : prize >= 1_000
                     ? (prize / 1_000).toFixed(2) + "K"
-                    : prize}{" "}
+                    : prize}
               </span>
               Coins
             </div>
@@ -168,7 +149,7 @@ const OtherEntriesNormal = () => {
         XP: 0,
       },
       displayName: "User",
-      isAnon: false,
+      isAnon: true,
       totalWager: 0,
       userId: Math.random().toString(),
       xp: 0,
