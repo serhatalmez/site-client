@@ -45,6 +45,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
       const difference = endDate.getTime() - getServerTime();
 
       if (difference > 0) {
+        const hours = Math.floor(difference / 1000 / 60 / 60);
         const minutes = Math.floor((difference / 1000 / 60) % 60);
         const seconds = Math.floor((difference / 1000) % 60);
 
@@ -52,14 +53,22 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         const remainingMinutes = minutes + seconds / 60;
         const progress = (remainingMinutes / totalMinutes) * 100;
 
+        let timeString;
+
+        if (hours > 0) {
+          timeString = `${hours < 10 ? "0" : ""}${hours}:${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+        } else {
+          timeString = `${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+        }
+
         return {
-          timeString: `${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`,
+          timeString,
           progress,
         };
       }
 
       return {
-        timeString: "00:00",
+        timeString: "00:00:00",
         progress: 100,
       };
     };
