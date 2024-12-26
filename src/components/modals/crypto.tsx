@@ -151,6 +151,10 @@ const Crypto = () => {
                     Copy
                   </Button>
                 </div>
+                <span className="text-xs font-bold text-gold-main">
+                  Our payment processor is having delay issues, some deposits
+                  might take longer than usual.
+                </span>
                 <span className="text-xs font-medium text-foreground">
                   Only send {data?.method?.name} to this address.
                 </span>
@@ -215,6 +219,10 @@ const Crypto = () => {
                   Withdraw
                 </Button>
               </div>
+              <span className="text-xs font-bold text-gold-main">
+                Our payment processor is having delay issues, some withdraws
+                might take longer than usual.
+              </span>
               <span className="w-4/5 text-xs font-medium text-foreground">
                 The value subtracted from your balance may vary between now and
                 the time we process your withdrawal
