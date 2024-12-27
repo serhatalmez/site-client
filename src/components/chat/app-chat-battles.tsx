@@ -63,7 +63,7 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
             </div>
             <div className="flex w-full">
               <Button
-                className="w-full"
+                className="z-0 w-full"
                 shadows="gold"
                 onClick={() => router.push(`/battles/${battleId}`)}
               >
