@@ -130,7 +130,7 @@ export function AppChat() {
         <Button
           variant={"secondary"}
           onClick={() => handleChatChange(true)}
-          className="absolute right-4 top-2.5 z-[10000] h-10 min-w-10 cursor-pointer"
+          className="absolute right-4 top-2.5 z-[10000] hidden h-10 min-w-10 cursor-pointer md:block"
         >
           <MessageSquareIcon size={48} />
         </Button>
