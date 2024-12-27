@@ -12,6 +12,7 @@ import React from "react";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import type { EventData } from "@/features/modal/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
@@ -98,13 +99,14 @@ CustomAccordionTrigger.displayName = "CustomAccordionTrigger";
 
 const Event = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.EVENT);
-  const eventData = data?.EVENT;
+
+  const eventData = data as EventData;
   const router = useRouter();
 
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="bg-gray-05 !max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] text-white"
+        className="!max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] bg-dark-main text-white"
         isOpen={isOpen}
         onClose={closeModal}
         showHeader={true}

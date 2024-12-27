@@ -121,14 +121,14 @@ const LeaderBoard = () => {
 
             {!isRaffle && isTicketScreen && (
               <>
-                <Button
+                {/* <Button
                   onClick={handleViewLastRaffle}
                   disabled={false}
                   variant={"secondary"}
                   className="min-w-32"
                 >
                   Show last raffle
-                </Button>
+                </Button> */}
                 <Button
                   onClick={raffleRulesModal.openModal}
                   disabled={false}
