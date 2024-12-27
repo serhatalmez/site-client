@@ -237,45 +237,41 @@ export function AppSidebar() {
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <EventCard
-                      eventdata={{
+                      eventData={{
                         title: "Christmas Event",
                         description: "Celebrate Christmas with us",
                         endDate: "2024-12-31T23:59:59Z",
                         items: {
-                          "15k Coins Leaderboard":
-                            "Win a share of 15,000 coins in the weekly leaderboard.",
+                          "5k Coins Leaderboard":
+                            "Win a share of 5,000 coins in the weekly leaderboard.",
                           "Advent Calendar":
                             "Open a door in the advent calendar every day to win prizes.",
                           "Christmas Inspired Cases":
                             "Open cases with Christmas themes.",
-                          "Snowball Raffle Leaderboard":
-                            "Win a share of 5,000 coins in the weekly raffle.",
                         },
                         link: "/advent",
                       }}
                     />
                     <EventCard
-                      eventdata={{
+                      eventData={{
                         title: "Weekly Leaderboard",
                         description: "Bet and win to climb the leaderboard",
                         endDate: leaderboardEndDate,
                         items: {
                           Prize:
-                            "Win a share of 10,000 gold in the weekly leaderboard.",
-                          Rules: "You must be KYC verified to participate.",
+                            "Win a share of 5,000 gold in the weekly leaderboard.",
                         },
                         link: "/leaderboard",
                       }}
                     />
                     <EventCard
-                      eventdata={{
+                      eventData={{
                         title: "Weekly Raffle",
                         description: "Bet and win tickets to the raffle",
-                        endDate: raffleEndDate,
+                        endDate: leaderboardEndDate,
                         items: {
                           Prize:
-                            "Win a share of 2,000 gold in the weekly raffle.",
-                          Rules: "You must be KYC verified to participate.",
+                            "Win a share of 500 gold in the weekly raffle.",
                         },
                         link: "/leaderboard",
                       }}
