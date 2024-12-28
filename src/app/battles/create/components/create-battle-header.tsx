@@ -8,6 +8,7 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
@@ -51,6 +52,15 @@ export function CreateBattleHeader() {
     mutationFn: createBattle,
     onSuccess: (res) => {
       if (res && res.data.id) {
+        useBattlesStore.setState({
+          selectedCases: [],
+          selectedVersus: EBattlePlayerMode.ONE_V_ONE,
+          selectedMode: EBattleMode.NORMAL,
+          isPrivate: false,
+          isGoldenSpin: false,
+          isFunded: false,
+        });
+
         router.push(`/battles/${res.data.id}`);
       }
     },
