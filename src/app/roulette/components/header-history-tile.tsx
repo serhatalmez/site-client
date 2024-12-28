@@ -36,7 +36,7 @@ export default function HeaderHistoryTile({
       key={`entry-${index}`}
       className={twMerge(
         "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
-        numberToBgColor(entry),
+        numberToBgColor(entry, true),
         active && "brightness-[0.9]",
       )}
     >

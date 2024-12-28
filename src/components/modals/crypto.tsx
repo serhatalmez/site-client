@@ -34,7 +34,7 @@ const Crypto = () => {
       if (!data?.method) return;
       const method = data?.method;
       const cryptoAddress = await getCryptoAddressForMethod(method);
-      setRate(method.coindata?.coinPrice);
+      setRate(method.coinData?.coinPrice);
       setCryptoAddress(cryptoAddress);
     };
 
@@ -151,6 +151,10 @@ const Crypto = () => {
                     Copy
                   </Button>
                 </div>
+                <span className="text-xs font-bold text-gold-main">
+                  Our payment processor is having delay issues, some deposits
+                  might take longer than usual.
+                </span>
                 <span className="text-xs font-medium text-foreground">
                   Only send {data?.method?.name} to this address.
                 </span>
@@ -193,6 +197,7 @@ const Crypto = () => {
             </div>
           </div>
         )}
+
         {data?.type === "WITHDRAW" && (
           <div className="flex w-full flex-col gap-5 px-4 text-sm">
             <div className="flex flex-col gap-2">
@@ -214,6 +219,10 @@ const Crypto = () => {
                   Withdraw
                 </Button>
               </div>
+              <span className="text-xs font-bold text-gold-main">
+                Our payment processor is having delay issues, some withdraws
+                might take longer than usual.
+              </span>
               <span className="w-4/5 text-xs font-medium text-foreground">
                 The value subtracted from your balance may vary between now and
                 the time we process your withdrawal

@@ -31,8 +31,8 @@ const BattlePlayerIsOnTop: Record<
   },
   [EBattlePlayerMode.TWO_V_TWO]: {
     0: true,
-    1: true,
-    2: false,
+    1: false,
+    2: true,
     3: false,
   },
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {
@@ -58,8 +58,8 @@ const BattlePlayerIsOnRight: Record<
   },
   [EBattlePlayerMode.TWO_V_TWO]: {
     0: false,
-    1: true,
-    2: false,
+    1: false,
+    2: true,
     3: true,
   },
   [EBattlePlayerMode.ONE_V_ONE_V_ONE]: {

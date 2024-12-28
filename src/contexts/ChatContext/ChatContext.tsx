@@ -7,7 +7,6 @@ import React, {
   useState,
 } from "react";
 
-import { socket } from "@/config/socket";
 import type { IChatContextProps } from "@/contexts/ChatContext/types";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import type { IChatMessage } from "@/features/chat/types";
@@ -44,10 +43,13 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
     handler: handleOnlineCount,
   });
 
-  useEffect(() => {
-    socket.emit("chat:rain:getLastInfo");
-    socket.emit("chat:onlineCount:getInfo");
-  }, []);
+  useSocket({
+    emit: "chat:rain:getLastInfo",
+  });
+
+  useSocket({
+    emit: "chat:onlineCount:getInfo",
+  });
 
   useEffect(() => {
     getChatMessages(currentRoom).then(({ data }) => {

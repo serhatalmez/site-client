@@ -194,6 +194,8 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   useSocket({
     event: "game:battles:update",
     handler: (updatedBattle: ICaseBattle) => {
+      if (updatedBattle.id !== id) return;
+
       queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
         data: updatedBattle,
         success: true,

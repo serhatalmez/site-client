@@ -25,14 +25,14 @@ export const SpinnerHighlight = ({
   const getHighlightImage = () => {
     if (!versus) return "spinner-highlight.webp";
 
-    if (user?.displayName && state === "PREPARING")
-      return "spinner-highlight-ready.webp";
-
     if (isEnded) {
-      return totalWon && totalWon <= 0
+      return (totalWon ?? 1 <= 0)
         ? "spinner-highlight-lost.webp"
         : "spinner-highlight-ready.webp";
     }
+
+    if (user?.displayName && state === "PREPARING" && !isEnded)
+      return "spinner-highlight-ready.webp";
 
     return "spinner-highlight.webp";
   };

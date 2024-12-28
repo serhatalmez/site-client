@@ -50,7 +50,16 @@ export function CreateBattleForm() {
     mutationFn: createBattle,
     onSuccess: (res) => {
       if (res && res.data.id) {
-        // router.push(`/battles/${res.data.id}`);
+        router.push(`/battles/${res.data.id}`);
+
+        useBattlesStore.setState({
+          selectedCases: [],
+          selectedVersus: EBattlePlayerMode.ONE_V_ONE,
+          selectedMode: EBattleMode.NORMAL,
+          isPrivate: false,
+          isGoldenSpin: false,
+          isFunded: false,
+        });
       }
     },
   });
@@ -60,6 +69,7 @@ export function CreateBattleForm() {
       id: item.id,
       amount: item.amount ? item.amount : 0,
     }));
+
     mutate({
       cases: battleCases,
       playerMode: selectedVersus,
