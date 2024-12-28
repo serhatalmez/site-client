@@ -68,7 +68,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
       }
 
       return {
-        timeString: "00:00:00",
+        timeString: "00:00",
         progress: 100,
       };
     };
@@ -116,7 +116,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   }, [isModalOpen]);
 
   return (
-    <div className="fixed top-16 z-10 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary shadow-inner-sm">
+    <div className="fixed top-16 z-20 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary shadow-inner-sm">
       <div className="ml-2 flex items-center gap-2">
         <button
           className="relative flex items-center justify-center"
@@ -128,7 +128,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             ?
           </span>
         </button>
-        <span className="flex flex-col font-normal">
+        <span className="flex flex-col">
           <span className="text-lg text-white">
             {" "}
             {rain.updatedPrize ? (

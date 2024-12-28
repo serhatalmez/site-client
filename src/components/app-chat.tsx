@@ -167,7 +167,7 @@ export function AppChat() {
           <div className="relative flex w-full flex-col items-center">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col items-end justify-end overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col overflow-y-auto overflow-x-hidden"
             >
               {MemoizedChatRain}
               {messages.map((message, i) => {
@@ -177,7 +177,7 @@ export function AppChat() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
                     key={i}
-                    className="flex w-full justify-end"
+                    className="flex w-full"
                   >
                     <ChatMessage
                       key={i}

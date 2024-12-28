@@ -43,8 +43,9 @@ const buttonVariants = cva(
         secondary: "shadow-gray active:shadow-gray-reverse",
         gold: "shadow-gold active:shadow-gold-reverse",
         "gold-card": "shadow-gold-card",
-        "red-card": "shadow-red-card",
-        "black-card": "shadow-black-card",
+        "white-card": "shadow-white-card",
+        "dark-card": "shadow-dark-card",
+
         deposit: "shadow-deposit active:shadow-deposit-reverse",
       },
     },

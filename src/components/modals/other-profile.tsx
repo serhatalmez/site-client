@@ -36,6 +36,7 @@ const OtherProfile = () => {
   const blockModal = useModal(EModalType.BLOCK_USER);
   const [isLoading, setIsLoading] = useState(true);
   const [profile, setProfile] = useState<IProfileUser>();
+
   useEffect(() => {
     if (!otherProfileModal.data) return;
     const fetchProfile = async (userId: string) => {
@@ -99,7 +100,7 @@ const OtherProfile = () => {
           <div className="bg-pos h-32 w-full -scale-x-100 border-b border-gray-b bg-profile-banner bg-cover bg-center opacity-20" />
           <div className="h-px w-full bg-gray-b"></div>
           <div className="relative flex w-full items-end gap-2">
-            <div className="absolute -top-[75px] flex w-full justify-between px-4">
+            <div className="absolute top-[-75px] flex w-full justify-between px-4">
               <div className="flex items-center gap-2">
                 {/* <Image
                   src={profile?.avatar || ""}
