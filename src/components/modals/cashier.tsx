@@ -16,6 +16,7 @@ import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import type { SkinsbackGame } from "@/features/skinsback/types";
 import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import { isBrowser } from "@/utils/is-browser";
 
 import { ProviderCard } from "./cashier-provider-card";
 
@@ -234,7 +235,16 @@ const Cashier = () => {
                           disabled={method.disabledCashierMethods.includes(
                             cashierModal.data?.type,
                           )}
-                          onClick={() => handleSkinsProvider(method)}
+                          onClick={() => {
+                            if (method.key === "GIFT_CARD" && isBrowser()) {
+                              window.open(
+                                "https://www.kinguin.net/c/294285/csgold",
+                                "_blank",
+                              );
+                            } else {
+                              handleSkinsProvider(method);
+                            }
+                          }}
                         />
                       );
                     }

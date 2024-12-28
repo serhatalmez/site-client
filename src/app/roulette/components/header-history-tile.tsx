@@ -35,9 +35,9 @@ export default function HeaderHistoryTile({
       transition={{ duration: 0.2, delay: index * 0.05 }}
       key={`entry-${index}`}
       className={twMerge(
-        "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.6]",
+        "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.85]",
         numberToBgColor(entry, true),
-        active && "brightness-[0.9]",
+        active && "brightness-[1]",
       )}
     >
       <Image

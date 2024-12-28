@@ -40,6 +40,19 @@ const getImagePath = (number: number) => {
     : `https://cdn.csgold.bet/assets/v2/roulette/${numberToColor(number)}.svg`;
 };
 
+const getBlurColor = (number: number) => {
+  const color = numberToColor(number);
+
+  switch (color) {
+    case "red":
+      return "bg-white";
+    case "black":
+      return "bg-[#343940]";
+    default:
+      return "bg-white";
+  }
+};
+
 const IMAGE_PATHS = SPINNER_INDEXES.reduce(
   (acc, number) => {
     acc[number] = getImagePath(number);
@@ -65,7 +78,7 @@ const RandomSnow = memo(({ number }: { number: number }) => {
       alt="snow"
       width={256}
       height={256}
-      className={`absolute ${position === "top" ? "w-24" : "w-8"} h-8`}
+      className={`absolute ${position === "top" ? "w-24" : "w-8"} -8`}
       style={style}
       loading="eager"
     />
@@ -86,10 +99,22 @@ const SpinnerTile = memo(({ number, isHighlighted }: SpinnerTileProps) => {
   return (
     <div
       className={twMerge(
-        "relative mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-sm",
+        "relative overflow-hidden mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-sm",
         numberToBgColor(number),
       )}
     >
+      <div
+        className={twMerge(
+          "absolute -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
+          getBlurColor(number),
+        )}
+      />
+      <div
+        className={twMerge(
+          "absolute -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
+          getBlurColor(number),
+        )}
+      />
       <motion.div
         className={twMerge(
           "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
@@ -204,6 +229,9 @@ const Game = () => {
   return (
     <div className="relative mt-9 h-[142px] w-full overflow-hidden whitespace-nowrap">
       <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner">
+        <div className="absolute left-0 top-0 z-10 size-full bg-roulette-gradient opacity-50" />
+        <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />
+
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
           ref={scope}

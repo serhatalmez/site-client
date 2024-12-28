@@ -101,9 +101,9 @@ module.exports = {
           "inset 0px 2px 0px 0px #51D600, 0px 2px 6px 0px rgba(0, 0, 0, 0.1)",
         "deposit-reverse": "inset 0px -2px 0px 0px #51D600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
-        "dark-card": "0px 5px 0px 0px #242830",
-        "white-card": "0px 5px 0px 0px #A3A3A3",
-        "gold-card": "0px 5px 0px 0px #F6BC00",
+        "dark-card": "0px 5px 0px 0px #14181F, 0px 10px 8.7px 0px #00000040",
+        "white-card": "0px 5px 0px 0px #A3A3A3, 0px 10px 8.7px 0px #00000040",
+        "gold-card": "0px 5px 0px 0px #F6BC00, 0px 10px 8.7px 0px #00000040",
         "dark-card-tile": "0px 1.5px 0px 0px #1B1F28",
         "white-card-tile": "0px 1.5px 0px 0px #A3A3A3",
         "gold-card-tile": "0px 1.5px 0px 0px #F6BC00",
@@ -122,7 +122,7 @@ module.exports = {
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
-          "linear-gradient(90deg, #080808 0%, transparent 20%)",
+          "linear-gradient(90deg, #11100F 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
         "white-card": "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%)",
         "dark-card": "linear-gradient(180deg, #1B1F28 0%, #1B1F28 100%)",
