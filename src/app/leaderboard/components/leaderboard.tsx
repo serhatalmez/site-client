@@ -27,6 +27,7 @@ const LeaderBoard = () => {
     toggleTicketScreen,
     ticketInfo,
     leaderboardEndDate,
+    raffleEndDate,
     isRaffle,
   } = useLeaderboardContext();
 
@@ -34,11 +35,12 @@ const LeaderBoard = () => {
 
   useEffect(() => {
     fetchRegularLeaderboard();
+    fetchTicketInfo();
   }, []);
 
   const handleShowTicketInfo = () => {
-    fetchTicketInfo();
     setShowTicketInfo(true);
+    fetchTicketInfo();
   };
 
   const handleToggleTicketScreen = () => {
@@ -48,6 +50,7 @@ const LeaderBoard = () => {
 
   const handleViewLastRaffle = () => {
     fetchRaffleBoard();
+
     if (isTicketScreen) toggleTicketScreen();
   };
 
@@ -121,14 +124,14 @@ const LeaderBoard = () => {
 
             {!isRaffle && isTicketScreen && (
               <>
-                {/* <Button
+                <Button
                   onClick={handleViewLastRaffle}
                   disabled={false}
                   variant={"secondary"}
                   className="min-w-32"
                 >
                   Show last raffle
-                </Button> */}
+                </Button>
                 <Button
                   onClick={raffleRulesModal.openModal}
                   disabled={false}
@@ -168,10 +171,7 @@ const LeaderBoard = () => {
                   </Button>
                   <div className="absolute -right-4 -top-3 z-10"></div>
                 </div>
-                <LeaderboardTimer
-                  endDate={leaderboardEndDate}
-                  variant="boxed"
-                />
+                <LeaderboardTimer endDate={raffleEndDate} variant="boxed" />
               </div>
 
               <Modal
@@ -230,7 +230,7 @@ const LeaderBoard = () => {
             </div>
           ) : (
             <div className="relative">
-              {!isMobile && (
+              {!isMobile && !isRaffle && (
                 <>
                   <div className="h-36" />
                   <TopThree />

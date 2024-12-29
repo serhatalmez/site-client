@@ -184,19 +184,10 @@ const OtherEntriesNormal = () => {
 
 const OtherEntriesRaffle = () => {
   const { leaderboard } = useLeaderboardContext();
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
-  );
 
-  const entries: LeaderboardRaffleEntry[] = (
-    leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(isMobile ? 0 : 3)
-      : []
-  ) as LeaderboardRaffleEntry[];
+  const entries = leaderboard?.entries as LeaderboardRaffleEntry[];
 
-  const placeholders: LeaderboardRaffleEntry[] = new Array(
-    isMobile ? 7 : 4 - entries.length,
-  )
+  const placeholders: LeaderboardRaffleEntry[] = new Array(20 - entries.length)
     .fill(null)
     .map(() => ({
       tickets: 1,
@@ -223,12 +214,9 @@ const OtherEntriesRaffle = () => {
         <LeaderboardEntryComponent
           key={entry.userId}
           entry={entry}
-          rank={index + (isMobile ? 0 : 3) + 1}
+          rank={index + 1}
           isRaffle
-          prize={getPrizeForPosition(
-            leaderboard?.prize ?? 3000,
-            index + (isMobile ? 0 : 3),
-          )}
+          prize={(leaderboard?.prize ?? 0) / (leaderboard?.entries.length ?? 1)}
         />
       ))}
     </>

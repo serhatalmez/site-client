@@ -32,9 +32,9 @@ interface Leaderboard {
 }
 
 interface LeaderboardRaffle {
-  lastUpdated: string;
+  serverSeed: string;
+  publicSeed: string;
   entries: LeaderboardRaffleEntry[];
-  endDate: string;
   prize: number;
 }
 
@@ -56,7 +56,9 @@ interface TicketInfo {
   tickets: number;
   amountWagered: number;
   position: number | null;
-  endDate: string | undefined;
+  serverSeed: string;
+  endDate: string;
+  prize: number;
 }
 
 export type {
