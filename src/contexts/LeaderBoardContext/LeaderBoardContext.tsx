@@ -10,8 +10,8 @@ import type {
   TicketInfo,
 } from "@/contexts/LeaderBoardContext/types";
 import {
+  getLastRaffleBoard,
   getLeaderboard,
-  getRaffleBoard,
   getTicketInfo,
 } from "@/features/leaderboard/domain";
 
@@ -45,6 +45,7 @@ export const LeaderboardContextProvider: React.FC<
   const [isTicketScreen, setIsTicketScreen] = useState(false);
   const [raffleEndDate, setRaffleEndDate] = useState("");
   const [leaderboardEndDate, setLeaderboardEndDate] = useState("");
+
   const fetchTicketInfo = async () => {
     setLoading(true);
 
@@ -53,6 +54,7 @@ export const LeaderboardContextProvider: React.FC<
 
       if (response.success) {
         setTicketInfo(response.data);
+        setRaffleEndDate(response.data.endDate);
       }
     } finally {
       setLoading(false);
@@ -81,18 +83,17 @@ export const LeaderboardContextProvider: React.FC<
     setLoading(true);
 
     try {
-      const response = await getRaffleBoard();
+      const response = await getLastRaffleBoard();
 
       if (response.success) {
         const formattedResponse: LeaderboardRaffle = {
-          lastUpdated: new Date().toISOString(),
-          endDate: response.data.endDate,
           entries: response.data.entries,
+          serverSeed: response.data.serverSeed,
+          publicSeed: response.data.publicSeed,
           prize: response.data.prize,
         };
 
         setLeaderboard(formattedResponse);
-        setRaffleEndDate(response.data.endDate);
       } else {
         setLeaderboard(null);
       }
