@@ -1,7 +1,7 @@
-import { BetContainer } from "@/app/roulette/components/bet-container";
-import { BetInput } from "@/app/roulette/components/bet-input";
-import { Game } from "@/app/roulette/components/game";
-import { Header } from "@/app/roulette/components/header";
+import { BetContainer } from "@/app/spin/components/bet-container";
+import { BetInput } from "@/app/spin/components/bet-input";
+import { Game } from "@/app/spin/components/game";
+import { Header } from "@/app/spin/components/header";
 import RouletteInfoModal from "@/components/modals/roulette-info-card";
 import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
 

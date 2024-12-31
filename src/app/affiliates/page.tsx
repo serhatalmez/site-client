@@ -130,7 +130,6 @@ const AffiliatesPage = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1">
-                          <div className="text-sm">Play:</div>
                           <div className="flex items-center gap-0.5">
                             <Icons.Coin />
                             <div className="text-sm">{tier.wagered}</div>

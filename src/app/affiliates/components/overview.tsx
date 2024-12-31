@@ -160,7 +160,7 @@ const Overview = () => {
               <Icons.Wagered className="size-6 text-gold-main" />
             </div>
             <div className="flex flex-col justify-between">
-              <div className="text-xs text-white/50">Total Wagered</div>
+              <div className="text-xs text-white/50">Total Played</div>
               <div className="text-bold text-sm text-white">
                 {affiliate?.totalWagered}
               </div>

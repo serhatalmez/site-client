@@ -159,7 +159,7 @@ const OtherProfile = () => {
               <div className="flex h-16 w-full items-center gap-5 rounded-md border border-gray-b bg-gray-secondary px-4">
                 <Icons.Wagered className="size-8 text-gold-main" />
                 <div className="flex flex-col">
-                  <span className="text-xs text-white/50">Total Wagered</span>
+                  <span className="text-xs text-white/50">Total Played</span>
                   <div className="flex items-center gap-1 font-semibold text-white">
                     <Icons.Coin className="size-4" />
                     <span>{commafy(profile?.totalWager ?? 0)}</span>
