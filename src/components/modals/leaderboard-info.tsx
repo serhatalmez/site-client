@@ -13,7 +13,7 @@ const LeaderboardRulesModal = () => {
       "Compete against other players in our weekly leaderboard challenge. Earn points based on your gameplay across different game modes, where higher risk games reward more points. Rise to the top and claim your position as the weekly champion!",
     features: [
       { icon: Calendar, text: "Weekly Resets" },
-      { icon: Calculator, text: "Wager Points" },
+      { icon: Calculator, text: "Play Points" },
       { icon: Crown, text: "Weekly Rewards" },
     ],
     rules: [
@@ -29,7 +29,7 @@ const LeaderboardRulesModal = () => {
       },
       {
         name: "Scoring",
-        text: "The more you bet, the more points you earn",
+        text: "The more you play, the more points you earn",
       },
       {
         name: "Victory",
