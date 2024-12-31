@@ -124,7 +124,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           className="w-full"
           disabled={!betAmount || betAmount <= 0}
         >
-          Place Bet
+          Drop
         </Button>
       </div>
     </div>

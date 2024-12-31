@@ -152,10 +152,10 @@ const tosMatters = [
       transferred to their Steam account.
       <br /><br />
       <strong>Double Game Mode</strong><br />
-      Participants decide on the number of coins to bet, with the potential to win either 2x or 14x their bet based on the color selected.
+      Participants decide on the number of coins to bet, with the potential to win either 2x or 14x their play based on the color selected.
       <br /><br />
       <strong>Rain</strong><br />
-      Our “Rain” rewards program allows every bet made on the website to contribute to the Rain
+      Our “Rain” rewards program allows every play made on the website to contribute to the Rain
       Pool. Lasting for up to 2 hours, each rain session allows users who meet the on-site
       requirements to claim an equal portion of the accumulated pot. Rain serves as a bonus for users
       actively engaging on our platform, part of our complimentary gaming experience. Misuse of the

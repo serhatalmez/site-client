@@ -89,8 +89,8 @@ const AffiliatesPage = () => {
                     <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Earn & Cash Out </div>
                     <div className="text-white/50">
-                      Profit from each friend&apos;s wager under your code and
-                      withdraw at any time.
+                      Profit from each friend&apos;s play&apos;s under your code
+                      and withdraw at any time.
                     </div>
                   </div>
                 </div>
@@ -130,7 +130,6 @@ const AffiliatesPage = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1">
-                          <div className="text-sm">Wagered:</div>
                           <div className="flex items-center gap-0.5">
                             <Icons.Coin />
                             <div className="text-sm">{tier.wagered}</div>

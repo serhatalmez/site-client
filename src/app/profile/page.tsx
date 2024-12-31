@@ -22,7 +22,7 @@ const ProfileTabs = [
     content: <Transactions />,
   },
   {
-    name: "Bets",
+    name: "Plays",
     icon: <Icons.Users />,
     content: <Bets />,
   },

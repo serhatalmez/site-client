@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { rouletteColors } from "@/app/roulette/constants/colors";
+import { rouletteColors } from "@/app/spin/constants/colors";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { BetItem } from "@/components/bet-item";
 import { Button } from "@/components/ui/button";
@@ -159,7 +159,9 @@ const BetContainer = () => {
                         getTextColorForColor(color),
                       )}
                     >
-                      Place Bet
+                      Play{" "}
+                      {color.charAt(0).toUpperCase() +
+                        color.slice(1).toLowerCase()}
                     </span>
                   </div>
 
@@ -189,7 +191,7 @@ const BetContainer = () => {
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-right text-white">
                         {getBetsWithColor(color).length}
-                        &nbsp;Bets
+                        &nbsp; Users
                       </span>
                     </div>
                     <div className="flex items-center gap-1">

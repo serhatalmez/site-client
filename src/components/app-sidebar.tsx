@@ -41,8 +41,8 @@ import { Button } from "./ui/button";
 
 const items = [
   {
-    title: "Roulette",
-    url: "/roulette",
+    title: "Spin",
+    url: "/spin",
     icon: Icons.Roulette,
   },
   {

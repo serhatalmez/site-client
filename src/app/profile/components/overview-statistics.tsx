@@ -27,11 +27,11 @@ const statsConfig: IStatsConfig[] = [
     key: "totalDeposited",
   },
   {
-    label: "Biggest Win",
+    label: "Biggest Prize",
     key: "biggestWin",
   },
   {
-    label: "Wagered",
+    label: "Total Play",
     key: "totalWagered",
   },
   {

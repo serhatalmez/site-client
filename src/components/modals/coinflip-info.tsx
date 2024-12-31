@@ -11,24 +11,24 @@ const CoinFlipInfoModal = () => {
   const gameInfo = {
     title: "Coinflip",
     description:
-      "Experience the classic game of chance with our provably fair Coin Flip. Place your bet on yellow or silver and watch as fortune unfolds instantly before your eyes.",
+      "Experience the classic game of chance with our provably fair Coin Flip. Place your input on yellow or silver and watch as fortune unfolds instantly before your eyes.",
     features: [
-      { icon: Timer, text: "Bet against other players" },
+      { icon: Timer, text: "Play against other players" },
       { icon: Shield, text: "Provably Fair" },
       { icon: Sparkles, text: "95% RTP" },
     ],
     rules: [
-      "Minimum bet: 1 coin. Maximum bet: 500 coins",
+      "Minimum amount: 1 coin. Maximum amount: 500 coins",
       "Choose yellow or silver side of the coin",
-      "Win twice your bet (minus 5% fee) on correct prediction",
+      "Win twice your amount (minus 5% fee) on correct prediction",
       "Wait for an opponent to start or call a bot",
     ],
     tips: [
-      { name: "Odds", text: "Understand the odds before placing your bet" },
+      { name: "Odds", text: "Understand the odds before placing your input" },
       { name: "Bankroll", text: "Manage your bankroll wisely" },
       {
         name: "Online",
-        text: "Bet agains other players for a chance to win big",
+        text: "Play agains other players for a chance to win big",
       },
     ],
   };

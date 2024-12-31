@@ -10,17 +10,17 @@ const RouletteInfoModal = () => {
   const { isOpen, closeModal } = useModal(EModalType.ROULETTE_INFO);
 
   const gameInfo = {
-    title: "Classic Roulette",
+    title: "Classic Spin",
     description:
-      "Experience the thrill of our premium online roulette, featuring instant results and provably fair technology.",
+      "Experience the thrill of our premium online spin, featuring instant results and provably fair technology.",
     features: [
       { icon: Timer, text: "25 Second Rounds" },
       { icon: Shield, text: "Provably Fair" },
       { icon: Sparkles, text: "Transparent History" },
     ],
     rules: [
-      "Minimum bet: 0.10 coins. Maximum bet varies by bet type",
-      "Roulette wheel with numbers 0-36",
+      "Minimum amount: 0.10 coins. Maximum amount varies by input type",
+      "Spin wheel with numbers 0-36",
     ],
     multipliers: [
       { name: "Black", value: "2x" },
