@@ -117,8 +117,7 @@ const RewardsLoggedOut = () => {
           </div>
           <div className="text-lg leading-5 text-white/50 lg:w-1/2">
             Tailored to suit players of all types, our program allows you to
-            progress through levels and unlock daily, weekly, and monthly
-            chests, while earning gems to access exclusive rewards.
+            progress through levels and unlock daily, weekly, and monthly cases.
           </div>
           <Button
             className="w-fit"

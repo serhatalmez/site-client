@@ -290,10 +290,10 @@ const Cashier = () => {
         )}
         {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
           <div className="flex flex-col gap-1 px-4">
-            <div className="wager-required-title">Wager Required</div>
+            <div className="wager-required-title">Play Required</div>
             <div className="wager-required-content">
               <span className="">
-                We require you to wager this amount one time before withdrawing
+                We require you to play this amount one time before withdrawing
                 to prevent abuse. For example if you deposit 50 gold you must
                 play through with 50 gold before withdraws are available. For
                 any questions please contact support.

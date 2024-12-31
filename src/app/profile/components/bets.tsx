@@ -55,7 +55,7 @@ const columns: ColumnDef<IGameTransaction>[] = [
         <span>{commafy(row.original.betAmount)}</span>
       </div>
     ),
-    header: "Bet Amount",
+    header: "Play Amount",
     accessorKey: "betAmount", // Add accessorKey for sorting
     enableSorting: true, // Enable sorting
   },
@@ -85,7 +85,7 @@ const columns: ColumnDef<IGameTransaction>[] = [
         </span>
       </div>
     ),
-    header: "Profit",
+    header: "Win",
     accessorKey: "profit", // Add accessorKey for sorting
     enableSorting: true, // Enable sorting
   },
