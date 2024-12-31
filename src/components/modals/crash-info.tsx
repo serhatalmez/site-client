@@ -10,14 +10,14 @@ const CrashInfoModal = () => {
   const gameInfo = {
     title: "Crash Game",
     description:
-      "Join the excitement of our multiplier-based Crash game where you bet on the rocket's trajectory. Cash out before it crashes to multiply your winnings!",
+      "Join the excitement of our multiplier-based Crash game where you place your input on the rocket's trajectory. Cash out before it crashes to multiply your winnings!",
     features: [
       { icon: Zap, text: "Dynamic Rounds" },
       { icon: Shield, text: "Provably Fair" },
       { icon: Rocket, text: "Auto Cashout" },
     ],
     rules: [
-      "Minimum bet: 0.10 coins. Maximum bet: 100 coins",
+      "Minimum amount: 0.10 coins. Maximum amount: 100 coins",
       "Multiplier starts at 1.00x and increases",
       "Cash out any time before crash to secure wins",
     ],
