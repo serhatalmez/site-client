@@ -17,8 +17,6 @@ const createPayoutTexture = (
     return "";
   }
 
-  console.log("createPayoutTexture -> fontFamily", fontFamily);
-
   ctx.beginPath();
   ctx.roundRect(0, 0, width, height, 2);
   ctx.stroke();
@@ -27,7 +25,7 @@ const createPayoutTexture = (
   ctx.fillRect(0, 0, width, height);
 
   ctx.fillStyle = textColor;
-  ctx.font = `bold ${(width / text.length) * 1.35}px Arial`;
+  ctx.font = `bold ${(width / text.length) * 1.5}px ${fontFamily}`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(text, width / 2, height / 2);
