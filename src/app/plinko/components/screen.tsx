@@ -17,6 +17,7 @@ import { EModalType } from "@/features/modal/types";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
 import { useModal } from "@/hooks/useModal";
+import { settings } from "@/utils/settings";
 
 import { History } from "./history";
 
@@ -86,7 +87,6 @@ const Screen = () => {
     const { World } = Matter;
     const { Bodies } = Matter;
     const { Runner } = Matter;
-
     const maxCanvasWidth = (maxRows + 2) * pegSpacing;
     const maxCanvasHeight = maxRows * pegSpacing + pegSpacing * 1.5;
 
@@ -533,31 +533,35 @@ const Screen = () => {
                   );
                 })}
               </div>
-              <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none z-50"
-                />
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none z-50"
-                />
-              </div>
-              <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none z-50"
-                />
-              </div>
+              {settings.eventMode === "xmas" && (
+                <>
+                  <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
+                      alt="snow"
+                      width={70}
+                      height={50}
+                      className="pointer-events-none z-50"
+                    />
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
+                      alt="snow"
+                      width={70}
+                      height={50}
+                      className="pointer-events-none z-50"
+                    />
+                  </div>
+                  <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
+                      alt="snow"
+                      width={70}
+                      height={50}
+                      className="pointer-events-none z-50"
+                    />
+                  </div>
+                </>
+              )}
               <div className="absolute left-4 top-4 flex items-center gap-1.5">
                 <div className="relative">
                   <VolumeSlider

@@ -9,6 +9,7 @@ import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
+import { settings } from "@/utils/settings";
 
 const Header = () => {
   const { isSiteLoading, me } = useAppStore(
@@ -69,13 +70,15 @@ const Header = () => {
             {...(!me && { disabled: true })}
           >
             Create Coinflip
-            <Image
-              src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
-              alt="snow"
-              width={40}
-              height={50}
-              className="pointer-events-none absolute -bottom-3 -right-2 z-50"
-            />
+            {settings.eventMode === "xmas" && (
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
+                alt="snow"
+                width={40}
+                height={50}
+                className="pointer-events-none absolute -bottom-3 -right-2 z-50"
+              />
+            )}
           </Button>
           <Button
             variant="secondary"
