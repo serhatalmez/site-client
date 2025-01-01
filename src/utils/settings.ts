@@ -1,4 +1,4 @@
-const eventMode = "xmas";
+const eventMode = "";
 
 const settings = {
   eventMode,
