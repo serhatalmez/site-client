@@ -5,6 +5,7 @@ import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
 import type { EventData } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { settings } from "@/utils/settings";
 
 interface EventCardProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +54,9 @@ const EventCard = ({ eventData }: EventCardProps) => {
         <div className="flex items-center gap-2">
           <div className="relative">
             <Icons.Coin className="size-4 shrink-0 text-yellow-500" />
-            <Icons.SantaHat className="absolute -left-1 -top-1.5 size-3.5 text-red-500" />
+            {settings.eventMode === "xmas" && (
+              <Icons.SantaHat className="absolute -left-1 -top-1.5 size-3.5 text-red-500" />
+            )}
           </div>
           <h3 className="truncate text-xs font-semibold text-white">
             {eventData.title}
