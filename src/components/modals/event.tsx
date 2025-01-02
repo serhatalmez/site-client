@@ -16,7 +16,6 @@ import type { EventData } from "@/features/modal/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
-import { SnowEffect } from "./event-snow";
 const EventTimer = ({ endDate }: { endDate: string }) => {
   const [timeUnits, setTimeUnits] = React.useState({
     days: "0",
@@ -56,7 +55,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
   }, [endDate]);
 
   return (
-    <div className="relative flex w-full flex-row items-center justify-between gap-2 overflow-hidden px-4">
+    <div className="relative flex w-full flex-row items-center justify-between gap-2 overflow-hidden ">
       {Object.entries({
         Days: timeUnits.days,
         Hours: timeUnits.hours,
@@ -67,7 +66,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
           key={label}
           className="flex w-20 flex-col items-center justify-center rounded-lg border border-gray-secondary bg-dark-secondary p-3"
         >
-          <span className="text-2xl font-bold text-white">{value}</span>
+          <span className="text-2xl font-semibold text-white">{value}</span>
           <span className="text-gray-t text-sm">{label}</span>
         </div>
       ))}
@@ -114,7 +113,8 @@ const Event = () => {
           <div className="relative inline-flex items-center gap-2">
             <div className="relative">
               <Icons.Coin className="size-6" />
-              <Icons.SantaHat className="absolute -left-1 -top-2 size-5" />
+              {/* bak la buraya */}
+              {/* <Icons.SantaHat className="absolute -left-1 -top-2 size-5" /> */}
             </div>
             <span className="text-xl font-bold">
               {eventData?.title || "Lorem ipsum dolor sit amet"}
@@ -122,8 +122,8 @@ const Event = () => {
           </div>
         }
       >
-        <SnowEffect />
-        <div className="flex flex-col space-y-6 p-4">
+        {/* <SnowEffect /> */}
+        <div className="flex flex-col space-y-4 p-4">
           {/* Hero section */}
 
           <div className="relative overflow-hidden rounded-lg border border-gray-secondary bg-dark-secondary">
@@ -133,7 +133,7 @@ const Event = () => {
               <Icons.Coin className="absolute right-16 top-16 size-10 -translate-y-1/2 opacity-60 blur-sm" />
               <Icons.Coin className="absolute right-28 top-14 size-8 -translate-y-1/2 opacity-30 blur-sm" />
             </div>
-            <div className="relative z-10 p-6">
+            <div className="relative z-10 p-4">
               <h2 className="mb-2 text-3xl font-bold text-white">
                 {eventData?.title || "Lorem ipsum dolor sit amet"}
               </h2>
@@ -146,7 +146,7 @@ const Event = () => {
           {eventData?.endDate && <EventTimer endDate={eventData.endDate} />}
 
           {/* Accordion section */}
-          <div className="px-4">
+          <div>
             <Accordion
               type="single"
               collapsible

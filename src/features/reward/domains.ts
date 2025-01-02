@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "@/config/api";
-import type { FetchAdventResponse } from "@/contexts/AdventContext/types";
 import type { APIResponse } from "@/types/api";
 
 const fetchRakeCase = async () => {
@@ -32,22 +31,12 @@ const fetchKeys = async (caseId: number) => {
   return api.get(`/rewards/rank-case/keys/${caseId}`);
 };
 
-const redeemAdventPrize = async () => {
-  return api.post<APIResponse<FetchAdventResponse>>(`/rewards/advent/claim`);
-};
-
-const fetchAdvent = async () => {
-  return api.get(`/rewards/advent`);
-};
-
 export {
-  fetchAdvent,
   fetchAllTimeWinsByUserId,
   fetchKeys,
   fetchRakeCase,
   fetchRankcase,
   fetchRankCaseById,
-  redeemAdventPrize,
   redeemRakeCase,
   redeemRankCase,
 };
