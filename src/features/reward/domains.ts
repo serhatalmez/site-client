@@ -31,7 +31,6 @@ const fetchKeys = async (caseId: number) => {
   return api.get(`/rewards/rank-case/keys/${caseId}`);
 };
 
-
 export {
   fetchAllTimeWinsByUserId,
   fetchKeys,

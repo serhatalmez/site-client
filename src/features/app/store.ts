@@ -1,3 +1,4 @@
+import { Montserrat } from "next/font/google";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
@@ -11,13 +12,19 @@ import {
 import { soundManager } from "../sound/sound-manager";
 import type { AppStore } from "./types";
 
+const montserrat = Montserrat({
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-family",
+  subsets: ["latin-ext"],
+});
+
 const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
   persist(
     (set, get) => ({
       me: null,
       isSiteLoading: true,
       volume: 0.5,
-      fontFamily: "",
+      fontFamily: montserrat.style.fontFamily,
       isMobile: false,
       isTwoFactorEnabled: false,
       tabsState: {

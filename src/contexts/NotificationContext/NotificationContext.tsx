@@ -55,8 +55,8 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const handleNewNotification = (notification: INotification) => {
     setNotifications((prevNotifications) => [
-      ...prevNotifications,
       notification,
+      ...prevNotifications,
     ]);
   };
 

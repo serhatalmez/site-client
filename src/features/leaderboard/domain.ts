@@ -10,13 +10,14 @@ const getLeaderboard = async () => {
   return (await api.get<APIResponse<Leaderboard>>("/leaderboard/top")).data;
 };
 
-const getRaffleBoard = async () => {
-  return (await api.get<APIResponse<LeaderboardRaffle>>("/raffle/leaderboard"))
-    .data;
+const getLastRaffleBoard = async () => {
+  return (
+    await api.get<APIResponse<LeaderboardRaffle>>("/raffle/leaderboard/last")
+  ).data;
 };
 
 const getTicketInfo = async () => {
   return (await api.get<APIResponse<TicketInfo>>("/raffle/ticket-info")).data;
 };
 
-export { getLeaderboard, getRaffleBoard, getTicketInfo };
+export { getLastRaffleBoard, getLeaderboard, getTicketInfo };

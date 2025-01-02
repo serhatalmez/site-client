@@ -96,6 +96,17 @@ const BetContainer = () => {
     }
   };
 
+  const getBlurColor = (color: ERouletteColors) => {
+    switch (color) {
+      case ERouletteColors.RED:
+        return "bg-white";
+      case ERouletteColors.BLACK:
+        return "bg-[#343940]";
+      default:
+        return "bg-white";
+    }
+  };
+
   return (
     <div className="mt-16 flex flex-col gap-3 max-md:mt-3">
       <div className="grid grid-cols-3 gap-8 max-md:justify-between max-md:gap-4">
@@ -110,7 +121,7 @@ const BetContainer = () => {
               <Button
                 onClick={() => placeBet(color)}
                 className={twMerge(
-                  "relative z-0 flex h-[60px] w-full items-center justify-between rounded-[4px] px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full",
+                  "relative overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-[4px] px-4 max-md:h-[140px] max-md:flex-col max-md:py-4 md:w-full",
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold",
                   ),
@@ -128,7 +139,18 @@ const BetContainer = () => {
                     />
                   </div>
                 )}
-
+                <div
+                  className={twMerge(
+                    "absolute -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
+                    getBlurColor(color),
+                  )}
+                />
+                <div
+                  className={twMerge(
+                    "absolute -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
+                    getBlurColor(color),
+                  )}
+                />
                 <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
                   <div className="flex  items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
                     <Image

@@ -102,7 +102,7 @@ export function AppSidebar() {
   const handleActiveView = (view: string) => {
     setActiveView(view);
     if (view === "games") return;
-    fetchRaffleBoard();
+    fetchTicketInfo();
     fetchRegularLeaderboard();
   };
   const [activeView, setActiveView] = useState("games");
@@ -113,9 +113,9 @@ export function AppSidebar() {
   const [activeURL, setActiveURL] = useState("");
 
   const {
-    raffleEndDate,
     leaderboardEndDate,
-    fetchRaffleBoard,
+    raffleEndDate,
+    fetchTicketInfo,
     fetchRegularLeaderboard,
   } = useLeaderboardContext();
 
@@ -247,7 +247,7 @@ export function AppSidebar() {
                       eventData={{
                         title: "Weekly Raffle",
                         description: "Bet and win tickets to the raffle",
-                        endDate: leaderboardEndDate,
+                        endDate: raffleEndDate,
                         items: {
                           Prize:
                             "Win a share of 500 gold in the weekly raffle.",
