@@ -7,6 +7,7 @@ import { twMerge } from "tailwind-merge";
 import DisplayUser from "@/components/display-user";
 import { Icons } from "@/constants/icons";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import { settings } from "@/utils/settings";
 
 import { plinkoPayoutToClassName } from "../utils/plinko-payout-to-color";
 
@@ -15,15 +16,17 @@ const History = () => {
 
   return (
     <div className="relative flex size-full flex-col gap-2.5 overflow-visible transition-all duration-500">
-      <div className="absolute inset-x-0 -top-2 flex justify-center">
-        <Image
-          src="https://cdn.csgold.bet/assets/v2/xmas/snow_mid_plinko_history.webp"
-          alt="snow"
-          width={145}
-          height={100}
-          className="pointer-events-none z-50"
-        />
-      </div>
+      {settings.eventMode === "xmas" && (
+        <div className="absolute inset-x-0 -top-2 flex justify-center">
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/xmas/snow_mid_plinko_history.webp"
+            alt="snow"
+            width={145}
+            height={100}
+            className="pointer-events-none z-50"
+          />
+        </div>
+      )}
       {history.map((round, index) => {
         return (
           <div

@@ -74,6 +74,17 @@ const BetContainer = () => {
     }
   };
 
+  const getTextForColor = (color: ERouletteColors) => {
+    switch (color) {
+      case ERouletteColors.GOLD:
+        return "Play Gold";
+      case ERouletteColors.RED:
+        return "Play White";
+      case ERouletteColors.BLACK:
+        return "Play Black";
+    }
+  };
+
   const getMultiplierColor = (color: ERouletteColors) => {
     switch (color) {
       case ERouletteColors.GOLD:
@@ -159,9 +170,7 @@ const BetContainer = () => {
                         getTextColorForColor(color),
                       )}
                     >
-                      Play{" "}
-                      {color.charAt(0).toUpperCase() +
-                        color.slice(1).toLowerCase()}
+                      {getTextForColor(color)}
                     </span>
                   </div>
 

@@ -83,11 +83,6 @@ const divided_items = [
     url: "/leaderboard",
     icon: Icons.Leaderboard,
   },
-  {
-    title: "Advent Calendar",
-    url: "/advent",
-    icon: Icons.Calendar,
-  },
 ];
 
 export function AppSidebar() {

@@ -18,6 +18,7 @@ import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { useAppStore } from "@/features/app/store";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
+import { settings } from "@/utils/settings";
 
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { socialBalls, setSocialBalls } = usePlinkoContext();
@@ -58,13 +59,15 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         </div>
         <div className="absolute -right-5 bottom-8 flex w-full items-center justify-end"></div>
         <div className="relative w-48">
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/xmas/snow_spike.webp"
-            alt="snow"
-            width={70}
-            height={50}
-            className="pointer-events-none absolute -left-14 -top-12 z-50 -translate-x-1/2"
-          />
+          {settings.eventMode === "xmas" && (
+            <Image
+              src="https://cdn.csgold.bet/assets/v2/xmas/snow_spike.webp"
+              alt="snow"
+              width={70}
+              height={50}
+              className="pointer-events-none absolute -left-14 -top-12 z-50 -translate-x-1/2"
+            />
+          )}
           <div className="relative">
             <div className="absolute -top-5 left-0 flex gap-2 text-xs text-white">
               <span>Rows</span>
@@ -87,13 +90,15 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           </div>
         </div>
         <div className="relative">
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-            alt="snow"
-            width={140}
-            height={17}
-            className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-          />
+          {settings.eventMode === "xmas" && (
+            <Image
+              src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+              alt="snow"
+              width={140}
+              height={17}
+              className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+            />
+          )}
           <div className="rounded-lg border border-gray-b bg-gray-secondary">
             <BetInput
               betAmount={betAmount}
