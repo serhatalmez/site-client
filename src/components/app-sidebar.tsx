@@ -233,22 +233,6 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <EventCard
                       eventData={{
-                        title: "Christmas Event",
-                        description: "Celebrate Christmas with us",
-                        endDate: "2024-12-31T23:59:59Z",
-                        items: {
-                          "5k Coins Leaderboard":
-                            "Win a share of 5,000 coins in the weekly leaderboard.",
-                          "Advent Calendar":
-                            "Open a door in the advent calendar every day to win prizes.",
-                          "Christmas Inspired Cases":
-                            "Open cases with Christmas themes.",
-                        },
-                        link: "/advent",
-                      }}
-                    />
-                    <EventCard
-                      eventData={{
                         title: "Weekly Leaderboard",
                         description: "Bet and win to climb the leaderboard",
                         endDate: leaderboardEndDate,
