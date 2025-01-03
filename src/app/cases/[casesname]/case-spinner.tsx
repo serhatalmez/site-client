@@ -1,3 +1,5 @@
+import { twMerge } from "tailwind-merge";
+
 import Spinner from "@/app/battles/[id]/components/spinner";
 import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 import type {
@@ -5,7 +7,6 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
-import { twMerge } from "tailwind-merge";
 
 interface CaseSpinnerProps {
   battle: ICaseBattle;
@@ -14,7 +15,12 @@ interface CaseSpinnerProps {
   currentRound: number;
 }
 
-const CaseSpinner = ({ battle, users, drops, currentRound }: CaseSpinnerProps) => {
+const CaseSpinner = ({
+  battle,
+  users,
+  drops,
+  currentRound,
+}: CaseSpinnerProps) => {
   if (!battle) return null;
 
   const getSpinnerClass = (seat: number): string => {
@@ -41,7 +47,7 @@ const CaseSpinner = ({ battle, users, drops, currentRound }: CaseSpinnerProps) =
       baseClass,
       slotClass,
       ...(versus === EBattlePlayerMode.TWO_V_TWO ||
-        versus === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE
+      versus === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE
         ? [seatClass]
         : []),
     );
