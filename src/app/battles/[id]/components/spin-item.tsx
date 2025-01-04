@@ -57,7 +57,7 @@ const WinningItemDisplay = memo(
 
 WinningItemDisplay.displayName = "WinningItemDisplay";
 
-const BackgroundVectors = memo(({ color }: { color: string }) => (
+export const BackgroundVectors = memo(({ color }: { color: string }) => (
   <>
     <Icons.CsgoldVector
       className="mask-me-down absolute z-[-1] h-[100px] w-full"

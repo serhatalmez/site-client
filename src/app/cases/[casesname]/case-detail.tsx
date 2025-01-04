@@ -18,7 +18,7 @@ const CaseDetail = ({
   setCaseAmount,
 }: CaseDetailProps) => {
   return (
-    <div className="flex h-full w-72 flex-col items-center justify-center gap-4 rounded-md bg-dark-secondary p-4 capitalize">
+    <div className="flex size-full flex-col items-center justify-center gap-4 rounded-md bg-dark-secondary p-4 capitalize md:w-72">
       <span className="text-sm font-semibold text-white">{caseData?.name}</span>
       <div className="relative h-32 w-full">
         {caseData && (

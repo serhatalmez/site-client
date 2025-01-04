@@ -12,6 +12,7 @@ import type {
   ICaseSkin,
 } from "@/features/battles/types";
 
+import CaseContain from "./case-contain";
 import CaseDetail from "./case-detail";
 import CaseHeader from "./case-header";
 import CaseSpinner from "./case-spinner";
@@ -37,7 +38,7 @@ const CasePage = () => {
   const caseData = casesData?.data?.find(
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
-
+  console.log(caseData);
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
 
@@ -96,7 +97,7 @@ const CasePage = () => {
         <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
           <CaseHeader />
           <div className="flex size-full items-center gap-4">
-            <div className="flex size-full justify-between gap-4">
+            <div className="flex size-full flex-col-reverse justify-between gap-4 md:flex-row">
               {caseData && (
                 <CaseDetail
                   caseData={caseData}
@@ -114,7 +115,7 @@ const CasePage = () => {
               </div>
             </div>
           </div>
-          <div className="flex size-full flex-col items-center"></div>
+          {caseData && <CaseContain caseData={caseData} />}
         </div>
       </div>
     </>
