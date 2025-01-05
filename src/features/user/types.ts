@@ -38,8 +38,13 @@ interface IUser {
   nextTier: LevelInfo;
   levelProgress: number;
   isAnon: boolean;
+  isPrivate: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
+  discordId: string | null;
+  twitterId: string | null;
+  totalDeposit: number;
+  totalWager: number;
 }
 
 interface ITradeURLForm {
