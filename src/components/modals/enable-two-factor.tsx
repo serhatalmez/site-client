@@ -1,5 +1,6 @@
 "use client";
 
+import { Copy } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -10,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import type { IEnableTwoFactor } from "@/features/user/types";
+import useClipboard from "@/hooks/useClipboard";
 import { useModal } from "@/hooks/useModal";
 
 const EnableTwoFactor = () => {
@@ -25,6 +27,7 @@ const EnableTwoFactor = () => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [data, setData] = useState<IEnableTwoFactor | null>(null);
+  const { copy } = useClipboard();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -69,35 +72,42 @@ const EnableTwoFactor = () => {
 
   return (
     <Modal
-      className="scoped-class-modal-enable-two-factor"
+      className="border border-modal-b bg-gray-main lg:!max-w-xl"
       isOpen={isOpen}
       onClose={closeModal}
-      showHeader={false}
+      title={
+        <div className="flex items-center gap-3">
+          <h3 className="text-lg font-bold text-white-b">
+            Setup Two Factor Authentication (2FA)
+          </h3>
+        </div>
+      }
     >
-      <div className="enable-two-factor">
-        <h2 className="title">Setup Two Factor Authentication (2FA)</h2>
-
-        <div className="qr-code-container">
-          <div className="qr-code">
+      <div className="flex flex-col gap-2 p-4">
+        <div className="flex w-full items-center justify-center">
+          <div className="flex w-full items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary py-4">
             {!isLoading && data && (
-              <Image width={200} height={200} src={data.qrCode} alt="QR Code" />
+              <Image width={100} height={100} src={data.qrCode} alt="QR Code" />
             )}
           </div>
+        </div>
+        <div className="flex w-full flex-col items-center gap-2">
           {!isLoading && data && (
-            <div className="secret-key">{data.secret}</div>
+            <div className="flex w-full items-center justify-center gap-1 border border-gray-secondary bg-dark-secondary py-2">
+              {data.secret}
+              <Copy
+                className="size-2 cursor-pointer text-foreground"
+                onClick={() => copy(data.secret)}
+              />
+            </div>
           )}
+
+          <div className="flex w-full items-center justify-center gap-1 border border-gray-secondary bg-dark-secondary py-2">
+            <OTPInput onChange={setOtp} value={otp} />
+          </div>
         </div>
 
-        <ol className="instructions">
-          <li>Install Authy or Google Authenticator</li>
-          <li>Scan the QR above or enter the secret key manually</li>
-          <li>Enter the 6-digit code below to verify & enable 2FA</li>
-        </ol>
-
-        <OTPInput onChange={setOtp} value={otp} />
-
         <Button
-          className="enable-button"
           disabled={otp.length !== 6}
           loading={isSubmitting}
           onClick={handleEnableTwoFactor}

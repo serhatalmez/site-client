@@ -31,6 +31,7 @@ import IntercomWrapper from "./intercom-wrapper";
 import { BigWin } from "./modals/big-win";
 import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
+import { EnableTwoFactor } from "./modals/enable-two-factor";
 import { KYC } from "./modals/kyc";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
@@ -139,6 +140,7 @@ export function AppSidebar() {
       <TipModal /> {/* Add the TipModal modal here */}
       <BlockModal /> {/* Add the BlockModal modal here */}
       <CaseInspector /> {/* Add the CaseInspector modal here */}
+      <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
