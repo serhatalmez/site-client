@@ -679,3 +679,31 @@ animation: gold-transition 3.7s steps(1);
   height: 100%;
   border: none;
 }
+.qr-border {
+  --b: 2px;   /* thickness of the border */
+  --c: #FFC91A;   /* color of the border */
+  --w: 30px;  /* width of border */
+  --r: 10px;  /* radius */
+  position:relative;
+}
+
+.qr-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c,#FFC91A);
+  padding: var(--b);
+  border-radius: var(--r);
+  mask:
+    linear-gradient(  0deg,#000 calc(2*var(--b)),#0000 0) 50% var(--b)/calc(100% - 2*var(--w)) 100% repeat-y,
+    linear-gradient(-90deg,#000 calc(2*var(--b)),#0000 0) var(--b) 50%/100% calc(100% - 2*var(--w)) repeat-x,
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(  0deg,#000 calc(2*var(--b)),#0000 0) 50% var(--b)/calc(100% - 2*var(--w)) 100% repeat-y,
+    linear-gradient(-90deg,#000 calc(2*var(--b)),#0000 0) var(--b) 50%/100% calc(100% - 2*var(--w)) repeat-x,
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: destination-out;
+          mask-composite: exclude;
+}

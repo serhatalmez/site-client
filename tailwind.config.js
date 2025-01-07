@@ -142,6 +142,8 @@ module.exports = {
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, #13141b 100%)",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
+        "qr-secret":
+          "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",

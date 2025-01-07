@@ -44,7 +44,7 @@ const VerifyTwoFactor = () => {
 
   return (
     <Modal
-      className="scoped-class-modal-verify-two-factor"
+      className="border border-modal-b bg-gray-main lg:!max-w-sm"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}

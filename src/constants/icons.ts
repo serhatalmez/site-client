@@ -60,6 +60,7 @@ import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import twitter from "../assets/icons/twitter.svg";
+import two_factor from "../assets/icons/two_factor.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
@@ -70,6 +71,7 @@ import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
   CoinsDollar: coinsdollar,
+  TwoFactor: two_factor,
   TicketYellow: ticketYellow,
   Unlocked: unlocked,
   SantaHat: santa_hat,

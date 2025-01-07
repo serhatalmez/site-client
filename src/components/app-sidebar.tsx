@@ -37,6 +37,7 @@ import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
 import { TipModal } from "./modals/TipModal";
+import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
 
@@ -141,6 +142,7 @@ export function AppSidebar() {
       <BlockModal /> {/* Add the BlockModal modal here */}
       <CaseInspector /> {/* Add the CaseInspector modal here */}
       <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
+      <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
