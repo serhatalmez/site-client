@@ -41,7 +41,7 @@ const CaseItemCard = ({
       >
         <div
           className={twMerge(
-            "absolute size-full rounded-md bg-black/50 px-3 py-6 z-40 text-xs font-medium",
+            "absolute size-full rounded-md bg-gray-main/50 px-3 py-6 z-40 text-xs font-medium",
             !opened && "hidden",
           )}
         >
