@@ -1,3 +1,4 @@
+import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
 import arrow_down from "../assets/icons/arrow_down.svg";
@@ -68,6 +69,7 @@ import vault from "../assets/icons/vault.svg";
 import wagered from "../assets/icons/wagered.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   CoinsDollar: coinsdollar,
   TicketYellow: ticketYellow,
@@ -139,6 +141,7 @@ const Icons = {
   Twitter: twitter,
   Steam: steam,
   Discord: discord,
+  AffiliateRedeem: affiliate_redeem,
 };
 
 export { Icons };

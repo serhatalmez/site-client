@@ -46,7 +46,7 @@ interface ITradeURLForm {
   tradeUrl: string;
 }
 
-interface IReedemCodeForm {
+interface IRedeemCodeForm {
   code: string;
 }
 
@@ -101,7 +101,7 @@ export type {
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
-  IReedemCodeForm,
+  IRedeemCodeForm,
   ISetSettings,
   ISetSettingsResponse,
   ITradeURLForm,

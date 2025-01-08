@@ -1,0 +1,3 @@
+export const AFFILIATE_QUERY_KEYS = {
+  USED_AFFILIATE: "USED_AFFILIATE",
+};

@@ -42,10 +42,16 @@ interface IAffiliateChangeCodeForm {
   code: string;
 }
 
+interface UsedAffiliateCode {
+  code: string;
+  activatedAt: number;
+}
+
 export type {
   IAffiliate,
   IAffiliateChangeCodeForm,
   IAffiliateHistory,
   IAffiliateReferral,
   IAffiliateReferralResponse,
+  UsedAffiliateCode,
 };
