@@ -15,6 +15,7 @@ import { useModal } from "@/hooks/useModal";
 
 import { LoadingWrapper } from "../loading-wrapper";
 import { Button } from "../ui/button";
+import { Steps } from "../ui/steps";
 
 const EnableTwoFactor = () => {
   const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
@@ -113,10 +114,7 @@ const EnableTwoFactor = () => {
             Continue
           </Button>
         </div>
-        <div className="flex w-full items-center justify-center gap-3">
-          <div className="size-1.5 rounded-full bg-gold-main"></div>
-          <div className="size-1.5 rounded-full bg-gray-secondary"></div>
-        </div>
+        <Steps currentStep={1} totalSteps={2} />
       </div>
     </Modal>
   );

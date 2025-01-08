@@ -7,12 +7,13 @@ const OTPInput = ({ value, onChange }: OTPInputProps) => {
     <OtpInput
       value={value}
       onChange={onChange}
-      containerStyle="otp-container"
+      containerStyle="flex justify-center items-center w-full gap-2"
       numInputs={6}
       inputType="number"
-      renderSeparator={<span className="otp-separator">&#x25CF;</span>}
       renderInput={(inputProps) => (
-        <input {...inputProps} className="otp-input" />
+        <div className="flex h-10 w-full items-center justify-center rounded border border-gray-secondary bg-gray-main">
+          <input {...inputProps} className="w-full" />
+        </div>
       )}
     />
   );

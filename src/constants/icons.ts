@@ -66,12 +66,14 @@ import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
+import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import wagered from "../assets/icons/wagered.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
   CoinsDollar: coinsdollar,
   TwoFactor: two_factor,
+  VerifyTwoFactor: verify_two_factor,
   TicketYellow: ticketYellow,
   Unlocked: unlocked,
   SantaHat: santa_hat,
