@@ -245,7 +245,7 @@ const Game = () => {
       <div className="absolute left-0 top-0 size-full items-center justify-center md:hidden">
         <HeaderTimer />
       </div>
-      {round.state !== "PREPARATION" && (
+      {round.state === "SPINNING" && (
         <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100" />
       )}
     </div>
