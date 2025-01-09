@@ -3,6 +3,7 @@ import type {
   IAffiliate,
   IAffiliateHistory,
   IAffiliateReferralResponse,
+  UsedAffiliateCode,
 } from "@/features/affiliates/types";
 import type { APIResponse } from "@/types/api";
 
@@ -35,10 +36,16 @@ const getHistory = async (start: string, end: string) => {
   ).data;
 };
 
+const getUsedAffiliateCode = async () => {
+  return (await api.get<APIResponse<UsedAffiliateCode>>(`/affiliate/used`))
+    .data;
+};
+
 export {
   changeAffiliateCode,
   claimAffiliate,
   getHistory,
   getMyAffiliate,
   getReferrals,
+  getUsedAffiliateCode,
 };
