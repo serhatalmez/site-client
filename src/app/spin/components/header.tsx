@@ -1,12 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { Button } from "@/components/ui/button";
+import { VolumeSlider } from "@/components/volume-slider";
+import { Icons } from "@/constants/icons";
+import { EModalType } from "@/contexts/ModalContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
+import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
 import HeaderHistoryTile from "./header-history-tile";
@@ -93,14 +98,29 @@ const Header = () => {
   );
 
   const { history, counts } = useRouletteContext();
+  const { openModal } = useModal(EModalType.ROULETTE_INFO);
+
+  const Right = useMemo(() => {
+    return (
+      <div className="flex w-full items-center justify-between">
+        <VolumeSlider className="relative w-max" buttonSize="size-10" />
+        <Button variant="secondary" size="icon" onClick={openModal}>
+          <Icons.Info />
+        </Button>
+      </div>
+    );
+  }, [openModal]);
 
   return (
-    <div className="relative flex flex-col items-center justify-center gap-2 px-0.5">
+    <div className="relative flex w-full flex-col items-center justify-center gap-2 px-0.5">
       <div className="flex w-full items-center justify-center">
         <HistorySection history={history} isMobile={isMobile} />
       </div>
       <ColorCounters counts={counts} />
-      <HeaderTimer />
+      {!isMobile && <HeaderTimer />}
+      <div className="absolute top-0 flex w-full justify-between md:hidden">
+        {Right}
+      </div>
     </div>
   );
 };

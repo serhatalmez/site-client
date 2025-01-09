@@ -11,6 +11,8 @@ import { useAppStore } from "@/features/app/store";
 import { numberToBgColor, numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
+import HeaderTimer from "./header-timer";
+
 // Constants moved outside to prevent recreations
 const DURATION = 8;
 const TILE_SIZE = 126;
@@ -227,7 +229,7 @@ const Game = () => {
   );
 
   return (
-    <div className="relative mt-9 h-[142px] w-full overflow-hidden whitespace-nowrap">
+    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap md:mt-9">
       <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner">
         <div className="absolute left-0 top-0 z-10 size-full bg-roulette-gradient opacity-50" />
         <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />
@@ -240,7 +242,12 @@ const Game = () => {
           {replicators}
         </motion.div>
       </div>
-      <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100" />
+      <div className="absolute left-0 top-0 size-full items-center justify-center md:hidden">
+        <HeaderTimer />
+      </div>
+      {round.state !== "PREPARATION" && (
+        <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100" />
+      )}
     </div>
   );
 };

@@ -72,8 +72,8 @@ const BetInput = ({
         <>
           {type !== "no-label" && (
             <div className="flex w-full">
-              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-md border border-gray-secondary bg-dark-secondary px-4 text-sm text-foreground">
-                {isMobile || type === "inside_label" ? "Play" : "Play Amount"}
+              <div className="hidden h-full items-center justify-center whitespace-nowrap rounded-md border border-gray-secondary bg-dark-secondary px-4 text-sm text-foreground md:flex">
+                Play Amount
               </div>
               <div className="flex w-full items-center gap-2 pl-4">
                 <Icons.Coin size="size-8" />
@@ -91,7 +91,7 @@ const BetInput = ({
               </div>
             </div>
           )}
-          <div className="flex gap-2">
+          <div className="flex gap-2 max-md:pr-px">
             {!disableExtraButtons && (
               <div className="flex gap-2 max-md:hidden">
                 <Divider />
@@ -241,7 +241,7 @@ const BetInput = ({
               <>
                 <Button
                   variant="secondary"
-                  className="w-12 max-md:w-8 max-md:px-0"
+                  className="w-12 max-md:w-10 max-md:px-0"
                   onClick={() => {
                     setAmount(betAmount / 2);
                   }}
@@ -250,7 +250,7 @@ const BetInput = ({
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-12 max-md:w-8 max-md:px-0"
+                  className="w-12 max-md:w-10 max-md:px-0"
                   onClick={() => {
                     setAmount(betAmount * 2);
                   }}
@@ -259,7 +259,7 @@ const BetInput = ({
                 </Button>
                 <Button
                   variant="secondary"
-                  className="w-12 max-md:w-9 max-md:px-0"
+                  className="w-12 max-md:w-12 max-md:px-0"
                   onClick={() => {
                     setAmount(Math.min(balance, maxAmount));
                     setTicker(ticker + 1);
