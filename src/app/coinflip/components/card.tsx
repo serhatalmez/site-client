@@ -220,7 +220,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
           () => {
             setUpdatePlay(true);
           },
-          coinflip.timestampCreatedAt + 2500 - getServerTime() / 1000,
+          coinflip.timestampCreatedAt + 2250 - getServerTime() / 1000,
         );
       }
     }
@@ -302,20 +302,25 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   }
 
   return (
-    <div className="relative flex h-[158px] justify-center">
+    <div
+      className={twMerge(
+        "relative flex h-[158px] justify-center ",
+        updatePlay && "animate-coinflip-hit",
+      )}
+    >
       {/* <div className="absolute flex items-center justify-center bg-red-400 size-full rounded-xl"> */}
-      <div className="flex size-full max-w-[356px] flex-col items-center justify-center">
+      <div className="flex size-full max-w-[356px] flex-col items-center justify-center ">
         <div
           className={twMerge(
             "size-full",
             updatePlay &&
-              `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-white" : "coinflip-card-wrapper"}`,
+              `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-white" : "coinflip-card-wrapper"} `,
             isEnded &&
               `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-ended coinflip-card-wrapper-ended-white" : "coinflip-card-wrapper-ended"} !animate-none`,
           )}
         >
           <div className="coinflip-card-content flex items-center justify-center text-xs ">
-            <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] shadow-md">
+            <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] ">
               {showSnow && (
                 <Image
                   src="https://cdn.csgold.bet/assets/v2/xmas/snow_top_sm.webp"

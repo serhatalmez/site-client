@@ -69,7 +69,7 @@ const Coinflip = () => {
           </Button>
         </div>
 
-        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-xl:grid-cols-2 max-md:grid-cols-1">
+        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-[1920px]:gap-1 max-2xl:grid-cols-2 max-md:grid-cols-1">
           {myGames.map((coinflip) => (
             <CoinflipCard coinflip={coinflip} key={coinflip.id} />
           ))}
@@ -78,7 +78,7 @@ const Coinflip = () => {
 
       <div className="mt-7">
         <div className="text-xl font-semibold text-white">Open Games</div>
-        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-xl:grid-cols-2 max-md:grid-cols-1">
+        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-[1920px]:gap-1 max-2xl:grid-cols-2 max-md:grid-cols-1">
           {otherGames.map((coinflip) => (
             <CoinflipCard coinflip={coinflip} key={coinflip.id} />
           ))}

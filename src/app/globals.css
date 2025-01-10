@@ -103,12 +103,12 @@ body {
 
   .coinflip-card-wrapper::after,
   .coinflip-card-wrapper-white::after {
-    @apply animate-border-spin-reverse opacity-0;
+    @apply opacity-0 animate-border-spin-reverse;
   }
 
   .coinflip-card-wrapper::before,
   .coinflip-card-wrapper-white::before {
-    @apply animate-border-spin opacity-0;
+    @apply opacity-0 animate-border-spin ;
   }
 
   .coinflip-card-wrapper-ended::after,
