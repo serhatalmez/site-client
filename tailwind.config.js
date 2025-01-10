@@ -1,3 +1,5 @@
+const { transform } = require('typescript');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: true,
@@ -153,6 +155,7 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
         "border-spin": "border-spin 1s  ease-out forwards",
         "border-spin-reverse": "border-spin-reverse 1s ease-out forwards",
+        "coinflip-hit": "coinflip-hit 0.3s ease-out forwards",
       },
       keyframes: {
         "play-sprite": {
@@ -205,12 +208,25 @@ module.exports = {
             opacity: 1,
           },
         },
+        "coinflip-hit": {
+          "0%": {
+            transform: "scale(1)",
+          },
+          "50%": {
+            transform: "scale(0.9)",
+          },
+
+          "100%": {
+            transform: "scale(1)",
+          },
+        }
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(11rem, 1fr))",
         "case-items": "repeat(auto-fill, minmax(14rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(14rem, 1fr))",
+        "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",

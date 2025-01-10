@@ -2,12 +2,13 @@
 
 import { Suspense } from "react";
 
-import Roulette from "@/app/spin/page";
+import Landing from "./landing/page";
 
 export default function Home() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <Roulette />
+      {/* <Roulette /> */}
+      <Landing />
     </Suspense>
   );
 }
