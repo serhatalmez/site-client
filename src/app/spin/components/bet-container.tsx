@@ -92,7 +92,7 @@ const BetContainer = () => {
       case ERouletteColors.RED:
         return "text-black";
       case ERouletteColors.BLACK:
-        return "text-foreground";
+        return "text-white";
     }
   };
 
