@@ -37,7 +37,7 @@ export default function HeaderTimer() {
 
   const Right = useMemo(() => {
     return (
-      <div className="flex items-center justify-end gap-2 max-md:hidden">
+      <div className="flex items-center justify-end gap-2 max-lg:hidden">
         <VolumeSlider className="relative w-max" buttonSize="size-10" left />
         <Button variant="secondary" size="icon" onClick={openModal}>
           <Icons.Info />
@@ -47,13 +47,13 @@ export default function HeaderTimer() {
   }, [openModal]);
 
   return (
-    <div className="relative mt-8 flex w-full flex-col gap-2 max-md:mt-2 max-md:h-full max-md:items-center max-md:justify-center">
+    <div className="relative mt-8 flex w-full flex-col gap-2 max-lg:mt-2 max-lg:h-full max-lg:items-center max-lg:justify-center">
       <div className="relative flex justify-between">
         {isMobile ? (
           <>
-            <div className="absolute left-0 top-0 z-10 -mt-6 size-full h-8 bg-black/70 blur-lg md:hidden" />
+            <div className="absolute left-0 top-0 z-10 -mt-6 size-full h-8 bg-black/70 blur-lg lg:hidden" />
             {timeLeft !== "0.00" && (
-              <p className="tabular-nums text-white max-md:z-50 max-md:-mt-6 max-md:flex max-md:flex-col max-md:items-center max-md:text-xl max-md:font-semibold max-md:drop-shadow-lg">
+              <p className="tabular-nums text-white max-lg:z-50 max-lg:-mt-6 max-lg:flex max-lg:flex-col max-lg:items-center max-lg:text-xl max-lg:font-semibold max-lg:drop-shadow-lg">
                 {timeLeft}s
               </p>
             )}
@@ -63,7 +63,7 @@ export default function HeaderTimer() {
         )}
         {Right}
       </div>
-      <div className="w-full max-md:hidden">
+      <div className="w-full max-lg:hidden">
         <div className="relative h-[10px] w-full overflow-hidden rounded-md border border-light-b bg-gray-dark shadow-timer">
           <div
             className="transation-all duration-50 h-full rounded-md bg-gradient-to-r from-gold-main to-gold-light"

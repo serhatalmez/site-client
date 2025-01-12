@@ -118,7 +118,7 @@ const Header = () => {
       </div>
       <ColorCounters counts={counts} />
       {!isMobile && <HeaderTimer />}
-      <div className="absolute top-0 flex w-full justify-between md:hidden">
+      <div className="absolute top-0 flex w-full justify-between lg:hidden">
         {Right}
       </div>
     </div>

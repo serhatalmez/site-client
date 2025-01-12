@@ -242,7 +242,7 @@ const Game = () => {
           {replicators}
         </motion.div>
       </div>
-      <div className="absolute left-0 top-0 size-full items-center justify-center md:hidden">
+      <div className="absolute left-0 top-0 size-full items-center justify-center lg:hidden">
         <HeaderTimer />
       </div>
       {round.state === "SPINNING" && (
