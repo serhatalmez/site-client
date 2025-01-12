@@ -14,6 +14,7 @@ import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
+import { settings } from "@/utils/settings";
 
 const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
@@ -56,13 +57,15 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
         lightBg && "bg-gray-secondary border-dark-secondary",
       )}
     >
-      <Image
-        src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-        alt="snow"
-        width={140}
-        height={17}
-        className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
-      />
+      {settings.eventMode === "xmas" && (
+        <Image
+          src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+          alt="snow"
+          width={140}
+          height={17}
+          className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
+        />
+      )}
       <div
         className="relative mt-2.5 flex size-[300px] cursor-pointer items-center justify-center transition-all  hover:scale-105"
         onClick={() => {

@@ -16,6 +16,7 @@ import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
+import { settings } from "@/utils/settings";
 const SPRITE_SHEETS = {
   GOLD_TO_WHITE:
     "https://cdn.csgold.bet/assets/v2/coinflip/gold_to_white_512.webp",
@@ -316,14 +317,18 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         >
           <div className="coinflip-card-content flex items-center justify-center text-xs ">
             <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] shadow-md">
-              {showSnow && (
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_top_sm.webp"
-                  alt="snow"
-                  width={90}
-                  height={30}
-                  className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-                />
+              {settings.eventMode === "xmas" && (
+                <>
+                  {showSnow && (
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_top_sm.webp"
+                      alt="snow"
+                      width={90}
+                      height={30}
+                      className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                    />
+                  )}
+                </>
               )}
 
               <div

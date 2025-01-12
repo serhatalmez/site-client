@@ -13,6 +13,7 @@ import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
   const router = useRouter();
@@ -90,13 +91,15 @@ export function CreateBattleHeader() {
             Back
           </Button>
         </Link>
-        <Image
-          src="https://cdn.csgold.bet/assets/v2/xmas/under_battle_back.webp"
-          alt="snow"
-          width={70}
-          height={50}
-          className="pointer-events-none absolute -bottom-6 left-1/2 z-50 -translate-x-1/2"
-        />
+        {settings.eventMode === "xmas" && (
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/xmas/under_battle_back.webp"
+            alt="snow"
+            width={70}
+            height={50}
+            className="pointer-events-none absolute -bottom-6 left-1/2 z-50 -translate-x-1/2"
+          />
+        )}
       </div>
       <div className="flex gap-4 xl:gap-8">
         <div className="flex flex-col text-center xl:text-end">

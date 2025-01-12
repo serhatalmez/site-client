@@ -13,6 +13,7 @@ import { EBattlePlayerMode } from "@/features/battles/constants";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import { settings } from "@/utils/settings";
 
 // Constants
 const SPIN_DURATION = 10000; // duration of each roll in milliseconds
@@ -79,14 +80,18 @@ const BattleUsers = memo(
 
     return (
       <div className="relative flex h-full items-center justify-start gap-2 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
-        {showSnow && (
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-            alt="snow"
-            width={200}
-            height={30}
-            className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-          />
+        {settings.eventMode === "xmas" && (
+          <>
+            {showSnow && (
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+                alt="snow"
+                width={200}
+                height={30}
+                className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+              />
+            )}
+          </>
         )}
         {formatedUsers.map((user, index) => (
           <BattleUser
