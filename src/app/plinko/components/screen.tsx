@@ -511,27 +511,29 @@ const Screen = () => {
           {!isSiteLoading && (
             <>
               <div className="items-en absolute right-0 top-0 flex-col p-3">
-                {userHistory.map((round, index) => {
-                  const texture = createPayoutTexture(
-                    round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
-                    75,
-                    37.5,
-                    plinkoPayoutToColor(round.multiplier ?? 1, 1),
-                    plinkoPayoutToColor(round.multiplier ?? 1, 0),
-                    fontFamily,
-                  );
+                {userHistory
+                  .slice(0, isMobile ? 4 : userHistory.length)
+                  .map((round, index) => {
+                    const texture = createPayoutTexture(
+                      round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
+                      75,
+                      37.5,
+                      plinkoPayoutToColor(round.multiplier ?? 1, 1),
+                      plinkoPayoutToColor(round.multiplier ?? 1, 0),
+                      fontFamily,
+                    );
 
-                  return (
-                    <Image
-                      width={56.25}
-                      height={28.125}
-                      key={index}
-                      src={texture}
-                      alt={`Payout: ${round.multiplier}`}
-                      className="mb-2"
-                    />
-                  );
-                })}
+                    return (
+                      <Image
+                        width={56.25}
+                        height={28.125}
+                        key={index}
+                        src={texture}
+                        alt={`Payout: ${round.multiplier}`}
+                        className="mb-2"
+                      />
+                    );
+                  })}
               </div>
               {settings.eventMode === "xmas" && (
                 <>

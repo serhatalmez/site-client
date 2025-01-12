@@ -58,7 +58,7 @@ const CasesGrid = ({
   sortOption: string;
   onCaseClick: (caseName: string) => void;
 }) => (
-  <div className="grid w-full grid-cols-cases-page gap-4">
+  <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
     {cases.map((caseItem, index) => (
       <motion.div
         key={`${caseItem.id}-${sortOption}-${index}`}
