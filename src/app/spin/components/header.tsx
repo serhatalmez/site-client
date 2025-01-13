@@ -15,7 +15,6 @@ import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
 import HeaderHistoryTile from "./header-history-tile";
-import HeaderTimer from "./header-timer";
 
 interface ColorCounterProps {
   color: ERouletteColors;
@@ -117,10 +116,7 @@ const Header = () => {
         <HistorySection history={history} isMobile={isMobile} />
       </div>
       <ColorCounters counts={counts} />
-      {!isMobile && <HeaderTimer />}
-      <div className="absolute top-0 flex w-full justify-between lg:hidden">
-        {Right}
-      </div>
+      <div className="absolute top-0 flex w-full justify-between">{Right}</div>
     </div>
   );
 };

@@ -15,7 +15,8 @@ import HeaderTimer from "./header-timer";
 
 // Constants moved outside to prevent recreations
 const DURATION = 8;
-const TILE_SIZE = 126;
+const TILE_SIZE =
+  typeof window !== "undefined" && window.innerWidth < 768 ? 80 : 126;
 const REPLICATOR_COUNT = 10;
 const HIGHLIGHT_DURATION = 1500;
 const SPINNER_INDEXES = [1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8];
@@ -93,61 +94,80 @@ RandomSnow.displayName = "RandomSnow";
 interface SpinnerTileProps {
   number: number;
   isHighlighted: boolean;
+  isSpinning?: boolean;
 }
 
-const SpinnerTile = memo(({ number, isHighlighted }: SpinnerTileProps) => {
-  const imagePath = IMAGE_PATHS[number];
+const SpinnerTile = memo(
+  ({ number, isHighlighted, isSpinning }: SpinnerTileProps) => {
+    const imagePath = IMAGE_PATHS[number];
 
-  return (
-    <div
-      className={twMerge(
-        "relative overflow-hidden mx-[7px] my-[15px] inline-block aspect-square h-[112px] rounded-sm",
-        numberToBgColor(number),
-      )}
-    >
+    return (
       <div
         className={twMerge(
-          "absolute -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
-          getBlurColor(number),
-        )}
-      />
-      <div
-        className={twMerge(
-          "absolute -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
-          getBlurColor(number),
-        )}
-      />
-      <motion.div
-        className={twMerge(
-          "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
-          isHighlighted && "drop-shadow-lg scale-150",
+          "relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[7px] lg:my-[15px] inline-block aspect-square h-[112px] max-lg:h-[72px] rounded-sm transition-shadow duration-200",
+          numberToBgColor(number),
+          !isSpinning && "!shadow-none !border-opacity-10",
+          typeof window !== "undefined" &&
+            window.innerWidth < 768 &&
+            "!shadow-none",
         )}
       >
-        <Image
-          width={48}
-          height={48}
-          src={imagePath}
-          alt={`${numberToColor(number)} inner`}
-          className="w-8"
-          loading="eager"
+        {!isSpinning && (
+          <div className="absolute left-0 top-0 z-10 size-full bg-black/40" />
+        )}
+
+        <div
+          className={twMerge(
+            "absolute -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
+            getBlurColor(number),
+          )}
         />
-      </motion.div>
-      <RandomSnow number={number} />
-    </div>
-  );
-});
+        <div
+          className={twMerge(
+            "absolute -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
+            getBlurColor(number),
+          )}
+        />
+
+        <motion.div
+          className={twMerge(
+            "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
+            isHighlighted && "drop-shadow-lg scale-150",
+          )}
+        >
+          <Image
+            width={48}
+            height={48}
+            src={imagePath}
+            alt={`${numberToColor(number)} inner`}
+            className="w-6 lg:w-8"
+            loading="eager"
+          />
+        </motion.div>
+        <RandomSnow number={number} />
+      </div>
+    );
+  },
+);
 
 SpinnerTile.displayName = "SpinnerTile";
 
 // Replicator component to reduce rerenders
 const Replicator = memo(
-  ({ highlightedTile }: { highlightedTile: number | null }) => (
+  ({
+    highlightedTile,
+    isSpinning,
+  }: {
+    highlightedTile: number | null;
+    isSpinning: boolean;
+  }) => (
     <div className="items-replicator">
       {SPINNER_INDEXES.map((number) => (
         <SpinnerTile
           key={`spinner-el-${number}`}
           number={number}
           isHighlighted={number === highlightedTile}
+          isSpinning={isSpinning}
         />
       ))}
     </div>
@@ -220,17 +240,23 @@ const Game = () => {
   }, [history, round.state, x]);
 
   // Memoize replicators
+  let diff = startingAt - getServerTime();
+  if (diff < 0) diff = 0;
   const replicators = useMemo(
     () =>
       Array.from({ length: REPLICATOR_COUNT }, (_, index) => (
-        <Replicator key={index} highlightedTile={highlightedTile} />
+        <Replicator
+          key={index}
+          highlightedTile={highlightedTile}
+          isSpinning={(parseFloat(((diff / 15000) * 100).toFixed(2)) || 0) < 3}
+        />
       )),
-    [highlightedTile],
+    [diff, highlightedTile],
   );
 
   return (
-    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap md:mt-9">
-      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner">
+    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
+      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner max-lg:h-[90px]">
         <div className="absolute left-0 top-0 z-10 size-full bg-roulette-gradient opacity-50" />
         <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />
 
@@ -242,7 +268,7 @@ const Game = () => {
           {replicators}
         </motion.div>
       </div>
-      <div className="absolute left-0 top-0 size-full items-center justify-center lg:hidden">
+      <div className="absolute left-0 top-0 size-full items-center justify-center">
         <HeaderTimer />
       </div>
       {round.state === "SPINNING" && (
