@@ -40,6 +40,7 @@ enum EModalType {
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
   "BIG_WIN" = "BIG_WIN",
   "OTHER_PROFILE" = "OTHER_PROFILE",
+  "PROVABLY_FAIR" = "PROVABLY_FAIR",
 }
 
 type IModalData = {
@@ -109,6 +110,9 @@ type IModalData = {
   [EModalType.OTHER_PROFILE]: {
     userId: string;
   };
+  [EModalType.PROVABLY_FAIR]: {
+    data: ProvablyFairData;
+  };
 };
 
 interface EventData {
@@ -117,6 +121,15 @@ interface EventData {
   endDate: string;
   link: string;
   items: { [key: string]: string };
+}
+
+interface ProvablyFairData {
+  gameid: string;
+  serverSeed: string;
+  clientSeed: string;
+  eosBlockId: string;
+  timestampCreatedAt: string;
+  nonce?: number;
 }
 
 interface ModalStore {

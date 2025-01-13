@@ -42,6 +42,7 @@ export enum EModalType {
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
   "BIG_WIN" = "BIG_WIN",
   "OTHER_PROFILE" = "OTHER_PROFILE",
+  "PROVABLY_FAIR" = "PROVABLY_FAIR",
 }
 
 type Context = {

@@ -1,5 +1,3 @@
-"use client";
-
 import { Check, Clock, Copy, Info, Wallet } from "lucide-react";
 import React from "react";
 
@@ -8,9 +6,8 @@ import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
 import { useModal } from "@/hooks/useModal";
 
-const BattleInfoModal = () => {
-  const { isOpen, closeModal, data } = useModal(EModalType.INFO_BATTLE);
-
+const ProvablyFairModal = () => {
+  const { isOpen, closeModal, data } = useModal(EModalType.PROVABLY_FAIR);
   const [copiedField, setCopiedField] = React.useState<string | null>(null);
 
   const formatDate = (date: string) => {
@@ -18,6 +15,7 @@ const BattleInfoModal = () => {
   };
 
   const handleCopy = async (text: string, field: string) => {
+    if (!text) return;
     await navigator.clipboard.writeText(text);
     setCopiedField(field);
     setTimeout(() => setCopiedField(null), 2000);
@@ -25,10 +23,11 @@ const BattleInfoModal = () => {
 
   const CopyableField = ({ text, label }: { text: string; label: string }) => (
     <div className="group flex items-center justify-between gap-2">
-      <p className="text-gray-t break-all text-sm">{text}</p>
+      <p className="text-gray-t break-all text-sm">{text || "Not available"}</p>
       <button
         onClick={() => handleCopy(text, label)}
         className="text-gray-t flex items-center justify-center rounded-md p-1 hover:text-white-b"
+        disabled={!text}
       >
         {copiedField === label ? (
           <Check className="size-4" />
@@ -39,6 +38,9 @@ const BattleInfoModal = () => {
     </div>
   );
 
+  // Return null if modal should not be shown
+  if (!isOpen) return null;
+
   return (
     <Modal
       isOpen={isOpen}
@@ -48,7 +50,9 @@ const BattleInfoModal = () => {
           <div className="rounded-md bg-gold-main p-2">
             <Info className="size-5 text-dark-main" />
           </div>
-          <h3 className="text-lg font-bold text-white-b">Battle Information</h3>
+          <h3 className="text-lg font-bold text-white-b">
+            {data?.game || "Game"} Information
+          </h3>
         </div>
       }
     >
@@ -59,10 +63,10 @@ const BattleInfoModal = () => {
             <div className="mb-2 flex items-center gap-2">
               <Icons.Battles className="size-4 text-gold-main" />
               <span className="text-sm font-medium text-gold-main">
-                Battle ID
+                {data?.game || "Game"} ID
               </span>
             </div>
-            <CopyableField text={data?.battleId} label="battleId" />
+            <CopyableField text={data?.id || ""} label="coinflipId" />
           </div>
 
           <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
@@ -89,34 +93,47 @@ const BattleInfoModal = () => {
           <div className="space-y-3">
             <div className="group">
               <p className="text-gray-t text-xs">Server Seed</p>
-              <CopyableField text={data?.serverSeed ?? ""} label="serverSeed" />
-            </div>
-            <div className="group">
-              <p className="text-gray-t text-xs">Public Seed</p>
               <CopyableField
-                text={data?.publicSeed ?? "Waiting for starting game..."}
-                label="publicSeed"
+                text={data?.serverSeed || "Waiting for game to start"}
+                label="serverSeed"
               />
             </div>
+            {data?.showPbSeed && (
+              <div className="group">
+                <p className="text-gray-t text-xs">Public Seed</p>
+                <CopyableField
+                  text={data?.publicSeed || "Waiting for starting game..."}
+                  label="publicSeed"
+                />
+              </div>
+            )}
           </div>
         </div>
 
         {/* Timestamp */}
-        <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
-          <div className="flex items-center gap-2">
-            <Clock className="size-4 text-gold-main" />
-            <span className="text-sm font-medium text-gold-main">
-              Created At
-            </span>
+        {data?.showCreationTime && (
+          <div className="rounded-md border border-gray-secondary bg-dark-secondary p-4">
+            <div className="flex items-center gap-2">
+              <Clock className="size-4 text-gold-main" />
+              <span className="text-sm font-medium text-gold-main">
+                Created At
+              </span>
+            </div>
+            <CopyableField
+              text={
+                data?.timestampCreatedAt
+                  ? formatDate(
+                      new Date(data.timestampCreatedAt * 1000).toISOString(),
+                    )
+                  : ""
+              }
+              label="createdAt"
+            />
           </div>
-          <CopyableField
-            text={data?.createdAt ? formatDate(data.createdAt) : ""}
-            label="createdAt"
-          />
-        </div>
+        )}
       </div>
     </Modal>
   );
 };
 
-export { BattleInfoModal };
+export { ProvablyFairModal };

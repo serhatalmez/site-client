@@ -10,13 +10,17 @@ import { useShallow } from "zustand/react/shallow";
 import DisplayBalance from "@/components/display-balance";
 import DisplayUser from "@/components/display-user";
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
+import { Button } from "@/components/ui/button";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
+import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
 import type { ICoinflip } from "@/features/coinflip/types";
 import { SOUND_KEYS } from "@/features/sound/type";
+import { useModal } from "@/hooks/useModal";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 import { settings } from "@/utils/settings";
+
 const SPRITE_SHEETS = {
   GOLD_TO_WHITE:
     "https://cdn.csgold.bet/assets/v2/coinflip/gold_to_white_512.webp",
@@ -166,6 +170,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       playSound: state.playSound,
     })),
   );
+  const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const showSnow = useMemo(() => Math.random() > 0.5, []);
   const [spriteUrl, setSpriteUrl] = useState<string | null>(null);
   const [blurIntensity, setBlurIntensity] = useState(0);
@@ -173,8 +178,6 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     null,
   );
   const [updatePlay, setUpdatePlay] = useState(false);
-
-  const [ended, setEnded] = useState(false);
 
   const creatorUser = coinflip.users.find(
     (user) => user.id === coinflip.createdBy,
@@ -305,6 +308,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   return (
     <div className="relative flex h-[158px] justify-center">
       {/* <div className="absolute flex items-center justify-center bg-red-400 size-full rounded-xl"> */}
+
       <div className="flex size-full max-w-[356px] flex-col items-center justify-center">
         <div
           className={twMerge(
@@ -345,14 +349,34 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
                 <Image
                   src="https://cdn.csgold.bet/assets/v2/coinflip/vs.webp"
-                  width={64}
-                  height={18}
+                  width={56}
+                  height={16}
                   alt="vs"
                   className="absolute left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                 />
 
-                <div className="absolute -bottom-6 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
-                  <DisplayBalance balance={coinflip.joinCost} />
+                <div className="absolute -bottom-4 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
+                  <DisplayBalance balance={coinflip.joinCost} />{" "}
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className=" absolute -bottom-7 left-1/2 z-50 -translate-x-1/2 text-[10px] font-light tracking-widest"
+                    onClick={() =>
+                      openModal({
+                        id: coinflip.id,
+                        game: "Coinflip",
+                        serverSeed: coinflip.serverSeed,
+                        publicSeed: coinflip.publicSeed,
+                        eosBlockId: coinflip.eosBlockId,
+                        timestampCreatedAt: coinflip.timestampCreatedAt,
+                        showPbSeed: true,
+                        showCreationTime: true,
+                      })
+                    }
+                  >
+                    {" "}
+                    Provably fair
+                  </Button>
                 </div>
 
                 <UserCard

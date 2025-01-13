@@ -1,4 +1,4 @@
-import { BattleInfoModal } from "@/components/modals/battle-info";
+import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import { getBattleWithId } from "@/features/battles/domain";
 
 import { Battle } from "./components/battle-client";
@@ -19,7 +19,7 @@ export default async function BattlePage({
   return (
     <>
       <Battle initialData={initalData} id={battleId} />
-      <BattleInfoModal />
+      <ProvablyFairModal />
     </>
   );
 }

@@ -10,6 +10,7 @@ interface IRouletteRoundResponse {
   wobble: number;
   counts: Record<ERouletteColors, number>;
   bets: Record<ERouletteColors, Record<string, IRouletteBet>>;
+  eosBlockId: number;
 }
 
 interface IRoundPreparation {
