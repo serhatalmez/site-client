@@ -29,7 +29,7 @@ export default function HeaderTimer() {
   }, [startingAt, getServerTime]);
 
   return (
-    <div className="relative flex size-full flex-col items-center justify-center gap-2 lg:-mt-1">
+    <div className="relative flex size-full flex-col items-center justify-center gap-2">
       {timerWidth > 3 && timerWidth < 100 && (
         <>
           <div className="absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 lg:size-32">

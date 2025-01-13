@@ -106,7 +106,7 @@ const SpinnerTile = memo(
         className={twMerge(
           "relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[7px] lg:my-[15px] inline-block aspect-square h-[112px] max-lg:h-[72px] rounded-sm transition-shadow duration-200",
           numberToBgColor(number),
-          !isSpinning && "!shadow-none !border-opacity-10",
+          !isSpinning && "!shadow-none lg:!mt-5",
           typeof window !== "undefined" &&
             window.innerWidth < 768 &&
             "!shadow-none",
