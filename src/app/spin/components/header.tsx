@@ -119,7 +119,7 @@ const Header = () => {
                 serverSeed: round.provablyFair.serverSeed,
                 publicSeed: round.provablyFair.publicSeed,
                 eosBlockId: round.provablyFair.eosBlockId,
-                showPbSeed: true,
+                showPbSeed: false,
                 showCreationTime: false,
               })
             }
