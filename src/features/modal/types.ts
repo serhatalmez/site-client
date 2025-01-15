@@ -40,6 +40,8 @@ enum EModalType {
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
   "BIG_WIN" = "BIG_WIN",
   "OTHER_PROFILE" = "OTHER_PROFILE",
+  "PROVABLY_FAIR" = "PROVABLY_FAIR",
+  "MUTE_USER" = "MUTE_USER",
 }
 
 type IModalData = {
@@ -84,6 +86,9 @@ type IModalData = {
     eosBlockId: number | null;
   };
   [EModalType.BLOCK_USER]: {
+    user?: IMinUser;
+  };
+  [EModalType.MUTE_USER]: {
     user?: IMinUser;
   };
   [EModalType.TIP_USER]: {

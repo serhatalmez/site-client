@@ -33,6 +33,7 @@ import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
 import { EnableTwoFactor } from "./modals/enable-two-factor";
 import { KYC } from "./modals/kyc";
+import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/reedem-affiliate";
 import { SelfBan } from "./modals/self-ban";
@@ -138,6 +139,7 @@ export function AppSidebar() {
       <KYC /> {/* Add the KYC modal here */}
       <BigWin /> {/* Add the BigWin modal here */}
       <OtherProfile /> {/* Add the OtherProfile modal here */}
+      <MuteModal /> {/* Add the MuteModal modal here */}
       <TipModal /> {/* Add the TipModal modal here */}
       <BlockModal /> {/* Add the BlockModal modal here */}
       <CaseInspector /> {/* Add the CaseInspector modal here */}

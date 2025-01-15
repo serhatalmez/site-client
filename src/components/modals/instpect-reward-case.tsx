@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
 
-import ItemCard from "@/app/battles/components/item-card";
+import { ItemCard } from "@/app/rewards/components/Item-card";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import type { ICaseSkin, RakeCase } from "@/features/battles/types";
@@ -25,7 +25,7 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
     ticketEnd,
     price: Number(item.price),
     name: String(item.name).toUpperCase(),
-    imageUrl: `https://cdn.csgold.bet/assets/img/rewards/COINS/${item.id}.webp`,
+    imageUrl: item.imageUrl,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
     color: item.color,
@@ -62,7 +62,6 @@ const InspectRewardCard = () => {
       });
       return rakeCase.items.map(formatRakeItem);
     }
-
     return [];
   };
 
@@ -100,7 +99,14 @@ const InspectRewardCard = () => {
 
         <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4 overflow-y-auto p-4">
           {getItems().map((item: ICaseSkin, index: number) => (
-            <ItemCard key={`${item?.id}-${index}`} item={item} />
+            <ItemCard
+              key={index}
+              imageUrl={item.imageUrl}
+              name={item.name}
+              price={item.price}
+              odds={item.odds * 100}
+              accentColor={item.color}
+            />
           ))}
         </div>
       </div>
