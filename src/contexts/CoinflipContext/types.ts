@@ -23,6 +23,8 @@ interface ICoinflipContextProps {
   setMode: Dispatch<SetStateAction<ECoinflipMode>>;
   side: ECoinflipSide;
   setSide: Dispatch<SetStateAction<ECoinflipSide>>;
+  gamesAmount: number;
+  setGamesAmount: Dispatch<SetStateAction<number>>;
   isPrivate: boolean;
   setIsPrivate: Dispatch<SetStateAction<boolean>>;
   setActiveCoinflips: Dispatch<SetStateAction<ICoinflip[]>>;

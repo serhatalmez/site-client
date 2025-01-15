@@ -47,6 +47,7 @@ interface ICreateCoinflip {
   isPrivate: boolean;
   mode: ECoinflipMode;
   amount: number;
+  gamesAmount: number;
   side: ECoinflipSide;
 }
 
