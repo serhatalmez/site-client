@@ -19,7 +19,7 @@ const AnnouncementBanner: React.FC<AnnouncementBannerProps> = ({
   return (
     <div
       className={twMerge(
-        "border rounded-md text-white p-6  h-64 bg-center w-full max-w-[580px]",
+        "border rounded-md text-white p-6  h-64 bg-center w-full min-w-[580px] max-md:min-w-[334px] max-md:h-48 ",
         `border-${color} `,
       )}
       style={{ borderColor: color, backgroundImage: `url(${img})` }}
