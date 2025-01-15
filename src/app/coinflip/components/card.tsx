@@ -220,7 +220,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
           () => {
             setUpdatePlay(true);
           },
-          coinflip.timestampCreatedAt + 2250 - getServerTime() / 1000,
+          coinflip.timestampCreatedAt + 26 * 90 - getServerTime() / 1000,
         );
       }
     }
