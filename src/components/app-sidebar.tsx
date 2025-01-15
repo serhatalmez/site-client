@@ -1,7 +1,7 @@
 "use client";
 
 import { Crisp } from "crisp-sdk-web";
-import { Headset } from "lucide-react";
+import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -143,10 +143,25 @@ export function AppSidebar() {
     }, 100);
   } );
 
+  const [crispOpen, setCrispOpen] = useState(false);
+
+
+  Crisp.chat.onChatClosed(() => {
+    setCrispOpen(false);
+  })
+
+  
+
   const handleCrispToggle = () => {
-    Crisp.chat.show();
-    Crisp.chat.open();
-    setCount(0);
+    if (crispOpen) {
+      Crisp.chat.hide();
+      setCrispOpen(false);
+    } else {
+      Crisp.chat.show();
+      Crisp.chat.open();
+      setCrispOpen(true);
+      setCount(0);
+    }
   };
 
   return (
@@ -330,7 +345,7 @@ export function AppSidebar() {
                         handleCrispToggle();
                       }}
                     >
-                      <Headset />
+                       {crispOpen ? <HeadphoneOff /> : <Headset />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                         Support
                         {count > 0 && (

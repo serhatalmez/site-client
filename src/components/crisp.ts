@@ -7,29 +7,30 @@ import { useAppStore } from "@/features/app/store";
 const CrispChat = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
+  const crispWebsiteId = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID;
+
+  if (!crispWebsiteId) {
+    console.error("CRISP_WEBSITE_ID is not defined");
+    return;
+  }
+
+  Crisp.configure(crispWebsiteId, {
+    autoload: false,
+  });
+
+  Crisp.load();
+
+  $crisp.push(["do", "chat:hide"]);
+
+  Crisp.chat.onChatClosed(() => {
+    // Optionally, you might want to re-hide the button if it somehow reappears
+    $crisp.push(["do", "chat:hide"]);
+  });
+
   useEffect(() => {
     if (!me) return;
 
-    const crispWebsiteId = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID;
-
-    if (!crispWebsiteId) {
-      console.error("CRISP_WEBSITE_ID is not defined");
-      return;
-    }
-
-    Crisp.configure(crispWebsiteId, {
-      autoload: false,
-    });
-
-    Crisp.load();
-
-    $crisp.push(["do", "chat:hide"]);
-
-    Crisp.chat.onChatClosed(() => {
-      // Optionally, you might want to re-hide the button if it somehow reappears
-      $crisp.push(["do", "chat:hide"]);
-    });
-
+    Crisp.setColorTheme(ChatboxColors.Amber);
     Crisp.session.setData({
       steam_id: me.steamId,
       user_id: me.id,
@@ -45,11 +46,10 @@ const CrispChat = () => {
     });
     Crisp.user.setNickname(me?.displayName || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
-
-    Crisp.setColorTheme(ChatboxColors.Amber);
-
     // Commented out code for message picker remains unchanged
-  }, [me]);
+  }, []);
+
+  
 
   return null;
 };
