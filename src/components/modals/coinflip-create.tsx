@@ -3,7 +3,7 @@
 import "@/app/coinflip/coinflip.css";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
@@ -33,6 +33,10 @@ const CoinflipCreate = () => {
 
   const { isOpen, closeModal } = useModal(EModalType.COINFLIP_CREATE);
   const { amount, setAmount, side, setSide, placeBet, gamesAmount, setGamesAmount } = useCoinflipContext();
+
+  useEffect(() => {
+    setGamesAmount(1);
+  }, [isOpen])
   // const [games, setGames] = useState<number>(0);
 
   return (
