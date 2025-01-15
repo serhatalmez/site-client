@@ -23,6 +23,7 @@ import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
+import CrispChat from "./crisp";
 import DisplayUser from "./display-user";
 import { Cashier } from "./modals/cashier";
 import { Crypto } from "./modals/crypto";
@@ -117,6 +118,7 @@ const Header = () => {
   return (
     <>
       <header className="main-padding flex h-[59px] w-full">
+        <CrispChat />
         {/* Moblie Header */}
         <div
           className={

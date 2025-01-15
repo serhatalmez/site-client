@@ -7,7 +7,6 @@ import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import CrispChat from "@/components/crisp";
 import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
@@ -95,7 +94,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <CrispChat />
+      {/* <CrispChat /> */}
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>
