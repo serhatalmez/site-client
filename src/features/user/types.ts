@@ -86,6 +86,13 @@ type IMinUser = Pick<
   | "currentLevel"
 >;
 
+interface ISearchUser {
+  displayName: string;
+  userId: string;
+  avatar: string;
+  steamId: string;
+}
+
 interface IKYCInfo {
   firstName: string;
   lastName: string;
@@ -102,6 +109,7 @@ export type {
   IKYCInfo,
   IMinUser,
   IReedemCodeForm,
+  ISearchUser,
   ISetSettings,
   ISetSettingsResponse,
   ITradeURLForm,
