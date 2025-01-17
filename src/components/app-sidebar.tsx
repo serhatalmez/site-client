@@ -41,6 +41,7 @@ import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
+import { useIsMobile } from "@/features/app/hooks/useMobile";
 
 const items = [
   {
@@ -89,11 +90,12 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState, me } = useAppStore(
+  const { tabsState, setTabsState, me, isMobile} = useAppStore(
     useShallow((state) => ({
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
       me: state.me,
+      isMobile: state.isMobile
     })),
   );
 
@@ -221,7 +223,9 @@ export function AppSidebar() {
               <>
                 <SidebarMenu>
                   {items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
+                    <SidebarMenuItem key={item.title}
+                    onClick={() => isMobile ? setTabsState("sidebar", false) : null}
+                    >
                       <SidebarMenuButton
                         isActive={
                           activeURL.startsWith(item.url) ||
@@ -247,7 +251,8 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   {divided_items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
+                    <SidebarMenuItem key={item.title}
+                    onClick={() => isMobile ? setTabsState("sidebar", false) : null}>
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
@@ -312,6 +317,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         vaultModal.openModal({ amount: "20" });
+                        isMobile ? setTabsState("sidebar", false) : null
                       }}
                       tooltip="Vault"
                     >
@@ -329,6 +335,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         reedemAffiliateModal.openModal({ code: "" });
+                        isMobile ? setTabsState("sidebar", false) : null
                       }}
                       tooltip="Redeem Code"
                     >
@@ -343,6 +350,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       onClick={() => {
                         handleCrispToggle();
+                         isMobile ? setTabsState("sidebar", false) : null
                       }}
                     >
                        {crispOpen ? <HeadphoneOff /> : <Headset />}
