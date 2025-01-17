@@ -85,12 +85,13 @@ const UserCard = ({
       {isUserSide ? (
         <div className="relative flex h-[120px] w-full flex-col items-center justify-between">
           <div className="relative flex max-w-[96px] items-center justify-center text-base font-semibold">
+
             {coinflip.result === side && (updatePlay || isEnded) && (
               <motion.div
                 initial={{ scale: 0.8, translateY: 10 }}
                 animate={{ scale: 1, translateY: 0 }}
                 transition={{ duration: 0.5 }}
-                className="absolute -top-6 z-50 flex items-center justify-center"
+                className="absolute z-50 flex items-center justify-center -top-6"
               >
                 <Image
                   src="https://cdn.csgold.bet/assets/v2/coinflip/crown.svg"
@@ -129,7 +130,7 @@ const UserCard = ({
           <div className="flex size-[72px] items-center justify-center rounded-md border border-foreground">
             <PlusIcon size={32} className="text-foreground" />
           </div>
-          <span className="mt-3 w-full text-center text-base font-medium text-foreground">
+          <span className="w-full mt-3 text-base font-medium text-center text-foreground">
             Call Bot
           </span>
         </div>
@@ -148,7 +149,7 @@ const UserCard = ({
           <div className="flex size-[72px] items-center justify-center rounded-md border border-foreground">
             <PlusIcon size={32} className="text-foreground" />
           </div>
-          <span className="mt-3 w-full text-center text-base font-medium text-foreground">
+          <span className="w-full mt-3 text-base font-medium text-center text-foreground">
             Join
           </span>
         </div>
@@ -173,6 +174,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   );
   const [updatePlay, setUpdatePlay] = useState(false);
 
+  const [countdown, setCountdown] = useState<number | null>(null);
   const [ended, setEnded] = useState(false);
 
   const creatorUser = coinflip.users.find(
@@ -186,7 +188,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
       coinflip.state !== ECoinflipState.PREPARING &&
       Boolean(coinflip.publicSeed) &&
       coinflip.timestampCreatedAt &&
-      getServerTime() / 1000 - coinflip.timestampCreatedAt < 4;
+      getServerTime() / 1000 - (coinflip.timestampCreatedAt + 3) < 4;
 
     if (isPlayings && !animationStartTime) {
       setAnimationStartTime(getServerTime());
@@ -205,11 +207,14 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   }, [animationStartTime, getServerTime]);
 
   useEffect(() => {
+  
+    setTimeout(() => {
+
     const shouldPlaySound =
       coinflip.state !== ECoinflipState.PREPARING &&
       Boolean(coinflip.publicSeed) &&
       coinflip.timestampCreatedAt &&
-      getServerTime() / 1000 - coinflip.timestampCreatedAt < 4 &&
+      getServerTime() / 1000 - (coinflip.timestampCreatedAt + 3) < 4 &&
       coinflip.users.some((user) => user.id === me?.id);
 
     if (shouldPlaySound && !soundPlayedRef.current) {
@@ -220,10 +225,12 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
           () => {
             setUpdatePlay(true);
           },
-          coinflip.timestampCreatedAt + 26 * 90 - getServerTime() / 1000,
+          ((coinflip.timestampCreatedAt + 26 * 90)) - getServerTime() / 1000,
         );
       }
     }
+  }, 3000);
+  
   }, [coinflip.state, coinflip.publicSeed, coinflip.timestampCreatedAt]);
 
   useEffect(() => {
@@ -247,8 +254,13 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         }
       }
     };
+    setTimeout(() => {
+      loadSpriteFromCache();
+    }, 3000);
+    if (!isEnded) {
+      setCountdown(3);
+    }
 
-    loadSpriteFromCache();
   }, [coinflip.result]);
 
   useEffect(() => {
@@ -265,37 +277,33 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
     coinflip.state !== ECoinflipState.PREPARING &&
       coinflip.publicSeed &&
       coinflip.timestampCreatedAt &&
-      getServerTime() / 1000 - (coinflip.timestampCreatedAt || 0) < 4,
+      getServerTime() / 1000 - (coinflip.timestampCreatedAt + 3 || 0) < 4,
   );
-
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     const shouldUpdatePlay =
-  //       coinflip.state !== ECoinflipState.PREPARING &&
-  //       coinflip.publicSeed &&
-  //       coinflip.timestampCreatedAt &&
-  //       getServerTime() / 1000 - coinflip.timestampCreatedAt < 3.5 &&
-  //       getServerTime() / 1000 - coinflip.timestampCreatedAt > 3;
-
-  //     if (shouldUpdatePlay) {
-  //       setUpdatePlay(true);
-  //       clearInterval(interval);
-  //     }
-  //   }, 100);
-
-  //   return () => clearInterval(interval);
-  // }, [
-  //   coinflip.state,
-  //   coinflip.publicSeed,
-  //   coinflip.timestampCreatedAt,
-  //   getServerTime,
-  // ]);
 
   const isEnded = Boolean(
     coinflip.timestampCreatedAt &&
       !isPlaying &&
-      getServerTime() / 1000 - coinflip.timestampCreatedAt > 4,
+      getServerTime() / 1000 - (coinflip.timestampCreatedAt - 3) > 4,
   );
+
+
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout;
+    if (isPlaying && countdown !== null) {
+      timer = setInterval(() => {
+        setCountdown(prevCount => {
+          if (prevCount === 0) {
+            clearInterval(timer);
+            return null; // Countdown finished
+          }
+          return prevCount !== null ? prevCount - 1 : null;
+        });
+      }, 1000);
+    }
+
+    return () => clearInterval(timer); // Clean up on unmount or when dependency changes
+  }, [coinflip.timestampCreatedAt, countdown]);
 
   if (!creatorUser) {
     return null;
@@ -319,7 +327,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
               `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-ended coinflip-card-wrapper-ended-white" : "coinflip-card-wrapper-ended"} !animate-none`,
           )}
         >
-          <div className="coinflip-card-content flex items-center justify-center text-xs ">
+          <div className="flex items-center justify-center text-xs coinflip-card-content ">
             <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] ">
               {showSnow && (
                 <Image
@@ -327,7 +335,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   alt="snow"
                   width={90}
                   height={30}
-                  className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                  className="absolute z-50 -translate-x-1/2 pointer-events-none -top-2 left-1/2"
                 />
               )}
 
@@ -348,12 +356,15 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   width={64}
                   height={18}
                   alt="vs"
-                  className="absolute left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  className="absolute z-50 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 left-1/2"
                 />
 
-                <div className="absolute -bottom-6 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
+   
+
+                <div className="absolute z-50 flex items-center justify-center text-base -translate-x-1/2 -translate-y-1/2 -bottom-6 left-1/2">
                   <DisplayBalance balance={coinflip.joinCost} />
                 </div>
+
 
                 <UserCard
                   coinflip={coinflip}
@@ -370,7 +381,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
               </div>
 
               {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
-                <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
+                <div className="absolute z-10 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-md left-1/2 top-1/2 size-full bg-dark-secondary/60">
                   <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary text-sm text-white/40">
                     <span>Awaiting EOS block:</span>
                     <span>{coinflip.eosBlockId}</span>
@@ -406,6 +417,17 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
             onBlurChange={setBlurIntensity}
           />
         </div>
+      )}
+
+      {countdown && coinflip.timestampCreatedAt && (
+        <motion.div className="absolute z-50 flex items-center justify-center w-16 font-bold text-white h-2/3 text-7xl"
+          initial={{ scale: 0.7, opacity: 0, y: 20 }}
+          animate={{ scale: 1.2, opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          key={countdown}
+        >
+          {countdown}
+        </motion.div>
       )}
       {/* </div> */}
     </div>
