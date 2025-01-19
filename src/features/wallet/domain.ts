@@ -6,7 +6,7 @@ import type {
   IWithdrawCrypto,
 } from "@/contexts/WalletContext/types";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
-import type { IMinUser } from "@/features/user/types";
+import type { ISearchUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
 const tipUser = async (amount: number, userId: string) => {
@@ -71,7 +71,8 @@ const getEstimatedFee = async (key: string) => {
 };
 
 const searchUser = async (nameOrId: string) => {
-  return (await api.get<APIResponse<IMinUser>>(`user/users/${nameOrId}`)).data;
+  return (await api.get<APIResponse<ISearchUser[]>>(`user/users/${nameOrId}`))
+    .data;
 };
 
 const redeemPromoCode = async (code: string) => {
