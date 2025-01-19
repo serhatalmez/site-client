@@ -2,6 +2,7 @@ import "@/app/globals.css";
 
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
+import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
@@ -49,6 +50,11 @@ const aeonik = localFont({
   ],
 });
 
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
 export const metadata: Metadata = {
   title: {
     template: "%s | CSGOLD",
@@ -94,6 +100,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <style></style>
       {/* <CrispChat /> */}
       <Providers>
         <SkinsbackContextProvider>
@@ -103,7 +110,10 @@ export default function RootLayout({
                 <VaultContextProvider>
                   <LeaderboardContextProvider>
                     <body
-                      className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
+                      className={`${aeonik.className} ${bebasNeue.className} size-full overflow-hidden bg-dark-main`}
+                      style={{
+                        fontFamily: "Bebas Neue",
+                      }}
                       data-mode="dark"
                     >
                       <SiteLoader />

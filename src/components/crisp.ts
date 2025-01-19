@@ -9,26 +9,22 @@ const CrispChat = () => {
 
   const crispWebsiteId = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID;
 
-  if (!crispWebsiteId) {
-    console.error("CRISP_WEBSITE_ID is not defined");
-    return;
-  }
-
-  Crisp.configure(crispWebsiteId, {
-    autoload: false,
-  });
-
-  Crisp.load();
-
-  $crisp.push(["do", "chat:hide"]);
-
-  Crisp.chat.onChatClosed(() => {
-    // Optionally, you might want to re-hide the button if it somehow reappears
-    $crisp.push(["do", "chat:hide"]);
-  });
-
   useEffect(() => {
     if (!me) return;
+    if (!crispWebsiteId) return;
+
+    Crisp.configure(crispWebsiteId, {
+      autoload: false,
+    });
+
+    Crisp.load();
+
+    $crisp.push(["do", "chat:hide"]);
+
+    Crisp.chat.onChatClosed(() => {
+      // Optionally, you might want to re-hide the button if it somehow reappears
+      $crisp.push(["do", "chat:hide"]);
+    });
 
     Crisp.setColorTheme(ChatboxColors.Amber);
     Crisp.session.setData({
@@ -47,9 +43,7 @@ const CrispChat = () => {
     Crisp.user.setNickname(me?.displayName || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
     // Commented out code for message picker remains unchanged
-  }, []);
-
-  
+  }, [crispWebsiteId, me]);
 
   return null;
 };

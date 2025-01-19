@@ -30,6 +30,13 @@ interface IRouletteRound {
   wobble: number;
   bets: Record<ERouletteColors, Record<string, IRouletteBet>>;
   state: ERouletteStates;
+  provablyFair: IRoulleteProvablyFair;
+}
+
+interface IRoulleteProvablyFair {
+  eosBlockId: number | null;
+  serverSeed: string;
+  publicSeed: string;
 }
 
 interface IRouletteContextProps {
@@ -44,4 +51,9 @@ interface IRouletteContextProps {
 
 export { ERouletteColors, ERouletteStates };
 
-export type { IRouletteBet, IRouletteContextProps, IRouletteRound };
+export type {
+  IRouletteBet,
+  IRouletteContextProps,
+  IRouletteRound,
+  IRoulleteProvablyFair,
+};

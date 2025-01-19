@@ -10,6 +10,10 @@ enum EUserRoles {
   YOUTUBER = "YOUTUBER",
 }
 
+interface IRedeemCodeForm {
+  code: string;
+}
+
 interface IUser {
   id: string;
   avatar: string;
@@ -113,7 +117,7 @@ export type {
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
-  IReedemCodeForm,
+  IRedeemCodeForm,
   ISearchUser,
   ISetSettings,
   ISetSettingsResponse,

@@ -11,13 +11,13 @@ const emojiMap = new Map(emojis.map((emoji) => [emoji.key, emoji.path]));
 
 interface MessageContentProps {
   message: IChatMessage;
-  readerName: string;
+  readerName?: string;
 }
 
 const MessageContent: React.FC<MessageContentProps> = React.memo(
   ({ message, readerName }) => {
     const parseMessageWithEmojisAndMentions = useCallback(
-      (message: IChatMessage, readerName: string) => {
+      (message: IChatMessage, readerName?: string) => {
         if (message.type !== EMessageType.USER) return null;
 
         const content = message.message || "";

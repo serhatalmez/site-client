@@ -4,6 +4,7 @@ import Image from "next/image";
 import { memo, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
@@ -96,22 +97,48 @@ const Header = () => {
     })),
   );
 
-  const { history, counts } = useRouletteContext();
-  const { openModal } = useModal(EModalType.ROULETTE_INFO);
+  const { history, counts, round } = useRouletteContext();
+  const { openModal: openInfoModal } = useModal(EModalType.ROULETTE_INFO);
+  const { openModal: openProvablyFairModal } = useModal(
+    EModalType.PROVABLY_FAIR,
+  );
 
   const Right = useMemo(() => {
     return (
       <div className="flex w-full items-center justify-between">
         <VolumeSlider className="relative w-max" buttonSize="size-10" />
-        <Button variant="secondary" size="icon" onClick={openModal}>
-          <Icons.Info />
-        </Button>
+        <div className="flex items-center justify-center gap-2">
+          <Button
+            size="icon"
+            variant="ghost"
+            className="  z-50 text-[10px] font-light tracking-widest"
+            onClick={() =>
+              openProvablyFairModal({
+                id: round.id,
+                game: "Spin",
+                serverSeed: round.provablyFair.serverSeed,
+                publicSeed: round.provablyFair.publicSeed,
+                eosBlockId: round.provablyFair.eosBlockId,
+                showPbSeed: false,
+                showCreationTime: false,
+              })
+            }
+          >
+            {" "}
+            Provably fair
+          </Button>
+          <Button variant="secondary" size="icon" onClick={openInfoModal}>
+            <Icons.Info />
+          </Button>
+        </div>
       </div>
     );
-  }, [openModal]);
+  }, [openProvablyFairModal]);
 
   return (
     <div className="relative flex w-full flex-col items-center justify-center gap-2 px-0.5">
+      <ProvablyFairModal />
+
       <div className="flex w-full items-center justify-center">
         <HistorySection history={history} isMobile={isMobile} />
       </div>

@@ -4,6 +4,13 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/carousel";
 import DisplayUser from "@/components/display-user";
 import TiltCard from "@/components/tilt-card";
 import { Divider } from "@/components/ui/divider";
@@ -12,7 +19,6 @@ import { getCreatorLeaderboard } from "@/features/leaderboard/domain";
 import { commafy } from "@/utils/commafy";
 
 import AnnouncementBanner from "./components/announcement-banner";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/carousel";
 
 const url = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -108,7 +114,7 @@ const GameCard = ({ index, game }: GameCardProps) => {
           className="h-[234px] w-[172px] rounded-md"
         />
       </TiltCard>
-      <div className="absolute flex flex-col items-center justify-end text-white uppercase pointer-events-none bottom-5">
+      <div className="pointer-events-none absolute bottom-5 flex flex-col items-center justify-end uppercase text-white">
         <span className="text-xl font-bold">{game.name}</span>
         <span className="text-[10px]">{game.tag}</span>
       </div>
@@ -153,12 +159,12 @@ const createParticipantEntry = (index: number, item: IPerticipant) => {
   return (
     <div
       key={index}
-      className="flex items-center justify-between w-full gap-6 p-4 mb-4 overflow-hidden font-medium text-white rounded-md bg-gray-secondary shadow-lb-entries max-md:gap-0"
+      className="mb-4 flex w-full items-center justify-between gap-6 overflow-hidden rounded-md bg-gray-secondary p-4 font-medium text-white shadow-lb-entries max-md:gap-0"
     >
       <div className="w-1/4 max-md:w-[10px]">
         <div className="text-foreground">{numSuffix(index + 1)}</div>
       </div>
-      <div className="flex w-1/4 overflow-x-auto max-md:1/2">
+      <div className="max-md:1/2 flex w-1/4 overflow-x-auto">
         <DisplayUser
           user={{
             displayName: item.displayName,
@@ -170,7 +176,7 @@ const createParticipantEntry = (index: number, item: IPerticipant) => {
           }}
         />
       </div>
-      <div className="flex items-center w-1/4 gap-2 max-md:1/3">
+      <div className="max-md:1/3 flex w-1/4 items-center gap-2">
         <Icons.Coin className="size-4 max-md:hidden" />
         <div>{commafy(parseInt(item.totalAmount.toString()))}</div>
       </div>
@@ -208,19 +214,19 @@ const CreatorLeaderboard = () => {
   // console.log(getData());
 
   return (
-    <div className="flex flex-col w-full gap-4 mt-16">
-      <div className="flex items-center justify-between w-full gap-4 max-md:flex-wrap">
+    <div className="mt-16 flex w-full flex-col gap-4">
+      <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
         <div className="flex gap-2">
           <span className="text-lg font-medium text-white">
             Creator Leaderboard
           </span>
-          <span className="flex items-center gap-1 px-2 text-xs font-medium uppercase rounded-md bg-gray-secondary text-gold-main">
+          <span className="flex items-center gap-1 rounded-md bg-gray-secondary px-2 text-xs font-medium uppercase text-gold-main">
             <div className="before:contents[''] relative flex size-2 items-center justify-center rounded-full bg-gold-main/50 before:absolute before:size-1 before:rounded-full before:bg-gold-main"></div>{" "}
             Live
           </span>
         </div>
         <div className="flex items-center gap-8 max-md:gap-2">
-          <div className="flex items-center gap-4 px-3 py-2 text-sm font-semibold text-white border rounded-md border-modal-b bg-gray-main max-md:text-xs">
+          <div className="flex items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-sm font-semibold text-white max-md:text-xs">
             <span>Total Value</span>
             <Divider
               className=" [&>div:nth-child(1)]:bg-[#2B2E36]  [&>div:nth-child(2)]:bg-[#484D5B]  [&>div:nth-child(3)]:bg-[#2B2E36]"
@@ -231,18 +237,18 @@ const CreatorLeaderboard = () => {
               {commafy(totalValue)}
             </span>
           </div>
-          <div className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-md bg-gray-secondary shadow-lb-entries">
+          <div className="flex items-center gap-2 rounded-md bg-gray-secondary px-4 py-2 text-sm font-semibold text-white shadow-lb-entries">
             <span className="text-gold-main">DAILY</span>
             <span>0:34</span>
           </div>
         </div>
       </div>
-      <div className="w-full px-4 rounded-md bg-sidebar">
+      <div className="w-full rounded-md bg-sidebar px-4">
         <div className="w-full min-w-full border-spacing-8">
-          <div className="flex justify-between px-6 py-3 text-xs font-medium tracking-wider text-gray-500 uppercase max-md:px-2">
-            <div className="w-1/4 max-md:1/3">Rank</div>
-            <div className="w-1/4 max-md:1/3">Creator</div>
-            <div className="w-1/4 max-md:1/3">Total Points</div>
+          <div className="flex justify-between px-6 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
+            <div className="max-md:1/3 w-1/4">Rank</div>
+            <div className="max-md:1/3 w-1/4">Creator</div>
+            <div className="max-md:1/3 w-1/4">Total Points</div>
             <div className="w-1/4 text-right max-md:hidden">Prize</div>
           </div>
 
@@ -258,8 +264,8 @@ const CreatorLeaderboard = () => {
 
 const Landing = () => {
   return (
-    <div className="w-full main-padding">
-      <div className="flex justify-between w-full gap-8 overflow-x-auto overflow-y-hidden max-md:hidden">
+    <div className="main-padding w-full">
+      <div className="flex w-full justify-between gap-8 overflow-x-auto overflow-y-hidden max-md:hidden">
         {annoucementData.map((data, index) => (
           <AnnouncementBanner
             key={index}
@@ -271,31 +277,28 @@ const Landing = () => {
         ))}
       </div>
       <Carousel className="hidden max-md:block">
-          <CarouselContent>
-            {annoucementData.map((data, index) => (
-              <CarouselItem>
-                <AnnouncementBanner
+        <CarouselContent>
+          {annoucementData.map((data, index) => (
+            <CarouselItem key={index}>
+              <AnnouncementBanner
                 key={index}
                 title={data.title}
                 content={data.content}
                 color={data.color}
                 img={url + data.img}
               />
-
             </CarouselItem>
           ))}
-
-          </CarouselContent>
-            <CarouselPrevious className="top-auto left-auto right-1/2 -bottom-16"/>
-            <CarouselNext className="top-auto right-auto left-1/2 -bottom-16"/>
-
+        </CarouselContent>
+        <CarouselPrevious className="-bottom-16 left-auto right-1/2 top-auto" />
+        <CarouselNext className="-bottom-16 left-1/2 right-auto top-auto" />
       </Carousel>
-      <div className="flex flex-col gap-4 mt-16">
+      <div className="mt-16 flex flex-col gap-4">
         <div className="flex items-center gap-1 text-lg font-medium text-white">
           <span>House Games</span>
           <Icons.CsgoldVector className="size-6 text-gold-main" />
         </div>
-        <div className="flex justify-between gap-6 py-4 overflow-x-auto overflow-y-hidden max-md:gap-2">
+        <div className="flex justify-between gap-6 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
           {gameLinks.map((game, index) => (
             <GameCard
               index={index}

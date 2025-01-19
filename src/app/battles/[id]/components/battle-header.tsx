@@ -47,7 +47,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   totalRounds,
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
-  const { openModal } = useModal(EModalType.INFO_BATTLE);
+  const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const state = isEnded ? States.FINISHED : States[battle.state as BattleState];
 
   const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
@@ -111,11 +111,12 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             className="relative"
             onClick={() =>
               openModal({
-                battleId: battle?.id,
+                id: battle?.id,
+                game: "Case Battle",
                 eosBlockId: battle?.eosBlockId,
                 serverSeed: battle?.serverSeed,
                 publicSeed: battle?.publicSeed,
-                createdAt: battle?.createdAt,
+                timestampCreatedAt: battle?.createdAt,
               })
             }
           >

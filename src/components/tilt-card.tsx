@@ -60,7 +60,7 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, color }) => {
           background: `linear-gradient(to bottom left, transparent, ${color}`,
           opacity: useTransform(
             [xMotion, yMotion],
-            ([x, y]) => Math.sqrt(x * x + y * y) / 300 - 0.1,
+            ([x, y]: number[]) => Math.sqrt(x * x + y * y) / 300 - 0.1,
           ),
           transform: `translate(${reflectionX}, ${reflectionY})`,
           transition: "opacity 0.3s ease-out",

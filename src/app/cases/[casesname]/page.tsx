@@ -38,7 +38,7 @@ const CasePage = () => {
   const caseData = casesData?.data?.find(
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
-  console.log(caseData);
+  // console.log(caseData);
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
 

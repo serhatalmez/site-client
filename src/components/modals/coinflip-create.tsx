@@ -3,7 +3,7 @@
 import "@/app/coinflip/coinflip.css";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
@@ -32,11 +32,12 @@ const CoinflipCreate = () => {
   );
 
   const { isOpen, closeModal } = useModal(EModalType.COINFLIP_CREATE);
-  const { amount, setAmount, side, setSide, placeBet, gamesAmount, setGamesAmount } = useCoinflipContext();
+  const { amount, setAmount, side, setSide, placeBet, setGamesAmount } =
+    useCoinflipContext();
 
   useEffect(() => {
     setGamesAmount(1);
-  }, [isOpen])
+  }, [isOpen, setGamesAmount]);
   // const [games, setGames] = useState<number>(0);
 
   return (
@@ -49,19 +50,19 @@ const CoinflipCreate = () => {
       className="size-full !max-w-[540px] bg-gray-main"
     >
       <div className="flex flex-col p-3">
-        <div className="flex items-center w-full gap-3 mt-2 ">
+        <div className="mt-2 flex w-full items-center gap-3 ">
           {/* <div className="w-full h-px mb-3 bg-gradient-to-r from-gray-light to-transparent"></div> */}
           <BetInput
             type="inside-label"
             disableExtraButtons={true}
             betAmount={amount}
             onBetAmountChange={setAmount}
-            className="justify-between w-full"
+            className="w-full justify-between"
             inputClassName="w-3/4"
           />
         </div>
 
-        <div className="flex items-center gap-4 mt-3">
+        <div className="mt-3 flex items-center gap-4">
           <div className=" flex h-[48px] w-full max-w-[120px] items-center justify-between rounded-xl border border-gray-secondary bg-dark-main px-1">
             <div
               className={`flex size-10 cursor-pointer items-center justify-center rounded-lg p-1 ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""}  relative overflow-hidden `}
@@ -75,7 +76,7 @@ const CoinflipCreate = () => {
                 className="rounded-full"
               />
               {side === ECoinflipSide.YELLOW && (
-                <div className="absolute inset-x-0 bottom-0 h-3 opacity-50 bg-gold-main blur-xl"></div>
+                <div className="absolute inset-x-0 bottom-0 h-3 bg-gold-main opacity-50 blur-xl"></div>
               )}
             </div>
             <Divider

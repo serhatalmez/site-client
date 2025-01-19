@@ -6,6 +6,7 @@ import type {
   IRouletteBet,
   IRouletteContextProps,
   IRouletteRound,
+  IRoulleteProvablyFair,
 } from "@/contexts/RouletteContext/types";
 import {
   ERouletteColors,
@@ -38,6 +39,11 @@ const RouletteContextProvider = ({
       [ERouletteColors.BLACK]: {},
       [ERouletteColors.GOLD]: {},
     },
+    provablyFair: {
+      eosBlockId: null,
+      serverSeed: "",
+      publicSeed: "",
+    },
   });
 
   const [startingAt, setStartingAt] = useState<number>(0);
@@ -59,6 +65,9 @@ const RouletteContextProvider = ({
       wobble,
       isFinished,
       counts,
+      publicSeed,
+      serverSeed,
+      eosBlockId,
     }: IRouletteRoundResponse) => {
       setHistory(last10Rolls);
       setCounts(counts);
@@ -68,6 +77,11 @@ const RouletteContextProvider = ({
         ...prev,
         id: roundId,
         bets,
+        provablyFair: {
+          eosBlockId,
+          serverSeed,
+          publicSeed,
+        },
       }));
 
       const timeElapsed = getServerTime() - (timestamp + 15) * 1000;
@@ -148,6 +162,24 @@ const RouletteContextProvider = ({
     }, 8000);
   };
 
+  const handleProvablyFair = ({
+    eosBlockId,
+    serverSeed,
+  }: IRoulleteProvablyFair) => {
+    setRound((prev) => {
+      const newState = {
+        ...prev,
+        provablyFair: {
+          ...prev.provablyFair,
+          eosBlockId: eosBlockId ?? prev.provablyFair.eosBlockId,
+          serverSeed: serverSeed ?? prev.provablyFair.serverSeed,
+        },
+      };
+
+      return newState;
+    });
+  };
+
   useSocket({
     event: "game:roulette:lastRoundInfo",
     handler: handleLastRoundInfo,
@@ -170,6 +202,16 @@ const RouletteContextProvider = ({
 
   useSocket({
     emit: "game:roulette:getLastRoundInfo",
+  });
+
+  useSocket({
+    event: "game:roulette:hashedServerSeed",
+    handler: handleProvablyFair,
+  });
+
+  useSocket({
+    event: "game:roulette:eosId",
+    handler: handleProvablyFair,
   });
 
   const placeBet = (color: ERouletteColors) => {

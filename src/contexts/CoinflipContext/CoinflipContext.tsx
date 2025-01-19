@@ -125,8 +125,8 @@ const CoinflipContextProvider = ({
         joinCoinflip,
         callBot,
         placeBet,
-        gamesAmount, 
-        setGamesAmount
+        gamesAmount,
+        setGamesAmount,
       }}
     >
       {children}

@@ -4,7 +4,7 @@ import { Crisp } from "crisp-sdk-web";
 import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
@@ -27,6 +27,7 @@ import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
 import { useModal } from "@/hooks/useModal";
+import { isBrowser } from "@/utils/is-browser";
 
 import { EventCard } from "./event-card";
 import { BigWin } from "./modals/big-win";
@@ -36,13 +37,12 @@ import { EnableTwoFactor } from "./modals/enable-two-factor";
 import { KYC } from "./modals/kyc";
 import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
-import { RedeemAffiliate } from "./modals/reedem-affiliate";
+import { RedeemAffiliate } from "./modals/redeem-affiliate";
 import { SelfBan } from "./modals/self-ban";
 import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
-import { useIsMobile } from "@/features/app/hooks/useMobile";
 
 const items = [
   {
@@ -91,16 +91,16 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState, me, isMobile} = useAppStore(
+  const { tabsState, setTabsState, me, isMobile } = useAppStore(
     useShallow((state) => ({
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
       me: state.me,
-      isMobile: state.isMobile
+      isMobile: state.isMobile,
     })),
   );
 
-  const reedemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
+  const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
   const vaultModal = useModal(EModalType.VAULT);
 
   const pathname = usePathname();
@@ -117,7 +117,7 @@ export function AppSidebar() {
 
     return () => {
       Crisp.message.offMessageReceived();
-    }
+    };
   }, [pathname]);
 
   const [activeURL, setActiveURL] = useState("");
@@ -135,27 +135,29 @@ export function AppSidebar() {
   };
   const [count, setCount] = useState(0);
 
+  useEffect(() => {
+    if (!isBrowser()) return;
 
-  Crisp.message.onMessageReceived(() => {
-    setCount(Crisp.chat.unreadCount());
-  });
-
-  Crisp.session.onLoaded(() => {
-    setTimeout(() => {
+    Crisp.message.onMessageReceived(() => {
       setCount(Crisp.chat.unreadCount());
-    }, 100);
-  } );
+    });
+
+    Crisp.session.onLoaded(() => {
+      setTimeout(() => {
+        setCount(Crisp.chat.unreadCount());
+      }, 100);
+    });
+
+    Crisp.chat.onChatClosed(() => {
+      setCrispOpen(false);
+    });
+  }, [isMobile]);
 
   const [crispOpen, setCrispOpen] = useState(false);
 
+  const handleCrispToggle = useCallback(() => {
+    if (!isBrowser()) return;
 
-  Crisp.chat.onChatClosed(() => {
-    setCrispOpen(false);
-  })
-
-  
-
-  const handleCrispToggle = () => {
     if (crispOpen) {
       Crisp.chat.hide();
       setCrispOpen(false);
@@ -165,7 +167,7 @@ export function AppSidebar() {
       setCrispOpen(true);
       setCount(0);
     }
-  };
+  }, [crispOpen]);
 
   return (
     <SidebarProvider
@@ -225,8 +227,11 @@ export function AppSidebar() {
               <>
                 <SidebarMenu>
                   {items.map((item) => (
-                    <SidebarMenuItem key={item.title}
-                    onClick={() => isMobile ? setTabsState("sidebar", false) : null}
+                    <SidebarMenuItem
+                      key={item.title}
+                      onClick={() =>
+                        isMobile ? setTabsState("sidebar", false) : null
+                      }
                     >
                       <SidebarMenuButton
                         isActive={
@@ -253,8 +258,12 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   {divided_items.map((item) => (
-                    <SidebarMenuItem key={item.title}
-                    onClick={() => isMobile ? setTabsState("sidebar", false) : null}>
+                    <SidebarMenuItem
+                      key={item.title}
+                      onClick={() =>
+                        isMobile ? setTabsState("sidebar", false) : null
+                      }
+                    >
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
@@ -319,7 +328,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         vaultModal.openModal({ amount: "20" });
-                        isMobile ? setTabsState("sidebar", false) : null
+                        if (isMobile) setTabsState("sidebar", false);
                       }}
                       tooltip="Vault"
                     >
@@ -336,8 +345,8 @@ export function AppSidebar() {
                       size="lg"
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
-                        reedemAffiliateModal.openModal({ code: "" });
-                        isMobile ? setTabsState("sidebar", false) : null
+                        redeemAffiliateModal.openModal({ code: "" });
+                        if (isMobile) setTabsState("sidebar", false);
                       }}
                       tooltip="Redeem Code"
                     >
@@ -352,10 +361,10 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       onClick={() => {
                         handleCrispToggle();
-                         isMobile ? setTabsState("sidebar", false) : null
+                        if (isMobile) setTabsState("sidebar", false);
                       }}
                     >
-                       {crispOpen ? <HeadphoneOff /> : <Headset />}
+                      {crispOpen ? <HeadphoneOff /> : <Headset />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                         Support
                         {count > 0 && (
