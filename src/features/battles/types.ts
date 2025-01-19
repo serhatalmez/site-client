@@ -41,7 +41,7 @@ interface SoloCase {
 interface RakeCase {
   id: string;
   price: number;
-  items: Omit<IBaseItem, "imageUrl">[];
+  items: IBaseItem[];
 }
 
 interface ICase extends IBaseCase {

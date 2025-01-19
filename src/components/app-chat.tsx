@@ -103,6 +103,21 @@ export function AppChat() {
       mentionAddedRef.current = false;
     }
   };
+  const handleMention = useCallback(
+    (username: string) => {
+      // Check if we're already mentioning this user
+      if (!inputContent.includes(`@${username}`)) {
+        // If input is empty, just add the mention
+        if (inputContent.trim() === "") {
+          setInputContent(`@${username} `);
+        } else {
+          // If input has content, add mention at cursor position or end
+          setInputContent(`${inputContent} @${username} `);
+        }
+      }
+    },
+    [inputContent],
+  );
 
   const MemoizedChatRain = useMemo(
     () => (
@@ -143,7 +158,7 @@ export function AppChat() {
       >
         <SidebarHeader
           className={twMerge(
-            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
+            " z-20 flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
           )}
         >
           <div className="flex-col items-center text-sm">
@@ -183,6 +198,7 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
+                      onMention={handleMention}
                     />
                   </motion.div>
                 );

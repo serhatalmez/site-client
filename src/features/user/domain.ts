@@ -54,6 +54,19 @@ const blockUser = async (userId: string) => {
   return api.post<APIResponse<boolean>>("user/block", { userId });
 };
 
+const muteUser = async (
+  userId: string,
+  muteDescription: string,
+  duration?: number,
+) => {
+  const body = {
+    userId,
+    muteDescription,
+    ...(duration !== undefined && { muteDuration: duration }),
+  };
+
+  return api.post<APIResponse<boolean>>("admin/users/mute", body);
+};
 const selfBan = async (duration: number) => {
   return api.post<APIResponse<boolean>>("user/self-ban", {
     banDuration: duration,
@@ -67,6 +80,7 @@ export {
   fetchUserByUserId,
   getMe,
   logout,
+  muteUser,
   selfBan,
   setUserSettings,
   verifyTwoFactor,

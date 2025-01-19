@@ -7,6 +7,7 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { LevelTier } from "@/constants/level";
+import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { fetchUserByUserId } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
@@ -34,8 +35,10 @@ const OtherProfile = () => {
   const otherProfileModal = useModal(EModalType.OTHER_PROFILE);
   const tipModal = useModal(EModalType.TIP_USER);
   const blockModal = useModal(EModalType.BLOCK_USER);
+  const muteModal = useModal(EModalType.MUTE_USER);
   const [isLoading, setIsLoading] = useState(true);
   const [profile, setProfile] = useState<IProfileUser>();
+  const { me } = useAppStore();
 
   useEffect(() => {
     if (!otherProfileModal.data) return;
@@ -60,6 +63,14 @@ const OtherProfile = () => {
   const handleBlock = () => {
     otherProfileModal.closeModal();
     blockModal.openModal({
+      userName: profile?.displayName,
+      userId: profile?.id,
+    });
+  };
+
+  const handleMute = () => {
+    otherProfileModal.closeModal();
+    muteModal.openModal({
       userName: profile?.displayName,
       userId: profile?.id,
     });
@@ -102,16 +113,6 @@ const OtherProfile = () => {
           <div className="relative flex w-full items-end gap-2">
             <div className="absolute top-[-75px] flex w-full justify-between px-4">
               <div className="flex items-center gap-2">
-                {/* <Image
-                  src={profile?.avatar || ""}
-                  width={112}
-                  height={112}
-                  alt="avatar"
-                  className="border-2 rounded-full border-gold-main"
-                />
-                <span className="text-lg font-semibold">
-                  {profile?.isPrivate ? "Private" : profile?.displayName}
-                </span> */}
                 {profile && (
                   <DisplayUser user={profile} avatarSize={96} noLevel />
                 )}
