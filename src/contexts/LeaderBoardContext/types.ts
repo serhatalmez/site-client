@@ -38,6 +38,13 @@ interface LeaderboardRaffle {
   prize: number;
 }
 
+interface CreatorLeaderboard {
+  displayName: string;
+  avatar: string;
+  totalAmount: number;
+  isAnon: boolean;
+}
+
 interface LeaderboardContextType {
   leaderboard: Leaderboard | LeaderboardRaffle | null;
   fetchRegularLeaderboard: () => void;
@@ -62,6 +69,7 @@ interface TicketInfo {
 }
 
 export type {
+  CreatorLeaderboard,
   Leaderboard,
   LeaderboardContextType,
   LeaderboardEntry,

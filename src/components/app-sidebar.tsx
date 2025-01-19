@@ -1,5 +1,7 @@
 "use client";
 
+import { Crisp } from "crisp-sdk-web";
+import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -27,7 +29,6 @@ import { useAppStore } from "@/features/app/store";
 import { useModal } from "@/hooks/useModal";
 
 import { EventCard } from "./event-card";
-import IntercomWrapper from "./intercom-wrapper";
 import { BigWin } from "./modals/big-win";
 import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
@@ -40,6 +41,7 @@ import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
+import { useIsMobile } from "@/features/app/hooks/useMobile";
 
 const items = [
   {
@@ -88,11 +90,12 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState, me } = useAppStore(
+  const { tabsState, setTabsState, me, isMobile} = useAppStore(
     useShallow((state) => ({
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
       me: state.me,
+      isMobile: state.isMobile
     })),
   );
 
@@ -110,6 +113,10 @@ export function AppSidebar() {
   const [activeView, setActiveView] = useState("games");
   useEffect(() => {
     setActiveURL(pathname);
+
+    return () => {
+      Crisp.message.offMessageReceived();
+    }
   }, [pathname]);
 
   const [activeURL, setActiveURL] = useState("");
@@ -124,6 +131,39 @@ export function AppSidebar() {
   const handleSidebarChange = (state: boolean) => {
     // console.log("sidebar state", tabsState, state);
     setTabsState("sidebar", state);
+  };
+  const [count, setCount] = useState(0);
+
+
+  Crisp.message.onMessageReceived(() => {
+    setCount(Crisp.chat.unreadCount());
+  });
+
+  Crisp.session.onLoaded(() => {
+    setTimeout(() => {
+      setCount(Crisp.chat.unreadCount());
+    }, 100);
+  } );
+
+  const [crispOpen, setCrispOpen] = useState(false);
+
+
+  Crisp.chat.onChatClosed(() => {
+    setCrispOpen(false);
+  })
+
+  
+
+  const handleCrispToggle = () => {
+    if (crispOpen) {
+      Crisp.chat.hide();
+      setCrispOpen(false);
+    } else {
+      Crisp.chat.show();
+      Crisp.chat.open();
+      setCrispOpen(true);
+      setCount(0);
+    }
   };
 
   return (
@@ -183,7 +223,9 @@ export function AppSidebar() {
               <>
                 <SidebarMenu>
                   {items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
+                    <SidebarMenuItem key={item.title}
+                    onClick={() => isMobile ? setTabsState("sidebar", false) : null}
+                    >
                       <SidebarMenuButton
                         isActive={
                           activeURL.startsWith(item.url) ||
@@ -209,7 +251,8 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   {divided_items.map((item) => (
-                    <SidebarMenuItem key={item.title}>
+                    <SidebarMenuItem key={item.title}
+                    onClick={() => isMobile ? setTabsState("sidebar", false) : null}>
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
                         asChild
@@ -274,6 +317,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         vaultModal.openModal({ amount: "20" });
+                        isMobile ? setTabsState("sidebar", false) : null
                       }}
                       tooltip="Vault"
                     >
@@ -291,6 +335,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         reedemAffiliateModal.openModal({ code: "" });
+                        isMobile ? setTabsState("sidebar", false) : null
                       }}
                       tooltip="Redeem Code"
                     >
@@ -302,7 +347,22 @@ export function AppSidebar() {
                   </SidebarMenuItem>
 
                   <SidebarMenuItem>
-                    <IntercomWrapper />
+                    <SidebarMenuButton
+                      onClick={() => {
+                        handleCrispToggle();
+                         isMobile ? setTabsState("sidebar", false) : null
+                      }}
+                    >
+                       {crispOpen ? <HeadphoneOff /> : <Headset />}
+                      <span className="relative flex w-[70px] items-center  overflow-visible text-left">
+                        Support
+                        {count > 0 && (
+                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1  text-[10px] font-medium text-white">
+                            {count > 0 ? (count > 99 ? "99+" : count) : ""}
+                          </div>
+                        )}
+                      </span>
+                    </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </>

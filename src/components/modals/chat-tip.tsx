@@ -2,6 +2,7 @@
 import { Checkbox } from "@headlessui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { Gift } from "lucide-react";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useShallow } from "zustand/react/shallow";
@@ -122,8 +123,8 @@ const ChatTipModal = () => {
                 ) : (
                   <div className="flex w-full items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={selectedUser?.avatar}
+                      <Image
+                        src={selectedUser?.avatar ?? ""}
                         alt="User avatar"
                         className="size-6 rounded-full"
                       />
