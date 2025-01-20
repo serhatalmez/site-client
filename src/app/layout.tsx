@@ -53,6 +53,7 @@ const aeonik = localFont({
 const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
   weight: ["400"],
+  variable: "--font-bebas-neue",
 });
 
 export const metadata: Metadata = {
@@ -110,7 +111,7 @@ export default function RootLayout({
                 <VaultContextProvider>
                   <LeaderboardContextProvider>
                     <body
-                      className={`${bebasNeue.className} ${aeonik.className}  size-full overflow-hidden bg-dark-main`}
+                      className={`${aeonik.className} ${bebasNeue.variable}  size-full overflow-hidden bg-dark-main`}
                       data-mode="dark"
                     >
                       <SiteLoader />

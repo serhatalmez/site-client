@@ -237,6 +237,9 @@ module.exports = {
         orange: "#FF730F",
         gray: "#BFBFBF",
       },
+      fontFamily: {
+        "bebas-neue": "var(--font-bebas-neue)",
+      }
     },
   },
   plugins: [

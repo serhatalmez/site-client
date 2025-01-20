@@ -22,12 +22,16 @@ const AnnouncementBanner: React.FC<AnnouncementBannerProps> = ({
         "border rounded-md text-white p-6  h-64 bg-center w-full min-w-[580px] max-md:min-w-[334px] max-md:h-48 ",
         `border-${color} `,
       )}
-      style={{ borderColor: color, backgroundImage: `url(${img})` }}
+      style={{
+        borderColor: color,
+        backgroundImage: `url(${img})`,
+        backgroundSize: "100%",
+      }}
     >
-      <p className="max-w-[270px] text-4xl font-bold uppercase max-md:max-w-none max-md:text-2xl">
+      <p className="max-w-[280px] font-bebas-neue text-6xl font-medium uppercase shadow-lg max-md:max-w-none max-md:text-2xl">
         {title}
       </p>
-      <p className="mt-4 max-w-[370px] font-medium max-md:max-w-[250px] max-md:text-sm">
+      <p className="mt-4 max-w-[370px] font-medium drop-shadow-lg max-md:max-w-[250px] max-md:text-sm">
         {content}
       </p>
     </div>

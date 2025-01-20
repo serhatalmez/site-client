@@ -28,14 +28,14 @@ const annoucementData = [
     content:
       "Discover industry leading rewards with lossback, refills, deposit bonuses and much more!",
     color: "#C159F2",
-    img: "vip-banner.webp",
+    img: "vip-banner-v2.1.webp",
   },
   {
     title: "New cases just dropped!",
     content:
       "Check out the fresh colllection of cases now avaliable. Unbox incredible surprises and make every spin count!",
     color: "#004AEB",
-    img: "new-cases-banner.webp",
+    img: "new-cases-banner-v2.webp",
   },
 ];
 
@@ -115,7 +115,9 @@ const GameCard = ({ index, game }: GameCardProps) => {
         />
       </TiltCard>
       <div className="pointer-events-none absolute bottom-5 flex flex-col items-center justify-end uppercase text-white">
-        <span className="text-xl font-bold">{game.name}</span>
+        <span className="font-bebas-neue text-2xl font-medium">
+          {game.name}
+        </span>
         <span className="text-[10px]">{game.tag}</span>
       </div>
     </Link>
@@ -164,7 +166,7 @@ const createParticipantEntry = (index: number, item: IPerticipant) => {
       <div className="w-1/4 max-md:w-[10px]">
         <div className="text-foreground">{numSuffix(index + 1)}</div>
       </div>
-      <div className="max-md:1/2 flex w-1/4 overflow-x-auto">
+      <div className="max-md:1/2 flex w-3/4 overflow-x-auto">
         <DisplayUser
           user={{
             displayName: item.displayName,
@@ -247,7 +249,7 @@ const CreatorLeaderboard = () => {
         <div className="w-full min-w-full border-spacing-8">
           <div className="flex justify-between px-6 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
             <div className="max-md:1/3 w-1/4">Rank</div>
-            <div className="max-md:1/3 w-1/4">Creator</div>
+            <div className="max-md:1/3 w-3/4">Creator</div>
             <div className="max-md:1/3 w-1/4">Total Points</div>
             <div className="w-1/4 text-right max-md:hidden">Prize</div>
           </div>
