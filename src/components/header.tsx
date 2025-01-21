@@ -117,7 +117,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="main-padding flex h-[59px] w-full">
+      <header className="main-padding flex h-[60px] w-full">
         <CrispChat />
         {/* Moblie Header */}
         <div
@@ -239,7 +239,7 @@ const Header = () => {
                   <Button
                     size="sm"
                     variant="deposit"
-                    className="h-8 px-4"
+                    className="px-4"
                     shadows="deposit"
                     onClick={() => {
                       if (me.role === "UNVERIFIED_USER") {

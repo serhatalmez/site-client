@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -28,14 +27,14 @@ const annoucementData = [
     content:
       "Discover industry leading rewards with lossback, refills, deposit bonuses and much more!",
     color: "#C159F2",
-    img: "vip-banner-v2.1.webp",
+    img: "vip-rewards.png",
   },
   {
     title: "New cases just dropped!",
     content:
       "Check out the fresh colllection of cases now avaliable. Unbox incredible surprises and make every spin count!",
     color: "#004AEB",
-    img: "new-cases-banner-v2.webp",
+    img: "new-cases.png ",
   },
 ];
 
@@ -85,7 +84,6 @@ const EmptyCard = () => {
   );
 };
 interface GameCardProps {
-  index: number;
   game: IGame;
 }
 
@@ -97,7 +95,7 @@ interface IGame {
   color: string;
 }
 
-const GameCard = ({ index, game }: GameCardProps) => {
+const GameCard = ({ game }: GameCardProps) => {
   return (
     <Link
       href={game.link}
@@ -283,7 +281,6 @@ const Landing = () => {
           {annoucementData.map((data, index) => (
             <CarouselItem key={index}>
               <AnnouncementBanner
-                key={index}
                 title={data.title}
                 content={data.content}
                 color={data.color}
@@ -302,11 +299,7 @@ const Landing = () => {
         </div>
         <div className="flex justify-between gap-6 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
           {gameLinks.map((game, index) => (
-            <GameCard
-              index={index}
-              game={game}
-              key={"game-card-" + game.name}
-            />
+            <GameCard key={index} game={game} />
           ))}
           <EmptyCard />
         </div>

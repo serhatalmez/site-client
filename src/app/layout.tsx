@@ -101,7 +101,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <style></style>
       {/* <CrispChat /> */}
       <Providers>
         <SkinsbackContextProvider>

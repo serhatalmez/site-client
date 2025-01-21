@@ -26,10 +26,10 @@ const BetInput = ({
   inputClassName = "",
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
-  const { me, isMobile, isSiteLoading } = useAppStore(
+
+  const { me, isSiteLoading } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      isMobile: state.isMobile,
       isSiteLoading: state.isSiteLoading,
     })),
   );
@@ -98,7 +98,7 @@ const BetInput = ({
                 <Button variant="secondary" className="px-4" onClick={clear}>
                   <span>Clear</span>
                 </Button>
-                <Divider size="one" />
+                <Divider size="one-md" />
                 {[0.1, 0.5, 1, 5, 10].map((amount) => (
                   <Button
                     className="w-12"

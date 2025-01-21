@@ -7,14 +7,14 @@ import { twMerge } from "tailwind-merge";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
           "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
         deposit:
-          "relative z-10 bg-deposit-green text-black shadow-deposit hover:bg-deposit-green/90 active:shadow-deposit-reverse",
+          "relative z-10 bg-deposit-green text-black !shadow-deposit hover:bg-deposit-green/80 active:!shadow-deposit-reverse",
         sprite:
           "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
         outline: "border border-input bg-background !text-foreground",

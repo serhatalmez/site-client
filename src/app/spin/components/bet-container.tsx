@@ -27,7 +27,7 @@ const BetContainer = () => {
     })),
   );
 
-  const { round, placeBet, betAmount } = useRouletteContext();
+  const { round, placeBet } = useRouletteContext();
 
   const [winningColor, setWinningColor] = useState<string>("");
 

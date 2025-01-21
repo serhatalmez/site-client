@@ -1,6 +1,5 @@
-const { transform } = require('typescript');
-
 /** @type {import('tailwindcss').Config} */
+
 module.exports = {
   darkMode: true,
   content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
@@ -98,8 +97,9 @@ module.exports = {
         "gold-reverse":
           "0px -1.5px 0px 0px #FFDA63 inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #E4A50C",
         deposit:
-          "inset 0px 2px 0px 0px #51D600, 0px 2px 6px 0px rgba(0, 0, 0, 0.1)",
-        "deposit-reverse": "inset 0px -2px 0px 0px #51D600",
+          "0px 1.5px 0px 0px #9DEB6D inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #51D600",
+        "deposit-reverse":
+          "0px -1.5px 0px 0px #9DEB6D inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #51D600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
         "dark-card": "0px 5px 0px 0px #14181F, 0px 10px 8.7px 0px #00000040",
         "white-card": "0px 5px 0px 0px #A3A3A3, 0px 10px 8.7px 0px #00000040",
@@ -219,7 +219,7 @@ module.exports = {
           "100%": {
             transform: "scale(1)",
           },
-        }
+        },
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
@@ -239,7 +239,7 @@ module.exports = {
       },
       fontFamily: {
         "bebas-neue": "var(--font-bebas-neue)",
-      }
+      },
     },
   },
   plugins: [
