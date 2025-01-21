@@ -359,7 +359,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                 <div className="absolute -bottom-6 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
                   <DisplayBalance balance={coinflip.joinCost} />
                   <div className="absolute -bottom-4 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
-                    <DisplayBalance balance={coinflip.joinCost} />{" "}
+                    {/* <DisplayBalance balance={coinflip.joinCost} />{" "} */}
                     <Button
                       size="icon"
                       variant="ghost"
@@ -381,20 +381,20 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                       Provably fair
                     </Button>
                   </div>
-
-                  <UserCard
-                    coinflip={coinflip}
-                    side={
-                      creatorUser.side === ECoinflipSide.YELLOW
-                        ? ECoinflipSide.WHITE
-                        : ECoinflipSide.YELLOW
-                    }
-                    user={otherUser}
-                    updatePlay={updatePlay}
-                    isEnded={isEnded}
-                    right
-                  />
                 </div>
+
+                <UserCard
+                  coinflip={coinflip}
+                  side={
+                    creatorUser.side === ECoinflipSide.YELLOW
+                      ? ECoinflipSide.WHITE
+                      : ECoinflipSide.YELLOW
+                  }
+                  user={otherUser}
+                  updatePlay={updatePlay}
+                  isEnded={isEnded}
+                  right
+                />
 
                 {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
                   <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
@@ -448,6 +448,22 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         )}
         {/* </div> */}
       </div>
+      {isPlaying && (
+        <div className="absolute left-1/2 top-[60px] z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+          <SpriteSheetAnimation
+            frameDuration={26}
+            height={256}
+            location={spriteUrl ?? ""}
+            startFrame={currentFrame}
+            totalFrames={90}
+            width={256}
+            isLooping={false}
+            rows={9}
+            columns={10}
+            onBlurChange={setBlurIntensity}
+          />
+        </div>
+      )}
     </div>
   );
 };
