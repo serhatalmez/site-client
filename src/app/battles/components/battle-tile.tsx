@@ -29,9 +29,6 @@ interface BattleUserProps {
 const BattleUser = memo(
   ({ user, battle, index, showDivider }: BattleUserProps) => (
     <div className="flex items-center gap-2">
-      {showDivider && battle.playerMode !== EBattlePlayerMode.TWO_V_TWO && (
-        <Icons.Battles className="w-3.5 text-gold-main" />
-      )}
       <div className="flex size-10 items-center justify-center overflow-hidden rounded-md bg-gray-main">
         {!user.id.includes("empty") ? (
           <Image
@@ -50,6 +47,9 @@ const BattleUser = memo(
           </Link>
         )}
       </div>
+      {showDivider && battle.playerMode && (
+        <Icons.Battles className="w-3.5 text-gold-main" />
+      )}
     </div>
   ),
 );
@@ -78,6 +78,34 @@ const BattleUsers = memo(
       ) as IBattleUser[];
     }, [users, newSlots]);
 
+    const showDivider = (
+      index: number,
+      playerType: EBattlePlayerMode,
+      gameMode: string,
+    ) => {
+      console.log(playerType, gameMode);
+      if (gameMode === "NORMAL") {
+        if (playerType === EBattlePlayerMode.ONE_V_ONE) {
+          return index === 0;
+        }
+
+        if (playerType === EBattlePlayerMode.ONE_V_ONE_V_ONE) {
+          return index === 0 || index === 1;
+        }
+
+        if (playerType === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE) {
+          return index === 0 || index === 1 || index === 2;
+        }
+
+        if (playerType === EBattlePlayerMode.TWO_V_TWO) {
+          console.log(index, "returning", index === 1);
+          return index === 1;
+        }
+      }
+
+      return false;
+    };
+
     return (
       <div className="relative flex h-full items-center justify-start gap-2 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
         {settings.eventMode === "xmas" && (
@@ -99,7 +127,7 @@ const BattleUsers = memo(
             user={user}
             battle={battle}
             index={index}
-            showDivider={index > 0 && index !== 2}
+            showDivider={showDivider(index, battle.playerMode, battle.mode)}
           />
         ))}
       </div>
