@@ -2,6 +2,7 @@
 import { Checkbox } from "@headlessui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { Gift } from "lucide-react";
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { useShallow } from "zustand/react/shallow";
@@ -12,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
-import type { IMinUser } from "@/features/user/types";
+import type { ISearchUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 
@@ -22,10 +23,10 @@ const ChatTipModal = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [amount, setAmount] = useState(0);
   const [confirmed, setConfirmed] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<IMinUser | null>(null);
-  const [searchResults, setSearchResults] = useState<IMinUser[]>([]);
+  const [selectedUser, setSelectedUser] = useState<ISearchUser | null>(null);
+  const [searchResults, setSearchResults] = useState<ISearchUser[]>([]);
   const [showResults, setShowResults] = useState(false);
-  const [debouncedSearch] = useDebounce(searchQuery, 500);
+  const [debouncedSearch] = useDebounce(searchQuery, 300);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   useEffect(() => {
@@ -34,19 +35,26 @@ const ChatTipModal = () => {
     } else {
       setSearchResults([]);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
   const handleSearch = async (query: string) => {
+    const response = await searchUser(query);
+
+    if (response.success) {
+      const filteredResults = response.data.filter(
+        (user) => user.userId !== me?.id,
+      );
+      setSearchResults(filteredResults);
+    }
     searchUser(query).then((response) => {
       const results = Array.isArray(response.data) ? response.data : [];
-      const filteredResults = results.filter(
-        (user) => user.steamId !== me?.steamId,
-      );
+      const filteredResults = results.filter((user) => user.userId !== me?.id);
       setSearchResults(filteredResults);
     });
   };
 
-  const handleSelectUser = (user: IMinUser) => {
+  const handleSelectUser = (user: ISearchUser) => {
     setSelectedUser(user);
     setIsSearching(false);
     setShowResults(false);
@@ -61,7 +69,7 @@ const ChatTipModal = () => {
 
   const handleSendTip = () => {
     if (!selectedUser || !amount || !confirmed) return;
-    tipUser(Number(amount), selectedUser.steamId);
+    tipUser(Number(amount), selectedUser.userId);
   };
 
   // Close search results when clicking outssteamIde
@@ -122,9 +130,11 @@ const ChatTipModal = () => {
                 ) : (
                   <div className="flex w-full items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <img
-                        src={selectedUser?.avatar}
+                      <Image
+                        src={selectedUser?.avatar ?? ""}
                         alt="User avatar"
+                        width={24}
+                        height={24}
                         className="size-6 rounded-full"
                       />
                       <div className="flex flex-col">
@@ -146,13 +156,15 @@ const ChatTipModal = () => {
                 <div className="absolute z-10 mt-1 w-full rounded-md border border-gray-b bg-gray-secondary py-1 shadow-lg">
                   {searchResults.map((user) => (
                     <div
-                      key={user.steamId}
+                      key={user.userId}
                       className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-gray-secondary"
                       onClick={() => handleSelectUser(user)}
                     >
-                      <img
+                      <Image
                         src={user.avatar}
                         alt="User avatar"
+                        width={32}
+                        height={32}
                         className="size-8 rounded-full"
                       />
                       <div className="flex flex-col">
