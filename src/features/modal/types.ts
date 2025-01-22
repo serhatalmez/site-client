@@ -42,6 +42,7 @@ enum EModalType {
   "OTHER_PROFILE" = "OTHER_PROFILE",
   "PROVABLY_FAIR" = "PROVABLY_FAIR",
   "MUTE_USER" = "MUTE_USER",
+  "CASE_INFO" = "CASE_INFO",
 }
 
 type IModalData = {
