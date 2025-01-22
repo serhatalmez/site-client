@@ -126,6 +126,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             className="!relative !w-auto"
             buttonSize="size-10"
             sliderClassName="right-0"
+            left
           />
         </div>
       </div>
