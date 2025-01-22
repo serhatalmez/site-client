@@ -27,8 +27,8 @@ export const SpinnerHighlight = ({
 
     if (isEnded) {
       return (totalWon ?? 1 <= 0)
-        ? "spinner-highlight-lost.webp"
-        : "spinner-highlight-ready.webp";
+        ? "spinner-highlight-ready.webp"
+        : "spinner-highlight-lost.webp";
     }
 
     if (user?.displayName && state === "PREPARING" && !isEnded)
