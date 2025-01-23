@@ -42,16 +42,10 @@ const ChatTipModal = () => {
     const response = await searchUser(query);
 
     if (response.success) {
-      const filteredResults = response.data.filter(
-        (user) => user.userId !== me?.id,
-      );
-      setSearchResults(filteredResults);
-    }
-    searchUser(query).then((response) => {
       const results = Array.isArray(response.data) ? response.data : [];
       const filteredResults = results.filter((user) => user.userId !== me?.id);
       setSearchResults(filteredResults);
-    });
+    }
   };
 
   const handleSelectUser = (user: ISearchUser) => {
