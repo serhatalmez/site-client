@@ -353,13 +353,13 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   width={56}
                   height={16}
                   alt="vs"
-                  className="absolute left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                  className="absolute left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
                 />
 
-                <div className="absolute -bottom-6 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
+                <div className="absolute -bottom-6 left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
                   <DisplayBalance balance={coinflip.joinCost} />
                   <div className="absolute -bottom-4 left-1/2 z-50 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
-                    <DisplayBalance balance={coinflip.joinCost} />{" "}
+                    {/* <DisplayBalance balance={coinflip.joinCost} />{" "} */}
                     <Button
                       size="icon"
                       variant="ghost"
@@ -381,73 +381,71 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                       Provably fair
                     </Button>
                   </div>
-
-                  <UserCard
-                    coinflip={coinflip}
-                    side={
-                      creatorUser.side === ECoinflipSide.YELLOW
-                        ? ECoinflipSide.WHITE
-                        : ECoinflipSide.YELLOW
-                    }
-                    user={otherUser}
-                    updatePlay={updatePlay}
-                    isEnded={isEnded}
-                    right
-                  />
                 </div>
 
+                <UserCard
+                  coinflip={coinflip}
+                  side={
+                    creatorUser.side === ECoinflipSide.YELLOW
+                      ? ECoinflipSide.WHITE
+                      : ECoinflipSide.YELLOW
+                  }
+                  user={otherUser}
+                  updatePlay={updatePlay}
+                  isEnded={isEnded}
+                  right
+                />
+
                 {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
-                  <div className="absolute left-1/2 top-1/2 z-10 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
+                  <div className="absolute left-1/2 top-1/2 z-30 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
                     <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary text-sm text-white/40">
                       <span>Awaiting EOS block:</span>
                       <span>{coinflip.eosBlockId}</span>
                     </div>
                   </div>
                 )}
-
-                {isEnded && (
-                  <Image
-                    src={`${coinflip.result === ECoinflipSide.YELLOW ? "https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png" : "https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"}`}
-                    alt="white"
-                    className="absolute left-1/2 top-[60px] z-50 -translate-x-1/2 -translate-y-1/2"
-                    width={64}
-                    height={64}
-                  />
-                )}
               </div>
             </div>
           </div>
         </div>
-        {isPlaying && (
-          <div className="absolute left-1/2 top-[60px] z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
-            <SpriteSheetAnimation
-              frameDuration={26}
-              height={256}
-              location={spriteUrl ?? ""}
-              startFrame={currentFrame}
-              totalFrames={90}
-              width={256}
-              isLooping={false}
-              rows={9}
-              columns={10}
-              onBlurChange={setBlurIntensity}
-            />
-          </div>
-        )}
-
         {countdown && coinflip.timestampCreatedAt && (
           <motion.div
-            className="absolute z-50 flex h-2/3 w-16 items-center justify-center text-7xl font-bold text-white"
-            initial={{ scale: 0.7, opacity: 0, y: 20 }}
-            animate={{ scale: 1.2, opacity: 1, y: 0 }}
+            className="absolute z-50 mb-12 flex h-1/3 w-16 items-center justify-center text-7xl font-bold text-white"
+            initial={{ scale: 0.7, opacity: 0 }}
+            animate={{ scale: 1.2, opacity: 1 }}
             transition={{ duration: 0.5 }}
             key={countdown}
           >
             {countdown}
           </motion.div>
         )}
+        {isEnded && (
+          <Image
+            src={`${coinflip.result === ECoinflipSide.YELLOW ? "https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png" : "https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"}`}
+            alt="white"
+            className="absolute left-1/2 top-[60px] z-50 -translate-x-1/2 -translate-y-1/2"
+            width={64}
+            height={64}
+          />
+        )}
         {/* </div> */}
       </div>
+      {isPlaying && (
+        <div className="absolute left-1/2 top-[60px] z-50 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+          <SpriteSheetAnimation
+            frameDuration={26}
+            height={256}
+            location={spriteUrl ?? ""}
+            startFrame={currentFrame}
+            totalFrames={90}
+            width={256}
+            isLooping={false}
+            rows={9}
+            columns={10}
+            onBlurChange={setBlurIntensity}
+          />
+        </div>
+      )}
     </div>
   );
 };
