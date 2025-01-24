@@ -28,6 +28,7 @@ const annoucementData = [
       "Discover industry leading rewards with lossback, refills, deposit bonuses and much more!",
     color: "#C159F2",
     img: "vip-rewards.png",
+    href: "/rewards",
   },
   {
     title: "New cases just dropped!",
@@ -273,6 +274,7 @@ const Landing = () => {
             content={data.content}
             color={data.color}
             img={url + data.img}
+            href={data.href}
           />
         ))}
       </div>
@@ -285,6 +287,7 @@ const Landing = () => {
                 content={data.content}
                 color={data.color}
                 img={url + data.img}
+                href={data.href}
               />
             </CarouselItem>
           ))}
