@@ -27,6 +27,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       fontFamily: montserrat.style.fontFamily,
       isMobile: false,
       isTwoFactorEnabled: false,
+      serverInfo: null,
       tabsState: {
         chat: true,
         sidebar: true,
@@ -67,6 +68,9 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       selfBan: async (duration: number) => {
         const response = await selfBan(duration);
         return response.data;
+      },
+      setServerInfo(serverInfo) {
+        set({ serverInfo });
       },
     }),
     {

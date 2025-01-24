@@ -13,6 +13,7 @@ import { Divider } from "./ui/divider";
 const BetInput = ({
   type,
   maxAmount = 1000,
+  minAmount = 0.01,
   disableExtraButtons = false,
   upgraderButtons = false,
   onlyClear = false,
@@ -42,7 +43,7 @@ const BetInput = ({
     const { value } = e.target;
     // maximum 2 decimal places
     const amount = parseFloat(value);
-    if (amount > maxAmount) {
+    if (amount > maxAmount || amount < minAmount) {
       setAmount(maxAmount);
     } else {
       setAmount(amount);
@@ -284,6 +285,7 @@ interface BetInputProps {
   plinkoButtons?: boolean;
   onlyButtons?: boolean;
   maxAmount?: number;
+  minAmount?: number;
   betAmount: number;
   onBetAmountChange: (amount: number) => void;
   risk?: "low" | "medium" | "high";

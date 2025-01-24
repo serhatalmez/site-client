@@ -46,6 +46,14 @@ interface IServerInfo {
       };
     };
   };
+  maxPayout: {
+    ROULETTE: number;
+    BATTLES: {
+      ROUND: number;
+      USER: number;
+    };
+    PLINKO: number;
+  };
 }
 
 export type { IServerInfo };

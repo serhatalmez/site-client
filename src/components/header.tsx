@@ -89,12 +89,12 @@ const Header = () => {
       const roundTripLatency = (endRequestTime - startRequestTime) / 2;
 
       const timeDifference = serverEpochTime - Date.now() + roundTripLatency;
-
       useAppStore.setState({
         serverTime: {
           serverTime: Date.now() + timeDifference,
           lastServerTimeRequest: Date.now(),
         },
+        serverInfo: response.data,
       });
     }
   }, [getServerInfoQuery.data]);

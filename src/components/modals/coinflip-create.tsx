@@ -34,7 +34,7 @@ const CoinflipCreate = () => {
   const { isOpen, closeModal } = useModal(EModalType.COINFLIP_CREATE);
   const { amount, setAmount, side, setSide, placeBet, setGamesAmount } =
     useCoinflipContext();
-
+  const { serverInfo } = useAppStore();
   useEffect(() => {
     setGamesAmount(1);
   }, [isOpen, setGamesAmount]);
@@ -59,6 +59,8 @@ const CoinflipCreate = () => {
             onBetAmountChange={setAmount}
             className="w-full justify-between"
             inputClassName="w-3/4"
+            maxAmount={serverInfo?.maxBet.COINFLIP.USER ?? 1000}
+            minAmount={serverInfo?.minBet.COINFLIP}
           />
         </div>
 
