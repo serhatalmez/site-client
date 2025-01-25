@@ -7,7 +7,7 @@ const dividerVariants = cva(
   "relative flex h-full items-center justify-center gap-1.5",
   {
     variants: {
-      size: { 
+      size: {
         default:
           "[&>div:nth-child(1)]:py-3 [&>div:nth-child(2)]:py-4 [&>div:nth-child(3)]:py-3",
         sm: "[&>div:nth-child(1)]:py-2 [&>div:nth-child(2)]:py-3 [&>div:nth-child(3)]:py-2",

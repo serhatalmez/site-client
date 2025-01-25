@@ -83,7 +83,7 @@ const BattleUsers = memo(
       playerType: EBattlePlayerMode,
       gameMode: string,
     ) => {
-      console.log(playerType, gameMode);
+      // console.log(playerType, gameMode);
       if (gameMode === "NORMAL") {
         if (playerType === EBattlePlayerMode.ONE_V_ONE) {
           return index === 0;
@@ -98,7 +98,6 @@ const BattleUsers = memo(
         }
 
         if (playerType === EBattlePlayerMode.TWO_V_TWO) {
-          console.log(index, "returning", index === 1);
           return index === 1;
         }
       }
@@ -167,7 +166,7 @@ const BattleInfo = memo(
 BattleInfo.displayName = "BattleInfo";
 
 const ModeTag = memo(({ mode }: { mode: string }) => (
-  <div className="absolute left-1 top-1 flex min-w-10 items-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin capitalize text-white shadow-inner-sm">
+  <div className="absolute left-3 top-2 flex items-center gap-1 text-center text-sm font-thin capitalize text-white">
     <Icons.Battles className="size-3 text-gold-main" />
     {mode.toLowerCase()}
   </div>
