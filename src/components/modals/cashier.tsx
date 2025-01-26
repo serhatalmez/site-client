@@ -20,6 +20,14 @@ import { isBrowser } from "@/utils/is-browser";
 
 import { ProviderCard } from "./cashier-provider-card";
 
+interface CryptoMethod {
+  name: string;
+  icon: string;
+  disableDeposit: boolean;
+  disableWithdraw: boolean;
+  data: { network: string; method: IWalletMethods }[];
+}
+
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
   const cryptoModal = useModal(EModalType.CRYPTO);
@@ -41,6 +49,54 @@ const Cashier = () => {
     setSort,
     removeAllFromCart,
   } = useSkinsbackContext();
+
+  const [cryptoMethods, setCryptoMethods] = useState<CryptoMethod[]>([]);
+
+  useEffect(() => {
+    if (methods) {
+      const cryptoMethods = methods.filter(
+        (method) => method.providerKey === "CRYPTO",
+      );
+
+      const currentCryptoMethods: CryptoMethod[] = [];
+      for (const method of cryptoMethods) {
+        const name = method.name.split("_")[0];
+        const network = method.name.slice(name.length + 1);
+
+        const existingMethod = currentCryptoMethods.find(
+          (cryptoMethod) => cryptoMethod.name === name,
+        );
+
+        if (existingMethod) {
+          if (!method.disabledCashierMethods.includes("DEPOSIT")) {
+            existingMethod.disableDeposit = false;
+          }
+
+          if (!method.disabledCashierMethods.includes("WITHDRAW")) {
+            existingMethod.disableWithdraw = false;
+          }
+
+          existingMethod.data.push({ network, method });
+        } else {
+          currentCryptoMethods.push({
+            name,
+            disableDeposit: method.disabledCashierMethods.includes("DEPOSIT"),
+            disableWithdraw: method.disabledCashierMethods.includes("WITHDRAW"),
+            icon: method.icon,
+            data: [{ network, method }],
+          });
+        }
+      }
+
+      currentCryptoMethods.sort((a, b) => a.name.localeCompare(b.name));
+
+      for (const method of currentCryptoMethods) {
+        method.data.sort((a, b) => a.network.localeCompare(b.network));
+      }
+
+      setCryptoMethods(currentCryptoMethods);
+    }
+  }, [methods]);
 
   useEffect(() => {
     if (cashierModal.data?.type === "WITHDRAW") {
@@ -67,7 +123,7 @@ const Cashier = () => {
     }
   }, [wagered, wagerToWithdraw]);
 
-  const handleCryptoProvider = async (method: IWalletMethods) => {
+  const handleCryptoProvider = async (method: CryptoMethod) => {
     cryptoModal.openModal({
       type: cashierModal.data?.type,
       method,
@@ -257,21 +313,23 @@ const Cashier = () => {
                 Crypto Currencies
               </span>
               <div className="grid grid-cols-3 gap-4">
-                {methods.map((method) => {
-                  if (method.providerKey === "CRYPTO") {
+                {cryptoMethods
+                  .filter((method) =>
+                    cashierModal.data?.type === "DEPOSIT"
+                      ? !method.disableDeposit
+                      : !method.disableWithdraw,
+                  )
+                  .map((method) => {
                     return (
                       <ProviderCard
-                        key={method.id}
+                        key={method.name}
                         logo={method.icon}
                         name={method.name}
-                        disabled={method.disabledCashierMethods.includes(
-                          cashierModal.data?.type,
-                        )}
+                        disabled={false}
                         onClick={() => handleCryptoProvider(method)}
                       />
                     );
-                  }
-                })}
+                  })}
               </div>
             </div>
           </div>
@@ -337,3 +395,4 @@ const Cashier = () => {
 };
 
 export { Cashier };
+export type { CryptoMethod };
