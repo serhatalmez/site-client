@@ -61,8 +61,8 @@ const LeaderBoard = () => {
     })),
   );
 
-  const leaderboardRulesModal = useModal(EModalType.LEADERBOARD_RULES);
-  const raffleRulesModal = useModal(EModalType.RAFFLE_RULES);
+  const leaderboardRulesModal = useModal(EModalType.INFO_MODAL);
+  const raffleRulesModal = useModal(EModalType.INFO_MODAL);
 
   return (
     <div className="flex w-full justify-center">
@@ -112,7 +112,9 @@ const LeaderBoard = () => {
               <>
                 <LeaderboardTimer endDate={leaderboardEndDate} />
                 <Button
-                  onClick={leaderboardRulesModal.openModal}
+                  onClick={() =>
+                    leaderboardRulesModal.openModal({ type: "LEADERBOARD" })
+                  }
                   disabled={false}
                   variant={"secondary"}
                   size={"icon"}
@@ -133,7 +135,7 @@ const LeaderBoard = () => {
                   Show last raffle
                 </Button>
                 <Button
-                  onClick={raffleRulesModal.openModal}
+                  onClick={() => raffleRulesModal.openModal({ type: "RAFFLE" })}
                   disabled={false}
                   variant={"secondary"}
                   size={"icon"}

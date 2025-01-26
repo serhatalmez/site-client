@@ -40,7 +40,7 @@ export function CreateBattleHeader() {
     })),
   );
 
-  const { openModal } = useModal(EModalType.CASE_BATTLES_INFO);
+  const { openModal } = useModal(EModalType.INFO_MODAL);
 
   const totalRounds = selectedCases.reduce(
     (acc, curr) => acc + (curr.amount ? curr.amount : 0),
@@ -165,7 +165,11 @@ export function CreateBattleHeader() {
               />
             )}
           </Button>
-          <Button variant="secondary" size="icon" onClick={() => openModal()}>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => openModal({ type: "BATTLES" })}
+          >
             <Icons.Info />
           </Button>
         </div>

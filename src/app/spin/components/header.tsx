@@ -98,7 +98,7 @@ const Header = () => {
   );
 
   const { history, counts, round } = useRouletteContext();
-  const { openModal: openInfoModal } = useModal(EModalType.ROULETTE_INFO);
+  const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
   const { openModal: openProvablyFairModal } = useModal(
     EModalType.PROVABLY_FAIR,
   );
@@ -127,7 +127,11 @@ const Header = () => {
             {" "}
             Provably fair
           </Button>
-          <Button variant="secondary" size="icon" onClick={openInfoModal}>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => openInfoModal({ type: "ROULETTE" })}
+          >
             <Icons.Info />
           </Button>
         </div>
