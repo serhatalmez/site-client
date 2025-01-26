@@ -10,7 +10,6 @@ const CrispChat = () => {
   const crispWebsiteId = process.env.NEXT_PUBLIC_CRISP_WEBSITE_ID;
 
   useEffect(() => {
-    if (!me) return;
     if (!crispWebsiteId) return;
 
     Crisp.configure(crispWebsiteId, {
@@ -27,6 +26,9 @@ const CrispChat = () => {
     });
 
     Crisp.setColorTheme(ChatboxColors.Amber);
+
+    if (!me) return;
+
     Crisp.session.setData({
       steam_id: me.steamId,
       user_id: me.id,
@@ -42,7 +44,6 @@ const CrispChat = () => {
     });
     Crisp.user.setNickname(me?.displayName || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
-    // Commented out code for message picker remains unchanged
   }, [crispWebsiteId, me]);
 
   return null;
