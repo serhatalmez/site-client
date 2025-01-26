@@ -10,9 +10,9 @@ interface CaseTagSelectorProps {
 }
 
 const CASE_TAGS = {
-  LOW_RISK: { label: "Low Risk", icon: Icons.Battles },
-  MEDIUM_RISK: { label: "Medium Risk", icon: Icons.Blackjack },
-  HIGH_RISK: { label: "High Risk", icon: Icons.CaseIcon },
+  LOW_RISK: { label: "Low Risk", icon: Icons.LowRisk },
+  MEDIUM_RISK: { label: "Medium Risk", icon: Icons.MediumRisk },
+  HIGH_RISK: { label: "High Risk", icon: Icons.HighRisk },
 };
 
 const CaseTagSelector: React.FC<CaseTagSelectorProps> = ({
@@ -32,7 +32,7 @@ const CaseTagSelector: React.FC<CaseTagSelectorProps> = ({
           onClick={() => setSelectedTag(index)}
         >
           <div className="flex items-center gap-1">
-            <tag.icon className="size-3" />
+            <tag.icon className="!size-4" />
             {tag.label}
           </div>
         </Button>
