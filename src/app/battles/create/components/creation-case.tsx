@@ -67,7 +67,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
         />
       )}
       <div
-        className="relative mt-2.5 flex size-[300px] cursor-pointer items-center justify-center transition-all  hover:scale-105"
+        className="relative mt-2.5 flex size-full cursor-pointer items-center justify-center transition-all hover:scale-105"
         onClick={() => {
           openModal({
             content: content,
@@ -75,23 +75,27 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
           });
         }}
       >
+        <Icons.Logo className="absolute size-24 text-foreground" />
         <Image
-          className="z-1 absolute w-[150px]"
+          className="z-1 absolute h-[125px] min-w-[200px]"
           src={content.imageUrl}
           alt={content.name}
-          width={240}
-          height={145}
+          width={500}
+          height={500}
           draggable={false}
+          unoptimized
         />
       </div>
       <div
         className={twMerge(
-          "flex flex-col w-full h-20 items-center justify-center gap-1.5 px-2",
+          "flex flex-col w-full h-20 items-center justify-center px-2",
           onClick ? "pb-4" : "",
         )}
       >
-        <span className=" text-sm text-white">{content.name}</span>
-        <span className="flex items-center justify-center gap-1.5 font-bold text-white">
+        <span className="text-sm font-bold text-foreground">
+          {content.name}
+        </span>
+        <span className="flex items-center justify-center gap-0.5 text-sm text-white">
           <Icons.Coin className="size-4" />
 
           {commafy(content.price)}
@@ -102,7 +106,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
           {amount === undefined || amount <= 0 ? (
             <Button
               size={"sm"}
-              className="w-full"
+              className="h-10 w-full"
               onClick={() => {
                 addCase({
                   ...content,
@@ -115,8 +119,8 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
           ) : (
             <div
               className={twMerge(
-                "flex w-full items-center justify-between rounded-md border border-gray-b/50 bg-gray-secondary",
-                lightBg && "border-dark-secondary bg-dark-secondary",
+                "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
+                lightBg && "border-dark-secondary bg-gray-main/40",
               )}
             >
               <Button

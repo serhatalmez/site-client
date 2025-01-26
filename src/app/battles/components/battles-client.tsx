@@ -111,7 +111,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
-            <SelectTrigger className="h-10 min-w-32 max-md:hidden">
+            <SelectTrigger className="h-10 w-32 max-md:hidden">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>

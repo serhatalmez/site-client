@@ -18,7 +18,7 @@ interface IBaseCase {
   name: string;
   imageUrl: string;
   price: number;
-  type: string;
+  tags: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -76,10 +76,10 @@ interface ICaseBattle {
   createdBy: string;
   gameId: number;
   playerMode: EBattlePlayerMode;
-  mode: string;
+  mode: EBattleMode;
   users: IBattleUser[];
   cases: ICase[];
-  state: string;
+  state: "PREPARING" | "PLAYING" | "FINISHED";
   joinCost: number;
   createdAt: string;
   updatedAt: string;
@@ -91,6 +91,7 @@ interface ICaseBattle {
   serverSeed: string;
   publicSeed: string | null;
   isPrivate: boolean;
+  isFastSpin: boolean;
   isTie: boolean;
   tieTeamsIndexes: number[];
   winningTeam: number;
@@ -119,6 +120,7 @@ interface BattlesStore {
   selectedMode: EBattleMode;
   isPrivate: boolean;
   isGoldenSpin: boolean;
+  isFastSpin: boolean;
   isFunded: boolean;
   currentRound: number;
   setCurrentRound: (round: number) => void;

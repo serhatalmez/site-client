@@ -50,6 +50,7 @@ interface SpinnerProps {
   currentRound: number;
   className?: string;
   isEnded?: boolean;
+  isVertical?: boolean;
 }
 
 // Separate utility functions
@@ -68,18 +69,6 @@ const calculateTotalDistance = (rng: seedrandom.PRNG) =>
   Math.floor(rng() * (172 + CONSTANTS.GAP / 2)) -
   (86 + CONSTANTS.GAP);
 
-// Dummy item for gold moved to separate constant
-const GOLD_DUMMY_ITEM: ICaseSkin = {
-  odds: 0,
-  ticketEnd: 0,
-  ticketStart: 0,
-  id: -1,
-  name: "Gold",
-  imageUrl: "https://cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
-  rarity: "rare",
-  price: 0,
-};
-
 const Spinner: React.FC<SpinnerProps> = ({
   user,
   seat,
@@ -88,6 +77,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   className,
   drops,
   isEnded = false,
+  isVertical = false,
 }) => {
   const { playSound, me } = useAppStore(
     useShallow((state) => ({ playSound: state.playSound, me: state.me })),
@@ -355,8 +345,9 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "grow-1 flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-48 max-md:w-full",
+        "relative grow-1 flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-48 max-md:w-full",
         className,
+        isVertical ? "h-full w-full" : "",
       )}
     >
       {type === "BATTLE" && (

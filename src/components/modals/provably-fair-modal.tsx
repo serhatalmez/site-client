@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, Clock, Copy, Info, Wallet } from "lucide-react";
 import React from "react";
 

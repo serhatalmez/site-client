@@ -27,6 +27,7 @@ export function CreateBattleHeader() {
     isPrivate,
     isGoldenSpin,
     isFunded,
+    isFastSpin,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -35,6 +36,7 @@ export function CreateBattleHeader() {
       isPrivate: state.isPrivate,
       isGoldenSpin: state.isGoldenSpin,
       isFunded: state.isFunded,
+      isFastSpin: state.isFastSpin,
     })),
   );
 
@@ -44,14 +46,15 @@ export function CreateBattleHeader() {
     (acc, curr) => acc + (curr.amount ? curr.amount : 0),
     0,
   );
-  const versusModeToMultiplier = {
-    [EBattlePlayerMode.ONE_V_ONE]: 2,
-    [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
-    [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
-    [EBattlePlayerMode.TWO_V_TWO]: 4,
-  } as const;
 
   const totalMaxPayout = useMemo(() => {
+    const versusModeToMultiplier = {
+      [EBattlePlayerMode.ONE_V_ONE]: 2,
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+      [EBattlePlayerMode.TWO_V_TWO]: 4,
+    };
+
     return selectedCases.reduce((total, currentCase) => {
       const maxSkinPrice =
         currentCase.skins?.reduce((max, skin) => {
@@ -84,6 +87,7 @@ export function CreateBattleHeader() {
           selectedMode: EBattleMode.NORMAL,
           isPrivate: false,
           isGoldenSpin: false,
+          isFastSpin: false,
           isFunded: false,
         });
 
@@ -103,8 +107,9 @@ export function CreateBattleHeader() {
       playerMode: selectedVersus,
       mode: selectedMode,
       isPrivate: isPrivate,
-      goldenSpin: isGoldenSpin,
+      isGoldenSpin: isGoldenSpin,
       isFunded: isFunded,
+      isFastSpin: isFastSpin,
     });
   };
 
@@ -150,13 +155,15 @@ export function CreateBattleHeader() {
             {totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
               ? "Maximum exceed"
               : "Create Battle"}
-            <Image
-              src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
-              alt="snow"
-              width={36}
-              height={32}
-              className="pointer-events-none absolute -bottom-3 -right-1 z-50"
-            />
+            {settings.eventMode === "xmas" && (
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
+                alt="snow"
+                width={36}
+                height={32}
+                className="pointer-events-none absolute -bottom-3 -right-1 z-50"
+              />
+            )}
           </Button>
           <Button variant="secondary" size="icon" onClick={() => openModal()}>
             <Icons.Info />

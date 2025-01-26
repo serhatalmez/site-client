@@ -7,12 +7,18 @@ import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
-const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
+const Cases = ({
+  cases,
+  selector,
+  currentRound,
+  isFinished,
+  isRunning,
+}: ICasesProps) => {
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
   let cumulativeIndex = 0;
 
   return (
-    <div className="relative flex h-24 w-[50rem] gap-0.5">
+    <div className="relative flex h-24 gap-0.5">
       {selector && <div className="selector" />}
       <div className="relative flex w-[352px] items-center overflow-hidden">
         <div
@@ -26,7 +32,10 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
               const caseElements = Array.from({
                 length: battleCase.amount ?? 0,
               }).map((_, subIndex) => {
-                const isActive = cumulativeIndex + subIndex === currentRound;
+                const isActive =
+                  cumulativeIndex + subIndex === currentRound &&
+                  !isFinished &&
+                  isRunning;
 
                 const viewCase = (crate: ICase) => {
                   openModal({
@@ -37,7 +46,7 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                 return (
                   <div
                     className={twMerge(
-                      "relative flex size-20 items-center justify-center overflow-hidden rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
+                      "relative w-full flex size-20 items-center justify-center overflow-hidden rounded-md border border-transparent shadow-inner bg-gray-dark transition hover:border-gold-main",
                       isActive && "border-gold-main",
                     )}
                     key={`case-${index.toString()}-${subIndex.toString()}`}
@@ -47,12 +56,13 @@ const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
                   >
                     <Image
                       src={battleCase.imageUrl}
-                      className="absolute z-10"
+                      className="absolute z-10 mb-4 h-16 !max-w-24"
                       alt="Cases"
-                      width={200}
-                      height={130}
+                      width={480}
+                      height={320}
+                      unoptimized
                     />
-                    <Icons.LogoGradient className="absolute size-12 text-white/20" />
+                    <Icons.Logo className="absolute size-12 text-white/10" />
                     {isActive && (
                       <div className="absolute -bottom-2 h-2 w-full rounded-md bg-gold-main blur-md"></div>
                     )}
@@ -73,6 +83,8 @@ interface ICasesProps {
   cases: ICase[];
   currentRound: number;
   selector: boolean;
+  isFinished: boolean;
+  isRunning: boolean;
 }
 
 export { Cases };

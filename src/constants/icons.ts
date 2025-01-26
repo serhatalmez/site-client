@@ -37,7 +37,7 @@ import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
 import link from "../assets/icons/link_white.svg";
 import lock from "../assets/icons/lock.svg";
-import logo_gradient from "../assets/icons/logo_gradient.svg";
+import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
@@ -103,7 +103,7 @@ const Icons = {
   ArrowDown: arrow_down,
   Search: search,
   Info: info,
-  LogoGradient: logo_gradient,
+  Logo: logo,
   BattleNormal: battle_normal,
   BattleCursed: battle_cursed,
   BattleGroup: battle_group,

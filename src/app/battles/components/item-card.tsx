@@ -66,7 +66,7 @@ const ItemCard: React.FC<ItemCardProps> = ({ item }) => {
           </div>
         </div>
       ) : (
-        <Icons.LogoGradient className="size-12 opacity-25" />
+        <Icons.Logo className="size-12 opacity-25" />
       )}
     </div>
   );
