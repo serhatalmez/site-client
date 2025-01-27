@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { memo, useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
@@ -23,23 +24,57 @@ interface ColorCounterProps {
   showDivider?: boolean;
 }
 
+const getCounterBackground = (color: ERouletteColors) => {
+  switch (color) {
+    case ERouletteColors.RED:
+      return "bg-[#d6d6d6]";
+    case ERouletteColors.BLACK:
+      return "bg-[#1a1e27]";
+    case ERouletteColors.GOLD:
+      return "bg-gold-main";
+  }
+};
+
+const getCounterTextColor = (color: ERouletteColors) => {
+  switch (color) {
+    case ERouletteColors.RED:
+      return "text-black";
+    case ERouletteColors.BLACK:
+      return "text-white";
+    case ERouletteColors.GOLD:
+      return "text-black";
+  }
+};
+
 const ColorCounter = memo(
   ({ color, count, showDivider = false }: ColorCounterProps) => {
     const imagePath =
       settings.eventMode === "xmas"
         ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
-        : `https://cdn.csgold.bet/assets/v2/roulette/${color.toLowerCase()}-counter.svg`;
+        : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${color.toLowerCase()}-counter.svg`;
 
     return (
       <>
-        <div className="bold flex items-center justify-center gap-1 rounded-md bg-gray-main px-3 py-2 shadow-counter">
-          <span className="text-sm font-medium text-foreground">{count}</span>
+        <div
+          className={twMerge(
+            "bold flex items-center justify-center gap-1 rounded px-3.5 py-2",
+            getCounterBackground(color),
+          )}
+        >
+          <span
+            className={twMerge(
+              "text-sm font-medium text-black",
+              getCounterTextColor(color),
+            )}
+          >
+            {count}
+          </span>
           <Image
             width={12}
             height={12}
             src={imagePath}
             alt={`a`}
-            className="h-[20px]"
+            className="!size-3"
           />
         </div>
         {showDivider && <div className="bg-gray-21 h-4 w-[2px]" />}
