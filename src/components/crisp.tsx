@@ -35,9 +35,17 @@ const CrispChat = () => {
 
     Crisp.session.onLoaded(() => {
       Crisp.session.setData({
-        id: me?.id,
-        steamId: me?.steamId,
-        balance: me?.wallet?.balance,
+        steam_id: me.steamId,
+        user_id: me.id,
+        balance: me.wallet?.balance,
+        role: me.role,
+        deposited: me.totalDeposit,
+        discord_id: me.discordId,
+        twitter_id: me.twitterId,
+        restricted: me.generalRestriction.isRestricted,
+        restricted_reason: me.generalRestriction.description,
+        restricted_until: me.generalRestriction.expiresAt,
+        current_level: me.currentLevel,
       });
     });
   }, [me]);
