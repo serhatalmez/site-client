@@ -2,6 +2,7 @@
 
 import { memo, useCallback, useEffect, useState } from "react";
 
+import { CaseTagSelector } from "@/components/case-tag-selector";
 import {
   Select,
   SelectContent,
@@ -13,9 +14,11 @@ import { Icons } from "@/constants/icons";
 
 // Types
 interface CasesHeaderProps {
+  selectedTag: string;
   onSearchChange: (value: string) => void;
   onPriceRangeChange: (value: string) => void;
   onSortChange: (value: string) => void;
+  onTagChange: (value: string) => void;
 }
 
 // Constants
@@ -91,9 +94,11 @@ SortSelect.displayName = "SortSelect";
 
 // Main Component
 export const CasesHeader = ({
+  selectedTag,
   onSearchChange,
   onPriceRangeChange,
   onSortChange,
+  onTagChange,
 }: CasesHeaderProps) => {
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -126,12 +131,15 @@ export const CasesHeader = ({
   }, [searchTerm, onSearchChange]);
 
   return (
-    <div className="flex w-full flex-col items-center  gap-2 lg:flex-row">
-      <SearchInput onChange={handleSearchChange} />
-      <div className="flex w-full gap-2">
-        <PriceRangeSelect onChange={handlePriceSelect} />
-        <SortSelect onChange={handleSortSelect} />
+    <div className="flex w-full flex-col items-center gap-2">
+      <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
+        <SearchInput onChange={handleSearchChange} />
+        <div className="flex w-full gap-2">
+          <PriceRangeSelect onChange={handlePriceSelect} />
+          <SortSelect onChange={handleSortSelect} />
+        </div>
       </div>
+      <CaseTagSelector selectedTag={selectedTag} setSelectedTag={onTagChange} />
     </div>
   );
 };

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { memo, useCallback, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { CaseTagSelector } from "@/components/case-tag-selector";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,6 +44,7 @@ const SORT_OPTIONS = ["Ascending", "Descending"] as const;
 const filterCases = (
   cases: ICase[],
   nameFilter: string,
+  tagFilter: string,
   priceRange: number,
   sortOrder: number,
 ) => {
@@ -52,6 +54,13 @@ const filterCases = (
   return cases
     .filter((skin) => {
       if (nameFilter && !skin.name.toLowerCase().includes(nameLower))
+        return false;
+      if (
+        tagFilter &&
+        !skin.tags.some((tag) =>
+          tag.toLowerCase().includes(tagFilter.toLowerCase()),
+        )
+      )
         return false;
       if (min !== null && skin.price < min) return false;
       if (max !== null && skin.price > max) return false;
@@ -98,6 +107,7 @@ const CaseSelector = () => {
   // Replace the useRef for filter values with useState
   const [filters, setFilters] = useState({
     nameFilter: "",
+    tagFilter: "",
     priceRange: 0,
     sortOrder: 0,
   });
@@ -116,6 +126,7 @@ const CaseSelector = () => {
       filterCases(
         cases,
         filters.nameFilter,
+        filters.tagFilter,
         filters.priceRange,
         filters.sortOrder,
       ),
@@ -141,6 +152,7 @@ const CaseSelector = () => {
   const resetFilters = useCallback(() => {
     setFilters({
       nameFilter: "",
+      tagFilter: "",
       priceRange: 0,
       sortOrder: 0,
     });
@@ -154,69 +166,77 @@ const CaseSelector = () => {
       title="Select your cases"
     >
       <div className="flex w-full flex-col items-center">
-        <div className="mt-2 flex w-full gap-4 px-4">
-          <div className="flex w-1/2 flex-col gap-1 md:w-full">
-            <Label htmlFor="search" className="w-fit text-white">
-              Search
-            </Label>
-            <Input
-              type="text"
-              id="search"
-              placeholder="e.g. Hellfire"
-              value={filters.nameFilter}
-              onChange={(e) => updateFilter("nameFilter", e.target.value)}
-              className="input w-full"
-              autoComplete="off"
+        <div className="mt-2 flex w-full flex-col gap-4">
+          <div className="flex w-full gap-4 px-4">
+            <div className="flex w-1/2 flex-col gap-1 md:w-full">
+              <Label htmlFor="search" className="w-fit text-white">
+                Search
+              </Label>
+              <Input
+                type="text"
+                id="search"
+                placeholder="e.g. Hellfire"
+                value={filters.nameFilter}
+                onChange={(e) => updateFilter("nameFilter", e.target.value)}
+                className="input w-full"
+                autoComplete="off"
+              />
+            </div>
+
+            <div className="flex w-1/2 flex-col gap-1">
+              <Label htmlFor="price-range" className="w-fit text-white">
+                Price Range
+              </Label>
+              <Select
+                onValueChange={(value) =>
+                  updateFilter("priceRange", parseInt(value))
+                }
+                value={filters.priceRange.toString()}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Price Range" />
+                </SelectTrigger>
+                <SelectContent>
+                  {PRICE_RANGES.map((range, index) => (
+                    <SelectItem key={range.label} value={index.toString()}>
+                      <div className="flex flex-row items-center gap-2">
+                        <Icons.Coin />
+                        <span className="truncate">{range.label}</span>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex w-1/2 flex-col gap-1">
+              <Label htmlFor="sort-order" className="w-fit text-white">
+                Sort Order
+              </Label>
+              <Select
+                onValueChange={(value) =>
+                  updateFilter("sortOrder", parseInt(value))
+                }
+                value={filters.sortOrder.toString()}
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="Sort Order" />
+                </SelectTrigger>
+                <SelectContent>
+                  {SORT_OPTIONS.map((option, index) => (
+                    <SelectItem key={option} value={index.toString()}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="flex w-full gap-4 px-4">
+            <CaseTagSelector
+              selectedTag={filters.tagFilter}
+              setSelectedTag={(tag) => updateFilter("tagFilter", tag)}
             />
-          </div>
-
-          <div className="flex w-1/2 flex-col gap-1">
-            <Label htmlFor="price-range" className="w-fit text-white">
-              Price Range
-            </Label>
-            <Select
-              onValueChange={(value) =>
-                updateFilter("priceRange", parseInt(value))
-              }
-              value={filters.priceRange.toString()}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Price Range" />
-              </SelectTrigger>
-              <SelectContent>
-                {PRICE_RANGES.map((range, index) => (
-                  <SelectItem key={range.label} value={index.toString()}>
-                    <div className="flex flex-row items-center gap-2">
-                      <Icons.Coin />
-                      <span className="truncate">{range.label}</span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="flex w-1/2 flex-col gap-1">
-            <Label htmlFor="sort-order" className="w-fit text-white">
-              Sort Order
-            </Label>
-            <Select
-              onValueChange={(value) =>
-                updateFilter("sortOrder", parseInt(value))
-              }
-              value={filters.sortOrder.toString()}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Sort Order" />
-              </SelectTrigger>
-              <SelectContent>
-                {SORT_OPTIONS.map((option, index) => (
-                  <SelectItem key={option} value={index.toString()}>
-                    {option}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
           </div>
         </div>
 

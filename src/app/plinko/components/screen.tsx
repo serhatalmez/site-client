@@ -34,7 +34,7 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const plinkoInfoModal = useModal(EModalType.PLINKO_INFO);
+  const plinkoInfoModal = useModal(EModalType.INFO_MODAL);
   const { playSound, fontFamily, isSiteLoading, tabsState, setTabsState } =
     useAppStore(
       useShallow((state) => ({
@@ -574,7 +574,7 @@ const Screen = () => {
                 <Button
                   variant="secondary"
                   size="icon"
-                  onClick={plinkoInfoModal.openModal}
+                  onClick={() => plinkoInfoModal.openModal({ type: "PLINKO" })}
                 >
                   <Icons.Info />
                 </Button>

@@ -31,6 +31,7 @@ import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
+import high_risk from "../assets/icons/high_risk.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
@@ -39,6 +40,8 @@ import link from "../assets/icons/link_white.svg";
 import lock from "../assets/icons/lock.svg";
 import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
+import low_risk from "../assets/icons/low_risk.svg";
+import medium_risk from "../assets/icons/medium_risk.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plinko from "../assets/icons/plinko.svg";
@@ -73,6 +76,9 @@ import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 
 const Icons = {
+  LowRisk: low_risk,
+  MediumRisk: medium_risk,
+  HighRisk: high_risk,
   CoinsDollar: coinsdollar,
   TwoFactor: two_factor,
   VerifyTwoFactor: verify_two_factor,

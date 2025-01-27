@@ -83,6 +83,7 @@ const Cases = () => {
   const [sortOption, setSortOption] = useState<string>("Price Ascending");
   const [searchTerm, setSearchTerm] = useState("");
   const [priceRange, setPriceRange] = useState("All");
+  const [selectedTag, setSelectedTag] = useState("");
   const router = useRouter();
 
   // Query
@@ -109,19 +110,27 @@ const Cases = () => {
     return cases
       .filter((crate) => {
         const nameMatch = crate.name.toLowerCase().includes(searchTermLower);
-        if (priceRange === "All") return nameMatch;
-        return nameMatch && crate.price >= minPrice && crate.price <= maxPrice;
+        const tagMatch = selectedTag ? crate.tags.includes(selectedTag) : true;
+        if (priceRange === "All") return nameMatch && tagMatch;
+        return (
+          nameMatch &&
+          tagMatch &&
+          crate.price >= minPrice &&
+          crate.price <= maxPrice
+        );
       })
       .sort((a, b) => applySortOption(a, b, sortOption));
-  }, [casesData?.data, searchTerm, priceRange, sortOption]);
+  }, [casesData?.data, searchTerm, priceRange, selectedTag, sortOption]);
 
   return (
     <div className="main-padding relative w-full">
       <div className="mx-auto w-full">
         <CasesHeader
+          selectedTag={selectedTag}
           onSortChange={setSortOption}
           onSearchChange={setSearchTerm}
           onPriceRangeChange={setPriceRange}
+          onTagChange={setSelectedTag}
         />
 
         <div className="mt-8 w-full">

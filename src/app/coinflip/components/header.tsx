@@ -20,7 +20,7 @@ const Header = () => {
   );
 
   const coinflipCreateModal = useModal(EModalType.COINFLIP_CREATE);
-  const coinflipInfoModal = useModal(EModalType.COINFLIP_INFO);
+  const coinflipInfoModal = useModal(EModalType.INFO_MODAL);
 
   const { activeCoinflips } = useCoinflipContext();
 
@@ -83,7 +83,7 @@ const Header = () => {
           <Button
             variant="secondary"
             size="icon"
-            onClick={coinflipInfoModal.openModal}
+            onClick={() => coinflipInfoModal.openModal({ type: "COINFLIP" })}
           >
             <Icons.Info />
           </Button>

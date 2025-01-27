@@ -43,6 +43,7 @@ enum EModalType {
   "PROVABLY_FAIR" = "PROVABLY_FAIR",
   "MUTE_USER" = "MUTE_USER",
   "CASE_INFO" = "CASE_INFO",
+  "INFO_MODAL" = "INFO_MODAL",
 }
 
 type IModalData = {
@@ -117,6 +118,9 @@ type IModalData = {
   };
   [EModalType.PROVABLY_FAIR]: {
     data: ProvablyFairData;
+  };
+  [EModalType.INFO_MODAL]: {
+    type: string;
   };
 };
 

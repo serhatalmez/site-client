@@ -34,6 +34,7 @@ import { BigWin } from "./modals/big-win";
 import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
 import { EnableTwoFactor } from "./modals/enable-two-factor";
+import InfoCardModal from "./modals/info-card-modal";
 import { KYC } from "./modals/kyc";
 import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
@@ -187,6 +188,7 @@ export function AppSidebar() {
       <CaseInspector /> {/* Add the CaseInspector modal here */}
       <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
       <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
+      <InfoCardModal /> {/* Add the InfoCardModal modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
