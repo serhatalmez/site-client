@@ -45,7 +45,7 @@ const buttonVariants = cva(
         "gold-card": "shadow-gold-card",
         "white-card": "shadow-white-card",
         "dark-card": "shadow-dark-card",
-
+        none: "!shadow-none",
         deposit: "shadow-deposit active:shadow-deposit-reverse",
       },
     },

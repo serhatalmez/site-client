@@ -361,19 +361,24 @@ export function AppSidebar() {
 
                   <SidebarMenuItem>
                     <SidebarMenuButton
+                      asChild
+                      size="lg"
                       onClick={() => {
                         handleCrispToggle();
                         if (isMobile) setTabsState("sidebar", false);
                       }}
+                      tooltip="Support"
                     >
-                      {crispOpen ? <HeadphoneOff /> : <Headset />}
-                      <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        Support
-                        {count > 0 && (
-                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1  text-[10px] font-medium text-white">
-                            {count > 0 ? (count > 99 ? "99+" : count) : ""}
-                          </div>
-                        )}
+                      <span>
+                        {crispOpen ? <HeadphoneOff /> : <Headset />}
+                        <span className="relative flex w-[70px] items-center  overflow-visible text-left">
+                          Support
+                          {count > 0 && (
+                            <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
+                              {count > 0 ? (count > 99 ? "99+" : count) : ""}
+                            </div>
+                          )}
+                        </span>
                       </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

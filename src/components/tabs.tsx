@@ -1,6 +1,8 @@
 "use client";
+
 import { motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Button } from "./ui/button";
 
@@ -11,32 +13,48 @@ interface TabsProps {
     content: React.ReactNode;
   }[];
   defaultIndex?: number;
+  currentIndex?: number;
+  onTabChange?: (index: number) => void;
 }
 
-const Tabs = ({ tabs, defaultIndex = 0 }: TabsProps) => {
-  const [selectedTab, setSelectedTab] = useState(tabs[defaultIndex].name);
+const Tabs = ({
+  tabs,
+  defaultIndex = 0,
+  currentIndex,
+  onTabChange,
+}: TabsProps) => {
+  const [selectedIndex, setSelectedIndex] = useState(
+    currentIndex ? currentIndex : defaultIndex,
+  );
   const [direction, setDirection] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleTabChange = (tabName: string, index: number) => {
-    const currentIndex = tabs.findIndex((tab) => tab.name === selectedTab);
-    setDirection(index > currentIndex ? 1 : -1);
-    setSelectedTab(tabName);
+  useEffect(() => {
+    if (currentIndex !== undefined) {
+      setSelectedIndex(currentIndex);
+    }
+  }, [currentIndex]);
+
+  const handleTabChange = (index: number) => {
+    setDirection(index > index ? 1 : -1);
+
+    if (onTabChange) {
+      onTabChange(index);
+    } else {
+      setSelectedIndex(index);
+    }
   };
 
   const slideVariants = {
-    enter: (direction: number) => ({
-      x: direction > 0 ? 300 : -300,
+    enter: () => ({
       opacity: 0,
     }),
     center: {
       zIndex: 1,
-      x: 0,
       opacity: 1,
     },
-    exit: (direction: number) => ({
+    exit: () => ({
       zIndex: 0,
-      x: direction < 0 ? 300 : -300,
       opacity: 0,
     }),
   };
@@ -45,16 +63,25 @@ const Tabs = ({ tabs, defaultIndex = 0 }: TabsProps) => {
     <div className="flex w-full flex-col gap-4">
       <div
         ref={containerRef}
-        className="relative grid w-full grid-cols-2 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary text-white lg:flex lg:h-12 lg:gap-2 lg:p-1"
+        className="2 relative flex w-full gap-2 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary p-1 text-white"
       >
+        <div
+          className="absolute left-1 top-1 h-[calc(100%-0.55rem)] rounded bg-gold-main text-black shadow-gold transition-all duration-150 ease-in-out hover:bg-gold-main/90 active:shadow-gold-reverse"
+          style={{
+            width: `calc(${100 / tabs.length}% - 0.75rem)`,
+            translate: `calc(${selectedIndex * 100}% + ${selectedIndex * 0.75}rem + 0.15rem)`,
+          }}
+        />
+
         {tabs.map((tab, index) => (
           <Button
             key={tab.name}
-            className={
-              "relative w-full gap-1.5 px-0 transition-all duration-150 ease-out"
-            }
-            onClick={() => handleTabChange(tab.name, index)}
-            variant={selectedTab === tab.name ? "default" : "ghost"}
+            className={twMerge(
+              "relative z-10 h-9 w-full gap-1.5 px-0 transition-colors duration-100 ease-out",
+              index === selectedIndex && "!text-black hover:text-black/80",
+            )}
+            onClick={() => handleTabChange(index)}
+            variant="ghost"
             size="sm"
           >
             {tab.icon && (
@@ -69,8 +96,8 @@ const Tabs = ({ tabs, defaultIndex = 0 }: TabsProps) => {
 
       <div className="relative w-full overflow-hidden">
         {tabs.map(
-          (tab) =>
-            tab.name === selectedTab && (
+          (tab, index) =>
+            index === selectedIndex && (
               <motion.div
                 key={tab.name}
                 custom={direction}
@@ -79,14 +106,7 @@ const Tabs = ({ tabs, defaultIndex = 0 }: TabsProps) => {
                 animate="center"
                 exit="exit"
                 transition={{
-                  x: {
-                    type: "spring",
-                    stiffness: 200,
-                    damping: 15,
-                    mass: 0.2,
-                    duration: 0.1,
-                  },
-                  opacity: { duration: 0.2 },
+                  opacity: { duration: 0.1 },
                 }}
                 className="w-full"
                 style={{ position: "relative" }}
