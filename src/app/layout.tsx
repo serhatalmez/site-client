@@ -24,6 +24,7 @@ import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext"
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
+import dynamic from "next/dynamic";
 
 const aeonik = localFont({
   src: [
@@ -99,6 +100,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+
   return (
     <html lang="en">
       <Providers>
@@ -113,15 +116,16 @@ export default function RootLayout({
                       data-mode="dark"
                     >
                       <SiteLoader />
-                      <div className="max-w-screen flex">
+                      <div className="flex max-w-screen">
                         <Vault />
                         <AppSidebar />
                         <Visitor />
+                        <CrispWithNoSSR />
 
-                        <main className="relative flex size-full h-screen flex-col overflow-hidden">
+                        <main className="relative flex flex-col h-screen overflow-hidden size-full">
                           <Suspense
                             fallback={
-                              <div className="flex size-full animate-spin items-center justify-center">
+                              <div className="flex items-center justify-center size-full animate-spin">
                                 <Loader2 className="size-12 text-gold-main" />
                               </div>
                             }
