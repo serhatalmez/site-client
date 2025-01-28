@@ -49,6 +49,8 @@ const aeonik = localFont({
       weight: "700",
     },
   ],
+  variable: "--font-aeonik",
+  display: "swap",
 });
 
 const bebasNeue = Bebas_Neue({

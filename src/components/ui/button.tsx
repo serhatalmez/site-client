@@ -14,7 +14,7 @@ const buttonVariants = cva(
         default:
           "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90",
         deposit:
-          "relative z-10 bg-deposit-green text-black !shadow-deposit hover:bg-deposit-green/80 active:!shadow-deposit-reverse",
+          "relative z-10 bg-deposit-green text-black shadow-deposit-button hover:bg-deposit-green/80 active:shadow-deposit-reverse",
         sprite:
           "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
         outline: "border border-input bg-background !text-foreground",
@@ -46,7 +46,7 @@ const buttonVariants = cva(
         "white-card": "shadow-white-card",
         "dark-card": "shadow-dark-card",
         none: "!shadow-none",
-        deposit: "shadow-deposit active:shadow-deposit-reverse",
+        deposit: "shadow-deposit-button active:shadow-deposit-reverse",
       },
     },
     defaultVariants: {

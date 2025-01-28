@@ -62,9 +62,12 @@ const Drops: React.FC<DropsProps> = ({
 
       {/* Items Grid */}
       <div className="mt-2 grid grid-cols-drops gap-2 last-odd:col-span-full">
-        {displayItems.map((drop, index) => (
-          <ItemCard key={`item-card-${user.id}-${index}`} item={drop} />
-        ))}
+        {displayItems.map((drop, index) => {
+          if (!drop) return null;
+
+          
+          return <ItemCard key={index} item={drop} />;
+        })}
       </div>
     </div>
   );

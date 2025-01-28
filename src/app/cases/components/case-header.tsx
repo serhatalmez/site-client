@@ -3,6 +3,7 @@
 import { memo, useCallback, useEffect, useState } from "react";
 
 import { CaseTagSelector } from "@/components/case-tag-selector";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -41,11 +42,12 @@ const DEBOUNCE_DELAY = 300;
 const SearchInput = memo(
   ({ onChange }: { onChange: (value: string) => void }) => (
     <div className="relative w-full">
-      <input
+      <Input
         type="text"
         placeholder="Search Cases"
-        className="h-9 w-full rounded-md border border-gray-light bg-gray-main p-2.5 pl-8 text-sm text-white placeholder:text-foreground"
         onChange={(e) => onChange(e.target.value)}
+        className="h-9 pl-9"
+        variant={"secondary"}
       />
       <Icons.Search className="absolute left-2.5 top-2.5 size-4 text-foreground" />
     </div>
@@ -57,8 +59,8 @@ SearchInput.displayName = "SearchInput";
 const PriceRangeSelect = memo(
   ({ onChange }: { onChange: (value: string) => void }) => (
     <Select onValueChange={onChange}>
-      <SelectTrigger className="h-9 border-gray-light bg-gray-main">
-        <SelectValue placeholder="Price Range" />
+      <SelectTrigger className="h-9">
+        <SelectValue placeholder="All" />
       </SelectTrigger>
       <SelectContent>
         {PRICE_RANGES.map((range) => (
@@ -71,13 +73,13 @@ const PriceRangeSelect = memo(
   ),
 );
 
-PriceRangeSelect.displayName = "PriceRangeSelect";
+PriceRangeSelect.displayName = "PriceRangeSelepct";
 
 const SortSelect = memo(
   ({ onChange }: { onChange: (value: string) => void }) => (
     <Select onValueChange={onChange}>
-      <SelectTrigger className="h-9 border-gray-light bg-gray-main">
-        <SelectValue placeholder="Sort By" />
+      <SelectTrigger className="h-9">
+        <SelectValue placeholder="Price Ascending" />
       </SelectTrigger>
       <SelectContent>
         {SORT_OPTIONS.map((option) => (
@@ -131,10 +133,10 @@ export const CasesHeader = ({
   }, [searchTerm, onSearchChange]);
 
   return (
-    <div className="flex w-full flex-col items-center gap-2">
-      <div className="flex w-full flex-col items-center gap-2 lg:flex-row">
+    <div className="flex w-full flex-col items-center gap-3">
+      <div className="flex w-full flex-col items-center gap-3 lg:flex-row">
         <SearchInput onChange={handleSearchChange} />
-        <div className="flex w-full gap-2">
+        <div className="flex w-full gap-3">
           <PriceRangeSelect onChange={handlePriceSelect} />
           <SortSelect onChange={handleSortSelect} />
         </div>

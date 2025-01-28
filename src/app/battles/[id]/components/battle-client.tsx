@@ -18,7 +18,7 @@ import { useBattlesStore } from "@/features/battles/store";
 import type { IBattleUser, ICase, ICaseBattle } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
-import { getPriceColor } from "@/utils/price-to-color";
+import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { BattleHeader } from "./battle-header";
 import Drops from "./drops";
@@ -74,7 +74,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
             );
 
             if (foundItem) {
-              foundItem.color = getPriceColor(
+              foundItem.color = getPriceColorKey(
                 foundItem.price,
                 currentCase.skins,
               );

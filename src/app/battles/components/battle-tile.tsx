@@ -7,6 +7,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Cases } from "@/app/battles/components/cases";
 import Loader from "@/app/battles/components/loader";
 import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import { Icons } from "@/constants/icons";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
 import {
@@ -37,12 +38,15 @@ const BattleUser = memo(({ user, battle, showDivider }: BattleUserProps) => (
           `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
         }
         alt="Avatar"
-        className="size-10 rounded-md shadow-inner"
+        className={cn(
+          "size-10 border border-transparent rounded shadow-inner",
+          !user.avatar && "size-10 border-gold-main",
+        )}
         width={256}
         height={256}
       />
     ) : (
-      <div className="flex size-10 items-center justify-center rounded-md bg-gray-main">
+      <div className="flex size-10 items-center justify-center rounded bg-gray-main">
         <Link href={`/battles/${battle.id}`} className="size-10">
           <Loader type="list" />
         </Link>
@@ -108,33 +112,37 @@ const BattleUsers = memo(
     };
 
     return (
-      <div className="flex flex-col items-center gap-2 md:w-full md:gap-2">
-        <div className="flex items-center gap-1.5 text-sm text-white">
-          <Icon className="size-3" />
-          <span className="capitalize">{battle.mode.toLowerCase()} Mode</span>
-        </div>
-        <div className="relative flex h-full items-center justify-start gap-3 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
-          {settings.eventMode === "xmas" && (
-            <>
-              {showSnow && (
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-                  alt="snow"
-                  width={200}
-                  height={30}
-                  className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-                />
-              )}
-            </>
-          )}
-          {formatedUsers.map((user, index) => (
-            <BattleUser
-              key={`battle-${battle.id}-avatar-${index}`}
-              user={user}
-              battle={battle}
-              showDivider={showDivider(index, battle.playerMode, battle.mode)}
-            />
-          ))}
+      <div className="flex items-center justify-center md:w-full">
+        <div className="relative flex flex-col items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <Icon className="size-2.5" />
+            <Label className="text-sm capitalize">
+              {battle.mode.toLowerCase()} Mode
+            </Label>
+          </div>
+          <div className="relative flex h-full items-center justify-start gap-3 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
+            {settings.eventMode === "xmas" && (
+              <>
+                {showSnow && (
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+                    alt="snow"
+                    width={200}
+                    height={30}
+                    className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                  />
+                )}
+              </>
+            )}
+            {formatedUsers.map((user, index) => (
+              <BattleUser
+                key={`battle-${battle.id}-avatar-${index}`}
+                user={user}
+                battle={battle}
+                showDivider={showDivider(index, battle.playerMode, battle.mode)}
+              />
+            ))}
+          </div>
         </div>
       </div>
     );
@@ -154,8 +162,9 @@ const BattleInfo = memo(
     isFinished: boolean;
   }) => (
     <div className="z-0 flex w-full items-center justify-end gap-2 max-md:flex-col max-md:items-center max-md:justify-between md:gap-12">
-      <div className="flex flex-col items-center max-md:pb-1">
-        <span className="flex items-center justify-center gap-1.5 text-left text-white">
+      <div className="flex flex-col gap-2 max-md:pb-1">
+        <Label>Battle Cost</Label>
+        <span className="flex items-center gap-1.5 text-left text-white">
           <Icons.Coin className="size-5" />
           {battle.isFunded ? (
             <span>Free</span>
@@ -163,7 +172,6 @@ const BattleInfo = memo(
             <span>{commafy(battle.joinCost)}</span>
           )}
         </span>
-        <span className="text-foreground">Battle Cost</span>
       </div>
 
       <Link href={`/battles/${battle.id}`} className="max-md:w-full">
@@ -246,7 +254,8 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
     <div
       className={cn(
         "relative flex h-[120px] w-full items-center rounded-lg shadow-inner-sm bg-gray-secondary px-6   max-md:h-auto max-md:flex-col max-md:p-4",
-        battle.state === "FINISHED" && "bg-gray-secondary/40",
+        battle.state === "FINISHED" &&
+          "bg-dark-secondary shadow-dark-secondary-box",
       )}
     >
       <BattleUsers battle={battle} users={users} newSlots={newSlots} />

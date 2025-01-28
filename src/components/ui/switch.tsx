@@ -12,13 +12,13 @@ const Switch = React.forwardRef<
 >(({ className, logo, ...props }, ref) => (
   <SwitchPrimitives.Root
     className={cn(
-      "peer inline-flex h-8 w-[58px] shrink-0 cursor-pointer items-center rounded-md  bg-gray-secondary shadow-gray transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-gold-main disabled:cursor-not-allowed disabled:opacity-50",
+      "peer inline-flex h-8 w-[60px] shrink-0 cursor-pointer items-center rounded  bg-gray-secondary shadow-gray transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-gold-main disabled:cursor-not-allowed disabled:opacity-50",
       className,
     )}
     {...props}
     ref={ref}
   >
-    <SwitchPrimitives.Thumb className="pointer-events-none ml-px flex size-[1.6rem] items-center justify-center rounded-md bg-gray-main text-foreground transition-all duration-300 ease-in-out data-[state=checked]:translate-x-[28px] data-[state=unchecked]:translate-x-px data-[state=checked]:bg-gold-main data-[state=checked]:text-black/80">
+    <SwitchPrimitives.Thumb className="pointer-events-none ml-0.5 flex size-[1.6rem] items-center justify-center rounded bg-gray-main text-foreground shadow-inner transition-all duration-300 ease-in-out data-[state=checked]:translate-x-[28px] data-[state=unchecked]:translate-x-px data-[state=checked]:bg-gold-main data-[state=checked]:text-black/80">
       {logo && <Icons.Logo />}
     </SwitchPrimitives.Thumb>
   </SwitchPrimitives.Root>

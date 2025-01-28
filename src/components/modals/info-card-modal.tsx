@@ -122,16 +122,16 @@ const InfoCardModal = () => {
 
               {/* Difficulty Levels */}
               {gameInfo.cards && (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-2">
                   {gameInfo.cards.map((card, index) => (
                     <div
                       key={index}
                       className="flex flex-col items-center justify-center rounded bg-gray-secondary p-6 text-center shadow-gray"
                     >
-                      <p className="mb-1 text-sm text-foreground">
-                        {card.name}
+                      <p className="mb-1 text-sm text-white">{card.name}</p>
+                      <p className="text-xs text-foreground">
+                        {card.description}
                       </p>
-                      <p className="text-xs text-white">{card.description}</p>
                     </div>
                   ))}
                 </div>

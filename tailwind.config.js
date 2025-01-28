@@ -98,11 +98,11 @@ module.exports = {
         "gray-reverse":
           "0px -1.5px 0px 0px #272C3A inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #1B1E28",
         "dark-secondary-box":
-          "0px 1.5px 0px 0px #212530 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #181B24",
+          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         gold: "0px 1.5px 0px 0px #FFDA63 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #E4A50C",
         "gold-reverse":
           "0px -1.5px 0px 0px #FFDA63 inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #E4A50C",
-        deposit:
+        "deposit-button":
           "0px 1.5px 0px 0px #9DEB6D inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #51D600",
         "deposit-reverse":
           "0px -1.5px 0px 0px #9DEB6D inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #51D600",
@@ -231,9 +231,9 @@ module.exports = {
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
-        "battle-cases": "repeat(auto-fill, minmax(11rem, 1fr))",
-        "case-items": "repeat(auto-fill, minmax(14rem, 1fr))",
-        "cases-page": "repeat(auto-fill, minmax(14rem, 1fr))",
+        "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
+        "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
+        "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
         "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",

@@ -1,6 +1,7 @@
 "use client";
 
 import { Slot } from "@radix-ui/react-slot";
+import { TooltipArrow } from "@radix-ui/react-tooltip";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import * as React from "react";
@@ -607,9 +608,12 @@ const SidebarMenuButton = React.forwardRef<
           side="right"
           align="center"
           hidden={state !== "collapsed" || isMobile}
+          sideOffset={-2}
           {...tooltip}
-          className={cn(isGold && "text-gold-main")}
-        />
+        >
+          {tooltip.children}
+          <TooltipArrow className="fill-gray-secondary " />
+        </TooltipContent>
       </Tooltip>
     );
   },

@@ -23,7 +23,7 @@ const RISK_COLORS = {
   HIGH_RISK: "text-red-500",
 };
 
-const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
+const CreationCase = ({ content, lightBg }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
@@ -58,9 +58,16 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
 
   return (
     <div
-      onClick={onClick}
+      onClick={() => {
+        if (amount === undefined || amount <= 0) {
+          addCase({
+            ...content,
+            amount: 1,
+          });
+        }
+      }}
       className={twMerge(
-        "z-5 relative flex h-[290px]  pb-3 w-full flex-col items-center cursor-pointer justify-center gap-2 rounded border border-gray-secondary bg-dark-secondary transition",
+        "z-5 relative flex h-[250px]  pb-3 w-full flex-col items-center cursor-pointer justify-center gap-2 rounded shadow-dark-secondary-box bg-dark-secondary transition",
         lightBg && "bg-gray-secondary border-dark-secondary",
       )}
     >
@@ -76,17 +83,9 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
           className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
         />
       )}
-      <div
-        className="relative flex size-full cursor-pointer items-center justify-center transition-all hover:scale-105"
-        onClick={() => {
-          openModal({
-            content: content,
-            previous: "CREATE",
-          });
-        }}
-      >
+      <div className="relative flex size-full cursor-pointer items-center justify-center">
         <Image
-          className="z-1 absolute h-[135px] min-w-[250px]"
+          className="z-1 absolute h-[130px] min-w-[220px]"
           src={content.imageUrl}
           alt={content.name}
           width={500}
@@ -97,84 +96,67 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
       </div>
       <div
         className={twMerge(
-          "flex flex-col w-full mt-3 items-center justify-center px-2",
-          onClick ? "pb-4" : "",
+          "flex flex-col w-full items-center justify-center text-sm px-3 -mt-2",
         )}
       >
-        <span className="text-sm font-bold text-foreground">
-          {content.name}
-        </span>
-        <span className="flex items-center justify-center gap-0.5 text-sm text-white">
-          <Icons.Coin className="size-4" />
-
-          {commafy(content.price)}
-        </span>
+        <span className="text-white/50">{content.name}</span>
       </div>
-      {!onClick && (
-        <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-3">
-          {amount === undefined || amount <= 0 ? (
+
+      <div className="relative bottom-0 mt-2 flex h-12 w-full items-center justify-center px-3">
+        {amount === undefined || amount <= 0 ? (
+          <span className="flex h-10 items-center justify-center gap-1 font-semibold leading-none text-white">
+            <Icons.Coin className="size-5" />
+
+            {commafy(content.price)}
+          </span>
+        ) : (
+          <div
+            className={twMerge(
+              "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
+              lightBg && "border-dark-secondary bg-gray-main/40",
+            )}
+          >
             <Button
-              size={"sm"}
-              className="h-10 w-full"
+              variant="ghost"
+              size="sm-icon"
               onClick={() => {
-                addCase({
-                  ...content,
-                  amount: 1,
-                });
+                updateAmount(amount !== 0 ? amount - 1 : 0);
               }}
             >
-              Add Case
+              <Minus />
             </Button>
-          ) : (
-            <div
-              className={twMerge(
-                "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
-                lightBg && "border-dark-secondary bg-gray-main/40",
-              )}
+            <input
+              type="number"
+              value={amount}
+              className="w-12 text-center text-white"
+              onChange={(e) => {
+                const newAmount = parseInt(e.target.value, 10);
+
+                if (newAmount < 0 || newAmount > 100) {
+                  return;
+                }
+
+                updateAmount(newAmount);
+              }}
+            />
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={() => {
+                updateAmount(amount + 1);
+              }}
             >
-              <Button
-                variant="ghost"
-                size="sm-icon"
-                onClick={() => {
-                  updateAmount(amount !== 0 ? amount - 1 : 0);
-                }}
-              >
-                <Minus />
-              </Button>
-              <input
-                type="number"
-                value={amount}
-                className="w-12 text-center text-white"
-                onChange={(e) => {
-                  const newAmount = parseInt(e.target.value, 10);
-
-                  if (newAmount < 0 || newAmount > 100) {
-                    return;
-                  }
-
-                  updateAmount(newAmount);
-                }}
-              />
-              <Button
-                variant="ghost"
-                size="sm-icon"
-                onClick={() => {
-                  updateAmount(amount + 1);
-                }}
-              >
-                <Plus />
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
+              <Plus />
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
 interface ICreationCaseProps {
   content: ICase;
-  onClick?: () => void;
   lightBg?: boolean;
 }
 
