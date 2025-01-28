@@ -90,7 +90,7 @@ const Vault = () => {
   return (
     <div className="fixed">
       <Modal
-        className="!min-h-0 !w-[400px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
+        className="!min-h-0 !w-[400px] overflow-hidden"
         isOpen={isOpen}
         onClose={closeModal}
         titleIcon={<Icons.Vault />}
@@ -120,7 +120,7 @@ const Vault = () => {
                     </div>
 
                     <div className="flex flex-col gap-2">
-                      <div className="flex !max-h-10 flex-1 items-center rounded bg-gray-secondary p-3 shadow-gray">
+                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
                         <Icons.Coin className="mr-1 size-8 text-gold-main" />
                         <Input
                           value={amount}
@@ -165,6 +165,7 @@ const Vault = () => {
                             placeholder="Days"
                             value={days}
                             onChange={(e) => setDays(e.target.value)}
+                            variant="secondary"
                             className="w-full"
                             type="number"
                             min="0"
@@ -174,6 +175,7 @@ const Vault = () => {
                             placeholder="Hours"
                             value={hours}
                             onChange={(e) => setHours(e.target.value)}
+                            variant="secondary"
                             className="w-ful"
                             type="number"
                             min="0"
@@ -220,7 +222,7 @@ const Vault = () => {
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <div className="flex !max-h-10 flex-1 items-center rounded bg-gray-secondary p-3 shadow-gray">
+                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
                         <Icons.Coin className="mr-1 size-8 text-gold-main" />
                         <Input
                           value={amount}

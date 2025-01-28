@@ -70,7 +70,7 @@ const ModalHeader = memo(
         {titleIcon && (
           <span className="[&>*]:size-4 [&>*]:text-gold-main">{titleIcon}</span>
         )}
-        <span className="text-[16px]  text-white">{title}</span>
+        <span className="text-lg text-white">{title}</span>
       </div>
 
       {!disableXButton && (
@@ -130,8 +130,7 @@ const Modal = memo(
               <Dialog.Panel
                 as={motion.div}
                 className={twMerge(
-                  "!max-w-screen p-4 relative m-auto h-screen w-screen overflow-hidden border border-gray-secondary bg-dark-secondary md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
-                  title === "Select your cases" && "md:max-w-[1000px]",
+                  "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-gray-main bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
                   className,
                 )}
                 variants={modalVariants}

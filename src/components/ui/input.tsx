@@ -11,6 +11,8 @@ const inputVariants = cva(
       variant: {
         default:
           "bg-gray-main text-white shadow-gray-main hover:bg-gray-main/90",
+        secondary:
+          "bg-dark-secondary text-white shadow-dark-secondary hover:bg-dark-secondary/90",
         transparent: "bg-transparent shadow-none",
       },
       inputSize: {

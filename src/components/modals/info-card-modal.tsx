@@ -7,6 +7,8 @@ import { GameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/contexts/ModalContext";
 import { useModal } from "@/hooks/useModal";
 
+import { Label } from "../ui/label";
+
 interface IGameInfo {
   title: string;
   description: string;
@@ -36,36 +38,34 @@ const InfoCardModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      title={
-        <div className="flex items-center gap-3">
-          <div className="rounded-md p-1">
-            <Info className="size-5 text-gold-main" />
-          </div>
-          <h3 className="text-lg text-white-b">{gameInfo?.title}</h3>
-        </div>
-      }
+      title={gameInfo?.title}
+      titleIcon={<Info className="size-5 text-gold-main" />}
       className="md:max-w-[550px]"
     >
       {gameInfo && (
-        <div className="mx-auto w-full space-y-4 p-3">
+        <div className="mx-auto mt-4 w-full space-y-4">
           <div className="space-y-4">
             {/* Description */}
-            <p className="text-gray-t text-sm leading-relaxed">
+
+            <p className="text-sm leading-relaxed text-foreground">
               {gameInfo.description}
             </p>
 
-            {/* Features */}
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {gameInfo.features.map((feature, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary px-3 py-1.5"
-                >
-                  <feature.icon className="size-4 text-gold-main" />
-                  <span className="text-xs text-white-b">{feature.text}</span>
-                </div>
-              ))}
-            </div>
+            {gameInfo.features && (
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {gameInfo.features.map((feature, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-center gap-1.5 rounded bg-gray-secondary px-3 py-1.5 shadow-gray"
+                  >
+                    <feature.icon className="size-3.5 text-gold-main" />
+                    <span className="text-xs leading-none text-white-b">
+                      {feature.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Game Modes */}
             {gameInfo.modes && (
@@ -73,7 +73,7 @@ const InfoCardModal = () => {
                 {gameInfo.modes.map((mode, index) => (
                   <div
                     key={index}
-                    className="flex flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary p-4 text-center"
+                    className="flex flex-col items-center justify-center rounded bg-gray-secondary p-6 shadow-gray"
                   >
                     <p className="mb-1 text-sm font-bold text-gold-main">
                       {mode.name}
@@ -93,7 +93,7 @@ const InfoCardModal = () => {
                 {gameInfo.keyInfo.map((info, index) => (
                   <div
                     key={index}
-                    className="flex flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary p-4 text-center"
+                    className="flex flex-col items-center justify-center rounded bg-gray-secondary p-3 shadow-gray"
                   >
                     <p className="mb-1 text-sm font-bold text-gold-main">
                       {info.name}
@@ -110,10 +110,10 @@ const InfoCardModal = () => {
                 {gameInfo.multipliers.map((mult, index) => (
                   <div
                     key={index}
-                    className="rounded-md border border-gray-secondary bg-dark-secondary p-2 text-center"
+                    className="flex flex-col items-center justify-center rounded bg-gray-secondary p-3 shadow-gray"
                   >
-                    <p className="text-gray-t mb-1 text-sm">{mult.name}</p>
-                    <p className="text-l text-gold-main">{mult.value}</p>
+                    <p className="text-sm">{mult.name}</p>
+                    <p className="text-lg text-gold-main">{mult.value}</p>
                   </div>
                 ))}
               </div>
@@ -190,18 +190,16 @@ const InfoCardModal = () => {
             )}
 
             {/* Rules */}
-            <div className="rounded-md border border-gray-secondary bg-dark-secondary p-2">
-              <h4 className="mb-3 text-sm  text-gold-main">Game Rules</h4>
-              <div className="space-y-2">
+            <div className="rounded border-gray-secondary bg-gray-secondary p-3 shadow-gray">
+              <Label>Game Rules</Label>
+              <div className="">
                 {gameInfo.rules.map((rule, index) => (
                   <div
                     key={index}
-                    className="group flex cursor-pointer items-start gap-2"
+                    className="group flex cursor-pointer items-center gap-2"
                   >
-                    <div className="mt-2 size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
-                    <p className="text-gray-t text-sm transition-colors duration-200 group-hover:text-white-b">
-                      {rule}
-                    </p>
+                    <div className="size-1.5 rounded-full bg-gold-main transition-all duration-200 group-hover:bg-gold-main/80" />
+                    <p className="text-gray-t text-sm">{rule}</p>
                   </div>
                 ))}
               </div>
