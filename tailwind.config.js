@@ -93,6 +93,8 @@ module.exports = {
         inner: "inset 0px 2px 5.9px 0px #00000080",
         "bet-inner": "inset 0px 5px 7.4px -2px #0000001A",
         gray: "0px 1.5px 0px 0px #272C3A inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
+        "gray-main":
+          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         "gray-reverse":
           "0px -1.5px 0px 0px #272C3A inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #1B1E28",
         gold: "0px 1.5px 0px 0px #FFDA63 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #E4A50C",

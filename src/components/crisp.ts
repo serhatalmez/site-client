@@ -29,19 +29,19 @@ const CrispChat = () => {
 
     if (!me) return;
 
-    Crisp.session.setData({
-      steam_id: me.steamId,
-      user_id: me.id,
-      balance: me.wallet?.balance,
-      role: me.role,
-      deposited: me.totalDeposit,
-      discord_id: me.discordId,
-      twitter_id: me.twitterId,
-      restricted: me.generalRestriction.isRestricted,
-      restricted_reason: me.generalRestriction.description,
-      restricted_until: me.generalRestriction.expiresAt,
-      current_level: me.currentLevel,
-    });
+    // Crisp.session.setData({
+    //   steam_id: me.steamId,
+    //   user_id: me.id,
+    //   balance: me.wallet?.balance,
+    //   role: me.role,
+    //   deposited: me.totalDeposit,
+    //   discord_id: me.discordId,
+    //   twitter_id: me.twitterId,
+    //   restricted: me.generalRestriction.isRestricted,
+    //   restricted_reason: me.generalRestriction.description,
+    //   restricted_until: me.generalRestriction.expiresAt,
+    //   current_level: me.currentLevel,
+    // });
     Crisp.user.setNickname(me?.displayName || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
   }, [crispWebsiteId, me]);

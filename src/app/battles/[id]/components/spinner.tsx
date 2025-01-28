@@ -196,7 +196,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         setLastSoundTime(now);
       }
     },
-    [lastSoundTime, playSound],
+    [isEnded, lastSoundTime, playSound],
   );
 
   // Animation update handler
@@ -219,7 +219,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         playSound(SOUND_KEYS.BATTLES_CLICK);
       }
     },
-    [currentTile, seat, throttledPlaySound, playSound],
+    [isEnded, currentTile, seat, throttledPlaySound, playSound],
   );
 
   // Run spin animation
