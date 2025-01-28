@@ -88,12 +88,16 @@ const Header = () => {
       const roundTripLatency = (endRequestTime - startRequestTime) / 2;
 
       const timeDifference = serverEpochTime - Date.now() + roundTripLatency;
+
       useAppStore.setState({
         serverTime: {
           serverTime: Date.now() + timeDifference,
           lastServerTimeRequest: Date.now(),
         },
         serverInfo: response.data,
+        onlines: {
+          chat: response.data.onlines.chat,
+        },
       });
     }
   }, [getServerInfoQuery.data]);
@@ -116,7 +120,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="main-padding flex h-[60px] w-full">
+      <header className="main-padding flex h-[59px] w-full">
         {/* Moblie Header */}
         <div
           className={
@@ -135,7 +139,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="absolute flex justify-center gap-0 p-2 scale-90 -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -195,16 +199,13 @@ const Header = () => {
               <MessageSquareIcon />
             </Button>
             {me ? (
-              <Link
-                className="relative flex items-center justify-center p-px overflow-hidden border rounded-md cursor-pointer border-primary bg-gradient-to-b from-primary/5 to-primary"
-                href="/profile"
-              >
+              <Link className="relative flex cursor-pointer" href="/profile">
                 <Image
                   src={me.avatar}
                   width={36}
                   height={36}
                   alt="User Avatar"
-                  className="rounded-md size-8"
+                  className="size-8 rounded"
                 />
               </Link>
             ) : (
@@ -224,11 +225,11 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="flex-col items-center justify-between hidden size-full xl:flex">
-          <div className="flex items-center justify-between size-full">
+        <div className="hidden size-full flex-col items-center justify-between xl:flex">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute flex items-center gap-2 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
                 <div className="flex items-center rounded-lg border border-gray-lighter bg-gray-dark p-1 pb-1.5 pl-3 pr-1.5 shadow-inner">
                   <Icons.Coin />
                   <span className="ml-1.5 mr-3 text-[16px] font-medium text-white">
@@ -256,7 +257,7 @@ const Header = () => {
                   </Button>
                 </div>
                 <Button
-                  className="px-4 h-9"
+                  className="h-9 px-4"
                   variant="secondary"
                   onClick={() => {
                     if (me.role === "UNVERIFIED_USER") {
@@ -313,17 +314,12 @@ const Header = () => {
                     )}
                     {!isMobile && <NotificationCenter />}
                   </div>
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex w-full items-center justify-between">
                     <Link
-                      className="relative flex items-center justify-center p-px overflow-hidden rounded-md cursor-pointer from-primary/5 to-primary"
+                      className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md from-primary/5 to-primary p-px"
                       href="/profile"
                     >
-                      <DisplayUser
-                        user={me}
-                        avatarOnly
-                        avatarSize={39}
-                        borderColor="gold-main"
-                      />
+                      <DisplayUser user={me} avatarSize={40} avatarOnly />
                     </Link>
                   </div>
                 </>

@@ -12,7 +12,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
+          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90",
         deposit:
           "relative z-10 bg-deposit-green text-black !shadow-deposit hover:bg-deposit-green/80 active:!shadow-deposit-reverse",
         sprite:
@@ -92,7 +92,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             className,
           }),
           "transition-all duration-200 ease-in-out",
-          variant !== "ghost" && "hover:-translate-y-0.5 active:translate-y-0",
+          variant !== "ghost" && " active:translate-y-0.5",
         )}
         ref={ref}
         {...props}

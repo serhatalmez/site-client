@@ -4,6 +4,9 @@ interface IServerInfo {
     serverTimeISO: string;
     diff: number;
   };
+  onlines: {
+    chat: number;
+  };
   minBet: {
     ROULETTE: number;
     COINFLIP: number;

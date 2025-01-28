@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { CaseTags } from "@/components/case-tag-selector";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattlesStore } from "@/features/battles/store";
@@ -24,10 +25,6 @@ const RISK_COLORS = {
 
 const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
-
-  const risk = content.tags.find((tag) => tag.includes("_RISK"));
-
-  const riskColor = risk ? RISK_COLORS[risk as keyof typeof RISK_COLORS] : "";
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
 
@@ -63,10 +60,13 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
     <div
       onClick={onClick}
       className={twMerge(
-        "z-5 relative flex h-[290px] w-full flex-col items-center cursor-pointer justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition",
+        "z-5 relative flex h-[290px]  pb-3 w-full flex-col items-center cursor-pointer justify-center gap-2 rounded border border-gray-secondary bg-dark-secondary transition",
         lightBg && "bg-gray-secondary border-dark-secondary",
       )}
     >
+      <div className="absolute left-2 top-2">
+        <CaseTags tags={content.tags} />
+      </div>
       {settings.eventMode === "xmas" && (
         <Image
           src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
@@ -77,7 +77,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
         />
       )}
       <div
-        className="relative mt-2.5 flex size-full cursor-pointer items-center justify-center transition-all hover:scale-105"
+        className="relative flex size-full cursor-pointer items-center justify-center transition-all hover:scale-105"
         onClick={() => {
           openModal({
             content: content,
@@ -86,7 +86,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
         }}
       >
         <Image
-          className="z-1 absolute h-[125px] min-w-[200px]"
+          className="z-1 absolute h-[135px] min-w-[250px]"
           src={content.imageUrl}
           alt={content.name}
           width={500}
@@ -97,7 +97,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
       </div>
       <div
         className={twMerge(
-          "flex flex-col w-full h-20 items-center justify-center px-2",
+          "flex flex-col w-full mt-3 items-center justify-center px-2",
           onClick ? "pb-4" : "",
         )}
       >
@@ -111,7 +111,7 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
         </span>
       </div>
       {!onClick && (
-        <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-2 pb-2">
+        <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-3">
           {amount === undefined || amount <= 0 ? (
             <Button
               size={"sm"}

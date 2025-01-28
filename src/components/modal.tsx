@@ -18,35 +18,20 @@ interface ModalProps {
 }
 
 const overlayVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.2, // Faster overlay transition
-    },
-  },
-};
-
-const modalVariants = {
   hidden: {
     opacity: 0,
-    y: 15, // Reduced movement for better performance
+    backgroundColor: "rgba(0, 0, 0, 0)",
+    backdropFilter: "blur(0px)",
+    transition: {
+      duration: 0.15, // Faster overlay transition
+    },
   },
   visible: {
     opacity: 1,
-    y: 0,
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
+    backdropFilter: "blur(8px)",
     transition: {
-      type: "spring",
-      duration: 0.1,
-      stiffness: 200,
-      damping: 20,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: 15,
-    transition: {
-      duration: 0.1,
+      duration: 0.15, // Faster overlay transition
     },
   },
 };
@@ -65,7 +50,7 @@ const ModalHeader = memo(
     onClose: () => void;
     onClickOutsideFunction?: () => void;
   }) => (
-    <div className="flex items-center justify-between">
+    <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-2">
         {titleIcon && (
           <span className="[&>*]:size-4 [&>*]:text-gold-main">{titleIcon}</span>
@@ -117,7 +102,7 @@ const Modal = memo(
           >
             <motion.div
               className={twMerge(
-                "inset-0 min-h-screen items-center w-full bg-black/60 backdrop-blur-sm",
+                "inset-0 min-h-screen items-center w-full",
                 !fixed && "flex",
                 fixed && "pt-48",
               )} // Removed backdrop-blur, increased opacity
@@ -126,18 +111,13 @@ const Modal = memo(
               animate="visible"
               exit="hidden"
               variants={overlayVariants}
+              aria-hidden="true"
             >
               <Dialog.Panel
-                as={motion.div}
                 className={twMerge(
                   "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-gray-main bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
                   className,
                 )}
-                variants={modalVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                layoutId="modal" // Added layoutId for smoother transitions
               >
                 <div className="flex size-full flex-col">
                   {showHeader && title && (

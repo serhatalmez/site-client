@@ -32,6 +32,9 @@ interface AppStore {
   isMobile: boolean;
   tabsState: Record<ClosableTabs, boolean>;
   serverTime: ServerTime;
+  onlines: {
+    chat: number;
+  };
   getServerTime: () => number;
   setTabsState: (tab: ClosableTabs, state: boolean) => void;
   setVolume: (volume: number) => void;
@@ -42,6 +45,7 @@ interface AppStore {
   useAffiliate: (code: string) => Promise<APIResponse<boolean>>;
   selfBan: (duration: number) => Promise<APIResponse<boolean>>;
   serverInfo: IServerInfo | null;
+  setOnlines: (onlines: AppStore["onlines"]) => void;
   setServerInfo: (serverInfo: IServerInfo) => void;
 }
 

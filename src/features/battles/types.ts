@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { CASE_TAGS } from "@/components/case-tag-selector";
 import type { LevelTier } from "@/constants/level";
 
 import type { EBattleMode, EBattlePlayerMode } from "./constants";
@@ -18,7 +19,7 @@ interface IBaseCase {
   name: string;
   imageUrl: string;
   price: number;
-  tags: string[];
+  tags: (keyof typeof CASE_TAGS)[];
   createdAt: string;
   updatedAt: string;
 }

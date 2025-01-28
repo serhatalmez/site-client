@@ -33,6 +33,9 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         sidebar: true,
         plinkoHistory: false,
       },
+      onlines: {
+        chat: 0,
+      },
       serverTime: {
         serverTime: 0,
         lastServerTimeRequest: 0,
@@ -46,6 +49,9 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       setVolume: (volume: number) => {
         soundManager.setGlobalVolume(volume);
         set({ volume });
+      },
+      setOnlines: ({ chat }: AppStore["onlines"]) => {
+        set({ onlines: { chat } });
       },
       playSound: (sound) => {
         soundManager.play(sound);

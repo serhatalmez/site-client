@@ -9,10 +9,32 @@ interface CaseTagSelectorProps {
   setSelectedTag: (tag: string) => void;
 }
 
-const CASE_TAGS = {
+export const CASE_TAGS = {
   LOW_RISK: { label: "Low Risk", icon: Icons.LowRisk },
   MEDIUM_RISK: { label: "Medium Risk", icon: Icons.MediumRisk },
   HIGH_RISK: { label: "High Risk", icon: Icons.HighRisk },
+};
+
+const CaseTags = ({ tags }: { tags: (keyof typeof CASE_TAGS)[] }) => {
+  return (
+    <div className="grid auto-cols-auto grid-flow-col gap-1">
+      {Object.entries(CASE_TAGS)
+        .filter(([key]) => tags.includes(key as keyof typeof CASE_TAGS))
+        .map(([index, tag]) => (
+          <div
+            key={index}
+            className={twMerge(
+              "h-6 rounded text-[10px] bg-gray-secondary text-foreground shadow-gray flex items-center justify-center px-1.5",
+            )}
+          >
+            <div className="flex items-center gap-1">
+              <tag.icon className="!size-2" />
+              {tag.label}
+            </div>
+          </div>
+        ))}
+    </div>
+  );
 };
 
 const CaseTagSelector: React.FC<CaseTagSelectorProps> = ({
@@ -26,13 +48,19 @@ const CaseTagSelector: React.FC<CaseTagSelectorProps> = ({
           key={index}
           variant="secondary"
           className={twMerge(
-            "h-8 rounded-xl text-xs hover:text-white/50",
-            selectedTag === index && "text-gold-main",
+            "h-7 rounded text-xs hover:text-white/50",
+            selectedTag === index && "!text-white",
           )}
-          onClick={() => setSelectedTag(index)}
+          onClick={() => {
+            if (selectedTag === index) {
+              setSelectedTag("");
+            } else {
+              setSelectedTag(index);
+            }
+          }}
         >
-          <div className="flex items-center gap-1">
-            <tag.icon className="!size-4" />
+          <div className="flex items-center gap-1.5">
+            <tag.icon className="!size-3" />
             {tag.label}
           </div>
         </Button>
@@ -41,4 +69,4 @@ const CaseTagSelector: React.FC<CaseTagSelectorProps> = ({
   );
 };
 
-export { CaseTagSelector };
+export { CaseTags, CaseTagSelector };

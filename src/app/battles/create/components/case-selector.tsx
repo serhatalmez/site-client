@@ -73,15 +73,15 @@ const filterCases = (
 const CaseSummary = memo(
   ({ totalCost, totalRounds }: { totalCost: number; totalRounds: number }) => (
     <div className="flex items-center gap-8">
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-white/50">Join cost</span>
+      <div className="flex flex-col items-start gap-1">
+        <Label>Join cost</Label>
         <span className="flex items-center gap-1 font-bold">
           <Icons.Coin className="size-4" />
           {commafy(totalCost)}
         </span>
       </div>
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-white/50">Rounds</span>
+      <div className="flex flex-col items-start gap-1">
+        <Label>Rounds</Label>
         <span className="font-bold">{totalRounds}</span>
       </div>
     </div>
@@ -166,14 +166,13 @@ const CaseSelector = () => {
       title="Select your cases"
     >
       <div className="flex w-full flex-col items-center">
-        <div className="mt-2 flex w-full flex-col gap-4">
-          <div className="flex w-full gap-4 px-4">
-            <div className="flex w-1/2 flex-col gap-1 md:w-full">
-              <Label htmlFor="search" className="w-fit text-white">
-                Search
-              </Label>
+        <div className="flex w-full flex-col gap-4">
+          <div className="flex w-full gap-4">
+            <div className="flex w-1/2 flex-col gap-3 md:w-full">
+              <Label htmlFor="search">Search</Label>
               <Input
                 type="text"
+                variant={"secondary"}
                 id="search"
                 placeholder="e.g. Hellfire"
                 value={filters.nameFilter}
@@ -183,10 +182,8 @@ const CaseSelector = () => {
               />
             </div>
 
-            <div className="flex w-1/2 flex-col gap-1">
-              <Label htmlFor="price-range" className="w-fit text-white">
-                Price Range
-              </Label>
+            <div className="flex w-1/2 flex-col gap-3">
+              <Label htmlFor="price-range">Price Range</Label>
               <Select
                 onValueChange={(value) =>
                   updateFilter("priceRange", parseInt(value))
@@ -209,10 +206,8 @@ const CaseSelector = () => {
               </Select>
             </div>
 
-            <div className="flex w-1/2 flex-col gap-1">
-              <Label htmlFor="sort-order" className="w-fit text-white">
-                Sort Order
-              </Label>
+            <div className="flex w-1/2 flex-col gap-3">
+              <Label htmlFor="sort-order">Sort Order</Label>
               <Select
                 onValueChange={(value) =>
                   updateFilter("sortOrder", parseInt(value))
@@ -232,7 +227,7 @@ const CaseSelector = () => {
               </Select>
             </div>
           </div>
-          <div className="flex w-full gap-4 px-4">
+          <div className="flex w-full gap-3">
             <CaseTagSelector
               selectedTag={filters.tagFilter}
               setSelectedTag={(tag) => updateFilter("tagFilter", tag)}
@@ -240,19 +235,19 @@ const CaseSelector = () => {
           </div>
         </div>
 
-        <div className="md:h-[500px relative mt-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden pl-4 max-md:grid-cols-2 max-md:gap-2 max-md:pl-0">
+        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden max-md:grid-cols-2 max-md:gap-2">
           {filteredCases.map((battleCase) => (
-            <CreationCase key={battleCase.id} content={battleCase} lightBg />
+            <CreationCase key={battleCase.id} content={battleCase} />
           ))}
         </div>
 
-        <div className="absolute bottom-0 z-10 w-full flex-col justify-between border-t border-t-white/10 bg-dark-secondary p-4 md:relative md:flex md:flex-row">
+        <div className="absolute bottom-0 z-10 mt-6 w-full flex-col justify-between pb-1 md:relative md:flex md:flex-row">
           <div className="mb-4 flex w-full justify-between gap-8 md:mb-0 md:justify-normal">
             <CaseSummary totalCost={totalCost} totalRounds={totalRounds} />
           </div>
 
           <div className="flex w-full gap-2 md:w-auto">
-            <Button variant="secondary" onClick={resetFilters}>
+            <Button variant="secondary" className="px-3" onClick={resetFilters}>
               Clear Selection
             </Button>
             <Button className="w-full md:w-32" onClick={() => closeModal()}>

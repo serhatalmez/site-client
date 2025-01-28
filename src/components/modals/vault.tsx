@@ -13,6 +13,13 @@ import { commafy } from "@/utils/commafy";
 
 import { Tabs } from "../tabs";
 import { Label } from "../ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 
 const VaultTabs = [
   { name: "Deposit", icon: <Icons.Deposit /> },
@@ -97,7 +104,7 @@ const Vault = () => {
         title="My Vault"
         fixed
       >
-        <div className="mt-4 flex size-full flex-col">
+        <div className="flex size-full flex-col">
           <Tabs
             currentIndex={currentIndex}
             onTabChange={setCurrentIndex}
@@ -123,7 +130,7 @@ const Vault = () => {
                       <Label>Deposit Amount</Label>
 
                       <div className="flex flex-row gap-3">
-                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
+                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
                           <Icons.Coin className="mr-1 size-8 text-gold-main" />
                           <Input
                             value={amount}
@@ -157,26 +164,35 @@ const Vault = () => {
 
                       <div className="mt-2 flex flex-row gap-3">
                         <div className="flex w-full gap-3">
-                          <Input
-                            placeholder="Days"
-                            value={days}
-                            onChange={(e) => setDays(e.target.value)}
-                            variant="secondary"
-                            className="h-10 w-full"
-                            type="number"
-                            min="0"
-                            max="30"
-                          />
-                          <Input
-                            placeholder="Hours"
-                            value={hours}
-                            onChange={(e) => setHours(e.target.value)}
-                            variant="secondary"
-                            className="h-10 w-full"
-                            type="number"
-                            min="0"
-                            max="23"
-                          />
+                          <Select onValueChange={(value) => setDays(value)}>
+                            <SelectTrigger className="h-10 w-full ">
+                              <SelectValue placeholder="0" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {[0, 1, 7, 14, 21, 30].map((day) => (
+                                <SelectItem key={day} value={day.toString()}>
+                                  {day} {day === 1 ? "Day" : "Days"}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <Select onValueChange={(value) => setHours(value)}>
+                            <SelectTrigger className="h-10 w-full">
+                              <SelectValue placeholder="0" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({ length: 25 }, (_, i) => i).map(
+                                (hour) => (
+                                  <SelectItem
+                                    key={hour}
+                                    value={hour.toString()}
+                                  >
+                                    {hour} {hour === 1 ? "Hour" : "Hours"}
+                                  </SelectItem>
+                                ),
+                              )}
+                            </SelectContent>
+                          </Select>
                         </div>
                         <Button
                           onClick={handleLock}
@@ -228,7 +244,7 @@ const Vault = () => {
                       <Label>Deposit Amount</Label>
 
                       <div className="flex flex-row gap-3">
-                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
+                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
                           <Icons.Coin className="mr-1 size-8 text-gold-main" />
                           <Input
                             value={amount}
