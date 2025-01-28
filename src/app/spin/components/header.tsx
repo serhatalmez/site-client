@@ -57,7 +57,7 @@ const ColorCounter = memo(
       <>
         <div
           className={twMerge(
-            "bold flex items-center justify-center gap-1 rounded px-3.5 py-2",
+            "bold flex items-center justify-center gap-1 rounded px-3.5 py-1.5",
             getCounterBackground(color),
           )}
         >
@@ -69,13 +69,7 @@ const ColorCounter = memo(
           >
             {count}
           </span>
-          <Image
-            width={12}
-            height={12}
-            src={imagePath}
-            alt={`a`}
-            className="!size-3"
-          />
+          <Image width={16} height={16} src={imagePath} alt={`a`} />
         </div>
         {showDivider && <div className="bg-gray-21 h-4 w-[2px]" />}
       </>
@@ -92,7 +86,7 @@ const HistorySection = memo(
       : [...history].reverse();
 
     return (
-      <div className="flex items-center justify-center gap-1 p-2">
+      <div className="flex items-center justify-center gap-1">
         {shownHistory.map((entry, index) => (
           <HeaderHistoryTile
             key={`entry-${index}`}
@@ -110,7 +104,7 @@ HistorySection.displayName = "HistorySection";
 
 const ColorCounters = memo(
   ({ counts }: { counts: Record<ERouletteColors, number> }) => (
-    <div className="flex items-center justify-center gap-2 rounded-md border-none bg-transparent px-3.5 py-1.5">
+    <div className="flex items-center justify-center gap-1 rounded-md border-none bg-transparent px-3.5 py-1.5">
       {Object.values(ERouletteColors).map((color, index) => (
         <ColorCounter
           key={`count-${color}`}
@@ -178,10 +172,10 @@ const Header = () => {
     <div className="relative flex w-full flex-col items-center justify-center gap-2 px-0.5">
       <ProvablyFairModal />
 
+      <ColorCounters counts={counts} />
       <div className="flex w-full items-center justify-center">
         <HistorySection history={history} isMobile={isMobile} />
       </div>
-      <ColorCounters counts={counts} />
       <div className="absolute top-0 flex w-full justify-between">{Right}</div>
     </div>
   );
