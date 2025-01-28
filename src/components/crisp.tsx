@@ -1,3 +1,4 @@
+"use client";
 import { ChatboxColors, Crisp } from "crisp-sdk-web";
 import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -11,40 +12,43 @@ const CrispChat = () => {
 
   useEffect(() => {
     if (!crispWebsiteId) return;
-
     Crisp.configure(crispWebsiteId, {
       autoload: false,
     });
 
     Crisp.load();
 
+    Crisp.setColorTheme(ChatboxColors.Amber);
+  }, [crispWebsiteId]);
+
+  useEffect(() => {
+    if (!me) return;
+
     $crisp.push(["do", "chat:hide"]);
 
     Crisp.chat.onChatClosed(() => {
-      // Optionally, you might want to re-hide the button if it somehow reappears
       $crisp.push(["do", "chat:hide"]);
     });
 
-    Crisp.setColorTheme(ChatboxColors.Amber);
-
-    if (!me) return;
-
-    // Crisp.session.setData({
-    //   steam_id: me.steamId,
-    //   user_id: me.id,
-    //   balance: me.wallet?.balance,
-    //   role: me.role,
-    //   deposited: me.totalDeposit,
-    //   discord_id: me.discordId,
-    //   twitter_id: me.twitterId,
-    //   restricted: me.generalRestriction.isRestricted,
-    //   restricted_reason: me.generalRestriction.description,
-    //   restricted_until: me.generalRestriction.expiresAt,
-    //   current_level: me.currentLevel,
-    // });
     Crisp.user.setNickname(me?.displayName || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
-  }, [crispWebsiteId, me]);
+
+    Crisp.session.onLoaded(() => {
+      Crisp.session.setData({
+        steam_id: me.steamId,
+        user_id: me.id,
+        balance: me.wallet?.balance,
+        role: me.role,
+        deposited: me.totalDeposit,
+        discord_id: me.discordId,
+        twitter_id: me.twitterId,
+        restricted: me.generalRestriction.isRestricted,
+        restricted_reason: me.generalRestriction.description,
+        restricted_until: me.generalRestriction.expiresAt,
+        current_level: me.currentLevel,
+      });
+    });
+  }, [me]);
 
   return null;
 };
