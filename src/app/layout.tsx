@@ -2,6 +2,7 @@ import "@/app/globals.css";
 
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
@@ -24,7 +25,6 @@ import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext"
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
-import dynamic from "next/dynamic";
 
 const aeonik = localFont({
   src: [
@@ -116,16 +116,17 @@ export default function RootLayout({
                       data-mode="dark"
                     >
                       <SiteLoader />
-                      <div className="flex max-w-screen">
+                      {/* <MaintenancePage /> */}
+                      <div className="max-w-screen flex">
                         <Vault />
                         <AppSidebar />
                         <Visitor />
                         <CrispWithNoSSR />
 
-                        <main className="relative flex flex-col h-screen overflow-hidden size-full">
+                        <main className="relative flex size-full h-screen flex-col overflow-hidden">
                           <Suspense
                             fallback={
-                              <div className="flex items-center justify-center size-full animate-spin">
+                              <div className="flex size-full animate-spin items-center justify-center">
                                 <Loader2 className="size-12 text-gold-main" />
                               </div>
                             }
