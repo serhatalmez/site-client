@@ -83,6 +83,7 @@ const divided_items = [
     title: "Rewards",
     url: "/rewards",
     icon: Icons.Rewards,
+    gold: true,
   },
   {
     title: "Leaderboard",
@@ -271,10 +272,14 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         tooltip={item.title}
+                        isGold={item.gold}
                       >
                         <Link
                           href={item.url}
-                          className="flex items-center gap-2"
+                          className={twMerge(
+                            "flex items-center gap-2",
+                            item.gold && "text-gold-main/80",
+                          )}
                         >
                           <item.icon className="size-5" />
                           <span>{item.title}</span>

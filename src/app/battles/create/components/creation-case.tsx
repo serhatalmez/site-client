@@ -16,8 +16,18 @@ import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
 
+const RISK_COLORS = {
+  LOW_RISK: "text-green-500",
+  MEDIUM_RISK: "text-yellow-500",
+  HIGH_RISK: "text-red-500",
+};
+
 const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
+
+  const risk = content.tags.find((tag) => tag.includes("_RISK"));
+
+  const riskColor = risk ? RISK_COLORS[risk as keyof typeof RISK_COLORS] : "";
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
 
@@ -75,7 +85,6 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
           });
         }}
       >
-        <Icons.Logo className="absolute size-24 text-foreground" />
         <Image
           className="z-1 absolute h-[125px] min-w-[200px]"
           src={content.imageUrl}

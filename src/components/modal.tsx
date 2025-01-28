@@ -70,7 +70,7 @@ const ModalHeader = memo(
         {titleIcon && (
           <span className="[&>*]:size-4 [&>*]:text-gold-main">{titleIcon}</span>
         )}
-        <span className="text-lg text-white">{title}</span>
+        <span className="text-lg leading-none text-white">{title}</span>
       </div>
 
       {!disableXButton && (

@@ -19,10 +19,11 @@ import {
 const GameInfoCards = {
   BATTLES: {
     title: "Case Battles",
+    className: "md:!max-w-[800px]",
     description:
       "Compete in thrilling case openings against other players. Choose from multiple battle modes and test your luck in 1v1, 1v1v1, or team battles. Each mode offers a unique twist on the classic case opening experience.",
     features: [
-      { icon: Users, text: "Multiple Battle Types" },
+      { icon: Users, text: "Multiple Modes" },
       { icon: Shield, text: "Provably Fair" },
       { icon: Dice1, text: "Battle your friends" },
     ],
@@ -124,7 +125,7 @@ const GameInfoCards = {
       },
       {
         name: "Medium",
-        description: "Balanced risk and reward ratio",
+        description: "Balanced risk and reward ratio, fair multiplier range",
       },
       {
         name: "Hard",
@@ -152,6 +153,7 @@ const GameInfoCards = {
   },
   ROULETTE: {
     title: "Classic Spin",
+    className: "md:!max-w-[660px]",
     description:
       "Experience the thrill of our premium online spin, featuring instant results and provably fair technology.",
     features: [
@@ -160,7 +162,7 @@ const GameInfoCards = {
       { icon: Sparkles, text: "Transparent History" },
     ],
     rules: [
-      "Minimum amount: 0.10 coins. Maximum amount varies by input type",
+      "Minimum amount: 0.10 coins. Maximum amount varies by color",
       "Spin wheel with numbers 0-36",
     ],
     multipliers: [

@@ -106,44 +106,40 @@ const Vault = () => {
                 name: "Deposit",
                 icon: <Icons.Deposit />,
                 content: (
-                  <div className="flex w-full flex-col gap-4">
-                    <div className="flex w-full flex-col gap-2">
+                  <div className="flex w-full flex-col gap-6">
+                    <div className="flex w-full flex-col gap-3">
                       <div className="flex w-full flex-col gap-1">
                         <Label>Account balance</Label>
                         <div className="flex items-center gap-1">
-                          <Icons.Coin className="size-5" />
-                          <span className="text-white">
+                          <Icons.Coin className="size-6" />
+                          <span className="text-xl font-semibold text-white">
                             {commafy(balance ?? 0)}
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex flex-col gap-2">
-                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
-                        <Icons.Coin className="mr-1 size-8 text-gold-main" />
-                        <Input
-                          value={amount}
-                          onChange={(e) => setAmount(e.target.value)}
-                          variant="transparent"
-                          placeholder="Type amount"
-                          type="number"
-                          min="0"
-                        />
-                        <Button variant="ghost" onClick={handleMaxClick}>
-                          Max
-                        </Button>
-                      </div>
-                      <div className="flex w-full gap-2">
+                    <div className="flex flex-col gap-3">
+                      <Label>Deposit Amount</Label>
+
+                      <div className="flex flex-row gap-3">
+                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
+                          <Icons.Coin className="mr-1 size-8 text-gold-main" />
+                          <Input
+                            value={amount}
+                            onChange={(e) => setAmount(e.target.value)}
+                            variant="transparent"
+                            placeholder="Type amount"
+                            type="number"
+                            min="0"
+                          />
+                          <Button variant="ghost" onClick={handleMaxClick}>
+                            Max
+                          </Button>
+                        </div>
+
                         <Button
-                          variant="secondary"
-                          className="w-full"
-                          onClick={closeModal}
-                        >
-                          Cancel
-                        </Button>
-                        <Button
-                          className="w-full"
+                          className="w-24"
                           onClick={handleTransaction}
                           disabled={
                             !amount ||
@@ -159,14 +155,14 @@ const Vault = () => {
                     <div>
                       <Label>Lock Vault</Label>
 
-                      <div className="mt-2 flex flex-col gap-2">
-                        <div className="flex gap-2">
+                      <div className="mt-2 flex flex-row gap-3">
+                        <div className="flex w-full gap-3">
                           <Input
                             placeholder="Days"
                             value={days}
                             onChange={(e) => setDays(e.target.value)}
                             variant="secondary"
-                            className="w-full"
+                            className="h-10 w-full"
                             type="number"
                             min="0"
                             max="30"
@@ -176,7 +172,7 @@ const Vault = () => {
                             value={hours}
                             onChange={(e) => setHours(e.target.value)}
                             variant="secondary"
-                            className="w-ful"
+                            className="h-10 w-full"
                             type="number"
                             min="0"
                             max="23"
@@ -189,20 +185,25 @@ const Vault = () => {
                             (!days && !hours) ||
                             Number(days) * 24 + Number(hours) > 720
                           }
+                          className="h-10 min-w-24"
                         >
                           <Icons.Lock /> Lock
                         </Button>
                       </div>
                       {isLocked() && (
-                        <span className="mt-4 flex w-full items-center gap-1 rounded bg-red-800/30 px-2 py-1 text-sm font-semibold text-red-500">
-                          <Icons.Lock className="size-3" /> Locked until:{" "}
-                          {new Date(lockUntil).toLocaleString()}
+                        <span className="mt-3 flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
+                          <Icons.Lock className="size-3 text-red-500" /> Locked
+                          until {new Date(lockUntil).toLocaleString()}
                         </span>
                       )}
-                      <p className="mt-2 text-sm text-foreground">
-                        Your vault will be locked until the selected time period
-                        ends. You won&apos;t be able to withdraw your funds.
-                      </p>
+                      <div className="mt-6 flex flex-col gap-1.5">
+                        <Label>Note</Label>
+                        <p className="text-xs text-foreground">
+                          Your vault will be locked until the selected time
+                          period ends. You won&apos;t be able to withdraw your
+                          funds.
+                        </p>
+                      </div>
                     </div>
                   </div>
                 ),
@@ -211,41 +212,39 @@ const Vault = () => {
                 name: "Withdraw",
                 icon: <Icons.Withdraw />,
                 content: (
-                  <div className="flex w-full flex-col gap-4">
-                    <div className="flex w-full flex-col gap-1">
-                      <Label>Vault balance</Label>
-                      <div className="flex items-center gap-1">
-                        <Icons.Coin className="size-5" />
-                        <span className="text-white">
-                          {commafy(Number(vaultBalance) ?? 0)}
-                        </span>
+                  <div className="flex w-full flex-col gap-6">
+                    <div className="flex w-full flex-col gap-3">
+                      <div className="flex w-full flex-col gap-1">
+                        <Label>Vault balance</Label>
+                        <div className="flex items-center gap-1">
+                          <Icons.Coin className="size-6" />
+                          <span className="text-xl font-semibold text-white">
+                            {commafy(Number(vaultBalance) ?? 0)}
+                          </span>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex flex-col gap-2">
-                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
-                        <Icons.Coin className="mr-1 size-8 text-gold-main" />
-                        <Input
-                          value={amount}
-                          onChange={(e) => setAmount(e.target.value)}
-                          variant="transparent"
-                          placeholder="Type amount"
-                          type="number"
-                          min="0"
-                        />
-                        <Button variant="ghost" onClick={handleMaxClick}>
-                          Max
-                        </Button>
-                      </div>
-                      <div className="flex w-full gap-2">
+                    <div className="flex flex-col gap-3">
+                      <Label>Deposit Amount</Label>
+
+                      <div className="flex flex-row gap-3">
+                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary">
+                          <Icons.Coin className="mr-1 size-8 text-gold-main" />
+                          <Input
+                            value={amount}
+                            onChange={(e) => setAmount(e.target.value)}
+                            variant="transparent"
+                            placeholder="Type amount"
+                            type="number"
+                            min="0"
+                          />
+                          <Button variant="ghost" onClick={handleMaxClick}>
+                            Max
+                          </Button>
+                        </div>
+
                         <Button
-                          variant="secondary"
-                          className="w-full"
-                          onClick={closeModal}
-                        >
-                          Cancel
-                        </Button>
-                        <Button
-                          className="w-full"
+                          className="w-32"
                           onClick={handleTransaction}
                           disabled={
                             !amount ||
@@ -258,9 +257,9 @@ const Vault = () => {
                         </Button>
                       </div>
                       {isLocked() && (
-                        <span className="mt-2 flex w-full items-center gap-1 rounded bg-red-800/30 px-2 py-1 text-sm font-semibold text-red-500">
-                          <Icons.Lock className="size-3" /> Locked until:{" "}
-                          {new Date(lockUntil).toLocaleString()}
+                        <span className="flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
+                          <Icons.Lock className="size-3 text-red-500" /> Locked
+                          until {new Date(lockUntil).toLocaleString()}
                         </span>
                       )}
                     </div>

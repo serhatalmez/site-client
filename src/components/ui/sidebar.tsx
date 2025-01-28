@@ -534,7 +534,7 @@ const SidebarMenuItem = React.forwardRef<
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button transation  flex w-full items-center gap-2 overflow-hidden rounded-md  px-2.5 py-3 text-left text-sm outline-none ring-sidebar-ring transition  hover:text-foreground focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:border-gray-b data-[active=true]:bg-gray-secondary data-[active=true]:font-medium data-[active=true]:text-gold-main data-[active=true]:shadow-gray data-[state=open]:hover:bg-gray-secondary  data-[state=open]:hover:text-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 ",
+  "peer/menu-button transation  flex w-full items-center gap-2 overflow-hidden rounded-md  p-3 text-left text-sm outline-none ring-sidebar-ring transition  hover:text-foreground focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:border-gray-b data-[active=true]:bg-gray-secondary data-[active=true]:font-medium data-[active=true]:text-gold-main data-[active=true]:shadow-gray data-[state=open]:hover:bg-gray-secondary  data-[state=open]:hover:text-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 ",
   {
     variants: {
       variant: {
@@ -560,6 +560,7 @@ const SidebarMenuButton = React.forwardRef<
     asChild?: boolean;
     isActive?: boolean;
     tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+    isGold?: boolean;
   } & VariantProps<typeof sidebarMenuButtonVariants>
 >(
   (
@@ -568,6 +569,7 @@ const SidebarMenuButton = React.forwardRef<
       isActive = false,
       variant = "default",
       size = "default",
+      isGold = false,
       tooltip,
       className,
       ...props
@@ -606,6 +608,7 @@ const SidebarMenuButton = React.forwardRef<
           align="center"
           hidden={state !== "collapsed" || isMobile}
           {...tooltip}
+          className={cn(isGold && "text-gold-main")}
         />
       </Tooltip>
     );
