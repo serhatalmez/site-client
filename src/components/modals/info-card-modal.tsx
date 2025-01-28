@@ -23,6 +23,11 @@ interface IGameInfo {
   gameStats?: { icon: React.ElementType; title: string; desc: string }[];
   multipliers?: { name: string; value: string }[];
   pointSystem?: { name: string; text: string }[];
+  categories?: {
+    name: string;
+    description: string;
+    guidelines: string;
+  }[];
 }
 
 const InfoCardModal = () => {
@@ -131,6 +136,29 @@ const InfoCardModal = () => {
                       <p className="mb-1 text-sm text-white">{card.name}</p>
                       <p className="text-xs text-foreground">
                         {card.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Categories */}
+
+              {gameInfo.categories && (
+                <div className="grid grid-cols-3 gap-3">
+                  {gameInfo.categories.map((category, index) => (
+                    <div
+                      key={index}
+                      className="rounded-md border border-gray-secondary bg-dark-secondary p-3 text-center"
+                    >
+                      <p className="mb-1 text-sm font-bold text-gold-main">
+                        {category.name}
+                      </p>
+                      <p className="text-gray-t mb-2 text-xs">
+                        {category.description}
+                      </p>
+                      <p className="text-xs text-white-b">
+                        {category.guidelines}
                       </p>
                     </div>
                   ))}

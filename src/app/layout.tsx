@@ -9,7 +9,6 @@ import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
@@ -140,7 +139,6 @@ export default function RootLayout({
                         </main>
                         <ChatContextProvider>
                           <RainContextProvider>
-                            <ChatRulesModal />
                             <ChatTipModal />
                             <AppChat />
                           </RainContextProvider>
