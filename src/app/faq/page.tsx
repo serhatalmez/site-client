@@ -15,17 +15,17 @@ function FAQ() {
 
   return (
     <div className="main-padding w-full">
-      <div className="flex items-center gap-2.5 text-white">
-        <Icons.Info className="size-5 text-gold-main" />
-        <span className="text-xl">Frequently Asked Questions</span>
+      <div className="flex items-center gap-3 text-white">
+        <Icons.Info className="size-6 text-gold-main" />
+        <span className="text-[24px]">Frequently Asked Questions</span>
       </div>
 
-      <div className="flex size-full flex-col gap-4 pt-4">
+      <div className="mt-6 flex size-full flex-col gap-4">
         {questions.map((question, index) => (
           <div
             key={index}
             className={twMerge(
-              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary px-6 py-4",
+              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded shadow-dark-secondary-box bg-dark-secondary px-6 py-4",
               "transition-all duration-200 ease-in-out",
               selectedQuestion === questions[index] ? "h-auto" : "max-h-14",
             )}
@@ -39,7 +39,7 @@ function FAQ() {
               <span>{question.title}</span>
             </div>
             <div
-              className="w-full text-foreground"
+              className="w-full text-sm text-foreground"
               dangerouslySetInnerHTML={{ __html: question.answer }}
             />
           </div>

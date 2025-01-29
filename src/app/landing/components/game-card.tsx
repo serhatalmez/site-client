@@ -23,7 +23,7 @@ const GameCard = ({ game }: GameCardProps) => {
     <Link
       href={game.link}
       className={twMerge(
-        "relative flex max-h-[234px] max-w-[172px] cursor-pointer items-center justify-center  rounded-md  group-hover:animate-pulse hover:[&_div_span]:scale-110 ",
+        "relative flex max-h-[234px] w-full cursor-pointer items-center justify-center  rounded  group-hover:animate-pulse hover:[&_div_span]:scale-110 ",
       )}
     >
       <TiltCard color={game.color}>
@@ -32,14 +32,14 @@ const GameCard = ({ game }: GameCardProps) => {
           alt={game.name}
           width={172}
           height={234}
-          className="h-[234px] w-[172px] rounded-md"
+          className="h-[234px] rounded"
         />
       </TiltCard>
       <div className="pointer-events-none absolute bottom-5 flex flex-col items-center justify-end uppercase text-white">
-        <span className="font-bebas-neue text-2xl font-medium">
+        <span className="font-bebas-neue text-3xl font-medium">
           {game.name}
         </span>
-        <span className="text-[10px]">{game.tag}</span>
+        <span className="text-[10px] text-white/60">{game.tag}</span>
       </div>
     </Link>
   );

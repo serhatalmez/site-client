@@ -205,11 +205,11 @@ const Landing = () => {
         <CarouselNext className="-bottom-16 left-1/2 right-auto top-auto" />
       </Carousel>
       <div className="mt-16 flex flex-col gap-4">
-        <div className="flex items-center gap-1 text-lg font-medium text-white">
+        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
+          <Icons.CsgoldVector className="size-5 text-gold-main" />
           <span>House Games</span>
-          <Icons.CsgoldVector className="size-6 text-gold-main" />
         </div>
-        <div className="flex justify-between gap-6 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
+        <div className="flex justify-between gap-4 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
           {gameLinks.map((game, index) => (
             <GameCard key={index} game={game} />
           ))}
