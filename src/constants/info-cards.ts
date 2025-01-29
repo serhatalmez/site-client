@@ -236,6 +236,7 @@ const GameInfoCards = {
   },
   CHAT: {
     title: "Chat Rules",
+    className: "md:!max-w-[800px]",
     description:
       "Ensure a positive and respectful environment for all users. Our chat system is designed to foster meaningful interactions while maintaining community standards. Follow these guidelines to keep conversations constructive and enjoyable for everyone.",
     features: [

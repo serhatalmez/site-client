@@ -1,9 +1,9 @@
 "use client";
-import { Info } from "lucide-react";
 import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
+import { Icons } from "@/constants/icons";
 import { GameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/contexts/ModalContext";
 import { useModal } from "@/hooks/useModal";
@@ -46,7 +46,7 @@ const InfoCardModal = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title={gameInfo?.title}
-      titleIcon={<Info className="size-5 text-gold-main" />}
+      titleIcon={<Icons.Info />}
       className={twMerge("md:max-w-[550px]", gameInfo?.className)}
     >
       {gameInfo && (
@@ -151,13 +151,11 @@ const InfoCardModal = () => {
                       key={index}
                       className="rounded-md border border-gray-secondary bg-dark-secondary p-3 text-center"
                     >
-                      <p className="mb-1 text-sm font-bold text-gold-main">
-                        {category.name}
-                      </p>
-                      <p className="text-gray-t mb-2 text-xs">
+                      <p className="text-sm text-white">{category.name}</p>
+                      <p className="my-2 text-xs text-foreground">
                         {category.description}
                       </p>
-                      <p className="text-xs text-white-b">
+                      <p className="text-xs text-foreground">
                         {category.guidelines}
                       </p>
                     </div>
@@ -184,15 +182,13 @@ const InfoCardModal = () => {
               {/* Tips */}
               {gameInfo.tips && (
                 <div className="grid grid-cols-3 gap-3">
-                  {gameInfo.tips.map((mult, index) => (
+                  {gameInfo.tips.map((tip, index) => (
                     <div
                       key={index}
-                      className="flex flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary p-4 text-center"
+                      className="flex flex-col items-center justify-center rounded bg-gray-secondary p-3 shadow-gray"
                     >
-                      <p className="mb-1 text-sm font-bold text-gold-main">
-                        {mult.name}
-                      </p>
-                      <p className="text-gray-t mb-2 text-xs">{mult.text}</p>
+                      <p className="text-sm text-white">{tip.name}</p>
+                      <p className="text-gray-t mb-2 text-xs">{tip.text}</p>
                     </div>
                   ))}
                 </div>
@@ -219,9 +215,7 @@ const InfoCardModal = () => {
 
             {/* Rules */}
             <div className="flex flex-col gap-3 rounded border-gray-secondary bg-gray-secondary p-6 shadow-gray">
-              <Label className=" text-lg leading-none text-white">
-                Game Rules
-              </Label>
+              <Label className=" text-lg leading-none text-white">Rules</Label>
 
               <div className="flex flex-col pl-3">
                 {gameInfo.rules.map((rule, index) => (
