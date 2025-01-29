@@ -50,7 +50,9 @@ const Cases = ({
                 };
 
                 return (
-                  <TooltipProvider>
+                  <TooltipProvider
+                    key={`case-${index.toString()}-${subIndex.toString()}`}
+                  >
                     <Tooltip>
                       <TooltipTrigger>
                         <div
@@ -58,7 +60,6 @@ const Cases = ({
                             "relative w-full flex size-20 items-center justify-center overflow-hidden rounded-md border border-transparent shadow-inner bg-gray-dark transition hover:border-gold-main",
                             isActive && "border-gold-main",
                           )}
-                          key={`case-${index.toString()}-${subIndex.toString()}`}
                           onClick={() => viewCase(battleCase)}
                           role="button"
                           tabIndex={0}

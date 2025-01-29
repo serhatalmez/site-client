@@ -65,7 +65,6 @@ const Drops: React.FC<DropsProps> = ({
         {displayItems.map((drop, index) => {
           if (!drop) return null;
 
-          
           return <ItemCard key={index} item={drop} />;
         })}
       </div>

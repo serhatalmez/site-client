@@ -154,7 +154,6 @@ const Header = () => {
                   }
                 }}
                 variant="secondary"
-                
               >
                 <Icons.Coin />
                 <span className="text-white">
