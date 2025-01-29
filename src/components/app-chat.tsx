@@ -54,7 +54,7 @@ export function AppChat() {
 
   const mentionAddedRef = useRef(false);
   const tipModal = useModal(EModalType.TIP);
-  const chatRulesModal = useModal(EModalType.CHAT_RULES_INFO);
+  const chatRulesModal = useModal(EModalType.INFO_MODAL);
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -236,7 +236,7 @@ export function AppChat() {
                     <Button
                       variant="secondary"
                       className="justify-start text-foreground"
-                      onClick={() => chatRulesModal.openModal()}
+                      onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
                     >
                       <Icons.ChatRules /> Chat rules
                     </Button>
