@@ -50,18 +50,12 @@ const ModalHeader = memo(
     onClose: () => void;
     onClickOutsideFunction?: () => void;
   }) => (
-    <div className="flex items-center justify-between bg-gray-secondary p-6 py-4">
-      <div className="flex items-center gap-3">
+    <div className="mb-4 flex items-center justify-between">
+      <div className="flex items-center gap-2">
         {titleIcon && (
-          <div className="rounded bg-gold-light p-2 shadow-inner">
-            <span className="[&>*]:size-5 [&>*]:text-gray-secondary">
-              {titleIcon}
-            </span>
-          </div>
+          <span className="[&>*]:size-4 [&>*]:text-gold-main">{titleIcon}</span>
         )}
-        <span className="text-xl font-semibold leading-none text-white">
-          {title}
-        </span>
+        <span className="text-lg leading-none text-white">{title}</span>
       </div>
 
       {!disableXButton && (
@@ -121,7 +115,7 @@ const Modal = memo(
             >
               <Dialog.Panel
                 className={twMerge(
-                  "!max-w-screen relative m-auto h-screen w-screen overflow-hidden border border-gray-main bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
+                  "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-gray-main bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
                   className,
                 )}
               >
@@ -135,7 +129,7 @@ const Modal = memo(
                       onClickOutsideFunction={onClickOutsideFunction}
                     />
                   )}
-                  <div className="hide-scrollbar flex size-full flex-col overflow-y-auto p-6">
+                  <div className="hide-scrollbar flex size-full flex-col overflow-y-auto">
                     {children}
                   </div>
                 </div>
