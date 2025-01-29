@@ -36,7 +36,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default LeaderBoardPage;
 export default function LeaderBoardPage() {
   return <LeaderBoardClient />;
 }
