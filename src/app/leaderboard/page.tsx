@@ -2,13 +2,13 @@
 
 import React from "react";
 
-import { LeaderBoard } from "@/app/leaderboard/components/leaderboard";
+import { LeaderBoardWrapper } from "@/app/leaderboard/components/leaderboard";
 import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 
 function LeaderBoardPage() {
   return (
     <LeaderboardContextProvider>
-      <LeaderBoard />
+      <LeaderBoardWrapper />
     </LeaderboardContextProvider>
   );
 }
