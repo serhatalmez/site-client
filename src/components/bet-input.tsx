@@ -67,7 +67,7 @@ const BetInput = ({
     >
       {type !== "no-label" && (
         <div className="flex w-full">
-          <div className="flex items-center whitespace-nowrap px-3 text-sm text-foreground">
+          <div className="flex items-center whitespace-nowrap pl-4 pr-6 text-sm text-foreground">
             Play Amount
           </div>
           <Divider size="one-md" />
