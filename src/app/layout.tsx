@@ -9,6 +9,7 @@ import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
+import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
@@ -117,7 +118,7 @@ export default function RootLayout({
                       data-mode="dark"
                     >
                       <SiteLoader />
-                      {/* <MaintenancePage /> */}
+                      <MaintenancePage />
                       <div className="max-w-screen flex">
                         <Vault />
                         <AppSidebar />

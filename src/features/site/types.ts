@@ -1,3 +1,11 @@
+interface IMaintenance {
+  id: number;
+  title: string;
+  description: string;
+  expiresAt: string;
+  isActive: boolean;
+}
+
 interface IServerInfo {
   time: {
     serverTime: number;
@@ -57,6 +65,7 @@ interface IServerInfo {
     };
     PLINKO: number;
   };
+  maintenances: IMaintenance[];
 }
 
-export type { IServerInfo };
+export type { IMaintenance, IServerInfo };

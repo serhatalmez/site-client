@@ -125,8 +125,10 @@ module.exports = {
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
         "profile-banner":
           'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
-        "maintenance-bg":
+        "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
+        "maintenance-bg":
+          'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
