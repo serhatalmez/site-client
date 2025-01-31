@@ -11,7 +11,6 @@ import { runBallAnimation } from "@/app/plinko/utils/run-ball-animation";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { multipliers } from "@/features/plinko/constants";
@@ -20,6 +19,7 @@ import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
 import { History } from "./history";
+import { usePlinkoStore } from "@/features/plinko/store";
 
 const ratio = 1.5;
 
@@ -46,6 +46,18 @@ const Screen = () => {
       })),
     );
 
+  // const {
+  //   placeBet,
+  //   bet,
+  //   rows,
+  //   mode,
+  //   userHistory,
+  //   updateUserHistory,
+  //   updateHistory,
+  //   socialBallRound,
+  //   socialBalls,
+  // } = usePlinkoContext();
+
   const {
     placeBet,
     bet,
@@ -56,7 +68,8 @@ const Screen = () => {
     updateHistory,
     socialBallRound,
     socialBalls,
-  } = usePlinkoContext();
+  } = usePlinkoStore();
+
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [engine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
@@ -499,8 +512,8 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center gap-8 rounded-xl">
-      <div className="flex size-full w-full items-center justify-start gap-4">
+    <div className="relative flex flex-col items-center justify-center w-full gap-8 rounded-xl">
+      <div className="flex items-center justify-start w-full gap-4 size-full">
         <div
           className={twMerge(
             "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-secondary bg-dark-secondary transition-all duration-500",
@@ -510,56 +523,59 @@ const Screen = () => {
         >
           {!isSiteLoading && (
             <>
-              <div className="items-en absolute right-0 top-0 flex-col p-3">
-                {userHistory
-                  .slice(0, isMobile ? 4 : userHistory.length)
-                  .map((round, index) => {
-                    const texture = createPayoutTexture(
-                      round.multiplier ? `${round.multiplier.toFixed(2)}x` : "",
-                      75,
-                      37.5,
-                      plinkoPayoutToColor(round.multiplier ?? 1, 1),
-                      plinkoPayoutToColor(round.multiplier ?? 1, 0),
-                      fontFamily,
-                    );
+              <div className="absolute top-0 right-0 flex-col p-3 items-en">
+                {userHistory &&
+                  userHistory
+                    .slice(0, isMobile ? 4 : userHistory.length)
+                    .map((round, index) => {
+                      const texture = createPayoutTexture(
+                        round.multiplier
+                          ? `${round.multiplier.toFixed(2)}x`
+                          : "",
+                        75,
+                        37.5,
+                        plinkoPayoutToColor(round.multiplier ?? 1, 1),
+                        plinkoPayoutToColor(round.multiplier ?? 1, 0),
+                        fontFamily,
+                      );
 
-                    return (
-                      <Image
-                        width={56.25}
-                        height={28.125}
-                        key={index}
-                        src={texture}
-                        alt={`Payout: ${round.multiplier}`}
-                        className="mb-2"
-                      />
-                    );
-                  })}
+                      return (
+                        <Image
+                          width={56.25}
+                          height={28.125}
+                          key={index}
+                          src={texture}
+                          alt={`Payout: ${round.multiplier}`}
+                          className="mb-2"
+                        />
+                      );
+                    })}
               </div>
               {settings.eventMode === "xmas" && (
                 <>
-                  <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
+                  <div className="absolute left-0 flex items-center justify-between w-full -top-3">
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
                       alt="snow"
                       width={70}
                       height={50}
-                      className="pointer-events-none z-50"
+                      className="z-50 pointer-events-none"
                     />
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
                       alt="snow"
                       width={70}
                       height={50}
-                      className="pointer-events-none z-50"
+                      className="z-50 pointer-events-none"
                     />
                   </div>
-                  <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
+                  <div className="absolute right-0 flex items-center justify-end w-full -bottom-1">
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
                       alt="snow"
                       width={70}
                       height={50}
-                      className="pointer-events-none z-50"
+                      className="z-50 pointer-events-none"
                     />
                   </div>
                 </>
@@ -568,7 +584,7 @@ const Screen = () => {
                 <div className="relative">
                   <VolumeSlider
                     buttonSize="size-10"
-                    className="relative left-0 top-0"
+                    className="relative top-0 left-0"
                   />
                 </div>
                 <Button

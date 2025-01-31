@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React from "react";
+import React, { use } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -14,27 +14,46 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
-import type { RowCount } from "@/contexts/PlinkoContext/types";
+import type { RowCount } from "@/features/plinko/types";
 import { useAppStore } from "@/features/app/store";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
 import { settings } from "@/utils/settings";
+import { usePlinkoStore } from "@/features/plinko/store";
 
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
-  const { socialBalls, setSocialBalls } = usePlinkoContext();
-  const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
-    usePlinkoContext();
+  // const { socialBalls, setSocialBalls } = usePlinkoContext();
+  const { socialBalls } = usePlinkoStore();
   const { serverInfo } = useAppStore();
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
+  // const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
+  //   usePlinkoContext();
+  const { betAmount, rows, mode } = usePlinkoStore();
+
+  const setBetAmount = (amount: number) => {
+    usePlinkoStore.setState({ betAmount: amount });
+  };
+
+  const setMode = (mode: EPlinkoMode) => {
+    usePlinkoStore.setState({ mode });
+  };
+
+  const setRows = (rows: RowCount) => {
+    usePlinkoStore.setState({ rows });
+  };
+
+  const setSocialBalls = (socialBalls: boolean) => {
+    usePlinkoStore.setState({ socialBalls });
+  };
+
   return (
     <>
-      <div className="hidden w-full flex-col gap-4 rounded-xl border border-gray-secondary bg-dark-secondary px-3 py-6 md:flex">
-        <div className="relative flex size-full items-center gap-5 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-          <div className="relative flex h-3/4 w-1/3 items-end gap-1 max-md:h-max max-md:w-full">
-            <div className="absolute -top-5 left-0 text-xs text-white">
+      <div className="flex-col hidden w-full gap-4 px-3 py-6 border rounded-xl border-gray-secondary bg-dark-secondary md:flex">
+        <div className="relative flex items-center gap-5 size-full max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
+          <div className="relative flex items-end w-1/3 gap-1 h-3/4 max-md:h-max max-md:w-full">
+            <div className="absolute left-0 text-xs text-white -top-5">
               Difficulty
             </div>
             {Object.values(EPlinkoMode).map((m) => (
@@ -61,7 +80,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
               </Button>
             ))}
           </div>
-          <div className="absolute -right-5 bottom-8 flex w-full items-center justify-end"></div>
+          <div className="absolute flex items-center justify-end w-full -right-5 bottom-8"></div>
           <div className="relative w-48">
             {settings.eventMode === "xmas" && (
               <Image
@@ -69,11 +88,11 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
                 alt="snow"
                 width={70}
                 height={50}
-                className="pointer-events-none absolute -left-14 -top-12 z-50 -translate-x-1/2"
+                className="absolute z-50 -translate-x-1/2 pointer-events-none -left-14 -top-12"
               />
             )}
             <div className="relative">
-              <div className="absolute -top-5 left-0 flex gap-2 text-xs text-white">
+              <div className="absolute left-0 flex gap-2 text-xs text-white -top-5">
                 <span>Rows</span>
               </div>
               <Select
@@ -103,10 +122,10 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
                 alt="snow"
                 width={140}
                 height={17}
-                className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                className="absolute z-50 -translate-x-1/2 pointer-events-none -top-2 left-1/2"
               />
             )}
-            <div className="rounded-lg border border-gray-b bg-gray-secondary">
+            <div className="border rounded-lg border-gray-b bg-gray-secondary">
               <BetInput
                 betAmount={betAmount}
                 onBetAmountChange={setBetAmount}
@@ -127,14 +146,14 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
               />
             </div>
           </div>
-          <div className="relative flex h-3/4 w-1/4 items-center justify-center max-md:w-full">
+          <div className="relative flex items-center justify-center w-1/4 h-3/4 max-md:w-full">
             <div className="relative w-2/5 max-md:w-full">
-              <div className="absolute -top-5 flex gap-2 text-xs text-white">
+              <div className="absolute flex gap-2 text-xs text-white -top-5">
                 <span>Social Balls</span>
               </div>
               <Switch
                 checked={socialBalls}
-                onCheckedChange={() => setSocialBalls((prev) => !prev)}
+                onCheckedChange={() => setSocialBalls(!socialBalls)}
               />
             </div>
           </div>
@@ -151,8 +170,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         </div>
       </div>
 
-      <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-secondary bg-dark-secondary p-2 md:hidden">
-        <div className="flex w-full items-center">
+      <div className="flex flex-col w-full gap-4 p-2 border rounded-xl border-gray-secondary bg-dark-secondary md:hidden">
+        <div className="flex items-center w-full">
           <BetInput
             betAmount={betAmount}
             onBetAmountChange={setBetAmount}
@@ -171,7 +190,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             disableExtraButtons
           />
         </div>
-        <div className="flex w-full items-center">
+        <div className="flex items-center w-full">
           <Button
             onClick={placeBet}
             variant={isSiteLoading ? "skeleton" : "default"}
@@ -181,8 +200,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             Drop
           </Button>
         </div>
-        <div className="relative mt-3 flex w-full items-center">
-          <div className="absolute -top-5 left-0 text-xs font-medium text-foreground">
+        <div className="relative flex items-center w-full mt-3">
+          <div className="absolute left-0 text-xs font-medium -top-5 text-foreground">
             Difficulty
           </div>
           {Object.values(EPlinkoMode).map((m) => (
@@ -209,8 +228,8 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </Button>
           ))}
         </div>
-        <div className="relative mt-3 flex w-full items-center gap-2">
-          <div className="absolute -top-5 left-0 text-xs font-medium text-foreground">
+        <div className="relative flex items-center w-full gap-2 mt-3">
+          <div className="absolute left-0 text-xs font-medium -top-5 text-foreground">
             Rows
           </div>
           <Select
@@ -232,12 +251,12 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </SelectContent>
           </Select>
           <div className="relative w-2/5 max-md:w-full">
-            <div className="absolute -top-5 flex gap-2 text-xs font-medium text-foreground">
+            <div className="absolute flex gap-2 text-xs font-medium -top-5 text-foreground">
               <span>Social Balls</span>
             </div>
             <Switch
               checked={socialBalls}
-              onCheckedChange={() => setSocialBalls((prev) => !prev)}
+              onCheckedChange={() => setSocialBalls(!socialBalls)}
             />
           </div>
         </div>
