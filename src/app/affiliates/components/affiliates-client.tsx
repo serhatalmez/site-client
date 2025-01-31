@@ -11,18 +11,32 @@ import { TierList, Tiers } from "@/app/affiliates/components/tiers";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import {
-  AffiliatesContextProvider,
-  useAffiliatesContext,
-} from "@/contexts/AffiliatesContext";
 import { useAppStore } from "@/features/app/store";
+import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
+import { useEffect } from "react";
+import { useAffiliatesStore } from "@/features/affiliates/store";
+import { getMyAffiliate } from "@/features/affiliates/domain";
+import { useQuery } from "@tanstack/react-query";
 
-const AffiliatesPage = () => {
+export const AffiliatesClient: React.FC = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
+  const { data: affiliate, isLoading } = useQuery({
+    queryKey: [AFFILIATE_QUERY_KEYS.GET_MY_AFFILIATE],
+    queryFn: getMyAffiliate,
+    enabled: !!me,
+  });
+
+  useEffect(() => {
+    useAffiliatesStore.setState({
+      affiliate: affiliate?.data,
+      loading: isLoading,
+    });
+  }, [affiliate]);
+
   return (
-    <div className="relative flex w-full items-center justify-center">
-      <div className="main-padding w-full">
+    <div className="relative flex items-center justify-center w-full">
+      <div className="w-full main-padding">
         {me ? (
           <Tabs
             tabs={[
@@ -44,9 +58,9 @@ const AffiliatesPage = () => {
             ]}
           />
         ) : (
-          <div className="flex size-full justify-center py-4">
-            <div className="main-padding flex w-full flex-col gap-5">
-              <div className="mb-4 flex w-2/4 flex-col gap-4">
+          <div className="flex justify-center py-4 size-full">
+            <div className="flex flex-col w-full gap-5 main-padding">
+              <div className="flex flex-col w-2/4 gap-4 mb-4">
                 <div className="text-2xl font-bold text-white">
                   Invite your friends and earn up to 30% on referrals!
                 </div>
@@ -54,9 +68,9 @@ const AffiliatesPage = () => {
                   Gift your friends a 5% bonus on all their cash deposits and
                   earn with CSGOLD&apos;s Affiliate Program!
                 </div>
-                <Button className="w-fit px-4">Get Started</Button>
+                <Button className="px-4 w-fit">Get Started</Button>
               </div>
-              <div className="flex w-full flex-col gap-4">
+              <div className="flex flex-col w-full gap-4">
                 <div className="flex items-center gap-1 text-gold-main">
                   <div className="mt-0.5 flex size-5 items-center justify-center">
                     <Icons.GetStarted />
@@ -66,7 +80,7 @@ const AffiliatesPage = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
+                  <div className="flex flex-col w-1/3 gap-4 p-6 border border-gray-secondary bg-dark-secondary max-md:w-full">
                     <div className="text-gold-main">Step 1</div>
                     <div className="font-bold text-white">
                       Create An Account
@@ -76,7 +90,7 @@ const AffiliatesPage = () => {
                       code to start your journey.
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
+                  <div className="flex flex-col w-1/3 gap-4 p-6 border border-gray-secondary bg-dark-secondary max-md:w-full">
                     <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Share Your Code</div>
                     <div className="text-white/50">
@@ -85,7 +99,7 @@ const AffiliatesPage = () => {
                       your affiliate dashboard
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
+                  <div className="flex flex-col w-1/3 gap-4 p-6 border border-gray-secondary bg-dark-secondary max-md:w-full">
                     <div className="text-gold-main">Step 2</div>
                     <div className="font-bold text-white">Earn & Cash Out </div>
                     <div className="text-white/50">
@@ -95,7 +109,7 @@ const AffiliatesPage = () => {
                   </div>
                 </div>
               </div>
-              <div className="flex w-full flex-col gap-5">
+              <div className="flex flex-col w-full gap-5">
                 <div className="flex items-center gap-1 text-gold-main">
                   <div className="mt-0.5 flex size-5 items-center justify-center">
                     <Icons.AffiliateRewards />
@@ -112,7 +126,7 @@ const AffiliatesPage = () => {
                         "flex flex-col items-center justify-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-5 text-white",
                       )}
                     >
-                      <div className="flex h-3/6 w-full flex-col gap-6">
+                      <div className="flex flex-col w-full gap-6 h-3/6">
                         <div className="flex items-center gap-4">
                           <div>
                             <Image
@@ -136,7 +150,7 @@ const AffiliatesPage = () => {
                           </div>
                         </div>
                       </div>
-                      <div className="flex h-4/6 w-full flex-col justify-center gap-4 py-2">
+                      <div className="flex flex-col justify-center w-full gap-4 py-2 h-4/6">
                         <div className="flex items-center gap-1 text-gold-main">
                           <Icons.Checkbox />
                           <div className="text-sm text-white">
@@ -161,13 +175,3 @@ const AffiliatesPage = () => {
     </div>
   );
 };
-
-const AffiliatesPageWrapper = () => {
-  return (
-    <AffiliatesContextProvider>
-      <AffiliatesPage />
-    </AffiliatesContextProvider>
-  );
-};
-
-export default AffiliatesPageWrapper;

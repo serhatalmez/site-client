@@ -1,30 +1,34 @@
 import { useEffect, useState } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
-import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import type { IAffiliateReferral } from "@/features/affiliates/types";
 
 import { columns } from "./referrals-columns";
+import { getReferrals as getReferralsDomain } from "@/features/affiliates/domain";
+import { useQuery } from "@tanstack/react-query";
 
 const Referrals = () => {
-  const { getReferrals } = useAffiliatesContext();
-
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<IAffiliateReferral[]>([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [totalItems, setTotalItems] = useState(0);
+
+  const { data: referralsData, isLoading } = useQuery({
+    queryKey: ["GET_AFFILIATE_REFERRALS", page, pageSize],
+    queryFn: () => getReferralsDomain(page, pageSize),
+  });
+
   useEffect(() => {
     setLoading(true);
-    getReferrals(page, pageSize).then((res) => {
-      setData(res.users);
-      setTotalItems(res.total);
-      setLoading(false);
-    });
-  }, [getReferrals, page, pageSize]);
+
+    setData(referralsData?.data.users || []);
+    setTotalItems(referralsData?.data.total || 0);
+    setLoading(isLoading);
+  }, [referralsData]);
 
   return (
-    <div className="flex h-auto w-full gap-4 border-gray-b bg-dark-main">
+    <div className="flex w-full h-auto gap-4 border-gray-b bg-dark-main">
       <DataTable
         data={data}
         columns={columns}
