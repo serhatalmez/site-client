@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import CoinflipClient from "./components/coinflip-client";
+import { CoinflipCreate } from "@/components/modals/coinflip-create";
+import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 
 export const metadata: Metadata = {
   title: "Coinflip | Challange Players & Win Big | CSGOLD",
@@ -37,5 +39,11 @@ export const metadata: Metadata = {
 };
 
 export default function Coinflip() {
-  return <CoinflipClient />;
+  return (
+    <>
+      <CoinflipCreate />
+      <CoinflipClient />
+      <ProvablyFairModal />
+    </>
+  );
 }
