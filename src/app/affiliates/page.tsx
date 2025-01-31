@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-
-import AffiliatesPageWrapper from "./components/affiliates-client";
+import { AffiliatesClient } from "./components/affiliates-client";
 
 export const metadata: Metadata = {
   title: "Affiliates | Earn with CSGOLD",
@@ -37,5 +36,5 @@ export const metadata: Metadata = {
 };
 
 export default async function AffiliatesPage() {
-  return <AffiliatesPageWrapper />;
+  return <AffiliatesClient />;
 }
