@@ -49,9 +49,9 @@ const NotificationCenter = () => {
     <>
       {tabVisible && (
         // eslint-disable-next-line tailwindcss/classnames-order
-        <div className="absolute right-0 top-16 flex max-h-80 z-[1000] w-96 flex-col rounded bg-dark-secondary shadow-dark-secondary-box  p-3 text-white max-[1200px]:w-[90%] drop-shadow-xl">
-          <div className="flex w-full justify-between pb-3">
-            <div className="flex items-center gap-1.5 font-semibold text-white">
+        <div className="absolute right-0 top-16 flex max-h-[21rem] z-[1000] w-96 flex-col rounded bg-dark-secondary shadow-dark-secondary-box p-4 py-2 text-white max-[1200px]:w-[90%] drop-shadow-xl">
+          <div className="flex w-full justify-between pb-2">
+            <div className="flex items-center gap-1.5 text-white">
               Notifications
             </div>
             <Button
@@ -63,7 +63,7 @@ const NotificationCenter = () => {
               <XIcon className="!size-5" />
             </Button>
           </div>
-          <div className="hide-scrollbar flex flex-col gap-2 overflow-y-scroll">
+          <div className="hide-scrollbar flex flex-col gap-3 overflow-y-scroll">
             {notifications.map((notification) => (
               <NotificationCard
                 key={notification.id}

@@ -34,7 +34,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
             getColorByType(notification.type),
           )}
         >
-          <Icons.Notification className="!size-6" />
+          <Icons.Notification className="!size-5" />
         </div>
       </div>
       <div className="flex w-full flex-col gap-1">

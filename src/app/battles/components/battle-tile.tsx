@@ -54,7 +54,13 @@ const BattleUser = memo(({ user, battle, showDivider }: BattleUserProps) => (
     )}
 
     {showDivider && battle.playerMode && (
-      <Icons.Battles className="size-3.5 text-[#4b4f58]" />
+      <>
+        {battle.mode === "GROUP" ? (
+          <Icons.Handshake className="size-3.5 text-[#4b4f58]" />
+        ) : (
+          <Icons.Battles className="size-3.5 text-[#4b4f58]" />
+        )}
+      </>
     )}
   </div>
 ));
@@ -90,7 +96,11 @@ const BattleUsers = memo(
       gameMode: string,
     ) => {
       // console.log(playerType, gameMode);
-      if (gameMode === "NORMAL" || gameMode === "CURSED") {
+      if (
+        gameMode === "NORMAL" ||
+        gameMode === "CURSED" ||
+        gameMode === "GROUP"
+      ) {
         if (playerType === EBattlePlayerMode.ONE_V_ONE) {
           return index === 0;
         }
