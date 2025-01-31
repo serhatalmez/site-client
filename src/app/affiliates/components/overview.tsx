@@ -15,6 +15,8 @@ import {
   claimAffiliate as claimAffiliateDomain,
 } from "@/features/affiliates/domain";
 
+import toast from "react-hot-toast";
+
 const Overview = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { affiliate } = useAffiliatesStore(useShallow((state) => state));
@@ -31,6 +33,9 @@ const Overview = () => {
     useAffiliatesStore.setState({
       affiliate: res.data,
     });
+
+    res.success &&
+      toast.success("Affiliate code changed to '" + code + "' successfully!");
   };
 
   const claimAffiliate = async () => {
@@ -55,6 +60,13 @@ const Overview = () => {
     useAffiliatesStore.setState({
       end: date,
     });
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(
+      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
+    );
+    toast.success("Copied to clipboard!");
   };
 
   return (
@@ -119,11 +131,7 @@ const Overview = () => {
                 <Button
                   size={"sm"}
                   className="w-24 h-8 px-4 mr-1 rounded"
-                  onClick={() =>
-                    navigator.clipboard.writeText(
-                      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
-                    )
-                  }
+                  onClick={() => handleCopy()}
                 >
                   Copy
                 </Button>
