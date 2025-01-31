@@ -8,7 +8,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
-import { useBattlesStore } from "@/features/battles/store";
 import type {
   IBattleUser,
   ICase,
@@ -47,9 +46,7 @@ interface SpinnerProps {
   battle?: ICaseBattle;
   drops?: ICaseSkin[];
   seat: number;
-  currentRound: number;
   className?: string;
-  isEnded?: boolean;
   isVertical?: boolean;
 }
 
@@ -76,7 +73,6 @@ const Spinner: React.FC<SpinnerProps> = ({
   type,
   className,
   drops,
-  isEnded = false,
   isVertical = false,
 }) => {
   const { playSound, me } = useAppStore(
@@ -94,9 +90,8 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
-  const currentRound = useBattlesStore(
-    useShallow((state) => state.currentRound),
-  );
+  const currentRound = useMemo(() => drops?.length || 0, [drops?.length]);
+  const isEnded = battle?.state === "FINISHED";
 
   const currentCase = useMemo(() => {
     if (!battle?.cases) return null;
