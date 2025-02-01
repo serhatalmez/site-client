@@ -31,6 +31,7 @@ import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
+import handshake from "../assets/icons/handshake.svg";
 import high_risk from "../assets/icons/high_risk.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
@@ -85,6 +86,7 @@ const Icons = {
   TicketYellow: ticketYellow,
   Unlocked: unlocked,
   SantaHat: santa_hat,
+  Handshake: handshake,
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
   Lock: lock,

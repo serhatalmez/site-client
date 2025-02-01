@@ -15,6 +15,7 @@ interface TabsProps {
   defaultIndex?: number;
   currentIndex?: number;
   onTabChange?: (index: number) => void;
+  showContent?: boolean;
 }
 
 const Tabs = ({
@@ -22,6 +23,7 @@ const Tabs = ({
   defaultIndex = 0,
   currentIndex,
   onTabChange,
+  showContent = true,
 }: TabsProps) => {
   const [selectedIndex, setSelectedIndex] = useState(
     currentIndex ? currentIndex : defaultIndex,
@@ -94,28 +96,30 @@ const Tabs = ({
         ))}
       </div>
 
-      <div className="relative w-full overflow-hidden">
-        {tabs.map(
-          (tab, index) =>
-            index === selectedIndex && (
-              <motion.div
-                key={tab.name}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{
-                  opacity: { duration: 0.1 },
-                }}
-                className="w-full"
-                style={{ position: "relative" }}
-              >
-                {tab.content}
-              </motion.div>
-            ),
-        )}
-      </div>
+      {showContent && (
+        <div className="relative w-full overflow-hidden">
+          {tabs.map(
+            (tab, index) =>
+              index === selectedIndex && (
+                <motion.div
+                  key={tab.name}
+                  custom={direction}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{
+                    opacity: { duration: 0.1 },
+                  }}
+                  className="w-full"
+                  style={{ position: "relative" }}
+                >
+                  {tab.content}
+                </motion.div>
+              ),
+          )}
+        </div>
+      )}
     </div>
   );
 };

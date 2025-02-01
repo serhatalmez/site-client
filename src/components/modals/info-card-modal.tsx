@@ -50,7 +50,7 @@ const InfoCardModal = () => {
       className={twMerge("md:max-w-[550px]", gameInfo?.className)}
     >
       {gameInfo && (
-        <div className="mx-auto mt-4 w-full">
+        <div className="mx-auto w-full">
           <div className="space-y-6">
             {/* Description */}
 
@@ -149,7 +149,7 @@ const InfoCardModal = () => {
                   {gameInfo.categories.map((category, index) => (
                     <div
                       key={index}
-                      className="rounded-md border border-gray-secondary bg-dark-secondary p-3 text-center"
+                      className="rounded bg-gray-secondary p-3 text-center shadow-gray"
                     >
                       <p className="text-sm text-white">{category.name}</p>
                       <p className="my-2 text-xs text-foreground">
@@ -169,7 +169,7 @@ const InfoCardModal = () => {
                   {gameInfo.pointSystem.map((info, index) => (
                     <div
                       key={index}
-                      className="flex flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary p-4 text-center"
+                      className="flex flex-col items-center justify-center rounded bg-gray-secondary p-3 shadow-gray"
                     >
                       <p className="mb-1 text-sm font-bold text-gold-main">
                         {info.name}
@@ -200,7 +200,7 @@ const InfoCardModal = () => {
                   {gameInfo.gameStats.map((stat, index) => (
                     <div
                       key={index}
-                      className="rounded-md border border-gray-light bg-dark-main p-3 text-center transition-colors duration-200 hover:border-gold-main"
+                      className="rounded bg-dark-main p-3 text-center transition-colors duration-200 hover:border-gold-main"
                     >
                       <stat.icon className="mx-auto mb-2 size-5 text-gold-main" />
                       <p className="text-sm font-medium text-white-b">
@@ -214,7 +214,7 @@ const InfoCardModal = () => {
             </div>
 
             {/* Rules */}
-            <div className="flex flex-col gap-3 rounded border-gray-secondary bg-gray-secondary p-6 shadow-gray">
+            <div className="flex flex-col gap-3 rounded bg-gray-secondary p-6 shadow-gray">
               <Label className=" text-lg leading-none text-white">Rules</Label>
 
               <div className="flex flex-col pl-3">

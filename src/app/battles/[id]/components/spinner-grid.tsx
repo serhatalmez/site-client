@@ -10,17 +10,13 @@ import type {
 interface SpinnerGridProps {
   battle: ICaseBattle;
   users: IBattleUser[];
-  currentRound: number;
   drops: ICaseSkin[][];
-  isEnded: boolean;
 }
 
 export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   battle,
   users,
   drops,
-  isEnded,
-  currentRound,
 }) => {
   return (
     <div className="flex h-[40rem] w-full items-center justify-center">
@@ -30,10 +26,8 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           battle={battle}
           user={user}
           seat={user.seat}
-          currentRound={currentRound}
           type="BATTLE"
           drops={drops[user.seat]}
-          isEnded={isEnded}
           isVertical={true}
         />
       ))}

@@ -90,7 +90,7 @@ const LeaderboardEntryComponent = ({
           <div className="flex h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
-                {isRaffle ? "Snowballs" : "Points"}
+                Points
               </span>
               <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
               <div className="flex items-center gap-2">
@@ -223,8 +223,7 @@ const OtherEntriesRaffle = () => {
   );
 };
 
-const OtherEntries = () => {
-  const { isRaffle } = useLeaderboardContext();
+const OtherEntries = ({ isRaffle }: { isRaffle: boolean }) => {
   return isRaffle ? <OtherEntriesRaffle /> : <OtherEntriesNormal />;
 };
 

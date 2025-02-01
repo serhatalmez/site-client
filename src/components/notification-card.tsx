@@ -26,20 +26,20 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-14 w-full items-center gap-4 rounded-md bg-gray-b text-white">
+    <div className="relative flex w-full items-center gap-3 rounded bg-gray-secondary p-3 text-white shadow-gray">
       <div className="bg-gray-21 flex size-full min-h-14 w-14 items-center justify-center rounded-l-md">
         <div
           className={twMerge(
-            "flex size-full items-center justify-center",
+            "flex items-center justify-center",
             getColorByType(notification.type),
           )}
         >
-          <Icons.Notification />
+          <Icons.Notification className="!size-5" />
         </div>
       </div>
-      <div className="flex w-full flex-col">
-        <div className="text-xs font-bold">{notification.type}</div>
-        <div className="text-xs">{notification.content}</div>
+      <div className="flex w-full flex-col gap-1">
+        <div className="text-sm font-bold">{notification.type}</div>
+        <div className="text-sm text-foreground">{notification.content}</div>
       </div>
     </div>
   );

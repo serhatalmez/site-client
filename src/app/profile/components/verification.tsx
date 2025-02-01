@@ -93,7 +93,7 @@ const Verification: React.FC = () => {
       description: "Join the rain and win free coins.",
     },
     {
-      icon: <Icons.TicketYellow className="size-8 md:size-10" />,
+      icon: <Icons.TicketYellow className="size-8 text-gold-main md:size-10" />,
       title: "Free raffle tickets",
       description: "Win free raffle tickets. See raffle page for details.",
     },

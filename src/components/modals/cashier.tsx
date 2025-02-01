@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -18,6 +17,7 @@ import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
+import { Tabs } from "../tabs";
 import { ProviderCard } from "./cashier-provider-card";
 
 const Cashier = () => {
@@ -125,80 +125,45 @@ const Cashier = () => {
             <Image
               src="https://cdn.csgold.bet/assets/v2/cashier/wallet.svg"
               alt="Chips Icon"
-              width={14}
-              height={10}
+              width={24}
+              height={14}
             />
-            <span className="hidden font-bold md:block">Wallet</span>
+            <span className="hidden font-semibold md:block">Wallet</span>
           </div>
-          <div className="flex gap-1 rounded-lg border border-gray-lighter bg-gray-dark p-1">
-            <Button
-              variant="secondary"
-              size="md"
-              className={twMerge(
-                "rounded-md h-8 shadow-none",
-                cashierModal.data?.type !== "DEPOSIT" &&
-                  "bg-[#15161E] border border-[#282B39]",
-              )}
-              onClick={() => cashierModal.openModal({ type: "DEPOSIT" })}
-            >
-              <span
-                className={twMerge(
-                  cashierModal.data?.type === "DEPOSIT" && "text-gold-main",
-                )}
-              >
-                <Icons.Deposit />
-              </span>
-              <span
-                className={twMerge(
-                  "font-normal",
-                  cashierModal.data?.type === "DEPOSIT" && "text-white",
-                )}
-              >
-                Deposit
-              </span>
-            </Button>
-            <Button
-              variant="secondary"
-              size="md"
-              className={twMerge(
-                "rounded-md h-8 shadow-none",
-                cashierModal.data?.type !== "WITHDRAW" &&
-                  "bg-[#15161E] border border-[#282B39]",
-              )}
-              onClick={() => cashierModal.openModal({ type: "WITHDRAW" })}
-            >
-              <span
-                className={twMerge(
-                  "rotate-180",
-                  cashierModal.data?.type === "WITHDRAW" && "text-gold-main",
-                )}
-              >
-                <Icons.Deposit />
-              </span>
-              <span
-                className={twMerge(
-                  "font-normal",
-                  cashierModal.data?.type === "WITHDRAW" && "text-white",
-                )}
-              >
-                Withdraw
-              </span>
-            </Button>
-            <Button
-              variant="secondary"
-              size="icon"
-              className="block h-8 rounded-md md:hidden"
-              onClick={() => cashierModal.closeModal()}
-            >
-              X
-            </Button>
+          <div className="flex w-2/3 gap-1">
+            <Tabs
+              tabs={[
+                {
+                  name: "Deposit",
+                  content: <></>,
+                },
+                {
+                  name: "Withdraw",
+                  content: <></>,
+                },
+              ]}
+              currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
+              onTabChange={(tab) => {
+                cashierModal.openModal({
+                  type: tab === 0 ? "DEPOSIT" : "WITHDRAW",
+                });
+              }}
+            />
           </div>
+          <Button
+            variant="secondary"
+            size="icon"
+            className="block h-8 rounded-md md:hidden"
+            onClick={() => cashierModal.closeModal()}
+          >
+            X
+          </Button>
         </div>
         {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-          <div className="flex w-full flex-col gap-3 px-4">
-            <div className="flex flex-col pt-2">
-              <span className="font-medium text-foreground">Steam Skins</span>
-              <span className="mb-3 text-sm text-foreground/50">
+          <div className="flex w-full flex-col gap-5 px-4">
+            <div className="flex flex-col">
+              <span className="font-medium text-white">Steam</span>
+              <span className="mb-3 text-sm text-foreground">
                 Provided by Skinsback
               </span>
               <div className="grid grid-cols-3 gap-4">
@@ -220,10 +185,8 @@ const Cashier = () => {
               </div>
             </div>
             {cashierModal.data?.type === "DEPOSIT" && (
-              <div className="flex flex-col gap-3 pt-2">
-                <span className="font-medium text-foreground">
-                  Fiat Currency
-                </span>
+              <div className="flex flex-col">
+                <span className="mb-3 font-medium text-white">Fiat</span>
                 <div className="grid grid-cols-3 gap-4">
                   {methods.map((method) => {
                     if (method.providerKey === "FIAT") {
@@ -252,10 +215,8 @@ const Cashier = () => {
                 </div>
               </div>
             )}
-            <div className="flex flex-col gap-3 pt-2">
-              <span className="font-medium text-foreground">
-                Crypto Currencies
-              </span>
+            <div className="flex flex-col">
+              <span className="mb-3 font-medium text-white">Crypto</span>
               <div className="grid grid-cols-3 gap-4">
                 {methods.map((method) => {
                   if (method.providerKey === "CRYPTO") {
@@ -277,10 +238,8 @@ const Cashier = () => {
           </div>
         )}
         {cashierModal.data?.type === "DEPOSIT" && (
-          <div className="mb-2 mt-auto flex h-[50px] w-full flex-col gap-1 px-4 lg:my-2">
-            <span className="text-xs font-medium text-foreground">
-              Enter Code
-            </span>
+          <div className="mb-2 mt-auto flex h-[50px] w-full flex-col gap-1 px-4 lg:my-[18px]">
+            <span className="font-medium text-white">Enter Code</span>
             <div className="flex size-full gap-4">
               <div className="flex size-full items-center rounded-md border border-gray-light bg-gray-main px-2">
                 <input

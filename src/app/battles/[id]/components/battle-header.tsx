@@ -18,7 +18,6 @@ import { Cases } from "./cases";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
-  isEnded: boolean;
   currentRound: number;
   totalRounds: number | null;
 }
@@ -42,13 +41,12 @@ const States: Record<BattleState, { label: string; color: string }> = {
 
 export const BattleHeader: React.FC<BattleHeaderProps> = ({
   battle,
-  isEnded,
   currentRound,
   totalRounds,
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
-  const state = isEnded ? States.FINISHED : States[battle.state as BattleState];
+  const state = States[battle.state as BattleState];
 
   const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
@@ -76,7 +74,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         <div
           className={twMerge(
             "flex items-center justify-center gap-4 max-md:hidden",
-            isEnded && "opacity-25",
+            battle.state === "FINISHED" && "opacity-25",
           )}
         >
           <div className="flex flex-col items-center text-sm">

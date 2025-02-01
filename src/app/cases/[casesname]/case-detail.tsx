@@ -19,7 +19,7 @@ const CaseDetail = ({
 }: CaseDetailProps) => {
   return (
     <div className="flex size-full flex-col items-center justify-center gap-4 rounded-md bg-dark-secondary p-4 capitalize md:w-72">
-      <span className="text-sm font-semibold text-white">{caseData?.name}</span>
+      <span className="text-lg font-semibold text-white">{caseData?.name}</span>
       <div className="relative h-32 w-full">
         {caseData && (
           <Image
@@ -107,7 +107,7 @@ const CaseDetail = ({
           <Button
             key={amount}
             size="sm"
-            variant={caseAmount === amount ? "default" : "secondary"}
+            variant={caseAmount === amount ? "default" : "ghost"}
             className="w-full"
             onClick={() => setCaseAmount(amount)}
           >

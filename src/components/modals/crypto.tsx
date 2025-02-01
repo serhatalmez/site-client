@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -86,7 +87,18 @@ const Crypto = () => {
       showHeader={false}
     >
       <div className="flex size-full flex-col gap-6 py-4">
-        <div className="flex items-center justify-between px-4">
+        <div className="flex items-center gap-2 px-4">
+          <div className="flex gap-2 rounded-lg p-1">
+            <Button
+              variant="secondary"
+              size="md"
+              className="!h-8 pl-[7px]"
+              onClick={closeModal}
+            >
+              <ChevronLeft />
+              Back
+            </Button>
+          </div>
           <div className="flex items-center gap-2">
             <Image
               src={
@@ -94,22 +106,12 @@ const Crypto = () => {
                 "/assets/img/modal/cashier/wallet.png"
               }
               alt="Chips Icon"
-              width={15}
+              width={24}
               height={0}
             />
             <span className="font-medium capitalize">
               {data?.type.toLowerCase()} {data?.method?.name}
             </span>
-          </div>
-          <div className="flex gap-2 rounded-lg p-1">
-            <Button
-              variant="secondary"
-              size="md"
-              className="!h-8"
-              onClick={closeModal}
-            >
-              Back
-            </Button>
           </div>
         </div>
         {data?.type === "DEPOSIT" && (
@@ -134,7 +136,7 @@ const Crypto = () => {
                 <div className="flex items-center gap-2">
                   <input
                     type="text"
-                    className="w-full rounded-md border border-modal-b bg-gray-main p-2 text-sm text-white/50 shadow-counter"
+                    className="w-full rounded-md border border-modal-b bg-gray-main p-2 text-sm text-white shadow-counter"
                     value={cryptoAddress?.address}
                     readOnly
                   />
