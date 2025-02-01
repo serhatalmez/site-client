@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { CASE_TAGS } from "@/components/case-tag-selector";
 import type { LevelTier } from "@/constants/level";
-import type { PriceColor } from "@/utils/price-to-color";
+import type { PRICE_COLORS } from "@/utils/price-to-color";
 
 import type { EBattleMode, EBattlePlayerMode } from "./constants";
 
@@ -13,7 +13,7 @@ interface IBaseItem {
   ticketStart: number;
 
   ticketEnd: number;
-  color: PriceColor;
+  color: PRICE_COLORS;
 }
 
 interface IBaseCase {
@@ -29,6 +29,11 @@ interface IBaseCase {
 interface ICaseSkin extends IBaseItem {
   odds: number;
   rarity: string;
+  skin?: {
+    id: number;
+    name: string;
+    imageUrl: string;
+  };
 }
 
 interface SoloCase {

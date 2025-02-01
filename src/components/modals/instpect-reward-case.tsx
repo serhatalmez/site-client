@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import type { ICaseSkin, RakeCase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { getPriceColor } from "@/utils/price-to-color";
+import { getPriceColor, PRICE_COLORS } from "@/utils/price-to-color";
 
 const ASSETS = {
   RAKEBACK_CASE: "https://cdn.csgold.bet/assets/v2/rewards/rakecase.png",
@@ -49,7 +49,8 @@ const InspectRewardCard = () => {
       const items = responseData.items;
       items.forEach((item: ICaseSkin) => {
         if (item && item.price !== null) {
-          item.color = getPriceColor(item.price, items);
+          item.color =
+            getPriceColor(item.price, items) || PRICE_COLORS.LIGHT_GRAY;
         }
       });
       return items.filter((item: { id: null }) => item && item.id !== null);

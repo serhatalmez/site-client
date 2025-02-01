@@ -2,6 +2,7 @@ import seedrandom from "seedrandom";
 
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 import { SOUND_KEYS } from "@/features/sound/type";
+import { PRICE_COLORS } from "@/utils/price-to-color";
 
 interface WinningAnimationConfig {
   winningItem: ICaseSkin;
@@ -41,6 +42,7 @@ const GOLD_DUMMY_ITEM: ICaseSkin = {
   imageUrl: "https://cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
   rarity: "rare",
   price: 0,
+  color: PRICE_COLORS.ORANGE,
 };
 
 /**

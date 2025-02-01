@@ -19,7 +19,7 @@ import type {
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { getPriceColor } from "@/utils/price-to-color";
+import { getPriceColor, PRICE_COLORS } from "@/utils/price-to-color";
 
 // Constants
 const ASSETS = {
@@ -65,6 +65,7 @@ const formatItemData = (item: any): ICaseSkin => {
     imageUrl: `https://cdn.csgold.bet/assets/img/rewards/COINS/${item.id}.webp`,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
+    color: PRICE_COLORS.LIGHT_GRAY,
   };
 };
 
@@ -101,7 +102,7 @@ const formatRankCaseData = (responseData: RankCaseResponse["data"]): ICase => {
     ticketEnd: item.ticketEnd,
     odds: item.odds,
     rarity: "rare",
-    color: getPriceColor(item.price, items),
+    color: getPriceColor(item.price, items) || PRICE_COLORS.LIGHT_GRAY,
   }));
 
   return {
@@ -178,6 +179,7 @@ const formatRankWinningItem = (item: SoloCase["items"][0]): ICaseSkin => {
       (((item.ticketEnd - item.ticketStart) / 100000) * 100).toFixed(2),
     ),
     rarity: "rare",
+    color: PRICE_COLORS.LIGHT_GRAY,
   };
 };
 

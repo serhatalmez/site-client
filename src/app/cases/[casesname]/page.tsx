@@ -11,6 +11,7 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
 import CaseDetail from "./case-detail";
@@ -62,7 +63,7 @@ const CasePage = () => {
           ticketEnd: wonItem.ticketEnd,
           odds: matchedSkin?.odds || 0,
           rarity: matchedSkin?.rarity || "consumer",
-          color: matchedSkin?.color,
+          color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
         };
         return [finalItem];
       },
