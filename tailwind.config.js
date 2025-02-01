@@ -236,6 +236,7 @@ module.exports = {
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
+        "item-cards-horizontal": "repeat(auto-fill, minmax(8rem, 1fr))",
         "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
