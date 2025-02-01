@@ -1,6 +1,6 @@
+import ItemCard from "@/app/battles/components/item-card";
 import type { ICase } from "@/features/battles/types";
 import { getPriceColor } from "@/utils/price-to-color";
-import ItemCard from "@/app/battles/components/item-card";
 
 interface CaseContainProps {
   caseData: ICase;

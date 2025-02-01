@@ -1,8 +1,10 @@
+import Image from "next/image";
 import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
-import Image from "next/image";
-import { Icons } from "@/constants/icons";
+
 import AnimatedNumber from "@/components/animated-number";
+import { Icons } from "@/constants/icons";
+
 import { ItemName } from "./item-name";
 
 const BACKGROUND_COLORS = {
@@ -33,7 +35,7 @@ interface UnifiedItem {
 }
 
 interface ItemCardProps {
-  item?: any;
+  item?: UnifiedItem;
   id?: string | number;
   color?: keyof typeof MAIN_COLORS;
   name?: string;
@@ -64,10 +66,10 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
     ? {
         id: item.id,
         color: item.color as keyof typeof MAIN_COLORS,
-        name: item.skin?.name || item.name,
+        name: item.name,
         odds: item.odds,
         price: item.price,
-        imageUrl: item.skin?.imageUrl || item.imageUrl,
+        imageUrl: item.imageUrl,
         ticketStart: item.ticketStart,
         ticketEnd: item.ticketEnd,
       }
@@ -146,7 +148,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded p-4 border border-transparent hover:border-white/10"
+        className="relative z-10 flex h-56 w-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
         style={{ backgroundColor }}
         onClick={handleCardClick}
       >
@@ -164,11 +166,11 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
 
           <div className="relative z-10 mt-8 flex items-center justify-center">
             <div
-              className="absolute h-4 w-4 rounded-full opacity-90 blur-[10px]"
+              className="absolute size-4 rounded-full opacity-90 blur-[10px]"
               style={{ backgroundColor: mainColor }}
             />
             <div
-              className="absolute h-10 w-10 rounded-full opacity-80 blur-xl"
+              className="absolute size-10 rounded-full opacity-80 blur-xl"
               style={{ backgroundColor: mainColor }}
             />
             <Image
@@ -180,10 +182,10 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             />
           </div>
 
-          <div className="flex w-full flex-col mt-6 items-center text-white text-center">
+          <div className="mt-6 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
             <span className="mt-3 flex items-center justify-center gap-1.5 font-bold text-payout-gold">
-              <Icons.Coin className="h-5 w-5" />
+              <Icons.Coin className="size-5" />
               <AnimatedNumber value={itemData.price} />
             </span>
           </div>

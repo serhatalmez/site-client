@@ -53,3 +53,11 @@ export const getPriceColorKey = (
   if (price >= p15) return "GRAY";
   return "LIGHT_GRAY";
 };
+
+export enum PRICE_COLORS {
+  ORANGE = "ORANGE",
+  PURPLE = "PURPLE",
+  BLUE = "BLUE",
+  GRAY = "GRAY",
+  LIGHT_GRAY = "LIGHT_GRAY",
+}

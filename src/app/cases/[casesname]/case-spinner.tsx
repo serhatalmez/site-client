@@ -59,7 +59,6 @@ const CaseSpinner = ({
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
           user={user}
           seat={user.seat}
-          currentRound={currentRound}
           type="SOLO"
           drops={drops[user.seat]}
           className={getSpinnerClass(user.seat)}

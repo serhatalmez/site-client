@@ -58,7 +58,7 @@ const InspectRewardCard = () => {
     const rakeCase = responseData.rakeCase;
     if (rakeCase?.items) {
       rakeCase.items.forEach((item: { color: string; price: number }) => {
-        item.color = getPriceColor(item.price, rakeCase.items);
+        item.color = getPriceColor(item.price, rakeCase.items) || "LIGHT_GRAY";
       });
       return rakeCase.items.map(formatRakeItem);
     }

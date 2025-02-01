@@ -151,7 +151,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
         <span
           className={twMerge(
             "h-full truncate font-bold  text-white",
-            // color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
+            color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
           )}
         >
           {components.skinName}
