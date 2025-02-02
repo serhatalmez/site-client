@@ -9,13 +9,23 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
-import type { ICryptoAddress } from "@/contexts/WalletContext/types";
+import type {
+  ICryptoAddress,
+  IWalletMethods,
+} from "@/contexts/WalletContext/types";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import { useModal } from "@/hooks/useModal";
 
+import type { CryptoMethod } from "./cashier";
+
 const Crypto = () => {
   const { data, closeModal, isOpen } = useModal(EModalType.CRYPTO);
+  const [selectedMethod, setSelectedMethod] = useState<{
+    name: string;
+    network: string;
+    method: IWalletMethods;
+  } | null>(null);
   const { makeCryptoWithdraw, getEstimatedFee, getCryptoAddressForMethod } =
     useWalletContext();
 
@@ -25,22 +35,29 @@ const Crypto = () => {
     EWithdrawSpeed.NORMAL,
   );
   const [withdrawAddress, setWithdrawAddress] = useState<string>("");
-  const [estimatedFee, setEstimatedFee] = useState<number>(0);
+  const [estimatedFee, setEstimatedFee] = useState<
+    Record<EWithdrawSpeed, number>
+  >({
+    FAST: 0,
+    NORMAL: 0,
+    SLOW: 0,
+  });
   const [cryptoAddress, setCryptoAddress] = useState<ICryptoAddress | null>(
     null,
   );
 
   useEffect(() => {
     const fetchCryptoAddress = async () => {
-      if (!data?.method) return;
-      const method = data?.method;
-      const cryptoAddress = await getCryptoAddressForMethod(method);
-      setRate(method.coinData?.coinPrice);
+      if (!selectedMethod) return;
+      const cryptoAddress = await getCryptoAddressForMethod(
+        selectedMethod.method,
+      );
+      setRate(selectedMethod.method.coinData?.coinPrice);
       setCryptoAddress(cryptoAddress);
     };
 
     fetchCryptoAddress();
-  }, [data?.method, getCryptoAddressForMethod]);
+  }, [selectedMethod, getCryptoAddressForMethod]);
 
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCoinAmount(parseFloat(e.target.value));
@@ -48,36 +65,68 @@ const Crypto = () => {
 
   useEffect(() => {
     const fetchEstimatedFee = async () => {
-      if (!data?.method) return;
-      const response = await getEstimatedFee(data?.method.key, withdrawSpeed);
+      if (!selectedMethod) return;
+      const response = await getEstimatedFee(selectedMethod.method.key);
       setEstimatedFee(response);
     };
     fetchEstimatedFee();
-  }, [withdrawSpeed, data?.method, getEstimatedFee]);
+  }, [selectedMethod, getEstimatedFee]);
+
+  const changeSelectedMethod = (network: string) => {
+    const method = (data?.method as CryptoMethod).data.find(
+      (method) => method.network === network,
+    );
+
+    if (method) {
+      setSelectedMethod((prev) => ({ name: "", ...prev, ...method }));
+    }
+  };
 
   const handleWithdraw = async () => {
-    const method = data?.method;
-    if (!method) return;
+    if (!selectedMethod) return;
     if (!withdrawAddress) return;
     if (!coinAmount) return;
     const response = await makeCryptoWithdraw(
-      method,
+      selectedMethod.method,
       coinAmount / rate,
       withdrawAddress,
       withdrawSpeed,
     );
     if (response.success) {
       closeModal();
-      if (coinAmount > 1640) {
-        // toggleModal(EModalType.MANUAL_WITHDRAW, "open", {
-        //   title: "Manual approval required",
-        //   type: "REQUESTED",
-        // });
-      } else {
-        toast.success("Withdrawal request sent successfully");
-      }
+      toast.success("Withdrawal request sent successfully");
     }
   };
+
+  useEffect(() => {
+    if (data) {
+      const filteredMethods = (
+        (data?.method?.data as CryptoMethod["data"]) ?? []
+      ).filter(
+        (method) =>
+          !method.method.disabledCashierMethods.includes(
+            data?.type ?? "DEPOSIT",
+          ),
+      );
+
+      setSelectedMethod({
+        name: data?.method?.name,
+        network: filteredMethods[0].network,
+        method: filteredMethods[0].method,
+      });
+    }
+  }, [data]);
+
+  if (!selectedMethod) {
+    return;
+  }
+
+  const filteredMethods = (
+    (data?.method?.data as CryptoMethod["data"]) ?? []
+  ).filter(
+    (method) =>
+      !method.method.disabledCashierMethods.includes(data?.type ?? "DEPOSIT"),
+  );
 
   return (
     <Modal
@@ -102,7 +151,7 @@ const Crypto = () => {
           <div className="flex items-center gap-2">
             <Image
               src={
-                `${data?.method?.icon}` ||
+                `${selectedMethod?.method?.icon}` ||
                 "/assets/img/modal/cashier/wallet.png"
               }
               alt="Chips Icon"
@@ -110,10 +159,36 @@ const Crypto = () => {
               height={0}
             />
             <span className="font-medium capitalize">
-              {data?.type.toLowerCase()} {data?.method?.name}
+              {data?.type.toLowerCase()} {selectedMethod?.name}
             </span>
           </div>
         </div>
+
+        {filteredMethods.length > 1 && (
+          <div className="mx-4 flex w-fit rounded-full bg-dark-secondary p-1">
+            {filteredMethods.map((method) => (
+              <div
+                key={method.network}
+                className={`flex cursor-pointer items-center gap-2 rounded-full px-6 py-1 transition-all ${
+                  selectedMethod?.network === method.network
+                    ? "bg-gray-secondary text-white"
+                    : "text-white/50"
+                }`}
+                onClick={() => changeSelectedMethod(method.network)}
+              >
+                <Image
+                  src={`/assets/v2/cashier/networks/${method.network.toLowerCase()}.png`}
+                  alt={`${method.network} Icon`}
+                  className="rounded-full"
+                  width={20}
+                  height={20}
+                />
+                <span className="font-medium capitalize">{method.network}</span>
+              </div>
+            ))}
+          </div>
+        )}
+
         {data?.type === "DEPOSIT" && (
           <div className="flex h-36 w-full gap-4 px-4">
             <div className="flex min-h-36 min-w-36 items-center justify-center bg-transparent">
@@ -153,13 +228,6 @@ const Crypto = () => {
                     Copy
                   </Button>
                 </div>
-                <span className="text-xs font-bold text-gold-main">
-                  Our payment processor is having delay issues, some deposits
-                  might take longer than usual.
-                </span>
-                <span className="text-xs font-medium text-foreground">
-                  Only send {data?.method?.name} to this address.
-                </span>
               </div>
               <div className="flex items-center gap-4">
                 <div className="flex w-1/2 items-center gap-4">
@@ -180,7 +248,7 @@ const Crypto = () => {
                     <div className="min-w-1/3 text-xl">
                       <Image
                         src={
-                          data?.method?.icon ||
+                          selectedMethod?.method?.icon ||
                           "/assets/img/modal/cashier/wallet.png"
                         }
                         alt="Chips"
@@ -221,10 +289,7 @@ const Crypto = () => {
                   Withdraw
                 </Button>
               </div>
-              <span className="text-xs font-bold text-gold-main">
-                Our payment processor is having delay issues, some withdraws
-                might take longer than usual.
-              </span>
+
               <span className="w-4/5 text-xs font-medium text-foreground">
                 The value subtracted from your balance may vary between now and
                 the time we process your withdrawal
@@ -236,10 +301,10 @@ const Crypto = () => {
                   Withdrawal Amount
                 </span>
 
-                {estimatedFee > 0 && (
+                {estimatedFee[withdrawSpeed] > 0 && (
                   <div>
                     <span className="text-xs font-medium text-white/25">
-                      (Est. Network Fee: ${estimatedFee || 0})
+                      (Est. Network Fee: {estimatedFee[withdrawSpeed] ?? 0})
                     </span>
                   </div>
                 )}
@@ -262,7 +327,7 @@ const Crypto = () => {
                   <div className="min-w-1/3 text-xl">
                     <Image
                       src={
-                        data?.method?.icon ||
+                        selectedMethod?.method.icon ||
                         "/assets/img/modal/cashier/wallet.png"
                       }
                       alt="Chips"
@@ -327,6 +392,24 @@ const Crypto = () => {
             </div>
           </div>
         )}
+
+        <div className="flex w-full flex-col bg-gray-main px-4">
+          <div className="flex items-center gap-[2px]">
+            <Icons.Warning />
+
+            <div className="text-white">
+              {data?.type === "DEPOSIT"
+                ? `Only send ${selectedMethod.name} to this address.`
+                : `Make sure your wallet supports the ${selectedMethod.network} network.`}
+            </div>
+          </div>
+
+          <div className="text-white/50">
+            {data?.type === "DEPOSIT"
+              ? `Only transfer ${selectedMethod.name} to this wallet using the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`
+              : `Your wallet must support the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`}
+          </div>
+        </div>
       </div>
     </Modal>
   );

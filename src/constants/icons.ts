@@ -73,6 +73,7 @@ import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import wagered from "../assets/icons/wagered.svg";
+import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 
@@ -154,6 +155,7 @@ const Icons = {
   Steam: steam,
   Discord: discord,
   AffiliateRedeem: affiliate_redeem,
+  Warning: warning,
 };
 
 export { Icons };
