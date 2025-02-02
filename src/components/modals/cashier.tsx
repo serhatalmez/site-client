@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -17,7 +18,6 @@ import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
-import { Tabs } from "../tabs";
 import { ProviderCard } from "./cashier-provider-card";
 
 const Cashier = () => {
@@ -32,6 +32,7 @@ const Cashier = () => {
   const [wagerLock, setWagerLock] = useState<boolean>(false);
   const [wagerProgress, setWagerProgress] = useState<number>(0);
   const [redeemCode, setRedeemCode] = useState<string>("");
+  const [giftcardsToggle, setGiftcardsToggle] = useState<boolean>(false);
   const {
     setGame,
     setPage,
@@ -53,6 +54,10 @@ const Cashier = () => {
 
       fetchData();
     }
+
+    return () => {
+      setGiftcardsToggle(false);
+    };
   }, [
     wagered,
     wagerToWithdraw,
@@ -111,6 +116,10 @@ const Cashier = () => {
     }
   };
 
+  const handleGiftcardsToggle = () => {
+    setGiftcardsToggle(!giftcardsToggle);
+  };
+
   return (
     <Modal
       className="flex flex-col !justify-start border border-modal-b bg-gray-main lg:!max-w-md lg:rounded-xl"
@@ -119,77 +128,97 @@ const Cashier = () => {
       showHeader={false}
       title="Wallet"
     >
-      <div className="flex size-full flex-col gap-3 py-4">
-        <div className="flex items-center justify-between px-4">
-          <div className="flex gap-2">
-            <Image
-              src="https://cdn.csgold.bet/assets/v2/cashier/wallet.svg"
-              alt="Chips Icon"
-              width={24}
-              height={14}
-            />
-            <span className="hidden font-semibold md:block">Wallet</span>
-          </div>
-          <div className="flex w-2/3 gap-1">
-            <Tabs
-              tabs={[
-                {
-                  name: "Deposit",
-                  content: <></>,
-                },
-                {
-                  name: "Withdraw",
-                  content: <></>,
-                },
-              ]}
-              currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
-              onTabChange={(tab) => {
-                cashierModal.openModal({
-                  type: tab === 0 ? "DEPOSIT" : "WITHDRAW",
-                });
-              }}
-            />
-          </div>
-          <Button
-            variant="secondary"
-            size="icon"
-            className="block h-8 rounded-md md:hidden"
-            onClick={() => cashierModal.closeModal()}
-          >
-            X
-          </Button>
-        </div>
-        {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-          <div className="flex w-full flex-col gap-5 px-4">
-            <div className="flex flex-col">
-              <span className="font-medium text-white">Steam</span>
-              <span className="mb-3 text-sm text-foreground">
-                Provided by Skinsback
-              </span>
-              <div className="grid grid-cols-3 gap-4">
-                {methods.map((method) => {
-                  if (method.providerKey === "STEAM") {
-                    return (
-                      <ProviderCard
-                        key={method.id}
-                        logo={method.icon}
-                        name={method.name}
-                        disabled={method.disabledCashierMethods.includes(
-                          cashierModal.data?.type,
-                        )}
-                        onClick={() => handleSkinsProvider(method)}
-                      />
-                    );
-                  }
-                })}
-              </div>
+      {giftcardsToggle ? (
+        <GiftCards
+          giftcardsToggle={giftcardsToggle}
+          setGiftcardsToggle={setGiftcardsToggle}
+        />
+      ) : (
+        <div className="flex flex-col gap-3 size-full">
+          <div className="flex items-center justify-between">
+            <div className="flex gap-2">
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/cashier/wallet.svg"
+                alt="Chips Icon"
+                width={14}
+                height={10}
+              />
+              <span className="hidden font-bold md:block">Wallet</span>
             </div>
-            {cashierModal.data?.type === "DEPOSIT" && (
-              <div className="flex flex-col">
-                <span className="mb-3 font-medium text-white">Fiat</span>
+            <div className="flex gap-1 p-1 border rounded-lg border-gray-lighter bg-gray-dark">
+              <Button
+                variant="secondary"
+                size="md"
+                className={twMerge(
+                  "rounded-md h-8 shadow-none",
+                  cashierModal.data?.type !== "DEPOSIT" &&
+                    "bg-[#15161E] border border-[#282B39]",
+                )}
+                onClick={() => cashierModal.openModal({ type: "DEPOSIT" })}
+              >
+                <span
+                  className={twMerge(
+                    cashierModal.data?.type === "DEPOSIT" && "text-gold-main",
+                  )}
+                >
+                  <Icons.Deposit />
+                </span>
+                <span
+                  className={twMerge(
+                    "font-normal",
+                    cashierModal.data?.type === "DEPOSIT" && "text-white",
+                  )}
+                >
+                  Deposit
+                </span>
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
+                className={twMerge(
+                  "rounded-md h-8 shadow-none",
+                  cashierModal.data?.type !== "WITHDRAW" &&
+                    "bg-[#15161E] border border-[#282B39]",
+                )}
+                onClick={() => cashierModal.openModal({ type: "WITHDRAW" })}
+              >
+                <span
+                  className={twMerge(
+                    "rotate-180",
+                    cashierModal.data?.type === "WITHDRAW" && "text-gold-main",
+                  )}
+                >
+                  <Icons.Deposit />
+                </span>
+                <span
+                  className={twMerge(
+                    "font-normal",
+                    cashierModal.data?.type === "WITHDRAW" && "text-white",
+                  )}
+                >
+                  Withdraw
+                </span>
+              </Button>
+              <Button
+                variant="secondary"
+                size="icon"
+                className="block h-8 rounded-md md:hidden"
+                onClick={() => cashierModal.closeModal()}
+              >
+                X
+              </Button>
+            </div>
+          </div>
+          {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
+            <div className="flex flex-col w-full gap-3 ">
+              <div className="flex flex-col pt-2">
+                <span className="font-medium text-foreground">Skins</span>
+                <span className="mb-3 text-sm text-foreground/50">
+                  Provided by Skinsback
+                </span>
                 <div className="grid grid-cols-3 gap-4">
                   {methods.map((method) => {
-                    if (method.providerKey === "FIAT") {
+                    if (method.providerKey === "STEAM") {
                       return (
                         <ProviderCard
                           key={method.id}
@@ -198,100 +227,191 @@ const Cashier = () => {
                           disabled={method.disabledCashierMethods.includes(
                             cashierModal.data?.type,
                           )}
-                          onClick={() => {
-                            if (method.key === "GIFT_CARD" && isBrowser()) {
-                              window.open(
-                                "https://www.kinguin.net/c/294285/csgold",
-                                "_blank",
-                              );
-                            } else {
-                              handleSkinsProvider(method);
-                            }
-                          }}
+                          onClick={() => handleSkinsProvider(method)}
                         />
                       );
                     }
                   })}
                 </div>
               </div>
-            )}
-            <div className="flex flex-col">
-              <span className="mb-3 font-medium text-white">Crypto</span>
-              <div className="grid grid-cols-3 gap-4">
-                {methods.map((method) => {
-                  if (method.providerKey === "CRYPTO") {
-                    return (
-                      <ProviderCard
-                        key={method.id}
-                        logo={method.icon}
-                        name={method.name}
-                        disabled={method.disabledCashierMethods.includes(
-                          cashierModal.data?.type,
-                        )}
-                        onClick={() => handleCryptoProvider(method)}
-                      />
-                    );
-                  }
-                })}
-              </div>
-            </div>
-          </div>
-        )}
-        {cashierModal.data?.type === "DEPOSIT" && (
-          <div className="mb-2 mt-auto flex h-[50px] w-full flex-col gap-1 px-4 lg:my-[18px]">
-            <span className="font-medium text-white">Enter Code</span>
-            <div className="flex size-full gap-4">
-              <div className="flex size-full items-center rounded-md border border-gray-light bg-gray-main px-2">
-                <input
-                  type="text"
-                  className="size-full text-xs"
-                  placeholder="XXXX-XXXX-XXXX-XXXX"
-                  color="#9999BB"
-                  value={redeemCode}
-                  onChange={handleRedeemCodeInput}
-                />
-              </div>
-              <Button size="md" variant={"gold"} onClick={handleRedeemCode}>
-                Redeem Giftcard
-              </Button>
-            </div>
-          </div>
-        )}
-        {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
-          <div className="flex flex-col gap-1 px-4">
-            <div className="wager-required-title">Play Required</div>
-            <div className="wager-required-content">
-              <span className="">
-                We require you to play this amount one time before withdrawing
-                to prevent abuse. For example if you deposit 50 gold you must
-                play through with 50 gold before withdraws are available. For
-                any questions please contact support.
-              </span>
-
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center justify-center gap-1">
-                  <div className="flex items-center gap-1">
-                    <Icons.Coin />
-                    <span>{wagered.toFixed(2)}</span>
-                  </div>
-                  <span>/</span>
-                  <div className="flex items-center gap-1">
-                    <Icons.Coin />
-                    <span>{wagerToWithdraw.toFixed(2)}</span>
+              {cashierModal.data?.type === "DEPOSIT" && (
+                <div className="flex flex-col gap-3 pt-2">
+                  <span className="font-medium text-foreground">Fiat</span>
+                  <div className="grid grid-cols-3 gap-4">
+                    {methods.map((method) => {
+                      if (method.providerKey === "FIAT") {
+                        return (
+                          <ProviderCard
+                            key={method.id}
+                            logo={method.icon}
+                            name={method.name}
+                            disabled={method.disabledCashierMethods.includes(
+                              cashierModal.data?.type,
+                            )}
+                            onClick={() => {
+                              if (method.key === "GIFT_CARD" && isBrowser()) {
+                                handleGiftcardsToggle();
+                              } else {
+                                handleSkinsProvider(method);
+                              }
+                            }}
+                          />
+                        );
+                      }
+                    })}
                   </div>
                 </div>
-                <div className="h-2 w-full rounded-md bg-dark-main">
-                  <div
-                    className="h-full rounded-md bg-primary"
-                    style={{ width: `${wagerProgress}%` }}
+              )}
+              <div className="flex flex-col gap-3 pt-2">
+                <span className="font-medium text-foreground">Crypto</span>
+                <div className="grid grid-cols-3 gap-4">
+                  {methods.map((method) => {
+                    if (method.providerKey === "CRYPTO") {
+                      return (
+                        <ProviderCard
+                          key={method.id}
+                          logo={method.icon}
+                          name={method.name}
+                          disabled={method.disabledCashierMethods.includes(
+                            cashierModal.data?.type,
+                          )}
+                          onClick={() => handleCryptoProvider(method)}
+                        />
+                      );
+                    }
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+          {cashierModal.data?.type === "DEPOSIT" && (
+            <div className="mb-2 mt-auto flex h-[50px] w-full flex-col gap-1  lg:my-2">
+              <span className="text-xs font-medium text-foreground">
+                Enter Code
+              </span>
+              <div className="flex gap-4 size-full">
+                <div className="flex items-center px-2 border rounded-md size-full border-gray-light bg-gray-main">
+                  <input
+                    type="text"
+                    className="text-xs size-full"
+                    placeholder="XXXX-XXXX-XXXX-XXXX"
+                    color="#9999BB"
+                    value={redeemCode}
+                    onChange={handleRedeemCodeInput}
                   />
                 </div>
+                <Button size="md" onClick={handleRedeemCode}>
+                  Redeem Giftcard
+                </Button>
               </div>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+          {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
+            <div className="flex flex-col gap-1 ">
+              <div className="wager-required-title">Play Required</div>
+              <div className="wager-required-content">
+                <span className="">
+                  We require you to play this amount one time before withdrawing
+                  to prevent abuse. For example if you deposit 50 gold you must
+                  play through with 50 gold before withdraws are available. For
+                  any questions please contact support.
+                </span>
+
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-center gap-1">
+                    <div className="flex items-center gap-1">
+                      <Icons.Coin />
+                      <span>{wagered.toFixed(2)}</span>
+                    </div>
+                    <span>/</span>
+                    <div className="flex items-center gap-1">
+                      <Icons.Coin />
+                      <span>{wagerToWithdraw.toFixed(2)}</span>
+                    </div>
+                  </div>
+                  <div className="w-full h-2 rounded-md bg-dark-main">
+                    <div
+                      className="h-full rounded-md bg-primary"
+                      style={{ width: `${wagerProgress}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </Modal>
+  );
+};
+
+interface IGiftCardsProps {
+  giftcardsToggle: boolean;
+  setGiftcardsToggle: (value: boolean) => void;
+}
+
+const GiftCards = ({
+  giftcardsToggle,
+  setGiftcardsToggle,
+}: IGiftCardsProps) => {
+  const giftcardVariants = [
+    {
+      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-5.png",
+      link: "https://www.kinguin.net/category/294287/csgold-5-gift-card",
+      name: "$5 Giftcard",
+    },
+    // {
+    //   logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-10.png",
+    //   link: "",
+    //   name: "$10 Giftcard",
+    // },
+    {
+      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-25.png",
+      link: "https://www.kinguin.net/category/294293/csgold-25-gift-card",
+      name: "$25 Giftcard",
+    },
+    {
+      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-50.png",
+      link: "https://www.kinguin.net/category/294294/csgold-50-gift-card",
+      name: "$50 Giftcard",
+    },
+    {
+      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-100.png",
+      link: "https://www.kinguin.net/category/294296/csgold-100-gift-card",
+      name: "$100 Giftcard",
+    },
+    {
+      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-250.png",
+      link: "https://www.kinguin.net/category/294298/csgold-250-gift-card",
+      name: "$250 Giftcard",
+    },
+    {
+      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-500.png",
+      link: "https://www.kinguin.net/category/294299/csgold-500-gift-card/",
+      name: "$500 Giftcard",
+    },
+  ];
+
+  return (
+    <div className="flex flex-col gap-3 ">
+      <div className="flex items-center justify-between">
+        <span className="font-medium text-white">Giftcards</span>
+        <Button variant="ghost" onClick={() => setGiftcardsToggle(false)}>
+          Back
+        </Button>
+      </div>
+      <div className="grid grid-cols-3 gap-4">
+        {giftcardVariants.map((variant) => (
+          <ProviderCard
+            key={variant.name}
+            logo={variant.logo}
+            name={variant.name}
+            giftcard
+            onClick={() => window.open(variant.link, "_blank")}
+          />
+        ))}
+      </div>
+    </div>
   );
 };
 
