@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { tosMatters } from "@/app/tos/constants/matters";
-import { Icons } from "@/constants/icons";
 
 export default function TOSClient() {
   const [selectedSection, setSelectedSection] = useState<number | null>(null);
@@ -33,8 +32,7 @@ export default function TOSClient() {
   return (
     <div className="main-padding w-full">
       <div className="mb-6 flex items-center gap-3 text-white">
-        <Icons.Info className="size-6 text-gold-main" />
-        <span className="text-[24px]">Terms of Service</span>
+        <span className="text-2xl font-bold">Terms of Service</span>
       </div>
 
       <div className="mb-6 text-sm leading-tight">
