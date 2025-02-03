@@ -205,7 +205,7 @@ export function AppSidebar() {
                   ? "shadows-gold"
                   : "hover:bg-gray-secondary/40",
               )}
-              variant={activeView === "games" ? "sprite" : "secondary"}
+              variant={activeView === "games" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("games")}
             >
@@ -213,7 +213,7 @@ export function AppSidebar() {
             </Button>
             <Button
               className={twMerge("w-full")}
-              variant={activeView === "events" ? "sprite" : "secondary"}
+              variant={activeView === "events" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("events")}
             >
@@ -286,33 +286,34 @@ export function AppSidebar() {
 
             {activeView === "events" && (
               <div className="block group-data-[state=expanded]:block md:hidden">
-                <span className="px-2 py-1 text-sm text-white">Events</span>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <EventCard
-                      eventData={{
-                        title: "Weekly Leaderboard",
-                        description: "Bet and win to climb the leaderboard",
-                        endDate: leaderboardEndDate,
-                        items: {
-                          Prize:
-                            "Win a share of 5,000 gold in the weekly leaderboard.",
-                        },
-                        link: "/leaderboard",
-                      }}
-                    />
-                    <EventCard
-                      eventData={{
-                        title: "Weekly Raffle",
-                        description: "Bet and win tickets to the raffle",
-                        endDate: raffleEndDate,
-                        items: {
-                          Prize:
-                            "Win a share of 500 gold in the weekly raffle.",
-                        },
-                        link: "/leaderboard",
-                      }}
-                    />
+                    <div className="flex flex-col gap-3">
+                      <EventCard
+                        eventData={{
+                          title: "Weekly Leaderboard",
+                          description: "Bet and win to climb the leaderboard",
+                          endDate: leaderboardEndDate,
+                          items: {
+                            Prize:
+                              "Win a share of 5,000 gold in the weekly leaderboard.",
+                          },
+                          link: "/leaderboard",
+                        }}
+                      />
+                      <EventCard
+                        eventData={{
+                          title: "Weekly Raffle",
+                          description: "Bet and win tickets to the raffle",
+                          endDate: raffleEndDate,
+                          items: {
+                            Prize:
+                              "Win a share of 500 gold in the weekly raffle.",
+                          },
+                          link: "/leaderboard",
+                        }}
+                      />
+                    </div>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </div>
@@ -368,7 +369,7 @@ export function AppSidebar() {
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                         Support
                         {count > 0 && (
-                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1  text-[10px] font-medium text-white">
+                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1  text-[14px] font-medium text-white">
                             {count > 0 ? (count > 99 ? "99+" : count) : ""}
                           </div>
                         )}
