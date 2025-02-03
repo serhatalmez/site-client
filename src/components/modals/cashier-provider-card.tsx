@@ -23,7 +23,9 @@ const capitalizeWords = (str: string) => {
 };
 
 const NameToWidth: { [name: string]: number } = {
-  Ethereum: 20,
+  ETH_ERC20: 20,
+  BTC_BTC: 25,
+  LTC_LTC: 25,
   "Credit Card": 50,
   "Gift Cards": 50,
 };
@@ -43,7 +45,7 @@ const ProviderCard = ({
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <div className="relative flex items-center justify-center overflow-hidden size-full">
+      <div className="relative flex size-full items-center justify-center overflow-hidden">
         <Image
           src={logo}
           alt="provider-logo"
@@ -53,7 +55,7 @@ const ProviderCard = ({
         />
       </div>
       <div className="flex h-8 max-h-8 min-h-8 w-full flex-col items-center justify-center bg-[#1F222D]">
-        <div className="text-xs font-medium text-white whitespace-nowrap">
+        <div className="whitespace-nowrap text-xs font-medium text-white">
           {capitalizeWords(name)}
         </div>
       </div>
