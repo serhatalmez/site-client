@@ -24,10 +24,10 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
   };
 
   return (
-    <div className="flex items-center gap-4 text-white">
+    <div className="flex w-full items-center gap-4 px-1 text-white">
       <div
         className={twMerge(
-          "flex items-center gap-2 relative justify-end",
+          "flex items-center gap-2 relative justify-end w-full",
           reverse ? "md:flex-row-reverse" : "flex-row",
         )}
       >
@@ -50,10 +50,10 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
             </div>
           )}
         </div>
-        <div className="ml-auto flex flex-row items-center">
+        <div className="flex w-full items-center justify-between">
           <div
             className={twMerge(
-              "flex items-center justify-center gap-1.5",
+              "flex items-center justify-between gap-1.5",
               reverse ? "md:flex-row-reverse" : "flex-row",
             )}
           >
@@ -87,8 +87,10 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                 reverse ? "md:justify-end" : "justify-start",
               )}
             >
-              <Icons.Coin className="size-3" />
-              <AnimatedNumber value={totalWon} />
+              <Icons.Coin className="size-5" />
+              <div className="text-base font-semibold">
+                <AnimatedNumber value={totalWon} />
+              </div>
             </div>
           )}
         </div>

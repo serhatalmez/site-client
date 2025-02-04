@@ -2,7 +2,6 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -33,8 +32,9 @@ const CaseItem = ({
     return (
       <div
         className={twMerge(
-          "relative flex size-16 items-center justify-center overflow-hidden rounded-md border border-gray-b bg-gray-secondary transition hover:border-gold-main",
-          isActive && "border-gold-main",
+          "relative flex w-20 h-24 items-center justify-center overflow-hidden rounded-md transition",
+          !isActive && "opacity-50",
+          isActive && "scale-125",
         )}
         key={`case-${index.toString()}-${subIndex.toString()}`}
         onClick={() => viewCase(battleCase)}
@@ -43,15 +43,11 @@ const CaseItem = ({
       >
         <Image
           src={battleCase.imageUrl}
-          className="absolute z-10"
+          className="absolute z-10 mb-3.5"
           alt="Cases"
           width={200}
           height={130}
         />
-        <Icons.Logo className="absolute size-12 text-white/20" />
-        {isActive && (
-          <div className="absolute -bottom-2 h-2 w-full rounded-md bg-gold-main blur-md"></div>
-        )}
       </div>
     );
   });

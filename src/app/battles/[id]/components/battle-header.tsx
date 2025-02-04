@@ -131,10 +131,10 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
       <div className="h-px w-full bg-gray-secondary"></div>
       <div className="flex w-full justify-between">
         <div className="flex gap-4">
-          <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+          <div className="flex min-w-10 items-center rounded-md bg-gray-secondary px-3 py-2 text-center text-sm font-thin text-foreground shadow-inner-sm">
             {BattlePlayerModeTexts[battle.playerMode]}
           </div>
-          <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+          <div className="flex min-w-10 items-center rounded-md bg-gray-secondary px-3 py-2 text-center text-sm font-thin text-foreground shadow-inner-sm">
             {currentRound + 1}/{totalRounds}
           </div>
         </div>
@@ -146,20 +146,20 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 px-3 py-2"
             >
               <span className="flex flex-row items-center gap-2">
                 <span className="text-sm text-foreground">
                   {currentCase.name}
                 </span>
-                <span className="flex items-center gap-1 text-white">
-                  <Icons.Coin />
+                <span className="flex items-center gap-1 text-sm text-white">
+                  <Icons.Coin className="size-5 text-gold-main" />
                   {commafy(currentCase.price)}
                 </span>
               </span>
             </motion.div>
           ) : (
-            <div className={twMerge("text-lg", States.PLAYING.color)}>
+            <div className={twMerge("text-sm", States.PLAYING.color)}>
               {state.label}
             </div>
           )}

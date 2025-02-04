@@ -19,10 +19,8 @@ import { SOUND_KEYS } from "@/features/sound/type";
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
-import { SpinnerHighlight } from "./spinner-highlight";
 import { SpinnerItem } from "./spinner-item";
 import { SpinnerSelector } from "./spinner-selector";
-import { SpinnerUserDetails } from "./spinner-user-details";
 
 // Constants moved to top level
 const CONSTANTS = {
@@ -152,15 +150,6 @@ const Spinner: React.FC<SpinnerProps> = ({
       currentRound,
       seat || 0,
       isSolo,
-    );
-
-    console.log(
-      generateItems({
-        seed,
-        winningItem,
-        currentCase,
-        isGoldenSpinEnabled,
-      }),
     );
 
     return generateItems({
@@ -358,19 +347,19 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "relative grow-1 flex h-80 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-48 w-full",
+        "relative grow-1 flex h-full items-center justify-center overflow-hidden rounded bg-dark-secondary max-md:h-48 w-full",
         className,
         isVertical ? "h-full w-full" : "",
       )}
     >
-      {type === "BATTLE" && (
+      {/* {type === "BATTLE" && (
         <SpinnerUserDetails
           user={user}
           amountWon={totalWinnings}
           seat={seat || 0}
           playerMode={battle?.playerMode}
         />
-      )}
+      )} */}
 
       <SpinnerSelector isRunning={isRunning && !highlightItem} />
 
@@ -433,16 +422,6 @@ const Spinner: React.FC<SpinnerProps> = ({
           amountWon={wonAmountPerPlayer}
         />
       )}
-
-      <SpinnerHighlight
-        user={user}
-        state={state}
-        isEnded={isEnded}
-        totalWon={wonAmountPerPlayer}
-        slots={slots}
-        seat={seat || 0}
-        versus={battle?.playerMode}
-      />
     </div>
   );
 };

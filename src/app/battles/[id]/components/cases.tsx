@@ -6,13 +6,13 @@ import CaseItem from "./case-item";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
   return (
-    <div className="relative flex h-16 w-[calc(88px*3)] gap-0.5">
+    <div className="relative flex h-16 w-96 gap-0.5 rounded-md border border-[#282B39] bg-gray-dark">
       {selector && <div className="selector" />}
-      <div className="relative flex h-16 w-[calc(88px*3)]  items-center overflow-hidden">
+      <div className="relative flex h-16 w-full items-center overflow-hidden">
         <div
-          className="absolute flex gap-2 transition-all duration-300"
+          className="absolute flex gap-1 transition-all duration-300"
           style={{
-            transform: `translateX(-${currentRound >= 2 ? 88 * (currentRound - 2) : 0}px)`,
+            transform: `translateX(-${currentRound >= 2 ? 86 * (currentRound - 2) : 0}px)`,
           }}
         >
           {cases &&
