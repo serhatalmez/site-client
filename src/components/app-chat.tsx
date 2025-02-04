@@ -212,7 +212,7 @@ export function AppChat() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
+                    className="absolute bottom-10 mb-3 flex w-full"
                   >
                     <ChatEmoji insertEmoji={handleEmojiInsert} />
                   </motion.div>
@@ -220,14 +220,14 @@ export function AppChat() {
                 {isOptionsOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
+                    exit={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    key={`options-${isOptionsOpen}`}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
+                    className="absolute bottom-10 mb-3 flex w-full flex-col gap-2"
                   >
                     <Button
                       variant="secondary"
-                      className="justify-start text-foreground"
+                      className="w-full"
                       onClick={() => tipModal.openModal()}
                     >
                       <Icons.TipRain />
@@ -235,7 +235,7 @@ export function AppChat() {
                     </Button>
                     <Button
                       variant="secondary"
-                      className="justify-start text-foreground"
+                      className="w-full"
                       onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
                     >
                       <Icons.ChatRules /> Chat rules
