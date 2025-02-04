@@ -121,6 +121,7 @@ type IModalData = {
   };
   [EModalType.INFO_MODAL]: {
     type: string;
+    data?: ProvablyFairData;
   };
 };
 

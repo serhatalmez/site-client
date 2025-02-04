@@ -366,12 +366,15 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
 
                 <div className="absolute -bottom-6 left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
                   <DisplayBalance balance={coinflip.joinCost} />
-                  <div className="absolute -bottom-4 left-1/2 z-[1000] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
-                    {/* <DisplayBalance balance={coinflip.joinCost} />{" "} */}
+                  <div
+                    className={`z-100 absolute ${
+                      coinflip.result == null ? "-bottom-4" : "-top-24"
+                    } left-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base`}
+                  >
                     <Button
                       size="icon"
                       variant="ghost"
-                      className=" absolute -bottom-7 left-1/2 z-[100] -translate-x-1/2 text-[10px] font-light tracking-widest"
+                      className="absolute -bottom-7 left-1/2 z-[100] -translate-x-1/2 text-xs font-light tracking-widest"
                       onClick={() =>
                         openModal({
                           id: coinflip.id,
@@ -385,7 +388,6 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                         })
                       }
                     >
-                      {" "}
                       Provably fair
                     </Button>
                   </div>
