@@ -190,11 +190,11 @@ const Rewards = () => {
     );
   }
   return (
-    <div className="flex items-center justify-center w-full">
-      <div className="w-full px-4 main-padding">
+    <div className="flex w-full items-center justify-center">
+      <div className="main-padding w-full px-4">
         {/* VIP Banner Section */}
         <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
-          <div className="relative w-full overflow-hidden border rounded-lg border-gray-secondary bg-gray-main">
+          <div className="relative w-full overflow-hidden rounded-lg border border-gray-secondary bg-gray-main">
             <div className="relative aspect-[1433/220] w-full">
               <Image
                 src="https://cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp"
@@ -240,13 +240,13 @@ const Rewards = () => {
         />
 
         {/* Progress Section */}
-        <div className="p-3 mt-5 rounded-lg">
+        <div className="mt-5 rounded-lg p-3">
           <ProgressBar
             progress={progressRank}
             currentRank={currentRank}
             nextRank={nextRank}
           />
-          <div className="flex flex-col items-center justify-between mt-3 text-xs uppercase md:flex-row">
+          <div className="mt-3 flex flex-col items-center justify-between text-xs uppercase md:flex-row">
             <span className="mb-2 font-black text-gray-400 md:mb-0">
               CURRENT RANK:{" "}
               <span className="text-white">{currentRank.toUpperCase()}</span>

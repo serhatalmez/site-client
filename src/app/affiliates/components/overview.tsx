@@ -8,72 +8,32 @@ import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { useAppStore } from "@/features/app/store";
-import { useAffiliatesStore } from "@/features/affiliates/store";
-import {
-  changeAffiliateCode as changeAffiliateCodeDomain,
-  claimAffiliate as claimAffiliateDomain,
-} from "@/features/affiliates/domain";
-
-import toast from "react-hot-toast";
 
 const Overview = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const { affiliate } = useAffiliatesStore(useShallow((state) => state));
-
+  const { affiliate, claimAffiliate, changeAffiliateCode, setStart, setEnd } =
+    useAffiliatesContext();
   const [setCode, setSetCode] = useState("");
   const [selectedTab, setSelectedTab] = useState("all_time");
   useEffect(() => {
     setSetCode(affiliate?.code || "");
   }, [affiliate]);
 
-  const changeAffiliateCode = async (code: string) => {
-    const res = await changeAffiliateCodeDomain(code);
-
-    useAffiliatesStore.setState({
-      affiliate: res.data,
-    });
-
-    res.success &&
-      toast.success("Affiliate code changed to '" + code + "' successfully!");
-  };
-
-  const claimAffiliate = async () => {
-    const res = await claimAffiliateDomain();
-
-    useAffiliatesStore.setState({
-      affiliate: res.data,
-    });
+  const onSubmit = () => {
+    changeAffiliateCode(setCode);
   };
 
   const getFormattedDate = (date: Date) => {
     return date.toISOString().split("T")[0];
   };
 
-  const setStart = (date: string) => {
-    useAffiliatesStore.setState({
-      start: date,
-    });
-  };
-
-  const setEnd = (date: string) => {
-    useAffiliatesStore.setState({
-      end: date,
-    });
-  };
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(
-      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
-    );
-    toast.success("Copied to clipboard!");
-  };
-
   return (
-    <div className="flex flex-col w-full gap-4">
-      <div className="flex flex-col w-full gap-4">
-        <div className="flex flex-col w-full p-2 border rounded-md border-gray-secondary bg-dark-secondary lg:flex-row lg:gap-6">
-          <div className="flex items-center w-32 gap-4 p-2 lg:flex-col">
+    <div className="flex w-full flex-col gap-4">
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex w-full flex-col rounded-md border border-gray-secondary bg-dark-secondary p-2 lg:flex-row lg:gap-6">
+          <div className="flex w-32 items-center gap-4 p-2 lg:flex-col">
             <Image
               src={me?.avatar || "/images/avatar.png"}
               alt="avatar"
@@ -90,10 +50,10 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="flex flex-col items-center justify-between w-full gap-2 p-2">
-            <div className="flex items-center justify-between w-full h-12 p-2 border rounded-md border-gray-secondary bg-dark-secondary">
+          <div className="flex w-full flex-col items-center justify-between gap-2 p-2">
+            <div className="flex h-12 w-full items-center justify-between rounded-md border border-gray-secondary bg-dark-secondary p-2">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 px-4 text-xs text-white border rounded w-fit whitespace-nowrap border-gray-b bg-gray-secondary">
+                <div className="w-fit whitespace-nowrap rounded border border-gray-b bg-gray-secondary p-2 px-4 text-xs text-white">
                   Your code
                 </div>
                 <Divider size={"one-md"} />
@@ -109,16 +69,16 @@ const Overview = () => {
               </div>
               <Button
                 size={"sm"}
-                className="w-24 h-8 px-4 mr-1 rounded"
-                onClick={() => changeAffiliateCode(setCode)}
+                className="mr-1 h-8 w-24 rounded px-4"
+                onClick={onSubmit}
               >
                 Set Code
               </Button>
             </div>
-            <div className="flex items-center justify-between w-full gap-4">
-              <div className="flex items-center justify-between w-full h-12 gap-4 p-2 text-sm text-white border rounded-md border-gray-secondary bg-dark-secondary">
+            <div className="flex w-full items-center justify-between gap-4">
+              <div className="flex h-12 w-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-2 text-sm text-white">
                 <div className="flex items-center">
-                  <div className="p-2 mr-1 text-xs text-white rounded w-fit whitespace-nowrap">
+                  <div className="mr-1 w-fit whitespace-nowrap rounded p-2 text-xs text-white">
                     <Icons.Link />
                   </div>
                   <Divider size={"one-md"} />
@@ -130,14 +90,18 @@ const Overview = () => {
                 </div>
                 <Button
                   size={"sm"}
-                  className="w-24 h-8 px-4 mr-1 rounded"
-                  onClick={() => handleCopy()}
+                  className="mr-1 h-8 w-24 rounded px-4"
+                  onClick={() =>
+                    navigator.clipboard.writeText(
+                      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
+                    )
+                  }
                 >
                   Copy
                 </Button>
               </div>
             </div>
-            <div className="relative flex items-end justify-center w-full h-12 gap-4 px-1 py-3">
+            <div className="relative flex h-12 w-full items-end justify-center gap-4 px-1 py-3">
               <div className="relative h-1.5 w-full rounded-md bg-[#101012]">
                 <div
                   className={"relative h-1.5 min-w-8 rounded-md bg-primary"}
@@ -145,11 +109,11 @@ const Overview = () => {
                     width: `${((affiliate?.level || 1) - 1) * 20}%`,
                   }}
                 >
-                  <div className="flex items-center justify-end size-full blur-sm">
-                    <div className="absolute w-1/3 h-px bg-white mix-blend-plus-lighter"></div>
+                  <div className="flex size-full items-center justify-end blur-sm">
+                    <div className="absolute h-px w-1/3 bg-white mix-blend-plus-lighter"></div>
                   </div>
                 </div>
-                <div className="absolute top-0 flex justify-between size-full">
+                <div className="absolute top-0 flex size-full justify-between">
                   {Array.from({ length: 6 }).map((_, i) => (
                     <div
                       key={i}
@@ -163,7 +127,7 @@ const Overview = () => {
                   ))}
                 </div>
               </div>
-              <div className="absolute top-0 flex justify-between w-full h-12">
+              <div className="absolute top-0 flex h-12 w-full justify-between">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div
                     key={i}
@@ -182,7 +146,7 @@ const Overview = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4 lg:h-full lg:grid-cols-3">
-          <div className="box-border flex items-center justify-start gap-4 px-5 py-4 border rounded-md size-full border-gray-secondary bg-dark-secondary">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Icons.Link className="size-6 text-gold-main" />
             </div>
@@ -191,18 +155,18 @@ const Overview = () => {
               <div className="text-sm text-white">{affiliate?.usersCount}</div>
             </div>
           </div>
-          <div className="box-border flex items-center justify-start gap-4 px-5 py-4 border rounded-md size-full border-gray-secondary bg-dark-secondary">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Icons.Wagered className="size-6 text-gold-main" />
             </div>
             <div className="flex flex-col justify-between">
               <div className="text-xs text-white/50">Total Played</div>
-              <div className="text-sm text-white text-bold">
+              <div className="text-bold text-sm text-white">
                 {affiliate?.totalWagered}
               </div>
             </div>
           </div>
-          <div className="box-border flex items-center justify-between gap-4 px-5 py-4 border rounded-md size-full border-gray-secondary bg-dark-secondary">
+          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex flex-col justify-between gap-1">
               <div className="text-xs text-gold-main">Available earnings</div>
               <div className="flex items-center text-sm font-bold text-gold-main">
@@ -216,7 +180,7 @@ const Overview = () => {
               </Button>
             </div>
           </div>
-          <div className="box-border flex items-center justify-start gap-4 px-5 py-4 border rounded-md size-full border-gray-secondary bg-dark-secondary">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Icons.Deposit className="size-6 text-gold-main" />
             </div>
@@ -228,7 +192,7 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex items-center justify-start gap-4 px-5 py-4 border rounded-md size-full border-gray-secondary bg-dark-secondary">
+          <div className="box-border flex size-full items-center justify-start gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
             <div className="flex items-center justify-center">
               <Icons.AffiliateRewards className="size-6 text-gold-main" />
             </div>
@@ -240,8 +204,8 @@ const Overview = () => {
               </div>
             </div>
           </div>
-          <div className="box-border flex items-center justify-between gap-4 px-5 py-4 border rounded-md size-full border-gray-secondary bg-dark-secondary">
-            <div className="flex flex-col justify-between w-2/3">
+          <div className="box-border flex size-full items-center justify-between gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-4">
+            <div className="flex w-2/3 flex-col justify-between">
               <div className="text-xs text-gold-main">Affiliate Banners</div>
             </div>
             <div>
@@ -255,7 +219,7 @@ const Overview = () => {
       <div className="flex size-full flex-col gap-2.5 rounded-md border border-gray-secondary bg-dark-secondary p-2">
         <div className="flex gap-3">
           <Button
-            className="w-24 text-xs h-7"
+            className="h-7 w-24 text-xs"
             variant={selectedTab === "all_time" ? "default" : "secondary"}
             size={"sm"}
             onClick={() => {
@@ -268,7 +232,7 @@ const Overview = () => {
             All Time
           </Button>
           <Button
-            className="w-24 text-xs h-7"
+            className="h-7 w-24 text-xs"
             variant={selectedTab === "past_month" ? "default" : "secondary"}
             size={"sm"}
             onClick={() => {
@@ -284,7 +248,7 @@ const Overview = () => {
             Past Month
           </Button>
           <Button
-            className="w-24 text-xs h-7"
+            className="h-7 w-24 text-xs"
             variant={selectedTab === "past_week" ? "default" : "secondary"}
             size={"sm"}
             onClick={() => {

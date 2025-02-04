@@ -1,4 +1,3 @@
-import { useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -10,48 +9,28 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { IRain } from "@/contexts/RainContext/types";
 import { useAppStore } from "@/features/app/store";
-import { joinRain, tipRain } from "@/features/rain/domain";
-import { useSocket } from "@/hooks/useSocket";
 
-const ChatRain: React.FC = () => {
+interface ChatRainProps {
+  rain: IRain;
+  onJoinRain: () => void;
+  onTipRain: (amount: number) => void;
+}
+
+const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const { me, getServerTime } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       getServerTime: state.getServerTime,
     })),
   );
-  const [rain, setRain] = useState<IRain>({
-    updatedPrize: 0,
-    updatedTimer: 0,
-    serverSeed: "",
-    entries: [],
-  });
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tipAmount, setTipAmount] = useState<string>("");
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
-
-  // const { data: rainData } = useQuery({
-  //   queryKey: ""
-  // })
-
-  const handleNewRain = (rainUpdate: IRain) => {
-    setRain(rainUpdate);
-  };
-
-  useSocket({
-    emit: "chat:rain:getLastInfo",
-  });
-
-  useSocket({
-    event: "chat:rain:update",
-    handler: handleNewRain,
-  });
-
   useEffect(() => {
-    if (rain?.entries && rain.entries.length > 0 && !playerJoined && me) {
+    if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
       if (rain.entries.includes(me.id)) {
         setPlayerJoined(true);
       }
@@ -60,18 +39,7 @@ const ChatRain: React.FC = () => {
     }
   }, [me, rain]);
 
-  const onJoinRain = useMutation({
-    mutationKey: ["JOIN_RAIN"],
-    mutationFn: joinRain,
-  });
-
-  const onTipRain = useMutation({
-    mutationKey: ["TIP_RAIN"],
-    mutationFn: tipRain,
-  });
-
   useEffect(() => {
-    if (!rain) return;
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
       const difference = endDate.getTime() - getServerTime();
@@ -113,7 +81,7 @@ const ChatRain: React.FC = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [getServerTime, rain?.updatedTimer]);
+  }, [getServerTime, rain.updatedTimer]);
 
   const handleTipClick = () => {
     setIsModalOpen(true);
@@ -127,7 +95,7 @@ const ChatRain: React.FC = () => {
   const handleTipSubmit = () => {
     const amount = parseFloat(tipAmount);
     if (!isNaN(amount) && amount > 0) {
-      onTipRain.mutate(amount);
+      onTipRain(amount);
       handleModalClose();
     } else {
       toast.error("Invalid tip amount");
@@ -163,7 +131,7 @@ const ChatRain: React.FC = () => {
         <span className="flex flex-col">
           <span className="text-lg text-white">
             {" "}
-            {rain?.updatedPrize ? (
+            {rain.updatedPrize ? (
               <BetAnimatedNumber value={rain.updatedPrize} />
             ) : (
               "Waiting.."
@@ -185,7 +153,7 @@ const ChatRain: React.FC = () => {
         </Button>
         <Button
           className="h-8 w-[60px]"
-          onClick={() => onJoinRain.mutate()}
+          onClick={onJoinRain}
           {...(!me && { disabled: true })}
         >
           {playerJoined ? "Joined" : "Join"}

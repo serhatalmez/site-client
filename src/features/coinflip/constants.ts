@@ -1,7 +1,3 @@
-const COINFLIP_QUERY_KEYS = {
-  GET_ACTIVE_COINFLIPS: "GET_ACTIVE_COINFLIPS",
-};
-
 enum ECoinflipSide {
   "YELLOW" = "YELLOW",
   "WHITE" = "WHITE",
@@ -18,4 +14,4 @@ enum ECoinflipMode {
   "CURSED" = "CURSED",
 }
 
-export { COINFLIP_QUERY_KEYS, ECoinflipMode, ECoinflipSide, ECoinflipState };
+export { ECoinflipMode, ECoinflipSide, ECoinflipState };

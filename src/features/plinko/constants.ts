@@ -1,7 +1,3 @@
-const PLINKO_QUERY_KEYS = {
-  GET_PLINKO_LAST_ROUNDS: "GET_LAST_ROUNDS",
-};
-
 enum EPlinkoMode {
   EASY = "EASY",
   MEDIUM = "MEDIUM",
@@ -9,10 +5,6 @@ enum EPlinkoMode {
 }
 
 const PlinkoRows = [8, 10, 12, 14, 16];
-
-interface IPlinkoRows {
-  [key: number]: number[];
-}
 
 const multipliers = {
   [EPlinkoMode.EASY]: {
@@ -38,5 +30,4 @@ const multipliers = {
   },
 };
 
-export { EPlinkoMode, multipliers, PLINKO_QUERY_KEYS, PlinkoRows };
-export type { IPlinkoRows };
+export { EPlinkoMode, multipliers, PlinkoRows };

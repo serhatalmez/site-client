@@ -14,39 +14,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { useAppStore } from "@/features/app/store";
 import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
-import { usePlinkoStore } from "@/features/plinko/store";
-import type { RowCount } from "@/features/plinko/types";
 import { settings } from "@/utils/settings";
 
 const Bets = ({ placeBet }: { placeBet: () => void }) => {
-  // const { socialBalls, setSocialBalls } = usePlinkoContext();
-  const { socialBalls } = usePlinkoStore();
+  const { socialBalls, setSocialBalls } = usePlinkoContext();
+  const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
+    usePlinkoContext();
   const { serverInfo } = useAppStore();
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
-
-  // const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
-  //   usePlinkoContext();
-  const { betAmount, rows, mode } = usePlinkoStore();
-
-  const setBetAmount = (amount: number) => {
-    usePlinkoStore.setState({ betAmount: amount });
-  };
-
-  const setMode = (mode: EPlinkoMode) => {
-    usePlinkoStore.setState({ mode });
-  };
-
-  const setRows = (rows: RowCount) => {
-    usePlinkoStore.setState({ rows });
-  };
-
-  const setSocialBalls = (socialBalls: boolean) => {
-    usePlinkoStore.setState({ socialBalls });
-  };
 
   return (
     <>
@@ -153,7 +134,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
               </div>
               <Switch
                 checked={socialBalls}
-                onCheckedChange={() => setSocialBalls(!socialBalls)}
+                onCheckedChange={() => setSocialBalls((prev) => !prev)}
               />
             </div>
           </div>
@@ -256,7 +237,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             </div>
             <Switch
               checked={socialBalls}
-              onCheckedChange={() => setSocialBalls(!socialBalls)}
+              onCheckedChange={() => setSocialBalls((prev) => !prev)}
             />
           </div>
         </div>

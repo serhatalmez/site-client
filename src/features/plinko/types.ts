@@ -8,8 +8,6 @@ interface IBetResponse {
   };
 }
 
-type RowCount = 16;
-
 interface IClaimPayout {
   gameId: number;
 }
@@ -32,5 +30,4 @@ export type {
   IClaimPayout,
   IRoundResponse,
   IUserLastRoundsResponse,
-  RowCount,
 };
