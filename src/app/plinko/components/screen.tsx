@@ -11,10 +11,10 @@ import { runBallAnimation } from "@/app/plinko/utils/run-ball-animation";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { multipliers } from "@/features/plinko/constants";
+import { usePlinkoStore } from "@/features/plinko/store";
 import type { IBetResponse } from "@/features/plinko/types";
 import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
@@ -46,6 +46,18 @@ const Screen = () => {
       })),
     );
 
+  // const {
+  //   placeBet,
+  //   bet,
+  //   rows,
+  //   mode,
+  //   userHistory,
+  //   updateUserHistory,
+  //   updateHistory,
+  //   socialBallRound,
+  //   socialBalls,
+  // } = usePlinkoContext();
+
   const {
     placeBet,
     bet,
@@ -56,7 +68,8 @@ const Screen = () => {
     updateHistory,
     socialBallRound,
     socialBalls,
-  } = usePlinkoContext();
+  } = usePlinkoStore();
+
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [engine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);

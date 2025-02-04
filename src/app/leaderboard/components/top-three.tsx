@@ -2,12 +2,12 @@ import Image from "next/image";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { EModalType } from "@/contexts/ModalContext";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 const LoadingWrapper = ({
@@ -28,7 +28,7 @@ const LoadingWrapper = ({
   );
 };
 const TopThreeNormal = () => {
-  const { leaderboard, loading } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardStore();
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -177,7 +177,7 @@ const TopThreeNormal = () => {
 };
 
 const TopThreeRaffle = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
 
   const entries: LeaderboardRaffleEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -314,7 +314,7 @@ const TopThreeRaffle = () => {
   );
 };
 const TopThree = () => {
-  const { isRaffle } = useLeaderboardContext();
+  const { isRaffle } = useLeaderboardStore();
   return isRaffle ? <TopThreeRaffle /> : <TopThreeNormal />;
 };
 

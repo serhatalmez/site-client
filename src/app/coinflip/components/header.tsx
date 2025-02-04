@@ -4,12 +4,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
+import { useCoinflipStore } from "@/features/coinflip/store";
 
 const Header = () => {
   const { isSiteLoading, me } = useAppStore(
@@ -22,7 +22,7 @@ const Header = () => {
   const coinflipCreateModal = useModal(EModalType.COINFLIP_CREATE);
   const coinflipInfoModal = useModal(EModalType.INFO_MODAL);
 
-  const { activeCoinflips } = useCoinflipContext();
+  const { activeCoinflips } = useCoinflipStore();
 
   return (
     <div>
@@ -43,12 +43,16 @@ const Header = () => {
                 )}
               </div>
             </div>
+            <div className="text-white whitespace-nowrap opacity-80">
+              Total Amount
+            </div>
           </div>
           <div className="relative flex flex-col items-start justify-between">
             <div className="whitespace-nowrap text-white opacity-80">Games</div>
             <div className="text-lg font-bold text-white">
               {activeCoinflips.length}
             </div>
+            <div className="text-white whitespace-nowrap opacity-80">Games</div>
           </div>
           <div className="relative flex flex-col items-start justify-between">
             <div className="whitespace-nowrap text-white opacity-80">
@@ -59,6 +63,9 @@ const Header = () => {
                 activeCoinflips.filter((coinflip) => coinflip.users.length < 2)
                   .length
               }
+            </div>
+            <div className="text-white whitespace-nowrap opacity-80">
+              Joinable
             </div>
           </div>
         </div>
@@ -83,7 +90,7 @@ const Header = () => {
                 alt="snow"
                 width={40}
                 height={50}
-                className="pointer-events-none absolute -bottom-3 -right-2 z-50"
+                className="absolute z-50 pointer-events-none -bottom-3 -right-2"
               />
             )}
           </Button>

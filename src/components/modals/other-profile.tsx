@@ -10,6 +10,7 @@ import type { LevelTier } from "@/constants/level";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { fetchUserByUserId } from "@/features/user/domain";
+import { EUserRoles } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
@@ -143,6 +144,16 @@ const OtherProfile = () => {
                 >
                   <Icons.Block />
                 </Button>
+                {me?.role === EUserRoles.ADMINISTRATOR && (
+                  <Button
+                    variant={"secondary"}
+                    size={"sm-icon"}
+                    className="h-8"
+                    onClick={handleMute}
+                  >
+                    <Icons.Mute />
+                  </Button>
+                )}
               </div>
             </div>
           </div>

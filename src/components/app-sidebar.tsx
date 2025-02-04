@@ -1,5 +1,6 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
@@ -23,9 +24,10 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
@@ -110,8 +112,6 @@ export function AppSidebar() {
   const handleActiveView = (view: string) => {
     setActiveView(view);
     if (view === "games") return;
-    fetchTicketInfo();
-    fetchRegularLeaderboard();
   };
   const [activeView, setActiveView] = useState("games");
   useEffect(() => {
@@ -124,15 +124,49 @@ export function AppSidebar() {
 
   const [activeURL, setActiveURL] = useState("");
 
+  const { leaderboardEndDate, raffleEndDate } = useLeaderboardStore();
+
   const {
-    leaderboardEndDate,
-    raffleEndDate,
-    fetchTicketInfo,
-    fetchRegularLeaderboard,
-  } = useLeaderboardContext();
+    data: ticketInfo,
+    refetch: refetchTicketInfo,
+    isLoading: ticketLoading,
+  } = useQuery({
+    queryKey: ["LEADERBOARD_QUERY_KEYS.GET_TICKET_INFO"],
+    queryFn: getTicketInfo,
+    enabled: false,
+  });
+
+  const {
+    data: leaderboardData,
+    refetch: refetchLeaderboardData,
+    isLoading: leaderboardLoading,
+  } = useQuery({
+    queryKey: ["CHAT_QUERY_KEYS.GET_LEADERBOARD"],
+    queryFn: getLeaderboard,
+    enabled: false,
+  });
+
+  useEffect(() => {
+    if (activeView === "events") {
+      refetchTicketInfo();
+      refetchLeaderboardData();
+    }
+  }, [activeView]);
+
+  useEffect(() => {
+    useLeaderboardStore.setState({
+      ticketInfo: ticketInfo?.data,
+      raffleEndDate: ticketInfo?.data.endDate,
+    });
+  }, [ticketInfo]);
+
+  useEffect(() => {
+    useLeaderboardStore.setState({
+      leaderboardEndDate: leaderboardData?.data.endDate,
+    });
+  }, [leaderboardData]);
 
   const handleSidebarChange = (state: boolean) => {
-    // console.log("sidebar state", tabsState, state);
     setTabsState("sidebar", state);
   };
   const [count, setCount] = useState(0);

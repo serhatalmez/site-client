@@ -3,15 +3,15 @@
 import "@/app/coinflip/coinflip.css";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
-import { ECoinflipSide } from "@/features/coinflip/constants";
+import { ECoinflipMode, ECoinflipSide } from "@/features/coinflip/constants";
+import { createCoinflip } from "@/features/coinflip/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
@@ -30,14 +30,29 @@ const CoinflipCreate = () => {
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
+  const [mode, setMode] = useState<ECoinflipMode>(ECoinflipMode.NORMAL);
+  const [side, setSide] = useState<ECoinflipSide>(ECoinflipSide.YELLOW);
+  const [gamesAmount, setGamesAmount] = useState<number>(1);
+  const [isPrivate, setIsPrivate] = useState(false);
+  const [amount, setAmount] = useState(0);
+
   const { isOpen, closeModal } = useModal(EModalType.COINFLIP_CREATE);
-  const { amount, setAmount, side, setSide, placeBet, setGamesAmount } =
-    useCoinflipContext();
+
   const { serverInfo } = useAppStore();
+
   useEffect(() => {
     setGamesAmount(1);
   }, [isOpen, setGamesAmount]);
-  // const [games, setGames] = useState<number>(0);
+
+  const handleBet = async () => {
+    const res = await createCoinflip({
+      amount,
+      isPrivate,
+      side,
+      gamesAmount,
+      mode: ECoinflipMode.NORMAL,
+    });
+  };
 
   return (
     <Modal
@@ -114,7 +129,8 @@ const CoinflipCreate = () => {
           <Button
             // onClick={placeBet}
             onClick={() => {
-              placeBet();
+              handleBet();
+
               closeModal();
             }}
             className="w-3/4"

@@ -113,7 +113,7 @@ const SpinnerTile = memo(
         )}
       >
         {!isSpinning && (
-          <div className="absolute left-0 top-0 z-10 size-full bg-black/40" />
+          <div className="absolute top-0 left-0 z-10 size-full bg-black/40" />
         )}
 
         <div
@@ -128,7 +128,19 @@ const SpinnerTile = memo(
             getBlurColor(number),
           )}
         />
-
+        {isHighlighted && (
+          <motion.div
+            initial={{ transform: "translateX(-25px)" }}
+            animate={{ transform: "translateX(145px)" }}
+            exit={{ scale: 0 }}
+            transition={{ duration: 0.4 }}
+            className={twMerge(
+              "absolute w-2 h-full origin-center bg-white/80 blur-lg z-50 ",
+              numberToColor(number) === "red" && "bg-black/80",
+              numberToColor(number) === "gold" && "bg-white blur-md",
+            )}
+          ></motion.div>
+        )}
         <motion.div
           className={twMerge(
             "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
@@ -257,8 +269,8 @@ const Game = () => {
   return (
     <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
       <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner max-lg:h-[90px]">
-        <div className="absolute left-0 top-0 z-10 size-full bg-roulette-gradient opacity-50" />
-        <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />
+        <div className="absolute top-0 left-0 z-10 opacity-50 size-full bg-roulette-gradient" />
+        <div className="absolute top-0 left-0 z-10 rotate-180 opacity-50 size-full bg-roulette-gradient" />
 
         <motion.div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
@@ -268,7 +280,7 @@ const Game = () => {
           {replicators}
         </motion.div>
       </div>
-      <div className="absolute left-0 top-0 size-full items-center justify-center">
+      <div className="absolute top-0 left-0 items-center justify-center size-full">
         <HeaderTimer />
       </div>
       {round.state === "SPINNING" && (

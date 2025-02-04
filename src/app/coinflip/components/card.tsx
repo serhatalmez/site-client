@@ -11,7 +11,6 @@ import DisplayBalance from "@/components/display-balance";
 import DisplayUser from "@/components/display-user";
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
 import { Button } from "@/components/ui/button";
-import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipSide, ECoinflipState } from "@/features/coinflip/constants";
@@ -19,6 +18,7 @@ import type { ICoinflip } from "@/features/coinflip/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 import { useModal } from "@/hooks/useModal";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
+import { callBot, joinCoinflip } from "@/features/coinflip/domain";
 import { settings } from "@/utils/settings";
 const SPRITE_SHEETS = {
   GOLD_TO_WHITE:
@@ -65,7 +65,6 @@ const UserCard = ({
   isEnded?: boolean;
 }) => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const { callBot, joinCoinflip } = useCoinflipContext();
 
   const isCreatedByMe =
     coinflip.createdBy === me?.id ||
@@ -99,7 +98,7 @@ const UserCard = ({
                 initial={{ scale: 0.8, translateY: 10 }}
                 animate={{ scale: 1, translateY: 0 }}
                 transition={{ duration: 0.5 }}
-                className="absolute -top-6 z-50 flex items-center justify-center"
+                className="absolute z-50 flex items-center justify-center -top-6"
               >
                 <Image
                   src="https://cdn.csgold.bet/assets/v2/coinflip/crown.svg"
@@ -142,7 +141,7 @@ const UserCard = ({
           <div className="flex size-[72px] items-center justify-center rounded-md border border-foreground">
             <PlusIcon size={32} className="text-foreground" />
           </div>
-          <span className="mt-3 w-full text-center text-base font-medium text-foreground">
+          <span className="w-full mt-3 text-base font-medium text-center text-foreground">
             Call Bot
           </span>
         </div>
@@ -161,7 +160,7 @@ const UserCard = ({
           <div className="flex size-[72px] items-center justify-center rounded-md border border-foreground">
             <PlusIcon size={32} className="text-foreground" />
           </div>
-          <span className="mt-3 w-full text-center text-base font-medium text-foreground">
+          <span className="w-full mt-3 text-base font-medium text-center text-foreground">
             Join
           </span>
         </div>
@@ -342,7 +341,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   alt="snow"
                   width={90}
                   height={30}
-                  className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                  className="absolute z-50 -translate-x-1/2 pointer-events-none -top-2 left-1/2"
                 />
               )}
 
@@ -364,7 +363,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   </div>
                 )}
 
-                <div className="absolute -bottom-6 left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
+                <div className="absolute z-20 flex items-center justify-center text-base -translate-x-1/2 -translate-y-1/2 -bottom-6 left-1/2">
                   <DisplayBalance balance={coinflip.joinCost} />
                   <div className="absolute -bottom-4 left-1/2 z-[1000] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
                     {/* <DisplayBalance balance={coinflip.joinCost} />{" "} */}
@@ -405,7 +404,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                 />
 
                 {coinflip.eosBlockId !== null && !isPlaying && !isEnded && (
-                  <div className="absolute left-1/2 top-1/2 z-30 flex size-full -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-dark-secondary/60">
+                  <div className="absolute z-30 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 rounded-md left-1/2 top-1/2 size-full bg-dark-secondary/60">
                     <div className="flex size-full max-h-[98px] max-w-[210px] flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary text-sm text-white/40">
                       <span>Awaiting EOS block:</span>
                       <span>{coinflip.eosBlockId}</span>
@@ -418,7 +417,7 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
         </div>
         {countdown && coinflip.timestampCreatedAt && (
           <motion.div
-            className="absolute z-50 mb-12 flex h-1/3 w-16 items-center justify-center text-7xl font-bold text-white"
+            className="absolute z-50 flex items-center justify-center w-16 mb-12 font-bold text-white h-1/3 text-7xl"
             initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1.2, opacity: 1 }}
             transition={{ duration: 0.5 }}
