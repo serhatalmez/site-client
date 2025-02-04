@@ -20,7 +20,6 @@ import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
 import { SpinnerItem } from "./spinner-item";
-import { SpinnerSelector } from "./spinner-selector";
 
 // Constants moved to top level
 const CONSTANTS = {
@@ -72,7 +71,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   type,
   className,
   drops,
-  isVertical = false,
+  isVertical = true,
 }) => {
   const { playSound, me } = useAppStore(
     useShallow((state) => ({ playSound: state.playSound, me: state.me })),
@@ -87,7 +86,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   const [highlightItem, setHighlightItem] = useState(false);
   const [isGoldenSpin, setIsGoldenSpin] = useState(false);
 
-  const x = useMotionValue(CONSTANTS.INITIAL_X);
+  const animatedValue = useMotionValue(CONSTANTS.INITIAL_X);
 
   const currentRound = useMemo(() => (drops?.length || 1) - 1, [drops?.length]);
 
@@ -233,7 +232,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
     const runSpinnerAnimation = async () => {
       setHighlightItem(false);
-      x.set(CONSTANTS.INITIAL_X);
+      animatedValue.set(CONSTANTS.INITIAL_X);
 
       const seed = generateSeed(
         battle?.id || "",
@@ -280,7 +279,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         const runGoldenSpinnerAnimation = async () => {
           setIsGoldenSpin(true);
           setHighlightItem(false);
-          x.set(CONSTANTS.INITIAL_X);
+          animatedValue.set(CONSTANTS.INITIAL_X);
 
           const seed = generateSeed(
             battle?.id || "",
@@ -330,7 +329,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     currentCase,
     seat,
     controls,
-    x,
+    animatedValue,
     isGoldenSpinEnabled,
     playSound,
   ]);
@@ -352,25 +351,16 @@ const Spinner: React.FC<SpinnerProps> = ({
         isVertical ? "h-full w-full" : "",
       )}
     >
-      {/* {type === "BATTLE" && (
-        <SpinnerUserDetails
-          user={user}
-          amountWon={totalWinnings}
-          seat={seat || 0}
-          playerMode={battle?.playerMode}
-        />
-      )} */}
-
-      <SpinnerSelector isRunning={isRunning && !highlightItem} />
-
       <div className="mask-me relative flex size-full items-center">
         {(user || isSolo) && !isEnded && currentCase && (
           <motion.div
-            className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
+            className={"flex h-full items-center gap-6"}
             onUpdate={handleUpdate}
             id={`spinner-tape-${seat}`}
             animate={controls}
-            style={{ x }}
+            style={{
+              ...(isVertical ? { y: animatedValue } : { x: animatedValue }),
+            }}
           >
             {isGoldenSpin
               ? generatedGoldenItems.map((item, index) => (

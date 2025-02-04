@@ -6,7 +6,7 @@ import CaseItem from "./case-item";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
   return (
-    <div className="relative flex h-16 w-96 gap-0.5 rounded-md border border-[#282B39] bg-gray-dark">
+    <div className="relative flex h-16 w-96 gap-0.5 rounded-md border border-[#282B39] bg-dark-main">
       {selector && <div className="selector" />}
       <div className="relative flex h-16 w-full items-center overflow-hidden">
         <div

@@ -5,15 +5,14 @@ import React from "react";
 import { twMerge } from "tailwind-merge";
 
 import DisplayUser from "@/components/display-user";
+import { Tabs } from "@/components/tabs";
 import { Icons } from "@/constants/icons";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import { useAppStore } from "@/features/app/store";
+import type { IUserLastRoundsResponse } from "@/features/plinko/types";
 import { settings } from "@/utils/settings";
 
 import { plinkoPayoutToClassName } from "../utils/plinko-payout-to-color";
-import { IUserLastRoundsResponse } from "@/features/plinko/types";
-
-import { Tabs } from "@/components/tabs";
-import { useAppStore } from "@/features/app/store";
 
 interface HistoryProps {
   data: IUserLastRoundsResponse;
