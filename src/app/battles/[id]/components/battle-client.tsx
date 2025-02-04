@@ -2,10 +2,9 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useMemo } from "react";
+import React, { useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { socket } from "@/config/socket";
 import { ERoomType } from "@/constants/rooms";
 // Types and constants
 import type { EBattleMode } from "@/features/battles/constants";
@@ -18,6 +17,7 @@ import { getBattleWithId } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import type { IBattleUser, ICase, ICaseBattle } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
 import type { APIResponse } from "@/types/api";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
@@ -94,19 +94,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return finalDrops;
   }, [battle]);
 
-  useEffect(() => {
-    socket.emit("join_room", {
-      roomType: ERoomType.BATTLE,
-      value: id,
-    });
-
-    return () => {
-      socket.emit("leave_room", {
-        roomType: ERoomType.BATTLE,
-        value: id,
-      });
-    };
-  }, [id]);
+  useSocketRoom(id, ERoomType.BATTLE);
 
   const calculateAmountWon = useCallback(
     (userId: string) => {
