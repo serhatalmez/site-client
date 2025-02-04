@@ -29,11 +29,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
 );
 
 export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
-  if (
-    battle.eosBlockId !== null &&
-    !battle.publicSeed &&
-    battle.state === "FINISHED"
-  ) {
+  if (battle.eosBlockId !== null && !battle.publicSeed) {
     return (
       <OverlayContainer>
         <span>Awaiting EOS block:</span>
@@ -41,13 +37,6 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
       </OverlayContainer>
     );
   }
-
-  // Show countdown state
-  // const showCountdown =
-  //   useRoundElapsedTime.timeUntilNextRound <=
-  //     useRoundElapsedTime.currentRoundDuration - 1000 &&
-  //   !isEnded &&
-  //   currentRound > 0;
 
   // if (showCountdown) {
   //   return (

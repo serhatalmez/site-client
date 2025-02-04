@@ -106,7 +106,7 @@ const Modal = memo(
               className={twMerge(
                 "inset-0 min-h-screen items-center w-full",
                 !fixed && "flex",
-                fixed && "pt-48",
+                fixed && "md:pt-48",
               )} // Removed backdrop-blur, increased opacity
               onClick={onClickOutsideFunction}
               initial="hidden"

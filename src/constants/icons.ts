@@ -1,3 +1,5 @@
+import { InfoIcon } from "lucide-react";
+
 import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
@@ -33,7 +35,6 @@ import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
 import handshake from "../assets/icons/handshake.svg";
 import high_risk from "../assets/icons/high_risk.svg";
-import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
@@ -111,7 +112,7 @@ const Icons = {
   Share: share,
   ArrowDown: arrow_down,
   Search: search,
-  Info: info,
+  Info: InfoIcon,
   Logo: logo,
   BattleNormal: battle_normal,
   BattleCursed: battle_cursed,

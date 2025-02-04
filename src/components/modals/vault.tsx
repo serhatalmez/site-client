@@ -97,7 +97,7 @@ const Vault = () => {
   return (
     <div className="fixed">
       <Modal
-        className="!min-h-0 !w-[400px] overflow-hidden"
+        className="!min-h-0 overflow-hidden md:!w-[400px]"
         isOpen={isOpen}
         onClose={closeModal}
         titleIcon={<Icons.Vault />}

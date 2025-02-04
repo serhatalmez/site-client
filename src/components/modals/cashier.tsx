@@ -61,31 +61,34 @@ const Cashier = () => {
 
       const currentCryptoMethods: CryptoMethod[] = [];
       for (const method of cryptoMethods) {
-        const name = method.name.split("_")[0];
-        const network = method.name.slice(name.length + 1);
+        if (method.metadata?.type === "CRYPTO") {
+          const name = method.name;
+          const network = method.metadata.network;
 
-        const existingMethod = currentCryptoMethods.find(
-          (cryptoMethod) => cryptoMethod.name === name,
-        );
+          const existingMethod = currentCryptoMethods.find(
+            (cryptoMethod) => cryptoMethod.name === name,
+          );
 
-        if (existingMethod) {
-          if (!method.disabledCashierMethods.includes("DEPOSIT")) {
-            existingMethod.disableDeposit = false;
+          if (existingMethod) {
+            if (!method.disabledCashierMethods.includes("DEPOSIT")) {
+              existingMethod.disableDeposit = false;
+            }
+
+            if (!method.disabledCashierMethods.includes("WITHDRAW")) {
+              existingMethod.disableWithdraw = false;
+            }
+
+            existingMethod.data.push({ network, method });
+          } else {
+            currentCryptoMethods.push({
+              name,
+              disableDeposit: method.disabledCashierMethods.includes("DEPOSIT"),
+              disableWithdraw:
+                method.disabledCashierMethods.includes("WITHDRAW"),
+              icon: method.icon,
+              data: [{ network, method }],
+            });
           }
-
-          if (!method.disabledCashierMethods.includes("WITHDRAW")) {
-            existingMethod.disableWithdraw = false;
-          }
-
-          existingMethod.data.push({ network, method });
-        } else {
-          currentCryptoMethods.push({
-            name,
-            disableDeposit: method.disabledCashierMethods.includes("DEPOSIT"),
-            disableWithdraw: method.disabledCashierMethods.includes("WITHDRAW"),
-            icon: method.icon,
-            data: [{ network, method }],
-          });
         }
       }
 
@@ -128,18 +131,10 @@ const Cashier = () => {
     }
   }, [wagered, wagerToWithdraw]);
 
-  const handleCryptoProvider = async (method: IWalletMethods) => {
-    const cryptoMethod: CryptoMethod = {
-      name: method.name.split("_")[0],
-      icon: method.icon,
-      disableDeposit: method.disabledCashierMethods.includes("DEPOSIT"),
-      disableWithdraw: method.disabledCashierMethods.includes("WITHDRAW"),
-      data: [{ network: method.name.split("_")[1], method }],
-    };
-
+  const handleCryptoProvider = async (method: CryptoMethod) => {
     cryptoModal.openModal({
       type: cashierModal.data?.type,
-      method: cryptoMethod,
+      method: method,
     });
   };
 
@@ -297,20 +292,20 @@ const Cashier = () => {
               <div className="flex flex-col gap-3 pt-2">
                 <span className="font-medium text-foreground">Crypto</span>
                 <div className="grid grid-cols-3 gap-4">
-                  {methods.map((method) => {
-                    if (method.providerKey === "CRYPTO") {
-                      return (
-                        <ProviderCard
-                          key={method.id}
-                          logo={method.icon}
-                          name={method.name}
-                          disabled={method.disabledCashierMethods.includes(
-                            cashierModal.data?.type,
-                          )}
-                          onClick={() => handleCryptoProvider(method)}
-                        />
-                      );
-                    }
+                  {cryptoMethods.map((method) => {
+                    return (
+                      <ProviderCard
+                        key={method.name}
+                        logo={method.icon}
+                        name={method.name}
+                        disabled={
+                          cashierModal.data?.type === "DEPOSIT"
+                            ? method.disableDeposit
+                            : method.disableWithdraw
+                        }
+                        onClick={() => handleCryptoProvider(method)}
+                      />
+                    );
                   })}
                 </div>
               </div>

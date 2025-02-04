@@ -12,7 +12,6 @@ import type {
 } from "@/features/battles/types";
 
 import { GameOverlay } from "./game-overlay";
-import { SpinnerSeparator } from "./game-seperator";
 import { SpinnerGrid } from "./spinner-grid";
 
 type GameProps = {
@@ -59,15 +58,13 @@ export const Game: React.FC<GameProps> = ({
   return (
     <div
       className={twMerge(
-        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded-md`,
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded`,
       )}
     >
       {battle.state === "FINISHED" && (
-        <div className="absolute left-0 top-0 z-50 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
-          <Button className="px-4" onClick={createSameBattle}>
-            Create Same Battle
-          </Button>
-        </div>
+        <Button className="px-4" onClick={createSameBattle}>
+          Create Same Battle
+        </Button>
       )}
 
       {/* {tieBreaker && (
@@ -83,8 +80,6 @@ export const Game: React.FC<GameProps> = ({
       </div>
 
       <GameOverlay battle={battle} />
-
-      <SpinnerSeparator slots={slots} mode={battle.mode} />
     </div>
   );
 };
