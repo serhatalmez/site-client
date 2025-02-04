@@ -78,11 +78,11 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           )}
         >
           <div className="flex flex-col items-center text-sm">
-            <div className="flex items-center gap-1 font-semibold text-gold-main">
+            <span className="text-xs text-white/50">Battle Cost</span>
+            <div className="flex items-center gap-1 text-sm font-medium text-gold-main">
               <Icons.Coin />
               {battle?.joinCost}
             </div>
-            <span className="text-white">Join Cost</span>
           </div>
 
           <Cases
