@@ -1,4 +1,5 @@
 "use client";
+import { Check, Copy } from "lucide-react";
 import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -33,6 +34,7 @@ interface IGameInfo {
 const InfoCardModal = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.INFO_MODAL);
   const [gameInfo, setGameInfo] = React.useState<IGameInfo | null>(null);
+  const [copiedField, setCopiedField] = React.useState<string | null>(null);
   useEffect(() => {
     if (data) {
       if (data.type) {
@@ -40,7 +42,31 @@ const InfoCardModal = () => {
       }
     }
   }, [data]);
+  const handleCopy = async (text: string, field: string) => {
+    if (!text) return;
+    await navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
+  const CopyableField = ({ text, label }: { text: string; label: string }) => (
+    <div className="group flex items-center justify-between gap-2">
+      <p className="break-all text-sm text-foreground">
+        {text || "Not available"}
+      </p>
+      <button
+        onClick={() => handleCopy(text, label)}
+        className="text-gray-t flex items-center justify-center rounded p-1 hover:text-white-b"
+        disabled={!text}
+      >
+        {copiedField === label ? (
+          <Check className="size-4" />
+        ) : (
+          <Copy className="size-4" />
+        )}
+      </button>
+    </div>
+  );
   return (
     <Modal
       isOpen={isOpen}
@@ -226,6 +252,63 @@ const InfoCardModal = () => {
                 ))}
               </div>
             </div>
+            {data?.data && (data.data.serverSeed || data.data.eosBlockId) && (
+              <div className="flex flex-col gap-4">
+                <Label className=" text-bold text-lg font-semibold text-white ">
+                  Provably Fair
+                </Label>
+                <p className="text-sm leading-relaxed text-foreground">
+                  The following information is regarding the current game as of
+                  opening of this menu, please refresh the page to get the
+                  latest information.
+                </p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="rounded bg-gray-secondary p-4 shadow-gray">
+                    <Label className="text-white">
+                      {data.data.game || "Game"} ID
+                    </Label>
+                    <CopyableField text={data.data.id || ""} label="gameId" />
+                  </div>
+
+                  <div className="rounded bg-gray-secondary p-4 shadow-gray">
+                    <Label className="text-white">EOS Block ID</Label>
+                    <CopyableField
+                      text={
+                        data.data.eosBlockId?.toString() ||
+                        "Waiting for game to start"
+                      }
+                      label="eosBlockId"
+                    />
+                  </div>
+                </div>
+
+                <div className="rounded bg-gray-secondary p-4 shadow-gray">
+                  <div className="space-y-2">
+                    <div className="group">
+                      <Label className="text-white">Server Seed</Label>
+                      <CopyableField
+                        text={
+                          data.data.serverSeed || "Waiting for game to start"
+                        }
+                        label="serverSeed"
+                      />
+                    </div>
+
+                    {data.data.showPbSeed && (
+                      <div className="group">
+                        <Label className="text-white">Public Seed</Label>
+                        <CopyableField
+                          text={
+                            data.data.publicSeed || "Waiting for game to start"
+                          }
+                          label="publicSeed"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

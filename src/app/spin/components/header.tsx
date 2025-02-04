@@ -138,28 +138,22 @@ const Header = () => {
         <VolumeSlider className="relative w-max" buttonSize="size-10" />
         <div className="flex items-center justify-center gap-2">
           <Button
-            size="icon"
-            variant="ghost"
-            className="  z-50 text-[10px] font-light tracking-widest"
-            onClick={() =>
-              openProvablyFairModal({
-                id: round.id,
-                game: "Spin",
-                serverSeed: round.provablyFair.serverSeed,
-                publicSeed: round.provablyFair.publicSeed,
-                eosBlockId: round.provablyFair.eosBlockId,
-                showPbSeed: false,
-                showCreationTime: false,
-              })
-            }
-          >
-            {" "}
-            Provably fair
-          </Button>
-          <Button
             variant="secondary"
             size="icon"
-            onClick={() => openInfoModal({ type: "ROULETTE" })}
+            onClick={() =>
+              openInfoModal({
+                type: "ROULETTE",
+                data: {
+                  id: round.id,
+                  game: "Spin",
+                  serverSeed: round.provablyFair.serverSeed,
+                  publicSeed: round.provablyFair.publicSeed,
+                  eosBlockId: round.provablyFair.eosBlockId,
+                  showPbSeed: false,
+                  showCreationTime: false,
+                },
+              })
+            }
           >
             <Icons.Info />
           </Button>
