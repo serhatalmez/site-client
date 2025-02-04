@@ -6,7 +6,6 @@ import React, { useEffect, useState } from "react";
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
-import { Icons } from "@/constants/icons";
 import { getRouletteHistory } from "@/features/roulette/domains";
 
 interface IProvablyFair {
@@ -67,55 +66,47 @@ const ProbablyFair: React.FC = () => {
   const currentVerifier = verifiers[currentVerifierIndex];
 
   return (
-    <div className="relative flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col gap-2 text-white lg:gap-4">
-        <div className="flex items-center gap-2 text-white">
-          <span className="text-xl text-gold-main">
-            <Icons.ProbFair />
-          </span>
-          <span className="text-lg">Provably Fair</span>
-        </div>
-        <div className="h-px w-full bg-gray-secondary" />
-        <div className="relative grid w-full grid-flow-row grid-cols-3 gap-2 rounded-md border border-gray-secondary bg-dark-secondary text-white lg:flex lg:w-fit lg:gap-2 lg:p-1">
-          {verifiers.map((verifier, index) => (
-            <Button
-              variant={currentVerifierIndex === index ? "default" : "ghost"}
-              size={"sm"}
-              key={index}
-              onClick={() => setCurrentVerifierIndex(index)}
-            >
-              {verifier.title}
-            </Button>
-          ))}
-        </div>
-        <div className="flex w-full flex-col gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-6">
-          <div className="flex min-h-[70vh] flex-col gap-4 lg:flex-row">
-            <div
-              className="h-1/2 w-full text-white/50 lg:h-full lg:w-1/2"
-              dangerouslySetInnerHTML={createMarkup(
-                currentVerifier.description,
-              )}
-            />
-            <div
-              className="iframe-container h-1/2 w-full lg:h-[70vh] lg:w-1/2"
-              dangerouslySetInnerHTML={createMarkup(currentVerifier.iframe)}
-            />
-          </div>
-          <DataTable
-            data={data}
-            columns={columns}
-            pageSize={pageSize}
-            isLoading={loading}
-            pageSizeOptions={[5, 10, 15, 20]}
-            totalItems={totalItems}
-            currentPage={page}
-            onCurrentPageChange={setPage}
-            onPageSizeChange={setPageSize}
-            onSortingChange={() => {}}
+    <div className="main-padding flex w-full flex-col gap-6">
+      <div className="flex items-center text-white">
+        <span className="text-2xl font-bold">Provably Fair</span>
+      </div>
+      <div className="relative grid w-full grid-flow-row grid-cols-3 gap-3 rounded bg-dark-secondary text-white shadow-dark-secondary-box lg:flex lg:w-fit lg:gap-2 lg:p-1">
+        {verifiers.map((verifier, index) => (
+          <Button
+            variant={currentVerifierIndex === index ? "default" : "ghost"}
+            size={"sm"}
+            key={index}
+            onClick={() => setCurrentVerifierIndex(index)}
+          >
+            {verifier.title}
+          </Button>
+        ))}
+      </div>
+      <div className="flex w-full flex-col gap-4 rounded bg-dark-secondary p-6 shadow-dark-secondary-box">
+        <div className="flex min-h-[70vh] flex-col gap-4 lg:flex-row">
+          <div
+            className="h-1/2 w-full text-foreground lg:h-full lg:w-1/2"
+            dangerouslySetInnerHTML={createMarkup(currentVerifier.description)}
+          />
+          <div
+            className="iframe-container h-1/2 w-full lg:h-[70vh] lg:w-1/2"
+            dangerouslySetInnerHTML={createMarkup(currentVerifier.iframe)}
           />
         </div>
-        <div className="flex min-h-[50vh] w-full flex-col gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-6 lg:flex-row"></div>
       </div>
+
+      <DataTable
+        data={data}
+        columns={columns}
+        pageSize={pageSize}
+        isLoading={loading}
+        pageSizeOptions={[5, 10, 15, 20]}
+        totalItems={totalItems}
+        currentPage={page}
+        onCurrentPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        onSortingChange={() => {}}
+      />
     </div>
   );
 };

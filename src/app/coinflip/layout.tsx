@@ -2,6 +2,7 @@
 
 import { CoinflipCreate } from "@/components/modals/coinflip-create";
 import { CoinflipContextProvider } from "@/contexts/CoinflipContext";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
 
 import { ProvablyFairModal } from "../../components/modals/provably-fair-modal";
 
@@ -10,6 +11,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  useSocketRoom("coinflip");
+
   return (
     <CoinflipContextProvider>
       <CoinflipCreate />

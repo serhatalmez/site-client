@@ -9,7 +9,7 @@ interface IChatEmojiProps {
 
 const ChatEmoji = ({ insertEmoji }: IChatEmojiProps) => {
   return (
-    <div className="bottom-16 flex w-full flex-wrap items-center justify-center gap-2 rounded-md border border-gray-b bg-gray-secondary p-[2px] backdrop-blur-sm">
+    <div className="flex w-full flex-wrap items-center justify-start gap-5 rounded bg-gray-secondary p-3 shadow-gray">
       {emojis.map((emoji, index) => (
         <Image
           src={`https://cdn.csgold.bet/assets/img/app/sidebar/chat/emojis/${emoji.path}`}
@@ -17,8 +17,8 @@ const ChatEmoji = ({ insertEmoji }: IChatEmojiProps) => {
           className="cursor-pointer duration-300 ease-in-out hover:rotate-6 hover:scale-110"
           onClick={() => insertEmoji(emoji)}
           alt=""
-          width={24}
-          height={24}
+          width={23}
+          height={23}
         />
       ))}
     </div>

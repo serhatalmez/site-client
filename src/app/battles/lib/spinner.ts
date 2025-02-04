@@ -25,7 +25,7 @@ const CONSTANTS = {
 
 interface GenerateItemsConfig {
   seed: string;
-  winningItem: ICaseSkin;
+  winningItem?: ICaseSkin | null;
   currentCase: ICase;
   isGoldenSpinEnabled?: boolean;
 }
@@ -69,6 +69,8 @@ const generateItems = ({
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.WINNING_TILE) {
+      if (!winningItem) return currentCase.skins[0];
+
       if (isGoldenSpinEnabled && currentCase.price) {
         return winningItem.price >= currentCase.price! * 3
           ? GOLD_DUMMY_ITEM
@@ -124,6 +126,8 @@ const generateGoldenItems = ({
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile
     if (index === CONSTANTS.WINNING_TILE) {
+      if (!winningItem) return goldenItems[0];
+
       return winningItem;
     }
 

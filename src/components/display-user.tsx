@@ -22,6 +22,7 @@ const DisplayUser = ({
   noLevel,
   levelSize,
   type,
+  usernameType,
   avatarSize,
   avatarRounded,
   onClick,
@@ -34,6 +35,7 @@ const DisplayUser = ({
   noLevel?: boolean;
   levelSize?: "sm" | "sidebar";
   type?: "vertical" | "horizontal";
+  usernameType?: "col" | "row";
   avatarSize?: number;
   avatarRounded?: string;
   onClick?: () => void;
@@ -75,6 +77,7 @@ const DisplayUser = ({
               "flex items-center min-w-0 gap-2 text-xs",
               type === "vertical" && "mt-3",
               truncateAt && `max-w-[${truncateAt}px]`,
+              usernameType === "col" && "flex-col gap-1 mt-0",
             )}
           >
             <span
