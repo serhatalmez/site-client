@@ -14,11 +14,9 @@ import {
 } from "@/contexts/RouletteContext/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
-import type {
-  IRouletteRoundResponse,
-  IRoundPreparation,
-} from "@/features/roulette/types";
+import type { IRouletteRoundResponse } from "@/features/roulette/types";
 import { useSocket } from "@/hooks/useSocket";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
 
 const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
@@ -105,25 +103,6 @@ const RouletteContextProvider = ({
     [getServerTime],
   );
 
-  const handleRoundPreparation = ({
-    startingAt,
-    roundId,
-  }: IRoundPreparation) => {
-    setStartingAt(startingAt * 1000);
-
-    setRound((prev) => ({
-      ...prev,
-      id: roundId,
-      state: ERouletteStates.PREPARATION,
-      result: null,
-      bets: {
-        [ERouletteColors.RED]: {},
-        [ERouletteColors.BLACK]: {},
-        [ERouletteColors.GOLD]: {},
-      },
-    }));
-  };
-
   const handlePushBet = (bet: IRouletteBet) => {
     setRound((prev) => ({
       ...prev,
@@ -136,30 +115,47 @@ const RouletteContextProvider = ({
       },
     }));
   };
-
-  const handleEndRound = ({
-    roundId,
-    last10Rolls,
-    wobble,
-    counts,
-  }: IRouletteRoundResponse) => {
-    setRound((prev) => ({
-      ...prev,
-      id: roundId,
-      wobble,
-      state: ERouletteStates.SPINNING,
-      result: last10Rolls[0],
-    }));
-
-    setTimeout(() => {
-      setHistory(last10Rolls);
-      setCounts(counts);
+  const handleUpdateRound = (update: IRouletteRoundResponse) => {
+    if (update.startingAt) {
+      setStartingAt(update.startingAt * 1000);
 
       setRound((prev) => ({
         ...prev,
-        state: ERouletteStates.FINISHED,
+        id: update.roundId,
+        state: ERouletteStates.PREPARATION,
+        result: null,
+        bets: {
+          [ERouletteColors.RED]: {},
+          [ERouletteColors.BLACK]: {},
+          [ERouletteColors.GOLD]: {},
+        },
       }));
-    }, 8000);
+      return;
+    }
+
+    if (update.last10Rolls?.length && update.wobble !== undefined) {
+      setRound((prev) => ({
+        ...prev,
+        id: update.roundId,
+        wobble: update.wobble,
+        state: ERouletteStates.SPINNING,
+        result: update.last10Rolls[0],
+      }));
+
+      const spinTimeout = setTimeout(() => {
+        setHistory(update.last10Rolls);
+        if (update.counts) {
+          setCounts(update.counts);
+        }
+
+        setRound((prev) => ({
+          ...prev,
+          state: ERouletteStates.FINISHED,
+        }));
+      }, 8000);
+
+      return () => clearTimeout(spinTimeout);
+    }
   };
 
   const handleProvablyFair = ({
@@ -180,14 +176,11 @@ const RouletteContextProvider = ({
     });
   };
 
+  useSocketRoom("roulette");
+
   useSocket({
     event: "game:roulette:lastRoundInfo",
     handler: handleLastRoundInfo,
-  });
-
-  useSocket({
-    event: "game:roulette:preparation",
-    handler: handleRoundPreparation,
   });
 
   useSocket({
@@ -196,12 +189,12 @@ const RouletteContextProvider = ({
   });
 
   useSocket({
-    event: "game:roulette:endRound",
-    handler: handleEndRound,
+    emit: "game:roulette:getLastRoundInfo",
   });
 
   useSocket({
-    emit: "game:roulette:getLastRoundInfo",
+    event: "game:roulette:update",
+    handler: handleUpdateRound,
   });
 
   useSocket({

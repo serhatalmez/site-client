@@ -2,6 +2,7 @@ import type { LevelInfo } from "@/types/level";
 
 interface IRouletteRoundResponse {
   timestamp: number;
+  startingAt: number;
   roundId: number;
   isFinished: boolean;
   last10Rolls: number[];
