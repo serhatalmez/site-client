@@ -6,9 +6,7 @@ import { PlinkoContextProvider } from "@/contexts/PlinkoContext/PlinkoContext";
 const Plinko = () => {
   return (
     <PlinkoContextProvider>
-      <div className="flex w-full items-center justify-center gap-4">
-        <Game />
-      </div>
+      <Game />
     </PlinkoContextProvider>
   );
 };

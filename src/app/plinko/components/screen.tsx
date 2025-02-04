@@ -1,7 +1,6 @@
 import Matter from "matter-js";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Bets } from "@/app/plinko/components/bets";
@@ -19,8 +18,6 @@ import type { IBetResponse } from "@/features/plinko/types";
 import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
-import { History } from "./history";
-
 const ratio = 1.5;
 
 const pegSpacing = ratio * 40;
@@ -35,28 +32,24 @@ const maxRows = 16;
 
 const Screen = () => {
   const plinkoInfoModal = useModal(EModalType.INFO_MODAL);
-  const { playSound, fontFamily, isSiteLoading, tabsState, setTabsState } =
-    useAppStore(
-      useShallow((state) => ({
-        fontFamily: state.fontFamily,
-        playSound: state.playSound,
-        isSiteLoading: state.isSiteLoading,
-        tabsState: state.tabsState,
-        setTabsState: state.setTabsState,
-      })),
-    );
+  const { playSound, fontFamily } = useAppStore(
+    useShallow((state) => ({
+      fontFamily: state.fontFamily,
+      playSound: state.playSound,
+    })),
+  );
 
   const {
     placeBet,
     bet,
     rows,
     mode,
-    userHistory,
     updateUserHistory,
     updateHistory,
     socialBallRound,
     socialBalls,
   } = usePlinkoContext();
+
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const parentRef = useRef<HTMLDivElement | null>(null);
   const [engine] = useState<Matter.Engine>(Matter.Engine.create());
@@ -64,9 +57,6 @@ const Screen = () => {
   const [maxWidth, setMaxWidth] = useState(0);
   const renderRef = useRef<Matter.Render | null>(null);
   const previousBetRef = useRef<IBetResponse | null>(null);
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
-  );
 
   useEffect(() => {
     const width = window.innerWidth;
@@ -195,7 +185,7 @@ const Screen = () => {
         renderRef.current.textures = {};
       }
     };
-  }, [engine, rows, payouts, maxWidth, fontFamily, isSiteLoading]);
+  }, [engine, rows, payouts, maxWidth, fontFamily]);
 
   useEffect(() => {
     const modeMultipliers = multipliers[mode][rows];
@@ -254,88 +244,57 @@ const Screen = () => {
   }, [socialBallRound, socialBalls]);
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center gap-8">
-      <div className="relative flex size-full w-full justify-start gap-4">
-        <div
-          className={twMerge(
-            "relative flex h-full w-full flex-col items-center justify-center transition-all duration-200 gap-4 rounded shadow-dark-secondary-box bg-dark-secondary",
-            tabsState.plinkoHistory && !isMobile && "w-2/3",
-          )}
-        >
-          {settings.eventMode === "xmas" && (
-            <>
-              <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none z-50"
-                />
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none z-50"
-                />
-              </div>
-              <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
-                  alt="snow"
-                  width={70}
-                  height={50}
-                  className="pointer-events-none z-50"
-                />
-              </div>
-            </>
-          )}
-          <div className="absolute left-4 top-4 flex items-center gap-1.5">
-            <div className="relative">
-              <VolumeSlider
-                buttonSize="size-10"
-                className="relative left-0 top-0"
+    <div className="relative flex w-full flex-col-reverse justify-center gap-3 md:flex-row">
+      <Bets placeBet={placeBet} />
+
+      <div className="relative flex size-full flex-col items-center  justify-center gap-4 rounded bg-dark-secondary py-4 shadow-dark-secondary-box">
+        {settings.eventMode === "xmas" && (
+          <>
+            <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
+                alt="snow"
+                width={70}
+                height={50}
+                className="pointer-events-none z-50"
+              />
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
+                alt="snow"
+                width={70}
+                height={50}
+                className="pointer-events-none z-50"
               />
             </div>
-            <Button
-              variant="secondary"
-              size="icon"
-              onClick={() => plinkoInfoModal.openModal({ type: "PLINKO" })}
-            >
-              <Icons.Info />
-            </Button>
-          </div>
-
-          <div
-            className={twMerge(
-              "absolute -right-3 top-1/2 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-b bg-gray-secondary text-white transition-all duration-200 max-[1200px]:hidden",
-              tabsState.plinkoHistory ? "-right-3" : "-right-4 rotate-180",
-            )}
-            onClick={() => {
-              setTabsState("plinkoHistory", !tabsState.plinkoHistory);
-            }}
-          >
-            <Icons.Collapse />
-          </div>
-
-          <div ref={sceneRef} />
-        </div>
-        {!isMobile && (
-          <div
-            className={twMerge(
-              " flex max-h-full rounded overflow-hidden shadow-dark-secondary-box bg-dark-secondary transition-all duration-200 max-[1200px]:hidden",
-              tabsState.plinkoHistory
-                ? "w-1/4 border border-gray-b p-2"
-                : "w-0 border-transparent",
-              isSiteLoading && "animate-pulse !bg-skeleton-gray",
-            )}
-          >
-            {!isSiteLoading && <History data={userHistory} />}
-          </div>
+            <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
+                alt="snow"
+                width={70}
+                height={50}
+                className="pointer-events-none z-50"
+              />
+            </div>
+          </>
         )}
+        <div className="absolute left-4 top-4 flex w-full items-center gap-1.5">
+          <div className="relative">
+            <VolumeSlider
+              buttonSize="size-10"
+              className="relative left-0 top-0"
+            />
+          </div>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => plinkoInfoModal.openModal({ type: "PLINKO" })}
+          >
+            <Icons.Info />
+          </Button>
+        </div>
+
+        <div ref={sceneRef} />
       </div>
-      <Bets placeBet={placeBet} />
     </div>
   );
 };

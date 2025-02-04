@@ -65,7 +65,7 @@ const BetInput = ({
         className && className,
       )}
     >
-      {type !== "no-label" && (
+      {(type !== "no-label" && (
         <div className="flex w-full">
           <div className="flex items-center whitespace-nowrap pl-4 pr-6 text-sm text-foreground">
             Play Amount
@@ -85,6 +85,21 @@ const BetInput = ({
               ref={inputRef}
             />
           </div>
+        </div>
+      )) || (
+        <div className="flex w-full items-center gap-2 pl-4">
+          <Icons.Coin size="size-8" />
+          <input
+            type="number"
+            className={twMerge(
+              "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
+              inputClassName && inputClassName,
+            )}
+            onChange={handleInput}
+            placeholder="10.00"
+            value={betAmount > 0 ? betAmount : ""}
+            ref={inputRef}
+          />
         </div>
       )}
       <div className="flex items-center gap-2 max-md:pr-px">
@@ -255,7 +270,7 @@ const BetInput = ({
             >
               <span>x2</span>
             </Button>
-            <Button
+            {/* <Button
               variant="secondary"
               className="h-9 w-12 max-md:w-12 max-md:px-0"
               onClick={() => {
@@ -264,7 +279,7 @@ const BetInput = ({
               }}
             >
               <span>Max</span>
-            </Button>
+            </Button> */}
           </>
         )}
       </div>
