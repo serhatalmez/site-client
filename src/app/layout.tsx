@@ -16,8 +16,6 @@ import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
-import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
 import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
@@ -111,41 +109,39 @@ export default function RootLayout({
             <RewardContextProvider>
               <WalletContextProvider>
                 <VaultContextProvider>
-                  <LeaderboardContextProvider>
-                    <body
-                      className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
-                      data-mode="dark"
-                    >
-                      <SiteLoader />
-                      {/* <MaintenancePage /> */}
-                      <div className="max-w-screen flex">
-                        <Vault />
-                        <AppSidebar />
-                        <Visitor />
-                        <CrispWithNoSSR />
+                  <body
+                    className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
+                    data-mode="dark"
+                  >
+                    <SiteLoader />
+                    {/* <MaintenancePage /> */}
+                    <div className="flex max-w-screen">
+                      <Vault />
+                      <AppSidebar />
+                      <Visitor />
+                      <CrispWithNoSSR />
 
-                        <main className="relative flex size-full h-screen flex-col overflow-hidden">
-                          <Suspense
-                            fallback={
-                              <div className="flex size-full animate-spin items-center justify-center">
-                                <Loader2 className="size-12 text-gold-main" />
-                              </div>
-                            }
-                          >
-                            <PageWrapper>{children}</PageWrapper>
-                          </Suspense>
+                      <main className="relative flex flex-col h-screen overflow-hidden size-full">
+                        <Suspense
+                          fallback={
+                            <div className="flex items-center justify-center size-full animate-spin">
+                              <Loader2 className="size-12 text-gold-main" />
+                            </div>
+                          }
+                        >
+                          <PageWrapper>{children}</PageWrapper>
+                        </Suspense>
 
-                          <Toaster />
-                        </main>
-                        <ChatContextProvider>
-                          <RainContextProvider>
-                            <ChatTipModal />
-                            <AppChat />
-                          </RainContextProvider>
-                        </ChatContextProvider>
-                      </div>
-                    </body>
-                  </LeaderboardContextProvider>
+                        <Toaster />
+                      </main>
+                      {/* <ChatContextProvider> */}
+                      <RainContextProvider>
+                        <ChatTipModal />
+                        <AppChat />
+                      </RainContextProvider>
+                      {/* </ChatContextProvider> */}
+                    </div>
+                  </body>
                 </VaultContextProvider>
               </WalletContextProvider>
             </RewardContextProvider>

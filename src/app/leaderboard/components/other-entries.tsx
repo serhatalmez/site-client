@@ -15,6 +15,7 @@ import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 
 const LoadingWrapper = ({
   loading,
@@ -58,14 +59,14 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
-  const { loading } = useLeaderboardContext();
+  const { loading } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
   return (
     <LoadingWrapper loading={loading}>
       <div className="flex h-12 w-full justify-between rounded-md bg-gray-secondary p-2 px-3 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02] lg:gap-3 lg:px-4">
-        <div className="flex max-w-36 shrink-0 items-center gap-2 lg:max-w-full lg:gap-6">
-          <div className="text-center text-sm text-white lg:w-6">{rank}</div>
+        <div className="flex items-center gap-2 max-w-36 shrink-0 lg:max-w-full lg:gap-6">
+          <div className="text-sm text-center text-white lg:w-6">{rank}</div>
           <DisplayUser
             user={{
               avatar,
@@ -92,9 +93,9 @@ const LeaderboardEntryComponent = ({
               <span className="text-xs leading-tight text-white/50">
                 {isRaffle ? "Snowballs" : "Points"}
               </span>
-              <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+              <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                <span className="text-xs font-bold leading-tight uppercase text-gold-main">
                   {wagered >= 1_000_000
                     ? (wagered / 1_000_000).toFixed(2) + "M"
                     : wagered >= 1_000
@@ -106,8 +107,8 @@ const LeaderboardEntryComponent = ({
           </div>
 
           {/* Prize Section */}
-          <div className="flex w-fit items-center gap-2">
-            <div className="flex items-center justify-end gap-1 px-2 py-1 text-right text-sm font-semibold text-gold-main lg:w-32">
+          <div className="flex items-center gap-2 w-fit">
+            <div className="flex items-center justify-end gap-1 px-2 py-1 text-sm font-semibold text-right text-gold-main lg:w-32">
               <Icons.Coin className="size-3.5" />
               <span className="text-gold-main">
                 {prize >= 1_000_000
@@ -126,7 +127,7 @@ const LeaderboardEntryComponent = ({
 };
 
 const OtherEntriesNormal = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
   const { isMobile } = useAppStore(
     useShallow((state) => ({ isMobile: state.isMobile })),
   );
@@ -183,7 +184,7 @@ const OtherEntriesNormal = () => {
 };
 
 const OtherEntriesRaffle = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
 
   const entries = leaderboard?.entries as LeaderboardRaffleEntry[];
 
@@ -224,7 +225,7 @@ const OtherEntriesRaffle = () => {
 };
 
 const OtherEntries = () => {
-  const { isRaffle } = useLeaderboardContext();
+  const { isRaffle } = useLeaderboardStore();
   return isRaffle ? <OtherEntriesRaffle /> : <OtherEntriesNormal />;
 };
 

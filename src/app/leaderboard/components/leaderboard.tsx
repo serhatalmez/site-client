@@ -1,3 +1,4 @@
+"use client";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
@@ -10,48 +11,112 @@ import { Modal } from "@/components//modal";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
+// import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import LeaderboardTimer from "./leaderboard-timer";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import {
+  getLastRaffleBoard,
+  getLeaderboard,
+  getTicketInfo,
+} from "@/features/leaderboard/domain";
+import { TicketInfo } from "@/contexts/LeaderBoardContext/types";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 const LeaderBoard = () => {
-  const {
-    leaderboard,
-    fetchRegularLeaderboard,
-    fetchRaffleBoard,
-    fetchTicketInfo,
-    isTicketScreen,
-    toggleTicketScreen,
-    ticketInfo,
-    leaderboardEndDate,
-    raffleEndDate,
-    isRaffle,
-  } = useLeaderboardContext();
+  // const {
+  //   leaderboard,
+  //   fetchRegularLeaderboard,
+  //   fetchRaffleBoard,
+  //   fetchTicketInfo,
+  //   isTicketScreen,
+  //   toggleTicketScreen,
+  //   ticketInfo,
+  //   leaderboardEndDate,
+  //   raffleEndDate,
+  //   isRaffle,
+  // } = useLeaderboardContext();
+  const { leaderboard, isRaffle, loading } = useLeaderboardStore();
+  const [ticketInfo, setTicketInfo] = useState<TicketInfo | null>(null);
+  const [leaderboardEndDate, setLeaderboardEndDate] = useState("");
+  const [isTicketScreen, setIsTicketScreen] = useState(false);
+  const [raffleEndDate, setRaffleEndDate] = useState("");
+
+  // const fetchRegularLeaderboard = async () => {
+  //   useLeaderboardStore.setState({ loading: true });
+
+  //   try {
+  //     const response = await getLeaderboard();
+
+  //     if (response.success) {
+  //       useLeaderboardStore.setState({ leaderboard: response.data });
+  //       setLeaderboardEndDate(response.data.endDate);
+  //     } else {
+  //       useLeaderboardStore.setState({ leaderboard: null });
+  //     }
+  //   } finally {
+  //     useLeaderboardStore.setState({ loading: false, isRaffle: false });
+  //   }
+  // };
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
+  const { data: regularLeaderboard, refetch: refetchRegular } = useQuery({
+    queryKey: ["GET_LEADERBOARD"],
+    queryFn: getLeaderboard,
+    enabled: false,
+  });
+
+  const { data: raffleBoard, refetch: refetchRaffle } = useQuery({
+    queryKey: ["GET_LAST_RAFFLE_BOARD"],
+    queryFn: getLastRaffleBoard,
+    enabled: isTicketScreen,
+  });
+
   useEffect(() => {
-    fetchRegularLeaderboard();
-    fetchTicketInfo();
-  }, []);
+    if (!regularLeaderboard) return;
+    useLeaderboardStore.setState({
+      leaderboard: regularLeaderboard.data,
+      loading: false,
+    });
+    setLeaderboardEndDate(regularLeaderboard.data.endDate);
+  }, [regularLeaderboard]);
+
+  const { data: ticketInfoData, refetch: refetchTicketInfo } = useQuery({
+    queryKey: ["GET_TICKET_INFO"],
+    queryFn: getTicketInfo,
+    enabled: false,
+  });
+
+  useEffect(() => {
+    if (isTicketScreen) {
+      refetchRaffle();
+      refetchTicketInfo();
+    } else {
+      refetchRegular();
+    }
+  }, [isTicketScreen]);
+
+  useEffect(() => {
+    if (!ticketInfoData) return;
+    setTicketInfo(ticketInfoData.data as TicketInfo);
+    setRaffleEndDate(ticketInfoData.data.endDate);
+  }, [ticketInfoData]);
 
   const handleShowTicketInfo = () => {
     setShowTicketInfo(true);
-    fetchTicketInfo();
   };
 
-  const handleToggleTicketScreen = () => {
-    toggleTicketScreen();
-    setShowTicketInfo(false);
+  const toggleTicketScreen = () => {
+    setIsTicketScreen((prev) => !prev);
   };
 
   const handleViewLastRaffle = () => {
-    fetchRaffleBoard();
-
-    if (isTicketScreen) toggleTicketScreen();
+    // fetchRaffleBoard();
+    // if (isTicketScreen) toggleTicketScreen();
   };
 
   const { isMobile, me } = useAppStore(
@@ -65,8 +130,8 @@ const LeaderBoard = () => {
   const raffleRulesModal = useModal(EModalType.INFO_MODAL);
 
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col pb-2">
+    <div className="flex justify-center w-full">
+      <div className="flex flex-col w-full pb-2 main-padding">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -83,7 +148,7 @@ const LeaderBoard = () => {
               </div>
               {isRaffle && (
                 <Button
-                  onClick={fetchRegularLeaderboard}
+                  // onClick={fetchRegularLeaderboard}
                   variant={"secondary"}
                   className="h-8"
                 >
@@ -97,7 +162,7 @@ const LeaderBoard = () => {
               <div className="flex items-center gap-2 rounded">
                 <Switch
                   checked={isTicketScreen}
-                  onCheckedChange={handleToggleTicketScreen}
+                  onCheckedChange={toggleTicketScreen}
                   className="data-[state=checked]:bg-gold-main data-[state=unchecked]:bg-gray-b"
                 />
                 <span className="text-sm text-white/50">
@@ -162,7 +227,7 @@ const LeaderBoard = () => {
                 className="mx-auto"
               />
 
-              <div className="mt- flex flex-col items-center gap-4">
+              <div className="flex flex-col items-center gap-4 mt-">
                 <div className="relative inline-block">
                   <Button
                     onClick={handleShowTicketInfo}
@@ -171,7 +236,7 @@ const LeaderBoard = () => {
                   >
                     Raffle Info
                   </Button>
-                  <div className="absolute -right-4 -top-3 z-10"></div>
+                  <div className="absolute z-10 -right-4 -top-3"></div>
                 </div>
                 <LeaderboardTimer endDate={raffleEndDate} variant="boxed" />
               </div>
@@ -182,10 +247,10 @@ const LeaderBoard = () => {
                 title="Snowballs Info"
                 className="border border-gray-secondary bg-dark-secondary"
               >
-                <div className="space-y-4 p-4">
+                <div className="p-4 space-y-4">
                   {ticketInfo ? (
                     <>
-                      <div className="border-b border-gray-b pb-4">
+                      <div className="pb-4 border-b border-gray-b">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Snowballs Claimed
@@ -195,7 +260,7 @@ const LeaderBoard = () => {
                           </p>
                         </div>
                       </div>
-                      <div className="border-b border-gray-b pb-4">
+                      <div className="pb-4 border-b border-gray-b">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Amount Wagered

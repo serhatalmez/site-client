@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import LeaderBoardClient from "./components/leaderboard-client";
+import { LeaderBoard } from "./components/leaderboard";
 
 export const metadata: Metadata = {
   title: "Leaderboard | Compete for Weekly Prizes | CSGOLD",
@@ -37,5 +37,5 @@ export const metadata: Metadata = {
 };
 
 export default function LeaderBoardPage() {
-  return <LeaderBoardClient />;
+  return <LeaderBoard />;
 }

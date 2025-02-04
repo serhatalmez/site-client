@@ -10,6 +10,7 @@ import type {
 import { EModalType } from "@/contexts/ModalContext";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 const LoadingWrapper = ({
   loading,
   children,
@@ -28,7 +29,7 @@ const LoadingWrapper = ({
   );
 };
 const TopThreeNormal = () => {
-  const { leaderboard, loading } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardStore();
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -97,7 +98,7 @@ const TopThreeNormal = () => {
                   <div className="flex flex-col items-center">
                     <div className="relative">
                       {isFirstPlace && (
-                        <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2">
+                        <div className="absolute -translate-x-1/2 -top-6 left-1/2 size-12">
                           <Image
                             src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
                             alt="Crown"
@@ -128,9 +129,9 @@ const TopThreeNormal = () => {
                           <span className="text-xs leading-tight text-white/50">
                             Points
                           </span>
-                          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                          <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
+                            <span className="text-xs font-bold leading-tight uppercase truncate text-gold-main">
                               {entry.totalWager >= 1_000_000
                                 ? (entry.totalWager / 1_000_000).toFixed(1) +
                                   "M"
@@ -177,7 +178,7 @@ const TopThreeNormal = () => {
 };
 
 const TopThreeRaffle = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
 
   const entries: LeaderboardRaffleEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -246,7 +247,7 @@ const TopThreeRaffle = () => {
                 <div className="flex flex-col items-center">
                   <div className="relative">
                     {isFirstPlace && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                      <div className="absolute -translate-x-1/2 -top-4 left-1/2">
                         <Image
                           src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
                           alt="Crown"
@@ -259,14 +260,14 @@ const TopThreeRaffle = () => {
                       <Image
                         src={entry.user.avatar}
                         alt={`${entry.user.displayName}'s avatar`}
-                        className="rounded-full object-cover"
+                        className="object-cover rounded-full"
                         width={50}
                         height={50}
                       />
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="mb-2 truncate text-xs text-white">
+                    <div className="mb-2 text-xs text-white truncate">
                       {entry.user.displayName}
                     </div>
                     <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
@@ -274,9 +275,9 @@ const TopThreeRaffle = () => {
                         <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
                           Snowballs
                         </span>
-                        <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                        <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                          <span className="text-xs font-bold leading-tight uppercase text-gold-main">
                             {entry.tickets >= 1_000_000
                               ? (entry.tickets / 1_000_000).toFixed(1) + "M"
                               : entry.tickets >= 1_000
@@ -314,7 +315,7 @@ const TopThreeRaffle = () => {
   );
 };
 const TopThree = () => {
-  const { isRaffle } = useLeaderboardContext();
+  const { isRaffle } = useLeaderboardStore();
   return isRaffle ? <TopThreeRaffle /> : <TopThreeNormal />;
 };
 
