@@ -6,7 +6,7 @@ import { twMerge } from "tailwind-merge";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { GameInfoCards } from "@/constants/info-cards";
-import { EModalType } from "@/contexts/ModalContext";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import { Label } from "../ui/label";

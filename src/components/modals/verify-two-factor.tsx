@@ -8,8 +8,8 @@ import { Modal } from "@/components/modal";
 import { OTPInput } from "@/components/otp-input";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import { Steps } from "../ui/steps";

@@ -22,9 +22,9 @@ import {
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useChatContext } from "@/contexts/ChatContext/ChatContext";
-import { EModalType } from "@/contexts/ModalContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import type { IEmoji } from "@/types/emoji";
 

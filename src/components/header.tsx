@@ -10,9 +10,9 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import { markAsRead } from "@/features/notification/domain";
 import { SITE_QUERY_KEYS } from "@/features/site/constants";
 import { getServerInfo } from "@/features/site/domain";

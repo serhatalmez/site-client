@@ -7,7 +7,7 @@ import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import { EModalType } from "@/contexts/ModalContext";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 const LoadingWrapper = ({

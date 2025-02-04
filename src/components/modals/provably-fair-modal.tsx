@@ -4,7 +4,7 @@ import { Check, Copy, Info } from "lucide-react";
 import React from "react";
 
 import { Modal } from "@/components/modal";
-import { EModalType } from "@/contexts/ModalContext";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import { Label } from "../ui/label";

@@ -8,7 +8,7 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import type { IXPBreakdownItem, LevelInfo } from "@/constants/level";
 import { levelData } from "@/constants/level";
-import { EModalType } from "@/contexts/ModalContext";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 const TableHeader = ({ levelNumber }: { levelNumber: number }) => (

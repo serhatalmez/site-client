@@ -9,10 +9,10 @@ import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 

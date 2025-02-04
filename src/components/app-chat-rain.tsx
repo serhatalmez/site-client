@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
@@ -9,6 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { IRain } from "@/contexts/RainContext/types";
 import { useAppStore } from "@/features/app/store";
+
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
 
 interface ChatRainProps {
   rain: IRain;
@@ -166,67 +168,34 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
       <Modal
         isOpen={isModalOpen}
         onClose={handleModalClose}
-        title={<div className="text-lg font-bold text-white">Rain Tip</div>}
-        className="flex !max-w-[460px] p-2"
+        title="Rain Tip"
+        className="!max-w-[460px]"
       >
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-          className="flex flex-col items-center"
-        >
-          <div className="flex flex-col gap-3">
-            <div className="relative flex flex-col items-start">
-              {tipAmount && (
-                <motion.label
-                  initial={{ opacity: 0, y: -5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.15 }}
-                  htmlFor="tipAmount"
-                  className="absolute -top-4 w-[200px] text-xs uppercase text-white/50"
-                >
-                  Enter tip amount:
-                </motion.label>
-              )}
-              <motion.input
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.15 }}
-                type="text"
-                id="tipAmount"
-                value={tipAmount}
-                onChange={handleInputChange}
-                inputMode="decimal"
-                placeholder="Enter tip amount"
-                className="w-full rounded-md bg-gray-light/50 p-2"
-              />
-            </div>
+        <div className="flex w-full flex-col gap-3 pb-1">
+          <div className="relative flex flex-col gap-2">
+            <Label>Tip amount</Label>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.15 }}
-              className="text-gray-t/50 px-2"
-            >
-              <p>Tip the rain pool to increase the prize pool for everyone!</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.15 }}
-              className="w-full"
-            >
-              <Button
-                className="h-10 w-full font-bold uppercase"
-                onClick={handleTipSubmit}
-                disabled={Number(tipAmount) < 0.01}
-              >
-                Confirm
-              </Button>
-            </motion.div>
+            <Input
+              type="number"
+              value={tipAmount}
+              onChange={handleInputChange}
+              placeholder="Enter tip amount"
+              variant="secondary"
+            />
           </div>
-        </motion.div>
+
+          <p className="text-sm text-foreground">
+            Tip the rain pool to increase the prize pool for everyone!
+          </p>
+
+          <Button
+            className="w-full"
+            onClick={handleTipSubmit}
+            disabled={Number(tipAmount) < 0.01}
+          >
+            Confirm
+          </Button>
+        </div>
       </Modal>
       <Modal
         isOpen={isInfoModalOpen}

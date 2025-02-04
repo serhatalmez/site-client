@@ -178,7 +178,7 @@ export function DataTable<TData, TValue>({
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      <div className="flex flex-col items-center justify-end gap-2 space-x-2 rounded shadow-dark-secondary-box bg-dark-secondary p-4 sm:flex-row">
+      <div className="flex flex-col items-center justify-end gap-2 space-x-2 rounded bg-dark-secondary p-4 shadow-dark-secondary-box sm:flex-row">
         <div className="flex w-full items-center justify-between">
           <div className="flex-1 text-sm text-muted-foreground">
             {totalItems > 0 ? (

@@ -8,13 +8,13 @@ import toast from "react-hot-toast";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import type {
   ICryptoAddress,
   IWalletMethods,
 } from "@/contexts/WalletContext/types";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
 import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import type { CryptoMethod } from "./cashier";

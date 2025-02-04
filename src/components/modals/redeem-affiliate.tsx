@@ -10,10 +10,10 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { EModalType } from "@/contexts/ModalContext";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 const RedeemAffiliate = () => {

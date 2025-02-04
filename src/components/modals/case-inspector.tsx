@@ -4,8 +4,8 @@ import React from "react";
 
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
-import { EModalType } from "@/contexts/ModalContext";
 import type { ICaseSkin } from "@/features/battles/types";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColorKey } from "@/utils/price-to-color";
 

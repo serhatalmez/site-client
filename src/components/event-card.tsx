@@ -2,10 +2,9 @@ import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import type { EventData } from "@/features/modal/types";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { settings } from "@/utils/settings";
 
 interface EventCardProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -51,7 +50,7 @@ const EventCard = ({ eventData }: EventCardProps) => {
   return (
     <div className="relative flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-sidebar/40 p-3 shadow-lg">
       <div>
-        <h3 className="truncate text-base font-semibold text-white text-left">
+        <h3 className="truncate text-left text-base font-semibold text-white">
           {eventData.title}
         </h3>
         <p className="mt-2 text-sm text-foreground text-white/80">
