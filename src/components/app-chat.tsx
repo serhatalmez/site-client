@@ -21,7 +21,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
+// import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { EModalType } from "@/contexts/ModalContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
@@ -31,9 +31,57 @@ import type { IEmoji } from "@/types/emoji";
 import { ChatEmoji } from "./app-chat-emoji";
 import { ChatMessage } from "./app-chat-message";
 import { ChatRain } from "./app-chat-rain";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { CHAT_QUERY_KEYS } from "@/features/chat/constants";
+import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import { EChatRoom, IChatMessage } from "@/features/chat/types";
+import { useSocket } from "@/hooks/useSocket";
+import { IRain } from "@/contexts/RainContext/types";
 
 export function AppChat() {
-  const { messages, onSendMessage } = useChatContext();
+  const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
+  const [messages, setMessages] = useState<IChatMessage[]>([]);
+  // const { onSendMessage } = useChatContext();
+
+  const { setOnlines } = useAppStore(
+    useShallow((state) => ({
+      setOnlines: state.setOnlines,
+    })),
+  );
+
+  const handleNewMessage = (message: IChatMessage) => {
+    setMessages((prevMessages) => [...prevMessages, message]);
+  };
+
+  const handleOnlineCount = (count: number) => {
+    setOnlines({ chat: count });
+  };
+
+  const { data: messagesData } = useQuery({
+    queryKey: ["CHAT_QUERY_KEYS.GET_CHAT_MESSAGES"],
+    queryFn: () => getChatMessages(currentRoom),
+  });
+
+  const sendMessageMutation = useMutation({
+    mutationFn: () => sendChatMessage(currentRoom, inputContent),
+    onSuccess: () => {
+      setInputContent("");
+    },
+  });
+
+  useSocket({
+    event: "chat:newMessage",
+    handler: handleNewMessage,
+  });
+
+  useSocket({
+    event: "chat:onlineCount",
+    handler: handleOnlineCount,
+  });
+
+  useEffect(() => {
+    if (messagesData) setMessages(messagesData?.data);
+  }, [messagesData]);
 
   const { me, tabsState, setTabsState, onlines } = useAppStore(
     useShallow((state) => ({
@@ -44,7 +92,7 @@ export function AppChat() {
     })),
   );
 
-  const { rain, onJoinRain, onTipRain } = useRainContext();
+  const { onJoinRain, onTipRain } = useRainContext();
 
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [isOptionsOpen, setIsOptionsOpen] = useState(false);
@@ -84,9 +132,8 @@ export function AppChat() {
   };
 
   const handleSendMessage = useCallback(() => {
-    onSendMessage(inputContent);
-    setInputContent("");
-  }, [inputContent, onSendMessage]);
+    sendMessageMutation.mutate();
+  }, [inputContent]);
 
   const handleToggleEmojis = () => {
     setIsEmojisOpen(!isEmojisOpen);
@@ -121,10 +168,8 @@ export function AppChat() {
   );
 
   const MemoizedChatRain = useMemo(
-    () => (
-      <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
-    ),
-    [rain, onJoinRain, onTipRain],
+    () => <ChatRain onJoinRain={onJoinRain} onTipRain={onTipRain} />,
+    [onJoinRain, onTipRain],
   );
 
   const handleChatChange = (state: boolean) => {
@@ -136,8 +181,8 @@ export function AppChat() {
       style={{
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
-        "--sidebar-width": "280px",
-        "--sidebar-width-mobile": "280px",
+        "--sidebar-width": "17.5rem",
+        "--sidebar-width-mobile": "17.5rem",
       }}
       open={tabsState.chat}
       onOpenChange={handleChatChange}
@@ -159,16 +204,16 @@ export function AppChat() {
       >
         <SidebarHeader
           className={twMerge(
-            " z-20 flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
+            " z-20 flex h-[3.75rem] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
           )}
         >
           <div className="flex-col items-center text-sm">
-            <span className="text-center font-bold text-gold-main">
+            <span className="font-bold text-center text-gold-main">
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">
               <div className="drop- relative flex size-2 items-center justify-center rounded-full bg-gradient-to-b from-[#5AEA01] to-[#2F7A01] p-px drop-shadow">
-                <div className="absolute size-[7px] rounded-full bg-[#5AEA01]"></div>
+                <div className="absolute size-[.4375rem] rounded-full bg-[#5AEA01]"></div>
               </div>
               <span className="text-center text-foreground">
                 Players: {onlines.chat}
@@ -179,40 +224,41 @@ export function AppChat() {
             <MessageSquareIcon />
           </SidebarTrigger>
         </SidebarHeader>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden p-2">
-          <div className="relative flex w-full flex-col items-center">
+        <SidebarContent className="relative flex flex-col-reverse p-2 overflow-hidden size-full">
+          <div className="relative flex flex-col items-center w-full">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-7.5rem)] w-full flex-col overflow-y-auto overflow-x-hidden"
             >
               {MemoizedChatRain}
-              {messages.map((message, i) => {
-                return (
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3 }}
-                    key={i}
-                    className="flex w-full"
-                  >
-                    <ChatMessage
+              {messages &&
+                messages.map((message, i) => {
+                  return (
+                    <motion.div
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3 }}
                       key={i}
-                      message={message}
-                      currentUserId={me?.id ?? ""}
-                      onMention={handleMention}
-                    />
-                  </motion.div>
-                );
-              })}
+                      className="flex w-full"
+                    >
+                      <ChatMessage
+                        key={i}
+                        message={message}
+                        currentUserId={me?.id ?? ""}
+                        onMention={handleMention}
+                      />
+                    </motion.div>
+                  );
+                })}
             </div>
-            <div className="bottom-2 flex w-full items-center">
-              <div className="relative flex w-full items-center gap-1">
+            <div className="flex items-center w-full bottom-2">
+              <div className="relative flex items-center w-full gap-1">
                 {isEmojisOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
+                    className="absolute flex flex-col w-full gap-1 rounded bottom-16 border-gray-secondary bg-dark-secondary/90"
                   >
                     <ChatEmoji insertEmoji={handleEmojiInsert} />
                   </motion.div>
@@ -223,7 +269,7 @@ export function AppChat() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                     key={`options-${isOptionsOpen}`}
-                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
+                    className="absolute flex flex-col w-full gap-1 rounded bottom-16 border-gray-secondary bg-dark-secondary/90"
                   >
                     <Button
                       variant="secondary"
@@ -245,7 +291,7 @@ export function AppChat() {
 
                 <input
                   placeholder="Type something..."
-                  className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
+                  className="flex h-10 px-2 text-sm text-white rounded-md resize-none size-full bg-gray-main placeholder:text-foreground"
                   value={inputContent}
                   onChange={(e) => handleInputChange(e.target.value)}
                   onKeyDown={handleKeyDown}
@@ -259,7 +305,7 @@ export function AppChat() {
                 </Button>
                 <Button
                   variant="secondary"
-                  className="flex h-8 w-4 items-center justify-center"
+                  className="flex items-center justify-center w-4 h-8"
                   onClick={handleOptionsToggle}
                 >
                   <Icons.ThreeDots />

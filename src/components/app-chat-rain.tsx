@@ -9,28 +9,54 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { IRain } from "@/contexts/RainContext/types";
 import { useAppStore } from "@/features/app/store";
+import { useQuery } from "@tanstack/react-query";
+import { useSocket } from "@/hooks/useSocket";
 
 interface ChatRainProps {
-  rain: IRain;
+  // rain: IRain;
   onJoinRain: () => void;
   onTipRain: (amount: number) => void;
 }
 
-const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
+const ChatRain: React.FC<ChatRainProps> = ({ onJoinRain, onTipRain }) => {
   const { me, getServerTime } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       getServerTime: state.getServerTime,
     })),
   );
+  const [rain, setRain] = useState<IRain>({
+    updatedPrize: 0,
+    updatedTimer: 0,
+    serverSeed: "",
+    entries: [],
+  });
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [tipAmount, setTipAmount] = useState<string>("");
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const [isInfoModalOpen, setIsInfoModalOpen] = useState(false);
+
+  // const { data: rainData } = useQuery({
+  //   queryKey: ""
+  // })
+
+  const handleNewRain = (rainUpdate: IRain) => {
+    setRain(rainUpdate);
+  };
+
+  useSocket({
+    emit: "chat:rain:getLastInfo",
+  });
+
+  useSocket({
+    event: "chat:rain:update",
+    handler: handleNewRain,
+  });
+
   useEffect(() => {
-    if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
+    if (rain?.entries && rain.entries.length > 0 && !playerJoined && me) {
       if (rain.entries.includes(me.id)) {
         setPlayerJoined(true);
       }
@@ -40,6 +66,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   }, [me, rain]);
 
   useEffect(() => {
+    if (!rain) return;
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
       const difference = endDate.getTime() - getServerTime();
@@ -81,7 +108,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [getServerTime, rain.updatedTimer]);
+  }, [getServerTime, rain?.updatedTimer]);
 
   const handleTipClick = () => {
     setIsModalOpen(true);
@@ -117,32 +144,32 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
 
   return (
     <div className="fixed top-16 z-20 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary shadow-inner-sm">
-      <div className="ml-2 flex items-center gap-2">
+      <div className="flex items-center gap-2 ml-2">
         <button
           className="relative flex items-center justify-center"
           aria-label="Rain Prize Pool Info"
           onClick={() => setIsInfoModalOpen(true)}
         >
           <Icons.Coin className="size-10" />
-          <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-b opacity-0 transition-opacity hover:opacity-70">
+          <span className="absolute inset-0 flex items-center justify-center text-xl font-bold transition-opacity opacity-0 text-gray-b hover:opacity-70">
             ?
           </span>
         </button>
         <span className="flex flex-col">
           <span className="text-lg text-white">
             {" "}
-            {rain.updatedPrize ? (
+            {rain?.updatedPrize ? (
               <BetAnimatedNumber value={rain.updatedPrize} />
             ) : (
               "Waiting.."
             )}
           </span>
-          <div className="-mt-1 flex items-center gap-1 text-xs text-foreground">
+          <div className="flex items-center gap-1 -mt-1 text-xs text-foreground">
             <Icons.Clock className="size-3" /> {timeLeft}
           </div>
         </span>
       </div>
-      <div className="mr-2 flex items-center gap-2">
+      <div className="flex items-center gap-2 mr-2">
         <Button
           variant="secondary"
           className="size-8"
@@ -198,7 +225,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
                 onChange={handleInputChange}
                 inputMode="decimal"
                 placeholder="Enter tip amount"
-                className="w-full rounded-md bg-gray-light/50 p-2"
+                className="w-full p-2 rounded-md bg-gray-light/50"
               />
             </div>
 
@@ -206,7 +233,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.15 }}
-              className="text-gray-t/50 px-2"
+              className="px-2 text-gray-t/50"
             >
               <p>Tip the rain pool to increase the prize pool for everyone!</p>
             </motion.div>
@@ -218,7 +245,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               className="w-full"
             >
               <Button
-                className="h-10 w-full font-bold uppercase"
+                className="w-full h-10 font-bold uppercase"
                 onClick={handleTipSubmit}
                 disabled={Number(tipAmount) < 0.01}
               >
@@ -232,8 +259,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         isOpen={isInfoModalOpen}
         onClose={() => setIsInfoModalOpen(false)}
         title={
-          <div className="w-full border-b border-gray-main pb-4">
-            <div className="flex h-8 w-full items-center gap-2">
+          <div className="w-full pb-4 border-b border-gray-main">
+            <div className="flex items-center w-full h-8 gap-2">
               <Icons.Coin className="size-4 text-gold-main" />
               <span className="text-sm font-normal text-white">
                 Rain Entry Tiers
@@ -243,13 +270,13 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         }
         className="!h-[380px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
       >
-        <div className="flex size-full flex-col px-3 pb-3 pt-4">
-          <div className="flex h-10 w-full flex-col gap-4">
+        <div className="flex flex-col px-3 pt-4 pb-3 size-full">
+          <div className="flex flex-col w-full h-10 gap-4">
             {/* Tiers Section */}
             <div className="flex flex-col gap-3">
               {/* Base Tier */}
-              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
-                <span className="text-gray-t text-xs font-normal">
+              <div className="flex items-center justify-between w-full h-10 p-3 border rounded-md border-gray-b bg-gray-secondary">
+                <span className="text-xs font-normal text-gray-t">
                   0 deposited
                 </span>
                 <div className="flex items-center gap-2">
@@ -261,8 +288,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               </div>
 
               {/* Tier 2 */}
-              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
-                <span className="text-gray-t text-xs font-normal">
+              <div className="flex items-center justify-between w-full h-10 p-3 border rounded-md border-gray-b bg-gray-secondary">
+                <span className="text-xs font-normal text-gray-t">
                   0 - 30 deposited
                 </span>
                 <div className="flex items-center gap-2">
@@ -274,8 +301,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               </div>
 
               {/* Tier 3 */}
-              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
-                <span className="text-gray-t text-xs font-normal">
+              <div className="flex items-center justify-between w-full h-10 p-3 border rounded-md border-gray-b bg-gray-secondary">
+                <span className="text-xs font-normal text-gray-t">
                   30 - 100 deposited
                 </span>
                 <div className="flex items-center gap-2">
@@ -287,8 +314,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
               </div>
 
               {/* Tier 4 */}
-              <div className="flex h-10 w-full items-center justify-between rounded-md border border-gray-b bg-gray-secondary p-3">
-                <span className="text-gray-t text-xs font-normal">
+              <div className="flex items-center justify-between w-full h-10 p-3 border rounded-md border-gray-b bg-gray-secondary">
+                <span className="text-xs font-normal text-gray-t">
                   Over 100 deposited
                 </span>
                 <div className="flex items-center gap-2">
@@ -301,8 +328,8 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
             </div>
 
             {/* Bonus Info */}
-            <div className="mt-2 flex flex-col gap-2 rounded-md border border-gray-secondary bg-dark-secondary p-3">
-              <span className="text-gray-t text-xs font-normal">
+            <div className="flex flex-col gap-2 p-3 mt-2 border rounded-md border-gray-secondary bg-dark-secondary">
+              <span className="text-xs font-normal text-gray-t">
                 Each additional 100 deposited = +1 entry
               </span>
               <div className="flex items-center gap-2">

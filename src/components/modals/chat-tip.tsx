@@ -82,32 +82,32 @@ const ChatTipModal = () => {
   }, [selectedUser, isSearching]);
 
   return (
-    <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
+    <div className="fixed z-50 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
       <Modal
         className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-secondary bg-dark-secondary"
         isOpen={isOpen}
         onClose={closeModal}
         disableXButton
         title={
-          <div className="w-full border-b border-gray-main pb-4">
-            <div className="flex h-8 w-full items-center gap-2">
+          <div className="w-full pb-4 border-b border-gray-main">
+            <div className="flex items-center w-full h-8 gap-2">
               <Gift className="size-4 text-gold-main" />
               <span className="text-sm font-normal text-white">Send Tip</span>
             </div>
           </div>
         }
       >
-        <div className="flex size-full flex-col px-3 pb-3 pt-4">
-          <div className="flex w-full flex-col gap-4">
+        <div className="flex flex-col px-3 pt-4 pb-3 size-full">
+          <div className="flex flex-col w-full gap-4">
             {/* Search Section */}
-            <div className="search-container relative">
+            <div className="relative search-container">
               <div
-                className="flex h-9 cursor-pointer items-center rounded-md border border-gray-b bg-gray-secondary p-3"
+                className="flex items-center p-3 border rounded-md cursor-pointer h-9 border-gray-b bg-gray-secondary"
                 onClick={handleSearchBarClick}
               >
                 {isSearching ? (
                   <>
-                    <Icons.Search className="text-gray-t mr-2 size-4" />
+                    <Icons.Search className="mr-2 text-gray-t size-4" />
                     <Input
                       value={searchQuery}
                       onChange={(e) => {
@@ -117,25 +117,25 @@ const ChatTipModal = () => {
                         e.stopPropagation();
                         if (searchResults.length > 0) setShowResults(true);
                       }}
-                      className="h-7 border-none bg-transparent p-0 text-xs font-normal text-white"
+                      className="p-0 text-xs font-normal text-white bg-transparent border-none h-7"
                       placeholder="Search by Username or SteamID"
                     />
                   </>
                 ) : (
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <div className="flex items-center gap-3">
                       <Image
                         src={selectedUser?.avatar ?? ""}
                         alt="User avatar"
                         width={24}
                         height={24}
-                        className="size-6 rounded-full"
+                        className="rounded-full size-6"
                       />
                       <div className="flex flex-col">
                         <span className="text-sm font-normal text-white">
                           {selectedUser?.displayName}
                         </span>
-                        <span className="text-gray-t text-xs font-normal">
+                        <span className="text-xs font-normal text-gray-t">
                           {selectedUser?.steamId}
                         </span>
                       </div>
@@ -147,11 +147,11 @@ const ChatTipModal = () => {
 
               {/* Search Results Dropdown */}
               {showResults && searchResults.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full rounded-md border border-gray-b bg-gray-secondary py-1 shadow-lg">
+                <div className="absolute z-10 w-full py-1 mt-1 border rounded-md shadow-lg border-gray-b bg-gray-secondary">
                   {searchResults.map((user) => (
                     <div
                       key={user.userId}
-                      className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-gray-secondary"
+                      className="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-gray-secondary"
                       onClick={() => handleSelectUser(user)}
                     >
                       <Image
@@ -159,13 +159,13 @@ const ChatTipModal = () => {
                         alt="User avatar"
                         width={32}
                         height={32}
-                        className="size-8 rounded-full"
+                        className="rounded-full size-8"
                       />
                       <div className="flex flex-col">
                         <span className="text-sm font-normal text-white">
                           {user.displayName}
                         </span>
-                        <span className="text-gray-t text-xs font-normal">
+                        <span className="text-xs font-normal text-gray-t">
                           {user.steamId}
                         </span>
                       </div>
@@ -177,12 +177,12 @@ const ChatTipModal = () => {
 
             {/* Amount Input */}
             <div className="flex gap-2">
-              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
+              <div className="flex items-center flex-1 p-3 border rounded-md h-9 border-gray-b bg-gray-secondary">
                 <Icons.Coin className="mr-2 size-5 text-gold-main" />
                 <Input
                   value={amount}
                   onChange={(e) => setAmount(Number(e.target.value))}
-                  className="h-7 border-none bg-transparent p-0 text-xs font-normal text-white"
+                  className="p-0 text-xs font-normal text-white bg-transparent border-none h-7"
                   placeholder="Enter tip amount"
                   type="number"
                   min="0"
@@ -201,7 +201,7 @@ const ChatTipModal = () => {
               >
                 {confirmed && <CheckIcon className="size-4 fill-black" />}
               </Checkbox>
-              <label className="text-gray-t cursor-pointer text-xs font-normal leading-4">
+              <label className="text-xs font-normal leading-4 cursor-pointer text-gray-t">
                 I confirm that I&apos;ve verified the SteamID of the recipient.
                 I understand that users can have similar names and profile
                 pictures.
@@ -210,7 +210,7 @@ const ChatTipModal = () => {
 
             {/* Send Button */}
             <Button
-              className="mt-2 h-9 bg-gold-main p-3 text-xs font-normal text-black shadow-gold hover:bg-gold-main/90"
+              className="p-3 mt-2 text-xs font-normal text-black h-9 bg-gold-main shadow-gold hover:bg-gold-main/90"
               onClick={handleSendTip}
               disabled={!selectedUser || !amount || !confirmed}
             >
