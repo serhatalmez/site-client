@@ -9,6 +9,7 @@ import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
+import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";

@@ -18,29 +18,18 @@ import { SpinnerGrid } from "./spinner-grid";
 type GameProps = {
   battle: ICaseBattle;
   drops: ICaseSkin[][];
-  currentRound: number;
-  isEnded: boolean;
   createSameBattle: () => void;
 };
 
 export const Game: React.FC<GameProps> = ({
   battle,
   drops,
-  currentRound,
-  isEnded,
   createSameBattle,
 }) => {
   const slots = useMemo(
     () => BattleSlots[battle.playerMode],
     [battle.playerMode],
   );
-
-  // Animation setup
-  // const tieBreakerX = useMotionValue(0);
-  // const [scope, animate] = useAnimate();
-
-  // // Custom hooks
-  // const { userItems } = useCurrentRoundItems(drops, currentRound, users);
 
   const usersWithSlots = useMemo(() => {
     if (!battle) return [];
@@ -73,7 +62,7 @@ export const Game: React.FC<GameProps> = ({
         `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded-md`,
       )}
     >
-      {isEnded && (
+      {battle.state === "FINISHED" && (
         <div className="absolute left-0 top-0 z-50 flex h-4/5 w-full cursor-pointer items-center justify-center rounded-lg border-none p-[6px_12px] transition-all duration-300 ease-linear">
           <Button className="px-4" onClick={createSameBattle}>
             Create Same Battle
@@ -90,20 +79,10 @@ export const Game: React.FC<GameProps> = ({
           "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md"
         }
       >
-        <SpinnerGrid
-          battle={battle}
-          users={usersWithSlots}
-          currentRound={currentRound}
-          drops={drops}
-          isEnded={isEnded}
-        />
+        <SpinnerGrid battle={battle} users={usersWithSlots} drops={drops} />
       </div>
 
-      <GameOverlay
-        eosBlockId={battle.eosBlockId}
-        currentRound={currentRound}
-        isEnded={isEnded}
-      />
+      <GameOverlay battle={battle} />
 
       <SpinnerSeparator slots={slots} mode={battle.mode} />
     </div>

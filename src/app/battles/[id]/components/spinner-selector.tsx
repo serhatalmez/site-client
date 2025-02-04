@@ -31,9 +31,9 @@ export const SpinnerSelector = ({ isRunning }: SpinnerSelectorProps) => {
             y2="2.5"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="#737373" stop-opacity="0.05" />
-            <stop offset="0.495" stop-color="#737373" />
-            <stop offset="1" stop-color="#737373" stop-opacity="0.05" />
+            <stop stopColor="#737373" stopOpacity="0.05" />
+            <stop offset="0.495" stopColor="#737373" />
+            <stop offset="1" stopColor="#737373" stopOpacity="0.05" />
           </linearGradient>
         </defs>
       </svg>

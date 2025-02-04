@@ -51,11 +51,13 @@ const ModalHeader = memo(
     onClickOutsideFunction?: () => void;
   }) => (
     <div className="mb-4 flex items-center justify-between">
-      <div className="flex items-center gap-2">
-        {titleIcon && (
-          <span className="[&>*]:size-4 [&>*]:text-gold-main">{titleIcon}</span>
-        )}
-        <span className="text-lg leading-none text-white">{title}</span>
+      <div className="flex items-center gap-3">
+        {/* {titleIcon && (
+          <span className=" [&>*]:text-gold-main">{titleIcon}</span>
+        )} */}
+        <span className="text-xl font-semibold leading-none text-white">
+          {title}
+        </span>
       </div>
 
       {!disableXButton && (

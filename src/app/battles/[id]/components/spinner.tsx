@@ -8,7 +8,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
-import { useBattlesStore } from "@/features/battles/store";
 import type {
   IBattleUser,
   ICase,
@@ -20,11 +19,8 @@ import { SOUND_KEYS } from "@/features/sound/type";
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
-import SoloCasePrompt from "./solo-case-prompt";
-import { SpinnerHighlight } from "./spinner-highlight";
 import { SpinnerItem } from "./spinner-item";
 import { SpinnerSelector } from "./spinner-selector";
-import { SpinnerUserDetails } from "./spinner-user-details";
 
 // Constants moved to top level
 const CONSTANTS = {
@@ -45,11 +41,10 @@ interface SpinnerProps {
   type: "BATTLE" | "SOLO";
   user?: IBattleUser;
   battle?: ICaseBattle;
+  caseData?: ICase;
   drops?: ICaseSkin[];
-  seat: number;
-  currentRound: number;
+  seat?: number;
   className?: string;
-  isEnded?: boolean;
   isVertical?: boolean;
 }
 
@@ -73,10 +68,10 @@ const Spinner: React.FC<SpinnerProps> = ({
   user,
   seat,
   battle,
+  caseData,
   type,
   className,
   drops,
-  isEnded = false,
   isVertical = false,
 }) => {
   const { playSound, me } = useAppStore(
@@ -94,11 +89,15 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const x = useMotionValue(CONSTANTS.INITIAL_X);
 
-  const currentRound = useBattlesStore(
-    useShallow((state) => state.currentRound),
-  );
+  const currentRound = useMemo(() => (drops?.length || 1) - 1, [drops?.length]);
+
+  const isEnded = battle?.state === "FINISHED";
 
   const currentCase = useMemo(() => {
+    if (caseData) {
+      return caseData;
+    }
+
     if (!battle?.cases) return null;
 
     const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
@@ -106,7 +105,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     }, []);
 
     return flatCases[currentRound] || null;
-  }, [battle?.cases, currentRound]);
+  }, [battle?.cases, caseData, currentRound]);
 
   const totalWon = useMemo(() => {
     if (!user || !drops) return 0;
@@ -139,15 +138,17 @@ const Spinner: React.FC<SpinnerProps> = ({
   const generatedItems = useMemo(() => {
     if (!currentCase) return [];
 
-    if (currentRound < 0) return [];
-    if (!user) return [];
-    if (!winningItem) return [];
+    if (type !== "SOLO") {
+      if (currentRound < 0) return [];
+      if (!user) return [];
+      if (!winningItem) return [];
+    }
 
     const seed = generateSeed(
       battle?.id || "",
       currentCase?.id.toString(),
       currentRound,
-      seat,
+      seat || 0,
       isSolo,
     );
 
@@ -164,6 +165,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     isGoldenSpinEnabled,
     isSolo,
     seat,
+    type,
     user,
     winningItem,
   ]);
@@ -179,7 +181,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       battle?.id || "",
       currentCase?.id.toString(),
       currentRound,
-      seat,
+      seat || 0,
       isSolo,
     );
 
@@ -237,7 +239,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         battle?.id || "",
         currentCase.id.toString(),
         currentRound,
-        seat,
+        seat || 0,
       );
       const rng = seedrandom(seed);
       const totalDistance = calculateTotalDistance(rng);
@@ -284,7 +286,7 @@ const Spinner: React.FC<SpinnerProps> = ({
             battle?.id || "",
             currentCase.id.toString(),
             currentRound,
-            seat,
+            seat || 0,
           );
           const rng = seedrandom(seed);
           const totalDistance = calculateTotalDistance(rng);
@@ -345,24 +347,24 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "relative grow-1 flex h-80 w-1/2 items-center justify-center overflow-hidden bg-dark-secondary max-md:h-48 max-md:w-full",
+        "relative grow-1 flex h-full items-center justify-center overflow-hidden rounded bg-dark-secondary max-md:h-48 w-full",
         className,
         isVertical ? "h-full w-full" : "",
       )}
     >
-      {type === "BATTLE" && (
+      {/* {type === "BATTLE" && (
         <SpinnerUserDetails
           user={user}
           amountWon={totalWinnings}
-          seat={seat}
+          seat={seat || 0}
           playerMode={battle?.playerMode}
         />
-      )}
+      )} */}
 
       <SpinnerSelector isRunning={isRunning && !highlightItem} />
 
       <div className="mask-me relative flex size-full items-center">
-        {user && !isEnded && currentCase && (
+        {(user || isSolo) && !isEnded && currentCase && (
           <motion.div
             className="absolute left-1/2 flex h-full translate-x-[-1068px] items-center gap-6"
             onUpdate={handleUpdate}
@@ -382,7 +384,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                     winningTile={CONSTANTS.WINNING_TILE}
                     activateItems={CONSTANTS.ACTIVE_ITEMS}
                     currentCase={currentCase}
-                    seat={seat}
+                    seat={seat || 0}
                   />
                 ))
               : generatedItems.map((item, index) => (
@@ -396,7 +398,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                     winningTile={CONSTANTS.WINNING_TILE}
                     activateItems={CONSTANTS.ACTIVE_ITEMS}
                     currentCase={currentCase}
-                    seat={seat}
+                    seat={seat || 0}
                   />
                 ))}
           </motion.div>
@@ -420,23 +422,6 @@ const Spinner: React.FC<SpinnerProps> = ({
           amountWon={wonAmountPerPlayer}
         />
       )}
-
-      {isSolo && (isPreparing || isEnded) && currentCase && (
-        <SoloCasePrompt
-          imageUrl={currentCase.imageUrl}
-          name={currentCase.name}
-        />
-      )}
-
-      <SpinnerHighlight
-        user={user}
-        state={state}
-        isEnded={isEnded}
-        totalWon={wonAmountPerPlayer}
-        slots={slots}
-        seat={seat}
-        versus={battle?.playerMode}
-      />
     </div>
   );
 };

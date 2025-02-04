@@ -19,6 +19,7 @@ import { SOUND_KEYS } from "@/features/sound/type";
 import { useModal } from "@/hooks/useModal";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 import { callBot, joinCoinflip } from "@/features/coinflip/domain";
+import { settings } from "@/utils/settings";
 const SPRITE_SHEETS = {
   GOLD_TO_WHITE:
     "https://cdn.csgold.bet/assets/v2/coinflip/gold_to_white_512.webp",
@@ -86,8 +87,13 @@ const UserCard = ({
     >
       {isUserSide ? (
         <div className="relative flex h-[120px] w-full flex-col items-center justify-between">
-          <div className="relative flex max-w-[96px] items-center justify-center text-base font-semibold">
-            {coinflip.result === side && (updatePlay || isEnded) && (
+          <div
+            className={twMerge(
+              "relative flex max-w-[96px] items-center justify-center text-base font-semibold",
+              isEnded && coinflip.result !== side && "opacity-50",
+            )}
+          >
+            {/* {coinflip.result === side && (updatePlay || isEnded) && (
               <motion.div
                 initial={{ scale: 0.8, translateY: 10 }}
                 animate={{ scale: 1, translateY: 0 }}
@@ -101,15 +107,19 @@ const UserCard = ({
                   alt="crown"
                 />
               </motion.div>
-            )}
+            )} */}
             <DisplayUser
               user={{ ...user, currentLevel: user.level }}
               type="vertical"
               levelSize="sm"
+              usernameType="col"
               avatarSize={72}
+              borderColor={
+                isEnded && coinflip.result === side ? "gold-main" : undefined
+              }
               truncateAt={96}
             />
-            <div
+            {/* <div
               className={twMerge(
                 "absolute left-0 top-[28px] size-5 rounded-full shadow-[0_-2px_5px_rgba(8,8,8,0.2)]",
                 right && "left-auto -right-2",
@@ -122,7 +132,7 @@ const UserCard = ({
                 alt="Side"
                 className="rounded-full"
               />
-            </div>
+            </div> */}
           </div>
         </div>
       ) : isCreatedByMe ? (
@@ -308,12 +318,12 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
   return (
     <div
       className={twMerge(
-        "relative flex h-[158px] justify-center ",
+        "relative flex h-[158px] w-full justify-center ",
         updatePlay && "animate-coinflip-hit",
       )}
     >
       {/* <div className="absolute flex items-center justify-center bg-red-400 size-full rounded-xl"> */}
-      <div className="flex size-full max-w-[356px] flex-col items-center justify-center ">
+      <div className="flex size-full w-full flex-col items-center justify-center ">
         <div
           className={twMerge(
             "size-full",
@@ -323,9 +333,9 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
               `${coinflip.result === ECoinflipSide.WHITE ? "coinflip-card-wrapper-ended coinflip-card-wrapper-ended-white" : "coinflip-card-wrapper-ended"} !animate-none`,
           )}
         >
-          <div className="flex items-center justify-center text-xs coinflip-card-content ">
-            <div className="relative flex size-full max-h-[300px] max-w-[356px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] ">
-              {showSnow && (
+          <div className="coinflip-card-content flex items-center justify-center text-xs ">
+            <div className="relative flex size-full max-h-[300px] items-center justify-between rounded-xl bg-dark-secondary p-[18px] ">
+              {showSnow && settings.eventMode == "XMAS" && (
                 <Image
                   src="https://cdn.csgold.bet/assets/v2/xmas/snow_top_sm.webp"
                   alt="snow"
@@ -347,22 +357,20 @@ const CoinflipCard = ({ coinflip }: { coinflip: ICoinflip }) => {
                   isEnded={isEnded}
                 />
 
-                <Image
-                  src="https://cdn.csgold.bet/assets/v2/coinflip/vs.webp"
-                  width={56}
-                  height={16}
-                  alt="vs"
-                  className="absolute z-20 flex items-center justify-center -translate-x-1/2 -translate-y-1/2 left-1/2"
-                />
+                {!isPlaying && !isEnded && (
+                  <div className="absolute left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-4xl font-semibold text-gold-main">
+                    VS
+                  </div>
+                )}
 
                 <div className="absolute z-20 flex items-center justify-center text-base -translate-x-1/2 -translate-y-1/2 -bottom-6 left-1/2">
                   <DisplayBalance balance={coinflip.joinCost} />
-                  <div className="absolute z-50 flex items-center justify-center text-base -translate-x-1/2 -translate-y-1/2 -bottom-4 left-1/2">
+                  <div className="absolute -bottom-4 left-1/2 z-[1000] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center text-base">
                     {/* <DisplayBalance balance={coinflip.joinCost} />{" "} */}
                     <Button
                       size="icon"
                       variant="ghost"
-                      className=" absolute -bottom-7 left-1/2 z-50 -translate-x-1/2 text-[10px] font-light tracking-widest"
+                      className=" absolute -bottom-7 left-1/2 z-[100] -translate-x-1/2 text-[10px] font-light tracking-widest"
                       onClick={() =>
                         openModal({
                           id: coinflip.id,

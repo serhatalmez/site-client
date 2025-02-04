@@ -49,28 +49,19 @@ const EventCard = ({ eventData }: EventCardProps) => {
   }, [eventData.endDate]);
 
   return (
-    <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-sidebar/40 p-2">
+    <div className="relative flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-sidebar/40 p-3 shadow-lg">
       <div>
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <Icons.Coin className="size-4 shrink-0 text-yellow-500" />
-            {settings.eventMode === "xmas" && (
-              <Icons.SantaHat className="absolute -left-1 -top-1.5 size-3.5 text-red-500" />
-            )}
-          </div>
-          <h3 className="truncate text-xs font-semibold text-white">
-            {eventData.title}
-          </h3>
-        </div>
-
-        <p className="mt-2 text-[14px] text-gray-400">
+        <h3 className="truncate text-base font-semibold text-white text-left">
+          {eventData.title}
+        </h3>
+        <p className="mt-2 text-sm text-foreground text-white/80">
           {eventData.description}
         </p>
       </div>
 
       <div className="flex items-center justify-between">
         {eventData.endDate && (
-          <div className="flex items-center gap-2 text-[10px] text-white">
+          <div className="flex items-center gap-2 text-[14px] text-white">
             <Icons.Clock className="size-3 shrink-0" />
             <span>
               {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
@@ -80,8 +71,9 @@ const EventCard = ({ eventData }: EventCardProps) => {
         )}
         <Button
           variant="default"
-          className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"
+          className="h-7"
           onClick={() => openModal(eventData)}
+          size={"sm"}
         >
           Learn More
         </Button>

@@ -125,8 +125,10 @@ module.exports = {
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
         "profile-banner":
           'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
-        "maintenance-bg":
+        "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
+        "maintenance-bg":
+          'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
@@ -234,6 +236,7 @@ module.exports = {
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
+        "item-cards-horizontal": "repeat(auto-fill, minmax(8rem, 1fr))",
         "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",

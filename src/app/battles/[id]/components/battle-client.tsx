@@ -2,10 +2,10 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { useServerTime } from "@/features/app/hooks/useServerTime";
+import { ERoomType } from "@/constants/rooms";
 // Types and constants
 import type { EBattleMode } from "@/features/battles/constants";
 import {
@@ -17,6 +17,7 @@ import { getBattleWithId } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import type { IBattleUser, ICase, ICaseBattle } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
 import type { APIResponse } from "@/types/api";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
@@ -37,7 +38,6 @@ interface BattleProps {
 
 export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   const queryClient = useQueryClient();
-  const getServerTime = useServerTime();
   const router = useRouter();
 
   // Query hook for battle data
@@ -56,10 +56,10 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
   }, [battle]);
 
-  const [isEnded, setIsEnded] = useState(false);
-  const [localCurrentRound, setLocalCurrentRound] = useState(0);
-
-  const setCurrentRound = useBattlesStore((state) => state.setCurrentRound);
+  const currentRound = useMemo(() => {
+    if (!battle) return 0;
+    return battle.users[0].drops.length - 1;
+  }, [battle]);
 
   const filledDrops = useMemo(() => {
     if (!battle) return null;
@@ -67,23 +67,25 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     const finalDrops = battle.users
       .sort((a, b) => a.seat - b.seat)
       .map((user) => {
-        const userDrops = user.drops.map((dropId) => {
-          for (const currentCase of battle.cases) {
-            const foundItem = currentCase.skins.find(
-              (item) => item.id === dropId,
-            );
+        const userDrops = user.drops.map((dropId, index) => {
+          const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
+            return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+          }, []);
 
-            if (foundItem) {
-              foundItem.color = getPriceColorKey(
-                foundItem.price,
-                currentCase.skins,
-              );
+          const currentCase = flatCases[index];
 
-              return foundItem;
-            }
-          }
+          const foundItem = currentCase.skins.find(
+            (item) => item.id === dropId,
+          );
 
-          return battle.cases[0].skins[0];
+          if (!foundItem) return currentCase.skins[0];
+
+          foundItem.color = getPriceColorKey(
+            foundItem.price,
+            currentCase.skins,
+          );
+
+          return foundItem;
         });
 
         return userDrops;
@@ -92,81 +94,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return finalDrops;
   }, [battle]);
 
-  const roundTimings = useMemo(() => {
-    let oldTimings = 0;
-    const roundTimings = [];
-
-    if (!battle || !filledDrops) return [];
-
-    for (let roundIndex = 0; roundIndex < totalRounds; roundIndex += 1) {
-      const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
-        return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
-      }, []);
-
-      const currentCasePrice = flatCases[roundIndex]?.price ?? 0;
-
-      const isGoldenSpin = filledDrops.some(
-        (userDrops) => userDrops[roundIndex]?.price >= currentCasePrice * 3,
-      );
-
-      if (isGoldenSpin && battle.isGoldenSpin) {
-        oldTimings += ANIMATION_CONSTANTS.GOLDENSPIN_DURATION + 1500;
-      } else {
-        oldTimings += ANIMATION_CONSTANTS.SPIN_DURATION + 1500;
-      }
-
-      roundTimings.push(oldTimings);
-    }
-
-    if (battle.isTie) {
-      roundTimings.push(oldTimings + ANIMATION_CONSTANTS.TIE_BREAKER_DURATION);
-    }
-
-    return roundTimings;
-  }, [battle, filledDrops, totalRounds]);
-
-  useEffect(() => {
-    if (!battle?.timestampCreatedAt) {
-      setIsEnded(false);
-      setLocalCurrentRound(-1);
-      setCurrentRound(-1);
-      return;
-    }
-
-    const updateRound = () => {
-      const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
-
-      const roundNumber = roundTimings.findIndex(
-        (roundTiming) => elapsedTime < roundTiming,
-      );
-
-      if (roundNumber === -1) {
-        setIsEnded(true);
-        setLocalCurrentRound(totalRounds - 1);
-        setCurrentRound(totalRounds - 1);
-        return;
-      }
-
-      setLocalCurrentRound(Math.min(roundNumber, totalRounds - 1));
-      setCurrentRound(Math.min(roundNumber, totalRounds - 1));
-
-      const nextRoundIn = roundTimings[roundNumber] - elapsedTime;
-
-      if (nextRoundIn > 0) {
-        setTimeout(updateRound, nextRoundIn);
-      }
-    };
-
-    updateRound();
-  }, [
-    battle?.timestampCreatedAt,
-    getServerTime,
-    totalRounds,
-    battle,
-    localCurrentRound,
-    roundTimings,
-    setCurrentRound,
-  ]);
+  useSocketRoom(id, ERoomType.BATTLE);
 
   const calculateAmountWon = useCallback(
     (userId: string) => {
@@ -181,13 +109,11 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
       if (!userDrops) return 0;
 
-      return userDrops.reduce((total, drop, index) => {
-        const isDropCountable =
-          index - 1 < (isEnded ? userDrops.length : localCurrentRound);
-        return isDropCountable ? total + drop.price : total;
+      return userDrops.reduce((total, drop) => {
+        return total + drop.price;
       }, 0);
     },
-    [battle, localCurrentRound, filledDrops, isEnded],
+    [battle, filledDrops],
   );
 
   // Socket connection for real-time updates
@@ -196,8 +122,63 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     handler: (updatedBattle: ICaseBattle) => {
       if (updatedBattle.id !== id) return;
 
+      const newBattle = {
+        ...battle,
+        ...updatedBattle,
+      };
+
       queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
-        data: updatedBattle,
+        data: newBattle,
+        success: true,
+      });
+    },
+  });
+
+  useSocket({
+    event: "game:battles:round",
+    handler: ({
+      id,
+      drops,
+    }: {
+      id: string;
+      round: number;
+      drops: {
+        userId: string;
+        itemId: string;
+      }[];
+    }) => {
+      if (!battle) return;
+
+      const newBattle = {
+        ...battle,
+        users: battle.users.map((user) => ({
+          ...user,
+          drops: [
+            ...user.drops,
+            drops.filter((drop) => drop.userId === user.id)[0]?.itemId,
+          ],
+        })),
+      };
+
+      queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
+        data: newBattle,
+        success: true,
+      });
+    },
+  });
+
+  useSocket({
+    event: "game:battles:join",
+    handler: (user: IBattleUser) => {
+      if (!battle) return;
+
+      const newBattle = {
+        ...battle,
+        users: [...battle.users, user],
+      };
+
+      queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
+        data: newBattle,
         success: true,
       });
     },
@@ -265,8 +246,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       >
         <BattleHeader
           battle={battle}
-          isEnded={isEnded}
-          currentRound={localCurrentRound}
+          currentRound={currentRound}
           totalRounds={totalRounds}
         />
       </div>
@@ -274,8 +254,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       <Game
         drops={filledDrops || []}
         battle={battle}
-        currentRound={localCurrentRound}
-        isEnded={isEnded}
         createSameBattle={createSameBattle}
       />
 
@@ -283,11 +261,10 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         {usersWithSlots.map((user) => (
           <Drops
             key={`drop-section-${user.seat}`}
+            battle={battle}
             user={user}
             drops={filledDrops?.[user.seat] || []}
             totalRounds={totalRounds}
-            currentRound={localCurrentRound}
-            isEnded={isEnded}
             seat={user.seat}
             amountWon={calculateAmountWon(user.id)}
             className={twMerge(

@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useMemo } from "react";
 
-import { Cases } from "@/app/battles/components/cases";
+import { Cases } from "@/app/battles/[id]/components/cases";
 import Loader from "@/app/battles/components/loader";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Icons } from "@/constants/icons";
-import { useServerTime } from "@/features/app/hooks/useServerTime";
 import {
   BattleModeIcons,
   EBattlePlayerMode,
@@ -54,7 +53,13 @@ const BattleUser = memo(({ user, battle, showDivider }: BattleUserProps) => (
     )}
 
     {showDivider && battle.playerMode && (
-      <Icons.Battles className="size-3.5 text-[#4b4f58]" />
+      <>
+        {battle.mode === "GROUP" ? (
+          <Icons.Handshake className="size-3.5 text-[#4b4f58]" />
+        ) : (
+          <Icons.Battles className="size-3.5 text-[#4b4f58]" />
+        )}
+      </>
     )}
   </div>
 ));
@@ -90,7 +95,11 @@ const BattleUsers = memo(
       gameMode: string,
     ) => {
       // console.log(playerType, gameMode);
-      if (gameMode === "NORMAL" || gameMode === "CURSED") {
+      if (
+        gameMode === "NORMAL" ||
+        gameMode === "CURSED" ||
+        gameMode === "GROUP"
+      ) {
         if (playerType === EBattlePlayerMode.ONE_V_ONE) {
           return index === 0;
         }
@@ -193,10 +202,6 @@ const BattleInfo = memo(
 BattleInfo.displayName = "BattleInfo";
 
 const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
-  const getServerTime = useServerTime();
-  const [currentCrate, setCurrentCrate] = useState(0);
-  const previousCrate = useRef(0);
-
   const users = battle.users.flat();
   const isRunning = battle.state === "PLAYING" && battle.timestampCreatedAt > 0;
 
@@ -214,41 +219,11 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
     }
   }, [battle.playerMode]);
 
-  useEffect(() => {
-    if (!battle?.timestampCreatedAt) return;
-
-    const totalCaseAmount = battle.cases.reduce(
-      (acc, battleCase) => acc + (battleCase.amount ?? 1),
-      0,
-    );
-    const totalDuration = totalCaseAmount * SPIN_DURATION;
-
-    const interval = setInterval(() => {
-      const elapsedTime = getServerTime() - battle.timestampCreatedAt * 1000;
-      let crateCount = 0;
-
-      for (let i = 0; i < battle.cases.length; i++) {
-        const caseAmount = battle.cases[i].amount ?? 0;
-        const caseDuration = caseAmount * SPIN_DURATION;
-
-        if (elapsedTime < crateCount + caseDuration) {
-          if (i !== previousCrate.current) {
-            setCurrentCrate(i);
-            previousCrate.current = i;
-          }
-          break;
-        }
-
-        crateCount += caseDuration;
-      }
-
-      if (elapsedTime >= totalDuration) {
-        clearInterval(interval);
-      }
-    }, UPDATE_INTERVAL);
-
-    return () => clearInterval(interval);
-  }, [battle, getServerTime]);
+  const currentRound = useMemo(() => {
+    if (!battle) return 0;
+    console.log(battle.users[0].drops);
+    return battle.users[0].drops.length - 1;
+  }, [battle]);
 
   return (
     <div
@@ -264,9 +239,9 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
         <Cases
           cases={battle.cases}
           selector
-          currentRound={currentCrate}
-          isFinished={battle.state === "FINISHED"}
-          isRunning={isRunning}
+          currentRound={currentRound}
+          // isFinished={battle.state === "FINISHED"}
+          // isRunning={isRunning}
         />
       </div>
 

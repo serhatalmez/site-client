@@ -1,10 +1,10 @@
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
+import type { ICaseBattle } from "@/features/battles/types";
+
 interface GameOverlayProps {
-  eosBlockId: number | null;
-  currentRound: number;
-  isEnded: boolean;
+  battle: ICaseBattle;
 }
 
 interface OverlayContainerProps {
@@ -28,16 +28,16 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
   </div>
 );
 
-export const GameOverlay: React.FC<GameOverlayProps> = ({
-  eosBlockId,
-  currentRound,
-  isEnded,
-}) => {
-  if (eosBlockId !== null && currentRound === -1 && !isEnded) {
+export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
+  if (
+    battle.eosBlockId !== null &&
+    !battle.publicSeed &&
+    battle.state === "FINISHED"
+  ) {
     return (
       <OverlayContainer>
         <span>Awaiting EOS block:</span>
-        <span>{eosBlockId}</span>
+        <span>{battle.eosBlockId}</span>
       </OverlayContainer>
     );
   }

@@ -18,7 +18,6 @@ import { Cases } from "./cases";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
-  isEnded: boolean;
   currentRound: number;
   totalRounds: number | null;
 }
@@ -42,13 +41,12 @@ const States: Record<BattleState, { label: string; color: string }> = {
 
 export const BattleHeader: React.FC<BattleHeaderProps> = ({
   battle,
-  isEnded,
   currentRound,
   totalRounds,
 }) => {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
-  const state = isEnded ? States.FINISHED : States[battle.state as BattleState];
+  const state = States[battle.state as BattleState];
 
   const flatCases = battle.cases.reduce<ICase[]>((acc, caseItem) => {
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
@@ -76,15 +74,15 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         <div
           className={twMerge(
             "flex items-center justify-center gap-4 max-md:hidden",
-            isEnded && "opacity-25",
+            battle.state === "FINISHED" && "opacity-25",
           )}
         >
           <div className="flex flex-col items-center text-sm">
-            <div className="flex items-center gap-1 font-semibold text-gold-main">
+            <span className="text-xs text-white/50">Battle Cost</span>
+            <div className="flex items-center gap-1 text-sm font-medium text-gold-main">
               <Icons.Coin />
               {battle?.joinCost}
             </div>
-            <span className="text-white">Join Cost</span>
           </div>
 
           <Cases
@@ -133,10 +131,10 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
       <div className="h-px w-full bg-gray-secondary"></div>
       <div className="flex w-full justify-between">
         <div className="flex gap-4">
-          <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+          <div className="flex min-w-10 items-center rounded-md bg-gray-secondary px-3 py-2 text-center text-sm font-thin text-foreground shadow-inner-sm">
             {BattlePlayerModeTexts[battle.playerMode]}
           </div>
-          <div className="min-w-10 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
+          <div className="flex min-w-10 items-center rounded-md bg-gray-secondary px-3 py-2 text-center text-sm font-thin text-foreground shadow-inner-sm">
             {currentRound + 1}/{totalRounds}
           </div>
         </div>
@@ -148,20 +146,20 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -40 }}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 px-3 py-2"
             >
               <span className="flex flex-row items-center gap-2">
                 <span className="text-sm text-foreground">
                   {currentCase.name}
                 </span>
-                <span className="flex items-center gap-1 text-white">
-                  <Icons.Coin />
+                <span className="flex items-center gap-1 text-sm text-white">
+                  <Icons.Coin className="size-5 text-gold-main" />
                   {commafy(currentCase.price)}
                 </span>
               </span>
             </motion.div>
           ) : (
-            <div className={twMerge("text-lg", States.PLAYING.color)}>
+            <div className={twMerge("text-sm", States.PLAYING.color)}>
               {state.label}
             </div>
           )}

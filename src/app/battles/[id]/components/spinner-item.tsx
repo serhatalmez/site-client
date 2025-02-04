@@ -33,7 +33,7 @@ export const SpinnerItem = ({
     <div
       key={`spinner-item-${index}-${seat}`}
       className={twMerge(
-        "w-[172px]",
+        "w-[172px] h-full",
         highlightItem &&
           item.id === -1 &&
           index === winningTile &&

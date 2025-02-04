@@ -9,6 +9,7 @@ interface IProviderCardProps {
   name: string;
   disabled?: boolean;
   onClick?: () => void;
+  giftcard?: boolean;
 }
 
 const capitalizeWords = (str: string) => {
@@ -22,7 +23,9 @@ const capitalizeWords = (str: string) => {
 };
 
 const NameToWidth: { [name: string]: number } = {
-  Ethereum: 20,
+  ETH_ERC20: 20,
+  BTC_BTC: 25,
+  LTC_LTC: 25,
   "Credit Card": 50,
   "Gift Cards": 50,
 };
@@ -32,6 +35,7 @@ const ProviderCard = ({
   name,
   disabled,
   onClick,
+  giftcard,
 }: IProviderCardProps) => {
   return (
     <div
@@ -41,12 +45,13 @@ const ProviderCard = ({
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <div className="flex size-full items-center justify-center">
+      <div className="relative flex size-full items-center justify-center overflow-hidden">
         <Image
           src={logo}
           alt="provider-logo"
           width={NameToWidth[name] || 30}
           height={0}
+          className={twMerge(giftcard && "w-full absolute rounded-md")}
         />
       </div>
       <div className="flex h-8 max-h-8 min-h-8 w-full flex-col items-center justify-center bg-[#1F222D]">

@@ -3,13 +3,13 @@
 
 "use client";
 
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
+import { Input } from "@/components/ui/input";
 import { EModalType } from "@/contexts/ModalContext";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
@@ -17,8 +17,6 @@ import { useAppStore } from "@/features/app/store";
 import { useModal } from "@/hooks/useModal";
 
 const RedeemAffiliate = () => {
-  const queryClient = useQueryClient();
-
   const getServerTime = useAppStore(useShallow((state) => state.getServerTime));
 
   const { isOpen, closeModal } = useModal(EModalType.REDEEM_AFFILIATE);
@@ -116,32 +114,23 @@ const RedeemAffiliate = () => {
 
   return (
     <Modal
-      className="flex !max-w-xl flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary"
+      className="!max-w-xl"
       isOpen={isOpen}
       onClose={closeModal}
-      title={
-        <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center">
-            <Icons.AffiliateRedeem />
-          </div>
-          <span className="flex items-center">Redeem Code</span>
-        </div>
-      }
+      title="Redeem Code"
     >
       <div className="flex flex-col">
-        <div className="z-10 flex size-full flex-col gap-[13px] p-3">
+        <div className="z-10 flex size-full flex-col gap-3">
           <div className="flex flex-col gap-1">
-            <div className="flex w-full flex-col items-center justify-center rounded-md border border-gray-light bg-gray-main p-2">
-              <input
-                type="text"
-                value={affiliateCode}
-                onChange={(e) => setAffiliateCode(e.target.value)}
-                onKeyUp={(e) => e.key === "Enter" && handleRedeem()}
-                placeholder="Enter code here"
-                className="size-full h-6 text-sm"
-                disabled={!canEdit}
-              />
-            </div>
+            <Input
+              type="text"
+              value={affiliateCode}
+              onChange={(e) => setAffiliateCode(e.target.value)}
+              onKeyUp={(e) => e.key === "Enter" && handleRedeem()}
+              placeholder="Enter code here"
+              className="size-full h-6 text-sm"
+              disabled={!canEdit}
+            />
           </div>
 
           <div className="relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded bg-gray-secondary px-3 py-[6px] text-sm shadow-[0px_2px_0px_0px_#111218]">
