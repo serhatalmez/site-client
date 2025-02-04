@@ -31,82 +31,70 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
 
   return (
     <>
-      <div className="hidden w-full flex-col gap-4 rounded-xl border border-gray-secondary bg-dark-secondary px-3 py-6 md:flex">
-        <div className="relative flex size-full items-center gap-5 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-          <div className="relative flex h-3/4 w-1/3 items-end gap-1 max-md:h-max max-md:w-full">
-            <div className="absolute -top-5 left-0 text-xs text-white">
-              Difficulty
-            </div>
-            {Object.values(EPlinkoMode).map((m) => (
-              <Button
-                key={m}
-                onClick={() => {
-                  setMode(m);
-                  setBetAmount(0);
-                }}
-                size={"md"}
-                className={twMerge(
-                  "border border-gray-b text-white max-md:w-full",
-                  mode !== m && "bg-dark-secondary",
-                )}
-                variant={
-                  isSiteLoading
-                    ? "skeleton"
-                    : mode === m
-                      ? "secondary"
-                      : "outline"
-                }
-              >
-                {m.charAt(0) + m.slice(1).toLowerCase()}
-              </Button>
-            ))}
-          </div>
-          <div className="absolute -right-5 bottom-8 flex w-full items-center justify-end"></div>
-          <div className="relative w-48">
-            {settings.eventMode === "xmas" && (
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/snow_spike.webp"
-                alt="snow"
-                width={70}
-                height={50}
-                className="pointer-events-none absolute -left-14 -top-12 z-50 -translate-x-1/2"
-              />
-            )}
-            <div className="relative">
-              <div className="absolute -top-5 left-0 flex gap-2 text-xs text-white">
-                <span>Rows</span>
-              </div>
-              <Select
-                onValueChange={(value) => {
-                  setRows(parseInt(value) as RowCount);
-                  setBetAmount(0);
-                }}
-                value={rows.toString()}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Sort Order" />
-                </SelectTrigger>
-                <SelectContent>
-                  {[8, 10, 12, 14, 16].map((row) => (
-                    <SelectItem key={row} value={row.toString()}>
-                      {row}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+      <div className="hidden w-full flex-col gap-4 rounded bg-dark-secondary px-4 py-6 shadow-dark-secondary-box md:flex">
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-1 flex-col items-center">
+            <div className="mb-1 text-[10px] text-white">Difficulty</div>
+            <div className="flex w-full justify-center gap-2">
+              {Object.values(EPlinkoMode).map((m) => (
+                <Button
+                  key={m}
+                  onClick={() => {
+                    setMode(m);
+                    setBetAmount(0);
+                  }}
+                  size={"sm"}
+                  className={twMerge(
+                    "border border-gray-b text-white w-full",
+                    mode !== m && "bg-dark-secondary",
+                  )}
+                  variant={
+                    isSiteLoading
+                      ? "skeleton"
+                      : mode === m
+                        ? "secondary"
+                        : "outline"
+                  }
+                >
+                  {m.charAt(0) + m.slice(1).toLowerCase()}
+                </Button>
+              ))}
             </div>
           </div>
-          <div className="relative">
-            {settings.eventMode === "xmas" && (
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-                alt="snow"
-                width={140}
-                height={17}
-                className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+
+          <div className="flex w-24 flex-none flex-col items-center">
+            <div className="mb-1 text-xs text-white">Rows</div>
+            <Select
+              onValueChange={(value) => {
+                setRows(parseInt(value) as RowCount);
+                setBetAmount(0);
+              }}
+              value={rows.toString()}
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Rows" />
+              </SelectTrigger>
+              <SelectContent>
+                {[8, 10, 12, 14, 16].map((row) => (
+                  <SelectItem key={row} value={row.toString()}>
+                    {row}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex flex-none flex-col items-center">
+            <div className="mb-1 text-xs text-white">Social Balls</div>
+            <div className="scale-90">
+              <Switch
+                checked={socialBalls}
+                onCheckedChange={() => setSocialBalls((prev) => !prev)}
               />
-            )}
-            <div className="rounded-lg border border-gray-b bg-gray-secondary">
+            </div>
+          </div>
+          <div className="flex-2 flex flex-col items-center">
+            <div className="mb-1 text-xs text-white">Bet Amount</div>
+            <div className="relative w-full rounded border border-gray-b bg-gray-secondary">
               <BetInput
                 betAmount={betAmount}
                 onBetAmountChange={setBetAmount}
@@ -125,20 +113,19 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
                 }
                 disableExtraButtons
               />
-            </div>
-          </div>
-          <div className="relative flex h-3/4 w-1/4 items-center justify-center max-md:w-full">
-            <div className="relative w-2/5 max-md:w-full">
-              <div className="absolute -top-5 flex gap-2 text-xs text-white">
-                <span>Social Balls</span>
-              </div>
-              <Switch
-                checked={socialBalls}
-                onCheckedChange={() => setSocialBalls((prev) => !prev)}
-              />
+              {settings.eventMode === "xmas" && (
+                <Image
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+                  alt="snow"
+                  width={140}
+                  height={17}
+                  className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
+                />
+              )}
             </div>
           </div>
         </div>
+
         <div className="w-full px-1">
           <Button
             onClick={placeBet}
@@ -151,7 +138,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
         </div>
       </div>
 
-      <div className="flex w-full flex-col gap-4 rounded-xl border border-gray-secondary bg-dark-secondary p-2 md:hidden">
+      <div className="flex w-full flex-col gap-4 rounded bg-dark-secondary p-2 shadow-dark-secondary-box md:hidden">
         <div className="flex w-full items-center">
           <BetInput
             betAmount={betAmount}
@@ -181,64 +168,72 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             Drop
           </Button>
         </div>
-        <div className="relative mt-3 flex w-full items-center">
-          <div className="absolute -top-5 left-0 text-xs font-medium text-foreground">
-            Difficulty
-          </div>
-          {Object.values(EPlinkoMode).map((m) => (
-            <Button
-              key={m}
-              onClick={() => {
-                setMode(m);
-                setBetAmount(0);
-              }}
-              size={"md"}
-              className={twMerge(
-                "border border-gray-b text-white max-md:w-full",
-                mode !== m && "bg-dark-secondary",
-              )}
-              variant={
-                isSiteLoading
-                  ? "skeleton"
-                  : mode === m
-                    ? "secondary"
-                    : "outline"
-              }
-            >
-              {m.charAt(0) + m.slice(1).toLowerCase()}
-            </Button>
-          ))}
-        </div>
-        <div className="relative mt-3 flex w-full items-center gap-2">
-          <div className="absolute -top-5 left-0 text-xs font-medium text-foreground">
-            Rows
-          </div>
-          <Select
-            onValueChange={(value) => {
-              setRows(parseInt(value) as RowCount);
-              setBetAmount(0);
-            }}
-            value={rows.toString()}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Sort Order" />
-            </SelectTrigger>
-            <SelectContent>
-              {[8, 10, 12, 14, 16].map((row) => (
-                <SelectItem key={row} value={row.toString()}>
-                  {row}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <div className="relative w-2/5 max-md:w-full">
-            <div className="absolute -top-5 flex gap-2 text-xs font-medium text-foreground">
-              <span>Social Balls</span>
+        <div className="relative mt-3 flex w-full flex-col gap-3">
+          <div className="flex w-full flex-col">
+            <div className="mb-1 text-xs font-medium text-foreground">
+              Difficulty
             </div>
-            <Switch
-              checked={socialBalls}
-              onCheckedChange={() => setSocialBalls((prev) => !prev)}
-            />
+            <div className="flex w-full gap-2">
+              {Object.values(EPlinkoMode).map((m) => (
+                <Button
+                  key={m}
+                  onClick={() => {
+                    setMode(m);
+                    setBetAmount(0);
+                  }}
+                  size={"sm"}
+                  className={twMerge(
+                    "border border-gray-b text-white w-full",
+                    mode !== m && "bg-dark-secondary",
+                  )}
+                  variant={
+                    isSiteLoading
+                      ? "skeleton"
+                      : mode === m
+                        ? "secondary"
+                        : "outline"
+                  }
+                >
+                  {m.charAt(0) + m.slice(1).toLowerCase()}
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="flex w-full items-center gap-2">
+            <div className="flex w-24 flex-none flex-col items-center">
+              <div className="mb-1 text-xs font-medium text-foreground">
+                Rows
+              </div>
+              <Select
+                onValueChange={(value) => {
+                  setRows(parseInt(value) as RowCount);
+                  setBetAmount(0);
+                }}
+                value={rows.toString()}
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Rows" />
+                </SelectTrigger>
+                <SelectContent>
+                  {[8, 10, 12, 14, 16].map((row) => (
+                    <SelectItem key={row} value={row.toString()}>
+                      {row}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex flex-1 flex-col items-center">
+              <div className="mb-1 text-xs font-medium text-foreground">
+                Social Balls
+              </div>
+              <div className="scale-90">
+                <Switch
+                  checked={socialBalls}
+                  onCheckedChange={() => setSocialBalls((prev) => !prev)}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -58,6 +58,7 @@ const Screen = () => {
     socialBalls,
   } = usePlinkoContext();
   const sceneRef = useRef<HTMLDivElement | null>(null);
+  const parentRef = useRef<HTMLDivElement | null>(null);
   const [engine] = useState<Matter.Engine>(Matter.Engine.create());
   const [payouts, setPayouts] = useState<number[]>([]);
   const [maxWidth, setMaxWidth] = useState(0);
@@ -102,6 +103,10 @@ const Screen = () => {
       },
     });
 
+    if (parentRef.current) {
+      parentRef.current.style.height = `${maxCanvasHeight}px`;
+    }
+
     const canvas = document.querySelector("canvas");
 
     const actualCanvasWidth = (rows + 2) * pegSpacing;
@@ -129,7 +134,6 @@ const Screen = () => {
               plinkoPayoutToColor(multiplier, 1),
               plinkoPayoutToColor(multiplier, 0),
               fontFamily,
-              8,
             ),
             xScale: 1,
             yScale: 1,
@@ -250,84 +254,79 @@ const Screen = () => {
   }, [socialBallRound, socialBalls]);
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center gap-8 rounded-xl">
-      <div className="flex size-full w-full items-center justify-start gap-4">
+    <div className="relative flex w-full flex-col items-center justify-center gap-8">
+      <div className="relative flex size-full w-full justify-start gap-4">
         <div
           className={twMerge(
-            "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-secondary bg-dark-secondary transition-all duration-500",
-            isSiteLoading && "animate-pulse !bg-skeleton-gray",
+            "relative flex h-full w-full flex-col items-center justify-center transition-all duration-200 gap-4 rounded shadow-dark-secondary-box bg-dark-secondary",
             tabsState.plinkoHistory && !isMobile && "w-2/3",
           )}
         >
-          {!isSiteLoading && (
+          {settings.eventMode === "xmas" && (
             <>
-              {settings.eventMode === "xmas" && (
-                <>
-                  <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
-                    <Image
-                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
-                      alt="snow"
-                      width={70}
-                      height={50}
-                      className="pointer-events-none z-50"
-                    />
-                    <Image
-                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
-                      alt="snow"
-                      width={70}
-                      height={50}
-                      className="pointer-events-none z-50"
-                    />
-                  </div>
-                  <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
-                    <Image
-                      src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
-                      alt="snow"
-                      width={70}
-                      height={50}
-                      className="pointer-events-none z-50"
-                    />
-                  </div>
-                </>
-              )}
-              <div className="absolute left-4 top-4 flex items-center gap-1.5">
-                <div className="relative">
-                  <VolumeSlider
-                    buttonSize="size-10"
-                    className="relative left-0 top-0"
-                  />
-                </div>
-                <Button
-                  variant="secondary"
-                  size="icon"
-                  onClick={() => plinkoInfoModal.openModal({ type: "PLINKO" })}
-                >
-                  <Icons.Info />
-                </Button>
+              <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
+                <Image
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none z-50"
+                />
+                <Image
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none z-50"
+                />
               </div>
-
-              <div
-                className={twMerge(
-                  "absolute -right-3 top-1/2 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-b bg-gray-secondary text-white transition-all duration-500 max-[1200px]:hidden",
-                  tabsState.plinkoHistory ? "-right-3" : "-right-4 rotate-180",
-                )}
-                onClick={() => {
-                  setTabsState("plinkoHistory", !tabsState.plinkoHistory);
-                }}
-              >
-                <Icons.Collapse />
+              <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
+                <Image
+                  src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
+                  alt="snow"
+                  width={70}
+                  height={50}
+                  className="pointer-events-none z-50"
+                />
               </div>
-
-              <div ref={sceneRef} />
             </>
           )}
+          <div className="absolute left-4 top-4 flex items-center gap-1.5">
+            <div className="relative">
+              <VolumeSlider
+                buttonSize="size-10"
+                className="relative left-0 top-0"
+              />
+            </div>
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={() => plinkoInfoModal.openModal({ type: "PLINKO" })}
+            >
+              <Icons.Info />
+            </Button>
+          </div>
+
+          <div
+            className={twMerge(
+              "absolute -right-3 top-1/2 flex size-8 cursor-pointer items-center justify-center rounded-md border-gray-b bg-gray-secondary text-white transition-all duration-200 max-[1200px]:hidden",
+              tabsState.plinkoHistory ? "-right-3" : "-right-4 rotate-180",
+            )}
+            onClick={() => {
+              setTabsState("plinkoHistory", !tabsState.plinkoHistory);
+            }}
+          >
+            <Icons.Collapse />
+          </div>
+
+          <div ref={sceneRef} />
         </div>
         {!isMobile && (
           <div
             className={twMerge(
-              "relative flex overflow-hidden rounded-xl bg-dark-secondary transition-all duration-500 max-[1200px]:hidden",
+              " flex max-h-full rounded overflow-hidden shadow-dark-secondary-box bg-dark-secondary transition-all duration-200 max-[1200px]:hidden",
               tabsState.plinkoHistory
-                ? "w-1/3 border border-gray-b p-2"
+                ? "w-1/4 border border-gray-b p-2"
                 : "w-0 border-transparent",
               isSiteLoading && "animate-pulse !bg-skeleton-gray",
             )}
