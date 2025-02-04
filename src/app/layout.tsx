@@ -17,7 +17,6 @@ import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
-import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
@@ -115,16 +114,16 @@ export default function RootLayout({
                   >
                     <SiteLoader />
                     {/* <MaintenancePage /> */}
-                    <div className="flex max-w-screen">
+                    <div className="max-w-screen flex">
                       <Vault />
                       <AppSidebar />
                       <Visitor />
                       <CrispWithNoSSR />
 
-                      <main className="relative flex flex-col h-screen overflow-hidden size-full">
+                      <main className="relative flex size-full h-screen flex-col overflow-hidden">
                         <Suspense
                           fallback={
-                            <div className="flex items-center justify-center size-full animate-spin">
+                            <div className="flex size-full animate-spin items-center justify-center">
                               <Loader2 className="size-12 text-gold-main" />
                             </div>
                           }
@@ -134,12 +133,10 @@ export default function RootLayout({
 
                         <Toaster />
                       </main>
-                      {/* <ChatContextProvider> */}
-                      <RainContextProvider>
-                        <ChatTipModal />
-                        <AppChat />
-                      </RainContextProvider>
-                      {/* </ChatContextProvider> */}
+                      {/* <RainContextProvider> */}
+                      <ChatTipModal />
+                      <AppChat />
+                      {/* </RainContextProvider> */}
                     </div>
                   </body>
                 </VaultContextProvider>

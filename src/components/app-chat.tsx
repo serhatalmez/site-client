@@ -24,7 +24,6 @@ import {
 import { Icons } from "@/constants/icons";
 // import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { EModalType } from "@/contexts/ModalContext";
-import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import type { IChatMessage } from "@/features/chat/types";
@@ -91,7 +90,7 @@ export function AppChat() {
     })),
   );
 
-  const { onJoinRain, onTipRain } = useRainContext();
+  // const { onJoinRain, onTipRain } = useRainContext();
 
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [isOptionsOpen, setIsOptionsOpen] = useState(false);
@@ -166,10 +165,7 @@ export function AppChat() {
     [inputContent],
   );
 
-  const MemoizedChatRain = useMemo(
-    () => <ChatRain onJoinRain={onJoinRain} onTipRain={onTipRain} />,
-    [onJoinRain, onTipRain],
-  );
+  const MemoizedChatRain = useMemo(() => <ChatRain />, []);
 
   const handleChatChange = (state: boolean) => {
     setTabsState("chat", state);

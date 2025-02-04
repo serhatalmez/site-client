@@ -1,3 +1,4 @@
+import { useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -9,15 +10,10 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { IRain } from "@/contexts/RainContext/types";
 import { useAppStore } from "@/features/app/store";
+import { joinRain, tipRain } from "@/features/rain/domain";
 import { useSocket } from "@/hooks/useSocket";
 
-interface ChatRainProps {
-  // rain: IRain;
-  onJoinRain: () => void;
-  onTipRain: (amount: number) => void;
-}
-
-const ChatRain: React.FC<ChatRainProps> = ({ onJoinRain, onTipRain }) => {
+const ChatRain: React.FC = () => {
   const { me, getServerTime } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -63,6 +59,16 @@ const ChatRain: React.FC<ChatRainProps> = ({ onJoinRain, onTipRain }) => {
       setPlayerJoined(false);
     }
   }, [me, rain]);
+
+  const onJoinRain = useMutation({
+    mutationKey: ["JOIN_RAIN"],
+    mutationFn: joinRain,
+  });
+
+  const onTipRain = useMutation({
+    mutationKey: ["TIP_RAIN"],
+    mutationFn: tipRain,
+  });
 
   useEffect(() => {
     if (!rain) return;
@@ -121,7 +127,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ onJoinRain, onTipRain }) => {
   const handleTipSubmit = () => {
     const amount = parseFloat(tipAmount);
     if (!isNaN(amount) && amount > 0) {
-      onTipRain(amount);
+      onTipRain.mutate(amount);
       handleModalClose();
     } else {
       toast.error("Invalid tip amount");
@@ -179,7 +185,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ onJoinRain, onTipRain }) => {
         </Button>
         <Button
           className="h-8 w-[60px]"
-          onClick={onJoinRain}
+          onClick={() => onJoinRain.mutate()}
           {...(!me && { disabled: true })}
         >
           {playerJoined ? "Joined" : "Join"}
