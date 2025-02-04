@@ -12,9 +12,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
+          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90",
         deposit:
-          "relative z-10 bg-deposit-green text-black !shadow-deposit hover:bg-deposit-green/80 active:!shadow-deposit-reverse",
+          "relative z-10 bg-deposit-green text-black shadow-deposit-button hover:bg-deposit-green/80 active:shadow-deposit-reverse",
         sprite:
           "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
         outline: "border border-input bg-background !text-foreground",
@@ -45,8 +45,8 @@ const buttonVariants = cva(
         "gold-card": "shadow-gold-card",
         "white-card": "shadow-white-card",
         "dark-card": "shadow-dark-card",
-
-        deposit: "shadow-deposit active:shadow-deposit-reverse",
+        none: "!shadow-none",
+        deposit: "shadow-deposit-button active:shadow-deposit-reverse",
       },
     },
     defaultVariants: {
@@ -91,7 +91,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               shadows || variant === "secondary" ? "secondary" : "default",
             className,
           }),
-          "transition-all duration-200 ease-in-out active:scale-95",
+          "transition-all duration-200 ease-in-out",
+          variant !== "ghost" && " active:translate-y-0.5",
         )}
         ref={ref}
         {...props}

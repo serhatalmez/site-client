@@ -1,3 +1,4 @@
+import type { IMinUser } from "@/features/user/types";
 import type { LevelInfo } from "@/types/level";
 
 interface LeaderboardEntry {
@@ -38,11 +39,18 @@ interface LeaderboardRaffle {
   prize: number;
 }
 
-interface CreatorLeaderboard {
-  displayName: string;
-  avatar: string;
+interface IParticipant extends IMinUser {
   totalAmount: number;
-  isAnon: boolean;
+}
+
+interface CreatorLeaderboard {
+  users: IParticipant[];
+  prize: number;
+  startDate: Date;
+  endDate: Date;
+  size: number;
+  totalSize: number;
+  type: "DEPOSIT" | "WAGER";
 }
 
 interface LeaderboardContextType {
@@ -70,6 +78,7 @@ interface TicketInfo {
 
 export type {
   CreatorLeaderboard,
+  IParticipant,
   Leaderboard,
   LeaderboardContextType,
   LeaderboardEntry,

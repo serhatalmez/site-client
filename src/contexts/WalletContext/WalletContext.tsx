@@ -38,24 +38,16 @@ const WalletContextProvider: React.FC<{ children: React.ReactNode }> = ({
     };
   };
 
-  const getEstimatedFee = async (key: string, feeLevel: EWithdrawSpeed) => {
+  const getEstimatedFee = async (key: string) => {
     const response = await getEstimatedFeeDomain(key);
-    let realFeeLevel: string;
 
-    switch (feeLevel) {
-      case EWithdrawSpeed.FAST:
-        realFeeLevel = "HIGH";
-        break;
-      case EWithdrawSpeed.NORMAL:
-        realFeeLevel = "MEDIUM";
-        break;
-      case EWithdrawSpeed.SLOW:
-        realFeeLevel = "LOW";
-        break;
-      default:
-        realFeeLevel = "MEDIUM";
-    }
-    return response.data[realFeeLevel];
+    const fees: Record<EWithdrawSpeed, number> = {
+      [EWithdrawSpeed.FAST]: response.data.HIGH,
+      [EWithdrawSpeed.NORMAL]: response.data.MEDIUM,
+      [EWithdrawSpeed.SLOW]: response.data.LOW,
+    };
+
+    return fees;
   };
 
   const makeSkinsbackDeposit = async (methodKey: SkinsbackGame) => {

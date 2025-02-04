@@ -6,8 +6,10 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import type { IChatContextProps } from "@/contexts/ChatContext/types";
+import { useAppStore } from "@/features/app/store";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import type { IChatMessage } from "@/features/chat/types";
 import { EChatRoom } from "@/features/chat/types";
@@ -23,32 +25,33 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
   const [messages, setMessages] = useState<IChatMessage[]>([]);
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
   const [inputContent, setInputContent] = useState("");
-  const [onlineCount, setOnlineCount] = useState(0);
+
+  const { setOnlines } = useAppStore(
+    useShallow((state) => ({
+      setOnlines: state.setOnlines,
+    })),
+  );
 
   const handleNewMessage = (message: IChatMessage) => {
     setMessages((prevMessages) => [...prevMessages, message]);
   };
 
   const handleOnlineCount = (count: number) => {
-    setOnlineCount(count);
+    setOnlines({ chat: count });
   };
 
   useSocket({
-    event: "chat:newMessage",
+    event: "chat:new_message",
     handler: handleNewMessage,
   });
 
   useSocket({
-    event: "chat:onlineCount",
+    event: "chat:online_count",
     handler: handleOnlineCount,
   });
 
   useSocket({
-    emit: "chat:rain:getLastInfo",
-  });
-
-  useSocket({
-    emit: "chat:onlineCount:getInfo",
+    emit: "rain:get_last_info",
   });
 
   useEffect(() => {
@@ -85,7 +88,6 @@ export const ChatContextProvider: React.FC<{ children: React.ReactNode }> = ({
         onSendMessage,
         onTipUser,
         onBlockUser,
-        onlineCount,
       }}
     >
       {children}

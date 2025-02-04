@@ -46,7 +46,7 @@ const VolumeSlider = ({
         {volumeSliderOpen && (
           <div
             className={twMerge(
-              "absolute top-12 z-20 flex !w-48 items-center gap-2 rounded-md border border-gray-b bg-gray-secondary p-3",
+              "absolute top-12 z-20 flex !w-48 items-center gap-3 p-3",
               sliderClassName,
               left ? "right-0" : "left-0",
             )}

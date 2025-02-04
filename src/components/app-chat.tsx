@@ -33,13 +33,14 @@ import { ChatMessage } from "./app-chat-message";
 import { ChatRain } from "./app-chat-rain";
 
 export function AppChat() {
-  const { messages, onSendMessage, onlineCount } = useChatContext();
+  const { messages, onSendMessage } = useChatContext();
 
-  const { me, tabsState, setTabsState } = useAppStore(
+  const { me, tabsState, setTabsState, onlines } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
+      onlines: state.onlines,
     })),
   );
 
@@ -53,7 +54,7 @@ export function AppChat() {
 
   const mentionAddedRef = useRef(false);
   const tipModal = useModal(EModalType.TIP);
-  const chatRulesModal = useModal(EModalType.CHAT_RULES_INFO);
+  const chatRulesModal = useModal(EModalType.INFO_MODAL);
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -170,7 +171,7 @@ export function AppChat() {
                 <div className="absolute size-[7px] rounded-full bg-[#5AEA01]"></div>
               </div>
               <span className="text-center text-foreground">
-                Players: {onlineCount}
+                Players: {onlines.chat}
               </span>
             </span>
           </div>
@@ -235,7 +236,7 @@ export function AppChat() {
                     <Button
                       variant="secondary"
                       className="justify-start text-foreground"
-                      onClick={() => chatRulesModal.openModal()}
+                      onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
                     >
                       <Icons.ChatRules /> Chat rules
                     </Button>

@@ -1,8 +1,19 @@
+interface IMaintenance {
+  id: number;
+  title: string;
+  description: string;
+  expiresAt: string;
+  isActive: boolean;
+}
+
 interface IServerInfo {
   time: {
     serverTime: number;
     serverTimeISO: string;
     diff: number;
+  };
+  onlines: {
+    chat: number;
   };
   minBet: {
     ROULETTE: number;
@@ -46,6 +57,15 @@ interface IServerInfo {
       };
     };
   };
+  maxPayout: {
+    ROULETTE: number;
+    BATTLES: {
+      ROUND: number;
+      USER: number;
+    };
+    PLINKO: number;
+  };
+  maintenances: IMaintenance[];
 }
 
-export type { IServerInfo };
+export type { IMaintenance, IServerInfo };

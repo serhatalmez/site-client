@@ -80,7 +80,9 @@ module.exports = {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+
       boxShadow: {
+        avatar: "0px 0px 10px 0px rgba(0, 0, 0, 0.1) inset",
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
           "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
@@ -88,15 +90,19 @@ module.exports = {
           "0px 5px 7.4px -2px rgba(0, 0, 0, 0.1), inset 0px 1.5px 0px #191B24",
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         chat: "-5px 0px 10px 0px rgba(0, 0, 0, 0.1)",
-        inner: "inset 0 qx 2px 5.9px 0px #00000080",
+        inner: "inset 0px 2px 5.9px 0px #00000080",
         "bet-inner": "inset 0px 5px 7.4px -2px #0000001A",
         gray: "0px 1.5px 0px 0px #272C3A inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
+        "gray-main":
+          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         "gray-reverse":
           "0px -1.5px 0px 0px #272C3A inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #1B1E28",
+        "dark-secondary-box":
+          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         gold: "0px 1.5px 0px 0px #FFDA63 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #E4A50C",
         "gold-reverse":
           "0px -1.5px 0px 0px #FFDA63 inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #E4A50C",
-        deposit:
+        "deposit-button":
           "0px 1.5px 0px 0px #9DEB6D inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #51D600",
         "deposit-reverse":
           "0px -1.5px 0px 0px #9DEB6D inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #51D600",
@@ -119,6 +125,10 @@ module.exports = {
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
         "profile-banner":
           'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
+        "maintenance-artwork":
+          'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
+        "maintenance-bg":
+          'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
@@ -223,9 +233,10 @@ module.exports = {
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
-        "battle-cases": "repeat(auto-fill, minmax(11rem, 1fr))",
-        "case-items": "repeat(auto-fill, minmax(14rem, 1fr))",
-        "cases-page": "repeat(auto-fill, minmax(14rem, 1fr))",
+        "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
+        "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
+        "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
+        "item-cards-horizontal": "repeat(auto-fill, minmax(8rem, 1fr))",
         "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",

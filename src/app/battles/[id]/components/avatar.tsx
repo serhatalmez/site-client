@@ -50,7 +50,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
             </div>
           )}
         </div>
-        <div className="ml-auto flex flex-col">
+        <div className="ml-auto flex flex-row items-center">
           <div
             className={twMerge(
               "flex items-center justify-center gap-1.5",

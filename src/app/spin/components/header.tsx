@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { memo, useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
@@ -23,24 +24,52 @@ interface ColorCounterProps {
   showDivider?: boolean;
 }
 
+const getCounterBackground = (color: ERouletteColors) => {
+  switch (color) {
+    case ERouletteColors.RED:
+      return "bg-[#d6d6d6]";
+    case ERouletteColors.BLACK:
+      return "bg-[#1a1e27]";
+    case ERouletteColors.GOLD:
+      return "bg-gold-main";
+  }
+};
+
+const getCounterTextColor = (color: ERouletteColors) => {
+  switch (color) {
+    case ERouletteColors.RED:
+      return "text-black";
+    case ERouletteColors.BLACK:
+      return "text-white";
+    case ERouletteColors.GOLD:
+      return "text-black";
+  }
+};
+
 const ColorCounter = memo(
   ({ color, count, showDivider = false }: ColorCounterProps) => {
     const imagePath =
       settings.eventMode === "xmas"
         ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
-        : `https://cdn.csgold.bet/assets/v2/roulette/${color.toLowerCase()}-counter.svg`;
+        : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${color.toLowerCase()}-counter.svg`;
 
     return (
       <>
-        <div className="bold flex items-center justify-center gap-1 rounded-md bg-gray-main px-3 py-2 shadow-counter">
-          <span className="text-sm font-medium text-foreground">{count}</span>
-          <Image
-            width={12}
-            height={12}
-            src={imagePath}
-            alt={`a`}
-            className="h-[20px]"
-          />
+        <div
+          className={twMerge(
+            "bold flex items-center justify-center gap-1 rounded px-3.5 py-1.5",
+            getCounterBackground(color),
+          )}
+        >
+          <span
+            className={twMerge(
+              "text-sm font-medium text-black",
+              getCounterTextColor(color),
+            )}
+          >
+            {count}
+          </span>
+          <Image width={16} height={16} src={imagePath} alt={`a`} />
         </div>
         {showDivider && <div className="bg-gray-21 h-4 w-[2px]" />}
       </>
@@ -57,7 +86,7 @@ const HistorySection = memo(
       : [...history].reverse();
 
     return (
-      <div className="flex items-center justify-center gap-1 p-2">
+      <div className="flex items-center justify-center gap-1">
         {shownHistory.map((entry, index) => (
           <HeaderHistoryTile
             key={`entry-${index}`}
@@ -75,7 +104,7 @@ HistorySection.displayName = "HistorySection";
 
 const ColorCounters = memo(
   ({ counts }: { counts: Record<ERouletteColors, number> }) => (
-    <div className="flex items-center justify-center gap-2 rounded-md border-none bg-transparent px-3.5 py-1.5">
+    <div className="flex items-center justify-center gap-1 rounded-md border-none bg-transparent px-3.5 py-1.5">
       {Object.values(ERouletteColors).map((color, index) => (
         <ColorCounter
           key={`count-${color}`}
@@ -98,7 +127,7 @@ const Header = () => {
   );
 
   const { history, counts, round } = useRouletteContext();
-  const { openModal: openInfoModal } = useModal(EModalType.ROULETTE_INFO);
+  const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
   const { openModal: openProvablyFairModal } = useModal(
     EModalType.PROVABLY_FAIR,
   );
@@ -127,7 +156,11 @@ const Header = () => {
             {" "}
             Provably fair
           </Button>
-          <Button variant="secondary" size="icon" onClick={openInfoModal}>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => openInfoModal({ type: "ROULETTE" })}
+          >
             <Icons.Info />
           </Button>
         </div>
@@ -139,10 +172,10 @@ const Header = () => {
     <div className="relative flex w-full flex-col items-center justify-center gap-2 px-0.5">
       <ProvablyFairModal />
 
+      <ColorCounters counts={counts} />
       <div className="flex w-full items-center justify-center">
         <HistorySection history={history} isMobile={isMobile} />
       </div>
-      <ColorCounters counts={counts} />
       <div className="absolute top-0 flex w-full justify-between">{Right}</div>
     </div>
   );

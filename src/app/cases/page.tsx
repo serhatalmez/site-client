@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { LoadingWrapper } from "@/components/loading-wrapper";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
@@ -52,37 +52,44 @@ const EmptyState = () => (
 const CasesGrid = ({
   cases,
   sortOption,
-  onCaseClick,
 }: {
   cases: ICase[];
   sortOption: string;
-  onCaseClick: (caseName: string) => void;
-}) => (
-  <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
-    {cases.map((caseItem, index) => (
-      <motion.div
-        key={`${caseItem.id}-${sortOption}-${index}`}
-        initial={ANIMATION_CONFIG.initial}
-        animate={ANIMATION_CONFIG.animate}
-        transition={{
-          duration: ANIMATION_CONFIG.duration,
-          delay: index * ANIMATION_CONFIG.delayPerItem,
-        }}
-      >
-        <CreationCase
-          content={caseItem}
-          onClick={() => onCaseClick(caseItem.name)}
-        />
-      </motion.div>
-    ))}
-  </div>
-);
+}) => {
+  const router = useRouter();
+
+  return (
+    <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
+      {cases.map((caseItem, index) => (
+        <motion.div
+          key={`${caseItem.id}-${sortOption}-${index}`}
+          initial={ANIMATION_CONFIG.initial}
+          animate={ANIMATION_CONFIG.animate}
+          transition={{
+            duration: ANIMATION_CONFIG.duration,
+            delay: index * ANIMATION_CONFIG.delayPerItem,
+          }}
+          onClick={(e) => {
+            const safeCaseName = encodeURIComponent(
+              caseItem.name.toLowerCase(),
+            );
+            router.push(`/cases/${safeCaseName}`);
+            e.stopPropagation();
+          }}
+        >
+          <CreationCase content={caseItem} />
+        </motion.div>
+      ))}
+    </div>
+  );
+};
 
 const Cases = () => {
   // State
   const [sortOption, setSortOption] = useState<string>("Price Ascending");
   const [searchTerm, setSearchTerm] = useState("");
   const [priceRange, setPriceRange] = useState("All");
+  const [selectedTag, setSelectedTag] = useState("");
   const router = useRouter();
 
   // Query
@@ -90,15 +97,6 @@ const Cases = () => {
     queryKey: [BATTLES_QUERY_KEYS.GET_CASES],
     queryFn: getCases,
   });
-
-  // Handlers
-  const handleCaseClick = useCallback(
-    (caseName: string) => {
-      const safeCaseName = encodeURIComponent(caseName.toLowerCase());
-      router.push(`/cases/${safeCaseName}`);
-    },
-    [router],
-  );
 
   // Filtered and sorted cases
   const filteredAndSortedCases = useMemo(() => {
@@ -109,28 +107,38 @@ const Cases = () => {
     return cases
       .filter((crate) => {
         const nameMatch = crate.name.toLowerCase().includes(searchTermLower);
-        if (priceRange === "All") return nameMatch;
-        return nameMatch && crate.price >= minPrice && crate.price <= maxPrice;
+        const tagMatch = selectedTag
+          ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            crate.tags.includes(selectedTag as any)
+          : true;
+        if (priceRange === "All") return nameMatch && tagMatch;
+        return (
+          nameMatch &&
+          tagMatch &&
+          crate.price >= minPrice &&
+          crate.price <= maxPrice
+        );
       })
       .sort((a, b) => applySortOption(a, b, sortOption));
-  }, [casesData?.data, searchTerm, priceRange, sortOption]);
+  }, [casesData?.data, searchTerm, priceRange, selectedTag, sortOption]);
 
   return (
     <div className="main-padding relative w-full">
       <div className="mx-auto w-full">
         <CasesHeader
+          selectedTag={selectedTag}
           onSortChange={setSortOption}
           onSearchChange={setSearchTerm}
           onPriceRangeChange={setPriceRange}
+          onTagChange={setSelectedTag}
         />
 
-        <div className="mt-8 w-full">
+        <div className="mt-6 w-full">
           <LoadingWrapper loading={isLoading}>
             {filteredAndSortedCases.length > 0 ? (
               <CasesGrid
                 cases={filteredAndSortedCases}
                 sortOption={sortOption}
-                onCaseClick={handleCaseClick}
               />
             ) : (
               <EmptyState />

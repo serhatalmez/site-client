@@ -31,14 +31,18 @@ import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
+import handshake from "../assets/icons/handshake.svg";
+import high_risk from "../assets/icons/high_risk.svg";
 import info from "../assets/icons/info.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
 import link from "../assets/icons/link_white.svg";
 import lock from "../assets/icons/lock.svg";
-import logo_gradient from "../assets/icons/logo_gradient.svg";
+import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
+import low_risk from "../assets/icons/low_risk.svg";
+import medium_risk from "../assets/icons/medium_risk.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plinko from "../assets/icons/plinko.svg";
@@ -69,16 +73,21 @@ import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import wagered from "../assets/icons/wagered.svg";
+import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 
 const Icons = {
+  LowRisk: low_risk,
+  MediumRisk: medium_risk,
+  HighRisk: high_risk,
   CoinsDollar: coinsdollar,
   TwoFactor: two_factor,
   VerifyTwoFactor: verify_two_factor,
   TicketYellow: ticketYellow,
   Unlocked: unlocked,
   SantaHat: santa_hat,
+  Handshake: handshake,
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
   Lock: lock,
@@ -103,7 +112,7 @@ const Icons = {
   ArrowDown: arrow_down,
   Search: search,
   Info: info,
-  LogoGradient: logo_gradient,
+  Logo: logo,
   BattleNormal: battle_normal,
   BattleCursed: battle_cursed,
   BattleGroup: battle_group,
@@ -146,6 +155,7 @@ const Icons = {
   Steam: steam,
   Discord: discord,
   AffiliateRedeem: affiliate_redeem,
+  Warning: warning,
 };
 
 export { Icons };

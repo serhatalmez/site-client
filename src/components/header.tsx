@@ -23,7 +23,6 @@ import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
-import CrispChat from "./crisp";
 import DisplayUser from "./display-user";
 import { Cashier } from "./modals/cashier";
 import { Crypto } from "./modals/crypto";
@@ -95,6 +94,10 @@ const Header = () => {
           serverTime: Date.now() + timeDifference,
           lastServerTimeRequest: Date.now(),
         },
+        serverInfo: response.data,
+        onlines: {
+          chat: response.data.onlines.chat,
+        },
       });
     }
   }, [getServerInfoQuery.data]);
@@ -117,8 +120,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="main-padding flex h-[60px] w-full">
-        <CrispChat />
+      <header className="main-padding flex h-[59px] w-full">
         {/* Moblie Header */}
         <div
           className={
@@ -197,16 +199,13 @@ const Header = () => {
               <MessageSquareIcon />
             </Button>
             {me ? (
-              <Link
-                className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
-                href="/profile"
-              >
+              <Link className="relative flex cursor-pointer" href="/profile">
                 <Image
                   src={me.avatar}
                   width={36}
                   height={36}
                   alt="User Avatar"
-                  className="size-8 rounded-md"
+                  className="size-8 rounded"
                 />
               </Link>
             ) : (
@@ -305,7 +304,7 @@ const Header = () => {
                       </div>
                     </Button>
                     {readCount > 0 && (
-                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-gold-main p-1 text-[10px] font-thin text-white">
+                      <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-gold-main text-xs text-black">
                         {readCount > 0
                           ? readCount > 99
                             ? "99+"
@@ -320,12 +319,7 @@ const Header = () => {
                       className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md from-primary/5 to-primary p-px"
                       href="/profile"
                     >
-                      <DisplayUser
-                        user={me}
-                        avatarOnly
-                        avatarSize={39}
-                        borderColor="gold-main"
-                      />
+                      <DisplayUser user={me} avatarSize={40} avatarOnly />
                     </Link>
                   </div>
                 </>

@@ -122,7 +122,7 @@ export const SpinItem = memo(
           />
         )}
 
-        <BackgroundVectors color={itemColor} />
+        <BackgroundVectors color={itemColor || "white"} />
 
         {isWinningTile && winningItem && (
           <WinningItemDisplay

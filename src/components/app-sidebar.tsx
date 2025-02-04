@@ -34,6 +34,7 @@ import { BigWin } from "./modals/big-win";
 import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
 import { EnableTwoFactor } from "./modals/enable-two-factor";
+import InfoCardModal from "./modals/info-card-modal";
 import { KYC } from "./modals/kyc";
 import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
@@ -82,6 +83,7 @@ const divided_items = [
     title: "Rewards",
     url: "/rewards",
     icon: Icons.Rewards,
+    gold: true,
   },
   {
     title: "Leaderboard",
@@ -187,6 +189,7 @@ export function AppSidebar() {
       <CaseInspector /> {/* Add the CaseInspector modal here */}
       <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
       <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
+      <InfoCardModal /> {/* Add the InfoCardModal modal here */}
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
@@ -269,10 +272,14 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         tooltip={item.title}
+                        isGold={item.gold}
                       >
                         <Link
                           href={item.url}
-                          className="flex items-center gap-2"
+                          className={twMerge(
+                            "flex items-center gap-2",
+                            item.gold && "text-gold-main/80",
+                          )}
                         >
                           <item.icon className="size-5" />
                           <span>{item.title}</span>
@@ -360,19 +367,24 @@ export function AppSidebar() {
 
                   <SidebarMenuItem>
                     <SidebarMenuButton
+                      asChild
+                      size="lg"
                       onClick={() => {
                         handleCrispToggle();
                         if (isMobile) setTabsState("sidebar", false);
                       }}
+                      tooltip="Support"
                     >
-                      {crispOpen ? <HeadphoneOff /> : <Headset />}
-                      <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                        Support
-                        {count > 0 && (
-                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1  text-[14px] font-medium text-white">
-                            {count > 0 ? (count > 99 ? "99+" : count) : ""}
-                          </div>
-                        )}
+                      <span>
+                        {crispOpen ? <HeadphoneOff /> : <Headset />}
+                        <span className="relative flex w-[70px] items-center  overflow-visible text-left">
+                          Support
+                          {count > 0 && (
+                            <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
+                              {count > 0 ? (count > 99 ? "99+" : count) : ""}
+                            </div>
+                          )}
+                        </span>
                       </span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

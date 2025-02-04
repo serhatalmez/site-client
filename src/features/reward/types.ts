@@ -1,3 +1,5 @@
+import type { ICase } from "../battles/types";
+
 interface IRedeemRakeCase {
   redeemedAmount: {
     totalWin: number;
@@ -22,6 +24,7 @@ interface IRakeCaseInfo {
   isDecaying: boolean;
   time: number;
 }
+
 interface IRakeCaseSkin {
   id: string;
   price: number;
@@ -30,23 +33,4 @@ interface IRakeCaseSkin {
   ticketValue?: number;
 }
 
-interface ICase {
-  id: number;
-  name: string;
-  createdAt: Date;
-  updatedAt: Date;
-  type: "NORMAL" | "RANK" | "LOW_RISK" | "MEDIUM_RISK" | "HIGH_RISK";
-  description: string | null;
-  price: number;
-  imageUrl: string;
-  isRankCase: boolean;
-  cooldownPeriod: number | null;
-}
-
-export type {
-  ICase,
-  IRakeCaseInfo,
-  IRakeCaseSkin,
-  IRedeemRakeCase,
-  IResultRankSkin,
-};
+export type { IRakeCaseInfo, IRakeCaseSkin, IRedeemRakeCase, IResultRankSkin };

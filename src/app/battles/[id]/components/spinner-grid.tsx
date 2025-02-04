@@ -12,19 +12,14 @@ import type {
 interface SpinnerGridProps {
   battle: ICaseBattle;
   users: IBattleUser[];
-  currentRound: number;
   drops: ICaseSkin[][];
-  isEnded: boolean;
 }
 
 export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   battle,
   users,
   drops,
-  isEnded,
-  currentRound,
 }) => {
-  // Get spinner class based on user seat and battle mode
   const getSpinnerClass = (seat: number): string => {
     const baseClass = "relative flex items-center justify-center";
     const slotClasses: Record<number, string> = {
@@ -56,18 +51,16 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="flex w-full flex-wrap items-center justify-center">
+    <div className="flex h-[40rem] w-full items-center justify-center">
       {users.map((user) => (
         <Spinner
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
           battle={battle}
           user={user}
           seat={user.seat}
-          currentRound={currentRound}
           type="BATTLE"
-          className={getSpinnerClass(user.seat)}
           drops={drops[user.seat]}
-          isEnded={isEnded}
+          className={getSpinnerClass(user.seat)}
         />
       ))}
     </div>

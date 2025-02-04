@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { CASE_TAGS } from "@/components/case-tag-selector";
 import type { LevelTier } from "@/constants/level";
+import type { PRICE_COLORS } from "@/utils/price-to-color";
 
 import type { EBattleMode, EBattlePlayerMode } from "./constants";
 
@@ -9,8 +11,9 @@ interface IBaseItem {
   price: number;
   imageUrl: string;
   ticketStart: number;
+
   ticketEnd: number;
-  color?: string;
+  color: PRICE_COLORS;
 }
 
 interface IBaseCase {
@@ -18,19 +21,19 @@ interface IBaseCase {
   name: string;
   imageUrl: string;
   price: number;
-  type: string;
+  tags: (keyof typeof CASE_TAGS)[];
   createdAt: string;
   updatedAt: string;
 }
 
 interface ICaseSkin extends IBaseItem {
+  odds: number;
+  rarity: string;
   skin?: {
     id: number;
     name: string;
     imageUrl: string;
   };
-  odds: number;
-  rarity: string;
 }
 
 interface SoloCase {
@@ -76,10 +79,10 @@ interface ICaseBattle {
   createdBy: string;
   gameId: number;
   playerMode: EBattlePlayerMode;
-  mode: string;
+  mode: EBattleMode;
   users: IBattleUser[];
   cases: ICase[];
-  state: string;
+  state: "PREPARING" | "PLAYING" | "FINISHED";
   joinCost: number;
   createdAt: string;
   updatedAt: string;
@@ -91,6 +94,7 @@ interface ICaseBattle {
   serverSeed: string;
   publicSeed: string | null;
   isPrivate: boolean;
+  isFastSpin: boolean;
   isTie: boolean;
   tieTeamsIndexes: number[];
   winningTeam: number;
@@ -119,6 +123,7 @@ interface BattlesStore {
   selectedMode: EBattleMode;
   isPrivate: boolean;
   isGoldenSpin: boolean;
+  isFastSpin: boolean;
   isFunded: boolean;
   currentRound: number;
   setCurrentRound: (round: number) => void;

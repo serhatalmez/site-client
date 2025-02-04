@@ -1,16 +1,28 @@
 "use client";
 
-import { CaseBattlesInfoModal } from "@/components/modals/battle-info-card";
+import { useEffect } from "react";
+
+import { socket } from "@/config/socket";
+import { ERoomType } from "@/constants/rooms";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      <CaseBattlesInfoModal />
-      {children}
-    </>
-  );
+  useEffect(() => {
+    socket.emit("join_room", {
+      roomType: ERoomType.SERVICE,
+      value: "battles",
+    });
+
+    return () => {
+      socket.emit("leave_room", {
+        roomType: ERoomType.SERVICE,
+        value: "battles",
+      });
+    };
+  }, []);
+
+  return <>{children}</>;
 }

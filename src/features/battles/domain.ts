@@ -57,16 +57,18 @@ const createBattle = async ({
   cases,
   playerMode,
   mode,
-  goldenSpin,
+  isGoldenSpin,
   isPrivate,
   isFunded,
+  isFastSpin,
 }: {
   cases: ICreateBattleCase[];
   playerMode: EBattlePlayerMode;
   mode: EBattleMode;
-  goldenSpin: boolean;
+  isGoldenSpin: boolean;
   isPrivate: boolean;
   isFunded: boolean;
+  isFastSpin: boolean;
 }) => {
   if (isFunded) {
     return (
@@ -74,8 +76,9 @@ const createBattle = async ({
         cases,
         playerMode,
         mode,
-        goldenSpin,
+        isGoldenSpin,
         isPrivate,
+        isFastSpin,
       })
     ).data;
   } else {
@@ -88,8 +91,9 @@ const createBattle = async ({
         cases,
         playerMode,
         mode,
-        goldenSpin,
+        isGoldenSpin,
         isPrivate,
+        isFastSpin,
       })
     ).data;
   }

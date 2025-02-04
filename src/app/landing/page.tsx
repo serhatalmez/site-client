@@ -1,7 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
-import { twMerge } from "tailwind-merge";
 
 import {
   Carousel,
@@ -10,14 +9,16 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/carousel";
-import DisplayUser from "@/components/display-user";
-import TiltCard from "@/components/tilt-card";
 import { Divider } from "@/components/ui/divider";
 import { Icons } from "@/constants/icons";
+import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
+import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { getCreatorLeaderboard } from "@/features/leaderboard/domain";
 import { commafy } from "@/utils/commafy";
 
 import AnnouncementBanner from "./components/announcement-banner";
+import GameCard from "./components/game-card";
+import ParticipantEntry from "./components/participiant-entry";
 
 const url = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -28,6 +29,7 @@ const annoucementData = [
       "Discover industry leading rewards with lossback, refills, deposit bonuses and much more!",
     color: "#C159F2",
     img: "vip-rewards.png",
+    href: "/rewards",
   },
   {
     title: "New cases just dropped!",
@@ -83,126 +85,27 @@ const EmptyCard = () => {
     </div>
   );
 };
-interface GameCardProps {
-  game: IGame;
-}
-
-interface IGame {
-  name: string;
-  img: string;
-  link: string;
-  tag: string;
-  color: string;
-}
-
-const GameCard = ({ game }: GameCardProps) => {
-  return (
-    <Link
-      href={game.link}
-      className={twMerge(
-        "relative flex max-h-[234px] max-w-[172px] cursor-pointer items-center justify-center  rounded-md  group-hover:animate-pulse hover:[&_div_span]:scale-110 ",
-      )}
-    >
-      <TiltCard color={game.color}>
-        <Image
-          src={url + game.img + "?v=2.5"}
-          alt={game.name}
-          width={172}
-          height={234}
-          className="h-[234px] w-[172px] rounded-md"
-        />
-      </TiltCard>
-      <div className="pointer-events-none absolute bottom-5 flex flex-col items-center justify-end uppercase text-white">
-        <span className="font-bebas-neue text-2xl font-medium">
-          {game.name}
-        </span>
-        <span className="text-[10px]">{game.tag}</span>
-      </div>
-    </Link>
-  );
-};
-
-interface IPerticipant {
-  displayName: string;
-  avatar: string;
-  totalAmount: number;
-  isAnon: boolean;
-}
-
-const createParticipantEntry = (index: number, item: IPerticipant) => {
-  const numSuffix = (number: number) => {
-    // Convert the number to a string to easily check the last digits
-    const numStr = number.toString();
-    const lastDigit = numStr.slice(-1);
-    const lastTwoDigits = numStr.slice(-2);
-
-    if (
-      lastTwoDigits === "11" ||
-      lastTwoDigits === "12" ||
-      lastTwoDigits === "13"
-    ) {
-      return `${number}th`;
-    } else {
-      switch (lastDigit) {
-        case "1":
-          return `${number}st`;
-        case "2":
-          return `${number}nd`;
-        case "3":
-          return `${number}rd`;
-        default:
-          return `${number}th`;
-      }
-    }
-  };
-
-  return (
-    <div
-      key={index}
-      className="mb-4 flex w-full items-center justify-between gap-6 overflow-hidden rounded-md bg-gray-secondary p-4 font-medium text-white shadow-lb-entries max-md:gap-0"
-    >
-      <div className="w-1/4 max-md:w-[10px]">
-        <div className="text-foreground">{numSuffix(index + 1)}</div>
-      </div>
-      <div className="max-md:1/2 flex w-3/4 overflow-x-auto">
-        <DisplayUser
-          user={{
-            displayName: item.displayName,
-            avatar: item.avatar,
-            currentLevel: {
-              Level: 5,
-              Tier: "Gladiator",
-            },
-          }}
-        />
-      </div>
-      <div className="max-md:1/3 flex w-1/4 items-center gap-2">
-        <Icons.Coin className="size-4 max-md:hidden" />
-        <div>{commafy(parseInt(item.totalAmount.toString()))}</div>
-      </div>
-      <div className="w-1/4 text-right max-md:hidden">
-        <div className="flex items-center justify-end gap-2 text-sm">
-          <Icons.Coin />
-          {/* {commafy(item.isAnon ? 0 : 1000)} */}
-          69
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const CreatorLeaderboard = () => {
-  const [perticipants, setPerticipants] = useState<IPerticipant[]>([]);
+  const [perticipants, setPerticipants] = useState<IParticipant[]>([]);
+  const [haveUsedCode, setHaveUsedCode] = useState(false);
+  const getUsedCode = async () => {
+    await getUsedAffiliateCode().then((res) => {
+      if (res.data) {
+        getData();
+        setHaveUsedCode(true);
+      }
+    });
+  };
 
   const getData = async () => {
-    // getCreatorLeaderboard().then((res) => {});
     await getCreatorLeaderboard().then((res) => {
-      setPerticipants(res);
+      setPerticipants(res.data.users);
     });
   };
 
   useEffect(() => {
-    getData();
+    getUsedCode();
   }, []);
   const totalValue = useMemo(() => {
     return perticipants.reduce(
@@ -210,8 +113,6 @@ const CreatorLeaderboard = () => {
       0,
     );
   }, [perticipants]);
-
-  // console.log(getData());
 
   return (
     <div className="mt-16 flex w-full flex-col gap-4">
@@ -245,17 +146,26 @@ const CreatorLeaderboard = () => {
       </div>
       <div className="w-full rounded-md bg-sidebar px-4">
         <div className="w-full min-w-full border-spacing-8">
-          <div className="flex justify-between px-6 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
-            <div className="max-md:1/3 w-1/4">Rank</div>
-            <div className="max-md:1/3 w-3/4">Creator</div>
-            <div className="max-md:1/3 w-1/4">Total Points</div>
-            <div className="w-1/4 text-right max-md:hidden">Prize</div>
-          </div>
+          {haveUsedCode && (
+            <div className="flex justify-between px-6 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
+              <div className="max-md:1/3 w-1/4">Rank</div>
+              <div className="max-md:1/3 w-3/4">Creator</div>
+              <div className="max-md:1/3 w-1/4">Total Points</div>
+              <div className="w-1/4 text-right max-md:hidden">Prize</div>
+            </div>
+          )}
 
-          {perticipants &&
-            perticipants.map((item, index) =>
-              createParticipantEntry(index, item),
-            )}
+          {haveUsedCode &&
+            perticipants.length === 0 &&
+            perticipants.map((item, index) => (
+              <ParticipantEntry key={index} index={index} item={item} />
+            ))}
+
+          {!haveUsedCode && (
+            <div className="flex w-full items-center justify-center py-4 text-white">
+              <span>Use a creator code to support your favorite creator!</span>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -273,6 +183,7 @@ const Landing = () => {
             content={data.content}
             color={data.color}
             img={url + data.img}
+            href={data.href}
           />
         ))}
       </div>
@@ -285,6 +196,7 @@ const Landing = () => {
                 content={data.content}
                 color={data.color}
                 img={url + data.img}
+                href={data.href}
               />
             </CarouselItem>
           ))}
@@ -293,11 +205,11 @@ const Landing = () => {
         <CarouselNext className="-bottom-16 left-1/2 right-auto top-auto" />
       </Carousel>
       <div className="mt-16 flex flex-col gap-4">
-        <div className="flex items-center gap-1 text-lg font-medium text-white">
+        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
+          <Icons.CsgoldVector className="size-5 text-gold-main" />
           <span>House Games</span>
-          <Icons.CsgoldVector className="size-6 text-gold-main" />
         </div>
-        <div className="flex justify-between gap-6 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
+        <div className="flex justify-between gap-4 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
           {gameLinks.map((game, index) => (
             <GameCard key={index} game={game} />
           ))}

@@ -2,13 +2,14 @@ import "@/app/globals.css";
 
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
+import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import { Vault } from "@/components/modals/vault";
@@ -48,6 +49,8 @@ const aeonik = localFont({
       weight: "700",
     },
   ],
+  variable: "--font-aeonik",
+  display: "swap",
 });
 
 const bebasNeue = Bebas_Neue({
@@ -99,9 +102,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+
   return (
     <html lang="en">
-      {/* <CrispChat /> */}
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>
@@ -110,14 +114,16 @@ export default function RootLayout({
                 <VaultContextProvider>
                   <LeaderboardContextProvider>
                     <body
-                      className={`${aeonik.className} ${bebasNeue.variable}  size-full overflow-hidden bg-dark-main`}
+                      className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
                       data-mode="dark"
                     >
                       <SiteLoader />
+                      <MaintenancePage />
                       <div className="max-w-screen flex">
                         <Vault />
                         <AppSidebar />
                         <Visitor />
+                        <CrispWithNoSSR />
 
                         <main className="relative flex size-full h-screen flex-col overflow-hidden">
                           <Suspense
@@ -134,7 +140,6 @@ export default function RootLayout({
                         </main>
                         <ChatContextProvider>
                           <RainContextProvider>
-                            <ChatRulesModal />
                             <ChatTipModal />
                             <AppChat />
                           </RainContextProvider>

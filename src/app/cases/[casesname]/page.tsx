@@ -6,11 +6,8 @@ import { useState } from "react";
 
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases, openSoloCaseDomain } from "@/features/battles/domain";
-import type {
-  IBattleUser,
-  ICaseBattle,
-  ICaseSkin,
-} from "@/features/battles/types";
+import type { ICaseSkin } from "@/features/battles/types";
+import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
 import CaseDetail from "./case-detail";
@@ -18,11 +15,8 @@ import CaseHeader from "./case-header";
 import CaseSpinner from "./case-spinner";
 
 const CasePage = () => {
-  const [battle, setBattle] = useState<ICaseBattle>();
   const [caseAmount, setCaseAmount] = useState(1);
-  const [state, setState] = useState("IDLE");
-  const [drops, setDrops] = useState<ICaseSkin[][]>([]);
-  const [currentRound, setCurrentRound] = useState(0);
+  const [drops, setDrops] = useState<ICaseSkin[]>([]);
 
   const params = useParams();
   const caseName = decodeURIComponent(params.casesname as string).replace(
@@ -38,7 +32,7 @@ const CasePage = () => {
   const caseData = casesData?.data?.find(
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
-  // console.log(caseData);
+
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
 
@@ -62,34 +56,15 @@ const CasePage = () => {
           ticketEnd: wonItem.ticketEnd,
           odds: matchedSkin?.odds || 0,
           rarity: matchedSkin?.rarity || "consumer",
-          color: matchedSkin?.color,
+          color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
         };
-        return [finalItem];
+
+        return finalItem;
       },
     );
 
     setDrops(newDrops);
-    setCurrentRound(0);
-    setState("SPINNING");
-
-    setTimeout(() => setState("COMPLETED"), 10000);
   };
-
-  const mockUser: IBattleUser = {
-    seat: 1,
-    id: "0",
-    displayName: "user",
-    avatar: "",
-    drops: [],
-    xp: 1,
-    isBot: false,
-    role: "USER",
-    team: 0,
-    currentLevel: {
-      Level: 1,
-      Tier: "GLADIATOR",
-    },
-  } as unknown as IBattleUser;
 
   return (
     <>
@@ -106,12 +81,7 @@ const CasePage = () => {
                 />
               )}
               <div className="flex w-full rounded-md border-gray-secondary bg-dark-secondary p-4">
-                <CaseSpinner
-                  battle={battle as ICaseBattle}
-                  drops={drops}
-                  users={[mockUser]}
-                  currentRound={currentRound}
-                />
+                <CaseSpinner drops={drops} caseData={caseData} />
               </div>
             </div>
           </div>

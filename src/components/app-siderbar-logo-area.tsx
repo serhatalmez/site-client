@@ -12,7 +12,7 @@ const LogoArea = () => {
 
   return (
     <div
-      className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out active:scale-[0.98] hover:scale-[1.02]"
+      className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98]"
       onClick={goToHome}
     >
       <Image

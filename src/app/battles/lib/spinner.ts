@@ -2,6 +2,7 @@ import seedrandom from "seedrandom";
 
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 import { SOUND_KEYS } from "@/features/sound/type";
+import { PRICE_COLORS } from "@/utils/price-to-color";
 
 interface WinningAnimationConfig {
   winningItem: ICaseSkin;
@@ -24,7 +25,7 @@ const CONSTANTS = {
 
 interface GenerateItemsConfig {
   seed: string;
-  winningItem: ICaseSkin;
+  winningItem?: ICaseSkin | null;
   currentCase: ICase;
   isGoldenSpinEnabled?: boolean;
 }
@@ -41,6 +42,7 @@ const GOLD_DUMMY_ITEM: ICaseSkin = {
   imageUrl: "https://cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
   rarity: "rare",
   price: 0,
+  color: PRICE_COLORS.ORANGE,
 };
 
 /**
@@ -67,6 +69,8 @@ const generateItems = ({
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.WINNING_TILE) {
+      if (!winningItem) return currentCase.skins[0];
+
       if (isGoldenSpinEnabled && currentCase.price) {
         return winningItem.price >= currentCase.price! * 3
           ? GOLD_DUMMY_ITEM
@@ -122,6 +126,8 @@ const generateGoldenItems = ({
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile
     if (index === CONSTANTS.WINNING_TILE) {
+      if (!winningItem) return goldenItems[0];
+
       return winningItem;
     }
 

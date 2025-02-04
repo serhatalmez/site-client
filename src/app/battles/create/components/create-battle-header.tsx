@@ -4,10 +4,12 @@ import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
@@ -17,7 +19,7 @@ import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
   const router = useRouter();
-
+  const { serverInfo } = useAppStore();
   const {
     selectedCases,
     selectedVersus,
@@ -25,6 +27,7 @@ export function CreateBattleHeader() {
     isPrivate,
     isGoldenSpin,
     isFunded,
+    isFastSpin,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -33,15 +36,40 @@ export function CreateBattleHeader() {
       isPrivate: state.isPrivate,
       isGoldenSpin: state.isGoldenSpin,
       isFunded: state.isFunded,
+      isFastSpin: state.isFastSpin,
     })),
   );
 
-  const { openModal } = useModal(EModalType.CASE_BATTLES_INFO);
+  const { openModal } = useModal(EModalType.INFO_MODAL);
 
   const totalRounds = selectedCases.reduce(
     (acc, curr) => acc + (curr.amount ? curr.amount : 0),
     0,
   );
+
+  const totalMaxPayout = useMemo(() => {
+    const versusModeToMultiplier = {
+      [EBattlePlayerMode.ONE_V_ONE]: 2,
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: 3,
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: 4,
+      [EBattlePlayerMode.TWO_V_TWO]: 4,
+    };
+
+    return selectedCases.reduce((total, currentCase) => {
+      const maxSkinPrice =
+        currentCase.skins?.reduce((max, skin) => {
+          return Math.max(max, Number(skin?.price) || 0);
+        }, 0) || 0;
+
+      const validAmount = Math.max(0, Number(currentCase.amount) || 0);
+
+      const versusMultiplier = selectedVersus
+        ? versusModeToMultiplier[selectedVersus] || 1
+        : 1;
+
+      return total + maxSkinPrice * validAmount * versusMultiplier;
+    }, 0);
+  }, [selectedCases, selectedVersus]);
 
   const totalCost = selectedCases.reduce(
     (acc, curr) =>
@@ -59,6 +87,7 @@ export function CreateBattleHeader() {
           selectedMode: EBattleMode.NORMAL,
           isPrivate: false,
           isGoldenSpin: false,
+          isFastSpin: false,
           isFunded: false,
         });
 
@@ -78,8 +107,9 @@ export function CreateBattleHeader() {
       playerMode: selectedVersus,
       mode: selectedMode,
       isPrivate: isPrivate,
-      goldenSpin: isGoldenSpin,
+      isGoldenSpin: isGoldenSpin,
       isFunded: isFunded,
+      isFastSpin: isFastSpin,
     });
   };
 
@@ -118,17 +148,28 @@ export function CreateBattleHeader() {
             className="hidden w-36 md:block"
             onClick={onCreateBattle}
             loading={loading}
+            disabled={
+              totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
+            }
           >
-            Create Battle
-            <Image
-              src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
-              alt="snow"
-              width={36}
-              height={32}
-              className="pointer-events-none absolute -bottom-3 -right-1 z-50"
-            />
+            {totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
+              ? "Maximum exceed"
+              : "Create Battle"}
+            {settings.eventMode === "xmas" && (
+              <Image
+                src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
+                alt="snow"
+                width={36}
+                height={32}
+                className="pointer-events-none absolute -bottom-3 -right-1 z-50"
+              />
+            )}
           </Button>
-          <Button variant="secondary" size="icon" onClick={() => openModal()}>
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => openModal({ type: "BATTLES" })}
+          >
             <Icons.Info />
           </Button>
         </div>

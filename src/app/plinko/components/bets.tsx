@@ -24,7 +24,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { socialBalls, setSocialBalls } = usePlinkoContext();
   const { betAmount, setBetAmount, rows, setRows, mode, setMode } =
     usePlinkoContext();
-
+  const { serverInfo } = useAppStore();
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
@@ -40,7 +40,10 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             {Object.values(EPlinkoMode).map((m) => (
               <Button
                 key={m}
-                onClick={() => setMode(m)}
+                onClick={() => {
+                  setMode(m);
+                  setBetAmount(0);
+                }}
                 size={"md"}
                 className={twMerge(
                   "border border-gray-b text-white max-md:w-full",
@@ -74,7 +77,10 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
                 <span>Rows</span>
               </div>
               <Select
-                onValueChange={(value) => setRows(parseInt(value) as RowCount)}
+                onValueChange={(value) => {
+                  setRows(parseInt(value) as RowCount);
+                  setBetAmount(0);
+                }}
                 value={rows.toString()}
               >
                 <SelectTrigger>
@@ -106,7 +112,17 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
                 onBetAmountChange={setBetAmount}
                 type="inside_label"
                 inputClassName="w-full"
-                maxAmount={3000 / multipliers[mode][rows][0]}
+                maxAmount={
+                  serverInfo
+                    ? serverInfo.maxBet.PLINKO[
+                        mode.toUpperCase() as EPlinkoMode
+                      ][
+                        String(
+                          rows,
+                        ) as keyof (typeof serverInfo.maxBet.PLINKO)[EPlinkoMode]
+                      ] || 3000 / multipliers[mode][rows][0]
+                    : 3000 / multipliers[mode][rows][0]
+                }
                 disableExtraButtons
               />
             </div>
@@ -143,7 +159,15 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             type="inside_label"
             inputClassName="w-full"
             className="p-2 pl-0 pr-1.5"
-            maxAmount={3000 / multipliers[mode][rows][0]}
+            maxAmount={
+              serverInfo
+                ? serverInfo.maxBet.PLINKO[mode.toUpperCase() as EPlinkoMode][
+                    String(
+                      rows,
+                    ) as keyof (typeof serverInfo.maxBet.PLINKO)[EPlinkoMode]
+                  ] || 3000 / multipliers[mode][rows][0]
+                : 3000 / multipliers[mode][rows][0]
+            }
             disableExtraButtons
           />
         </div>
@@ -164,7 +188,10 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           {Object.values(EPlinkoMode).map((m) => (
             <Button
               key={m}
-              onClick={() => setMode(m)}
+              onClick={() => {
+                setMode(m);
+                setBetAmount(0);
+              }}
               size={"md"}
               className={twMerge(
                 "border border-gray-b text-white max-md:w-full",
@@ -187,7 +214,10 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             Rows
           </div>
           <Select
-            onValueChange={(value) => setRows(parseInt(value) as RowCount)}
+            onValueChange={(value) => {
+              setRows(parseInt(value) as RowCount);
+              setBetAmount(0);
+            }}
             value={rows.toString()}
           >
             <SelectTrigger>

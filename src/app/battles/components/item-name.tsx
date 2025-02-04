@@ -26,7 +26,6 @@ const WEAR_CONDITIONS: Record<WearCondition, WearMapping> = {
 
 interface ItemNameProps {
   className?: string;
-  useShortWear?: boolean;
   name: string;
   breakLine?: boolean;
   spinItem?: boolean;
@@ -109,7 +108,6 @@ export const ItemName: React.FC<ItemNameProps> = ({
   color,
   breakLine,
   className,
-  useShortWear,
   spinItem,
 }) => {
   breakLine = breakLine || spinItem;
@@ -117,42 +115,42 @@ export const ItemName: React.FC<ItemNameProps> = ({
   const components = extractComponents(name);
 
   const displayWear = components.wear
-    ? useShortWear
-      ? getWearShort(components.wear)
-      : components.wear
-    : null;
+    ? getWearShort(components.wear)
+    : components.wear;
 
   return (
     <div
       className={twMerge(
-        "flex -space-y-1 font-normal",
+        "flex space-y-1",
         breakLine ? "flex-col" : "flex-row",
         spinItem && "flex-col-reverse items-center justify-center",
         className,
       )}
     >
-      <div className="flex items-center gap-1 text-xs">
+      <span className="text-xs leading-none">
+        {components.wear && (
+          <span className=" font-bold text-white/50">
+            {"["}
+            {displayWear}
+            {"]"}{" "}
+          </span>
+        )}
         {components.isKnife && <span className="text-[#FFD700]">★</span>}
-        {components.isStatTrak && (
-          <span className="text-[#CF6A32]">StatTrak™</span>
-        )}
-        {components.isSouvenir && (
-          <span className="text-[#FFD700]">Souvenir</span>
-        )}
-        <span className={"text-foreground"}>{components.weaponName}</span>
-      </div>
+        <span className={"font-thin text-white/50"}>
+          {components.weaponName}
+        </span>
+      </span>
 
-      {!breakLine && <span className="text-foreground">|</span>}
       <div
         className={twMerge(
-          "flex",
-          breakLine ? "flex-col" : "flex-row gap-1",
+          "flex text-sm",
+          breakLine ? "flex-col" : "flex-row gap-3",
           spinItem && "items-center justify-center",
         )}
       >
         <span
           className={twMerge(
-            "max-w-[180px] h-full truncate text-[16px] text-white",
+            "h-full truncate font-bold  text-white",
             color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
           )}
         >
@@ -160,9 +158,6 @@ export const ItemName: React.FC<ItemNameProps> = ({
         </span>
         {!spinItem && !breakLine && (
           <>
-            {components.wear && (
-              <span className="text-xs text-white/40">{displayWear}</span>
-            )}
             {components.isSticker && components.tournamentInfo && (
               <>
                 {!breakLine && <span className="text-white/40">|</span>}
