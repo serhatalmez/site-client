@@ -221,7 +221,6 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
 
   const currentRound = useMemo(() => {
     if (!battle) return 0;
-    console.log(battle.users[0].drops);
     return battle.users[0].drops.length - 1;
   }, [battle]);
 

@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { CheckCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -34,12 +35,15 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   return (
     <div className="absolute z-20">
       {user?.displayName ? (
-        <p className="text-xl text-green-500/80">Ready</p>
+        <div className="flex flex-col items-center gap-2">
+          <p className="text-3xl font-bold text-green-500">Ready</p>
+          <CheckCircle className="size-6 text-green-500" />
+        </div>
       ) : (
         <div className="flex flex-col items-center justify-center gap-4">
-          {!isSelf && (
-            <span className="flex items-center justify-center gap-2 font-semibold text-gold-main">
-              <Icons.Coin />
+          {isSelf && (
+            <span className="flex items-center justify-center gap-2 text-2xl  font-semibold text-white">
+              <Icons.Coin className="size-6" />
               <span>{commafy(joinPrice)}</span>
             </span>
           )}

@@ -24,14 +24,14 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
   };
 
   return (
-    <div className="flex w-full items-center gap-4 px-1 text-white">
+    <div className="flex size-full items-center gap-4 px-1 text-white">
       <div
         className={twMerge(
-          "flex items-center gap-2 relative justify-end w-full",
+          "flex items-center gap-2 relative justify-end w-full h-full",
           reverse ? "md:flex-row-reverse" : "flex-row",
         )}
       >
-        <div className="flex items-center justify-between rounded-md bg-gray-main">
+        <div className="flex items-center justify-between rounded bg-gray-main">
           {user?.displayName ? (
             <Image
               src={
@@ -41,26 +41,20 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
               }
               alt="Avatar"
               className="size-10 rounded-md"
-              width={48}
-              height={48}
+              width={128}
+              height={128}
             />
           ) : (
-            <div className="relative flex size-10 items-center justify-center overflow-hidden rounded-md border border-gray-b">
-              <Loader2 className="size-4 animate-spin text-white/40" />
+            <div className="relative flex size-10 items-center justify-center overflow-hidden rounded border border-gray-b">
+              <Loader2 className="size-4 animate-spin text-foreground" />
             </div>
           )}
         </div>
-        <div className="flex w-full items-center justify-between">
-          <div
-            className={twMerge(
-              "flex items-center justify-between gap-1.5",
-              reverse ? "md:flex-row-reverse" : "flex-row",
-            )}
-          >
+        <div className="relative flex size-full h-10 items-center justify-between">
+          <div className={"flex h-full flex-col items-center justify-between"}>
             <span
               className={twMerge(
-                "truncate max-w-40",
-                reverse ? "md:text-right" : "text-left",
+                "truncate max-w-40 text-sm leading-none",
                 user?.displayName ? "text-white" : "text-foreground",
               )}
             >
@@ -88,7 +82,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
               )}
             >
               <Icons.Coin className="size-5" />
-              <div className="text-base font-semibold">
+              <div className="text-lg">
                 <AnimatedNumber value={totalWon} />
               </div>
             </div>
