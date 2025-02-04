@@ -48,21 +48,8 @@ const CoinflipCreate = () => {
       }
       className="size-full !max-w-lg bg-gray-main"
     >
-      <div className="flex flex-col gap-4">
-        <div className="flex w-full items-center gap-3">
-          {/* <div className="w-full h-px mb-3 bg-gradient-to-r from-gray-light to-transparent"></div> */}
-          <BetInput
-            type="inside-label"
-            disableExtraButtons={true}
-            betAmount={amount}
-            onBetAmountChange={setAmount}
-            className="w-full justify-between"
-            inputClassName="w-3/4"
-            maxAmount={serverInfo?.maxBet.COINFLIP.USER ?? 1000}
-            minAmount={serverInfo?.minBet.COINFLIP}
-          />
-        </div>
-        <div className=" flex w-full items-center justify-between gap-2 rounded-xl border border-gray-secondary bg-dark-main p-3">
+      <div className="flex flex-col gap-3">
+        <div className="flex w-full items-center justify-between gap-3">
           <div
             className={`flex h-32 w-full cursor-pointer items-center justify-center rounded p-1 ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : "bg-dark-secondary shadow-dark-secondary-box"}  relative overflow-hidden `}
             onClick={() => setSide(ECoinflipSide.YELLOW)}
@@ -96,9 +83,24 @@ const CoinflipCreate = () => {
           </div>
         </div>
 
+        <div className="flex w-full items-center gap-3">
+          {/* <div className="w-full h-px mb-3 bg-gradient-to-r from-gray-light to-transparent"></div> */}
+
+          <BetInput
+            type="inside-label"
+            disableExtraButtons={true}
+            betAmount={amount}
+            onBetAmountChange={setAmount}
+            className="w-full justify-between"
+            inputClassName="w-3/4"
+            maxAmount={serverInfo?.maxBet.COINFLIP.USER ?? 1000}
+            minAmount={serverInfo?.minBet.COINFLIP}
+          />
+        </div>
+
         <div className="flex items-center gap-4">
           <Select onValueChange={(value) => setGamesAmount(Number(value))}>
-            <SelectTrigger className="h-[42px] w-1/4 border bg-gray-secondary text-xs font-normal text-white shadow-lb-entries">
+            <SelectTrigger className="h-full w-1/4">
               <SelectValue placeholder="1 Game" />
             </SelectTrigger>
             <SelectContent>
@@ -111,7 +113,6 @@ const CoinflipCreate = () => {
           </Select>
           <Button
             // onClick={placeBet}
-            variant={isSiteLoading ? "skeleton" : "gold"}
             onClick={() => {
               placeBet();
               closeModal();
