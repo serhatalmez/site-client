@@ -1,4 +1,5 @@
 "use client";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
@@ -11,20 +12,19 @@ import { Modal } from "@/components//modal";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
+import type { TicketInfo } from "@/contexts/LeaderBoardContext/types";
 // import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useAppStore } from "@/features/app/store";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-
-import LeaderboardTimer from "./leaderboard-timer";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
 import {
   getLastRaffleBoard,
   getLeaderboard,
   getTicketInfo,
 } from "@/features/leaderboard/domain";
-import { TicketInfo } from "@/contexts/LeaderBoardContext/types";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+
+import LeaderboardTimer from "./leaderboard-timer";
 
 const LeaderBoard = () => {
   // const {
@@ -130,8 +130,8 @@ const LeaderBoard = () => {
   const raffleRulesModal = useModal(EModalType.INFO_MODAL);
 
   return (
-    <div className="flex justify-center w-full">
-      <div className="flex flex-col w-full pb-2 main-padding">
+    <div className="flex w-full justify-center">
+      <div className="main-padding flex w-full flex-col pb-2">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
@@ -227,7 +227,7 @@ const LeaderBoard = () => {
                 className="mx-auto"
               />
 
-              <div className="flex flex-col items-center gap-4 mt-">
+              <div className="mt- flex flex-col items-center gap-4">
                 <div className="relative inline-block">
                   <Button
                     onClick={handleShowTicketInfo}
@@ -236,7 +236,7 @@ const LeaderBoard = () => {
                   >
                     Raffle Info
                   </Button>
-                  <div className="absolute z-10 -right-4 -top-3"></div>
+                  <div className="absolute -right-4 -top-3 z-10"></div>
                 </div>
                 <LeaderboardTimer endDate={raffleEndDate} variant="boxed" />
               </div>
@@ -247,10 +247,10 @@ const LeaderBoard = () => {
                 title="Snowballs Info"
                 className="border border-gray-secondary bg-dark-secondary"
               >
-                <div className="p-4 space-y-4">
+                <div className="space-y-4 p-4">
                   {ticketInfo ? (
                     <>
-                      <div className="pb-4 border-b border-gray-b">
+                      <div className="border-b border-gray-b pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Snowballs Claimed
@@ -260,7 +260,7 @@ const LeaderBoard = () => {
                           </p>
                         </div>
                       </div>
-                      <div className="pb-4 border-b border-gray-b">
+                      <div className="border-b border-gray-b pb-4">
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-white/50">
                             Amount Wagered

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { MessageSquareIcon } from "lucide-react";
 import React, {
@@ -25,18 +26,16 @@ import { Icons } from "@/constants/icons";
 import { EModalType } from "@/contexts/ModalContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
+import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import type { IChatMessage } from "@/features/chat/types";
+import { EChatRoom } from "@/features/chat/types";
 import { useModal } from "@/hooks/useModal";
+import { useSocket } from "@/hooks/useSocket";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./app-chat-emoji";
 import { ChatMessage } from "./app-chat-message";
 import { ChatRain } from "./app-chat-rain";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { CHAT_QUERY_KEYS } from "@/features/chat/constants";
-import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
-import { EChatRoom, IChatMessage } from "@/features/chat/types";
-import { useSocket } from "@/hooks/useSocket";
-import { IRain } from "@/contexts/RainContext/types";
 
 export function AppChat() {
   const [currentRoom, setCurrentRoom] = useState<EChatRoom>(EChatRoom.EN);
@@ -208,7 +207,7 @@ export function AppChat() {
           )}
         >
           <div className="flex-col items-center text-sm">
-            <span className="font-bold text-center text-gold-main">
+            <span className="text-center font-bold text-gold-main">
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">
@@ -224,8 +223,8 @@ export function AppChat() {
             <MessageSquareIcon />
           </SidebarTrigger>
         </SidebarHeader>
-        <SidebarContent className="relative flex flex-col-reverse p-2 overflow-hidden size-full">
-          <div className="relative flex flex-col items-center w-full">
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden p-2">
+          <div className="relative flex w-full flex-col items-center">
             <div
               ref={chatContainerRef}
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-7.5rem)] w-full flex-col overflow-y-auto overflow-x-hidden"
@@ -251,14 +250,14 @@ export function AppChat() {
                   );
                 })}
             </div>
-            <div className="flex items-center w-full bottom-2">
-              <div className="relative flex items-center w-full gap-1">
+            <div className="bottom-2 flex w-full items-center">
+              <div className="relative flex w-full items-center gap-1">
                 {isEmojisOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute flex flex-col w-full gap-1 rounded bottom-16 border-gray-secondary bg-dark-secondary/90"
+                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
                   >
                     <ChatEmoji insertEmoji={handleEmojiInsert} />
                   </motion.div>
@@ -269,7 +268,7 @@ export function AppChat() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                     key={`options-${isOptionsOpen}`}
-                    className="absolute flex flex-col w-full gap-1 rounded bottom-16 border-gray-secondary bg-dark-secondary/90"
+                    className="absolute bottom-16 flex w-full flex-col gap-1 rounded border-gray-secondary bg-dark-secondary/90"
                   >
                     <Button
                       variant="secondary"
@@ -291,7 +290,7 @@ export function AppChat() {
 
                 <input
                   placeholder="Type something..."
-                  className="flex h-10 px-2 text-sm text-white rounded-md resize-none size-full bg-gray-main placeholder:text-foreground"
+                  className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
                   value={inputContent}
                   onChange={(e) => handleInputChange(e.target.value)}
                   onKeyDown={handleKeyDown}
@@ -305,7 +304,7 @@ export function AppChat() {
                 </Button>
                 <Button
                   variant="secondary"
-                  className="flex items-center justify-center w-4 h-8"
+                  className="flex h-8 w-4 items-center justify-center"
                   onClick={handleOptionsToggle}
                 >
                   <Icons.ThreeDots />

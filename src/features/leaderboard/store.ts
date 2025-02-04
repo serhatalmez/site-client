@@ -1,9 +1,10 @@
-import {
+import { create } from "zustand";
+
+import type {
   Leaderboard,
   LeaderboardRaffle,
   TicketInfo,
 } from "@/contexts/LeaderBoardContext/types";
-import { create } from "zustand";
 
 interface ILeaderboardStore {
   loading: boolean;

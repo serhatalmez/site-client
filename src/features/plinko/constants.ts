@@ -38,5 +38,5 @@ const multipliers = {
   },
 };
 
-export { EPlinkoMode, multipliers, PlinkoRows, PLINKO_QUERY_KEYS };
+export { EPlinkoMode, multipliers, PLINKO_QUERY_KEYS, PlinkoRows };
 export type { IPlinkoRows };

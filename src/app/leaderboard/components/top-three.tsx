@@ -2,15 +2,14 @@ import Image from "next/image";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { EModalType } from "@/contexts/ModalContext";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
 const LoadingWrapper = ({
   loading,
   children,
@@ -98,7 +97,7 @@ const TopThreeNormal = () => {
                   <div className="flex flex-col items-center">
                     <div className="relative">
                       {isFirstPlace && (
-                        <div className="absolute -translate-x-1/2 -top-6 left-1/2 size-12">
+                        <div className="absolute -top-6 left-1/2 size-12 -translate-x-1/2">
                           <Image
                             src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
                             alt="Crown"
@@ -129,9 +128,9 @@ const TopThreeNormal = () => {
                           <span className="text-xs leading-tight text-white/50">
                             Points
                           </span>
-                          <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
+                          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold leading-tight uppercase truncate text-gold-main">
+                            <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
                               {entry.totalWager >= 1_000_000
                                 ? (entry.totalWager / 1_000_000).toFixed(1) +
                                   "M"
@@ -247,7 +246,7 @@ const TopThreeRaffle = () => {
                 <div className="flex flex-col items-center">
                   <div className="relative">
                     {isFirstPlace && (
-                      <div className="absolute -translate-x-1/2 -top-4 left-1/2">
+                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
                         <Image
                           src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
                           alt="Crown"
@@ -260,14 +259,14 @@ const TopThreeRaffle = () => {
                       <Image
                         src={entry.user.avatar}
                         alt={`${entry.user.displayName}'s avatar`}
-                        className="object-cover rounded-full"
+                        className="rounded-full object-cover"
                         width={50}
                         height={50}
                       />
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="mb-2 text-xs text-white truncate">
+                    <div className="mb-2 truncate text-xs text-white">
                       {entry.user.displayName}
                     </div>
                     <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
@@ -275,9 +274,9 @@ const TopThreeRaffle = () => {
                         <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
                           Snowballs
                         </span>
-                        <div className="w-0 h-2 border-l border-gray-600 border-dashed opacity-20" />
+                        <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold leading-tight uppercase text-gold-main">
+                          <span className="text-xs font-bold uppercase leading-tight text-gold-main">
                             {entry.tickets >= 1_000_000
                               ? (entry.tickets / 1_000_000).toFixed(1) + "M"
                               : entry.tickets >= 1_000

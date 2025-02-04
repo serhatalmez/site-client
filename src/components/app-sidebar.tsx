@@ -1,10 +1,11 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { use, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
@@ -23,9 +24,10 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
@@ -44,10 +46,6 @@ import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
-import { useQuery } from "@tanstack/react-query";
-import { CHAT_QUERY_KEYS } from "@/features/chat/constants";
-import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 
 const items = [
   {

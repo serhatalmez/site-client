@@ -1,12 +1,13 @@
 import { create } from "zustand";
-import {
+
+import { EPlinkoMode } from "./constants";
+import { placeBet as placePlinkoBet } from "./domain";
+import type {
   IBetResponse,
   IRoundResponse,
   IUserLastRoundsResponse,
   RowCount,
 } from "./types";
-import { EPlinkoMode } from "./constants";
-import { placeBet as placePlinkoBet } from "./domain";
 
 interface IPlankoStore {
   bet: IBetResponse | null;

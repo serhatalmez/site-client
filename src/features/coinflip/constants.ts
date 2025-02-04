@@ -18,4 +18,4 @@ enum ECoinflipMode {
   "CURSED" = "CURSED",
 }
 
-export { ECoinflipMode, ECoinflipSide, ECoinflipState, COINFLIP_QUERY_KEYS };
+export { COINFLIP_QUERY_KEYS, ECoinflipMode, ECoinflipSide, ECoinflipState };

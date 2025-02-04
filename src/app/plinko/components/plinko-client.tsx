@@ -1,14 +1,15 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+
 import { Game } from "@/app/plinko/components/game";
 import { useAppStore } from "@/features/app/store";
 import { getLastRounds } from "@/features/plinko/domain";
 import { usePlinkoStore } from "@/features/plinko/store";
-import { IRoundResponse } from "@/features/plinko/types";
+import type { IRoundResponse } from "@/features/plinko/types";
 import { useSocket } from "@/hooks/useSocket";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
 
 const PlinkoClient = () => {
   const { data: plinkoData } = useQuery({
@@ -77,7 +78,7 @@ const PlinkoClient = () => {
   });
 
   return (
-    <div className="flex items-center justify-center w-full gap-4">
+    <div className="flex w-full items-center justify-center gap-4">
       <Game />
     </div>
   );

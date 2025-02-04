@@ -14,12 +14,12 @@ import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { multipliers } from "@/features/plinko/constants";
+import { usePlinkoStore } from "@/features/plinko/store";
 import type { IBetResponse } from "@/features/plinko/types";
 import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
 import { History } from "./history";
-import { usePlinkoStore } from "@/features/plinko/store";
 
 const ratio = 1.5;
 
@@ -512,8 +512,8 @@ const Screen = () => {
   // }, [bet, rows, engine]);
 
   return (
-    <div className="relative flex flex-col items-center justify-center w-full gap-8 rounded-xl">
-      <div className="flex items-center justify-start w-full gap-4 size-full">
+    <div className="relative flex w-full flex-col items-center justify-center gap-8 rounded-xl">
+      <div className="flex size-full w-full items-center justify-start gap-4">
         <div
           className={twMerge(
             "relative flex h-full w-full flex-col items-center justify-center gap-4 rounded-xl border border-gray-secondary bg-dark-secondary transition-all duration-500",
@@ -523,7 +523,7 @@ const Screen = () => {
         >
           {!isSiteLoading && (
             <>
-              <div className="absolute top-0 right-0 flex-col p-3 items-en">
+              <div className="items-en absolute right-0 top-0 flex-col p-3">
                 {userHistory &&
                   userHistory
                     .slice(0, isMobile ? 4 : userHistory.length)
@@ -553,29 +553,29 @@ const Screen = () => {
               </div>
               {settings.eventMode === "xmas" && (
                 <>
-                  <div className="absolute left-0 flex items-center justify-between w-full -top-3">
+                  <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
                       alt="snow"
                       width={70}
                       height={50}
-                      className="z-50 pointer-events-none"
+                      className="pointer-events-none z-50"
                     />
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
                       alt="snow"
                       width={70}
                       height={50}
-                      className="z-50 pointer-events-none"
+                      className="pointer-events-none z-50"
                     />
                   </div>
-                  <div className="absolute right-0 flex items-center justify-end w-full -bottom-1">
+                  <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
                       alt="snow"
                       width={70}
                       height={50}
-                      className="z-50 pointer-events-none"
+                      className="pointer-events-none z-50"
                     />
                   </div>
                 </>
@@ -584,7 +584,7 @@ const Screen = () => {
                 <div className="relative">
                   <VolumeSlider
                     buttonSize="size-10"
-                    className="relative top-0 left-0"
+                    className="relative left-0 top-0"
                   />
                 </div>
                 <Button
