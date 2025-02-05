@@ -1,12 +1,10 @@
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
 import type { EventData } from "@/features/modal/types";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 interface EventCardProps {
@@ -39,31 +37,51 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
   const [timeLeft, setTimeLeft] = useState(
     calculateTimeLeft(eventData.endDate),
   );
-
-  const { openModal } = useModal(EModalType.EVENT);
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft(eventData.endDate));
+      setLoading(false);
     }, 1000);
-
     return () => clearInterval(timer);
   }, [eventData.endDate]);
 
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg border border-sidebar-raffle/50 bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
-        eventData.color &&
-          `border-${eventData.color}/50 hover:border-${eventData.color}`,
+        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
       )}
+      style={{
+        border: `1px solid ${eventData.color}80`,
+      }}
+      onClick={() => router.push(eventData.route)}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLElement).style.border =
+          `1px solid ${eventData.color}`;
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLElement).style.border =
+          `1px solid ${eventData.color}80`;
+      }}
     >
       <div>
         <h3 className="flex items-center gap-2 truncate text-left text-sm font-semibold text-white">
-          {eventData.color === "sidebar-raffle" ? (
-            <Icons.TicketYellow className="size-3.5 shrink-0 text-sidebar-raffle" />
+          {eventData.title === "Weekly Leaderboard" ? (
+            <Icons.Leaderboard
+              className="size-3.5 shrink-0"
+              style={{
+                color: eventData.color,
+              }}
+            />
           ) : (
-            <Icons.Leaderboard className="size-3.5 shrink-0 text-sidebar-lb" />
+            <Icons.TicketYellow
+              className="size-3.5 shrink-0"
+              style={{
+                color: eventData.color,
+              }}
+            />
           )}
           {eventData.title}
         </h3>
@@ -71,13 +89,13 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2 text-sm font-medium text-white/50">
-          {eventData.endDate ? (
+          {!loading ? (
             <Icons.Clock className="size-3.5 shrink-0" />
           ) : (
             <Loader2 className="size-3.5 animate-spin" />
           )}
           <span>
-            {eventData.endDate && (
+            {!loading && (
               <>
                 {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
                 {formatNumber(timeLeft.minutes)}:
@@ -89,10 +107,10 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
       </div>
 
       <div
-        className={twMerge(
-          "absolute left-0 bottom-0 h-8 w-full blur-xl opacity-25",
-          eventData.color && `bg-${eventData.color}`,
-        )}
+        className="absolute bottom-0 left-0 h-8 w-full opacity-25 blur-xl"
+        style={{
+          backgroundColor: eventData.color,
+        }}
       />
 
       <div className="absolute -bottom-9 -right-9 size-28 opacity-50">
