@@ -2,8 +2,8 @@ import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
-import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { commafy } from "@/utils/commafy";
+import { useAffiliatesStore } from "@/features/affiliates/store";
 
 const TierList = [
   {
@@ -51,7 +51,7 @@ const TierList = [
 ];
 
 const Tiers = () => {
-  const { affiliate } = useAffiliatesContext();
+  const { affiliate } = useAffiliatesStore();
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
@@ -66,7 +66,7 @@ const Tiers = () => {
               "border-gold-main",
           )}
         >
-          <div className="flex w-full flex-col gap-6 border-b border-gray-b pb-2">
+          <div className="flex flex-col w-full gap-6 pb-2 border-b border-gray-b">
             <div className="flex items-center gap-4">
               <div>
                 <Image src={tier.icon} alt="tier" width={54} height={54} />
@@ -90,7 +90,7 @@ const Tiers = () => {
               </div>
             </div>
           </div>
-          <div className="flex w-full flex-col justify-center gap-4">
+          <div className="flex flex-col justify-center w-full gap-4">
             <div className="flex items-center gap-2">
               <Icons.Checkbox />
               <div className="text-sm">{tier.commission} Commission</div>
