@@ -268,6 +268,31 @@ const GameInfoCards = {
       "Report any suspicious behavior or rule violations to moderators",
     ],
   },
+  RAIN: {
+    title: "Rain Tiers",
+    rainsPerHour: [
+      {
+        name: "0",
+        description: "1 rain per 24 hrs",
+      },
+      {
+        name: "0-30",
+        description: "2 rains per 24 hrs",
+      },
+      {
+        name: "30-100",
+        description: "3 rains per 24 hrs",
+      },
+      {
+        name: "Over 100",
+        description: "min 4 rains per 24 hrs",
+      },
+      {
+        name: "Each additional 100 deposited = +1 entry",
+        description: "",
+      },
+    ],
+  },
 };
 
 export { GameInfoCards };

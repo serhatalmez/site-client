@@ -12,6 +12,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
+import RainTip from "@/components/modals/rain-tip";
 import { Vault } from "@/components/modals/vault";
 import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
@@ -141,6 +142,7 @@ export default function RootLayout({
                         <ChatContextProvider>
                           <RainContextProvider>
                             <ChatTipModal />
+                            <RainTip />
                             <AppChat />
                           </RainContextProvider>
                         </ChatContextProvider>

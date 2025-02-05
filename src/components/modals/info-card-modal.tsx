@@ -14,9 +14,9 @@ import { Label } from "../ui/label";
 interface IGameInfo {
   title: string;
   className?: string;
-  description: string;
-  features: { icon: React.ElementType; text: string }[];
-  rules: string[];
+  description?: string;
+  features?: { icon: React.ElementType; text: string }[];
+  rules?: string[];
   modes?: { name: string; description: string; formats: string }[];
   tips?: { name: string; text: string }[];
   cards?: { name: string; description: string }[];
@@ -28,6 +28,10 @@ interface IGameInfo {
     name: string;
     description: string;
     guidelines: string;
+  }[];
+  rainsPerHour?: {
+    name: string;
+    description: string;
   }[];
 }
 
@@ -206,6 +210,26 @@ const InfoCardModal = () => {
                 </div>
               )}
               {/* Tips */}
+              {gameInfo.rainsPerHour && (
+                <div className="flex flex-col gap-3">
+                  {gameInfo.rainsPerHour.map((tip, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between rounded bg-gray-secondary p-3 shadow-gray"
+                    >
+                      <span className="text-sm text-white">
+                        {tip.name} deposited
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <Icons.Clock className="size-3.5 text-gold-main" />
+                        <span className="text-xs font-normal text-gold-main">
+                          {tip.description}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
               {gameInfo.tips && (
                 <div className="grid grid-cols-3 gap-3">
                   {gameInfo.tips.map((tip, index) => (
@@ -240,18 +264,22 @@ const InfoCardModal = () => {
             </div>
 
             {/* Rules */}
-            <div className="flex flex-col gap-3 rounded bg-gray-secondary p-6 shadow-gray">
-              <Label className=" text-lg leading-none text-white">Rules</Label>
+            {gameInfo.rules && (
+              <div className="flex flex-col gap-3 rounded bg-gray-secondary p-6 shadow-gray">
+                <Label className=" text-lg leading-none text-white">
+                  Rules
+                </Label>
 
-              <div className="flex flex-col pl-3">
-                {gameInfo.rules.map((rule, index) => (
-                  <div key={index} className="group flex items-center gap-2">
-                    <div className="size-1 rounded-full bg-foreground" />
-                    <p className="text-sm text-foreground">{rule}</p>
-                  </div>
-                ))}
+                <div className="flex flex-col pl-3">
+                  {gameInfo.rules.map((rule, index) => (
+                    <div key={index} className="group flex items-center gap-2">
+                      <div className="size-1 rounded-full bg-foreground" />
+                      <p className="text-sm text-foreground">{rule}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
             {data?.data && (data.data.serverSeed || data.data.eosBlockId) && (
               <div className="flex flex-col gap-4">
                 <Label className=" text-bold text-lg font-semibold text-white ">
