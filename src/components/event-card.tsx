@@ -1,4 +1,6 @@
+import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -48,20 +50,28 @@ const EventCard = ({ eventData }: EventCardProps) => {
   }, [eventData.endDate]);
 
   return (
-    <div className="relative flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-sidebar/40 p-3 shadow-lg">
+    <div
+      className={twMerge(
+        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg border border-sidebar-lb bg-sidebar p-3 shadow-lg",
+        eventData.color && `border-${eventData.color}`,
+      )}
+    >
       <div>
-        <h3 className="truncate text-left text-base font-semibold text-white">
+        <h3 className="flex items-center gap-2 truncate text-left text-sm font-semibold text-white">
+          {eventData.color === "sidebar-raffle" ? (
+            <Icons.TicketYellow className="size-3.5 shrink-0 text-sidebar-raffle" />
+          ) : (
+            <Icons.Leaderboard className="size-3.5 shrink-0 text-sidebar-lb" />
+          )}
           {eventData.title}
         </h3>
-        <p className="mt-2 text-sm text-foreground text-white/80">
-          {eventData.description}
-        </p>
+        <p className="mt-2 text-xs text-white/50">{eventData.description}</p>
       </div>
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2">
         {eventData.endDate && (
-          <div className="flex items-center gap-2 text-[14px] text-white">
-            <Icons.Clock className="size-3 shrink-0" />
+          <div className="flex items-center gap-2 text-sm font-medium text-white">
+            <Icons.Clock className="size-3.5 shrink-0" />
             <span>
               {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
               {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
@@ -70,16 +80,32 @@ const EventCard = ({ eventData }: EventCardProps) => {
         )}
         <Button
           variant="default"
-          className="h-7"
+          className={twMerge(
+            "h-8 font-semibold w-fit rounded-md text-sm bg-sidebar-lb shadow-[0px_3px_0px_#378949] hover:bg-sidebar-lb",
+            eventData.color === "sidebar-raffle" &&
+              "bg-sidebar-raffle shadow-[0px_3px_0px_#892324] hover:bg-sidebar-raffle",
+          )}
           onClick={() => openModal(eventData)}
-          size={"sm"}
         >
           Learn More
         </Button>
       </div>
 
-      <Icons.Coin className="absolute -bottom-10 -right-5 z-0 size-28 opacity-20" />
-      <div className="absolute left-1 top-24 h-7 w-60 bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(245,_190,_57,_0.24)_0%,_rgba(245,_190,_57,_0.24)_100%)] blur-[25.75px]" />
+      <div
+        className={twMerge(
+          "absolute left-0 bottom-0 h-8 w-full blur-xl opacity-25",
+          eventData.color && `bg-${eventData.color}`,
+        )}
+      />
+
+      <div className="absolute -bottom-9 -right-6 size-32">
+        <Image
+          src={eventData.icon}
+          alt={eventData.title}
+          fill
+          className="object-cover"
+        />
+      </div>
     </div>
   );
 };

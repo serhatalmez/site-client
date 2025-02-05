@@ -30,6 +30,7 @@ import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
 import { EventCard } from "./event-card";
+import { EventCardSimplified } from "./event-card-simplified";
 import { BigWin } from "./modals/big-win";
 import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
@@ -259,7 +260,7 @@ export function AppSidebar() {
                   ))}
                 </SidebarMenu>
 
-                <SidebarSeparator className="my-4" />
+                <SidebarSeparator className="my-2" />
 
                 <SidebarMenu>
                   {divided_items.map((item) => (
@@ -309,7 +310,7 @@ export function AppSidebar() {
                           },
                           link: "/leaderboard",
                           icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "#58F67B",
+                          color: "sidebar-lb",
                         }}
                       />
                       <EventCard
@@ -323,7 +324,7 @@ export function AppSidebar() {
                           },
                           link: "/leaderboard",
                           icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "#FF2D30",
+                          color: "sidebar-raffle",
                         }}
                       />
                     </div>
@@ -333,7 +334,7 @@ export function AppSidebar() {
             )}
             {activeView === "games" && (
               <>
-                <SidebarSeparator className="my-4" />
+                <SidebarSeparator className="my-2" />
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton
@@ -393,6 +394,41 @@ export function AppSidebar() {
                         </span>
                       </span>
                     </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <div className="mt-4 flex flex-col gap-4 px-2">
+                      <EventCardSimplified
+                        eventData={{
+                          title: "Weekly Leaderboard",
+                          description: "Bet and win to climb the leaderboard",
+                          endDate: leaderboardEndDate,
+                          items: {
+                            Prize:
+                              "Win a share of 5,000 gold in the weekly leaderboard.",
+                          },
+                          link: "/leaderboard",
+                          icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
+                          color: "sidebar-lb",
+                        }}
+                      />
+                      <EventCardSimplified
+                        eventData={{
+                          title: "Weekly Raffle",
+                          description: "Bet and win tickets to the raffle",
+                          endDate: raffleEndDate,
+                          items: {
+                            Prize:
+                              "Win a share of 500 gold in the weekly raffle.",
+                          },
+                          link: "/leaderboard",
+                          icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
+                          color: "sidebar-raffle",
+                        }}
+                      />
+                    </div>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </>
