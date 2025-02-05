@@ -41,11 +41,11 @@ function Footer() {
                 {Providers.map((provider) => (
                   <Image
                     key={provider}
-                    src={`https://cdn.csgold.bet/assets/v2/cashier/providers/${provider}-provider.png`}
+                    src={`https://cdn.csgold.bet/assets/v2/cashier/providers-new/${provider}-provider.png`}
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
-                    className="h-10 w-9 lg:h-8 lg:w-7"
+                    className="size-4"
                   />
                 ))}
               </div>

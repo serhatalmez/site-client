@@ -129,16 +129,14 @@ export const ItemName: React.FC<ItemNameProps> = ({
     >
       <span className="text-xs leading-none">
         {components.wear && (
-          <span className=" font-bold text-white/50">
+          <span className=" font-semibold text-foreground">
             {"["}
             {displayWear}
             {"]"}{" "}
           </span>
         )}
         {components.isKnife && <span className="text-[#FFD700]">★</span>}
-        <span className={"font-thin text-white/50"}>
-          {components.weaponName}
-        </span>
+        <span className={"text-foreground"}>{components.weaponName}</span>
       </span>
 
       <div
@@ -150,25 +148,12 @@ export const ItemName: React.FC<ItemNameProps> = ({
       >
         <span
           className={twMerge(
-            "h-full truncate font-bold  text-white",
+            "h-full truncate font-semibold  text-white",
             color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
           )}
         >
           {components.skinName}
         </span>
-        {!spinItem && !breakLine && (
-          <>
-            {components.isSticker && components.tournamentInfo && (
-              <>
-                {!breakLine && <span className="text-white/40">|</span>}
-
-                <span className="text-white/60">
-                  {components.tournamentInfo}
-                </span>
-              </>
-            )}
-          </>
-        )}
       </div>
     </div>
   );

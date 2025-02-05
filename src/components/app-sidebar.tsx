@@ -110,10 +110,8 @@ export function AppSidebar() {
 
   const handleActiveView = (view: string) => {
     setActiveView(view);
-    if (view === "games") return;
-    fetchTicketInfo();
-    fetchRegularLeaderboard();
   };
+
   const [activeView, setActiveView] = useState("games");
   useEffect(() => {
     setActiveURL(pathname);
@@ -132,10 +130,16 @@ export function AppSidebar() {
     fetchRegularLeaderboard,
   } = useLeaderboardContext();
 
+  useEffect(() => {
+    fetchTicketInfo();
+    fetchRegularLeaderboard();
+  }, []);
+
   const handleSidebarChange = (state: boolean) => {
     // console.log("sidebar state", tabsState, state);
     setTabsState("sidebar", state);
   };
+
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -399,7 +403,7 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <div className="mt-4 flex flex-col gap-4 px-2">
+                    <div className="mt-3 flex flex-col gap-3 px-2">
                       <EventCardSimplified
                         eventData={{
                           title: "Weekly Leaderboard",

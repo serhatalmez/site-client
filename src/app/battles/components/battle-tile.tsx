@@ -189,7 +189,7 @@ const BattleInfo = memo(
           variant={isFinished ? "secondary" : "default"}
         >
           {isFinished
-            ? "Replay Battle"
+            ? "View Battle"
             : isRunning
               ? "Join Battle"
               : "View Battle"}

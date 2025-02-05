@@ -8,11 +8,11 @@ import { Icons } from "@/constants/icons";
 import { ItemName } from "./item-name";
 
 const BACKGROUND_COLORS = {
-  ORANGE: "#191917",
-  PURPLE: "#1A131B",
-  BLUE: "#11131D",
-  GRAY: "#13151B",
-  LIGHT_GRAY: "#15161B",
+  ORANGE: "#252522",
+  PURPLE: "#271d29",
+  BLUE: "#1a1d2c",
+  GRAY: "#1d2029",
+  LIGHT_GRAY: "#1f2128",
 };
 
 const MAIN_COLORS = {
@@ -154,6 +154,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             style={{
               background: mainColor + "1A",
               color: mainColor,
+              border: `1px solid ${mainColor}`,
             }}
           >
             {(itemData.odds * 100).toFixed(2)}%
@@ -179,8 +180,8 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
 
           <div className="mt-6 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
-            <span className="mt-3 flex items-center justify-center gap-1.5 font-bold text-payout-gold">
-              <Icons.Coin className="size-5" />
+            <span className="mt-3 flex items-center justify-center gap-1.5 font-semibold text-payout-gold">
+              <Icons.Coin className="size-4" />
               <AnimatedNumber value={itemData.price} />
             </span>
           </div>
@@ -226,13 +227,14 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
           <span className="w-full items-center overflow-hidden truncate">
             <ItemName breakLine name={itemData.name} className="text-white" />
           </span>
-          <span className="mt-2 flex items-center gap-1.5 font-bold text-white">
-            <Icons.Coin className="size-5" />
+          <span className="mt-1 flex items-center gap-1.5 text-white">
+            <Icons.Coin className="size-4" />
             <AnimatedNumber value={itemData.price} />
           </span>
         </div>
+
         <span
-          className="absolute right-3 top-3 rounded px-2 py-1 text-xs text-white/50"
+          className="absolute right-3 top-3 rounded px-2 py-1 text-xs"
           style={{
             background: mainColor + "1A",
             color: mainColor,

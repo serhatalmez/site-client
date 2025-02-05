@@ -17,13 +17,11 @@ import { SpinnerGrid } from "./spinner-grid";
 type GameProps = {
   battle: ICaseBattle;
   drops: ICaseSkin[][];
-  createSameBattle: () => void;
 };
 
 export const Game: React.FC<GameProps> = ({
   battle,
   drops,
-  createSameBattle,
 }) => {
   const slots = useMemo(
     () => BattleSlots[battle.playerMode],
@@ -61,11 +59,6 @@ export const Game: React.FC<GameProps> = ({
         `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded`,
       )}
     >
-      {battle.state === "FINISHED" && (
-        <Button className="px-4" onClick={createSameBattle}>
-          Create Same Battle
-        </Button>
-      )}
 
       {/* {tieBreaker && (
         <TieBreaker scope={scope} tieBreakerX={0} users={tieBreakerUsers} />

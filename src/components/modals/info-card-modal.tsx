@@ -281,7 +281,7 @@ const InfoCardModal = () => {
               </div>
             )}
             {data?.data && (data.data.serverSeed || data.data.eosBlockId) && (
-              <div className="flex flex-col gap-4">
+              <div className="mt-3 flex flex-col gap-3">
                 <Label className=" text-bold text-lg font-semibold text-white ">
                   Provably Fair
                 </Label>
@@ -290,7 +290,7 @@ const InfoCardModal = () => {
                   opening of this menu, please refresh the page to get the
                   latest information.
                 </p>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   <div className="rounded bg-gray-secondary p-4 shadow-gray">
                     <Label className="text-white">
                       {data.data.game || "Game"} ID

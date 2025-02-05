@@ -410,6 +410,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           isEnded={isEnded}
           user={user}
           amountWon={wonAmountPerPlayer}
+          battle={battle}
         />
       )}
     </div>

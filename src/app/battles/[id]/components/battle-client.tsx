@@ -7,14 +7,12 @@ import { twMerge } from "tailwind-merge";
 
 import { ERoomType } from "@/constants/rooms";
 // Types and constants
-import type { EBattleMode } from "@/features/battles/constants";
 import {
   BATTLES_QUERY_KEYS,
   BattleSlots,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import { getBattleWithId } from "@/features/battles/domain";
-import { useBattlesStore } from "@/features/battles/store";
 import type { IBattleUser, ICase, ICaseBattle } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useSocketRoom } from "@/hooks/useSocketRoom";
@@ -222,19 +220,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return columns[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   }, [battle?.playerMode]);
 
-  const createSameBattle = () => {
-    if (!battle) return;
-
-    useBattlesStore.setState({
-      selectedCases: battle.cases || [],
-      selectedVersus: battle.playerMode,
-      selectedMode: battle.mode as EBattleMode,
-      isGoldenSpin: battle.isGoldenSpin,
-    });
-
-    router.push(`/battles/create`);
-  };
-
   if (!battle) return null;
 
   return (
@@ -251,11 +236,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         />
       </div>
 
-      <Game
-        drops={filledDrops || []}
-        battle={battle}
-        createSameBattle={createSameBattle}
-      />
+      <Game drops={filledDrops || []} battle={battle} />
 
       <div className={twMerge("grid w-full gap-4", getGridColumns())}>
         {usersWithSlots.map((user) => (

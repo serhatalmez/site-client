@@ -7,6 +7,7 @@ import { Icons } from "@/constants/icons";
 import type { EventData } from "@/features/modal/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { cn } from "@/lib/utils";
 
 interface EventCardProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -51,8 +52,8 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
 
   return (
     <div
-      className={twMerge(
-        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg border border-sidebar-raffle/50 bg-sidebar hover:bg-gray-main p-3 shadow-lg",
+      className={cn(
+        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg border border-sidebar-raffle/50 bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
         eventData.color &&
           `border-${eventData.color}/50 hover:border-${eventData.color}`,
       )}
@@ -94,7 +95,7 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
         )}
       />
 
-      <div className="absolute -bottom-4 -right-2 size-20 opacity-50">
+      <div className="absolute -bottom-9 -right-9 size-28 opacity-50">
         <Image
           src={eventData.icon}
           alt={eventData.title}
