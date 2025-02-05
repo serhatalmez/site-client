@@ -90,30 +90,25 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
         }
       : null;
 
-  if (!itemData) {
-    return null;
-  }
-
-  const mainColor = MAIN_COLORS[itemData.color];
-  const backgroundColor = BACKGROUND_COLORS[itemData.color];
-
   const handleCardClick = () => {
     setShowDetails(!showDetails);
   };
 
-  if (!itemData.name) {
+  if (!itemData?.name) {
     return (
       <div
         className={twMerge(
           "flex items-center justify-center rounded-md",
           orientation === "vertical" ? "w-36 h-56" : "h-[105px] w-full",
         )}
-        style={{ backgroundColor }}
       >
         <Icons.Logo className="size-12 opacity-25" />
       </div>
     );
   }
+
+  const mainColor = MAIN_COLORS[itemData.color];
+  const backgroundColor = BACKGROUND_COLORS[itemData.color];
 
   const DetailOverlay = () => (
     <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded-md bg-gray-900/50 p-4 text-xs font-medium">

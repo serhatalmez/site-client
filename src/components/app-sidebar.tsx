@@ -199,7 +199,9 @@ export function AppSidebar() {
             "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
           )}
         >
-          <SidebarTrigger />
+          <SidebarTrigger
+            onClick={() => activeView !== "games" && handleActiveView("games")}
+          />
           <div className="flex w-full justify-between gap-1.5">
             <Button
               className={twMerge(
@@ -306,6 +308,8 @@ export function AppSidebar() {
                               "Win a share of 5,000 gold in the weekly leaderboard.",
                           },
                           link: "/leaderboard",
+                          icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
+                          color: "#58F67B",
                         }}
                       />
                       <EventCard
@@ -318,6 +322,8 @@ export function AppSidebar() {
                               "Win a share of 500 gold in the weekly raffle.",
                           },
                           link: "/leaderboard",
+                          icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
+                          color: "#FF2D30",
                         }}
                       />
                     </div>

@@ -132,6 +132,8 @@ interface EventData {
   endDate: string;
   link: string;
   items: { [key: string]: string };
+  color: string;
+  icon: string;
 }
 
 interface ProvablyFairData {

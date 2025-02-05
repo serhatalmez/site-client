@@ -241,7 +241,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     <div className="main-padding relative flex size-full flex-col items-center gap-4">
       <div
         className={twMerge(
-          "w-full flex items-center justify-between gap-4 flex-col",
+          "w-full flex items-center justify-between gap-3 flex-col",
         )}
       >
         <BattleHeader
