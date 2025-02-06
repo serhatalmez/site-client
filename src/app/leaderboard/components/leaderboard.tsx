@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
@@ -9,19 +10,29 @@ import { Modal } from "@/components/modal";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useAppStore } from "@/features/app/store";
+import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import LeaderboardTimer from "./leaderboard-timer";
 
 const RaffleBoard = () => {
-  const { fetchRegularLeaderboard } = useLeaderboardContext();
+  const { data: initialData } = useQuery({
+    queryKey: ["GET_TICKET_INFO"],
+    queryFn: getTicketInfo,
+  });
 
   useEffect(() => {
-    fetchRegularLeaderboard();
-  }, []);
+    if (initialData) {
+      useLeaderboardStore.setState({
+        raffleEndDate: initialData.data.endDate,
+        loading: false,
+        isRaffle: true,
+      });
+    }
+  }, [initialData]);
 
   return (
     <div className="flex w-full flex-col">
@@ -43,11 +54,27 @@ const RaffleBoard = () => {
 };
 
 const LeaderBoard = () => {
-  const { fetchRegularLeaderboard, isTicketScreen } = useLeaderboardContext();
+  const [isTicketScreen, setIsTicketScreen] = useState(false);
 
   useEffect(() => {
-    fetchRegularLeaderboard();
+    useLeaderboardStore.setState({ isRaffle: false, loading: true });
   }, []);
+
+  const { data: initialData } = useQuery({
+    queryKey: ["leaderboard"],
+    queryFn: getLeaderboard,
+  });
+
+  useEffect(() => {
+    if (initialData) {
+      useLeaderboardStore.setState({
+        leaderboard: initialData.data,
+        leaderboardEndDate: initialData.data.endDate,
+        loading: false,
+        isRaffle: false,
+      });
+    }
+  }, [initialData]);
 
   const { isMobile } = useAppStore(
     useShallow((state) => ({
@@ -96,19 +123,31 @@ const LeaderBoard = () => {
 };
 
 const Tickets = () => {
-  const { fetchTicketInfo, ticketInfo, raffleEndDate } =
-    useLeaderboardContext();
+  const { raffleEndDate, ticketInfo } = useLeaderboardStore();
 
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
+  const { data: initialData } = useQuery({
+    queryKey: ["GET_TICKET_INFO"],
+    queryFn: getTicketInfo,
+    enabled: !ticketInfo,
+  });
+
   useEffect(() => {
-    fetchTicketInfo();
-  }, []);
+    if (initialData && !ticketInfo) {
+      useLeaderboardStore.setState({
+        raffleEndDate: initialData.data.endDate,
+        ticketInfo: initialData.data,
+        loading: false,
+        isRaffle: true,
+      });
+    }
+  }, [initialData]);
 
   const handleShowTicketInfo = () => {
     setShowTicketInfo(true);
-    fetchTicketInfo();
   };
+
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -194,7 +233,8 @@ const Tickets = () => {
 };
 
 const LeaderBoardWrapper = () => {
-  const { leaderboardEndDate, raffleEndDate } = useLeaderboardContext();
+  const { raffleEndDate } = useLeaderboardStore();
+  const { leaderboardEndDate } = useLeaderboardStore();
   const [activeTab, setActiveTab] = useState(0);
 
   const rulesModal = useModal(EModalType.INFO_MODAL);
