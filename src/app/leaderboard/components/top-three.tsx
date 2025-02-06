@@ -2,11 +2,11 @@ import Image from "next/image";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
@@ -28,7 +28,7 @@ const LoadingWrapper = ({
   );
 };
 const TopThreeNormal = () => {
-  const { leaderboard, loading } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardStore();
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -177,7 +177,7 @@ const TopThreeNormal = () => {
 };
 
 const TopThreeRaffle = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard, loading } = useLeaderboardStore();
 
   const entries: LeaderboardRaffleEntry[] = (
     leaderboard && leaderboard.entries.length > 0
@@ -232,90 +232,102 @@ const TopThreeRaffle = () => {
   return (
     <div className="relative">
       <div className="flex justify-center gap-16">
-        {displayOrder.map((orderIndex) => {
-          const entry = filledEntries[orderIndex];
-          const position = orderIndex + 1;
-          const isFirstPlace = orderIndex === 0;
+        {displayOrder &&
+          displayOrder.map((orderIndex) => {
+            const entry = filledEntries[orderIndex];
+            const position = orderIndex + 1;
+            const isFirstPlace = orderIndex === 0;
 
-          return (
-            <div key={entry.userId} className="relative">
-              {/* Stats Section */}
-              <div
-                className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
-              >
-                <div className="flex flex-col items-center">
-                  <div className="relative">
-                    {isFirstPlace && (
-                      <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+            if (!entry) return null;
+
+            return (
+              <div key={entry.userId} className="relative">
+                {/* Stats Section */}
+                <div
+                  className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
+                >
+                  <div className="flex flex-col items-center">
+                    <div className="relative">
+                      {isFirstPlace && (
+                        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+                          <Image
+                            src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
+                            alt="Crown"
+                            width={128}
+                            height={128}
+                          />
+                        </div>
+                      )}
+                      <div className="mb-2">
                         <Image
-                          src="https://cdn.csgold.bet/assets/img/leaderboard/crown.png"
-                          alt="Crown"
-                          width={128}
-                          height={128}
+                          src={entry.user.avatar}
+                          alt={`${entry.user.displayName}'s avatar`}
+                          className="rounded-full object-cover"
+                          width={50}
+                          height={50}
                         />
                       </div>
-                    )}
-                    <div className="mb-2">
-                      <Image
-                        src={entry.user.avatar}
-                        alt={`${entry.user.displayName}'s avatar`}
-                        className="rounded-full object-cover"
-                        width={50}
-                        height={50}
-                      />
                     </div>
-                  </div>
-                  <div className="text-center">
-                    <div className="mb-2 truncate text-xs text-white">
-                      {entry.user.displayName}
-                    </div>
-                    <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
-                      <div className="flex items-center gap-1.5">
-                        <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
-                          Snowballs
-                        </span>
-                        <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold uppercase leading-tight text-gold-main">
-                            {entry.tickets >= 1_000_000
-                              ? (entry.tickets / 1_000_000).toFixed(1) + "M"
-                              : entry.tickets >= 1_000
-                                ? (entry.tickets / 1_000).toFixed(1) + "K"
-                                : entry.tickets}
+                    <div className="text-center">
+                      <div className="mb-2 truncate text-xs text-white">
+                        {entry.user.displayName}
+                      </div>
+                      <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+                        <div className="flex items-center gap-1.5">
+                          <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
+                            Snowballs
                           </span>
+                          <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                              {entry.tickets >= 1_000_000
+                                ? (entry.tickets / 1_000_000).toFixed(1) + "M"
+                                : entry.tickets >= 1_000
+                                  ? (entry.tickets / 1_000).toFixed(1) + "K"
+                                  : entry.tickets}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div className="h-6" />
-                    <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
-                      {`${getPrizeForPosition(leaderboard?.prize ?? 3000, orderIndex)} Coins`}
+                      <div className="h-6" />
+                      <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                        {`${getPrizeForPosition(leaderboard?.prize ?? 3000, orderIndex)} Coins`}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Podium Image */}
-              <div className="flex h-[250px] items-end">
-                <Image
-                  src={`https://cdn.csgold.bet/assets/v2/lb/${position}.webp`}
-                  alt={`Position ${position} background`}
-                  width={orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208}
-                  height={orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192}
-                  className="object-contain"
-                  priority
-                />
-                <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(10,10,10,0.2)] to-[#13141b]" />
+                {/* Podium Image */}
+                <div className="flex h-[250px] items-end">
+                  <Image
+                    src={`https://cdn.csgold.bet/assets/v2/lb/${position}.webp`}
+                    alt={`Position ${position} background`}
+                    width={
+                      orderIndex === 0 ? 256 : orderIndex === 1 ? 192 : 208
+                    }
+                    height={
+                      orderIndex === 0 ? 240 : orderIndex === 1 ? 160 : 192
+                    }
+                    className="object-contain"
+                    priority
+                  />
+                  <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(10,10,10,0.2)] to-[#13141b]" />
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
       </div>
     </div>
   );
 };
 const TopThree = () => {
-  const { isRaffle } = useLeaderboardContext();
-  return isRaffle ? <TopThreeRaffle /> : <TopThreeNormal />;
+  const isRaffle = false;
+  return (
+    <div>
+      {/* {isRaffle ? "true" : "false"}{" "} */}
+      {isRaffle ? <TopThreeRaffle /> : <TopThreeNormal />}
+    </div>
+  );
 };
 
 export { TopThree };

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
 import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
@@ -23,8 +24,9 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import { useAppStore } from "@/features/app/store";
+import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
@@ -123,16 +125,31 @@ export function AppSidebar() {
 
   const [activeURL, setActiveURL] = useState("");
 
-  const {
-    leaderboardEndDate,
-    raffleEndDate,
-    fetchTicketInfo,
-    fetchRegularLeaderboard,
-  } = useLeaderboardContext();
+  const { leaderboardEndDate, raffleEndDate } = useLeaderboardStore();
+
+  const fetchLeaderboard = useMutation({
+    mutationFn: getLeaderboard,
+    mutationKey: ["GET_LEADERBOARD"],
+    onSuccess: (data) => {
+      useLeaderboardStore.setState({
+        leaderboardEndDate: data.data.endDate,
+      });
+    },
+  });
+
+  const fetchTicketInfo = useMutation({
+    mutationFn: getTicketInfo,
+    mutationKey: ["GET_TICKET_INFO"],
+    onSuccess: (data) => {
+      useLeaderboardStore.setState({
+        raffleEndDate: data.data.endDate,
+      });
+    },
+  });
 
   useEffect(() => {
-    fetchTicketInfo();
-    fetchRegularLeaderboard();
+    fetchLeaderboard.mutate();
+    fetchTicketInfo.mutate();
   }, []);
 
   const handleSidebarChange = (state: boolean) => {

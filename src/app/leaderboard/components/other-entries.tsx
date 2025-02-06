@@ -6,12 +6,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import DisplayUser from "@/components/display-user";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { useAppStore } from "@/features/app/store";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
@@ -58,7 +58,7 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
-  const { loading } = useLeaderboardContext();
+  const { loading } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
   return (
@@ -126,7 +126,7 @@ const LeaderboardEntryComponent = ({
 };
 
 const OtherEntriesNormal = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
   const { isMobile } = useAppStore(
     useShallow((state) => ({ isMobile: state.isMobile })),
   );
@@ -183,7 +183,7 @@ const OtherEntriesNormal = () => {
 };
 
 const OtherEntriesRaffle = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
 
   const entries = leaderboard?.entries as LeaderboardRaffleEntry[];
 
