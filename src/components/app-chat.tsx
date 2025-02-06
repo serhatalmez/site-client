@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { MessageSquareIcon } from "lucide-react";
 import React, {
@@ -21,11 +22,13 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
-import { useChatContext } from "@/contexts/ChatContext/ChatContext";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
+import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
+import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { useSocket } from "@/hooks/useSocket";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./app-chat-emoji";
@@ -33,7 +36,7 @@ import { ChatMessage } from "./app-chat-message";
 import { ChatRain } from "./app-chat-rain";
 
 export function AppChat() {
-  const { messages, onSendMessage } = useChatContext();
+  const [messages, setMessages] = useState<IChatMessage[]>([]);
 
   const { me, tabsState, setTabsState, onlines } = useAppStore(
     useShallow((state) => ({
@@ -44,17 +47,53 @@ export function AppChat() {
     })),
   );
 
+  const { data: messagesData } = useQuery({
+    queryKey: ["GET_MESSAGES"],
+    queryFn: () => getChatMessages(EChatRoom.EN),
+  });
+
   const { rain, onJoinRain, onTipRain } = useRainContext();
 
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [isOptionsOpen, setIsOptionsOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
 
+  const onSendMessage = useMutation({
+    mutationFn: sendChatMessage,
+    onSuccess: () => {
+      setInputContent("");
+    },
+  });
+
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
   const mentionAddedRef = useRef(false);
   const tipModal = useModal(EModalType.TIP);
   const chatRulesModal = useModal(EModalType.INFO_MODAL);
+
+  const handleNewMessage = (message: IChatMessage) => {
+    setMessages((prevMessages) => [...prevMessages, message]);
+  };
+
+  useSocket({
+    event: "chat:new_message",
+    handler: handleNewMessage,
+  });
+
+  const { setOnlines } = useAppStore(
+    useShallow((state) => ({
+      setOnlines: state.setOnlines,
+    })),
+  );
+
+  const handleOnlineCount = (count: number) => {
+    setOnlines({ chat: count });
+  };
+
+  useSocket({
+    emit: "chat:get_online_count",
+    handler: handleOnlineCount,
+  });
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -74,6 +113,12 @@ export function AppChat() {
     return () => clearTimeout(timeoutId);
   }, [messages]);
 
+  useEffect(() => {
+    if (messagesData) {
+      setMessages(messagesData.data);
+    }
+  }, [messagesData]);
+
   const handleInputChange = useCallback((newContent: string) => {
     setInputContent(newContent);
   }, []);
@@ -82,11 +127,6 @@ export function AppChat() {
     setIsOptionsOpen(!isOptionsOpen);
     setIsEmojisOpen(false);
   };
-
-  const handleSendMessage = useCallback(() => {
-    onSendMessage(inputContent);
-    setInputContent("");
-  }, [inputContent, onSendMessage]);
 
   const handleToggleEmojis = () => {
     setIsEmojisOpen(!isEmojisOpen);
@@ -100,7 +140,10 @@ export function AppChat() {
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && inputContent.trim()) {
       event.preventDefault();
-      handleSendMessage();
+      onSendMessage.mutate({
+        room: EChatRoom.EN,
+        message: inputContent,
+      });
       mentionAddedRef.current = false;
     }
   };
