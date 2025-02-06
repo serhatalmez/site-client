@@ -21,7 +21,6 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
@@ -47,27 +46,14 @@ export function AppChat() {
     queryFn: () => getChatMessages(EChatRoom.EN),
   });
 
-  const { rain, onJoinRain, onTipRain } = useRainContext();
-
-  // const [isEmojisOpen, setIsEmojisOpen] = useState(false);
-  // const [isOptionsOpen, setIsOptionsOpen] = useState(false);
-  // const [inputContent, setInputContent] = useState("");
-
-  // const onSendMessage = useMutation({
-  //   mutationFn: sendChatMessage,
-  //   onSuccess: () => {
-  //     setInputContent("");
-  //   },
-  // });
-
   const chatContainerRef = useRef<HTMLDivElement>(null);
-
-  // const mentionAddedRef = useRef(false);
-  // const tipModal = useModal(EModalType.TIP);
-  // const chatRulesModal = useModal(EModalType.INFO_MODAL);
 
   const handleNewMessage = (message: IChatMessage) => {
     setMessages((prevMessages) => [...prevMessages, message]);
+  };
+
+  const handleOnlineCount = (count: number) => {
+    setOnlines({ chat: count });
   };
 
   useSocket({
@@ -75,20 +61,16 @@ export function AppChat() {
     handler: handleNewMessage,
   });
 
+  useSocket({
+    emit: "chat:get_online_count",
+    handler: handleOnlineCount,
+  });
+
   const { setOnlines } = useAppStore(
     useShallow((state) => ({
       setOnlines: state.setOnlines,
     })),
   );
-
-  const handleOnlineCount = (count: number) => {
-    setOnlines({ chat: count });
-  };
-
-  useSocket({
-    emit: "chat:get_online_count",
-    handler: handleOnlineCount,
-  });
 
   // Scroll to bottom whenever messages change
   useEffect(() => {
@@ -127,12 +109,7 @@ export function AppChat() {
   //   }
   // }, []);
 
-  const MemoizedChatRain = useMemo(
-    () => (
-      <ChatRain rain={rain} onJoinRain={onJoinRain} onTipRain={onTipRain} />
-    ),
-    [rain, onJoinRain, onTipRain],
-  );
+  const MemoizedChatRain = useMemo(() => <ChatRain />, []);
 
   const handleChatChange = (state: boolean) => {
     setTabsState("chat", state);

@@ -1,21 +1,19 @@
+import { useMutation } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import type { IRain } from "@/contexts/RainContext/types";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import { joinRain } from "@/features/rain/domain";
+import { useRainStore } from "@/features/rain/store";
+import type { IRain } from "@/features/rain/types";
 import { useModal } from "@/hooks/useModal";
+import { useSocket } from "@/hooks/useSocket";
 
-interface ChatRainProps {
-  rain: IRain;
-  onJoinRain: () => void;
-  onTipRain: (amount: number) => void;
-}
-
-const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
+const ChatRain: React.FC = () => {
   const { me, getServerTime } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -27,6 +25,26 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const rainTipModal = useModal(EModalType.RAIN_TIP);
   const rainInfoModal = useModal(EModalType.INFO_MODAL);
+  const { rain, setRain } = useRainStore();
+
+  const handleNewRain = (rainUpdate: IRain) => {
+    setRain(rainUpdate);
+  };
+
+  const onJoinRain = useMutation({
+    mutationFn: joinRain,
+    mutationKey: ["JOIN_RAIN"],
+  });
+
+  const handleJoinRain = () => {
+    onJoinRain.mutate();
+  };
+
+  useSocket({
+    event: "chat:rain:update",
+    handler: handleNewRain,
+  });
+
   useEffect(() => {
     if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
       if (rain.entries.includes(me.id)) {
@@ -119,7 +137,7 @@ const ChatRain: React.FC<ChatRainProps> = ({ rain, onJoinRain, onTipRain }) => {
         </Button>
         <Button
           className="h-8 w-[60px]"
-          onClick={onJoinRain}
+          onClick={handleJoinRain}
           {...(!me && { disabled: true })}
         >
           {playerJoined ? "Joined" : "Join"}

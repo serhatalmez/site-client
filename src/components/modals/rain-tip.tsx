@@ -1,11 +1,12 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { EModalType } from "@/features/modal/types";
+import { tipRain } from "@/features/rain/domain";
 import { useModal } from "@/hooks/useModal";
 
 import { Modal } from "../modal";
@@ -14,12 +15,16 @@ import { Button } from "../ui/button";
 const RainTip = () => {
   const { isOpen, closeModal } = useModal(EModalType.RAIN_TIP);
   const [tipAmount, setTipAmount] = useState<string>("");
-  const { onTipRain } = useRainContext();
+
+  const onTipRain = useMutation({
+    mutationFn: tipRain,
+    mutationKey: ["TIP_RAIN"],
+  });
 
   const handleTipSubmit = () => {
     const amount = parseFloat(tipAmount);
     if (!isNaN(amount) && amount > 0) {
-      onTipRain(amount);
+      onTipRain.mutate(amount);
       closeModal();
     } else {
       toast.error("Invalid tip amount");

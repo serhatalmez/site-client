@@ -19,7 +19,7 @@ import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
-import { RainContextProvider } from "@/contexts/RainContext/RainContext";
+// import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
@@ -142,11 +142,9 @@ export default function RootLayout({
 
                       <Toaster />
                     </main>
-                    <RainContextProvider>
-                      <ChatTipModal />
-                      <RainTip />
-                      <AppChat />
-                    </RainContextProvider>
+                    <ChatTipModal />
+                    <RainTip />
+                    <AppChat />
                   </div>
                 </body>
               </WalletContextProvider>
