@@ -1,9 +1,9 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -13,8 +13,12 @@ import type {
   IWalletMethods,
 } from "@/contexts/WalletContext/types";
 import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
-import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import { EModalType } from "@/features/modal/types";
+import {
+  getCryptoAddressForMethod,
+  getEstimatedFee as getEstimatedFeeDomain,
+  makeCryptoWithdraw as makeCryptoWithdrawDomain,
+} from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 
 import type { CryptoMethod } from "./cashier";
@@ -26,8 +30,12 @@ const Crypto = () => {
     network: string;
     method: IWalletMethods;
   } | null>(null);
-  const { makeCryptoWithdraw, getEstimatedFee, getCryptoAddressForMethod } =
-    useWalletContext();
+  // const { getCryptoAddressForMethod } = useWalletContext();
+
+  const makeCryptoWithdraw = useMutation({
+    mutationFn: makeCryptoWithdrawDomain,
+    mutationKey: ["MAKE_CRYPTO_WITHDRAW"],
+  });
 
   const [rate, setRate] = useState<number>(1);
   const [coinAmount, setCoinAmount] = useState<number>(0);
@@ -46,31 +54,38 @@ const Crypto = () => {
     null,
   );
 
-  useEffect(() => {
-    const fetchCryptoAddress = async () => {
-      if (!selectedMethod) return;
-      const cryptoAddress = await getCryptoAddressForMethod(
-        selectedMethod.method,
-      );
-      setRate(selectedMethod.method.coinData?.coinPrice);
-      setCryptoAddress(cryptoAddress);
-    };
+  const fetchCryptoAddress = useMutation({
+    mutationFn: getCryptoAddressForMethod,
+    mutationKey: ["GET_CRYPTO_ADDRESS"],
+    onSuccess: (data) => {
+      setCryptoAddress(data.data);
+      if (selectedMethod && selectedMethod.method.coinData) {
+        setRate(selectedMethod.method.coinData.coinPrice);
+      }
+    },
+  });
 
-    fetchCryptoAddress();
-  }, [selectedMethod, getCryptoAddressForMethod]);
+  useEffect(() => {
+    if (!selectedMethod) return;
+    fetchCryptoAddress.mutate(selectedMethod.method);
+  }, [selectedMethod]);
 
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCoinAmount(parseFloat(e.target.value));
   };
 
+  const getEstimatedFee = useMutation({
+    mutationFn: getEstimatedFeeDomain,
+    mutationKey: ["GET_ESTIMATED_FEE"],
+    onSuccess: (data) => {
+      setEstimatedFee(data.data);
+    },
+  });
+
   useEffect(() => {
-    const fetchEstimatedFee = async () => {
-      if (!selectedMethod) return;
-      const response = await getEstimatedFee(selectedMethod.method.key);
-      setEstimatedFee(response);
-    };
-    fetchEstimatedFee();
-  }, [selectedMethod, getEstimatedFee]);
+    if (!selectedMethod) return;
+    getEstimatedFee.mutate({ key: selectedMethod.method.key });
+  }, [selectedMethod]);
 
   const changeSelectedMethod = (network: string) => {
     const method = (data?.method as CryptoMethod).data.find(
@@ -81,22 +96,31 @@ const Crypto = () => {
       setSelectedMethod((prev) => ({ name: "", ...prev, ...method }));
     }
   };
-
-  const handleWithdraw = async () => {
+  const handleWithdraw = () => {
     if (!selectedMethod) return;
-    if (!withdrawAddress) return;
-    if (!coinAmount) return;
-    const response = await makeCryptoWithdraw(
-      selectedMethod.method,
-      coinAmount / rate,
-      withdrawAddress,
-      withdrawSpeed,
-    );
-    if (response.success) {
-      closeModal();
-      toast.success("Withdrawal request sent successfully");
-    }
+    makeCryptoWithdraw.mutate({
+      method: selectedMethod.method,
+      amount: coinAmount,
+      address: withdrawAddress,
+      feeLevel: withdrawSpeed,
+    });
   };
+
+  // const handleWithdraw = async () => {
+  //   if (!selectedMethod) return;
+  //   if (!withdrawAddress) return;
+  //   if (!coinAmount) return;
+  //   const response = await makeCryptoWithdraw(
+  //     selectedMethod.method,
+  //     coinAmount / rate,
+  //     withdrawAddress,
+  //     withdrawSpeed,
+  //   );
+  //   if (response.success) {
+  //     closeModal();
+  //     toast.success("Withdrawal request sent successfully");
+  //   }
+  // };
 
   useEffect(() => {
     if (data) {

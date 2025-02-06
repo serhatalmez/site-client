@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,10 +11,14 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
-import { useWalletContext } from "@/contexts/WalletContext/WalletContext";
 import { EModalType } from "@/features/modal/types";
+import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import type { SkinsbackGame } from "@/features/skinsback/types";
-import { redeemPromoCode } from "@/features/wallet/domain";
+import {
+  getMethods,
+  getRequiredWager,
+  redeemPromoCode,
+} from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
@@ -31,9 +36,9 @@ interface CryptoMethod {
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
   const cryptoModal = useModal(EModalType.CRYPTO);
+  const [methods, setMethods] = useState<IWalletMethods[]>([]);
+  // const { makeSkinsbackDeposit } = useWalletContext();
 
-  const { methods, makeSkinsbackDeposit, getRequiredWager } =
-    useWalletContext();
   const router = useRouter();
   const [wagered, setWagered] = useState<number>(0);
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
@@ -52,6 +57,25 @@ const Cashier = () => {
   } = useSkinsbackContext();
 
   const [cryptoMethods, setCryptoMethods] = useState<CryptoMethod[]>([]);
+
+  const { data: walletMethods } = useQuery({
+    queryKey: ["GET_METHODS"],
+    queryFn: getMethods,
+  });
+
+  const handleSkinsbackDeposit = useMutation({
+    mutationFn: makeSkinsbackDeposit,
+    mutationKey: ["MAKE_SKINSBACK_DEPOSIT"],
+    onSuccess: (data) => {
+      window.open(data.data.url, "_blank");
+    },
+  });
+
+  useEffect(() => {
+    if (walletMethods) {
+      setMethods(walletMethods.data);
+    }
+  }, [walletMethods]);
 
   useEffect(() => {
     if (methods) {
@@ -102,28 +126,25 @@ const Cashier = () => {
     }
   }, [methods]);
 
-  useEffect(() => {
-    if (cashierModal.data?.type === "WITHDRAW") {
-      const fetchData = async () => {
-        const response = await getRequiredWager();
-        setWagered(response.wagered);
-        setWagerToWithdraw(response.wagerToWithdraw);
-        setWagerLock(response.wagered < response.wagerToWithdraw);
-      };
+  const fetchWager = useMutation({
+    mutationFn: getRequiredWager,
+    mutationKey: ["GET_REQUIRED_WAGER"],
+    onSuccess: (data) => {
+      setWagered(data.data.wagered);
+      setWagerToWithdraw(data.data.wagerToWithdraw);
+      setWagerLock(data.data.wagered < data.data.wagerToWithdraw);
+    },
+  });
 
-      fetchData();
+  useEffect(() => {
+    fetchWager.mutate();
+    if (cashierModal.data?.type === "WITHDRAW") {
     }
 
     return () => {
       setGiftcardsToggle(false);
     };
-  }, [
-    wagered,
-    wagerToWithdraw,
-    wagerLock,
-    cashierModal.data?.type,
-    getRequiredWager,
-  ]);
+  }, []);
 
   useEffect(() => {
     if (wagered > 0 && wagerToWithdraw > 0) {
@@ -141,10 +162,7 @@ const Cashier = () => {
   const handleSkinsProvider = async (method: IWalletMethods) => {
     cashierModal.closeModal();
     if (cashierModal.data?.type === "DEPOSIT") {
-      const data = await makeSkinsbackDeposit(
-        method.key.toLowerCase() as SkinsbackGame,
-      );
-      window.open(data.data.url, "_blank");
+      handleSkinsbackDeposit.mutate(method.key.toLowerCase() as SkinsbackGame);
     } else {
       setGame(method.key.toLowerCase() as SkinsbackGame);
       setPage(1);

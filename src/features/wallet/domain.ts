@@ -25,12 +25,17 @@ const getCryptoAddressForMethod = async (method: IWalletMethods) => {
   ).data;
 };
 
-const makeCryptoWithdraw = async (
-  method: IWalletMethods,
-  amount: number,
-  address: string,
-  feeLevel: EWithdrawSpeed,
-) => {
+const makeCryptoWithdraw = async ({
+  method,
+  amount,
+  address,
+  feeLevel,
+}: {
+  method: IWalletMethods;
+  amount: number;
+  address: string;
+  feeLevel: EWithdrawSpeed;
+}) => {
   let realFeeLevel: string;
 
   switch (feeLevel) {
@@ -62,7 +67,7 @@ const getRequiredWager = async () => {
     .data;
 };
 
-const getEstimatedFee = async (key: string) => {
+const getEstimatedFee = async ({ key }: { key: string }) => {
   return (
     await api.get<APIResponse<Record<string, number>>>(
       `/fireblocks/estimated-fees?assetId=${key}`,
