@@ -209,12 +209,7 @@ export function AppSidebar() {
           />
           <div className="flex w-full justify-between gap-1.5">
             <Button
-              className={twMerge(
-                "w-full",
-                activeView === "games"
-                  ? "shadows-gold"
-                  : "hover:bg-gray-secondary/40",
-              )}
+              className={"w-full"}
               variant={activeView === "games" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("games")}
@@ -222,7 +217,7 @@ export function AppSidebar() {
               Games
             </Button>
             <Button
-              className={twMerge("w-full")}
+              className={"w-full"}
               variant={activeView === "events" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("events")}

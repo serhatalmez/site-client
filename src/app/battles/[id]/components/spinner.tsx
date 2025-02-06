@@ -411,6 +411,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           user={user}
           amountWon={wonAmountPerPlayer}
           battle={battle}
+          seat={seat || 0}
         />
       )}
     </div>

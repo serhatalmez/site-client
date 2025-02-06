@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
         outline: "border border-input bg-background !text-foreground",
         secondary:
-          "bg-gray-secondary text-foreground hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
+          "bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main",
         ghost: "bg-transparent text-foreground  hover:text-gold-main",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",

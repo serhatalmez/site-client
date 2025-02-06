@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
-import type { IBattleUser } from "@/features/battles/types";
-import type { ICaseBattle } from "@/features/cases/types";
+import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 
 interface GameEndStateProps {
   isEnded: boolean;
   user?: IBattleUser;
   amountWon?: number;
   battle?: ICaseBattle;
+  seat: number;
 }
 
 export const GameEndState = ({
@@ -21,6 +21,7 @@ export const GameEndState = ({
   user,
   amountWon = 0,
   battle,
+  seat,
 }: GameEndStateProps) => {
   const router = useRouter();
 
@@ -42,7 +43,7 @@ export const GameEndState = ({
   };
 
   return (
-    <div className="absolute z-10 flex flex-col items-center justify-center gap-2">
+    <div className="absolute z-10 flex size-full flex-col items-center justify-center gap-2">
       <div
         className={twMerge(
           "absolute size-32 rounded-full blur-2xl",
@@ -63,9 +64,13 @@ export const GameEndState = ({
         <AnimatedNumber value={amountWon} />
       </span>
 
-      <div>
-        <Button onClick={createSameBattle}>Create Same Battle</Button>
-      </div>
+      {seat === 0 && (
+        <div className="absolute bottom-0 w-full px-12 pb-8">
+          <Button onClick={createSameBattle} className="w-full">
+            Create Same Battle
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

@@ -40,7 +40,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                   : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="size-10 rounded-md"
+              className="size-10 rounded"
               width={128}
               height={128}
             />
@@ -50,11 +50,11 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
             </div>
           )}
         </div>
-        <div className="relative flex size-full h-10 items-center justify-between">
-          <div className={"flex h-full flex-col items-center justify-between"}>
+        <div className="relative flex size-full items-center justify-between">
+          <div className="flex h-10 items-center justify-start gap-2">
             <span
               className={twMerge(
-                "truncate max-w-40 text-sm leading-none",
+                "truncate max-w-40 text-lg",
                 user?.displayName ? "text-white" : "text-foreground",
               )}
             >
@@ -68,8 +68,8 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                 level={XpToLevel(user?.xp || 0)}
                 rank={user?.isBot ? "Gladiator" : user?.currentLevel?.Tier}
                 role={user?.isBot ? "BOT" : user?.role}
-                size="sm"
                 useRank
+                size="sm"
               />
             )}
           </div>
@@ -77,7 +77,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
           {user?.displayName && (
             <div
               className={twMerge(
-                "flex items-center font-thin gap-0.5 -mt-1 text-sm",
+                "flex items-center gap-1.5",
                 reverse ? "md:justify-end" : "justify-start",
               )}
             >
