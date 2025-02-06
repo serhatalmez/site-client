@@ -1,13 +1,22 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { useVaultContext } from "@/contexts/VaultContext/VaultContext";
+import type { Vault as IVault } from "@/contexts/VaultContext/types";
+import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import {
+  depositVault as depositVaultApi,
+  getVault,
+  lockVault as lockVaultApi,
+  withdrawVault as withdrawVaultApi,
+} from "@/features/vault/domain";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 
@@ -28,15 +37,55 @@ const VaultTabs = [
 
 const Vault = () => {
   const { isOpen, closeModal } = useModal(EModalType.VAULT);
-  const { balance, vault, depositVault, withdrawVault, lockVault, fetchVault } =
-    useVaultContext();
+  // const { lockVault } = useVaultContext();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const [vault, setVault] = useState<IVault>({
+    balanceLocked: "0",
+    lockUntil: "0",
+    userId: "",
+    vaultId: "",
+  });
+  const balance = me?.wallet.balance || 0.0;
+  const [lock, setLock] = useState(false);
   const [amount, setAmount] = useState("20");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [days, setDays] = useState("");
   const [hours, setHours] = useState("");
   const { balanceLocked: vaultBalance, lockUntil } = vault;
-
   const isDeposit = currentIndex === 0;
+
+  const fetchVault = useMutation({
+    mutationFn: getVault,
+    mutationKey: ["GET_VAULT"],
+    onSuccess: (response) => {
+      setVault(response);
+    },
+  });
+
+  const depositVault = useMutation({
+    mutationFn: depositVaultApi,
+    mutationKey: ["DEPOSIT_VAULT"],
+    onSuccess: (response) => {
+      setVault(response);
+    },
+  });
+
+  const withdrawVault = useMutation({
+    mutationFn: withdrawVaultApi,
+    mutationKey: ["WITHDRAW_VAULT"],
+    onSuccess: (response) => {
+      setVault(response);
+    },
+  });
+
+  const lockVault = useMutation({
+    mutationFn: lockVaultApi,
+    mutationKey: ["LOCK_VAULT"],
+    onSuccess: (response) => {
+      setVault(response);
+      setLock(true);
+    },
+  });
 
   const handleMaxClick = () => {
     if (isDeposit) {
@@ -55,12 +104,12 @@ const Vault = () => {
       if (Number(amount) > balance) {
         return;
       }
-      await depositVault(amount);
+      await depositVault.mutate(amount);
     } else {
       if (Number(amount) > Number(vaultBalance)) {
         return;
       }
-      await withdrawVault(amount);
+      await withdrawVault.mutate(amount);
     }
 
     setAmount("0");
@@ -68,9 +117,9 @@ const Vault = () => {
 
   useEffect(() => {
     if (isOpen) {
-      fetchVault();
+      fetchVault.mutate();
     }
-  }, [fetchVault, isOpen]);
+  }, [isOpen]);
 
   const handleLock = async () => {
     if (!days && !hours) return;
@@ -81,7 +130,7 @@ const Vault = () => {
     const lockDate = new Date();
     lockDate.setHours(lockDate.getHours() + totalHours);
 
-    await lockVault(lockDate.toISOString());
+    await lockVault.mutate(lockDate.toISOString());
     setDays("");
     setHours("");
   };
@@ -97,7 +146,7 @@ const Vault = () => {
   return (
     <div className="fixed">
       <Modal
-        className="!min-h-0 overflow-hidden md:!w-[400px]"
+        className="!min-h-0 overflow-hidden md:!w-[25rem]"
         isOpen={isOpen}
         onClose={closeModal}
         titleIcon={<Icons.Vault />}

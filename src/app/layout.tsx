@@ -23,7 +23,6 @@ import { NotificationContextProvider } from "@/contexts/NotificationContext/Noti
 import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
-import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
 import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 const aeonik = localFont({
@@ -119,42 +118,40 @@ export default function RootLayout({
           <NotificationContextProvider>
             <RewardContextProvider>
               <WalletContextProvider>
-                <VaultContextProvider>
-                  <body
-                    className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
-                    data-mode="dark"
-                  >
-                    <SiteLoader />
-                    <MaintenancePage />
-                    <div className="max-w-screen flex">
-                      <Vault />
-                      <AppSidebar />
-                      <Visitor />
-                      <CrispWithNoSSR />
+                <body
+                  className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
+                  data-mode="dark"
+                >
+                  <SiteLoader />
+                  <MaintenancePage />
+                  <div className="max-w-screen flex">
+                    <Vault />
+                    <AppSidebar />
+                    <Visitor />
+                    <CrispWithNoSSR />
 
-                      <main className="relative flex size-full h-screen flex-col overflow-hidden">
-                        <Suspense
-                          fallback={
-                            <div className="flex size-full animate-spin items-center justify-center">
-                              <Loader2 className="size-12 text-gold-main" />
-                            </div>
-                          }
-                        >
-                          <PageWrapper>{children}</PageWrapper>
-                        </Suspense>
+                    <main className="relative flex size-full h-screen flex-col overflow-hidden">
+                      <Suspense
+                        fallback={
+                          <div className="flex size-full animate-spin items-center justify-center">
+                            <Loader2 className="size-12 text-gold-main" />
+                          </div>
+                        }
+                      >
+                        <PageWrapper>{children}</PageWrapper>
+                      </Suspense>
 
-                        <Toaster />
-                      </main>
-                      <ChatContextProvider>
-                        <RainContextProvider>
-                          <ChatTipModal />
-                          <RainTip />
-                          <AppChat />
-                        </RainContextProvider>
-                      </ChatContextProvider>
-                    </div>
-                  </body>
-                </VaultContextProvider>
+                      <Toaster />
+                    </main>
+                    <ChatContextProvider>
+                      <RainContextProvider>
+                        <ChatTipModal />
+                        <RainTip />
+                        <AppChat />
+                      </RainContextProvider>
+                    </ChatContextProvider>
+                  </div>
+                </body>
               </WalletContextProvider>
             </RewardContextProvider>
           </NotificationContextProvider>
