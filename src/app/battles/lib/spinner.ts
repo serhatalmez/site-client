@@ -4,19 +4,6 @@ import type { ICase, ICaseSkin } from "@/features/battles/types";
 import { SOUND_KEYS } from "@/features/sound/type";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
-interface WinningAnimationConfig {
-  winningItem: ICaseSkin;
-  currentCasePrice: number;
-  isGoldenSpinEnabled?: boolean;
-  setTransitionGold: (value: boolean) => void;
-  playSound: (sound: keyof typeof SOUND_KEYS) => void;
-}
-
-const ANIMATION_TIMING = {
-  GOLDEN_TRANSITION: 3422,
-  GOLDEN_SPIN: 3480,
-} as const;
-
 const CONSTANTS = {
   NUMBER_OF_ITEMS: 40,
   WINNING_TILE: 35,

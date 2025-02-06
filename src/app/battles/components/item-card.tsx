@@ -98,11 +98,11 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
     return (
       <div
         className={twMerge(
-          "flex items-center justify-center rounded-md",
+          "flex items-center justify-center rounded bg-dark-secondary",
           orientation === "vertical" ? "w-36 h-56" : "h-[105px] w-full",
         )}
       >
-        <Icons.Logo className="size-12 opacity-25" />
+        <Icons.Logo className="size-12 text-white/20" />
       </div>
     );
   }
@@ -111,7 +111,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   const backgroundColor = BACKGROUND_COLORS[itemData.color];
 
   const DetailOverlay = () => (
-    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded-md bg-gray-900/50 p-4 text-xs font-medium">
+    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded bg-gray-900/50 p-4 text-xs font-medium">
       <div className="flex flex-col">
         <span className="text-white">Price</span>
         <div className="flex items-center gap-0.5">

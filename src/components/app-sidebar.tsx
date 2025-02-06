@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
-import { HeadphoneOff, Headset } from "lucide-react";
+import { Headset } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -173,25 +173,17 @@ export function AppSidebar() {
     });
 
     Crisp.chat.onChatClosed(() => {
-      setCrispOpen(false);
+      Crisp.chat.hide();
     });
   }, [isMobile]);
-
-  const [crispOpen, setCrispOpen] = useState(false);
 
   const handleCrispToggle = useCallback(() => {
     if (!isBrowser()) return;
 
-    if (crispOpen) {
-      Crisp.chat.hide();
-      setCrispOpen(false);
-    } else {
-      Crisp.chat.show();
-      Crisp.chat.open();
-      setCrispOpen(true);
-      setCount(0);
-    }
-  }, [crispOpen]);
+    Crisp.chat.show();
+    Crisp.chat.open();
+    setCount(0);
+  }, []);
 
   return (
     <SidebarProvider
@@ -226,12 +218,7 @@ export function AppSidebar() {
           />
           <div className="flex w-full justify-between gap-1.5">
             <Button
-              className={twMerge(
-                "w-full",
-                activeView === "games"
-                  ? "shadows-gold"
-                  : "hover:bg-gray-secondary/40",
-              )}
+              className={"w-full"}
               variant={activeView === "games" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("games")}
@@ -239,7 +226,7 @@ export function AppSidebar() {
               Games
             </Button>
             <Button
-              className={twMerge("w-full")}
+              className={"w-full"}
               variant={activeView === "events" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("events")}
@@ -408,7 +395,7 @@ export function AppSidebar() {
                       tooltip="Support"
                     >
                       <span>
-                        {crispOpen ? <HeadphoneOff /> : <Headset />}
+                        <Headset />
                         <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                           Support
                           {count > 0 && (

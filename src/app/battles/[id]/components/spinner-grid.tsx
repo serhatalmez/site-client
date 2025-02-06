@@ -51,7 +51,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="flex h-[40rem] w-full items-center justify-center gap-4">
+    <div className="flex h-[30rem] w-full items-center justify-center gap-4">
       {users.map((user) => (
         <Spinner
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}

@@ -223,7 +223,7 @@ export function AppChat() {
                     exit={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute bottom-10 mb-3 flex w-full flex-col gap-2"
+                    className="absolute bottom-10 mb-3 flex w-full flex-col gap-2 bg-dark-secondary"
                   >
                     <Button
                       variant="secondary"

@@ -1,5 +1,5 @@
 "use client";
-import { ChatboxColors, Crisp } from "crisp-sdk-web";
+import { ChatboxColors, ChatboxPosition, Crisp } from "crisp-sdk-web";
 import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -15,6 +15,8 @@ const CrispChat = () => {
     Crisp.configure(crispWebsiteId, {
       autoload: false,
     });
+
+    Crisp.setPosition(ChatboxPosition.Left);
 
     Crisp.load();
 

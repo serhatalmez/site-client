@@ -23,11 +23,8 @@ const capitalizeWords = (str: string) => {
 };
 
 const NameToWidth: { [name: string]: number } = {
-  ETH_ERC20: 20,
-  BTC_BTC: 25,
-  LTC_LTC: 25,
-  "Credit Card": 50,
-  "Gift Cards": 50,
+  "Credit Card": 40,
+  "Gift Cards": 40,
 };
 
 const ProviderCard = ({
@@ -49,7 +46,7 @@ const ProviderCard = ({
         <Image
           src={logo}
           alt="provider-logo"
-          width={NameToWidth[name] || 30}
+          width={NameToWidth[name] || 25}
           height={0}
           className={twMerge(giftcard && "w-full absolute rounded-md")}
         />

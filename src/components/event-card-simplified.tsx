@@ -1,4 +1,3 @@
-import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -38,12 +37,10 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
     calculateTimeLeft(eventData.endDate),
   );
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft(eventData.endDate));
-      setLoading(false);
     }, 1000);
     return () => clearInterval(timer);
   }, [eventData.endDate]);
@@ -89,19 +86,10 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center gap-2 text-sm font-medium text-white/50">
-          {!loading ? (
-            <Icons.Clock className="size-3.5 shrink-0" />
-          ) : (
-            <Loader2 className="size-3.5 animate-spin" />
-          )}
+          <Icons.Clock className="size-3.5 shrink-0" />
           <span>
-            {!loading && (
-              <>
-                {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
-                {formatNumber(timeLeft.minutes)}:
-                {formatNumber(timeLeft.seconds)}
-              </>
-            )}
+            {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
+            {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
           </span>
         </div>
       </div>
