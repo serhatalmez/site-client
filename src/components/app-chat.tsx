@@ -21,17 +21,12 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Icons } from "@/constants/icons";
 import { useRainContext } from "@/contexts/RainContext/RainContext";
 import { useAppStore } from "@/features/app/store";
 import { getChatMessages, sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
 import { useSocket } from "@/hooks/useSocket";
-import type { IEmoji } from "@/types/emoji";
 
-import { ChatEmoji } from "./app-chat-emoji";
 import { ChatMessage } from "./app-chat-message";
 import { ChatRain } from "./app-chat-rain";
 
@@ -54,22 +49,22 @@ export function AppChat() {
 
   const { rain, onJoinRain, onTipRain } = useRainContext();
 
-  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
-  const [isOptionsOpen, setIsOptionsOpen] = useState(false);
-  const [inputContent, setInputContent] = useState("");
+  // const [isEmojisOpen, setIsEmojisOpen] = useState(false);
+  // const [isOptionsOpen, setIsOptionsOpen] = useState(false);
+  // const [inputContent, setInputContent] = useState("");
 
-  const onSendMessage = useMutation({
-    mutationFn: sendChatMessage,
-    onSuccess: () => {
-      setInputContent("");
-    },
-  });
+  // const onSendMessage = useMutation({
+  //   mutationFn: sendChatMessage,
+  //   onSuccess: () => {
+  //     setInputContent("");
+  //   },
+  // });
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
-  const mentionAddedRef = useRef(false);
-  const tipModal = useModal(EModalType.TIP);
-  const chatRulesModal = useModal(EModalType.INFO_MODAL);
+  // const mentionAddedRef = useRef(false);
+  // const tipModal = useModal(EModalType.TIP);
+  // const chatRulesModal = useModal(EModalType.INFO_MODAL);
 
   const handleNewMessage = (message: IChatMessage) => {
     setMessages((prevMessages) => [...prevMessages, message]);
@@ -119,49 +114,18 @@ export function AppChat() {
     }
   }, [messagesData]);
 
-  const handleInputChange = useCallback((newContent: string) => {
-    setInputContent(newContent);
-  }, []);
-
-  const handleOptionsToggle = () => {
-    setIsOptionsOpen(!isOptionsOpen);
-    setIsEmojisOpen(false);
-  };
-
-  const handleToggleEmojis = () => {
-    setIsEmojisOpen(!isEmojisOpen);
-    setIsOptionsOpen(false);
-  };
-
-  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
-    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
-  }, []);
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter" && inputContent.trim()) {
-      event.preventDefault();
-      onSendMessage.mutate({
-        room: EChatRoom.EN,
-        message: inputContent,
-      });
-      mentionAddedRef.current = false;
-    }
-  };
-  const handleMention = useCallback(
-    (username: string) => {
-      // Check if we're already mentioning this user
-      if (!inputContent.includes(`@${username}`)) {
-        // If input is empty, just add the mention
-        if (inputContent.trim() === "") {
-          setInputContent(`@${username} `);
-        } else {
-          // If input has content, add mention at cursor position or end
-          setInputContent(`${inputContent} @${username} `);
-        }
-      }
-    },
-    [inputContent],
-  );
+  // const handleMention = useCallback((username: string) => {
+  //   // Check if we're already mentioning this user
+  //   if (!inputContent.includes(`@${username}`)) {
+  //     // If input is empty, just add the mention
+  //     if (inputContent.trim() === "") {
+  //       setInputContent(`@${username} `);
+  //     } else {
+  //       // If input has content, add mention at cursor position or end
+  //       setInputContent(`${inputContent} @${username} `);
+  //     }
+  //   }
+  // }, []);
 
   const MemoizedChatRain = useMemo(
     () => (
@@ -242,72 +206,14 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
-                      onMention={handleMention}
+                      onMention={() => {}}
                     />
                   </motion.div>
                 );
               })}
             </div>
             <div className="bottom-2 flex w-full items-center">
-              <div className="relative flex w-full items-center gap-1">
-                {isEmojisOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="absolute bottom-10 mb-3 flex w-full"
-                  >
-                    <ChatEmoji insertEmoji={handleEmojiInsert} />
-                  </motion.div>
-                )}
-                {isOptionsOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="absolute bottom-10 mb-3 flex w-full flex-col gap-2 bg-dark-secondary"
-                  >
-                    <Button
-                      variant="secondary"
-                      className="w-full"
-                      onClick={() => tipModal.openModal()}
-                    >
-                      <Icons.TipRain />
-                      Send a tip
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      className="w-full"
-                      onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
-                    >
-                      <Icons.ChatRules /> Chat rules
-                    </Button>
-                  </motion.div>
-                )}
-
-                <input
-                  placeholder="Type something..."
-                  className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
-                  value={inputContent}
-                  onChange={(e) => handleInputChange(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                />
-                <Button
-                  variant="secondary"
-                  className="size-8"
-                  onClick={() => me && handleToggleEmojis()}
-                >
-                  <Icons.Emoji />
-                </Button>
-                <Button
-                  variant="secondary"
-                  className="flex h-8 w-4 items-center justify-center"
-                  onClick={handleOptionsToggle}
-                >
-                  <Icons.ThreeDots />
-                </Button>
-              </div>
+              <ChatInput />
             </div>
           </div>
         </SidebarContent>
@@ -315,3 +221,123 @@ export function AppChat() {
     </SidebarProvider>
   );
 }
+
+import { Icons } from "@/constants/icons";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import type { IEmoji } from "@/types/emoji";
+
+import { ChatEmoji } from "./app-chat-emoji";
+
+const ChatInput = () => {
+  const mentionAddedRef = useRef(false);
+  const tipModal = useModal(EModalType.TIP);
+  const chatRulesModal = useModal(EModalType.INFO_MODAL);
+  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
+  const [isOptionsOpen, setIsOptionsOpen] = useState(false);
+  const [inputContent, setInputContent] = useState("");
+
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
+  const onSendMessage = useMutation({
+    mutationFn: sendChatMessage,
+    onSuccess: () => {
+      setInputContent("");
+    },
+  });
+
+  const handleInputChange = useCallback((newContent: string) => {
+    setInputContent(newContent);
+  }, []);
+
+  const handleOptionsToggle = () => {
+    setIsOptionsOpen(!isOptionsOpen);
+    setIsEmojisOpen(false);
+  };
+
+  const handleToggleEmojis = () => {
+    setIsEmojisOpen(!isEmojisOpen);
+    setIsOptionsOpen(false);
+  };
+
+  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
+  }, []);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter" && inputContent.trim()) {
+      event.preventDefault();
+      onSendMessage.mutate({
+        room: EChatRoom.EN,
+        message: inputContent,
+      });
+      mentionAddedRef.current = false;
+    }
+  };
+
+  return (
+    <div className="relative flex w-full items-center gap-1">
+      {isEmojisOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="absolute bottom-10 mb-3 flex w-full"
+        >
+          <ChatEmoji insertEmoji={handleEmojiInsert} />
+        </motion.div>
+      )}
+      {isOptionsOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          exit={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="absolute bottom-10 mb-3 flex w-full flex-col gap-2 bg-dark-secondary"
+        >
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={() => tipModal.openModal()}
+          >
+            <Icons.TipRain />
+            Send a tip
+          </Button>
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
+          >
+            <Icons.ChatRules /> Chat rules
+          </Button>
+        </motion.div>
+      )}
+
+      <input
+        placeholder="Type something..."
+        className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
+        value={inputContent}
+        onChange={(e) => handleInputChange(e.target.value)}
+        onKeyDown={handleKeyDown}
+      />
+      <Button
+        variant="secondary"
+        className="size-8"
+        onClick={() => me && handleToggleEmojis()}
+      >
+        <Icons.Emoji />
+      </Button>
+      <Button
+        variant="secondary"
+        className="flex h-8 w-4 items-center justify-center"
+        onClick={handleOptionsToggle}
+      >
+        <Icons.ThreeDots />
+      </Button>
+    </div>
+  );
+};
