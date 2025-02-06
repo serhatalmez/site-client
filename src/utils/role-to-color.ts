@@ -15,4 +15,23 @@ const roleToColor = (role: EUserRoles) => {
   }
 };
 
-export { roleToColor };
+const rankToGradient = (rank: string) => {
+  switch (rank.toLowerCase()) {
+    case "gladiator":
+      return "from-[#f9c67c]";
+    case "archer":
+      return "from-[#a97156]";
+    case "centurion":
+      return "from-[#bcd81d]";
+    case "senator":
+      return "from-[#2c5cde]";
+    case "amethyst":
+      return "from-[#de363f]";
+    case "emperor":
+      return "from-[#cdb7d3]";
+    default:
+      return "from-[#fff]";
+  }
+};
+
+export { rankToGradient, roleToColor };

@@ -13,23 +13,23 @@ const RankLevels: React.FC<RankLevelsProps> = ({
   levels,
 }) => {
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
-      <div className="flex w-full max-w-3xl flex-wrap items-center justify-center gap-3">
+    <div className="mt-4 inline-flex items-center justify-center rounded-lg bg-gray-main">
+      <div className="inline-flex items-start justify-start gap-2 p-2">
         {levels.map((level) => (
           <div
             key={level}
             onClick={() => onRankSelect(level)}
-            className={`relative flex h-16 w-28 cursor-pointer flex-col items-center justify-center gap-3 rounded-md border bg-gray-secondary/30 p-2 shadow-md backdrop-blur-sm transition-all duration-200 ease-in-out hover:-translate-y-1 hover:scale-105 ${
+            className={`relative flex h-10 w-28 cursor-pointer flex-col items-center justify-center rounded bg-gray-secondary p-2 backdrop-blur-sm transition-all duration-200 ease-in-out hover:-translate-y-1 hover:scale-105 ${
               level === selectedRank.toLowerCase()
-                ? "border-gold-main before:absolute before:inset-0 before:bg-gradient-to-b before:from-gold-main/20 before:to-transparent"
-                : "border-gray-main hover:border-gold-main"
+                ? " bg-gray-secondary "
+                : "bg-gray-secondary/20"
             }`}
           >
             <Image
               src={`https://cdn.csgold.bet/assets/v2/ICONS/${level}.webp`}
               alt={level}
-              width={32}
-              height={32}
+              width={24}
+              height={24}
               className={`transition-opacity duration-200 ${
                 level === selectedRank.toLowerCase() ? "" : "opacity-50"
               }`}

@@ -2,84 +2,78 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-
+import { Icons } from "@/constants/icons";
 interface RakebackSectionProps {
-  handleViewRakeCase: () => void;
   handleOpenRakeCase: () => void;
+  handleViewRakeCase: () => void;
   value: number;
 }
 
 const RakebackSection: React.FC<RakebackSectionProps> = ({
-  handleViewRakeCase,
   handleOpenRakeCase,
+  handleViewRakeCase,
   value,
 }) => {
   return (
-    <div className="relative min-h-[250px] w-full overflow-hidden rounded-xl border border-gray-secondary bg-gray-main p-4 backdrop-blur sm:p-6">
-      {/* Decorative gradients */}
-      <div className="absolute left-0 top-20 size-48 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-30 blur-2xl" />
-      <div className="absolute left-8 top-24 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-40 blur-xl" />
-      <div className="absolute left-36 top-8 size-20 bg-[radial-gradient(81.39%_50%_at_50%_50%,#3CF3B1_0%,rgba(60,243,177,0)_100%)] opacity-40 blur-xl" />
-
-      <div className="relative z-10">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
-          {/* Image container */}
-          <div className="relative mx-auto w-full max-w-[280px] sm:max-w-[320px] lg:mx-0">
-            <div className="relative aspect-[307/194] w-full">
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/rakecase.png"
-                alt="Rakeback Case"
-                fill
-                className="object-contain drop-shadow-2xl transition-transform hover:scale-105"
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Content Section */}
-          <div className="flex flex-1 flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <h2 className="text-center text-xl font-bold leading-8 text-[#3CF3B1] sm:text-2xl lg:text-left">
-                Daily Rakeback Case
-              </h2>
-              <p className="text-center text-xs leading-normal text-white lg:text-left">
-                This case is openable for free every 24 hours. Make sure to
-                visit everyday so you don&apos;t miss it.
-              </p>
-            </div>
-
-            <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+    <div className="relative w-full overflow-hidden p-4 sm:p-6 lg:p-8">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center">
+        <div className="flex flex-1 flex-col gap-5">
+          <div className="flex flex-col gap-4">
+            <div className="inline-flex flex-col items-start gap-4 text-xl font-bold leading-8 text-white sm:flex-row sm:items-center sm:gap-6 sm:text-2xl lg:text-left">
+              <span>Daily Rakeback Case</span>
               <Button
-                variant="gold"
+                variant="default"
                 onClick={handleOpenRakeCase}
-                className="h-10 w-full sm:w-32"
+                size={"sm"}
               >
                 Open case
               </Button>
               <Button
                 variant="secondary"
                 onClick={handleViewRakeCase}
-                className="h-10 w-full sm:w-auto"
+                size={"sm"}
               >
-                <span className="text-white/50">Inspect contents</span>
+                Inspect case
               </Button>
             </div>
+
+            <p className="text-sm text-foreground">
+              This case is openable for free every 24 hours. Make sure to visit
+              everyday so you don&apos;t miss it.
+            </p>
           </div>
 
-          {/* Value indicator - Updated to match CaseDisplay styling */}
-          <div className="flex flex-col items-center gap-1.5 lg:ml-auto">
-            <h3 className="text-center text-lg font-semibold text-white">
-              Next Claim Value
-            </h3>
-
+          <div className="inline-flex flex-col gap-2 rounded-lg border border-gray-secondary bg-dark-main p-4 shadow-dark-secondary-box">
             <div className="flex items-center gap-2">
-              <div className="relative size-8">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-b from-[#F8D07C] to-[#F7C969]" />
-                <div className="absolute inset-[3px] rounded-full bg-gradient-to-b from-[#F5BD47] to-[#F8D07C] shadow-[inset_0px_2px_1.5px_rgba(231,176,60,0.78)]" />
-              </div>
-              <span className="text-2xl font-bold text-gold-main">{value}</span>
+              <Icons.Logo className="size-4 text-gold-main" />
+              <p className="text-xs text-white">
+                This case is openable for free every 24 hours
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Icons.Logo className="size-4 text-gold-main" />
+              <p className="text-xs text-white">
+                The more you play, the higher the value of the case
+              </p>
             </div>
           </div>
+
+          <div className="flex justify-start gap-2">
+            <p className="flex items-center gap-2 rounded border border-gray-secondary bg-dark-main p-2 text-sm text-white shadow-dark-secondary-box">
+              Next Claim Value | <Icons.Coin className="size-4" />
+              <span className="text-gold-main">{value}</span>
+            </p>
+          </div>
+        </div>
+        <div className="relative mt-6 lg:ml-6 lg:mt-0">
+          <Image
+            src={`https://cdn.csgold.bet/assets/v2/rewards/t_on_cases.png`}
+            alt="Daily Rakeback Case"
+            width={700}
+            height={400}
+            className="relative z-10 "
+          />
+          <div className="absolute left-1/2 top-1/2 z-0 size-36 -translate-x-1/2 -translate-y-1/2 bg-white blur-2xl" />
         </div>
       </div>
     </div>

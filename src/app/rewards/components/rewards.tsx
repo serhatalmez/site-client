@@ -1,5 +1,6 @@
 "use client";
 
+import { Gift } from "lucide-react";
 import Image from "next/image";
 import React, {
   useCallback,
@@ -12,30 +13,27 @@ import { useShallow } from "zustand/react/shallow";
 
 import CaseDisplay from "@/app/rewards/components/case-display";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
-import InfoDivider from "@/app/rewards/components/info-diveder";
-import ProgressBar from "@/app/rewards/components/progress-bar";
 import RakebackSection from "@/app/rewards/components/rake-case";
-import RankLevels from "@/app/rewards/components/rank-levels";
+import { Icons } from "@/constants/icons";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+
+import ProgressBar from "./progress-bar";
+import RankLevels from "./rank-levels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const {
-    redeemRakeCaseForUser,
-    redeemRankCaseForUser,
     fetchRakeCaseForUser,
     fetchRankcaseForUser,
     fetchKeysForUser,
     fetchRankCaseId,
-    fetchAllTimeWins,
   } = useRewardContext();
 
-  const openRewardCaseModal = useModal(EModalType.OPEN_REWARD_CASE);
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
   const rankInitialized = useRef(false);
@@ -49,17 +47,14 @@ const Rewards = () => {
     "emperor",
   ];
 
-  // State for current selected rank data
   const [currentRankCaseId, setCurrentRankCaseId] = useState<number | null>(
     null,
   );
-  const [allTimeWins, setAllTimeWins] = useState<number>(0);
   const [currentRankKeys, setCurrentRankKeys] = useState<number>(0);
   const [isLoadingRankData, setIsLoadingRankData] = useState(false);
 
-  const [selectedRank, setSelectedRank] = useState<
-    "gladiator" | "archer" | "centurion" | "senator" | "amethyst" | "emperor"
-  >("gladiator");
+  const [selectedRank, setSelectedRank] =
+    useState<(typeof levels)[number]>("gladiator");
   const [currentRank, setCurrentRank] = useState("gladiator");
   const [nextRank, setNextRank] = useState("archer");
   const [progressRank, setProgressRank] = useState(0);
@@ -67,7 +62,6 @@ const Rewards = () => {
   const [checkReload, setCheckReload] = useState(true);
   const [rakeValue, setRakeValue] = useState(0);
 
-  // Fetch rank case data only when selected rank changes
   useEffect(() => {
     const fetchRankData = async () => {
       try {
@@ -90,13 +84,7 @@ const Rewards = () => {
   useMemo(() => {
     if (me && !rankInitialized.current && checkReload) {
       setSelectedRank(
-        me.currentLevel.Tier.toLowerCase() as
-          | "gladiator"
-          | "archer"
-          | "centurion"
-          | "senator"
-          | "amethyst"
-          | "emperor",
+        me.currentLevel.Tier.toLowerCase() as (typeof levels)[number],
       );
       setCurrentRank(me.currentLevel.Tier.toLowerCase());
       setNextRank(me.nextTier.Tier.toLowerCase());
@@ -104,9 +92,6 @@ const Rewards = () => {
       setNextTierXp(me.nextTier.XP - me.xp);
       rankInitialized.current = true;
       setCheckReload(false);
-      fetchAllTimeWins().then((response) => {
-        setAllTimeWins(response.data);
-      });
     }
   }, [checkReload, me]);
 
@@ -128,48 +113,48 @@ const Rewards = () => {
   }, [handlefetchRakeCaseForUser]);
 
   const handleViewRakeCase = async () => {
-    /* const response = await fetchRakeCaseForUser();
-    openRewardCaseModal.openModal({ response }); */
-    await redeemRakeCaseForUser();
-  };
-  const handleInspectRakeCase = async () => {
     const response = await fetchRakeCaseForUser();
-    inspectRewardCaseModal.openModal({ response });
+    inspectRewardCaseModal.openModal({
+      response,
+      rank: null,
+      inspecting: true,
+    });
+  };
+  const handleOpenRakeCase = async () => {
+    const response = await fetchRakeCaseForUser();
+    inspectRewardCaseModal.openModal({
+      response,
+      rank: null,
+      inspecting: false,
+    });
   };
 
   const handleViewRankCase = async () => {
-    /* if (!isLoadingRankData && currentRankCaseId) {
-      const response = await fetchRankcaseForUser(currentRankCaseId);
-      openRewardCaseModal.openModal({
-        response,
-        rank: selectedRank,
-        keys: currentRankKeys,
-      });
-    } */
-    await redeemRankCaseForUser(currentRankCaseId ?? 0);
-  };
-
-  const handleInspectRankCase = async () => {
     if (!isLoadingRankData && currentRankCaseId) {
       const response = await fetchRankcaseForUser(currentRankCaseId);
       inspectRewardCaseModal.openModal({
         response,
         rank: selectedRank,
         keys: currentRankKeys,
+        inspecting: true,
+      });
+    }
+  };
+
+  const handleOpenRankCase = async () => {
+    if (!isLoadingRankData && currentRankCaseId) {
+      const response = await fetchRankcaseForUser(currentRankCaseId);
+      inspectRewardCaseModal.openModal({
+        response,
+        rank: selectedRank,
+        keys: currentRankKeys,
+        inspecting: false,
       });
     }
   };
 
   const handleRankSelect = useCallback((level: string) => {
-    setSelectedRank(
-      level as
-        | "gladiator"
-        | "archer"
-        | "centurion"
-        | "senator"
-        | "amethyst"
-        | "emperor",
-    );
+    setSelectedRank(level as (typeof levels)[number]);
   }, []);
 
   const isSelectedRankHigher = useCallback(
@@ -192,77 +177,83 @@ const Rewards = () => {
   return (
     <div className="flex w-full items-center justify-center">
       <div className="main-padding w-full px-4">
-        {/* VIP Banner Section */}
-        <div className="flex w-full rounded-xl border border-dashed border-gold-main p-3.5">
-          <div className="relative w-full overflow-hidden rounded-lg border border-gray-secondary bg-gray-main">
-            <div className="relative aspect-[1433/220] w-full">
+        <div className="relative h-44 w-full overflow-hidden rounded border border-gray-secondary bg-gray-secondary shadow-dark-secondary-box">
+          <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
+            {[...Array(200)].map((_, i) => (
+              <Icons.CsgoldVector key={i} className="size-10 text-gray-700" />
+            ))}
+
+            <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
+          </div>
+
+          <div className="relative -top-6 flex w-full items-center justify-between p-4">
+            <div className="flex flex-col gap-4">
+              <span className="text-base font-medium text-gold-main">
+                Welcome back, {me?.displayName}
+              </span>
+              <div className="flex items-center gap-3">
+                <Gift className="size-6 text-gold-main" />
+                <h2 className="text-2xl font-bold text-white">
+                  Exclusive Rewards
+                </h2>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="absolute left-32 top-1/2 z-0 h-12 w-24 bg-white blur-2xl" />
               <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/rewards/vipbanner.webp"
-                alt="VIP Banner"
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 1200px"
+                src={`https://cdn.csgold.bet/assets/v2/rewards/exclusive_rewards_onlyagent.png`}
+                alt="agent"
+                width={336}
+                height={189}
+                className="relative z-10"
               />
             </div>
           </div>
         </div>
-
-        <div className="h-8" />
-
-        {/* Rakeback Section */}
-        <RakebackSection
-          handleViewRakeCase={handleInspectRakeCase}
-          handleOpenRakeCase={handleViewRakeCase}
-          value={rakeValue}
-        />
-
-        <InfoDivider />
-
-        {/* Rank Selection Section */}
         <RankLevels
           selectedRank={selectedRank}
           onRankSelect={handleRankSelect}
           levels={levels}
         />
-
-        <div className="h-8" />
-
-        {/* Case Display Section */}
         <CaseDisplay
           selectedRank={selectedRank}
           currentRank={currentRank}
-          handleViewRankCase={handleViewRankCase}
-          handleInspectRankCase={handleInspectRankCase}
+          handleInspectRankCase={handleViewRankCase}
+          handleOpenRankCase={handleOpenRankCase}
           isSelectedRankHigher={isSelectedRankHigher}
           keys={currentRankKeys}
-          allTimeWins={allTimeWins}
         />
-
-        {/* Progress Section */}
-        <div className="mt-5 rounded-lg p-3">
+        <div className="h-4" />
+        <div className="rounded-lg p-3">
           <ProgressBar
             progress={progressRank}
             currentRank={currentRank}
             nextRank={nextRank}
           />
-          <div className="mt-3 flex flex-col items-center justify-between text-xs uppercase md:flex-row">
-            <span className="mb-2 font-black text-gray-400 md:mb-0">
-              CURRENT RANK:{" "}
-              <span className="text-white">{currentRank.toUpperCase()}</span>
+          <div className=" flex flex-col items-center justify-between text-xs md:flex-row">
+            <span className="mb-2 font-black text-foreground md:mb-0">
+              Current Rank:{" "}
+              <span className="text-white">
+                {currentRank.toLocaleUpperCase()}
+              </span>
             </span>
             <span>
-              <span className="text-gold-main">{nextTierXp} XP </span>
-              <span className="text-white">MORE UNTIL </span>
-              <span className="text-emerald-400">
-                {nextRank.toUpperCase()}{" "}
-              </span>
+              <span className="text-gold-main">{nextTierXp} xp </span>
+              <span className="text-white">missing to </span>
+              <span className="text-gold-main">{nextRank.toUpperCase()} </span>
             </span>
           </div>
         </div>
-
-        {/* Creator Program Footer */}
+        <div className="h-8" />
         <CreatorProgramFooter />
+        <div className="h-14" />
+        <RakebackSection
+          handleOpenRakeCase={handleOpenRakeCase}
+          handleViewRakeCase={handleViewRakeCase}
+          value={rakeValue}
+        />
+        <div className="h-36" />
       </div>
     </div>
   );
