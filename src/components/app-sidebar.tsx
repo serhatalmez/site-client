@@ -309,7 +309,9 @@ export function AppSidebar() {
                           },
                           link: "/leaderboard",
                           icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "sidebar-lb",
+                          color: "#58F67B",
+                          textIcon: <Icons.Leaderboard />,
+                          route: "/leaderboard",
                         }}
                       />
                       <EventCard
@@ -323,7 +325,9 @@ export function AppSidebar() {
                           },
                           link: "/leaderboard",
                           icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "sidebar-raffle",
+                          color: "#FF2D30",
+                          textIcon: <Icons.TicketYellow />,
+                          route: "/leaderboard",
                         }}
                       />
                     </div>
@@ -410,7 +414,9 @@ export function AppSidebar() {
                           },
                           link: "/leaderboard",
                           icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "sidebar-lb",
+                          color: "#58F67B",
+                          textIcon: <Icons.Leaderboard />,
+                          route: "/leaderboard",
                         }}
                       />
                       <EventCardSimplified
@@ -424,7 +430,9 @@ export function AppSidebar() {
                           },
                           link: "/leaderboard",
                           icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "sidebar-raffle",
+                          color: "#FF2D30",
+                          textIcon: <Icons.TicketYellow />,
+                          route: "/leaderboard",
                         }}
                       />
                     </div>

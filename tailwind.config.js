@@ -77,8 +77,6 @@ module.exports = {
           accent: "hsl(var(--sidebar-accent))",
           "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
           border: "#5a607135",
-          lb: "#58F67B",
-          raffle: "#FF2D30",
           ring: "hsl(var(--sidebar-ring))",
         },
       },

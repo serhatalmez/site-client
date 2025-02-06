@@ -9,10 +9,11 @@ import { useEffect, useState } from "react";
 import { Line } from "react-chartjs-2";
 import { useShallow } from "zustand/react/shallow";
 
-import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
 import { getHistory } from "@/features/affiliates/domain";
 import type { IAffiliateHistory } from "@/features/affiliates/types";
 import { useAppStore } from "@/features/app/store";
+import { useAffiliatesStore } from "@/features/affiliates/store";
+import { useQuery } from "@tanstack/react-query";
 
 Chart.register(LinearScale, CategoryScale, PointElement, LineElement);
 
@@ -20,17 +21,18 @@ const Stats = () => {
   const { fontFamily } = useAppStore(
     useShallow((state) => ({ fontFamily: state.fontFamily })),
   );
-  const { start, end } = useAffiliatesContext();
+  const { start, end } = useAffiliatesStore();
+
   const [history, setHistory] = useState<IAffiliateHistory[]>([]);
 
-  useEffect(() => {
-    const fetch = async () => {
-      const { data } = await getHistory(start, end);
-      setHistory(data);
-    };
+  const { data: historyData, isLoading } = useQuery({
+    queryKey: ["GET_AFFILIATE_HISTORY"],
+    queryFn: () => getHistory(start, end),
+  });
 
-    fetch();
-  }, [start, end]);
+  useEffect(() => {
+    setHistory(historyData?.data || []);
+  }, [historyData]);
 
   const labels = [history.map((h) => h.date)];
   const data = {

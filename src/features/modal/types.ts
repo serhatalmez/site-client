@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { ReactElement } from "react";
+
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 import type { IMinUser } from "@/features/user/types";
@@ -134,6 +136,8 @@ interface EventData {
   items: { [key: string]: string };
   color: string;
   icon: string;
+  textIcon: ReactElement;
+  route: string;
 }
 
 interface ProvablyFairData {
