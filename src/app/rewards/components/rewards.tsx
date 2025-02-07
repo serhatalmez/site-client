@@ -199,18 +199,14 @@ const Rewards = () => {
               </div>
             </div>
 
-            {/* Image container with relative positioning */}
             <div className="relative ml-auto">
-              {/* Glow effect positioned relative to the container */}
               <div className="absolute left-36 top-1/2 h-12 w-24 -translate-x-1/2 -translate-y-1/2 bg-white blur-2xl" />
-
-              {/* Image with responsive sizing */}
               <Image
                 src="https://cdn.csgold.bet/assets/v2/rewards/exclusive_rewards_onlyagent.png"
                 alt="agent"
                 width={336}
                 height={189}
-                className="relative z-10 max-h-[189px] w-auto max-w-[336px] object-contain"
+                className="relative z-10 w-auto"
               />
             </div>
           </div>
