@@ -79,6 +79,24 @@ const InspectRewardCard = () => {
     };
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const formatWinningItem = (item: any): ICaseSkin => {
+    const ticketStart = Number(item.ticketStart);
+    const ticketEnd = Number(item.ticketEnd);
+
+    return {
+      id: Number(item.id),
+      ticketStart,
+      ticketEnd,
+      price: Number(item.price),
+      name: String(item.name).toUpperCase(),
+      imageUrl: item.imageUrl,
+      odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
+      rarity: "rare",
+      color: item.color || "LIGHT_GRAY",
+    };
+  };
+
   const handleRedeem = async () => {
     if (isRedeeming) return;
 
@@ -89,9 +107,8 @@ const InspectRewardCard = () => {
       const response = data.rank
         ? await redeemRankCaseForUser(data.response.data.id)
         : await redeemRakeCaseForUser();
-
       if (response?.data) {
-        setDrops([response.data[0]]);
+        setDrops([formatWinningItem(response.data[0])]);
       }
     } catch (error) {
     } finally {
