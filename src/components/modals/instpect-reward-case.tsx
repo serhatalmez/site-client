@@ -1,14 +1,13 @@
-import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 
+import Spinner from "@/app/battles/[id]/components/spinner";
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
-import { Icons } from "@/constants/icons";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import type { ICase, ICaseSkin, RakeCase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { getPriceColor, PRICE_COLORS } from "@/utils/price-to-color";
+import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { Button } from "../ui/button";
 
@@ -38,7 +37,15 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
 const InspectRewardCard = () => {
   const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
   const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
+
+  const [drops, setDrops] = useState<ICaseSkin[]>([]);
+  const [isRedeeming, setIsRedeeming] = useState(false);
+
   if (!data?.response?.data) return null;
+  const timeRemaining = Math.max(
+    0,
+    Math.floor((data.response.data.timer - Date.now()) / 1000),
+  );
   const getCaseImage = () => {
     const rankData = data?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
@@ -47,28 +54,17 @@ const InspectRewardCard = () => {
   const getItems = () => {
     const responseData = data.response.data;
 
-    if (data.rank && responseData.items) {
-      const items = responseData.items;
-      items.forEach((item: ICaseSkin) => {
-        if (item && item.price !== null) {
-          item.color =
-            getPriceColor(item.price, items) || PRICE_COLORS.LIGHT_GRAY;
-        }
-      });
-      return items.filter((item: { id: null }) => item && item.id !== null);
-    }
-
     const rakeCase = responseData.rakeCase;
     if (rakeCase?.items) {
       rakeCase.items.forEach((item: { color: string; price: number }) => {
-        item.color = getPriceColor(item.price, rakeCase.items) || "LIGHT_GRAY";
+        item.color =
+          getPriceColorKey(item.price, rakeCase.items) || "LIGHT_GRAY";
       });
       return rakeCase.items.map(formatRakeItem);
     }
     return [];
   };
 
-  // Format case data for the spinner ?????????????????????????
   const formatCaseData = (): ICase => {
     const items = getItems();
     return {
@@ -83,61 +79,61 @@ const InspectRewardCard = () => {
     };
   };
 
-  const handleRedeem = () => {
-    /*SOMETHING LIKE THIS DOGU
-     if (data.rank) {
-      redeemRankCaseForUser(data.response.data.id).then(
-        (drops: ICaseSkin[]) => {
-          data.response.data.items = drops;
-        },
-      );
-    } else {
-      redeemRakeCaseForUser().then((drops: ICaseSkin[]) => {
-        data.response.data.rakeCase.items = drops;
-      });
-    } */
-    return;
+  const handleRedeem = async () => {
+    if (isRedeeming) return;
+
+    try {
+      setIsRedeeming(true);
+      setDrops([]);
+
+      const response = data.rank
+        ? await redeemRankCaseForUser(data.response.data.id)
+        : await redeemRakeCaseForUser();
+
+      if (response?.data) {
+        setDrops([response.data[0]]);
+      }
+    } catch (error) {
+    } finally {
+      setIsRedeeming(false);
+    }
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={closeModal} showHeader={false}>
-      <div className="relative flex min-w-fit flex-col">
-        <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
-          <div className="absolute inset-0 z-0 bg-gradient-to-t from-gray-main to-transparent" />
-          {[...Array(200)].map((_, i) => (
-            <Icons.CsgoldVector key={i} className="size-10 text-gray-700" />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
+    <Modal
+      isOpen={isOpen}
+      onClose={closeModal}
+      showHeader={false}
+      className={"size-full md:max-h-[850px] md:max-w-[1200px]"}
+    >
+      <div className="relative flex size-full flex-col gap-4 ">
+        <div className="flex w-full rounded-md border  border-dark-main bg-dark-secondary p-2 shadow-dark-secondary-box">
+          <Spinner
+            type="SOLO"
+            caseData={formatCaseData()}
+            isVertical={false}
+            drops={drops}
+          />
         </div>
-        <div className="relative z-10 flex shrink-0 items-center justify-center">
-          <div className="z-20 flex flex-col items-center justify-center space-y-4">
-            <h2 className="text-2xl font-bold text-white">
-              {data?.rank
-                ? data.rank.charAt(0).toUpperCase() + data.rank.slice(1)
-                : "Rakeback Case"}
-            </h2>
-            <Image
-              src={getCaseImage()}
-              alt="Case"
-              width={160}
-              height={120}
-              priority
-            />
-          </div>
-        </div>
-
-        {/* <Spinner type="SOLO" caseData={formatCaseData()} isVertical={false} /> */}
         {!data.inspecting && (
-          <Button size={"sm"} onClick={() => handleRedeem()}>
-            {data.rank ? "Redeem Rank Case" : "Redeem Rake Case"}
+          <Button
+            size={"sm"}
+            disabled={timeRemaining > 0}
+            onClick={() => handleRedeem()}
+          >
+            {timeRemaining > 0
+              ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m ${timeRemaining % 60}s`
+              : data.rank
+                ? "Redeem"
+                : "Redeem"}
           </Button>
         )}
         <span className="z-10 block shrink-0 pt-2 text-center text-gray-300">
           You have a chance at unboxing one of the items listed below
         </span>
-        <div className="z-10 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
+        <div className="z-10 grid grid-cols-2 gap-2 p-2 sm:grid-cols-4">
           {getItems().map((item: ICaseSkin, index: number) => (
-            <ItemCard key={index} item={item} />
+            <ItemCard key={index} item={item} color={item.color} />
           ))}
         </div>
       </div>
