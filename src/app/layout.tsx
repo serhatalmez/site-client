@@ -103,14 +103,14 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <head>
+      {/* <head>
         {process.env.DEBUG_SCAN === "true" && (
           <script
             src="https://unpkg.com/react-scan/dist/auto.global.js"
             async
           />
         )}
-      </head>
+      </head> */}
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>
