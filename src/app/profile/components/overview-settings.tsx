@@ -7,6 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { setUserSettings } from "@/features/user/domain";
@@ -70,7 +77,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
             <span className="flex flex-col text-white/50">
               Trade URL
               <span
-                className="text-sm text-white/25 hover:cursor-pointer hover:text-gold-main"
+                className="text-sm text-white/25 underline hover:cursor-pointer hover:text-gold-main"
                 onClick={findMyTradeUrl}
               >
                 Find your trade url here
@@ -96,8 +103,18 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
           </div>
         </div>
         <div className="flex h-8 w-full items-center justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span className="text-white/50">Overall Volume</span>
+            <TooltipProvider key={"overall-volume"} delayDuration={200}>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Icons.Info className="size-4 text-foreground" />
+                </TooltipTrigger>
+                <TooltipContent className="text-white">
+                  <p>Overall volume is the volume of all sounds in the site.</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
           <div className="w-1/4">
             <Slider

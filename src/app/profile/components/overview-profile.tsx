@@ -3,6 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 
+import CopyableField, { IconSize } from "@/components/copyable-field";
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -42,12 +43,20 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
           />
           <div className="flex flex-col">
             <span className="font-medium">{me.displayName}</span>
-            <span
-              className="cursor-pointer text-xs text-white/50 transition-colors hover:text-gold-main"
-              onClick={() => copy(me.steamId)}
-            >
-              @{me.steamId}
-            </span>
+            {/* <div className="flex items-center gap-2">
+              <span
+                className="cursor-pointer text-xs text-white/50 transition-colors hover:text-gold-main"
+                onClick={() => copy(me.steamId)}
+              >
+                
+              </span>
+              <Copy className="size-3 cursor-pointer text-foreground hover:text-white" />
+            </div> */}
+            <CopyableField
+              text={`@${me.steamId}`}
+              label="Steam ID"
+              iconSize={IconSize.SMALL}
+            />
           </div>
         </div>
         <Button
