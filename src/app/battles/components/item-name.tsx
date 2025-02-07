@@ -1,7 +1,5 @@
 import { twMerge } from "tailwind-merge";
 
-import type { PRICE_COLORS } from "@/utils/price-to-color";
-
 // types.ts
 type WearCondition =
   | "Factory New"
@@ -31,14 +29,6 @@ interface ItemNameProps {
   spinItem?: boolean;
   color?: string;
 }
-
-const COLOR_STYLES: Record<keyof typeof PRICE_COLORS, string> = {
-  LIGHT_GRAY: "text-glow-[#BFBFBFCC]",
-  GRAY: "text-glow-[#c9c9c9CC]",
-  BLUE: "text-glow-[#4060FFCC]",
-  PURPLE: "text-glow-[#8F0FFFCC]",
-  ORANGE: "text-glow-[#FF730FCC]",
-};
 
 interface ItemComponents {
   isKnife: boolean;
@@ -127,16 +117,22 @@ export const ItemName: React.FC<ItemNameProps> = ({
         className,
       )}
     >
-      <span className="text-xs leading-none">
+      <span className="max-w-48 truncate text-xs leading-none">
         {components.wear && (
-          <span className=" font-semibold text-foreground">
+          <span
+            className={twMerge(
+              "font-semibold text-foreground",
+              spinItem && "text-white",
+            )}
+          >
             {"["}
             {displayWear}
             {"]"}{" "}
           </span>
         )}
-        {components.isKnife && <span className="text-[#FFD700]">★</span>}
-        <span className={"text-foreground"}>{components.weaponName}</span>
+        <span className={twMerge("text-foreground", spinItem && "text-white")}>
+          {components.weaponName}
+        </span>
       </span>
 
       <div
@@ -148,8 +144,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       >
         <span
           className={twMerge(
-            "h-full truncate font-semibold  text-white",
-            color && COLOR_STYLES[color as keyof typeof PRICE_COLORS],
+            "h-full truncate font-semibold  text-white max-w-48",
           )}
         >
           {components.skinName}

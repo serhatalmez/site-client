@@ -1,8 +1,16 @@
+import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
-import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
+import { Button } from "@/components/ui/button";
+import type {
+  EBattleMode,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
+import { BattleSlots } from "@/features/battles/constants";
+import { useBattlesStore } from "@/features/battles/store";
 import type {
   IBattleUser,
   ICaseBattle,
@@ -20,7 +28,11 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   users,
   drops,
 }) => {
-  const getSpinnerClass = (seat: number): string => {
+  const router = useRouter();
+
+  const isEnded = battle.state === "FINISHED";
+
+  const getSpinnerClass = (): string => {
     const baseClass = "relative flex items-center justify-center";
     const slotClasses: Record<number, string> = {
       2: "w-full",
@@ -31,36 +43,47 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
 
     const slotClass = slotClasses[BattleSlots[versus]];
 
-    const seatClasses: Record<number, string> = {
-      0: "order-0 max-md:order-0",
-      1: "order-2 max-md:order-1",
-      2: "order-1 max-md:order-2",
-      3: "order-3 max-md:order-3",
-    };
+    return twMerge(baseClass, slotClass, isEnded && "pointer-events-none z-10");
+  };
 
-    const seatClass = seatClasses[seat];
+  const createSameBattle = () => {
+    if (!battle) return;
 
-    return twMerge(
-      baseClass,
-      slotClass,
-      ...(versus === EBattlePlayerMode.TWO_V_TWO ||
-      versus === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE
-        ? [seatClass]
-        : []),
-    );
+    useBattlesStore.setState({
+      selectedCases: battle.cases || [],
+      selectedVersus: battle.playerMode,
+      selectedMode: battle.mode as EBattleMode,
+      isGoldenSpin: battle.isGoldenSpin,
+      isFastSpin: battle.isFastSpin,
+    });
+
+    router.push(`/battles/create`);
   };
 
   return (
-    <div className="flex h-[30rem] w-full items-center justify-center gap-4">
-      {users.map((user) => (
+    <div className="relative flex h-[30rem] w-full items-center justify-center overflow-hidden">
+      {isEnded && (
+        <motion.div
+          className="absolute bottom-0 z-10 w-48 pb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+        >
+          <Button onClick={createSameBattle} className="w-full">
+            Recreate Battle
+          </Button>
+        </motion.div>
+      )}
+
+      {users.map((user, i) => (
         <Spinner
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
           battle={battle}
           user={user}
-          seat={user.seat}
+          seat={i}
           type="BATTLE"
           drops={drops[user.seat]}
-          className={getSpinnerClass(user.seat)}
+          className={getSpinnerClass()}
         />
       ))}
     </div>

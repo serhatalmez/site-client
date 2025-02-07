@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { Minus, Plus } from "lucide-react";
+import { InfoIcon, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
@@ -16,12 +16,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
-
-const RISK_COLORS = {
-  LOW_RISK: "text-green-500",
-  MEDIUM_RISK: "text-yellow-500",
-  HIGH_RISK: "text-red-500",
-};
 
 const CreationCase = ({ content, lightBg }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
@@ -74,6 +68,19 @@ const CreationCase = ({ content, lightBg }: ICreationCaseProps) => {
       <div className="absolute left-2 top-2">
         <CaseTags tags={content.tags} />
       </div>
+      <div
+        className="absolute right-2 top-2 z-10 cursor-pointer"
+        onClick={(e) => {
+          e.stopPropagation();
+          openModal({
+            content: content,
+            previous: "CREATE",
+          });
+        }}
+      >
+        <InfoIcon className="size-5 text-foreground" />
+      </div>
+
       {settings.eventMode === "xmas" && (
         <Image
           src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"

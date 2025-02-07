@@ -65,6 +65,12 @@ interface IServerInfo {
     };
     PLINKO: number;
   };
+  spinnerTimings: {
+    GOLDEN_SPIN: number;
+    NORMAL_SPIN: number;
+    FAST_GOLDEN_SPIN: number;
+    FAST_SPIN: number;
+  };
   maintenances: IMaintenance[];
 }
 

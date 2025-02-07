@@ -1,13 +1,16 @@
 "use client";
 
-import { motion, useAnimationControls, useMotionValue } from "framer-motion";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import seedrandom from "seedrandom";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
-import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICase,
@@ -22,17 +25,13 @@ import PreparingState from "./preparing-state";
 import { SpinnerItem } from "./spinner-item";
 
 // Constants moved to top level
+
 const CONSTANTS = {
-  ACTIVE_ITEMS: 15,
+  ACTIVE_ITEMS: 10,
   GAP: 24,
   TOTAL_TICKETS: 100000,
-  NUMBER_OF_ITEMS: 40,
-  WINNING_TILE: 35,
+  NUMBER_OF_ITEMS: 50,
   SOUND_THROTTLE: 60,
-  GOLDEN_TRANSITION_DELAY: 3422,
-  GOLDEN_SPIN_DELAY: 3480,
-  INITIAL_X: -968,
-  START_X: -768,
 } as const;
 
 // Separate types into their own interfaces
@@ -57,12 +56,6 @@ const generateSeed = (
 ) =>
   `${battleId}-${crateId}-${round}-${seat}${isSolo ? `-${Math.random()}` : ""}`;
 
-const calculateTotalDistance = (rng: seedrandom.PRNG) =>
-  (172 + CONSTANTS.GAP) * CONSTANTS.WINNING_TILE +
-  86 +
-  Math.floor(rng() * (172 + CONSTANTS.GAP / 2)) -
-  (86 + CONSTANTS.GAP);
-
 const Spinner: React.FC<SpinnerProps> = ({
   user,
   seat,
@@ -73,20 +66,23 @@ const Spinner: React.FC<SpinnerProps> = ({
   drops,
   isVertical = true,
 }) => {
-  const { playSound, me } = useAppStore(
-    useShallow((state) => ({ playSound: state.playSound, me: state.me })),
+  const spinnerRef = useRef<HTMLDivElement>(null);
+
+  const { playSound, me, serverInfo } = useAppStore(
+    useShallow((state) => ({
+      playSound: state.playSound,
+      me: state.me,
+      serverInfo: state.serverInfo,
+    })),
   );
 
   const state = battle?.state || "PREPARING";
 
-  const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   const [currentTile, setCurrentTile] = useState(0);
   const [lastSoundTime, setLastSoundTime] = useState(0);
-  const controls = useAnimationControls();
   const [highlightItem, setHighlightItem] = useState(false);
   const [isGoldenSpin, setIsGoldenSpin] = useState(false);
-
-  const animatedValue = useMotionValue(CONSTANTS.INITIAL_X);
+  const [timoutIds, setTimeoutIds] = useState<NodeJS.Timeout[]>([]);
 
   const currentRound = useMemo(() => (drops?.length || 1) - 1, [drops?.length]);
 
@@ -105,12 +101,6 @@ const Spinner: React.FC<SpinnerProps> = ({
 
     return flatCases[currentRound] || null;
   }, [battle?.cases, caseData, currentRound]);
-
-  const totalWon = useMemo(() => {
-    if (!user || !drops) return 0;
-
-    return drops.reduce((acc, drop) => acc + drop.price, 0);
-  }, [drops, user]);
 
   const isPreparing = state === "PREPARING";
   const isSelf = battle?.createdBy === me?.id;
@@ -136,6 +126,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Memoized items generation
   const generatedItems = useMemo(() => {
     if (!currentCase) return [];
+    if (!battle?.spin) return [];
 
     if (type !== "SOLO") {
       if (currentRound < 0) return [];
@@ -164,6 +155,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     isGoldenSpinEnabled,
     isSolo,
     seat,
+
     type,
     user,
     winningItem,
@@ -201,138 +193,159 @@ const Spinner: React.FC<SpinnerProps> = ({
   );
 
   // Animation update handler
-  const handleUpdate = useCallback(
-    ({ x: latest }: { x: number }) => {
-      if (isEnded) return;
-      const newTile = Math.floor(Math.abs(latest) / (172 + CONSTANTS.GAP));
+  const handleUpdate = useCallback(() => {
+    const currentPosition = spinnerRef.current?.getBoundingClientRect().bottom;
 
-      if (currentTile === newTile) return;
+    if (!currentPosition) return;
 
-      if (seat === 0) {
-        throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
-      }
+    const ITEM_HEIGHT = 150;
+    const ITEM_GAP = 12;
 
-      if (newTile > CONSTANTS.ACTIVE_ITEMS) {
-        setCurrentTile(newTile);
-      }
+    const newTile = Math.floor(
+      Math.abs(currentPosition) / (ITEM_HEIGHT + ITEM_GAP),
+    );
 
-      if (newTile >= 35) {
-        playSound(SOUND_KEYS.BATTLES_CLICK);
-      }
-    },
-    [isEnded, currentTile, seat, throttledPlaySound, playSound],
-  );
+    if (newTile === 0) return;
+
+    if (currentTile === newTile) return;
+
+    setCurrentTile(newTile);
+
+    if (seat === 0) {
+      throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
+    }
+
+    if (newTile >= 15) {
+      playSound(SOUND_KEYS.BATTLES_CLICK);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seat, throttledPlaySound, playSound]);
 
   // Run spin animation
   useEffect(() => {
     if (!winningItem) return;
     if (!currentCase) return;
     if (isEnded) return;
+    if (!battle?.spin) return;
+    const isGoldenRound =
+      winningItem && winningItem.price >= currentCase.price! * 3;
+
+    let currentDuration = 0;
+
+    if (!serverInfo?.spinnerTimings) return;
+
+    if (isGoldenRound) {
+      currentDuration = battle.isFastSpin
+        ? serverInfo?.spinnerTimings.FAST_GOLDEN_SPIN
+        : serverInfo?.spinnerTimings.GOLDEN_SPIN;
+    } else {
+      currentDuration = battle.isFastSpin
+        ? serverInfo?.spinnerTimings.FAST_SPIN
+        : serverInfo?.spinnerTimings.NORMAL_SPIN;
+    }
+
+    if (serverInfo?.spinnerTimings) {
+      if (battle?.isFastSpin) {
+        if (battle?.isGoldenSpin && isGoldenRound) {
+          currentDuration = serverInfo.spinnerTimings.FAST_GOLDEN_SPIN;
+        } else {
+          currentDuration = serverInfo.spinnerTimings.FAST_SPIN;
+        }
+      } else {
+        if (!battle?.isGoldenSpin && !isGoldenRound) {
+          currentDuration = serverInfo.spinnerTimings.GOLDEN_SPIN;
+        } else {
+          currentDuration = serverInfo.spinnerTimings.NORMAL_SPIN;
+        }
+      }
+    }
+
+    if (isGoldenRound) {
+      currentDuration = currentDuration / 2;
+    }
+
     setIsGoldenSpin(false);
 
-    const runSpinnerAnimation = async () => {
+    const runSpinnerAnimation = async (goldenSpin = false) => {
+      if (!goldenSpin) {
+        setIsGoldenSpin(false);
+      }
+
       setHighlightItem(false);
-      animatedValue.set(CONSTANTS.INITIAL_X);
 
-      const seed = generateSeed(
-        battle?.id || "",
-        currentCase.id.toString(),
-        currentRound,
-        seat || 0,
-      );
-      const rng = seedrandom(seed);
-      const totalDistance = calculateTotalDistance(rng);
+      requestAnimationFrame(handleUpdate);
 
-      await controls.start(
-        {
-          x: -totalDistance,
-        },
-        {
-          duration: 9,
-          ease: [0.2, 0.8, 0.36, 1],
-        },
-      );
-      await controls.start(
-        {
-          x: -((172 + CONSTANTS.GAP) * CONSTANTS.WINNING_TILE + 86),
-        },
-        {
-          duration: 0.2,
-          ease: "easeIn",
-        },
-      );
-
-      controls.stop();
-
-      if (
-        !isGoldenSpinEnabled ||
-        !(winningItem.price >= currentCase.price! * 3)
-      ) {
-        playSound(SOUND_KEYS.GOLD_BAG);
-        setHighlightItem(true);
-        return;
+      for (const timeoutId of timoutIds) {
+        clearTimeout(timeoutId);
       }
 
-      playSound(SOUND_KEYS.GOLD_SPIN);
+      setTimeoutIds([]);
 
-      if (winningItem && winningItem.price >= currentCase.price! * 3) {
-        const runGoldenSpinnerAnimation = async () => {
-          setIsGoldenSpin(true);
-          setHighlightItem(false);
-          animatedValue.set(CONSTANTS.INITIAL_X);
-
-          const seed = generateSeed(
-            battle?.id || "",
-            currentCase.id.toString(),
-            currentRound,
-            seat || 0,
-          );
-          const rng = seedrandom(seed);
-          const totalDistance = calculateTotalDistance(rng);
-
-          await controls.start(
-            {
-              x: -totalDistance,
-            },
-            {
-              duration: 9,
-              ease: [0.2, 0.8, 0.36, 1],
-            },
-          );
-          await controls.start(
-            {
-              x: -((172 + CONSTANTS.GAP) * CONSTANTS.WINNING_TILE + 86),
-            },
-            {
-              duration: 0.2,
-              ease: "easeIn",
-            },
-          );
-
-          controls.stop();
-          setHighlightItem(true);
-        };
-
-        setTimeout(() => {
-          runGoldenSpinnerAnimation();
-        }, 2000);
-      } else {
+      if (spinnerRef.current) {
+        spinnerRef.current.style.transition = `transform 0ms`;
+        spinnerRef.current.style.transform = `translate3d(0, 0px, 0)`;
       }
+
+      const ITEM_HEIGHT = 150;
+      const ITEM_GAP = 12;
+
+      const timeoutId = setTimeout(() => {
+        if (spinnerRef.current) {
+          // +- 60
+          const randomPositon = Math.random() * 150 - 75;
+
+          spinnerRef.current.style.transition = `transform ${currentDuration - 2700}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+          spinnerRef.current.style.transform = `translate3d(0, -${
+            (ITEM_HEIGHT + ITEM_GAP) * (CONSTANTS.NUMBER_OF_ITEMS - 11) +
+            randomPositon
+          }px, 0)`;
+
+          const correctingTimeoutId = setTimeout(() => {
+            if (spinnerRef.current) {
+              spinnerRef.current.style.transition = `transform 120ms`;
+
+              spinnerRef.current.style.transform = `translate3d(0, -${(ITEM_HEIGHT + ITEM_GAP) * (CONSTANTS.NUMBER_OF_ITEMS - 11)}px, 0)`;
+            }
+
+            const highlightTimeoutId = setTimeout(() => {
+                setHighlightItem(true);
+
+
+              if (isGoldenRound && !goldenSpin) {
+                const goldenTimeoutId = setTimeout(() => {
+                  setIsGoldenSpin(true);
+                  runSpinnerAnimation(true);
+                }, 3000);
+
+
+                setTimeoutIds([...timoutIds, goldenTimeoutId]);
+              } else {
+                setHighlightItem(true);
+
+                if (seat === 0 || goldenSpin) {
+                  playSound(SOUND_KEYS.GOLD_BAG);
+                }
+              }
+
+              return;
+            }, 200);
+
+            setTimeoutIds([...timoutIds, highlightTimeoutId]);
+          }, currentDuration - 2800);
+
+          setTimeoutIds([...timoutIds, correctingTimeoutId]);
+        }
+      }, 500);
+
+      setTimeoutIds([...timoutIds, timeoutId]);
+
+      // playSound(SOUND_KEYS.GOLD_SPIN);
     };
 
     runSpinnerAnimation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    currentRound,
-    winningItem,
-    battle?.id,
-    currentCase,
-    seat,
-    controls,
-    animatedValue,
-    isGoldenSpinEnabled,
-    playSound,
-  ]);
+  }, [currentRound, winningItem, battle?.id, currentCase, seat, playSound]);
 
   const totalWinnings = useMemo(() => {
     if (!user || !drops) return 0;
@@ -346,33 +359,27 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "relative grow-1 flex h-full items-center justify-center overflow-hidden rounded bg-dark-secondary max-md:h-48 w-full",
+        "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full top-0",
         className,
         isVertical ? "h-full w-full" : "",
       )}
     >
-      <div className="mask-me relative flex size-full items-center">
+      <div className="mask-me relative top-0 flex size-full items-center">
         {(user || isSolo) && !isEnded && currentCase && (
-          <motion.div
-            className={"flex h-full items-center gap-6"}
-            onUpdate={handleUpdate}
+          <div
+            className={
+              "absolute top-0 flex size-full flex-col items-center gap-3"
+            }
             id={`spinner-tape-${seat}`}
-            animate={controls}
-            style={{
-              ...(isVertical ? { y: animatedValue } : { x: animatedValue }),
-            }}
+            ref={spinnerRef}
           >
             {isGoldenSpin
               ? generatedGoldenItems.map((item, index) => (
                   <SpinnerItem
                     key={`${item.id}-${index}`}
                     item={item}
-                    index={index}
-                    currentTile={currentTile}
-                    highlightItem={highlightItem}
+                    highlightItem={highlightItem && index === 40}
                     winningItem={winningItem}
-                    winningTile={CONSTANTS.WINNING_TILE}
-                    activateItems={CONSTANTS.ACTIVE_ITEMS}
                     currentCase={currentCase}
                     seat={seat || 0}
                   />
@@ -381,17 +388,13 @@ const Spinner: React.FC<SpinnerProps> = ({
                   <SpinnerItem
                     key={`${item.id}-${index}`}
                     item={item}
-                    index={index}
-                    currentTile={currentTile}
-                    highlightItem={highlightItem}
-                    winningItem={winningItem}
-                    winningTile={CONSTANTS.WINNING_TILE}
-                    activateItems={CONSTANTS.ACTIVE_ITEMS}
-                    currentCase={currentCase}
                     seat={seat || 0}
+                    highlightItem={highlightItem && index === 40}
+                    winningItem={winningItem}
+                    currentCase={currentCase}
                   />
                 ))}
-          </motion.div>
+          </div>
         )}
         <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent" />
       </div>
@@ -410,8 +413,6 @@ const Spinner: React.FC<SpinnerProps> = ({
           isEnded={isEnded}
           user={user}
           amountWon={wonAmountPerPlayer}
-          battle={battle}
-          seat={seat || 0}
         />
       )}
     </div>

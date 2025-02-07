@@ -1,22 +1,26 @@
-import React from "react";
+import React, { useMemo } from "react";
 
 import type { ICase } from "@/features/battles/types";
 
 import CaseItem from "./case-item";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
+  const flatCases = useMemo(() => {
+    return cases.flatMap((battleCase) => battleCase);
+  }, [cases]);
+
   return (
-    <div className="relative flex h-16 w-96 gap-0.5 rounded-md border border-[#282B39] bg-dark-main">
+    <div className="relative flex h-16 w-72 gap-0.5 rounded-md border border-[#282B39] bg-dark-main">
       {selector && <div className="selector" />}
       <div className="relative flex h-16 w-full items-center overflow-hidden">
         <div
           className="absolute flex gap-1 transition-all duration-300"
           style={{
-            transform: `translateX(-${currentRound >= 2 ? 86 * (currentRound - 2) : 0}px)`,
+            transform: `translateX(-${currentRound >= 2 ? 80 * (currentRound - 2) : 0}px)`,
           }}
         >
-          {cases &&
-            cases.map((battleCase, index) => {
+          {flatCases &&
+            flatCases.map((battleCase, index) => {
               return (
                 <CaseItem
                   key={index}

@@ -1,12 +1,10 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 import React, { useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { ERoomType } from "@/constants/rooms";
-// Types and constants
 import {
   BATTLES_QUERY_KEYS,
   BattleSlots,
@@ -23,12 +21,6 @@ import { BattleHeader } from "./battle-header";
 import Drops from "./drops";
 import { Game } from "./game";
 
-const ANIMATION_CONSTANTS = {
-  SPIN_DURATION: 10000,
-  GOLDENSPIN_DURATION: 23000,
-  TIE_BREAKER_DURATION: 8000,
-} as const;
-
 interface BattleProps {
   id: string;
   initialData: APIResponse<ICaseBattle>;
@@ -36,7 +28,6 @@ interface BattleProps {
 
 export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   const queryClient = useQueryClient();
-  const router = useRouter();
 
   // Query hook for battle data
   const {
@@ -123,6 +114,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       const newBattle = {
         ...battle,
         ...updatedBattle,
+        spin: false,
       };
 
       queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
@@ -149,6 +141,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
       const newBattle = {
         ...battle,
+        spin: true,
         users: battle.users.map((user) => ({
           ...user,
           drops: [
@@ -186,22 +179,11 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   const usersWithSlots = useMemo(() => {
     if (!battle) return [];
 
-    const order = {
-      [EBattlePlayerMode.ONE_V_ONE]: [0, 1],
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: [0, 1, 2],
-      [EBattlePlayerMode.TWO_V_TWO]: [0, 2, 1, 3],
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: [0, 2, 1, 3],
-    };
-
     return Array.from({ length: slots || 0 }, (_, index) => {
-      const seatOrder = order[battle?.playerMode];
-
-      const targetSeat = seatOrder ? seatOrder[index] : index;
-
       return (
-        battle?.users.find((user) => user.seat === targetSeat) || {
-          id: `empty-${targetSeat}`,
-          seat: targetSeat,
+        battle?.users.find((user) => user.seat === index) || {
+          id: `empty-${index}`,
+          seat: index,
         }
       );
     }) as IBattleUser[];
@@ -248,12 +230,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
             totalRounds={totalRounds}
             seat={user.seat}
             amountWon={calculateAmountWon(user.id)}
-            className={twMerge(
-              (battle.playerMode === EBattlePlayerMode.TWO_V_TWO ||
-                battle.playerMode ===
-                  EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE) &&
-                `order-${user.seat}`,
-            )}
           />
         ))}
       </div>

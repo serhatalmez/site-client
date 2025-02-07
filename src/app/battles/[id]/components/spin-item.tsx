@@ -12,11 +12,8 @@ import { ItemName } from "../../components/item-name";
 
 interface SpinItemProps {
   item: ICaseSkin;
-  index: number;
-  currentTile: number;
+  highlightItem: boolean;
   winningItem: ICaseSkin | null;
-  winningTile: number;
-  activateItems: number;
   currentCase: ICase;
   seat: number;
 }
@@ -59,12 +56,16 @@ WinningItemDisplay.displayName = "WinningItemDisplay";
 
 export const BackgroundVectors = memo(({ color }: { color: string }) => (
   <>
+    <div
+      className="absolute z-[-1] size-[80px] rounded-full opacity-20 blur-3xl"
+      style={{ backgroundColor: color }}
+    />
     <Icons.CsgoldVector
-      className="mask-me-down absolute z-[-1] h-[100px] w-full"
+      className="mask-me-down absolute z-[-1] h-[140px] w-full opacity-60"
       style={{ color }}
     />
     <Icons.CsgoldVector
-      className="absolute z-[-1] h-[100px] w-full opacity-70 blur-[5px]"
+      className="absolute z-[-1] h-[140px] w-full opacity-30 blur-[5px]"
       style={{ color }}
     />
   </>
@@ -73,18 +74,8 @@ export const BackgroundVectors = memo(({ color }: { color: string }) => (
 BackgroundVectors.displayName = "BackgroundVectors";
 
 export const SpinItem = memo(
-  ({
-    item,
-    index,
-    currentTile,
-    winningItem,
-    winningTile,
-    activateItems,
-    currentCase,
-    seat,
-  }: SpinItemProps) => {
-    const isActive = currentTile === index && index > activateItems;
-    const isWinningTile = winningItem && index === winningTile && isActive;
+  ({ item, highlightItem, winningItem, currentCase, seat }: SpinItemProps) => {
+    const isWinningTile = winningItem && highlightItem;
 
     const itemColor = useMemo(
       () => getPriceColor(item.price, currentCase.skins),
@@ -94,13 +85,11 @@ export const SpinItem = memo(
     const imageClassName = useMemo(
       () =>
         twMerge(
-          "absolute z-[5] w-[140px] transition-all duration-300 ease-in-out",
-          item.name !== "GOLD" && "z-10 w-[140px]",
-          isActive && "scale-125",
-          isWinningTile &&
-            "invert-(0.02) absolute z-10 rotate-3 scale-150 brightness-125",
+          "absolute z-[5] w-[160px] transition-all duration-300 ease-in-out",
+          item.name !== "GOLD" && "z-10 w-[160px]",
+          highlightItem && "invert-(0.02) absolute z-10 rotate-2 scale-150",
         ),
-      [item.name, isActive, isWinningTile],
+      [item.name, highlightItem],
     );
 
     const imageDimensions = useMemo(
@@ -112,7 +101,13 @@ export const SpinItem = memo(
     );
 
     return (
-      <div className="relative flex h-full items-center justify-center">
+      <motion.div
+        initial={{ opacity: 0, y: -15 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 15 }}
+        transition={{ duration: 0.1, ease: "easeInOut" }}
+        className="relative flex h-full items-center justify-center"
+      >
         {item.imageUrl && (
           <Image
             src={item.imageUrl}
@@ -124,7 +119,7 @@ export const SpinItem = memo(
 
         <BackgroundVectors color={itemColor || "white"} />
 
-        {isWinningTile && winningItem && (
+        {isWinningTile && (
           <WinningItemDisplay
             item={item}
             seat={seat}
@@ -132,7 +127,7 @@ export const SpinItem = memo(
             currentCase={currentCase}
           />
         )}
-      </div>
+      </motion.div>
     );
   },
 );

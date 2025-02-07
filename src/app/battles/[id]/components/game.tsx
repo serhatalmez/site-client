@@ -3,8 +3,7 @@
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Button } from "@/components/ui/button";
-import { BattleSlots, EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleSlots } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICaseBattle,
@@ -19,10 +18,7 @@ type GameProps = {
   drops: ICaseSkin[][];
 };
 
-export const Game: React.FC<GameProps> = ({
-  battle,
-  drops,
-}) => {
+export const Game: React.FC<GameProps> = ({ battle, drops }) => {
   const slots = useMemo(
     () => BattleSlots[battle.playerMode],
     [battle.playerMode],
@@ -31,23 +27,12 @@ export const Game: React.FC<GameProps> = ({
   const usersWithSlots = useMemo(() => {
     if (!battle) return [];
 
-    const order = {
-      [EBattlePlayerMode.ONE_V_ONE]: [0, 1],
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: [0, 1, 2],
-      [EBattlePlayerMode.TWO_V_TWO]: [0, 2, 1, 3],
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]: [0, 2, 1, 3],
-    };
-
     return Array.from({ length: slots || 0 }, (_, index) => {
-      const seatOrder = order[battle?.playerMode];
-
-      const targetSeat = seatOrder ? seatOrder[index] : index;
-
       return (
-        battle?.users.find((user) => user.seat === targetSeat) || {
-          id: `empty-${targetSeat}`,
+        battle?.users.find((user) => user.seat === index) || {
+          id: `empty-${index}`,
           empty: true,
-          seat: targetSeat,
+          seat: index,
         }
       );
     }) as IBattleUser[];
@@ -56,10 +41,9 @@ export const Game: React.FC<GameProps> = ({
   return (
     <div
       className={twMerge(
-        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded`,
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded bg-dark-secondary`,
       )}
     >
-
       {/* {tieBreaker && (
         <TieBreaker scope={scope} tieBreakerX={0} users={tieBreakerUsers} />
       )} */}

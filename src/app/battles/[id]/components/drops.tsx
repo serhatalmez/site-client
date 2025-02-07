@@ -34,15 +34,25 @@ const Drops: React.FC<DropsProps> = ({
   const totalWinnings = useMemo(() => {
     if (!user || !drops) return 0;
 
+    if (battle.state === "PLAYING") {
+      return drops
+        .slice(0, drops.length - 1)
+        .reduce((total, drop) => total + drop.price, 0);
+    }
+
     return drops.reduce((total, drop) => total + drop.price, 0);
-  }, [drops, user]);
+  }, [drops, user, battle.state]);
 
   // Generate array of items to display
   const displayItems = useMemo(() => {
     return Array.from({ length: totalRounds }, (_, index) => {
+      if (battle.state === "PLAYING") {
+        return drops.length - 1 === index ? undefined : drops[index];
+      }
+
       return drops[index];
     });
-  }, [totalRounds, drops]);
+  }, [totalRounds, drops, battle.state]);
 
   // Check if user lost (no winnings when isEnded)
   const hasLost = battle.state === "FINISHED" && amountWon === 0;
@@ -61,7 +71,7 @@ const Drops: React.FC<DropsProps> = ({
       {/* Items Grid */}
       <div className="mt-3 grid grid-cols-drops gap-3 last-odd:col-span-full">
         {displayItems.map((drop, index) => {
-          return <ItemCard key={index} item={drop} />;
+          return <ItemCard key={index} item={drop} orientation="vertical" />;
         })}
       </div>
     </div>

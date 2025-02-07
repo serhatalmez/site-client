@@ -86,7 +86,7 @@ export function CreateBattleForm() {
 
   return (
     <Box className="my-4 flex h-auto w-full items-center p-4 max-md:w-full">
-      <div className="flex w-full flex-col gap-16 md:flex-row">
+      <div className="flex w-full flex-col justify-between gap-8 md:flex-row">
         <div className="flex flex-col items-start gap-4">
           <Label htmlFor="Players">Players</Label>
           <div className="flex w-full items-center gap-2">
@@ -140,7 +140,7 @@ export function CreateBattleForm() {
         </div>
 
         <div className="flex w-full items-start justify-between">
-          <div className="flex w-full flex-col items-start gap-4">
+          <div className="flex  flex-col items-start gap-4">
             <Label htmlFor="private">Private battle</Label>
 
             <Switch
@@ -152,7 +152,7 @@ export function CreateBattleForm() {
             />
           </div>
 
-          <div className="flex w-full flex-col items-start gap-4">
+          <div className="flex flex-col items-start gap-4">
             <Label htmlFor="golden-spin">Golden Spin</Label>
 
             <Switch
@@ -165,7 +165,7 @@ export function CreateBattleForm() {
             />
           </div>
 
-          <div className="flex w-full flex-col items-start gap-4">
+          <div className="flex flex-col items-start gap-4">
             <Label htmlFor="golden-spin">Fast Spin</Label>
 
             <Switch
@@ -178,7 +178,7 @@ export function CreateBattleForm() {
           </div>
 
           {me?.role === "YOUTUBER" && (
-            <div className="flex w-full flex-col items-start gap-4">
+            <div className="flex flex-col items-start gap-4">
               <Label htmlFor="funded-battles">Funded Battles</Label>
 
               <Switch

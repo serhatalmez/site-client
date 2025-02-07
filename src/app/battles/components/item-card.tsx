@@ -102,7 +102,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
           orientation === "vertical" ? "w-36 h-56" : "h-[105px] w-full",
         )}
       >
-        <Icons.Logo className="size-12 text-white/20" />
+        <Icons.Logo className="size-12 text-foreground" />
       </div>
     );
   }
@@ -180,8 +180,8 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
 
           <div className="mt-6 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
-            <span className="mt-3 flex items-center justify-center gap-1.5 font-semibold text-payout-gold">
-              <Icons.Coin className="size-4" />
+            <span className="mt-2 flex items-center justify-center gap-1.5 font-semibold ">
+              <Icons.Coin className="size-3.5" />
               <AnimatedNumber value={itemData.price} />
             </span>
           </div>

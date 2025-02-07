@@ -5,8 +5,7 @@ import { SOUND_KEYS } from "@/features/sound/type";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 const CONSTANTS = {
-  NUMBER_OF_ITEMS: 40,
-  WINNING_TILE: 35,
+  NUMBER_OF_ITEMS: 50,
   TOTAL_TICKETS: 100000,
 } as const;
 
@@ -52,10 +51,11 @@ const generateItems = ({
   winningItem,
   currentCase,
   isGoldenSpinEnabled = false,
+
 }: GenerateItemsConfig): ICaseSkin[] => {
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
-    if (index === CONSTANTS.WINNING_TILE) {
+    if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
       if (!winningItem) return currentCase.skins[0];
 
       if (isGoldenSpinEnabled && currentCase.price) {
@@ -112,7 +112,7 @@ const generateGoldenItems = ({
 
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile
-    if (index === CONSTANTS.WINNING_TILE) {
+    if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
       if (!winningItem) return goldenItems[0];
 
       return winningItem;

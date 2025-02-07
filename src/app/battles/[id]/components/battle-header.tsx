@@ -149,12 +149,12 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               exit={{ opacity: 0, x: -40 }}
               className="flex items-center gap-2 px-3 py-2"
             >
-              <span className="flex flex-row items-center gap-2">
+              <span className="flex flex-col items-center">
                 <span className="text-sm text-foreground">
                   {currentCase.name}
                 </span>
                 <span className="flex items-center gap-1 text-sm text-white">
-                  <Icons.Coin className="size-5 text-gold-main" />
+                  <Icons.Coin className="size-3.5 text-gold-main" />
                   {commafy(currentCase.price)}
                 </span>
               </span>
