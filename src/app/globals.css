@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-}
+html {}
 
 body {
   background: transparent;
@@ -72,6 +71,7 @@ body {
 }
 
 @layer utilities {
+
   .coinflip-card-wrapper,
   .coinflip-card-wrapper-white,
   .coinflip-card-wrapper-ended {
@@ -90,14 +90,12 @@ body {
   .coinflip-card-wrapper::after,
   .coinflip-card-wrapper-white::after,
   .coinflip-card-wrapper-ended::after {
-    background: conic-gradient(
-      transparent 0deg,
-      transparent 280deg,
-      #f5ba3d 359deg,
-      transparent 360deg
-    );
+    background: conic-gradient(transparent 0deg,
+        transparent 280deg,
+        #f5ba3d 359deg,
+        transparent 360deg);
 
-    @apply absolute left-[-25%] top-[-75%] h-[250%] w-[150%] content-['']  -z-10;
+    @apply absolute left-[-25%] top-[-75%] h-[250%] w-[150%] content-[''] -z-10;
   }
 
   .coinflip-card-wrapper::after,
@@ -117,12 +115,10 @@ body {
 
   .coinflip-card-wrapper-white::after,
   .coinflip-card-wrapper-ended-white::after {
-    background: conic-gradient(
-      transparent 0deg,
-      transparent 280deg,
-      #fff 359deg,
-      transparent 360deg
-    ) !important;
+    background: conic-gradient(transparent 0deg,
+        transparent 280deg,
+        #fff 359deg,
+        transparent 360deg) !important;
   }
 
   .coinflip-card-wrapper-white::before,
@@ -678,11 +674,16 @@ input[type="number"] {
   height: 100%;
   border: none;
 }
+
 .qr-border {
-  --b: 2px; /* thickness of the border */
-  --c: #ffc91a; /* color of the border */
-  --w: 30px; /* width of border */
-  --r: 10px; /* radius */
+  --b: 2px;
+  /* thickness of the border */
+  --c: #ffc91a;
+  /* color of the border */
+  --w: 30px;
+  /* width of border */
+  --r: 10px;
+  /* radius */
   position: relative;
 }
 
@@ -694,19 +695,25 @@ input[type="number"] {
   padding: var(--b);
   border-radius: var(--r);
   mask:
-    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) /
-      calc(100% - 2 * var(--w)) 100% repeat-y,
-    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100%
-      calc(100% - 2 * var(--w)) repeat-x,
+    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) / calc(100% - 2 * var(--w)) 100% repeat-y,
+    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100% calc(100% - 2 * var(--w)) repeat-x,
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask:
-    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) /
-      calc(100% - 2 * var(--w)) 100% repeat-y,
-    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100%
-      calc(100% - 2 * var(--w)) repeat-x,
+    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) / calc(100% - 2 * var(--w)) 100% repeat-y,
+    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100% calc(100% - 2 * var(--w)) repeat-x,
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: destination-out;
   mask-composite: exclude;
+}
+
+
+/* crisp-chatbox>div>div has data-chat-status with any data */
+#crisp-chatbox>div>div {
+  margin-right: 280px !important;
+}
+
+#crisp-chatbox>div>a {
+  margin-right: 280px !important;
 }
