@@ -78,6 +78,7 @@ const CasePage = () => {
                   caseData={caseData}
                   caseAmount={caseAmount}
                   setCaseAmount={setCaseAmount}
+                  handleOpenCase={handleOpenCase}
                 />
               )}
               <div className="flex w-full rounded-md border-gray-secondary bg-dark-secondary p-4">

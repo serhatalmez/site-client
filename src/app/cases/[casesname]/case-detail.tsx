@@ -10,12 +10,14 @@ interface CaseDetailProps {
   caseData: ICase;
   caseAmount: number;
   setCaseAmount: (amount: number) => void;
+  handleOpenCase: () => void;
 }
 
 const CaseDetail = ({
   caseData,
   caseAmount,
   setCaseAmount,
+  handleOpenCase,
 }: CaseDetailProps) => {
   return (
     <div className="flex size-full flex-col items-center justify-center gap-4 rounded-md bg-dark-secondary p-4 capitalize md:w-72">
@@ -116,7 +118,7 @@ const CaseDetail = ({
         ))}
       </div>
       <div className="flex w-full flex-col items-center gap-2">
-        <Button variant={"deposit"} className="w-full">
+        <Button variant={"deposit"} className="w-full" onClick={handleOpenCase}>
           <div className="flex items-center gap-2">
             <span>Open for</span>
             <div className="flex items-center gap-0.5">

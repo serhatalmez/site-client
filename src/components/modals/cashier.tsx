@@ -263,7 +263,7 @@ const Cashier = () => {
                 </span>
                 <div className="grid grid-cols-3 gap-4">
                   {methods.map((method) => {
-                    if (method.providerKey === "STEAM") {
+                    if (method.providerKey === "SKINSBACK") {
                       return (
                         <ProviderCard
                           key={method.id}
