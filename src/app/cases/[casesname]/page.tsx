@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases, openSoloCaseDomain } from "@/features/battles/domain";
@@ -33,8 +33,13 @@ const CasePage = () => {
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
 
+  useEffect(() => {
+    setDrops([]);
+  }, [setCaseAmount]);
+
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
+
 
     const res = await openSoloCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
@@ -81,8 +86,12 @@ const CasePage = () => {
                   handleOpenCase={handleOpenCase}
                 />
               )}
-              <div className="flex w-full rounded-md border-gray-secondary bg-dark-secondary p-4">
-                <CaseSpinner drops={drops} caseData={caseData} />
+              <div className="flex w-full rounded-md border-gray-secondary bg-dark-secondary">
+                <CaseSpinner
+                  drops={drops}
+                  caseData={caseData}
+                  amount={caseAmount}
+                />
               </div>
             </div>
           </div>

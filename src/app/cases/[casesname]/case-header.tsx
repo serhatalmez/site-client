@@ -26,7 +26,7 @@ const CaseHeader = () => {
           </span>
         </div>
       </div>
-      <div className="flex gap-4">
+      <div className="flex gap-3">
         <VolumeSlider className="relative w-max" buttonSize="size-10" left />
         <Button
           variant="secondary"

@@ -112,7 +112,7 @@ export const SpinItem = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 15 }}
       transition={{ duration: 0.1, ease: "easeInOut" }}
-      className={twMerge("relative flex h-full items-center justify-center")}
+      className={twMerge("relative flex items-center justify-center h-[150px]")}
     >
       {item.imageUrl && (
         <Image

@@ -201,13 +201,13 @@ const Game = () => {
 
       if (!scope.current) return;
 
-      scope.current.style.transition = `transform 0.1s ease-out`;
+      scope.current.style.transition = `transform 1s ease-in-out`;
       scope.current.style.transform = `translateX(${initialX}px)`;
 
       setTimeout(() => {
         if (!scope.current) return;
 
-        scope.current.style.transition = `transform ${remainingDuration - 1}s ease-out`;
+        scope.current.style.transition = `transform ${remainingDuration - 1.5}s ease-out`;
         scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
 
         setTimeout(
@@ -225,9 +225,9 @@ const Game = () => {
               setHighlightedTile(null);
             }, HIGHLIGHT_DURATION);
           },
-          remainingDuration * 1000 - 800,
+          remainingDuration * 1000 - 1300,
         );
-      }, 500);
+      }, 1050);
     },
     [getServerTime, scope, startingAt],
   );

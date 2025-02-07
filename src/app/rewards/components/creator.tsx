@@ -3,76 +3,87 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 
 const CreatorProgramFooter = () => {
   return (
-    <div className="mt-6 w-full sm:mt-8 md:mt-12">
+    <div className="w-full">
       <div className="mx-auto">
-        <div className="relative h-[400px] sm:h-[350px] md:h-[300px] lg:h-[248px]">
-          <div className="absolute inset-0 rounded-lg border border-dashed border-white/40 sm:rounded-xl">
-            <div className="absolute inset-[10px] overflow-hidden rounded-lg border border-gray-secondary bg-gray-main backdrop-blur-sm sm:inset-[14px]">
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/rewards/creatorbanner.webp"
-                alt="Creator Program Background"
-                fill
-                className="rounded-lg object-cover sm:rounded-xl"
-                priority
-              />
+        <div className="relative  w-full">
+          <div className="relative w-full overflow-hidden rounded border border-gray-secondary bg-gray-secondary shadow-dark-secondary-box">
+            <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
+              {[...Array(200)].map((_, i) => (
+                <Icons.CsgoldVector key={i} className="size-10 text-gray-700" />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
+            </div>
 
-              {/* Main content wrapper with padding bottom for button space */}
-              <div className="relative flex h-full flex-col items-center justify-center p-4 pb-20 sm:p-6 lg:p-8">
-                {/* Camera Icon */}
-                <div className="relative mb-3 size-10 sm:mb-4 sm:size-12 md:size-[52px]">
-                  <Image
-                    src="https://cdn.csgold.bet/assets/v2/rewards/rewards/camera.webp"
-                    alt="Camera Icon"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-
-                {/* Title */}
-                <h2 className="text-center text-xl font-bold text-[#CDCDCD] sm:text-2xl md:text-3xl lg:text-4xl">
+            <div className="relative flex h-full flex-col items-center justify-between p-8 md:flex-row">
+              {/* Left Section: Text and Button */}
+              <div className="flex flex-col items-start gap-3 md:w-1/2">
+                {" "}
+                {/* Added md:w-1/2 for larger screens to control width */}
+                <h2 className="text-3xl font-bold text-white">
                   Creator Program
                 </h2>
-
-                {/* Description with max width and padding */}
-                <p className="mt-2 max-w-[300px] px-4 text-center text-xs text-white/90 sm:mt-3 sm:max-w-[400px] sm:text-sm md:max-w-[500px]">
-                  Turn Your Best Casino Moments into Rewards.
-                  <br />
-                  Share Your Wins, Reactions, and Unforgettable Experiences.
-                  <br />
-                  Join Our Discord Creator Community for more information.
+                <p className="max-w-screen-sm text-sm text-foreground">
+                  Turn Your Best Casino Moments into Rewards. Share Your Wins,
+                  Reactions, and Unforgettable Experiences. Join Our Discord
+                  Creator Community for more information.
                 </p>
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={() => window.open("https://discord.gg/hxbqpVvubT")}
+                >
+                  <span>Apply Now</span>
+                </Button>
+              </div>
 
-                {/* Social Icons Section */}
-                <div className="mt-4 flex flex-col items-center gap-2 sm:mt-6 lg:absolute lg:right-4 lg:top-4 lg:mt-0 lg:flex-row lg:gap-5">
-                  <span className="hidden text-xs text-white/50 sm:block">
+              {/* Right Section: Images and Socials */}
+              <div className="relative md:w-1/2">
+                {" "}
+                {/* Added md:w-1/2 for larger screens, relative for social icon positioning */}
+                {/* Social Media Section - Top Corner of Right Section */}
+                <div className="absolute right-8 top-8 flex items-center gap-2 md:relative md:right-auto md:top-auto md:justify-end">
+                  <span className="text-sm text-foreground">
                     Supported socials:
                   </span>
                   <div className="flex gap-2">
                     {[Instagram, Music2, Youtube].map((Icon, index) => (
                       <div
                         key={index}
-                        className="flex size-6 items-center justify-center rounded-full bg-white/10 transition-colors duration-200 hover:bg-white/20 sm:size-7"
+                        className=" hover:bg-white/20 flex size-6 items-center justify-center "
                       >
-                        <Icon className="size-3 text-white sm:size-3.5" />
+                        <Icon className="size-4 text-white " />
                       </div>
                     ))}
                   </div>
                 </div>
-
-                <div className="absolute inset-x-0 bottom-4 px-4 lg:left-auto lg:right-4 lg:px-0">
-                  <div className="relative isolate mx-auto max-w-[300px] lg:max-w-none">
-                    <div className="absolute -z-10 size-full rounded-sm bg-white/5 blur-lg" />
-                    <Button
-                      variant={"ghost"}
-                      className="relative w-full overflow-hidden border border-white/25 bg-white/5 px-6 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:text-white/50 lg:w-auto"
-                    >
-                      <span>Join Now</span>
-                      <div className="absolute -bottom-4 h-8 w-16 rounded-full bg-white/25 blur-md"></div>
-                    </Button>
-                  </div>
+                {/* Image Group - Flexbox for Horizontal Layout (within Right Section) */}
+                <div className="relative  top-10 flex items-center md:items-end md:justify-end">
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/rewards/mac10.png"
+                    alt="Mac10"
+                    width={350}
+                    height={350}
+                    className="relative z-10"
+                  />
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/rewards/ak.png"
+                    alt="AK-47"
+                    width={470}
+                    height={470}
+                    className="relative z-20 md:ml-[-100px] "
+                  />
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/rewards/gloves.png"
+                    alt="Gloves"
+                    width={250}
+                    height={250}
+                    className="relative z-10 md:mx-[-80px]"
+                  />
                 </div>
               </div>
             </div>

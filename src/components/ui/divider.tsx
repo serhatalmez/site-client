@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const dividerVariants = cva(
-  "relative flex h-full items-center justify-center gap-1.5",
+  "relative flex h-full items-center justify-center gap-1.5 h-[150px]",
   {
     variants: {
       size: {

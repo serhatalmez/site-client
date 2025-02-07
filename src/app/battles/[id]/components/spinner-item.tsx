@@ -45,7 +45,7 @@ export const SpinnerItem = ({
     <AnimatePresence>
       <div
         ref={nodeRef}
-        className={twMerge("w-[172px] !min-h-[150px] relative")}
+        className={twMerge("!min-w-[172px] !min-h-[150px] relative")}
       >
         {isVisible && (
           <>

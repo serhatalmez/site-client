@@ -114,6 +114,10 @@ const Spinner: React.FC<SpinnerProps> = ({
     : 0;
 
   const winningItem = useMemo(() => {
+    if (caseData?.skins && drops?.[currentRound]) {
+      return drops?.[currentRound];
+    }
+
     if (!currentCase?.skins || currentRound < 0) return null;
 
     return (
@@ -121,18 +125,12 @@ const Spinner: React.FC<SpinnerProps> = ({
         (skin) => skin.id === user?.drops?.[currentRound],
       ) || null
     );
-  }, [currentCase?.skins, currentRound, user?.drops]);
+  }, [currentCase?.skins, currentRound, user?.drops, drops]);
 
   // Memoized items generation
   const generatedItems = useMemo(() => {
     if (!currentCase) return [];
     if (!battle?.spin && type !== "SOLO") return [];
-
-    if (type !== "SOLO") {
-      if (currentRound < 0) return [];
-      if (!user) return [];
-      if (!winningItem) return [];
-    }
 
     const seed = generateSeed(
       battle?.id || "",
@@ -155,7 +153,6 @@ const Spinner: React.FC<SpinnerProps> = ({
     isGoldenSpinEnabled,
     isSolo,
     seat,
-
     type,
     user,
     winningItem,
@@ -207,7 +204,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       newTile;
 
       if (newTile >= 15) {
-        if (seat === 0 || isGoldenSpin) {
+        if (seat === 0 || isGoldenSpin || isSolo) {
           throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
         }
       }
@@ -219,10 +216,12 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   // Run spin animation
   useEffect(() => {
-    if (!winningItem) return;
+    if (!winningItem?.name) return;
     if (!currentCase) return;
     if (isEnded) return;
-    if (!battle?.spin) return;
+    if (!battle?.spin && type !== "SOLO") return;
+    const isFastSpin = isSolo ? false : battle?.isFastSpin;
+    const isGoldenSpinEnabled = isSolo ? false : battle?.isGoldenSpin;
     const isGoldenRound =
       winningItem && winningItem.price >= currentCase.price! * 3;
 
@@ -231,24 +230,24 @@ const Spinner: React.FC<SpinnerProps> = ({
     if (!serverInfo?.spinnerTimings) return;
 
     if (isGoldenRound) {
-      currentDuration = battle.isFastSpin
+      currentDuration = isFastSpin
         ? serverInfo?.spinnerTimings.FAST_GOLDEN_SPIN
         : serverInfo?.spinnerTimings.GOLDEN_SPIN;
     } else {
-      currentDuration = battle.isFastSpin
+      currentDuration = isFastSpin
         ? serverInfo?.spinnerTimings.FAST_SPIN
         : serverInfo?.spinnerTimings.NORMAL_SPIN;
     }
 
     if (serverInfo?.spinnerTimings) {
-      if (battle?.isFastSpin) {
-        if (battle?.isGoldenSpin && isGoldenRound) {
+      if (isFastSpin) {
+        if (isGoldenSpinEnabled && isGoldenRound) {
           currentDuration = serverInfo.spinnerTimings.FAST_GOLDEN_SPIN;
         } else {
           currentDuration = serverInfo.spinnerTimings.FAST_SPIN;
         }
       } else {
-        if (!battle?.isGoldenSpin && !isGoldenRound) {
+        if (!isGoldenSpinEnabled && !isGoldenRound) {
           currentDuration = serverInfo.spinnerTimings.GOLDEN_SPIN;
         } else {
           currentDuration = serverInfo.spinnerTimings.NORMAL_SPIN;
@@ -256,7 +255,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       }
     }
 
-    if (isGoldenRound) {
+    if (isGoldenRound && isGoldenSpinEnabled) {
       currentDuration = currentDuration / 2;
     }
 
@@ -283,7 +282,12 @@ const Spinner: React.FC<SpinnerProps> = ({
       }
 
       const ITEM_HEIGHT = 150;
+      const ITEM_WIDTH = 172;
       const ITEM_GAP = 12;
+
+      const transform =
+        (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
+        (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 12));
 
       const timeoutId = setTimeout(() => {
         if (spinnerRef.current) {
@@ -291,16 +295,18 @@ const Spinner: React.FC<SpinnerProps> = ({
           const randomPositon = Math.random() * 150 - 75;
 
           spinnerRef.current.style.transition = `transform ${currentDuration - 2700}ms cubic-bezier(0.25, 1, 0.5, 1)`;
-          spinnerRef.current.style.transform = `translate3d(0, -${
-            (ITEM_HEIGHT + ITEM_GAP) * (CONSTANTS.NUMBER_OF_ITEMS - 11) +
-            randomPositon
-          }px, 0)`;
+
+          spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${
+            !isVertical ? "0" : `-${transform + randomPositon}px`
+          }, 0)`;
 
           const correctingTimeoutId = setTimeout(() => {
             if (spinnerRef.current) {
               spinnerRef.current.style.transition = `transform 120ms`;
 
-              spinnerRef.current.style.transform = `translate3d(0, -${(ITEM_HEIGHT + ITEM_GAP) * (CONSTANTS.NUMBER_OF_ITEMS - 11)}px, 0)`;
+              spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform}px`}, ${
+                !isVertical ? "0" : `-${transform}px`
+              }, 0)`;
             }
 
             const highlightTimeoutId = setTimeout(() => {
@@ -314,10 +320,16 @@ const Spinner: React.FC<SpinnerProps> = ({
 
                 setTimeoutIds([...timoutIds, goldenTimeoutId]);
               } else {
-                if (seat === 0 || goldenSpin) {
+                if (seat === 0 || goldenSpin || isSolo) {
                   playSound(SOUND_KEYS.GOLD_BAG);
                 }
               }
+
+              const highlightTimeoutId = setTimeout(() => {
+                setHighlightItem(false);
+              }, 3000);
+
+              setTimeoutIds([...timoutIds, highlightTimeoutId]);
 
               return;
             }, 200);
@@ -350,17 +362,18 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full top-0",
+        "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full",
         className,
-        isVertical ? "h-full w-full" : "",
+        isVertical ? "h-full w-full" : "w-full h-80",
       )}
     >
       <div className="mask-me relative top-0 flex size-full items-center">
         {(user || isSolo) && !isEnded && currentCase && (
           <div
-            className={
-              "absolute top-0 flex size-full flex-col items-center gap-3"
-            }
+            className={twMerge(
+              "absolute flex size-full flex-col items-center gap-3",
+              isVertical ? "flex-col top-0" : "flex-row",
+            )}
             id={`spinner-tape-${seat}`}
             ref={spinnerRef}
           >

@@ -51,9 +51,7 @@ export default function HeaderTimer() {
       <div
         className={cn(
           "relative flex flex-col items-center transition-all duration-300",
-          timerWidth > 0 && round.state === "PREPARATION"
-            ? "opacity-100 scale-100"
-            : "opacity-0 scale-0",
+          timerWidth > 0 ? "opacity-100 scale-100" : "opacity-0 scale-0",
         )}
       >
         {/* <div className="absolute left-0 top-0 z-10 size-full h-8 bg-black/70 blur-lg" /> */}

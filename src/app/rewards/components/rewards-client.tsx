@@ -3,7 +3,6 @@
 import { useShallow } from "zustand/react/shallow";
 
 import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
-import { OpenRewardCase } from "@/components/modals/open-rewards-case";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
 
@@ -22,7 +21,6 @@ const RewardClient = () => {
       {me ? (
         <>
           <InspectRewardCard />
-          <OpenRewardCase />
           <Rewards />
         </>
       ) : (

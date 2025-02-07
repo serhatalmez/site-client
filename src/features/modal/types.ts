@@ -75,10 +75,14 @@ type IModalData = {
   };
   [EModalType.OPEN_REWARD_CASE]: {
     response: {
-      data: any | null;
+      data: {
+        rakeCase: object;
+        isDecaying: boolean;
+        timer: number;
+        userPrizePool: object;
+      };
     };
-
-    rank: any | null;
+    rank: null;
   };
   [EModalType.SHARE_BATTLE]: {
     battleId: string | null;
@@ -114,6 +118,7 @@ type IModalData = {
       } | null;
     };
     rank: string | null;
+    inspecting: boolean;
   };
   [EModalType.EVENT]?: EventData;
   [EModalType.OTHER_PROFILE]: {
