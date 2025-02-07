@@ -115,7 +115,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="w-full space-y-4 text-white">
-      <ScrollArea className="h-[calc(80vh-220px)] rounded-md border border-gray-secondary bg-dark-secondary md:h-[calc(90dvh-240px)]">
+      <ScrollArea className="h-[calc(80vh-220px)] rounded bg-dark-secondary shadow-dark-secondary-box md:h-[calc(90dvh-240px)]">
         <Table className="relative">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -178,7 +178,7 @@ export function DataTable<TData, TValue>({
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      <div className="flex flex-col items-center justify-end gap-2 space-x-2 rounded-md border border-gray-secondary bg-dark-secondary p-4 sm:flex-row">
+      <div className="flex flex-col items-center justify-end gap-2 space-x-2 rounded bg-dark-secondary p-4 shadow-dark-secondary-box sm:flex-row">
         <div className="flex w-full items-center justify-between">
           <div className="flex-1 text-sm text-muted-foreground">
             {totalItems > 0 ? (

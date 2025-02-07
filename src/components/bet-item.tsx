@@ -5,8 +5,8 @@ import { twMerge } from "tailwind-merge";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import type { IRouletteBet } from "@/contexts/RouletteContext/types";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 

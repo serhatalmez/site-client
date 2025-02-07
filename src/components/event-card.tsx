@@ -1,11 +1,12 @@
+import { Loader2 } from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import type { EventData } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-import { settings } from "@/utils/settings";
+import { cn } from "@/lib/utils";
 
 interface EventCardProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -38,7 +39,7 @@ const EventCard = ({ eventData }: EventCardProps) => {
     calculateTimeLeft(eventData.endDate),
   );
 
-  const { openModal } = useModal(EModalType.EVENT);
+  const router = useRouter();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -49,46 +50,88 @@ const EventCard = ({ eventData }: EventCardProps) => {
   }, [eventData.endDate]);
 
   return (
-    <div className="relative mt-4 flex flex-col justify-between gap-2 overflow-hidden rounded-lg border border-yellow-500/20 bg-sidebar/40 p-2">
+    <div
+      className={cn(
+        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg cursor-auto bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
+      )}
+      style={{
+        border: `1px solid ${eventData.color}80`,
+      }}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLElement).style.border =
+          `1px solid ${eventData.color}`;
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLElement).style.border =
+          `1px solid ${eventData.color}80`;
+      }}
+    >
       <div>
-        <div className="flex items-center gap-2">
-          <div className="relative">
-            <Icons.Coin className="size-4 shrink-0 text-yellow-500" />
-            {settings.eventMode === "xmas" && (
-              <Icons.SantaHat className="absolute -left-1 -top-1.5 size-3.5 text-red-500" />
-            )}
-          </div>
-          <h3 className="truncate text-xs font-semibold text-white">
-            {eventData.title}
-          </h3>
-        </div>
-
-        <p className="mt-2 text-[14px] text-gray-400">
-          {eventData.description}
-        </p>
+        <h3 className="flex items-center gap-2 truncate text-left text-sm font-semibold text-white">
+          {eventData.title === "Weekly Leaderboard" ? (
+            <Icons.Leaderboard
+              className="size-3.5 shrink-0"
+              style={{
+                color: eventData.color,
+              }}
+            />
+          ) : (
+            <Icons.TicketYellow
+              className="size-3.5 shrink-0"
+              style={{
+                color: eventData.color,
+              }}
+            />
+          )}
+          {eventData.title}
+        </h3>
+        <p className="mt-2 text-xs text-white/50">{eventData.description}</p>
       </div>
 
-      <div className="flex items-center justify-between">
-        {eventData.endDate && (
-          <div className="flex items-center gap-2 text-[10px] text-white">
-            <Icons.Clock className="size-3 shrink-0" />
-            <span>
-              {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
-              {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
-            </span>
-          </div>
-        )}
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2 text-sm font-medium text-white/50">
+          {eventData.endDate ? (
+            <Icons.Clock className="size-3.5 shrink-0" />
+          ) : (
+            <Loader2 className="size-3.5 animate-spin" />
+          )}
+          <span>
+            {eventData.endDate && (
+              <>
+                {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
+                {formatNumber(timeLeft.minutes)}:
+                {formatNumber(timeLeft.seconds)}
+              </>
+            )}
+          </span>
+        </div>
         <Button
           variant="default"
-          className="z-10 h-7 w-20 shrink-0 bg-yellow-500 text-xs hover:bg-yellow-600"
-          onClick={() => openModal(eventData)}
+          className="h-8 w-fit rounded-md text-sm font-semibold shadow-none hover:bg-current"
+          style={{
+            backgroundColor: eventData.color,
+          }}
+          onClick={() => router.push(eventData.route)}
         >
-          Learn More
+          View Event
         </Button>
       </div>
 
-      <Icons.Coin className="absolute -bottom-10 -right-5 z-0 size-28 opacity-20" />
-      <div className="absolute left-1 top-24 h-7 w-60 bg-[radial-gradient(50%_50%_at_50%_50%,_rgba(245,_190,_57,_0.24)_0%,_rgba(245,_190,_57,_0.24)_100%)] blur-[25.75px]" />
+      <div
+        className="absolute bottom-0 left-0 h-8 w-full opacity-25 blur-xl"
+        style={{
+          backgroundColor: eventData.color,
+        }}
+      />
+
+      <div className="absolute -bottom-9 -right-6 size-32">
+        <Image
+          src={eventData.icon}
+          alt={eventData.title}
+          fill
+          className="object-cover"
+        />
+      </div>
     </div>
   );
 };

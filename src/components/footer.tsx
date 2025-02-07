@@ -2,6 +2,8 @@
 import Image from "next/image";
 import React from "react";
 
+import { LogoArea } from "./app-siderbar-logo-area";
+
 const Providers = ["ltc", "btc", "eth", "usdt", "usdc"];
 
 const Links = [
@@ -25,12 +27,9 @@ function Footer() {
         <div className="flex size-full flex-col-reverse justify-between gap-6 lg:flex-row lg:gap-0">
           <div className="font-sm flex w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
             <div className="flex flex-col gap-4">
-              <Image
-                src="/assets/logo-full.svg"
-                alt="logo-full"
-                width={155}
-                height={35}
-              />
+              <div className="flex w-full">
+                <LogoArea />
+              </div>
               <div className="text-sm">
                 The Most Innovative And Rewarding Online Skins Platform
               </div>
@@ -42,11 +41,11 @@ function Footer() {
                 {Providers.map((provider) => (
                   <Image
                     key={provider}
-                    src={`https://cdn.csgold.bet/assets/v2/cashier/providers/${provider}-provider.png`}
+                    src={`https://cdn.csgold.bet/assets/v2/cashier/providers-new/${provider}-provider.png`}
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
-                    className="h-10 w-9 lg:h-8 lg:w-7"
+                    className="size-4"
                   />
                 ))}
               </div>

@@ -28,6 +28,7 @@ export function CreateBattleForm() {
     selectedMode,
     isPrivate,
     isGoldenSpin,
+    isFastSpin,
     isFunded,
   } = useBattlesStore(
     useShallow((state) => ({
@@ -36,6 +37,7 @@ export function CreateBattleForm() {
       selectedMode: state.selectedMode,
       isPrivate: state.isPrivate,
       isGoldenSpin: state.isGoldenSpin,
+      isFastSpin: state.isFastSpin,
       isFunded: state.isFunded,
     })),
   );
@@ -58,6 +60,7 @@ export function CreateBattleForm() {
           selectedMode: EBattleMode.NORMAL,
           isPrivate: false,
           isGoldenSpin: false,
+          isFastSpin: false,
           isFunded: false,
         });
       }
@@ -75,17 +78,18 @@ export function CreateBattleForm() {
       playerMode: selectedVersus,
       mode: selectedMode,
       isPrivate: isPrivate,
-      goldenSpin: isGoldenSpin,
+      isGoldenSpin: isGoldenSpin,
       isFunded: isFunded,
+      isFastSpin: isFastSpin,
     });
   };
 
   return (
     <Box className="my-4 flex h-auto w-full items-center p-4 max-md:w-full">
-      <div className="flex w-full flex-col gap-4 md:flex-row">
-        <div className="flex flex-col items-start gap-1">
+      <div className="flex w-full flex-col justify-between gap-8 md:flex-row">
+        <div className="flex flex-col items-start gap-4">
           <Label htmlFor="Players">Players</Label>
-          <div className="flex w-full items-center gap-1">
+          <div className="flex w-full items-center gap-2">
             {Object.values(EBattlePlayerMode).map((option) => (
               <Button
                 key={option.toString()}
@@ -97,7 +101,7 @@ export function CreateBattleForm() {
                 className={twMerge(
                   "w-full xl:w-24",
                   selectedVersus !== option
-                    ? "bg-gray-secondary/50"
+                    ? "bg-gray-secondary/30"
                     : "text-white",
                 )}
               >
@@ -106,9 +110,9 @@ export function CreateBattleForm() {
             ))}
           </div>
         </div>
-        <div className="flex flex-col items-start gap-1">
+        <div className="flex flex-col items-start gap-4">
           <Label htmlFor="gamemode">Gamemode</Label>
-          <div className="flex w-full items-center gap-1">
+          <div className="flex w-full items-center gap-2">
             {Object.values(EBattleMode).map((option) => {
               const Icon = BattleModeIcons[option];
 
@@ -123,7 +127,7 @@ export function CreateBattleForm() {
                   className={twMerge(
                     "w-full xl:w-24",
                     selectedMode !== option
-                      ? "bg-gray-secondary/50"
+                      ? "bg-gray-secondary/30"
                       : "text-white",
                   )}
                 >
@@ -135,32 +139,50 @@ export function CreateBattleForm() {
           </div>
         </div>
 
-        <div className="flex w-full items-start justify-between gap-2">
-          <div className="flex w-full flex-col items-start gap-2">
+        <div className="flex w-full items-start justify-between">
+          <div className="flex  flex-col items-start gap-4">
             <Label htmlFor="private">Private battle</Label>
 
             <Switch
+              id="private"
               checked={isPrivate}
               onCheckedChange={(checked) =>
                 useBattlesStore.setState({ isPrivate: checked })
               }
             />
           </div>
-          <div className="flex w-full flex-col items-start gap-2">
+
+          <div className="flex flex-col items-start gap-4">
             <Label htmlFor="golden-spin">Golden Spin</Label>
 
             <Switch
+              id="golden-spin"
               checked={isGoldenSpin}
+              logo
               onCheckedChange={(checked) =>
                 useBattlesStore.setState({ isGoldenSpin: checked })
               }
             />
           </div>
+
+          <div className="flex flex-col items-start gap-4">
+            <Label htmlFor="golden-spin">Fast Spin</Label>
+
+            <Switch
+              id="fast-spin"
+              checked={isFastSpin}
+              onCheckedChange={(checked) =>
+                useBattlesStore.setState({ isFastSpin: checked })
+              }
+            />
+          </div>
+
           {me?.role === "YOUTUBER" && (
-            <div className="flex w-full flex-col items-start gap-2">
+            <div className="flex flex-col items-start gap-4">
               <Label htmlFor="funded-battles">Funded Battles</Label>
 
               <Switch
+                id="funded-battles"
                 checked={isFunded}
                 onCheckedChange={(checked) =>
                   useBattlesStore.setState({ isFunded: checked })

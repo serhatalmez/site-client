@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const dividerVariants = cva(
-  "relative flex h-full items-center justify-center gap-1",
+  "relative flex h-full items-center justify-center gap-1.5",
   {
     variants: {
       size: {
@@ -42,9 +42,9 @@ const Divider = React.forwardRef<HTMLDivElement, DividerProps>(
         ref={ref}
         {...props}
       >
-        <div className="w-[2px] bg-gray-b" />
-        <div className="bg-gray-21 w-[2px]" />
-        <div className="w-[2px] bg-gray-b" />
+        <div className="w-[2px] bg-[#2b2e36]" />
+        <div className="w-[2px] bg-[#2b2e36]" />
+        <div className="w-[2px] bg-[#2b2e36]" />
       </div>
     );
   },

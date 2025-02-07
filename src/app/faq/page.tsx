@@ -1,52 +1,41 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+import type { Metadata } from "next";
 
-"use client";
+import FAQClient from "./components/faq-client";
 
-import React, { useState } from "react";
-import { twMerge } from "tailwind-merge";
+export const metadata: Metadata = {
+  title: "FAQ | All Your Questions Answered | CSGOLD",
+  description:
+    "Find answers to all your questions about CSGOLD. From how to play to tips on maximizing your wins, our FAQ covers everything you need to know.",
+  keywords:
+    "CSGOLD FAQ, frequently asked questions, CSGO gambling questions, how to use CSGOLD, CSGOLD support, CSGOLD help",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://csgold.gg/faq",
+    siteName: "CSGOLD",
+    title: "FAQ - All Your Questions Answered | CSGOLD",
+    description:
+      "Explore our comprehensive FAQ for all the information you need on CSGOLD. Learn how to play, manage your account, and more. Get your answers here!",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FAQ - All Your Questions Answered | CSGOLD",
+    description:
+      "Get all your questions answered with the CSGOLD FAQ. Whether you're new or a pro, find out how to make the most of your gaming experience!",
+  },
+  alternates: {
+    canonical: "https://csgold.gg/faq",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
+};
 
-import { questions } from "@/app/faq/constants/questions";
-import { Icons } from "@/constants/icons";
-
-function FAQ() {
-  const [selectedQuestion, setSelectedQuestion] = useState<
-    (typeof questions)[0] | null
-  >(null);
-
-  return (
-    <div className="main-padding w-full">
-      <div className="flex items-center gap-2.5 text-white">
-        <Icons.Info className="size-5 text-gold-main" />
-        <span className="text-xl">Frequently Asked Questions</span>
-      </div>
-
-      <div className="flex size-full flex-col gap-4 pt-4">
-        {questions.map((question, index) => (
-          <div
-            key={index}
-            className={twMerge(
-              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary px-6 py-4",
-              "transition-all duration-200 ease-in-out",
-              selectedQuestion === questions[index] ? "h-auto" : "max-h-14",
-            )}
-            onClick={() =>
-              setSelectedQuestion(
-                selectedQuestion === questions[index] ? null : questions[index],
-              )
-            }
-          >
-            <div className="flex w-full items-center justify-between text-white">
-              <span>{question.title}</span>
-            </div>
-            <div
-              className="w-full text-foreground"
-              dangerouslySetInnerHTML={{ __html: question.answer }}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+export default function FAQ() {
+  return <FAQClient />;
 }
-
-export default FAQ;

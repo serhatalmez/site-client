@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { ReactElement } from "react";
+
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 import type { IMinUser } from "@/features/user/types";
@@ -40,6 +42,11 @@ enum EModalType {
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
   "BIG_WIN" = "BIG_WIN",
   "OTHER_PROFILE" = "OTHER_PROFILE",
+  "PROVABLY_FAIR" = "PROVABLY_FAIR",
+  "MUTE_USER" = "MUTE_USER",
+  "CASE_INFO" = "CASE_INFO",
+  "INFO_MODAL" = "INFO_MODAL",
+  "RAIN_TIP" = "RAIN_TIP",
 }
 
 type IModalData = {
@@ -68,10 +75,14 @@ type IModalData = {
   };
   [EModalType.OPEN_REWARD_CASE]: {
     response: {
-      data: any | null;
+      data: {
+        rakeCase: object;
+        isDecaying: boolean;
+        timer: number;
+        userPrizePool: object;
+      };
     };
-
-    rank: any | null;
+    rank: null;
   };
   [EModalType.SHARE_BATTLE]: {
     battleId: string | null;
@@ -84,6 +95,9 @@ type IModalData = {
     eosBlockId: number | null;
   };
   [EModalType.BLOCK_USER]: {
+    user?: IMinUser;
+  };
+  [EModalType.MUTE_USER]: {
     user?: IMinUser;
   };
   [EModalType.TIP_USER]: {
@@ -104,10 +118,18 @@ type IModalData = {
       } | null;
     };
     rank: string | null;
+    inspecting: boolean;
   };
   [EModalType.EVENT]?: EventData;
   [EModalType.OTHER_PROFILE]: {
     userId: string;
+  };
+  [EModalType.PROVABLY_FAIR]: {
+    data: ProvablyFairData;
+  };
+  [EModalType.INFO_MODAL]: {
+    type: string;
+    data?: ProvablyFairData;
   };
 };
 
@@ -117,6 +139,19 @@ interface EventData {
   endDate: string;
   link: string;
   items: { [key: string]: string };
+  color: string;
+  icon: string;
+  textIcon: ReactElement;
+  route: string;
+}
+
+interface ProvablyFairData {
+  gameid: string;
+  serverSeed: string;
+  clientSeed: string;
+  eosBlockId: string;
+  timestampCreatedAt: string;
+  nonce?: number;
 }
 
 interface ModalStore {

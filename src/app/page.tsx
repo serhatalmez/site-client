@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 
-import Roulette from "@/app/spin/page";
+import Roulette from "./spin/page";
 
 export default function Home() {
   return (

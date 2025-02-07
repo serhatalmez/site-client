@@ -36,7 +36,7 @@ interface IWalletContextProps {
     feeLevel: EWithdrawSpeed,
   ) => Promise<{ success: boolean }>;
   getRequiredWager: () => Promise<IRequiredWager>;
-  getEstimatedFee: (key: string, feeLevel: EWithdrawSpeed) => Promise<number>;
+  getEstimatedFee: (key: string) => Promise<Record<EWithdrawSpeed, number>>;
 }
 
 interface IWalletMethods {
@@ -45,7 +45,18 @@ interface IWalletMethods {
   icon: string;
   key: string;
   providerKey: string;
+  parentMethodKey?: string;
   disabledCashierMethods: string[];
+  metadata?:
+    | {
+        type: "CRYPTO";
+        network: string;
+        networkIcon: string;
+      }
+    | {
+        type: "FIAT";
+        defaultCurrency: string;
+      };
   multipliers: {
     onDeposit: number;
     onWithdraw: number;
@@ -58,7 +69,7 @@ interface IWalletMethods {
     onDeposit: number;
     onWithdraw: number;
   };
-  coinData: {
+  coinData?: {
     networkFee: number;
     coinPrice: number;
   };

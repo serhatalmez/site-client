@@ -1,91 +1,41 @@
-"use client";
+import type { Metadata } from "next";
 
-import { useShallow } from "zustand/react/shallow";
+import CoinflipClient from "./components/coinflip-client";
 
-import {
-  CoinflipCard,
-  SpriteCacheInitializer,
-} from "@/app/coinflip/components/card";
-import { Header } from "@/app/coinflip/components/header";
-import { Button } from "@/components/ui/button";
-import { useCoinflipContext } from "@/contexts/CoinflipContext";
-import { useAppStore } from "@/features/app/store";
-import { ECoinflipState } from "@/features/coinflip/constants";
-import { generateSha256Hash } from "@/utils/generate-sha256-hash";
-
-const Coinflip = () => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const { activeCoinflips, setActiveCoinflips } = useCoinflipContext();
-
-  const myGames = activeCoinflips
-    .filter((coinflip) => {
-      const isCreatedByMe =
-        coinflip.createdBy === me?.id ||
-        coinflip.createdBy === generateSha256Hash(me?.id ?? "");
-
-      return isCreatedByMe;
-    })
-    .sort((a, b) => {
-      return b.joinCost - a.joinCost;
-    });
-
-  const otherGames = activeCoinflips
-    .filter((coinflip) => {
-      const isCreatedByMe =
-        coinflip.createdBy === me?.id ||
-        coinflip.createdBy === generateSha256Hash(me?.id ?? "");
-
-      return !isCreatedByMe;
-    })
-    .sort((a, b) => {
-      return b.joinCost - a.joinCost;
-    });
-
-  return (
-    <div className="main-padding w-full">
-      <Header />
-      <SpriteCacheInitializer />
-      <div className="mt-7">
-        <div className="flex justify-between">
-          <div className="text-xl font-semibold text-white">My Games</div>
-          <Button
-            variant={"secondary"}
-            className="w-[87px]"
-            onClick={() =>
-              setActiveCoinflips((prev) =>
-                prev.filter((coinflip) => {
-                  const isCreatedByMe =
-                    coinflip.createdBy === me?.id ||
-                    coinflip.createdBy === generateSha256Hash(me?.id ?? "");
-
-                  return !(
-                    coinflip.state === ECoinflipState.FINISHED && isCreatedByMe
-                  );
-                }),
-              )
-            }
-          >
-            Clear All
-          </Button>
-        </div>
-
-        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-xl:grid-cols-2 max-md:grid-cols-1">
-          {myGames.map((coinflip) => (
-            <CoinflipCard coinflip={coinflip} key={coinflip.id} />
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-7">
-        <div className="text-xl font-semibold text-white">Open Games</div>
-        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-xl:grid-cols-2 max-md:grid-cols-1">
-          {otherGames.map((coinflip) => (
-            <CoinflipCard coinflip={coinflip} key={coinflip.id} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+export const metadata: Metadata = {
+  title: "Coinflip | Challange Players & Win Big | CSGOLD",
+  description:
+    "Dive into the excitement of CSGOLD's Coinflip. Bet coins to challenge players, flip for fortune, and win skins or cryptocurrency. Instant withdrawals, fair flips, various betting options.",
+  keywords:
+    "CSGO coinflip, skin gambling, CSGOLD coinflip, crypto betting, skin withdrawal, coin toss game, CS skin betting",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://csgold.gg/coinflip",
+    siteName: "CSGOLD",
+    title: "Coinflip - Bet Coins, Win Skins & Crypto | CSGOLD",
+    description:
+      "Experience the thrill of coinflip at CSGOLD. Bet with coins, challenge others, and win skins or crypto. Fair, fast, and fun - join the flipping frenzy now!",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Coinflip - Bet Coins, Win Skins & Crypto | CSGOLD",
+    description:
+      "Bet coins on CSGOLD's coinflip to challenge players and win skins or cryptocurrency. Enjoy instant, fair, and engaging gameplay!",
+  },
+  alternates: {
+    canonical: "https://csgold.gg/coinflip",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 };
 
-export default Coinflip;
+export default function Coinflip() {
+  return <CoinflipClient />;
+}

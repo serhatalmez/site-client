@@ -27,7 +27,7 @@ const BetContainer = () => {
     })),
   );
 
-  const { round, placeBet, betAmount } = useRouletteContext();
+  const { round, placeBet } = useRouletteContext();
 
   const [winningColor, setWinningColor] = useState<string>("");
 
@@ -92,7 +92,7 @@ const BetContainer = () => {
       case ERouletteColors.RED:
         return "text-black";
       case ERouletteColors.BLACK:
-        return "text-foreground";
+        return "text-white";
     }
   };
 

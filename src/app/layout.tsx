@@ -2,28 +2,26 @@ import "@/app/globals.css";
 
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
-import CrispChat from "@/components/crisp";
-import { ChatRulesModal } from "@/components/modals/chat-rules-modal";
+import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
+import RainTip from "@/components/modals/rain-tip";
 import { Vault } from "@/components/modals/vault";
 import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import { ChatContextProvider } from "@/contexts/ChatContext/ChatContext";
-import { LeaderboardContextProvider } from "@/contexts/LeaderBoardContext";
 import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
-import { RainContextProvider } from "@/contexts/RainContext/RainContext";
+// import { RainContextProvider } from "@/contexts/RainContext/RainContext";
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
-import { VaultContextProvider } from "@/contexts/VaultContext/VaultContext";
-import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 
 const aeonik = localFont({
   src: [
@@ -48,6 +46,14 @@ const aeonik = localFont({
       weight: "700",
     },
   ],
+  variable: "--font-aeonik",
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bebas-neue",
 });
 
 export const metadata: Metadata = {
@@ -93,51 +99,54 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+
   return (
     <html lang="en">
-      <CrispChat />
+      <head>
+        {process.env.DEBUG_SCAN === "true" && (
+          <script
+            src="https://unpkg.com/react-scan/dist/auto.global.js"
+            async
+          />
+        )}
+      </head>
       <Providers>
         <SkinsbackContextProvider>
           <NotificationContextProvider>
             <RewardContextProvider>
-              <WalletContextProvider>
-                <VaultContextProvider>
-                  <LeaderboardContextProvider>
-                    <body
-                      className={`${aeonik.className} size-full overflow-hidden bg-dark-main`}
-                      data-mode="dark"
+              {/* <WalletContextProvider> */}
+              <body
+                className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
+                data-mode="dark"
+              >
+                <SiteLoader />
+                <MaintenancePage />
+                <div className="max-w-screen flex">
+                  <Vault />
+                  <AppSidebar />
+                  <Visitor />
+                  <CrispWithNoSSR />
+
+                  <main className="relative flex size-full h-screen flex-col overflow-hidden">
+                    <Suspense
+                      fallback={
+                        <div className="flex size-full animate-spin items-center justify-center">
+                          <Loader2 className="size-12 text-gold-main" />
+                        </div>
+                      }
                     >
-                      <SiteLoader />
-                      <div className="max-w-screen flex">
-                        <Vault />
-                        <AppSidebar />
-                        <Visitor />
+                      <PageWrapper>{children}</PageWrapper>
+                    </Suspense>
 
-                        <main className="relative flex size-full h-screen flex-col overflow-hidden">
-                          <Suspense
-                            fallback={
-                              <div className="flex size-full animate-spin items-center justify-center">
-                                <Loader2 className="size-12 text-gold-main" />
-                              </div>
-                            }
-                          >
-                            <PageWrapper>{children}</PageWrapper>
-                          </Suspense>
-
-                          <Toaster />
-                        </main>
-                        <ChatContextProvider>
-                          <RainContextProvider>
-                            <ChatRulesModal />
-                            <ChatTipModal />
-                            <AppChat />
-                          </RainContextProvider>
-                        </ChatContextProvider>
-                      </div>
-                    </body>
-                  </LeaderboardContextProvider>
-                </VaultContextProvider>
-              </WalletContextProvider>
+                    <Toaster />
+                  </main>
+                  <ChatTipModal />
+                  <RainTip />
+                  <AppChat />
+                </div>
+              </body>
+              {/* </WalletContextProvider> */}
             </RewardContextProvider>
           </NotificationContextProvider>
         </SkinsbackContextProvider>

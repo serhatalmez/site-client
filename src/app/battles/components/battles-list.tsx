@@ -25,11 +25,9 @@ export function BattlesList({ battles }: BattlesListProps) {
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
-              delay: index * 0.05,
-              duration: 0.5,
-              ease: "easeOut",
-              type: "spring",
-              stiffness: 60,
+              delay: index * 0.025,
+              duration: 0.2,
+              ease: "circInOut",
             }}
             layout
             layoutId={`battle-${battle.id}`}

@@ -6,13 +6,19 @@ import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import type { IXPBreakdownItem, LevelInfo } from "@/constants/level";
 import { levelData } from "@/constants/level";
-import { EModalType } from "@/contexts/ModalContext";
+import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-
 const TableHeader = ({ levelNumber }: { levelNumber: number }) => (
-  <div className="flex h-16 w-28 flex-col items-center justify-center rounded-md bg-gold-main text-[8px] text-black sm:text-[10px] md:text-xs lg:text-sm">
+  <div className="flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md text-xs text-[#858A99] md:text-xs lg:text-sm">
     <div>Level {levelNumber}</div>
     <div>Max XP</div>
   </div>
@@ -40,8 +46,8 @@ const TableCell = ({
 }) => (
   <div
     className={twMerge(
-      "flex h-16 w-28 flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-white/50",
-      "text-[10px] sm:text-xs md:text-sm lg:text-base",
+      "flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-[#858A99]",
+      "text-xs md:text-xs lg:text-sm",
       className,
     )}
   >
@@ -59,8 +65,8 @@ const RankCell = ({
 }) => (
   <div
     className={twMerge(
-      "flex h-16 w-28 items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-white/50",
-      "text-[10px] sm:text-xs md:text-sm lg:text-base",
+      "flex h-14 w-36 min-w-36 max-w-36 items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-[#858A99]",
+      "text-xs md:text-xs lg:text-sm",
       className,
     )}
   >
@@ -129,45 +135,51 @@ const XPBreakdown = () => {
 
   return (
     <Modal
-      className="flex w-[560px] flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary"
+      className="flex !max-w-fit flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
     >
       <div className="flex w-full flex-col">
-        <div className="z-10 flex flex-col items-center justify-between gap-2 p-4">
+        <div className="z-10 flex w-full items-center justify-between gap-2">
           <span className="text-sm font-bold capitalize sm:text-base md:text-lg lg:text-xl">
             XP Breakdown
           </span>
-          <div className="flex flex-wrap justify-center gap-2 rounded-lg">
-            {Array.from({ length: totalPages }, (_, i) => (
-              <Button
-                key={i}
-                variant="secondary"
-                size="sm"
-                className="px-2 py-1 text-[10px] sm:text-xs md:text-sm"
-                onClick={() => setCurrentPage(i)}
-                disabled={currentPage === i}
-              >
-                {getPageTitle(i)}
-              </Button>
-            ))}
+
+          <div className="flex items-center gap-2">
+            <Select
+              value={currentPage.toString()}
+              onValueChange={(value) => setCurrentPage(Number(value))}
+            >
+              <SelectTrigger className="h-full w-32 bg-gray-secondary !text-foreground shadow-gray max-md:hidden">
+                <SelectValue>{getPageTitle(currentPage)}</SelectValue>
+              </SelectTrigger>
+              <SelectContent className="bg-gray-secondary shadow-gray">
+                {Array.from({ length: totalPages }, (_, i) => i).map((page) => (
+                  <SelectItem key={page} value={page.toString()}>
+                    {getPageTitle(page)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <Button
               variant="secondary"
               size="sm-icon"
-              className="px-2 py-1 text-[10px] sm:text-xs md:text-sm"
+              className=""
               onClick={() => closeModal()}
             >
-              <span className="text-white">X</span>
+              <span className="text-foreground">X</span>
             </Button>
           </div>
         </div>
 
-        <div className="flex w-full flex-col gap-2 overflow-x-auto p-4">
+        <div className="flex w-full flex-col gap-2 overflow-x-auto">
           <div>
-            <div className="flex w-full gap-2">
-              <RankCell className="bg-gold-main text-black">Rank</RankCell>
-              <RankCell className="bg-gold-main text-black">
+            <div className="flex w-full gap-2 pt-2">
+              <RankCell className="border-none bg-transparent text-[#858A99]">
+                Rank
+              </RankCell>
+              <RankCell className="border-none bg-transparent text-[#858A99]">
                 Obtain Level
               </RankCell>
               {getCurrentPageLevels().map((level) => (
@@ -176,7 +188,7 @@ const XPBreakdown = () => {
             </div>
             {data.map((item, index) => (
               <div className="mt-4 flex w-full gap-2" key={index}>
-                <RankCell className="justify-start">
+                <RankCell className="justify-center">
                   <div className="flex items-center gap-2 px-4">
                     <span>
                       <Image

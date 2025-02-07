@@ -1,20 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/volume-slider";
-import { Icons } from "@/constants/icons";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { useAppStore } from "@/features/app/store";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
+import { cn } from "@/lib/utils";
 
 export default function HeaderTimer() {
   const [timeLeft, setTimeLeft] = useState<string>("0.00");
   const [timerWidth, setTimerWidth] = useState<number>(0);
-  const { openModal } = useModal(EModalType.ROULETTE_INFO);
 
-  const { startingAt } = useRouletteContext();
+  const { startingAt, round } = useRouletteContext();
 
   const getServerTime = useAppStore(useShallow((state) => state.getServerTime));
 
@@ -30,33 +27,39 @@ export default function HeaderTimer() {
       }
       requestAnimationFrame(updateTimer);
     };
+
     updateTimer();
   }, [startingAt, getServerTime]);
 
-  const Right = useMemo(() => {
-    return (
-      <div className="flex items-center justify-end gap-2">
-        <VolumeSlider className="relative w-max" buttonSize="size-10" left />
-        <Button variant="secondary" size="icon" onClick={openModal}>
-          <Icons.Info />
-        </Button>
-      </div>
-    );
-  }, [openModal]);
-
   return (
-    <div className="relative mt-8 flex w-full flex-col gap-2 max-md:mt-2">
-      <div className="flex justify-between">
-        <p className="m-0 text-lg tabular-nums text-white">{timeLeft}s</p>
-        {Right}
-      </div>
-      <div className="w-full">
-        <div className="relative h-[10px] w-full overflow-hidden rounded-md border border-light-b bg-[#0F1015] shadow-timer">
-          <div
-            className="transation-all duration-50 h-full rounded-md bg-gradient-to-r from-gold-main to-gold-light"
-            style={{ width: `${timerWidth}%` }}
-          />
-        </div>
+    <div
+      className={cn(
+        "relative flex size-full flex-col items-center justify-center gap-2",
+      )}
+    >
+      {/* <div
+        className={cn(
+          "absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 lg:size-32",
+          timerWidth > 0 && round.state === "PREPARATION"
+            ? "opacity-100"
+            : "opacity-0",
+        )}
+      >
+        <SquareProgress value={timerWidth} progressColor="#FFD94A" />
+      </div> */}
+      <div
+        className={cn(
+          "relative flex flex-col items-center transition-all duration-300",
+          timerWidth > 0 ? "opacity-100 scale-100" : "opacity-0 scale-0",
+        )}
+      >
+        {/* <div className="absolute left-0 top-0 z-10 size-full h-8 bg-black/70 blur-lg" /> */}
+        <p className="z-50 flex items-center text-sm tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
+          Rolling in
+        </p>
+        <p className="z-50 flex items-center text-2xl font-semibold tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
+          {timeLeft}
+        </p>
       </div>
     </div>
   );

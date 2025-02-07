@@ -10,6 +10,10 @@ enum EUserRoles {
   YOUTUBER = "YOUTUBER",
 }
 
+interface IRedeemCodeForm {
+  code: string;
+}
+
 interface IUser {
   id: string;
   avatar: string;
@@ -38,15 +42,20 @@ interface IUser {
   nextTier: LevelInfo;
   levelProgress: number;
   isAnon: boolean;
+  isPrivate: boolean;
   twoFactorEnabled: boolean;
   twoFactorNeeded?: boolean;
+  discordId: string | null;
+  twitterId: string | null;
+  totalDeposit: number;
+  totalWager: number;
 }
 
 interface ITradeURLForm {
   tradeUrl: string;
 }
 
-interface IReedemCodeForm {
+interface IRedeemCodeForm {
   code: string;
 }
 
@@ -108,7 +117,7 @@ export type {
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
-  IReedemCodeForm,
+  IRedeemCodeForm,
   ISearchUser,
   ISetSettings,
   ISetSettingsResponse,

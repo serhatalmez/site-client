@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { tosMatters } from "@/app/tos/constants/matters";
-import { Icons } from "@/constants/icons";
 
 export default function TOSClient() {
   const [selectedSection, setSelectedSection] = useState<number | null>(null);
@@ -32,16 +31,15 @@ export default function TOSClient() {
 
   return (
     <div className="main-padding w-full">
-      <div className="mb-4 flex items-center gap-2.5 text-white">
-        <Icons.Info className="size-5 text-gold-main" />
-        <span className="text-xl">Terms of Service</span>
+      <div className="mb-6 flex items-center gap-3 text-white">
+        <span className="text-2xl font-bold">Terms of Service</span>
       </div>
 
-      <div className="mb-6">
+      <div className="mb-6 text-sm leading-tight">
         {introContent.map((paragraph, index) => (
           <p
             key={`intro-${index}`}
-            className="mb-4 text-white"
+            className="mb-4 text-foreground"
             dangerouslySetInnerHTML={{ __html: paragraph.content }}
           />
         ))}
@@ -52,7 +50,7 @@ export default function TOSClient() {
           <div
             key={`tos-matter-${index}`}
             className={twMerge(
-              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded-md border border-gray-b bg-dark-secondary px-6 py-4",
+              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded shadow-dark-secondary-box bg-dark-secondary px-6 py-4",
               "transition-all duration-200 ease-in-out",
               selectedSection === index ? "h-auto" : "max-h-14",
             )}
@@ -61,19 +59,18 @@ export default function TOSClient() {
             }
           >
             <div className="flex w-full items-center justify-between text-white">
-              <span className="text-gold-main">
-                {index + 1}.
-                <span className="ml-2 text-white">{matter.title}</span>
+              <span>
+                {index + 1}.<span className="ml-2">{matter.title}</span>
               </span>
             </div>
             <div
-              className="w-full text-foreground"
+              className="w-full text-sm text-foreground"
               dangerouslySetInnerHTML={{ __html: matter.explanation }}
             />
           </div>
         ))}
       </div>
-      <p className="mt-6 text-white">
+      <p className="mt-6 text-sm text-foreground">
         Using CSGOLD.bet as a trading platform may result in your account being
         locked.
       </p>

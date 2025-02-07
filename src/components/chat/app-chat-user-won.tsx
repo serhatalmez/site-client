@@ -2,8 +2,8 @@ import Image from "next/image";
 
 import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import type { GameType } from "@/features/chat/types";
+import { EModalType } from "@/features/modal/types";
 import type { IMinUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";

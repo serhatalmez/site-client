@@ -10,9 +10,9 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import { markAsRead } from "@/features/notification/domain";
 import { SITE_QUERY_KEYS } from "@/features/site/constants";
 import { getServerInfo } from "@/features/site/domain";
@@ -93,6 +93,10 @@ const Header = () => {
         serverTime: {
           serverTime: Date.now() + timeDifference,
           lastServerTimeRequest: Date.now(),
+        },
+        serverInfo: response.data,
+        onlines: {
+          chat: response.data.onlines.chat,
         },
       });
     }
@@ -195,16 +199,13 @@ const Header = () => {
               <MessageSquareIcon />
             </Button>
             {me ? (
-              <Link
-                className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md border border-primary bg-gradient-to-b from-primary/5 to-primary p-px"
-                href="/profile"
-              >
+              <Link className="relative flex cursor-pointer" href="/profile">
                 <Image
                   src={me.avatar}
                   width={36}
                   height={36}
                   alt="User Avatar"
-                  className="size-8 rounded-md"
+                  className="size-8 rounded"
                 />
               </Link>
             ) : (
@@ -237,7 +238,7 @@ const Header = () => {
                   <Button
                     size="sm"
                     variant="deposit"
-                    className="h-8 px-4"
+                    className="px-4"
                     shadows="deposit"
                     onClick={() => {
                       if (me.role === "UNVERIFIED_USER") {
@@ -303,7 +304,7 @@ const Header = () => {
                       </div>
                     </Button>
                     {readCount > 0 && (
-                      <div className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-gold-main p-1 text-[10px] font-thin text-white">
+                      <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-gold-main text-xs text-black">
                         {readCount > 0
                           ? readCount > 99
                             ? "99+"
@@ -318,12 +319,7 @@ const Header = () => {
                       className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md from-primary/5 to-primary p-px"
                       href="/profile"
                     >
-                      <DisplayUser
-                        user={me}
-                        avatarOnly
-                        avatarSize={39}
-                        borderColor="gold-main"
-                      />
+                      <DisplayUser user={me} avatarSize={40} avatarOnly />
                     </Link>
                   </div>
                 </>

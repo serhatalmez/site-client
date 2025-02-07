@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { PlusSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -60,13 +60,11 @@ export function CreateBattleCases() {
       <CaseSelector />
       <div className="grid size-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
         <div
-          className="relative z-10 flex h-[290px] w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition"
+          className="relative z-10 flex h-[250px] w-full flex-col items-center justify-center gap-2 rounded-md bg-dark-secondary shadow-dark-secondary-box"
           onClick={() => openModal("open")}
         >
           <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-foreground transition-all hover:text-gold-main">
-            <Plus />
-
-            <span>Add Case</span>
+            <PlusSquare className="size-10" />
           </div>
         </div>
         {selectedCases.map((battleCase, index) => (

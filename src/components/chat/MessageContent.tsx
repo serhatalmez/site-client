@@ -7,62 +7,89 @@ import { emojis } from "@/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 
-// Memoized emoji map for faster lookups
 const emojiMap = new Map(emojis.map((emoji) => [emoji.key, emoji.path]));
 
 interface MessageContentProps {
   message: IChatMessage;
+  readerName?: string;
 }
 
 const MessageContent: React.FC<MessageContentProps> = React.memo(
-  ({ message }) => {
-    const parseMessageWithEmojis = useCallback((message: IChatMessage) => {
-      if (message.type !== EMessageType.USER) return null;
+  ({ message, readerName }) => {
+    const parseMessageWithEmojisAndMentions = useCallback(
+      (message: IChatMessage, readerName?: string) => {
+        if (message.type !== EMessageType.USER) return null;
 
-      const content = message.message || "";
-      const parts = content.split(/(:\w+:)/g);
+        const content = message.message || "";
 
-      return parts.map((part, index) => {
-        const match = part.match(/:(\w+):/);
+        // First split by emojis to handle them separately
+        const parts = content.split(/(:\w+:)/g);
 
-        if (match) {
-          const emojiKey = match[1];
-          const emojiPath = emojiMap.get(emojiKey);
+        return parts.map((part, index) => {
+          // Handle emojis
+          const emojiMatch = part.match(/:(\w+):/);
+          if (emojiMatch) {
+            const emojiKey = emojiMatch[1];
+            const emojiPath = emojiMap.get(emojiKey);
 
-          if (emojiPath) {
+            if (emojiPath) {
+              return (
+                <Image
+                  key={index}
+                  src={`https://cdn.csgold.bet/assets/img/app/sidebar/chat/emojis/${emojiPath}`}
+                  alt={emojiKey}
+                  width="24"
+                  height="24"
+                  className="inline-block"
+                />
+              );
+            }
+          }
+
+          // Handle battle links
+          if (part.includes("/battles/")) {
+            const battleId = part.split("/battles/")[1];
+            if (battleId) {
+              return <ChatBattles key={index} battleId={battleId} />;
+            }
+          }
+
+          // Handle @ mentions
+          if (part && readerName) {
+            // Look for @username pattern
+            const regex = new RegExp(`(@${readerName})`, "gi");
+            const textParts = part.split(regex);
+
             return (
-              <Image
-                key={index}
-                src={`https://cdn.csgold.bet/assets/img/app/sidebar/chat/emojis/${emojiPath}`}
-                alt={emojiKey}
-                width="24"
-                height="24"
-                className="inline-block"
-              />
+              <span key={index} className="pl-1">
+                {textParts.map((textPart, textIndex) =>
+                  textPart.toLowerCase() === `@${readerName}`.toLowerCase() ? (
+                    <span key={textIndex} className="text-gold-main">
+                      {textPart}
+                    </span>
+                  ) : (
+                    textPart
+                  ),
+                )}
+              </span>
             );
           }
-        }
 
-        if (part.includes("/battles/")) {
-          const battleId = part.split("/battles/")[1];
-          if (battleId) {
-            return <ChatBattles key={index} battleId={battleId} />;
-          }
-        }
-
-        return (
-          part && (
-            <span key={index} className="pl-1">
-              {part}
-            </span>
-          )
-        );
-      });
-    }, []);
+          return (
+            part && (
+              <span key={index} className="pl-1">
+                {part}
+              </span>
+            )
+          );
+        });
+      },
+      [],
+    );
 
     const messageContent = useMemo(
-      () => parseMessageWithEmojis(message),
-      [message, parseMessageWithEmojis],
+      () => parseMessageWithEmojisAndMentions(message, readerName),
+      [message, parseMessageWithEmojisAndMentions, readerName],
     );
 
     const contentClassNames = twMerge(

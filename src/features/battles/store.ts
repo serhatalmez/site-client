@@ -9,6 +9,7 @@ const useBattlesStore = create<BattlesStore>((set) => ({
   selectedMode: EBattleMode.NORMAL,
   isPrivate: false,
   isGoldenSpin: true,
+  isFastSpin: false,
   isFunded: false,
   currentRound: 0,
   setCurrentRound: (round: number) => set({ currentRound: round }),

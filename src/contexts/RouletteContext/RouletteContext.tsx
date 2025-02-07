@@ -6,6 +6,7 @@ import type {
   IRouletteBet,
   IRouletteContextProps,
   IRouletteRound,
+  IRoulleteProvablyFair,
 } from "@/contexts/RouletteContext/types";
 import {
   ERouletteColors,
@@ -13,11 +14,9 @@ import {
 } from "@/contexts/RouletteContext/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
-import type {
-  IRouletteRoundResponse,
-  IRoundPreparation,
-} from "@/features/roulette/types";
+import type { IRouletteRoundResponse } from "@/features/roulette/types";
 import { useSocket } from "@/hooks/useSocket";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
 
 const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
@@ -37,6 +36,11 @@ const RouletteContextProvider = ({
       [ERouletteColors.RED]: {},
       [ERouletteColors.BLACK]: {},
       [ERouletteColors.GOLD]: {},
+    },
+    provablyFair: {
+      eosBlockId: null,
+      serverSeed: "",
+      publicSeed: "",
     },
   });
 
@@ -59,6 +63,9 @@ const RouletteContextProvider = ({
       wobble,
       isFinished,
       counts,
+      publicSeed,
+      serverSeed,
+      eosBlockId,
     }: IRouletteRoundResponse) => {
       setHistory(last10Rolls);
       setCounts(counts);
@@ -68,6 +75,11 @@ const RouletteContextProvider = ({
         ...prev,
         id: roundId,
         bets,
+        provablyFair: {
+          eosBlockId,
+          serverSeed,
+          publicSeed,
+        },
       }));
 
       const timeElapsed = getServerTime() - (timestamp + 15) * 1000;
@@ -91,25 +103,6 @@ const RouletteContextProvider = ({
     [getServerTime],
   );
 
-  const handleRoundPreparation = ({
-    startingAt,
-    roundId,
-  }: IRoundPreparation) => {
-    setStartingAt(startingAt * 1000);
-
-    setRound((prev) => ({
-      ...prev,
-      id: roundId,
-      state: ERouletteStates.PREPARATION,
-      result: null,
-      bets: {
-        [ERouletteColors.RED]: {},
-        [ERouletteColors.BLACK]: {},
-        [ERouletteColors.GOLD]: {},
-      },
-    }));
-  };
-
   const handlePushBet = (bet: IRouletteBet) => {
     setRound((prev) => ({
       ...prev,
@@ -122,40 +115,72 @@ const RouletteContextProvider = ({
       },
     }));
   };
-
-  const handleEndRound = ({
-    roundId,
-    last10Rolls,
-    wobble,
-    counts,
-  }: IRouletteRoundResponse) => {
-    setRound((prev) => ({
-      ...prev,
-      id: roundId,
-      wobble,
-      state: ERouletteStates.SPINNING,
-      result: last10Rolls[0],
-    }));
-
-    setTimeout(() => {
-      setHistory(last10Rolls);
-      setCounts(counts);
+  const handleUpdateRound = (update: IRouletteRoundResponse) => {
+    if (update.startingAt) {
+      setStartingAt(update.startingAt * 1000);
 
       setRound((prev) => ({
         ...prev,
-        state: ERouletteStates.FINISHED,
+        id: update.roundId,
+        state: ERouletteStates.PREPARATION,
+        result: null,
+        bets: {
+          [ERouletteColors.RED]: {},
+          [ERouletteColors.BLACK]: {},
+          [ERouletteColors.GOLD]: {},
+        },
       }));
-    }, 8000);
+      return;
+    }
+
+    if (update.last10Rolls?.length && update.wobble !== undefined) {
+      setRound((prev) => ({
+        ...prev,
+        id: update.roundId,
+        wobble: update.wobble,
+        state: ERouletteStates.SPINNING,
+        result: update.last10Rolls[0],
+      }));
+
+      const spinTimeout = setTimeout(() => {
+        setHistory(update.last10Rolls);
+        if (update.counts) {
+          setCounts(update.counts);
+        }
+
+        setRound((prev) => ({
+          ...prev,
+          state: ERouletteStates.FINISHED,
+        }));
+      }, 8000);
+
+      return () => clearTimeout(spinTimeout);
+    }
   };
+
+  const handleProvablyFair = ({
+    eosBlockId,
+    serverSeed,
+  }: IRoulleteProvablyFair) => {
+    setRound((prev) => {
+      const newState = {
+        ...prev,
+        provablyFair: {
+          ...prev.provablyFair,
+          eosBlockId: eosBlockId ?? prev.provablyFair.eosBlockId,
+          serverSeed: serverSeed ?? prev.provablyFair.serverSeed,
+        },
+      };
+
+      return newState;
+    });
+  };
+
+  useSocketRoom("roulette");
 
   useSocket({
     event: "game:roulette:lastRoundInfo",
     handler: handleLastRoundInfo,
-  });
-
-  useSocket({
-    event: "game:roulette:preparation",
-    handler: handleRoundPreparation,
   });
 
   useSocket({
@@ -164,12 +189,22 @@ const RouletteContextProvider = ({
   });
 
   useSocket({
-    event: "game:roulette:endRound",
-    handler: handleEndRound,
+    emit: "game:roulette:getLastRoundInfo",
   });
 
   useSocket({
-    emit: "game:roulette:getLastRoundInfo",
+    event: "game:roulette:update",
+    handler: handleUpdateRound,
+  });
+
+  useSocket({
+    event: "game:roulette:hashedServerSeed",
+    handler: handleProvablyFair,
+  });
+
+  useSocket({
+    event: "game:roulette:eosId",
+    handler: handleProvablyFair,
   });
 
   const placeBet = (color: ERouletteColors) => {

@@ -100,18 +100,17 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
   return (
     <div className="w-full flex-col">
-      <div className="flex w-full items-center justify-between">
-        <div className="flex items-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary px-4 py-1.5 text-base font-normal text-white">
-          <Icons.Battles className="size-4 text-gold-main" />
-          <span>{sortedBattles.length ?? 0} Battles</span>
-        </div>
-
+      <div className="mb-8 flex w-full items-center justify-between">
         <div className="flex items-center gap-2">
+          <div className="flex h-10 items-center gap-1.5 rounded bg-dark-secondary px-6 py-1.5 text-sm font-normal text-white shadow-dark-secondary-box">
+            <Icons.Battles className="size-3.5 text-gold-main" />
+            <span>{sortedBattles.length ?? 0} Battles</span>
+          </div>
           <Select
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
-            <SelectTrigger className="h-10 min-w-32 max-md:hidden">
+            <SelectTrigger className="h-10 w-32 max-md:hidden">
               <SelectValue placeholder="Sort By" />
             </SelectTrigger>
             <SelectContent>
@@ -122,6 +121,18 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               ))}
             </SelectContent>
           </Select>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Button
+            size={"icon"}
+            className="z-0"
+            variant={"secondary"}
+            loading={loading}
+            onClick={() => refetch()}
+          >
+            <Icons.Refresh className="size-4" />
+          </Button>
           {me ? (
             <Link href="/battles/create">
               <Button className="z-0 w-48 max-md:w-32">Create Battle</Button>
@@ -131,17 +142,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               Create Battle
             </Button>
           )}
-          <Button
-            size={"icon"}
-            className="z-0"
-            loading={loading}
-            onClick={() => refetch()}
-          >
-            <Icons.Refresh className="size-4" />
-          </Button>
         </div>
       </div>
-      <div className="my-4 h-px w-full bg-gray-secondary" />
       <LoadingWrapper loading={loading}>
         <BattlesList battles={sortedBattles} />
       </LoadingWrapper>

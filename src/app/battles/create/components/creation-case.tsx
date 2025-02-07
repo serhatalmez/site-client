@@ -1,12 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { Minus, Plus } from "lucide-react";
+import { InfoIcon, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { CaseTags } from "@/components/case-tag-selector";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useBattlesStore } from "@/features/battles/store";
@@ -14,8 +15,13 @@ import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
+import { settings } from "@/utils/settings";
 
-const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
+const CreationCase = ({
+  content,
+  lightBg,
+  haveAmount = true,
+}: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
@@ -25,11 +31,13 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
   }, [selectedCases, content.id]);
 
   const addCase = (newCrate: ICase) => {
+    if (!haveAmount) return;
     const newCases = [...selectedCases, newCrate];
     useBattlesStore.setState({ selectedCases: newCases });
   };
 
   const updateAmount = (newAmount: number) => {
+    if (!haveAmount) return;
     if (newAmount === 0) {
       const newCases = selectedCases.filter(
         (battleCase) => battleCase.id !== content.id,
@@ -50,116 +58,120 @@ const CreationCase = ({ content, onClick, lightBg }: ICreationCaseProps) => {
 
   return (
     <div
-      onClick={onClick}
+      onClick={() => {
+        if (amount === undefined || amount <= 0) {
+          addCase({
+            ...content,
+            amount: 1,
+          });
+        }
+      }}
       className={twMerge(
-        "z-5 relative flex h-[290px] w-full flex-col items-center cursor-pointer justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary transition",
+        "z-5 relative flex h-[250px]  pb-3 w-full flex-col items-center cursor-pointer justify-center gap-2 rounded shadow-dark-secondary-box bg-dark-secondary transition",
         lightBg && "bg-gray-secondary border-dark-secondary",
       )}
     >
-      <Image
-        src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-        alt="snow"
-        width={140}
-        height={17}
-        className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
-      />
+      <div className="absolute left-2 top-2">
+        <CaseTags tags={content.tags} />
+      </div>
       <div
-        className="relative mt-2.5 flex size-[300px] cursor-pointer items-center justify-center transition-all  hover:scale-105"
-        onClick={() => {
+        className="absolute right-2 top-2 z-10 cursor-pointer"
+        onClick={(e) => {
+          e.stopPropagation();
           openModal({
             content: content,
             previous: "CREATE",
           });
         }}
       >
+        <InfoIcon className="size-5 text-foreground" />
+      </div>
+
+      {settings.eventMode === "xmas" && (
         <Image
-          className="z-1 absolute w-[150px]"
+          src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+          alt="snow"
+          width={140}
+          height={17}
+          className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
+        />
+      )}
+      <div className="relative flex size-full cursor-pointer items-center justify-center">
+        <Image
+          className="z-1 absolute h-[130px] min-w-[220px]"
           src={content.imageUrl}
           alt={content.name}
-          width={240}
-          height={145}
+          width={500}
+          height={500}
           draggable={false}
+          unoptimized
         />
       </div>
       <div
         className={twMerge(
-          "flex flex-col w-full h-20 items-center justify-center gap-1.5 px-2",
-          onClick ? "pb-4" : "",
+          "flex flex-col w-full items-center justify-center text-sm px-3 -mt-2",
         )}
       >
-        <span className=" text-sm text-white">{content.name}</span>
-        <span className="flex items-center justify-center gap-1.5 font-bold text-white">
-          <Icons.Coin className="size-4" />
-
-          {commafy(content.price)}
-        </span>
+        <span className="text-white/50">{content.name}</span>
       </div>
-      {!onClick && (
-        <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-2 pb-2">
-          {amount === undefined || amount <= 0 ? (
+
+      <div className="relative bottom-0 mt-2 flex h-12 w-full items-center justify-center px-3">
+        {amount === undefined || amount <= 0 ? (
+          <span className="flex h-10 items-center justify-center gap-1 font-semibold leading-none text-white">
+            <Icons.Coin className="size-5" />
+
+            {commafy(content.price)}
+          </span>
+        ) : (
+          <div
+            className={twMerge(
+              "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
+              lightBg && "border-dark-secondary bg-gray-main/40",
+            )}
+          >
             <Button
-              size={"sm"}
-              className="w-full"
+              variant="ghost"
+              size="sm-icon"
               onClick={() => {
-                addCase({
-                  ...content,
-                  amount: 1,
-                });
+                updateAmount(amount !== 0 ? amount - 1 : 0);
               }}
             >
-              Add Case
+              <Minus />
             </Button>
-          ) : (
-            <div
-              className={twMerge(
-                "flex w-full items-center justify-between rounded-md border border-gray-b/50 bg-gray-secondary",
-                lightBg && "border-dark-secondary bg-dark-secondary",
-              )}
+            <input
+              type="number"
+              value={amount}
+              className="w-12 text-center text-white"
+              onChange={(e) => {
+                const newAmount = parseInt(e.target.value, 10);
+
+                if (newAmount < 0 || newAmount > 100) {
+                  return;
+                }
+
+                updateAmount(newAmount);
+              }}
+            />
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={() => {
+                updateAmount(amount + 1);
+              }}
             >
-              <Button
-                variant="ghost"
-                size="sm-icon"
-                onClick={() => {
-                  updateAmount(amount !== 0 ? amount - 1 : 0);
-                }}
-              >
-                <Minus />
-              </Button>
-              <input
-                type="number"
-                value={amount}
-                className="w-12 text-center text-white"
-                onChange={(e) => {
-                  const newAmount = parseInt(e.target.value, 10);
-
-                  if (newAmount < 0 || newAmount > 100) {
-                    return;
-                  }
-
-                  updateAmount(newAmount);
-                }}
-              />
-              <Button
-                variant="ghost"
-                size="sm-icon"
-                onClick={() => {
-                  updateAmount(amount + 1);
-                }}
-              >
-                <Plus />
-              </Button>
-            </div>
-          )}
-        </div>
-      )}
+              <Plus />
+            </Button>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
 interface ICreationCaseProps {
   content: ICase;
-  onClick?: () => void;
   lightBg?: boolean;
+  haveAmount?: boolean;
 }
 
 export { CreationCase };

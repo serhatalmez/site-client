@@ -1,3 +1,4 @@
+import type { IProvablyFair } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
 import type { ERouletteColors } from "@/contexts/RouletteContext/types";
 import type { IBet } from "@/features/roulette/types";
@@ -9,4 +10,17 @@ const placeBet = async (amount: number, color: ERouletteColors) => {
   ).data;
 };
 
-export { placeBet };
+interface IGetRouletteHistory {
+  rounds: IProvablyFair[];
+  total: number;
+}
+
+const getRouletteHistory = async (page: number, pageSize: number) => {
+  return (
+    await api.get<APIResponse<IGetRouletteHistory>>("roulette/history", {
+      params: { page, pageSize },
+    })
+  ).data;
+};
+
+export { getRouletteHistory, placeBet };

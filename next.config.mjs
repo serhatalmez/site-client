@@ -29,7 +29,8 @@ const nextConfig = {
       "community.cloudflare.steamstatic.com",
       "steamcdn-a.akamaihd.net",
     ],
-    loader: "default",
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
     remotePatterns: [
       {
         protocol: "https",

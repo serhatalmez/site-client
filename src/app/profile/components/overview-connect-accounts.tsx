@@ -4,42 +4,55 @@ import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import type { IUser } from "@/features/user/types";
 
-const accounts = [
-  {
-    type: "Steam",
-    icon: Icons.Steam,
-    color: "#171a21",
-    secondaryColor: "#ffffff",
-    connected: false,
-  },
-  {
-    type: "Discord",
-    icon: Icons.Discord,
-    color: "#7289DA",
-    secondaryColor: "#7289DA",
-    connected: true,
-  },
-  {
-    type: "Twitter",
-    icon: Icons.Twitter,
-    color: "#000000",
-    secondaryColor: "#ffffff",
-    connected: false,
-  },
-];
+interface OverviewConnectAccountsProps {
+  me: IUser;
+}
 
-const overviewConnectAccounts = () => {
+const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
+  me,
+}) => {
+  const accounts = [
+    {
+      type: "Steam",
+      icon: Icons.Steam,
+      color: "#171a21",
+      secondaryColor: "#ffffff",
+      connected: true,
+      isActive: true,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+    },
+    {
+      type: "Discord",
+      icon: Icons.Discord,
+      color: "#7289DA",
+      secondaryColor: "#7289DA",
+      connected: Boolean(me.discordId),
+      isActive: true,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/discord`,
+    },
+    {
+      type: "Twitter",
+      icon: Icons.Twitter,
+      color: "#000000",
+      secondaryColor: "#ffffff",
+      connected: Boolean(me.twitterId),
+      isActive: false,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/twitter`,
+    },
+  ];
+
   return (
-    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-4">
+    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-gray-main p-4">
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center justify-center gap-3">
           <span className="font-medium">Connect Accounts</span>
         </div>
       </div>
-      <div className="h-px w-full bg-gray-b" />
+      <div className="bg-gray-17 h-px w-full" />
       <div className="flex w-full flex-col items-center justify-center gap-4">
-        <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid w-full grid-cols-3 gap-4">
           {accounts.map((account) => (
             <div
               className={twMerge(
@@ -70,7 +83,10 @@ const overviewConnectAccounts = () => {
                 style={{
                   backgroundColor: `${account.color}70`,
                 }}
-                disabled={account.connected}
+                onClick={() => {
+                  window.open(account.url, "_self")?.focus();
+                }}
+                disabled={account.connected || !account.isActive}
               >
                 {account.connected ? "Connected" : "Connect"}
               </Button>
@@ -82,4 +98,4 @@ const overviewConnectAccounts = () => {
   );
 };
 
-export default overviewConnectAccounts;
+export default OverviewConnectAccounts;

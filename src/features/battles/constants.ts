@@ -19,6 +19,7 @@ enum EBattleMode {
   "NORMAL" = "NORMAL",
   "CURSED" = "CURSED",
   "GROUP" = "GROUP",
+  "TERMINAL" = "TERMINAL",
 }
 
 const BattlePlayerIsOnTop: Record<
@@ -93,12 +94,14 @@ const BattleModeTexts = {
   [EBattleMode.NORMAL]: "Normal",
   [EBattleMode.CURSED]: "Cursed",
   [EBattleMode.GROUP]: "Group",
+  [EBattleMode.TERMINAL]: "Terminal",
 };
 
 const BattleModeIcons = {
   [EBattleMode.NORMAL]: Icons.BattleNormal,
   [EBattleMode.CURSED]: Icons.BattleCursed,
   [EBattleMode.GROUP]: Icons.BattleGroup,
+  [EBattleMode.TERMINAL]: Icons.Warning,
 };
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {

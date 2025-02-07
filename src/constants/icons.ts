@@ -1,3 +1,6 @@
+import { InfoIcon } from "lucide-react";
+
+import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
 import arrow_down from "../assets/icons/arrow_down.svg";
@@ -30,16 +33,20 @@ import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
-import info from "../assets/icons/info.svg";
+import handshake from "../assets/icons/handshake.svg";
+import high_risk from "../assets/icons/high_risk.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
 import link from "../assets/icons/link_white.svg";
 import lock from "../assets/icons/lock.svg";
-import logo_gradient from "../assets/icons/logo_gradient.svg";
+import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
+import low_risk from "../assets/icons/low_risk.svg";
+import medium_risk from "../assets/icons/medium_risk.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
+import plays from "../assets/icons/plays.svg";
 import plinko from "../assets/icons/plinko.svg";
 import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
@@ -60,19 +67,33 @@ import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import twitter from "../assets/icons/twitter.svg";
+import two_factor from "../assets/icons/two_factor.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
+import user_safety from "../assets/icons/user-safety.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
+import verification from "../assets/icons/verification.svg";
+import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import wagered from "../assets/icons/wagered.svg";
+import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
+  Plays: plays,
+  Verification: verification,
+  UserSafety: user_safety,
+  LowRisk: low_risk,
+  MediumRisk: medium_risk,
+  HighRisk: high_risk,
   CoinsDollar: coinsdollar,
+  TwoFactor: two_factor,
+  VerifyTwoFactor: verify_two_factor,
   TicketYellow: ticketYellow,
   Unlocked: unlocked,
   SantaHat: santa_hat,
+  Handshake: handshake,
   ArrowDownCircle: arrow_down_circle,
   ArrowUpCircle: arrow_up_circle,
   Lock: lock,
@@ -96,8 +117,8 @@ const Icons = {
   Share: share,
   ArrowDown: arrow_down,
   Search: search,
-  Info: info,
-  LogoGradient: logo_gradient,
+  Info: InfoIcon,
+  Logo: logo,
   BattleNormal: battle_normal,
   BattleCursed: battle_cursed,
   BattleGroup: battle_group,
@@ -139,6 +160,8 @@ const Icons = {
   Twitter: twitter,
   Steam: steam,
   Discord: discord,
+  AffiliateRedeem: affiliate_redeem,
+  Warning: warning,
 };
 
 export { Icons };

@@ -1,13 +1,15 @@
-import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 
+import Spinner from "@/app/battles/[id]/components/spinner";
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
-import { Button } from "@/components/ui/button";
-import type { ICaseSkin, RakeCase } from "@/features/battles/types";
+import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
+import type { ICase, ICaseSkin, RakeCase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { getPriceColor } from "@/utils/price-to-color";
+import { getPriceColorKey } from "@/utils/price-to-color";
+
+import { Button } from "../ui/button";
 
 const ASSETS = {
   RAKEBACK_CASE: "https://cdn.csgold.bet/assets/v2/rewards/rakecase.png",
@@ -24,8 +26,8 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
     ticketStart,
     ticketEnd,
     price: Number(item.price),
-    name: String(item.name).toUpperCase(),
-    imageUrl: `https://cdn.csgold.bet/assets/img/rewards/COINS/${item.id}.webp`,
+    name: String(item.name),
+    imageUrl: item.imageUrl,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
     color: item.color,
@@ -34,9 +36,16 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
 
 const InspectRewardCard = () => {
   const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
+  const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
+
+  const [drops, setDrops] = useState<ICaseSkin[]>([]);
+  const [isRedeeming, setIsRedeeming] = useState(false);
 
   if (!data?.response?.data) return null;
-
+  const timeRemaining = Math.max(
+    0,
+    Math.floor((data.response.data.timer - Date.now()) / 1000),
+  );
   const getCaseImage = () => {
     const rankData = data?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
@@ -45,71 +54,107 @@ const InspectRewardCard = () => {
   const getItems = () => {
     const responseData = data.response.data;
 
-    if (data.rank && responseData.items) {
-      const items = responseData.items;
-      items.forEach((item: ICaseSkin) => {
-        if (item && item.price !== null) {
-          item.color = getPriceColor(item.price, items);
-        }
-      });
-      return items.filter((item: { id: null }) => item && item.id !== null);
-    }
-
     const rakeCase = responseData.rakeCase;
     if (rakeCase?.items) {
       rakeCase.items.forEach((item: { color: string; price: number }) => {
-        item.color = getPriceColor(item.price, rakeCase.items);
+        item.color =
+          getPriceColorKey(item.price, rakeCase.items) || "LIGHT_GRAY";
       });
       return rakeCase.items.map(formatRakeItem);
     }
-
     return [];
+  };
+
+  const formatCaseData = (): ICase => {
+    const items = getItems();
+    return {
+      id: data.response.data.id || 0,
+      name: data.rank || "Rakeback Case",
+      price: data.price,
+      skins: items,
+      imageUrl: getCaseImage(),
+      tags: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+  };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const formatWinningItem = (item: any): ICaseSkin => {
+    const ticketStart = Number(item.ticketStart);
+    const ticketEnd = Number(item.ticketEnd);
+
+    return {
+      id: Number(item.id),
+      ticketStart,
+      ticketEnd,
+      price: Number(item.price),
+      name: String(item.name).toUpperCase(),
+      imageUrl: item.imageUrl,
+      odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
+      rarity: "rare",
+      color: item.color || "LIGHT_GRAY",
+    };
+  };
+
+  const handleRedeem = async () => {
+    if (isRedeeming) return;
+
+    try {
+      setIsRedeeming(true);
+      setDrops([]);
+
+      const response = data.rank
+        ? await redeemRankCaseForUser(data.response.data.id)
+        : await redeemRakeCaseForUser();
+
+      if (response?.data) {
+        setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
+      }
+    } catch (error) {
+    } finally {
+      setIsRedeeming(false);
+    }
   };
 
   return (
     <Modal
-      className="md:h-[70vh] md:w-full md:max-w-xl"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
+      className={"size-full md:max-h-[850px] md:max-w-[1000px]"}
     >
-      <div className="relative flex h-full flex-col">
-        <div className="relative flex h-40 w-full shrink-0 items-center justify-center overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
-          <div className="pointer-events-none absolute -left-8 top-0 size-[182%] bg-[url('https://cdn.csgold.bet/assets/img/rewards/rewards-background.png')] bg-cover bg-top bg-no-repeat opacity-10" />
-
-          <div className="z-20 flex flex-col items-center justify-center space-y-4">
-            <h2 className="text-2xl font-bold text-white">
-              {data?.rank
-                ? data.rank.charAt(0).toUpperCase() + data.rank.slice(1)
-                : "Rakeback Case"}
-            </h2>
-            <Image
-              src={getCaseImage()}
-              alt="Case"
-              width={160}
-              height={120}
-              priority
-            />
-          </div>
+      <div className="relative flex size-full flex-col gap-4 ">
+        <div className="flex w-full rounded bg-dark-secondary p-2 shadow-dark-secondary-box">
+          <Spinner
+            type="SOLO"
+            caseData={formatCaseData()}
+            isVertical={false}
+            drops={drops}
+          />
         </div>
-
-        <span className="block shrink-0 pt-2 text-center text-gray-300">
+        {!data.inspecting && (
+          <Button
+            size={"sm"}
+            disabled={timeRemaining > 0}
+            onClick={() => handleRedeem()}
+          >
+            {timeRemaining > 0
+              ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m ${timeRemaining % 60}s`
+              : data.rank
+                ? "Redeem"
+                : "Redeem"}
+          </Button>
+        )}
+        <span className="z-10 block shrink-0 text-center text-foreground text-sm mt-4">
           You have a chance at unboxing one of the items listed below
         </span>
-
-        <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4 overflow-y-auto p-4">
+        <div className="z-10 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3">
           {getItems().map((item: ICaseSkin, index: number) => (
-            <ItemCard key={`${item?.id}-${index}`} item={item} />
+            <ItemCard key={index} item={item} color={item.color} />
           ))}
         </div>
       </div>
-      <Button
-        onClick={closeModal}
-        className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full bg-zinc-900 text-white hover:bg-zinc-800"
-      >
-        &times;
-      </Button>
     </Modal>
   );
 };

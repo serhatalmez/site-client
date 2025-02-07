@@ -18,11 +18,12 @@ const createPayoutTexture = (
   }
 
   ctx.beginPath();
-  ctx.roundRect(0, 0, width, height, 2);
-  ctx.stroke();
+  ctx.roundRect(0, 0, width, height, 8);
 
   ctx.fillStyle = backgroundColor;
-  ctx.fillRect(0, 0, width, height);
+  ctx.fill();
+
+  ctx.stroke();
 
   ctx.fillStyle = textColor;
   ctx.font = `bold ${(width / text.length) * 1.5}px ${fontFamily}`;

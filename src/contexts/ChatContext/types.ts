@@ -4,7 +4,6 @@ interface IChatContextProps {
   messages: IChatMessage[];
   currentRoom: EChatRoom;
   inputContent: string;
-  onlineCount: number;
   setCurrentRoom: (room: EChatRoom) => void;
   setInputContent: (content: string) => void;
   onSendMessage: (message: string) => void;

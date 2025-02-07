@@ -27,10 +27,14 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       fontFamily: montserrat.style.fontFamily,
       isMobile: false,
       isTwoFactorEnabled: false,
+      serverInfo: null,
       tabsState: {
         chat: true,
         sidebar: true,
         plinkoHistory: false,
+      },
+      onlines: {
+        chat: 0,
       },
       serverTime: {
         serverTime: 0,
@@ -45,6 +49,9 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       setVolume: (volume: number) => {
         soundManager.setGlobalVolume(volume);
         set({ volume });
+      },
+      setOnlines: ({ chat }: AppStore["onlines"]) => {
+        set({ onlines: { chat } });
       },
       playSound: (sound) => {
         soundManager.play(sound);
@@ -67,6 +74,9 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       selfBan: async (duration: number) => {
         const response = await selfBan(duration);
         return response.data;
+      },
+      setServerInfo(serverInfo) {
+        set({ serverInfo });
       },
     }),
     {

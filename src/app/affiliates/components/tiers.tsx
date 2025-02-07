@@ -2,7 +2,7 @@ import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
-import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
+import { useAffiliatesStore } from "@/features/affiliates/store";
 import { commafy } from "@/utils/commafy";
 
 const TierList = [
@@ -51,7 +51,7 @@ const TierList = [
 ];
 
 const Tiers = () => {
-  const { affiliate } = useAffiliatesContext();
+  const { affiliate } = useAffiliatesStore();
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">

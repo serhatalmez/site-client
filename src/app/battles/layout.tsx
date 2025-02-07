@@ -1,16 +1,13 @@
 "use client";
 
-import { CaseBattlesInfoModal } from "@/components/modals/battle-info-card";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      <CaseBattlesInfoModal />
-      {children}
-    </>
-  );
+  useSocketRoom("battles");
+
+  return <>{children}</>;
 }

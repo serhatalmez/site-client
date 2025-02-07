@@ -1,5 +1,6 @@
 import { api } from "@/config/api";
 import type {
+  CreatorLeaderboard,
   Leaderboard,
   LeaderboardRaffle,
   TicketInfo,
@@ -20,4 +21,17 @@ const getTicketInfo = async () => {
   return (await api.get<APIResponse<TicketInfo>>("/raffle/ticket-info")).data;
 };
 
-export { getLastRaffleBoard, getLeaderboard, getTicketInfo };
+const getCreatorLeaderboard = async () => {
+  return (
+    await api.get<APIResponse<CreatorLeaderboard>>(
+      "/affiliate/leaderboard/referrals",
+    )
+  ).data;
+};
+
+export {
+  getCreatorLeaderboard,
+  getLastRaffleBoard,
+  getLeaderboard,
+  getTicketInfo,
+};

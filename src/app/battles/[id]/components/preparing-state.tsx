@@ -1,4 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
+import { CheckCircle } from "lucide-react";
+import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -32,18 +34,21 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   if (!user) return null;
 
   return (
-    <div className="absolute z-20">
+    <div className="absolute z-20 flex items-center justify-center">
+      <div
+        className={twMerge(
+          "absolute size-32 rounded-full blur-2xl",
+          user.displayName ? "bg-green-500/30" : "bg-gold-main/30",
+        )}
+      />
+
       {user?.displayName ? (
-        <p className="text-xl text-green-500/80">Ready</p>
+        <div className="flex items-center gap-2 text-green-500">
+          <p className="text-lg">Ready</p>
+          <CheckCircle className="size-4" />
+        </div>
       ) : (
         <div className="flex flex-col items-center justify-center gap-4">
-          {!isSelf && (
-            <span className="flex items-center justify-center gap-2 font-semibold text-gold-main">
-              <Icons.Coin />
-              <span>{commafy(joinPrice)}</span>
-            </span>
-          )}
-
           <Button
             onClick={() => {
               if (!id) return;
@@ -54,11 +59,19 @@ const PreparingState: React.FC<PreparingStateProps> = ({
                 joinBattleMutaton.mutate({ id, seat: user.seat });
               }
             }}
-            className="w-32 font-semibold"
+            className="w-32"
+            size="sm"
             loading={loading}
           >
             {isSelf ? "Call Bot" : "Join"}
           </Button>
+
+          {isSelf && (
+            <span className="flex items-center justify-center gap-2 text-lg text-white">
+              <Icons.Coin className="size-5" />
+              <span>{commafy(joinPrice)}</span>
+            </span>
+          )}
         </div>
       )}
     </div>

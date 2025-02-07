@@ -1,34 +1,20 @@
-import { Icons } from "@/constants/icons";
+import type { EBattleMode } from "@/features/battles/constants";
+import { BattleModeIcons, BattleModeTexts } from "@/features/battles/constants";
 
 const BattleModeBadge = ({ mode }: BattleModeBadgeProps) => {
-  let icon;
-  let text;
-
-  switch (mode) {
-    case "NORMAL":
-      icon = <Icons.BattleNormal />;
-      text = "Normal";
-      break;
-    case "CURSED":
-      icon = <Icons.BattleCursed />;
-      text = "Cursed";
-      break;
-    case "GROUP":
-      icon = <Icons.BattleGroup />;
-      text = "Group";
-      break;
-  }
+  const Icon = BattleModeIcons[mode];
+  const text = BattleModeTexts[mode];
 
   return (
-    <div className="flex min-w-10 items-center justify-center gap-1 rounded-md bg-gray-secondary px-2 py-1 text-center text-sm font-thin text-foreground shadow-inner-sm">
-      {icon}
+    <div className="flex min-w-10 items-center justify-center gap-2 rounded bg-gray-secondary px-3 py-2 text-center text-foreground shadow-gray">
+      <Icon className="size-3" />
       <p className="text-sm">{text}</p>
     </div>
   );
 };
 
 interface BattleModeBadgeProps {
-  mode: string;
+  mode: EBattleMode;
 }
 
 export { BattleModeBadge };

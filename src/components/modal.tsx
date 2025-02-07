@@ -4,49 +4,34 @@ import { XIcon } from "lucide-react";
 import { memo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Button } from "@/components/ui/button";
-
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   onClickOutsideFunction?: () => void;
   disableXButton?: boolean;
   title?: string | React.ReactNode;
+  titleIcon?: React.ReactElement;
   children: React.ReactNode;
   className?: string;
   showHeader?: boolean;
+  layoutClassName?: string;
 }
 
 const overlayVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      duration: 0.2, // Faster overlay transition
-    },
-  },
-};
-
-const modalVariants = {
   hidden: {
     opacity: 0,
-    y: 15, // Reduced movement for better performance
+    backgroundColor: "rgba(0, 0, 0, 0)",
+    backdropFilter: "blur(0px)",
+    transition: {
+      duration: 0.15, // Faster overlay transition
+    },
   },
   visible: {
     opacity: 1,
-    y: 0,
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
+    backdropFilter: "blur(8px)",
     transition: {
-      type: "spring",
-      duration: 0.1,
-      stiffness: 200,
-      damping: 20,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: 15,
-    transition: {
-      duration: 0.1,
+      duration: 0.15, // Faster overlay transition
     },
   },
 };
@@ -54,21 +39,30 @@ const modalVariants = {
 const ModalHeader = memo(
   ({
     title,
+    titleIcon,
     disableXButton,
     onClose,
     onClickOutsideFunction,
   }: {
     title: string | React.ReactNode;
+    titleIcon?: React.ReactElement;
     disableXButton?: boolean;
     onClose: () => void;
     onClickOutsideFunction?: () => void;
   }) => (
-    <div className="flex items-center justify-between px-4 pt-4">
-      <span className="text-lg text-white">{title}</span>
+    <div className="mb-4 flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        {/* {titleIcon && (
+          <span className=" [&>*]:text-gold-main">{titleIcon}</span>
+        )} */}
+        <span className="text-xl font-semibold leading-none text-white">
+          {title}
+        </span>
+      </div>
+
       {!disableXButton && (
-        <Button
-          size="sm-icon"
-          variant="ghost"
+        <div
+          className="cursor-pointer text-foreground transition-colors hover:text-gold-main"
           onClick={() => {
             if (!onClickOutsideFunction) {
               onClose();
@@ -77,8 +71,8 @@ const ModalHeader = memo(
             }
           }}
         >
-          <XIcon className="size-6" />
-        </Button>
+          <XIcon className="size-5" />
+        </div>
       )}
     </div>
   ),
@@ -95,7 +89,9 @@ const Modal = memo(
     children,
     className,
     title,
+    titleIcon,
     showHeader = true,
+    layoutClassName,
   }: ModalProps) => {
     return (
       <AnimatePresence mode="wait">
@@ -107,30 +103,28 @@ const Modal = memo(
             open={isOpen}
           >
             <motion.div
-              className="flex min-h-screen items-center bg-black/60" // Removed backdrop-blur, increased opacity
+              className={twMerge(
+                "flex inset-0 min-h-screen items-center w-full",
+                layoutClassName,
+              )} // Removed backdrop-blur, increased opacity
               onClick={onClickOutsideFunction}
               initial="hidden"
               animate="visible"
               exit="hidden"
               variants={overlayVariants}
+              aria-hidden="true"
             >
               <Dialog.Panel
-                as={motion.div}
                 className={twMerge(
-                  "!max-w-screen relative m-auto h-screen w-screen overflow-hidden border border-gray-secondary bg-dark-secondary md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
-                  title === "Select your cases" && "md:max-w-[1000px]",
+                  "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-gray-main bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
                   className,
                 )}
-                variants={modalVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                layoutId="modal" // Added layoutId for smoother transitions
               >
                 <div className="flex size-full flex-col">
                   {showHeader && title && (
                     <ModalHeader
                       title={title}
+                      titleIcon={titleIcon}
                       disableXButton={disableXButton}
                       onClose={onClose}
                       onClickOutsideFunction={onClickOutsideFunction}

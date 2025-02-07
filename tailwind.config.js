@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+
 module.exports = {
   darkMode: true,
   content: ["./src/**/*.{html,js,jsx,ts,tsx}"],
@@ -79,7 +80,9 @@ module.exports = {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+
       boxShadow: {
+        avatar: "0px 0px 10px 0px rgba(0, 0, 0, 0.1) inset",
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
           "inset 0px 1.5px 0px 0px #272C3A, inset 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28 !important",
@@ -87,17 +90,22 @@ module.exports = {
           "0px 5px 7.4px -2px rgba(0, 0, 0, 0.1), inset 0px 1.5px 0px #191B24",
         sidebarbox: "5px 0px 10px 0px rgba(0, 0, 0, 0.1) !important",
         chat: "-5px 0px 10px 0px rgba(0, 0, 0, 0.1)",
-        inner: "inset 0 qx 2px 5.9px 0px #00000080",
+        inner: "inset 0px 2px 5.9px 0px #00000080",
         "bet-inner": "inset 0px 5px 7.4px -2px #0000001A",
         gray: "0px 1.5px 0px 0px #272C3A inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
+        "gray-main":
+          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         "gray-reverse":
           "0px -1.5px 0px 0px #272C3A inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #1B1E28",
+        "dark-secondary-box":
+          "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         gold: "0px 1.5px 0px 0px #FFDA63 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #E4A50C",
         "gold-reverse":
           "0px -1.5px 0px 0px #FFDA63 inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #E4A50C",
-        deposit:
-          "inset 0px 2px 0px 0px #51D600, 0px 2px 6px 0px rgba(0, 0, 0, 0.1)",
-        "deposit-reverse": "inset 0px -2px 0px 0px #51D600",
+        "deposit-button":
+          "0px 1.5px 0px 0px #9DEB6D inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #51D600",
+        "deposit-reverse":
+          "0px -1.5px 0px 0px #9DEB6D inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #51D600",
         crate: "0px 1px 4px 0px rgba(0, 0, 0, 0.15)",
         "dark-card": "0px 5px 0px 0px #14181F, 0px 10px 8.7px 0px #00000040",
         "white-card": "0px 5px 0px 0px #A3A3A3, 0px 10px 8.7px 0px #00000040",
@@ -117,6 +125,10 @@ module.exports = {
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
         "profile-banner":
           'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
+        "maintenance-artwork":
+          'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
+        "maintenance-bg":
+          'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
         "main-gradient":
           "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
@@ -142,6 +154,8 @@ module.exports = {
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, #13141b 100%)",
         indicator:
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
+        "qr-secret":
+          "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",
@@ -151,6 +165,7 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
         "border-spin": "border-spin 1s  ease-out forwards",
         "border-spin-reverse": "border-spin-reverse 1s ease-out forwards",
+        "coinflip-hit": "coinflip-hit 0.3s ease-out forwards",
       },
       keyframes: {
         "play-sprite": {
@@ -203,12 +218,26 @@ module.exports = {
             opacity: 1,
           },
         },
+        "coinflip-hit": {
+          "0%": {
+            transform: "scale(1)",
+          },
+          "50%": {
+            transform: "scale(0.9)",
+          },
+
+          "100%": {
+            transform: "scale(1)",
+          },
+        },
       },
       gridTemplateColumns: {
-        drops: "repeat(auto-fill, minmax(calc(230px), 1fr))",
-        "battle-cases": "repeat(auto-fill, minmax(11rem, 1fr))",
-        "case-items": "repeat(auto-fill, minmax(14rem, 1fr))",
-        "cases-page": "repeat(auto-fill, minmax(14rem, 1fr))",
+        drops: "repeat(auto-fill, minmax(calc(120px), 1fr))",
+        "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
+        "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
+        "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
+        "item-cards-horizontal": "repeat(auto-fill, minmax(8rem, 1fr))",
+        "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",
@@ -218,6 +247,9 @@ module.exports = {
         blue: "#4060FF",
         orange: "#FF730F",
         gray: "#BFBFBF",
+      },
+      fontFamily: {
+        "bebas-neue": "var(--font-bebas-neue)",
       },
     },
   },

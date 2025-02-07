@@ -3,6 +3,7 @@
 import "@/app/coinflip/coinflip.css";
 
 import Image from "next/image";
+import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetInput } from "@/components/bet-input";
@@ -14,13 +15,29 @@ import { ECoinflipSide } from "@/features/coinflip/constants";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+
+const gameAmountOptions = [1, 2, 3, 5, 10];
+
 const CoinflipCreate = () => {
   const { isSiteLoading } = useAppStore(
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
   const { isOpen, closeModal } = useModal(EModalType.COINFLIP_CREATE);
-  const { amount, setAmount, side, setSide, placeBet } = useCoinflipContext();
+  const { amount, setAmount, side, setSide, placeBet, setGamesAmount } =
+    useCoinflipContext();
+  const { serverInfo } = useAppStore();
+  useEffect(() => {
+    setGamesAmount(1);
+  }, [isOpen, setGamesAmount]);
+  // const [games, setGames] = useState<number>(0);
 
   return (
     <Modal
@@ -29,60 +46,82 @@ const CoinflipCreate = () => {
       title={
         <div className="text-lg font-bold text-white">Create Coinflip</div>
       }
-      className="size-full !max-w-[540px] !p-3"
+      className="size-full !max-w-lg bg-gray-main"
     >
-      <div className="w-full">
-        <div className="mb-3 h-px w-full bg-gradient-to-r from-gray-light to-transparent"></div>
+      <div className="flex flex-col gap-3">
+        <div className="flex w-full items-center justify-between gap-3">
+          <div
+            className={`flex h-32 w-full cursor-pointer items-center justify-center rounded p-1 ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : "bg-dark-secondary shadow-dark-secondary-box"}  relative overflow-hidden `}
+            onClick={() => setSide(ECoinflipSide.YELLOW)}
+          >
+            <Image
+              src="https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png"
+              width={68.54}
+              height={68.54}
+              alt="Side"
+              className="rounded-full"
+            />
+            {side === ECoinflipSide.YELLOW && (
+              <div className="absolute inset-x-0 bottom-0 h-3 bg-gold-main opacity-50 blur-xl"></div>
+            )}
+          </div>
 
-        <BetInput
-          type="inside-label"
-          disableExtraButtons={true}
-          betAmount={amount}
-          onBetAmountChange={setAmount}
-          className="w-full justify-between"
-          inputClassName="w-3/4"
-        />
-      </div>
-      <div className="mt-3 flex h-[141px] w-full justify-between rounded-xl border border-gray-secondary bg-dark-secondary p-3">
-        <div
-          className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : ""} bg-gradient-to-b from-dark-main to-dark-secondary`}
-          onClick={() => setSide(ECoinflipSide.YELLOW)}
-        >
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/coinflip/gold_320.png"
-            width={68.54}
-            height={68.54}
-            alt="Side"
-            className="rounded-full"
+          <div
+            onClick={() => setSide(ECoinflipSide.WHITE)}
+            className={`flex h-32 w-full cursor-pointer items-center justify-center overflow-hidden rounded p-1 ${side === ECoinflipSide.WHITE ? "border border-white " : "bg-dark-secondary shadow-dark-secondary-box"} relative`}
+          >
+            <Image
+              src="https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"
+              width={68.54}
+              height={68.54}
+              alt="Side"
+              className="rounded-full "
+            />
+            {side === ECoinflipSide.WHITE && (
+              <div className="absolute inset-x-0 bottom-0 h-3 bg-white opacity-50 blur-xl"></div>
+            )}
+          </div>
+        </div>
+
+        <div className="flex w-full items-center gap-3">
+          {/* <div className="w-full h-px mb-3 bg-gradient-to-r from-gray-light to-transparent"></div> */}
+
+          <BetInput
+            type="inside-label"
+            disableExtraButtons={true}
+            betAmount={amount}
+            onBetAmountChange={setAmount}
+            className="w-full justify-between"
+            inputClassName="w-3/4"
+            maxAmount={serverInfo?.maxBet.COINFLIP.USER ?? 1000}
+            minAmount={serverInfo?.minBet.COINFLIP}
           />
         </div>
 
-        <div
-          onClick={() => setSide(ECoinflipSide.WHITE)}
-          className={`flex h-[117px] w-[223px] items-center justify-center rounded-lg ${side === ECoinflipSide.WHITE ? "border border-white" : ""} bg-gradient-to-b from-dark-main to-dark-secondary`}
-        >
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"
-            width={68.54}
-            height={68.54}
-            alt="Side"
-            className="rounded-full"
-          />
+        <div className="flex items-center gap-4">
+          <Select onValueChange={(value) => setGamesAmount(Number(value))}>
+            <SelectTrigger className="h-full w-1/4">
+              <SelectValue placeholder="1 Game" />
+            </SelectTrigger>
+            <SelectContent>
+              {gameAmountOptions.map((amount) => (
+                <SelectItem key={amount} value={amount.toString()}>
+                  {amount} {amount === 1 ? "Game" : "Games"}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button
+            // onClick={placeBet}
+            onClick={() => {
+              placeBet();
+              closeModal();
+            }}
+            className="w-3/4"
+          >
+            Create Coinflip
+          </Button>
         </div>
-      </div>
-
-      <div className="flex w-full justify-center align-middle">
-        <Button
-          // onClick={placeBet}
-          variant={isSiteLoading ? "skeleton" : "gold"}
-          onClick={() => {
-            placeBet();
-            closeModal();
-          }}
-          className="mt-4 w-full"
-        >
-          Create Coinflip
-        </Button>
       </div>
     </Modal>
   );

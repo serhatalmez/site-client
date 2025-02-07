@@ -1,10 +1,12 @@
+import { AnimatePresence, motion } from "framer-motion";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
+import { Loader } from "@/components/loader";
+import type { ICaseBattle } from "@/features/battles/types";
+
 interface GameOverlayProps {
-  eosBlockId: number | null;
-  currentRound: number;
-  isEnded: boolean;
+  battle: ICaseBattle;
 }
 
 interface OverlayContainerProps {
@@ -16,38 +18,46 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
   children,
   className,
 }) => (
-  <div
+  <motion.div
     className={twMerge(
-      "absolute z-50 flex size-full items-center justify-center rounded-md bg-dark-secondary/60 backdrop-blur-sm",
+      "absolute z-50 flex size-full items-center justify-center bg-dark-secondary/60 backdrop-blur-sm",
       className,
     )}
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 0.5, ease: "easeInOut" }}
   >
-    <div className="flex h-[80px] w-[172px] flex-col items-center justify-center rounded-md border border-gray-secondary bg-dark-secondary text-sm text-white/40">
+    <div className="flex flex-col items-center justify-center text-foreground">
       {children}
     </div>
-  </div>
+  </motion.div>
 );
 
-export const GameOverlay: React.FC<GameOverlayProps> = ({
-  eosBlockId,
-  currentRound,
-  isEnded,
-}) => {
-  if (eosBlockId !== null && currentRound === -1 && !isEnded) {
-    return (
-      <OverlayContainer>
-        <span>Awaiting EOS block:</span>
-        <span>{eosBlockId}</span>
-      </OverlayContainer>
-    );
-  }
+export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
+  return (
+    <AnimatePresence>
+      {battle.eosBlockId !== null && !battle.publicSeed && (
+        <OverlayContainer>
+          <Loader />
+          <span className="mt-4">Awaiting EOS block</span>
+          <span className="font-bold text-gold-main">{battle.eosBlockId}</span>
+        </OverlayContainer>
+      )}
 
-  // Show countdown state
-  // const showCountdown =
-  //   useRoundElapsedTime.timeUntilNextRound <=
-  //     useRoundElapsedTime.currentRoundDuration - 1000 &&
-  //   !isEnded &&
-  //   currentRound > 0;
+      {!battle.spin &&
+        battle.state === "PLAYING" &&
+        battle.eosBlockId &&
+        battle.publicSeed && (
+          <OverlayContainer>
+            <Loader />
+            <span className="mt-4 font-bold text-white">
+              Waiting next round
+            </span>
+          </OverlayContainer>
+        )}
+    </AnimatePresence>
+  );
 
   // if (showCountdown) {
   //   return (

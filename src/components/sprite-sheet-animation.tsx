@@ -10,6 +10,7 @@ interface SpriteSheetAnimationProps {
   isLooping: boolean;
   rows: number;
   columns: number;
+  pause?: boolean;
   onBlurChange?: (blurIntensity: number) => void;
 }
 
@@ -23,6 +24,7 @@ const SpriteSheetAnimation = ({
   isLooping = true,
   rows,
   columns,
+  pause = false,
   onBlurChange,
 }: SpriteSheetAnimationProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -77,7 +79,7 @@ const SpriteSheetAnimation = ({
         ctx.clearRect(0, 0, width, height);
 
         // Use crisp edges for pixel art, or remove for smooth scaling
-        ctx.imageSmoothingEnabled = false; // Comment this line for smooth scaling
+        ctx.imageSmoothingEnabled = true; // Comment this line for smooth scaling
 
         ctx.drawImage(
           image,
@@ -105,8 +107,13 @@ const SpriteSheetAnimation = ({
         if (currentFrame < totalFrames - 1) {
           currentFrame++;
         } else if (isLooping) {
-          currentFrame = 0;
+          currentFrame = 1;
         } else {
+          cancelAnimationFrame(animationFrameId.current!);
+          return;
+        }
+
+        if (pause) {
           cancelAnimationFrame(animationFrameId.current!);
           return;
         }

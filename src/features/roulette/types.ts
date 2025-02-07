@@ -2,6 +2,7 @@ import type { LevelInfo } from "@/types/level";
 
 interface IRouletteRoundResponse {
   timestamp: number;
+  startingAt: number;
   roundId: number;
   isFinished: boolean;
   last10Rolls: number[];
@@ -10,6 +11,7 @@ interface IRouletteRoundResponse {
   wobble: number;
   counts: Record<ERouletteColors, number>;
   bets: Record<ERouletteColors, Record<string, IRouletteBet>>;
+  eosBlockId: number;
 }
 
 interface IRoundPreparation {

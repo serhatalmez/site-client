@@ -11,8 +11,8 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { EModalType } from "@/contexts/ModalContext";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
 import type { ISearchUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
@@ -42,16 +42,10 @@ const ChatTipModal = () => {
     const response = await searchUser(query);
 
     if (response.success) {
-      const filteredResults = response.data.filter(
-        (user) => user.userId !== me?.id,
-      );
-      setSearchResults(filteredResults);
-    }
-    searchUser(query).then((response) => {
       const results = Array.isArray(response.data) ? response.data : [];
       const filteredResults = results.filter((user) => user.userId !== me?.id);
       setSearchResults(filteredResults);
-    });
+    }
   };
 
   const handleSelectUser = (user: ISearchUser) => {

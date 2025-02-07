@@ -13,6 +13,7 @@ import { Divider } from "./ui/divider";
 const BetInput = ({
   type,
   maxAmount = 1000,
+  minAmount = 0.01,
   disableExtraButtons = false,
   upgraderButtons = false,
   onlyClear = false,
@@ -20,17 +21,14 @@ const BetInput = ({
   onlyButtons = false,
   betAmount,
   onBetAmountChange,
-  // risk,
-  // onRiskChange,
   className = "",
   inputClassName = "",
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
-  const { me, isMobile, isSiteLoading } = useAppStore(
+
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      isMobile: state.isMobile,
-      isSiteLoading: state.isSiteLoading,
     })),
   );
 
@@ -42,7 +40,7 @@ const BetInput = ({
     const { value } = e.target;
     // maximum 2 decimal places
     const amount = parseFloat(value);
-    if (amount > maxAmount) {
+    if (amount > maxAmount || amount < minAmount) {
       setAmount(maxAmount);
     } else {
       setAmount(amount);
@@ -63,215 +61,228 @@ const BetInput = ({
   return (
     <div
       className={twMerge(
-        "flex justify-between rounded-md p-1 bg-gray-main !shadow-bet-inner border border-gray-b",
-        isSiteLoading && "min-h-[48px] !animate-pulse !bg-skeleton-gray",
+        "flex justify-between rounded-md p-2 bg-gray-main !shadow-bet-inner border border-gray-b",
         className && className,
       )}
     >
-      {!isSiteLoading && (
-        <>
-          {type !== "no-label" && (
-            <div className="flex w-full">
-              <div className="flex h-full items-center justify-center whitespace-nowrap rounded-md border border-gray-secondary bg-dark-secondary px-4 text-sm text-foreground">
-                {isMobile || type === "inside_label" ? "Play" : "Play Amount"}
-              </div>
-              <div className="flex w-full items-center gap-2 pl-4">
-                <Icons.Coin size="size-8" />
-                <input
-                  type="number"
-                  className={twMerge(
-                    "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
-                    inputClassName && inputClassName,
-                  )}
-                  onChange={handleInput}
-                  placeholder="10.00"
-                  value={betAmount > 0 ? betAmount : ""}
-                  ref={inputRef}
-                />
-              </div>
-            </div>
-          )}
-          <div className="flex gap-2">
-            {!disableExtraButtons && (
-              <div className="flex gap-2 max-md:hidden">
-                <Divider />
-                <Button variant="secondary" className="px-4" onClick={clear}>
-                  <span>Clear</span>
-                </Button>
-                <Divider size="one" />
-                {[0.1, 0.5, 1, 5, 10].map((amount) => (
-                  <Button
-                    className="w-12"
-                    key={amount.toString()}
-                    variant="secondary"
-                    onClick={() => {
-                      setAmount(
-                        (parseFloat((betAmount * 100).toFixed(2)) +
-                          amount * 100) /
-                          100,
-                      );
-                    }}
-                  >
-                    <span>+{amount}</span>
-                  </Button>
-                ))}
-              </div>
-            )}
-
-            {upgraderButtons ? (
-              <>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setAmount(halfAmount);
-                  }}
-                  className="w-12"
-                >
-                  1/2
-                </Button>
-                <Button
-                  className="w-12"
-                  onClick={() => {
-                    setAmount(betAmount * 2);
-                  }}
-                >
-                  <span>x2</span>
-                </Button>
-                <Button
-                  className="w-12"
-                  onClick={() => {
-                    setAmount(Math.min(balance, maxAmount));
-                    setTicker(ticker + 1);
-                  }}
-                >
-                  <span>Max</span>
-                </Button>
-              </>
-            ) : onlyClear ? (
-              <div className="plinko-bet-options">
-                <Button variant="secondary">
-                  <span>Clear</span>
-                </Button>
-              </div>
-            ) : plinkoButtons ? (
-              <div className="plinko-bet-options">
-                <Button variant="secondary" onClick={clear}>
-                  <span>Clear</span>
-                </Button>
-                <div className="splitter" />
-                {[1, 10].map((amount) => (
-                  <Button
-                    key={amount.toString()}
-                    variant="secondary"
-                    onClick={() => {
-                      setAmount(parseFloat(betAmount.toFixed(2)) + amount);
-                    }}
-                  >
-                    <span>+{amount}</span>
-                  </Button>
-                ))}
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setAmount(halfAmount);
-                  }}
-                >
-                  1/2
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setAmount(betAmount * 2);
-                  }}
-                >
-                  <span>xx2</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setAmount(Math.min(balance, maxAmount));
-                    setTicker(ticker + 1);
-                  }}
-                >
-                  <span>Max</span>
-                </Button>
-              </div>
-            ) : onlyButtons ? (
-              <div className="plinko-bet-options">
-                {[1, 10].map((amount) => (
-                  <Button
-                    key={amount.toString()}
-                    onClick={() => {
-                      setAmount(parseFloat(betAmount.toFixed(2)) + amount);
-                    }}
-                  >
-                    <span>+{amount}</span>
-                  </Button>
-                ))}
-                <Button
-                  variant="secondary"
-                  className="w-12"
-                  onClick={() => {
-                    setAmount(betAmount / 2);
-                  }}
-                >
-                  <span>1/2</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  className="w-12"
-                  onClick={() => {
-                    setAmount(betAmount * 2);
-                  }}
-                >
-                  <span>x2</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  className="w-12"
-                  onClick={() => {
-                    setAmount(Math.min(balance, maxAmount));
-                    setTicker(ticker + 1);
-                  }}
-                >
-                  <span>Max</span>
-                </Button>
-              </div>
-            ) : (
-              <>
-                <Button
-                  variant="secondary"
-                  className="w-12 max-md:w-8 max-md:px-0"
-                  onClick={() => {
-                    setAmount(betAmount / 2);
-                  }}
-                >
-                  <span>1/2</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  className="w-12 max-md:w-8 max-md:px-0"
-                  onClick={() => {
-                    setAmount(betAmount * 2);
-                  }}
-                >
-                  <span>x2</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  className="w-12 max-md:w-9 max-md:px-0"
-                  onClick={() => {
-                    setAmount(Math.min(balance, maxAmount));
-                    setTicker(ticker + 1);
-                  }}
-                >
-                  <span>Max</span>
-                </Button>
-              </>
-            )}
+      {(type !== "no-label" && (
+        <div className="flex w-full">
+          <div className="flex items-center whitespace-nowrap pl-4 pr-6 text-sm text-foreground">
+            Play Amount
           </div>
-        </>
+          <Divider size="one-md" />
+          <div className="flex w-full items-center gap-2 pl-4">
+            <Icons.Coin size="size-8" />
+            <input
+              type="number"
+              className={twMerge(
+                "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
+                inputClassName && inputClassName,
+              )}
+              onChange={handleInput}
+              placeholder="10.00"
+              value={betAmount > 0 ? betAmount : ""}
+              ref={inputRef}
+            />
+          </div>
+        </div>
+      )) || (
+        <div className="flex w-full items-center gap-2 pl-4">
+          <Icons.Coin size="size-8" />
+          <input
+            type="number"
+            className={twMerge(
+              "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
+              inputClassName && inputClassName,
+            )}
+            onChange={handleInput}
+            placeholder="10.00"
+            value={betAmount > 0 ? betAmount : ""}
+            ref={inputRef}
+          />
+        </div>
       )}
+      <div className="flex items-center gap-2 max-md:pr-px">
+        {!disableExtraButtons && (
+          <div className="flex gap-2 max-md:hidden">
+            <Button variant="secondary" className="h-9 px-8" onClick={clear}>
+              <span>Clear</span>
+            </Button>
+
+            {[0.1, 0.5, 1, 5, 10].map((amount) => (
+              <Button
+                className="h-9 w-12"
+                key={amount.toString()}
+                variant="secondary"
+                onClick={() => {
+                  setAmount(
+                    (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
+                      100,
+                  );
+                }}
+              >
+                <span>+{amount}</span>
+              </Button>
+            ))}
+          </div>
+        )}
+
+        {upgraderButtons ? (
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setAmount(halfAmount);
+              }}
+              className="h-9 w-12"
+            >
+              1/2
+            </Button>
+            <Button
+              className="h-9 w-12"
+              onClick={() => {
+                setAmount(betAmount * 2);
+              }}
+            >
+              <span>x2</span>
+            </Button>
+            <Button
+              className="h-9 w-12"
+              onClick={() => {
+                setAmount(Math.min(balance, maxAmount));
+                setTicker(ticker + 1);
+              }}
+            >
+              <span>Max</span>
+            </Button>
+          </>
+        ) : onlyClear ? (
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" className="h-9 px-8">
+              <span>Clear</span>
+            </Button>
+          </div>
+        ) : plinkoButtons ? (
+          <div className="flex items-center gap-2">
+            <Button variant="secondary" onClick={clear}>
+              <span>Clear</span>
+            </Button>
+            {[1, 10].map((amount) => (
+              <Button
+                key={amount.toString()}
+                className="h-9"
+                variant="secondary"
+                onClick={() => {
+                  setAmount(parseFloat(betAmount.toFixed(2)) + amount);
+                }}
+              >
+                <span>+{amount}</span>
+              </Button>
+            ))}
+            <Button
+              variant="secondary"
+              className="h-9"
+              onClick={() => {
+                setAmount(halfAmount);
+              }}
+            >
+              1/2
+            </Button>
+            <Button
+              className="h-9"
+              variant="secondary"
+              onClick={() => {
+                setAmount(betAmount * 2);
+              }}
+            >
+              <span>xx2</span>
+            </Button>
+            <Button
+              className="h-9"
+              variant="secondary"
+              onClick={() => {
+                setAmount(Math.min(balance, maxAmount));
+                setTicker(ticker + 1);
+              }}
+            >
+              <span>Max</span>
+            </Button>
+          </div>
+        ) : onlyButtons ? (
+          <div className="plinko-bet-options">
+            {[1, 10].map((amount) => (
+              <Button
+                key={amount.toString()}
+                className="h-9"
+                onClick={() => {
+                  setAmount(parseFloat(betAmount.toFixed(2)) + amount);
+                }}
+              >
+                <span>+{amount}</span>
+              </Button>
+            ))}
+            <Button
+              variant="secondary"
+              className="h-9 w-12"
+              onClick={() => {
+                setAmount(betAmount / 2);
+              }}
+            >
+              <span>1/2</span>
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-9 w-12"
+              onClick={() => {
+                setAmount(betAmount * 2);
+              }}
+            >
+              <span>x2</span>
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-9 w-12"
+              onClick={() => {
+                setAmount(Math.min(balance, maxAmount));
+                setTicker(ticker + 1);
+              }}
+            >
+              <span>Max</span>
+            </Button>
+          </div>
+        ) : (
+          <>
+            <Button
+              variant="secondary"
+              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              onClick={() => {
+                setAmount(betAmount / 2);
+              }}
+            >
+              <span>1/2</span>
+            </Button>
+            <Button
+              variant="secondary"
+              className="h-9 w-12 max-md:w-10 max-md:px-0"
+              onClick={() => {
+                setAmount(betAmount * 2);
+              }}
+            >
+              <span>x2</span>
+            </Button>
+            {/* <Button
+              variant="secondary"
+              className="h-9 w-12 max-md:w-12 max-md:px-0"
+              onClick={() => {
+                setAmount(Math.min(balance, maxAmount));
+                setTicker(ticker + 1);
+              }}
+            >
+              <span>Max</span>
+            </Button> */}
+          </>
+        )}
+      </div>
     </div>
   );
 };
@@ -284,6 +295,7 @@ interface BetInputProps {
   plinkoButtons?: boolean;
   onlyButtons?: boolean;
   maxAmount?: number;
+  minAmount?: number;
   betAmount: number;
   onBetAmountChange: (amount: number) => void;
   risk?: "low" | "medium" | "high";

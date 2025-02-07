@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -8,25 +9,64 @@ import { Button } from "@/components/ui/button";
 import { Divider } from "@/components/ui/divider";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { useAffiliatesContext } from "@/contexts/AffiliatesContext";
+import {
+  changeAffiliateCode as changeAffiliateCodeDomain,
+  claimAffiliate as claimAffiliateDomain,
+} from "@/features/affiliates/domain";
+import { useAffiliatesStore } from "@/features/affiliates/store";
 import { useAppStore } from "@/features/app/store";
 
 const Overview = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const { affiliate, claimAffiliate, changeAffiliateCode, setStart, setEnd } =
-    useAffiliatesContext();
+  const { affiliate } = useAffiliatesStore(useShallow((state) => state));
+
   const [setCode, setSetCode] = useState("");
   const [selectedTab, setSelectedTab] = useState("all_time");
   useEffect(() => {
     setSetCode(affiliate?.code || "");
   }, [affiliate]);
 
-  const onSubmit = () => {
-    changeAffiliateCode(setCode);
+  const changeAffiliateCode = async (code: string) => {
+    const res = await changeAffiliateCodeDomain(code);
+
+    useAffiliatesStore.setState({
+      affiliate: res.data,
+    });
+
+    if (res.success) {
+      toast.success(`Affiliate code changed to ${code} successfully!`);
+    }
+  };
+
+  const claimAffiliate = async () => {
+    const res = await claimAffiliateDomain();
+
+    useAffiliatesStore.setState({
+      affiliate: res.data,
+    });
   };
 
   const getFormattedDate = (date: Date) => {
     return date.toISOString().split("T")[0];
+  };
+
+  const setStart = (date: string) => {
+    useAffiliatesStore.setState({
+      start: date,
+    });
+  };
+
+  const setEnd = (date: string) => {
+    useAffiliatesStore.setState({
+      end: date,
+    });
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(
+      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
+    );
+    toast.success("Copied to clipboard!");
   };
 
   return (
@@ -70,7 +110,7 @@ const Overview = () => {
               <Button
                 size={"sm"}
                 className="mr-1 h-8 w-24 rounded px-4"
-                onClick={onSubmit}
+                onClick={() => changeAffiliateCode(setCode)}
               >
                 Set Code
               </Button>
@@ -91,11 +131,7 @@ const Overview = () => {
                 <Button
                   size={"sm"}
                   className="mr-1 h-8 w-24 rounded px-4"
-                  onClick={() =>
-                    navigator.clipboard.writeText(
-                      `csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
-                    )
-                  }
+                  onClick={() => handleCopy()}
                 >
                   Copy
                 </Button>

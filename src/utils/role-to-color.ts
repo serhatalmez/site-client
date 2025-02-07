@@ -15,4 +15,42 @@ const roleToColor = (role: EUserRoles) => {
   }
 };
 
-export { roleToColor };
+const rankToGradient = (rank: string) => {
+  switch (rank.toLowerCase()) {
+    case "gladiator":
+      return "from-[#f9c67c]";
+    case "archer":
+      return "from-[#a97156]";
+    case "centurion":
+      return "from-[#bcd81d]";
+    case "senator":
+      return "from-[#2c5cde]";
+    case "amethyst":
+      return "from-[#de363f]";
+    case "emperor":
+      return "from-[#cdb7d3]";
+    default:
+      return "from-[#fff]";
+  }
+};
+
+const rankToBorder = (rank: string) => {
+  switch (rank.toLowerCase()) {
+    case "gladiator":
+      return "border-[#f9c67c]";
+    case "archer":
+      return "border-[#a97156]";
+    case "centurion":
+      return "border-[#bcd81d]";
+    case "senator":
+      return "border-[#2c5cde]";
+    case "amethyst":
+      return "border-[#de363f]";
+    case "emperor":
+      return "border-[#cdb7d3]";
+    default:
+      return "border-[#fff]";
+  }
+};
+
+export { rankToBorder, rankToGradient, roleToColor };

@@ -27,6 +27,7 @@ const CoinflipContextProvider = ({
 }) => {
   const [mode, setMode] = useState<ECoinflipMode>(ECoinflipMode.NORMAL);
   const [side, setSide] = useState<ECoinflipSide>(ECoinflipSide.YELLOW);
+  const [gamesAmount, setGamesAmount] = useState<number>(1);
   const [isPrivate, setIsPrivate] = useState(false);
   const [amount, setAmount] = useState(0);
   const [activeCoinflips, setActiveCoinflips] = useState<ICoinflip[]>([]);
@@ -98,6 +99,7 @@ const CoinflipContextProvider = ({
       amount,
       isPrivate,
       side,
+      gamesAmount,
       mode: ECoinflipMode.NORMAL,
     });
 
@@ -123,6 +125,8 @@ const CoinflipContextProvider = ({
         joinCoinflip,
         callBot,
         placeBet,
+        gamesAmount,
+        setGamesAmount,
       }}
     >
       {children}

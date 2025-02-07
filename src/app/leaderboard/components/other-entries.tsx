@@ -6,12 +6,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import DisplayUser from "@/components/display-user";
 import { Icons } from "@/constants/icons";
-import { useLeaderboardContext } from "@/contexts/LeaderBoardContext";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
 import { useAppStore } from "@/features/app/store";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
@@ -58,7 +58,7 @@ const LeaderboardEntryComponent = ({
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
     : entry.totalWager;
-  const { loading } = useLeaderboardContext();
+  const { loading } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
   return (
@@ -90,7 +90,7 @@ const LeaderboardEntryComponent = ({
           <div className="flex h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
-                {isRaffle ? "Snowballs" : "Points"}
+                Points
               </span>
               <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
               <div className="flex items-center gap-2">
@@ -126,7 +126,7 @@ const LeaderboardEntryComponent = ({
 };
 
 const OtherEntriesNormal = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
   const { isMobile } = useAppStore(
     useShallow((state) => ({ isMobile: state.isMobile })),
   );
@@ -183,7 +183,7 @@ const OtherEntriesNormal = () => {
 };
 
 const OtherEntriesRaffle = () => {
-  const { leaderboard } = useLeaderboardContext();
+  const { leaderboard } = useLeaderboardStore();
 
   const entries = leaderboard?.entries as LeaderboardRaffleEntry[];
 
@@ -223,8 +223,7 @@ const OtherEntriesRaffle = () => {
   );
 };
 
-const OtherEntries = () => {
-  const { isRaffle } = useLeaderboardContext();
+const OtherEntries = ({ isRaffle }: { isRaffle: boolean }) => {
   return isRaffle ? <OtherEntriesRaffle /> : <OtherEntriesNormal />;
 };
 

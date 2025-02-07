@@ -2,10 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  text-rendering: optimizeLegibility !important;
-  -webkit-font-smoothing: antialiased !important;
-}
+html {}
 
 body {
   background: transparent;
@@ -13,6 +10,8 @@ body {
   height: 100%;
   overflow-x: hidden !important;
   font-weight: 400;
+  text-rendering: optimizeLegibility !important;
+  -webkit-font-smoothing: antialiased !important;
 }
 
 ::selection {
@@ -67,12 +66,12 @@ body {
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 0, 0%, 13.7%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
 @layer utilities {
+
   .coinflip-card-wrapper,
   .coinflip-card-wrapper-white,
   .coinflip-card-wrapper-ended {
@@ -91,24 +90,22 @@ body {
   .coinflip-card-wrapper::after,
   .coinflip-card-wrapper-white::after,
   .coinflip-card-wrapper-ended::after {
-    background: conic-gradient(
-      transparent 0deg,
-      transparent 280deg,
-      #f5ba3d 359deg,
-      transparent 360deg
-    );
+    background: conic-gradient(transparent 0deg,
+        transparent 280deg,
+        #f5ba3d 359deg,
+        transparent 360deg);
 
-    @apply absolute left-[-25%] top-[-75%] h-[250%] w-[150%] content-['']  -z-10;
+    @apply absolute left-[-25%] top-[-75%] h-[250%] w-[150%] content-[''] -z-10;
   }
 
   .coinflip-card-wrapper::after,
   .coinflip-card-wrapper-white::after {
-    @apply animate-border-spin-reverse opacity-0;
+    @apply opacity-0 animate-border-spin-reverse;
   }
 
   .coinflip-card-wrapper::before,
   .coinflip-card-wrapper-white::before {
-    @apply animate-border-spin opacity-0;
+    @apply opacity-0 animate-border-spin;
   }
 
   .coinflip-card-wrapper-ended::after,
@@ -118,12 +115,10 @@ body {
 
   .coinflip-card-wrapper-white::after,
   .coinflip-card-wrapper-ended-white::after {
-    background: conic-gradient(
-      transparent 0deg,
-      transparent 280deg,
-      #fff 359deg,
-      transparent 360deg
-    ) !important;
+    background: conic-gradient(transparent 0deg,
+        transparent 280deg,
+        #fff 359deg,
+        transparent 360deg) !important;
   }
 
   .coinflip-card-wrapper-white::before,
@@ -252,7 +247,7 @@ input[type="number"] {
   background-image: url("https://cdn.csgold.bet/assets/v2/battle/gold-spin-transition.webp");
   background-repeat: no-repeat;
   background-size: 1400px 1400px;
-animation: gold-transition 3.7s steps(1);
+  animation: gold-transition 3.7s steps(1);
 }
 
 @keyframes gold-transition {
@@ -678,4 +673,47 @@ animation: gold-transition 3.7s steps(1);
   width: 100%;
   height: 100%;
   border: none;
+}
+
+.qr-border {
+  --b: 2px;
+  /* thickness of the border */
+  --c: #ffc91a;
+  /* color of the border */
+  --w: 30px;
+  /* width of border */
+  --r: 10px;
+  /* radius */
+  position: relative;
+}
+
+.qr-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c, #ffc91a);
+  padding: var(--b);
+  border-radius: var(--r);
+  mask:
+    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) / calc(100% - 2 * var(--w)) 100% repeat-y,
+    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100% calc(100% - 2 * var(--w)) repeat-x,
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(0deg, #000 calc(2 * var(--b)), #0000 0) 50% var(--b) / calc(100% - 2 * var(--w)) 100% repeat-y,
+    linear-gradient(-90deg, #000 calc(2 * var(--b)), #0000 0) var(--b) 50%/100% calc(100% - 2 * var(--w)) repeat-x,
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+}
+
+
+/* crisp-chatbox>div>div has data-chat-status with any data */
+#crisp-chatbox>div>div {
+  margin-right: 280px !important;
+}
+
+#crisp-chatbox>div>a {
+  margin-right: 280px !important;
 }

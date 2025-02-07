@@ -20,7 +20,7 @@ const Header = () => {
   );
 
   const coinflipCreateModal = useModal(EModalType.COINFLIP_CREATE);
-  const coinflipInfoModal = useModal(EModalType.COINFLIP_INFO);
+  const coinflipInfoModal = useModal(EModalType.INFO_MODAL);
 
   const { activeCoinflips } = useCoinflipContext();
 
@@ -29,6 +29,9 @@ const Header = () => {
       <div className="relative z-0 flex items-center justify-between max-[510px]:flex-col  max-[510px]:gap-4">
         <div className="relative flex flex-1 items-stretch justify-start gap-10 max-[510px]:w-full max-[510px]:justify-between">
           <div className="relative flex flex-col items-start justify-between">
+            <div className="whitespace-nowrap text-white opacity-80">
+              Total Amount
+            </div>
             <div className="flex items-center">
               <Icons.Coin className="size-5" />
               <div className="ml-2 text-lg font-bold text-gold-main">
@@ -40,29 +43,33 @@ const Header = () => {
                 )}
               </div>
             </div>
-            <div className="whitespace-nowrap text-white opacity-80">
-              Total Amount
-            </div>
           </div>
           <div className="relative flex flex-col items-start justify-between">
+            <div className="whitespace-nowrap text-white opacity-80">Games</div>
             <div className="text-lg font-bold text-white">
               {activeCoinflips.length}
             </div>
-            <div className="whitespace-nowrap text-white opacity-80">Games</div>
           </div>
           <div className="relative flex flex-col items-start justify-between">
+            <div className="whitespace-nowrap text-white opacity-80">
+              Joinable
+            </div>
             <div className="text-lg font-bold text-white">
               {
                 activeCoinflips.filter((coinflip) => coinflip.users.length < 2)
                   .length
               }
             </div>
-            <div className="whitespace-nowrap text-white opacity-80">
-              Joinable
-            </div>
           </div>
         </div>
         <div className="flex items-center justify-between gap-2 max-[510px]:w-full">
+          <Button
+            variant="secondary"
+            size="icon"
+            onClick={() => coinflipInfoModal.openModal({ type: "COINFLIP" })}
+          >
+            <Icons.Info />
+          </Button>
           <Button
             variant={isSiteLoading ? "skeleton" : "default"}
             onClick={coinflipCreateModal.openModal}
@@ -79,13 +86,6 @@ const Header = () => {
                 className="pointer-events-none absolute -bottom-3 -right-2 z-50"
               />
             )}
-          </Button>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={coinflipInfoModal.openModal}
-          >
-            <Icons.Info />
           </Button>
         </div>
       </div>

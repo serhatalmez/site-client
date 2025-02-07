@@ -7,6 +7,7 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { LevelTier } from "@/constants/level";
+import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { fetchUserByUserId } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
@@ -34,8 +35,10 @@ const OtherProfile = () => {
   const otherProfileModal = useModal(EModalType.OTHER_PROFILE);
   const tipModal = useModal(EModalType.TIP_USER);
   const blockModal = useModal(EModalType.BLOCK_USER);
+  const muteModal = useModal(EModalType.MUTE_USER);
   const [isLoading, setIsLoading] = useState(true);
   const [profile, setProfile] = useState<IProfileUser>();
+  const { me } = useAppStore();
 
   useEffect(() => {
     if (!otherProfileModal.data) return;
@@ -65,9 +68,17 @@ const OtherProfile = () => {
     });
   };
 
+  const handleMute = () => {
+    otherProfileModal.closeModal();
+    muteModal.openModal({
+      userName: profile?.displayName,
+      userId: profile?.id,
+    });
+  };
+
   return (
     <Modal
-      className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-gray-secondary bg-dark-secondary"
+      className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-gray-secondary bg-dark-secondary !p-0"
       isOpen={otherProfileModal.isOpen}
       onClose={otherProfileModal.closeModal}
       showHeader={false}
@@ -102,16 +113,6 @@ const OtherProfile = () => {
           <div className="relative flex w-full items-end gap-2">
             <div className="absolute top-[-75px] flex w-full justify-between px-4">
               <div className="flex items-center gap-2">
-                {/* <Image
-                  src={profile?.avatar || ""}
-                  width={112}
-                  height={112}
-                  alt="avatar"
-                  className="border-2 rounded-full border-gold-main"
-                />
-                <span className="text-lg font-semibold">
-                  {profile?.isPrivate ? "Private" : profile?.displayName}
-                </span> */}
                 {profile && (
                   <DisplayUser user={profile} avatarSize={96} noLevel />
                 )}
@@ -147,7 +148,7 @@ const OtherProfile = () => {
           </div>
           <div className="mt-8 flex w-full flex-col gap-5 p-4">
             <div className="grid grid-cols-2 gap-4">
-              <div className="flex h-16 w-full items-center gap-5 rounded-md border border-gray-b bg-gray-secondary px-4">
+              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
                 <Icons.Battles className="size-8 text-gold-main" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Bets</span>
@@ -156,7 +157,7 @@ const OtherProfile = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex h-16 w-full items-center gap-5 rounded-md border border-gray-b bg-gray-secondary px-4">
+              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
                 <Icons.Wagered className="size-8 text-gold-main" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Played</span>

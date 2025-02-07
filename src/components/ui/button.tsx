@@ -7,19 +7,19 @@ import { twMerge } from "tailwind-merge";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90 active:shadow-gold-reverse",
+          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90",
         deposit:
-          "relative z-10 bg-deposit-green text-black shadow-deposit hover:bg-deposit-green/90 active:shadow-deposit-reverse",
+          "relative z-10 bg-deposit-green text-black shadow-deposit-button hover:bg-deposit-green/80 active:shadow-deposit-reverse",
         sprite:
           "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
         outline: "border border-input bg-background !text-foreground",
         secondary:
-          "bg-gray-secondary text-foreground hover:bg-gray-secondary/80 hover:fill-gold-main hover:text-gold-main",
+          "bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main",
         ghost: "bg-transparent text-foreground  hover:text-gold-main",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",
@@ -45,8 +45,8 @@ const buttonVariants = cva(
         "gold-card": "shadow-gold-card",
         "white-card": "shadow-white-card",
         "dark-card": "shadow-dark-card",
-
-        deposit: "shadow-deposit active:shadow-deposit-reverse",
+        none: "!shadow-none",
+        deposit: "shadow-deposit-button active:shadow-deposit-reverse",
       },
     },
     defaultVariants: {
@@ -91,7 +91,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               shadows || variant === "secondary" ? "secondary" : "default",
             className,
           }),
-          "transition-all duration-200 ease-in-out active:scale-95",
+          "transition-all duration-200 ease-in-out",
+          variant !== "ghost" && " active:translate-y-0.5",
         )}
         ref={ref}
         {...props}

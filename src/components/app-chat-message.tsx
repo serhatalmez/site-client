@@ -1,3 +1,4 @@
+import { AtSign, VolumeOff } from "lucide-react";
 import React, { useCallback, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -7,20 +8,36 @@ import { ChatRainMessage } from "@/components/chat/app-rain-message";
 import { MessageContent } from "@/components/chat/MessageContent";
 import { SystemMessage } from "@/components/chat/SystemMessage";
 import DisplayUser from "@/components/display-user";
+import { useAppStore } from "@/features/app/store";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
+import { EUserRoles } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
+
+import { Button } from "./ui/button";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTrigger,
+} from "./ui/popover";
 
 interface ChatMessageProps {
   message: IChatMessage;
   currentUserId: string;
+  onMention: (username: string) => void;
 }
 
 const ChatMessage: React.FC<ChatMessageProps> = React.memo(
-  ({ message, currentUserId }) => {
+  ({ message, currentUserId, onMention }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const userProfileModal = useModal(EModalType.OTHER_PROFILE);
+    const muteModal = useModal(EModalType.MUTE_USER);
+    const { me } = useAppStore();
+    const handleMessageClick = () => {
+      onMention(message.user?.displayName || "");
+    };
 
     const isCurrentUser = useMemo(
       () =>
@@ -72,9 +89,50 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
               />
             )}
           </div>
-
-          <MessageContent message={message} />
-
+          <Popover>
+            <PopoverTrigger>
+              <MessageContent
+                message={message}
+                readerName={message.user?.displayName || ""}
+              />
+            </PopoverTrigger>
+            {!isCurrentUser && message.type === EMessageType.USER && (
+              <PopoverContent className="flex min-w-28 flex-col p-0">
+                <PopoverClose>
+                  <Button
+                    onClick={handleMessageClick}
+                    variant="ghost"
+                    className="w-full text-gray-300"
+                  >
+                    <div className="flex w-full items-center">
+                      <span className="w-8">
+                        <AtSign size={16} />
+                      </span>
+                      Mention
+                    </div>
+                  </Button>
+                </PopoverClose>
+                {me?.role === EUserRoles.ADMINISTRATOR && (
+                  <PopoverClose>
+                    <Button
+                      onClick={() =>
+                        muteModal.openModal({ userId: message.user.id })
+                      }
+                      variant="ghost"
+                      className="w-full  text-gray-300"
+                    >
+                      <div className="flex w-full items-center">
+                        <span className="w-8">
+                          <VolumeOff size={16} />
+                        </span>
+                        Mute
+                      </div>
+                    </Button>
+                  </PopoverClose>
+                )}
+              </PopoverContent>
+            )}
+          </Popover>
           <SystemMessage message={message} />
 
           {message.type === EMessageType.RAIN &&
