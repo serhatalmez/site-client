@@ -107,7 +107,7 @@ const InspectRewardCard = () => {
       const response = data.rank
         ? await redeemRankCaseForUser(data.response.data.id)
         : await redeemRakeCaseForUser();
-      console.log("response", response.data.redeemedAmount.skin);
+
       if (response?.data) {
         setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
       }
