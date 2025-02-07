@@ -46,6 +46,7 @@ import low_risk from "../assets/icons/low_risk.svg";
 import medium_risk from "../assets/icons/medium_risk.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
+import plays from "../assets/icons/plays.svg";
 import plinko from "../assets/icons/plinko.svg";
 import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
@@ -70,15 +71,19 @@ import two_factor from "../assets/icons/two_factor.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
+import user_safety from "../assets/icons/user-safety.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
+import verification from "../assets/icons/verification.svg";
 import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
+  Plays: plays,
+  Verification: verification,
+  UserSafety: user_safety,
   LowRisk: low_risk,
   MediumRisk: medium_risk,
   HighRisk: high_risk,

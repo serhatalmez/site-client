@@ -23,17 +23,17 @@ const ProfileTabs = [
   },
   {
     name: "Plays",
-    icon: <Icons.Users />,
+    icon: <Icons.Plays />,
     content: <Bets />,
   },
   {
     name: "User Safety",
-    icon: <Icons.Users />,
+    icon: <Icons.UserSafety />,
     content: <Safety />,
   },
   {
     name: "Verification",
-    icon: <Icons.Users />,
+    icon: <Icons.Verification />,
     content: <Verification />,
   },
 ];
