@@ -101,7 +101,7 @@ const BattleModeIcons = {
   [EBattleMode.NORMAL]: Icons.BattleNormal,
   [EBattleMode.CURSED]: Icons.BattleCursed,
   [EBattleMode.GROUP]: Icons.BattleGroup,
-  [EBattleMode.TERMINAL]: Icons.BattleGroup,
+  [EBattleMode.TERMINAL]: Icons.Warning,
 };
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {

@@ -26,7 +26,7 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
     ticketStart,
     ticketEnd,
     price: Number(item.price),
-    name: String(item.name).toUpperCase(),
+    name: String(item.name),
     imageUrl: item.imageUrl,
     odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
     rarity: "rare",
@@ -122,10 +122,10 @@ const InspectRewardCard = () => {
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
-      className={"size-full md:max-h-[850px] md:max-w-[1200px]"}
+      className={"size-full md:max-h-[850px] md:max-w-[1000px]"}
     >
       <div className="relative flex size-full flex-col gap-4 ">
-        <div className="flex w-full rounded-md border  border-dark-main bg-dark-secondary p-2 shadow-dark-secondary-box">
+        <div className="flex w-full rounded bg-dark-secondary p-2 shadow-dark-secondary-box">
           <Spinner
             type="SOLO"
             caseData={formatCaseData()}
@@ -146,10 +146,10 @@ const InspectRewardCard = () => {
                 : "Redeem"}
           </Button>
         )}
-        <span className="z-10 block shrink-0 pt-2 text-center text-gray-300">
+        <span className="z-10 block shrink-0 text-center text-foreground text-sm mt-4">
           You have a chance at unboxing one of the items listed below
         </span>
-        <div className="z-10 grid grid-cols-2 gap-2 p-2 sm:grid-cols-4">
+        <div className="z-10 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3">
           {getItems().map((item: ICaseSkin, index: number) => (
             <ItemCard key={index} item={item} color={item.color} />
           ))}
