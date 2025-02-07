@@ -206,7 +206,7 @@ const Rewards = () => {
                 alt="agent"
                 width={336}
                 height={189}
-                className="relative z-10 w-auto"
+                className="relative z-10 max-h-[189px] max-w-[336px] "
               />
             </div>
           </div>
