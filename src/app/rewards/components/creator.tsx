@@ -7,9 +7,9 @@ import { Icons } from "@/constants/icons";
 
 const CreatorProgramFooter = () => {
   return (
-    <div className="mt-6 w-full sm:mt-8 md:mt-12">
+    <div className="w-full">
       <div className="mx-auto">
-        <div className="relative h-52 w-full">
+        <div className="relative  w-full">
           <div className="relative w-full overflow-hidden rounded border border-gray-secondary bg-gray-secondary shadow-dark-secondary-box">
             <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
               <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
@@ -20,25 +20,10 @@ const CreatorProgramFooter = () => {
             </div>
 
             <div className="relative flex h-full flex-col items-center justify-between p-8 md:flex-row">
-              {/* Social Media Section - Top Right */}
-              <div className="absolute right-8 top-8 flex items-center gap-2">
-                <span className="text-sm text-foreground">
-                  Supported socials:
-                </span>
-                <div className="flex gap-2">
-                  {[Instagram, Music2, Youtube].map((Icon, index) => (
-                    <div
-                      key={index}
-                      className="flex size-6 items-center justify-center  hover:bg-white/20 "
-                    >
-                      <Icon className="size-4 text-white " />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Main Content - Left Aligned */}
-              <div className="flex flex-col items-start gap-3">
+              {/* Left Section: Text and Button */}
+              <div className="flex flex-col items-start gap-3 md:w-1/2">
+                {" "}
+                {/* Added md:w-1/2 for larger screens to control width */}
                 <h2 className="text-3xl font-bold text-white">
                   Creator Program
                 </h2>
@@ -47,7 +32,6 @@ const CreatorProgramFooter = () => {
                   Reactions, and Unforgettable Experiences. Join Our Discord
                   Creator Community for more information.
                 </p>
-
                 <Button
                   variant="default"
                   size="sm"
@@ -56,27 +40,52 @@ const CreatorProgramFooter = () => {
                   <span>Apply Now</span>
                 </Button>
               </div>
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/mac10.png"
-                alt="Creator Program"
-                width={350}
-                height={350}
-                className="relative left-24 top-14"
-              />
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/ak.png"
-                alt="Creator Program"
-                width={470}
-                height={470}
-                className="relative left-8"
-              />
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/gloves.png"
-                alt="Creator Program"
-                width={250}
-                height={250}
-                className="relative left-8 top-12"
-              />
+
+              {/* Right Section: Images and Socials */}
+              <div className="relative md:w-1/2">
+                {" "}
+                {/* Added md:w-1/2 for larger screens, relative for social icon positioning */}
+                {/* Social Media Section - Top Corner of Right Section */}
+                <div className="absolute right-8 top-8 flex items-center gap-2 md:relative md:right-auto md:top-auto md:justify-end">
+                  <span className="text-sm text-foreground">
+                    Supported socials:
+                  </span>
+                  <div className="flex gap-2">
+                    {[Instagram, Music2, Youtube].map((Icon, index) => (
+                      <div
+                        key={index}
+                        className=" hover:bg-white/20 flex size-6 items-center justify-center "
+                      >
+                        <Icon className="size-4 text-white " />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {/* Image Group - Flexbox for Horizontal Layout (within Right Section) */}
+                <div className="relative  top-10 flex items-center md:items-end md:justify-end">
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/rewards/mac10.png"
+                    alt="Mac10"
+                    width={350}
+                    height={350}
+                    className="relative z-10"
+                  />
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/rewards/ak.png"
+                    alt="AK-47"
+                    width={470}
+                    height={470}
+                    className="relative z-20 md:ml-[-100px] "
+                  />
+                  <Image
+                    src="https://cdn.csgold.bet/assets/v2/rewards/gloves.png"
+                    alt="Gloves"
+                    width={250}
+                    height={250}
+                    className="relative z-10 md:mx-[-80px]"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>

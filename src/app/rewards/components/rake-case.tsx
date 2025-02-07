@@ -15,11 +15,11 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
   value,
 }) => {
   return (
-    <div className="relative w-full overflow-hidden p-4 sm:p-6 lg:p-8">
+    <div className="relative w-full p-4 sm:p-6 lg:p-8">
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center">
         <div className="flex flex-1 flex-col gap-5">
           <div className="flex flex-col gap-4">
-            <div className="inline-flex flex-col items-start gap-4 text-xl font-bold leading-8 text-white sm:flex-row sm:items-center sm:gap-6 sm:text-2xl lg:text-left">
+            <div className="inline-flex flex-col items-start gap-4 text-xl font-bold text-white sm:flex-row sm:items-center sm:gap-4 sm:text-2xl lg:text-left">
               <span>Daily Rakeback Case</span>
               <Button
                 variant="default"
@@ -66,14 +66,19 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
           </div>
         </div>
         <div className="relative mt-6 lg:ml-6 lg:mt-0">
-          <Image
-            src={`https://cdn.csgold.bet/assets/v2/rewards/t_on_cases.png`}
-            alt="Daily Rakeback Case"
-            width={700}
-            height={400}
-            className="relative z-10 "
-          />
-          <div className="absolute left-1/2 top-1/2 z-0 size-36 -translate-x-1/2 -translate-y-1/2 bg-white blur-2xl" />
+          <div className="absolute left-1/2 top-1/2 h-48 w-96 -translate-x-1/2 -translate-y-1/2 bg-gold-main/20 blur-3xl" />
+
+          <div className="absolute left-1/2 top-1/2 h-32 w-64 -translate-x-1/2 -translate-y-1/2 bg-white/10 blur-2xl" />
+
+          <div className="relative">
+            <Image
+              src="https://cdn.csgold.bet/assets/v2/rewards/t_on_cases.png"
+              alt="Daily Rakeback Case"
+              width={700}
+              height={400}
+              className="relative z-10 w-full max-w-[700px] object-contain"
+            />
+          </div>
         </div>
       </div>
     </div>

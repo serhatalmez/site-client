@@ -183,13 +183,12 @@ const Rewards = () => {
             {[...Array(200)].map((_, i) => (
               <Icons.CsgoldVector key={i} className="size-10 text-gray-700" />
             ))}
-
             <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
           </div>
 
           <div className="relative -top-6 flex w-full items-center justify-between p-4">
             <div className="flex flex-col gap-4">
-              <span className="text-base font-medium text-gold-main">
+              <span className="text-base text-gold-main">
                 Welcome back, {me?.displayName}
               </span>
               <div className="flex items-center gap-3">
@@ -199,14 +198,19 @@ const Rewards = () => {
                 </h2>
               </div>
             </div>
-            <div className="relative">
-              <div className="absolute left-32 top-1/2 z-0 h-12 w-24 bg-white blur-2xl" />
+
+            {/* Image container with relative positioning */}
+            <div className="relative ml-auto">
+              {/* Glow effect positioned relative to the container */}
+              <div className="absolute left-36 top-1/2 h-12 w-24 -translate-x-1/2 -translate-y-1/2 bg-white blur-2xl" />
+
+              {/* Image with responsive sizing */}
               <Image
-                src={`https://cdn.csgold.bet/assets/v2/rewards/exclusive_rewards_onlyagent.png`}
+                src="https://cdn.csgold.bet/assets/v2/rewards/exclusive_rewards_onlyagent.png"
                 alt="agent"
                 width={336}
                 height={189}
-                className="relative z-10"
+                className="relative z-10 max-h-[189px] w-auto max-w-[336px] object-contain"
               />
             </div>
           </div>
@@ -247,7 +251,7 @@ const Rewards = () => {
         </div>
         <div className="h-8" />
         <CreatorProgramFooter />
-        <div className="h-14" />
+        <div className="h-16" />
         <RakebackSection
           handleOpenRakeCase={handleOpenRakeCase}
           handleViewRakeCase={handleViewRakeCase}
