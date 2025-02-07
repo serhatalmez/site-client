@@ -1,6 +1,6 @@
 import ItemCard from "@/app/battles/components/item-card";
 import type { ICase } from "@/features/battles/types";
-import { getPriceColor } from "@/utils/price-to-color";
+import { getPriceColorKey } from "@/utils/price-to-color";
 
 interface CaseContainProps {
   caseData: ICase;
@@ -13,7 +13,7 @@ const CaseContain = ({ caseData }: CaseContainProps) => {
         {caseData?.skins.map((item) => (
           <div key={item.id} className="w-full min-w-0">
             <ItemCard
-              color={getPriceColor(item.price, caseData.skins)}
+              color={getPriceColorKey(item.price, caseData.skins)}
               name={item.name}
               odds={item.odds}
               price={item.price}

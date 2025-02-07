@@ -1,5 +1,4 @@
 "use client";
-import { Check, Copy } from "lucide-react";
 import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -9,6 +8,7 @@ import { GameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
 
 interface IGameInfo {
@@ -38,7 +38,7 @@ interface IGameInfo {
 const InfoCardModal = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.INFO_MODAL);
   const [gameInfo, setGameInfo] = React.useState<IGameInfo | null>(null);
-  const [copiedField, setCopiedField] = React.useState<string | null>(null);
+
   useEffect(() => {
     if (data) {
       if (data.type) {
@@ -46,31 +46,7 @@ const InfoCardModal = () => {
       }
     }
   }, [data]);
-  const handleCopy = async (text: string, field: string) => {
-    if (!text) return;
-    await navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 2000);
-  };
 
-  const CopyableField = ({ text, label }: { text: string; label: string }) => (
-    <div className="group flex items-center justify-between gap-2">
-      <p className="break-all text-sm text-foreground">
-        {text || "Not available"}
-      </p>
-      <button
-        onClick={() => handleCopy(text, label)}
-        className="text-gray-t flex items-center justify-center rounded p-1 hover:text-white-b"
-        disabled={!text}
-      >
-        {copiedField === label ? (
-          <Check className="size-4" />
-        ) : (
-          <Copy className="size-4" />
-        )}
-      </button>
-    </div>
-  );
   return (
     <Modal
       isOpen={isOpen}

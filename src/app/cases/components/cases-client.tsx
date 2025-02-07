@@ -77,7 +77,7 @@ const CasesGrid = ({
             e.stopPropagation();
           }}
         >
-          <CreationCase content={caseItem} />
+          <CreationCase content={caseItem} haveAmount={false} />
         </motion.div>
       ))}
     </div>

@@ -17,7 +17,11 @@ import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
 
-const CreationCase = ({ content, lightBg }: ICreationCaseProps) => {
+const CreationCase = ({
+  content,
+  lightBg,
+  haveAmount = true,
+}: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
   const { openModal } = useModal(EModalType.CASE_INSPECTOR);
@@ -27,11 +31,15 @@ const CreationCase = ({ content, lightBg }: ICreationCaseProps) => {
   }, [selectedCases, content.id]);
 
   const addCase = (newCrate: ICase) => {
+    console.log("addCase called");
+    if (!haveAmount) return;
     const newCases = [...selectedCases, newCrate];
     useBattlesStore.setState({ selectedCases: newCases });
   };
 
   const updateAmount = (newAmount: number) => {
+    console.log("updateAmount called");
+    if (!haveAmount) return;
     if (newAmount === 0) {
       const newCases = selectedCases.filter(
         (battleCase) => battleCase.id !== content.id,
@@ -165,6 +173,7 @@ const CreationCase = ({ content, lightBg }: ICreationCaseProps) => {
 interface ICreationCaseProps {
   content: ICase;
   lightBg?: boolean;
+  haveAmount?: boolean;
 }
 
 export { CreationCase };

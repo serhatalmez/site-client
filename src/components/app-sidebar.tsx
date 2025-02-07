@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
-import { Headset } from "lucide-react";
+import { HeadphoneOff, Headset } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -173,17 +173,25 @@ export function AppSidebar() {
     });
 
     Crisp.chat.onChatClosed(() => {
-      Crisp.chat.hide();
+      setCrispOpen(false);
     });
   }, [isMobile]);
+
+  const [crispOpen, setCrispOpen] = useState(false);
 
   const handleCrispToggle = useCallback(() => {
     if (!isBrowser()) return;
 
-    Crisp.chat.show();
-    Crisp.chat.open();
-    setCount(0);
-  }, []);
+    if (crispOpen) {
+      Crisp.chat.hide();
+      setCrispOpen(false);
+    } else {
+      Crisp.chat.show();
+      Crisp.chat.open();
+      setCrispOpen(true);
+      setCount(0);
+    }
+  }, [crispOpen]);
 
   return (
     <SidebarProvider
@@ -396,7 +404,7 @@ export function AppSidebar() {
                       tooltip="Support"
                     >
                       <span>
-                        <Headset />
+                        {crispOpen ? <HeadphoneOff /> : <Headset />}
                         <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                           Support
                           {count > 0 && (
