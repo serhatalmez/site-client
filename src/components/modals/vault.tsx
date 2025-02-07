@@ -151,7 +151,7 @@ const Vault = () => {
         onClose={closeModal}
         titleIcon={<Icons.Vault />}
         title="My Vault"
-        fixed
+        layoutClassName="md:!pt-24 block absolute"
       >
         <div className="flex size-full flex-col">
           <Tabs

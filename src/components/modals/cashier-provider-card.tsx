@@ -46,7 +46,7 @@ const ProviderCard = ({
         <Image
           src={logo}
           alt="provider-logo"
-          width={NameToWidth[name] || 25}
+          width={NameToWidth[name] || 36}
           height={0}
           className={twMerge(giftcard && "w-full absolute rounded-md")}
         />

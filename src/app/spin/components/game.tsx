@@ -2,7 +2,7 @@
 
 import { motion, useAnimate, useMotionValue } from "framer-motion";
 import Image from "next/image";
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -106,7 +106,7 @@ const SpinnerTile = memo(
         className={twMerge(
           "relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[7px] lg:my-[15px] inline-block aspect-square h-[112px] max-lg:h-[72px] rounded-sm transition-shadow duration-200",
           numberToBgColor(number),
-          !isSpinning && "!shadow-none lg:!mt-5",
+          // !isSpinning && "!shadow-none lg:!mt-5",
           typeof window !== "undefined" &&
             window.innerWidth < 768 &&
             "!shadow-none",
@@ -179,9 +179,8 @@ Replicator.displayName = "Replicator";
 // Main Game component
 const Game = () => {
   const { round, startingAt, history } = useRouletteContext();
-  const [scope, animate] = useAnimate();
+  const scope = useRef<HTMLDivElement>(null);
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
-  const x = useMotionValue(0);
 
   const { getServerTime } = useAppStore(
     useShallow((state) => ({
@@ -200,27 +199,37 @@ const Game = () => {
         Math.floor(Math.random() * TILE_SIZE) - TILE_SIZE / 2;
       const remainingDuration = Math.max(DURATION - elapsedTime, 0);
 
-      x.set(initialX);
+      if (!scope.current) return;
 
-      await animate(
-        scope.current,
-        { x: -distance + randomOffset },
-        { duration: remainingDuration, ease: [0, 0, 0.28, 1] },
-      );
-
-      await animate(
-        scope.current,
-        { x: -distance },
-        { duration: 0.3, ease: [0, 0, 0.28, 1] },
-      );
-
-      setHighlightedTile(roll);
+      scope.current.style.transition = `transform 0.1s ease-out`;
+      scope.current.style.transform = `translateX(${initialX}px)`;
 
       setTimeout(() => {
-        setHighlightedTile(null);
-      }, HIGHLIGHT_DURATION);
+        if (!scope.current) return;
+
+        scope.current.style.transition = `transform ${remainingDuration - 1}s ease-out`;
+        scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
+
+        setTimeout(
+          () => {
+            if (!scope.current) return;
+
+            scope.current.style.transition = `transform 0.3s ease-in-out`;
+            scope.current.style.transform = `translateX(${-distance}px)`;
+
+            setTimeout(() => {
+              setHighlightedTile(roll);
+            }, 300);
+
+            setTimeout(() => {
+              setHighlightedTile(null);
+            }, HIGHLIGHT_DURATION);
+          },
+          remainingDuration * 1000 - 800,
+        );
+      }, 500);
     },
-    [animate, getServerTime, scope, startingAt, x],
+    [getServerTime, scope, startingAt],
   );
 
   useEffect(() => {
@@ -235,9 +244,13 @@ const Game = () => {
         15 * TILE_SIZE +
         SPINNER_INDEXES.indexOf(history[0]) * TILE_SIZE +
         TILE_SIZE / 2;
-      x.set(-offset);
+
+      if (!scope.current) return;
+
+      scope.current.style.transition = `transform 0.3s ease-in-out`;
+      scope.current.style.transform = `translateX(${-offset}px)`;
     }
-  }, [history, round.state, x]);
+  }, [history, round.state]);
 
   // Memoize replicators
   let diff = startingAt - getServerTime();
@@ -260,13 +273,12 @@ const Game = () => {
         <div className="absolute left-0 top-0 z-10 size-full bg-roulette-gradient opacity-50" />
         <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />
 
-        <motion.div
+        <div
           className="flex h-full w-0 translate-x-[-1674px] items-center"
           ref={scope}
-          style={{ x }}
         >
           {replicators}
-        </motion.div>
+        </div>
       </div>
       <div className="absolute left-0 top-0 size-full items-center justify-center">
         <HeaderTimer />

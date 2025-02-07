@@ -24,6 +24,7 @@ import { isBrowser } from "@/utils/is-browser";
 
 import { Tabs } from "../tabs";
 import { ProviderCard } from "./cashier-provider-card";
+import { Input } from "../ui/input";
 
 interface CryptoMethod {
   name: string;
@@ -199,10 +200,10 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex flex-col !justify-start border border-modal-b bg-gray-main lg:!max-w-md lg:rounded-xl"
+      className="flex flex-col !justify-start lg:!max-w-xl"
+      layoutClassName="md:!pt-8 block absolute"
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
-      showHeader={false}
       title="Wallet"
     >
       {giftcardsToggle ? (
@@ -212,53 +213,32 @@ const Cashier = () => {
         />
       ) : (
         <div className="flex size-full flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <div className="flex gap-2">
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/cashier/wallet.svg"
-                alt="Chips Icon"
-                width={24}
-                height={14}
-              />
-              <span className="hidden font-semibold md:block">Wallet</span>
-            </div>
-            <div className="flex w-2/3 gap-1">
-              <Tabs
-                tabs={[
-                  {
-                    name: "Deposit",
-                    icon: <Icons.Deposit />,
-                    content: <></>,
-                  },
-                  {
-                    name: "Withdraw",
-                    icon: <Icons.Withdraw />,
-                    content: <></>,
-                  },
-                ]}
-                showContent={false}
-                currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
-                onTabChange={(index) => {
-                  cashierModal.openModal({
-                    type: index === 0 ? "DEPOSIT" : "WITHDRAW",
-                  });
-                }}
-              />
-              <Button
-                variant="secondary"
-                size="icon"
-                className="block h-8 rounded-md md:hidden"
-                onClick={() => cashierModal.closeModal()}
-              >
-                X
-              </Button>
-            </div>
-          </div>
+          <Tabs
+            tabs={[
+              {
+                name: "Deposit",
+                icon: <Icons.Deposit />,
+                content: <></>,
+              },
+              {
+                name: "Withdraw",
+                icon: <Icons.Withdraw />,
+                content: <></>,
+              },
+            ]}
+            showContent={false}
+            currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
+            onTabChange={(index) => {
+              cashierModal.openModal({
+                type: index === 0 ? "DEPOSIT" : "WITHDRAW",
+              });
+            }}
+          />
           {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-            <div className="flex w-full flex-col gap-3 ">
+            <div className="flex w-full flex-col gap-3 h-full">
               <div className="flex flex-col pt-2">
-                <span className="font-medium text-foreground">Skins</span>
-                <span className="mb-3 text-sm text-foreground/50">
+                <span className="font-medium text-lg text-white">Skins</span>
+                <span className="mb-3 text-sm text-foreground">
                   Provided by Skinsback
                 </span>
                 <div className="grid grid-cols-3 gap-4">
@@ -281,7 +261,7 @@ const Cashier = () => {
               </div>
               {cashierModal.data?.type === "DEPOSIT" && (
                 <div className="flex flex-col gap-3 pt-2">
-                  <span className="font-medium text-foreground">Fiat</span>
+                  <span className="font-medium text-lg text-white">Fiat</span>
                   <div className="grid grid-cols-3 gap-4">
                     {methods.map((method) => {
                       if (method.providerKey === "FIAT") {
@@ -308,7 +288,7 @@ const Cashier = () => {
                 </div>
               )}
               <div className="flex flex-col gap-3 pt-2">
-                <span className="font-medium text-foreground">Crypto</span>
+                <span className="font-medium text-white text-lg">Crypto</span>
                 <div className="grid grid-cols-3 gap-4">
                   {cryptoMethods.map((method) => {
                     return (
@@ -330,22 +310,20 @@ const Cashier = () => {
             </div>
           )}
           {cashierModal.data?.type === "DEPOSIT" && (
-            <div className="mb-2 mt-auto flex h-[50px] w-full flex-col gap-1  lg:my-2">
-              <span className="text-xs font-medium text-foreground">
+            <div className="mt-auto flex w-full flex-col gap-1  lg:my-2">
+              <span className="font-medium text-sm text-green-500">
                 Enter Code
               </span>
-              <div className="flex size-full gap-4">
-                <div className="flex size-full items-center rounded-md border border-gray-light bg-gray-main px-2">
-                  <input
-                    type="text"
-                    className="size-full text-xs"
-                    placeholder="XXXX-XXXX-XXXX-XXXX"
-                    color="#9999BB"
-                    value={redeemCode}
-                    onChange={handleRedeemCodeInput}
-                  />
-                </div>
-                <Button size="md" onClick={handleRedeemCode}>
+              <div className="flex size-full gap-3">
+                <Input
+                  value={redeemCode}
+                  onChange={handleRedeemCodeInput}
+                  placeholder="XXXX-XXXX-XXXX-XXXX"
+                  variant="secondary"
+                  className="h-10"
+                />
+
+                <Button size="md" variant="deposit" onClick={handleRedeemCode}>
                   Redeem Giftcard
                 </Button>
               </div>

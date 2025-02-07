@@ -1,7 +1,8 @@
 import "intersection-observer";
 
 import { AnimatePresence } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+// @ts-ignore
 import { useIsVisible } from "react-is-visible";
 import { twMerge } from "tailwind-merge";
 
@@ -18,6 +19,8 @@ interface SpinnerItemProps {
   currentCase: ICase;
   highlightItem: boolean;
   seat: number;
+  isActive: boolean;
+  onUpdate: () => void;
 }
 
 export const SpinnerItem = ({
@@ -26,9 +29,17 @@ export const SpinnerItem = ({
   currentCase,
   highlightItem,
   seat,
+  isActive,
+  onUpdate,
 }: SpinnerItemProps) => {
   const nodeRef = useRef<HTMLDivElement>(null);
   const isVisible = useIsVisible(nodeRef);
+
+  useEffect(() => {
+    if (isVisible) {
+      onUpdate();
+    }
+  }, [isVisible]);
 
   return (
     <AnimatePresence>
@@ -39,7 +50,7 @@ export const SpinnerItem = ({
         {isVisible && (
           <>
             {item.id === -1 ? (
-              <GoldenSpinItem highlightItem={highlightItem} />
+              <GoldenSpinItem highlightItem={highlightItem} isActive={true} />
             ) : (
               <SpinItem
                 item={item}
@@ -47,6 +58,7 @@ export const SpinnerItem = ({
                 winningItem={highlightItem ? winningItem : null}
                 currentCase={currentCase}
                 seat={seat}
+                isActive={true}
               />
             )}
           </>

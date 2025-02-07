@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
-import React, { memo, useMemo } from "react";
+import React, { memo, useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import AnimatedNumber from "@/components/animated-number";
@@ -16,6 +16,7 @@ interface SpinItemProps {
   winningItem: ICaseSkin | null;
   currentCase: ICase;
   seat: number;
+  isActive: boolean;
 }
 
 const WinningItemDisplay = memo(
@@ -73,64 +74,68 @@ export const BackgroundVectors = memo(({ color }: { color: string }) => (
 
 BackgroundVectors.displayName = "BackgroundVectors";
 
-export const SpinItem = memo(
-  ({ item, highlightItem, winningItem, currentCase, seat }: SpinItemProps) => {
-    const isWinningTile = winningItem && highlightItem;
+export const SpinItem = ({
+  item,
+  highlightItem,
+  winningItem,
+  currentCase,
+  seat,
+}: SpinItemProps) => {
+  const isWinningTile = winningItem && highlightItem;
 
-    const itemColor = useMemo(
-      () => getPriceColor(item.price, currentCase.skins),
-      [item.price, currentCase.skins],
-    );
+  const itemColor = useMemo(
+    () => getPriceColor(item.price, currentCase.skins),
+    [item.price, currentCase.skins],
+  );
 
-    const imageClassName = useMemo(
-      () =>
-        twMerge(
-          "absolute z-[5] w-[160px] transition-all duration-300 ease-in-out",
-          item.name !== "GOLD" && "z-10 w-[160px]",
-          highlightItem && "invert-(0.02) absolute z-10 rotate-2 scale-150",
-        ),
-      [item.name, highlightItem],
-    );
+  const imageClassName = useMemo(
+    () =>
+      twMerge(
+        "absolute z-[5] w-[160px] transition-all duration-300 ease-in-out",
+        item.name !== "GOLD" && "z-10 w-[160px]",
+        highlightItem && "invert-(0.02) absolute z-10 rotate-2 scale-150",
+      ),
+    [item.name, highlightItem],
+  );
 
-    const imageDimensions = useMemo(
-      () => ({
-        width: item.name === "GOLD" ? 72 : 172,
-        height: item.name === "GOLD" ? 72 : 110,
-      }),
-      [item.name],
-    );
+  const imageDimensions = useMemo(
+    () => ({
+      width: item.name === "GOLD" ? 72 : 172,
+      height: item.name === "GOLD" ? 72 : 110,
+    }),
+    [item.name],
+  );
 
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: -15 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 15 }}
-        transition={{ duration: 0.1, ease: "easeInOut" }}
-        className="relative flex h-full items-center justify-center"
-      >
-        {item.imageUrl && (
-          <Image
-            src={item.imageUrl}
-            alt={`${item.name} skin`}
-            className={imageClassName}
-            {...imageDimensions}
-          />
-        )}
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 15 }}
+      transition={{ duration: 0.1, ease: "easeInOut" }}
+      className={twMerge("relative flex h-full items-center justify-center")}
+    >
+      {item.imageUrl && (
+        <Image
+          src={item.imageUrl}
+          alt={`${item.name} skin`}
+          className={imageClassName}
+          {...imageDimensions}
+        />
+      )}
 
-        <BackgroundVectors color={itemColor || "white"} />
+      <BackgroundVectors color={itemColor || "white"} />
 
-        {isWinningTile && (
-          <WinningItemDisplay
-            item={item}
-            seat={seat}
-            winningItem={winningItem}
-            currentCase={currentCase}
-          />
-        )}
-      </motion.div>
-    );
-  },
-);
+      {isWinningTile && (
+        <WinningItemDisplay
+          item={item}
+          seat={seat}
+          winningItem={winningItem}
+          currentCase={currentCase}
+        />
+      )}
+    </motion.div>
+  );
+};
 
 SpinItem.displayName = "SpinItem";
 

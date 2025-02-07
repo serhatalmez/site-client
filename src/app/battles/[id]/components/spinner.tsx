@@ -126,7 +126,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Memoized items generation
   const generatedItems = useMemo(() => {
     if (!currentCase) return [];
-    if (!battle?.spin) return [];
+    if (!battle?.spin && type !== "SOLO") return [];
 
     if (type !== "SOLO") {
       if (currentRound < 0) return [];
@@ -193,34 +193,29 @@ const Spinner: React.FC<SpinnerProps> = ({
   );
 
   // Animation update handler
-  const handleUpdate = useCallback(() => {
-    const currentPosition = spinnerRef.current?.getBoundingClientRect().bottom;
+  const handleUpdate = useCallback(
+    (newTile: number) => {
+      const currentPosition =
+        spinnerRef.current?.getBoundingClientRect().bottom;
 
-    if (!currentPosition) return;
+      if (!currentPosition) return;
 
-    const ITEM_HEIGHT = 150;
-    const ITEM_GAP = 12;
+      if (newTile === 0) return;
 
-    const newTile = Math.floor(
-      Math.abs(currentPosition) / (ITEM_HEIGHT + ITEM_GAP),
-    );
+      if (currentTile === newTile) return;
 
-    if (newTile === 0) return;
+      newTile;
 
-    if (currentTile === newTile) return;
+      if (newTile >= 15) {
+        if (seat === 0 || isGoldenSpin) {
+          throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
+        }
+      }
 
-    setCurrentTile(newTile);
-
-    if (seat === 0) {
-      throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
-    }
-
-    if (newTile >= 15) {
-      playSound(SOUND_KEYS.BATTLES_CLICK);
-    }
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seat, throttledPlaySound, playSound]);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    },
+    [seat, throttledPlaySound, playSound],
+  );
 
   // Run spin animation
   useEffect(() => {
@@ -309,8 +304,7 @@ const Spinner: React.FC<SpinnerProps> = ({
             }
 
             const highlightTimeoutId = setTimeout(() => {
-                setHighlightItem(true);
-
+              setHighlightItem(true);
 
               if (isGoldenRound && !goldenSpin) {
                 const goldenTimeoutId = setTimeout(() => {
@@ -318,11 +312,8 @@ const Spinner: React.FC<SpinnerProps> = ({
                   runSpinnerAnimation(true);
                 }, 3000);
 
-
                 setTimeoutIds([...timoutIds, goldenTimeoutId]);
               } else {
-                setHighlightItem(true);
-
                 if (seat === 0 || goldenSpin) {
                   playSound(SOUND_KEYS.GOLD_BAG);
                 }
@@ -379,9 +370,11 @@ const Spinner: React.FC<SpinnerProps> = ({
                     key={`${item.id}-${index}`}
                     item={item}
                     highlightItem={highlightItem && index === 40}
+                    isActive={index === currentTile}
                     winningItem={winningItem}
                     currentCase={currentCase}
                     seat={seat || 0}
+                    onUpdate={() => handleUpdate(index)}
                   />
                 ))
               : generatedItems.map((item, index) => (
@@ -389,9 +382,11 @@ const Spinner: React.FC<SpinnerProps> = ({
                     key={`${item.id}-${index}`}
                     item={item}
                     seat={seat || 0}
+                    isActive={index === currentTile}
                     highlightItem={highlightItem && index === 40}
                     winningItem={winningItem}
                     currentCase={currentCase}
+                    onUpdate={() => handleUpdate(index)}
                   />
                 ))}
           </div>

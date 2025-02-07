@@ -21,7 +21,7 @@ const SiteLoader = () => {
         location={"https://cdn.csgold.bet/assets/v2/logo_sprite.png"}
         startFrame={0}
         totalFrames={150}
-        isLooping={false}
+        isLooping={true}
         width={360}
         rows={14}
         columns={11}

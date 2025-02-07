@@ -1,18 +1,38 @@
 import Image from "next/image";
+import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
 interface GoldenSpinItemProps {
   highlightItem: boolean;
+  isActive: boolean;
 }
 
 export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   highlightItem,
+  isActive,
 }) => {
   const isWinningTransition = highlightItem;
+  const [animate, setAnimate] = useState(false);
+
+  useEffect(() => {
+    if (isActive) {
+      setAnimate(true);
+
+      setTimeout(() => {
+        setAnimate(false);
+      }, 100);
+    }
+  }, [isActive]);
 
   if (!isWinningTransition) {
     return (
-      <div className="relative z-10 flex size-[160px] items-center justify-center overflow-hidden">
+      <div
+        className={twMerge(
+          "relative z-10 flex size-[160px] items-center justify-center overflow-hidden transition-all duration-200",
+          animate && "scale-125",
+        )}
+      >
         <Image
           fill
           src={
@@ -25,7 +45,12 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   }
 
   return (
-    <div className="relative z-10 flex size-[160px] h-full items-center justify-center">
+    <div
+      className={twMerge(
+        "relative z-10 flex size-[160px] h-full items-center justify-center transition-all duration-200",
+        animate && "scale-25",
+      )}
+    >
       <SpriteSheetAnimation
         frameDuration={14}
         height={160}

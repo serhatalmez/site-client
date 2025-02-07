@@ -38,7 +38,7 @@ export default function HeaderTimer() {
         "relative flex size-full flex-col items-center justify-center gap-2",
       )}
     >
-      <div
+      {/* <div
         className={cn(
           "absolute left-1/2 top-1/2 size-20 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 lg:size-32",
           timerWidth > 0 && round.state === "PREPARATION"
@@ -47,7 +47,7 @@ export default function HeaderTimer() {
         )}
       >
         <SquareProgress value={timerWidth} progressColor="#FFD94A" />
-      </div>
+      </div> */}
       <div
         className={cn(
           "relative flex flex-col items-center transition-all duration-300",
@@ -60,7 +60,7 @@ export default function HeaderTimer() {
         <p className="z-50 flex items-center text-sm tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
           Rolling in
         </p>
-        <p className="z-50 flex items-center font-bebas-neue text-2xl font-semibold tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
+        <p className="z-50 flex items-center text-2xl font-semibold tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
           {timeLeft}
         </p>
       </div>

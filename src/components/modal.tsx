@@ -14,8 +14,9 @@ interface ModalProps {
   children: React.ReactNode;
   className?: string;
   showHeader?: boolean;
-  fixed?: boolean;
+  layoutClassName?: string;
 }
+
 
 const overlayVariants = {
   hidden: {
@@ -91,7 +92,7 @@ const Modal = memo(
     title,
     titleIcon,
     showHeader = true,
-    fixed,
+    layoutClassName,
   }: ModalProps) => {
     return (
       <AnimatePresence mode="wait">
@@ -104,9 +105,8 @@ const Modal = memo(
           >
             <motion.div
               className={twMerge(
-                "inset-0 min-h-screen items-center w-full",
-                !fixed && "flex",
-                fixed && "md:pt-48",
+                "flex inset-0 min-h-screen items-center w-full",
+                layoutClassName,
               )} // Removed backdrop-blur, increased opacity
               onClick={onClickOutsideFunction}
               initial="hidden"
