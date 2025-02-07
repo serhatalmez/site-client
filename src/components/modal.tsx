@@ -17,7 +17,6 @@ interface ModalProps {
   layoutClassName?: string;
 }
 
-
 const overlayVariants = {
   hidden: {
     opacity: 0,

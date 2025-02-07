@@ -11,7 +11,10 @@ const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
   return (
     <>
       {Array.from({ length: amount }).map((_, index) => (
-        <div className="flex w-full flex-wrap items-center justify-center">
+        <div
+          className="flex w-full flex-wrap items-center justify-center"
+          key={index}
+        >
           <Spinner
             type="SOLO"
             drops={[{ ...drops[index] }]}

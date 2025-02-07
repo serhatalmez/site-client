@@ -1,11 +1,11 @@
+import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
 import { DataTable } from "@/components/ui/table/data-table";
+import { getReferrals as getReferralsDomain } from "@/features/affiliates/domain";
 import type { IAffiliateReferral } from "@/features/affiliates/types";
 
 import { columns } from "./referrals-columns";
-import { getReferrals as getReferralsDomain } from "@/features/affiliates/domain";
-import { useQuery } from "@tanstack/react-query";
 
 const Referrals = () => {
   const [loading, setLoading] = useState(true);
@@ -28,7 +28,7 @@ const Referrals = () => {
   }, [referralsData]);
 
   return (
-    <div className="flex w-full h-auto gap-4 border-gray-b bg-dark-main">
+    <div className="flex h-auto w-full gap-4 border-gray-b bg-dark-main">
       <DataTable
         data={data}
         columns={columns}

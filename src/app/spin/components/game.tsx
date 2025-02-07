@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useAnimate, useMotionValue } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { memo, useCallback, useEffect, useMemo, useState, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 

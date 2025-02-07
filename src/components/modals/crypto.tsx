@@ -4,9 +4,11 @@ import { useMutation } from "@tanstack/react-query";
 import { CopyIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
 import type {
   ICryptoAddress,
@@ -22,8 +24,6 @@ import {
 import { useModal } from "@/hooks/useModal";
 
 import type { CryptoMethod } from "./cashier";
-import { Input } from "@/components/ui/input";
-import { twMerge } from "tailwind-merge";
 const Crypto = () => {
   const { data, closeModal, isOpen } = useModal(EModalType.CRYPTO);
   const [selectedMethod, setSelectedMethod] = useState<{
@@ -209,7 +209,7 @@ const Crypto = () => {
                   <Input
                     value={cryptoAddress?.address}
                     readOnly
-                    className="w-full !h-full"
+                    className="!h-full w-full"
                     variant="secondary"
                   />
                   <Button
@@ -224,7 +224,7 @@ const Crypto = () => {
                   </Button>
                 </div>
               </div>
-              <div className="flex items-start flex-col w-full justify-center gap-1">
+              <div className="flex w-full flex-col items-start justify-center gap-1">
                 <span className="text-sm font-medium text-white">
                   Exchange Rate
                 </span>
@@ -255,7 +255,7 @@ const Crypto = () => {
 
         {data?.type === "WITHDRAW" && (
           <div className="flex w-full flex-row gap-6 text-sm">
-            <div className="flex flex-col gap-2 w-full md:w-[24rem]">
+            <div className="flex w-full flex-col gap-2 md:w-96">
               <div className="flex w-full items-center gap-1">
                 <span className="text-sm font-medium text-foreground">
                   Withdrawal Amount
@@ -269,7 +269,7 @@ const Crypto = () => {
                   </div>
                 )}
               </div>
-              <div className="flex  items-center gap-4 w-full">
+              <div className="flex  w-full items-center gap-4">
                 <div className="flex h-10 w-full items-center gap-2 rounded-md border border-modal-b bg-gray-main p-2 shadow-counter">
                   <div className="text-xl">
                     <Icons.Coin />
@@ -350,7 +350,7 @@ const Crypto = () => {
                   value={withdrawAddress}
                   onChange={(e) => setWithdrawAddress(e.target.value)}
                   placeholder={`Paste ${data?.method?.name} address to withdraw...`}
-                  className="w-full h-10"
+                  className="h-10 w-full"
                   variant="secondary"
                 />
                 <Button
@@ -361,7 +361,7 @@ const Crypto = () => {
                 </Button>
               </div>
 
-              <span className="w-full text-sm mt-1 font-medium text-foreground">
+              <span className="mt-1 w-full text-sm font-medium text-foreground">
                 The value subtracted from your balance may vary between now and
                 the time we process your withdrawal
               </span>
@@ -369,18 +369,18 @@ const Crypto = () => {
           </div>
         )}
 
-        <div className="flex w-full flex-col bg-dark-secondary rounded shadow-dark-secondary-box px-4 py-3">
+        <div className="flex w-full flex-col rounded bg-dark-secondary px-4 py-3 shadow-dark-secondary-box">
           <div className="flex items-center gap-1.5">
             <Icons.Warning className="size-4" />
 
-            <div className="text-white font-semibold">
+            <div className="font-semibold text-white">
               {data?.type === "DEPOSIT"
                 ? `Only send ${selectedMethod.name} to this address.`
                 : `Make sure your wallet supports the ${selectedMethod.network} network.`}
             </div>
           </div>
 
-          <div className="text-foreground text-sm mt-1">
+          <div className="mt-1 text-sm text-foreground">
             {data?.type === "DEPOSIT"
               ? `Only transfer ${selectedMethod.name} to this wallet using the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`
               : `Your wallet must support the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`}

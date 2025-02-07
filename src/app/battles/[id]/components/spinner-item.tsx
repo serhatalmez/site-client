@@ -2,7 +2,7 @@ import "intersection-observer";
 
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useRef } from "react";
-// @ts-ignore
+// @ts-expect-error Types missing
 import { useIsVisible } from "react-is-visible";
 import { twMerge } from "tailwind-merge";
 

@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases, openSoloCaseDomain } from "@/features/battles/domain";
@@ -39,7 +39,6 @@ const CasePage = () => {
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
-
 
     const res = await openSoloCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;

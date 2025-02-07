@@ -1,7 +1,6 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
@@ -23,8 +22,8 @@ import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
 import { Tabs } from "../tabs";
-import { ProviderCard } from "./cashier-provider-card";
 import { Input } from "../ui/input";
+import { ProviderCard } from "./cashier-provider-card";
 
 interface CryptoMethod {
   name: string;
@@ -235,9 +234,9 @@ const Cashier = () => {
             }}
           />
           {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-            <div className="flex w-full flex-col gap-3 h-full">
+            <div className="flex size-full flex-col gap-3">
               <div className="flex flex-col pt-2">
-                <span className="font-medium text-lg text-white">Skins</span>
+                <span className="text-lg font-medium text-white">Skins</span>
                 <span className="mb-3 text-sm text-foreground">
                   Provided by Skinsback
                 </span>
@@ -261,7 +260,7 @@ const Cashier = () => {
               </div>
               {cashierModal.data?.type === "DEPOSIT" && (
                 <div className="flex flex-col gap-3 pt-2">
-                  <span className="font-medium text-lg text-white">Fiat</span>
+                  <span className="text-lg font-medium text-white">Fiat</span>
                   <div className="grid grid-cols-3 gap-4">
                     {methods.map((method) => {
                       if (method.providerKey === "FIAT") {
@@ -288,7 +287,7 @@ const Cashier = () => {
                 </div>
               )}
               <div className="flex flex-col gap-3 pt-2">
-                <span className="font-medium text-white text-lg">Crypto</span>
+                <span className="text-lg font-medium text-white">Crypto</span>
                 <div className="grid grid-cols-3 gap-4">
                   {cryptoMethods.map((method) => {
                     return (
@@ -311,7 +310,7 @@ const Cashier = () => {
           )}
           {cashierModal.data?.type === "DEPOSIT" && (
             <div className="mt-auto flex w-full flex-col gap-1  lg:my-2">
-              <span className="font-medium text-sm text-green-500">
+              <span className="text-sm font-medium text-green-500">
                 Enter Code
               </span>
               <div className="flex size-full gap-3">

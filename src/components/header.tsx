@@ -96,7 +96,7 @@ const Header = () => {
         },
         serverInfo: response.data,
         onlines: {
-          //chat: response.data.onlines.chat,
+          chat: response.data.onlines.chat,
         },
       });
     }

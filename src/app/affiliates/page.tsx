@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import { AffiliatesClient } from "./components/affiliates-client";
 
 export const metadata: Metadata = {

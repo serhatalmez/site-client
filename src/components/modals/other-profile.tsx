@@ -148,7 +148,7 @@ const OtherProfile = () => {
           </div>
           <div className="mt-8 flex w-full flex-col gap-5 p-4">
             <div className="grid grid-cols-2 gap-4">
-              <div className="flex h-16 w-full items-center gap-5 rounded-md shadow-gray bg-gray-secondary px-4">
+              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
                 <Icons.Battles className="size-8 text-gold-main" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Bets</span>
@@ -157,7 +157,7 @@ const OtherProfile = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex h-16 w-full items-center gap-5 rounded-md shadow-gray bg-gray-secondary px-4">
+              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
                 <Icons.Wagered className="size-8 text-gold-main" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Played</span>

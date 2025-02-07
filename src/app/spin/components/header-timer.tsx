@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import SquareProgress from "@/components/ui/square-progress";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";

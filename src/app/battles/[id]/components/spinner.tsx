@@ -201,8 +201,6 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       if (currentTile === newTile) return;
 
-      newTile;
-
       if (newTile >= 15) {
         if (seat === 0 || isGoldenSpin || isSolo) {
           throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);

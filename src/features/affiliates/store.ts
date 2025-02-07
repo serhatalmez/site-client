@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { IAffiliate } from "./types";
+
+import type { IAffiliate } from "./types";
 
 interface IAffiliatesStore {
   affiliate: IAffiliate | null;

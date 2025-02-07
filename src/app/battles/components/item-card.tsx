@@ -25,7 +25,7 @@ const MAIN_COLORS = {
 
 interface UnifiedItem {
   id: string | number;
-  color: keyof typeof MAIN_COLORS;
+  color: string;
   name: string;
   odds: number;
   price: number;
@@ -37,7 +37,7 @@ interface UnifiedItem {
 interface ItemCardProps {
   item?: UnifiedItem;
   id?: string | number;
-  color?: keyof typeof MAIN_COLORS;
+  color?: string;
   name?: string;
   odds?: number;
   price?: number;
@@ -65,7 +65,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   const itemData: UnifiedItem | null = item
     ? {
         id: item.id,
-        color: item.color as keyof typeof MAIN_COLORS,
+        color: item.color,
         name: item.name,
         odds: item.odds,
         price: item.price,
@@ -107,8 +107,9 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
     );
   }
 
-  const mainColor = MAIN_COLORS[itemData.color];
-  const backgroundColor = BACKGROUND_COLORS[itemData.color];
+  const mainColor = MAIN_COLORS[itemData.color as keyof typeof MAIN_COLORS];
+  const backgroundColor =
+    BACKGROUND_COLORS[itemData.color as keyof typeof BACKGROUND_COLORS];
 
   const DetailOverlay = () => (
     <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded bg-gray-900/50 p-4 text-xs font-medium">

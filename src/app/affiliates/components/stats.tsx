@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   CategoryScale,
   Chart,
@@ -10,10 +11,9 @@ import { Line } from "react-chartjs-2";
 import { useShallow } from "zustand/react/shallow";
 
 import { getHistory } from "@/features/affiliates/domain";
+import { useAffiliatesStore } from "@/features/affiliates/store";
 import type { IAffiliateHistory } from "@/features/affiliates/types";
 import { useAppStore } from "@/features/app/store";
-import { useAffiliatesStore } from "@/features/affiliates/store";
-import { useQuery } from "@tanstack/react-query";
 
 Chart.register(LinearScale, CategoryScale, PointElement, LineElement);
 

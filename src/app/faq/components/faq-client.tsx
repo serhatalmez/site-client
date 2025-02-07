@@ -13,12 +13,12 @@ function FAQClient() {
   >(null);
 
   return (
-    <div className="w-full main-padding">
-      <div className="flex items-center gap-3 mb-6 text-white">
+    <div className="main-padding w-full">
+      <div className="mb-6 flex items-center gap-3 text-white">
         <span className="text-2xl font-bold">Frequently Asked Questions</span>
       </div>
 
-      <div className="flex flex-col gap-4 size-full">
+      <div className="flex size-full flex-col gap-4">
         {questions.map((question, index) => (
           <div
             key={index}
@@ -33,7 +33,7 @@ function FAQClient() {
               )
             }
           >
-            <div className="flex items-center justify-between w-full text-white">
+            <div className="flex w-full items-center justify-between text-white">
               <span>{question.title}</span>
             </div>
             <div

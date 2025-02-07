@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
-import React, { memo, useEffect, useMemo, useState } from "react";
+import React, { memo, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import AnimatedNumber from "@/components/animated-number";
