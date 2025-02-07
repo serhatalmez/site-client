@@ -1,47 +1,21 @@
 "use client";
 
-import { Check, Copy, Info } from "lucide-react";
+import { Info } from "lucide-react";
 import React from "react";
 
 import { Modal } from "@/components/modal";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
 
 const ProvablyFairModal = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.PROVABLY_FAIR);
-  const [copiedField, setCopiedField] = React.useState<string | null>(null);
 
   const formatDate = (date: string) => {
     return new Date(date).toLocaleString();
   };
-
-  const handleCopy = async (text: string, field: string) => {
-    if (!text) return;
-    await navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 2000);
-  };
-
-  const CopyableField = ({ text, label }: { text: string; label: string }) => (
-    <div className="group flex items-center justify-between gap-2">
-      <p className="break-all text-sm text-foreground">
-        {text || "Not available"}
-      </p>
-      <button
-        onClick={() => handleCopy(text, label)}
-        className="text-gray-t flex items-center justify-center rounded p-1 hover:text-white-b"
-        disabled={!text}
-      >
-        {copiedField === label ? (
-          <Check className="size-4" />
-        ) : (
-          <Copy className="size-4" />
-        )}
-      </button>
-    </div>
-  );
 
   // Return null if modal should not be shown
   if (!isOpen) return null;
