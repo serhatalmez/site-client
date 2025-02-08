@@ -314,7 +314,7 @@ const Vault = () => {
                           disabled={
                             !amount ||
                             Number(amount) <= 0 ||
-                            Number(amount) > balance ||
+                            Number(amount) > Number(vaultBalance) ||
                             isLocked()
                           }
                         >
