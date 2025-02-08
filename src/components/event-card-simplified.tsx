@@ -83,14 +83,15 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
           {eventData.title}
         </h3>
       </div>
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-sm font-medium text-white/50">
-          <Icons.Clock className="size-3.5 shrink-0" />
-          <span>
-            {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
-            {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
-          </span>
+      <div>
+        <div className="flex flex-col gap-2 text-left truncate">
+          <div className="flex items-center gap-2 text-sm font-medium text-white/50">
+            <Icons.Clock className="size-3.5 shrink-0" />
+            <span>
+              {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
+              {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
+            </span>
+          </div>
         </div>
       </div>
 

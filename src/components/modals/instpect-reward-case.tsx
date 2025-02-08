@@ -117,7 +117,11 @@ const InspectRewardCard = () => {
         : await redeemRakeCaseForUser();
 
       if (response?.data) {
-        setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
+        if (response.data.items) {
+          setDrops([formatWinningItem(response.data.items[0])]);
+        } else {
+          setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
+        }
       }
     } catch (error) {
     } finally {
