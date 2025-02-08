@@ -222,9 +222,28 @@ const Spinner: React.FC<SpinnerProps> = ({
     if (isEnded) return;
     if (!battle?.spin && type !== "SOLO") return;
     const isFastSpin = isSolo ? false : battle?.isFastSpin;
-    const isGoldenSpinEnabled = isSolo ? false : battle?.isGoldenSpin;
-    const isGoldenRound =
+
+    const isGoldenSpinRound =
       winningItem && winningItem.price >= currentCase.price! * 3;
+
+    const isGoldenSpinEnabled = isSolo ? false : battle?.isGoldenSpin;
+    let isGoldenRound = false;
+
+    if (
+      battle?.duration === serverInfo?.spinnerTimings.GOLDEN_SPIN &&
+      isGoldenSpinEnabled &&
+      !isFastSpin
+    ) {
+      isGoldenRound = true;
+    }
+
+    if (
+      battle?.duration === serverInfo?.spinnerTimings.FAST_GOLDEN_SPIN &&
+      isGoldenSpinEnabled &&
+      isFastSpin
+    ) {
+      isGoldenRound = true;
+    }
 
     let currentDuration = 0;
 
@@ -256,7 +275,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       }
     }
 
-    if (isGoldenRound && isGoldenSpinEnabled) {
+    if (isGoldenRound && isGoldenSpinRound) {
       currentDuration = currentDuration / 2;
     }
 

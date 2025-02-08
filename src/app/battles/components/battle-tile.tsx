@@ -202,7 +202,7 @@ const BattleInfo = memo(
 BattleInfo.displayName = "BattleInfo";
 
 const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
-  const users = battle.users.flat();
+  const users = battle.users?.flat() ?? [];
   const isRunning = battle.state === "PLAYING" && battle.timestampCreatedAt > 0;
 
   const newSlots = useMemo(() => {
