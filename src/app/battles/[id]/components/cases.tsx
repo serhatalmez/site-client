@@ -1,13 +1,13 @@
-import React, { useMemo } from "react";
+import React from "react";
 
 import type { ICase } from "@/features/battles/types";
 
 import CaseItem from "./case-item";
 
 const Cases = ({ cases, selector, currentRound }: ICasesProps) => {
-  const flatCases = useMemo(() => {
-    return cases.flatMap((battleCase) => battleCase);
-  }, [cases]);
+  const flatCases = cases.reduce<ICase[]>((acc, caseItem) => {
+    return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
+  }, []);
 
   return (
     <div className="relative flex h-16 w-72 gap-0.5 rounded-md border border-[#282B39] bg-dark-main">
