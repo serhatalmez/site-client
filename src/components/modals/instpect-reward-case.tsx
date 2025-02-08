@@ -42,6 +42,7 @@ const InspectRewardCard = () => {
   const [isRedeeming, setIsRedeeming] = useState(false);
 
   if (!data?.response?.data) return null;
+
   const timeRemaining = Math.max(
     0,
     Math.floor((data.response.data.timer - Date.now()) / 1000),
@@ -97,7 +98,7 @@ const InspectRewardCard = () => {
       ticketStart,
       ticketEnd,
       price: Number(item.price),
-      name: String(item.name).toUpperCase(),
+      name: item.name,
       imageUrl: item.imageUrl,
       odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
       rarity: "rare",
@@ -108,25 +109,24 @@ const InspectRewardCard = () => {
   const handleRedeem = async () => {
     if (isRedeeming) return;
 
-    try {
-      setIsRedeeming(true);
-      setDrops([]);
+    const response = data.rank
+      ? await redeemRankCaseForUser(data.response.data.caseInfo?.id)
+      : await redeemRakeCaseForUser();
 
-      const response = data.rank
-        ? await redeemRankCaseForUser(data.response.data.caseInfo?.id)
-        : await redeemRakeCaseForUser();
-
-      if (response?.data) {
-        if (response.data.items) {
-          setDrops([formatWinningItem(response.data.items[0])]);
-        } else {
-          setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
-        }
+    if (response?.data) {
+      if (response.data.items) {
+        setIsRedeeming(true);
+        setDrops([formatWinningItem(response.data.items[0])]);
+      } else {
+        setIsRedeeming(true);
+        setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
       }
-    } catch (error) {
-    } finally {
-      setIsRedeeming(false);
     }
+
+    setTimeout(() => {
+      setDrops([]);
+      setIsRedeeming(false);
+    }, 11000);
   };
 
   return (
@@ -136,7 +136,7 @@ const InspectRewardCard = () => {
       showHeader={false}
       className={"size-full md:max-h-[850px] md:max-w-[1000px]"}
     >
-      <div className="relative flex size-full flex-col gap-4 ">
+      <div className="relative flex size-full flex-col gap-4">
         <div className="flex w-full rounded bg-dark-secondary p-2 shadow-dark-secondary-box">
           <Spinner
             type="SOLO"
@@ -154,10 +154,10 @@ const InspectRewardCard = () => {
                 : "Redeem"}
           </Button>
         )}
-        <span className="z-10 block shrink-0 text-center text-foreground text-sm mt-4">
+        <span className="z-10 mt-4 block shrink-0 text-center text-sm text-foreground">
           You have a chance at unboxing one of the items listed below
         </span>
-        <div className="z-10 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3 overflow-auto h-96 hide-scrollbar">
+        <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto px-2 pb-4 sm:grid-cols-3">
           {getItems().map((item: ICaseSkin, index: number) => (
             <ItemCard key={index} item={item} color={item.color} />
           ))}

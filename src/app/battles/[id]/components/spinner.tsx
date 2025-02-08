@@ -127,7 +127,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         (skin) => skin.id === user?.drops?.[currentRound],
       ) || null
     );
-  }, [currentCase?.skins, currentRound, user?.drops, drops]);
+  }, [caseData?.skins, drops, currentRound, currentCase?.skins, user?.drops]);
 
   // Memoized items generation
   const generatedItems = useMemo(() => {
@@ -157,7 +157,6 @@ const Spinner: React.FC<SpinnerProps> = ({
     isSolo,
     seat,
     type,
-    user,
     winningItem,
   ]);
 
@@ -209,9 +208,8 @@ const Spinner: React.FC<SpinnerProps> = ({
           throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
         }
       }
-
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [seat, throttledPlaySound, playSound],
   );
 
@@ -249,25 +247,15 @@ const Spinner: React.FC<SpinnerProps> = ({
 
     if (!serverInfo?.spinnerTimings) return;
 
-    if (isGoldenRound) {
-      currentDuration = isFastSpin
-        ? serverInfo?.spinnerTimings.FAST_GOLDEN_SPIN
-        : serverInfo?.spinnerTimings.GOLDEN_SPIN;
-    } else {
-      currentDuration = isFastSpin
-        ? serverInfo?.spinnerTimings.FAST_SPIN
-        : serverInfo?.spinnerTimings.NORMAL_SPIN;
-    }
-
     if (serverInfo?.spinnerTimings) {
       if (isFastSpin) {
-        if (isGoldenSpinEnabled && isGoldenRound) {
+        if (isGoldenSpinEnabled && isGoldenRound && isGoldenSpinRound) {
           currentDuration = serverInfo.spinnerTimings.FAST_GOLDEN_SPIN;
         } else {
           currentDuration = serverInfo.spinnerTimings.FAST_SPIN;
         }
       } else {
-        if (!isGoldenSpinEnabled && isGoldenRound) {
+        if (!isGoldenSpinEnabled && isGoldenRound && isGoldenSpinRound) {
           currentDuration = serverInfo.spinnerTimings.GOLDEN_SPIN;
         } else {
           currentDuration = serverInfo.spinnerTimings.NORMAL_SPIN;
@@ -308,7 +296,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       const transform =
         (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
           (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
-        (!isVertical ? 4300 : 3800);
+        (!isVertical ? 4325 : 3800);
 
       const timeoutId = setTimeout(() => {
         if (spinnerRef.current) {
@@ -333,9 +321,10 @@ const Spinner: React.FC<SpinnerProps> = ({
             const highlightTimeoutId = setTimeout(() => {
               setHighlightItem(true);
 
-              if (isGoldenRound && !goldenSpin) {
+              if (isGoldenRound && !goldenSpin && isGoldenSpinRound) {
                 const goldenTimeoutId = setTimeout(() => {
                   setIsGoldenSpin(true);
+                  currentDuration = currentDuration * 0.7;
                   runSpinnerAnimation(true);
                 }, 3000);
 
@@ -345,15 +334,17 @@ const Spinner: React.FC<SpinnerProps> = ({
                   playSound(SOUND_KEYS.GOLD_BAG);
                   onFinish?.();
                 }
+
+                setTimeout(() => {
+                  if (spinnerRef.current) {
+                    spinnerRef.current.style.transition = `transform 0ms`;
+                    spinnerRef.current.style.transform = ``;
+                  }
+                }, 3000);
               }
 
               const highlightTimeoutId = setTimeout(() => {
                 setHighlightItem(false);
-
-                if (spinnerRef.current) {
-                  spinnerRef.current.style.transition = `transform 0ms`;
-                  spinnerRef.current.style.transform = ``;
-                }
               }, 3000);
 
               setTimeoutIds([...timoutIds, highlightTimeoutId]);

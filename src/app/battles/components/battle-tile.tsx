@@ -220,7 +220,7 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
   }, [battle.playerMode]);
 
   const currentRound = useMemo(() => {
-    if (!battle) return 0;
+    if (!battle || !battle.users) return 0;
     return battle.users[0].drops.length - 1;
   }, [battle]);
 

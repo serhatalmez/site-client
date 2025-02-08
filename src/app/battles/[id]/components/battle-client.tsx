@@ -129,6 +129,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     handler: ({
       id,
       drops,
+      duration,
     }: {
       id: string;
       round: number;
@@ -136,12 +137,14 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         userId: string;
         itemId: string;
       }[];
+      duration: number;
     }) => {
       if (!battle) return;
 
       const newBattle = {
         ...battle,
         spin: true,
+        duration,
         users: battle.users.map((user) => ({
           ...user,
           drops: [

@@ -99,7 +99,7 @@ const CasePage = () => {
                   handleOpenCase={handleOpenCase}
                 />
               )}
-              <div className="flex w-full rounded-md border-gray-secondary bg-dark-secondary">
+              <div className="flex w-full gap-2 rounded-md border-gray-secondary bg-dark-secondary">
                 {Spinners}
               </div>
             </div>
