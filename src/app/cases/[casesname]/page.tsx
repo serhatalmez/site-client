@@ -5,7 +5,11 @@ import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
-import { getCases, openSoloCaseDomain } from "@/features/battles/domain";
+import {
+  getCases,
+  openDemoCaseDomain,
+  openSoloCaseDomain,
+} from "@/features/battles/domain";
 import type { ICaseSkin } from "@/features/battles/types";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
@@ -74,6 +78,46 @@ const CasePage = () => {
     setDrops(newDrops);
   };
 
+  const handleOpenDemoCase = async () => {
+    if (!caseData?.id) return;
+
+    const res = await openDemoCaseDomain(caseData.id, caseAmount);
+    if (!res?.data) return;
+
+    const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
+      (result) => {
+        const wonItem = result.items[0];
+        const matchedSkin = caseData.skins.find(
+          (skin) => skin.id === wonItem.id,
+        );
+
+        const finalItem: ICaseSkin = {
+          ...(matchedSkin || {}),
+          id: wonItem.id,
+          name: wonItem.name,
+          price: wonItem.price,
+          imageUrl: wonItem.imageUrl,
+          ticketStart: wonItem.ticketStart,
+          ticketEnd: wonItem.ticketEnd,
+          odds: matchedSkin?.odds || 0,
+          rarity: matchedSkin?.rarity || "consumer",
+          color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
+        };
+
+        return finalItem;
+      },
+    );
+
+    setIsSpinning(true);
+
+    setTimeout(() => {
+      setIsSpinning(false);
+      setDrops([]);
+    }, 11000);
+
+    setDrops(newDrops);
+  };
+
   const Spinners = useMemo(() => {
     return (
       <CaseSpinner drops={drops} caseData={caseData} amount={caseAmount} />
@@ -97,6 +141,7 @@ const CasePage = () => {
                     setCaseAmount(amount);
                   }}
                   handleOpenCase={handleOpenCase}
+                  handleOpenDemoCase={handleOpenDemoCase}
                 />
               )}
               <div className="flex w-full gap-2 rounded-md border-gray-secondary bg-dark-secondary">

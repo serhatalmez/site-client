@@ -159,7 +159,7 @@ const BetContainer = () => {
                       src={
                         settings.eventMode === "xmas"
                           ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
-                          : `https://cdn.csgold.bet/assets/v2/roulette/${color.toLowerCase()}.svg`
+                          : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${color.toLowerCase()}-counter.svg`
                       }
                       alt={`${color} icon`}
                       className="max-md:mb-1"

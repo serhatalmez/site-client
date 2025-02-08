@@ -40,7 +40,7 @@ const SNOW_CONFIGS: SnowConfig[] = [
 const getImagePath = (number: number) => {
   return settings.eventMode === "xmas"
     ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
-    : `https://cdn.csgold.bet/assets/v2/roulette/${numberToColor(number)}.svg`;
+    : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${numberToColor(number)}-counter.svg`;
 };
 
 const getBlurColor = (number: number) => {

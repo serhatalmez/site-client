@@ -50,9 +50,27 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
 
       <div
         className={
-          "flex w-full flex-wrap items-center justify-center overflow-hidden rounded-md"
+          "relative flex w-full flex-wrap items-center justify-center rounded-md"
         }
       >
+        {battle.state !== "FINISHED" && battle.state !== "PREPARING" && (
+          <div className="absolute flex w-[105%] justify-between overflow-visible">
+            <div
+              className="size-3 bg-white"
+              style={{
+                clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                transform: "rotate(90deg)",
+              }}
+            ></div>
+            <div
+              className="size-3 bg-white"
+              style={{
+                clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                transform: "rotate(270deg)",
+              }}
+            ></div>
+          </div>
+        )}
         <SpinnerGrid battle={battle} users={usersWithSlots} drops={drops} />
       </div>
 
