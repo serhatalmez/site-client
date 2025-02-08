@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases, openSoloCaseDomain } from "@/features/battles/domain";
@@ -17,6 +17,7 @@ import CaseSpinner from "./case-spinner";
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);
   const [drops, setDrops] = useState<ICaseSkin[]>([]);
+  const [isSpinning, setIsSpinning] = useState(false);
 
   const params = useParams();
   const caseName = decodeURIComponent(params.casesname as string).replace(
@@ -32,10 +33,6 @@ const CasePage = () => {
   const caseData = casesData?.data?.find(
     (c) => c.name.toLowerCase() === caseName.toLowerCase(),
   );
-
-  useEffect(() => {
-    setDrops([]);
-  }, [setCaseAmount]);
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
@@ -67,8 +64,21 @@ const CasePage = () => {
       },
     );
 
+    setIsSpinning(true);
+
+    setTimeout(() => {
+      setIsSpinning(false);
+      setDrops([]);
+    }, 11000);
+
     setDrops(newDrops);
   };
+
+  const Spinners = useMemo(() => {
+    return (
+      <CaseSpinner drops={drops} caseData={caseData} amount={caseAmount} />
+    );
+  }, [caseAmount, caseData, drops]);
 
   return (
     <>
@@ -80,20 +90,21 @@ const CasePage = () => {
               {caseData && (
                 <CaseDetail
                   caseData={caseData}
+                  isSpinning={isSpinning}
                   caseAmount={caseAmount}
-                  setCaseAmount={setCaseAmount}
+                  setCaseAmount={(amount) => {
+                    setDrops([]);
+                    setCaseAmount(amount);
+                  }}
                   handleOpenCase={handleOpenCase}
                 />
               )}
               <div className="flex w-full rounded-md border-gray-secondary bg-dark-secondary">
-                <CaseSpinner
-                  drops={drops}
-                  caseData={caseData}
-                  amount={caseAmount}
-                />
+                {Spinners}
               </div>
             </div>
           </div>
+
           {caseData && <CaseContain caseData={caseData} />}
         </div>
       </div>

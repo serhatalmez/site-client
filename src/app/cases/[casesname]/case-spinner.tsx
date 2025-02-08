@@ -8,6 +8,13 @@ interface CaseSpinnerProps {
 }
 
 const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
+  console.log(
+    drops,
+    caseData,
+    amount,
+    drops.map((_, index) => (drops[index] ? [{ ...drops[index] }] : [])),
+  );
+
   return (
     <>
       {Array.from({ length: amount }).map((_, index) => (
@@ -17,7 +24,7 @@ const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
         >
           <Spinner
             type="SOLO"
-            drops={[{ ...drops[index] }]}
+            drops={drops[index] ? [{ ...drops[index] }] : []}
             caseData={caseData}
             isVertical={amount > 1 ? true : false}
           />

@@ -44,6 +44,7 @@ interface SpinnerProps {
   seat?: number;
   className?: string;
   isVertical?: boolean;
+  onFinish?: () => void;
 }
 
 // Separate utility functions
@@ -65,6 +66,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   className,
   drops,
   isVertical = true,
+  onFinish,
 }) => {
   const spinnerRef = useRef<HTMLDivElement>(null);
 
@@ -151,6 +153,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     currentCase,
     currentRound,
     isGoldenSpinEnabled,
+    battle?.spin,
     isSolo,
     seat,
     type,
@@ -285,7 +288,8 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       const transform =
         (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
-        (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 12));
+          (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
+        (!isVertical ? 4300 : 3800);
 
       const timeoutId = setTimeout(() => {
         if (spinnerRef.current) {
@@ -320,11 +324,17 @@ const Spinner: React.FC<SpinnerProps> = ({
               } else {
                 if (seat === 0 || goldenSpin || isSolo) {
                   playSound(SOUND_KEYS.GOLD_BAG);
+                  onFinish?.();
                 }
               }
 
               const highlightTimeoutId = setTimeout(() => {
                 setHighlightItem(false);
+
+                if (spinnerRef.current) {
+                  spinnerRef.current.style.transition = `transform 0ms`;
+                  spinnerRef.current.style.transform = ``;
+                }
               }, 3000);
 
               setTimeoutIds([...timoutIds, highlightTimeoutId]);
@@ -348,31 +358,24 @@ const Spinner: React.FC<SpinnerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentRound, winningItem, battle?.id, currentCase, seat, playSound]);
 
-  const totalWinnings = useMemo(() => {
-    if (!user || !drops) return 0;
-
-    return drops.reduce((total, drop, index) => {
-      const isDropCountable = index < (isEnded ? drops.length : currentRound);
-      return isDropCountable ? total + drop.price : total;
-    }, 0);
-  }, [currentRound, drops, isEnded, user]);
-
   return (
     <div
       className={twMerge(
         "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full",
         className,
-        isVertical ? "h-full w-full" : "w-full h-80",
+        isVertical ? "h-full w-full max-md:min-h-64" : "w-full h-80",
       )}
     >
       <div className="mask-me relative top-0 flex size-full items-center">
         {(user || isSolo) && !isEnded && currentCase && (
           <div
             className={twMerge(
-              "absolute flex size-full flex-col items-center gap-3",
-              isVertical ? "flex-col top-0" : "flex-row",
+              "absolute flex size-full flex-col items-center justify-center gap-3",
+              isVertical
+                ? "flex-col top-0 translate-y-[3800px]"
+                : "flex-row -translate-x-[2300px]",
             )}
-            id={`spinner-tape-${seat}`}
+            id={`spinner-tape-${seat ?? "solo"}`}
             ref={spinnerRef}
           >
             {isGoldenSpin

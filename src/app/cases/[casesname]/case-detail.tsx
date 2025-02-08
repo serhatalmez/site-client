@@ -11,6 +11,7 @@ interface CaseDetailProps {
   caseAmount: number;
   setCaseAmount: (amount: number) => void;
   handleOpenCase: () => void;
+  isSpinning: boolean;
 }
 
 const CaseDetail = ({
@@ -18,6 +19,7 @@ const CaseDetail = ({
   caseAmount,
   setCaseAmount,
   handleOpenCase,
+  isSpinning,
 }: CaseDetailProps) => {
   return (
     <div className="flex size-full flex-col items-center justify-center gap-4 rounded-md bg-dark-secondary p-4 capitalize md:w-72">
@@ -112,6 +114,7 @@ const CaseDetail = ({
             variant={caseAmount === amount ? "default" : "ghost"}
             className="w-full"
             onClick={() => setCaseAmount(amount)}
+            disabled={isSpinning}
           >
             {amount}
           </Button>
