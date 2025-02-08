@@ -2,12 +2,19 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
+import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+} from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useAppStore } from "@/features/app/store";
 import {
@@ -67,6 +74,10 @@ export function CreateBattleForm() {
     },
   });
 
+  const Icon = useMemo(() => {
+    return BattleModeIcons[selectedMode];
+  }, [selectedMode]);
+
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({
       id: item.id,
@@ -113,84 +124,88 @@ export function CreateBattleForm() {
         <div className="flex flex-col items-start gap-4">
           <Label htmlFor="gamemode">Gamemode</Label>
           <div className="flex w-full items-center gap-2">
-            {Object.values(EBattleMode).map((option) => {
-              const Icon = BattleModeIcons[option];
-
-              return (
-                <Button
-                  variant="secondary"
-                  key={option.toString()}
-                  onClick={() =>
-                    useBattlesStore.setState({ selectedMode: option })
-                  }
-                  size={"sm"}
-                  className={twMerge(
-                    "w-full xl:w-24",
-                    selectedMode !== option
-                      ? "bg-gray-secondary/30"
-                      : "text-white",
-                  )}
-                >
+            <Select
+              value={selectedMode}
+              onValueChange={(value) =>
+                useBattlesStore.setState({ selectedMode: value as EBattleMode })
+              }
+            >
+              <SelectTrigger className="min-w-36 bg-gray-secondary text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main">
+                <div className="flex items-center gap-2">
                   <Icon className="size-4" />
-                  {BattleModeTexts[option]}
-                </Button>
-              );
-            })}
+                  {BattleModeTexts[selectedMode]}
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                {Object.values(EBattleMode).map((option) => {
+                  const Icon = BattleModeIcons[option];
+                  return (
+                    <SelectItem
+                      key={option.toString()}
+                      value={option.toString()}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Icon className="size-4" />
+                        {BattleModeTexts[option]}
+                      </div>
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
           </div>
         </div>
 
-        <div className="flex w-full items-start justify-between">
-          <div className="flex  flex-col items-start gap-4">
-            <Label htmlFor="private">Private battle</Label>
+        <div className="flex  flex-col items-start gap-4">
+          <Label htmlFor="private">Private battle</Label>
 
-            <Switch
-              id="private"
-              checked={isPrivate}
-              onCheckedChange={(checked) =>
-                useBattlesStore.setState({ isPrivate: checked })
-              }
-            />
-          </div>
-
-          <div className="flex flex-col items-start gap-4">
-            <Label htmlFor="golden-spin">Golden Spin</Label>
-
-            <Switch
-              id="golden-spin"
-              checked={isGoldenSpin}
-              logo
-              onCheckedChange={(checked) =>
-                useBattlesStore.setState({ isGoldenSpin: checked })
-              }
-            />
-          </div>
-
-          <div className="flex flex-col items-start gap-4">
-            <Label htmlFor="golden-spin">Fast Spin</Label>
-
-            <Switch
-              id="fast-spin"
-              checked={isFastSpin}
-              onCheckedChange={(checked) =>
-                useBattlesStore.setState({ isFastSpin: checked })
-              }
-            />
-          </div>
-
-          {me?.role === "YOUTUBER" && (
-            <div className="flex flex-col items-start gap-4">
-              <Label htmlFor="funded-battles">Funded Battles</Label>
-
-              <Switch
-                id="funded-battles"
-                checked={isFunded}
-                onCheckedChange={(checked) =>
-                  useBattlesStore.setState({ isFunded: checked })
-                }
-              />
-            </div>
-          )}
+          <Switch
+            id="private"
+            checked={isPrivate}
+            onCheckedChange={(checked) =>
+              useBattlesStore.setState({ isPrivate: checked })
+            }
+          />
         </div>
+
+        <div className="flex flex-col items-start gap-4">
+          <Label htmlFor="golden-spin">Golden Spin</Label>
+
+          <Switch
+            id="golden-spin"
+            checked={isGoldenSpin}
+            logo
+            onCheckedChange={(checked) =>
+              useBattlesStore.setState({ isGoldenSpin: checked })
+            }
+          />
+        </div>
+
+        <div className="flex flex-col items-start gap-4">
+          <Label htmlFor="golden-spin">Fast Spin</Label>
+
+          <Switch
+            id="fast-spin"
+            checked={isFastSpin}
+            onCheckedChange={(checked) =>
+              useBattlesStore.setState({ isFastSpin: checked })
+            }
+          />
+        </div>
+
+        {me?.role === "YOUTUBER" && (
+          <div className="flex flex-col items-start gap-4">
+            <Label htmlFor="funded-battles">Funded Battles</Label>
+
+            <Switch
+              id="funded-battles"
+              checked={isFunded}
+              onCheckedChange={(checked) =>
+                useBattlesStore.setState({ isFunded: checked })
+              }
+            />
+          </div>
+        )}
 
         <Button
           className="w-full md:hidden"
