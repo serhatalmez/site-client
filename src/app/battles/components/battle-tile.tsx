@@ -120,6 +120,8 @@ const BattleUsers = memo(
       return false;
     };
 
+    if (!battle) return null;
+
     return (
       <div className="flex items-center justify-center md:w-full">
         <div className="relative flex flex-col items-center gap-2">
