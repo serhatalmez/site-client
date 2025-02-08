@@ -42,15 +42,15 @@ const CoinflipClient = () => {
     });
 
   return (
-    <div className="main-padding w-full">
+    <div className="main-padding flex w-full flex-col gap-6">
       <Header />
       <SpriteCacheInitializer />
-      <div className="mt-7">
+      <div className="flex flex-col gap-6">
         <div className="flex justify-between">
           <div className="text-xl font-semibold text-white">My Games</div>
           <Button
             variant={"secondary"}
-            className="w-[87px]"
+            size={"md"}
             onClick={() =>
               setActiveCoinflips((prev) =>
                 prev.filter((coinflip) => {
@@ -69,16 +69,24 @@ const CoinflipClient = () => {
           </Button>
         </div>
 
-        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-2xl:grid-cols-2 max-md:grid-cols-1">
-          {myGames.map((coinflip) => (
-            <CoinflipCard coinflip={coinflip} key={coinflip.id} />
-          ))}
-        </div>
+        {myGames.length === 0 ? (
+          <div className="flex w-full items-center justify-center rounded bg-dark-secondary p-3 text-lg text-foreground shadow-dark-secondary-box md:p-6">
+            Your games will appear here, create one now!
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-3 justify-center gap-6 max-2xl:grid-cols-2 max-md:grid-cols-1">
+              {myGames.map((coinflip) => (
+                <CoinflipCard coinflip={coinflip} key={coinflip.id} />
+              ))}
+            </div>
+          </>
+        )}
       </div>
 
-      <div className="mt-7">
+      <div className="flex flex-col gap-6">
         <div className="text-xl font-semibold text-white">Open Games</div>
-        <div className="mt-7 grid grid-cols-3 justify-center gap-12 max-2xl:grid-cols-2 max-md:grid-cols-1">
+        <div className="grid grid-cols-3 justify-center gap-6 max-2xl:grid-cols-2 max-md:grid-cols-1">
           {otherGames.map((coinflip) => (
             <CoinflipCard coinflip={coinflip} key={coinflip.id} />
           ))}
