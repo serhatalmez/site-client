@@ -340,6 +340,13 @@ const Spinner: React.FC<SpinnerProps> = ({
                 if (seat === 0 || goldenSpin || isSolo) {
                   playSound(SOUND_KEYS.GOLD_BAG);
                   onFinish?.();
+
+                  setTimeout(() => {
+                    if (isSolo && spinnerRef.current) {
+                      spinnerRef.current.style.transition = `transform 0ms`;
+                      spinnerRef.current.style.transform = ``;
+                    }
+                  }, 3000);
                 }
 
                 setTimeoutIds([...timoutIds, timeoutId]);
