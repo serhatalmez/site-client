@@ -54,30 +54,20 @@ const SelfBan = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!h-[250px] !min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-main bg-gray-main"
+        className="overflow-hidden rounded-lg border border-gray-main bg-gray-main md:max-w-[440px]"
         isOpen={isOpen}
         onClose={closeModal}
-        disableXButton
-        title={
-          <div className="w-full border-b border-gray-main pb-4">
-            <div className="flex h-8 w-full items-center">
-              <div className="flex h-4 items-center gap-2 whitespace-nowrap">
-                <Hammer className="size-4 text-red-500" />
-                <span className="text-sm font-normal text-white">Self Ban</span>
-              </div>
-            </div>
-          </div>
-        }
+        title={"Self Ban"}
       >
-        <div className="flex size-full flex-col px-3 pb-3 pt-4">
+        <div className="flex size-full flex-col">
           <div className="flex w-full flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-normal text-white opacity-50">
+            <div className="flex w-full flex-col items-start justify-between gap-1">
+              <span className="text-sm font-normal text-white ">
                 Select Ban Duration
               </span>
-              <div className="w-40">
+              <div className="w-full">
                 <Select onValueChange={(value) => setDuration(Number(value))}>
-                  <SelectTrigger className="h-8 border border-gray-secondary bg-dark-secondary text-xs font-normal text-white">
+                  <SelectTrigger className="h-10  bg-dark-secondary font-normal text-white shadow-dark-secondary-box">
                     <SelectValue placeholder="Select days" />
                   </SelectTrigger>
                   <SelectContent>
@@ -89,22 +79,22 @@ const SelfBan = () => {
                   </SelectContent>
                 </Select>
               </div>
-              <span className="text-xs font-normal text-white opacity-50">
+              <span className="mt-1 text-xs font-normal text-foreground">
                 Max 30 days
               </span>
             </div>
 
             <Button
-              className="shadow-red mt-2 w-full bg-red-500 p-3 text-xs font-normal text-white hover:bg-red-600"
+              className="mt-1 w-full"
               onClick={handleConfirm}
               disabled={duration <= 0}
             >
-              <Hammer className="mr-2" />
+              <Hammer />
               Confirm Self Ban
             </Button>
 
-            <div className="mt-4">
-              <p className="text-gray-t text-xs font-normal leading-3">
+            <div className="mt-1">
+              <p className="text-xs font-normal text-foreground">
                 Once confirmed, you will be unable to access your account until
                 the selected time period ends. This action cannot be undone.
               </p>
