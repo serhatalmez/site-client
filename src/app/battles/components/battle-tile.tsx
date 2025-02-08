@@ -94,11 +94,11 @@ const BattleUsers = memo(
       playerType: EBattlePlayerMode,
       gameMode: string,
     ) => {
-      // console.log(playerType, gameMode);
       if (
         gameMode === "NORMAL" ||
         gameMode === "CURSED" ||
-        gameMode === "GROUP"
+        gameMode === "GROUP" ||
+        gameMode === "TERMINAL"
       ) {
         if (playerType === EBattlePlayerMode.ONE_V_ONE) {
           return index === 0;
