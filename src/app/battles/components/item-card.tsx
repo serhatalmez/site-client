@@ -8,11 +8,11 @@ import { Icons } from "@/constants/icons";
 import { ItemName } from "./item-name";
 
 const BACKGROUND_COLORS = {
-  ORANGE: "#252522",
-  PURPLE: "#271d29",
-  BLUE: "#1a1d2c",
-  GRAY: "#1d2029",
-  LIGHT_GRAY: "#1f2128",
+  ORANGE: "#191917",
+  PURPLE: "#1A131B",
+  BLUE: "#11131D",
+  GRAY: "#13151B",
+  LIGHT_GRAY: "#15161B",
 };
 
 const MAIN_COLORS = {
@@ -99,7 +99,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
       <div
         className={twMerge(
           "flex items-center justify-center rounded bg-dark-secondary",
-          orientation === "vertical" ? "w-36 h-56" : "h-[105px] w-full",
+          orientation === "vertical" ? "w-full h-56" : "h-[105px] w-full",
         )}
       >
         <Icons.Logo className="size-12 text-foreground" />
@@ -144,7 +144,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
+        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
         style={{ backgroundColor }}
         onClick={handleCardClick}
       >

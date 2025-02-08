@@ -99,6 +99,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       if (!userDrops) return 0;
 
       return userDrops.reduce((total, drop) => {
+        if (!drop) return 0;
         return total + drop.price;
       }, 0);
     },
@@ -206,6 +207,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   }, [battle?.playerMode]);
 
   if (!battle) return null;
+  if (!filledDrops) return null;
 
   return (
     <div className="main-padding relative flex size-full flex-col items-center gap-4">
