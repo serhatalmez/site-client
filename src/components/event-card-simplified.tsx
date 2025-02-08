@@ -53,7 +53,15 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
       style={{
         border: `1px solid ${eventData.color}80`,
       }}
-      onClick={() => router.push(eventData.route)}
+      onClick={() =>
+        router.push(
+          eventData.route +
+            (eventData.title === "Weekly Leaderboard"
+              ? "?tab=weekly"
+              : "?tab=raffle"),
+        )
+      }
+
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.border =
           `1px solid ${eventData.color}`;

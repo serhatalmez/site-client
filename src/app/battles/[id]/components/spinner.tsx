@@ -91,7 +91,10 @@ const Spinner: React.FC<SpinnerProps> = ({
   const isEnded = battle?.state === "FINISHED";
 
   useEffect(() => {
-   if (spinnerRef)
+    if (spinnerRef.current) {
+      spinnerRef.current.style.transition = `transform 0ms`;
+      spinnerRef.current.style.transform = ``;
+    }
   }, [isVertical]);
 
   const currentCase = useMemo(() => {
