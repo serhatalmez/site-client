@@ -54,6 +54,14 @@ const InspectRewardCard = () => {
   const getItems = () => {
     const responseData = data.response.data;
 
+    if (responseData.items) {
+      responseData.items.forEach((item: { color: string; price: number }) => {
+        item.color =
+          getPriceColorKey(item.price, responseData.items) || "LIGHT_GRAY";
+      });
+      return responseData.items.map(formatRakeItem);
+    }
+
     const rakeCase = responseData.rakeCase;
     if (rakeCase?.items) {
       rakeCase.items.forEach((item: { color: string; price: number }) => {
@@ -105,7 +113,7 @@ const InspectRewardCard = () => {
       setDrops([]);
 
       const response = data.rank
-        ? await redeemRankCaseForUser(data.response.data.id)
+        ? await redeemRankCaseForUser(data.response.data.caseInfo?.id)
         : await redeemRakeCaseForUser();
 
       if (response?.data) {
@@ -134,11 +142,7 @@ const InspectRewardCard = () => {
           />
         </div>
         {!data.inspecting && (
-          <Button
-            size={"sm"}
-            disabled={timeRemaining > 0}
-            onClick={() => handleRedeem()}
-          >
+          <Button disabled={timeRemaining > 0} onClick={() => handleRedeem()}>
             {timeRemaining > 0
               ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m ${timeRemaining % 60}s`
               : data.rank
@@ -149,7 +153,7 @@ const InspectRewardCard = () => {
         <span className="z-10 block shrink-0 text-center text-foreground text-sm mt-4">
           You have a chance at unboxing one of the items listed below
         </span>
-        <div className="z-10 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3">
+        <div className="z-10 grid grid-cols-2 gap-2 px-2 sm:grid-cols-3 overflow-auto h-96 hide-scrollbar">
           {getItems().map((item: ICaseSkin, index: number) => (
             <ItemCard key={index} item={item} color={item.color} />
           ))}
