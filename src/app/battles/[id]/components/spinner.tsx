@@ -262,7 +262,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           currentDuration = serverInfo.spinnerTimings.FAST_SPIN;
         }
       } else {
-        if (!isGoldenSpinEnabled && isGoldenRound && isGoldenSpinRound) {
+        if (isGoldenSpinEnabled && isGoldenRound && isGoldenSpinRound) {
           currentDuration = serverInfo.spinnerTimings.GOLDEN_SPIN;
         } else {
           currentDuration = serverInfo.spinnerTimings.NORMAL_SPIN;
