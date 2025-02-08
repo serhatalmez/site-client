@@ -90,12 +90,15 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             )}
           </div>
           <Popover>
-            <PopoverTrigger>
-              <MessageContent
-                message={message}
-                readerName={message.user?.displayName || ""}
-              />
-            </PopoverTrigger>
+            {message && message.user?.displayName && (
+              <PopoverTrigger>
+                <MessageContent
+                  message={message}
+                  readerName={message.user?.displayName || ""}
+                />
+              </PopoverTrigger>
+            )}
+
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent className="flex min-w-28 flex-col p-0">
                 <PopoverClose>
