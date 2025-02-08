@@ -335,12 +335,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                   onFinish?.();
                 }
 
-                setTimeout(() => {
-                  if (spinnerRef.current) {
-                    spinnerRef.current.style.transition = `transform 0ms`;
-                    spinnerRef.current.style.transform = ``;
-                  }
-                }, 3000);
+                setTimeoutIds([...timoutIds, timeoutId]);
               }
 
               const highlightTimeoutId = setTimeout(() => {
