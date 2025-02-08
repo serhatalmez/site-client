@@ -8,13 +8,6 @@ interface CaseSpinnerProps {
 }
 
 const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
-  console.log(
-    drops,
-    caseData,
-    amount,
-    drops.map((_, index) => (drops[index] ? [{ ...drops[index] }] : [])),
-  );
-
   return (
     <>
       {Array.from({ length: amount }).map((_, index) => (
