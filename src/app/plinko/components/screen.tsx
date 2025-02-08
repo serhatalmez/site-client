@@ -61,7 +61,7 @@ const Screen = () => {
   useEffect(() => {
     const width = window.innerWidth;
 
-    setMaxWidth(width);
+    setMaxWidth(width ?? 650);
     const updateCanvasSize = () => {
       const width = window.innerWidth;
 
@@ -132,12 +132,17 @@ const Screen = () => {
       });
     });
 
-    if (canvas) {
-      const ratio = maxWidth < 1200 ? 1.1 : 3.2;
-      canvas.style.maxWidth = `${maxWidth / ratio}px`;
-      canvas.style.scale = `${scaleFactorWidth}`;
-      canvas.style.transformOrigin = "left top";
-    }
+    const tryCanvas = setInterval(() => {
+      const canvas = document.querySelector("canvas");
+
+      if (canvas) {
+        const ratio = maxWidth < 1200 ? 1.1 : 3.2;
+        canvas.style.maxWidth = `${maxWidth / ratio}px`;
+        canvas.style.scale = `${scaleFactorWidth}`;
+        canvas.style.transformOrigin = "left top";
+        clearInterval(tryCanvas);
+      }
+    }, 100);
 
     renderRef.current = render;
 
@@ -244,7 +249,7 @@ const Screen = () => {
   }, [socialBallRound, socialBalls]);
 
   return (
-    <div className="relative flex w-full flex-col-reverse justify-center gap-3 md:flex-row">
+    <div className="relative flex w-full flex-col-reverse justify-center gap-3 lg:flex-row">
       <Bets placeBet={placeBet} />
 
       <div className="relative flex size-full flex-col items-center  justify-center gap-4 rounded bg-dark-secondary py-4 shadow-dark-secondary-box">
