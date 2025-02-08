@@ -11,6 +11,7 @@ interface CaseDetailProps {
   caseAmount: number;
   setCaseAmount: (amount: number) => void;
   handleOpenCase: () => void;
+  handleOpenDemoCase: () => void;
   isSpinning: boolean;
 }
 
@@ -19,6 +20,7 @@ const CaseDetail = ({
   caseAmount,
   setCaseAmount,
   handleOpenCase,
+  handleOpenDemoCase,
   isSpinning,
 }: CaseDetailProps) => {
   return (
@@ -135,7 +137,11 @@ const CaseDetail = ({
             </div>
           </div>
         </Button>
-        <Button variant={"secondary"} className="w-full">
+        <Button
+          variant={"secondary"}
+          className="w-full"
+          onClick={handleOpenDemoCase}
+        >
           Demo Spin
         </Button>
       </div>
