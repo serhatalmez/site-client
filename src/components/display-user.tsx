@@ -76,9 +76,9 @@ const DisplayUser = ({
             className={twMerge(
               "flex items-center min-w-0 gap-2 text-xs",
               type === "vertical" && "mt-3",
-              truncateAt && `max-w-[${truncateAt}px]`,
               usernameType === "col" && "flex-col gap-1 mt-0",
             )}
+            style={{ maxWidth: truncateAt }}
           >
             <span
               className={twMerge(
