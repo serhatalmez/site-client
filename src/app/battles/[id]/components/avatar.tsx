@@ -40,7 +40,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                   : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="size-10 rounded"
+              className="size-8 rounded"
               width={128}
               height={128}
             />
@@ -54,7 +54,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
           <div className="flex h-10 items-center justify-start gap-2">
             <span
               className={twMerge(
-                "truncate max-w-40 text-lg",
+                "truncate max-w-36",
                 user?.displayName ? "text-white" : "text-foreground",
               )}
             >

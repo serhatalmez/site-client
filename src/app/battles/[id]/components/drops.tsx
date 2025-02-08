@@ -69,7 +69,7 @@ const Drops: React.FC<DropsProps> = ({
       </div>
 
       {/* Items Grid */}
-      <div className="mt-3 grid grid-cols-drops gap-3 last-odd:col-span-full">
+      <div className="mt-3 grid grid-cols-drops gap-3 last-odd:col-span-full w-full justify-between">
         {displayItems.map((drop, index) => {
           return <ItemCard key={index} item={drop} orientation="vertical" />;
         })}
