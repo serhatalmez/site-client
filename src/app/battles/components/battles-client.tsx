@@ -57,7 +57,14 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
           return {
             ...data,
-            data: data.data.map((b) => (b.id === battle.id ? battle : b)),
+            data: data.data.map((b) =>
+              b.id === battle.id
+                ? {
+                    ...b,
+                    ...battle,
+                  }
+                : b,
+            ),
           };
         },
       );
