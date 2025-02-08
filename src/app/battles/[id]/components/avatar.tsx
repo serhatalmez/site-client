@@ -54,7 +54,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
           <div className="flex h-10 items-center justify-start gap-2">
             <span
               className={twMerge(
-                "truncate max-w-[120px]",
+                "truncate max-w-[100px]",
                 user?.displayName ? "text-white" : "text-foreground",
               )}
             >
