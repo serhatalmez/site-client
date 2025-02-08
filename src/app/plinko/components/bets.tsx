@@ -34,9 +34,9 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { serverInfo } = useAppStore();
 
   return (
-    <div className="flex min-h-full flex-col gap-3 rounded bg-dark-secondary p-4 shadow-dark-secondary-box md:w-1/3">
+    <div className="flex min-h-full flex-col gap-3 rounded bg-dark-secondary p-4 shadow-dark-secondary-box lg:w-1/3">
       <div className="flex w-full flex-col items-center justify-between gap-3">
-        <div className="flex flex-col gap-2">
+        <div className="flex w-full flex-col gap-2">
           <Label>Bet Amount</Label>
           <div className="relative w-full rounded border border-gray-b bg-gray-secondary">
             <BetInput

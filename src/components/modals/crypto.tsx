@@ -101,7 +101,7 @@ const Crypto = () => {
     if (!selectedMethod) return;
     makeCryptoWithdraw.mutate({
       method: selectedMethod.method,
-      amount: coinAmount,
+      amount: coinAmount / rate,
       address: withdrawAddress,
       feeLevel: withdrawSpeed,
     });

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -102,7 +103,7 @@ const LeaderBoard = () => {
             />
           </div>
         ) : (
-          <div className="relative">
+          <div className="relative mt-4">
             {!isMobile && (
               <>
                 <div className="h-36" />
@@ -237,12 +238,22 @@ const LeaderBoardWrapper = () => {
   const { leaderboardEndDate } = useLeaderboardStore();
   const [activeTab, setActiveTab] = useState(0);
 
+  const searchParams = useSearchParams();
+  const tab = searchParams.get("tab");
+
+  useEffect(() => {
+    if (tab) {
+      setActiveTab(tab === "raffle" ? 1 : 0);
+    }
+  }, [tab]);
+
   const rulesModal = useModal(EModalType.INFO_MODAL);
+
   return (
     <div className="flex w-full justify-center">
-      <div className="main-padding flex w-full flex-col">
-        <div className="flex w-full justify-between">
-          <div className="w-1/3">
+      <div className="main-padding flex w-full flex-col items-center max-md:gap-4">
+        <div className="flex w-full justify-between max-md:flex-col">
+          <div className="w-full md:w-[30rem]">
             <Tabs
               onTabChange={(index) => setActiveTab(index)}
               currentIndex={activeTab}
@@ -265,7 +276,7 @@ const LeaderBoardWrapper = () => {
               ]}
             />
           </div>
-          <div className="flex h-12 items-center gap-2">
+          <div className="flex h-10 items-center gap-2">
             <LeaderboardTimer
               endDate={activeTab === 0 ? leaderboardEndDate : raffleEndDate}
             />

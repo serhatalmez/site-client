@@ -270,16 +270,18 @@ const BetInput = ({
             >
               <span>x2</span>
             </Button>
-            {/* <Button
-              variant="secondary"
-              className="h-9 w-12 max-md:w-12 max-md:px-0"
-              onClick={() => {
-                setAmount(Math.min(balance, maxAmount));
-                setTicker(ticker + 1);
-              }}
-            >
-              <span>Max</span>
-            </Button> */}
+            {type !== "no-label" && (
+              <Button
+                variant="secondary"
+                className="h-9 w-12 max-md:w-12 max-md:px-0"
+                onClick={() => {
+                  setAmount(Math.min(balance, maxAmount));
+                  setTicker(ticker + 1);
+                }}
+              >
+                <span>Max</span>
+              </Button>
+            )}
           </>
         )}
       </div>

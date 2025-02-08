@@ -99,6 +99,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       if (!userDrops) return 0;
 
       return userDrops.reduce((total, drop) => {
+        if (!drop) return 0;
         return total + drop.price;
       }, 0);
     },
@@ -129,6 +130,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     handler: ({
       id,
       drops,
+      duration,
     }: {
       id: string;
       round: number;
@@ -136,12 +138,14 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         userId: string;
         itemId: string;
       }[];
+      duration: number;
     }) => {
       if (!battle) return;
 
       const newBattle = {
         ...battle,
         spin: true,
+        duration,
         users: battle.users.map((user) => ({
           ...user,
           drops: [
@@ -203,6 +207,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   }, [battle?.playerMode]);
 
   if (!battle) return null;
+  if (!filledDrops) return null;
 
   return (
     <div className="main-padding relative flex size-full flex-col items-center gap-4">

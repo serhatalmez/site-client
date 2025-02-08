@@ -120,6 +120,8 @@ const BattleUsers = memo(
       return false;
     };
 
+    if (!battle) return null;
+
     return (
       <div className="flex items-center justify-center md:w-full">
         <div className="relative flex flex-col items-center gap-2">
@@ -202,7 +204,7 @@ const BattleInfo = memo(
 BattleInfo.displayName = "BattleInfo";
 
 const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
-  const users = battle.users.flat();
+  const users = battle.users?.flat() ?? [];
   const isRunning = battle.state === "PLAYING" && battle.timestampCreatedAt > 0;
 
   const newSlots = useMemo(() => {
@@ -220,7 +222,7 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
   }, [battle.playerMode]);
 
   const currentRound = useMemo(() => {
-    if (!battle) return 0;
+    if (!battle || !battle.users) return 0;
     return battle.users[0].drops.length - 1;
   }, [battle]);
 

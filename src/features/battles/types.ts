@@ -97,6 +97,7 @@ interface ICaseBattle {
   tieTeamsIndexes: number[];
   winningTeam: number;
   spin: boolean;
+  duration?: number;
 }
 
 interface ICaseBattleWinners {

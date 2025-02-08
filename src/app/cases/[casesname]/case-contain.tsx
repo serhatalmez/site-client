@@ -8,8 +8,8 @@ interface CaseContainProps {
 
 const CaseContain = ({ caseData }: CaseContainProps) => {
   return (
-    <div className="w-full p-4">
-      <div className="grid grid-cols-item-cards-horizontal gap-6">
+    <div className="w-full pt-4">
+      <div className="grid grid-cols-item-cards-horizontal gap-3">
         {caseData?.skins.map((item) => (
           <div key={item.id} className="w-full min-w-0">
             <ItemCard

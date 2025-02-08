@@ -165,7 +165,7 @@ const GameInfoCards = {
     ],
     rules: [
       "Minimum amount: 0.10 coins. Maximum amount varies by color",
-      "Spin wheel with numbers 0-36",
+      "Spin wheel with numbers 0-16",
     ],
     multipliers: [
       { name: "Black", value: "2x" },

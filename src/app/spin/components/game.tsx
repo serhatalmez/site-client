@@ -201,20 +201,20 @@ const Game = () => {
 
       if (!scope.current) return;
 
-      scope.current.style.transition = `transform 1s ease-in-out`;
+      scope.current.style.transition = `transform 0.3s cubic-bezier(0, 0, 0.28, 1)`;
       scope.current.style.transform = `translateX(${initialX}px)`;
 
       setTimeout(() => {
         if (!scope.current) return;
 
-        scope.current.style.transition = `transform ${remainingDuration - 1.5}s ease-out`;
+        scope.current.style.transition = `transform ${remainingDuration - 1.5}s cubic-bezier(0, 0, 0.28, 1)`;
         scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
 
         setTimeout(
           () => {
             if (!scope.current) return;
 
-            scope.current.style.transition = `transform 0.3s ease-in-out`;
+            scope.current.style.transition = `transform 0.3s cubic-bezier(0, 0, 0.28, 1)`;
             scope.current.style.transform = `translateX(${-distance}px)`;
 
             setTimeout(() => {
@@ -227,7 +227,7 @@ const Game = () => {
           },
           remainingDuration * 1000 - 1300,
         );
-      }, 1050);
+      }, 350);
     },
     [getServerTime, scope, startingAt],
   );

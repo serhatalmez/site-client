@@ -61,10 +61,10 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="relative flex h-[30rem] w-full items-center justify-center overflow-hidden">
+    <div className="relative flex size-full flex-col items-center justify-center overflow-hidden max-md:gap-4 md:h-[30rem] md:flex-row">
       {isEnded && (
         <motion.div
-          className="absolute bottom-0 z-10 w-48 pb-8"
+          className="absolute bottom-0 z-10 w-48 pb-4 md:pb-8"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
