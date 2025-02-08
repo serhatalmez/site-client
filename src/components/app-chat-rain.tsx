@@ -45,6 +45,10 @@ const ChatRain: React.FC = () => {
     handler: handleNewRain,
   });
 
+  useSocket({
+    emit: "chat:rain:getLastInfo",
+  });
+
   useEffect(() => {
     if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
       if (rain.entries.includes(me.id)) {
