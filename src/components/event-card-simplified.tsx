@@ -61,7 +61,6 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
               : "?tab=raffle"),
         )
       }
-
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.border =
           `1px solid ${eventData.color}`;

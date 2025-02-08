@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -17,7 +18,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 import LeaderboardTimer from "./leaderboard-timer";
-import { useSearchParams } from "next/navigation";
 
 const RaffleBoard = () => {
   const { data: initialData } = useQuery({
