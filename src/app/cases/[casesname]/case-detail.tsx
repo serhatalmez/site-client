@@ -121,7 +121,12 @@ const CaseDetail = ({
         ))}
       </div>
       <div className="flex w-full flex-col items-center gap-2">
-        <Button variant={"deposit"} className="w-full" onClick={handleOpenCase}>
+        <Button
+          variant={"deposit"}
+          className="w-full"
+          onClick={handleOpenCase}
+          disabled={isSpinning}
+        >
           <div className="flex items-center gap-2">
             <span>Open for</span>
             <div className="flex items-center gap-0.5">
