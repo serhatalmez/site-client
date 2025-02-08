@@ -362,14 +362,14 @@ const Spinner: React.FC<SpinnerProps> = ({
       className={twMerge(
         "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full",
         className,
-        isVertical ? "h-full w-full" : "w-full min-h-80 md:h-80",
+        isVertical ? "h-full w-full" : "w-full h-80",
       )}
     >
       <div className="mask-me relative top-0 flex size-full items-center">
         {(user || isSolo) && !isEnded && currentCase && (
           <div
             className={twMerge(
-              "absolute flex size-full flex-col items-center justify-start gap-3",
+              "absolute flex size-full flex-col items-center gap-3",
               isVertical ? "flex-col top-0" : "flex-row",
             )}
             id={`spinner-tape-${seat}`}

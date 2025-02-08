@@ -99,9 +99,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
       <div
         className={twMerge(
           "flex items-center justify-center rounded bg-dark-secondary",
-          orientation === "vertical"
-            ? "w-full md:w-36 h-56"
-            : "h-[105px] w-full",
+          orientation === "vertical" ? "w-36 h-56" : "h-[105px] w-full",
         )}
       >
         <Icons.Logo className="size-12 text-foreground" />
@@ -146,7 +144,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-full md:w-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
+        className="relative z-10 flex h-56 w-36 cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
         style={{ backgroundColor }}
         onClick={handleCardClick}
       >

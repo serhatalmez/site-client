@@ -131,7 +131,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
       <div className="h-px w-full bg-gray-secondary"></div>
       <div className="flex w-full items-center justify-between">
         <div className="flex gap-3">
-          <div className="hidden min-w-10 items-center rounded bg-gray-secondary px-6 py-2 text-center text-sm text-foreground shadow-gray md:flex">
+          <div className="flex min-w-10 items-center rounded bg-gray-secondary px-6 py-2 text-center text-sm text-foreground shadow-gray">
             {BattlePlayerModeTexts[battle.playerMode]}
           </div>
 
