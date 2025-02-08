@@ -330,8 +330,8 @@ const Cashier = () => {
           )}
           {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
             <div className="flex flex-col gap-1 ">
-              <div className="wager-required-title">Play Required</div>
-              <div className="wager-required-content">
+              <div className="text-lg font-semibold">Play Required</div>
+              <div className="text-foreground">
                 <span className="">
                   We require you to play this amount one time before withdrawing
                   to prevent abuse. For example if you deposit 50 gold you must
@@ -339,19 +339,19 @@ const Cashier = () => {
                   any questions please contact support.
                 </span>
 
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-center gap-1">
-                    <div className="flex items-center gap-1">
+                <div className="flex flex-col gap-2 mt-3">
+                  <div className="flex items-center text-left gap-2 text-white">
+                    <div className="flex items-center gap-1.5 text-lg">
                       <Icons.Coin />
                       <span>{wagered.toFixed(2)}</span>
                     </div>
                     <span>/</span>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5 text-lg">
                       <Icons.Coin />
                       <span>{wagerToWithdraw.toFixed(2)}</span>
                     </div>
                   </div>
-                  <div className="h-2 w-full rounded-md bg-dark-main">
+                  <div className="h-3 w-full rounded bg-gray-secondary">
                     <div
                       className="h-full rounded-md bg-primary"
                       style={{ width: `${wagerProgress}%` }}
