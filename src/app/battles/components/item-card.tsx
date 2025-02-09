@@ -7,15 +7,60 @@ import { Icons } from "@/constants/icons";
 
 import { ItemName } from "./item-name";
 
-const BACKGROUND_COLORS = {
-  ORANGE: "#191917",
-  PURPLE: "#1A131B",
-  BLUE: "#11131D",
-  GRAY: "#13151B",
-  LIGHT_GRAY: "#15161B",
+const GRADE_TO_COLORS = {
+  LIGHT_GRAY: {
+    background: "#191B23",
+    stroke: "#242733",
+    oddContainerBackground: "#282C35",
+    oddContainerText: "#B0C4D8",
+  },
+  GRAY: {
+    background: "#161923",
+    stroke: "#1E222F",
+    oddContainerBackground: "#1B2939",
+    oddContainerText: "#4BBCFE",
+  },
+  BLUE: {
+    background: "#161826",
+    stroke: "#202337",
+    oddContainerBackground: "#1B203C",
+    oddContainerText: "#4B69FE",
+  },
+  RESTRICTED: {
+    background: "#191626",
+    stroke: "#242037",
+    oddContainerBackground: "#241B3C",
+    oddContainerText: "#8845FF",
+  },
+  PURPLE: {
+    background: "#1B1523",
+    stroke: "#251D30",
+    oddContainerBackground: "#2A1833",
+    oddContainerText: "#B12FC1",
+  },
+  RED: {
+    background: "#1E171D",
+    stroke: "#2B212A",
+    oddContainerBackground: "#331C22",
+    oddContainerText: "#EB4C4B",
+  },
+  ORANGE: {
+    background: "#1C1C1A",
+    stroke: "#282825",
+    oddContainerBackground: "#2D2A18",
+    oddContainerText: "#CAAC05",
+  },
+  CONTRABAND: {
+    background: "#1E1C1C",
+    stroke: "#282525",
+    oddContainerBackground: "#332B1F",
+    oddContainerText: "#F1AE35",
+  },
 };
 
 const MAIN_COLORS = {
+  CONTRABAND: "#F1AE35",
+  RED: "#EB4C4B",
   ORANGE: "#CAAC05",
   PURPLE: "#B12FC1",
   BLUE: "#4B69FE",
@@ -108,35 +153,39 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   }
 
   const mainColor = MAIN_COLORS[itemData.color as keyof typeof MAIN_COLORS];
-  const backgroundColor =
-    BACKGROUND_COLORS[itemData.color as keyof typeof BACKGROUND_COLORS];
+  const colorSet = GRADE_TO_COLORS[itemData.color as keyof typeof MAIN_COLORS];
+  const backgroundColor = colorSet.background;
 
   const DetailOverlay = () => (
-    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded bg-gray-900/50 p-4 text-xs font-medium">
+    <div
+      className="absolute inset-0 z-40 flex flex-col gap-2 rounded p-4 text-xs font-medium"
+      style={{
+        backgroundColor: colorSet.oddContainerBackground,
+        color: colorSet.oddContainerText,
+      }}
+    >
       <div className="flex flex-col">
-        <span className="text-white">Price</span>
+        <span>Price</span>
         <div className="flex items-center gap-0.5">
           <Icons.Coin className="size-3" />
-          <span className="text-white">{itemData.price}</span>
+          <span>{itemData.price}</span>
         </div>
       </div>
 
       <div className="flex flex-col">
-        <span className="text-white">Ticket Range</span>
-        <span className="text-gray-300">
+        <span>Ticket Range</span>
+        <span className="opacity-80">
           {itemData.ticketStart} - {itemData.ticketEnd}
         </span>
       </div>
 
       <div className="flex flex-col">
         <span className="text-white">Odds</span>
-        <span className="text-gray-300">
-          {(itemData.odds * 100).toFixed(2)}%
-        </span>
+        <span className="opacity-80">{(itemData.odds * 100).toFixed(2)}%</span>
       </div>
       <div className="flex flex-col">
         <span className="text-white">Full Name</span>
-        <span className="text-gray-300">{itemData.name}</span>
+        <span className="opacity-80">{itemData.name}</span>
       </div>
     </div>
   );
@@ -153,7 +202,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
           <span
             className="absolute right-3 top-3 rounded px-2 py-1 text-xs"
             style={{
-              background: mainColor + "1A",
+              background: colorSet.stroke + "1A",
               color: mainColor,
               border: `1px solid ${mainColor}`,
             }}
