@@ -167,6 +167,8 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     handler: (user: IBattleUser) => {
       if (!battle) return;
 
+      if (user.battleId !== id) return;
+
       const newBattle = {
         ...battle,
         users: [...battle.users, user],

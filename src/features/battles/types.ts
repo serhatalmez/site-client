@@ -70,6 +70,7 @@ interface IBattleUser {
     Level: number;
     Tier: LevelTier;
   };
+  battleId?: string;
 }
 
 interface ICaseBattle {

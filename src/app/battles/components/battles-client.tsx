@@ -8,7 +8,11 @@ import { LoadingWrapper } from "@/components/loading-wrapper";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS, SORT_OPTIONS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
-import type { ICaseBattle, SortOption } from "@/features/battles/types";
+import type {
+  IBattleUser,
+  ICaseBattle,
+  SortOption,
+} from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
 
@@ -80,6 +84,30 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     [queryClient],
   );
 
+  const addUserToBattle = useCallback(
+    (user: IBattleUser) => {
+      queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
+        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        (data) => {
+          if (!data) return data;
+
+          return {
+            ...data,
+            data: data.data.map((b) =>
+              b.id === user.battleId
+                ? {
+                    ...b,
+                    users: [...b.users, user],
+                  }
+                : b,
+            ),
+          };
+        },
+      );
+    },
+    [queryClient],
+  );
+
   useSocket({
     event: "game:battles:update",
     handler: updateBattle,
@@ -88,6 +116,11 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   useSocket({
     event: "game:battles:create",
     handler: addBattle,
+  });
+
+  useSocket({
+    event: "game:battles:join",
+    handler: addUserToBattle,
   });
 
   const sortedBattles = useMemo(() => {
