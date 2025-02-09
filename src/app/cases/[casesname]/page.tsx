@@ -43,6 +43,7 @@ const CasePage = () => {
 
     const res = await openSoloCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
+    setDrops([]);
 
     const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
       (result) => {
@@ -72,8 +73,7 @@ const CasePage = () => {
 
     setTimeout(() => {
       setIsSpinning(false);
-      setDrops([]);
-    }, 11000);
+    }, 9000);
 
     setDrops(newDrops);
   };

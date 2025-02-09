@@ -19,8 +19,9 @@ interface SpinnerItemProps {
   currentCase: ICase;
   highlightItem: boolean;
   seat: number;
-  isActive: boolean;
+  // isActive: boolean;
   onUpdate: () => void;
+  id: string;
 }
 
 export const SpinnerItem = ({
@@ -29,7 +30,8 @@ export const SpinnerItem = ({
   currentCase,
   highlightItem,
   seat,
-  isActive,
+  // isActive,
+  id,
   onUpdate,
 }: SpinnerItemProps) => {
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -44,8 +46,11 @@ export const SpinnerItem = ({
   return (
     <AnimatePresence>
       <div
+        id={id}
         ref={nodeRef}
-        className={twMerge("!min-w-[172px] !min-h-[150px] relative")}
+        className={twMerge(
+          "!min-w-[172px] !min-h-[150px] relative transition-scale duration-300 ease-in-out opacity-40",
+        )}
       >
         {isVisible && (
           <>

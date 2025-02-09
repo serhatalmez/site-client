@@ -19,6 +19,7 @@ const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
             type="SOLO"
             drops={drops[index] ? [{ ...drops[index] }] : []}
             caseData={caseData}
+            seat={index}
             isVertical={amount > 1 ? true : false}
           />
         </div>
