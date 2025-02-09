@@ -55,7 +55,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               priority
               width={96}
               height={96}
-              className="w-full md:w-[28rem]"
+              className="pointer-events-none w-full md:w-[28rem]"
             />
           </div>
           {/* Content Section */}

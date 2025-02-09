@@ -137,7 +137,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-0 whitespace-nowrap rounded-sm p-2">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-3 whitespace-nowrap rounded-sm p-2">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -154,13 +154,16 @@ const Header = () => {
                 size="sm"
                 variant="secondary"
               >
-                <Icons.Coin className="-mr-0.5 !size-3.5" />
+                <div className="flex items-center gap-2">
+                  <Icons.Coin className="-mr-0.5 !size-3.5" />
 
-                <span className="text-white">
-                  {commafy(me.wallet?.balance)}
-                </span>
-                <div>
-                  <PlusIcon className="text-white" />
+                  <span className="text-white">
+                    {commafy(me.wallet?.balance)}
+                  </span>
+                </div>
+
+                <div className="flex size-5 items-center justify-center rounded bg-deposit-green text-black">
+                  <PlusIcon />
                 </div>
               </Button>
             </div>
@@ -246,7 +249,7 @@ const Header = () => {
                     </span>
                   </div>
 
-                  <div className="flex size-5 items-center justify-center text-deposit-green">
+                  <div className="flex size-5 items-center justify-center rounded bg-deposit-green text-black">
                     <PlusIcon />
                   </div>
                 </Button>
