@@ -122,7 +122,7 @@ const BattlesHeader = ({
             <Button
               variant="secondary"
               size="sm-icon"
-              onClick={() => openInfoModal({ type: "COINFLIP" })}
+              onClick={() => openInfoModal({ type: "BATTLES" })}
             >
               <Icons.Info />
             </Button>
