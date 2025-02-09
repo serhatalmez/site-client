@@ -15,26 +15,28 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
   value,
 }) => {
   return (
-    <div className="relative w-full p-4 sm:p-6 lg:p-8">
+    <div className="relative w-full">
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-center">
         <div className="flex flex-1 flex-col gap-5">
           <div className="flex flex-col gap-4">
-            <div className="inline-flex flex-col items-start gap-4 text-xl font-bold text-white sm:flex-row sm:items-center sm:gap-4 sm:text-2xl lg:text-left">
-              <span>Daily Rakeback Case</span>
-              <Button
-                variant="default"
-                onClick={handleOpenRakeCase}
-                size={"sm"}
-              >
-                Open case
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={handleViewRakeCase}
-                size={"sm"}
-              >
-                Inspect case
-              </Button>
+            <div className="flex-co inline-flex w-full items-start gap-2 text-xl font-bold text-white sm:flex-row sm:items-center sm:gap-4 sm:text-2xl lg:justify-between lg:text-left">
+              <span className="w-full">Daily Rakeback Case</span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="default"
+                  onClick={handleOpenRakeCase}
+                  size={"sm"}
+                >
+                  Open case
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={handleViewRakeCase}
+                  size={"sm"}
+                >
+                  Inspect case
+                </Button>
+              </div>
             </div>
 
             <p className="text-sm text-foreground">
@@ -43,23 +45,23 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
             </p>
           </div>
 
-          <div className="inline-flex flex-col gap-2 rounded-lg border border-gray-secondary bg-dark-main p-4 shadow-dark-secondary-box">
+          <div className="inline-flex flex-col gap-2 rounded  bg-dark-secondary p-4 shadow-dark-secondary-box">
             <div className="flex items-center gap-2">
               <Icons.Logo className="size-4 text-gold-main" />
-              <p className="text-xs text-white">
+              <p className="text-sm text-white">
                 This case is openable for free every 1 hour
               </p>
             </div>
             <div className="flex items-center gap-2">
               <Icons.Logo className="size-4 text-gold-main" />
-              <p className="text-xs text-white">
+              <p className="text-sm text-white">
                 The more you play, the higher the value of the case
               </p>
             </div>
           </div>
 
           <div className="flex justify-start gap-2">
-            <p className="flex items-center gap-2 rounded border border-gray-secondary bg-dark-main p-2 text-sm text-white shadow-dark-secondary-box">
+            <p className="flex items-center gap-2 rounded bg-dark-secondary p-3 px-6 text-sm text-foreground shadow-dark-secondary-box">
               Next Claim Value | <Icons.Coin className="size-4" />
               <span className="text-gold-main">{value}</span>
             </p>
@@ -76,7 +78,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
               alt="Daily Rakeback Case"
               width={700}
               height={400}
-              className="relative z-10 w-full max-w-[700px] object-contain"
+              className="relative z-10 w-full max-w-[700px] object-contain md:min-w-[650px]"
             />
           </div>
         </div>

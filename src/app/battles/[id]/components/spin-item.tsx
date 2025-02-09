@@ -13,22 +13,19 @@ import { ItemName } from "../../components/item-name";
 interface SpinItemProps {
   item: ICaseSkin;
   highlightItem: boolean;
-  winningItem: ICaseSkin | null;
   currentCase: ICase;
   seat: number;
-  isActive: boolean;
+  index: number;
 }
 
 const WinningItemDisplay = memo(
   ({
     item,
     seat,
-    winningItem,
     currentCase,
   }: {
     item: ICaseSkin;
     seat: number;
-    winningItem: ICaseSkin;
     currentCase: ICase;
   }) => (
     <motion.div
@@ -37,17 +34,17 @@ const WinningItemDisplay = memo(
       initial={{ y: 0, opacity: 0 }}
       animate={{ y: 60, opacity: 1 }}
     >
-      <span className="w-[200px] overflow-hidden truncate">
+      <span className="mt-2 w-[200px] overflow-hidden truncate">
         <ItemName
           spinItem
           name={item.name}
-          className="text"
-          color={getPriceColorKey(winningItem.price, currentCase.skins)}
+          displayWearContainer={false}
+          color={getPriceColorKey(item.price, currentCase.skins)}
         />
       </span>
       <span className="flex items-center justify-center gap-1 font-normal">
         <Icons.Coin className="size-3.5" />
-        <AnimatedNumber value={winningItem.price} />
+        <AnimatedNumber value={item.price} />
       </span>
     </motion.div>
   ),
@@ -58,7 +55,7 @@ WinningItemDisplay.displayName = "WinningItemDisplay";
 export const BackgroundVectors = memo(({ color }: { color: string }) => (
   <>
     <div
-      className="absolute z-[-1] size-[80px] rounded-full opacity-20 blur-3xl"
+      className="absolute z-[-1] size-[60px] rounded-full opacity-20 blur-3xl"
       style={{ backgroundColor: color }}
     />
     <Icons.CsgoldVector
@@ -77,12 +74,10 @@ BackgroundVectors.displayName = "BackgroundVectors";
 export const SpinItem = ({
   item,
   highlightItem,
-  winningItem,
   currentCase,
   seat,
+  index,
 }: SpinItemProps) => {
-  const isWinningTile = winningItem && highlightItem;
-
   const itemColor = useMemo(
     () => getPriceColor(item.price, currentCase.skins),
     [item.price, currentCase.skins],
@@ -91,9 +86,9 @@ export const SpinItem = ({
   const imageClassName = useMemo(
     () =>
       twMerge(
-        "absolute z-[5] w-[160px] transition-all duration-300 ease-in-out",
-        item.name !== "GOLD" && "z-10 w-[160px]",
-        highlightItem && "invert-(0.02) absolute z-10 rotate-2 scale-125",
+        "absolute z-[5] w-[130px] transition-all duration-300 ease-in-out",
+        item.name !== "GOLD" && "z-10 w-[130px]",
+        highlightItem && "invert-(0.02) absolute z-10 rotate-4 !scale-[1.45]",
       ),
     [item.name, highlightItem],
   );
@@ -119,19 +114,15 @@ export const SpinItem = ({
           src={item.imageUrl}
           alt={`${item.name} skin`}
           className={imageClassName}
+          id={`spinner-item-${seat}-${index}-image`}
           {...imageDimensions}
         />
       )}
 
       <BackgroundVectors color={itemColor || "white"} />
 
-      {isWinningTile && (
-        <WinningItemDisplay
-          item={item}
-          seat={seat}
-          winningItem={winningItem}
-          currentCase={currentCase}
-        />
+      {highlightItem && (
+        <WinningItemDisplay item={item} seat={seat} currentCase={currentCase} />
       )}
     </motion.div>
   );

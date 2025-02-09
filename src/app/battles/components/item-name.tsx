@@ -28,6 +28,7 @@ interface ItemNameProps {
   breakLine?: boolean;
   spinItem?: boolean;
   color?: string;
+  displayWearContainer?: boolean;
 }
 
 interface ItemComponents {
@@ -99,6 +100,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
   breakLine,
   className,
   spinItem,
+  displayWearContainer = true,
 }) => {
   breakLine = breakLine || spinItem;
 
@@ -117,23 +119,27 @@ export const ItemName: React.FC<ItemNameProps> = ({
         className,
       )}
     >
-      <span className="max-w-48 truncate text-xs leading-none">
-        {components.wear && (
+      {displayWearContainer && components.wear && (
+        <span className="max-w-48 truncate text-xs leading-none">
+          {components.wear && (
+            <span
+              className={twMerge(
+                "font-semibold text-foreground",
+                spinItem && "text-white",
+              )}
+            >
+              {"["}
+              {displayWear}
+              {"]"}{" "}
+            </span>
+          )}
           <span
-            className={twMerge(
-              "font-semibold text-foreground",
-              spinItem && "text-white",
-            )}
+            className={twMerge("text-foreground", spinItem && "text-white")}
           >
-            {"["}
-            {displayWear}
-            {"]"}{" "}
+            {components.weaponName}
           </span>
-        )}
-        <span className={twMerge("text-foreground", spinItem && "text-white")}>
-          {components.weaponName}
         </span>
-      </span>
+      )}
 
       <div
         className={twMerge(

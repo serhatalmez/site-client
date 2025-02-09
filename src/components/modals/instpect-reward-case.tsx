@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+/* eslint-disable react-hooks/exhaustive-deps */
+import React, { useEffect, useMemo, useState } from "react";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
 import ItemCard from "@/app/battles/components/item-card";
 import { Modal } from "@/components/modal";
 import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
-import type { ICase, ICaseSkin, RakeCase } from "@/features/battles/types";
+import type { ICaseSkin, RakeCase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColorKey } from "@/utils/price-to-color";
@@ -41,19 +42,26 @@ const InspectRewardCard = () => {
   const [drops, setDrops] = useState<ICaseSkin[]>([]);
   const [isRedeeming, setIsRedeeming] = useState(false);
 
-  if (!data?.response?.data) return null;
+  useEffect(() => {
+    if (!isOpen) {
+      setDrops([]);
+    }
+  }, [isOpen]);
 
   const timeRemaining = Math.max(
     0,
-    Math.floor((data.response.data.timer - Date.now()) / 1000),
+    Math.floor((data?.response?.data?.timer - Date.now()) / 1000),
   );
+
   const getCaseImage = () => {
     const rankData = data?.rank;
     return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
   };
 
   const getItems = () => {
-    const responseData = data.response.data;
+    if (!data) return [];
+
+    const responseData = data?.response?.data;
 
     if (responseData.items) {
       responseData.items.forEach((item: { color: string; price: number }) => {
@@ -74,8 +82,11 @@ const InspectRewardCard = () => {
     return [];
   };
 
-  const formatCaseData = (): ICase => {
+  const formatCaseData = () => {
+    if (!data) return;
+
     const items = getItems();
+
     return {
       id: data.response.data.id || 0,
       name: data.rank || "Rakeback Case",
@@ -124,10 +135,23 @@ const InspectRewardCard = () => {
     }
 
     setTimeout(() => {
-      setDrops([]);
       setIsRedeeming(false);
     }, 11000);
   };
+
+  const SpinnerMemorized = useMemo(() => {
+    if (!data) return null;
+
+    return (
+      <Spinner
+        type="SOLO"
+        caseData={formatCaseData()}
+        isVertical={false}
+        drops={drops}
+        seat={0}
+      />
+    );
+  }, [drops, data]);
 
   return (
     <Modal
@@ -138,18 +162,13 @@ const InspectRewardCard = () => {
     >
       <div className="relative flex size-full flex-col gap-4">
         <div className="flex w-full rounded bg-dark-secondary p-2 shadow-dark-secondary-box">
-          <Spinner
-            type="SOLO"
-            caseData={formatCaseData()}
-            isVertical={false}
-            drops={drops}
-          />
+          {SpinnerMemorized}
         </div>
-        {!data.inspecting && (
+        {!data?.inspecting && (
           <Button disabled={timeRemaining > 0} onClick={() => handleRedeem()}>
             {timeRemaining > 0
               ? `${Math.floor(timeRemaining / 3600)}h ${Math.floor((timeRemaining % 3600) / 60)}m ${timeRemaining % 60}s`
-              : data.rank
+              : data?.rank
                 ? "Redeem"
                 : "Redeem"}
           </Button>
@@ -158,7 +177,7 @@ const InspectRewardCard = () => {
           You have a chance at unboxing one of the items listed below
         </span>
         <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto px-2 pb-4 sm:grid-cols-3">
-          {getItems().map((item: ICaseSkin, index: number) => (
+          {getItems()?.map((item: ICaseSkin, index: number) => (
             <ItemCard key={index} item={item} color={item.color} />
           ))}
         </div>

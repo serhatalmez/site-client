@@ -15,23 +15,19 @@ import { SpinItem } from "./spin-item";
 
 interface SpinnerItemProps {
   item: ICaseSkin;
-  winningItem: ICaseSkin | null;
   currentCase: ICase;
   highlightItem: boolean;
   seat: number;
-  // isActive: boolean;
   onUpdate: () => void;
-  id: string;
+  index: number;
 }
 
 export const SpinnerItem = ({
   item,
-  winningItem,
   currentCase,
   highlightItem,
   seat,
-  // isActive,
-  id,
+  index,
   onUpdate,
 }: SpinnerItemProps) => {
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -41,12 +37,12 @@ export const SpinnerItem = ({
     if (isVisible) {
       onUpdate();
     }
-  }, [isVisible]);
+  }, [isVisible, onUpdate]);
 
   return (
     <AnimatePresence>
       <div
-        id={id}
+        id={`spinner-item-${seat}-${index}`}
         ref={nodeRef}
         className={twMerge(
           "!min-w-[172px] !min-h-[150px] relative transition-scale duration-300 ease-in-out opacity-40",
@@ -58,12 +54,11 @@ export const SpinnerItem = ({
               <GoldenSpinItem highlightItem={highlightItem} isActive={true} />
             ) : (
               <SpinItem
+                index={index}
                 item={item}
                 highlightItem={highlightItem}
-                winningItem={highlightItem ? winningItem : null}
                 currentCase={currentCase}
                 seat={seat}
-                isActive={true}
               />
             )}
           </>

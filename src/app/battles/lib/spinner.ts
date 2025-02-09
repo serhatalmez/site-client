@@ -1,7 +1,7 @@
 import seedrandom from "seedrandom";
 
 import type { ICase, ICaseSkin } from "@/features/battles/types";
-import { SOUND_KEYS } from "@/features/sound/type";
+import type { SOUND_KEYS } from "@/features/sound/type";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 const CONSTANTS = {
@@ -164,39 +164,9 @@ const createDebouncedSound = (
   };
 };
 
-/**
- * Handles sound effects during spinner animation
- */
-const handleSpinnerSounds = ({
-  newTile,
-  currentTile,
-  seat,
-  goldSpinSoundSeat,
-  playSound,
-}: {
-  newTile: number;
-  currentTile: number;
-  seat: number;
-  goldSpinSoundSeat?: number;
-  playSound: (sound: keyof typeof SOUND_KEYS) => void;
-}) => {
-  if (currentTile === newTile) return;
-
-  // Play sound only for seat 0 or the current golden spin seat
-  if (seat === 0 || goldSpinSoundSeat === seat) {
-    createDebouncedSound(playSound)(SOUND_KEYS.BATTLES_CLICK);
-  }
-
-  // Final tick always plays for all seats
-  if (newTile >= 35) {
-    playSound(SOUND_KEYS.BATTLES_CLICK);
-  }
-};
-
 export {
   generateGoldenItems,
   generateItems,
   type GenerateItemsConfig,
   GOLD_DUMMY_ITEM,
-  handleSpinnerSounds,
 };

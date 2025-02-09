@@ -1,7 +1,6 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
@@ -25,9 +24,11 @@ import {
 } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
+import useAsyncRouter from "@/hooks/useAsyncRouter";
 
 export function CreateBattleForm() {
-  const router = useRouter();
+  const router = useAsyncRouter();
+
   const {
     selectedCases,
     selectedVersus,
@@ -56,9 +57,9 @@ export function CreateBattleForm() {
 
   const { mutate, isPending: loading } = useMutation({
     mutationFn: createBattle,
-    onSuccess: (res) => {
+    onSuccess: async (res) => {
       if (res && res.data.id) {
-        router.push(`/battles/${res.data.id}`);
+        await router.push(`/battles/${res.data.id}`);
 
         useBattlesStore.setState({
           selectedCases: [],

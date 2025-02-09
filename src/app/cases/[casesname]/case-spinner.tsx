@@ -1,3 +1,4 @@
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
@@ -14,7 +15,12 @@ const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
   const isMobile = useAppStore(useShallow((state) => state.isMobile));
 
   return (
-    <div className="flex w-full flex-wrap items-center justify-center">
+    <div
+      className={twMerge(
+        "flex w-full flex-row max-md:flex-col",
+        amount > 1 ? "min-h-64" : "justify-center items-center",
+      )}
+    >
       {Array.from({ length: amount }).map((_, index) => (
         <div className="w-full" key={index}>
           <Spinner

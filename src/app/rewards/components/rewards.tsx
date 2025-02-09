@@ -186,7 +186,7 @@ const Rewards = () => {
             <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
           </div>
 
-          <div className="relative -top-6 flex w-full items-center justify-between p-4">
+          <div className="relative -top-6 flex w-full items-center justify-between p-4 px-6">
             <div className="flex flex-col gap-4">
               <span className="text-base text-gold-main">
                 Welcome back, {me?.displayName}
@@ -245,14 +245,15 @@ const Rewards = () => {
             </span>
           </div>
         </div>
-        <div className="h-8" />
-        <CreatorProgramFooter />
-        <div className="h-16" />
+        <div className="my-4" />
         <RakebackSection
           handleOpenRakeCase={handleOpenRakeCase}
           handleViewRakeCase={handleViewRakeCase}
           value={rakeValue}
         />
+        <div className="my-4" />
+        <CreatorProgramFooter />
+
         <div className="h-36" />
       </div>
     </div>
