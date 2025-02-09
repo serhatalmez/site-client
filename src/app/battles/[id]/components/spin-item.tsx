@@ -93,7 +93,7 @@ export const SpinItem = ({
       twMerge(
         "absolute z-[5] w-[160px] transition-all duration-300 ease-in-out",
         item.name !== "GOLD" && "z-10 w-[160px]",
-        highlightItem && "invert-(0.02) absolute z-10 rotate-2 scale-150",
+        highlightItem && "invert-(0.02) absolute z-10 rotate-2 scale-125",
       ),
     [item.name, highlightItem],
   );
