@@ -100,7 +100,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
 
     return (
       <div className={contentClassNames}>
-        <div className="w-full text-left break-words">{messageContent}</div>
+        <div className="w-full break-words text-left">{messageContent}</div>
       </div>
     );
   },

@@ -7,7 +7,7 @@ import { twMerge } from "tailwind-merge";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background transition-all duration-200 ease-in-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background  focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -17,6 +17,7 @@ const buttonVariants = cva(
           "relative z-10 bg-deposit-green text-black shadow-deposit-button hover:bg-deposit-green/80 active:shadow-deposit-reverse",
         sprite:
           "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
+        dark: "bg-dark-secondary text-foreground shadow-dark-secondary-box hover:bg-dark-secondary/80 hover:fill-white hover:text-white",
         outline: "border border-input bg-background !text-foreground",
         secondary:
           "bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main",
@@ -91,7 +92,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               shadows || variant === "secondary" ? "secondary" : "default",
             className,
           }),
-          "transition-all duration-200 ease-in-out",
+          "",
           variant !== "ghost" && " active:translate-y-0.5",
         )}
         ref={ref}

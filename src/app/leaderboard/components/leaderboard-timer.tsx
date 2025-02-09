@@ -98,7 +98,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   }
 
   return (
-    <div className="flex h-full flex-row items-center gap-2 rounded  max-md:w-full  bg-gray-secondary px-4 py-2.5 shadow-gray">
+    <div className="flex h-full flex-row items-center gap-2 rounded  bg-gray-secondary  px-4 py-2.5 shadow-gray max-md:w-full">
       <span className="text-xs font-semibold uppercase text-gold-main">
         <Icons.Clock className="size-4" />
       </span>

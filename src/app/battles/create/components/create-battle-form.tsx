@@ -6,7 +6,6 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { Box } from "@/components/box";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -96,7 +95,7 @@ export function CreateBattleForm() {
   };
 
   return (
-    <Box className="my-4 flex h-auto w-full items-center p-4 max-md:w-full">
+    <div className="my-4 flex h-auto w-full items-center rounded bg-dark-secondary p-4 max-md:w-full">
       <div className="flex w-full flex-col justify-between gap-8 md:flex-row">
         <div className="flex flex-col items-start gap-4">
           <Label htmlFor="Players">Players</Label>
@@ -130,27 +129,20 @@ export function CreateBattleForm() {
                 useBattlesStore.setState({ selectedMode: value as EBattleMode })
               }
             >
-              <SelectTrigger className="min-w-36 bg-gray-secondary text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main">
+              <SelectTrigger variant="secondary" size="sm" className="w-36">
                 <div className="flex items-center gap-2">
                   <Icon className="size-4" />
                   {BattleModeTexts[selectedMode]}
                 </div>
               </SelectTrigger>
               <SelectContent>
-                {Object.values(EBattleMode).map((option) => {
-                  const Icon = BattleModeIcons[option];
-                  return (
-                    <SelectItem
-                      key={option.toString()}
-                      value={option.toString()}
-                    >
-                      <div className="flex items-center gap-2">
-                        <Icon className="size-4" />
-                        {BattleModeTexts[option]}
-                      </div>
-                    </SelectItem>
-                  );
-                })}
+                {Object.values(EBattleMode).map((option) => (
+                  <SelectItem key={option.toString()} value={option.toString()}>
+                    <div className="flex items-center gap-2">
+                      {BattleModeTexts[option]}
+                    </div>
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -162,6 +154,7 @@ export function CreateBattleForm() {
           <Switch
             id="private"
             checked={isPrivate}
+            className="h-9"
             onCheckedChange={(checked) =>
               useBattlesStore.setState({ isPrivate: checked })
             }
@@ -173,6 +166,7 @@ export function CreateBattleForm() {
 
           <Switch
             id="golden-spin"
+            className="h-9"
             checked={isGoldenSpin}
             logo
             onCheckedChange={(checked) =>
@@ -186,6 +180,7 @@ export function CreateBattleForm() {
 
           <Switch
             id="fast-spin"
+            className="h-9"
             checked={isFastSpin}
             onCheckedChange={(checked) =>
               useBattlesStore.setState({ isFastSpin: checked })
@@ -215,6 +210,6 @@ export function CreateBattleForm() {
           Create Battle
         </Button>
       </div>
-    </Box>
+    </div>
   );
 }

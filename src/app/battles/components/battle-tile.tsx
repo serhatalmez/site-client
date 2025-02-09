@@ -229,7 +229,7 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
   return (
     <div
       className={cn(
-        "relative flex h-[120px] w-full items-center rounded-lg shadow-inner-sm bg-gray-secondary px-6   max-md:h-auto max-md:flex-col max-md:p-4",
+        "relative flex h-[120px] w-full items-center rounded shadow-inner-sm bg-gray-secondary px-6 max-md:h-auto max-md:flex-col max-md:p-4",
         battle.state === "FINISHED" &&
           "bg-dark-secondary shadow-dark-secondary-box",
       )}

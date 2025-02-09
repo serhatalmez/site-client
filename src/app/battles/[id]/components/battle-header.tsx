@@ -122,7 +122,6 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </Button>
           <VolumeSlider
             className="!relative !w-auto"
-            buttonSize="size-10"
             sliderClassName="right-0"
             left
           />

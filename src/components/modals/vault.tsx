@@ -214,7 +214,10 @@ const Vault = () => {
                       <div className="mt-2 flex flex-row gap-3">
                         <div className="flex w-full gap-3">
                           <Select onValueChange={(value) => setDays(value)}>
-                            <SelectTrigger className="h-10 w-full ">
+                            <SelectTrigger
+                              variant="secondary"
+                              wrapperClassName="w-full"
+                            >
                               <SelectValue placeholder="0" />
                             </SelectTrigger>
                             <SelectContent>
@@ -226,7 +229,10 @@ const Vault = () => {
                             </SelectContent>
                           </Select>
                           <Select onValueChange={(value) => setHours(value)}>
-                            <SelectTrigger className="h-10 w-full">
+                            <SelectTrigger
+                              variant="secondary"
+                              wrapperClassName="w-full"
+                            >
                               <SelectValue placeholder="0" />
                             </SelectTrigger>
                             <SelectContent>
@@ -277,7 +283,7 @@ const Vault = () => {
                 name: "Withdraw",
                 icon: <Icons.Withdraw />,
                 content: (
-                  <div className="flex w-full flex-col gap-6">
+                  <div className="flex w-full flex-col gap-6 pb-1">
                     <div className="flex w-full flex-col gap-3">
                       <div className="flex w-full flex-col gap-1">
                         <Label>Vault balance</Label>

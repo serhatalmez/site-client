@@ -135,7 +135,7 @@ const Header = () => {
   const Right = useMemo(() => {
     return (
       <div className="flex w-full items-center justify-between">
-        <VolumeSlider className="relative w-max" buttonSize="size-10" />
+        <VolumeSlider className="relative w-max" />
         <div className="flex items-center justify-center gap-2">
           <Button
             variant="secondary"

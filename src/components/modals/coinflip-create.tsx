@@ -43,15 +43,13 @@ const CoinflipCreate = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      title={
-        <div className="text-lg font-bold text-white">Create Coinflip</div>
-      }
+      title="Create Coinflip"
       className="size-full !max-w-lg bg-gray-main"
     >
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 pb-0.5">
         <div className="flex w-full items-center justify-between gap-3">
           <div
-            className={`flex h-32 w-full cursor-pointer items-center justify-center rounded p-1 ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : "bg-dark-secondary shadow-dark-secondary-box"}  relative overflow-hidden `}
+            className={`flex h-32 w-full cursor-pointer items-center justify-center rounded p-1 ${side === ECoinflipSide.YELLOW ? "border border-gold-main" : "bg-gray-secondary shadow-gray"}  relative overflow-hidden `}
             onClick={() => setSide(ECoinflipSide.YELLOW)}
           >
             <Image
@@ -61,14 +59,11 @@ const CoinflipCreate = () => {
               alt="Side"
               className="rounded-full"
             />
-            {side === ECoinflipSide.YELLOW && (
-              <div className="absolute inset-x-0 bottom-0 h-3 bg-gold-main opacity-50 blur-xl"></div>
-            )}
           </div>
 
           <div
             onClick={() => setSide(ECoinflipSide.WHITE)}
-            className={`flex h-32 w-full cursor-pointer items-center justify-center overflow-hidden rounded p-1 ${side === ECoinflipSide.WHITE ? "border border-white " : "bg-dark-secondary shadow-dark-secondary-box"} relative`}
+            className={`flex h-32 w-full cursor-pointer items-center justify-center overflow-hidden rounded p-1 ${side === ECoinflipSide.WHITE ? "border border-white " : "bg-gray-secondary shadow-gray"} relative`}
           >
             <Image
               src="https://cdn.csgold.bet/assets/v2/coinflip/white_320.png"
@@ -77,9 +72,6 @@ const CoinflipCreate = () => {
               alt="Side"
               className="rounded-full "
             />
-            {side === ECoinflipSide.WHITE && (
-              <div className="absolute inset-x-0 bottom-0 h-3 bg-white opacity-50 blur-xl"></div>
-            )}
           </div>
         </div>
 
@@ -100,7 +92,7 @@ const CoinflipCreate = () => {
 
         <div className="flex items-center gap-4">
           <Select onValueChange={(value) => setGamesAmount(Number(value))}>
-            <SelectTrigger className="h-full w-1/4">
+            <SelectTrigger variant="secondary">
               <SelectValue placeholder="1 Game" />
             </SelectTrigger>
             <SelectContent>

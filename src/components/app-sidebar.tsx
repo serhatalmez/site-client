@@ -31,6 +31,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { isBrowser } from "@/utils/is-browser";
 
+import AppSidebarUser from "./app-sidebar-user";
 import { EventCard } from "./event-card";
 import { EventCardSimplified } from "./event-card-simplified";
 import { BigWin } from "./modals/big-win";
@@ -86,7 +87,7 @@ const divided_items = [
     title: "Rewards",
     url: "/rewards",
     icon: Icons.Rewards,
-    green: true,
+    // green: true,
   },
   {
     title: "Leaderboard",
@@ -224,9 +225,9 @@ export function AppSidebar() {
           <SidebarTrigger
             onClick={() => activeView !== "games" && handleActiveView("games")}
           />
-          <div className="flex w-full justify-between gap-1.5">
+          <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
             <Button
-              className={"w-full"}
+              className={"w-full truncate"}
               variant={activeView === "games" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("games")}
@@ -234,7 +235,7 @@ export function AppSidebar() {
               Games
             </Button>
             <Button
-              className={"w-full"}
+              className={"w-full truncate"}
               variant={activeView === "events" ? "default" : "secondary"}
               size="sm"
               onClick={() => handleActiveView("events")}
@@ -247,6 +248,15 @@ export function AppSidebar() {
           <SidebarGroup>
             {activeView === "games" && (
               <>
+                {me && (
+                  <>
+                    <SidebarMenu>
+                      <AppSidebarUser />
+                    </SidebarMenu>
+                    <SidebarSeparator className="my-2" />
+                  </>
+                )}
+
                 <SidebarMenu>
                   {items.map((item) => (
                     <SidebarMenuItem
@@ -291,13 +301,13 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         tooltip={item.title}
-                        isGreen={item.green}
+                        // isGreen={item.green}
                       >
                         <Link
                           href={item.url}
                           className={twMerge(
                             "flex items-center gap-2",
-                            item.green && "text-green-500/80",
+                            // item.green && "text-green-500/80",
                           )}
                         >
                           <item.icon className="size-5" />

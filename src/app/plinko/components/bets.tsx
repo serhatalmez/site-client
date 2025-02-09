@@ -34,7 +34,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
   const { serverInfo } = useAppStore();
 
   return (
-    <div className="flex min-h-full flex-col gap-3 rounded bg-dark-secondary p-4 shadow-dark-secondary-box lg:w-1/3">
+    <div className="flex min-h-full flex-col gap-3 rounded bg-dark-secondary p-4 lg:w-1/3">
       <div className="flex w-full flex-col items-center justify-between gap-3">
         <div className="flex w-full flex-col gap-2">
           <Label>Bet Amount</Label>
@@ -76,7 +76,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={mode}
           >
-            <SelectTrigger className="h-9 w-full !bg-gray-secondary !shadow-gray">
+            <SelectTrigger variant="secondary" size="sm">
               <SelectValue placeholder="Difficulty" />
             </SelectTrigger>
 
@@ -99,7 +99,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={rows.toString()}
           >
-            <SelectTrigger className="h-9 w-full !bg-gray-secondary !shadow-gray">
+            <SelectTrigger variant="secondary" size="sm">
               <SelectValue placeholder="Rows" />
             </SelectTrigger>
             <SelectContent>
@@ -120,7 +120,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={socialBalls.toString()}
           >
-            <SelectTrigger className="h-9 w-full !bg-gray-secondary !shadow-gray">
+            <SelectTrigger variant="secondary" size="sm">
               <SelectValue placeholder="Social Balls" />
             </SelectTrigger>
             <SelectContent>

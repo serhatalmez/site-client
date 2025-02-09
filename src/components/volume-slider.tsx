@@ -9,12 +9,12 @@ import { useAppStore } from "@/features/app/store";
 
 const VolumeSlider = ({
   className,
-  buttonSize,
+  buttonSize = "icon",
   sliderClassName,
   left,
 }: {
   className?: string;
-  buttonSize?: string;
+  buttonSize?: "icon" | "sm-icon" | "xs-icon";
   sliderClassName?: string;
   left?: boolean;
 }) => {
@@ -37,8 +37,7 @@ const VolumeSlider = ({
       >
         <Button
           variant="secondary"
-          size="icon"
-          className={twMerge("size-8", buttonSize)}
+          size={buttonSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
           <Icons.Unmute />
@@ -46,7 +45,7 @@ const VolumeSlider = ({
         {volumeSliderOpen && (
           <div
             className={twMerge(
-              "absolute top-12 z-20 flex !w-48 items-center gap-3 p-3",
+              "absolute top-12 z-20 flex !w-48 items-center gap-3 p-3 bg-gray-secondary rounded shadow-gray",
               sliderClassName,
               left ? "right-0" : "left-0",
             )}
