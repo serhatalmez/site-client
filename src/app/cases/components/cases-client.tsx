@@ -90,8 +90,6 @@ const CasesClient = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [priceRange, setPriceRange] = useState("All");
   const [selectedTag, setSelectedTag] = useState("");
-  const router = useRouter();
-
   // Query
   const { data: casesData, isLoading } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_CASES],

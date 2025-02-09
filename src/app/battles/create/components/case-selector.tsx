@@ -168,7 +168,7 @@ const CaseSelector = () => {
       <div className="flex w-full flex-col items-center">
         <div className="flex w-full flex-col gap-4">
           <div className="flex w-full gap-4">
-            <div className="flex w-1/2 flex-col gap-3 md:w-full">
+            <div className="flex w-1/2 flex-col gap-2 md:w-full">
               <Label htmlFor="search">Search</Label>
               <Input
                 type="text"
@@ -177,12 +177,12 @@ const CaseSelector = () => {
                 placeholder="e.g. Hellfire"
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
-                className="input w-full"
+                className="input h-9 w-full"
                 autoComplete="off"
               />
             </div>
 
-            <div className="flex w-1/2 flex-col gap-3">
+            <div className="flex w-1/2 flex-col gap-2">
               <Label htmlFor="price-range">Price Range</Label>
               <Select
                 onValueChange={(value) =>
@@ -190,7 +190,7 @@ const CaseSelector = () => {
                 }
                 value={filters.priceRange.toString()}
               >
-                <SelectTrigger>
+                <SelectTrigger variant="dark" size="sm">
                   <SelectValue placeholder="Price Range" />
                 </SelectTrigger>
                 <SelectContent>
@@ -206,7 +206,7 @@ const CaseSelector = () => {
               </Select>
             </div>
 
-            <div className="flex w-1/2 flex-col gap-3">
+            <div className="flex w-1/2 flex-col gap-2">
               <Label htmlFor="sort-order">Sort Order</Label>
               <Select
                 onValueChange={(value) =>
@@ -214,7 +214,7 @@ const CaseSelector = () => {
                 }
                 value={filters.sortOrder.toString()}
               >
-                <SelectTrigger>
+                <SelectTrigger variant="dark" size="sm">
                   <SelectValue placeholder="Sort Order" />
                 </SelectTrigger>
                 <SelectContent>
@@ -235,7 +235,7 @@ const CaseSelector = () => {
           </div>
         </div>
 
-        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[650px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden max-md:grid-cols-2 max-md:gap-2">
+        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[520px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden max-md:grid-cols-2 max-md:gap-2">
           {filteredCases.map((battleCase) => (
             <CreationCase key={battleCase.id} content={battleCase} />
           ))}

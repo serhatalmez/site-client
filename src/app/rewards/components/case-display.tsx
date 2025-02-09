@@ -77,7 +77,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               </div>
               <p className="text-sm text-foreground">
                 The higher your VIP Rank is, the better your VIP Case Rewards
-                get, which you can open every 24 hours.
+                get, which you can open every 1 hour.
                 <br />
                 <span className="inline-flex items-center rounded bg-dark-main p-2 text-xs text-foreground shadow-dark-secondary-box">
                   <Key className="mr-1 size-4 text-gold-light" />

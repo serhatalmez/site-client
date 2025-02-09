@@ -1,20 +1,10 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { LoadingWrapper } from "@/components/loading-wrapper";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS, SORT_OPTIONS } from "@/features/battles/constants";
 import { getActiveBattles } from "@/features/battles/domain";
@@ -22,6 +12,7 @@ import type { ICaseBattle, SortOption } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
 
+import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
 
 interface BattlesClientProps {
@@ -106,51 +97,17 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   }, [battles, currentSort]);
 
   return (
-    <div className="w-full flex-col">
-      <div className="mb-8 flex w-full items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex h-10 items-center gap-1.5 rounded bg-dark-secondary px-6 py-1.5 text-sm font-normal text-white shadow-dark-secondary-box">
-            <Icons.Battles className="size-3.5 text-gold-main" />
-            <span>{sortedBattles.length ?? 0} Battles</span>
-          </div>
-          <Select
-            value={currentSort}
-            onValueChange={(value) => setCurrentSort(value as SortOption)}
-          >
-            <SelectTrigger className="h-10 w-32 max-md:hidden">
-              <SelectValue placeholder="Sort By" />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.entries(SORT_OPTIONS).map(([key, { name }]) => (
-                <SelectItem key={key} value={key}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Button
-            size={"icon"}
-            className="z-0"
-            variant={"secondary"}
-            loading={loading}
-            onClick={() => refetch()}
-          >
-            <Icons.Refresh className="size-4" />
-          </Button>
-          {me ? (
-            <Link href="/battles/create">
-              <Button className="z-0 w-48 max-md:w-32">Create Battle</Button>
-            </Link>
-          ) : (
-            <Button className="w-48 max-md:w-32" disabled>
-              Create Battle
-            </Button>
-          )}
-        </div>
+    <div className="w-full flex-col gap-4">
+      <div className="mb-4">
+        <BattlesHeader
+          totalBattles={sortedBattles.length}
+          currentSort={currentSort}
+          setCurrentSort={setCurrentSort}
+          battlesLoading={loading}
+          refetchBattles={refetch}
+        />
       </div>
+
       <LoadingWrapper loading={loading}>
         <BattlesList battles={sortedBattles} />
       </LoadingWrapper>

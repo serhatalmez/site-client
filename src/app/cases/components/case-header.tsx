@@ -59,7 +59,7 @@ SearchInput.displayName = "SearchInput";
 const PriceRangeSelect = memo(
   ({ onChange }: { onChange: (value: string) => void }) => (
     <Select onValueChange={onChange}>
-      <SelectTrigger className="h-9">
+      <SelectTrigger size="sm" variant="dark" wrapperClassName="w-full">
         <SelectValue placeholder="All" />
       </SelectTrigger>
       <SelectContent>
@@ -78,7 +78,7 @@ PriceRangeSelect.displayName = "PriceRangeSelepct";
 const SortSelect = memo(
   ({ onChange }: { onChange: (value: string) => void }) => (
     <Select onValueChange={onChange}>
-      <SelectTrigger className="h-9">
+      <SelectTrigger size="sm" variant="dark" wrapperClassName="w-full">
         <SelectValue placeholder="Price Ascending" />
       </SelectTrigger>
       <SelectContent>

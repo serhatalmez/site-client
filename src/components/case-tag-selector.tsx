@@ -48,8 +48,8 @@ const CaseTagSelector: React.FC<CaseTagSelectorProps> = ({
           key={index}
           variant="secondary"
           className={twMerge(
-            "h-7 rounded text-xs hover:text-white/50",
-            selectedTag === index && "!text-white",
+            "h-7 rounded text-xs hover:text-white",
+            selectedTag === index && "!text-gold-main",
           )}
           onClick={() => {
             if (selectedTag === index) {

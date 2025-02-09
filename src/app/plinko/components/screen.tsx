@@ -7,15 +7,10 @@ import { Bets } from "@/app/plinko/components/bets";
 import { createPayoutTexture } from "@/app/plinko/utils/create-payout-texture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinko-payout-to-color";
 import { runBallAnimation } from "@/app/plinko/utils/run-ball-animation";
-import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/volume-slider";
-import { Icons } from "@/constants/icons";
 import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import { useAppStore } from "@/features/app/store";
-import { EModalType } from "@/features/modal/types";
 import { multipliers } from "@/features/plinko/constants";
 import type { IBetResponse } from "@/features/plinko/types";
-import { useModal } from "@/hooks/useModal";
 import { settings } from "@/utils/settings";
 
 const ratio = 1.5;
@@ -31,7 +26,6 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const plinkoInfoModal = useModal(EModalType.INFO_MODAL);
   const { playSound, fontFamily } = useAppStore(
     useShallow((state) => ({
       fontFamily: state.fontFamily,
@@ -249,10 +243,10 @@ const Screen = () => {
   }, [socialBallRound, socialBalls]);
 
   return (
-    <div className="relative flex w-full flex-col-reverse justify-center gap-3 lg:flex-row">
+    <div className="relative flex w-full flex-col-reverse justify-center gap-4 lg:flex-row">
       <Bets placeBet={placeBet} />
 
-      <div className="relative flex size-full flex-col items-center  justify-center gap-4 rounded bg-dark-secondary py-4 shadow-dark-secondary-box">
+      <div className="relative flex size-full flex-col items-center  justify-center gap-4 rounded bg-dark-secondary py-4">
         {settings.eventMode === "xmas" && (
           <>
             <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
@@ -282,21 +276,6 @@ const Screen = () => {
             </div>
           </>
         )}
-        <div className="absolute left-4 top-4 flex w-full items-center gap-1.5">
-          <div className="relative">
-            <VolumeSlider
-              buttonSize="size-10"
-              className="relative left-0 top-0"
-            />
-          </div>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => plinkoInfoModal.openModal({ type: "PLINKO" })}
-          >
-            <Icons.Info />
-          </Button>
-        </div>
 
         <div ref={sceneRef} />
       </div>

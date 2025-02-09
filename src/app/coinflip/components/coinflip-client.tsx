@@ -6,12 +6,13 @@ import {
   CoinflipCard,
   SpriteCacheInitializer,
 } from "@/app/coinflip/components/card";
-import { Header } from "@/app/coinflip/components/header";
 import { Button } from "@/components/ui/button";
 import { useCoinflipContext } from "@/contexts/CoinflipContext";
 import { useAppStore } from "@/features/app/store";
 import { ECoinflipState } from "@/features/coinflip/constants";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
+
+import CoinflipHeader from "./coinflip-header";
 
 const CoinflipClient = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
@@ -43,7 +44,7 @@ const CoinflipClient = () => {
 
   return (
     <div className="main-padding flex w-full flex-col gap-6">
-      <Header />
+      <CoinflipHeader />
       <SpriteCacheInitializer />
       <div className="flex flex-col gap-6">
         <div className="flex justify-between">

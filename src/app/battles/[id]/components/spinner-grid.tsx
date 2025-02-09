@@ -2,9 +2,11 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
 import { Button } from "@/components/ui/button";
+import { useAppStore } from "@/features/app/store";
 import type {
   EBattleMode,
   EBattlePlayerMode,
@@ -29,6 +31,12 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   drops,
 }) => {
   const router = useRouter();
+
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({
+      isMobile: state.isMobile,
+    })),
+  );
 
   const isEnded = battle.state === "FINISHED";
 
@@ -61,7 +69,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="relative flex size-full flex-col items-center justify-center overflow-hidden max-md:gap-4 md:h-[30rem] md:flex-row">
+    <div className="relative flex size-full flex-col items-center justify-center overflow-hidden md:h-[30rem] md:flex-row">
       {isEnded && (
         <motion.div
           className="absolute bottom-0 z-10 w-48 pb-4 md:pb-8"
@@ -83,6 +91,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           seat={i}
           type="BATTLE"
           drops={drops[user.seat]}
+          isVertical={!isMobile}
           className={getSpinnerClass()}
         />
       ))}

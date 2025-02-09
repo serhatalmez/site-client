@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -114,13 +115,18 @@ export function CreateBattleHeader() {
   };
 
   return (
-    <div className="z-0 flex w-full items-center justify-between gap-4">
-      <div className="relative">
+    <div className="flex size-full items-center justify-between rounded bg-dark-secondary p-4">
+      <div className="relative flex gap-4">
         <Link href="/battles">
-          <Button className="px-4" variant="secondary">
-            Back
+          <Button size="sm-icon" variant="secondary">
+            <ChevronLeft />
           </Button>
         </Link>
+        <div className="flex items-center gap-2 font-medium text-foreground">
+          <Icons.Battles className="size-5" />
+          <span className="text-[#F0F2F5]">Create Battle</span>
+        </div>
+
         {settings.eventMode === "xmas" && (
           <Image
             src="https://cdn.csgold.bet/assets/v2/xmas/under_battle_back.webp"
@@ -132,20 +138,21 @@ export function CreateBattleHeader() {
         )}
       </div>
       <div className="flex gap-4 xl:gap-8">
-        <div className="flex flex-col text-center xl:text-end">
+        <div className="flex flex-col text-end">
           <span className="text-white">{totalRounds}</span>
-          <span className="text-sm text-white/50">Rounds</span>
+          <span className="text-xs text-foreground">Rounds</span>
         </div>
-        <div className="flex flex-col text-center xl:text-end">
+        <div className="flex flex-col text-end">
           <span className="flex items-center justify-end text-white">
-            <Icons.Coin className="mr-1.5 size-[18px]" />
+            <Icons.Coin className="mr-1.5 size-4" />
             {totalCost.toFixed(2)}
           </span>
-          <span className="text-sm text-white/50">Join Cost</span>
+          <span className="text-xs text-foreground">Join Cost</span>
         </div>
         <div className="relative flex gap-2">
           <Button
             className="hidden w-36 md:block"
+            size="sm"
             onClick={onCreateBattle}
             loading={loading}
             disabled={
@@ -164,13 +171,6 @@ export function CreateBattleHeader() {
                 className="pointer-events-none absolute -bottom-3 -right-1 z-50"
               />
             )}
-          </Button>
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() => openModal({ type: "BATTLES" })}
-          >
-            <Icons.Info />
           </Button>
         </div>
       </div>

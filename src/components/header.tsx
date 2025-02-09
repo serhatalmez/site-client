@@ -1,9 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { MessageSquareIcon, PlusIcon } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import { MessageSquareIcon, PlusIcon, UserIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
@@ -23,13 +22,12 @@ import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { commafy } from "@/utils/commafy";
 
 import { LogoArea } from "./app-siderbar-logo-area";
-import DisplayUser from "./display-user";
 import { Cashier } from "./modals/cashier";
 import { Crypto } from "./modals/crypto";
 import { NotificationCenter } from "./notification-center";
-
 const Header = () => {
   useSocketListeners();
+  const router = useRouter();
   const { setTabVisible, notifications, setNotifications } =
     useNotificationContext();
 
@@ -153,9 +151,11 @@ const Header = () => {
                     });
                   }
                 }}
+                size="sm"
                 variant="secondary"
               >
-                <Icons.Coin />
+                <Icons.Coin className="-mr-0.5 !size-3.5" />
+
                 <span className="text-white">
                   {commafy(me.wallet?.balance)}
                 </span>
@@ -198,20 +198,11 @@ const Header = () => {
             >
               <MessageSquareIcon />
             </Button>
-            {me ? (
-              <Link className="relative flex cursor-pointer" href="/profile">
-                <Image
-                  src={me.avatar}
-                  width={36}
-                  height={36}
-                  alt="User Avatar"
-                  className="size-8 rounded"
-                />
-              </Link>
-            ) : (
+            {!me && (
               <Button
                 variant="default"
                 className="px-4"
+                size="sm"
                 onClick={() =>
                   navigateTo(
                     `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
@@ -230,49 +221,27 @@ const Header = () => {
             <LogoArea />
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
-                <div className="flex items-center rounded-lg border border-gray-lighter bg-gray-dark p-1 pb-1.5 pl-3 pr-1.5 shadow-inner">
-                  <Icons.Coin />
-                  <span className="ml-1.5 mr-3 text-[16px] font-medium text-white">
-                    {commafy(me.wallet?.balance)}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="deposit"
-                    className="px-4"
-                    shadows="deposit"
-                    onClick={() => {
-                      if (me.role === "UNVERIFIED_USER") {
-                        kycModal.openModal();
-                      } else {
-                        cashierModal.openModal({
-                          type: "DEPOSIT",
-                        });
-                      }
-                    }}
-                  >
-                    <div className="flex items-center gap-1">
-                      <Icons.Deposit />
-                      Deposit
-                    </div>
-                  </Button>
-                </div>
                 <Button
-                  className="h-9 px-4"
-                  variant="secondary"
+                  className={twMerge(
+                    me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
+                  )}
                   onClick={() => {
                     if (me.role === "UNVERIFIED_USER") {
                       kycModal.openModal();
                     } else {
                       cashierModal.openModal({
-                        type: "WITHDRAW",
+                        type: "DEPOSIT",
                       });
                     }
                   }}
+                  variant="secondary"
+                  size="sm"
                 >
-                  <div className="flex items-center gap-1">
-                    <Icons.Withdraw className="size-24" />
-                    Withdraw
-                  </div>
+                  <Icons.Coin className="-mr-0.5 !size-3.5" />
+                  <span className="text-white">
+                    {commafy(me.wallet?.balance)}
+                  </span>
+                  <PlusIcon className="text-white" />
                 </Button>
               </div>
             )}
@@ -283,7 +252,8 @@ const Header = () => {
                   <div className="relative z-[100]">
                     <Button
                       variant="secondary"
-                      className="relative px-3"
+                      size="sm-icon"
+                      className="relative"
                       onClick={async () => {
                         setTabVisible((prev) => !prev);
 
@@ -315,18 +285,22 @@ const Header = () => {
                     {!isMobile && <NotificationCenter />}
                   </div>
                   <div className="flex w-full items-center justify-between">
-                    <Link
-                      className="relative flex cursor-pointer items-center justify-center overflow-hidden rounded-md from-primary/5 to-primary p-px"
-                      href="/profile"
+                    <Button
+                      variant="secondary"
+                      size="sm-icon"
+                      onClick={() => {
+                        router.push("/profile");
+                      }}
                     >
-                      <DisplayUser user={me} avatarSize={40} avatarOnly />
-                    </Link>
+                      <UserIcon className="size-4" />
+                    </Button>
                   </div>
                 </>
               ) : (
                 <Button
                   variant="default"
                   className="px-4"
+                  size="sm"
                   onClick={() =>
                     navigateTo(
                       `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,

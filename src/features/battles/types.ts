@@ -134,6 +134,7 @@ export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
 export interface SortOptionConfig {
   name: string;
   sortFunction: (a: ICaseBattle, b: ICaseBattle) => number;
+  icon: React.ElementType;
 }
 
 export type {

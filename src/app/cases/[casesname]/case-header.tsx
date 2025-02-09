@@ -11,26 +11,23 @@ const CaseHeader = () => {
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
 
   return (
-    <div className="flex size-full items-center justify-between gap-4 rounded-md bg-dark-secondary p-4">
-      <div className="left relative z-10 flex items-center max-md:justify-between">
+    <div className="flex size-full items-center justify-between rounded bg-dark-secondary p-4">
+      <div className="left relative z-10 flex items-center gap-4">
         <Link href="/cases/" className="relative">
-          <Button size={"icon"} variant="secondary" className="relative">
-            <ChevronLeft className="size-5" />
+          <Button size={"sm-icon"} variant="secondary" className="relative">
+            <ChevronLeft />
           </Button>
         </Link>
-      </div>
-      <div className="flex">
-        <div className="flex flex-col items-center">
-          <span className="font-medium capitalize text-foreground">
-            Case Opening
-          </span>
+        <div className="flex items-center gap-2 font-medium  text-foreground">
+          <Icons.Cases className="size-5" />
+          <span className="text-[#F0F2F5]">Case Opening</span>
         </div>
       </div>
-      <div className="flex gap-3">
-        <VolumeSlider className="relative w-max" buttonSize="size-10" left />
+      <div className="flex gap-2">
+        <VolumeSlider className="relative w-max" buttonSize="sm-icon" left />
         <Button
           variant="secondary"
-          size="icon"
+          size="sm-icon"
           onClick={() => openInfoModal({ type: "CASE" })}
         >
           <Icons.Info />

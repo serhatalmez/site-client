@@ -1,3 +1,5 @@
+import { SortAscIcon, SortDescIcon } from "lucide-react";
+
 import { Icons } from "@/constants/icons";
 
 import type { SortOption, SortOptionConfig } from "./types";
@@ -109,19 +111,23 @@ const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
     name: "Latest",
     sortFunction: (a, b) =>
       new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    icon: SortDescIcon,
   },
   OLDEST: {
     name: "Oldest",
     sortFunction: (a, b) =>
       new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+    icon: SortAscIcon,
   },
   PRICE_DESC: {
-    name: "Price Desc",
+    name: "Price: High to Low",
     sortFunction: (a, b) => b.joinCost - a.joinCost,
+    icon: SortDescIcon,
   },
   PRICE_ASC: {
-    name: "Price Asc",
+    name: "Price: Low to High",
     sortFunction: (a, b) => a.joinCost - b.joinCost,
+    icon: SortDescIcon,
   },
 };
 
