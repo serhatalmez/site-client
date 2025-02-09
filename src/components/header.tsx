@@ -159,7 +159,9 @@ const Header = () => {
                 <span className="text-white">
                   {commafy(me.wallet?.balance)}
                 </span>
-                <PlusIcon className="text-white" />
+                <div>
+                  <PlusIcon className="text-white" />
+                </div>
               </Button>
             </div>
           )}
@@ -220,7 +222,7 @@ const Header = () => {
           <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3">
                 <Button
                   className={twMerge(
                     me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -237,11 +239,16 @@ const Header = () => {
                   variant="secondary"
                   size="sm"
                 >
-                  <Icons.Coin className="-mr-0.5 !size-3.5" />
-                  <span className="text-white">
-                    {commafy(me.wallet?.balance)}
-                  </span>
-                  <PlusIcon className="text-white" />
+                  <div className="flex items-center gap-2">
+                    <Icons.Coin className="-mr-0.5 !size-3.5" />
+                    <span className="text-white">
+                      {commafy(me.wallet?.balance)}
+                    </span>
+                  </div>
+
+                  <div className="flex size-5 items-center justify-center text-deposit-green">
+                    <PlusIcon />
+                  </div>
                 </Button>
               </div>
             )}
