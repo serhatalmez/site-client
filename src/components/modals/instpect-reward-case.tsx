@@ -161,7 +161,23 @@ const InspectRewardCard = () => {
       className={"size-full md:max-h-[850px] md:max-w-[1000px]"}
     >
       <div className="relative flex size-full flex-col gap-4">
-        <div className="flex w-full rounded bg-dark-secondary p-2 shadow-dark-secondary-box">
+        <div className="relative flex w-full rounded bg-dark-secondary p-2 shadow-dark-secondary-box">
+          <div className="absolute flex size-full flex-col items-center justify-between overflow-visible pb-5 pt-2">
+            <div
+              className="size-3 bg-white"
+              style={{
+                clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                transform: "rotate(180deg)",
+              }}
+            ></div>
+            <div
+              className="size-3 bg-white"
+              style={{
+                clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                transform: "rotate(0deg)",
+              }}
+            ></div>
+          </div>
           {SpinnerMemorized}
         </div>
         {!data?.inspecting && (
