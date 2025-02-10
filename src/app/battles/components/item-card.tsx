@@ -168,24 +168,24 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
         <span>Price</span>
         <div className="flex items-center gap-0.5">
           <Icons.Coin className="size-3" />
-          <span>{itemData.price}</span>
+          <span className="opacity-60">{itemData.price}</span>
         </div>
       </div>
 
       <div className="flex flex-col">
         <span>Ticket Range</span>
-        <span className="opacity-80">
+        <span className="opacity-60">
           {itemData.ticketStart} - {itemData.ticketEnd}
         </span>
       </div>
 
       <div className="flex flex-col">
-        <span className="text-white">Odds</span>
-        <span className="opacity-80">{(itemData.odds * 100).toFixed(2)}%</span>
+        <span>Odds</span>
+        <span className="opacity-60">{(itemData.odds * 100).toFixed(2)}%</span>
       </div>
       <div className="flex flex-col">
-        <span className="text-white">Full Name</span>
-        <span className="opacity-80">{itemData.name}</span>
+        <span>Full Name</span>
+        <span className="opacity-60">{itemData.name}</span>
       </div>
     </div>
   );
@@ -193,8 +193,8 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
-        style={{ backgroundColor }}
+        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-current"
+        style={{ backgroundColor, color: colorSet.stroke }}
         onClick={handleCardClick}
       >
         {showDetails && <DetailOverlay />}
@@ -245,9 +245,9 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
       className={twMerge(
         "transition-all duration-300 ease-in-out",
         "relative z-10 flex h-[110px] w-full  items-center justify-between overflow-hidden rounded border border-transparent p-4",
-        "hover:border-white/10",
+        "hover:border-current",
       )}
-      style={{ backgroundColor }}
+      style={{ backgroundColor, color: colorSet.stroke }}
     >
       {showDetails && <DetailOverlay />}
       <div
