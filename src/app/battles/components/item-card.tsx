@@ -4,6 +4,7 @@ import { twMerge } from "tailwind-merge";
 
 import AnimatedNumber from "@/components/animated-number";
 import { Icons } from "@/constants/icons";
+import { commafy } from "@/utils/commafy";
 
 import { ItemName } from "./item-name";
 
@@ -157,35 +158,29 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   const backgroundColor = colorSet.background;
 
   const DetailOverlay = () => (
-    <div
-      className="absolute inset-0 z-40 flex flex-col gap-2 rounded p-4 text-xs font-medium"
-      style={{
-        backgroundColor: colorSet.oddContainerBackground,
-        color: colorSet.oddContainerText,
-      }}
-    >
+    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded p-4 text-xs font-medium text-white">
       <div className="flex flex-col">
         <span>Price</span>
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-1 text-sm">
           <Icons.Coin className="size-3" />
-          <span className="opacity-60">{itemData.price}</span>
+          <span className="opacity-80">{commafy(itemData?.price)}</span>
         </div>
       </div>
 
       <div className="flex flex-col">
         <span>Ticket Range</span>
-        <span className="opacity-60">
+        <span className="opacity-80">
           {itemData.ticketStart} - {itemData.ticketEnd}
         </span>
       </div>
 
       <div className="flex flex-col">
         <span>Odds</span>
-        <span className="opacity-60">{(itemData.odds * 100).toFixed(2)}%</span>
+        <span className="opacity-80">{(itemData.odds * 100).toFixed(2)}%</span>
       </div>
       <div className="flex flex-col">
         <span>Full Name</span>
-        <span className="opacity-60">{itemData.name}</span>
+        <span className="opacity-80">{itemData.name}</span>
       </div>
     </div>
   );
@@ -200,11 +195,10 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
         {showDetails && <DetailOverlay />}
         <div className={twMerge("w-full", showDetails && "opacity-30 blur-sm")}>
           <span
-            className="absolute right-3 top-3 rounded px-2 py-1 text-xs"
+            className="absolute right-2 top-2 rounded px-2 py-1 text-xs"
             style={{
-              background: colorSet.stroke + "1A",
-              color: mainColor,
-              border: `1px solid ${mainColor}`,
+              background: colorSet.oddContainerBackground,
+              color: colorSet.oddContainerText,
             }}
           >
             {(itemData.odds * 100).toFixed(2)}%
@@ -228,9 +222,9 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             />
           </div>
 
-          <div className="mt-6 flex w-full flex-col items-center text-center text-white">
+          <div className="mt-4 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
-            <span className="mt-2 flex items-center justify-center gap-1.5 font-semibold ">
+            <span className="mt-1 flex items-center justify-center gap-1 text-sm font-light">
               <Icons.Coin className="size-3.5" />
               <AnimatedNumber value={itemData.price} />
             </span>
