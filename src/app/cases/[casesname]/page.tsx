@@ -144,7 +144,43 @@ const CasePage = () => {
                   handleOpenDemoCase={handleOpenDemoCase}
                 />
               )}
-              <div className="flex w-full gap-2 rounded border-gray-secondary bg-dark-secondary">
+              <div className="relative flex w-full gap-2 rounded border-gray-secondary bg-dark-secondary">
+                {caseAmount > 1 ? (
+                  <div className="absolute flex size-full items-center justify-between overflow-visible px-4">
+                    <div
+                      className="size-3 bg-white"
+                      style={{
+                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                        transform: "rotate(90deg)",
+                      }}
+                    ></div>
+                    <div
+                      className="size-3 bg-white"
+                      style={{
+                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                        transform: "rotate(270deg)",
+                      }}
+                    ></div>
+                  </div>
+                ) : (
+                  <div className="absolute flex size-full flex-col items-center justify-between overflow-visible py-4">
+                    <div
+                      className="size-3 bg-white"
+                      style={{
+                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                        transform: "rotate(180deg)",
+                      }}
+                    ></div>
+                    <div
+                      className="size-3 bg-white"
+                      style={{
+                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+                        transform: "rotate(0deg)",
+                      }}
+                    ></div>
+                  </div>
+                )}
+
                 {Spinners}
               </div>
             </div>

@@ -124,7 +124,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
           {components.wear && (
             <span
               className={twMerge(
-                "font-semibold text-foreground",
+                "font-medium opacity-80 text-white",
                 spinItem && "text-white",
               )}
             >
@@ -150,7 +150,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       >
         <span
           className={twMerge(
-            "h-full truncate font-semibold  text-white max-w-48",
+            "h-full truncate font-medium  text-white max-w-48",
           )}
         >
           {components.skinName}

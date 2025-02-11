@@ -4,18 +4,64 @@ import { twMerge } from "tailwind-merge";
 
 import AnimatedNumber from "@/components/animated-number";
 import { Icons } from "@/constants/icons";
+import { commafy } from "@/utils/commafy";
 
 import { ItemName } from "./item-name";
 
-const BACKGROUND_COLORS = {
-  ORANGE: "#191917",
-  PURPLE: "#1A131B",
-  BLUE: "#11131D",
-  GRAY: "#13151B",
-  LIGHT_GRAY: "#15161B",
+const GRADE_TO_COLORS = {
+  LIGHT_GRAY: {
+    background: "#191B23",
+    stroke: "#242733",
+    oddContainerBackground: "#282C35",
+    oddContainerText: "#B0C4D8",
+  },
+  GRAY: {
+    background: "#161923",
+    stroke: "#1E222F",
+    oddContainerBackground: "#1B2939",
+    oddContainerText: "#4BBCFE",
+  },
+  BLUE: {
+    background: "#161826",
+    stroke: "#202337",
+    oddContainerBackground: "#1B203C",
+    oddContainerText: "#4B69FE",
+  },
+  RESTRICTED: {
+    background: "#191626",
+    stroke: "#242037",
+    oddContainerBackground: "#241B3C",
+    oddContainerText: "#8845FF",
+  },
+  PURPLE: {
+    background: "#1B1523",
+    stroke: "#251D30",
+    oddContainerBackground: "#2A1833",
+    oddContainerText: "#B12FC1",
+  },
+  RED: {
+    background: "#1E171D",
+    stroke: "#2B212A",
+    oddContainerBackground: "#331C22",
+    oddContainerText: "#EB4C4B",
+  },
+  ORANGE: {
+    background: "#1C1C1A",
+    stroke: "#282825",
+    oddContainerBackground: "#2D2A18",
+    oddContainerText: "#CAAC05",
+  },
+  CONTRABAND: {
+    background: "#1E1C1C",
+    stroke: "#282525",
+    oddContainerBackground: "#332B1F",
+    oddContainerText: "#F1AE35",
+  },
 };
 
 const MAIN_COLORS = {
+  CONTRABAND: "#F1AE35",
+  RED: "#EB4C4B",
   ORANGE: "#CAAC05",
   PURPLE: "#B12FC1",
   BLUE: "#4B69FE",
@@ -108,35 +154,33 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   }
 
   const mainColor = MAIN_COLORS[itemData.color as keyof typeof MAIN_COLORS];
-  const backgroundColor =
-    BACKGROUND_COLORS[itemData.color as keyof typeof BACKGROUND_COLORS];
+  const colorSet = GRADE_TO_COLORS[itemData.color as keyof typeof MAIN_COLORS];
+  const backgroundColor = colorSet.background;
 
   const DetailOverlay = () => (
-    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded bg-gray-900/50 p-4 text-xs font-medium">
+    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded p-4 text-xs font-medium text-white">
       <div className="flex flex-col">
-        <span className="text-white">Price</span>
-        <div className="flex items-center gap-0.5">
+        <span>Price</span>
+        <div className="flex items-center gap-1 text-sm">
           <Icons.Coin className="size-3" />
-          <span className="text-white">{itemData.price}</span>
+          <span className="opacity-80">{commafy(itemData?.price)}</span>
         </div>
       </div>
 
       <div className="flex flex-col">
-        <span className="text-white">Ticket Range</span>
-        <span className="text-gray-300">
+        <span>Ticket Range</span>
+        <span className="opacity-80">
           {itemData.ticketStart} - {itemData.ticketEnd}
         </span>
       </div>
 
       <div className="flex flex-col">
-        <span className="text-white">Odds</span>
-        <span className="text-gray-300">
-          {(itemData.odds * 100).toFixed(2)}%
-        </span>
+        <span>Odds</span>
+        <span className="opacity-80">{(itemData.odds * 100).toFixed(2)}%</span>
       </div>
       <div className="flex flex-col">
-        <span className="text-white">Full Name</span>
-        <span className="text-gray-300">{itemData.name}</span>
+        <span>Full Name</span>
+        <span className="opacity-80">{itemData.name}</span>
       </div>
     </div>
   );
@@ -144,18 +188,17 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-white/10"
-        style={{ backgroundColor }}
+        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-current"
+        style={{ backgroundColor, color: colorSet.stroke }}
         onClick={handleCardClick}
       >
         {showDetails && <DetailOverlay />}
         <div className={twMerge("w-full", showDetails && "opacity-30 blur-sm")}>
           <span
-            className="absolute right-3 top-3 rounded px-2 py-1 text-xs"
+            className="absolute right-2 top-2 rounded px-2 py-1 text-xs"
             style={{
-              background: mainColor + "1A",
-              color: mainColor,
-              border: `1px solid ${mainColor}`,
+              background: colorSet.oddContainerBackground,
+              color: colorSet.oddContainerText,
             }}
           >
             {(itemData.odds * 100).toFixed(2)}%
@@ -179,9 +222,9 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             />
           </div>
 
-          <div className="mt-6 flex w-full flex-col items-center text-center text-white">
+          <div className="mt-4 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
-            <span className="mt-2 flex items-center justify-center gap-1.5 font-semibold ">
+            <span className="mt-1 flex items-center justify-center gap-1 text-sm font-light">
               <Icons.Coin className="size-3.5" />
               <AnimatedNumber value={itemData.price} />
             </span>
@@ -196,9 +239,9 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
       className={twMerge(
         "transition-all duration-300 ease-in-out",
         "relative z-10 flex h-[110px] w-full  items-center justify-between overflow-hidden rounded border border-transparent p-4",
-        "hover:border-white/10",
+        "hover:border-current",
       )}
-      style={{ backgroundColor }}
+      style={{ backgroundColor, color: colorSet.stroke }}
     >
       {showDetails && <DetailOverlay />}
       <div
