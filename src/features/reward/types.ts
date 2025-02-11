@@ -22,7 +22,7 @@ interface IResultRankSkin {
 interface IRakeCaseInfo {
   rakeCase: ICase;
   isDecaying: boolean;
-  timer: number;
+  time: number;
 }
 
 interface IRakeCaseSkin {
