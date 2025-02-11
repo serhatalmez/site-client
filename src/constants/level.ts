@@ -6,6 +6,14 @@ type LevelTier =
   | "Amethyst"
   | "Emperor";
 
+const LevelTiers: LevelTier[] = [
+  "Gladiator",
+  "Archer",
+  "Centurion",
+  "Senator",
+  "Amethyst",
+  "Emperor",
+];
 interface LevelInfo {
   Level: number;
   Tier: LevelTier;
@@ -130,5 +138,5 @@ const levelData: LevelInfo[] = [
   { Level: 100, Tier: "Emperor", XP: 300000000, Reward: 20 },
 ];
 
-export { levelData };
+export { levelData, LevelTiers };
 export type { IXPBreakdownItem, LevelInfo, LevelTier };

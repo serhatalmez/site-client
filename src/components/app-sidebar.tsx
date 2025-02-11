@@ -39,6 +39,7 @@ import { BlockModal } from "./modals/BlockModal";
 import { CaseInspector } from "./modals/case-inspector";
 import { EnableTwoFactor } from "./modals/enable-two-factor";
 import InfoCardModal from "./modals/info-card-modal";
+import { InspectRewardCard } from "./modals/instpect-reward-case";
 import { KYC } from "./modals/kyc";
 import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
@@ -251,6 +252,7 @@ export function AppSidebar() {
                 {me && (
                   <>
                     <SidebarMenu>
+                      <InspectRewardCard />
                       <AppSidebarUser />
                     </SidebarMenu>
                     <SidebarSeparator className="my-2" />
