@@ -47,10 +47,11 @@ const InspectRewardCard = () => {
       setDrops([]);
     }
   }, [isOpen]);
-
   const timeRemaining = Math.max(
     0,
-    Math.floor((data?.response?.data?.timer - Date.now()) / 1000),
+    Math.floor(
+      (new Date(data?.response?.data?.timer).getTime() - Date.now()) / 1000,
+    ),
   );
 
   const getCaseImage = () => {
