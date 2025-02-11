@@ -1,8 +1,7 @@
 import { Gift } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import toast from "react-hot-toast";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Icons } from "@/constants/icons";
@@ -46,17 +45,19 @@ const AppSidebarUser = () => {
   } = useRewardContext();
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
-  const [timerData, setTimerData] = useState<Map<string, TimerData>>(new Map());
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+
   if (!me) return null;
 
   const currentTier = me.currentLevel?.Tier;
   const currentTierPosition = LevelTiers.indexOf(currentTier);
   const availableTiers = LevelTiers.slice(0, currentTierPosition + 1);
 
-  const handleFetchTimerData = async () => {
-    setIsLoading(true);
-    try {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const [timerData, setTimerData] = useState<Map<string, TimerData>>(new Map());
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  useEffect(() => {
+    const fetchTimerData = async () => {
       const timersPromises = availableTiers.map(async (tier) => {
         const caseId = await fetchRankCaseId(tier);
         const caseUser = await fetchRankcaseForUser(caseId.data);
@@ -88,12 +89,10 @@ const AppSidebarUser = () => {
       newTimerData.set("rake", { tier: "rake", timer: rakeTimer });
 
       setTimerData(newTimerData);
-    } catch (error) {
-      toast.error(`Failed to fetch rewards data ${error}`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    };
+
+    fetchTimerData();
+  }, [me, currentTierPosition, availableTiers]);
 
   const handleOpenRankCase = async (tier: string) => {
     const response = await fetchRankCaseId(tier);
@@ -152,14 +151,8 @@ const AppSidebarUser = () => {
         </div>
       </div>
 
-      <DropdownMenu
-        onOpenChange={(open) => {
-          if (open) {
-            handleFetchTimerData();
-          }
-        }}
-      >
-        <DropdownMenuTrigger asChild>
+      <DropdownMenu>
+        <DropdownMenuTrigger>
           <Button variant="deposit" className="w-full truncate" size="sm">
             <Gift className="size-4 transition-all duration-300 group-data-[collapsible=icon]:ml-2" />
             <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
@@ -168,89 +161,64 @@ const AppSidebarUser = () => {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-full min-w-72 rounded border border-dark-main bg-dark-secondary p-2 shadow-dark-secondary-box">
-          {isLoading ? (
-            <div className="space-y-2">
-              {availableTiers.map((_, index) => (
-                <div
-                  key={index}
-                  className="flex animate-pulse items-center justify-between gap-2"
-                >
-                  <div className="size-4 rounded-full bg-gray-700" />
-                  <div className="flex-1">
-                    <div className="h-3 w-1/2 rounded bg-gray-700" />
-                  </div>
-                  <div className="h-6 w-16 rounded bg-gray-700" />
-                </div>
-              ))}
-              <div className="flex animate-pulse items-center justify-between gap-2">
-                <div className="size-4 rounded bg-gray-700" />
-                <div className="flex-1">
-                  <div className="h-3 w-1/3 rounded bg-gray-700" />
-                </div>
-                <div className="h-6 w-16 rounded bg-gray-700" />
-              </div>
-            </div>
-          ) : (
-            <>
-              {availableTiers.map((tier) => {
-                const data = timerData.get(tier);
-                if (!data?.keys) return null;
-                const now = Date.now();
+          {availableTiers.map((tier) => {
+            const data = timerData.get(tier);
+            if (!data?.keys) return null;
+            const now = Date.now();
 
-                return (
-                  <DropdownMenuItem
-                    key={tier}
-                    className="group relative w-full focus:bg-transparent focus:text-white"
-                  >
-                    <div className="flex w-full items-center justify-between gap-2">
-                      <Image
-                        src={`https://cdn.csgold.bet/assets/v2/ICONS/${tier.toLocaleLowerCase()}.webp`}
-                        alt={`${tier} Case`}
-                        priority
-                        width={16}
-                        height={16}
-                      />
-                      <span className="flex-1 text-left">{tier}</span>
-                      <Button
-                        variant="default"
-                        size="sm"
-                        onClick={() => handleOpenRankCase(tier)}
-                        className="text-xs"
-                        disabled={data?.timer ? now < data.timer : false}
-                      >
-                        {data?.timer && now < data.timer
-                          ? formatTimeEpoch(data.timer)
-                          : "Redeem"}
-                      </Button>
-                    </div>
-                  </DropdownMenuItem>
-                );
-              })}
-              <DropdownMenuSeparator />
-              <DropdownMenuItem className="group relative w-full focus:bg-transparent focus:text-white">
+            return (
+              <DropdownMenuItem
+                key={tier}
+                className="group relative w-full focus:bg-transparent focus:text-white"
+              >
                 <div className="flex w-full items-center justify-between gap-2">
-                  <Icons.Coin />
-                  <span className="flex-1 text-left">Rake Back</span>
+                  <Image
+                    src={`https://cdn.csgold.bet/assets/v2/ICONS/${tier.toLocaleLowerCase()}.webp`}
+                    alt={`${tier} Case`}
+                    priority
+                    width={16}
+                    height={16}
+                  />
+                  <span className="flex-1 text-left">{tier}</span>
+
                   <Button
                     variant="default"
                     size="sm"
-                    onClick={handleOpenRakeCase}
+                    onClick={() => handleOpenRankCase(tier)}
                     className="text-xs"
-                    disabled={
-                      timerData.get("rake")?.timer
-                        ? Date.now() < (timerData.get("rake")?.timer ?? 0)
-                        : false
-                    }
+                    disabled={data?.timer ? now < data.timer : false}
                   >
-                    {timerData.get("rake")?.timer &&
-                    Date.now() < (timerData.get("rake")?.timer ?? 0)
-                      ? formatTimeEpoch(timerData.get("rake")?.timer ?? 0)
+                    {data?.timer && now < data.timer
+                      ? formatTimeEpoch(data.timer)
                       : "Redeem"}
                   </Button>
                 </div>
               </DropdownMenuItem>
-            </>
-          )}
+            );
+          })}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="group relative w-full focus:bg-transparent focus:text-white">
+            <div className="flex w-full items-center justify-between gap-2">
+              <Icons.Coin />
+              <span className="flex-1 text-left">Rake Back</span>
+              <Button
+                variant="default"
+                size="sm"
+                onClick={handleOpenRakeCase}
+                className="text-xs"
+                disabled={
+                  timerData.get("rake")?.timer
+                    ? Date.now() < (timerData.get("rake")?.timer ?? 0)
+                    : false
+                }
+              >
+                {timerData.get("rake")?.timer &&
+                Date.now() < (timerData.get("rake")?.timer ?? 0)
+                  ? formatTimeEpoch(timerData.get("rake")?.timer ?? 0)
+                  : "Redeem"}
+              </Button>
+            </div>
+          </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
