@@ -40,7 +40,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
             </div>
 
             <p className="text-sm text-foreground">
-              This case is openable for free every 1 hour. Make sure to visit
+              This case is openable for free every 1 day. Make sure to visit
               everyday so you don&apos;t miss it.
             </p>
           </div>
@@ -49,7 +49,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
             <div className="flex items-center gap-2">
               <Icons.Logo className="size-4 text-gold-main" />
               <p className="text-sm text-white">
-                This case is openable for free every 1 hour
+                This case is openable for free every 1 day
               </p>
             </div>
             <div className="flex items-center gap-2">
