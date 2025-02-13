@@ -127,11 +127,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
   useSocket({
     event: "game:battles:round",
-    handler: ({
-      id,
-      drops,
-      duration,
-    }: {
+    handler: (roundData: {
       id: string;
       round: number;
       drops: {
@@ -142,15 +138,18 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     }) => {
       if (!battle) return;
 
+      if (roundData.id !== id) return;
+
       const newBattle = {
         ...battle,
         spin: true,
-        duration,
+        duration: roundData.duration,
         users: battle.users.map((user) => ({
           ...user,
           drops: [
             ...user.drops,
-            drops.filter((drop) => drop.userId === user.id)[0]?.itemId,
+            roundData.drops.filter((drop) => drop.userId === user.id)[0]
+              ?.itemId,
           ],
         })),
       };
