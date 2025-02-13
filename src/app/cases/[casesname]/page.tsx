@@ -148,14 +148,14 @@ const CasePage = () => {
                 {caseAmount > 1 ? (
                   <div className="absolute flex size-full items-center justify-between overflow-visible px-4">
                     <div
-                      className="size-3 bg-white"
+                      className="size-4 rounded-md bg-white drop-shadow-lg"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(90deg)",
                       }}
                     ></div>
                     <div
-                      className="size-3 bg-white"
+                      className="size-4 rounded-md bg-white drop-shadow-lg"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(270deg)",
@@ -165,14 +165,14 @@ const CasePage = () => {
                 ) : (
                   <div className="absolute flex size-full flex-col items-center justify-between overflow-visible py-4">
                     <div
-                      className="size-3 bg-white"
+                      className="size-4 rounded-md bg-white drop-shadow-lg"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(180deg)",
                       }}
                     ></div>
                     <div
-                      className="size-3 bg-white"
+                      className="size-4 rounded-md bg-white drop-shadow-lg"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(0deg)",

@@ -56,14 +56,14 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
         {battle.state !== "FINISHED" && battle.state !== "PREPARING" && (
           <div className="absolute flex w-[105%] justify-between overflow-visible">
             <div
-              className="size-3 bg-white"
+              className="size-4 rounded-md bg-white drop-shadow-lg"
               style={{
                 clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                 transform: "rotate(90deg)",
               }}
             ></div>
             <div
-              className="size-3 bg-white"
+              className="size-4 rounded-md bg-white drop-shadow-lg"
               style={{
                 clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                 transform: "rotate(270deg)",
