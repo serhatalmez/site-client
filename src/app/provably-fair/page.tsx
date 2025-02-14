@@ -2,15 +2,25 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
+import { ExternalLink } from "lucide-react";
 import React from "react";
 
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
+import CopyableField from "@/components/copyable-field";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
-import { getBattleHistory, getCaseHistory } from "@/features/battles/domain";
+import { Icons } from "@/constants/icons";
+import { BattlePlayerModeTexts } from "@/features/battles/constants";
+import {
+  getBattleHistory,
+  getCase,
+  getCaseHistory,
+} from "@/features/battles/domain";
 import { getCoinflipHistory } from "@/features/coinflip/domain";
+import { EModalType } from "@/features/modal/types";
 import { getPlinkoHistory } from "@/features/plinko/domain";
 import { getRouletteHistory } from "@/features/roulette/domains";
+import { useModal } from "@/hooks/useModal";
 import type { APIResponse } from "@/types/api";
 
 import type {
@@ -37,12 +47,24 @@ const DEFAULT_PAGE_SIZE = 20;
 const PAGE_SIZE_OPTIONS = [5, 10, 15, 20];
 
 const ProbablyFair: React.FC = () => {
+  const { openModal: openCaseInspectorModal } = useModal(
+    EModalType.CASE_INSPECTOR,
+  );
+  const { openModal: openOtherProfileModal } = useModal(
+    EModalType.OTHER_PROFILE,
+  );
+
   const [currentVerifierIndex, setCurrentVerifierIndex] = React.useState(0);
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] =
     React.useState<(typeof PAGE_SIZE_OPTIONS)[number]>(DEFAULT_PAGE_SIZE);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
   const [columns, setColumns] = React.useState<ColumnDef<IProvablyFair>[]>([]);
+
+  const handleClickCase = async (caseOpened: string) => {
+    const caseData = await getCase(caseOpened);
+    openCaseInspectorModal({ content: caseData.data });
+  };
 
   const currentVerifier = verifiers[currentVerifierIndex];
   const historyFunction = historyFunctions[currentVerifier.history || ""];
@@ -54,7 +76,19 @@ const ProbablyFair: React.FC = () => {
 
     if (data.some((row) => row.createdAt)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.createdAt}</span>,
+        cell: ({ row }) => {
+          const date = new Date(row.original.createdAt);
+          const formattedDate = date.toLocaleString("en-US", {
+            month: "2-digit",
+            day: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+          });
+          return <span className="text-foreground">{formattedDate}</span>;
+        },
         header: "Date",
         enableSorting: true,
       });
@@ -63,9 +97,11 @@ const ProbablyFair: React.FC = () => {
     if (data.some((row) => row.serverSeed)) {
       visibleColumns.push({
         cell: ({ row }) => (
-          <span style={{ color: row.original.isHashed ? "red" : "inherit" }}>
-            {row.original.serverSeed}
-          </span>
+          <CopyableField
+            text={row.original.serverSeed}
+            label={""}
+            color={row.original.isHashed ? "text-red-500" : "text-foreground"}
+          ></CopyableField>
         ),
         header: "Server Seed",
       });
@@ -73,29 +109,70 @@ const ProbablyFair: React.FC = () => {
 
     if (data.some((row) => row.publicSeed)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.publicSeed}</span>,
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.publicSeed}
+            label=""
+          ></CopyableField>
+        ),
         header: "Public Seed",
       });
     }
 
     if (data.some((row) => row.clientSeed)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.clientSeed}</span>,
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.clientSeed ?? ""}
+            label=""
+          ></CopyableField>
+        ),
         header: "Client Seed",
       });
     }
 
     if (data.some((row) => row.eosBlockId)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.eosBlockId}</span>,
+        cell: ({ row }) => (
+          <Button
+            variant="ghost"
+            onClick={() =>
+              window.open(
+                `https://eosflare.io/block/${row.original.eosBlockId}`,
+                "_blank",
+              )
+            }
+          >
+            {row.original.eosBlockId}
+            <ExternalLink />
+          </Button>
+        ),
         header: "EOS Block ID",
       });
     }
 
     if (data.some((row) => row.playerMode)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.playerMode}</span>,
+        cell: ({ row }) => (
+          <span className="text-foreground">
+            {row.original.playerMode !== undefined
+              ? BattlePlayerModeTexts[row.original.playerMode]
+              : "N/A"}
+          </span>
+        ),
         header: "Player Mode",
+      });
+    }
+
+    if (data.some((row) => row.gameMode)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <span className="text-foreground">
+            {(row.original.gameMode?.charAt(0).toUpperCase() ?? "") +
+              (row.original.gameMode?.slice(1).toLocaleLowerCase() ?? "")}
+          </span>
+        ),
+        header: "Game Mode",
       });
     }
 
@@ -109,7 +186,20 @@ const ProbablyFair: React.FC = () => {
       visibleColumns.push({
         cell: ({ row }) => {
           const result = row.original.result as IBattleResult;
-          return <span>{result?.winningTeamUsers?.join(", ") || "N/A"}</span>;
+          return (
+            <span className="flex gap-2 text-foreground">
+              {result?.winningTeamUsers?.map((user) => (
+                <Button
+                  key={user}
+                  onClick={() => openOtherProfileModal({ userId: user })}
+                  size={"xs-icon"}
+                  variant={"ghost"}
+                >
+                  <Icons.Users /> User
+                </Button>
+              )) || "N/A"}
+            </span>
+          );
         },
         header: "Winning Team",
       });
@@ -118,10 +208,10 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => {
           const result = row.original.result;
           if (Array.isArray(result) && result.length > 0) {
-            return <span>{result[0].name}</span>;
+            return <span className="text-foreground">{result[0].name}</span>;
           }
           return (
-            <span>
+            <span className="text-foreground">
               {typeof result === "string" || typeof result === "number"
                 ? result?.toString()
                 : "ON GOING"}
@@ -134,7 +224,18 @@ const ProbablyFair: React.FC = () => {
 
     if (data.some((row) => row.caseOpened)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.caseOpened}</span>,
+        cell: ({ row }) => (
+          <Button
+            onClick={() =>
+              row.original.caseOpened &&
+              handleClickCase(row.original.caseOpened)
+            }
+            size={"xs-icon"}
+            variant={"ghost"}
+          >
+            <Icons.Cases /> Case
+          </Button>
+        ),
         header: "Case Opened",
       });
     }
@@ -142,7 +243,7 @@ const ProbablyFair: React.FC = () => {
     if (data.some((row) => row.cases !== undefined)) {
       visibleColumns.push({
         cell: ({ row }) => (
-          <span>
+          <span className="text-foreground">
             {row.original.cases
               ? row.original.cases.reduce(
                   (sum, caseItem) => sum + caseItem.amount,
@@ -157,7 +258,9 @@ const ProbablyFair: React.FC = () => {
 
     if (data.some((row) => row.nonce !== undefined)) {
       visibleColumns.push({
-        cell: ({ row }) => <span>{row.original.nonce}</span>,
+        cell: ({ row }) => (
+          <span className="text-foreground">{row.original.nonce}</span>
+        ),
         header: "Nonce",
       });
     }

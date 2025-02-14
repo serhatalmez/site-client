@@ -134,12 +134,21 @@ const getCaseHistory = async (page: number, limit: number) => {
   ).data;
 };
 
+const getCase = async (caseId: string) => {
+  return (
+    await api.get<APIResponse<ICase>>(`/cases`, {
+      params: { caseId },
+    })
+  ).data;
+};
+
 export {
   callBot,
   createBattle,
   getActiveBattles,
   getBattleHistory,
   getBattleWithId,
+  getCase,
   getCaseHistory,
   getCases,
   joinBattle,

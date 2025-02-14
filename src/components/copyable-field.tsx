@@ -1,6 +1,7 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
+import { cn } from "@/lib/utils";
 enum IconSize {
   SMALL = "size-3",
   MEDIUM = "size-4",
@@ -11,9 +12,15 @@ interface CopyableFieldProps {
   text: string;
   label: string;
   iconSize?: IconSize;
+  color?: string;
 }
 
-const CopyableField = ({ text, label, iconSize }: CopyableFieldProps) => {
+const CopyableField = ({
+  text,
+  label,
+  iconSize,
+  color,
+}: CopyableFieldProps) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const handleCopy = async (text: string, field: string) => {
@@ -25,7 +32,7 @@ const CopyableField = ({ text, label, iconSize }: CopyableFieldProps) => {
 
   return (
     <div className="group flex items-center justify-between gap-2">
-      <p className="break-all text-sm text-foreground">
+      <p className={cn("break-all text-sm", color || "text-foreground")}>
         {text || "Not available"}
       </p>
       <button
