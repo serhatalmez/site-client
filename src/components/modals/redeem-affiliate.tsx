@@ -35,8 +35,6 @@ const RedeemAffiliate = () => {
   const [timeLeft, setTimeLeft] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const code = localStorage.getItem("rc");
-
   const { useAffiliate } = useAppStore(
     useShallow((state) => ({
       useAffiliate: state.useAffiliate,
@@ -49,12 +47,14 @@ const RedeemAffiliate = () => {
   });
 
   useEffect(() => {
-    if (code && me) {
+    const code = localStorage.getItem("rc");
+
+    if (me && code) {
       localStorage.removeItem("rc");
       setAffiliateCode(code);
       openModal({ code });
     }
-  }, [code, me]);
+  }, [me]);
 
   useEffect(() => {
     if (!status) return;
