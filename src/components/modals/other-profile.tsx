@@ -57,6 +57,7 @@ const OtherProfile = () => {
 
   const handleTip = () => {
     otherProfileModal.closeModal();
+    if (!me) return;
     tipModal.openModal({ userName: profile?.displayName, userId: profile?.id });
   };
 
