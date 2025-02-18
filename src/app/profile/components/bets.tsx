@@ -3,24 +3,20 @@ import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
 
+import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
-import type { IGameTransaction } from "@/features/profile/types";
+import { type IGameTransaction, STATUS_COLORS } from "@/features/profile/types";
 import { commafy } from "@/utils/commafy";
-
-type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
-
-const STATUS_COLORS: Record<TransactionStatus, string> = {
-  COMPLETED: "text-green-500",
-  PENDING: "text-yellow-500",
-  FAILED: "text-red-500",
-} as const;
+import { stringCleaner } from "@/utils/string-formatters";
 
 const getGameIcon = (gameType: string) => {
-  const game = games.find((g) => g.name.toUpperCase() === gameType);
+  const game = games.find(
+    (g) => stringCleaner(g.name) === stringCleaner(gameType),
+  );
   if (game) {
     return <game.icon />;
   }
@@ -33,12 +29,7 @@ const columns: ColumnDef<IGameTransaction>[] = [
         <span className="text-gold-main">
           {getGameIcon(row.original.gameType)}
         </span>
-        <span>
-          {row.original.gameType
-            .toLowerCase()
-            .replace(/_/g, " ")
-            .replace(/\b\w/g, (char) => char.toUpperCase())}
-        </span>
+        <span>{stringCleaner(row.original.gameType)}</span>
         <span className="text-xs text-white/40">
           (ID: <span className="text-white/60">{row.original.gameId}</span>)
         </span>
@@ -56,15 +47,25 @@ const columns: ColumnDef<IGameTransaction>[] = [
       </div>
     ),
     header: "Play Amount",
-    accessorKey: "betAmount", // Add accessorKey for sorting
-    enableSorting: true, // Enable sorting
+    accessorKey: "betAmount",
+    enableSorting: true,
   },
   {
     cell: ({ row }) => (
       <span
-        className={row.original.profit < 0 ? "text-white" : "text-green-500"}
+        className={
+          row.original.profit < 0
+            ? "text-red-500"
+            : row.original.profit > 0
+              ? "text-green-500"
+              : "text-yellow-500"
+        }
       >
-        {row.original.profit > 0 ? "Won" : "Lost"}
+        {row.original.profit > 0
+          ? "Won"
+          : row.original.profit < 0
+            ? "Lost"
+            : "Even"}
       </span>
     ),
     header: "Result",
@@ -86,8 +87,8 @@ const columns: ColumnDef<IGameTransaction>[] = [
       </div>
     ),
     header: "Win",
-    accessorKey: "profit", // Add accessorKey for sorting
-    enableSorting: true, // Enable sorting
+    accessorKey: "profit",
+    enableSorting: true,
   },
   {
     cell: ({ row }) => (
@@ -96,8 +97,8 @@ const columns: ColumnDef<IGameTransaction>[] = [
       </span>
     ),
     header: "Time",
-    accessorKey: "createdAt", // Add accessorKey for sorting
-    enableSorting: true, // Enable sorting
+    accessorKey: "createdAt",
+    enableSorting: true,
   },
 ];
 
@@ -114,18 +115,30 @@ const formatTransactionTime = (time: number): string => {
 const Bets: React.FC = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
-  const [sortFields, setSortFields] = React.useState<SortingState>([]); // Add sorting state
+  const [sortFields, setSortFields] = React.useState<SortingState>([]);
+  const [type, setType] = React.useState("");
 
-  const { data, isFetching: loading } = useQuery({
-    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize, sortFields],
-    queryFn: () => getGameTransactions(page, pageSize, sortFields),
+  const {
+    data,
+    isFetching: loading,
+    refetch,
+  } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize, sortFields, type],
+    queryFn: () =>
+      getGameTransactions(page, pageSize, sortFields, type.toLocaleUpperCase()),
   });
 
   const onSortingChange = (newSortFields: SortingState) => {
     setSortFields(newSortFields);
   };
 
-  return (
+  const handleTypeChange = (newType: string) => {
+    setType(newType);
+    setPage(1);
+    refetch();
+  };
+
+  const tableComponent = (
     <div className="size-full">
       <DataTable
         data={data?.data?.transactions || []}
@@ -140,6 +153,29 @@ const Bets: React.FC = () => {
         onSortingChange={onSortingChange}
         sortFields={sortFields}
       />
+    </div>
+  );
+
+  const playsTabs = [
+    {
+      name: "All",
+      value: "",
+      onClick: () => handleTypeChange(""),
+      icon: Icons.Logo,
+      content: tableComponent,
+    },
+    ...games.map((game) => ({
+      name: stringCleaner(game.name),
+      value: game.name,
+      icon: getGameIcon(game.name),
+      onClick: () => handleTypeChange(game.name),
+      content: tableComponent,
+    })),
+  ];
+
+  return (
+    <div className="size-full">
+      <Tabs tabs={playsTabs} />
     </div>
   );
 };

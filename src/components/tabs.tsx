@@ -11,11 +11,13 @@ interface TabsProps {
     name: string;
     icon?: React.ReactNode;
     content: React.ReactNode;
+    onClick?: () => void;
   }[];
   defaultIndex?: number;
   currentIndex?: number;
   onTabChange?: (index: number) => void;
   showContent?: boolean;
+  onClick?: () => void;
 }
 
 const Tabs = ({
@@ -40,6 +42,9 @@ const Tabs = ({
   const handleTabChange = (index: number) => {
     setDirection(index > index ? 1 : -1);
 
+    if (tabs[index].onClick) {
+      tabs[index].onClick();
+    }
     if (onTabChange) {
       onTabChange(index);
     } else {

@@ -8,43 +8,19 @@ import React from "react";
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
 import CopyableField from "@/components/copyable-field";
 import { Button } from "@/components/ui/button";
-import { DataTable } from "@/components/ui/table/data-table";
 import { Icons } from "@/constants/icons";
 import { BattlePlayerModeTexts } from "@/features/battles/constants";
-import {
-  getBattleHistory,
-  getCase,
-  getCaseHistory,
-} from "@/features/battles/domain";
-import { getCoinflipHistory } from "@/features/coinflip/domain";
+import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
-import { getPlinkoHistory } from "@/features/plinko/domain";
-import { getRouletteHistory } from "@/features/roulette/domains";
 import { useModal } from "@/hooks/useModal";
-import type { APIResponse } from "@/types/api";
 
+import TableSection from "./components/TableSection";
+import { VerifierDescription } from "./components/VerifierDescription";
 import type {
   GameHistory,
   IBattleResult,
   IProvablyFair,
-} from "./types.ts/provably";
-
-const historyFunctions: {
-  [key: string]: (
-    page: number,
-    pageSize: number,
-    sortFields?: SortingState,
-  ) => Promise<APIResponse<GameHistory>>;
-} = {
-  getRouletteHistory,
-  getPlinkoHistory,
-  getCoinflipHistory,
-  getBattleHistory,
-  getCaseHistory,
-};
-
-const DEFAULT_PAGE_SIZE = 20;
-const PAGE_SIZE_OPTIONS = [5, 10, 15, 20];
+} from "./types/provably";
 
 const ProbablyFair: React.FC = () => {
   const { openModal: openCaseInspectorModal } = useModal(
@@ -56,8 +32,7 @@ const ProbablyFair: React.FC = () => {
 
   const [currentVerifierIndex, setCurrentVerifierIndex] = React.useState(0);
   const [page, setPage] = React.useState(1);
-  const [pageSize, setPageSize] =
-    React.useState<(typeof PAGE_SIZE_OPTIONS)[number]>(DEFAULT_PAGE_SIZE);
+  const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
   const [columns, setColumns] = React.useState<ColumnDef<IProvablyFair>[]>([]);
 
@@ -67,7 +42,6 @@ const ProbablyFair: React.FC = () => {
   };
 
   const currentVerifier = verifiers[currentVerifierIndex];
-  const historyFunction = historyFunctions[currentVerifier.history || ""];
 
   const getVisibleColumns = (
     data: IProvablyFair[],
@@ -78,104 +52,25 @@ const ProbablyFair: React.FC = () => {
       visibleColumns.push({
         cell: ({ row }) => {
           const date = new Date(row.original.createdAt);
-          const formattedDate = date.toLocaleString("en-US", {
-            month: "2-digit",
-            day: "2-digit",
-            year: "numeric",
+          const time = date.toLocaleString("en-US", {
             hour: "2-digit",
             minute: "2-digit",
-            second: "2-digit",
-            hour12: true,
+            hour12: false,
           });
-          return <span className="text-foreground">{formattedDate}</span>;
+          const dateOnly = date.toLocaleString("en-US", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+          });
+          const formattedDate = `${time} ${dateOnly}`;
+          return (
+            <span className="truncate text-foreground">{formattedDate}</span>
+          );
         },
         header: "Date",
         enableSorting: true,
       });
     }
-
-    if (data.some((row) => row.serverSeed)) {
-      visibleColumns.push({
-        cell: ({ row }) => (
-          <CopyableField
-            text={row.original.serverSeed}
-            label={""}
-            color={row.original.isHashed ? "text-red-500" : "text-foreground"}
-          ></CopyableField>
-        ),
-        header: "Server Seed",
-      });
-    }
-
-    if (data.some((row) => row.publicSeed)) {
-      visibleColumns.push({
-        cell: ({ row }) => (
-          <CopyableField
-            text={row.original.publicSeed}
-            label=""
-          ></CopyableField>
-        ),
-        header: "Public Seed",
-      });
-    }
-
-    if (data.some((row) => row.clientSeed)) {
-      visibleColumns.push({
-        cell: ({ row }) => (
-          <CopyableField
-            text={row.original.clientSeed ?? ""}
-            label=""
-          ></CopyableField>
-        ),
-        header: "Client Seed",
-      });
-    }
-
-    if (data.some((row) => row.eosBlockId)) {
-      visibleColumns.push({
-        cell: ({ row }) => (
-          <Button
-            variant="ghost"
-            onClick={() =>
-              window.open(
-                `https://eosflare.io/block/${row.original.eosBlockId}`,
-                "_blank",
-              )
-            }
-          >
-            {row.original.eosBlockId}
-            <ExternalLink />
-          </Button>
-        ),
-        header: "EOS Block ID",
-      });
-    }
-
-    if (data.some((row) => row.playerMode)) {
-      visibleColumns.push({
-        cell: ({ row }) => (
-          <span className="text-foreground">
-            {row.original.playerMode !== undefined
-              ? BattlePlayerModeTexts[row.original.playerMode]
-              : "N/A"}
-          </span>
-        ),
-        header: "Player Mode",
-      });
-    }
-
-    if (data.some((row) => row.gameMode)) {
-      visibleColumns.push({
-        cell: ({ row }) => (
-          <span className="text-foreground">
-            {(row.original.gameMode?.charAt(0).toUpperCase() ?? "") +
-              (row.original.gameMode?.slice(1).toLocaleLowerCase() ?? "")}
-          </span>
-        ),
-        header: "Game Mode",
-      });
-    }
-
     const hasBattleResults = data.some(
       (row) =>
         typeof row.result === "object" &&
@@ -208,17 +103,104 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => {
           const result = row.original.result;
           if (Array.isArray(result) && result.length > 0) {
-            return <span className="text-foreground">{result[0].name}</span>;
+            return <span className="p-2 text-white">{result[0].name}</span>;
           }
           return (
-            <span className="text-foreground">
+            <span className="text-white">
               {typeof result === "string" || typeof result === "number"
-                ? result?.toString()
-                : "ON GOING"}
+                ? result?.toString().toLowerCase() === "red"
+                  ? "White"
+                  : result?.toString().charAt(0).toUpperCase() +
+                    result?.toString().slice(1).toLowerCase()
+                : "Ongoing"}
             </span>
           );
         },
         header: "Result",
+      });
+    }
+    if (data.some((row) => row.serverSeed)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.serverSeed}
+            label={""}
+            color={row.original.isHashed ? "text-red-500" : "text-foreground"}
+          ></CopyableField>
+        ),
+        header: "Server Seed",
+      });
+    }
+
+    if (data.some((row) => row.publicSeed)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.publicSeed}
+            label=""
+            disabled={row.original.isHashed}
+          ></CopyableField>
+        ),
+        header: "Public Seed",
+      });
+    }
+
+    if (data.some((row) => row.clientSeed)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <CopyableField
+            text={row.original.clientSeed ?? ""}
+            label=""
+            disabled={row.original.isHashed}
+          ></CopyableField>
+        ),
+        header: "Client Seed",
+      });
+    }
+
+    if (data.some((row) => row.eosBlockId)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <Button
+            variant="ghost"
+            onClick={() =>
+              window.open(
+                `https://eosflare.io/block/${row.original.eosBlockId}`,
+                "_blank",
+              )
+            }
+            disabled={!row.original.eosBlockId}
+          >
+            {row.original.eosBlockId || "ONGOING"}
+            <ExternalLink />
+          </Button>
+        ),
+        header: "EOS Block ID",
+      });
+    }
+
+    if (data.some((row) => row.playerMode)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <span className="text-foreground">
+            {row.original.playerMode !== undefined
+              ? BattlePlayerModeTexts[row.original.playerMode]
+              : "N/A"}
+          </span>
+        ),
+        header: "Player Mode",
+      });
+    }
+
+    if (data.some((row) => row.gameMode)) {
+      visibleColumns.push({
+        cell: ({ row }) => (
+          <span className="text-foreground">
+            {(row.original.gameMode?.charAt(0).toUpperCase() ?? "") +
+              (row.original.gameMode?.slice(1).toLocaleLowerCase() ?? "")}
+          </span>
+        ),
+        header: "Game Mode",
       });
     }
 
@@ -276,20 +258,29 @@ const ProbablyFair: React.FC = () => {
       sortFields,
     ],
     queryFn: async () => {
-      if (!historyFunction) return { data: { rounds: [], total: 0 } };
-      return historyFunction(Math.max(0, page - 1), pageSize, sortFields);
+      return currentVerifier.history(
+        Math.max(0, page - 1),
+        pageSize,
+        sortFields,
+      );
     },
   });
 
-  React.useEffect(() => {
+  const memoizedColumns = React.useMemo(() => {
     if (data?.data.rounds) {
-      setColumns(getVisibleColumns(data.data.rounds));
+      return getVisibleColumns(data.data.rounds);
     }
+    return [];
   }, [data?.data.rounds]);
 
-  const createMarkup = (html: string) => {
-    return { __html: html };
-  };
+  React.useEffect(() => {
+    setColumns(memoizedColumns);
+  }, [memoizedColumns]);
+
+  const handleVerifierChange = React.useCallback((index: number) => {
+    setCurrentVerifierIndex(index);
+    setPage(1);
+  }, []);
 
   return (
     <div className="main-padding flex w-full flex-col gap-6">
@@ -303,35 +294,24 @@ const ProbablyFair: React.FC = () => {
             variant={currentVerifierIndex === index ? "default" : "ghost"}
             size="sm"
             key={index}
-            onClick={() => {
-              setCurrentVerifierIndex(index);
-              setPage(1);
-            }}
+            onClick={() => handleVerifierChange(index)}
           >
             {verifier.title}
           </Button>
         ))}
       </div>
 
-      <div className="flex w-full flex-col gap-4 rounded bg-dark-secondary p-6 shadow-dark-secondary-box">
-        <div className="flex min-h-[70vh] flex-col gap-4 lg:flex-row">
-          <div
-            className="h-1/2 w-full text-foreground lg:h-full lg:w-1/2"
-            dangerouslySetInnerHTML={createMarkup(currentVerifier.description)}
-          />
-          <div
-            className="iframe-container h-1/2 w-full lg:h-[70vh] lg:w-1/2"
-            dangerouslySetInnerHTML={createMarkup(currentVerifier.iframe)}
-          />
-        </div>
-      </div>
+      <VerifierDescription
+        description={currentVerifier.description}
+        iframe={currentVerifier.iframe}
+      />
 
-      <DataTable
+      <TableSection
         data={data?.data.rounds ?? []}
         columns={columns}
         pageSize={pageSize}
         isLoading={isLoading}
-        pageSizeOptions={PAGE_SIZE_OPTIONS}
+        pageSizeOptions={[5, 10, 20]}
         totalItems={data?.data.total ?? 0}
         currentPage={page}
         onCurrentPageChange={setPage}

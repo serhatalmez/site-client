@@ -4,22 +4,21 @@ import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
 
+import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
 import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getCashierTransactions } from "@/features/profile/domain";
-import type { ICashierTransaction } from "@/features/profile/types";
+import type {
+  ICashierTransaction,
+  TransactionStatus,
+} from "@/features/profile/types";
+import { CashierTransactions, STATUS_COLORS } from "@/features/profile/types";
+import {
+  formatTransactionTime,
+  stringCleaner,
+} from "@/utils/string-formatters";
 
-// Strong typing for transaction status
-type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
-
-const STATUS_COLORS: Record<TransactionStatus, string> = {
-  COMPLETED: "text-green-500",
-  PENDING: "text-yellow-500",
-  FAILED: "text-red-500",
-} as const;
-
-// Separate component for amount display
 const TransactionAmount = ({ amount }: { amount: number | null }) => {
   if (amount === null) return <span>N/A</span>;
 
@@ -31,10 +30,9 @@ const TransactionAmount = ({ amount }: { amount: number | null }) => {
   );
 };
 
-// Separate component for status display
 const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
   <span className={`font-medium ${STATUS_COLORS[status]}`}>
-    {status.charAt(0) + status.slice(1).toLowerCase()}
+    {stringCleaner(status)}
   </span>
 );
 
@@ -48,10 +46,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     header: "Type",
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
-      return type
-        .split("_")
-        .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
-        .join(" ");
+      return stringCleaner(type);
     },
   },
   {
@@ -76,44 +71,61 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   },
 ];
 
-const formatTransactionTime = (time: string): string => {
-  return new Date(time).toLocaleString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-};
-
-const DEFAULT_PAGE_SIZE = 20;
-const PAGE_SIZE_OPTIONS = [5, 10, 15, 20];
-
 const Transactions = () => {
   const [page, setPage] = React.useState(1);
-  const [pageSize, setPageSize] =
-    React.useState<(typeof PAGE_SIZE_OPTIONS)[number]>(DEFAULT_PAGE_SIZE);
+  const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
+  const [type, setType] = React.useState<string>("");
 
-  const { data, isFetching } = useQuery({
+  const { data, isFetching, refetch } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
-    queryFn: () => getCashierTransactions(page, pageSize, sortFields),
+    queryFn: () => getCashierTransactions(page, pageSize, sortFields, type),
   });
 
+  const handleTypeChange = (newType: string) => {
+    setType(newType);
+    setPage(1);
+    refetch();
+  };
+
+  const tableComponent = (
+    <div className="size-full">
+      <DataTable
+        data={data?.data.transactions ?? []}
+        columns={columns}
+        pageSize={pageSize}
+        isLoading={isFetching}
+        pageSizeOptions={[5, 10, 15, 20]}
+        totalItems={data?.data.total ?? 0}
+        currentPage={page}
+        onCurrentPageChange={setPage}
+        onPageSizeChange={setPageSize}
+        onSortingChange={setSortFields}
+        sortFields={sortFields}
+      />
+    </div>
+  );
+
+  const CashierTabs = [
+    {
+      name: "All",
+      value: "all",
+      onClick: () => handleTypeChange(""),
+      content: tableComponent,
+    },
+    ...CashierTransactions.map(({ type, icon: Icon }) => ({
+      name: stringCleaner(type),
+      icon: <Icon />,
+      value: type,
+      onClick: () => handleTypeChange(type),
+      content: tableComponent,
+    })),
+  ];
+
   return (
-    <DataTable
-      data={data?.data.transactions ?? []}
-      columns={columns}
-      pageSize={pageSize}
-      isLoading={isFetching}
-      pageSizeOptions={PAGE_SIZE_OPTIONS}
-      totalItems={data?.data.total ?? 0}
-      currentPage={page}
-      onCurrentPageChange={setPage}
-      onPageSizeChange={setPageSize}
-      onSortingChange={setSortFields}
-      sortFields={sortFields}
-    />
+    <div className="size-full">
+      <Tabs tabs={CashierTabs} />
+    </div>
   );
 };
 
