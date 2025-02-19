@@ -9,6 +9,7 @@ import React, { Suspense } from "react";
 
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
+import { BlockedPage } from "@/components/blocked";
 import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
@@ -120,6 +121,7 @@ export default function RootLayout({
                 className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
                 data-mode="dark"
               >
+                <BlockedPage />
                 <SiteLoader />
                 <MaintenancePage />
                 <div className="max-w-screen flex">

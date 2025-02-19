@@ -72,6 +72,7 @@ interface IServerInfo {
     FAST_SPIN: number;
   };
   maintenances: IMaintenance[];
+  blockedCountry: string | null;
 }
 
 export type { IMaintenance, IServerInfo };
