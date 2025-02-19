@@ -7,9 +7,7 @@ import { useAppStore } from "@/features/app/store";
 
 const BlockedPage = () => {
   const { serverInfo } = useAppStore();
-  const [blockedCountry, setBlockedCountry] = useState<string | null>(
-    "Bulgaria",
-  );
+  const [blockedCountry, setBlockedCountry] = useState<string | null>(null);
 
   useEffect(() => {
     if (serverInfo?.blockedCountry) {
