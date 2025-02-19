@@ -1,12 +1,4 @@
-import {
-  Barcode,
-  CreditCard,
-  Gift,
-  HandCoins,
-  Landmark,
-  User,
-  Users,
-} from "lucide-react";
+import { CreditCard, Gift, HandCoins, Landmark, Users } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";
 
 import { Icons } from "@/constants/icons";
@@ -60,23 +52,26 @@ interface IStatisticsResponse {
 interface CashierTransactionType {
   type: string;
   icon: FunctionComponent<SVGProps<SVGSVGElement>>;
+  trueType: string[];
 }
 
 const CashierTransactions: CashierTransactionType[] = [
-  { type: "Cashier", icon: Landmark },
-  { type: "Bonus", icon: Gift },
-  { type: "Tip", icon: HandCoins },
-  { type: "Affiliate", icon: Users },
-  { type: "Affiliate Claim", icon: Users },
-  { type: "Staff Credit", icon: User },
-  { type: "Vault", icon: Icons.Vault },
-  { type: "Rank Cases", icon: Icons.Cases },
-  { type: "Rake Case", icon: Icons.Cases },
-  { type: "Rain", icon: Icons.Coin },
-  { type: "Raffle", icon: Icons.Leaderboard },
-  { type: "Leaderboard", icon: Icons.Leaderboard },
-  { type: "Promocode", icon: Barcode },
-  { type: "Giftcard", icon: CreditCard },
+  { type: "Cashier", icon: Landmark, trueType: ["CASHIER"] },
+  { type: "Tip", icon: HandCoins, trueType: ["TIP"] },
+  { type: "Vault", icon: Icons.Vault, trueType: ["VAULT"] },
+  { type: "Rewards", icon: Icons.Cases, trueType: ["RANKCASES", "RAKECASE"] },
+  { type: "Affiliates", icon: Users, trueType: ["AFFILIATE"] },
+  {
+    type: "Leaderboard",
+    icon: Icons.Leaderboard,
+    trueType: ["LEADERBOARD", "RAFFLE"],
+  },
+  { type: "Gift Cards", icon: CreditCard, trueType: ["GIFT_CARD"] },
+  {
+    type: "Bonus",
+    icon: Gift,
+    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "ADVENT_CALENDAR", "PROMOCODE"],
+  },
 ];
 
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";

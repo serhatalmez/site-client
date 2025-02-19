@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import { ExternalLink } from "lucide-react";
+import { Bot, ExternalLink } from "lucide-react";
 import React from "react";
 
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
@@ -82,31 +82,40 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => {
           const result = row.original.result as IBattleResult;
           return (
-            <span className="flex gap-2 text-foreground">
+            <span className="flex w-20 gap-2  text-foreground">
               {result?.winningTeamUsers?.map((user) => (
-                <Button
-                  key={user}
-                  onClick={() => openOtherProfileModal({ userId: user })}
-                  size={"xs-icon"}
-                  variant={"ghost"}
-                >
-                  <Icons.Users /> User
-                </Button>
+                <React.Fragment key={user}>
+                  {user.startsWith("bot-") ? (
+                    <span className="text-foreground/30">
+                      <Bot />
+                    </span>
+                  ) : (
+                    <Button
+                      onClick={() => openOtherProfileModal({ userId: user })}
+                      size={"xs-icon"}
+                      variant={"ghost"}
+                    >
+                      <Icons.Users />
+                    </Button>
+                  )}
+                </React.Fragment>
               )) || "N/A"}
             </span>
           );
         },
-        header: "Winning Team",
+        header: "Winners",
       });
     } else if (data.some((row) => row.result)) {
       visibleColumns.push({
         cell: ({ row }) => {
           const result = row.original.result;
           if (Array.isArray(result) && result.length > 0) {
-            return <span className="p-2 text-white">{result[0].name}</span>;
+            return (
+              <span className="truncate p-2 text-white">{result[0].name}</span>
+            );
           }
           return (
-            <span className="text-white">
+            <span className="truncate text-white">
               {typeof result === "string" || typeof result === "number"
                 ? result?.toString().toLowerCase() === "red"
                   ? "White"
@@ -151,7 +160,6 @@ const ProbablyFair: React.FC = () => {
           <CopyableField
             text={row.original.clientSeed ?? ""}
             label=""
-            disabled={row.original.isHashed}
           ></CopyableField>
         ),
         header: "Client Seed",
@@ -161,19 +169,21 @@ const ProbablyFair: React.FC = () => {
     if (data.some((row) => row.eosBlockId)) {
       visibleColumns.push({
         cell: ({ row }) => (
-          <Button
-            variant="ghost"
-            onClick={() =>
-              window.open(
-                `https://eosflare.io/block/${row.original.eosBlockId}`,
-                "_blank",
-              )
-            }
-            disabled={!row.original.eosBlockId}
-          >
-            {row.original.eosBlockId || "ONGOING"}
-            <ExternalLink />
-          </Button>
+          <div className="w-28">
+            <Button
+              variant="ghost"
+              onClick={() =>
+                window.open(
+                  `https://eosflare.io/block/${row.original.eosBlockId}`,
+                  "_blank",
+                )
+              }
+              disabled={!row.original.eosBlockId}
+            >
+              {row.original.eosBlockId || "ONGOING"}
+              <ExternalLink />
+            </Button>
+          </div>
         ),
         header: "EOS Block ID",
       });
@@ -182,11 +192,13 @@ const ProbablyFair: React.FC = () => {
     if (data.some((row) => row.playerMode)) {
       visibleColumns.push({
         cell: ({ row }) => (
-          <span className="text-foreground">
-            {row.original.playerMode !== undefined
-              ? BattlePlayerModeTexts[row.original.playerMode]
-              : "N/A"}
-          </span>
+          <div className="w-24">
+            <span className=" text-foreground">
+              {row.original.playerMode !== undefined
+                ? BattlePlayerModeTexts[row.original.playerMode]
+                : "N/A"}
+            </span>
+          </div>
         ),
         header: "Player Mode",
       });
@@ -195,10 +207,12 @@ const ProbablyFair: React.FC = () => {
     if (data.some((row) => row.gameMode)) {
       visibleColumns.push({
         cell: ({ row }) => (
-          <span className="text-foreground">
-            {(row.original.gameMode?.charAt(0).toUpperCase() ?? "") +
-              (row.original.gameMode?.slice(1).toLocaleLowerCase() ?? "")}
-          </span>
+          <div className="w-24">
+            <span className="text-foreground">
+              {(row.original.gameMode?.charAt(0).toUpperCase() ?? "") +
+                (row.original.gameMode?.slice(1).toLocaleLowerCase() ?? "")}
+            </span>
+          </div>
         ),
         header: "Game Mode",
       });

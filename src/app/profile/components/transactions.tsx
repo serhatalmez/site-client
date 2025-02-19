@@ -75,15 +75,15 @@ const Transactions = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
-  const [type, setType] = React.useState<string>("");
+  const [trueType, setTrueType] = React.useState<string[]>([]);
 
   const { data, isFetching, refetch } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
-    queryFn: () => getCashierTransactions(page, pageSize, sortFields, type),
+    queryFn: () => getCashierTransactions(page, pageSize, sortFields, trueType),
   });
 
-  const handleTypeChange = (newType: string) => {
-    setType(newType);
+  const handleTypeChange = (newTrueType: string[]) => {
+    setTrueType(newTrueType);
     setPage(1);
     refetch();
   };
@@ -110,14 +110,13 @@ const Transactions = () => {
     {
       name: "All",
       value: "all",
-      onClick: () => handleTypeChange(""),
+      onClick: () => handleTypeChange([]),
       content: tableComponent,
     },
-    ...CashierTransactions.map(({ type, icon: Icon }) => ({
-      name: stringCleaner(type),
+    ...CashierTransactions.map(({ type, icon: Icon, trueType }) => ({
+      name: type,
       icon: <Icon />,
-      value: type,
-      onClick: () => handleTypeChange(type),
+      onClick: () => handleTypeChange(trueType),
       content: tableComponent,
     })),
   ];

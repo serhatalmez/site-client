@@ -70,16 +70,8 @@ const Tabs = ({
     <div className="flex flex-col gap-4">
       <div
         ref={containerRef}
-        className="relative flex w-full gap-2 overflow-hidden py-1"
+        className="relative flex w-full flex-wrap gap-2 overflow-hidden py-1"
       >
-        {/* <div
-          className="absolute left-0.5 top-1 h-[calc(100%-0.55rem)] rounded bg-gold-main text-black shadow-gold transition-all duration-150 ease-in-out hover:bg-gold-main/90 active:shadow-gold-reverse"
-          style={{
-            width: `calc(${100 / tabs.length}% - 0.75rem)`,
-            translate: `calc(${selectedIndex * 100}% + ${selectedIndex * 0.75}rem + 0.15rem)`,
-          }}
-        /> */}
-
         {tabs.map((tab, index) => (
           <Button
             key={tab.name}
