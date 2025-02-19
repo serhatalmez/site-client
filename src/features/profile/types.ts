@@ -4,12 +4,16 @@ import type { FunctionComponent, SVGProps } from "react";
 import { Icons } from "@/constants/icons";
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
+import type { ICaseSkin } from "../battles/types";
+
 interface IGameTransaction {
   gameId: number;
   gameType: string;
   profit: number;
   betAmount: number;
   createdAt: number;
+  result?: Partial<ICaseSkin>;
+  caseOpened?: string;
 }
 
 interface IGameTransactionResponse {
@@ -66,11 +70,11 @@ const CashierTransactions: CashierTransactionType[] = [
     icon: Icons.Leaderboard,
     trueType: ["LEADERBOARD", "RAFFLE"],
   },
-  { type: "Gift Cards", icon: CreditCard, trueType: ["GIFT_CARD"] },
+  { type: "Gift Cards", icon: CreditCard, trueType: ["GIFTCARD"] },
   {
     type: "Bonus",
     icon: Gift,
-    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "ADVENT_CALENDAR", "PROMOCODE"],
+    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "PROMOCODE"],
   },
 ];
 

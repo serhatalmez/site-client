@@ -64,7 +64,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   },
   {
     cell: ({ row }) => (
-      <span>{formatTransactionTime(row.getValue("time"))}</span>
+      <span>{formatTransactionTime(row.original.createdAt)}</span>
     ),
     accessorKey: "time",
     header: "Time",
@@ -77,15 +77,14 @@ const Transactions = () => {
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
   const [trueType, setTrueType] = React.useState<string[]>([]);
 
-  const { data, isFetching, refetch } = useQuery({
-    queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize],
+  const { data, isFetching } = useQuery({
+    queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize, trueType],
     queryFn: () => getCashierTransactions(page, pageSize, sortFields, trueType),
   });
 
   const handleTypeChange = (newTrueType: string[]) => {
     setTrueType(newTrueType);
     setPage(1);
-    refetch();
   };
 
   const tableComponent = (

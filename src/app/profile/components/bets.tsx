@@ -4,12 +4,16 @@ import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
+import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
+import { getCase } from "@/features/battles/domain";
+import { EModalType } from "@/features/modal/types";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
 import { type IGameTransaction, STATUS_COLORS } from "@/features/profile/types";
+import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
 
@@ -22,86 +26,6 @@ const getGameIcon = (gameType: string) => {
   }
 };
 
-const columns: ColumnDef<IGameTransaction>[] = [
-  {
-    cell: ({ row }) => (
-      <div className="flex items-center gap-1.5">
-        <span className="text-gold-main">
-          {getGameIcon(row.original.gameType)}
-        </span>
-        <span>{stringCleaner(row.original.gameType)}</span>
-        <span className="text-xs text-white/40">
-          (ID: <span className="text-white/60">{row.original.gameId}</span>)
-        </span>
-      </div>
-    ),
-    header: "Game",
-  },
-  {
-    cell: ({ row }) => (
-      <div className="flex items-center gap-1.5">
-        <span>
-          <Icons.Coin />
-        </span>
-        <span>{commafy(row.original.betAmount)}</span>
-      </div>
-    ),
-    header: "Play Amount",
-    accessorKey: "betAmount",
-    enableSorting: true,
-  },
-  {
-    cell: ({ row }) => (
-      <span
-        className={
-          row.original.profit < 0
-            ? "text-red-500"
-            : row.original.profit > 0
-              ? "text-green-500"
-              : "text-yellow-500"
-        }
-      >
-        {row.original.profit > 0
-          ? "Won"
-          : row.original.profit < 0
-            ? "Lost"
-            : "Even"}
-      </span>
-    ),
-    header: "Result",
-  },
-  {
-    cell: ({ row }) => (
-      <div className="flex items-center gap-1.5">
-        <span>
-          <Icons.Coin />
-        </span>
-        <span
-          className={
-            row.original.profit <= 0 ? "text-white" : STATUS_COLORS.COMPLETED
-          }
-        >
-          {row.original.profit >= 0 ? "+" : ""}
-          {commafy(row.original.profit)}
-        </span>
-      </div>
-    ),
-    header: "Win",
-    accessorKey: "profit",
-    enableSorting: true,
-  },
-  {
-    cell: ({ row }) => (
-      <span className="text-white/60">
-        {formatTransactionTime(row.original.createdAt)}
-      </span>
-    ),
-    header: "Time",
-    accessorKey: "createdAt",
-    enableSorting: true,
-  },
-];
-
 const formatTransactionTime = (time: number): string => {
   return new Date(time).toLocaleString(undefined, {
     year: "numeric",
@@ -113,11 +37,17 @@ const formatTransactionTime = (time: number): string => {
 };
 
 const Bets: React.FC = () => {
+  const handleClickCase = async (caseOpened: string) => {
+    const caseData = await getCase(caseOpened);
+    openCaseInspectorModal({ content: caseData.data });
+  };
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
   const [type, setType] = React.useState("");
-
+  const { openModal: openCaseInspectorModal } = useModal(
+    EModalType.CASE_INSPECTOR,
+  );
   const {
     data,
     isFetching: loading,
@@ -137,7 +67,122 @@ const Bets: React.FC = () => {
     setPage(1);
     refetch();
   };
+  const columns: ColumnDef<IGameTransaction>[] = [
+    {
+      cell: ({ row }) => (
+        <div className="flex items-center gap-1.5">
+          <span className="text-gold-main">
+            {getGameIcon(row.original.gameType)}
+          </span>
+          <span>{stringCleaner(row.original.gameType)}</span>
+          <span className="text-xs text-white/40">
+            (ID: <span className="text-white/60">{row.original.gameId}</span>)
+          </span>
+        </div>
+      ),
+      header: "Game",
+    },
+    {
+      cell: ({ row }) => (
+        <div className="flex items-center gap-1.5">
+          <span>
+            <Icons.Coin />
+          </span>
+          <span>{commafy(row.original.betAmount)}</span>
+        </div>
+      ),
+      header: "Play Amount",
+      accessorKey: "betAmount",
+      enableSorting: true,
+    },
+    {
+      cell: ({ row }) => (
+        <span
+          className={
+            row.original.profit < 0
+              ? "text-red-500"
+              : row.original.profit > 0
+                ? "text-green-500"
+                : "text-yellow-500"
+          }
+        >
+          {row.original.profit > 0
+            ? "Won"
+            : row.original.profit < 0
+              ? "Lost"
+              : "Even"}
+        </span>
+      ),
+      header: "Result",
+    },
+    {
+      cell: ({ row }) => (
+        <div className="flex items-center gap-1.5">
+          <span>
+            <Icons.Coin />
+          </span>
+          <span
+            className={
+              row.original.profit <= 0 ? "text-white" : STATUS_COLORS.COMPLETED
+            }
+          >
+            {row.original.profit >= 0 ? "+" : ""}
+            {commafy(row.original.profit)}
+          </span>
+        </div>
+      ),
+      header: "Win",
+      accessorKey: "profit",
+      enableSorting: true,
+    },
+    {
+      cell: ({ row }) => (
+        <span className="text-white/60">
+          {formatTransactionTime(row.original.createdAt)}
+        </span>
+      ),
+      header: "Time",
+      accessorKey: "createdAt",
+      enableSorting: true,
+    },
+    {
+      id: "case",
+      cell: ({ row }) => {
+        if (!row.original.caseOpened) return null;
+        return (
+          <Button
+            onClick={() => handleClickCase(row.original.caseOpened!)}
+            size={"xs-icon"}
+            variant={"ghost"}
+          >
+            <Icons.Cases /> Case
+          </Button>
+        );
+      },
+      header: ({ table }) => {
+        const hasAnyCaseData = table
+          .getRowModel()
+          .rows.some((row) => row.original.caseOpened);
+        return hasAnyCaseData ? "Case" : null;
+      },
+    },
+    {
+      id: "skinResult",
+      cell: ({ row }) => {
+        if (!row.original.result?.skin?.name) return null;
 
+        return (
+          <span className="text-white/60">{row.original.result.skin.name}</span>
+        );
+      },
+      header: ({ table }) => {
+        const hasAnyResultData = table
+          .getRowModel()
+          .rows.some((row) => row.original.result?.skin?.name);
+        return hasAnyResultData ? "Result" : null;
+      },
+    },
+  ];
   const tableComponent = (
     <div className="size-full">
       <DataTable
