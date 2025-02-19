@@ -169,16 +169,18 @@ const Bets: React.FC = () => {
     {
       id: "skinResult",
       cell: ({ row }) => {
-        if (!row.original.result?.skin?.name) return null;
+        if (!row.original.result?.name) return null;
 
         return (
-          <span className="text-white/60">{row.original.result.skin.name}</span>
+          <div className="w-28">
+            <span className="truncate pr-2">{row.original.result.name}</span>
+          </div>
         );
       },
       header: ({ table }) => {
         const hasAnyResultData = table
           .getRowModel()
-          .rows.some((row) => row.original.result?.skin?.name);
+          .rows.some((row) => row.original.result?.name);
         return hasAnyResultData ? "Result" : null;
       },
     },

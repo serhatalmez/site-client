@@ -4,7 +4,7 @@ import type { FunctionComponent, SVGProps } from "react";
 import { Icons } from "@/constants/icons";
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 
-import type { ICaseSkin } from "../battles/types";
+import type { ISkin } from "../skin/types";
 
 interface IGameTransaction {
   gameId: number;
@@ -12,7 +12,7 @@ interface IGameTransaction {
   profit: number;
   betAmount: number;
   createdAt: number;
-  result?: Partial<ICaseSkin>;
+  result?: Partial<ISkin>;
   caseOpened?: string;
 }
 
