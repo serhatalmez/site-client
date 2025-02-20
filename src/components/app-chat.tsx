@@ -148,7 +148,8 @@ export function AppChat() {
           )}
         >
           <div className="flex-col items-center text-sm">
-            <span className="text-center font-bold text-gold-main">
+            <span className="flex items-center gap-2 text-center font-bold text-gold-main">
+              <Icons.ChatGeneral />
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">

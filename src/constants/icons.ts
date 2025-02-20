@@ -17,6 +17,7 @@ import block from "../assets/icons/block.svg";
 import calendar from "../assets/icons/calendar.svg";
 import case_icon from "../assets/icons/case_icon.svg";
 import cases from "../assets/icons/cases.svg";
+import chat_general from "../assets/icons/chat_general_icon.svg";
 import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
@@ -28,6 +29,7 @@ import coinsdollar from "../assets/icons/coinsdollar.svg";
 import collapse from "../assets/icons/collapse.svg";
 import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
+import dice from "../assets/icons/dice_icon.svg";
 import discord from "../assets/icons/discord.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
@@ -44,24 +46,26 @@ import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
 import low_risk from "../assets/icons/low_risk.svg";
 import medium_risk from "../assets/icons/medium_risk.svg";
+import mines from "../assets/icons/mines_icon.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plays from "../assets/icons/plays.svg";
-import plinko from "../assets/icons/plinko.svg";
+import plinko from "../assets/icons/plinko_icon.svg";
 import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
-import redeem_code from "../assets/icons/redeem_code.svg";
+import redeem_code from "../assets/icons/redeem_icon.svg";
 import refresh from "../assets/icons/refresh.svg";
-import rewards from "../assets/icons/rewards.svg";
-import roulette from "../assets/icons/roulette.svg";
+import rewards from "../assets/icons/rewards_icon.svg";
 import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
+import roulette from "../assets/icons/spin_icon.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
+import support from "../assets/icons/support_icon.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
@@ -81,6 +85,10 @@ import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
+  Dice: dice,
+  Mines: mines,
+  ChatGeneral: chat_general,
+  Support: support,
   Plays: plays,
   Verification: verification,
   UserSafety: user_safety,
