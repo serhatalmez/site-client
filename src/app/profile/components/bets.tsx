@@ -1,6 +1,7 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
+import { ListChecks } from "lucide-react";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
@@ -74,9 +75,8 @@ const Bets: React.FC = () => {
           <span className="text-gold-main">
             {getGameIcon(row.original.gameType)}
           </span>
-          <span>{stringCleaner(row.original.gameType)}</span>
-          <span className="text-xs text-white/40">
-            (ID: <span className="text-white/60">{row.original.gameId}</span>)
+          <span className=" text-table-gray-text">
+            {stringCleaner(row.original.gameType)}
           </span>
         </div>
       ),
@@ -85,10 +85,23 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
+          <span className=" text-table-gray-text">
+            <ListChecks className="size-4" />
+          </span>
+          <span className="text-table-gray-text">{row.original.gameId}</span>
+        </div>
+      ),
+      header: "ID",
+    },
+    {
+      cell: ({ row }) => (
+        <div className="flex items-center gap-1.5">
           <span>
             <Icons.Coin />
           </span>
-          <span>{commafy(row.original.betAmount)}</span>
+          <span className="text-table-gray-dark-text">
+            {commafy(row.original.betAmount)}
+          </span>
         </div>
       ),
       header: "Play Amount",
@@ -97,15 +110,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span
-          className={
-            row.original.profit < 0
-              ? "text-red-500"
-              : row.original.profit > 0
-                ? "text-green-500"
-                : "text-yellow-500"
-          }
-        >
+        <span className={"text-table-gray-dark-text"}>
           {row.original.profit > 0
             ? "Won"
             : row.original.profit < 0
@@ -137,7 +142,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span className="text-white/60">
+        <span className="text-table-gray-dark-text">
           {formatTransactionTime(row.original.createdAt)}
         </span>
       ),
@@ -154,6 +159,7 @@ const Bets: React.FC = () => {
             onClick={() => handleClickCase(row.original.caseOpened!)}
             size={"xs-icon"}
             variant={"ghost"}
+            className="text-table-gray-dark-text"
           >
             <Icons.Cases /> Case
           </Button>
@@ -173,7 +179,9 @@ const Bets: React.FC = () => {
 
         return (
           <div className="w-28">
-            <span className="truncate pr-2">{row.original.result.name}</span>
+            <span className="truncate pr-2 text-table-gray-dark-text">
+              {row.original.result.name}
+            </span>
           </div>
         );
       },
@@ -206,9 +214,7 @@ const Bets: React.FC = () => {
   const playsTabs = [
     {
       name: "All",
-      value: "",
       onClick: () => handleTypeChange(""),
-      icon: Icons.Logo,
       content: tableComponent,
     },
     ...games.map((game) => ({
