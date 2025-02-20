@@ -1,7 +1,6 @@
 "use client";
 import { Checkbox } from "@headlessui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
-import { Gift } from "lucide-react";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useDebounce } from "use-debounce";
@@ -16,6 +15,8 @@ import { EModalType } from "@/features/modal/types";
 import type { ISearchUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+
+import { Label } from "../ui/label";
 
 const ChatTipModal = () => {
   const { isOpen, closeModal } = useModal(EModalType.TIP);
@@ -40,11 +41,11 @@ const ChatTipModal = () => {
 
   const handleSearch = async (query: string) => {
     const response = await searchUser(query);
-
     if (response.success) {
       const results = Array.isArray(response.data) ? response.data : [];
       const filteredResults = results.filter((user) => user.userId !== me?.id);
       setSearchResults(filteredResults);
+      setShowResults(true);
     }
   };
 
@@ -54,16 +55,19 @@ const ChatTipModal = () => {
     setShowResults(false);
   };
 
-  const handleSearchBarClick = () => {
-    if (!isSearching) {
-      setIsSearching(true);
-      setSearchQuery("");
-    }
-  };
-
   const handleSendTip = () => {
     if (!selectedUser || !amount || !confirmed) return;
     tipUser(Number(amount), selectedUser.userId);
+  };
+
+  const handleClear = () => {
+    setAmount(0);
+  };
+
+  const handleSelectedUserClear = () => {
+    setSelectedUser(null);
+    setSearchQuery("");
+    setIsSearching(true);
   };
 
   // Close search results when clicking outssteamIde
@@ -84,124 +88,125 @@ const ChatTipModal = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="overflow-hsteamIdden !h-[350px] !min-h-0 !w-[440px] rounded-lg border border-gray-secondary bg-dark-secondary"
+        className="md:!w-[25rem]"
         isOpen={isOpen}
         onClose={closeModal}
-        disableXButton
-        title={
-          <div className="w-full border-b border-gray-main pb-4">
-            <div className="flex h-8 w-full items-center gap-2">
-              <Gift className="size-4 text-gold-main" />
-              <span className="text-sm font-normal text-white">Send Tip</span>
-            </div>
-          </div>
-        }
+        title="Send Tip"
       >
-        <div className="flex size-full flex-col px-3 pb-3 pt-4">
-          <div className="flex w-full flex-col gap-4">
-            {/* Search Section */}
-            <div className="search-container relative">
-              <div
-                className="flex h-9 cursor-pointer items-center rounded-md border border-gray-b bg-gray-secondary p-3"
-                onClick={handleSearchBarClick}
-              >
-                {isSearching ? (
-                  <>
-                    <Icons.Search className="text-gray-t mr-2 size-4" />
-                    <Input
-                      value={searchQuery}
-                      onChange={(e) => {
-                        setSearchQuery(e.target.value);
-                      }}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (searchResults.length > 0) setShowResults(true);
-                      }}
-                      className="h-7 border-none bg-transparent p-0 text-xs font-normal text-white"
-                      placeholder="Search by Username or SteamID"
-                    />
-                  </>
-                ) : (
-                  <div className="flex w-full items-center justify-between">
+        <div className="flex size-full flex-col">
+          <div className="flex w-full flex-col">
+            <div className="flex flex-col gap-3">
+              <Label>Select User</Label>
+
+              <div className="flex flex-row gap-3">
+                <div className="flex !max-h-10 flex-1 items-center justify-between rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+                  {selectedUser ? (
                     <div className="flex items-center gap-3">
                       <Image
-                        src={selectedUser?.avatar ?? ""}
-                        alt="User avatar"
-                        width={24}
-                        height={24}
-                        className="size-6 rounded-full"
-                      />
-                      <div className="flex flex-col">
-                        <span className="text-sm font-normal text-white">
-                          {selectedUser?.displayName}
-                        </span>
-                        <span className="text-gray-t text-xs font-normal">
-                          {selectedUser?.steamId}
-                        </span>
-                      </div>
-                    </div>
-                    <Icons.Search className="text-gray-t size-4" />
-                  </div>
-                )}
-              </div>
-
-              {/* Search Results Dropdown */}
-              {showResults && searchResults.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full rounded-md border border-gray-b bg-gray-secondary py-1 shadow-lg">
-                  {searchResults.map((user) => (
-                    <div
-                      key={user.userId}
-                      className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-gray-secondary"
-                      onClick={() => handleSelectUser(user)}
-                    >
-                      <Image
-                        src={user.avatar}
+                        src={selectedUser.avatar}
                         alt="User avatar"
                         width={32}
                         height={32}
-                        className="size-8 rounded-full"
+                        className="size-6 rounded-full"
                       />
-                      <div className="flex flex-col">
+                      <div className="flex items-center gap-1">
                         <span className="text-sm font-normal text-white">
-                          {user.displayName}
+                          {selectedUser.displayName}
                         </span>
-                        <span className="text-gray-t text-xs font-normal">
-                          {user.steamId}
+                        <span className="text-gray-t text-xs font-normal text-foreground">
+                          ({selectedUser.steamId})
                         </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <Icons.Search className="mx-1 size-6 text-foreground" />
+                      <Input
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        variant="transparent"
+                        placeholder="Search by Username or SID*"
+                        type="text"
+                      />
+                    </>
+                  )}
+                  <Button variant="ghost" onClick={handleSelectedUserClear}>
+                    Clear
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative flex w-full flex-col px-6">
+              {showResults && searchResults.length > 0 && (
+                <div className="absolute left-0 z-10 w-full rounded-md border border-gray-secondary bg-dark-secondary">
+                  {searchResults.map((user) => (
+                    <div
+                      key={user.userId}
+                      className="flex cursor-pointer items-center gap-3 px-3 py-2"
+                      onClick={() => handleSelectUser(user)}
+                    >
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={user.avatar}
+                          alt="User avatar"
+                          width={32}
+                          height={32}
+                          className="size-8 rounded-full"
+                        />
+                        <div className="flex flex-col">
+                          <span className="text-sm font-normal text-white">
+                            {user.displayName}
+                          </span>
+                          <span className="text-gray-t text-xs font-normal">
+                            {user.steamId}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   ))}
                 </div>
               )}
             </div>
-
             {/* Amount Input */}
-            <div className="flex gap-2">
-              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
-                <Icons.Coin className="mr-2 size-5 text-gold-main" />
-                <Input
-                  value={amount}
-                  onChange={(e) => setAmount(Number(e.target.value))}
-                  className="h-7 border-none bg-transparent p-0 text-xs font-normal text-white"
-                  placeholder="Enter tip amount"
-                  type="number"
-                  min="0"
-                />
+            <div className="mt-3 flex flex-col gap-3">
+              <Label>Tip Amount</Label>
+
+              <div className="flex flex-row gap-3">
+                <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+                  <Icons.Coin className="mr-1 size-8 text-gold-main" />
+                  <Input
+                    value={amount}
+                    onChange={(e) => setAmount(Number(e.target.value))}
+                    variant="transparent"
+                    placeholder="Type amount"
+                    type="number"
+                    min="0"
+                  />
+                  <Button variant="ghost" onClick={handleClear}>
+                    Clear
+                  </Button>
+                </div>
               </div>
             </div>
 
+            <div className="mt-3 flex">
+              <label className="text-xs font-normal text-foreground">
+                *¹ SteamID is the safest way to verify the recipient.
+              </label>
+            </div>
             {/* Confirmation Checkbox */}
-            <div className="flex items-start gap-2">
+            <div className="mt-1 flex items-start gap-2">
               <Checkbox
                 checked={confirmed}
                 onChange={setConfirmed}
-                className={`group mt-1 h-6 w-9 rounded-md bg-gray-secondary p-1 ring-1 ring-inset ring-white/15 ${
-                  confirmed ? "" : ""
-                }`}
+                className={
+                  "cursor-pointer- size-6 min-h-6 min-w-6 rounded-md bg-gray-secondary p-1 ring-1 ring-inset ring-white/15"
+                }
               >
                 {confirmed && <CheckIcon className="size-4 fill-black" />}
               </Checkbox>
-              <label className="text-gray-t cursor-pointer text-xs font-normal leading-4">
+              <label className="text-xs font-normal text-foreground">
                 I confirm that I&apos;ve verified the SteamID of the recipient.
                 I understand that users can have similar names and profile
                 pictures.
@@ -210,15 +215,11 @@ const ChatTipModal = () => {
 
             {/* Send Button */}
             <Button
-              className="mt-2 h-9 bg-gold-main p-3 text-xs font-normal text-black shadow-gold hover:bg-gold-main/90"
+              className="mt-3"
               onClick={handleSendTip}
               disabled={!selectedUser || !amount || !confirmed}
             >
               Send Tip
-            </Button>
-            {/*Cancel Button*/}
-            <Button variant="secondary" onClick={closeModal}>
-              Cancel
             </Button>
           </div>
         </div>
