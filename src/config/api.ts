@@ -23,6 +23,11 @@ api.interceptors.response.use(
       if (typeof error.response.data.error === "string") {
         toast.error(error.response.data.error);
       } else if (error.response.data.error.message_error) {
+        // HARDCODE FIX CHANGE IT LATER
+        if (error.response.data.error.message_error === "Unauthorized.") {
+          return;
+        }
+
         toast.error(error.response.data.error.message_error);
       }
     }
