@@ -82,7 +82,7 @@ const ProbablyFair: React.FC = () => {
         cell: ({ row }) => {
           const result = row.original.result as IBattleResult;
           return (
-            <span className="flex w-20 gap-2  text-foreground">
+            <span className="flex gap-2  text-foreground">
               {result?.winningTeamUsers?.map((user) => (
                 <React.Fragment key={user}>
                   {user.startsWith("bot-") ? (
