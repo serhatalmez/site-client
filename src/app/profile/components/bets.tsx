@@ -75,7 +75,7 @@ const Bets: React.FC = () => {
           <span className="text-gold-main">
             {getGameIcon(row.original.gameType)}
           </span>
-          <span className=" text-table-gray-text">
+          <span className=" text-foreground">
             {stringCleaner(row.original.gameType)}
           </span>
         </div>
@@ -85,10 +85,10 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
-          <span className=" text-table-gray-text">
+          <span className=" text-foreground">
             <ListChecks className="size-4" />
           </span>
-          <span className="text-table-gray-text">{row.original.gameId}</span>
+          <span className="text-foreground">{row.original.gameId}</span>
         </div>
       ),
       header: "ID",
@@ -99,7 +99,7 @@ const Bets: React.FC = () => {
           <span>
             <Icons.Coin />
           </span>
-          <span className="text-table-gray-dark-text">
+          <span className="text-foreground">
             {commafy(row.original.betAmount)}
           </span>
         </div>
@@ -110,7 +110,7 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <span className={"text-table-gray-dark-text"}>
+        <span className={"text-foreground"}>
           {row.original.profit > 0
             ? "Won"
             : row.original.profit < 0
@@ -179,7 +179,7 @@ const Bets: React.FC = () => {
 
         return (
           <div className="w-28">
-            <span className="truncate pr-2 text-table-gray-dark-text">
+            <span className="text-table-gray-dark-text truncate pr-2">
               {row.original.result.name}
             </span>
           </div>
