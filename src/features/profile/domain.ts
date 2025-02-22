@@ -28,8 +28,8 @@ const getGameTransactions = async (
     limit: pageSize.toString(),
     page: (page - 1).toString(),
     ...(sortFields.length > 0 && {
-      sortBy: sortFields[0].id,
-      sortType: sortFields[0].desc ? "desc" : "asc",
+      sortField: sortFields[0].id,
+      sortOrder: sortFields[0].desc ? "desc" : "asc",
     }),
   });
 
@@ -54,8 +54,8 @@ const getCashierTransactions = async (
     limit: pageSize.toString(),
     page: (page - 1).toString(),
     ...(sortFields.length > 0 && {
-      sortBy: sortFields[0].id,
-      sortType: sortFields[0].desc ? "desc" : "asc",
+      sortField: sortFields[0].id,
+      sortOrder: sortFields[0].desc ? "desc" : "asc",
     }),
   });
 
