@@ -8,12 +8,42 @@ interface GoldenSpinItemProps {
   isActive: boolean;
 }
 
+const SPRITE_SHEET = "https://cdn.csgold.bet/assets/v2/logo_sprite.png";
+
 export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   highlightItem,
   isActive,
 }) => {
   const isWinningTransition = highlightItem;
   const [animate, setAnimate] = useState(false);
+  const [spriteUrl, setSpriteUrl] = useState("");
+
+  useEffect(() => {
+    const cacheSprites = async () => {
+      const cache = await caches.open("gold-item-sprite");
+      const isCached = await cache.match(SPRITE_SHEET);
+      if (!isCached) {
+        const response = await fetch(SPRITE_SHEET);
+        await cache.put(SPRITE_SHEET, response);
+      }
+    };
+
+    const loadSprite = async () => {
+      const cache = await caches.open("gold-item-sprite");
+      const response = await cache.match(SPRITE_SHEET);
+      if (response) {
+        const blob = await response.blob();
+        setSpriteUrl(URL.createObjectURL(blob));
+      } else {
+        setSpriteUrl(SPRITE_SHEET);
+      }
+    };
+
+    cacheSprites();
+    if (isWinningTransition) {
+      loadSprite();
+    }
+  }, [isWinningTransition]);
 
   useEffect(() => {
     if (isActive) {
@@ -52,11 +82,11 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
       )}
     >
       <SpriteSheetAnimation
-        frameDuration={14}
+        frameDuration={6}
         height={160}
-        location={"https://cdn.csgold.bet/assets/v2/logo_sprite.png"}
+        location={spriteUrl}
         startFrame={0}
-        totalFrames={150}
+        totalFrames={165}
         isLooping={false}
         width={160}
         rows={14}

@@ -375,6 +375,10 @@ const Spinner: React.FC<SpinnerProps> = ({
               setHighlightItem(true);
 
               if (isGoldenRound && !goldenSpin && isGoldenSpinRound) {
+                setTimeout(() => {
+                  playSound(SOUND_KEYS.GOLD_SPIN);
+                }, 200);
+
                 const goldenTimeoutId = setTimeout(() => {
                   setIsGoldenSpin(true);
                   currentDuration = currentDuration * 0.7;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -9,13 +10,19 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/carousel";
+import { Tabs } from "@/components/tabs";
 import { Divider } from "@/components/ui/divider";
 import { Icons } from "@/constants/icons";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
-import { getCreatorLeaderboard } from "@/features/leaderboard/domain";
+import {
+  getCreatorLeaderboard,
+  getLeaderboard,
+} from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { commafy } from "@/utils/commafy";
 
+import { LeaderboardEntriesNormal } from "../leaderboard/components/other-entries";
 import AnnouncementBanner from "./components/announcement-banner";
 import GameCard from "./components/game-card";
 import ParticipantEntry from "./components/participiant-entry";
@@ -89,6 +96,7 @@ const EmptyCard = () => {
 const CreatorLeaderboard = () => {
   const [perticipants, setPerticipants] = useState<IParticipant[]>([]);
   const [haveUsedCode, setHaveUsedCode] = useState(false);
+  const [currentTab, setCurrentTab] = useState("creator");
   const getUsedCode = async () => {
     await getUsedAffiliateCode().then((res) => {
       if (res.data) {
@@ -114,17 +122,47 @@ const CreatorLeaderboard = () => {
     );
   }, [perticipants]);
 
+  const { leaderboardEndDate } = useLeaderboardStore();
+
+  const fetchLeaderboard = useMutation({
+    mutationFn: getLeaderboard,
+    mutationKey: ["GET_LEADERBOARD"],
+    onSuccess: (data) => {
+      useLeaderboardStore.setState({
+        leaderboardEndDate: data.data.endDate,
+      });
+    },
+  });
+
+  const switchTab = (index: number) => {
+    setCurrentTab(index === 0 ? "creator" : "general");
+
+    if (index === 1) {
+      fetchLeaderboard.mutate();
+    }
+  };
+
   return (
     <div className="mt-16 flex w-full flex-col gap-4">
       <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
         <div className="flex gap-2">
-          <span className="text-lg font-medium text-white">
-            Creator Leaderboard
-          </span>
-          <span className="flex items-center gap-1 rounded-md bg-gray-secondary px-2 text-xs font-medium uppercase text-gold-main">
-            <div className="before:contents[''] relative flex size-2 items-center justify-center rounded-full bg-gold-main/50 before:absolute before:size-1 before:rounded-full before:bg-gold-main"></div>{" "}
-            Live
-          </span>
+          <Tabs
+            tabs={[
+              {
+                name: "Creator LB",
+                icon: <Icons.Rewards />,
+                content: null,
+              },
+              {
+                name: "General LB",
+                icon: <Icons.Leaderboard />,
+                content: null,
+              },
+            ]}
+            currentIndex={currentTab === "creator" ? 0 : 1}
+            showContent={false}
+            onTabChange={switchTab}
+          />
         </div>
         <div className="flex items-center gap-8 max-md:gap-2">
           <div className="flex items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-sm font-semibold text-white max-md:text-xs">
@@ -145,28 +183,37 @@ const CreatorLeaderboard = () => {
         </div>
       </div>
       <div className="w-full rounded-md bg-sidebar px-4">
-        <div className="w-full min-w-full border-spacing-8">
-          {haveUsedCode && (
-            <div className="flex justify-between px-6 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
-              <div className="max-md:1/3 w-1/4">Rank</div>
-              <div className="max-md:1/3 w-3/4">Creator</div>
-              <div className="max-md:1/3 w-1/4">Total Points</div>
-              <div className="w-1/4 text-right max-md:hidden">Prize</div>
-            </div>
-          )}
+        {currentTab === "creator" && (
+          <div className="w-full min-w-full border-spacing-8">
+            {haveUsedCode && (
+              <div className="flex justify-between px-6 py-3 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
+                <div className="max-md:1/3 w-1/4">Rank</div>
+                <div className="max-md:1/3 w-3/4">Creator</div>
+                <div className="max-md:1/3 w-1/4">Total Points</div>
+                <div className="w-1/4 text-right max-md:hidden">Prize</div>
+              </div>
+            )}
 
-          {haveUsedCode &&
-            perticipants.length === 0 &&
-            perticipants.map((item, index) => (
-              <ParticipantEntry key={index} index={index} item={item} />
-            ))}
+            {haveUsedCode &&
+              perticipants.length === 0 &&
+              perticipants.map((item, index) => (
+                <ParticipantEntry key={index} index={index} item={item} />
+              ))}
 
-          {!haveUsedCode && (
-            <div className="flex w-full items-center justify-center py-4 text-white">
-              <span>Use a creator code to support your favorite creator!</span>
-            </div>
-          )}
-        </div>
+            {!haveUsedCode && (
+              <div className="flex w-full items-center justify-center py-4 text-white">
+                <span>
+                  Use a creator code to support your favorite creator!
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+        {currentTab === "general" && (
+          <div className="flex flex-col gap-3 py-4">
+            <LeaderboardEntriesNormal size={10} />
+          </div>
+        )}
       </div>
     </div>
   );
