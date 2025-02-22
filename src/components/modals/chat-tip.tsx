@@ -74,157 +74,157 @@ const ChatTipModal = () => {
   useEffect(() => {
     const handleClickOutssteamIde = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+
       if (!target.closest(".search-container")) {
         setShowResults(false);
+
         if (selectedUser && !isSearching) {
           setIsSearching(false);
         }
       }
     };
+
     document.addEventListener("click", handleClickOutssteamIde);
     return () => document.removeEventListener("click", handleClickOutssteamIde);
   }, [selectedUser, isSearching]);
 
   return (
-    <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
-      <Modal
-        className="md:!w-[25rem]"
-        isOpen={isOpen}
-        onClose={closeModal}
-        title="Send Tip"
-      >
-        <div className="flex size-full flex-col">
-          <div className="flex w-full flex-col">
-            <div className="flex flex-col gap-3">
-              <Label>Select User</Label>
+    <Modal
+      className="md:!w-[25rem]"
+      isOpen={isOpen}
+      onClose={closeModal}
+      title="Send Tip"
+    >
+      <div className="flex size-full flex-col">
+        <div className="flex w-full flex-col">
+          <div className="flex flex-col gap-3">
+            <Label>Select User</Label>
 
-              <div className="flex flex-row gap-3">
-                <div className="flex !max-h-10 flex-1 items-center justify-between rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                  {selectedUser ? (
+            <div className="flex flex-row gap-3">
+              <div className="flex !max-h-10 flex-1 items-center justify-between rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+                {selectedUser ? (
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={selectedUser.avatar}
+                      alt="User avatar"
+                      width={32}
+                      height={32}
+                      className="size-6 rounded-full"
+                    />
+                    <div className="flex items-center gap-1">
+                      <span className="text-sm font-normal text-white">
+                        {selectedUser.displayName}
+                      </span>
+                      <span className="text-gray-t text-xs font-normal text-foreground">
+                        ({selectedUser.steamId})
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <Icons.Search className="mx-1 size-6 text-foreground" />
+                    <Input
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      variant="transparent"
+                      placeholder="Search by Username or SID*"
+                      type="text"
+                    />
+                  </>
+                )}
+                <Button variant="ghost" onClick={handleSelectedUserClear}>
+                  Clear
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative flex w-full flex-col px-6">
+            {showResults && searchResults.length > 0 && (
+              <div className="absolute left-0 z-10 w-full rounded-md border border-gray-secondary bg-dark-secondary">
+                {searchResults.map((user) => (
+                  <div
+                    key={user.userId}
+                    className="flex cursor-pointer items-center gap-3 px-3 py-2"
+                    onClick={() => handleSelectUser(user)}
+                  >
                     <div className="flex items-center gap-3">
                       <Image
-                        src={selectedUser.avatar}
+                        src={user.avatar}
                         alt="User avatar"
                         width={32}
                         height={32}
-                        className="size-6 rounded-full"
+                        className="size-8 rounded-full"
                       />
-                      <div className="flex items-center gap-1">
+                      <div className="flex flex-col">
                         <span className="text-sm font-normal text-white">
-                          {selectedUser.displayName}
+                          {user.displayName}
                         </span>
-                        <span className="text-gray-t text-xs font-normal text-foreground">
-                          ({selectedUser.steamId})
+                        <span className="text-gray-t text-xs font-normal">
+                          {user.steamId}
                         </span>
                       </div>
                     </div>
-                  ) : (
-                    <>
-                      <Icons.Search className="mx-1 size-6 text-foreground" />
-                      <Input
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        variant="transparent"
-                        placeholder="Search by Username or SID*"
-                        type="text"
-                      />
-                    </>
-                  )}
-                  <Button variant="ghost" onClick={handleSelectedUserClear}>
-                    Clear
-                  </Button>
-                </div>
+                  </div>
+                ))}
               </div>
-            </div>
-
-            <div className="relative flex w-full flex-col px-6">
-              {showResults && searchResults.length > 0 && (
-                <div className="absolute left-0 z-10 w-full rounded-md border border-gray-secondary bg-dark-secondary">
-                  {searchResults.map((user) => (
-                    <div
-                      key={user.userId}
-                      className="flex cursor-pointer items-center gap-3 px-3 py-2"
-                      onClick={() => handleSelectUser(user)}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Image
-                          src={user.avatar}
-                          alt="User avatar"
-                          width={32}
-                          height={32}
-                          className="size-8 rounded-full"
-                        />
-                        <div className="flex flex-col">
-                          <span className="text-sm font-normal text-white">
-                            {user.displayName}
-                          </span>
-                          <span className="text-gray-t text-xs font-normal">
-                            {user.steamId}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-            {/* Amount Input */}
-            <div className="mt-3 flex flex-col gap-3">
-              <Label>Tip Amount</Label>
-
-              <div className="flex flex-row gap-3">
-                <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                  <Icons.Coin className="mr-1 size-8 text-gold-main" />
-                  <Input
-                    value={amount}
-                    onChange={(e) => setAmount(Number(e.target.value))}
-                    variant="transparent"
-                    placeholder="Type amount"
-                    type="number"
-                    min="0"
-                  />
-                  <Button variant="ghost" onClick={handleClear}>
-                    Clear
-                  </Button>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-3 flex">
-              <label className="text-xs font-normal text-foreground">
-                *¹ SteamID is the safest way to verify the recipient.
-              </label>
-            </div>
-            {/* Confirmation Checkbox */}
-            <div className="mt-1 flex items-start gap-2">
-              <Checkbox
-                checked={confirmed}
-                onChange={setConfirmed}
-                className={
-                  "cursor-pointer- size-6 min-h-6 min-w-6 rounded-md bg-gray-secondary p-1 ring-1 ring-inset ring-white/15"
-                }
-              >
-                {confirmed && <CheckIcon className="size-4 fill-black" />}
-              </Checkbox>
-              <label className="text-xs font-normal text-foreground">
-                I confirm that I&apos;ve verified the SteamID of the recipient.
-                I understand that users can have similar names and profile
-                pictures.
-              </label>
-            </div>
-
-            {/* Send Button */}
-            <Button
-              className="mt-3"
-              onClick={handleSendTip}
-              disabled={!selectedUser || !amount || !confirmed}
-            >
-              Send Tip
-            </Button>
+            )}
           </div>
+          {/* Amount Input */}
+          <div className="mt-3 flex flex-col gap-3">
+            <Label>Tip Amount</Label>
+
+            <div className="flex flex-row gap-3">
+              <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+                <Icons.Coin className="size-6 text-gold-main" />
+                <Input
+                  value={amount}
+                  onChange={(e) => setAmount(Number(e.target.value))}
+                  variant="transparent"
+                  placeholder="Type amount"
+                  type="number"
+                  min="0"
+                />
+                <Button variant="ghost" onClick={handleClear}>
+                  Clear
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 flex">
+            <label className="text-sm font-normal text-foreground">
+              *¹ SteamID is the safest way to verify the recipient.
+            </label>
+          </div>
+          {/* Confirmation Checkbox */}
+          <div className="mt-3 flex items-start gap-2">
+            <Checkbox
+              checked={confirmed}
+              onChange={setConfirmed}
+              className={
+                "cursor-pointer- size-6 min-h-6 min-w-6 rounded bg-gray-secondary p-1 ring-1 ring-inset ring-white/15"
+              }
+            >
+              {confirmed && <CheckIcon className="size-4 fill-black" />}
+            </Checkbox>
+            <label className="text-xs font-normal text-foreground">
+              I confirm that I&apos;ve verified the SteamID of the recipient. I
+              understand that users can have similar names and profile pictures.
+            </label>
+          </div>
+
+          {/* Send Button */}
+          <Button
+            className="mt-3"
+            onClick={handleSendTip}
+            disabled={!selectedUser || !amount || !confirmed}
+          >
+            Send Tip
+          </Button>
         </div>
-      </Modal>
-    </div>
+      </div>
+    </Modal>
   );
 };
 
