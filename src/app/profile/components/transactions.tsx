@@ -40,6 +40,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
   {
     accessorKey: "id",
     header: "ID",
+    enableSorting: false,
   },
   {
     accessorKey: "type",
@@ -48,6 +49,7 @@ const columns: ColumnDef<ICashierTransaction>[] = [
       const type = row.getValue<string>("type");
       return stringCleaner(type);
     },
+    enableSorting: false,
   },
   {
     accessorKey: "amount",
@@ -61,13 +63,15 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     cell: ({ row }) => (
       <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
     ),
+    enableSorting: false,
   },
   {
     cell: ({ row }) => (
       <span>{formatTransactionTime(row.original.createdAt)}</span>
     ),
-    accessorKey: "time",
+    accessorKey: "createdAt",
     header: "Time",
+    enableSorting: true,
   },
 ];
 
@@ -78,7 +82,13 @@ const Transactions = () => {
   const [trueType, setTrueType] = React.useState<string[]>([]);
 
   const { data, isFetching } = useQuery({
-    queryKey: [PROFILE_QUERY_KEYS.GET_TRANSACTIONS, page, pageSize, trueType],
+    queryKey: [
+      PROFILE_QUERY_KEYS.GET_TRANSACTIONS,
+      page,
+      pageSize,
+      sortFields,
+      trueType,
+    ],
     queryFn: () => getCashierTransactions(page, pageSize, sortFields, trueType),
   });
 
