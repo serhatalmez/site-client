@@ -86,8 +86,8 @@ const LeaderboardEntryComponent = ({
             }}
           />
         </div>
-        <div className="flex items-center lg:gap-3">
-          <div className="hidden h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm md:flex">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative z-10 flex h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm">
             <div className="flex items-center gap-1.5">
               <span className="text-xs leading-tight text-white/50">
                 Points
