@@ -1,3 +1,4 @@
+import type { GameHistory } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
 import type { EPlinkoMode } from "@/features/plinko/constants";
 import type {
@@ -35,6 +36,14 @@ const claimPayout = async (id: number) => {
   ).data;
 };
 
+const getPlinkoHistory = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<GameHistory>>("plinko/history", {
+      params: { page, limit },
+    })
+  ).data;
+};
+
 // ! USED FOR SIMULATING SAVING SIMULATED BALLS
 // const saveRound = async (
 //   x: number,
@@ -52,4 +61,4 @@ const claimPayout = async (id: number) => {
 //   ).data;
 // };
 
-export { claimPayout, getLastRounds, placeBet };
+export { claimPayout, getLastRounds, getPlinkoHistory, placeBet };

@@ -17,14 +17,16 @@ const getGameTransactions = async (
   page: number,
   pageSize: number,
   sortFields: SortingState,
+  type: string,
 ) => {
   if (!isBrowser()) {
     return;
   }
 
   const searchParams = new URLSearchParams({
+    type,
     limit: pageSize.toString(),
-    page: page.toString(),
+    page: (page - 1).toString(),
     ...(sortFields.length > 0 && {
       sortField: sortFields[0].id,
       sortOrder: sortFields[0].desc ? "desc" : "asc",
@@ -42,6 +44,7 @@ const getCashierTransactions = async (
   page: number,
   pageSize: number,
   sortFields: SortingState,
+  types: string[],
 ) => {
   if (!isBrowser()) {
     return;
@@ -49,12 +52,14 @@ const getCashierTransactions = async (
 
   const searchParams = new URLSearchParams({
     limit: pageSize.toString(),
-    page: page.toString(),
+    page: (page - 1).toString(),
     ...(sortFields.length > 0 && {
       sortField: sortFields[0].id,
       sortOrder: sortFields[0].desc ? "desc" : "asc",
     }),
   });
+
+  types.forEach((type) => searchParams.append("type", type));
 
   return (
     await api.get<APIResponse<ICashierTransactionResponse>>(

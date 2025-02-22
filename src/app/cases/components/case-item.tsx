@@ -4,7 +4,7 @@ import React from "react";
 import { Icons } from "@/constants/icons";
 import { commafy } from "@/utils/commafy";
 import { getPriceColor } from "@/utils/price-to-color";
-import { parseSkinName } from "@/utils/skin-name-cleaner";
+import { parseSkinName } from "@/utils/string-formatters";
 
 interface CaseItemProps {
   item: {

@@ -152,6 +152,7 @@ export function DataTable<TData, TValue>({
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
+                  className="cursor-pointer"
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -167,7 +168,7 @@ export function DataTable<TData, TValue>({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="text-whote h-24 text-center"
+                  className="h-24 text-center text-white"
                 >
                   {isLoading ? <Loader /> : "No data found"}
                 </TableCell>
