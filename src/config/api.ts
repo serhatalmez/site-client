@@ -19,10 +19,11 @@ api.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    if (!error.response.data.success && error.response.data.notify !== false) {
-      if (typeof error.response.data.error === "string") {
-        toast.error(error.response.data.error);
-      } else if (error.response.data.error.message_error) {
+    if (
+      !error.response.data.success &&
+      error.response.data.error?.notify !== false
+    ) {
+      if (error.response.data.error.message_error) {
         toast.error(error.response.data.error.message_error);
       }
     }
