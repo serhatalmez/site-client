@@ -57,13 +57,13 @@ export function AppChat() {
   };
 
   useSocket({
-    event: "chat:new_message",
-    handler: handleNewMessage,
+    event: "chat:online_count",
+    handler: handleOnlineCount,
   });
 
   useSocket({
-    emit: "chat:get_online_count",
-    handler: handleOnlineCount,
+    event: "chat:new_message",
+    handler: handleNewMessage,
   });
 
   const { setOnlines } = useAppStore(
