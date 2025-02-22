@@ -55,7 +55,7 @@ WinningItemDisplay.displayName = "WinningItemDisplay";
 export const BackgroundVectors = memo(({ color }: { color: string }) => (
   <>
     <div
-      className="absolute z-[-1] size-[60px] rounded-full opacity-20 blur-3xl"
+      className="absolute z-[-1] size-[60px] rounded-full opacity-20 blur-3xl max-md:size-12 max-md:blur-md"
       style={{ backgroundColor: color }}
     />
     <Icons.CsgoldVector
@@ -63,7 +63,7 @@ export const BackgroundVectors = memo(({ color }: { color: string }) => (
       style={{ color }}
     />
     <Icons.CsgoldVector
-      className="absolute z-[-1] h-[140px] w-full opacity-30 blur-[5px] max-md:h-16"
+      className="absolute z-[-1] h-[140px] w-full opacity-30 blur-[5px] max-md:h-14"
       style={{ color }}
     />
   </>
