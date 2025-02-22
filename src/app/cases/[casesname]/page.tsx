@@ -11,6 +11,7 @@ import {
   openSoloCaseDomain,
 } from "@/features/battles/domain";
 import type { ICaseSkin } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
@@ -84,6 +85,8 @@ const CasePage = () => {
     const res = await openDemoCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
 
+    console.log(res.data);
+
     const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
       (result) => {
         const wonItem = result.items[0];
@@ -126,11 +129,11 @@ const CasePage = () => {
 
   return (
     <>
-      <div className="z-0 flex size-full items-center justify-center">
-        <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
+      <div className="z-0 flex items-center justify-center size-full">
+        <div className="flex flex-col items-center gap-4 text-white main-padding size-full">
           <CaseHeader />
-          <div className="flex size-full items-center gap-4">
-            <div className="flex size-full flex-col-reverse justify-between gap-4 md:flex-row">
+          <div className="flex items-center gap-4 size-full">
+            <div className="flex flex-col-reverse justify-between gap-4 size-full md:flex-row">
               {caseData && (
                 <CaseDetail
                   caseData={caseData}
@@ -146,16 +149,20 @@ const CasePage = () => {
               )}
               <div className="relative flex w-full gap-2 rounded border-gray-secondary bg-dark-secondary">
                 {caseAmount > 1 ? (
-                  <div className="absolute flex size-full items-center justify-between overflow-visible px-4">
+                  <div
+                    className={cn(
+                      "absolute flex items-center justify-between overflow-visible size-full md:px-4",
+                    )}
+                  >
                     <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
+                      className="size-4 rounded-md bg-white drop-shadow-lg max-md:-ml-3.5"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(90deg)",
                       }}
                     ></div>
                     <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
+                      className="size-4 rounded-md bg-white drop-shadow-lg max-md:-mr-3.5"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(270deg)",
@@ -163,16 +170,16 @@ const CasePage = () => {
                     ></div>
                   </div>
                 ) : (
-                  <div className="absolute flex size-full flex-col items-center justify-between overflow-visible py-4">
+                  <div className="absolute flex flex-col items-center justify-between py-4 overflow-visible size-full">
                     <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
+                      className="bg-white rounded-md size-4 drop-shadow-lg"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(180deg)",
                       }}
                     ></div>
                     <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
+                      className="bg-white rounded-md size-4 drop-shadow-lg"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(0deg)",
