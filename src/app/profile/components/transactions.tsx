@@ -38,11 +38,9 @@ const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
 
 const columns: ColumnDef<ICashierTransaction>[] = [
   {
-    accessorKey: "id",
     header: "ID",
   },
   {
-    accessorKey: "type",
     header: "Type",
     cell: ({ row }) => {
       const type = row.getValue<string>("type");
@@ -56,7 +54,6 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     enableSorting: true,
   },
   {
-    accessorKey: "status",
     header: "Result",
     cell: ({ row }) => (
       <TransactionStatus status={row.getValue<TransactionStatus>("status")} />
@@ -66,8 +63,9 @@ const columns: ColumnDef<ICashierTransaction>[] = [
     cell: ({ row }) => (
       <span>{formatTransactionTime(row.original.createdAt)}</span>
     ),
-    accessorKey: "time",
+    accessorKey: "createdAt",
     header: "Time",
+    enableSorting: true,
   },
 ];
 
