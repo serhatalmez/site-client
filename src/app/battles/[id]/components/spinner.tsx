@@ -36,6 +36,7 @@ const CONSTANTS = {
   INITAL_VERTICAL_POSITION: 3800,
   MOBILE_INITIAL_VERTICAL_POSITION: 1479,
   INITAL_HORIZONTAL_POSITION: 3800,
+  MOBILE_INITIAL_HORIZONTAL_POSITION: 900,
 } as const;
 
 // Separate types into their own interfaces
@@ -99,7 +100,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       if (isVertical) {
         spinnerRef.current.style.transform = `translate3d(0, ${isMobile ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION : CONSTANTS.INITAL_VERTICAL_POSITION}px, 0)`;
       } else {
-        spinnerRef.current.style.transform = `translate3d(${CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
+        spinnerRef.current.style.transform = `translate3d(${isMobile ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION : CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
       }
     }
   }, [isVertical]);
@@ -339,9 +340,9 @@ const Spinner: React.FC<SpinnerProps> = ({
         spinnerRef.current.style.transition = `transform 0ms`;
         spinnerRef.current.style.transform = isVertical
           ? `translate3d(0, ${isMobile ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION : CONSTANTS.INITAL_VERTICAL_POSITION}px, 0)`
-          : `translate3d(${CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
+          : `translate3d(${isMobile ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION : CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
       }
-      
+
       const ITEM_HEIGHT = isMobile ? 56 : 150;
       const ITEM_WIDTH = 172;
       const ITEM_GAP = 12;
@@ -350,7 +351,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       const transform =
         (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
           (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
-        (!isVertical ? 4325 : isMobile ? 1479 : 3800);
+        (!isVertical ? (isMobile ? 6125 : 4325) : isMobile ? 1603 : 3800);
 
       const timeoutId = setTimeout(() => {
         if (spinnerRef.current) {
