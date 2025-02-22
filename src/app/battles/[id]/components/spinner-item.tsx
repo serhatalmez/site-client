@@ -45,7 +45,7 @@ export const SpinnerItem = ({
         id={`spinner-item-${seat}-${index}`}
         ref={nodeRef}
         className={twMerge(
-          "!min-w-[172px] !min-h-[150px] max-md:!min-h-[64px] max-md:!min-w-20 relative transition-scale duration-300 ease-in-out opacity-40",
+          "!min-w-[172px] !min-h-[150px] max-md:!min-h-[56px] max-md:!min-w-14 max-md:max-w-14 relative transition-scale duration-300 ease-in-out opacity-40",
         )}
       >
         {isVisible && (
