@@ -17,9 +17,18 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 const RedeemAffiliate = () => {
-  const getServerTime = useAppStore(useShallow((state) => state.getServerTime));
+  const { getServerTime, me } = useAppStore(
+    useShallow((state) => {
+      return {
+        getServerTime: state.getServerTime,
+        me: state.me,
+      };
+    }),
+  );
 
-  const { isOpen, closeModal } = useModal(EModalType.REDEEM_AFFILIATE);
+  const { isOpen, closeModal, openModal } = useModal(
+    EModalType.REDEEM_AFFILIATE,
+  );
   const [canEdit, setCanEdit] = useState(false);
   const [affiliateCode, setAffiliateCode] = useState("");
   const [affiliateTime, setAffiliateTime] = useState(0);
@@ -36,6 +45,16 @@ const RedeemAffiliate = () => {
     queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
     queryFn: () => getUsedAffiliateCode(),
   });
+
+  useEffect(() => {
+    const code = localStorage.getItem("rc");
+
+    if (me && code) {
+      localStorage.removeItem("rc");
+      setAffiliateCode(code);
+      openModal({ code });
+    }
+  }, [me]);
 
   useEffect(() => {
     if (!status) return;

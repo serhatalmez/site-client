@@ -86,7 +86,7 @@ const Overview = () => {
                 {me?.displayName}
               </div>
               <div className="relative w-fit whitespace-nowrap rounded border border-primary px-2 py-0.5 text-sm text-gold-main">
-                Tier 1
+                {affiliate?.level && `Tier ${affiliate?.level}`}
               </div>
             </div>
           </div>

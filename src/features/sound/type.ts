@@ -24,7 +24,7 @@ const SOUND_PATHS = {
   [SOUND_KEYS.BATTLES_CLICK]: "battles/battles-click-sound.wav",
   [SOUND_KEYS.GOLD_BAG]: "battles/gold-bag.wav",
   [SOUND_KEYS.COINFLIP]: "coinflip/coinflip.mp3",
-  [SOUND_KEYS.GOLD_SPIN]: "battles/gold-spin.mp3",
+  [SOUND_KEYS.GOLD_SPIN]: "battles/gold-spin-new.mp3",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;

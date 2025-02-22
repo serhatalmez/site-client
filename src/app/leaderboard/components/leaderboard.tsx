@@ -12,7 +12,11 @@ import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
-import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
+import {
+  getLastRaffleBoard,
+  getLeaderboard,
+  getTicketInfo,
+} from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -20,20 +24,26 @@ import { useModal } from "@/hooks/useModal";
 import LeaderboardTimer from "./leaderboard-timer";
 
 const RaffleBoard = () => {
-  const { data: initialData } = useQuery({
+  const { data: initialRaffleData } = useQuery({
+    queryKey: ["GET_LAST_RAFFLE_BOARD"],
+    queryFn: getLastRaffleBoard,
+  });
+
+  const { data: initialTicketInfo } = useQuery({
     queryKey: ["GET_TICKET_INFO"],
     queryFn: getTicketInfo,
   });
 
   useEffect(() => {
-    if (initialData) {
+    if (initialRaffleData) {
       useLeaderboardStore.setState({
-        raffleEndDate: initialData.data.endDate,
+        raffleEndDate: initialTicketInfo?.data.endDate,
+        leaderboard: initialRaffleData.data,
         loading: false,
         isRaffle: true,
       });
     }
-  }, [initialData]);
+  }, [initialRaffleData, initialTicketInfo]);
 
   return (
     <div className="flex w-full flex-col">
