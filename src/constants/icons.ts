@@ -9,15 +9,14 @@ import arrow_up_circle from "../assets/icons/arrow_up_circle.svg";
 import battle_cursed from "../assets/icons/battle_cursed.svg";
 import battle_group from "../assets/icons/battle_group.svg";
 import battle_normal from "../assets/icons/battle_normal.svg";
-import battle_tile_icon from "../assets/icons/battle_tile_icon.svg";
+import battle_tile from "../assets/icons/battle_tile.svg";
 import battles from "../assets/icons/battles.svg";
 import bell from "../assets/icons/bell.svg";
 import blackjack from "../assets/icons/blackjack.svg";
 import block from "../assets/icons/block.svg";
 import calendar from "../assets/icons/calendar.svg";
-import case_icon from "../assets/icons/case_icon.svg";
 import cases from "../assets/icons/cases.svg";
-import chat_general from "../assets/icons/chat_general_icon.svg";
+import chat_general from "../assets/icons/chat_general.svg";
 import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
@@ -29,7 +28,7 @@ import coinsdollar from "../assets/icons/coinsdollar.svg";
 import collapse from "../assets/icons/collapse.svg";
 import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
-import dice from "../assets/icons/dice_icon.svg";
+import dice from "../assets/icons/dice.svg";
 import discord from "../assets/icons/discord.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
@@ -46,26 +45,26 @@ import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
 import low_risk from "../assets/icons/low_risk.svg";
 import medium_risk from "../assets/icons/medium_risk.svg";
-import mines from "../assets/icons/mines_icon.svg";
+import mines from "../assets/icons/mines.svg";
 import mute from "../assets/icons/mute.svg";
 import notification from "../assets/icons/notification.svg";
 import plays from "../assets/icons/plays.svg";
-import plinko from "../assets/icons/plinko_icon.svg";
+import plinko from "../assets/icons/plinko.svg";
 import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
-import redeem_code from "../assets/icons/redeem_icon.svg";
+import redeem_code from "../assets/icons/redeem.svg";
 import refresh from "../assets/icons/refresh.svg";
-import rewards from "../assets/icons/rewards_icon.svg";
+import rewards from "../assets/icons/rewards.svg";
 import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
-import roulette from "../assets/icons/spin_icon.svg";
+import roulette from "../assets/icons/spin.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
-import support from "../assets/icons/support_icon.svg";
+import support from "../assets/icons/support.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
@@ -115,7 +114,7 @@ const Icons = {
   CsgoldVector: csgoldVector,
   Close: close,
   Notification: notification,
-  CaseIcon: case_icon,
+  CaseIcon: cases,
   Mute: mute,
   Unmute: unmute,
   Cases: cases,
@@ -154,7 +153,7 @@ const Icons = {
   TipRain: tipRain,
   Emoji: emoji,
   SpinnerSelector: spinner_selector,
-  BattleTileIcon: battle_tile_icon,
+  BattleTileIcon: battle_tile,
   Logout: logout,
   Eye: eye,
   ProbFair: probfair,
