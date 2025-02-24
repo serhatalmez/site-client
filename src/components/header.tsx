@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { MessageSquareIcon, PlusIcon, UserIcon } from "lucide-react";
+import { MessageSquareIcon, PlusIcon } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
@@ -296,13 +297,20 @@ const Header = () => {
                   </div>
                   <div className="flex w-full items-center justify-between">
                     <Button
-                      variant="secondary"
+                      variant={"ghost"}
                       size="sm-icon"
                       onClick={() => {
                         router.push("/profile");
                       }}
+                      className="border border-gold-main"
                     >
-                      <UserIcon className="size-4" />
+                      <Image
+                        src={me?.avatar}
+                        alt="avatar"
+                        width={48}
+                        height={48}
+                        className="size-8"
+                      />
                     </Button>
                   </div>
                 </>
