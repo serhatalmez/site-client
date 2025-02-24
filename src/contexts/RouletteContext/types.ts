@@ -4,6 +4,7 @@ enum ERouletteColors {
   BLACK = "BLACK",
   GOLD = "GOLD",
   RED = "RED",
+  BAIT = "BAIT",
 }
 
 enum ERouletteStates {

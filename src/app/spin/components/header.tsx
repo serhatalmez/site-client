@@ -32,6 +32,8 @@ const getCounterBackground = (color: ERouletteColors) => {
       return "bg-[#1a1e27]";
     case ERouletteColors.GOLD:
       return "bg-gold-main";
+    case ERouletteColors.BAIT:
+      return "bg-bait-card";
   }
 };
 
@@ -43,6 +45,8 @@ const getCounterTextColor = (color: ERouletteColors) => {
       return "text-white";
     case ERouletteColors.GOLD:
       return "text-black";
+    case ERouletteColors.BAIT:
+      return "text-white";
   }
 };
 
@@ -51,7 +55,7 @@ const ColorCounter = memo(
     const imagePath =
       settings.eventMode === "xmas"
         ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
-        : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${color.toLowerCase()}-counter.svg`;
+        : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${color.toLowerCase()}-counter.svg`;
 
     return (
       <>

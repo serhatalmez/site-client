@@ -36,6 +36,7 @@ const RouletteContextProvider = ({
       [ERouletteColors.RED]: {},
       [ERouletteColors.BLACK]: {},
       [ERouletteColors.GOLD]: {},
+      [ERouletteColors.BAIT]: {},
     },
     provablyFair: {
       eosBlockId: null,
@@ -50,6 +51,7 @@ const RouletteContextProvider = ({
     [ERouletteColors.RED]: 0,
     [ERouletteColors.BLACK]: 0,
     [ERouletteColors.GOLD]: 0,
+    [ERouletteColors.BAIT]: 0,
   });
 
   const [betAmount, setBetAmount] = useState<number>(0);
@@ -128,6 +130,7 @@ const RouletteContextProvider = ({
           [ERouletteColors.RED]: {},
           [ERouletteColors.BLACK]: {},
           [ERouletteColors.GOLD]: {},
+          [ERouletteColors.BAIT]: {},
         },
       }));
       return;

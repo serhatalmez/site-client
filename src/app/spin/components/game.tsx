@@ -19,7 +19,9 @@ const TILE_SIZE =
   typeof window !== "undefined" && window.innerWidth < 768 ? 80 : 126;
 const REPLICATOR_COUNT = 10;
 const HIGHLIGHT_DURATION = 1500;
-const SPINNER_INDEXES = [1, 14, 2, 13, 3, 12, 4, 0, 11, 5, 10, 6, 9, 7, 8];
+const SPINNER_INDEXES = [
+  1, 14, 2, 13, 3, 12, 4, 15, 0, 16, 11, 5, 10, 6, 9, 7, 8,
+];
 
 // Snow effect constants
 type SnowConfig = [number, "left" | "top" | "right"];
@@ -40,17 +42,20 @@ const SNOW_CONFIGS: SnowConfig[] = [
 const getImagePath = (number: number) => {
   return settings.eventMode === "xmas"
     ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
-    : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${numberToColor(number)}-counter.svg`;
+    : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${numberToColor(number)}-counter.svg`;
 };
 
 const getBlurColor = (number: number) => {
   const color = numberToColor(number);
 
   switch (color) {
+    case "bait":
+      return "bg-[#D32F2F]";
     case "red":
       return "bg-white";
     case "black":
       return "bg-[#343940]";
+
     default:
       return "bg-white";
   }
@@ -191,7 +196,8 @@ const Game = () => {
   const spin = useCallback(
     async (roll: number) => {
       const resultIndex = SPINNER_INDEXES.indexOf(roll);
-      const distance = 75 * TILE_SIZE + resultIndex * TILE_SIZE + TILE_SIZE / 2;
+      const cycles = 5;
+      const distance = (17 * cycles + resultIndex) * TILE_SIZE + TILE_SIZE / 2;
       const elapsedTime = (getServerTime() - startingAt) / 1000;
       const progress = Math.min(elapsedTime / DURATION, 1);
       const initialX = -(distance * progress) - 15 * TILE_SIZE;
