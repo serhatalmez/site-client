@@ -58,10 +58,7 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s | CSGOLD",
-    default: "CSGOLD - Premium Gaming & Trading Platform",
-  },
+  title: "CSGOLD - Premium Gaming & Trading Platform",
   description:
     "Experience the future of CS gaming at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted gaming community.",
   keywords:
@@ -70,6 +67,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://csgold.gg",
+    images: [
+      {
+        url: "https://csgold.gg/assets/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CSGOLD - Premium Gaming & Trading Platform",
+      },
+    ],
     siteName: "CSGOLD",
     title: "CSGOLD - Premium Gaming & Trading Platform",
     description:
@@ -81,6 +86,14 @@ export const metadata: Metadata = {
     description:
       "Experience the future of CS gaming at CSGOLD. Provably fair games, instant withdrawals, and the most rewarding bonuses await.",
     creator: "@CSGOLD",
+    images: [
+      {
+        url: "https://csgold.gg/assets/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CSGOLD - Premium Gaming & Trading Platform",
+      },
+    ],
   },
   alternates: {
     canonical: "https://csgold.gg",
