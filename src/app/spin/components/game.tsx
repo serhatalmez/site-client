@@ -8,41 +8,24 @@ import { useShallow } from "zustand/react/shallow";
 
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { useAppStore } from "@/features/app/store";
+import { cn } from "@/lib/utils";
 import { numberToBgColor, numberToColor } from "@/utils/number-to-color";
-import { settings } from "@/utils/settings";
 
 import HeaderTimer from "./header-timer";
 
-// Constants moved outside to prevent recreations
 const DURATION = 8;
 const TILE_SIZE =
   typeof window !== "undefined" && window.innerWidth < 768 ? 80 : 126;
-const REPLICATOR_COUNT = 10;
+const REPLICATOR_COUNT = 15;
 const HIGHLIGHT_DURATION = 1500;
 const SPINNER_INDEXES = [
   1, 14, 2, 13, 3, 12, 4, 15, 0, 16, 11, 5, 10, 6, 9, 7, 8,
 ];
 
-// Snow effect constants
-type SnowConfig = [number, "left" | "top" | "right"];
+const GOLD_POSITION = 8;
 
-const SNOW_POSITIONS = {
-  left: { top: "-8px", left: "-4px" },
-  top: { top: "-8px", left: "8px" },
-  right: { top: "-8px", right: "-6px" },
-} as const;
-
-const SNOW_CONFIGS: SnowConfig[] = [
-  [3.5, "left"],
-  [2, "top"],
-  [1.5, "right"],
-];
-
-// Pre-compute image paths
 const getImagePath = (number: number) => {
-  return settings.eventMode === "xmas"
-    ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${numberToColor(number)}.svg`
-    : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${numberToColor(number)}-counter.svg`;
+  return `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${numberToColor(number)}-counter.svg`;
 };
 
 const getBlurColor = (number: number) => {
@@ -69,33 +52,6 @@ const IMAGE_PATHS = SPINNER_INDEXES.reduce(
   {} as Record<number, string>,
 );
 
-// Optimized Snow component
-const RandomSnow = memo(({ number }: { number: number }) => {
-  if (settings.eventMode !== "xmas") return null;
-
-  const snowConfig = SNOW_CONFIGS.find(([mod]) => number % mod === 0);
-  if (!snowConfig) return null;
-
-  const [, position] = snowConfig;
-  const style = SNOW_POSITIONS[position];
-
-  return (
-    <Image
-      key={position}
-      src={`https://cdn.csgold.bet/assets/v2/xmas/snow_${position}_sm.webp`}
-      alt="snow"
-      width={256}
-      height={256}
-      className={`absolute ${position === "top" ? "w-24" : "w-8"} -8`}
-      style={style}
-      loading="eager"
-    />
-  );
-});
-
-RandomSnow.displayName = "RandomSnow";
-
-// Optimized SpinnerTile
 interface SpinnerTileProps {
   number: number;
   isHighlighted: boolean;
@@ -111,7 +67,6 @@ const SpinnerTile = memo(
         className={twMerge(
           "relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[7px] lg:my-[15px] inline-block aspect-square h-[112px] max-lg:h-[72px] rounded-sm transition-shadow duration-200",
           numberToBgColor(number),
-          // !isSpinning && "!shadow-none lg:!mt-5",
           typeof window !== "undefined" &&
             window.innerWidth < 768 &&
             "!shadow-none",
@@ -149,7 +104,6 @@ const SpinnerTile = memo(
             loading="eager"
           />
         </motion.div>
-        <RandomSnow number={number} />
       </div>
     );
   },
@@ -157,7 +111,6 @@ const SpinnerTile = memo(
 
 SpinnerTile.displayName = "SpinnerTile";
 
-// Replicator component to reduce rerenders
 const Replicator = memo(
   ({
     highlightedTile,
@@ -181,11 +134,12 @@ const Replicator = memo(
 
 Replicator.displayName = "Replicator";
 
-// Main Game component
 const Game = () => {
-  const { round, startingAt, history } = useRouletteContext();
+  const { round, startingAt } = useRouletteContext();
   const scope = useRef<HTMLDivElement>(null);
   const [highlightedTile, setHighlightedTile] = useState<number | null>(null);
+  const [hasReset, setHasReset] = useState(false);
+  const previousRoundState = useRef(round.state);
 
   const { getServerTime } = useAppStore(
     useShallow((state) => ({
@@ -193,14 +147,54 @@ const Game = () => {
     })),
   );
 
+  const getGoldCenterOffset = () => {
+    const k = Math.floor(REPLICATOR_COUNT / 2);
+    const goldIndex = k * SPINNER_INDEXES.length + GOLD_POSITION;
+    return goldIndex * TILE_SIZE + TILE_SIZE / 2;
+  };
+
+  const resetToGold = useCallback(() => {
+    if (!scope.current) return;
+
+    const transformValue = scope.current.style.transform;
+    const translateXMatch = transformValue.match(/translateX\(([^)]+)\)/);
+
+    if (translateXMatch) {
+      const translateXStr = translateXMatch[1];
+      const translateXValue = parseFloat(translateXStr);
+
+      const current_offset = -translateXValue;
+
+      const winning_index = Math.floor(current_offset / TILE_SIZE);
+
+      const k = Math.round((winning_index - 8) / 17);
+      const clamped_k = Math.max(0, Math.min(k, 14));
+
+      const gold_index = 8 + clamped_k * 17;
+
+      const gold_offset = gold_index * TILE_SIZE + TILE_SIZE / 2;
+
+      scope.current.style.transition = `transform 1s cubic-bezier(0.25, 0.1, 0.25, 1)`;
+      scope.current.style.transform = `translateX(-${gold_offset}px)`;
+
+      setHasReset(true);
+    } else {
+    }
+  }, []);
+
   const spin = useCallback(
     async (roll: number) => {
+      setHasReset(false);
+
       const resultIndex = SPINNER_INDEXES.indexOf(roll);
-      const cycles = 5;
-      const distance = (17 * cycles + resultIndex) * TILE_SIZE + TILE_SIZE / 2;
       const elapsedTime = (getServerTime() - startingAt) / 1000;
+
+      const cycles = 11;
+      const distance = (17 * cycles + resultIndex) * TILE_SIZE + TILE_SIZE / 2;
+      const goldOffset = getGoldCenterOffset();
       const progress = Math.min(elapsedTime / DURATION, 1);
-      const initialX = -(distance * progress) - 15 * TILE_SIZE;
+      const initialX = -(distance * progress) - goldOffset;
+
       const randomOffset =
         Math.floor(Math.random() * TILE_SIZE) - TILE_SIZE / 2;
       const remainingDuration = Math.max(DURATION - elapsedTime, 0);
@@ -235,8 +229,30 @@ const Game = () => {
         );
       }, 350);
     },
-    [getServerTime, scope, startingAt],
+    [getServerTime, startingAt],
   );
+
+  useEffect(() => {
+    if (
+      previousRoundState.current !== "PREPARATION" &&
+      round.state === "PREPARATION" &&
+      !hasReset
+    ) {
+      resetToGold();
+    }
+
+    previousRoundState.current = round.state;
+  }, [round.state, resetToGold, hasReset]);
+
+  useEffect(() => {
+    if (round.state === "FINISHED" && !hasReset) {
+      const resetTimer = setTimeout(() => {
+        resetToGold();
+      }, HIGHLIGHT_DURATION + 300);
+
+      return () => clearTimeout(resetTimer);
+    }
+  }, [round.state, resetToGold, hasReset]);
 
   useEffect(() => {
     if (round.result !== null && round.result !== undefined) {
@@ -244,21 +260,6 @@ const Game = () => {
     }
   }, [round.result, spin]);
 
-  useEffect(() => {
-    if (round.state === "PREPARATION") {
-      const offset =
-        15 * TILE_SIZE +
-        SPINNER_INDEXES.indexOf(history[0]) * TILE_SIZE +
-        TILE_SIZE / 2;
-
-      if (!scope.current) return;
-
-      scope.current.style.transition = `transform 0.3s ease-in-out`;
-      scope.current.style.transform = `translateX(${-offset}px)`;
-    }
-  }, [history, round.state]);
-
-  // Memoize replicators
   let diff = startingAt - getServerTime();
   if (diff < 0) diff = 0;
   const replicators = useMemo(
@@ -272,6 +273,15 @@ const Game = () => {
       )),
     [diff, highlightedTile],
   );
+  const initialGoldOffset = useMemo(() => {
+    const k = Math.floor(REPLICATOR_COUNT / 2);
+
+    const goldIndex = k * SPINNER_INDEXES.length + GOLD_POSITION;
+
+    const goldOffset = goldIndex * TILE_SIZE + TILE_SIZE / 2;
+
+    return -goldOffset;
+  }, []);
 
   return (
     <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
@@ -280,7 +290,8 @@ const Game = () => {
         <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />
 
         <div
-          className="flex h-full w-0 translate-x-[-1674px] items-center"
+          className={cn("flex h-full w-0 items-center")}
+          style={{ transform: `translateX(${initialGoldOffset}px)` }}
           ref={scope}
         >
           {replicators}
