@@ -109,13 +109,11 @@ const CasePage = () => {
     );
 
     setIsSpinning(true);
+    setDrops(newDrops);
 
     setTimeout(() => {
       setIsSpinning(false);
-      setDrops([]);
     }, 11000);
-
-    setDrops(newDrops);
   };
 
   const Spinners = useMemo(() => {
