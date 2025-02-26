@@ -112,7 +112,6 @@ const CasePage = () => {
 
     setTimeout(() => {
       setIsSpinning(false);
-      setDrops([]);
     }, 11000);
 
     setDrops(newDrops);
