@@ -7,14 +7,14 @@ import { Market } from "@/app/skinsback/components/market";
 import { useAppStore } from "@/features/app/store";
 
 const Skinsback = () => {
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
+  const { isTablet } = useAppStore(
+    useShallow((state) => ({ isTablet: state.isTablet })),
   );
 
   return (
     <div className="main-padding flex">
       <Market />
-      {!isMobile && <Cart />}
+      {!isTablet && <Cart />}
     </div>
   );
 };

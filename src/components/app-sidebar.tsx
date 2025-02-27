@@ -97,12 +97,12 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState, me, isMobile } = useAppStore(
+  const { tabsState, setTabsState, me, isTablet } = useAppStore(
     useShallow((state) => ({
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
       me: state.me,
-      isMobile: state.isMobile,
+      isTablet: state.isTablet,
     })),
   );
 
@@ -176,7 +176,7 @@ export function AppSidebar() {
     Crisp.chat.onChatClosed(() => {
       setCrispOpen(false);
     });
-  }, [isMobile]);
+  }, [isTablet]);
 
   const [crispOpen, setCrispOpen] = useState(false);
 
@@ -262,7 +262,7 @@ export function AppSidebar() {
                     <SidebarMenuItem
                       key={item.title}
                       onClick={() =>
-                        isMobile ? setTabsState("sidebar", false) : null
+                        isTablet ? setTabsState("sidebar", false) : null
                       }
                     >
                       <SidebarMenuButton
@@ -293,7 +293,7 @@ export function AppSidebar() {
                     <SidebarMenuItem
                       key={item.title}
                       onClick={() =>
-                        isMobile ? setTabsState("sidebar", false) : null
+                        isTablet ? setTabsState("sidebar", false) : null
                       }
                     >
                       <SidebarMenuButton
@@ -374,7 +374,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         vaultModal.openModal({ amount: "20" });
-                        if (isMobile) setTabsState("sidebar", false);
+                        if (isTablet) setTabsState("sidebar", false);
                       }}
                       tooltip="Vault"
                     >
@@ -392,7 +392,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return toast.error("You must be logged in");
                         redeemAffiliateModal.openModal({ code: "" });
-                        if (isMobile) setTabsState("sidebar", false);
+                        if (isTablet) setTabsState("sidebar", false);
                       }}
                       tooltip="Redeem Code"
                     >
@@ -409,7 +409,7 @@ export function AppSidebar() {
                       size="lg"
                       onClick={() => {
                         handleCrispToggle();
-                        if (isMobile) setTabsState("sidebar", false);
+                        if (isTablet) setTabsState("sidebar", false);
                       }}
                       tooltip="Support"
                     >
