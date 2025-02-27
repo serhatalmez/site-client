@@ -74,6 +74,7 @@ const Spinner: React.FC<SpinnerProps> = ({
   onFinish,
 }) => {
   const spinnerRef = useRef<HTMLDivElement>(null);
+  const spinnerHolderRef = useRef<HTMLDivElement>(null);
 
   const { playSound, me, serverInfo, isMobile } = useAppStore(
     useShallow((state) => ({
@@ -219,6 +220,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     (newTile: number) => {
       if (newTile === 0) return;
 
+      // Make this choose middle item
       const activeTile = document.getElementById(
         `spinner-item-${seat}-${newTile - (1 + useVertical)}`,
       );
@@ -437,14 +439,15 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full ",
+        "relative grow-1 flex h-full items-center justify-center  max-md:h-48 w-full",
         className,
         isVertical ? "h-full w-full max-md:min-h-64" : "w-full h-80",
       )}
+      ref={spinnerHolderRef}
     >
       <div
         className={cn(
-          "relative top-0 flex items-center size-full ",
+          "relative top-0 flex items-center size-full overflow-hidden",
           !isMobile && "mask-me",
         )}
       >
@@ -484,7 +487,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 ))}
           </div>
         )}
-        {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-r via-transparent" /> */}
+        {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-b via-transparent" /> */}
       </div>
 
       {isPreparing && !isSolo && (
