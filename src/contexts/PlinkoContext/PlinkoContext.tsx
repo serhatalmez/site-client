@@ -19,7 +19,9 @@ import type {
   IUserLastRoundsResponse,
 } from "@/features/plinko/types";
 import { useSocket } from "@/hooks/useSocket";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { generateSha256Hash } from "@/utils/generate-sha256-hash";
+import { trackButtonClick } from "@/utils/google";
 
 const PlinkoContext = createContext<IPlinkoContextProps | null>(null);
 
@@ -44,7 +46,11 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
 
   const placeBet = async () => {
     const response = await placePlinkoBet(betAmount, rows, mode);
-
+    trackButtonClick({
+      button_type: ButtonTypes.PLAY_GAME,
+      button_context: ButtonContexts.GAME_PAGE,
+      game_name: "plinko",
+    });
     if (response.success) {
       setBet(response.data);
       return response.data;
