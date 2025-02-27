@@ -32,9 +32,9 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
 }) => {
   const router = useRouter();
 
-  const { isMobile } = useAppStore(
+  const { isTablet } = useAppStore(
     useShallow((state) => ({
-      isMobile: state.isMobile,
+      isTablet: state.isTablet,
     })),
   );
 
@@ -91,7 +91,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           seat={i}
           type="BATTLE"
           drops={drops[user.seat]}
-          isVertical={!isMobile}
+          isVertical={!isTablet}
           className={getSpinnerClass()}
         />
       ))}
