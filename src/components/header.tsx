@@ -20,7 +20,9 @@ import { USER_QUERY_KEYS } from "@/features/user/constants";
 import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
+import { trackButtonClick } from "@/utils/google";
 
 import { LogoArea } from "./app-siderbar-logo-area";
 import { Cashier } from "./modals/cashier";
@@ -104,6 +106,10 @@ const Header = () => {
   useEffect(() => {
     if (getMeQuery.data) {
       useAppStore.setState({ me: getMeQuery.data.data });
+
+      window.gtag("config", {
+        user_id: getMeQuery.data.data.id,
+      });
     }
   }, [getMeQuery.data]);
 
@@ -144,6 +150,12 @@ const Header = () => {
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
                 )}
                 onClick={() => {
+                  trackButtonClick({
+                    button_type: ButtonTypes.DEPOSIT,
+                    button_context: ButtonContexts.HEADER,
+                    isKYCNeeded: me.role === "UNVERIFIED_USER",
+                  });
+
                   if (me.role === "UNVERIFIED_USER") {
                     kycModal.openModal();
                   } else {
