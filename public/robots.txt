@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: https://csgold.gg
-
-# Sitemaps
-Sitemap: https://csgold.gg/sitemap.xml
