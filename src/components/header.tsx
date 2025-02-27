@@ -106,6 +106,10 @@ const Header = () => {
   useEffect(() => {
     if (getMeQuery.data) {
       useAppStore.setState({ me: getMeQuery.data.data });
+
+      window.gtag("config", {
+        user_id: getMeQuery.data.data.id,
+      });
     }
   }, [getMeQuery.data]);
 
@@ -149,8 +153,9 @@ const Header = () => {
                   trackButtonClick({
                     button_type: ButtonTypes.DEPOSIT,
                     button_context: ButtonContexts.HEADER,
-                    isKYC: me.role === "UNVERIFIED_USER",
+                    isKYCNeeded: me.role === "UNVERIFIED_USER",
                   });
+
                   if (me.role === "UNVERIFIED_USER") {
                     kycModal.openModal();
                   } else {
