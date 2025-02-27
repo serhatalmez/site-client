@@ -8,8 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "format": "next lint --fix && prettier '**/*.{json,yaml}' --write --ignore-path .gitignore",
-    "postbuild": "next-sitemap"
+    "format": "next lint --fix && prettier '**/*.{json,yaml}' --write --ignore-path .gitignore"
   },
   "dependencies": {
     "@headlessui/react": "^2.1.2",
@@ -47,7 +46,6 @@
     "lucide-react": "^0.454.0",
     "matter-js": "^0.20.0",
     "next": "^15.1.7",
-    "next-sitemap": "^4.2.3",
     "react": "^18",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18",
