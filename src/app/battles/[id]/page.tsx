@@ -6,19 +6,18 @@ import { Battle } from "./components/battle-client";
 export default async function BattlePage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const battleId = params.id;
+  const battleId = (await params).id;
+  const initialData = await getBattleWithId(battleId);
 
-  const initalData = await getBattleWithId(battleId);
-
-  if (!initalData.success || !initalData.data) {
+  if (!initialData.success || !initialData.data) {
     return null;
   }
 
   return (
     <>
-      <Battle initialData={initalData} id={battleId} />
+      <Battle initialData={initialData} id={battleId} />
       <ProvablyFairModal />
     </>
   );
