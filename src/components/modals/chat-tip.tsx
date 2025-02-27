@@ -70,6 +70,14 @@ const ChatTipModal = () => {
     setIsSearching(true);
   };
 
+  const handleTipAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // cant start with 0
+    if (e.target.value.startsWith("0")) {
+      e.target.value = e.target.value.slice(1);
+    }
+    setAmount(Number(e.target.value));
+  };
+
   // Close search results when clicking outssteamIde
   useEffect(() => {
     const handleClickOutssteamIde = (e: MouseEvent) => {
@@ -179,7 +187,7 @@ const ChatTipModal = () => {
                 <Icons.Coin className="size-6 text-gold-main" />
                 <Input
                   value={amount}
-                  onChange={(e) => setAmount(Number(e.target.value))}
+                  onChange={handleTipAmountChange}
                   variant="transparent"
                   placeholder="Type amount"
                   type="number"
