@@ -35,7 +35,7 @@ const getBlurColor = (number: number) => {
     case "bait":
       return "bg-[#D32F2F]";
     case "red":
-      return "bg-white";
+      return "bg-[#F6F6F6]}";
     case "black":
       return "bg-[#343940]";
 
@@ -91,7 +91,7 @@ const SpinnerTile = memo(
 
         <motion.div
           className={twMerge(
-            "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
+            "z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
             isHighlighted && "drop-shadow-lg scale-150",
           )}
         >
@@ -100,10 +100,35 @@ const SpinnerTile = memo(
             height={48}
             src={imagePath}
             alt={`${numberToColor(number)} inner`}
-            className="w-6 lg:w-8"
+            className="z-10 w-6 lg:w-8"
             loading="eager"
           />
         </motion.div>
+        {isHighlighted && (
+          <motion.div
+            className="z-1 absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white"
+            initial={{
+              width: 0,
+              height: 0,
+              opacity: 0.7,
+              boxShadow: "0 0 10px 5px rgba(255, 255, 255, 0.5)",
+            }}
+            animate={{
+              width: ["0%", "150%"],
+              height: ["0%", "150%"],
+              opacity: [0.7, 0],
+              boxShadow: [
+                "0 0 10px 5px rgba(255, 255, 255, 0.5)",
+                "0 0 20px 10px rgba(255, 255, 255, 0)",
+              ],
+            }}
+            transition={{
+              duration: 1,
+              repeat: Infinity,
+              repeatDelay: 0.5,
+            }}
+          />
+        )}
       </div>
     );
   },

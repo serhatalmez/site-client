@@ -137,7 +137,7 @@ module.exports = {
           "linear-gradient(90deg, #11100F 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
         "bait-card": "linear-gradient(180deg, #D32F2F 0%, #D32F2F 100%)",
-        "white-card": "linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%)",
+        "white-card": "linear-gradient(180deg, #E5E4E2 0%, #E5E4E2 100%)",
         "dark-card": "linear-gradient(180deg, #1B1F28 0%, #1B1F28 100%)",
         "gold-stripe":
           "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
