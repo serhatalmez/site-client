@@ -17,6 +17,8 @@ import type {
   IJoinCoinflip,
 } from "@/features/coinflip/types";
 import { useSocket } from "@/hooks/useSocket";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
+import { trackButtonClick } from "@/utils/google";
 
 const CoinflipContext = createContext<ICoinflipContextProps | null>(null);
 
@@ -95,6 +97,11 @@ const CoinflipContextProvider = ({
   }, []);
 
   const placeBet = async () => {
+    trackButtonClick({
+      button_type: ButtonTypes.PLAY_GAME,
+      button_context: ButtonContexts.GAME_PAGE,
+      game_name: "coinflip",
+    });
     const response = await createCoinflipDomain({
       amount,
       isPrivate,

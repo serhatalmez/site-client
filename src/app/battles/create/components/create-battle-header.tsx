@@ -16,6 +16,8 @@ import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
+import { trackButtonClick } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
@@ -98,6 +100,11 @@ export function CreateBattleHeader() {
   });
 
   const onCreateBattle = () => {
+    trackButtonClick({
+      button_type: ButtonTypes.PLAY_GAME,
+      button_context: ButtonContexts.GAME_PAGE,
+      game_name: "battle",
+    });
     const battleCases = selectedCases.map((item) => ({
       id: item.id,
       amount: item.amount ? item.amount : 0,

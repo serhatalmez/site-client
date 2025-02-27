@@ -1,6 +1,10 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
+import { cn } from "@/lib/utils";
+
+import { Button } from "./ui/button";
+
 enum IconSize {
   SMALL = "size-3",
   MEDIUM = "size-4",
@@ -11,34 +15,48 @@ interface CopyableFieldProps {
   text: string;
   label: string;
   iconSize?: IconSize;
+  color?: string;
+  width?: string;
+  disabled?: boolean;
 }
 
-const CopyableField = ({ text, label, iconSize }: CopyableFieldProps) => {
+const CopyableField = ({
+  text,
+  label,
+  iconSize,
+  color,
+  width = "max-w-[22rem]",
+  disabled = false,
+}: CopyableFieldProps) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const handleCopy = async (text: string, field: string) => {
     if (!text) return;
     await navigator.clipboard.writeText(text);
     setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 2000);
+    setTimeout(() => setCopiedField(null), 1000);
   };
 
   return (
-    <div className="group flex items-center justify-between gap-2">
-      <p className="break-all text-sm text-foreground">
+    <div className="group flex w-full items-center justify-between gap-1">
+      <p
+        className={cn("truncate text-sm", width, color || "text-foreground")}
+        title={text || "Not available"}
+      >
         {text || "Not available"}
       </p>
-      <button
+      <Button
         onClick={() => handleCopy(text, label)}
-        className="text-gray-t flex items-center justify-center rounded p-1 hover:text-white-b"
-        disabled={!text}
+        size={"xs-icon"}
+        variant={"ghost"}
+        disabled={!text || disabled}
       >
         {copiedField === label ? (
           <Check className={iconSize || IconSize.MEDIUM} />
         ) : (
           <Copy className={iconSize || IconSize.MEDIUM} />
         )}
-      </button>
+      </Button>
     </div>
   );
 };

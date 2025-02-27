@@ -1,3 +1,4 @@
+import type { GameHistory } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
 import type {
   ICoinflip,
@@ -6,6 +7,14 @@ import type {
   Player,
 } from "@/features/coinflip/types";
 import type { APIResponse } from "@/types/api";
+
+const getCoinflipHistory = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<GameHistory>>("coinflip/history", {
+      params: { page, limit },
+    })
+  ).data;
+};
 
 const getActiveCoinflips = async () => {
   return (await api.get<APIResponse<ICoinflip[]>>("/coinflip")).data;
@@ -42,6 +51,7 @@ export {
   callBot,
   createCoinflip,
   getActiveCoinflips,
+  getCoinflipHistory,
   getCoinflipWithId,
   joinCoinflip,
 };

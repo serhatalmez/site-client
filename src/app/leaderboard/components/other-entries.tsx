@@ -125,6 +125,55 @@ const LeaderboardEntryComponent = ({
   );
 };
 
+// with 1-2-3, using on landing page
+const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
+  const { leaderboard } = useLeaderboardStore();
+  const entries: LeaderboardEntry[] = (
+    leaderboard && leaderboard.entries.length > 0
+      ? [...leaderboard.entries].splice(0)
+      : []
+  ) as LeaderboardEntry[];
+
+  const placeholders: LeaderboardEntry[] = new Array(size - entries.length)
+    .fill(null)
+    .map(() => ({
+      avatar: "/assets/img/avatars/anonymous.jpg",
+      currentLevel: {
+        Level: 0,
+        Tier: "Gladiator",
+        XP: 0,
+      },
+      displayName: "User",
+      isAnon: true,
+      totalWager: 0,
+      userId: Math.random().toString(),
+      xp: 0,
+    }));
+
+  const filledEntries = [...entries, ...placeholders];
+
+  return (
+    <>
+      {filledEntries.map((entry, index) => (
+        <motion.div
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.3, delay: index * 0.05 }}
+          key={index}
+        >
+          <LeaderboardEntryComponent
+            key={entry.userId}
+            entry={entry}
+            rank={index + 1}
+            isRaffle={false}
+            prize={getPrizeForPosition(leaderboard?.prize ?? 3000, index)}
+          />
+        </motion.div>
+      ))}
+    </>
+  );
+};
+
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardStore();
   const { isMobile } = useAppStore(
@@ -231,4 +280,4 @@ const OtherEntries = ({ isRaffle }: { isRaffle: boolean }) => {
   return isRaffle ? <OtherEntriesRaffle /> : <OtherEntriesNormal />;
 };
 
-export { OtherEntries };
+export { LeaderboardEntriesNormal, OtherEntries };

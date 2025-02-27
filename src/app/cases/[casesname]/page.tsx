@@ -11,6 +11,8 @@ import {
   openSoloCaseDomain,
 } from "@/features/battles/domain";
 import type { ICaseSkin } from "@/features/battles/types";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
+import { trackButtonClick } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
@@ -40,7 +42,11 @@ const CasePage = () => {
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
-
+    trackButtonClick({
+      button_type: ButtonTypes.PLAY_GAME,
+      button_context: ButtonContexts.GAME_PAGE,
+      game_name: "case",
+    });
     const res = await openSoloCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
     setDrops([]);
@@ -112,7 +118,6 @@ const CasePage = () => {
 
     setTimeout(() => {
       setIsSpinning(false);
-      setDrops([]);
     }, 11000);
 
     setDrops(newDrops);

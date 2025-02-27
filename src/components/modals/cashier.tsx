@@ -19,7 +19,9 @@ import {
   redeemPromoCode,
 } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
+import { trackButtonClick } from "@/utils/google";
 import { isBrowser } from "@/utils/is-browser";
 
 import { Tabs } from "../tabs";
@@ -154,6 +156,15 @@ const Cashier = () => {
   }, [wagered, wagerToWithdraw]);
 
   const handleCryptoProvider = async (method: CryptoMethod) => {
+    trackButtonClick({
+      button_type:
+        cashierModal.data?.type === "DEPOSIT"
+          ? ButtonTypes.DEPOSIT
+          : ButtonTypes.WITHDRAW,
+      button_context: ButtonContexts.MODAL,
+      mode: method.name,
+    });
+
     cryptoModal.openModal({
       type: cashierModal.data?.type,
       method: method,
@@ -161,6 +172,14 @@ const Cashier = () => {
   };
 
   const handleSkinsProvider = async (method: IWalletMethods) => {
+    trackButtonClick({
+      button_type:
+        cashierModal.data?.type === "DEPOSIT"
+          ? ButtonTypes.DEPOSIT
+          : ButtonTypes.WITHDRAW,
+      button_context: ButtonContexts.MODAL,
+      mode: method.name,
+    });
     cashierModal.closeModal();
     if (cashierModal.data?.type === "DEPOSIT") {
       handleSkinsbackDeposit.mutate(method.key.toLowerCase() as SkinsbackGame);
@@ -185,6 +204,11 @@ const Cashier = () => {
 
   const handleRedeemCode = async () => {
     if (redeemCode.length === 19) {
+      trackButtonClick({
+        button_type: ButtonTypes.DEPOSIT,
+        button_context: ButtonContexts.MODAL,
+        mode: "PROMO_CODE",
+      });
       const response = await redeemPromoCode(redeemCode);
       if (response.success) {
         toast.success("Promo code redeemed successfully");
@@ -195,6 +219,13 @@ const Cashier = () => {
   };
 
   const handleGiftcardsToggle = () => {
+    if (!giftcardsToggle) {
+      trackButtonClick({
+        button_type: ButtonTypes.DEPOSIT,
+        button_context: ButtonContexts.MODAL,
+        mode: "GIFT_CARD",
+      });
+    }
     setGiftcardsToggle(!giftcardsToggle);
   };
 
@@ -430,7 +461,14 @@ const GiftCards = ({
             logo={variant.logo}
             name={variant.name}
             giftcard
-            onClick={() => window.open(variant.link, "_blank")}
+            onClick={() => {
+              trackButtonClick({
+                button_type: ButtonTypes.DEPOSIT,
+                button_context: ButtonContexts.MODAL,
+                mode: variant.name,
+              });
+              window.open(variant.link, "_blank");
+            }}
           />
         ))}
       </div>
