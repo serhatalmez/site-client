@@ -69,7 +69,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="relative flex size-full flex-col items-center justify-center overflow-hidden md:h-[30rem] md:flex-row">
+    <div className="relative flex size-full items-center justify-center overflow-hidden md:h-[30rem] md:flex-row">
       {isEnded && (
         <motion.div
           className="absolute bottom-0 z-10 w-48 pb-4 md:pb-8"
@@ -91,7 +91,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           seat={i}
           type="BATTLE"
           drops={drops[user.seat]}
-          isVertical={!isTablet}
+          isVertical={true}
           className={getSpinnerClass()}
         />
       ))}
