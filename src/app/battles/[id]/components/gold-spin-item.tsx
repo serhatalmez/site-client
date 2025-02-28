@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
+import { useAppStore } from "@/features/app/store";
 interface GoldenSpinItemProps {
   highlightItem: boolean;
   isActive: boolean;
@@ -17,6 +19,15 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   const isWinningTransition = highlightItem;
   const [animate, setAnimate] = useState(false);
   const [spriteUrl, setSpriteUrl] = useState("");
+  const { isMobile } = useAppStore(
+    useShallow((state) => {
+      return { isMobile: state.isMobile };
+    }),
+  );
+
+  const useIsMobile = useMemo(() => {
+    return isMobile ? 56 : 160;
+  }, [isMobile]);
 
   useEffect(() => {
     const cacheSprites = async () => {
@@ -59,7 +70,7 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
     return (
       <div
         className={twMerge(
-          "relative z-10 flex size-[160px] items-center justify-center overflow-hidden transition-all duration-200",
+          "relative z-10 flex size-[160px] max-md:size-14 items-center justify-center overflow-hidden transition-all duration-200",
           animate && "scale-125",
         )}
       >
@@ -77,18 +88,18 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   return (
     <div
       className={twMerge(
-        "relative z-10 flex size-[160px] h-full items-center justify-center transition-all duration-200",
+        "relative z-10 flex size-[160px] max-md:size-14 h-full items-center justify-center transition-all duration-200",
         animate && "scale-25",
       )}
     >
       <SpriteSheetAnimation
         frameDuration={6}
-        height={160}
         location={spriteUrl}
         startFrame={0}
         totalFrames={165}
         isLooping={false}
-        width={160}
+        height={useIsMobile}
+        width={useIsMobile}
         rows={14}
         columns={11}
       />
