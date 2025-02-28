@@ -170,7 +170,7 @@ const BetContainer = () => {
                           : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${color.toLowerCase()}-counter.svg`
                       }
                       alt={`${color} icon`}
-                      className="max-md:mb-1"
+                      className="z-10 max-md:mb-1"
                     />
                     <span
                       className={twMerge(

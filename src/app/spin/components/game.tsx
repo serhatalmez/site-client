@@ -1,6 +1,4 @@
 "use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -13,9 +11,9 @@ import { numberToBgColor, numberToColor } from "@/utils/number-to-color";
 
 import HeaderTimer from "./header-timer";
 
-const DURATION = 8;
 const TILE_SIZE =
-  typeof window !== "undefined" && window.innerWidth < 768 ? 80 : 126;
+  typeof window !== "undefined" && window.innerWidth < 768 ? 80 : 120;
+const DURATION = 8;
 const REPLICATOR_COUNT = 15;
 const HIGHLIGHT_DURATION = 1500;
 const SPINNER_INDEXES = [
@@ -37,7 +35,7 @@ const getBlurColor = (number: number) => {
     case "red":
       return "bg-[#F6F6F6]}";
     case "black":
-      return "bg-[#343940]";
+      return "bg-[#181D25]";
 
     default:
       return "bg-white";
@@ -58,81 +56,53 @@ interface SpinnerTileProps {
   isSpinning?: boolean;
 }
 
-const SpinnerTile = memo(
-  ({ number, isHighlighted, isSpinning }: SpinnerTileProps) => {
-    const imagePath = IMAGE_PATHS[number];
+const SpinnerTile = memo(({ number, isSpinning }: SpinnerTileProps) => {
+  const imagePath = IMAGE_PATHS[number];
 
-    return (
+  return (
+    <div
+      className={twMerge(
+        "relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[4px] lg:my-[12px] inline-block aspect-square h-[112px] max-lg:h-[72px] rounded-sm transition-shadow duration-200",
+        numberToBgColor(number),
+        typeof window !== "undefined" &&
+          window.innerWidth < 768 &&
+          "!shadow-none",
+      )}
+    >
+      {!isSpinning && (
+        <div className="absolute left-0 top-0 z-10 size-full bg-black/40" />
+      )}
+
       <div
         className={twMerge(
-          "relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[7px] lg:my-[15px] inline-block aspect-square h-[112px] max-lg:h-[72px] rounded-sm transition-shadow duration-200",
-          numberToBgColor(number),
-          typeof window !== "undefined" &&
-            window.innerWidth < 768 &&
-            "!shadow-none",
+          "absolute z-0 -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
+          getBlurColor(number),
+        )}
+      />
+      <div
+        className={twMerge(
+          "absolute z-0 -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
+          getBlurColor(number),
+        )}
+      />
+
+      <div
+        className={twMerge(
+          "z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
         )}
       >
-        {!isSpinning && (
-          <div className="absolute left-0 top-0 z-10 size-full bg-black/40" />
-        )}
-
-        <div
-          className={twMerge(
-            "absolute -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
-            getBlurColor(number),
-          )}
+        <Image
+          width={48}
+          height={48}
+          src={imagePath}
+          alt={`${numberToColor(number)} inner`}
+          className="z-10 w-6 lg:w-8"
+          loading="eager"
         />
-        <div
-          className={twMerge(
-            "absolute -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
-            getBlurColor(number),
-          )}
-        />
-
-        <motion.div
-          className={twMerge(
-            "z-10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300",
-            isHighlighted && "drop-shadow-lg scale-150",
-          )}
-        >
-          <Image
-            width={48}
-            height={48}
-            src={imagePath}
-            alt={`${numberToColor(number)} inner`}
-            className="z-10 w-6 lg:w-8"
-            loading="eager"
-          />
-        </motion.div>
-        {isHighlighted && (
-          <motion.div
-            className="z-1 absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white"
-            initial={{
-              width: 0,
-              height: 0,
-              opacity: 0.7,
-              boxShadow: "0 0 10px 5px rgba(255, 255, 255, 0.5)",
-            }}
-            animate={{
-              width: ["0%", "150%"],
-              height: ["0%", "150%"],
-              opacity: [0.7, 0],
-              boxShadow: [
-                "0 0 10px 5px rgba(255, 255, 255, 0.5)",
-                "0 0 20px 10px rgba(255, 255, 255, 0)",
-              ],
-            }}
-            transition={{
-              duration: 1,
-              repeat: Infinity,
-              repeatDelay: 0.5,
-            }}
-          />
-        )}
       </div>
-    );
-  },
-);
+    </div>
+  );
+});
 
 SpinnerTile.displayName = "SpinnerTile";
 
@@ -199,7 +169,7 @@ const Game = () => {
 
       const gold_offset = gold_index * TILE_SIZE + TILE_SIZE / 2;
 
-      scope.current.style.transition = `transform 1s cubic-bezier(0.25, 0.1, 0.25, 1)`;
+      scope.current.style.transition = `transform 1s cubic-bezier(0.25, 0.5, 0.25, 1)`;
       scope.current.style.transform = `translateX(-${gold_offset}px)`;
 
       setHasReset(true);
@@ -220,27 +190,27 @@ const Game = () => {
       const progress = Math.min(elapsedTime / DURATION, 1);
       const initialX = -(distance * progress) - goldOffset;
 
-      const randomOffset =
-        Math.floor(Math.random() * TILE_SIZE) - TILE_SIZE / 2;
+      const randomOffset = (Math.random() * 0.95 - 0.45) * TILE_SIZE;
+
       const remainingDuration = Math.max(DURATION - elapsedTime, 0);
 
       if (!scope.current) return;
 
-      scope.current.style.transition = `transform 0.3s cubic-bezier(0, 0, 0.28, 1)`;
+      scope.current.style.transition = `transform 1.5s cubic-bezier(0, 0, 0.1, 1)`;
       scope.current.style.transform = `translateX(${initialX}px)`;
 
       setTimeout(() => {
         if (!scope.current) return;
 
-        scope.current.style.transition = `transform ${remainingDuration - 1.5}s cubic-bezier(0, 0, 0.28, 1)`;
+        scope.current.style.transition = `transform ${remainingDuration - 1.5}s cubic-bezier(0, 0, 0.2, 1)`;
         scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
 
         setTimeout(
           () => {
             if (!scope.current) return;
 
-            scope.current.style.transition = `transform 0.3s cubic-bezier(0, 0, 0.28, 1)`;
-            scope.current.style.transform = `translateX(${-distance}px)`;
+            scope.current.style.transition = `transform 0.3s cubic-bezier(0, 0, 0.2, 1)`;
+            scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
 
             setTimeout(() => {
               setHighlightedTile(roll);
@@ -250,7 +220,7 @@ const Game = () => {
               setHighlightedTile(null);
             }, HIGHLIGHT_DURATION);
           },
-          remainingDuration * 1000 - 1300,
+          remainingDuration * 1000 - 800,
         );
       }, 350);
     },
@@ -325,9 +295,7 @@ const Game = () => {
       <div className="absolute left-0 top-0 size-full items-center justify-center">
         <HeaderTimer />
       </div>
-      {round.state === "SPINNING" && (
-        <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100" />
-      )}
+      <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100 shadow-[0px_4px_13.6px_rgba(0,0,0,0.25)]" />
     </div>
   );
 };
