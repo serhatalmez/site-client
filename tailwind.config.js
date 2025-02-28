@@ -11,7 +11,7 @@ module.exports = {
         "dark-main": "#13141b",
         "dark-secondary": "#181A22",
         "gray-light": "#1D1E25",
-        foreground: "#5A6071",
+        foreground: "#838593",
         "dark-0a": "#0A0A0A",
         "gray-main": "#111218",
         "gray-secondary": "#202430",
