@@ -2,12 +2,10 @@
 
 import { useShallow } from "zustand/react/shallow";
 
-import { useAppStore } from "@/features/app/store";
+import { useAppStore } from "../store";
 
-export function useisTablet() {
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({ isTablet: state.isTablet })),
-  );
+export function useIsTablet() {
+  const isTablet = useAppStore(useShallow((state) => state.isTablet));
 
   return isTablet;
 }

@@ -18,7 +18,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
-import { useisTablet } from "@/features/app/hooks/useMobile";
+import { useIsTablet } from "@/features/app/hooks/useMobile";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";
@@ -69,7 +69,7 @@ const SidebarProvider = React.forwardRef<
     },
     ref,
   ) => {
-    const isTablet = useisTablet();
+    const isTablet = useIsTablet();
     const [openMobile, setOpenMobile] = React.useState(true);
 
     // This is the internal state of the sidebar.
