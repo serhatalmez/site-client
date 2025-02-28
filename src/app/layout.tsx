@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
@@ -10,7 +11,6 @@ import React, { Suspense } from "react";
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
 import { BlockedPage } from "@/components/blocked";
-import CrispChatWrapper from "@/components/crisp-wrapper";
 import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
@@ -114,6 +114,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const CrispWithNoSSR = dynamic(() => import("../components/crisp"));
+
   return (
     <html lang="en">
       {/* <head>
@@ -144,7 +146,7 @@ export default function RootLayout({
                   <Vault />
                   <AppSidebar />
                   <Visitor />
-                  <CrispChatWrapper />
+                  <CrispWithNoSSR />
 
                   <main className="relative flex size-full h-screen flex-col overflow-hidden">
                     <Suspense
