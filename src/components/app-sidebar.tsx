@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
-import { HeadphoneOff, Headset } from "lucide-react";
+import { HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -414,7 +414,7 @@ export function AppSidebar() {
                       tooltip="Support"
                     >
                       <span>
-                        {crispOpen ? <HeadphoneOff /> : <Headset />}
+                        {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
                         <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                           Support
                           {count > 0 && (

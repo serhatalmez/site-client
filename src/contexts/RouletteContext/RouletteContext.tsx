@@ -17,6 +17,8 @@ import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
 import type { IRouletteRoundResponse } from "@/features/roulette/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useSocketRoom } from "@/hooks/useSocketRoom";
+import { ButtonContexts, ButtonTypes } from "@/types/google";
+import { trackButtonClick } from "@/utils/google";
 
 const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
@@ -208,6 +210,11 @@ const RouletteContextProvider = ({
   });
 
   const placeBet = (color: ERouletteColors) => {
+    trackButtonClick({
+      button_type: ButtonTypes.PLAY_GAME,
+      button_context: ButtonContexts.GAME_PAGE,
+      game_name: "roulette",
+    });
     placeRouletteBet(betAmount, color);
   };
 

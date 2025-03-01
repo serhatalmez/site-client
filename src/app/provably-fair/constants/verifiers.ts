@@ -1,7 +1,22 @@
+import type { SortingState } from "@tanstack/react-table";
+
+import { getBattleHistory, getCaseHistory } from "@/features/battles/domain";
+import { getCoinflipHistory } from "@/features/coinflip/domain";
+import { getPlinkoHistory } from "@/features/plinko/domain";
+import { getRouletteHistory } from "@/features/roulette/domains";
+import type { APIResponse } from "@/types/api";
+
+import type { GameHistory } from "../page";
+
 interface Verifier {
   title: string;
   description: string;
   iframe: string;
+  history: (
+    page: number,
+    pageSize: number,
+    sortFields?: SortingState,
+  ) => Promise<APIResponse<GameHistory>>;
 }
 
 const verifiers: Verifier[] = [
@@ -12,11 +27,12 @@ When a new round starts, our server creates a random seed. We immediately create
 Next, we wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the roulette spin.<br /><br />
 In our roulette game:<br />
 • Number 0 is gold <br />
-• Numbers 1 to 7 are red<br />
+• Numbers 1 to 7 are white<br />
 • Numbers 8 to 14 are black<br />`,
     iframe:
       '<iframe  scrolling="no" title="Untitled" src="https://codepen.io/zntj/embed/RwXKVNZ?default-tab=js%2Cresult&theme-id=dark" loading="lazy">\
 </iframe>',
+    history: getRouletteHistory,
   },
   {
     title: "Plinko",
@@ -27,14 +43,36 @@ In our Plinko game:<br />
     iframe:
       '<iframe  scrolling="no" title="Untitled" src="https://codepen.io/zntj/embed/GRVWWVm?default-tab=js%2Cresult&theme-id=dark"  loading="lazy">\
 </iframe>',
+    history: getPlinkoHistory,
   },
   {
-    title: "Cases",
+    title: "Case Battle",
     description: `Our Case Battle game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
 When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
 We then wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the Case drop.<br /><br />`,
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/zYgwooV?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    history: getBattleHistory,
+  },
+  {
+    title: "Case",
+    description: `Our Case game ensures fairness by using a combination of server-generated randomness and chosen client seed.<br /><br />
+    When a new round starts, our server creates a random seed receives the set client seed. We combine our secret server seed with this public seed to generate the final random number for the Plinko drop.<br /><br />
+    This final value is used to determine the skin that the player will receive from the case by using ticket values. Example: In a case, there is a skin with a 5% odd, and the tickets would be from 0 to 5000, being the total case a range from 0 to 100000. If the winner ticket is 200 the player would win said skin.<br /><br />`,
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/GgRgOBG?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    history: getCaseHistory,
+  },
+  {
+    title: "Coinflip",
+    description: `Our Coinflip game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
+When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
+We then wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the Coinflip.<br /><br />
+In our Coinflip game:<br />
+• The coin can land on either yellow or white, each with a 50% chance.`,
+    iframe:
+      "<iframe src='https://codepen.io/zntj/embed/YPzzEzx?default-tab=html%2Cresult&theme-id=dark' </iframe>",
+    history: getCoinflipHistory,
   },
 ];
 

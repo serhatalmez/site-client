@@ -1,3 +1,4 @@
+import type { GameHistory } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
 import type {
   EBattleMode,
@@ -117,11 +118,38 @@ const callBot = async ({ id, seat }: { id: string; seat: number }) => {
   ).data;
 };
 
+const getBattleHistory = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<GameHistory>>("/cases/battle/history", {
+      params: { page, limit },
+    })
+  ).data;
+};
+
+const getCaseHistory = async (page: number, limit: number) => {
+  return (
+    await api.get<APIResponse<GameHistory>>("/cases/history", {
+      params: { page, limit },
+    })
+  ).data;
+};
+
+const getCase = async (caseId: string) => {
+  return (
+    await api.get<APIResponse<ICase>>(`/cases`, {
+      params: { caseId },
+    })
+  ).data;
+};
+
 export {
   callBot,
   createBattle,
   getActiveBattles,
+  getBattleHistory,
   getBattleWithId,
+  getCase,
+  getCaseHistory,
   getCases,
   joinBattle,
   openDemoCase as openDemoCaseDomain,

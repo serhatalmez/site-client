@@ -1,4 +1,10 @@
+import { CreditCard, Gift, HandCoins, Landmark, Users } from "lucide-react";
+import type { FunctionComponent, SVGProps } from "react";
+
+import { Icons } from "@/constants/icons";
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
+
+import type { ISkin } from "../skin/types";
 
 interface IGameTransaction {
   gameId: number;
@@ -6,6 +12,8 @@ interface IGameTransaction {
   profit: number;
   betAmount: number;
   createdAt: number;
+  result?: Partial<ISkin>;
+  caseOpened?: string;
 }
 
 interface IGameTransactionResponse {
@@ -45,7 +53,41 @@ interface IStatisticsResponse {
   affiliateClaims: number;
 }
 
+interface CashierTransactionType {
+  type: string;
+  icon: FunctionComponent<SVGProps<SVGSVGElement>>;
+  trueType: string[];
+}
+
+const CashierTransactions: CashierTransactionType[] = [
+  { type: "Cashier", icon: Landmark, trueType: ["CASHIER"] },
+  { type: "Tip", icon: HandCoins, trueType: ["TIP"] },
+  { type: "Vault", icon: Icons.Vault, trueType: ["VAULT"] },
+  { type: "Rewards", icon: Icons.Cases, trueType: ["RANKCASES", "RAKECASE"] },
+  { type: "Affiliates", icon: Users, trueType: ["AFFILIATE"] },
+  {
+    type: "Leaderboard",
+    icon: Icons.Leaderboard,
+    trueType: ["LEADERBOARD", "RAFFLE"],
+  },
+  { type: "Gift Cards", icon: CreditCard, trueType: ["GIFTCARD"] },
+  {
+    type: "Bonus",
+    icon: Gift,
+    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "PROMOCODE"],
+  },
+];
+
+type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
+
+const STATUS_COLORS: Record<TransactionStatus, string> = {
+  COMPLETED: "text-green-500",
+  PENDING: "text-yellow-500",
+  FAILED: "text-red-500",
+} as const;
+
 export type {
+  CashierTransactionType,
   ICashierTransaction,
   ICashierTransactionResponse,
   IGameTransaction,
@@ -53,4 +95,6 @@ export type {
   IKYCStatusResponse,
   IStatisticsResponse,
   ITransactionTableProps,
+  TransactionStatus,
 };
+export { CashierTransactions, STATUS_COLORS };
