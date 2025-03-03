@@ -3,11 +3,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   type INotification,
   type INotificationContextProps,
 } from "@/contexts/NotificationContext/types";
+import { useAppStore } from "@/features/app/store";
 import { getPaginatedNotifications } from "@/features/notification/domain";
 import { useSocket } from "@/hooks/useSocket";
 
@@ -18,6 +20,7 @@ const NotificationContext = createContext<INotificationContextProps | null>(
 const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const [notifications, setNotifications] = useState<INotification[]>([]);
   const [tabVisible, setTabVisible] = useState(false);
   const [page, setPage] = useState(0);
@@ -30,18 +33,19 @@ const NotificationContextProvider: React.FC<{ children: React.ReactNode }> = ({
 
     setIsLoading(true);
 
-    const { success, data } = await getPaginatedNotifications(page);
-
-    if (success) {
-      if (data.length > 0) {
-        setNotifications((prev) => (page === 1 ? data : [...data, ...prev]));
-        setEmptyRequestsCount(0);
-        setHasMoreNotifications(true);
-      } else {
-        const newEmptyCount = emptyRequestsCount + 1;
-        setEmptyRequestsCount(newEmptyCount);
-        if (newEmptyCount >= 3) {
-          setHasMoreNotifications(false);
+    if (me) {
+      const { success, data } = await getPaginatedNotifications(page);
+      if (success) {
+        if (data.length > 0) {
+          setNotifications((prev) => (page === 1 ? data : [...data, ...prev]));
+          setEmptyRequestsCount(0);
+          setHasMoreNotifications(true);
+        } else {
+          const newEmptyCount = emptyRequestsCount + 1;
+          setEmptyRequestsCount(newEmptyCount);
+          if (newEmptyCount >= 3) {
+            setHasMoreNotifications(false);
+          }
         }
       }
     }

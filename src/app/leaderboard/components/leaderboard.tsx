@@ -24,6 +24,7 @@ import { useModal } from "@/hooks/useModal";
 import LeaderboardTimer from "./leaderboard-timer";
 
 const RaffleBoard = () => {
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { data: initialRaffleData } = useQuery({
     queryKey: ["GET_LAST_RAFFLE_BOARD"],
     queryFn: getLastRaffleBoard,
@@ -32,6 +33,7 @@ const RaffleBoard = () => {
   const { data: initialTicketInfo } = useQuery({
     queryKey: ["GET_TICKET_INFO"],
     queryFn: getTicketInfo,
+    enabled: !!me,
   });
 
   useEffect(() => {
@@ -136,12 +138,18 @@ const LeaderBoard = () => {
 const Tickets = () => {
   const { raffleEndDate, ticketInfo } = useLeaderboardStore();
 
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   const { data: initialData } = useQuery({
     queryKey: ["GET_TICKET_INFO"],
     queryFn: getTicketInfo,
-    enabled: !ticketInfo,
+    enabled: !ticketInfo && !!me,
   });
 
   useEffect(() => {
@@ -158,12 +166,6 @@ const Tickets = () => {
   const handleShowTicketInfo = () => {
     setShowTicketInfo(true);
   };
-
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
 
   return (
     <div className="flex w-full flex-col">

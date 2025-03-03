@@ -150,7 +150,9 @@ export function AppSidebar() {
 
   useEffect(() => {
     fetchLeaderboard.mutate();
-    fetchTicketInfo.mutate();
+    if (me) {
+      fetchTicketInfo.mutate();
+    }
   }, []);
 
   const handleSidebarChange = (state: boolean) => {
