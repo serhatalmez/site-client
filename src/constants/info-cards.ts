@@ -165,12 +165,13 @@ const GameInfoCards = {
     ],
     rules: [
       "Minimum amount: 0.10 coins. Maximum amount varies by color",
-      "Spin wheel with numbers 0-16",
+      "Spin wheel with numbers 1-16",
     ],
     multipliers: [
       { name: "Black", value: "2x" },
       { name: "Gold", value: "14x" },
       { name: "White", value: "2x" },
+      { name: "Inferno", value: "7x" },
     ],
   },
   RAFFLE: {

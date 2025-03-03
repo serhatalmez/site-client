@@ -13,6 +13,7 @@ import { Icons } from "@/constants/icons";
 import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import {
   ERouletteColors,
+  ERouletteColorsMultiplier,
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
@@ -233,13 +234,7 @@ const BetContainer = () => {
                         bet={bet}
                         finalized={round.state === ERouletteStates.FINISHED}
                         blink={round.state === ERouletteStates.FINISHED}
-                        multiplier={
-                          color.toUpperCase() === "GOLD"
-                            ? 14
-                            : color.toUpperCase() === "BAIT"
-                              ? 7
-                              : 2
-                        }
+                        multiplier={ERouletteColorsMultiplier[color]}
                         won={
                           round.state === ERouletteStates.FINISHED
                             ? numberToColor(round.result || 0).toUpperCase() ===

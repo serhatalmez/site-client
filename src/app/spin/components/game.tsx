@@ -169,7 +169,7 @@ const Game = () => {
 
       const gold_offset = gold_index * TILE_SIZE + TILE_SIZE / 2;
 
-      scope.current.style.transition = `transform 1s cubic-bezier(0.25, 0.5, 0.25, 1)`;
+      scope.current.style.transition = `transform 0.5s cubic-bezier(0.25, 0.5, 0.25, 1)`;
       scope.current.style.transform = `translateX(-${gold_offset}px)`;
 
       setHasReset(true);
@@ -295,7 +295,9 @@ const Game = () => {
       <div className="absolute left-0 top-0 size-full items-center justify-center">
         <HeaderTimer />
       </div>
-      <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100 shadow-[0px_4px_13.6px_rgba(0,0,0,0.25)]" />
+      {round.state !== "PREPARATION" && (
+        <div className="absolute left-1/2 top-1/2 h-[188.57px] w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100 shadow-[0px_4px_13.6px_rgba(0,0,0,0.25)]" />
+      )}
     </div>
   );
 };
