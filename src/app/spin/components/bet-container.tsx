@@ -233,7 +233,13 @@ const BetContainer = () => {
                         bet={bet}
                         finalized={round.state === ERouletteStates.FINISHED}
                         blink={round.state === ERouletteStates.FINISHED}
-                        multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
+                        multiplier={
+                          color.toUpperCase() === "GOLD"
+                            ? 14
+                            : color.toUpperCase() === "BAIT"
+                              ? 7
+                              : 2
+                        }
                         won={
                           round.state === ERouletteStates.FINISHED
                             ? numberToColor(round.result || 0).toUpperCase() ===
