@@ -6,6 +6,7 @@ interface SocketConfig<T> {
   event?: string;
   handler?: (data: T) => void;
   emit?: string;
+  emitData?: unknown;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   dependencies?: any[];
   enabled?: boolean;
@@ -19,6 +20,7 @@ export const useSocket = <T>({
   event,
   handler,
   emit,
+  emitData,
   dependencies = [],
   enabled = true,
 }: SocketConfig<T>) => {
@@ -30,19 +32,12 @@ export const useSocket = <T>({
     handlerRef.current = handler;
   }, [handler]);
 
-  // Ensure socket is connected only once
-  useEffect(() => {
-    if (!socket.connected) {
-      socket.connect();
-    }
-  }, []);
-
   // Setup socket event listener
   useEffect(() => {
     if (!enabled) return;
 
     if (emit) {
-      socket.emit(emit);
+      socket.emit(emit, emitData || undefined);
     }
 
     if (!event) return;
@@ -61,7 +56,7 @@ export const useSocket = <T>({
       socket.off(event, stableHandler);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [event, enabled, ...dependencies]);
+  }, [event, enabled, socket.connected, ...dependencies]);
 
   // Return functions to manually emit events and manage connection
   return {
