@@ -22,13 +22,13 @@ const CrispChat = () => {
   }, [crispWebsiteId]);
 
   useEffect(() => {
-    if (!me) return;
-
     $crisp.push(["do", "chat:hide"]);
 
     Crisp.chat.onChatClosed(() => {
       $crisp.push(["do", "chat:hide"]);
     });
+
+    if (!me) return;
 
     Crisp.user.setNickname(me?.displayName || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
