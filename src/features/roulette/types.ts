@@ -1,3 +1,4 @@
+import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import type { LevelInfo } from "@/types/level";
 
 interface IRouletteRoundResponse {
@@ -30,12 +31,6 @@ interface IBet {
   data: {
     id: number;
   };
-}
-
-enum ERouletteColors {
-  BLACK = "BLACK",
-  GOLD = "GOLD",
-  RED = "RED",
 }
 
 enum ERouletteStates {

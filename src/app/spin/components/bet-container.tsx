@@ -32,7 +32,7 @@ const BetContainer = () => {
   const [winningColor, setWinningColor] = useState<string>("");
 
   const calculateColorTotalAmount = (color: ERouletteColors) => {
-    const bets = round.bets[color];
+    const bets = round.bets[color] || {};
     const amount = Object.keys(bets).reduce((sum, key) => {
       sum += bets[key].amount;
       return sum;
@@ -40,7 +40,7 @@ const BetContainer = () => {
 
     return round.state === ERouletteStates.FINISHED
       ? winningColor == color
-        ? amount * (color == "GOLD" ? 14 : 2)
+        ? amount * (color == "GOLD" ? 14 : color == "BAIT" ? 7 : 2)
         : 0
       : amount;
   };
@@ -52,7 +52,7 @@ const BetContainer = () => {
   }, [round.result]);
 
   const getBetsWithColor = (color: ERouletteColors) => {
-    const bets = round.bets[color];
+    const bets = round.bets[color] || {};
 
     // sorting by is user owner of the bet and after that it should be based on the amount
     return Object.keys(bets)
@@ -71,6 +71,8 @@ const BetContainer = () => {
         return "text-black";
       case ERouletteColors.BLACK:
         return "text-white";
+      case ERouletteColors.BAIT:
+        return "text-white";
     }
   };
 
@@ -82,6 +84,8 @@ const BetContainer = () => {
         return "Play White";
       case ERouletteColors.BLACK:
         return "Play Black";
+      case ERouletteColors.BAIT:
+        return "Play Inferno";
     }
   };
 
@@ -93,6 +97,8 @@ const BetContainer = () => {
         return "text-black";
       case ERouletteColors.BLACK:
         return "text-white";
+      case ERouletteColors.BAIT:
+        return "text-white";
     }
   };
 
@@ -102,6 +108,8 @@ const BetContainer = () => {
         return "bg-white";
       case ERouletteColors.BLACK:
         return "bg-[#343940]";
+      case ERouletteColors.BAIT:
+        return "bg-red-400";
       default:
         return "bg-white";
     }
@@ -109,7 +117,7 @@ const BetContainer = () => {
 
   return (
     <div className="mt-16 flex flex-col gap-3 max-md:mt-3">
-      <div className="grid grid-cols-3 gap-8 max-md:justify-between max-md:gap-4">
+      <div className="grid grid-cols-4 gap-8 max-md:justify-between max-md:gap-2">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 
@@ -159,14 +167,14 @@ const BetContainer = () => {
                       src={
                         settings.eventMode === "xmas"
                           ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
-                          : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${color.toLowerCase()}-counter.svg`
+                          : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${color.toLowerCase()}-counter.svg`
                       }
                       alt={`${color} icon`}
-                      className="max-md:mb-1"
+                      className="z-10 max-md:mb-1"
                     />
                     <span
                       className={twMerge(
-                        "text-sm",
+                        "text-sm truncate",
                         getTextColorForColor(color),
                       )}
                     >
@@ -225,7 +233,13 @@ const BetContainer = () => {
                         bet={bet}
                         finalized={round.state === ERouletteStates.FINISHED}
                         blink={round.state === ERouletteStates.FINISHED}
-                        multiplier={color.toUpperCase() === "GOLD" ? 14 : 2}
+                        multiplier={
+                          color.toUpperCase() === "GOLD"
+                            ? 14
+                            : color.toUpperCase() === "BAIT"
+                              ? 7
+                              : 2
+                        }
                         won={
                           round.state === ERouletteStates.FINISHED
                             ? numberToColor(round.result || 0).toUpperCase() ===

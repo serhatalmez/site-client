@@ -25,6 +25,7 @@ export default function HeaderHistoryTile({
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
     if (roll >= 8 && roll <= 14) return "black";
+    if (roll == 15 || roll == 16) return "bait";
     return "gold";
   };
 
@@ -47,7 +48,7 @@ export default function HeaderHistoryTile({
         src={
           settings.eventMode === "xmas"
             ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
-            : `https://cdn.csgold.bet/assets/v2/roulette/v2.1/${rollToColor(entry).toLowerCase()}-counter.svg`
+            : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${rollToColor(entry).toLowerCase()}-counter.svg`
         }
         alt={`${rollToColor(entry)} circle`}
       />
