@@ -85,8 +85,6 @@ const CasePage = () => {
     const res = await openDemoCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
 
-    console.log(res.data);
-
     const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
       (result) => {
         const wonItem = result.items[0];
