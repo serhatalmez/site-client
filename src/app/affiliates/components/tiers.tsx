@@ -12,6 +12,7 @@ const TierList = [
     commission: "5%",
     wagered: 0,
     minimumReferrals: 10,
+    color: "#D665FE",
   },
   {
     name: "High Roller",
@@ -19,6 +20,7 @@ const TierList = [
     commission: "10%",
     wagered: 2000,
     minimumReferrals: 10,
+    color: "#FF8433",
   },
   {
     name: "Ace",
@@ -26,6 +28,7 @@ const TierList = [
     commission: "15%",
     wagered: 15000,
     minimumReferrals: 10,
+    color: "#5BADF9",
   },
   {
     name: "Pit Boss",
@@ -33,6 +36,7 @@ const TierList = [
     commission: "20%",
     wagered: 50000,
     minimumReferrals: 10,
+    color: "#7454FF",
   },
   {
     name: "Jackpot",
@@ -40,6 +44,7 @@ const TierList = [
     commission: "25%",
     wagered: 250000,
     minimumReferrals: 10,
+    color: "#FFC91A",
   },
   {
     name: "Legend of Luck",
@@ -47,6 +52,7 @@ const TierList = [
     commission: "30%",
     wagered: 1000000,
     minimumReferrals: 10,
+    color: "#5C6EFF",
   },
 ];
 

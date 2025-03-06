@@ -33,6 +33,7 @@ module.exports = {
         "secondary-500": "#13151B",
         "secondary-b": "#171921",
         "modal-b": "#1D202A",
+        "affiliates-tc": "#5A6071",
         transparent: "transparent",
         background: "hsl(var(--background))",
         card: {
