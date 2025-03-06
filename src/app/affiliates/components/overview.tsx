@@ -134,7 +134,24 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1"></div>
+        <div className="col-span-1 row-span-1 flex w-full items-center justify-between rounded-md border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center justify-center">
+              <Icons.AffiliateBanners className="size-8 text-gold-main" />
+            </div>
+            <div className="flex flex-col gap-2">
+              <div className="text-sm font-semibold text-white">
+                Affiliate Banners
+              </div>
+              <div className="text-sm text-affiliates-tc">
+                Reach bigger audiences with customised CSGold graphics
+              </div>
+            </div>
+          </div>
+          <Button size={"md"} className="h-10 font-semibold">
+            Create
+          </Button>
+        </div>
       </div>
     </div>
   );

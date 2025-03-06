@@ -1,5 +1,6 @@
 import { InfoIcon } from "lucide-react";
 
+import affiliate_banners from "../assets/icons/affiliate_banners.svg";
 import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
@@ -119,6 +120,7 @@ const Icons = {
   Unmute: unmute,
   Cases: cases,
   AffiliateRewards: affiliate_rewards,
+  AffiliateBanners: affiliate_banners,
   GetStarted: get_started,
   Tickets: tickets,
   Share: share,
