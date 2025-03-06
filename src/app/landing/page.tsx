@@ -1,6 +1,8 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
+import Autoplay from "embla-carousel-autoplay";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -23,27 +25,28 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { commafy } from "@/utils/commafy";
 
 import { LeaderboardEntriesNormal } from "../leaderboard/components/other-entries";
-import AnnouncementBanner from "./components/announcement-banner";
 import GameCard from "./components/game-card";
 import ParticipantEntry from "./components/participiant-entry";
+import WelcomeBanner from "./components/welcome-banner";
 
 const url = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
   {
-    title: "Brand new vip rewards!",
-    content:
-      "Discover industry leading rewards with lossback, refills, deposit bonuses and much more!",
-    color: "#C159F2",
-    img: "vip-rewards.png",
-    href: "/rewards",
+    name: "Case drop",
+    image: "case-drop.webp",
   },
   {
-    title: "New cases just dropped!",
-    content:
-      "Check out the fresh colllection of cases now avaliable. Unbox incredible surprises and make every spin count!",
-    color: "#004AEB",
-    img: "new-cases.png ",
+    name: "Vip rewards",
+    image: "vip-rewards.webp",
+  },
+  {
+    name: "Leaderboard",
+    image: "leaderboard.webp",
+  },
+  {
+    name: "Mines",
+    image: "mines.webp",
   },
 ];
 
@@ -87,7 +90,7 @@ const gameLinks = [
 
 const EmptyCard = () => {
   return (
-    <div className="flex h-[234px] min-w-[172px] items-center justify-center rounded-md border border-gray-secondary max-lg:hidden">
+    <div className="flex h-[234px] w-[172px] max-w-[172px] items-center justify-center rounded-md border border-gray-secondary max-lg:hidden">
       <Icons.CsgoldVector className="size-24 object-cover text-[#1E1F2A]" />
     </div>
   );
@@ -221,42 +224,41 @@ const CreatorLeaderboard = () => {
 
 const Landing = () => {
   return (
-    <div className="main-padding w-full">
-      <div className="flex w-full justify-between gap-8 overflow-x-auto overflow-y-hidden max-md:hidden">
-        {annoucementData.map((data, index) => (
-          <AnnouncementBanner
-            key={index}
-            title={data.title}
-            content={data.content}
-            color={data.color}
-            img={url + data.img}
-            href={data.href}
-          />
-        ))}
-      </div>
-      <Carousel className="hidden max-md:block">
+    <div className="main-padding flex w-full flex-col gap-8">
+      <Carousel
+        opts={{ loop: true }}
+        plugins={[
+          Autoplay({
+            delay: 20000,
+          }),
+        ]}
+      >
         <CarouselContent>
           {annoucementData.map((data, index) => (
-            <CarouselItem key={index}>
-              <AnnouncementBanner
-                title={data.title}
-                content={data.content}
-                color={data.color}
-                img={url + data.img}
-                href={data.href}
+            <CarouselItem
+              key={index}
+              className="basis-1/3 cursor-pointer max-[948px]:basis-1/2 max-[480px]:basis-full"
+            >
+              <Image
+                src={url + data.image}
+                alt={data.name}
+                width={410}
+                height={192}
+                className="w-full"
               />
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="-bottom-16 left-auto right-1/2 top-auto" />
-        <CarouselNext className="-bottom-16 left-1/2 right-auto top-auto" />
+        <CarouselPrevious />
+        <CarouselNext />
       </Carousel>
-      <div className="mt-16 flex flex-col gap-4">
+      <WelcomeBanner />
+      <div className="flex flex-col gap-4">
         <div className="flex items-center gap-1.5 text-lg font-medium text-white">
           <Icons.CsgoldVector className="size-5 text-gold-main" />
           <span>House Games</span>
         </div>
-        <div className="flex justify-between gap-4 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
+        <div className="max- grid grid-cols-game-cards gap-2 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
           {gameLinks.map((game, index) => (
             <GameCard key={index} game={game} />
           ))}
