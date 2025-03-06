@@ -3,6 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -35,18 +36,22 @@ const annoucementData = [
   {
     name: "Case drop",
     image: "case-drop.webp",
+    link: "/cases",
   },
   {
     name: "Vip rewards",
     image: "vip-rewards.webp",
+    link: "/rewards",
   },
   {
     name: "Leaderboard",
     image: "leaderboard.webp",
+    link: "/leaderboard",
   },
   {
     name: "Mines",
     image: "mines.webp",
+    link: "/mines",
   },
 ];
 
@@ -223,6 +228,8 @@ const CreatorLeaderboard = () => {
 };
 
 const Landing = () => {
+  const router = useRouter();
+
   return (
     <div className="main-padding flex w-full flex-col gap-8">
       <Carousel
@@ -238,6 +245,7 @@ const Landing = () => {
             <CarouselItem
               key={index}
               className="basis-1/3 cursor-pointer max-[948px]:basis-1/2 max-[480px]:basis-full"
+              onClick={() => router.push(data.link)}
             >
               <Image
                 src={url + data.image}
