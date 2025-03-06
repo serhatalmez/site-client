@@ -87,9 +87,9 @@ const LeaderBoard = () => {
     }
   }, [initialData]);
 
-  const { isMobile } = useAppStore(
+  const { isTablet } = useAppStore(
     useShallow((state) => ({
-      isMobile: state.isMobile,
+      isTablet: state.isTablet,
       me: state.me,
     })),
   );
@@ -114,7 +114,7 @@ const LeaderBoard = () => {
           </div>
         ) : (
           <div className="relative mt-4">
-            {!isMobile && (
+            {!isTablet && (
               <>
                 <div className="h-36" />
                 <TopThree />

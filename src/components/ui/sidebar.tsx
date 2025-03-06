@@ -18,7 +18,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
-import { useIsMobile } from "@/features/app/hooks/useMobile";
+import { useIsTablet } from "@/features/app/hooks/useMobile";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";
@@ -34,7 +34,7 @@ type SidebarContext = {
   setOpen: (open: boolean) => void;
   openMobile: boolean;
   setOpenMobile: (open: boolean) => void;
-  isMobile: boolean;
+  isTablet: boolean;
   toggleSidebar: () => void;
 };
 
@@ -69,7 +69,7 @@ const SidebarProvider = React.forwardRef<
     },
     ref,
   ) => {
-    const isMobile = useIsMobile();
+    const isTablet = useIsTablet();
     const [openMobile, setOpenMobile] = React.useState(true);
 
     // This is the internal state of the sidebar.
@@ -92,11 +92,15 @@ const SidebarProvider = React.forwardRef<
       [setOpenProp, open],
     );
 
+    // React.useEffect(() => {
+    //   if (isTablet) {
+    //     setOpenMobile((open) => !open);
+    //   }
+    // }, [isTablet, open]);
+
     React.useEffect(() => {
-      if (isMobile) {
-        setOpenMobile((open) => !open);
-      }
-    }, [isMobile, open]);
+      setOpenMobile((open) => !open);
+    }, [open]);
 
     // Helper to toggle the sidebar.
     const toggleSidebar = React.useCallback(() => {
@@ -128,7 +132,7 @@ const SidebarProvider = React.forwardRef<
         state,
         open,
         setOpen,
-        isMobile,
+        isTablet,
         openMobile,
         setOpenMobile,
         toggleSidebar,
@@ -137,7 +141,7 @@ const SidebarProvider = React.forwardRef<
         state,
         open,
         setOpen,
-        isMobile,
+        isTablet,
         openMobile,
         setOpenMobile,
         toggleSidebar,
@@ -190,7 +194,7 @@ const Sidebar = React.forwardRef<
     },
     ref,
   ) => {
-    const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
+    const { isTablet, state, openMobile, setOpenMobile } = useSidebar();
 
     if (collapsible === "none") {
       return (
@@ -207,7 +211,7 @@ const Sidebar = React.forwardRef<
       );
     }
 
-    if (isMobile) {
+    if (isTablet) {
       return (
         <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
           <SheetContent
@@ -221,7 +225,7 @@ const Sidebar = React.forwardRef<
             }
             side={side}
           >
-            <div className="flex size-full flex-col">{children}</div>
+            <div className="flex flex-col size-full">{children}</div>
           </SheetContent>
         </Sheet>
       );
@@ -230,7 +234,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="group peer hidden shrink-0 text-sidebar-foreground md:block"
+        className="hidden group peer shrink-0 text-sidebar-foreground md:block"
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
@@ -578,7 +582,7 @@ const SidebarMenuButton = React.forwardRef<
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
-    const { isMobile, state } = useSidebar();
+    const { isTablet, state } = useSidebar();
 
     const button = (
       <Comp
@@ -607,7 +611,7 @@ const SidebarMenuButton = React.forwardRef<
         <TooltipContent
           side="right"
           align="center"
-          hidden={state !== "collapsed" || isMobile}
+          hidden={state !== "collapsed" || isTablet}
           sideOffset={-2}
           {...tooltip}
         >
@@ -692,7 +696,7 @@ const SidebarMenuSkeleton = React.forwardRef<
     >
       {showIcon && (
         <Skeleton
-          className="size-4 rounded-md"
+          className="rounded-md size-4"
           data-sidebar="menu-skeleton-icon"
         />
       )}

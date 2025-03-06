@@ -1,8 +1,6 @@
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
-import { useAppStore } from "@/features/app/store";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 
 interface CaseSpinnerProps {
@@ -12,12 +10,12 @@ interface CaseSpinnerProps {
 }
 
 const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
-  const isMobile = useAppStore(useShallow((state) => state.isMobile));
+  // const isTablet = useAppStore(useShallow((state) => state.isTablet));
 
   return (
     <div
       className={twMerge(
-        "flex w-full flex-row max-md:flex-col",
+        "flex w-full flex-row ",
         amount > 1 ? "min-h-64" : "justify-center items-center",
       )}
     >
@@ -28,7 +26,7 @@ const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
             drops={drops[index] ? [{ ...drops[index] }] : []}
             caseData={caseData}
             seat={index}
-            isVertical={amount > 1 && !isMobile ? true : false}
+            isVertical={amount > 1}
           />
         </div>
       ))}
