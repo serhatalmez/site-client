@@ -2,6 +2,7 @@ import { Copy } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
@@ -111,7 +112,10 @@ const Overview = () => {
                   {TierList.map((tier, i) => (
                     <div
                       key={i}
-                      className="flex h-8 items-center justify-center gap-2 rounded px-1.5 md:px-3"
+                      className={twMerge(
+                        "flex h-8 items-center justify-center gap-2 rounded px-1.5 md:px-3",
+                        i === affiliate.level - 1 && "pl-1",
+                      )}
                       style={{
                         backgroundColor: `${tier.color}33`,
                         opacity: i !== affiliate.level - 1 ? 0.5 : 1,
@@ -122,6 +126,7 @@ const Overview = () => {
                         alt="tier"
                         width={24}
                         height={24}
+                        className="pt-0.5"
                       />
                       {i === affiliate.level - 1 && (
                         <div
@@ -142,9 +147,10 @@ const Overview = () => {
           <div className="flex size-full flex-col justify-between gap-6">
             <div className="flex items-center justify-between gap-3">
               <div className="flex h-11 w-full items-center gap-4 rounded bg-dark-main p-4">
-                <div className="text-xs text-affiliates-tc md:text-sm">
+                <div className="hidden text-xs text-affiliates-tc md:block md:text-sm">
                   Your code
                 </div>
+                <div className="text-xs text-affiliates-tc md:hidden">Code</div>
                 <Divider size="one-md" />
                 <input
                   type="text"
@@ -157,10 +163,11 @@ const Overview = () => {
               </div>
               <Button
                 variant={"secondary"}
-                className="h-full px-3"
+                className="h-full !w-[80px] min-w-[80px] px-4"
                 onClick={() => changeAffiliateCode(setCode)}
               >
-                Set Code
+                <span className="hidden md:block">Set Code</span>
+                <span className="md:hidden">Set</span>
               </Button>
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -171,12 +178,12 @@ const Overview = () => {
                 </div>
               </div>
               <Button
-                className="h-full px-3 font-semibold"
+                className="h-full !w-[80px] min-w-[80px] px-4"
                 onClick={handleCopy}
               >
                 <div className="flex items-center gap-2">
                   <span>Copy</span>
-                  <Copy className="size-3.5 text-black" />
+                  <Copy className="hidden size-3.5 text-black md:block" />
                 </div>
               </Button>
             </div>
