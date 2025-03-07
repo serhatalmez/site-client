@@ -161,6 +161,7 @@ export function CreateBattleHeader() {
             className="hidden w-36 md:block"
             size="sm"
             onClick={onCreateBattle}
+            requiresAuth
             loading={loading}
             disabled={
               totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)

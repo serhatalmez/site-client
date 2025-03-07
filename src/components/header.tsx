@@ -36,6 +36,7 @@ const Header = () => {
 
   const kycModal = useModal(EModalType.KYC_INFO);
   const cashierModal = useModal(EModalType.CASHIER);
+  const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const { me, isMobile, tabsState, setTabsState } = useAppStore(
     useShallow((state) => ({
@@ -113,13 +114,13 @@ const Header = () => {
     }
   }, [getMeQuery.data]);
 
-  const navigateTo = (url: string, newTab = true) => {
-    if (newTab) {
-      window.open(url, "_blank");
-    } else {
-      window.open(url, "_self")?.focus();
-    }
-  };
+  // const navigateTo = (url: string, newTab = true) => {
+  //   if (newTab) {
+  //     window.open(url, "_blank");
+  //   } else {
+  //     window.open(url, "_self")?.focus();
+  //   }
+  // };
 
   const readCount = notifications.filter((n) => !n.isRead).length;
 
@@ -222,10 +223,11 @@ const Header = () => {
                 className="px-4"
                 size="sm"
                 onClick={() =>
-                  navigateTo(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-                    false,
-                  )
+                  // navigateTo(
+                  //   `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+                  //   false,
+                  // )
+                  ssoModal.openModal()
                 }
               >
                 Sign In
@@ -332,10 +334,11 @@ const Header = () => {
                   className="px-4"
                   size="sm"
                   onClick={() =>
-                    navigateTo(
-                      `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-                      false,
-                    )
+                    // navigateTo(
+                    //   `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+                    //   false,
+                    // )
+                    ssoModal.openModal()
                   }
                 >
                   Sign In
