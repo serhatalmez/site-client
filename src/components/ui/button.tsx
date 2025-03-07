@@ -5,6 +5,10 @@ import * as React from "react";
 import { twMerge } from "tailwind-merge";
 
 import { cn } from "@/lib/utils";
+import { useAppStore } from "@/features/app/store";
+import { useShallow } from "zustand/react/shallow";
+import { useModal } from "@/hooks/useModal";
+import { EModalType } from "@/features/modal/types";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background  focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -63,6 +67,7 @@ export interface ButtonProps
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
+  requiresAuth?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -75,6 +80,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       shadows,
       loading,
       disabled,
+      requiresAuth,
       ...props
     },
     ref,
@@ -82,7 +88,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : "button";
     disabled = loading || disabled;
     const isIcon = size === "icon" || size === "sm-icon" || size === "xs-icon";
-
+    const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+    const ssoModal = useModal(EModalType.SSO_MODAL);
     return (
       <Comp
         className={cn(
@@ -106,12 +113,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               e.stopPropagation();
             }
             if (props.onClick) {
-              props.onClick(e);
+              if (requiresAuth && !me) {
+                e.preventDefault();
+                e.stopPropagation();
+                ssoModal.openModal();
+              } else {
+                props.onClick(e);
+              }
+                
             }
           },
         })}
       >
-        <div className="flex size-full items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-2 size-full">
           {loading && (
             <Loader2
               className={twMerge(
