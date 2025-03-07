@@ -31,8 +31,8 @@ const WelcomeBanner = () => {
           />
           <div className="flex flex-col gap-1">
             <span className="text-sm text-gold-main">Welcome back,</span>
-            <div className="flex items-center gap-2 font-bold text-white">
-              {me.displayName}
+            <div className="flex items-center gap-2 text-balance font-bold text-white">
+              <span>{me.displayName}</span>
               <LevelArea
                 level={me.currentLevel.Level}
                 rank={me.currentLevel.Tier}
@@ -88,7 +88,7 @@ const WelcomeBanner = () => {
       </div>
 
       {/* Content */}
-      <div className="z-20 grid h-32 w-full grid-cols-3 items-center px-8 max-md:h-auto max-md:grid-cols-1 max-md:gap-4 max-md:p-4">
+      <div className="z-20 grid h-32 w-full grid-cols-4 items-center px-8 max-md:h-auto max-md:grid-cols-1 max-md:gap-4 max-md:p-4">
         {/* User */}
         <div className="relative flex h-full items-center gap-4">
           {renderUserSection()}
@@ -97,7 +97,7 @@ const WelcomeBanner = () => {
         {/* Level */}
         <div
           className={cn(
-            "flex w-full max-w-96 flex-col items-center gap-2 text-white",
+            "flex w-full  flex-col items-center gap-2 text-white col-span-2 ",
             !me && "grayscale-[100%] pointer-events-none blur-sm",
           )}
         >
