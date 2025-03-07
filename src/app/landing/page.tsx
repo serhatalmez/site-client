@@ -233,7 +233,12 @@ const Landing = () => {
   return (
     <div className="main-padding flex w-full flex-col gap-8">
       <Carousel
-        opts={{ loop: true }}
+        opts={{
+          loop: true,
+          align: "start",
+          containScroll: "trimSnaps",
+          skipSnaps: false,
+        }}
         plugins={[
           Autoplay({
             delay: 20000,
@@ -244,7 +249,7 @@ const Landing = () => {
           {annoucementData.map((data, index) => (
             <CarouselItem
               key={index}
-              className="basis-1/3 cursor-pointer max-[948px]:basis-1/2 max-[480px]:basis-full"
+              className="basis-1/3 cursor-pointer max-[948px]:basis-6/12 max-[480px]:basis-full"
               onClick={() => router.push(data.link)}
             >
               <Image
@@ -266,7 +271,7 @@ const Landing = () => {
           <Icons.CsgoldVector className="size-5 text-gold-main" />
           <span>House Games</span>
         </div>
-        <div className="max- grid grid-cols-game-cards gap-2 overflow-x-auto overflow-y-hidden py-4 max-md:gap-2">
+        <div className="max- grid grid-cols-game-cards gap-2 overflow-x-auto overflow-y-hidden py-4 max-md:grid-cols-[repeat(auto-fill,minmax(160px,1fr))]">
           {gameLinks.map((game, index) => (
             <GameCard key={index} game={game} />
           ))}

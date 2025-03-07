@@ -83,8 +83,8 @@ const WelcomeBanner = () => {
       {/* Glow */}
       <div className="absolute z-10 grid size-full grid-cols-3 overflow-hidden">
         <div className="ml-16 size-16 bg-white blur-3xl"></div>
-        <div className="-mb-24 size-32 self-end justify-self-center bg-gold-light-1 blur-3xl"></div>
-        <div className="-mb-24 ml-16 size-32 self-end justify-self-center bg-deposit-green blur-3xl"></div>
+        <div className="-mb-24 size-32 self-end justify-self-center bg-gold-light-1 blur-3xl max-md:hidden"></div>
+        <div className="-mb-24 ml-16 size-32 self-end justify-self-center bg-deposit-green blur-3xl max-md:-mr-24 max-md:ml-auto"></div>
       </div>
 
       {/* Content */}
@@ -147,12 +147,12 @@ const WelcomeBanner = () => {
           />
           <Button
             variant="deposit"
-            className="max-w-32 truncate"
+            className="min-md:max-w-32 felx items-center justify-center truncate max-md:w-full"
             size="sm"
             onClick={() => router.push("/rewards")}
           >
             <Gift className="size-4 transition-all duration-300 group-data-[collapsible=icon]:ml-2" />
-            <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
+            <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0 ">
               Rewards
             </span>
           </Button>
