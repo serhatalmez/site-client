@@ -5,7 +5,17 @@ import { Icons } from "@/constants/icons";
 import { useAffiliatesStore } from "@/features/affiliates/store";
 import { commafy } from "@/utils/commafy";
 
-const TierList = [
+interface TierProps {
+  name: string;
+  icon: string;
+  commission: string;
+  wagered: number;
+  minimumReferrals: number;
+  color: string;
+  gradientColor: string;
+}
+
+const TierList: TierProps[] = [
   {
     name: "Rookie",
     icon: "https://cdn.csgold.bet/assets/v2/affiliates/tiers/rank-1.png",
@@ -13,6 +23,7 @@ const TierList = [
     wagered: 0,
     minimumReferrals: 10,
     color: "#D665FE",
+    gradientColor: "#34283B",
   },
   {
     name: "High Roller",
@@ -21,6 +32,7 @@ const TierList = [
     wagered: 2000,
     minimumReferrals: 10,
     color: "#FF8433",
+    gradientColor: "#3B3028",
   },
   {
     name: "Ace",
@@ -29,6 +41,7 @@ const TierList = [
     wagered: 15000,
     minimumReferrals: 10,
     color: "#5BADF9",
+    gradientColor: "#283958",
   },
   {
     name: "Pit Boss",
@@ -37,6 +50,7 @@ const TierList = [
     wagered: 50000,
     minimumReferrals: 10,
     color: "#7454FF",
+    gradientColor: "#312243",
   },
   {
     name: "Jackpot",
@@ -45,6 +59,7 @@ const TierList = [
     wagered: 250000,
     minimumReferrals: 10,
     color: "#FFC91A",
+    gradientColor: "#312A22",
   },
   {
     name: "Legend of Luck",
@@ -53,6 +68,7 @@ const TierList = [
     wagered: 1000000,
     minimumReferrals: 10,
     color: "#5C6EFF",
+    gradientColor: "#222656",
   },
 ];
 
@@ -115,3 +131,4 @@ const Tiers = () => {
 };
 
 export { TierList, Tiers };
+export type { TierProps };

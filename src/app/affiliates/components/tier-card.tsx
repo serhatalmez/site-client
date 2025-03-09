@@ -1,0 +1,81 @@
+import Image from "next/image";
+import { twMerge } from "tailwind-merge";
+
+import { Icons } from "@/constants/icons";
+import { commafy } from "@/utils/commafy";
+
+import type { TierProps } from "./tiers";
+
+interface TierCardProps {
+  tier: TierProps;
+  locked: boolean;
+}
+
+export const TierCard: React.FC<TierCardProps> = ({
+  tier: { name, icon, wagered, commission, minimumReferrals, gradientColor },
+  locked,
+}) => {
+  return (
+    <div
+      className={twMerge(
+        "flex flex-col items-center justify-center gap-8 rounded-md border border-gray-secondary bg-dark-secondary px-8 py-6 text-white",
+      )}
+      style={{
+        background: `linear-gradient(180deg, ${gradientColor} 0%, #181A22 73.96%)`,
+      }}
+    >
+      <div className="flex h-3/6 w-full flex-col gap-6">
+        <div className="flex  items-center gap-4">
+          <div className="flex size-14 items-end justify-center">
+            <Image src={icon} alt="tier" width={56} height={50} />
+          </div>
+          <div
+            className={twMerge(
+              "flex flex-col justify-center gap-2",
+              locked ? "text-white" : "text-gold-main",
+            )}
+          >
+            <div className="text-lg font-semibold text-white">{name}</div>
+            <div className="flex items-center gap-2">
+              {locked ? (
+                <Icons.TierLocked className="size-3.5" />
+              ) : (
+                <Icons.TierUnlocked className="size-3.5" />
+              )}
+              <div className="text-sm">{locked ? "Locked" : "Unlocked"}</div>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 text-sm opacity-80">
+          <div className="font-normal text-[#7E88A3]">Wagered</div>
+          <div className="flex items-center gap-2">
+            <Icons.Coin className="size-4" />
+            <div className="text-sm text-white">{commafy(wagered)}</div>
+          </div>
+        </div>
+      </div>
+      <div className="flex h-4/6 w-full flex-col justify-center gap-4 text-sm">
+        <div
+          className={twMerge(
+            "flex items-center gap-2",
+            locked ? "text-white" : "text-[#58F67B]",
+          )}
+        >
+          <Icons.Checkbox className="size-3" />
+          <div className="text-sm text-[#7E88A3]">{commission} Commission</div>
+        </div>
+        <div
+          className={twMerge(
+            "flex items-center gap-2",
+            locked ? "text-white" : "text-[#58F67B]",
+          )}
+        >
+          <Icons.Checkbox className="size-3" />
+          <div className="text-sm text-[#7E88A3]">
+            {minimumReferrals} Minimum referrals to claim
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

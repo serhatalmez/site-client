@@ -31,6 +31,7 @@ import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
 import dice from "../assets/icons/dice.svg";
 import discord from "../assets/icons/discord.svg";
+import earn_cashout from "../assets/icons/earn_cashout.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
@@ -60,6 +61,7 @@ import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
+import share_code from "../assets/icons/share_code.svg";
 import sidebar from "../assets/icons/sidebar.svg";
 import roulette from "../assets/icons/spin.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
@@ -69,12 +71,15 @@ import support from "../assets/icons/support.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
+import tier_locked from "../assets/icons/tier_locked.svg";
+import tier_unlocked from "../assets/icons/tier_unlocked.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import twitter from "../assets/icons/twitter.svg";
 import two_factor from "../assets/icons/two_factor.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
+import user from "../assets/icons/user.svg";
 import user_safety from "../assets/icons/user-safety.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
@@ -89,11 +94,16 @@ const Icons = {
   Mines: mines,
   ChatGeneral: chat_general,
   Support: support,
+  ShareCode: share_code,
+  User: user,
+  EarnCashout: earn_cashout,
   Plays: plays,
   Verification: verification,
   UserSafety: user_safety,
   LowRisk: low_risk,
   MediumRisk: medium_risk,
+  TierLocked: tier_locked,
+  TierUnlocked: tier_unlocked,
   HighRisk: high_risk,
   CoinsDollar: coinsdollar,
   TwoFactor: two_factor,

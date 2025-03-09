@@ -18,6 +18,8 @@ import { getMyAffiliate } from "@/features/affiliates/domain";
 import { useAffiliatesStore } from "@/features/affiliates/store";
 import { useAppStore } from "@/features/app/store";
 
+import { TierCard } from "./tier-card";
+
 export const AffiliatesClient: React.FC = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
@@ -60,57 +62,77 @@ export const AffiliatesClient: React.FC = () => {
         ) : (
           <div className="flex size-full justify-center py-4">
             <div className="main-padding flex w-full flex-col gap-5">
-              <div className="mb-4 flex w-2/4 flex-col gap-4">
-                <div className="text-2xl font-bold text-white">
+              <div className="flex w-full flex-col gap-6 rounded border border-white/5 bg-affiliates-banner p-8">
+                <div className="text-xl font-semibold text-white">
                   Invite your friends and earn up to 30% on referrals!
                 </div>
-                <div className="text-white/50">
+                <div className="font-light text-white/50">
                   Gift your friends a 5% bonus on all their cash deposits and
                   earn with CSGOLD&apos;s Affiliate Program!
                 </div>
-                <Button className="w-fit px-4">Get Started</Button>
+                <Button className="w-fit px-4 font-semibold">
+                  Get Started
+                </Button>
               </div>
               <div className="flex w-full flex-col gap-4">
-                <div className="flex items-center gap-1 text-gold-main">
+                <div className="flex items-center gap-2 text-gold-main">
                   <div className="mt-0.5 flex size-5 items-center justify-center">
-                    <Icons.GetStarted />
+                    <Icons.GetStarted className="size-4" />
                   </div>
                   <div className="text-lg font-bold text-white">
                     Getting Started
                   </div>
                 </div>
-                <div className="flex items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
-                    <div className="text-gold-main">Step 1</div>
-                    <div className="font-bold text-white">
-                      Create An Account
+                <div className="flex h-fit items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
+                  <div className="flex h-full w-1/3 flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
+                        <Icons.User className="text-gold-main" />
+                      </div>
+                      <div className="text-lg font-semibold text-white">
+                        Create Account
+                      </div>
                     </div>
-                    <div className="text-white/50">
-                      Signing up at csgold.bet and create your unique referral
-                      code to start your journey.
-                    </div>
-                  </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
-                    <div className="text-gold-main">Step 2</div>
-                    <div className="font-bold text-white">Share Your Code</div>
-                    <div className="text-white/50">
-                      Encourage your friends to use your unique code, unlocking
-                      special bonuses for them. Easily track your progress in
-                      your affiliate dashboard
+                    <div className="text-sm font-light leading-relaxed text-white/50">
+                      Join the Csgold community by signing up at csgold.bet
+                      Access the Csgold Affiliate Dashboard and create your
+                      unique referral code to start your journey.
                     </div>
                   </div>
-                  <div className="flex w-1/3 flex-col gap-4 border border-gray-secondary bg-dark-secondary p-6 max-md:w-full">
-                    <div className="text-gold-main">Step 2</div>
-                    <div className="font-bold text-white">Earn & Cash Out </div>
-                    <div className="text-white/50">
-                      Profit from each friend&apos;s play&apos;s under your code
-                      and withdraw at any time.
+                  <div className="flex h-full w-1/3 flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
+                        <Icons.ShareCode className="text-gold-main" />
+                      </div>
+                      <div className="text-lg font-semibold text-white">
+                        Share Your Code
+                      </div>
+                    </div>
+                    <div className="text-sm font-light leading-relaxed text-white/50">
+                      Join the Csgold community by signing up at csgold.bet
+                      Access the Csgold Affiliate Dashboard and create your
+                      unique referral code to start your journey.
+                    </div>
+                  </div>
+                  <div className="flex h-full w-1/3 flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
+                        <Icons.EarnCashout className="text-gold-main" />
+                      </div>
+                      <div className="text-lg font-semibold text-white">
+                        Earn & Cashout
+                      </div>
+                    </div>
+                    <div className="text-sm font-light leading-relaxed text-white/50">
+                      Profit from each friends wager under your code. Earn up to
+                      15% of bet value placed by your referrals and withdraw at
+                      any time.
                     </div>
                   </div>
                 </div>
               </div>
               <div className="flex w-full flex-col gap-5">
-                <div className="flex items-center gap-1 text-gold-main">
+                <div className="flex items-center gap-2 text-gold-main">
                   <div className="mt-0.5 flex size-5 items-center justify-center">
                     <Icons.AffiliateRewards />
                   </div>
@@ -120,51 +142,7 @@ export const AffiliatesClient: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-3 gap-5 max-md:grid-cols-2 max-sm:grid-cols-1">
                   {TierList.map((tier, i) => (
-                    <div
-                      key={i}
-                      className={twMerge(
-                        "flex flex-col items-center justify-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary px-5 py-5 text-white",
-                      )}
-                    >
-                      <div className="flex h-3/6 w-full flex-col gap-6">
-                        <div className="flex items-center gap-4">
-                          <div>
-                            <Image
-                              src={tier.icon}
-                              alt="tier"
-                              width={54}
-                              height={54}
-                            />
-                          </div>
-                          <div className="flex flex-col justify-center">
-                            <div className="text-lg text-white">
-                              {tier.name}
-                            </div>
-                            <div className="text-sm text-white/50">Locked</div>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <div className="flex items-center gap-0.5">
-                            <Icons.Coin />
-                            <div className="text-sm">{tier.wagered}</div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex h-4/6 w-full flex-col justify-center gap-4 py-2">
-                        <div className="flex items-center gap-1 text-gold-main">
-                          <Icons.Checkbox />
-                          <div className="text-sm text-white">
-                            {tier.commission} Commission
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1 text-gold-main">
-                          <Icons.Checkbox />
-                          <div className="text-sm text-white">
-                            {tier.minimumReferrals} Minimum Referrals
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    <TierCard key={i} tier={tier} locked={false} />
                   ))}
                 </div>
               </div>
