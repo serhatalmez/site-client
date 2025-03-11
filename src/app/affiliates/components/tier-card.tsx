@@ -18,13 +18,28 @@ export const TierCard: React.FC<TierCardProps> = ({
   return (
     <div
       className={twMerge(
-        "flex flex-col items-center justify-center gap-8 rounded-md border border-gray-secondary bg-dark-secondary px-8 py-6 text-white",
+        "flex flex-col items-center justify-center overflow-hidden gap-8 rounded-md border border-gray-secondary bg-dark-secondary px-8 py-6 text-white",
       )}
       style={{
         background: `linear-gradient(180deg, ${gradientColor} 0%, #181A22 73.96%)`,
       }}
     >
-      <div className="flex h-3/6 w-full flex-col gap-6">
+      <div className="relative flex h-3/6 w-full flex-col gap-6">
+        <div className="absolute -top-4 right-0 size-32 -translate-x-4 -translate-y-1/2 rotate-[15deg] opacity-30 blur-sm">
+          <div className="flex size-full items-end justify-center">
+            <Image src={icon} alt="tier" width={133} height={121} />
+          </div>
+        </div>
+        <div className="absolute right-0 top-12 size-8 -translate-x-20 -translate-y-1/2 rotate-[210deg] opacity-15">
+          <div className="flex size-full items-end justify-center">
+            <Image src={icon} alt="tier" width={37} height={34} />
+          </div>
+        </div>
+        <div className="absolute right-0 top-12 size-16 -translate-y-1/2 translate-x-4 rotate-[160deg] opacity-5">
+          <div className="flex size-full items-end justify-center">
+            <Image src={icon} alt="tier" width={60} height={55} />
+          </div>
+        </div>
         <div className="flex  items-center gap-4">
           <div className="flex size-14 items-end justify-center">
             <Image src={icon} alt="tier" width={56} height={50} />

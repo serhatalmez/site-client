@@ -62,7 +62,40 @@ export const AffiliatesClient: React.FC = () => {
         ) : (
           <div className="flex size-full justify-center py-4">
             <div className="main-padding flex w-full flex-col gap-5">
-              <div className="flex w-full flex-col gap-6 rounded border border-white/5 bg-affiliates-banner p-8">
+              <div className="relative flex w-full flex-col gap-6 rounded border border-white/5 bg-affiliates-banner p-8">
+                <div className="absolute left-0 top-0 size-full overflow-hidden">
+                  <div>
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/affiliates/ak.svg"
+                      alt="Bloodsport"
+                      width={309}
+                      height={263}
+                      className="pointer-events-none absolute -top-16 right-36 z-50 -rotate-6"
+                    />
+                  </div>
+                </div>
+                <div className="absolute left-0 top-0 size-full">
+                  <div>
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/affiliates/lore.svg"
+                      alt="Lore"
+                      width={265}
+                      height={265}
+                      className="pointer-events-none absolute -right-20 -top-20 z-50 rotate-6"
+                    />
+                  </div>
+                </div>
+                <div className="absolute left-0 top-0 size-full overflow-hidden">
+                  <div>
+                    <Image
+                      src="https://cdn.csgold.bet/assets/v2/affiliates/glock.svg"
+                      alt="Glock"
+                      width={265}
+                      height={265}
+                      className="pointer-events-none absolute right-4 top-10 z-50 rotate-6"
+                    />
+                  </div>
+                </div>
                 <div className="text-xl font-semibold text-white">
                   Invite your friends and earn up to 30% on referrals!
                 </div>
