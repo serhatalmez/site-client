@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   Carousel,
@@ -15,6 +16,7 @@ import { Divider } from "@/components/ui/divider";
 import { Icons } from "@/constants/icons";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
+import { useAppStore } from "@/features/app/store";
 import {
   getCreatorLeaderboard,
   getLeaderboard,
@@ -94,10 +96,12 @@ const EmptyCard = () => {
 };
 
 const CreatorLeaderboard = () => {
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const [perticipants, setPerticipants] = useState<IParticipant[]>([]);
   const [haveUsedCode, setHaveUsedCode] = useState(false);
   const [currentTab, setCurrentTab] = useState("creator");
   const getUsedCode = async () => {
+    if (!me) return;
     await getUsedAffiliateCode().then((res) => {
       if (res.data) {
         getData();
