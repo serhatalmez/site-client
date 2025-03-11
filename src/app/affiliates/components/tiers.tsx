@@ -1,9 +1,6 @@
-import Image from "next/image";
-import { twMerge } from "tailwind-merge";
-
-import { Icons } from "@/constants/icons";
 import { useAffiliatesStore } from "@/features/affiliates/store";
-import { commafy } from "@/utils/commafy";
+
+import { TierCard } from "./tier-card";
 
 interface TierProps {
   name: string;
@@ -78,53 +75,11 @@ const Tiers = () => {
   return (
     <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
       {TierList.map((tier, i) => (
-        <div
+        <TierCard
           key={i}
-          className={twMerge(
-            "flex w-full flex-col items-center justify-center gap-2 rounded-md border border-gray-secondary bg-dark-secondary px-6 py-6 text-white/50",
-            affiliate?.level && i < affiliate?.level - 1 && "border-white/30",
-            affiliate?.level &&
-              i === affiliate?.level - 1 &&
-              "border-gold-main",
-          )}
-        >
-          <div className="flex w-full flex-col gap-6 border-b border-gray-b pb-2">
-            <div className="flex items-center gap-4">
-              <div>
-                <Image src={tier.icon} alt="tier" width={54} height={54} />
-              </div>
-              <div className="flex flex-col justify-center">
-                <div className="text-lg text-white">{tier.name}</div>
-                <div className="text-sm text-white">
-                  {affiliate?.level && i < affiliate?.level
-                    ? affiliate?.level === i + 1
-                      ? "Current"
-                      : "Unlocked"
-                    : "Locked"}
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center gap-1">
-              <div className="text-sm">Wagered:</div>
-              <div className="flex items-center gap-1">
-                <Icons.Coin />
-                <div className="text-sm">{commafy(tier.wagered)}</div>
-              </div>
-            </div>
-          </div>
-          <div className="flex w-full flex-col justify-center gap-4">
-            <div className="flex items-center gap-2">
-              <Icons.Checkbox />
-              <div className="text-sm">{tier.commission} Commission</div>
-            </div>
-            <div className="flex items-center gap-2">
-              <Icons.Checkbox />
-              <div className="text-sm">
-                {tier.minimumReferrals} Minimum Referrals
-              </div>
-            </div>
-          </div>
-        </div>
+          tier={tier}
+          locked={affiliate ? affiliate.level - 1 < i : true}
+        />
       ))}
     </div>
   );

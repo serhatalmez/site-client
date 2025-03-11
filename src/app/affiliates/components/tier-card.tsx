@@ -20,9 +20,13 @@ export const TierCard: React.FC<TierCardProps> = ({
       className={twMerge(
         "flex flex-col items-center justify-center overflow-hidden gap-8 rounded-md border border-gray-secondary bg-dark-secondary px-8 py-6 text-white",
       )}
-      style={{
-        background: `linear-gradient(180deg, ${gradientColor} 0%, #181A22 73.96%)`,
-      }}
+      style={
+        !locked
+          ? {
+              background: `linear-gradient(180deg, ${gradientColor} 0%, #181A22 73.96%)`,
+            }
+          : {}
+      }
     >
       <div className="relative flex h-3/6 w-full flex-col gap-6">
         <div className="absolute -top-4 right-0 size-32 -translate-x-4 -translate-y-1/2 rotate-[15deg] opacity-30 blur-sm">
@@ -47,7 +51,7 @@ export const TierCard: React.FC<TierCardProps> = ({
           <div
             className={twMerge(
               "flex flex-col justify-center gap-2",
-              locked ? "text-white" : "text-gold-main",
+              locked ? "text-[#5A6071]" : "text-gold-main",
             )}
           >
             <div className="text-lg font-semibold text-white">{name}</div>
@@ -73,7 +77,7 @@ export const TierCard: React.FC<TierCardProps> = ({
         <div
           className={twMerge(
             "flex items-center gap-2",
-            locked ? "text-white" : "text-[#58F67B]",
+            locked ? "text-[#5A6071]" : "text-[#58F67B]",
           )}
         >
           <Icons.Checkbox className="size-3" />
@@ -82,7 +86,7 @@ export const TierCard: React.FC<TierCardProps> = ({
         <div
           className={twMerge(
             "flex items-center gap-2",
-            locked ? "text-white" : "text-[#58F67B]",
+            locked ? "text-[#5A6071]" : "text-[#58F67B]",
           )}
         >
           <Icons.Checkbox className="size-3" />
