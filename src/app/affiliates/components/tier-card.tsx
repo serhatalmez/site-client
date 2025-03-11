@@ -44,13 +44,13 @@ export const TierCard: React.FC<TierCardProps> = ({
             <Image src={icon} alt="tier" width={60} height={55} />
           </div>
         </div>
-        <div className="flex  items-center gap-4">
+        <div className="flex gap-4">
           <div className="flex size-14 items-end justify-center">
             <Image src={icon} alt="tier" width={56} height={50} />
           </div>
           <div
             className={twMerge(
-              "flex flex-col justify-center gap-2",
+              "flex flex-col gap-0.5",
               locked ? "text-[#5A6071]" : "text-gold-main",
             )}
           >

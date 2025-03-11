@@ -96,10 +96,10 @@ export const AffiliatesClient: React.FC = () => {
                     />
                   </div>
                 </div>
-                <div className="text-xl font-semibold text-white">
+                <div className="z-[51] text-xl font-semibold text-white">
                   Invite your friends and earn up to 30% on referrals!
                 </div>
-                <div className="font-light text-white/50">
+                <div className="z-[51] font-light text-white/50">
                   Gift your friends a 5% bonus on all their cash deposits and
                   earn with CSGOLD&apos;s Affiliate Program!
                 </div>
