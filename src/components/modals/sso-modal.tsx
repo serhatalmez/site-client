@@ -37,8 +37,11 @@ const SSOModal: React.FC = () => {
   return (
     <Modal className="p-0" isOpen={isOpen} onClose={closeModal}>
       <div className="relative grid grid-cols-5 max-md:flex max-md:flex-col">
-        <div className="flex flex-col col-span-3 gap-3 p-8 max-md:order-2">
-          <div className="flex gap-2 [&_button]:w-full">
+        <div className="col-span-3 flex flex-col gap-3 p-8 max-md:order-2">
+          <h1 className="text-xl font-semibold">
+            {isLogin ? "Login" : "Register"}
+          </h1>
+          {/* <div className="flex gap-2 [&_button]:w-full">
             <Button
               variant={isLogin ? "default" : "secondary"}
               onClick={toggleMode}
@@ -51,7 +54,7 @@ const SSOModal: React.FC = () => {
             >
               Register
             </Button>
-          </div>
+          </div> */}
 
           {isLogin ? <Login /> : <Register />}
           <p className="text-xs text-foreground">
@@ -63,7 +66,7 @@ const SSOModal: React.FC = () => {
             </Link>
           </p>
           <Button className="w-full">{isLogin ? "Login" : "Register"}</Button>
-          <div className="flex items-center justify-center w-full h-px bg-foreground/20">
+          <div className="flex h-px w-full items-center justify-center bg-foreground/20">
             <span className="bg-gray-main px-4 text-[10px] text-foreground/20">
               OR
             </span>
@@ -84,12 +87,22 @@ const SSOModal: React.FC = () => {
               <FaSteam /> Steam
             </Button>
           </div>
+          <div
+            onClick={toggleMode}
+            className="mt-2 w-full cursor-pointer text-center text-gray-extra-light"
+          >
+            {isLogin ? "Don't have an account?" : "Already have an account?"}
+            <span className="text-white">
+              {" "}
+              {isLogin ? "Register" : "Login"}
+            </span>
+          </div>
         </div>
         <div className="col-span-2 overflow-hidden max-md:order-1 max-md:h-56">
           <Image
             src="/assets/v2/auth_banner.webp"
             alt="auth-banner"
-            className="object-cover object-top size-full"
+            className="size-full object-cover object-top"
             width={372}
             height={456}
           />

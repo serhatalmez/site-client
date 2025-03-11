@@ -1,0 +1,141 @@
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useState } from "react";
+
+import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
+import { Tabs } from "@/components/tabs";
+import { Icons } from "@/constants/icons";
+import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
+import { getUsedAffiliateCode } from "@/features/affiliates/domain";
+import {
+  getCreatorLeaderboard,
+  getLeaderboard,
+} from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import { commafy } from "@/utils/commafy";
+
+import ParticipantEntry from "./participiant-entry";
+
+export const CreatorLeaderboard = () => {
+  const [perticipants, setPerticipants] = useState<IParticipant[]>([]);
+  const [haveUsedCode, setHaveUsedCode] = useState(false);
+  const [currentTab, setCurrentTab] = useState("general");
+  const getUsedCode = async () => {
+    await getUsedAffiliateCode().then((res) => {
+      if (res.data) {
+        getData();
+        setHaveUsedCode(true);
+      }
+    });
+  };
+
+  const getData = async () => {
+    await getCreatorLeaderboard().then((res) => {
+      setPerticipants(res.data.users);
+    });
+  };
+
+  const { data: initialData } = useQuery({
+    queryKey: ["leaderboard"],
+    queryFn: getLeaderboard,
+  });
+
+  useEffect(() => {
+    if (initialData) {
+      useLeaderboardStore.setState({
+        leaderboard: initialData.data,
+        leaderboardEndDate: initialData.data.endDate,
+        loading: false,
+        isRaffle: false,
+      });
+    }
+  }, [initialData]);
+
+  useEffect(() => {
+    getUsedCode();
+  }, []);
+
+  const totalValue = useMemo(() => {
+    return perticipants.reduce(
+      (acc, item) => acc + parseInt(item.totalAmount.toString()),
+      0,
+    );
+  }, [perticipants]);
+
+  const { leaderboardEndDate } = useLeaderboardStore();
+
+  const switchTab = (index: number) => {
+    setCurrentTab(index === 1 ? "creator" : "general");
+  };
+
+  return (
+    <div className="mt-16 flex w-full flex-col gap-4">
+      <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
+        <div className="flex gap-2">
+          <Tabs
+            tabs={[
+              {
+                name: "Leaderboard",
+                icon: <Icons.Leaderboard />,
+                content: null,
+              },
+              {
+                name: "Creator Leaderboard",
+                icon: <Icons.GiftFilled />,
+                content: null,
+              },
+            ]}
+            currentIndex={currentTab === "creator" ? 1 : 0}
+            showContent={false}
+            onTabChange={switchTab}
+          />
+        </div>
+        <div className="flex h-9 items-center gap-2 max-md:gap-2">
+          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-xs font-bold text-gray-extra-light max-md:text-xs">
+            <span>Total Value</span>
+
+            <span className="flex items-center gap-2 text-gold-main">
+              <Icons.Coin className="size-5" />
+              {commafy(totalValue)}
+            </span>
+          </div>
+          <div className="flex h-9 items-center gap-2 rounded-md bg-gray-secondary px-4 py-2 text-xs font-bold text-white shadow-lb-entries">
+            <span className="flex items-center gap-1 text-gray-extra-light">
+              <Icons.ClockStopwatch className="size-4" />
+              <span>DAILY{leaderboardEndDate}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="w-full rounded-md bg-sidebar px-4">
+        <div className="grid grid-cols-4 justify-between p-4 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
+          <div className="text-left">Rank</div>
+          <div className="text-left">Creator</div>
+          <div className="text-balance">Total Points</div>
+          <div className="text-right">Prize</div>
+        </div>
+        {currentTab === "creator" && (
+          <div className="w-full min-w-full border-spacing-8">
+            {haveUsedCode &&
+              perticipants.length === 0 &&
+              perticipants.map((item, index) => (
+                <ParticipantEntry key={index} index={index} item={item} />
+              ))}
+
+            {!haveUsedCode && (
+              <div className="flex w-full items-center justify-center py-4 text-white">
+                <span>
+                  Use a creator code to support your favorite creator!
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+        {currentTab === "general" && (
+          <div className="flex flex-col gap-3 py-4">
+            <LeaderboardEntriesNormal size={10} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

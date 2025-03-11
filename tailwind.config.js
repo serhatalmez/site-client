@@ -9,10 +9,13 @@ module.exports = {
         "gold-main": "#FFC91A",
         "gold-light": "#FFD94A",
         "gold-light-1": "#F5BE39",
+        "light-blue": "#51A8FF",
         "dark-main": "#13141b",
         "dark-secondary": "#181A22",
         "gray-light": "#1D1E25",
         "gray-light-1": "#1E222E",
+        "gray-extra-light": "#5A6071",
+        "white-dark": "#CED1D8",
         foreground: "#838593",
         "dark-0a": "#0A0A0A",
         "gray-main": "#111218",
@@ -29,6 +32,7 @@ module.exports = {
         "payout-green": "#3cf3b1",
         "payout-gold": "#f6c45a",
         "success-toast": "#57f77a",
+        "light-green": "#51FF8B",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
         "secondary-100": "#B1B1B1",
@@ -240,7 +244,6 @@ module.exports = {
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
-        "game-cards": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
@@ -260,6 +263,9 @@ module.exports = {
       fontFamily: {
         "bebas-neue": "var(--font-bebas-neue)",
       },
+      screens: {
+        "xs": "430px"
+      }
     },
   },
   plugins: [

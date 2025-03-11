@@ -21,7 +21,7 @@ const GameCard = ({ game }: GameCardProps) => {
     <Link
       href={game.link}
       className={twMerge(
-        "relative flex max-h-[234px] w-44 cursor-pointer items-center justify-center  rounded  group-hover:animate-pulse hover:[&_div_span]:scale-110 max-md:max-h-52 max-md:max-w-40",
+        "relative flex w-full  cursor-pointer items-center justify-center  rounded  group-hover:animate-pulse hover:[&_div_span]:scale-110 ",
       )}
     >
       {/* <TiltCard color={game.color}> */}

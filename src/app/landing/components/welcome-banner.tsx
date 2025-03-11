@@ -3,20 +3,19 @@
 import { Gift } from "lucide-react";
 import Image from "next/image";
 import router from "next/router";
-import { FaSteam } from "react-icons/fa";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const WelcomeBanner = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const navigateTo = (url: string, newTab = true) => {
-    window.open(url, newTab ? "_blank" : "_self")?.focus();
-  };
+  const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const renderUserSection = () => {
     if (me) {
@@ -47,26 +46,17 @@ const WelcomeBanner = () => {
     }
 
     return (
-      <>
+      <div className="flex w-full items-center gap-3 max-md:justify-between">
         <div className="flex flex-col gap-1">
           <span className="font-bold text-white">Sign Up / Login</span>
           <span className="text-sm text-gold-main">
             & start farming rewards
           </span>
         </div>
-        <Button
-          size="md"
-          onClick={() =>
-            navigateTo(
-              `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-              false,
-            )
-          }
-        >
-          <FaSteam className="size-4" />
+        <Button size="md" onClick={() => ssoModal.openModal()}>
           Login
         </Button>
-      </>
+      </div>
     );
   };
 
@@ -88,16 +78,15 @@ const WelcomeBanner = () => {
       </div>
 
       {/* Content */}
-      <div className="z-20 grid h-32 w-full grid-cols-4 items-center px-8 max-md:h-auto max-md:grid-cols-1 max-md:gap-4 max-md:p-4">
+      <div className="z-20 grid h-32 w-full grid-cols-4 items-center px-8 max-md:h-auto max-md:grid-cols-1 max-md:gap-4 max-md:p-4 ">
         {/* User */}
         <div className="relative flex h-full items-center gap-4">
           {renderUserSection()}
         </div>
-
         {/* Level */}
         <div
           className={cn(
-            "flex w-full  flex-col items-center gap-2 text-white col-span-2 ",
+            "flex w-full  flex-col items-center gap-2 text-white md:col-span-2 ",
             !me && "grayscale-[100%] pointer-events-none blur-sm",
           )}
         >
@@ -138,16 +127,16 @@ const WelcomeBanner = () => {
           <Image
             src="https://cdn.csgold.bet/assets/v2/landing/agent-ct.webp"
             alt=""
-            width={256}
+            width={175}
             height={144}
-            className="absolute bottom-0 left-1/4 h-36 w-64 max-md:hidden"
+            className="absolute bottom-0 left-0 h-36 w-44 max-md:hidden"
             style={{
               maskImage: "linear-gradient(to bottom, black 90%, transparent)",
             }}
           />
           <Button
             variant="deposit"
-            className="min-md:max-w-32 felx items-center justify-center truncate max-md:w-full"
+            className="min-md:max-w-32 flex items-center justify-center truncate max-md:w-full"
             size="sm"
             onClick={() => router.push("/rewards")}
           >

@@ -375,10 +375,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() => {
-                        if (!me) {
-                          ssoModal.openModal();
-                          return toast.error("You must be logged in");
-                        }
+                        if (!me) return ssoModal.openModal();
                         vaultModal.openModal({ amount: "20" });
                         if (isMobile) setTabsState("sidebar", false);
                       }}
@@ -396,10 +393,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() => {
-                        if (!me) {
-                          ssoModal.openModal();
-                          return toast.error("You must be logged in");
-                        }
+                        if (!me) return ssoModal.openModal();
                         redeemAffiliateModal.openModal({ code: "" });
                         if (isMobile) setTabsState("sidebar", false);
                       }}
