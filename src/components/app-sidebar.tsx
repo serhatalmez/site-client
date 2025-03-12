@@ -153,7 +153,7 @@ export function AppSidebar() {
     if (me) {
       fetchTicketInfo.mutate();
     }
-  }, [me, fetchLeaderboard, fetchTicketInfo]);
+  }, [me]);
 
   const handleSidebarChange = (state: boolean) => {
     // console.log("sidebar state", tabsState, state);
