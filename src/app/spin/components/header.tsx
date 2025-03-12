@@ -84,8 +84,8 @@ const ColorCounter = memo(
 ColorCounter.displayName = "ColorCounter";
 
 const HistorySection = memo(
-  ({ history, isMobile }: { history: number[]; isMobile: boolean }) => {
-    const shownHistory = isMobile
+  ({ history, isTablet }: { history: number[]; isTablet: boolean }) => {
+    const shownHistory = isTablet
       ? [...history].reverse().slice(-5)
       : [...history].reverse();
 
@@ -124,9 +124,9 @@ const ColorCounters = memo(
 ColorCounters.displayName = "ColorCounters";
 
 const Header = () => {
-  const { isMobile } = useAppStore(
+  const { isTablet } = useAppStore(
     useShallow((state) => ({
-      isMobile: state.isMobile,
+      isTablet: state.isTablet,
     })),
   );
 
@@ -172,7 +172,7 @@ const Header = () => {
 
       <ColorCounters counts={counts} />
       <div className="flex w-full items-center justify-center">
-        <HistorySection history={history} isMobile={isMobile} />
+        <HistorySection history={history} isTablet={isTablet} />
       </div>
       <div className="absolute top-0 flex w-full justify-between">{Right}</div>
     </div>

@@ -32,9 +32,9 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
 }) => {
   const router = useRouter();
 
-  const { isMobile } = useAppStore(
+  const { isTablet } = useAppStore(
     useShallow((state) => ({
-      isMobile: state.isMobile,
+      isTablet: state.isTablet,
     })),
   );
 
@@ -69,7 +69,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="relative flex size-full flex-col items-center justify-center overflow-hidden md:h-[30rem] md:flex-row">
+    <div className="relative flex size-full items-center justify-center overflow-hidden md:h-[30rem] md:flex-row">
       {isEnded && (
         <motion.div
           className="absolute bottom-0 z-10 w-48 pb-4 md:pb-8"
@@ -91,7 +91,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           seat={i}
           type="BATTLE"
           drops={drops[user.seat]}
-          isVertical={!isMobile}
+          isVertical={true}
           className={getSpinnerClass()}
         />
       ))}

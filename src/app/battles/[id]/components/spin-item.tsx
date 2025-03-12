@@ -30,11 +30,11 @@ const WinningItemDisplay = memo(
   }) => (
     <motion.div
       id={`winning-item-${seat}`}
-      className="absolute z-40 flex w-full flex-col items-center justify-center font-bold text-white opacity-0"
+      className="absolute z-40 flex flex-col justify-start w-full h-12 font-bold text-white opacity-0 max-md:text-xs"
       initial={{ y: 0, opacity: 0 }}
       animate={{ y: 60, opacity: 1 }}
     >
-      <span className="mt-2 w-[200px] overflow-hidden truncate">
+      <span className="w-auto mt-2 overflow-hidden truncate max-md:mt-0 ">
         <ItemName
           spinItem
           name={item.name}
@@ -43,7 +43,7 @@ const WinningItemDisplay = memo(
         />
       </span>
       <span className="flex items-center justify-center gap-1 font-normal">
-        <Icons.Coin className="size-3.5" />
+        <Icons.Coin className="size-3.5 max-md:size-3" />
         <AnimatedNumber value={item.price} />
       </span>
     </motion.div>
@@ -55,15 +55,15 @@ WinningItemDisplay.displayName = "WinningItemDisplay";
 export const BackgroundVectors = memo(({ color }: { color: string }) => (
   <>
     <div
-      className="absolute z-[-1] size-[60px] rounded-full opacity-20 blur-3xl"
+      className="absolute z-[-1] size-[60px] rounded-full opacity-20 blur-3xl max-md:size-12 max-md:blur-md"
       style={{ backgroundColor: color }}
     />
     <Icons.CsgoldVector
-      className="mask-me-down absolute z-[-1] h-[140px] w-full opacity-60"
+      className="mask-me-down absolute z-[-1] h-[140px] w-full opacity-60 max-md:h-16"
       style={{ color }}
     />
     <Icons.CsgoldVector
-      className="absolute z-[-1] h-[140px] w-full opacity-30 blur-[5px]"
+      className="absolute z-[-1] h-[140px] w-full opacity-30 blur-[5px] max-md:h-14"
       style={{ color }}
     />
   </>
@@ -86,9 +86,10 @@ export const SpinItem = ({
   const imageClassName = useMemo(
     () =>
       twMerge(
-        "absolute z-[5] w-[130px] transition-all duration-300 ease-in-out",
+        "absolute z-[5] w-[130px] transition-all duration-300 ease-in-out max-md:w-[56px]",
         item.name !== "GOLD" && "z-10 w-[130px]",
-        highlightItem && "invert-(0.02) absolute z-10 rotate-4 !scale-[1.45]",
+        highlightItem &&
+          "invert-(0.02) absolute z-10 rotate-4 !scale-[1.45] max-md:!scale-[1.3]",
       ),
     [item.name, highlightItem],
   );
@@ -107,7 +108,9 @@ export const SpinItem = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 15 }}
       transition={{ duration: 0.1, ease: "easeInOut" }}
-      className={twMerge("relative flex items-center justify-center h-[150px]")}
+      className={twMerge(
+        "relative flex items-center justify-center h-[150px] max-md:!h-[56px]",
+      )}
     >
       {item.imageUrl && (
         <Image

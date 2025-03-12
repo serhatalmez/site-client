@@ -18,6 +18,7 @@ import type {
   ICaseSkin,
 } from "@/features/battles/types";
 import { SOUND_KEYS } from "@/features/sound/type";
+import { cn } from "@/lib/utils";
 
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
@@ -33,7 +34,9 @@ const CONSTANTS = {
   NUMBER_OF_ITEMS: 50,
   SOUND_THROTTLE: 60,
   INITAL_VERTICAL_POSITION: 3800,
+  MOBILE_INITIAL_VERTICAL_POSITION: 1479,
   INITAL_HORIZONTAL_POSITION: 3800,
+  MOBILE_INITIAL_HORIZONTAL_POSITION: 900,
 } as const;
 
 // Separate types into their own interfaces
@@ -71,12 +74,14 @@ const Spinner: React.FC<SpinnerProps> = ({
   onFinish,
 }) => {
   const spinnerRef = useRef<HTMLDivElement>(null);
+  const spinnerHolderRef = useRef<HTMLDivElement>(null);
 
-  const { playSound, me, serverInfo } = useAppStore(
+  const { playSound, me, serverInfo, isMobile } = useAppStore(
     useShallow((state) => ({
       playSound: state.playSound,
       me: state.me,
       serverInfo: state.serverInfo,
+      isMobile: state.isMobile,
     })),
   );
 
@@ -94,9 +99,9 @@ const Spinner: React.FC<SpinnerProps> = ({
     if (spinnerRef.current) {
       spinnerRef.current.style.transition = `transform 0ms`;
       if (isVertical) {
-        spinnerRef.current.style.transform = `translate3d(0, ${CONSTANTS.INITAL_VERTICAL_POSITION}px, 0)`;
+        spinnerRef.current.style.transform = `translate3d(0, ${isMobile ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION : CONSTANTS.INITAL_VERTICAL_POSITION}px, 0)`;
       } else {
-        spinnerRef.current.style.transform = `translate3d(${CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
+        spinnerRef.current.style.transform = `translate3d(${isMobile ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION : CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
       }
     }
   }, [isVertical]);
@@ -215,6 +220,7 @@ const Spinner: React.FC<SpinnerProps> = ({
     (newTile: number) => {
       if (newTile === 0) return;
 
+      // Make this choose middle item
       const activeTile = document.getElementById(
         `spinner-item-${seat}-${newTile - (1 + useVertical)}`,
       );
@@ -335,23 +341,24 @@ const Spinner: React.FC<SpinnerProps> = ({
       if (spinnerRef.current) {
         spinnerRef.current.style.transition = `transform 0ms`;
         spinnerRef.current.style.transform = isVertical
-          ? `translate3d(0, ${CONSTANTS.INITAL_VERTICAL_POSITION}px, 0)`
-          : `translate3d(${CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
+          ? `translate3d(0, ${isMobile ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION : CONSTANTS.INITAL_VERTICAL_POSITION}px, 0)`
+          : `translate3d(${isMobile ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION : CONSTANTS.INITAL_HORIZONTAL_POSITION}px, 0, 0)`;
       }
 
-      const ITEM_HEIGHT = 150;
+      const ITEM_HEIGHT = isMobile ? 56 : 150;
       const ITEM_WIDTH = 172;
       const ITEM_GAP = 12;
 
+      // ROLL SPINNER TO ENDING POSITION
       const transform =
         (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
           (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
-        (!isVertical ? 4325 : 3800);
+        (!isVertical ? (isMobile ? 6125 : 4325) : isMobile ? 1603 : 3800);
 
       const timeoutId = setTimeout(() => {
         if (spinnerRef.current) {
           // +- 60
-          const randomPositon = Math.random() * 150 - 75;
+          const randomPositon = Math.random() * (ITEM_HEIGHT - ITEM_HEIGHT / 2);
 
           // +- 300
           const randomTime = Math.random() * 600 - 300;
@@ -432,12 +439,18 @@ const Spinner: React.FC<SpinnerProps> = ({
   return (
     <div
       className={twMerge(
-        "relative grow-1 flex h-full items-center justify-center overflow-hidden max-md:h-48 w-full",
+        "relative grow-1 flex h-full items-center justify-center  max-md:h-48 w-full",
         className,
         isVertical ? "h-full w-full max-md:min-h-64" : "w-full h-80",
       )}
+      ref={spinnerHolderRef}
     >
-      <div className="mask-me relative top-0 flex size-full items-center">
+      <div
+        className={cn(
+          "relative top-0 flex items-center size-full overflow-hidden",
+          !isMobile && "mask-me",
+        )}
+      >
         {(user || isSolo) && !isEnded && currentCase && (
           <div
             className={twMerge(
@@ -474,7 +487,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 ))}
           </div>
         )}
-        <div className="from-bg-secondary to-bg-secondary absolute size-full bg-gradient-to-r via-transparent" />
+        {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-b via-transparent" /> */}
       </div>
 
       {isPreparing && !isSolo && (
