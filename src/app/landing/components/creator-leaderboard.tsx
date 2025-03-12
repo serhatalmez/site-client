@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
@@ -39,10 +39,11 @@ export const CreatorLeaderboard = () => {
   });
 
   useEffect(() => {
-    if (usedCodeData?.data) {
+    if (usedCodeData?.data && creatorData?.data) {
       setHaveUsedCode(true);
+      setPerticipants(creatorData.data.users);
     }
-  }, [usedCodeData]);
+  }, [usedCodeData, creatorData]);
 
   const { data: initialData } = useQuery({
     queryKey: ["leaderboard"],
@@ -56,18 +57,24 @@ export const CreatorLeaderboard = () => {
         leaderboardEndDate: initialData.data.endDate,
         loading: false,
         isRaffle: false,
+        totalPrize: initialData.data.prize,
       });
     }
   }, [initialData]);
 
-  const totalValue = useMemo(() => {
-    return perticipants.reduce(
-      (acc, item) => acc + parseInt(item.totalAmount.toString()),
-      0,
-    );
-  }, [perticipants]);
+  // const totalValue = useMemo(() => {
+  //   return perticipants.reduce(
+  //     (acc, item) => acc + parseInt(item.totalAmount.toString()),
+  //     0,
+  //   );
+  // }, [perticipants]);
 
-  const { leaderboardEndDate } = useLeaderboardStore();
+  const { leaderboardEndDate, totalPrize } = useLeaderboardStore(
+    useShallow((state) => ({
+      leaderboardEndDate: state.leaderboardEndDate,
+      totalPrize: state.totalPrize,
+    })),
+  );
 
   const switchTab = (index: number) => {
     setCurrentTab(index === 1 ? "creator" : "general");
@@ -105,7 +112,7 @@ export const CreatorLeaderboard = () => {
 
             <span className="flex items-center gap-2 text-gold-main max-md:gap-1">
               <Icons.Coin className="size-5 max-md:size-3" />
-              {commafy(totalValue)}
+              {commafy(totalPrize)}
             </span>
           </div>
 
