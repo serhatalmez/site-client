@@ -149,7 +149,7 @@ const Cashier = () => {
     return () => {
       setGiftcardsToggle(false);
     };
-  }, [me, fetchWager]);
+  }, [me]);
 
   useEffect(() => {
     if (wagered > 0 && wagerToWithdraw > 0) {

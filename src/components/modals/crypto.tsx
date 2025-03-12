@@ -74,7 +74,7 @@ const Crypto = () => {
   useEffect(() => {
     if (!selectedMethod) return;
     fetchCryptoAddress.mutate(selectedMethod.method);
-  }, [selectedMethod, fetchCryptoAddress]);
+  }, [selectedMethod]);
 
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setCoinAmount(parseFloat(e.target.value));
@@ -91,7 +91,7 @@ const Crypto = () => {
   useEffect(() => {
     if (!selectedMethod) return;
     getEstimatedFee.mutate({ key: selectedMethod.method.key });
-  }, [selectedMethod, getEstimatedFee]);
+  }, [selectedMethod]);
 
   const changeSelectedMethod = (network: string) => {
     const method = (data?.method as CryptoMethod).data.find(
