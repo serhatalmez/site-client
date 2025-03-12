@@ -74,7 +74,7 @@ const Overview = () => {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="grid w-full gap-4 sm:grid-cols-1 md:grid-cols-3">
-        <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded-md border border-gray-secondary bg-dark-secondary p-4 md:col-span-2 md:row-span-2 md:flex-row">
+        <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded-md border border-gray-secondary bg-dark-secondary p-4 md:col-span-2 md:row-span-2 2xl:flex-row">
           <div className="flex size-full flex-col justify-between gap-6">
             <div className="flex w-full items-center gap-4">
               <Image

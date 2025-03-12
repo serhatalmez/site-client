@@ -21,7 +21,9 @@ import { useAppStore } from "@/features/app/store";
 import { TierCard } from "./tier-card";
 
 export const AffiliatesClient: React.FC = () => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { me, isMobile } = useAppStore(
+    useShallow((state) => ({ me: state.me, isMobile: state.isMobile })),
+  );
 
   const { data: affiliate, isLoading } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.GET_MY_AFFILIATE],
@@ -68,9 +70,9 @@ export const AffiliatesClient: React.FC = () => {
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/affiliates/ak.svg"
                       alt="Bloodsport"
-                      width={309}
-                      height={263}
-                      className="pointer-events-none absolute -top-16 right-36 z-50 -rotate-6"
+                      width={isMobile ? 212 : 309}
+                      height={isMobile ? 212 : 263}
+                      className="pointer-events-none absolute right-[-90px] top-2 z-50 -rotate-2 lg:-top-16 lg:right-36 lg:-rotate-6"
                     />
                   </div>
                 </div>
@@ -79,20 +81,24 @@ export const AffiliatesClient: React.FC = () => {
                     <Image
                       src="https://cdn.csgold.bet/assets/v2/affiliates/lore.svg"
                       alt="Lore"
-                      width={265}
-                      height={265}
-                      className="pointer-events-none absolute -right-20 -top-20 z-50 rotate-6"
+                      width={isMobile ? 116 : 265}
+                      height={isMobile ? 116 : 265}
+                      className="pointer-events-none absolute -bottom-10 -left-12 z-50 rotate-180 lg:-right-20 lg:-top-20 lg:rotate-6"
                     />
                   </div>
                 </div>
                 <div className="absolute left-0 top-0 size-full overflow-hidden">
                   <div>
                     <Image
-                      src="https://cdn.csgold.bet/assets/v2/affiliates/glock.svg"
+                      src={
+                        isMobile
+                          ? "https://cdn.csgold.bet/assets/v2/affiliates/glock_flipped.svg"
+                          : "https://cdn.csgold.bet/assets/v2/affiliates/glock.svg"
+                      }
                       alt="Glock"
-                      width={265}
-                      height={265}
-                      className="pointer-events-none absolute right-4 top-10 z-50 rotate-6"
+                      width={isMobile ? 165 : 265}
+                      height={isMobile ? 165 : 265}
+                      className="pointer-events-none absolute -right-20 bottom-12 z-50 rotate-[-110deg] lg:right-4 lg:top-10 lg:rotate-6"
                     />
                   </div>
                 </div>
@@ -103,7 +109,7 @@ export const AffiliatesClient: React.FC = () => {
                   Gift your friends a 5% bonus on all their cash deposits and
                   earn with CSGOLD&apos;s Affiliate Program!
                 </div>
-                <Button className="w-fit px-4 font-semibold">
+                <Button className="w-full px-4 font-semibold md:w-fit">
                   Get Started
                 </Button>
               </div>
@@ -117,7 +123,7 @@ export const AffiliatesClient: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex h-fit items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-                  <div className="flex h-full w-1/3 flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6">
+                  <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
                     <div className="flex items-center gap-4">
                       <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
                         <Icons.User className="text-gold-main" />
@@ -132,7 +138,7 @@ export const AffiliatesClient: React.FC = () => {
                       unique referral code to start your journey.
                     </div>
                   </div>
-                  <div className="flex h-full w-1/3 flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6">
+                  <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
                     <div className="flex items-center gap-4">
                       <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
                         <Icons.ShareCode className="text-gold-main" />
@@ -147,7 +153,7 @@ export const AffiliatesClient: React.FC = () => {
                       unique referral code to start your journey.
                     </div>
                   </div>
-                  <div className="flex h-full w-1/3 flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6">
+                  <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
                     <div className="flex items-center gap-4">
                       <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
                         <Icons.EarnCashout className="text-gold-main" />
