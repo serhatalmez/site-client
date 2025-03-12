@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
 import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
@@ -7,6 +8,7 @@ import { Tabs } from "@/components/tabs";
 import { Icons } from "@/constants/icons";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
+import { useAppStore } from "@/features/app/store";
 import {
   getCreatorLeaderboard,
   getLeaderboard,
@@ -20,20 +22,27 @@ export const CreatorLeaderboard = () => {
   const [perticipants, setPerticipants] = useState<IParticipant[]>([]);
   const [haveUsedCode, setHaveUsedCode] = useState(false);
   const [currentTab, setCurrentTab] = useState("general");
-  const getUsedCode = async () => {
-    await getUsedAffiliateCode().then((res) => {
-      if (res.data) {
-        getData();
-        setHaveUsedCode(true);
-      }
-    });
-  };
 
-  const getData = async () => {
-    await getCreatorLeaderboard().then((res) => {
-      setPerticipants(res.data.users);
-    });
-  };
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+  const { data: usedCodeData } = useQuery({
+    queryKey: ["usedAffiliateCode"],
+    queryFn: getUsedAffiliateCode,
+  });
+
+  const { data: creatorData } = useQuery({
+    queryKey: ["creatorLeaderboard"],
+    queryFn: getCreatorLeaderboard,
+  });
+
+  useEffect(() => {
+    if (usedCodeData?.data) {
+      setHaveUsedCode(true);
+    }
+  }, [usedCodeData]);
 
   const { data: initialData } = useQuery({
     queryKey: ["leaderboard"],
@@ -50,10 +59,6 @@ export const CreatorLeaderboard = () => {
       });
     }
   }, [initialData]);
-
-  useEffect(() => {
-    getUsedCode();
-  }, []);
 
   const totalValue = useMemo(() => {
     return perticipants.reduce(
@@ -79,11 +84,15 @@ export const CreatorLeaderboard = () => {
                 icon: <Icons.Leaderboard />,
                 content: null,
               },
-              {
-                name: "Creator LB",
-                icon: <Icons.GiftFilled />,
-                content: null,
-              },
+              ...(me
+                ? [
+                    {
+                      name: "Creator LB",
+                      icon: <Icons.GiftFilled />,
+                      content: null,
+                    },
+                  ]
+                : []),
             ]}
             currentIndex={currentTab === "creator" ? 1 : 0}
             showContent={false}
@@ -91,20 +100,15 @@ export const CreatorLeaderboard = () => {
           />
         </div>
         <div className="flex h-9 items-center gap-2 max-md:gap-2">
-          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-xs font-bold text-gray-extra-light max-md:text-xs">
-            <span>Total Value</span>
+          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-xs font-bold text-gray-extra-light max-md:w-full max-md:gap-1 max-md:text-xs">
+            <span className="">Total Value</span>
 
-            <span className="flex items-center gap-2 text-gold-main">
-              <Icons.Coin className="size-5" />
+            <span className="flex items-center gap-2 text-gold-main max-md:gap-1">
+              <Icons.Coin className="size-5 max-md:size-3" />
               {commafy(totalValue)}
             </span>
           </div>
-          {/* <div className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-white rounded-md h-9 bg-gray-secondary shadow-lb-entries">
-            <span className="flex items-center gap-1 text-gray-extra-light">
-              <Icons.ClockStopwatch className="size-4" />
-              <span>{currentTab === "general" ? "WEEKLY" : "DAILY"}</span>
-            </span>
-          </div> */}
+
           <LeaderboardTimer
             duration={currentTab === "general" ? "WEEKLY" : "DAILY"}
             endDate={leaderboardEndDate}
@@ -129,7 +133,7 @@ export const CreatorLeaderboard = () => {
               ))}
 
             {!haveUsedCode && (
-              <div className="flex w-full items-center justify-center py-4 text-white">
+              <div className="flex w-full items-center justify-center py-4 text-gray-extra-light ">
                 <span>
                   Use a creator code to support your favorite creator!
                 </span>
