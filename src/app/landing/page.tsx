@@ -4,7 +4,6 @@ import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import {
   Carousel,
@@ -14,7 +13,6 @@ import {
   CarouselPrevious,
 } from "@/components/carousel";
 import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./components/creator-leaderboard";
@@ -116,11 +114,6 @@ const Label: React.FC<LabelProps> = ({ label, colors, icon }) => (
 
 const Landing = () => {
   const router = useRouter();
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
 
   return (
     <div className="main-padding flex w-full flex-col gap-8 max-md:w-full">
@@ -188,7 +181,7 @@ const Landing = () => {
           <CarouselNext />
         </Carousel>
       </div>
-      {me && <CreatorLeaderboard />}
+      <CreatorLeaderboard />
     </div>
   );
 };
