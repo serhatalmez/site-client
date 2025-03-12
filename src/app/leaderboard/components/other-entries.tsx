@@ -74,7 +74,7 @@ const LeaderboardEntryComponent = ({
 
   return (
     <LoadingWrapper loading={loading}>
-      <div className="grid h-12 w-full grid-cols-4 rounded-md bg-gray-secondary p-2 px-3 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02] lg:gap-3 lg:px-4 [&_div]:self-center">
+      <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-gray-secondary px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
         <div className="text-left text-sm text-gray-extra-light lg:w-6">
           {formatedRank()}
         </div>
@@ -100,7 +100,7 @@ const LeaderboardEntryComponent = ({
             }}
           />
         </div>
-        <div className="relative flex h-6 items-center justify-end rounded-lg px-2.5 ">
+        <div className="relative flex h-6 items-center justify-end rounded-lg">
           <div className="flex justify-end gap-2">
             <span className="text-right text-sm uppercase leading-tight text-white-dark ">
               {wagered >= 1_000_000

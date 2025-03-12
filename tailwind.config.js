@@ -250,6 +250,7 @@ module.exports = {
         "item-cards-horizontal": "repeat(auto-fill, minmax(9rem, 1fr))",
         "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "landing-grid": "0.4fr 1fr 0.4fr",
+        "leaderboard-grid": "0.5fr 1fr 1fr 1fr",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",

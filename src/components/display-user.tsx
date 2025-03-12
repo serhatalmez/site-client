@@ -82,7 +82,7 @@ const DisplayUser = ({
           >
             <span
               className={twMerge(
-                "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap",
+                "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold",
                 "min-w-[50px] max-w-[120px]",
                 onClick && "cursor-pointer",
               )}
