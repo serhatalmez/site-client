@@ -67,16 +67,16 @@ const Tabs = ({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col items-start gap-4">
       <div
         ref={containerRef}
-        className="relative flex w-full flex-wrap gap-2 overflow-hidden py-1"
+        className="relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-secondary p-1 pb-1.5"
       >
         {tabs.map((tab, index) => (
           <Button
             key={tab.name}
             className={twMerge(
-              "relative z-10 h-9 gap-1.5 px-6 transition-colors duration-100 ease-out",
+              "relative z-10 h-9 gap-1.5 px-6 transition-colors duration-100 ease-out flex-grow",
             )}
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? "default" : "ghost"}
@@ -87,7 +87,7 @@ const Tabs = ({
                 {tab.icon}
               </span>
             )}
-            <span>{tab.name}</span>
+            <span className="font-bold">{tab.name}</span>
           </Button>
         ))}
       </div>
