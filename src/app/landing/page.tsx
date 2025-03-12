@@ -187,11 +187,6 @@ const Landing = () => {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-        <div className="flex flex-wrap gap-2 overflow-x-auto overflow-y-hidden py-4">
-          <div className="flex h-[234px] w-[172px] max-w-[172px] items-center justify-center rounded-md border border-gray-secondary max-lg:hidden">
-            <Icons.CsgoldVector className="size-24 object-cover text-[#1E1F2A]" />
-          </div>
-        </div>
       </div>
       {me && <CreatorLeaderboard />}
     </div>
