@@ -23,7 +23,7 @@ const Overview = () => {
   const { affiliate } = useAffiliatesStore(useShallow((state) => state));
 
   const [setCode, setSetCode] = useState("");
-  const [selectedTab, setSelectedTab] = useState("all_time");
+
   useEffect(() => {
     setSetCode(affiliate?.code || "");
   }, [affiliate]);
@@ -48,33 +48,18 @@ const Overview = () => {
     });
   };
 
-  const getFormattedDate = (date: Date) => {
-    return date.toISOString().split("T")[0];
-  };
-
-  const setStart = (date: string) => {
-    useAffiliatesStore.setState({
-      start: date,
-    });
-  };
-
-  const setEnd = (date: string) => {
-    useAffiliatesStore.setState({
-      end: date,
-    });
-  };
-
   const handleCopy = () => {
     navigator.clipboard.writeText(
       `https://csgold.bet/r/${(setCode !== affiliate?.code && setCode) || affiliate?.code}`,
     );
+
     toast.success("Copied to clipboard!");
   };
 
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="grid w-full gap-4 sm:grid-cols-1 md:grid-cols-3">
-        <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded-md border border-gray-secondary bg-dark-secondary p-4 md:col-span-2 md:row-span-2 2xl:flex-row">
+        <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded border border-gray-secondary bg-dark-secondary p-6 md:col-span-2 md:row-span-2 md:flex-row">
           <div className="flex size-full flex-col justify-between gap-6">
             <div className="flex w-full items-center gap-4">
               <Image
@@ -93,7 +78,6 @@ const Overview = () => {
                     level={me.currentLevel.Level}
                     rank={me.currentLevel.Tier}
                     useRank
-                    className="text-white/50"
                   />
                 )}
               </div>
@@ -108,13 +92,13 @@ const Overview = () => {
                 />
               </div>
               {affiliate?.level && (
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-stretch gap-2">
                   {TierList.map((tier, i) => (
                     <div
                       key={i}
                       className={twMerge(
-                        "flex h-8 items-center justify-center gap-2 rounded px-1.5 md:px-3",
-                        i === affiliate.level - 1 && "pl-1",
+                        "flex items-center justify-center gap-1 rounded py-1 h-7 w-full",
+                        i === affiliate.level - 1 && "!min-w-24",
                       )}
                       style={{
                         backgroundColor: `${tier.color}33`,
@@ -124,7 +108,7 @@ const Overview = () => {
                       <Image
                         src={tier.icon}
                         alt="tier"
-                        width={24}
+                        width={20}
                         height={24}
                         className="pt-0.5"
                       />
@@ -146,7 +130,7 @@ const Overview = () => {
           </div>
           <div className="flex size-full flex-col justify-between gap-6">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex h-11 w-full items-center gap-4 rounded bg-dark-main p-4">
+              <div className="flex h-10 w-full items-center gap-4 rounded bg-dark-main p-4">
                 <div className="hidden text-xs text-affiliates-tc md:block md:text-sm">
                   Your code
                 </div>
@@ -163,7 +147,7 @@ const Overview = () => {
               </div>
               <Button
                 variant={"secondary"}
-                className="h-full !w-[80px] min-w-[80px] px-4"
+                className="h-full !w-[100px] min-w-[100px] px-4"
                 onClick={() => changeAffiliateCode(setCode)}
               >
                 <span className="hidden md:block">Set Code</span>
@@ -171,14 +155,14 @@ const Overview = () => {
               </Button>
             </div>
             <div className="flex items-center justify-between gap-3">
-              <div className="flex size-full h-11 items-center gap-4 rounded bg-dark-main p-4">
+              <div className="flex size-full h-10 items-center gap-4 rounded bg-dark-main p-4">
                 <div className="text-xs text-affiliates-tc md:text-sm">
                   https://<span className="text-white">csgold.bet/r/</span>
                   <span className="text-gold-main">{affiliate?.code}</span>
                 </div>
               </div>
               <Button
-                className="h-full !w-[80px] min-w-[80px] px-4"
+                className="h-full !w-[100px] min-w-[100px] px-4"
                 onClick={handleCopy}
               >
                 <div className="flex items-center gap-2">
@@ -189,14 +173,14 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full items-center justify-between rounded-md border border-gray-secondary bg-dark-secondary p-4">
+        <div className="col-span-1 row-span-1 flex w-full items-center justify-between rounded border border-gray-secondary bg-dark-secondary p-4">
           <div className="text-xs text-affiliates-tc">TOTAL EARNINGS</div>
           <div className="flex items-center gap-1">
             <Icons.Coin className="size-3 text-gold-main" />
             <div className="text-sm text-white">{affiliate?.totalEarnings}</div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full items-center justify-between gap-4 rounded-md border border-[#58F67B]/10 bg-[#58F67B]/5 p-4">
+        <div className="col-span-1 row-span-1 flex w-full items-center justify-between gap-4 rounded border border-[#58F67B]/10 bg-[#58F67B]/5 p-4">
           <div className="flex flex-col justify-between gap-3">
             <div className="text-xs text-[#58F67B]">CLAIMABLE EARNINGS</div>
             <div className="flex items-center gap-1">
@@ -216,7 +200,7 @@ const Overview = () => {
             </Button>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full gap-6 rounded-md border border-gray-secondary bg-dark-secondary p-4 px-6">
+        <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-gray-secondary bg-dark-secondary p-4 px-6">
           <div className="flex items-center justify-center">
             <Icons.Link className="size-6 text-gold-main" />
           </div>
@@ -227,7 +211,7 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full gap-6 rounded-md border border-gray-secondary bg-dark-secondary p-4 px-6">
+        <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-gray-secondary bg-dark-secondary p-4 px-6">
           <div className="flex items-center justify-center">
             <Icons.Wagered className="size-6 text-gold-main" />
           </div>
@@ -241,7 +225,7 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full gap-6 rounded-md border border-gray-secondary bg-dark-secondary p-4 px-6">
+        <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-gray-secondary bg-dark-secondary p-4 px-6">
           <div className="flex items-center justify-center">
             <Icons.Deposit className="size-6 text-gold-main" />
           </div>
@@ -255,7 +239,7 @@ const Overview = () => {
             </div>
           </div>
         </div>
-        <div className="col-span-1 row-span-1 flex w-full flex-col items-center justify-between gap-3 rounded-md border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1 md:flex-row">
+        <div className="col-span-1 row-span-1 flex w-full flex-col items-center justify-between gap-3 rounded border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1 md:flex-row">
           <div className="flex items-center gap-6">
             <div className="flex items-center justify-center">
               <Icons.AffiliateBanners className="size-8 text-gold-main" />
