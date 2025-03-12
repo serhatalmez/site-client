@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 
+import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
 import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
 import { Tabs } from "@/components/tabs";
 import { Icons } from "@/constants/icons";
@@ -70,7 +71,7 @@ export const CreatorLeaderboard = () => {
   return (
     <div className="mt-16 flex w-full flex-col gap-4">
       <div className="flex w-full items-center justify-between gap-4 max-md:flex-wrap">
-        <div className="flex gap-2">
+        <div className="[&_div]justify-between flex gap-2 [&_div]:flex-nowrap">
           <Tabs
             tabs={[
               {
@@ -79,7 +80,7 @@ export const CreatorLeaderboard = () => {
                 content: null,
               },
               {
-                name: "Creator Leaderboard",
+                name: "Creator LB",
                 icon: <Icons.GiftFilled />,
                 content: null,
               },
@@ -98,19 +99,25 @@ export const CreatorLeaderboard = () => {
               {commafy(totalValue)}
             </span>
           </div>
-          <div className="flex h-9 items-center gap-2 rounded-md bg-gray-secondary px-4 py-2 text-xs font-bold text-white shadow-lb-entries">
+          {/* <div className="flex items-center gap-2 px-4 py-2 text-xs font-bold text-white rounded-md h-9 bg-gray-secondary shadow-lb-entries">
             <span className="flex items-center gap-1 text-gray-extra-light">
               <Icons.ClockStopwatch className="size-4" />
-              <span>DAILY{leaderboardEndDate}</span>
+              <span>{currentTab === "general" ? "WEEKLY" : "DAILY"}</span>
             </span>
-          </div>
+          </div> */}
+          <LeaderboardTimer
+            duration={currentTab === "general" ? "WEEKLY" : "DAILY"}
+            endDate={leaderboardEndDate}
+          />
         </div>
       </div>
-      <div className="w-full rounded-md bg-sidebar px-4">
-        <div className="grid grid-cols-4 justify-between p-4 text-xs font-medium uppercase tracking-wider text-gray-500 max-md:px-2">
+      <div className="w-full flex-col rounded-md bg-sidebar py-3">
+        <div className="grid grid-cols-leaderboard-grid justify-between px-4 pb-3 text-xs font-medium uppercase tracking-wider text-gray-500">
           <div className="text-left">Rank</div>
-          <div className="text-left">Creator</div>
-          <div className="text-balance">Total Points</div>
+          <div className="text-left">
+            {currentTab === "general" ? "User" : "Creator"}
+          </div>
+          <div className="text-end">Points</div>
           <div className="text-right">Prize</div>
         </div>
         {currentTab === "creator" && (
@@ -131,7 +138,7 @@ export const CreatorLeaderboard = () => {
           </div>
         )}
         {currentTab === "general" && (
-          <div className="flex flex-col gap-3 py-4">
+          <div className="flex flex-col gap-3 md:px-3">
             <LeaderboardEntriesNormal size={10} />
           </div>
         )}
