@@ -20,6 +20,7 @@ import { getPriceColorKey } from "@/utils/price-to-color";
 import { BattleHeader } from "./battle-header";
 import Drops from "./drops";
 import { Game } from "./game";
+import { GameTie } from "./game-tie";
 
 interface BattleProps {
   id: string;
@@ -137,7 +138,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       duration: number;
     }) => {
       if (!battle) return;
-
       if (roundData.id !== id) return;
 
       const newBattle = {
@@ -207,6 +207,14 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return columns[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
   }, [battle?.playerMode]);
 
+  const getTieBreakerUsers = useCallback(() => {
+    const tieUsers = battle?.users.filter((user) =>
+      battle.tieTeamsIndexes.includes(user.team),
+    );
+
+    return tieUsers || [];
+  }, [battle]);
+
   if (!battle) return null;
   if (!filledDrops) return null;
 
@@ -223,7 +231,13 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
           totalRounds={totalRounds}
         />
       </div>
-
+      {battle.isTie && (
+        <GameTie
+          users={getTieBreakerUsers()}
+          winners={battle.winners.winningTeamUsers}
+          seed={battle.id + battle.publicSeed}
+        />
+      )}
       <Game drops={filledDrops || []} battle={battle} />
 
       <div className={twMerge("grid w-full gap-4", getGridColumns())}>
