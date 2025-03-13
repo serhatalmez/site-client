@@ -37,18 +37,18 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     <div className="absolute z-20 flex items-center justify-center">
       <div
         className={twMerge(
-          "absolute size-32 rounded-full blur-2xl",
+          "absolute size-32 rounded-full blur-2xl max-md:size-18",
           user.displayName ? "bg-green-500/30" : "bg-gold-main/30",
         )}
       />
 
       {user?.displayName ? (
         <div className="flex items-center gap-2 text-green-500">
-          <p className="text-lg">Ready</p>
+          <p className="text-lg max-md:text-xs">Ready</p>
           <CheckCircle className="size-4" />
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-4">
+        <div className="flex flex-col items-center justify-center gap-4 max-md:gap-1">
           <Button
             onClick={() => {
               if (!id) return;
@@ -59,7 +59,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
                 joinBattleMutaton.mutate({ id, seat: user.seat });
               }
             }}
-            className="w-32"
+            className="w-32 max-md:max-h-6 max-md:max-w-16 max-md:text-xs"
             size="sm"
             loading={loading}
           >
@@ -67,8 +67,8 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           </Button>
 
           {isSelf && (
-            <span className="flex items-center justify-center gap-2 text-lg text-white">
-              <Icons.Coin className="size-5" />
+            <span className="flex items-center justify-center gap-2 text-lg text-white max-md:gap-1 max-md:text-xs">
+              <Icons.Coin className="size-5 max-md:size-3" />
               <span>{commafy(joinPrice)}</span>
             </span>
           )}

@@ -6,7 +6,7 @@ import React from "react";
 import type { LevelTier } from "@/constants/level";
 
 const levelAreaVariants = cva(
-  "flex items-center justify-center gap-2 rounded font-bold",
+  "flex items-center justify-center rounded font-bold",
   {
     variants: {
       variant: {
@@ -23,8 +23,8 @@ const levelAreaVariants = cva(
         bot: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
       },
       size: {
-        default: "px-2 py-1 text-xs",
-        sm: "px-1.5 text-[11px]",
+        default: "gap-1.5 px-2 py-0.5 text-sm ",
+        sm: "gap-1 px-1.5 text-xs",
         sidebar: "text-md !size-10",
       },
     },
@@ -68,7 +68,7 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
             src={`https://cdn.csgold.bet/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
             alt={rank}
             width={size === "sm" ? 10 : 13}
-            height={size === "sm" ? 8 : 16}
+            height={size === "sm" ? 12 : 16}
           />
         )}
         {!isStaff ? (

@@ -68,7 +68,9 @@ const PlinkoContextProvider = ({ children }: { children: React.ReactNode }) => {
       }
     };
 
-    fetchAndSet();
+    if (me) {
+      fetchAndSet();
+    }
   }, []);
 
   const updateUserHistory = (multiplier: number) => {

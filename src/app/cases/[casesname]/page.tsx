@@ -11,6 +11,7 @@ import {
   openSoloCaseDomain,
 } from "@/features/battles/domain";
 import type { ICaseSkin } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
@@ -148,18 +149,22 @@ const CasePage = () => {
                   handleOpenDemoCase={handleOpenDemoCase}
                 />
               )}
-              <div className="relative flex w-full gap-2 rounded border-gray-secondary bg-dark-secondary">
+              <div className="relative z-10 flex w-full gap-2 rounded border-gray-secondary bg-dark-secondary">
                 {caseAmount > 1 ? (
-                  <div className="absolute flex size-full items-center justify-between overflow-visible px-4">
+                  <div
+                    className={cn(
+                      "absolute flex items-center justify-between overflow-visible size-full md:px-4",
+                    )}
+                  >
                     <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
+                      className="size-4 rounded-md bg-white drop-shadow-lg max-md:-ml-3.5"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(90deg)",
                       }}
                     ></div>
                     <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
+                      className="size-4 rounded-md bg-white drop-shadow-lg max-md:-mr-3.5"
                       style={{
                         clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                         transform: "rotate(270deg)",

@@ -4,12 +4,14 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
+import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import type { SkinsbackGame } from "@/features/skinsback/types";
@@ -60,7 +62,7 @@ const Cashier = () => {
   } = useSkinsbackContext();
 
   const [cryptoMethods, setCryptoMethods] = useState<CryptoMethod[]>([]);
-
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { data: walletMethods } = useQuery({
     queryKey: ["GET_METHODS"],
     queryFn: getMethods,
@@ -140,14 +142,14 @@ const Cashier = () => {
   });
 
   useEffect(() => {
-    fetchWager.mutate();
-    if (cashierModal.data?.type === "WITHDRAW") {
+    if (me) {
+      fetchWager.mutate();
     }
 
     return () => {
       setGiftcardsToggle(false);
     };
-  }, []);
+  }, [me]);
 
   useEffect(() => {
     if (wagered > 0 && wagerToWithdraw > 0) {
