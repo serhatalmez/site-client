@@ -22,14 +22,14 @@ export const GameEndState = ({
 
   return (
     <motion.div
-      className="absolute z-10 flex size-full flex-col items-center justify-center gap-2"
+      className="absolute z-10 flex flex-col items-center justify-center gap-2 size-full max-md:text-xs"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
     >
       <motion.div
         className={twMerge(
-          "absolute size-24 rounded-full blur-3xl",
+          "absolute size-24 rounded-full blur-3xl max-md:size-16 max-md:blur-2xl",
           hasWon ? "bg-green-500/30" : "bg-red-500/30",
         )}
         initial={{ opacity: 0 }}
@@ -42,7 +42,7 @@ export const GameEndState = ({
 
       <span
         className={twMerge(
-          "flex items-center gap-1.5 text-xl",
+          "flex items-center gap-1.5 text-xl max-md:text-xs",
           hasWon ? "text-green-500" : "text-red-500",
         )}
       >

@@ -21,10 +21,10 @@ import { colorToClassName, numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 const BetContainer = () => {
-  const { me, isMobile } = useAppStore(
+  const { me, isTablet } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      isMobile: state.isMobile,
+      isTablet: state.isTablet,
     })),
   );
 
@@ -194,7 +194,7 @@ const BetContainer = () => {
                 </div>
               </Button>
 
-              {!isMobile && (
+              {!isTablet && (
                 <div
                   className="mt-4 w-full rounded-md border border-gray-secondary bg-gray-main p-3"
                   key={`bets-container-${lowerColor}`}
@@ -252,7 +252,7 @@ const BetContainer = () => {
       </div>
 
       {/* MOBILE SECTION */}
-      {isMobile &&
+      {isTablet &&
         Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
 

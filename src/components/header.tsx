@@ -37,9 +37,10 @@ const Header = () => {
   const kycModal = useModal(EModalType.KYC_INFO);
   const cashierModal = useModal(EModalType.CASHIER);
 
-  const { me, isMobile, tabsState, setTabsState } = useAppStore(
+  const { me, isTablet, tabsState, setTabsState } = useAppStore(
     useShallow((state) => ({
       me: state.me,
+      isTablet: state.isTablet,
       isMobile: state.isMobile,
       tabsState: state.tabsState,
       setTabsState: state.setTabsState,
@@ -59,10 +60,18 @@ const Header = () => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 1280) {
+        useAppStore.setState({ isTablet: true });
+      } else {
+        useAppStore.setState({ isTablet: false });
+      }
+      if (window.innerWidth < 768) {
         useAppStore.setState({ isMobile: true });
       } else {
         useAppStore.setState({ isMobile: false });
       }
+
+      // if (window.innerWidth < 768) {
+      //   useAppStore.setState({ isTablet: true });
     };
 
     handleResize();
@@ -144,7 +153,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-3 whitespace-nowrap rounded-sm p-2">
+            <div className="absolute flex justify-center gap-3 p-2 scale-90 -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -175,7 +184,7 @@ const Header = () => {
                   </span>
                 </div>
 
-                <div className="flex size-5 items-center justify-center rounded bg-deposit-green text-black">
+                <div className="flex items-center justify-center text-black rounded size-5 bg-deposit-green">
                   <PlusIcon />
                 </div>
               </Button>
@@ -234,11 +243,11 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="hidden size-full flex-col items-center justify-between xl:flex">
-          <div className="flex size-full items-center justify-between">
+        <div className="flex-col items-center justify-between hidden size-full xl:flex">
+          <div className="flex items-center justify-between size-full">
             <LogoArea />
             {me && (
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3">
+              <div className="absolute flex items-center gap-3 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
                 <Button
                   className={twMerge(
                     me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -262,7 +271,7 @@ const Header = () => {
                     </span>
                   </div>
 
-                  <div className="flex size-5 items-center justify-center rounded bg-deposit-green text-black">
+                  <div className="flex items-center justify-center text-black rounded size-5 bg-deposit-green">
                     <PlusIcon />
                   </div>
                 </Button>
@@ -305,9 +314,9 @@ const Header = () => {
                           : ""}
                       </div>
                     )}
-                    {!isMobile && <NotificationCenter />}
+                    {!isTablet && <NotificationCenter />}
                   </div>
-                  <div className="flex w-full items-center justify-between">
+                  <div className="flex items-center justify-between w-full">
                     <Button
                       variant={"ghost"}
                       size="sm-icon"
@@ -345,7 +354,7 @@ const Header = () => {
           </div>
         </div>
       </header>
-      {isMobile && <NotificationCenter />}
+      {isTablet && <NotificationCenter />}
       <Cashier />
       <Crypto />
     </>

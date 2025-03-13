@@ -18,8 +18,8 @@ export default function HeaderHistoryTile({
   index: number;
   active: boolean;
 }) {
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
+  const { isTablet } = useAppStore(
+    useShallow((state) => ({ isTablet: state.isTablet })),
   );
 
   const rollToColor = (roll: number): string => {
@@ -42,8 +42,8 @@ export default function HeaderHistoryTile({
       )}
     >
       <Image
-        width={isMobile ? 10 : 16}
-        height={isMobile ? 10 : 16}
+        width={isTablet ? 10 : 16}
+        height={isTablet ? 10 : 16}
         className="inner-image-roulette"
         src={
           settings.eventMode === "xmas"

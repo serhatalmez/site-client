@@ -47,8 +47,8 @@ const Market = () => {
     setGame,
     game,
   } = useSkinsbackContext();
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
+  const { isTablet } = useAppStore(
+    useShallow((state) => ({ isTablet: state.isTablet })),
   );
   const [nameFilter, setNameFilter] = useState("");
   const debouncedSearchTerm = useDebounce(nameFilter, 300);
@@ -141,7 +141,7 @@ const Market = () => {
 
   return (
     <div className="relative box-border flex  w-full flex-col">
-      {isMobile && (
+      {isTablet && (
         <div className="block">
           <div
             className="fixed bottom-[10vh] right-0 z-[99999] flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-main p-[10px] text-white"

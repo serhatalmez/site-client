@@ -113,14 +113,14 @@ export const ItemName: React.FC<ItemNameProps> = ({
   return (
     <div
       className={twMerge(
-        "flex space-y-1",
+        "flex space-y-1 items-center",
         breakLine ? "flex-col" : "flex-row",
-        spinItem && "flex-col-reverse items-center justify-center",
+        spinItem && "flex-col-reverse justify-center",
         className,
       )}
     >
       {displayWearContainer && components.wear && (
-        <span className="max-w-48 truncate text-xs leading-none">
+        <span className="text-xs leading-none truncate max-w-48">
           {components.wear && (
             <span
               className={twMerge(
@@ -150,7 +150,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       >
         <span
           className={twMerge(
-            "h-full truncate font-medium  text-white max-w-48",
+            " text-balance max-md:max-w-16 font-medium  text-center text-white max-w-48 max-md:text-xs ",
           )}
         >
           {components.skinName}
