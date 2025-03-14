@@ -91,7 +91,7 @@ export const CreatorLeaderboard = () => {
                 icon: <Icons.Leaderboard />,
                 content: null,
               },
-              ...(me
+              ...(me && haveUsedCode
                 ? [
                     {
                       name: "Creator LB",
