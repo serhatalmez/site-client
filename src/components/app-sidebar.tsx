@@ -48,6 +48,7 @@ import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
+import { SSOModal } from "./modals/sso-modal";
 
 const items = [
   {
@@ -108,6 +109,7 @@ export function AppSidebar() {
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
   const vaultModal = useModal(EModalType.VAULT);
+  const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const pathname = usePathname();
 
@@ -215,6 +217,7 @@ export function AppSidebar() {
       <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
       <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
       <InfoCardModal /> {/* Add the InfoCardModal modal here */}
+      <SSOModal />
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
@@ -374,7 +377,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() => {
-                        if (!me) return toast.error("You must be logged in");
+                        if (!me) return ssoModal.openModal();
                         vaultModal.openModal({ amount: "20" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
@@ -392,7 +395,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() => {
-                        if (!me) return toast.error("You must be logged in");
+                        if (!me) return ssoModal.openModal();
                         redeemAffiliateModal.openModal({ code: "" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
@@ -432,7 +435,7 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <div className="mt-3 flex flex-col gap-3 px-2">
+                    <div className="flex flex-col gap-3 px-2 mt-3">
                       <EventCardSimplified
                         eventData={{
                           title: "Weekly Leaderboard",

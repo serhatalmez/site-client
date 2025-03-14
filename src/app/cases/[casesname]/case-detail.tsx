@@ -128,6 +128,7 @@ const CaseDetail = ({
           className="w-full"
           onClick={handleOpenCase}
           disabled={isSpinning}
+          requiresAuth
         >
           <div className="flex items-center gap-2">
             <span>Open for</span>
@@ -141,6 +142,7 @@ const CaseDetail = ({
           variant={"secondary"}
           className="w-full"
           onClick={handleOpenDemoCase}
+          requiresAuth
         >
           Demo Spin
         </Button>

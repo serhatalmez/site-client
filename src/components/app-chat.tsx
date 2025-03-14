@@ -201,12 +201,15 @@ export function AppChat() {
   );
 }
 
+import { PopoverTrigger } from "@radix-ui/react-popover";
+
 import { Icons } from "@/constants/icons";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "./app-chat-emoji";
+import { Popover, PopoverContent } from "./ui/popover";
 
 const ChatInput = () => {
   const mentionAddedRef = useRef(false);
@@ -260,24 +263,39 @@ const ChatInput = () => {
 
   return (
     <div className="relative flex w-full items-center gap-1">
-      {isEmojisOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="absolute bottom-10 mb-3 flex w-full"
-        >
+      {/* Input */}
+      <input
+        placeholder="Type something..."
+        className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
+        value={inputContent}
+        onChange={(e) => handleInputChange(e.target.value)}
+        onKeyDown={handleKeyDown}
+      />
+
+      {/* Emoji's */}
+      <Popover>
+        <PopoverTrigger>
+          <Button variant="secondary" className="size-8">
+            <Icons.Emoji />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent variant="ghost">
           <ChatEmoji insertEmoji={handleEmojiInsert} />
-        </motion.div>
-      )}
-      {isOptionsOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          exit={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="absolute bottom-10 mb-3 flex w-full flex-col gap-2 bg-dark-secondary"
-        >
+        </PopoverContent>
+      </Popover>
+
+      {/* Options */}
+      <Popover>
+        <PopoverTrigger>
+          <Button
+            variant="secondary"
+            className="flex h-8 w-4 items-center justify-center"
+            onClick={handleOptionsToggle}
+          >
+            <Icons.ThreeDots />
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent variant="ghost">
           <Button
             variant="secondary"
             className="w-full"
@@ -293,30 +311,8 @@ const ChatInput = () => {
           >
             <Icons.ChatRules /> Chat rules
           </Button>
-        </motion.div>
-      )}
-
-      <input
-        placeholder="Type something..."
-        className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
-        value={inputContent}
-        onChange={(e) => handleInputChange(e.target.value)}
-        onKeyDown={handleKeyDown}
-      />
-      <Button
-        variant="secondary"
-        className="size-8"
-        onClick={() => me && handleToggleEmojis()}
-      >
-        <Icons.Emoji />
-      </Button>
-      <Button
-        variant="secondary"
-        className="flex h-8 w-4 items-center justify-center"
-        onClick={handleOptionsToggle}
-      >
-        <Icons.ThreeDots />
-      </Button>
+        </PopoverContent>
+      </Popover>
     </div>
   );
 };

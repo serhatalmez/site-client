@@ -3,11 +3,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import * as React from "react";
 import { twMerge } from "tailwind-merge";
+import { useShallow } from "zustand/react/shallow";
 
+import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background  focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -21,7 +25,7 @@ const buttonVariants = cva(
         outline: "border border-input bg-background !text-foreground",
         secondary:
           "bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main",
-        ghost: "bg-transparent text-foreground  hover:text-gold-main",
+        ghost: "bg-transparent text-foreground hover:text-gold-main",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
         red: "border-2 border-white bg-white-card text-black transition-shadow",
         black:
@@ -30,14 +34,14 @@ const buttonVariants = cva(
           "!animate-pulse !border-none !bg-skeleton-gray text-skeleton-gray !shadow-none",
       },
       size: {
-        default: "h-10 p-2",
+        default: "h-10 px-4",
         sm: "h-9 px-3",
         md: "h-10 px-4",
         lg: "h-10 px-8",
-        icon: "aspect-square h-10",
-        "sm-icon": "aspect-square h-9 text-sm",
-        "xs-icon": "aspect-square h-6 text-sm",
-        gradient: "h-8 px-4 py-2",
+        icon: "size-10 p-0",
+        "sm-icon": "size-9 p-0 text-sm",
+        "xs-icon": "size-6 p-0 text-sm",
+        gradient: "h-8 px-4",
       },
       shadows: {
         default: "",
@@ -63,6 +67,7 @@ export interface ButtonProps
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
+  requiresAuth?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -75,6 +80,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       shadows,
       loading,
       disabled,
+      requiresAuth,
       ...props
     },
     ref,
@@ -82,6 +88,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const Comp = asChild ? Slot : "button";
     disabled = loading || disabled;
     const isIcon = size === "icon" || size === "sm-icon" || size === "xs-icon";
+    const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+    const ssoModal = useModal(EModalType.SSO_MODAL);
 
     return (
       <Comp
@@ -106,24 +114,28 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
               e.stopPropagation();
             }
             if (props.onClick) {
-              props.onClick(e);
+              if (requiresAuth && !me) {
+                e.preventDefault();
+                e.stopPropagation();
+                ssoModal.openModal();
+              } else {
+                props.onClick(e);
+              }
             }
           },
         })}
       >
-        <div className="flex size-full items-center justify-center gap-2">
-          {loading && (
-            <Loader2
-              className={twMerge(
-                "size-3 animate-spin",
-                variant === "gold" || !variant || variant === "default"
-                  ? "text-black"
-                  : "text-white",
-              )}
-            />
-          )}
-          {loading && isIcon ? null : props.children}
-        </div>
+        {loading && (
+          <Loader2
+            className={twMerge(
+              "size-3 animate-spin mr-1",
+              variant === "gold" || !variant || variant === "default"
+                ? "text-black"
+                : "text-white",
+            )}
+          />
+        )}
+        {loading && isIcon ? null : props.children}
       </Comp>
     );
   },

@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { twMerge } from "tailwind-merge";
 
-import TiltCard from "@/components/tilt-card";
-
 interface GameCardProps {
   game: IGame;
 }
@@ -23,23 +21,21 @@ const GameCard = ({ game }: GameCardProps) => {
     <Link
       href={game.link}
       className={twMerge(
-        "relative flex max-h-[234px] w-full cursor-pointer items-center justify-center  rounded  group-hover:animate-pulse hover:[&_div_span]:scale-110 ",
+        "relative flex w-full  cursor-pointer items-center justify-center  rounded  group-hover:animate-pulse hover:[&_div_span]:scale-110 ",
       )}
     >
-      <TiltCard color={game.color}>
-        <Image
-          src={url + game.img + "?v=2.5"}
-          alt={game.name}
-          width={172}
-          height={234}
-          className="h-[234px] rounded"
-        />
-      </TiltCard>
-      <div className="pointer-events-none absolute bottom-5 flex flex-col items-center justify-end uppercase text-white">
-        <span className="font-bebas-neue text-3xl font-medium">
-          {game.name}
-        </span>
-        <span className="text-[10px] text-white/60">{game.tag}</span>
+      {/* <TiltCard color={game.color}> */}
+      <Image
+        src={url + game.img + "?v=2.5"}
+        alt={game.name}
+        width={172}
+        height={234}
+        className="size-full rounded"
+      />
+      {/* </TiltCard> */}
+      <div className="pointer-events-none absolute bottom-5 flex flex-col items-center justify-end text-white">
+        <span className="text-xl font-bold capitalize">{game.name}</span>
+        {/* <span className="text-[10px] text-white/60">{game.tag}</span> */}
       </div>
     </Link>
   );

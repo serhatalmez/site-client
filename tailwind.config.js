@@ -8,14 +8,20 @@ module.exports = {
       colors: {
         "gold-main": "#FFC91A",
         "gold-light": "#FFD94A",
+        "gold-light-1": "#F5BE39",
+        "light-blue": "#51A8FF",
         "dark-main": "#13141b",
         "dark-secondary": "#181A22",
         "gray-light": "#1D1E25",
+        "gray-light-1": "#1E222E",
+        "gray-extra-light": "#5A6071",
+        "white-dark": "#CED1D8",
         foreground: "#838593",
         "dark-0a": "#0A0A0A",
         "gray-main": "#111218",
         "gray-secondary": "#202430",
         "gray-dark": "#0F1015",
+        "gray-dark-1": '#1B1D23',
         "gray-lighter": "#1C1D27",
         "gray-b": "#1D1E25",
         "light-b": "#191B24",
@@ -26,6 +32,7 @@ module.exports = {
         "payout-green": "#3cf3b1",
         "payout-gold": "#f6c45a",
         "success-toast": "#57f77a",
+        "light-green": "#51FF8B",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
         "secondary-100": "#B1B1B1",
@@ -117,6 +124,7 @@ module.exports = {
         "bait-card-tile": "0px 1.5px 0px 0px #D32F2F",
         "search-bar": "0px 3px 4px 2px rgba(0, 0, 0, 0.15)",
         "card-counter": "inset 0px 3px 0px #191B24",
+        "gold-glow": "0px 0px 10px 0px rgba(255, 201, 26, 0.5)",
         neutral: "0px 1px 4px rgba(0, 0, 0, 0.15)",
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
@@ -241,6 +249,8 @@ module.exports = {
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
         "item-cards-horizontal": "repeat(auto-fill, minmax(9rem, 1fr))",
         "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
+        "landing-grid": "0.4fr 1fr 0.4fr",
+        "leaderboard-grid": "0.5fr 1fr 1fr 1fr",
         "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",
@@ -254,6 +264,9 @@ module.exports = {
       fontFamily: {
         "bebas-neue": "var(--font-bebas-neue)",
       },
+      screens: {
+        "xs": "430px"
+      }
     },
   },
   plugins: [

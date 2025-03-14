@@ -110,6 +110,7 @@ const CoinflipCreate = () => {
               closeModal();
             }}
             className="w-3/4"
+            requiresAuth
           >
             Create Coinflip
           </Button>

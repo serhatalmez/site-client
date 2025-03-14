@@ -21,6 +21,7 @@ import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
 import clock from "../assets/icons/clock.svg";
+import clock_stopwatch from "../assets/icons/clock_stopwatch.svg";
 import close from "../assets/icons/close.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
@@ -34,6 +35,7 @@ import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
+import gift_filled from "../assets/icons/gift_filled.svg";
 import handshake from "../assets/icons/handshake.svg";
 import high_risk from "../assets/icons/high_risk.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
@@ -60,8 +62,10 @@ import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
 import sidebar from "../assets/icons/sidebar.svg";
+import sparkle from "../assets/icons/sparkle.svg";
 import roulette from "../assets/icons/spin.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
+import star_folder from "../assets/icons/star_folder.svg";
 import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import support from "../assets/icons/support.svg";
@@ -83,6 +87,7 @@ import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   Dice: dice,
   Mines: mines,
@@ -169,6 +174,10 @@ const Icons = {
   Discord: discord,
   AffiliateRedeem: affiliate_redeem,
   Warning: warning,
+  GiftFilled: gift_filled,
+  Sparkle: sparkle,
+  StarFolder: star_folder,
+  ClockStopwatch: clock_stopwatch,
 };
 
 export { Icons };

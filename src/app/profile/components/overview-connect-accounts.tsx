@@ -52,11 +52,11 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
       </div>
       <div className="bg-gray-17 h-px w-full" />
       <div className="flex w-full flex-col items-center justify-center gap-4">
-        <div className="grid w-full grid-cols-3 gap-4">
+        <div className="grid w-full grid-cols-3 gap-4 max-md:grid-cols-1">
           {accounts.map((account) => (
             <div
               className={twMerge(
-                "flex items-center justify-between rounded-lg p-4",
+                "flex items-center justify-between rounded-lg p-4 gap-2",
               )}
               key={account.type}
               style={{
