@@ -180,18 +180,18 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
 
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardStore();
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
+  const { isTablet } = useAppStore(
+    useShallow((state) => ({ isTablet: state.isTablet })),
   );
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(isMobile ? 0 : 3)
+      ? [...leaderboard.entries].splice(isTablet ? 0 : 3)
       : []
   ) as LeaderboardEntry[];
 
   const placeholders: LeaderboardEntry[] = new Array(
-    isMobile ? 20 : 17 - entries.length,
+    isTablet ? 20 : 17 - entries.length,
   )
     .fill(null)
     .map(() => ({
@@ -222,11 +222,11 @@ const OtherEntriesNormal = () => {
           <LeaderboardEntryComponent
             key={entry.userId}
             entry={entry}
-            rank={index + (isMobile ? 0 : 3) + 1}
+            rank={index + (isTablet ? 0 : 3) + 1}
             isRaffle={false}
             prize={getPrizeForPosition(
               leaderboard?.prize ?? 3000,
-              index + (isMobile ? 0 : 3),
+              index + (isTablet ? 0 : 3),
             )}
           />
         </motion.div>

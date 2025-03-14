@@ -44,6 +44,7 @@ const RedeemAffiliate = () => {
   const { data: affiliateData, status } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
     queryFn: () => getUsedAffiliateCode(),
+    enabled: !!me,
   });
 
   useEffect(() => {
