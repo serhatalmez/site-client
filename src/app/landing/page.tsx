@@ -12,6 +12,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/carousel";
+import CSGoldDesc from "@/components/info-more";
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 
@@ -182,6 +183,7 @@ const Landing = () => {
         </Carousel>
       </div>
       <CreatorLeaderboard />
+      <CSGoldDesc />
     </div>
   );
 };
