@@ -6,7 +6,6 @@ import { HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -44,11 +43,11 @@ import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/redeem-affiliate";
 import { SelfBan } from "./modals/self-ban";
+import { SSOModal } from "./modals/sso-modal";
 import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
-import { SSOModal } from "./modals/sso-modal";
 
 const items = [
   {
@@ -435,7 +434,7 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <div className="flex flex-col gap-3 px-2 mt-3">
+                    <div className="mt-3 flex flex-col gap-3 px-2">
                       <EventCardSimplified
                         eventData={{
                           title: "Weekly Leaderboard",
