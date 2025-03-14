@@ -65,14 +65,16 @@ const SSOModal: React.FC = () => {
               Terms of Service
             </Link>
           </p>
-          <Button className="w-full">{isLogin ? "Login" : "Register"}</Button>
+          <Button className="w-full" disabled={true}>
+            {isLogin ? "Login" : "Register"}
+          </Button>
           <div className="flex h-px w-full items-center justify-center bg-foreground/20">
             <span className="bg-gray-main px-4 text-[10px] text-foreground/20">
               OR
             </span>
           </div>
           <div className="flex gap-2 [&_button]:w-full">
-            <Button variant="secondary">
+            <Button variant="secondary" disabled={true}>
               <FaGoogle /> Google
             </Button>
             <Button
@@ -138,6 +140,7 @@ const Register: React.FC = () => {
               value={inputs[field]}
               onChange={handleChange}
               variant="secondary"
+              disabled={true}
             />
           </div>
         ),
@@ -169,6 +172,7 @@ const Login: React.FC = () => {
             value={inputs[field]}
             onChange={handleChange}
             variant="secondary"
+            disabled={true}
           />
         </div>
       ))}
