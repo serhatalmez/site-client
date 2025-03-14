@@ -34,6 +34,25 @@ const rankToGradient = (rank: string) => {
   }
 };
 
+const rankToColor = (rank: string) => {
+  switch (rank.toLowerCase()) {
+    case "gladiator":
+      return "#3B352C";
+    case "archer":
+      return "#41322E";
+    case "centurion":
+      return "#373B2C";
+    case "senator":
+      return "#283052";
+    case "amethyst":
+      return "#3B2C2C";
+    case "emperor":
+      return "#5b585c";
+    default:
+      return "#5b585c";
+  }
+};
+
 const rankToBorder = (rank: string) => {
   switch (rank.toLowerCase()) {
     case "gladiator":
@@ -53,4 +72,4 @@ const rankToBorder = (rank: string) => {
   }
 };
 
-export { rankToBorder, rankToGradient, roleToColor };
+export { rankToBorder, rankToColor, rankToGradient, roleToColor };

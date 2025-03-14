@@ -1,5 +1,6 @@
 import { InfoIcon } from "lucide-react";
 
+import advantages from "../assets/icons/advantages.svg";
 import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
@@ -55,6 +56,10 @@ import rank from "../assets/icons/rank.svg";
 import redeem_code from "../assets/icons/redeem.svg";
 import refresh from "../assets/icons/refresh.svg";
 import rewards from "../assets/icons/rewards.svg";
+import rewards_bonuses from "../assets/icons/rewards_bonuses.svg";
+import rewards_here from "../assets/icons/rewards_here.svg";
+import rewards_medal from "../assets/icons/rewards_medal.svg";
+import rewards_sparks from "../assets/icons/rewards_sparks.svg";
 import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
@@ -84,8 +89,13 @@ import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
+  RewardsBonuses: rewards_bonuses,
+  RewardsHere: rewards_here,
+  RewardsMedal: rewards_medal,
+  RewardsSparks: rewards_sparks,
   Dice: dice,
   Mines: mines,
+  Advantages: advantages,
   ChatGeneral: chat_general,
   Support: support,
   Plays: plays,
