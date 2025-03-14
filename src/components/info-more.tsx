@@ -16,7 +16,7 @@ const CSGoldDesc = () => {
   }, []);
 
   return (
-    <div className="relative bg-gray-light">
+    <div className="relative bg-sidebar">
       <div
         ref={contentRef}
         className={cn(
@@ -25,7 +25,6 @@ const CSGoldDesc = () => {
         )}
       >
         <div className="grid grid-cols-2 gap-6 p-6">
-          {/* Left Column */}
           <div>
             <p className="mb-4 text-xl font-bold text-white-b">
               CSGold: Your Ultimate Skin Gaming Platform
@@ -102,8 +101,6 @@ const CSGoldDesc = () => {
               </div>
             </div>
           </div>
-
-          {/* Right Column */}
           <div>
             <div>
               <p className="mb-3 text-base font-bold text-white-b">
