@@ -242,7 +242,9 @@ const OtherEntriesRaffle = () => {
 
   if (!entries) return null;
 
-  const placeholders: LeaderboardRaffleEntry[] = new Array(20 - entries?.length)
+  const placeholders: LeaderboardRaffleEntry[] = new Array(
+    20 - entries?.length || 0,
+  )
     .fill(null)
     .map(() => ({
       tickets: 1,
