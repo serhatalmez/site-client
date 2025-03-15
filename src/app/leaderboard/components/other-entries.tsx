@@ -147,6 +147,9 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
       : []
   ) as LeaderboardEntry[];
 
+  // eslint-disable-next-line no-console
+  console.log("entries", entries, size - (entries?.length || 0));
+
   const placeholders: LeaderboardEntry[] = new Array(
     size - (entries?.length || 0),
   )
