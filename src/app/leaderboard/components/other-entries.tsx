@@ -147,7 +147,9 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
       : []
   ) as LeaderboardEntry[];
 
-  const placeholders: LeaderboardEntry[] = new Array(size - entries.length || 0)
+  const placeholders: LeaderboardEntry[] = new Array(
+    size - (entries?.length || 0),
+  )
     .fill(null)
     .map(() => ({
       avatar: "/assets/img/avatars/anonymous.jpg",
