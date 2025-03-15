@@ -132,13 +132,22 @@ const LeaderboardEntryComponent = ({
 // with 1-2-3, using on landing page
 const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
   const { leaderboard } = useLeaderboardStore();
+
+  if (
+    !leaderboard ||
+    !leaderboard.entries ||
+    leaderboard.entries.length === 0
+  ) {
+    return null;
+  }
+
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
       ? [...leaderboard.entries].splice(0)
       : []
   ) as LeaderboardEntry[];
 
-  const placeholders: LeaderboardEntry[] = new Array(size - entries.length)
+  const placeholders: LeaderboardEntry[] = new Array(size - entries.length || 0)
     .fill(null)
     .map(() => ({
       avatar: "/assets/img/avatars/anonymous.jpg",
