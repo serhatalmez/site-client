@@ -148,7 +148,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
   ) as LeaderboardEntry[];
 
   const placeholders: LeaderboardEntry[] = new Array(
-    Math.min(size - entries?.length, 0),
+    Math.max(size - entries?.length, 0),
   )
     .fill(null)
     .map(() => ({
@@ -165,7 +165,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
       xp: 0,
     }));
 
-  const filledEntries = [...entries, ...placeholders];
+  const filledEntries = [...entries, ...placeholders].slice(0, size);
 
   return (
     <>
