@@ -40,6 +40,7 @@ module.exports = {
         "secondary-500": "#13151B",
         "secondary-b": "#171921",
         "modal-b": "#1D202A",
+        "affiliates-tc": "#5A6071",
         transparent: "transparent",
         background: "hsl(var(--background))",
         card: {
@@ -129,6 +130,7 @@ module.exports = {
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
         "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
+        "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)"
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
@@ -168,6 +170,8 @@ module.exports = {
         "qr-secret":
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
         "rewards-banner": "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
+        "affiliates-banner": "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
+        "affiliates-icon": "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",
