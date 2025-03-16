@@ -160,7 +160,7 @@ const RewardsLoggedOut = () => {
                 size={"sm-icon"}
                 onClick={() => {
                   document.querySelector(".ranks-to-scroll")?.scrollBy({
-                    left: -200,
+                    left: -300,
                     behavior: "smooth",
                   });
                 }}
@@ -172,7 +172,7 @@ const RewardsLoggedOut = () => {
                 size={"sm-icon"}
                 onClick={() => {
                   document.querySelector(".ranks-to-scroll")?.scrollBy({
-                    left: 200,
+                    left: 300,
                     behavior: "smooth",
                   });
                 }}
