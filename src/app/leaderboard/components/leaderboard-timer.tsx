@@ -58,7 +58,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
       <div className="relative flex h-12 items-center justify-center gap-8 rounded bg-gray-secondary p-2 px-4 shadow-top-three">
         {/* Days */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
+          <span className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main">
             {timeUnits.days}
           </span>
           <span className="text-xs leading-3 tracking-tight text-white">
@@ -68,7 +68,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Hours */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
+          <span className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-gold-main">
             {timeUnits.hours}
           </span>
           <span className="text-xs leading-3 tracking-tight text-white">
@@ -78,7 +78,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Minutes */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase leading-4 text-gold-main">
+          <span className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main">
             {timeUnits.minutes}
           </span>
           <span className="text-xs leading-3 tracking-tight text-white">
@@ -88,7 +88,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Seconds */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-medium uppercase leading-4 text-white/40">
+          <span className="w-full text-center text-sm font-medium uppercase tabular-nums leading-4 text-white/40">
             {timeUnits.seconds}
           </span>
           <span className="text-xs leading-3 tracking-tight text-white">
@@ -105,7 +105,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
         <Icons.ClockStopwatch className="size-4" />
         {duration}
       </span>
-      <span className="text-xs font-semibold tracking-widest text-white">
+      <span className="text-xs font-semibold tabular-nums tracking-widest text-white">
         {`${timeUnits.days}:${timeUnits.hours}:${timeUnits.minutes}:${timeUnits.seconds}`}
       </span>
     </div>
