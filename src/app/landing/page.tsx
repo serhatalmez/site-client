@@ -47,14 +47,14 @@ const annoucementData = [
     colors: "bg-light-blue/20 text-light-blue",
     link: "/leaderboard",
   },
-  {
-    name: "Mines",
-    icon: <Icons.Sparkle />,
-    image: "mines.webp",
-    label: "New",
-    colors: "bg-light-green/20 text-light-green",
-    link: "/mines",
-  },
+  // {
+  //   name: "Mines",
+  //   icon: <Icons.Sparkle />,
+  //   image: "mines.webp",
+  //   label: "New",
+  //   colors: "bg-light-green/20 text-light-green",
+  //   link: "/mines",
+  // },
 ];
 
 const gameLinks = [
