@@ -29,7 +29,7 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
     price: Number(item.price),
     name: String(item.name),
     imageUrl: item.imageUrl,
-    odds: parseFloat(((ticketEnd - ticketStart) / 100000).toFixed(2)),
+    odds: (ticketEnd - ticketStart) / 100000,
     rarity: "rare",
     color: item.color,
   };
