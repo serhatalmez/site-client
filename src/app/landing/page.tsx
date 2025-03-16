@@ -131,7 +131,7 @@ const Landing = () => {
           {annoucementData.map((data, index) => (
             <CarouselItem
               key={index}
-              className="relative basis-full text-white md:basis-1/2 lg:basis-1/3"
+              className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
               onClick={() => router.push(data.link)}
             >
               <Image
@@ -156,8 +156,8 @@ const Landing = () => {
 
       <div className="flex h-max flex-col gap-3">
         <div className="flex items-center gap-1.5 text-lg font-medium text-white">
-          <span>House Games</span>
           <Icons.CsgoldVector className="size-5 text-gold-main" />
+          <span>House Games</span>
         </div>
         <Carousel
           opts={{
@@ -172,7 +172,7 @@ const Landing = () => {
             {gameLinks.map((game, index) => (
               <CarouselItem
                 key={index}
-                className="h-max basis-1/2 xs:basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6"
+                className="h-max basis-1/2 transition-transform duration-300 ease-out xs:basis-1/3 sm:basis-1/4 md:basis-1/5 md:hover:-translate-y-3 lg:basis-1/6"
               >
                 <GameCard game={game} />
               </CarouselItem>
