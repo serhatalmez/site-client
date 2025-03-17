@@ -1,6 +1,5 @@
 "use client";
 
-import { CheckIcon, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
@@ -11,6 +10,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
+import PasswordValidation from "../password-validation";
 import { Button } from "../ui/button";
 import { Checkbox } from "../ui/checkbox";
 import { Input } from "../ui/input";
@@ -21,47 +21,6 @@ type SSOInputs = {
   password: string;
   username?: string;
   passwordR?: string;
-};
-
-// Password Validation
-const PasswordValidation: React.FC<{ password: string }> = ({ password }) => {
-  const validations = [
-    { valid: password.length >= 8, text: "8 Characters" },
-    { valid: /\d/.test(password), text: "1 Number" },
-    { valid: /[A-Z]/.test(password), text: "1 Uppercase letter" },
-    { valid: /[a-z]/.test(password), text: "1 Lowercase letter" },
-  ];
-
-  return (
-    <ul className="mt-3 gap-1">
-      <li className="mb-1 text-xs font-bold text-foreground">
-        PASSWORD MUST HAVE
-      </li>
-      {validations.map((v, i) => (
-        <li
-          key={i}
-          className={cn(
-            "text-xs flex items-center",
-            v.valid ? "text-green-500" : "text-foreground",
-          )}
-        >
-          <div
-            className={cn(
-              "w-3 h-3 rounded-full flex items-center justify-center mr-1",
-              v.valid ? "bg-green-500" : "bg-gray-secondary",
-            )}
-          >
-            {v.valid ? (
-              <CheckIcon className="size-2 text-white" />
-            ) : (
-              <X className="size-2" />
-            )}
-          </div>
-          {v.text}
-        </li>
-      ))}
-    </ul>
-  );
 };
 
 // Auth Form Input
@@ -84,12 +43,17 @@ const FormInput: React.FC<{
   errorMessage,
   showForgotPassword,
 }) => {
+  const passwordResetModal = useModal(EModalType.PASSWORD_RESET);
+
   return (
     <div>
-      <div className="mb-1 flex items-center justify-between">
+      <div className="flex items-center justify-between mb-1">
         <Label>{label}</Label>
         {showForgotPassword && (
-          <Label className="cursor-pointer text-xs font-medium hover:brightness-125">
+          <Label
+            className="text-xs font-medium cursor-pointer hover:brightness-125"
+            onClick={() => passwordResetModal.openModal()}
+          >
             Forgot Password?
           </Label>
         )}
@@ -211,7 +175,7 @@ const AuthForm: React.FC<{
           </div>
         </>
       )}
-      <Button type="submit" className="mt-4 w-full">
+      <Button type="submit" className="w-full mt-4">
         {isLogin ? "Login" : "Register"}
       </Button>
     </form>
@@ -332,7 +296,7 @@ const SSOModal: React.FC = () => {
   return (
     <Modal className="p-0" isOpen={isOpen} onClose={closeModal}>
       <div className="relative grid grid-cols-5 max-md:flex max-md:flex-col">
-        <div className="col-span-3 flex flex-col gap-3 p-8 max-md:order-2">
+        <div className="flex flex-col col-span-3 gap-3 p-8 max-md:order-2 ">
           <h1 className="text-xl font-semibold">
             {isLogin ? "Login" : "Register"}
           </h1>
@@ -342,7 +306,7 @@ const SSOModal: React.FC = () => {
             errors={errors}
             onFieldChange={handleFieldChange}
           />
-          <div className="flex h-px w-full items-center justify-center bg-foreground/20">
+          <div className="flex items-center justify-center w-full h-px bg-foreground/20">
             <span className="bg-gray-main px-4 text-[10px] text-foreground/20">
               OR
             </span>
@@ -365,7 +329,7 @@ const SSOModal: React.FC = () => {
           </div>
           <div
             onClick={toggleMode}
-            className="mt-2 w-full cursor-pointer text-center text-gray-extra-light"
+            className="w-full mt-2 text-center cursor-pointer text-gray-extra-light"
           >
             {isLogin ? "Don't have an account?" : "Already have an account?"}
             <span className="text-white">
@@ -378,7 +342,7 @@ const SSOModal: React.FC = () => {
           <Image
             src="/assets/v2/auth_banner.webp"
             alt="auth-banner"
-            className="size-full object-cover object-top"
+            className="object-cover object-top size-full "
             width={372}
             height={456}
           />
