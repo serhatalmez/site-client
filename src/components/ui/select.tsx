@@ -41,7 +41,11 @@ const SelectTrigger = React.forwardRef<
       {...props}
       className={cn(wrapperClassName)}
     >
-      <Button variant={variant} size={size} className={cn("w-full", className)}>
+      <Button
+        variant={variant}
+        size={size}
+        className={cn(!size.includes("icon") && "w-full", className)}
+      >
         {(icon && icon) || (
           <div className="flex w-full items-center justify-between gap-2">
             {children}
