@@ -100,7 +100,10 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             )}
 
             {!isCurrentUser && message.type === EMessageType.USER && (
-              <PopoverContent className="flex min-w-28 flex-col p-0">
+              <PopoverContent
+                className="flex min-w-28 flex-col p-0"
+                variant="ghost"
+              >
                 <PopoverClose>
                   <Button
                     onClick={handleMessageClick}
