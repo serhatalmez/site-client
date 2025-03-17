@@ -1,10 +1,10 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
-import { rankToGradient } from "@/utils/role-to-color";
-
+import { rankToColor } from "@/utils/role-to-color";
 interface RankInfo {
   id: string;
   name: string;
@@ -40,33 +40,21 @@ const RANK_DATA: RankInfo[] = [
     name: "Senator",
     imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/senator.webp",
     xpAmount: 9500000,
-    topics: ["Exclusive Senator Case", "15% Rakeback Case", "Tailored Bonuses"],
+    topics: ["Exclusive Senator Case", "Previous Perks", "Tailored Bonuses"],
   },
   {
     id: "amethyst",
     name: "Amethyst",
     imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/amethyst.webp",
     xpAmount: 40000000,
-    topics: [
-      "Exclusive Amethyst Case",
-      "15% Rakeback Case",
-      "24/7 VIP Host",
-      "Tailored Bonuses",
-      "Custom Lossback %",
-    ],
+    topics: ["Exclusive Amethyst Case", "Previous Perks", "VIP Perks"],
   },
   {
     id: "emperor",
     name: "Emperor",
     imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/emperor.webp",
     xpAmount: 300000000,
-    topics: [
-      "Exclusive Emperor Case",
-      "20% Rakeback Case",
-      "24/7 VIP Host",
-      "Tailored Bonuses",
-      "Custom Lossback %",
-    ],
+    topics: ["Exclusive Emperor Case", "Previous Perks", "VIP Perks"],
   },
 ];
 
@@ -79,44 +67,44 @@ const RankCard = ({ rank }: RankCardProps) => {
   return (
     <div
       className={cn(
-        `relative overflow-hidden w-full rounded pl-1 bg-gradient-to-r ${rankToGradient(rank.id)} via-transparent via-20% `,
+        `relative overflow-hidden w-72 min-w-72 flex flex-col gap-4 rounded`,
       )}
     >
+      <div className="flex h-8 w-full">
+        <div className="flex w-full items-center gap-3">
+          <Image src={rank.imageUrl} alt={rank.name} width={26} height={30} />
+          <div className="h-1.5 w-full rounded-full bg-[#272C3A]"></div>
+        </div>
+      </div>
       <div
-        className={cn(
-          `absolute -left-24 size-56 bg-gradient-to-r ${rankToGradient(rank.id)} opacity-30 blur-3xl z-10`,
-        )}
-      />
-      <div className="z-30 flex size-full flex-col gap-6 rounded bg-dark-secondary px-6 py-5 shadow-dark-secondary-box">
+        className="flex size-full flex-col gap-6 rounded border border-[#323849] p-6"
+        style={{
+          background: `radial-gradient(50% 65% at 0% 0%, ${rankToColor(rank.id)} 10%, #1E212B 100%)`,
+        }}
+      >
         <div className="flex w-full flex-col items-center gap-2">
-          <div className="flex w-full items-center gap-2">
-            <Image
-              src={rank.imageUrl}
-              alt={rank.name}
-              width={26}
-              height={30}
-              className="h-14 w-12"
-            />
-            <span className="text-lg font-medium">{rank.name}</span>
-          </div>
           <div className="flex w-full flex-col gap-0.5">
             <div className="flex w-full items-center gap-2">
-              <span className="text-xl font-semibold"></span>
-            </div>
-            <div className="text-foreground">
-              {rank.xpAmount >= 1000000
-                ? `${(rank.xpAmount / 1000000).toFixed(1)}M XP`
-                : rank.xpAmount >= 1000
-                  ? `${(rank.xpAmount / 1000).toFixed(1)}k XP`
-                  : `${rank.xpAmount} XP`}
+              <span className="text-lg font-medium">{rank.name}</span>
             </div>
           </div>
         </div>
         <div className="flex w-full flex-col gap-4">
+          <div className="mb-1 flex items-center gap-1.5">
+            {/* TODO: Add Icons.TierLocked after Affiliates Push  */}
+            {/* <Icons.Lock className="size-3 text-[#5A6071]" /> */}
+            <div className="font-semibold text-[#5A6071]">
+              {rank.xpAmount >= 1000000
+                ? `${(rank.xpAmount / 1000000).toFixed(1)}M XP to unlock`
+                : rank.xpAmount >= 1000
+                  ? `${(rank.xpAmount / 1000).toFixed(1)}k XP to unlock`
+                  : `${rank.xpAmount} XP to unlock`}
+            </div>
+          </div>
           {rank.topics.map((topic, index) => (
             <div key={index} className="flex items-center gap-1.5">
-              <Icons.Checkbox className="text-xl text-gold-main" />
-              <span className="text-sm">{topic}</span>
+              <Icons.Checkbox className="size-3 text-[#5A6071]" />
+              <span className="text-sm text-[#5A6071]">{topic}</span>
             </div>
           ))}
         </div>
@@ -130,16 +118,23 @@ const RewardsLoggedOut = () => {
   return (
     <div className="flex size-full items-center justify-center">
       <div className="main-padding mt-4 flex size-full flex-col gap-12 text-white">
-        <div className="flex flex-col gap-6">
-          <div className="text-2xl font-semibold">
+        <div className="relative flex flex-col gap-6 rounded border border-white/5 bg-rewards-banner p-8">
+          <div className="absolute bottom-0 left-0 hidden size-full md:block xl:h-[113%]">
+            <div className="size-full bg-[url(https://cdn.csgold.bet/assets/v2/rewards/rewards-artwork.svg)] bg-contain bg-right bg-no-repeat"></div>
+          </div>
+          <div className="absolute -top-40 left-0 size-full md:hidden">
+            <div className="size-full scale-75 bg-[url(https://cdn.csgold.bet/assets/v2/rewards/rewards-artwork-mobile.svg)] bg-contain bg-center bg-no-repeat"></div>
+          </div>
+          <div className="h-24 md:hidden"></div>
+          <div className="z-50 text-2xl font-semibold">
             Enjoy Premier Rewards at CSGOLD!
           </div>
-          <div className="text-lg leading-5 text-foreground lg:w-1/2">
+          <div className="z-50 text-lg leading-8 text-foreground lg:w-2/3">
             Tailored to suit players of all types, our program allows you to
             progress through levels and unlock daily, weekly, and monthly cases.
           </div>
           <Button
-            className="w-fit"
+            className="w-full md:w-fit"
             size="md"
             onClick={() =>
               window
@@ -154,27 +149,57 @@ const RewardsLoggedOut = () => {
           </Button>
         </div>
         <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-2 text-2xl font-semibold">
-            <Icons.Rank className="mt-1" />
-            <div>Ranking System</div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 text-xl font-semibold">
+              <Icons.Rank className="mt-1 text-gold-main" />
+              <div>Ranking System</div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button
+                variant={"secondary"}
+                size={"sm-icon"}
+                onClick={() => {
+                  document.querySelector(".ranks-to-scroll")?.scrollBy({
+                    left: -300,
+                    behavior: "smooth",
+                  });
+                }}
+              >
+                <ChevronLeft className="size-5" />
+              </Button>
+              <Button
+                variant={"secondary"}
+                size={"sm-icon"}
+                onClick={() => {
+                  document.querySelector(".ranks-to-scroll")?.scrollBy({
+                    left: 300,
+                    behavior: "smooth",
+                  });
+                }}
+              >
+                <ChevronRight className="size-5" />
+              </Button>
+            </div>
           </div>
-          <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-4">
+          <div className="ranks-to-scroll hide-scrollbar flex w-full gap-3 overflow-x-scroll">
             {RANK_DATA.map((rank) => (
               <RankCard key={rank.id} rank={rank} />
             ))}
           </div>
         </div>
         <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-2 text-2xl font-semibold">
-            <Icons.Rank className="mt-1" />
+          <div className="flex items-center gap-2 text-xl font-semibold">
+            <Icons.Advantages className="mt-1 text-gold-main" />
             <div>The Advantages</div>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="flex size-full items-center gap-6 bg-dark-secondary px-6 py-5 shadow-dark-secondary-box">
-              <Icons.Battles className="size-16" />
-              <div className="flex flex-col">
-                <div className="font-semibold text-white">
-                  Always Here For You
+            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-3">
+                  <Icons.RewardsHere className="size-6 text-gold-main" />
+                  <div className="font-semibold text-white">
+                    Always Here For You
+                  </div>
                 </div>
                 <div className="text-sm text-foreground">
                   Our expert team stands ready at any hour, day or night, to
@@ -183,40 +208,46 @@ const RewardsLoggedOut = () => {
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 bg-dark-secondary px-6 py-5 shadow-dark-secondary-box">
-              <Icons.Battles className="size-16" />
-              <div className="flex flex-col">
-                <div className="font-semibold text-white">
-                  Personal Concierge Service
+            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-3">
+                  <Icons.RewardsMedal className="size-6 text-gold-main" />
+                  <div className="font-semibold text-white">
+                    Personal Concierge Service
+                  </div>
                 </div>
                 <div className="text-sm text-foreground">
-                  Enjoy premium treatment with your own dedicated host who will
-                  curate special opportunities, exclusive events, and custom
-                  promotions just for you.
+                  Our expert team stands ready at any hour, day or night, to
+                  provide personalized assistance and ensure you have everything
+                  you need for a seamless experience.
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 bg-dark-secondary px-6 py-5 shadow-dark-secondary-box">
-              <Icons.Battles className="size-16" />
-              <div className="flex flex-col">
-                <div className="font-semibold text-white">
-                  Hassle-Free Benefits
+            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-3">
+                  <Icons.RewardsSparks className="size-6 text-gold-main" />
+                  <div className="font-semibold text-white">
+                    Hassle-Free Benefits
+                  </div>
                 </div>
                 <div className="text-sm text-foreground">
-                  Navigate and redeem your rewards with ease through our
-                  streamlined platform, designed to deliver an exceptional user
-                  experience that sets us apart.
+                  Our expert team stands ready at any hour, day or night, to
+                  provide personalized assistance and ensure you have everything
+                  you need for a seamless experience.
                 </div>
               </div>
             </div>
-            <div className="flex size-full items-center gap-6 bg-dark-secondary px-6 py-5 shadow-dark-secondary-box">
-              <Icons.Battles className="size-16" />
-              <div className="flex flex-col">
-                <div className="font-semibold text-white"> Bonuses</div>
+            <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-3">
+                  <Icons.RewardsBonuses className="size-6 text-gold-main" />
+                  <div className="font-semibold text-white">Bonuses</div>
+                </div>
                 <div className="text-sm text-foreground">
-                  Claim the industry&apos;s highest percentage bonuses, with our
-                  market-leading rates that increase even further as you
-                  progress through higher membership tiers on CSGOLD.
+                  Our expert team stands ready at any hour, day or night, to
+                  provide personalized assistance and ensure you have everything
+                  you need for a seamless experience.
                 </div>
               </div>
             </div>

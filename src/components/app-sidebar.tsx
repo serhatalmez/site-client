@@ -6,7 +6,6 @@ import { HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -44,6 +43,7 @@ import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/redeem-affiliate";
 import { SelfBan } from "./modals/self-ban";
+import { SSOModal } from "./modals/sso-modal";
 import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
@@ -108,6 +108,7 @@ export function AppSidebar() {
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
   const vaultModal = useModal(EModalType.VAULT);
+  const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const pathname = usePathname();
 
@@ -153,7 +154,7 @@ export function AppSidebar() {
     if (me) {
       fetchTicketInfo.mutate();
     }
-  }, []);
+  }, [me]);
 
   const handleSidebarChange = (state: boolean) => {
     // console.log("sidebar state", tabsState, state);
@@ -215,6 +216,7 @@ export function AppSidebar() {
       <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
       <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
       <InfoCardModal /> {/* Add the InfoCardModal modal here */}
+      <SSOModal />
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
@@ -374,7 +376,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() => {
-                        if (!me) return toast.error("You must be logged in");
+                        if (!me) return ssoModal.openModal();
                         vaultModal.openModal({ amount: "20" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
@@ -392,7 +394,7 @@ export function AppSidebar() {
                       asChild
                       size="lg"
                       onClick={() => {
-                        if (!me) return toast.error("You must be logged in");
+                        if (!me) return ssoModal.openModal();
                         redeemAffiliateModal.openModal({ code: "" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}

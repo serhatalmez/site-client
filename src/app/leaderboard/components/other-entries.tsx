@@ -61,11 +61,24 @@ const LeaderboardEntryComponent = ({
   const { loading } = useLeaderboardStore();
   const userProfileModal = useModal(EModalType.OTHER_PROFILE);
 
+  const formatedRank = () => {
+    if (rank === 1) return `${rank}st`;
+    if (rank === 2) return `${rank}nd`;
+    if (rank === 3) return `${rank}rd`;
+    return `${rank}th`;
+  };
+
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
+
   return (
     <LoadingWrapper loading={loading}>
-      <div className="flex h-12 w-full justify-between rounded-md bg-gray-secondary p-2 px-3 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02] lg:gap-3 lg:px-4">
-        <div className="flex max-w-36 shrink-0 items-center gap-2 lg:max-w-full lg:gap-6">
-          <div className="text-center text-sm text-white lg:w-6">{rank}</div>
+      <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-gray-secondary px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
+        <div className="text-left text-sm text-gray-extra-light lg:w-6">
+          {formatedRank()}
+        </div>
+        <div className="flex max-w-36 shrink-0 items-center justify-start gap-2 lg:max-w-full lg:gap-6">
           <DisplayUser
             user={{
               avatar,
@@ -75,6 +88,7 @@ const LeaderboardEntryComponent = ({
                 : entry.currentLevel,
             }}
             levelSize="sm"
+            noLevel={isMobile}
             avatarSize={32}
             truncateAt={120}
             onClick={() => {
@@ -86,38 +100,28 @@ const LeaderboardEntryComponent = ({
             }}
           />
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative z-10 flex h-6 items-center justify-center rounded-lg border border-gray-lighter bg-gray-dark px-2.5 shadow-sm">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs leading-tight text-white/50">
-                Points
-              </span>
-              <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase leading-tight text-gold-main">
-                  {wagered >= 1_000_000
-                    ? (wagered / 1_000_000).toFixed(2) + "M"
-                    : wagered >= 1_000
-                      ? (wagered / 1_000).toFixed(2) + "K"
-                      : wagered.toFixed(2)}
-                </span>
-              </div>
-            </div>
+        <div className="relative flex h-6 items-center justify-end rounded-lg">
+          <div className="flex justify-end gap-2">
+            <span className="text-right text-sm uppercase leading-tight text-white-dark ">
+              {wagered >= 1_000_000
+                ? (wagered / 1_000_000).toFixed(2) + "M"
+                : wagered >= 1_000
+                  ? (wagered / 1_000).toFixed(2) + "K"
+                  : wagered.toFixed(2)}
+            </span>
           </div>
-
+        </div>
+        <div className="flex w-full flex-wrap justify-end gap-3">
           {/* Prize Section */}
-          <div className="flex w-fit items-center gap-2">
-            <div className="flex items-center justify-end gap-1 px-2 py-1 text-right text-sm font-semibold text-gold-main lg:w-32">
-              <Icons.Coin className="size-3.5" />
-              <span className="text-gold-main">
-                {prize >= 1_000_000
-                  ? (prize / 1_000_000).toFixed(2) + "M"
-                  : prize >= 1_000
-                    ? (prize / 1_000).toFixed(2) + "K"
-                    : prize}
-              </span>
-              Coins
-            </div>
+          <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-white-dark lg:w-32">
+            <Icons.Coin className="size-3.5" />
+            <span>
+              {prize >= 1_000_000
+                ? (prize / 1_000_000).toFixed(2) + "M"
+                : prize >= 1_000
+                  ? (prize / 1_000).toFixed(2) + "K"
+                  : prize.toFixed(2)}
+            </span>
           </div>
         </div>
       </div>
@@ -128,13 +132,24 @@ const LeaderboardEntryComponent = ({
 // with 1-2-3, using on landing page
 const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
   const { leaderboard } = useLeaderboardStore();
+
+  if (
+    !leaderboard ||
+    !leaderboard.entries ||
+    leaderboard.entries.length === 0
+  ) {
+    return null;
+  }
+
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
       ? [...leaderboard.entries].splice(0)
       : []
   ) as LeaderboardEntry[];
 
-  const placeholders: LeaderboardEntry[] = new Array(size - entries.length)
+  const placeholders: LeaderboardEntry[] = new Array(
+    Math.max(size - entries?.length, 0),
+  )
     .fill(null)
     .map(() => ({
       avatar: "/assets/img/avatars/anonymous.jpg",
@@ -150,7 +165,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
       xp: 0,
     }));
 
-  const filledEntries = [...entries, ...placeholders];
+  const filledEntries = [...entries, ...placeholders].slice(0, size);
 
   return (
     <>
@@ -238,7 +253,9 @@ const OtherEntriesRaffle = () => {
 
   if (!entries) return null;
 
-  const placeholders: LeaderboardRaffleEntry[] = new Array(20 - entries?.length)
+  const placeholders: LeaderboardRaffleEntry[] = new Array(
+    20 - entries?.length || 0,
+  )
     .fill(null)
     .map(() => ({
       tickets: 1,

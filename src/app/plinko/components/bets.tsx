@@ -136,6 +136,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
           onClick={placeBet}
           className="w-full"
           disabled={!betAmount || betAmount <= 0}
+          requiresAuth
         >
           Drop
         </Button>

@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { CopyIcon } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
@@ -24,13 +25,17 @@ import {
 import { useModal } from "@/hooks/useModal";
 
 import type { CryptoMethod } from "./cashier";
+
+interface SelectedCryptoMethod {
+  name: string;
+  network: string;
+  method: IWalletMethods;
+}
+
 const Crypto = () => {
   const { data, closeModal, isOpen } = useModal(EModalType.CRYPTO);
-  const [selectedMethod, setSelectedMethod] = useState<{
-    name: string;
-    network: string;
-    method: IWalletMethods;
-  } | null>(null);
+  const [selectedMethod, setSelectedMethod] =
+    useState<SelectedCryptoMethod | null>(null);
   // const { getCryptoAddressForMethod } = useWalletContext();
 
   const makeCryptoWithdraw = useMutation({
@@ -97,14 +102,23 @@ const Crypto = () => {
       setSelectedMethod((prev) => ({ name: "", ...prev, ...method }));
     }
   };
-  const handleWithdraw = () => {
+  const handleWithdraw = (selectedMethod: SelectedCryptoMethod) => {
     if (!selectedMethod) return;
-    makeCryptoWithdraw.mutate({
-      method: selectedMethod.method,
-      amount: coinAmount / rate,
-      address: withdrawAddress,
-      feeLevel: withdrawSpeed,
-    });
+    makeCryptoWithdraw.mutate(
+      {
+        method: selectedMethod.method,
+        amount: coinAmount,
+        address: withdrawAddress,
+        feeLevel: withdrawSpeed,
+      },
+      {
+        onSuccess: () => {
+          closeModal();
+
+          toast.success("Withdrawal request sent successfully");
+        },
+      },
+    );
   };
 
   // const handleWithdraw = async () => {
@@ -307,7 +321,7 @@ const Crypto = () => {
                   variant="secondary"
                   className={twMerge(
                     withdrawSpeed === EWithdrawSpeed.SLOW
-                      ? "opcaity-60"
+                      ? "opacity-60"
                       : "opacity-100",
                     "w-full",
                   )}
@@ -318,8 +332,8 @@ const Crypto = () => {
                 <Button
                   variant="secondary"
                   className={twMerge(
-                    withdrawSpeed === EWithdrawSpeed.SLOW
-                      ? "opcaity-60"
+                    withdrawSpeed === EWithdrawSpeed.NORMAL
+                      ? "opacity-60"
                       : "opacity-100",
                     "w-full",
                   )}
@@ -330,8 +344,8 @@ const Crypto = () => {
                 <Button
                   variant="secondary"
                   className={twMerge(
-                    withdrawSpeed === EWithdrawSpeed.SLOW
-                      ? "opcaity-60"
+                    withdrawSpeed === EWithdrawSpeed.FAST
+                      ? "opacity-60"
                       : "opacity-100",
                     "w-full",
                   )}
@@ -355,7 +369,7 @@ const Crypto = () => {
                 />
                 <Button
                   className="h-full p-2 px-4 font-normal"
-                  onClick={handleWithdraw}
+                  onClick={() => handleWithdraw(selectedMethod)}
                 >
                   Withdraw
                 </Button>

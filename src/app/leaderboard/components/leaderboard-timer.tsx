@@ -5,11 +5,13 @@ import { Icons } from "@/constants/icons";
 interface LeaderboardTimerProps {
   endDate: string | undefined;
   variant?: "default" | "boxed";
+  duration?: "MONTHLY" | "WEEKLY" | "DAILY";
 }
 
 const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   endDate,
   variant = "default",
+  duration,
 }) => {
   const [timeUnits, setTimeUnits] = useState({
     days: "00",
@@ -99,8 +101,9 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
   return (
     <div className="flex h-full flex-row items-center gap-2 rounded  bg-gray-secondary  px-4 py-2.5 shadow-gray max-md:w-full">
-      <span className="text-xs font-semibold uppercase text-gold-main">
-        <Icons.Clock className="size-4" />
+      <span className="flex items-center gap-1 text-xs font-semibold uppercase text-gray-extra-light">
+        <Icons.ClockStopwatch className="size-4" />
+        {duration}
       </span>
       <span className="text-xs font-semibold tracking-widest text-white">
         {`${timeUnits.days}:${timeUnits.hours}:${timeUnits.minutes}:${timeUnits.seconds}`}

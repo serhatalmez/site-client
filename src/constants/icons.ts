@@ -1,5 +1,7 @@
 import { InfoIcon } from "lucide-react";
 
+import advantages from "../assets/icons/advantages.svg";
+import affiliate_banners from "../assets/icons/affiliate_banners.svg";
 import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
@@ -21,6 +23,7 @@ import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
 import clock from "../assets/icons/clock.svg";
+import clock_stopwatch from "../assets/icons/clock_stopwatch.svg";
 import close from "../assets/icons/close.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
@@ -30,10 +33,12 @@ import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
 import dice from "../assets/icons/dice.svg";
 import discord from "../assets/icons/discord.svg";
+import earn_cashout from "../assets/icons/earn_cashout.svg";
 import emoji from "../assets/icons/emoji.svg";
 import error_toaster from "../assets/icons/error_toaster.svg";
 import eye from "../assets/icons/eye.svg";
 import get_started from "../assets/icons/get_started.svg";
+import gift_filled from "../assets/icons/gift_filled.svg";
 import handshake from "../assets/icons/handshake.svg";
 import high_risk from "../assets/icons/high_risk.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
@@ -55,25 +60,35 @@ import rank from "../assets/icons/rank.svg";
 import redeem_code from "../assets/icons/redeem.svg";
 import refresh from "../assets/icons/refresh.svg";
 import rewards from "../assets/icons/rewards.svg";
+import rewards_bonuses from "../assets/icons/rewards_bonuses.svg";
+import rewards_here from "../assets/icons/rewards_here.svg";
+import rewards_medal from "../assets/icons/rewards_medal.svg";
+import rewards_sparks from "../assets/icons/rewards_sparks.svg";
 import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
 import share from "../assets/icons/share.svg";
+import share_code from "../assets/icons/share_code.svg";
 import sidebar from "../assets/icons/sidebar.svg";
+import sparkle from "../assets/icons/sparkle.svg";
 import roulette from "../assets/icons/spin.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
+import star_folder from "../assets/icons/star_folder.svg";
 import steam from "../assets/icons/steam.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import support from "../assets/icons/support.svg";
 import three_dots from "../assets/icons/three_dots.svg";
 import tickets from "../assets/icons/tickets.svg";
 import ticketYellow from "../assets/icons/ticketYellow.svg";
+import tier_locked from "../assets/icons/tier_locked.svg";
+import tier_unlocked from "../assets/icons/tier_unlocked.svg";
 import tipRain from "../assets/icons/tip-rain.svg";
 import twitter from "../assets/icons/twitter.svg";
 import two_factor from "../assets/icons/two_factor.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
 import upgrader from "../assets/icons/upgrader.svg";
+import user from "../assets/icons/user.svg";
 import user_safety from "../assets/icons/user-safety.svg";
 import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
@@ -83,16 +98,27 @@ import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
+  RewardsBonuses: rewards_bonuses,
+  RewardsHere: rewards_here,
+  RewardsMedal: rewards_medal,
+  RewardsSparks: rewards_sparks,
   Dice: dice,
   Mines: mines,
+  Advantages: advantages,
   ChatGeneral: chat_general,
   Support: support,
+  ShareCode: share_code,
+  User: user,
+  EarnCashout: earn_cashout,
   Plays: plays,
   Verification: verification,
   UserSafety: user_safety,
   LowRisk: low_risk,
   MediumRisk: medium_risk,
+  TierLocked: tier_locked,
+  TierUnlocked: tier_unlocked,
   HighRisk: high_risk,
   CoinsDollar: coinsdollar,
   TwoFactor: two_factor,
@@ -119,6 +145,7 @@ const Icons = {
   Unmute: unmute,
   Cases: cases,
   AffiliateRewards: affiliate_rewards,
+  AffiliateBanners: affiliate_banners,
   GetStarted: get_started,
   Tickets: tickets,
   Share: share,
@@ -169,6 +196,10 @@ const Icons = {
   Discord: discord,
   AffiliateRedeem: affiliate_redeem,
   Warning: warning,
+  GiftFilled: gift_filled,
+  Sparkle: sparkle,
+  StarFolder: star_folder,
+  ClockStopwatch: clock_stopwatch,
 };
 
 export { Icons };

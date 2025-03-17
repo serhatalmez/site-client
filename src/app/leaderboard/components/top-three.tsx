@@ -185,7 +185,9 @@ const TopThreeRaffle = () => {
       : []
   ) as LeaderboardRaffleEntry[];
 
-  const placeholders: LeaderboardRaffleEntry[] = new Array(3 - entries.length)
+  const placeholders: LeaderboardRaffleEntry[] = new Array(
+    3 - entries.length || 1,
+  )
     .fill(null)
     .map(() => ({
       user: {

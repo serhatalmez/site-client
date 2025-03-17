@@ -9,6 +9,7 @@ const useLeaderboardStore = create<LeaderboardStore>((set) => ({
   raffleEndDate: "",
   isRaffle: false,
   ticketInfo: null,
+  totalPrize: 0,
 }));
 
 export { useLeaderboardStore };

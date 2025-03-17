@@ -117,7 +117,7 @@ const BetContainer = () => {
   };
 
   return (
-    <div className="mt-16 flex flex-col gap-3 max-md:mt-3">
+    <div className="flex flex-col gap-3 mt-16 max-md:mt-3">
       <div className="grid grid-cols-4 gap-8 max-md:justify-between max-md:gap-2">
         {Object.values(ERouletteColors).map((color) => {
           const lowerColor = color.toLowerCase();
@@ -125,7 +125,7 @@ const BetContainer = () => {
           return (
             <div
               key={`bet-container-${color}`}
-              className="margin-0 flex flex-col items-center"
+              className="flex flex-col items-center margin-0"
             >
               <Button
                 onClick={() => placeBet(color)}
@@ -136,6 +136,7 @@ const BetContainer = () => {
                   ),
                 )}
                 disabled={round.state !== ERouletteStates.PREPARATION}
+                requiresAuth
               >
                 {settings.eventMode === "xmas" && (
                   <div className="absolute -top-1.5 flex w-full items-center justify-center lg:-top-3.5">
@@ -144,7 +145,7 @@ const BetContainer = () => {
                       alt="snow"
                       width={256}
                       height={256}
-                      className="z-10 w-full self-center justify-self-center lg:mr-8 lg:max-w-52"
+                      className="z-10 self-center w-full justify-self-center lg:mr-8 lg:max-w-52"
                     />
                   </div>
                 )}
@@ -160,8 +161,8 @@ const BetContainer = () => {
                     getBlurColor(color),
                   )}
                 />
-                <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
-                  <div className="flex  items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
+                <div className="flex items-center justify-between size-full max-md:flex-col max-md:justify-center">
+                  <div className="flex items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
                     <Image
                       width={32}
                       height={32}
@@ -196,7 +197,7 @@ const BetContainer = () => {
 
               {!isTablet && (
                 <div
-                  className="mt-4 w-full rounded-md border border-gray-secondary bg-gray-main p-3"
+                  className="w-full p-3 mt-4 border rounded-md border-gray-secondary bg-gray-main"
                   key={`bets-container-${lowerColor}`}
                 >
                   <div
