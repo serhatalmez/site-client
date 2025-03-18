@@ -47,7 +47,6 @@ enum EModalType {
   "INFO_MODAL" = "INFO_MODAL",
   "RAIN_TIP" = "RAIN_TIP",
   "SSO_MODAL" = "SSO_MODAL",
-  "PASSWORD_RESET" = "PASSWORD_RESET",
 }
 
 type IModalData = {

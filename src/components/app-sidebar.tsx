@@ -41,7 +41,6 @@ import InfoCardModal from "./modals/info-card-modal";
 import { KYC } from "./modals/kyc";
 import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
-import { PasswordResetModal } from "./modals/password-reset";
 import { RedeemAffiliate } from "./modals/redeem-affiliate";
 import { SelfBan } from "./modals/self-ban";
 import { SSOModal } from "./modals/sso-modal";
@@ -212,8 +211,7 @@ export function AppSidebar() {
       <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
       <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
       <InfoCardModal /> {/* Add the InfoCardModal modal here */}
-      <SSOModal /> {/* Add the SSOModal modal here */}
-      <PasswordResetModal /> {/* Add the PasswordResetModal modal here */}
+      <SSOModal />
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
