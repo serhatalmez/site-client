@@ -50,14 +50,6 @@ const nextConfig: NextConfig = {
         destination: `https://cdn.csgold.bet/assets/:path*`,
       },
       {
-        source: "/",
-        destination: "/roulette",
-      },
-      {
-        source: "/upgrader",
-        destination: "/upgrader",
-      },
-      {
         source: "/withdraw/skins",
         destination: "/skinsback",
       },

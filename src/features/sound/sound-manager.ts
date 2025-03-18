@@ -25,11 +25,6 @@ class SoundManager {
       volume: 0.5,
     });
 
-    this.registerSound(SOUND_KEYS.UPGRADER_WIN, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.UPGRADER_WIN])],
-      volume: 0.7,
-    });
-
     this.registerSound(SOUND_KEYS.PLINKO_PAYOUT, {
       src: [Path(SOUND_PATHS[SOUND_KEYS.PLINKO_PAYOUT])],
       volume: 0.6,
@@ -45,10 +40,6 @@ class SoundManager {
       volume: 0.6,
     });
 
-    this.registerSound(SOUND_KEYS.COINFLIP, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.COINFLIP])],
-      volume: 0.7,
-    });
 
     this.registerSound(SOUND_KEYS.GOLD_BAG, {
       src: [Path(SOUND_PATHS[SOUND_KEYS.GOLD_BAG])],

@@ -87,7 +87,6 @@ import twitter from "../assets/icons/twitter.svg";
 import two_factor from "../assets/icons/two_factor.svg";
 import unlocked from "../assets/icons/unlocked.svg";
 import unmute from "../assets/icons/unmute.svg";
-import upgrader from "../assets/icons/upgrader.svg";
 import user from "../assets/icons/user.svg";
 import user_safety from "../assets/icons/user-safety.svg";
 import users from "../assets/icons/users.svg";
@@ -172,7 +171,6 @@ const Icons = {
   Plinko: plinko,
   Rewards: rewards,
   Roulette: roulette,
-  Upgrader: upgrader,
   SuccessToaster: success_toaster,
   ErrorToaster: error_toaster,
   InfoToaster: info_toaster,

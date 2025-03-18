@@ -80,13 +80,6 @@ const gameLinks = [
     color: "#2172FF99",
   },
   {
-    name: " Coinflip",
-    img: "coinflip.webp",
-    link: "/coinflip",
-    tag: "House games",
-    color: "#FF972199",
-  },
-  {
     name: "Battles",
     img: "battles.webp",
     link: "/battles",

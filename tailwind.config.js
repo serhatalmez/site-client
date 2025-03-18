@@ -181,7 +181,6 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
         "border-spin": "border-spin 1s  ease-out forwards",
         "border-spin-reverse": "border-spin-reverse 1s ease-out forwards",
-        "coinflip-hit": "coinflip-hit 0.3s ease-out forwards",
       },
       keyframes: {
         "play-sprite": {
@@ -232,18 +231,6 @@ module.exports = {
           "100%": {
             transform: "rotate(180deg)",
             opacity: 1,
-          },
-        },
-        "coinflip-hit": {
-          "0%": {
-            transform: "scale(1)",
-          },
-          "50%": {
-            transform: "scale(0.9)",
-          },
-
-          "100%": {
-            transform: "scale(1)",
           },
         },
       },

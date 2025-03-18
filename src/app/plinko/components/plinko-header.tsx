@@ -19,7 +19,7 @@ const PlinkoHeader = () => {
           </Button>
         </Link>
         <div className="flex items-center gap-2 font-medium  text-foreground">
-          <Icons.Coinflip className="size-5" />
+          <Icons.Plinko className="size-5" />
           <span className="text-[#F0F2F5]">Plinko</span>
         </div>
       </div>

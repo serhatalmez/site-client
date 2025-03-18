@@ -67,50 +67,6 @@ const GameInfoCards = {
       "Demo mode is available to test the game using real odds.",
     ],
   },
-  COINFLIP: {
-    title: "Coinflip",
-    description:
-      "Experience the classic game of chance with our provably fair Coin Flip. Place your input on yellow or silver and watch as fortune unfolds instantly before your eyes.",
-    features: [
-      { icon: Timer, text: "Play against other players" },
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Sparkles, text: "95% RTP" },
-    ],
-    rules: [
-      "Minimum amount: 1 coin. Maximum amount: 500 coins",
-      "Choose yellow or silver side of the coin",
-      "Win twice your amount (minus 5% fee) on correct prediction",
-      "Wait for an opponent to start or call a bot",
-    ],
-    tips: [
-      { name: "Odds", text: "Understand the odds before placing your input" },
-      { name: "Bankroll", text: "Manage your bankroll wisely" },
-      {
-        name: "Online",
-        text: "Play agains other players for a chance to win big",
-      },
-    ],
-  },
-  CRASH: {
-    title: "Crash Game",
-    description:
-      "Join the excitement of our multiplier-based Crash game where you place your input on the rocket's trajectory. Cash out before it crashes to multiply your winnings!",
-    features: [
-      { icon: Zap, text: "Dynamic Rounds" },
-      { icon: Shield, text: "Provably Fair" },
-      { icon: Rocket, text: "Auto Cashout" },
-    ],
-    rules: [
-      "Minimum amount: 0.10 coins. Maximum amount: 100 coins",
-      "Multiplier starts at 1.00x and increases",
-      "Cash out any time before crash to secure wins",
-    ],
-    gameStats: [
-      { icon: Target, title: "Auto Cashout", desc: "Set your target" },
-      { icon: TrendingUp, title: "Manual Mode", desc: "Control your exit" },
-      { icon: Rocket, title: "Multipliers", desc: "No limit" },
-    ],
-  },
   PLINKO: {
     title: "Plinko",
     description:

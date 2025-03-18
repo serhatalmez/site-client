@@ -38,7 +38,7 @@ type IChatMessage = {
     }
 );
 
-type GameType = "ROULETTE" | "CASE_BATTLES" | "COINFLIP" | "PLINKO" | "CASES";
+type GameType = "ROULETTE" | "CASE_BATTLES" | "PLINKO" | "CASES";
 
 type MessageAdditionalData =
   | {

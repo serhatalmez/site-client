@@ -70,12 +70,7 @@ const items = [
     title: "Battles",
     url: "/battles",
     icon: Icons.Battles,
-  },
-  {
-    title: "Coinflip",
-    url: "/coinflip",
-    icon: Icons.Coinflip,
-  },
+  }
 ];
 
 const divided_items = [

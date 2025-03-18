@@ -71,15 +71,6 @@ const CSGoldDesc = () => {
               </div>
 
               <div>
-                <p className="text-sm font-bold text-foreground">Coinflip</p>
-                <p className="text-sm text-foreground">
-                  A simple yet addictive game where you bet on the outcome of a
-                  coin toss—heads or tails. It&apos;s quick, easy, and perfect
-                  for those who enjoy straightforward betting.
-                </p>
-              </div>
-
-              <div>
                 <p className="text-base font-bold text-white-b">
                   Affiliate Program
                 </p>
