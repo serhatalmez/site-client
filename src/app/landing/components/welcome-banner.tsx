@@ -96,9 +96,9 @@ const WelcomeBanner = () => {
               alt=""
               width={32}
               height={32}
-              className="self-center justify-self-center"
+              className="place-self-center"
             />
-            <div className="flex h-2 w-full self-center justify-self-center rounded-full bg-gray-dark-1">
+            <div className="flex h-2 w-full place-self-center rounded-full bg-gray-dark-1">
               <div
                 className="h-full rounded-full bg-gold-main shadow-gold-glow"
                 style={{ width: xpProgress }}
@@ -109,10 +109,10 @@ const WelcomeBanner = () => {
               alt=""
               width={32}
               height={32}
-              className="self-center justify-self-center"
+              className="place-self-center"
             />
           </div>
-          <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:self-center [&_span]:justify-self-center">
+          <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:place-self-center">
             <span>{me ? me.currentLevel.Tier : "centurion"}</span>
             <span className="font-semibold text-white/30">
               <span className="text-gold-main">{currentXP}</span> /{" "}

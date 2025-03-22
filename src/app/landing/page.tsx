@@ -4,6 +4,7 @@ import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import {
   Carousel,
@@ -14,11 +15,14 @@ import {
 } from "@/components/carousel";
 import CSGoldDesc from "@/components/info-more";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./components/creator-leaderboard";
 import GameCard from "./components/game-card";
+import GameCardAlternative from "./components/game-card-alternative";
 import WelcomeBanner from "./components/welcome-banner";
+import WelcomeBannerAlternative from "./components/welcome-banner-alternative";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -88,6 +92,25 @@ const gameLinks = [
   },
 ];
 
+const alternativeGameLinks = [
+  {
+    name: "Case Battles",
+    img: "battles-alternative.webp",
+    link: "/battles",
+    tag: "House games",
+    color: "#FF7676",
+    icon: Icons.Battles,
+  },
+  {
+    name: "Cases",
+    img: "cases-alternative.webp",
+    link: "/cases",
+    tag: "House games",
+    color: "#7EAAE5",
+    icon: Icons.Cases,
+  },
+];
+
 interface LabelProps {
   label: string;
   colors: string;
@@ -106,8 +129,13 @@ const Label: React.FC<LabelProps> = ({ label, colors, icon }) => (
   </div>
 );
 
-const Landing = () => {
+interface LandingProps {
+  useAlternative?: boolean;
+}
+
+const Landing = ({ useAlternative = true }: LandingProps) => {
   const router = useRouter();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   return (
     <div className="main-padding flex w-full flex-col gap-8 max-md:w-full">
@@ -145,35 +173,47 @@ const Landing = () => {
         <CarouselNext />
       </Carousel>
 
-      <WelcomeBanner />
+      {useAlternative ? (
+        <>{me ? <WelcomeBanner /> : <WelcomeBannerAlternative />}</>
+      ) : (
+        <WelcomeBanner />
+      )}
 
       <div className="flex h-max flex-col gap-3">
         <div className="flex items-center gap-1.5 text-lg font-medium text-white">
           <Icons.CsgoldVector className="size-5 text-gold-main" />
           <span>House Games</span>
         </div>
-        <Carousel
-          opts={{
-            loop: true,
-            align: "start",
-            containScroll: "trimSnaps",
-            skipSnaps: true,
-          }}
-          className="h-max"
-        >
-          <CarouselContent>
-            {gameLinks.map((game, index) => (
-              <CarouselItem
-                key={index}
-                className="h-max basis-1/2 transition-transform duration-300 ease-out xs:basis-1/3 sm:basis-1/4 md:basis-1/5 md:hover:-translate-y-3 lg:basis-1/6"
-              >
-                <GameCard game={game} />
-              </CarouselItem>
+        {useAlternative ? (
+          <div className="flex h-80 flex-col gap-4 rounded md:flex-row">
+            {alternativeGameLinks.map((game, index) => (
+              <GameCardAlternative key={index} game={game} />
             ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
+          </div>
+        ) : (
+          <Carousel
+            opts={{
+              loop: true,
+              align: "start",
+              containScroll: "trimSnaps",
+              skipSnaps: true,
+            }}
+            className="h-max"
+          >
+            <CarouselContent>
+              {gameLinks.map((game, index) => (
+                <CarouselItem
+                  key={index}
+                  className="h-max basis-1/2 transition-transform duration-300 ease-out xs:basis-1/3 sm:basis-1/4 md:basis-1/5 md:hover:-translate-y-3 lg:basis-1/6"
+                >
+                  <GameCard game={game} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        )}
       </div>
       <CreatorLeaderboard />
       <CSGoldDesc />

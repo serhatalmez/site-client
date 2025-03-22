@@ -54,11 +54,13 @@ const items = [
     title: "Spin",
     url: "/spin",
     icon: Icons.Roulette,
+    isGambling: true,
   },
   {
     title: "Plinko",
     url: "/plinko",
     icon: Icons.Plinko,
+    isGambling: true,
   },
   {
     title: "Cases",
@@ -69,7 +71,7 @@ const items = [
     title: "Battles",
     url: "/battles",
     icon: Icons.Battles,
-  }
+  },
 ];
 
 const divided_items = [
@@ -106,7 +108,6 @@ export function AppSidebar() {
   const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const pathname = usePathname();
-
   const handleActiveView = (view: string) => {
     setActiveView(view);
   };
@@ -258,30 +259,34 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   {items.map((item) => (
-                    <SidebarMenuItem
-                      key={item.title}
-                      onClick={() =>
-                        isTablet ? setTabsState("sidebar", false) : null
-                      }
-                    >
-                      <SidebarMenuButton
-                        isActive={
-                          activeURL.startsWith(item.url) ||
-                          (item.url === "/roulette" && activeURL === "/")
-                        }
-                        asChild
-                        size="lg"
-                        tooltip={item.title}
-                      >
-                        <Link
-                          href={item.url}
-                          className="flex items-center gap-2"
+                    <>
+                      {!(item.isGambling && activeURL === "/play") && (
+                        <SidebarMenuItem
+                          key={item.title}
+                          onClick={() =>
+                            isTablet ? setTabsState("sidebar", false) : null
+                          }
                         >
-                          <item.icon className="size-5" />
-                          <span>{item.title}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
+                          <SidebarMenuButton
+                            isActive={
+                              activeURL.startsWith(item.url) ||
+                              (item.url === "/roulette" && activeURL === "/")
+                            }
+                            asChild
+                            size="lg"
+                            tooltip={item.title}
+                          >
+                            <Link
+                              href={item.url}
+                              className="flex items-center gap-2"
+                            >
+                              <item.icon className="size-5" />
+                              <span>{item.title}</span>
+                            </Link>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      )}
+                    </>
                   ))}
                 </SidebarMenu>
 
