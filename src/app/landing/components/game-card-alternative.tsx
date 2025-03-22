@@ -26,10 +26,10 @@ const GameCardAlternative = ({ game }: GameCardProps) => {
         "relative flex flex-col size-full bg-gray-secondary cursor-pointer items-center justify-center rounded",
       )}
     >
-      <div className="relative h-60 w-full">
+      <div className="relative h-40 w-full md:h-60">
         <Image src={`${url}${game.img}`} alt={game.name} fill />
       </div>
-      <div className="flex h-20 w-full items-center justify-between bg-gray-secondary p-6">
+      <div className="flex h-16 w-full items-center justify-between bg-gray-secondary p-6 md:h-20">
         <div className="flex items-center gap-3">
           <game.icon
             className="size-6"

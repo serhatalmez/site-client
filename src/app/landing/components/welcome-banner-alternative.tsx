@@ -8,29 +8,37 @@ const WelcomeBannerAlternative = () => {
 
   return (
     <div className="relative flex w-full flex-col items-center justify-between gap-6 rounded border border-white/10 bg-affiliates-banner p-6 md:h-44 md:flex-row md:gap-0 md:pl-56">
-      <div className="absolute -top-4 left-8 h-[calc(100%+16px)] w-40">
+      <div className="absolute -top-4 left-8 hidden h-[calc(100%+16px)] w-40 md:block">
         <Image
           src="https://cdn.csgold.bet/assets/v2/landing/alternative-artwork.png"
           alt="affiliates-banner"
           fill
         />
       </div>
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <div className="text-xl font-medium text-white">
-            Play For Free Today
-          </div>
-          <div className="flex items-center gap-2.5">
-            <Icons.NoPurchase className="size-5 text-[#707689]" />
-            <div className="font-medium text-[#707689]">
-              No Purchase Required
+      <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-2">
+            <div className="text-xl font-medium text-white">
+              Play For Free Today
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Icons.NoPurchase className="size-5 text-[#707689]" />
+              <div className="text-sm font-medium text-[#707689] md:text-base">
+                No Purchase Required
+              </div>
             </div>
           </div>
+          <Button className="h-8 w-24">
+            <Icons.SteamNew className="text-[#13141B]" />
+            Login
+          </Button>
         </div>
-        <Button className="h-8 w-24">
-          <Icons.SteamNew className="text-[#13141B]" />
-          Login
-        </Button>
+        <Image
+          src="https://cdn.csgold.bet/assets/v2/landing/alternative-artwork.png"
+          alt="affiliates-banner"
+          width={112}
+          height={128}
+        />
       </div>
       <div className="flex h-full items-center gap-2">
         <div className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary p-6">

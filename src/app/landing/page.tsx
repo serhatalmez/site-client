@@ -185,7 +185,7 @@ const Landing = ({ useAlternative = true }: LandingProps) => {
           <span>House Games</span>
         </div>
         {useAlternative ? (
-          <div className="flex h-80 flex-col gap-4 rounded md:flex-row">
+          <div className="flex flex-col gap-4 rounded md:h-80 md:flex-row">
             {alternativeGameLinks.map((game, index) => (
               <GameCardAlternative key={index} game={game} />
             ))}
