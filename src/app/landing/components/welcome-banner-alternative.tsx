@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React, { createElement, useEffect, useState } from "react";
+import React, { createElement, useEffect, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -25,8 +25,9 @@ const CarousalData = [
 ];
 
 const WelcomeBannerAlternative = () => {
-  const [mobileActiveElement, setMobileActiveElement] = useState(0);
-  const [timerWidth, setTimerWidth] = useState(0);
+  const [mobileActiveElement, setMobileActiveElement] = React.useState(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+
   const { isMobile } = useAppStore(
     useShallow((state) => ({ isMobile: state.isMobile })),
   );
@@ -38,14 +39,16 @@ const WelcomeBannerAlternative = () => {
       let count = 0;
       const timer = setInterval(() => {
         count++;
-        if (count > 50) {
+        if (count > 100) {
           count = 0;
           setMobileActiveElement((prev) =>
             prev + 1 >= CarousalData.length ? 0 : prev + 1,
           );
         }
-        setTimerWidth((count * 100) / 50);
-      }, 100);
+        if (progressBarRef.current) {
+          progressBarRef.current.style.width = `${count}%`;
+        }
+      }, 50);
 
       return () => {
         clearInterval(timer);
@@ -126,7 +129,7 @@ const WelcomeBannerAlternative = () => {
             <div className="h-1 w-full rounded bg-gray-secondary">
               <div
                 className="h-full rounded bg-gray-extra-light"
-                style={{ width: `${timerWidth}%` }}
+                ref={progressBarRef}
               />
             </div>
           </div>
