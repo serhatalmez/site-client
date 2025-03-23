@@ -133,7 +133,7 @@ interface LandingProps {
   useAlternative?: boolean;
 }
 
-const Landing = ({ useAlternative = true }: LandingProps) => {
+const Landing = ({ useAlternative = false }: LandingProps) => {
   const router = useRouter();
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 

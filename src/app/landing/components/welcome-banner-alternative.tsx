@@ -1,10 +1,59 @@
 import Image from "next/image";
-import { useState } from "react";
+import React, { createElement, useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
+
+const CarousalData = [
+  {
+    name: "Rain Drops",
+    icon: Icons.TipRain,
+    description: "Join in on active rains & win free coins",
+  },
+  {
+    name: "Raffle Events",
+    icon: Icons.TicketYellow,
+    description: "Join in on active rains & win free coins",
+  },
+  {
+    name: "Daily Giveaways",
+    icon: Icons.RewardsBonuses,
+    description: "Join in on active rains & win free coins",
+  },
+];
+
 const WelcomeBannerAlternative = () => {
   const [mobileActiveElement, setMobileActiveElement] = useState(0);
+  const [timerWidth, setTimerWidth] = useState(0);
+  const { isMobile } = useAppStore(
+    useShallow((state) => ({ isMobile: state.isMobile })),
+  );
+
+  // +1 to the current active element and reset to 0 if it exceeds the length of the array every 5 seconds for mobile
+  // and timerWidth (0-100) to show progress of the timer
+  useEffect(() => {
+    if (isMobile) {
+      let count = 0;
+      const timer = setInterval(() => {
+        count++;
+        if (count > 50) {
+          count = 0;
+          setMobileActiveElement((prev) =>
+            prev + 1 >= CarousalData.length ? 0 : prev + 1,
+          );
+        }
+        setTimerWidth((count * 100) / 50);
+      }, 100);
+
+      return () => {
+        clearInterval(timer);
+      };
+    }
+
+    return () => {};
+  }, [isMobile]);
 
   return (
     <div className="relative flex w-full flex-col items-center justify-between gap-6 rounded border border-white/10 bg-affiliates-banner p-6 md:h-44 md:flex-row md:gap-0 md:pl-56">
@@ -36,38 +85,52 @@ const WelcomeBannerAlternative = () => {
         <Image
           src="https://cdn.csgold.bet/assets/v2/landing/alternative-artwork.png"
           alt="affiliates-banner"
+          className="md:hidden"
           width={112}
           height={128}
         />
       </div>
       <div className="flex h-full items-center gap-2">
-        <div className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary p-6">
-          <div className="flex items-center gap-2.5">
-            <Icons.TipRain className="text-gold-main" />
-            <div className="font-medium text-white">Rain Drops</div>
+        {!isMobile ? (
+          <>
+            {CarousalData.map((data, index) => (
+              <div
+                key={index}
+                className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary px-6 py-5"
+              >
+                <div className="flex items-center gap-2.5">
+                  <data.icon className="text-gold-main" />
+                  <div className="font-medium text-white">{data.name}</div>
+                </div>
+                <div className="text-sm font-light text-[#707689]">
+                  {CarousalData[mobileActiveElement].description}
+                </div>
+              </div>
+            ))}
+          </>
+        ) : (
+          <div className="flex size-full flex-col justify-between gap-6 rounded bg-dark-secondary px-6 py-5">
+            <div className="flex flex-col justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                {createElement(CarousalData[mobileActiveElement].icon, {
+                  className: "text-gold-main size-4",
+                })}
+                <div className="font-medium text-white">
+                  {CarousalData[mobileActiveElement].name}
+                </div>
+              </div>
+              <div className="text-sm font-light text-[#707689]">
+                {CarousalData[mobileActiveElement].description}
+              </div>
+            </div>
+            <div className="h-1 w-full rounded bg-gray-secondary">
+              <div
+                className="h-full rounded bg-gray-extra-light"
+                style={{ width: `${timerWidth}%` }}
+              />
+            </div>
           </div>
-          <div className="text-sm font-light text-[#707689]">
-            Join in on active rains & win free coins
-          </div>
-        </div>
-        <div className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary p-6">
-          <div className="flex items-center gap-2.5">
-            <Icons.TicketYellow className="text-gold-main" />
-            <div className="font-medium text-white">Raffle Events</div>
-          </div>
-          <div className="text-sm font-light text-[#707689]">
-            Join in on active rains & win free coins
-          </div>
-        </div>
-        <div className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary p-6">
-          <div className="flex items-center gap-2.5">
-            <Icons.RewardsBonuses className="text-gold-main" />
-            <div className="font-medium text-white">Daily Giveaways</div>
-          </div>
-          <div className="text-sm font-light text-[#707689]">
-            Join in on active rains & win free coins
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
