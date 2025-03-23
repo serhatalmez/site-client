@@ -186,7 +186,7 @@ const Overview = () => {
             <div className="flex items-center gap-1">
               <Icons.Coin className="size-4 text-gold-main" />
               <div className="font-semibold text-white">
-                {affiliate?.totalEarnings}
+                {affiliate?.waitingClaimAmount}
               </div>
             </div>
           </div>
