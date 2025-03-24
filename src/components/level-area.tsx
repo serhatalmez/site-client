@@ -18,9 +18,10 @@ const levelAreaVariants = cva(
         amethyst: "border border-[#501811] bg-[#2f0e0a] text-[#D33F44]",
         emperor: "border border-[#5B585B] bg-[#363536] text-[#BBBBBB]",
         moderator: "border border-gray-b bg-gray-secondary text-[#00B2FF]",
-        administrator: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
-        owner: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
-        bot: "border border-gray-b bg-gray-secondary text-[#F5BE39]",
+        administrator:
+          "border border-gray-b bg-gray-secondary text-gold-light-1",
+        owner: "border border-gray-b bg-gray-secondary text-gold-light-1",
+        bot: "border border-gray-b bg-gray-secondary text-gold-light-1",
       },
       size: {
         default: "gap-1.5 px-2 py-0.5 text-sm ",

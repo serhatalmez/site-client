@@ -225,7 +225,7 @@ const Sidebar = React.forwardRef<
             }
             side={side}
           >
-            <div className="flex flex-col size-full">{children}</div>
+            <div className="flex size-full flex-col">{children}</div>
           </SheetContent>
         </Sheet>
       );
@@ -234,7 +234,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="hidden group peer shrink-0 text-sidebar-foreground md:block"
+        className="group peer hidden shrink-0 text-sidebar-foreground md:block"
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
         data-variant={variant}
@@ -696,7 +696,7 @@ const SidebarMenuSkeleton = React.forwardRef<
     >
       {showIcon && (
         <Skeleton
-          className="rounded-md size-4"
+          className="size-4 rounded-md"
           data-sidebar="menu-skeleton-icon"
         />
       )}

@@ -96,11 +96,11 @@ export function CreateBattleForm() {
   };
 
   return (
-    <div className="flex items-center w-full h-auto p-4 my-4 rounded bg-dark-secondary max-md:w-full">
-      <div className="flex flex-col justify-between w-full gap-8 md:flex-row">
+    <div className="my-4 flex h-auto w-full items-center rounded bg-dark-secondary p-4 max-md:w-full">
+      <div className="flex w-full flex-col justify-between gap-8 md:flex-row">
         <div className="flex flex-col items-start gap-4">
           <Label htmlFor="Players">Players</Label>
-          <div className="flex items-center w-full gap-2">
+          <div className="flex w-full items-center gap-2">
             {Object.values(EBattlePlayerMode).map((option) => (
               <Button
                 key={option.toString()}
@@ -123,7 +123,7 @@ export function CreateBattleForm() {
         </div>
         <div className="flex flex-col items-start gap-4">
           <Label htmlFor="gamemode">Gamemode</Label>
-          <div className="flex items-center w-full gap-2">
+          <div className="flex w-full items-center gap-2">
             <Select
               value={selectedMode}
               onValueChange={(value) =>

@@ -154,7 +154,7 @@ const Header = () => {
             </Button>
           </div>
           {me && (
-            <div className="absolute flex justify-center gap-3 p-2 scale-90 -translate-x-1/2 rounded-sm align-center left-1/2 whitespace-nowrap">
+            <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-3 whitespace-nowrap rounded-sm p-2">
               <Button
                 className={twMerge(
                   me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -185,7 +185,7 @@ const Header = () => {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-center text-black rounded size-5 bg-deposit-green">
+                <div className="flex size-5 items-center justify-center rounded bg-deposit-green text-black">
                   <PlusIcon />
                 </div>
               </Button>
@@ -245,11 +245,11 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="flex-col items-center justify-between hidden size-full xl:flex">
-          <div className="flex items-center justify-between size-full">
+        <div className="hidden size-full flex-col items-center justify-between xl:flex">
+          <div className="flex size-full items-center justify-between">
             <LogoArea />
             {me && (
-              <div className="absolute flex items-center gap-3 -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3">
                 <Button
                   className={twMerge(
                     me.wallet?.balance > 1000000 ? "text-xs" : "text-sm",
@@ -273,7 +273,7 @@ const Header = () => {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-center text-black rounded size-5 bg-deposit-green">
+                  <div className="flex size-5 items-center justify-center rounded bg-deposit-green text-black">
                     <PlusIcon />
                   </div>
                 </Button>
@@ -318,7 +318,7 @@ const Header = () => {
                     )}
                     {!isTablet && <NotificationCenter />}
                   </div>
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex w-full items-center justify-between">
                     <Button
                       variant={"ghost"}
                       size="sm-icon"

@@ -1,6 +1,6 @@
 "use client";
 
-import Landing from "./landing/page";
+import LandingWrapper from "./landing/landing-page";
 
 // import { Suspense } from "react";
 
@@ -9,6 +9,6 @@ import Landing from "./landing/page";
 export default function Home() {
   return (
     // <Suspense fallback={<div>Loading...</div>}>{/* <Roulette /> */}</Suspense>
-    <Landing />
+    <LandingWrapper />
   );
 }
