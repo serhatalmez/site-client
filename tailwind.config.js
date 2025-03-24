@@ -171,6 +171,7 @@ module.exports = {
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
         "rewards-banner": "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
         "affiliates-banner": "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
+        "landing-banner": "radial-gradient(93.42% 330.18% at 6.59% -35.69%, #606D94 0%, #1E222E 38%)",
         "affiliates-icon": "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
       },
       animation: {

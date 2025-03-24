@@ -52,6 +52,7 @@ import low_risk from "../assets/icons/low_risk.svg";
 import medium_risk from "../assets/icons/medium_risk.svg";
 import mines from "../assets/icons/mines.svg";
 import mute from "../assets/icons/mute.svg";
+import no_purchase from "../assets/icons/no_purchase.svg";
 import notification from "../assets/icons/notification.svg";
 import plays from "../assets/icons/plays.svg";
 import plinko from "../assets/icons/plinko.svg";
@@ -75,6 +76,7 @@ import roulette from "../assets/icons/spin.svg";
 import spinner_selector from "../assets/icons/spinner_selector.svg";
 import star_folder from "../assets/icons/star_folder.svg";
 import steam from "../assets/icons/steam.svg";
+import steam_new from "../assets/icons/steam_new.svg";
 import success_toaster from "../assets/icons/success_toaster.svg";
 import support from "../assets/icons/support.svg";
 import three_dots from "../assets/icons/three_dots.svg";
@@ -99,6 +101,8 @@ import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 
 const Icons = {
+  SteamNew: steam_new,
+  NoPurchase: no_purchase,
   RewardsBonuses: rewards_bonuses,
   RewardsHere: rewards_here,
   RewardsMedal: rewards_medal,
