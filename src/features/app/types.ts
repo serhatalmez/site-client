@@ -1,7 +1,7 @@
 import type { APIResponse } from "@/types/api";
 import type { LevelInfo } from "@/types/level";
 
-import type { IServerInfo } from "../site/types";
+import type { Games, IServerInfo } from "../site/types";
 import type { SOUND_KEYS } from "../sound/type";
 import type { IEnableTwoFactor, IUser } from "../user/types";
 
@@ -36,6 +36,7 @@ interface AppStore {
   onlines: {
     chat: number;
   };
+  houseEdge: Record<Games, number>;
   getServerTime: () => number;
   setTabsState: (tab: ClosableTabs, state: boolean) => void;
   setVolume: (volume: number) => void;

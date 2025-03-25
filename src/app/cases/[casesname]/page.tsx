@@ -3,7 +3,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
+import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import {
   getCases,
@@ -11,9 +13,9 @@ import {
   openSoloCaseDomain,
 } from "@/features/battles/domain";
 import type { ICaseSkin } from "@/features/battles/types";
+import { GameType } from "@/features/site/types";
 import { cn } from "@/lib/utils";
-import { ButtonContexts, ButtonTypes } from "@/types/google";
-import { trackButtonClick } from "@/utils/google";
+import { trackBet } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
@@ -32,6 +34,12 @@ const CasePage = () => {
     " ",
   );
 
+  const { houseEdge } = useAppStore(
+    useShallow(({ houseEdge }) => ({
+      houseEdge,
+    })),
+  );
+
   const { data: casesData } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_CASES],
     queryFn: getCases,
@@ -43,38 +51,38 @@ const CasePage = () => {
 
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
-    trackButtonClick({
-      button_type: ButtonTypes.PLAY_GAME,
-      button_context: ButtonContexts.GAME_PAGE,
-      game_name: "case",
-    });
+
     const res = await openSoloCaseDomain(caseData.id, caseAmount);
+
+    trackBet(
+      res.data.transactionId,
+      houseEdge.CASES,
+      GameType.CASES,
+      caseAmount * caseData.price,
+    );
+
     if (!res?.data) return;
     setDrops([]);
 
-    const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
-      (result) => {
-        const wonItem = result.items[0];
-        const matchedSkin = caseData.skins.find(
-          (skin) => skin.id === wonItem.id,
-        );
+    const newDrops = res.data.drops.map((result) => {
+      const wonItem = result.items[0];
+      const matchedSkin = caseData.skins.find((skin) => skin.id === wonItem.id);
 
-        const finalItem: ICaseSkin = {
-          ...(matchedSkin || {}),
-          id: wonItem.id,
-          name: wonItem.name,
-          price: wonItem.price,
-          imageUrl: wonItem.imageUrl,
-          ticketStart: wonItem.ticketStart,
-          ticketEnd: wonItem.ticketEnd,
-          odds: matchedSkin?.odds || 0,
-          rarity: matchedSkin?.rarity || "consumer",
-          color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
-        };
+      const finalItem: ICaseSkin = {
+        ...(matchedSkin || {}),
+        id: wonItem.id,
+        name: wonItem.name,
+        price: wonItem.price,
+        imageUrl: wonItem.imageUrl,
+        ticketStart: wonItem.ticketStart,
+        ticketEnd: wonItem.ticketEnd,
+        odds: matchedSkin?.odds || 0,
+        rarity: matchedSkin?.rarity || "consumer",
+        color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
+      };
 
-        return finalItem;
-      },
-    );
+      return finalItem;
+    });
 
     setIsSpinning(true);
 

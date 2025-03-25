@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import type {
   IRouletteBet,
@@ -13,12 +14,13 @@ import {
   ERouletteStates,
 } from "@/contexts/RouletteContext/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
+import { useAppStore } from "@/features/app/store";
 import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
 import type { IRouletteRoundResponse } from "@/features/roulette/types";
+import { GameType } from "@/features/site/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useSocketRoom } from "@/hooks/useSocketRoom";
-import { ButtonContexts, ButtonTypes } from "@/types/google";
-import { trackButtonClick } from "@/utils/google";
+import { trackBet } from "@/utils/google";
 
 const RouletteContext = createContext<IRouletteContextProps | null>(null);
 
@@ -57,6 +59,12 @@ const RouletteContextProvider = ({
   });
 
   const [betAmount, setBetAmount] = useState<number>(0);
+
+  const { houseEdge } = useAppStore(
+    useShallow((state) => ({
+      houseEdge: state.houseEdge,
+    })),
+  );
 
   const handleLastRoundInfo = useCallback(
     ({
@@ -213,12 +221,16 @@ const RouletteContextProvider = ({
   });
 
   const placeBet = (color: ERouletteColors) => {
-    trackButtonClick({
-      button_type: ButtonTypes.PLAY_GAME,
-      button_context: ButtonContexts.GAME_PAGE,
-      game_name: "roulette",
-    });
-    placeRouletteBet(betAmount, color);
+    (async () => {
+      const res = await placeRouletteBet(betAmount, color);
+
+      trackBet(
+        res.data.data.transactionId,
+        houseEdge.ROULETTE,
+        GameType.ROULETTE,
+        betAmount,
+      );
+    })();
   };
 
   return (

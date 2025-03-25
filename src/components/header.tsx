@@ -109,6 +109,7 @@ const Header = () => {
         onlines: {
           chat: response.data.onlines.chat,
         },
+        houseEdge: response.data.houseEdge,
       });
     }
   }, [getServerInfoQuery.data]);

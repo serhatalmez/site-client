@@ -24,7 +24,9 @@ import {
 } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
+import { GameType } from "@/features/site/types";
 import useAsyncRouter from "@/hooks/useAsyncRouter";
+import { trackBet } from "@/utils/google";
 
 export function CreateBattleForm() {
   const router = useAsyncRouter();
@@ -49,9 +51,10 @@ export function CreateBattleForm() {
     })),
   );
 
-  const { me } = useAppStore(
+  const { me, houseEdge } = useAppStore(
     useShallow((state) => ({
       me: state.me,
+      houseEdge: state.houseEdge,
     })),
   );
 
@@ -59,6 +62,13 @@ export function CreateBattleForm() {
     mutationFn: createBattle,
     onSuccess: async (res) => {
       if (res && res.data.id) {
+        trackBet(
+          res.data.transactionId,
+          houseEdge.BATTLES,
+          GameType.BATTLES,
+          res.data.totalCost,
+        );
+
         await router.push(`/battles/${res.data.id}`);
 
         useBattlesStore.setState({

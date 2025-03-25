@@ -6,6 +6,13 @@ interface IMaintenance {
   isActive: boolean;
 }
 
+enum GameType {
+  ROULETTE = "ROULETTE",
+  BATTLES = "BATTLES",
+  CASES = "CASES",
+  PLINKO = "PLINKO",
+}
+
 interface IServerInfo {
   time: {
     serverTime: number;
@@ -26,10 +33,6 @@ interface IServerInfo {
       "RED/BLACK": number;
     };
     BATTLES: {
-      USER: number;
-      ROUND: number;
-    };
-    COINFLIP: {
       USER: number;
       ROUND: number;
     };
@@ -73,6 +76,9 @@ interface IServerInfo {
   };
   maintenances: IMaintenance[];
   blockedCountry: string | null;
+  houseEdge: Record<GameType, number>;
 }
 
 export type { IMaintenance, IServerInfo };
+
+export { GameType };

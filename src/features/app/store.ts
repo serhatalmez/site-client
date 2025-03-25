@@ -29,6 +29,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       isMobile: false,
       isTwoFactorEnabled: false,
       serverInfo: null,
+      houseEdge: 0,
       tabsState: {
         chat: true,
         sidebar: true,

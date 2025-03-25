@@ -29,7 +29,8 @@ interface IRoundHashedInfo {
 interface IBet {
   success: boolean;
   data: {
-    id: number;
+    transactionId: number;
+    totalCost: number;
   };
 }
 
