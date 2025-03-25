@@ -122,15 +122,14 @@ export function CreateBattleHeader() {
   };
 
   return (
-    <div className="flex size-full items-center justify-between rounded bg-dark-secondary p-4">
+    <div className="flex size-full items-center justify-between rounded">
       <div className="relative flex gap-4">
         <Link href="/battles">
           <Button size="sm-icon" variant="secondary">
             <ChevronLeft />
           </Button>
         </Link>
-        <div className="flex items-center gap-2 font-medium text-foreground">
-          <Icons.Battles className="size-5" />
+        <div className="flex items-center gap-2 text-xl font-bold text-foreground">
           <span className="text-[#F0F2F5]">Create Battle</span>
         </div>
 
@@ -145,20 +144,20 @@ export function CreateBattleHeader() {
         )}
       </div>
       <div className="flex gap-4 xl:gap-8">
-        <div className="flex flex-col text-end">
-          <span className="text-white">{totalRounds}</span>
-          <span className="text-xs text-foreground">Rounds</span>
+        <div className="flex items-center gap-2.5">
+          <span className="text-sm text-[#707689]">Rounds</span>
+          <span className="font-bold text-white">{totalRounds}</span>
         </div>
-        <div className="flex flex-col text-end">
-          <span className="flex items-center justify-end text-white">
-            <Icons.Coin className="mr-1.5 size-4" />
-            {totalCost.toFixed(2)}
+        <div className="flex items-center gap-2.5">
+          <span className="text-sm text-[#707689]">Join Cost</span>
+          <span className="flex items-center gap-2 text-white">
+            <Icons.Coin className="size-4" />
+            <span className="font-bold">{totalCost.toFixed(2)}</span>
           </span>
-          <span className="text-xs text-foreground">Join Cost</span>
         </div>
         <div className="relative flex gap-2">
           <Button
-            className="hidden w-36 md:block"
+            className="hidden h-10 w-28 md:block"
             size="sm"
             onClick={onCreateBattle}
             requiresAuth

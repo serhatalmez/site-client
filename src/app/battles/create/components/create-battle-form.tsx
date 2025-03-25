@@ -5,26 +5,20 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
+import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
+import type { BattleGamemodeForm } from "@/features/battles/constants";
 import {
+  BATTLE_GAMEMODES,
   BattleModeIcons,
-  BattleModeTexts,
-  BattlePlayerModeTexts,
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import useAsyncRouter from "@/hooks/useAsyncRouter";
+
+import CreateBattleGamemodeItem from "./cb-gamemode-item";
 
 export function CreateBattleForm() {
   const router = useAsyncRouter();
@@ -94,123 +88,142 @@ export function CreateBattleForm() {
       isFastSpin: isFastSpin,
     });
   };
-
+  // useBattlesStore.setState({ selectedVersus: option })
+  // useBattlesStore.setState({ selectedMode: value as EBattleMode })
+  // useBattlesStore.setState({ isPrivate: checked })
+  // useBattlesStore.setState({ isGoldenSpin: checked })
+  // useBattlesStore.setState({ isFastSpin: checked })
+  // useBattlesStore.setState({ isFunded: checked })
   return (
-    <div className="flex items-center w-full h-auto p-4 my-4 rounded bg-dark-secondary max-md:w-full">
-      <div className="flex flex-col justify-between w-full gap-8 md:flex-row">
-        <div className="flex flex-col items-start gap-4">
-          <Label htmlFor="Players">Players</Label>
-          <div className="flex items-center w-full gap-2">
-            {Object.values(EBattlePlayerMode).map((option) => (
-              <Button
-                key={option.toString()}
-                onClick={() =>
-                  useBattlesStore.setState({ selectedVersus: option })
-                }
-                size={"sm"}
-                variant="secondary"
+    <div className="flex h-auto w-full flex-col items-center gap-6">
+      <div className="flex w-full flex-col gap-6">
+        <div className="font-medium text-[#707689]">Gamemode</div>
+        <div className="flex w-full items-center gap-3">
+          {BATTLE_GAMEMODES.map((mode) => (
+            <CreateBattleGamemodeItem
+              key={mode.title}
+              itemTitle={mode.title as BattleGamemodeForm}
+              itemDescription={mode.description}
+              itemGamemode={mode.gamemode}
+              itemIcon={mode.icon}
+              selectedMode={selectedMode}
+              selectedVersus={selectedVersus}
+              data={mode.data}
+              onSelect={(value, playerMode) => {
+                useBattlesStore.setState({
+                  selectedMode: value as EBattleMode,
+                });
+                useBattlesStore.setState({
+                  selectedVersus: playerMode as EBattlePlayerMode,
+                });
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      <div className="flex w-full flex-col gap-6">
+        <div className="font-medium text-[#707689]">Battle Options</div>
+        <div className="flex w-full items-center gap-3">
+          <div
+            className={twMerge(
+              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              isPrivate && "bg-[#29181D] border-[#5D292B]",
+            )}
+            onClick={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
+          >
+            <div className="flex items-center">
+              <Icons.TierLocked
                 className={twMerge(
-                  "w-full xl:w-24",
-                  selectedVersus !== option
-                    ? "bg-gray-secondary/30"
-                    : "text-white",
+                  "size-6",
+                  isPrivate ? "text-[#FF7676]" : "text-[#707689]",
+                )}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <div className="font-bold text-white">Private Battle</div>
+              <div
+                className={twMerge(
+                  "text-sm text-[#707689]",
+                  isPrivate ? "text-[#FF7676]" : "text-[#707689]",
                 )}
               >
-                {BattlePlayerModeTexts[option]}
-              </Button>
-            ))}
+                Only people with the battle will be able to join.
+              </div>
+            </div>
+          </div>
+          <div
+            className={twMerge(
+              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              selectedMode === EBattleMode.CURSED &&
+                "bg-[#232034] border-[#473C68]",
+            )}
+            onClick={() =>
+              selectedMode !== EBattleMode.CURSED
+                ? useBattlesStore.setState({ selectedMode: EBattleMode.CURSED })
+                : useBattlesStore.setState({ selectedMode: EBattleMode.NORMAL })
+            }
+          >
+            <div className="flex items-center">
+              <Icons.BattleCursed
+                className={twMerge(
+                  "size-6",
+                  selectedMode === EBattleMode.CURSED
+                    ? "text-[#9C7BFF]"
+                    : "text-[#707689]",
+                )}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <div className="font-bold text-white">Cursed Mode</div>
+              <div
+                className={twMerge(
+                  "text-sm text-[#707689]",
+                  selectedMode === EBattleMode.CURSED
+                    ? "text-[#9C7BFF]"
+                    : "text-[#707689]",
+                )}
+              >
+                Only people with the battle will be able to join.
+              </div>
+            </div>
+          </div>
+          <div
+            className={twMerge(
+              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              selectedMode === EBattleMode.CURSED &&
+                "bg-[#292418] border-[#614A11]",
+            )}
+            onClick={() =>
+              selectedMode !== EBattleMode.CURSED
+                ? useBattlesStore.setState({ selectedMode: EBattleMode.CURSED })
+                : useBattlesStore.setState({ selectedMode: EBattleMode.NORMAL })
+            }
+          >
+            <div className="flex items-center">
+              <Icons.Battles
+                className={twMerge(
+                  "size-6",
+                  selectedMode === EBattleMode.CURSED
+                    ? "text-[#E4A50C]"
+                    : "text-[#707689]",
+                )}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <div className="font-bold text-white">Terminal Mode</div>
+              <div
+                className={twMerge(
+                  "text-sm text-[#707689]",
+                  selectedMode === EBattleMode.CURSED
+                    ? "text-[#E4A50C]"
+                    : "text-[#707689]",
+                )}
+              >
+                Only people with the battle will be able to join.
+              </div>
+            </div>
           </div>
         </div>
-        <div className="flex flex-col items-start gap-4">
-          <Label htmlFor="gamemode">Gamemode</Label>
-          <div className="flex items-center w-full gap-2">
-            <Select
-              value={selectedMode}
-              onValueChange={(value) =>
-                useBattlesStore.setState({ selectedMode: value as EBattleMode })
-              }
-            >
-              <SelectTrigger variant="secondary" size="sm" className="w-36">
-                <div className="flex items-center gap-2">
-                  <Icon className="size-4" />
-                  {BattleModeTexts[selectedMode]}
-                </div>
-              </SelectTrigger>
-              <SelectContent>
-                {Object.values(EBattleMode).map((option) => (
-                  <SelectItem key={option.toString()} value={option.toString()}>
-                    <div className="flex items-center gap-2">
-                      {BattleModeTexts[option]}
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        <div className="flex flex-col items-start gap-4">
-          <Label htmlFor="private">Private battle</Label>
-
-          <Switch
-            id="private"
-            checked={isPrivate}
-            className="h-9"
-            onCheckedChange={(checked) =>
-              useBattlesStore.setState({ isPrivate: checked })
-            }
-          />
-        </div>
-
-        <div className="flex flex-col items-start gap-4">
-          <Label htmlFor="golden-spin">Golden Spin</Label>
-
-          <Switch
-            id="golden-spin"
-            className="h-9"
-            checked={isGoldenSpin}
-            logo
-            onCheckedChange={(checked) =>
-              useBattlesStore.setState({ isGoldenSpin: checked })
-            }
-          />
-        </div>
-
-        <div className="flex flex-col items-start gap-4">
-          <Label htmlFor="golden-spin">Fast Spin</Label>
-
-          <Switch
-            id="fast-spin"
-            className="h-9"
-            checked={isFastSpin}
-            onCheckedChange={(checked) =>
-              useBattlesStore.setState({ isFastSpin: checked })
-            }
-          />
-        </div>
-
-        {me?.role === "YOUTUBER" && (
-          <div className="flex flex-col items-start gap-4">
-            <Label htmlFor="funded-battles">Funded Battles</Label>
-
-            <Switch
-              id="funded-battles"
-              checked={isFunded}
-              onCheckedChange={(checked) =>
-                useBattlesStore.setState({ isFunded: checked })
-              }
-            />
-          </div>
-        )}
-
-        <Button
-          className="w-full md:hidden"
-          onClick={onCreateBattle}
-          loading={loading}
-          requiresAuth
-        >
-          Create Battle
-        </Button>
       </div>
     </div>
   );

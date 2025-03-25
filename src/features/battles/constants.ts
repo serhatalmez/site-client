@@ -131,7 +131,72 @@ const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   },
 };
 
+enum BattleGamemodeForm {
+  "Normal" = "Normal",
+  "Group" = "Group",
+  "Team" = "Team",
+}
+
+export const BATTLE_GAMEMODES = [
+  {
+    title: "Normal",
+    icon: Icons.Cases,
+    gamemode: EBattleMode.NORMAL,
+    description:
+      "Classic 1v1 battle mode. Open cases against opponents and win skins.",
+    data: [
+      {
+        label: "1v1",
+        value: EBattlePlayerMode.ONE_V_ONE,
+      },
+      {
+        label: "1v1v1",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE,
+      },
+      {
+        label: "1v1v1v1",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE,
+      },
+    ],
+  },
+  {
+    title: "Group",
+    icon: Icons.BattleGroup,
+    gamemode: EBattleMode.GROUP,
+    description:
+      "Open cases together with friends. Earn your share of the winnings.",
+    data: [
+      {
+        label: "2 Way",
+        value: EBattlePlayerMode.ONE_V_ONE,
+      },
+      {
+        label: "3 Way",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE,
+      },
+      {
+        label: "4 Way",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE,
+      },
+    ],
+  },
+  {
+    title: "Team",
+    icon: Icons.BattleNormal,
+    gamemode: EBattleMode.NORMAL,
+    description:
+      "Battle with a friend against other teams. Open cases and win skins.",
+    data: [
+      {
+        label: "2v2",
+        value: EBattlePlayerMode.TWO_V_TWO,
+      },
+    ],
+  },
+];
+
 export {
+  BattleGamemodeForm,
   BattleModeIcons,
   BattleModeTexts,
   BattlePlayerIsOnRight,
