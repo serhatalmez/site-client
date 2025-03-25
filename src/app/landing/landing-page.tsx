@@ -14,6 +14,7 @@ import {
   CarouselPrevious,
 } from "@/components/carousel";
 import CSGoldDesc from "@/components/info-more";
+import CSGoldDescAlt from "@/components/info-more-alternative";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
@@ -216,7 +217,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         )}
       </div>
       <CreatorLeaderboard />
-      <CSGoldDesc />
+      {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}
     </div>
   );
 };
