@@ -62,6 +62,8 @@ function Footer() {
                   <a
                     key={link.name}
                     href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors hover:text-gold-main"
                   >
                     {link.name}
@@ -76,6 +78,8 @@ function Footer() {
                   <a
                     key={link.name}
                     href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors hover:text-gold-main"
                   >
                     {link.name}
