@@ -225,7 +225,7 @@ const RouletteContextProvider = ({
       const res = await placeRouletteBet(betAmount, color);
 
       trackBet(
-        res.data.data.transactionId,
+        res.data.transactionId,
         houseEdge.ROULETTE,
         GameType.ROULETTE,
         betAmount,

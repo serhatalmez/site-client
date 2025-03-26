@@ -13,6 +13,9 @@ export function trackBet(
   gameType: GameType,
   amount: number,
 ): void {
+  // Exchange rate from COIN to USD
+  amount = amount / 1.64;
+
   if (typeof window !== "undefined" && window.gtag) {
     window.gtag("event", "purchase", {
       value: amount,

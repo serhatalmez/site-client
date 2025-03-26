@@ -27,11 +27,8 @@ interface IRoundHashedInfo {
 }
 
 interface IBet {
-  success: boolean;
-  data: {
-    transactionId: number;
-    totalCost: number;
-  };
+  transactionId: number;
+  totalCost: number;
 }
 
 enum ERouletteStates {
