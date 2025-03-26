@@ -128,12 +128,13 @@ export function AppChat() {
     >
       {!tabsState.chat && (
         <Button
-          variant={"secondary"}
+          variant="secondary"
           size="sm-icon"
           onClick={() => handleChatChange(true)}
-          className="absolute right-4 top-2.5 z-[10000] hidden cursor-pointer md:block"
+          className="fixed right-[20px] top-[11px] z-[1000] cursor-pointer flex items-center justify-center"
+
         >
-          <MessageSquareIcon size={48} />
+          <MessageSquareIcon />
         </Button>
       )}
 
@@ -185,7 +186,7 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
-                      onMention={() => {}}
+                      onMention={() => { }}
                     />
                   </motion.div>
                 );
