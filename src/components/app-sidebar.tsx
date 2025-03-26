@@ -222,9 +222,13 @@ export function AppSidebar() {
             "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
           )}
         >
-          <SidebarTrigger
-            onClick={() => activeView !== "games" && handleActiveView("games")}
-          />
+          <div className="flex items-center gap-2">
+            <SidebarTrigger
+              onClick={() =>
+                activeView !== "games" && handleActiveView("games")
+              }
+            />
+          </div>
           <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
             <Button
               className={"w-full truncate"}
@@ -305,7 +309,7 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         tooltip={item.title}
-                        // isGreen={item.green}
+                      // isGreen={item.green}
                       >
                         <Link
                           href={item.url}
