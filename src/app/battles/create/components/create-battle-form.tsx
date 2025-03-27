@@ -64,8 +64,8 @@ export function CreateBattleForm() {
       if (res && res.data.id) {
         trackBet(
           res.data.transactionId,
-          houseEdge.BATTLES,
-          GameType.BATTLES,
+          houseEdge.CASE_BATTLES,
+          GameType.CASE_BATTLES,
           res.data.totalCost,
         );
 

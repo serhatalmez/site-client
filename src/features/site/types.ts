@@ -8,7 +8,7 @@ interface IMaintenance {
 
 enum GameType {
   ROULETTE = "ROULETTE",
-  BATTLES = "BATTLES",
+  CASE_BATTLES = "CASE_BATTLES",
   CASES = "CASES",
   PLINKO = "PLINKO",
 }
