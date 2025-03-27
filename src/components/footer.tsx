@@ -17,7 +17,7 @@ const Links = [
 const Community = [
   { name: "X (Twitter)", href: "https://x.com/csgoldbet" },
   { name: "Bluesky", href: "https://bsky.app/profile/csgold.bsky.social" },
-  { name: "Discord", href: "https://discord.com/invite/csgoldbet" },
+  { name: "Discord", href: "https://discord.gg/Q654UnUqU7" },
 ];
 
 function Footer() {
