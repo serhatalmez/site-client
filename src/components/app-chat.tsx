@@ -131,8 +131,7 @@ export function AppChat() {
           variant="secondary"
           size="sm-icon"
           onClick={() => handleChatChange(true)}
-          className="fixed right-[20px] top-[11px] z-[1000] cursor-pointer flex items-center justify-center"
-
+          className="fixed right-[20px] top-[11px] z-[1000] flex cursor-pointer items-center justify-center"
         >
           <MessageSquareIcon />
         </Button>
@@ -186,7 +185,7 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
-                      onMention={() => { }}
+                      onMention={() => {}}
                     />
                   </motion.div>
                 );

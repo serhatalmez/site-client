@@ -309,7 +309,7 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         tooltip={item.title}
-                      // isGreen={item.green}
+                        // isGreen={item.green}
                       >
                         <Link
                           href={item.url}
