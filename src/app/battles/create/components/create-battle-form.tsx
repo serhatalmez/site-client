@@ -19,6 +19,7 @@ import {
 } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
+import { EUserRoles } from "@/features/user/types";
 import useAsyncRouter from "@/hooks/useAsyncRouter";
 
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
@@ -145,16 +146,18 @@ export function CreateBattleForm() {
               />
             </div>
 
-            <div className="flex flex-row items-center gap-2">
-              <Label className="text-sm">Funded Battle</Label>
-              <Switch
-                checked={isFunded}
-                onCheckedChange={() => {
-                  useBattlesStore.setState({ isFunded: !isFunded });
-                }}
-                size={"sm"}
-              />
-            </div>
+            {me?.role == EUserRoles.YOUTUBER && (
+              <div className="flex flex-row items-center gap-2">
+                <Label className="text-sm">Funded Battle</Label>
+                <Switch
+                  checked={isFunded}
+                  onCheckedChange={() => {
+                    useBattlesStore.setState({ isFunded: !isFunded });
+                  }}
+                  size={"sm"}
+                />
+              </div>
+            )}
           </div>
         </div>
 
