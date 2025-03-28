@@ -6,6 +6,8 @@ import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
@@ -118,7 +120,44 @@ export function CreateBattleForm() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-6">
-        <div className="font-medium text-[#707689]">Battle Options</div>
+        <div className="flex w-full flex-row justify-between gap-6">
+          <div className="font-medium text-[#707689]">Battle Options</div>
+          <div className="flex flex-row gap-4">
+            <div className="flex flex-row items-center gap-2">
+              <Label className="text-sm"> Golden Spin</Label>
+              <Switch
+                checked={isGoldenSpin}
+                onCheckedChange={() => {
+                  useBattlesStore.setState({ isGoldenSpin: !isGoldenSpin });
+                }}
+                size={"sm"}
+                logo
+              />
+            </div>
+            <div className="flex flex-row items-center gap-2">
+              <Label className="text-sm">Fast Spin</Label>
+              <Switch
+                checked={isFastSpin}
+                onCheckedChange={() => {
+                  useBattlesStore.setState({ isFastSpin: !isFastSpin });
+                }}
+                size={"sm"}
+              />
+            </div>
+
+            <div className="flex flex-row items-center gap-2">
+              <Label className="text-sm">Funded Battle</Label>
+              <Switch
+                checked={isFunded}
+                onCheckedChange={() => {
+                  useBattlesStore.setState({ isFunded: !isFunded });
+                }}
+                size={"sm"}
+              />
+            </div>
+          </div>
+        </div>
+
         <div className="flex w-full items-center gap-3">
           <div
             className={twMerge(
