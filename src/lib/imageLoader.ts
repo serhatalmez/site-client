@@ -1,17 +1,13 @@
 export default function myImageLoader({
   src,
   width,
+  height,
   quality,
 }: {
   src: string;
   width: number;
+  height: number;
   quality: number;
 }) {
-  let query = "";
-
-  if (!src.includes("cdn.csgold.bet")) {
-    query = `?w=${width}&q=${quality || 75}`;
-  }
-
-  return `${src}${query}`;
+  return `${src}?w=${width || "auto"}?h=${height || "auto"}&q=${quality || 75}`;
 }

@@ -61,21 +61,26 @@ const ColorCounter = memo(
       <>
         <div
           className={twMerge(
-            "bold flex items-center justify-center gap-1 rounded px-3.5 py-1.5",
+            "bold flex items-center justify-center gap-1 rounded px-3.5 py-1.5 mx-0.3 border border-gray-500 border-opacity-50",
             getCounterBackground(color),
           )}
         >
           <span
             className={twMerge(
-              "text-sm font-medium text-black",
+              "text-sm font-medium text-black text-center w-4",
               getCounterTextColor(color),
             )}
           >
             {count}
           </span>
-          <Image width={16} height={16} src={imagePath} alt={`a`} />
+          <Image
+            className="size-[16px]"
+            width={16}
+            height={16}
+            src={imagePath}
+            alt={"counter"}
+          />
         </div>
-        {showDivider && <div className="bg-gray-21 h-4 w-[2px]" />}
       </>
     );
   },

@@ -99,8 +99,8 @@ const EventCardSimplified = (eventData: EventCardProps) => {
           alt={title}
           width={150}
           height={150}
-          priority
           className="object-cover"
+          unoptimized
         />
       </div>
     </div>

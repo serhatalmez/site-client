@@ -163,7 +163,7 @@ const BetContainer = () => {
                 />
                 <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
                   <div className="flex items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
-                    <Image
+                    <img
                       width={32}
                       height={32}
                       src={

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -41,7 +40,7 @@ export default function HeaderHistoryTile({
         active && "brightness-[1]",
       )}
     >
-      <Image
+      <img
         width={isTablet ? 10 : 16}
         height={isTablet ? 10 : 16}
         className="inner-image-roulette"

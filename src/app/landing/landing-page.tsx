@@ -1,7 +1,6 @@
 "use client";
 
 import Autoplay from "embla-carousel-autoplay";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -156,11 +155,12 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
               className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
               onClick={() => router.push(data.link)}
             >
-              <Image
+              <img
                 src={CDN_URL + data.image}
                 alt={data.name}
-                width={410}
-                height={192}
+                width={"418px"}
+                height={"195px"}
+                // unoptimized
                 className="w-full object-contain"
               />
               <Label label={data.label} colors={data.colors} icon={data.icon} />
