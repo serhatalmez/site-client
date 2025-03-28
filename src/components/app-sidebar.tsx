@@ -309,7 +309,7 @@ export function AppSidebar() {
                         asChild
                         size="lg"
                         tooltip={item.title}
-                        // isGreen={item.green}
+                      // isGreen={item.green}
                       >
                         <Link
                           href={item.url}
@@ -335,36 +335,30 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="flex flex-col gap-3">
                       <EventCard
-                        eventData={{
-                          title: "Weekly Leaderboard",
-                          description: "Bet and win to climb the leaderboard",
-                          endDate: leaderboardEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 5,000 gold in the weekly leaderboard.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "#58F67B",
-                          textIcon: <Icons.Leaderboard />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Leaderboard"
+                        description="Bet and win to climb the leaderboard"
+                        endDate={leaderboardEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 5,000 gold in the weekly leaderboard.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png"
+                        color="#58F67B"
+                        route="/leaderboard"
                       />
                       <EventCard
-                        eventData={{
-                          title: "Weekly Raffle",
-                          description: "Bet and win tickets to the raffle",
-                          endDate: raffleEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 500 gold in the weekly raffle.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "#FF2D30",
-                          textIcon: <Icons.TicketYellow />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Raffle"
+                        description="Bet and win tickets to the raffle"
+                        endDate={raffleEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 500 gold in the weekly raffle.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/raffle-event.png"
+                        color="#FF2D30"
+                        route="/leaderboard"
                       />
                     </div>
                   </SidebarMenuItem>
@@ -440,36 +434,30 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="mt-3 flex flex-col gap-3 px-2">
                       <EventCardSimplified
-                        eventData={{
-                          title: "Weekly Leaderboard",
-                          description: "Bet and win to climb the leaderboard",
-                          endDate: leaderboardEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 5,000 gold in the weekly leaderboard.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "#58F67B",
-                          textIcon: <Icons.Leaderboard />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Leaderboard"
+                        description="Bet and win to climb the leaderboard" // not being used
+                        endDate={leaderboardEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 5,000 gold in the weekly leaderboard.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png"
+                        color="#58F67B"
+                        route="/leaderboard"
                       />
                       <EventCardSimplified
-                        eventData={{
-                          title: "Weekly Raffle",
-                          description: "Bet and win tickets to the raffle",
-                          endDate: raffleEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 500 gold in the weekly raffle.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "#FF2D30",
-                          textIcon: <Icons.TicketYellow />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Raffle"
+                        description="Bet and win tickets to the raffle" // not being used
+                        endDate={raffleEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 500 gold in the weekly raffle.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/raffle-event.png"
+                        color="#FF2D30"
+                        route="/leaderboard"
                       />
                     </div>
                   </SidebarMenuItem>
