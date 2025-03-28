@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import type { LevelTier } from "@/constants/level";
@@ -53,7 +52,7 @@ const DisplayUser = ({
       )}
     >
       {user.avatar && user.displayName && (
-        <Image
+        <img
           src={
             user.avatar ??
             "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"

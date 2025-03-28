@@ -279,7 +279,7 @@ const Game = () => {
   }, []);
 
   return (
-    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
+    <div className="relative mt-4 h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
       <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-gray-secondary bg-dark-main shadow-inner max-lg:h-[90px]">
         <div className="absolute left-0 top-0 z-10 size-full bg-roulette-gradient opacity-50" />
         <div className="absolute left-0 top-0 z-10 size-full rotate-180 bg-roulette-gradient opacity-50" />

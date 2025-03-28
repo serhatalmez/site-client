@@ -25,6 +25,7 @@ import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
 import { LogoArea } from "./app-siderbar-logo-area";
+import LogoAreaMobile from "./logo-mobile";
 import { Cashier } from "./modals/cashier";
 import { Crypto } from "./modals/crypto";
 import { NotificationCenter } from "./notification-center";
@@ -138,6 +139,7 @@ const Header = () => {
     <>
       <header className="main-padding flex h-[59px] w-full">
         {/* Moblie Header */}
+
         <div
           className={
             "relative flex w-full items-center justify-between xl:hidden"
@@ -153,7 +155,9 @@ const Header = () => {
             >
               <Icons.Sidebar />
             </Button>
+            <LogoAreaMobile />
           </div>
+
           {me && (
             <div className="align-center absolute left-1/2 flex -translate-x-1/2 scale-90 justify-center gap-3 whitespace-nowrap rounded-sm p-2">
               <Button
@@ -249,6 +253,7 @@ const Header = () => {
         <div className="hidden size-full flex-col items-center justify-between xl:flex">
           <div className="flex size-full items-center justify-between">
             <LogoArea />
+
             {me && (
               <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-3">
                 <Button

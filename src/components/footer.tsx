@@ -45,6 +45,7 @@ function Footer() {
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
+                    unoptimized
                     className="size-4"
                   />
                 ))}

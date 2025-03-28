@@ -27,7 +27,7 @@ const GameCardAlternative = ({ game }: GameCardProps) => {
       )}
     >
       <div className="relative h-40 w-full md:h-60">
-        <Image src={`${url}${game.img}`} alt={game.name} fill />
+        <Image src={`${url}${game.img}`} alt={game.name} fill unoptimized />
       </div>
       <div className="flex h-16 w-full items-center justify-between bg-gray-secondary p-6 md:h-20">
         <div className="flex items-center gap-3">

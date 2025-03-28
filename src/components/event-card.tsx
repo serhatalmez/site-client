@@ -104,7 +104,13 @@ const EventCard = (eventData: EventCardProps) => {
       />
 
       <div className="absolute -bottom-9 -right-6 size-32">
-        <Image src={icon} alt={title} fill className="object-cover" />
+        <Image
+          src={icon}
+          alt={title}
+          fill
+          className="object-cover"
+          unoptimized
+        />
       </div>
     </div>
   );
