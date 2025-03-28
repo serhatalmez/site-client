@@ -1,9 +1,7 @@
 import type { GameHistory } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
-import type {
-  EBattleMode,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
+import type { EBattlePlayerMode } from "@/features/battles/constants";
+import { EBattleMode } from "@/features/battles/constants";
 import type {
   ICase,
   ICaseBattle,
@@ -62,6 +60,7 @@ const createBattle = async ({
   isPrivate,
   isFunded,
   isFastSpin,
+  isCrazy,
 }: {
   cases: ICreateBattleCase[];
   playerMode: EBattlePlayerMode;
@@ -70,7 +69,11 @@ const createBattle = async ({
   isPrivate: boolean;
   isFunded: boolean;
   isFastSpin: boolean;
+  isCrazy: boolean;
 }) => {
+  if (mode === EBattleMode.TEAM) {
+    mode = EBattleMode.NORMAL;
+  }
   if (isFunded) {
     return (
       await api.post<APIResponse<ICaseBattle>>(`/cases/battle/create-funded`, {
@@ -80,6 +83,7 @@ const createBattle = async ({
         isGoldenSpin,
         isPrivate,
         isFastSpin,
+        isCrazy,
       })
     ).data;
   } else {
@@ -95,6 +99,7 @@ const createBattle = async ({
         isGoldenSpin,
         isPrivate,
         isFastSpin,
+        isCrazy,
       })
     ).data;
   }

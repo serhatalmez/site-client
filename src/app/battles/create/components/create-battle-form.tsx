@@ -1,3 +1,4 @@
+// CreateBattleForm.jsx
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
@@ -31,6 +32,7 @@ export function CreateBattleForm() {
     isGoldenSpin,
     isFastSpin,
     isFunded,
+    isCrazy,
   } = useBattlesStore(
     useShallow((state) => ({
       selectedCases: state.selectedCases,
@@ -39,6 +41,7 @@ export function CreateBattleForm() {
       isPrivate: state.isPrivate,
       isGoldenSpin: state.isGoldenSpin,
       isFastSpin: state.isFastSpin,
+      isCrazy: state.isCrazy,
       isFunded: state.isFunded,
     })),
   );
@@ -69,7 +72,7 @@ export function CreateBattleForm() {
   });
 
   const Icon = useMemo(() => {
-    return BattleModeIcons[selectedMode];
+    return BattleModeIcons[selectedMode as keyof typeof BattleModeIcons];
   }, [selectedMode]);
 
   const onCreateBattle = () => {
@@ -86,14 +89,9 @@ export function CreateBattleForm() {
       isGoldenSpin: isGoldenSpin,
       isFunded: isFunded,
       isFastSpin: isFastSpin,
+      isCrazy: isCrazy,
     });
   };
-  // useBattlesStore.setState({ selectedVersus: option })
-  // useBattlesStore.setState({ selectedMode: value as EBattleMode })
-  // useBattlesStore.setState({ isPrivate: checked })
-  // useBattlesStore.setState({ isGoldenSpin: checked })
-  // useBattlesStore.setState({ isFastSpin: checked })
-  // useBattlesStore.setState({ isFunded: checked })
   return (
     <div className="flex h-auto w-full flex-col items-center gap-6">
       <div className="flex w-full flex-col gap-6">
@@ -112,8 +110,6 @@ export function CreateBattleForm() {
               onSelect={(value, playerMode) => {
                 useBattlesStore.setState({
                   selectedMode: value as EBattleMode,
-                });
-                useBattlesStore.setState({
                   selectedVersus: playerMode as EBattlePlayerMode,
                 });
               }}
@@ -151,25 +147,29 @@ export function CreateBattleForm() {
               </div>
             </div>
           </div>
+
           <div
             className={twMerge(
               "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
-              selectedMode === EBattleMode.CURSED &&
-                "bg-[#232034] border-[#473C68]",
+              isCrazy && "bg-[#232034] border-[#473C68]",
             )}
-            onClick={() =>
-              selectedMode !== EBattleMode.CURSED
-                ? useBattlesStore.setState({ selectedMode: EBattleMode.CURSED })
-                : useBattlesStore.setState({ selectedMode: EBattleMode.NORMAL })
-            }
+            onClick={() => {
+              if (!isCrazy) {
+                useBattlesStore.setState({
+                  isCrazy: true,
+                });
+              } else {
+                useBattlesStore.setState({
+                  isCrazy: false,
+                });
+              }
+            }}
           >
             <div className="flex items-center">
               <Icons.BattleCursed
                 className={twMerge(
                   "size-6",
-                  selectedMode === EBattleMode.CURSED
-                    ? "text-[#9C7BFF]"
-                    : "text-[#707689]",
+                  isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
                 )}
               />
             </div>
@@ -178,32 +178,45 @@ export function CreateBattleForm() {
               <div
                 className={twMerge(
                   "text-sm text-[#707689]",
-                  selectedMode === EBattleMode.CURSED
-                    ? "text-[#9C7BFF]"
-                    : "text-[#707689]",
+                  isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
                 )}
               >
                 Only people with the battle will be able to join.
               </div>
             </div>
           </div>
+
           <div
             className={twMerge(
               "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
-              selectedMode === EBattleMode.CURSED &&
+              selectedMode === EBattleMode.TERMINAL &&
                 "bg-[#292418] border-[#614A11]",
             )}
-            onClick={() =>
-              selectedMode !== EBattleMode.CURSED
-                ? useBattlesStore.setState({ selectedMode: EBattleMode.CURSED })
-                : useBattlesStore.setState({ selectedMode: EBattleMode.NORMAL })
-            }
+            onClick={() => {
+              if (selectedMode !== EBattleMode.TERMINAL) {
+                const previousMode = selectedMode;
+                useBattlesStore.setState({
+                  selectedMode: EBattleMode.TERMINAL,
+                  previousMode: previousMode,
+                });
+              } else {
+                const prevMode = useBattlesStore.getState().previousMode;
+                const previousMode =
+                  prevMode && prevMode !== EBattleMode.JACKPOT
+                    ? prevMode
+                    : EBattleMode.NORMAL;
+
+                useBattlesStore.setState({
+                  selectedMode: previousMode,
+                });
+              }
+            }}
           >
             <div className="flex items-center">
               <Icons.Battles
                 className={twMerge(
                   "size-6",
-                  selectedMode === EBattleMode.CURSED
+                  selectedMode === EBattleMode.TERMINAL
                     ? "text-[#E4A50C]"
                     : "text-[#707689]",
                 )}
@@ -214,12 +227,63 @@ export function CreateBattleForm() {
               <div
                 className={twMerge(
                   "text-sm text-[#707689]",
-                  selectedMode === EBattleMode.CURSED
+                  selectedMode === EBattleMode.TERMINAL
                     ? "text-[#E4A50C]"
                     : "text-[#707689]",
                 )}
               >
                 Only people with the battle will be able to join.
+              </div>
+            </div>
+          </div>
+
+          <div
+            className={twMerge(
+              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              selectedMode === EBattleMode.JACKPOT &&
+                "bg-[#29231A] border-[#8B6B3D]",
+            )}
+            onClick={() => {
+              if (selectedMode !== EBattleMode.JACKPOT) {
+                const previousMode = selectedMode;
+                useBattlesStore.setState({
+                  selectedMode: EBattleMode.JACKPOT,
+                  previousMode: previousMode,
+                });
+              } else {
+                const prevMode = useBattlesStore.getState().previousMode;
+                const previousMode =
+                  prevMode && prevMode !== EBattleMode.TERMINAL
+                    ? prevMode
+                    : EBattleMode.NORMAL;
+
+                useBattlesStore.setState({
+                  selectedMode: previousMode,
+                });
+              }
+            }}
+          >
+            <div className="flex items-center">
+              <Icons.ArrowDown
+                className={twMerge(
+                  "size-6",
+                  selectedMode === EBattleMode.JACKPOT
+                    ? "text-[#FFC107]"
+                    : "text-[#707689]",
+                )}
+              />
+            </div>
+            <div className="flex flex-col gap-3">
+              <div className="font-bold text-white">JackPot Mode</div>
+              <div
+                className={twMerge(
+                  "text-sm text-[#707689]",
+                  selectedMode === EBattleMode.JACKPOT
+                    ? "text-[#FFC107]"
+                    : "text-[#707689]",
+                )}
+              >
+                Compete for the jackpot prize pool.
               </div>
             </div>
           </div>

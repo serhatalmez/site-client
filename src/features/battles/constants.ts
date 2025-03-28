@@ -19,9 +19,11 @@ enum EBattlePlayerMode {
 
 enum EBattleMode {
   "NORMAL" = "NORMAL",
-  "CURSED" = "CURSED",
+  "TEAM" = "TEAM",
   "GROUP" = "GROUP",
   "TERMINAL" = "TERMINAL",
+  "JACKPOT" = "JACKPOT",
+  "TICKET" = "TICKET",
 }
 
 const BattlePlayerIsOnTop: Record<
@@ -94,16 +96,17 @@ const BattlePlayerModeTexts = {
 
 const BattleModeTexts = {
   [EBattleMode.NORMAL]: "Normal",
-  [EBattleMode.CURSED]: "Cursed",
   [EBattleMode.GROUP]: "Group",
   [EBattleMode.TERMINAL]: "Terminal",
+  [EBattleMode.JACKPOT]: "Jackpot",
+  [EBattleMode.TICKET]: "Ticket",
 };
 
 const BattleModeIcons = {
   [EBattleMode.NORMAL]: Icons.BattleNormal,
-  [EBattleMode.CURSED]: Icons.BattleCursed,
   [EBattleMode.GROUP]: Icons.BattleGroup,
   [EBattleMode.TERMINAL]: Icons.Warning,
+  [EBattleMode.JACKPOT]: Icons.ArrowDown,
 };
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
@@ -183,7 +186,7 @@ export const BATTLE_GAMEMODES = [
   {
     title: "Team",
     icon: Icons.BattleNormal,
-    gamemode: EBattleMode.NORMAL,
+    gamemode: EBattleMode.TEAM,
     description:
       "Battle with a friend against other teams. Open cases and win skins.",
     data: [

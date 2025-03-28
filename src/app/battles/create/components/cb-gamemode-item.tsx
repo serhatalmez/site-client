@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type {
   BattleGamemodeForm,
-  EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
+import { EBattleMode } from "@/features/battles/constants";
 
 interface CreateBattleGamemodeItemProps {
   itemTitle: BattleGamemodeForm;
@@ -50,15 +50,27 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   data,
   onSelect,
 }) => {
+  const hasSelectedVersus = data.some((item) => item.value === selectedVersus);
+
+  const isSpecialMode =
+    selectedMode === EBattleMode.TERMINAL ||
+    selectedMode === EBattleMode.JACKPOT;
+
+  const isGroupWithSpecialMode = itemTitle === "Group" && isSpecialMode;
+
+  const shouldHighlight =
+    selectedMode === itemGamemode ||
+    (isSpecialMode && hasSelectedVersus && !isGroupWithSpecialMode);
+
   return (
     <div
       className={twMerge(
         "flex flex-col gap-6 p-6 border-l-2 w-full bg-[#181A22] rounded",
         BorderColorsForTitleType[itemTitle],
-        selectedMode !== itemGamemode && "bg-sidebar border-none",
+        !shouldHighlight && "bg-sidebar border-none",
       )}
       style={
-        selectedMode === itemGamemode
+        shouldHighlight
           ? {
               background: `linear-gradient(90deg, ${GradientColorForTitleType[itemTitle]} 0%, #181A22 50%)`,
             }
@@ -77,7 +89,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
       <div
         className={twMerge(
           "flex w-fit items-center gap-1 rounded-md bg-gray-secondary p-1 pb-1.5",
-          selectedMode !== itemGamemode && "bg-dark-secondary border-none",
+          !shouldHighlight && "bg-dark-secondary border-none",
         )}
       >
         {data.map((item) => (
@@ -85,10 +97,12 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             key={item.value}
             size="sm"
             variant={
-              selectedMode === itemGamemode
-                ? selectedVersus === item.value
-                  ? "default"
-                  : "ghost"
+              (selectedMode === itemGamemode &&
+                selectedVersus === item.value) ||
+              (isSpecialMode &&
+                selectedVersus === item.value &&
+                itemTitle !== "Group")
+                ? "default"
                 : "ghost"
             }
             onClick={() =>
