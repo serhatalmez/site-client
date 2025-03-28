@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
-
 import { calculateTimeLeft } from "@/utils/time-formatter";
 
 interface EventCardProps {
@@ -47,7 +46,7 @@ const EventCardSimplified = (eventData: EventCardProps) => {
       onClick={() =>
         router.push(
           route +
-          (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
+            (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
         )
       }
       onMouseEnter={(e) => {

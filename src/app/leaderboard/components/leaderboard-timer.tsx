@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 import { Icons } from "@/constants/icons";
 
@@ -62,8 +62,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
       <div className="relative flex h-12 items-center justify-center gap-8 rounded bg-gray-secondary p-2 px-4 shadow-top-three">
         {/* Days */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main" ref={daysRef}>
-          </span>
+          <span
+            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main"
+            ref={daysRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Days
           </span>
@@ -71,8 +73,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Hours */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-gold-main" ref={hoursRef}>
-          </span>
+          <span
+            className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-gold-main"
+            ref={hoursRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Hours
           </span>
@@ -80,8 +84,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Minutes */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main" ref={minutesRef}>
-          </span>
+          <span
+            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main"
+            ref={minutesRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Mins
           </span>
@@ -89,8 +95,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Seconds */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-medium uppercase tabular-nums leading-4 text-white/40" ref={secondsRef}>
-          </span>
+          <span
+            className="w-full text-center text-sm font-medium uppercase tabular-nums leading-4 text-white/40"
+            ref={secondsRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Seconds
           </span>

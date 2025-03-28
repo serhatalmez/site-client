@@ -263,7 +263,7 @@ export function AppSidebar() {
 
                 <SidebarMenu>
                   {items.map((item) =>
-                    (item.isGambling && activeURL === "/play") ? null : (
+                    item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
                         key={item.title} // Ensure unique key
                         onClick={() =>
@@ -287,7 +287,7 @@ export function AppSidebar() {
                           </Link>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
-                    )
+                    ),
                   )}
                 </SidebarMenu>
                 <SidebarSeparator className="my-2" />
@@ -304,7 +304,7 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
-                      // isGreen={item.green}
+                        // isGreen={item.green}
                       >
                         <Link
                           href={item.url}
