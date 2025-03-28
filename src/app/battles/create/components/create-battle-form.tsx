@@ -213,7 +213,7 @@ export function CreateBattleForm() {
             }}
           >
             <div className="flex items-center">
-              <Icons.Battles
+              <Icons.Warning
                 className={twMerge(
                   "size-6",
                   selectedMode === EBattleMode.TERMINAL
