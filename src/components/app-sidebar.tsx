@@ -262,38 +262,34 @@ export function AppSidebar() {
                 )}
 
                 <SidebarMenu>
-                  {items.map((item) => (
-                    <>
-                      {!(item.isGambling && activeURL === "/play") && (
-                        <SidebarMenuItem
-                          key={item.title}
-                          onClick={() =>
-                            isTablet ? setTabsState("sidebar", false) : null
+                  {items.map((item) =>
+                    (item.isGambling && activeURL === "/play") ? null : (
+                      <SidebarMenuItem
+                        key={item.title} // Ensure unique key
+                        onClick={() =>
+                          isTablet ? setTabsState("sidebar", false) : null
+                        }
+                      >
+                        <SidebarMenuButton
+                          isActive={
+                            activeURL.startsWith(item.url) ||
+                            (item.url === "/roulette" && activeURL === "/")
                           }
+                          asChild
+                          size="lg"
                         >
-                          <SidebarMenuButton
-                            isActive={
-                              activeURL.startsWith(item.url) ||
-                              (item.url === "/roulette" && activeURL === "/")
-                            }
-                            asChild
-                            size="lg"
-                            tooltip={item.title}
+                          <Link
+                            href={item.url}
+                            className="flex items-center gap-2"
                           >
-                            <Link
-                              href={item.url}
-                              className="flex items-center gap-2"
-                            >
-                              <item.icon className="size-5" />
-                              <span>{item.title}</span>
-                            </Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      )}
-                    </>
-                  ))}
+                            <item.icon className="size-5" />
+                            <span>{item.title}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    )
+                  )}
                 </SidebarMenu>
-
                 <SidebarSeparator className="my-2" />
 
                 <SidebarMenu>
@@ -308,7 +304,6 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
-                        tooltip={item.title}
                       // isGreen={item.green}
                       >
                         <Link
@@ -378,7 +373,6 @@ export function AppSidebar() {
                         vaultModal.openModal({ amount: "20" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
-                      tooltip="Vault"
                     >
                       <span>
                         <Icons.Vault />
@@ -396,7 +390,6 @@ export function AppSidebar() {
                         redeemAffiliateModal.openModal({ code: "" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
-                      tooltip="Redeem Code"
                     >
                       <span>
                         <Icons.RedeemCode />
@@ -413,7 +406,6 @@ export function AppSidebar() {
                         handleCrispToggle();
                         if (isTablet) setTabsState("sidebar", false);
                       }}
-                      tooltip="Support"
                     >
                       <span>
                         {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
