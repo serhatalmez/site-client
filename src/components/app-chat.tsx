@@ -185,7 +185,7 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
-                      onMention={() => { }}
+                      onMention={() => {}}
                     />
                   </motion.div>
                 );
@@ -274,7 +274,7 @@ const ChatInput = () => {
 
       {/* Emoji's */}
       <Popover>
-        <PopoverTrigger className="rounded shadow-gray active:shadow-gray-reverse bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main size-8 p-2">
+        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main active:shadow-gray-reverse">
           <Icons.Emoji />
         </PopoverTrigger>
         <PopoverContent variant="secondary" className="z-[100]">
@@ -284,7 +284,7 @@ const ChatInput = () => {
 
       {/* Options */}
       <Popover>
-        <PopoverTrigger className="rounded shadow-gray active:shadow-gray-reverse bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main size-8 p-2">
+        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main active:shadow-gray-reverse">
           <Icons.ThreeDots />
         </PopoverTrigger>
         <PopoverContent variant="secondary" className="z-[100]">

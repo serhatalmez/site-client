@@ -6,7 +6,6 @@ import React, { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
-
 import { calculateTimeLeft } from "@/utils/time-formatter";
 
 interface EventCardProps {
