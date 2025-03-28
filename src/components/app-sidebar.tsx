@@ -262,38 +262,34 @@ export function AppSidebar() {
                 )}
 
                 <SidebarMenu>
-                  {items.map((item) => (
-                    <>
-                      {!(item.isGambling && activeURL === "/play") && (
-                        <SidebarMenuItem
-                          key={item.title}
-                          onClick={() =>
-                            isTablet ? setTabsState("sidebar", false) : null
+                  {items.map((item) =>
+                    (item.isGambling && activeURL === "/play") ? null : (
+                      <SidebarMenuItem
+                        key={item.title} // Ensure unique key
+                        onClick={() =>
+                          isTablet ? setTabsState("sidebar", false) : null
+                        }
+                      >
+                        <SidebarMenuButton
+                          isActive={
+                            activeURL.startsWith(item.url) ||
+                            (item.url === "/roulette" && activeURL === "/")
                           }
+                          asChild
+                          size="lg"
                         >
-                          <SidebarMenuButton
-                            isActive={
-                              activeURL.startsWith(item.url) ||
-                              (item.url === "/roulette" && activeURL === "/")
-                            }
-                            asChild
-                            size="lg"
-                            tooltip={item.title}
+                          <Link
+                            href={item.url}
+                            className="flex items-center gap-2"
                           >
-                            <Link
-                              href={item.url}
-                              className="flex items-center gap-2"
-                            >
-                              <item.icon className="size-5" />
-                              <span>{item.title}</span>
-                            </Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      )}
-                    </>
-                  ))}
+                            <item.icon className="size-5" />
+                            <span>{item.title}</span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    )
+                  )}
                 </SidebarMenu>
-
                 <SidebarSeparator className="my-2" />
 
                 <SidebarMenu>
@@ -308,8 +304,7 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
-                        tooltip={item.title}
-                        // isGreen={item.green}
+                      // isGreen={item.green}
                       >
                         <Link
                           href={item.url}
@@ -335,36 +330,30 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="flex flex-col gap-3">
                       <EventCard
-                        eventData={{
-                          title: "Weekly Leaderboard",
-                          description: "Bet and win to climb the leaderboard",
-                          endDate: leaderboardEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 5,000 gold in the weekly leaderboard.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "#58F67B",
-                          textIcon: <Icons.Leaderboard />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Leaderboard"
+                        description="Bet and win to climb the leaderboard"
+                        endDate={leaderboardEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 5,000 gold in the weekly leaderboard.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png"
+                        color="#58F67B"
+                        route="/leaderboard"
                       />
                       <EventCard
-                        eventData={{
-                          title: "Weekly Raffle",
-                          description: "Bet and win tickets to the raffle",
-                          endDate: raffleEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 500 gold in the weekly raffle.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "#FF2D30",
-                          textIcon: <Icons.TicketYellow />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Raffle"
+                        description="Bet and win tickets to the raffle"
+                        endDate={raffleEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 500 gold in the weekly raffle.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/raffle-event.png"
+                        color="#FF2D30"
+                        route="/leaderboard"
                       />
                     </div>
                   </SidebarMenuItem>
@@ -384,7 +373,6 @@ export function AppSidebar() {
                         vaultModal.openModal({ amount: "20" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
-                      tooltip="Vault"
                     >
                       <span>
                         <Icons.Vault />
@@ -402,7 +390,6 @@ export function AppSidebar() {
                         redeemAffiliateModal.openModal({ code: "" });
                         if (isTablet) setTabsState("sidebar", false);
                       }}
-                      tooltip="Redeem Code"
                     >
                       <span>
                         <Icons.RedeemCode />
@@ -419,7 +406,6 @@ export function AppSidebar() {
                         handleCrispToggle();
                         if (isTablet) setTabsState("sidebar", false);
                       }}
-                      tooltip="Support"
                     >
                       <span>
                         {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
@@ -440,36 +426,30 @@ export function AppSidebar() {
                   <SidebarMenuItem>
                     <div className="mt-3 flex flex-col gap-3 px-2">
                       <EventCardSimplified
-                        eventData={{
-                          title: "Weekly Leaderboard",
-                          description: "Bet and win to climb the leaderboard",
-                          endDate: leaderboardEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 5,000 gold in the weekly leaderboard.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png",
-                          color: "#58F67B",
-                          textIcon: <Icons.Leaderboard />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Leaderboard"
+                        description="Bet and win to climb the leaderboard" // not being used
+                        endDate={leaderboardEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 5,000 gold in the weekly leaderboard.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png"
+                        color="#58F67B"
+                        route="/leaderboard"
                       />
                       <EventCardSimplified
-                        eventData={{
-                          title: "Weekly Raffle",
-                          description: "Bet and win tickets to the raffle",
-                          endDate: raffleEndDate,
-                          items: {
-                            Prize:
-                              "Win a share of 500 gold in the weekly raffle.",
-                          },
-                          link: "/leaderboard",
-                          icon: "https://cdn.csgold.bet/assets/v2/event/raffle-event.png",
-                          color: "#FF2D30",
-                          textIcon: <Icons.TicketYellow />,
-                          route: "/leaderboard",
-                        }}
+                        title="Weekly Raffle"
+                        description="Bet and win tickets to the raffle" // not being used
+                        endDate={raffleEndDate}
+                        items={{
+                          Prize:
+                            "Win a share of 500 gold in the weekly raffle.",
+                        }} // not being used
+                        link="/leaderboard" //not being used
+                        icon="https://cdn.csgold.bet/assets/v2/event/raffle-event.png"
+                        color="#FF2D30"
+                        route="/leaderboard"
                       />
                     </div>
                   </SidebarMenuItem>
