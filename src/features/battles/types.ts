@@ -141,6 +141,11 @@ export interface SortOptionConfig {
   icon: React.ElementType;
 }
 
+interface OpenCaseResponse {
+  drops: { items: ICaseSkin[] }[];
+  transactionId: number;
+}
+
 export type {
   BattlesStore,
   IBaseCase,
@@ -151,6 +156,7 @@ export type {
   ICaseBattleWinners,
   ICaseSkin,
   ICreateBattleCase,
+  OpenCaseResponse,
   RakeCase,
   RankCaseResponse,
   SoloCase,

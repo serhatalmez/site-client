@@ -1,49 +1,39 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 import { Icons } from "@/constants/icons";
-import type { EventData } from "@/features/modal/types";
 import { cn } from "@/lib/utils";
+import { calculateTimeLeft } from "@/utils/time-formatter";
 
 interface EventCardProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  eventData: EventData;
+  title: string;
+  description: string;
+  endDate: string;
+  link: string;
+  items: { [key: string]: string };
+  color: string;
+  icon: string;
+  route: string;
 }
 
-const calculateTimeLeft = (endDate: string) => {
-  const end = new Date(endDate).getTime();
-  const now = new Date().getTime();
-  const difference = end - now;
-
-  if (difference <= 0) {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-
-  return {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-    minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-    seconds: Math.floor((difference % (1000 * 60)) / 1000),
-  };
-};
-
-const formatNumber = (num: number): string => {
-  return num < 10 ? `0${num}` : `${num}`;
-};
-
-const EventCardSimplified = ({ eventData }: EventCardProps) => {
-  const [timeLeft, setTimeLeft] = useState(
-    calculateTimeLeft(eventData.endDate),
-  );
+const EventCardSimplified = (eventData: EventCardProps) => {
   const router = useRouter();
+
+  const { endDate, title, description, color, icon, route, link, items } =
+    eventData;
+
+  const timeLeftRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft(eventData.endDate));
+      const timeLeft = calculateTimeLeft(endDate);
+      if (timeLeftRef.current) {
+        timeLeftRef.current.textContent = timeLeft;
+      }
     }, 1000);
     return () => clearInterval(timer);
-  }, [eventData.endDate]);
+  }, [endDate]);
 
   return (
     <div
@@ -51,53 +41,47 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
         "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
       )}
       style={{
-        border: `1px solid ${eventData.color}80`,
+        border: `1px solid ${color}80`,
       }}
       onClick={() =>
         router.push(
-          eventData.route +
-            (eventData.title === "Weekly Leaderboard"
-              ? "?tab=weekly"
-              : "?tab=raffle"),
+          route +
+            (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
         )
       }
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.border =
-          `1px solid ${eventData.color}`;
+        (e.currentTarget as HTMLElement).style.border = `1px solid ${color}`;
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.border =
-          `1px solid ${eventData.color}80`;
+        (e.currentTarget as HTMLElement).style.border = `1px solid ${color}80`;
       }}
     >
       <div>
         <h3 className="flex items-center gap-2 truncate text-left text-sm font-semibold text-white">
-          {eventData.title === "Weekly Leaderboard" ? (
+          {title === "Weekly Leaderboard" ? (
             <Icons.Leaderboard
               className="size-3.5 shrink-0"
               style={{
-                color: eventData.color,
+                color: color,
               }}
             />
           ) : (
             <Icons.TicketYellow
               className="size-3.5 shrink-0"
               style={{
-                color: eventData.color,
+                color: color,
               }}
             />
           )}
-          {eventData.title}
+          {title}
         </h3>
       </div>
       <div>
         <div className="flex flex-col gap-2 truncate text-left">
           <div className="flex items-center gap-2 text-sm font-medium text-white/50">
             <Icons.Clock className="size-3.5 shrink-0" />
-            <span>
-              {formatNumber(timeLeft.days)}:{formatNumber(timeLeft.hours)}:
-              {formatNumber(timeLeft.minutes)}:{formatNumber(timeLeft.seconds)}
-            </span>
+
+            <span ref={timeLeftRef}>{"00:00:00:00"}</span>
           </div>
         </div>
       </div>
@@ -105,16 +89,18 @@ const EventCardSimplified = ({ eventData }: EventCardProps) => {
       <div
         className="absolute bottom-0 left-0 h-8 w-full opacity-25 blur-xl"
         style={{
-          backgroundColor: eventData.color,
+          backgroundColor: color,
         }}
       />
 
       <div className="absolute -bottom-9 -right-9 size-28 opacity-50">
         <Image
-          src={eventData.icon}
-          alt={eventData.title}
-          fill
+          src={icon}
+          alt={title}
+          width={150}
+          height={150}
           className="object-cover"
+          unoptimized
         />
       </div>
     </div>

@@ -17,7 +17,7 @@ const Links = [
 const Community = [
   { name: "X (Twitter)", href: "https://x.com/csgoldbet" },
   { name: "Bluesky", href: "https://bsky.app/profile/csgold.bsky.social" },
-  { name: "Discord", href: "https://discord.com/invite/csgoldbet" },
+  { name: "Discord", href: "https://discord.gg/Q654UnUqU7" },
 ];
 
 function Footer() {
@@ -45,6 +45,7 @@ function Footer() {
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
+                    unoptimized
                     className="size-4"
                   />
                 ))}
@@ -62,6 +63,8 @@ function Footer() {
                   <a
                     key={link.name}
                     href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors hover:text-gold-main"
                   >
                     {link.name}
@@ -76,6 +79,8 @@ function Footer() {
                   <a
                     key={link.name}
                     href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors hover:text-gold-main"
                   >
                     {link.name}

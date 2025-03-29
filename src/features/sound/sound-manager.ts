@@ -40,7 +40,6 @@ class SoundManager {
       volume: 0.6,
     });
 
-
     this.registerSound(SOUND_KEYS.GOLD_BAG, {
       src: [Path(SOUND_PATHS[SOUND_KEYS.GOLD_BAG])],
       volume: 0.6,

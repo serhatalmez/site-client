@@ -128,12 +128,12 @@ export function AppChat() {
     >
       {!tabsState.chat && (
         <Button
-          variant={"secondary"}
+          variant="secondary"
           size="sm-icon"
           onClick={() => handleChatChange(true)}
-          className="absolute right-4 top-2.5 z-[10000] hidden cursor-pointer md:block"
+          className="fixed right-[20px] top-[11px] z-[1000] flex cursor-pointer items-center justify-center"
         >
-          <MessageSquareIcon size={48} />
+          <MessageSquareIcon />
         </Button>
       )}
 
@@ -274,28 +274,20 @@ const ChatInput = () => {
 
       {/* Emoji's */}
       <Popover>
-        <PopoverTrigger>
-          <Button variant="secondary" className="size-8">
-            <Icons.Emoji />
-          </Button>
+        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main active:shadow-gray-reverse">
+          <Icons.Emoji />
         </PopoverTrigger>
-        <PopoverContent variant="ghost">
+        <PopoverContent variant="secondary" className="z-[100]">
           <ChatEmoji insertEmoji={handleEmojiInsert} />
         </PopoverContent>
       </Popover>
 
       {/* Options */}
       <Popover>
-        <PopoverTrigger>
-          <Button
-            variant="secondary"
-            className="flex h-8 w-4 items-center justify-center"
-            onClick={handleOptionsToggle}
-          >
-            <Icons.ThreeDots />
-          </Button>
+        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main active:shadow-gray-reverse">
+          <Icons.ThreeDots />
         </PopoverTrigger>
-        <PopoverContent variant="ghost">
+        <PopoverContent variant="secondary" className="z-[100]">
           <Button
             variant="secondary"
             className="w-full"

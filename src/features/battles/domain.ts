@@ -7,6 +7,7 @@ import type {
   ICaseBattle,
   ICaseSkin,
   ICreateBattleCase,
+  OpenCaseResponse,
 } from "@/features/battles/types";
 import type { APIResponse } from "@/types/api";
 
@@ -39,7 +40,10 @@ const getBattleWithId = async (id: string) => {
 
 const openSoloCase = async (caseId: number, amount: number) => {
   return (
-    await api.post<APIResponse<ICaseSkin[]>>(`/cases/open`, { caseId, amount })
+    await api.post<APIResponse<OpenCaseResponse>>(`/cases/open`, {
+      caseId,
+      amount,
+    })
   ).data;
 };
 
@@ -76,7 +80,13 @@ const createBattle = async ({
   }
   if (isFunded) {
     return (
-      await api.post<APIResponse<ICaseBattle>>(`/cases/battle/create-funded`, {
+      await api.post<
+        APIResponse<{
+          id: string;
+          transactionId: number;
+          totalCost: number;
+        }>
+      >(`/cases/battle/create-funded`, {
         cases,
         playerMode,
         mode,
@@ -91,6 +101,8 @@ const createBattle = async ({
       await api.post<
         APIResponse<{
           id: string;
+          transactionId: number;
+          totalCost: number;
         }>
       >("/cases/battle/create", {
         cases,

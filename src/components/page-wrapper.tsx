@@ -1,11 +1,10 @@
 "use client";
-import { motion } from "framer-motion";
+// import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
-import Snowfall from "react-snowfall";
 
-import { settings } from "@/utils/settings";
-
+// import Snowfall from "react-snowfall";
+// import { settings } from "@/utils/settings";
 import Footer from "./footer";
 import { Header } from "./header";
 import { KYCInfo } from "./modals/kyc-info";
@@ -30,26 +29,26 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         <KYCInfo />
         <Header />
       </div>
-      <motion.div
+      {/* <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
         exit={{ opacity: 0 }}
         key={pathname}
-      >
-        <div className="app-h relative flex flex-col items-center py-4 lg:py-8">
-          {children}
-        </div>
-      </motion.div>
+      > */}
+      <div className="app-h relative flex flex-col items-center py-4 transition-all lg:py-8">
+        {children}
+      </div>
+      {/* </motion.div> */}
       <Footer />
-      {settings.eventMode === "xmas" && (
+      {/* {settings.eventMode === "xmas" && (
         <div className="pointer-events-none fixed inset-0 -z-50 opacity-30">
           <Snowfall
             style={{ background: "transparent" }}
             snowflakeCount={150}
           />
         </div>
-      )}
+      )} */}
     </div>
   );
 };

@@ -2,7 +2,6 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -13,14 +12,15 @@ import { useAppStore } from "@/features/app/store";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
 import {
   BATTLE_GAMEMODES,
-  BattleModeIcons,
   EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
+import { GameType } from "@/features/site/types";
 import { EUserRoles } from "@/features/user/types";
 import useAsyncRouter from "@/hooks/useAsyncRouter";
+import { trackBet } from "@/utils/google";
 
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
 
@@ -49,16 +49,24 @@ export function CreateBattleForm() {
     })),
   );
 
-  const { me } = useAppStore(
+  const { me, houseEdge } = useAppStore(
     useShallow((state) => ({
       me: state.me,
+      houseEdge: state.houseEdge,
     })),
   );
 
-  const { mutate, isPending: loading } = useMutation({
+  const { mutate } = useMutation({
     mutationFn: createBattle,
     onSuccess: async (res) => {
       if (res && res.data.id) {
+        trackBet(
+          res.data.transactionId,
+          houseEdge.CASE_BATTLES,
+          GameType.CASE_BATTLES,
+          res.data.totalCost,
+        );
+
         await router.push(`/battles/${res.data.id}`);
 
         useBattlesStore.setState({
@@ -73,10 +81,6 @@ export function CreateBattleForm() {
       }
     },
   });
-
-  const Icon = useMemo(() => {
-    return BattleModeIcons[selectedMode as keyof typeof BattleModeIcons];
-  }, [selectedMode]);
 
   const onCreateBattle = () => {
     const battleCases = selectedCases.map((item) => ({

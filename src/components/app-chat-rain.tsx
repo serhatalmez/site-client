@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
@@ -20,8 +20,8 @@ const ChatRain: React.FC = () => {
       getServerTime: state.getServerTime,
     })),
   );
-  const [timeLeft, setTimeLeft] = useState<string>("");
-  const [progress, setProgress] = useState<number>(0);
+  const timeLeftRef = useRef<HTMLParagraphElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const rainTipModal = useModal(EModalType.RAIN_TIP);
   const rainInfoModal = useModal(EModalType.INFO_MODAL);
@@ -96,12 +96,17 @@ const ChatRain: React.FC = () => {
     const timer = setInterval(() => {
       const time = calculateTimeLeft();
 
-      setTimeLeft(time.timeString);
-      setProgress(time.progress);
+      if (timeLeftRef.current) {
+        timeLeftRef.current.textContent = time.timeString;
+      }
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${time.progress}%`;
+      }
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [getServerTime, rain.updatedTimer]);
+  }, [getServerTime, rain]);
 
   return (
     <div className="fixed top-16 z-20 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary shadow-inner-sm">
@@ -126,7 +131,7 @@ const ChatRain: React.FC = () => {
             )}
           </span>
           <div className="-mt-1 flex items-center gap-1 text-xs text-foreground">
-            <Icons.Clock className="size-3" /> {timeLeft}
+            <Icons.Clock className="size-3" /> <span ref={timeLeftRef}></span>
           </div>
         </span>
       </div>
@@ -149,7 +154,7 @@ const ChatRain: React.FC = () => {
       </div>
       <span
         className="absolute bottom-0 h-[2px] w-full bg-primary"
-        style={{ width: `${progress}%` }}
+        ref={progressBarRef}
       ></span>
     </div>
   );

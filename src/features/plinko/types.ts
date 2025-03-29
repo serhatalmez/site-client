@@ -6,6 +6,7 @@ interface IBetResponse {
   bet: {
     id: number;
   };
+  transactionId: number;
 }
 
 interface IClaimPayout {

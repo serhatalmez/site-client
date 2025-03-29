@@ -26,6 +26,7 @@ const WelcomeBanner = () => {
             alt={me.displayName}
             width={48}
             height={48}
+            unoptimized
             className="rounded-lg border border-white/20"
           />
           <div className="flex flex-col gap-1">
@@ -96,9 +97,10 @@ const WelcomeBanner = () => {
               alt=""
               width={32}
               height={32}
-              className="self-center justify-self-center"
+              unoptimized
+              className="size-[32px] place-self-center"
             />
-            <div className="flex h-2 w-full self-center justify-self-center rounded-full bg-gray-dark-1">
+            <div className="flex h-2 w-full place-self-center rounded-full bg-gray-dark-1">
               <div
                 className="h-full rounded-full bg-gold-main shadow-gold-glow"
                 style={{ width: xpProgress }}
@@ -109,10 +111,11 @@ const WelcomeBanner = () => {
               alt=""
               width={32}
               height={32}
-              className="self-center justify-self-center"
+              unoptimized
+              className="size-[32px] place-self-center"
             />
           </div>
-          <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:self-center [&_span]:justify-self-center">
+          <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:place-self-center">
             <span>{me ? me.currentLevel.Tier : "centurion"}</span>
             <span className="font-semibold text-white/30">
               <span className="text-gold-main">{currentXP}</span> /{" "}
@@ -127,9 +130,10 @@ const WelcomeBanner = () => {
           <Image
             src="https://cdn.csgold.bet/assets/v2/landing/agent-ct.webp"
             alt=""
-            width={175}
-            height={144}
-            className="absolute bottom-0 left-0 h-36 w-44 max-md:hidden"
+            width={44}
+            height={36}
+            unoptimized
+            className="absolute bottom-0 left-0 h-36 w-44 max-md:hidden "
             style={{
               maskImage: "linear-gradient(to bottom, black 90%, transparent)",
             }}

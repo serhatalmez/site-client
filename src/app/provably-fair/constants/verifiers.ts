@@ -1,9 +1,9 @@
 import type { SortingState } from "@tanstack/react-table";
 
+import { getRouletteHistory } from "@/app/spin/api/domains";
 import { getBattleHistory, getCaseHistory } from "@/features/battles/domain";
 import { getCoinflipHistory } from "@/features/coinflip/domain";
 import { getPlinkoHistory } from "@/features/plinko/domain";
-import { getRouletteHistory } from "@/features/roulette/domains";
 import type { APIResponse } from "@/types/api";
 
 import type { GameHistory } from "../page";

@@ -7,13 +7,6 @@ enum ERouletteColors {
   BAIT = "BAIT",
 }
 
-const ERouletteColorsMultiplier: Record<ERouletteColors, number> = {
-  [ERouletteColors.BLACK]: 2,
-  [ERouletteColors.RED]: 2,
-  [ERouletteColors.GOLD]: 14,
-  [ERouletteColors.BAIT]: 7,
-};
-
 enum ERouletteStates {
   PREPARATION = "PREPARATION",
   SPINNING = "SPINNING",
@@ -57,13 +50,18 @@ interface IRouletteContextProps {
   placeBet: (color: ERouletteColors) => void;
 }
 
+interface IRouletteHeaderProps {
+  round: IRouletteRound;
+  history: number[];
+  counts: Record<ERouletteColors, number>;
+}
+
 export { ERouletteColors, ERouletteStates };
 
 export type {
   IRouletteBet,
   IRouletteContextProps,
+  IRouletteHeaderProps,
   IRouletteRound,
   IRoulleteProvablyFair,
 };
-
-export { ERouletteColorsMultiplier };

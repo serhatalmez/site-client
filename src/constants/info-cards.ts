@@ -7,15 +7,12 @@ import {
   Gift,
   MessageCircle,
   Percent,
-  Rocket,
   Settings,
   Shield,
   Sparkles,
   Target,
   Timer,
-  TrendingUp,
   Users,
-  Zap,
 } from "lucide-react";
 
 const GameInfoCards = {

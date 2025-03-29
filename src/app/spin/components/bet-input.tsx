@@ -1,22 +1,40 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { BetInput as BetInputInside } from "@/components/bet-input";
-import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
 import { useAppStore } from "@/features/app/store";
 
-const BetInput = () => {
-  const { betAmount, setBetAmount } = useRouletteContext();
+const BetInput = ({
+  localBetAmount,
+  setLocalBetAmount,
+}: {
+  localBetAmount: number;
+  setLocalBetAmount: (amount: number) => void;
+}) => {
+  const [maxBet, setMaxBet] = useState(0);
+  const [minBet, setMinBet] = useState(0);
   const { serverInfo } = useAppStore();
+
+  useEffect(() => {
+    if (!serverInfo) {
+      return;
+    }
+
+    setMaxBet(serverInfo.maxBet.ROULETTE["RED/BLACK"]);
+    setMinBet(serverInfo.minBet.ROULETTE);
+  }, [serverInfo]);
+
   return (
-    <div className="mt-12 w-full max-md:mt-2">
+    <div className="mt-2 w-full transition-all md:mt-12">
       <BetInputInside
-        betAmount={betAmount}
-        onBetAmountChange={setBetAmount}
+        betAmount={localBetAmount}
+        onBetAmountChange={setLocalBetAmount}
         onlyClear={false}
         inputClassName="w-full"
         type="label"
-        maxAmount={serverInfo?.maxBet.ROULETTE["RED/BLACK"]}
-        minAmount={serverInfo?.minBet.ROULETTE}
+        maxAmount={maxBet}
+        minAmount={minBet}
       />
     </div>
   );

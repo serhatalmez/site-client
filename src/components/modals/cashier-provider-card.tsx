@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -43,7 +42,7 @@ const ProviderCard = ({
       onClick={() => !disabled && onClick && onClick()}
     >
       <div className="relative flex size-full items-center justify-center overflow-hidden">
-        <Image
+        <img
           src={logo}
           alt="provider-logo"
           width={NameToWidth[name] || 36}
