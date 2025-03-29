@@ -7,13 +7,6 @@ enum ERouletteColors {
   BAIT = "BAIT",
 }
 
-const ERouletteColorsMultiplier: Record<ERouletteColors, number> = {
-  [ERouletteColors.BLACK]: 2,
-  [ERouletteColors.RED]: 2,
-  [ERouletteColors.GOLD]: 14,
-  [ERouletteColors.BAIT]: 7,
-};
-
 enum ERouletteStates {
   PREPARATION = "PREPARATION",
   SPINNING = "SPINNING",
@@ -72,5 +65,3 @@ export type {
   IRouletteRound,
   IRoulleteProvablyFair,
 };
-
-export { ERouletteColorsMultiplier };

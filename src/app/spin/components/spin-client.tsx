@@ -38,6 +38,7 @@ function SpinClient() {
       publicSeed: "",
     },
   });
+
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
     [ERouletteColors.RED]: 0,
     [ERouletteColors.BLACK]: 0,
@@ -108,6 +109,7 @@ function SpinClient() {
       },
     }));
   };
+
   const handleUpdateRound = (update: IRouletteRoundResponse) => {
     if (update.startingAt) {
       setStartingAt(update.startingAt * 1000);

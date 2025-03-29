@@ -1,9 +1,0 @@
-import { ERouletteColors } from "@/app/spin/constants/types";
-
-const rouletteColors = {
-  [ERouletteColors.RED]: { name: "RED", multiplier: 2 },
-  [ERouletteColors.BLACK]: { name: "BLACK", multiplier: 2 },
-  [ERouletteColors.GOLD]: { name: "GOLD", multiplier: 14 },
-};
-
-export { rouletteColors };

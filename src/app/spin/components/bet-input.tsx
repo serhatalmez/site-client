@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 
 import { BetInput as BetInputInside } from "@/components/bet-input";
 import { useAppStore } from "@/features/app/store";
-// import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
-// import { ERouletteColors } from "@/contexts/RouletteContext/types";
 
 const BetInput = ({
   localBetAmount,
@@ -22,16 +20,10 @@ const BetInput = ({
     if (!serverInfo) {
       return;
     }
-    // console.log("serverInfo", serverInfo);
+
     setMaxBet(serverInfo.maxBet.ROULETTE["RED/BLACK"]);
     setMinBet(serverInfo.minBet.ROULETTE);
   }, [serverInfo]);
-
-  // if (typeof window !== "undefined") {
-  //   window.handlePlaceSPINBet = (color: ERouletteColors) => {
-  //     placeRouletteBet(localBetAmount, color);
-  //   };
-  // }
 
   return (
     <div className="mt-2 w-full transition-all md:mt-12">
