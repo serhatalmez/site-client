@@ -136,17 +136,6 @@ const BetContainer = ({
             </div>
           );
         })}
-
-        {/* {Object.values(ERouletteColors).map((color) => {
-          return (
-            <DesktopBetListItem
-              key={color}
-              color={color}
-              round={round}
-              winningColor={winningColor}
-            />
-          );
-        })} */}
       </div>
 
       <div className="sm:hidden">

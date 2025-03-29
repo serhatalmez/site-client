@@ -4,12 +4,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
-// import { useShallow } from "zustand/react/shallow";
-// import { useAppStore } from "@/features/app/store";
 import { numberToBgColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
-
-// import { useEffect, useState } from "react";
 
 export default function HeaderHistoryTile({
   entry,
@@ -43,7 +39,6 @@ export default function HeaderHistoryTile({
         active && "brightness-[1]",
       )}
     >
-      {/* not sure why we needed to change size for mobile, it was too small and 16 is fine */}
       <Image
         width={16}
         height={16}

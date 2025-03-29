@@ -7,15 +7,11 @@ import { useShallow } from "zustand/react/shallow";
 
 import type { IRouletteHeaderProps } from "@/app/spin/constants/types";
 import { ERouletteColors } from "@/app/spin/constants/types";
-// import { useShallow } from "zustand/react/shallow";
-// import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import { Button } from "@/components/ui/button";
-// import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-// import { useAppStore } from "@/features/app/store";
 import { settings } from "@/utils/settings";
 
 import { rouletteColors } from "../constants/colors";

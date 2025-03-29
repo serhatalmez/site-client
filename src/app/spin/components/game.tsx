@@ -2,33 +2,23 @@
 import Image from "next/image";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
-// import { useShallow } from "zustand/react/shallow";
-// import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 import { numberToBgColor } from "@/utils/number-to-color";
 
 import type { IRouletteRound } from "../constants/types";
 import { getBlurColor, getImagePath } from "./helpers/utils";
 
-// import HeaderTimer from "./header-timer";
-
 const SpinnerTile = memo(({ number }: { number: number }) => {
-  // console.log("generating tile", number);
   const imagePath = getImagePath(number);
   const bgColor = numberToBgColor(number);
 
   return (
     <div
       className={cn(
-        // `relative  mb-2 mt-2 inline-block h-[${112}px]
-        // w-[${112}px] rounded-[50%]`, //relative overflow-hidden mx-1 my-3 mb-2  inline-block h-[112px] w-[112px]  rounded-sm
         `relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[4px] lg:my-[12px] 
         inline-block aspect-square h-[112px] max-lg:h-[72px] 
         rounded-sm transition-shadow duration-200`,
         bgColor,
-        // typeof window !== "undefined" &&
-        // window.innerWidth < 768 &&
-        // "!shadow-none",
       )}
     >
       <div
@@ -191,11 +181,6 @@ const Game = ({
   }, [round]);
 
   const Replicator = () => {
-    // useEffect(() => {
-    //   console.log("Replicator running with:", "no props");
-    // }, []);
-
-    // Generate the tiles only once
     const spinnerTiles = useMemo(() => {
       return SPINNER_INDEXES.map((number) => (
         <SpinnerTile key={number} number={number} />
@@ -268,8 +253,6 @@ const Game = ({
           {replicators}
         </div>
       </div>
-
-      {/* <HeaderTimer startingAt={startingAt} /> DEPRECATED TO FLATTEN COMPONENT TREE */}
 
       {/* the timer */}
       <div className="absolute left-0 top-0 size-full items-center justify-center">
