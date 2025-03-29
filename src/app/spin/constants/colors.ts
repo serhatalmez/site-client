@@ -1,4 +1,4 @@
-import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { ERouletteColors } from "@/app/spin/constants/types";
 
 const rouletteColors = {
   [ERouletteColors.RED]: { name: "RED", multiplier: 2 },

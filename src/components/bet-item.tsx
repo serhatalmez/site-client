@@ -2,10 +2,10 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
+import type { IRouletteBet } from "@/app/spin/constants/types";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
-import type { IRouletteBet } from "@/contexts/RouletteContext/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";

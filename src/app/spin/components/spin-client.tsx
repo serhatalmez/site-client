@@ -1,35 +1,25 @@
 "use client";
+import { useCallback, useState } from "react";
 
-import { createContext, useCallback, useContext, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
-
+import { BetComponent } from "@/app/spin/components/bet-input-component";
+import { Game } from "@/app/spin/components/game";
+import { Header } from "@/app/spin/components/header";
 import type {
   IRouletteBet,
-  IRouletteContextProps,
   IRouletteRound,
   IRoulleteProvablyFair,
-} from "@/contexts/RouletteContext/types";
-import {
-  ERouletteColors,
-  ERouletteStates,
-} from "@/contexts/RouletteContext/types";
+} from "@/app/spin/constants/types";
+import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
-import { useAppStore } from "@/features/app/store";
-import { placeBet as placeRouletteBet } from "@/features/roulette/domains";
 import type { IRouletteRoundResponse } from "@/features/roulette/types";
-import { GameType } from "@/features/site/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useSocketRoom } from "@/hooks/useSocketRoom";
-import { trackBet } from "@/utils/google";
 
-const RouletteContext = createContext<IRouletteContextProps | null>(null);
+function SpinClient() {
+  useSocketRoom("roulette");
 
-const RouletteContextProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
   const getServerTime = useServerTime();
+  const [history, setHistory] = useState<number[]>([]);
 
   const [round, setRound] = useState<IRouletteRound>({
     id: 0,
@@ -48,9 +38,6 @@ const RouletteContextProvider = ({
       publicSeed: "",
     },
   });
-
-  const [startingAt, setStartingAt] = useState<number>(0);
-  const [history, setHistory] = useState<number[]>([]);
   const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
     [ERouletteColors.RED]: 0,
     [ERouletteColors.BLACK]: 0,
@@ -58,13 +45,7 @@ const RouletteContextProvider = ({
     [ERouletteColors.BAIT]: 0,
   });
 
-  const [betAmount, setBetAmount] = useState<number>(0);
-
-  const { houseEdge } = useAppStore(
-    useShallow((state) => ({
-      houseEdge: state.houseEdge,
-    })),
-  );
+  const [startingAt, setStartingAt] = useState<number>(0);
 
   const handleLastRoundInfo = useCallback(
     ({
@@ -189,8 +170,6 @@ const RouletteContextProvider = ({
     });
   };
 
-  useSocketRoom("roulette");
-
   useSocket({
     event: "game:roulette:lastRoundInfo",
     handler: handleLastRoundInfo,
@@ -220,38 +199,15 @@ const RouletteContextProvider = ({
     handler: handleProvablyFair,
   });
 
-  const placeBet = (color: ERouletteColors) => {
-    (async () => {
-      const res = await placeRouletteBet(betAmount, color);
-
-      trackBet(
-        res.data.transactionId,
-        houseEdge.ROULETTE,
-        GameType.ROULETTE,
-        betAmount,
-      );
-    })();
-  };
-
   return (
-    <RouletteContext.Provider
-      value={{
-        round,
-        startingAt,
-        history,
-        counts,
-        betAmount,
-        setBetAmount,
-        placeBet,
-      }}
-    >
-      {children}
-    </RouletteContext.Provider>
+    <div className="main-padding flex w-full flex-col items-center">
+      <Header history={history} counts={counts} round={round} />
+
+      <Game round={round} startingAt={startingAt} />
+
+      <BetComponent round={round} />
+    </div>
   );
-};
+}
 
-const useRouletteContext = () => {
-  return useContext(RouletteContext) as Required<IRouletteContextProps>;
-};
-
-export { RouletteContext, RouletteContextProvider, useRouletteContext };
+export default SpinClient;

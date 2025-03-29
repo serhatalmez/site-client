@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { ERouletteStates } from "@/contexts/RouletteContext/types";
+import { ERouletteStates } from "@/app/spin/constants/types";
 
 import type { RouletteStore } from "./types";
 

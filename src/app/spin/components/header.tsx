@@ -1,19 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { memo, useMemo } from "react";
+import { memo } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
+import type { IRouletteHeaderProps } from "@/app/spin/constants/types";
+import { ERouletteColors } from "@/app/spin/constants/types";
+// import { useShallow } from "zustand/react/shallow";
+// import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/volume-slider";
+// import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { useRouletteContext } from "@/contexts/RouletteContext/RouletteContext";
-import { ERouletteColors } from "@/contexts/RouletteContext/types";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+// import { useAppStore } from "@/features/app/store";
 import { settings } from "@/utils/settings";
 
 import HeaderHistoryTile from "./header-history-tile";
@@ -89,8 +91,8 @@ const ColorCounter = memo(
 ColorCounter.displayName = "ColorCounter";
 
 const HistorySection = memo(
-  ({ history, isTablet }: { history: number[]; isTablet: boolean }) => {
-    const shownHistory = isTablet
+  ({ history, isMobile }: { history: number[]; isMobile: boolean }) => {
+    const shownHistory = isMobile
       ? [...history].reverse().slice(-5)
       : [...history].reverse();
 
@@ -128,58 +130,43 @@ const ColorCounters = memo(
 
 ColorCounters.displayName = "ColorCounters";
 
-const Header = () => {
-  const { isTablet } = useAppStore(
+const Header = ({ history, counts, round }: IRouletteHeaderProps) => {
+  const { isMobile } = useAppStore(
     useShallow((state) => ({
-      isTablet: state.isTablet,
+      isMobile: state.isMobile,
     })),
   );
 
-  const { history, counts, round } = useRouletteContext();
-  const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
-  const { openModal: openProvablyFairModal } = useModal(
-    EModalType.PROVABLY_FAIR,
-  );
+  const { openModal } = useModal(EModalType.INFO_MODAL);
 
-  const Right = useMemo(() => {
-    return (
-      <div className="flex w-full items-center justify-between">
-        <VolumeSlider className="relative w-max" />
-        <div className="flex items-center justify-center gap-2">
-          <Button
-            variant="secondary"
-            size="icon"
-            onClick={() =>
-              openInfoModal({
-                type: "ROULETTE",
-                data: {
-                  id: round.id,
-                  game: "Spin",
-                  serverSeed: round.provablyFair.serverSeed,
-                  publicSeed: round.provablyFair.publicSeed,
-                  eosBlockId: round.provablyFair.eosBlockId,
-                  showPbSeed: false,
-                  showCreationTime: false,
-                },
-              })
-            }
-          >
-            <Icons.Info />
-          </Button>
-        </div>
-      </div>
-    );
-  }, [openProvablyFairModal]);
+  const handleOpenModal = () => {
+    // console.log("round", round);
+    openModal({
+      type: "ROULETTE",
+      data: {
+        id: round.id,
+        game: "Spin",
+        serverSeed: round.provablyFair.serverSeed,
+        publicSeed: round.provablyFair.publicSeed,
+        eosBlockId: round.provablyFair.eosBlockId,
+        showPbSeed: false,
+        showCreationTime: false,
+      },
+    });
+  };
 
   return (
-    <div className="relative flex w-full flex-col items-center justify-center gap-2 px-0.5">
-      <ProvablyFairModal />
+    <div className="flex w-full flex-col items-center justify-between gap-2.5 ">
+      <div className="right-0 top-0 mb-[-50px] flex w-full items-center justify-end">
+        <Button variant="secondary" size="icon" onClick={handleOpenModal}>
+          <Icons.Info />
+        </Button>
+      </div>
 
       <ColorCounters counts={counts} />
       <div className="flex w-full items-center justify-center">
-        <HistorySection history={history} isTablet={isTablet} />
+        <HistorySection history={history} isMobile={isMobile} />
       </div>
-      <div className="absolute top-0 flex w-full justify-between">{Right}</div>
     </div>
   );
 };

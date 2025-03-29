@@ -57,11 +57,18 @@ interface IRouletteContextProps {
   placeBet: (color: ERouletteColors) => void;
 }
 
+interface IRouletteHeaderProps {
+  round: IRouletteRound;
+  history: number[];
+  counts: Record<ERouletteColors, number>;
+}
+
 export { ERouletteColors, ERouletteStates };
 
 export type {
   IRouletteBet,
   IRouletteContextProps,
+  IRouletteHeaderProps,
   IRouletteRound,
   IRoulleteProvablyFair,
 };

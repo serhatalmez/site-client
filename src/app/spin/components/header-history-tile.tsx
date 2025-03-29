@@ -1,12 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
-import { useAppStore } from "@/features/app/store";
+// import { useShallow } from "zustand/react/shallow";
+// import { useAppStore } from "@/features/app/store";
 import { numberToBgColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
+
+// import { useEffect, useState } from "react";
 
 export default function HeaderHistoryTile({
   entry,
@@ -17,16 +20,16 @@ export default function HeaderHistoryTile({
   index: number;
   active: boolean;
 }) {
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({ isTablet: state.isTablet })),
-  );
-
   const rollToColor = (roll: number): string => {
     if (roll >= 1 && roll <= 7) return "red";
     if (roll >= 8 && roll <= 14) return "black";
     if (roll == 15 || roll == 16) return "bait";
     return "gold";
   };
+  const imagePath =
+    settings.eventMode === "xmas"
+      ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
+      : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${rollToColor(entry).toLowerCase()}-counter.svg`;
 
   return (
     <motion.div
@@ -40,15 +43,12 @@ export default function HeaderHistoryTile({
         active && "brightness-[1]",
       )}
     >
-      <img
-        width={isTablet ? 10 : 16}
-        height={isTablet ? 10 : 16}
-        className="inner-image-roulette"
-        src={
-          settings.eventMode === "xmas"
-            ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
-            : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${rollToColor(entry).toLowerCase()}-counter.svg`
-        }
+      {/* not sure why we needed to change size for mobile, it was too small and 16 is fine */}
+      <Image
+        width={16}
+        height={16}
+        className="inner-image-roulette size-[16px]"
+        src={imagePath}
         alt={`${rollToColor(entry)} circle`}
       />
     </motion.div>
