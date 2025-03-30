@@ -137,7 +137,7 @@ export function CreateBattleHeader() {
   };
 
   return (
-    <div className="flex size-full items-center justify-between rounded bg-dark-secondary p-4">
+    <div className="flex w-full items-center justify-between rounded bg-dark-secondary p-4">
       <div className="relative flex gap-4">
         <Link href="/battles">
           <Button size="sm-icon" variant="secondary">

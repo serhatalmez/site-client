@@ -58,7 +58,7 @@ export function CreateBattleCases() {
   return (
     <>
       <CaseSelector />
-      <div className="grid size-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
+      <div className="grid w-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
         <div
           className="relative z-10 flex h-[250px] w-full flex-col items-center justify-center gap-2 rounded bg-dark-secondary shadow-dark-secondary-box"
           onClick={() => openModal("open")}
