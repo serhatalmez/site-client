@@ -39,8 +39,8 @@ export const AffiliatesClient: React.FC = () => {
   }, [affiliate]);
 
   return (
-    <div className="main-padding relative w-full">
-      <div className="mx-auto w-full">
+    <div className="relative flex w-full items-center justify-center">
+      <div className="main-padding w-full">
         {me ? (
           <Tabs
             tabs={[

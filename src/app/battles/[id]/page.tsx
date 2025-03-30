@@ -16,11 +16,9 @@ export default async function BattlePage({
   }
 
   return (
-    <div className="main-padding relative w-full">
-      <div className="mx-auto w-full">
-        <Battle initialData={initialData} id={battleId} />
-        <ProvablyFairModal />
-      </div>
-    </div>
+    <>
+      <Battle initialData={initialData} id={battleId} />
+      <ProvablyFairModal />
+    </>
   );
 }

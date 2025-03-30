@@ -4,7 +4,7 @@ import PlinkoHeader from "./plinko-header";
 
 const Game = () => {
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="main-padding flex w-full flex-col gap-4">
       <PlinkoHeader />
 
       <Screen />
