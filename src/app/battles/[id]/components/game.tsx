@@ -44,6 +44,10 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
         `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded bg-dark-secondary`,
       )}
     >
+      {/* {tieBreaker && (
+        <TieBreaker scope={scope} tieBreakerX={0} users={tieBreakerUsers} />
+      )} */}
+
       <div
         className={
           "relative flex w-full flex-wrap items-center justify-center rounded-md"
