@@ -146,23 +146,6 @@ const generateGoldenItems = ({
   });
 };
 
-/**
- * Creates a debounced version of the sound playing function
- */
-const createDebouncedSound = (
-  playSound: (sound: keyof typeof SOUND_KEYS) => void,
-  delay: number = 60,
-) => {
-  let lastPlayed = 0;
-
-  return (sound: keyof typeof SOUND_KEYS) => {
-    const now = Date.now();
-    if (now - lastPlayed >= delay) {
-      playSound(sound);
-      lastPlayed = now;
-    }
-  };
-};
 
 export {
   generateGoldenItems,

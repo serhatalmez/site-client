@@ -6,10 +6,10 @@ import type { INewBalance, INewXp } from "@/features/app/types";
 import { useSocket } from "./useSocket";
 
 export const useSocketListeners = () => {
-  const { me, playSound } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      playSound: state.playSound,
+      // playSound: state.playSound,
     })),
   );
 
@@ -19,12 +19,12 @@ export const useSocketListeners = () => {
     setState((state) => ({
       me: state.me
         ? {
-            ...state.me,
-            wallet: {
-              ...state.me.wallet,
-              balance: data.balance,
-            },
-          }
+          ...state.me,
+          wallet: {
+            ...state.me.wallet,
+            balance: data.balance,
+          },
+        }
         : null,
     }));
   };
@@ -38,12 +38,12 @@ export const useSocketListeners = () => {
     setState((state) => ({
       me: state.me
         ? {
-            ...state.me,
-            xp: data.xp,
-            currentLevel: data.currentLevel,
-            nextLevel: data.nextLevel,
-            levelProgress: data.levelProgress,
-          }
+          ...state.me,
+          xp: data.xp,
+          currentLevel: data.currentLevel,
+          nextLevel: data.nextLevel,
+          levelProgress: data.levelProgress,
+        }
         : null,
     }));
   };

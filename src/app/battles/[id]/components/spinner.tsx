@@ -7,7 +7,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
@@ -24,6 +23,7 @@ import { generateGoldenItems, generateItems } from "../../lib/spinner";
 import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
 import { SpinnerItem } from "./spinner-item";
+import { soundManager } from "@/features/sound/sound-manager";
 
 // Constants moved to top level
 
@@ -76,9 +76,8 @@ const Spinner: React.FC<SpinnerProps> = ({
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
 
-  const { playSound, me, serverInfo, isMobile } = useAppStore(
+  const { me, serverInfo, isMobile } = useAppStore(
     useShallow((state) => ({
-      playSound: state.playSound,
       me: state.me,
       serverInfo: state.serverInfo,
       isMobile: state.isMobile,
@@ -194,21 +193,6 @@ const Spinner: React.FC<SpinnerProps> = ({
     return generateGoldenItems({ seed, winningItem, currentCase });
   }, [battle?.id, currentCase, currentRound, seat, user, winningItem, isSolo]);
 
-  // Throttled sound playing
-  const throttledPlaySound = useCallback(
-    (soundKey: keyof typeof SOUND_KEYS) => {
-      const now = Date.now();
-      const lastSoundTime =
-        parseInt(localStorage.getItem("bs-th-lst") || "0") || 0;
-
-      if (now - lastSoundTime >= CONSTANTS.SOUND_THROTTLE) {
-        if (isEnded) return;
-        playSound(soundKey);
-        localStorage.setItem("bs-th-lst", now.toString());
-      }
-    },
-    [isEnded, playSound],
-  );
 
   const useVertical = useMemo(
     () => (isVertical ? 0 : isSolo ? 0 : 1),
@@ -216,55 +200,52 @@ const Spinner: React.FC<SpinnerProps> = ({
   );
 
   // Animation update handler
-  const handleUpdate = useCallback(
-    (newTile: number) => {
-      if (newTile === 0) return;
+  const handleUpdate = (newTile: number) => {
+    if (newTile % 2 === 1) return;
 
-      // Make this choose middle item
-      const activeTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - (1 + useVertical)}`,
-      );
-      const leavingTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - (2 + useVertical)}`,
-      );
+    const activeTile = document.getElementById(
+      `spinner-item-${seat}-${newTile - (useVertical)}`,
+    );
+    const leavingTile = document.getElementById(
+      `spinner-item-${seat}-${newTile - (1 + useVertical)}`,
+    );
 
-      const activeTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - (1 + useVertical)}-image`,
-      );
+    const activeTileImage = document.getElementById(
+      `spinner-item-${seat}-${newTile - (useVertical)}-image`,
+    );
 
-      const leavingTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - (2 + useVertical)}-image`,
-      );
+    const leavingTileImage = document.getElementById(
+      `spinner-item-${seat}-${newTile - (1 + useVertical)}-image`,
+    );
 
-      if (newTile >= 3) {
-        if (
-          activeTile &&
-          activeTile.style &&
-          leavingTile &&
-          leavingTile.style &&
-          newTile < 42 + useVertical
-        ) {
-          throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
 
-          activeTile.style.opacity = "1";
-          leavingTile.style.opacity = "0.5";
-        }
+    if (newTile >= 3) {
+      if (
+        activeTile &&
+        activeTile.style &&
+        leavingTile &&
+        leavingTile.style &&
+        newTile < 42 + useVertical
+      ) {
 
-        if (
-          activeTileImage &&
-          activeTileImage.style &&
-          leavingTileImage &&
-          leavingTileImage.style &&
-          newTile < 42 + useVertical
-        ) {
-          activeTileImage.style.transform = "scale(1.25)";
-          leavingTileImage.style.transform = "scale(1)";
-        }
+        soundManager.play(SOUND_KEYS.BATTLES_CLICK);
+
+        activeTile.style.opacity = "1";
+        leavingTile.style.opacity = "0.5";
       }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [seat, throttledPlaySound, playSound],
-  );
+
+      if (
+        activeTileImage &&
+        activeTileImage.style &&
+        leavingTileImage &&
+        leavingTileImage.style &&
+        newTile < 42 + useVertical
+      ) {
+        activeTileImage.style.transform = "scale(1.25)";
+        leavingTileImage.style.transform = "scale(1)";
+      }
+    }
+  }
 
   // Run spin animation
   useEffect(() => {
@@ -330,7 +311,6 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       setHighlightItem(false);
 
-      requestAnimationFrame(handleUpdate);
 
       for (const timeoutId of timoutIds) {
         clearTimeout(timeoutId);
@@ -352,7 +332,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       // ROLL SPINNER TO ENDING POSITION
       const transform =
         (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
-          (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
+        (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
         (!isVertical ? (isMobile ? 6125 : 4325) : isMobile ? 1603 : 3800);
 
       const timeoutId = setTimeout(() => {
@@ -365,17 +345,15 @@ const Spinner: React.FC<SpinnerProps> = ({
 
           spinnerRef.current.style.transition = `transform ${currentDuration - 2700 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
 
-          spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${
-            !isVertical ? "0" : `-${transform + randomPositon}px`
-          }, 0)`;
+          spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${!isVertical ? "0" : `-${transform + randomPositon}px`
+            }, 0)`;
 
           const correctingTimeoutId = setTimeout(() => {
             if (spinnerRef.current) {
               spinnerRef.current.style.transition = `transform 120ms`;
 
-              spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform}px`}, ${
-                !isVertical ? "0" : `-${transform}px`
-              }, 0)`;
+              spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform}px`}, ${!isVertical ? "0" : `-${transform}px`
+                }, 0)`;
             }
 
             const highlightTimeoutId = setTimeout(() => {
@@ -383,7 +361,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
               if (isGoldenRound && !goldenSpin && isGoldenSpinRound) {
                 setTimeout(() => {
-                  playSound(SOUND_KEYS.GOLD_SPIN);
+                  soundManager.play(SOUND_KEYS.GOLD_SPIN);
                 }, 200);
 
                 const goldenTimeoutId = setTimeout(() => {
@@ -395,7 +373,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 setTimeoutIds([...timoutIds, goldenTimeoutId]);
               } else {
                 if (seat === 0 || goldenSpin || isSolo) {
-                  playSound(SOUND_KEYS.GOLD_BAG);
+                  soundManager.play(SOUND_KEYS.GOLD_BAG);
                   onFinish?.();
 
                   setTimeout(() => {
@@ -429,16 +407,15 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       setTimeoutIds([...timoutIds, timeoutId]);
 
-      // playSound(SOUND_KEYS.GOLD_SPIN);
     };
 
     runSpinnerAnimation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentRound, winningItem, battle?.id, currentCase, seat, playSound]);
+  }, [currentRound, winningItem, battle?.id, currentCase, seat]);
 
   return (
     <div
-      className={twMerge(
+      className={cn(
         "relative grow-1 flex h-full items-center justify-center  max-md:h-48 w-full",
         className,
         isVertical ? "h-full w-full max-md:min-h-64" : "w-full h-80",
@@ -453,7 +430,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       >
         {(user || isSolo) && !isEnded && currentCase && (
           <div
-            className={twMerge(
+            className={cn(
               "absolute flex size-full flex-col items-center justify-center gap-3",
               isVertical
                 ? "flex-col top-0 translate-y-[3800px]"
@@ -464,27 +441,29 @@ const Spinner: React.FC<SpinnerProps> = ({
           >
             {isGoldenSpin
               ? generatedGoldenItems.map((item, index) => (
-                  <SpinnerItem
-                    key={`${item.id}-${index}`}
-                    item={item}
-                    highlightItem={highlightItem && index === 40}
-                    index={index}
-                    currentCase={currentCase}
-                    seat={seat || 0}
-                    onUpdate={() => handleUpdate(index)}
-                  />
-                ))
+                <SpinnerItem
+                  key={`${item.id}-${index}`}
+                  item={item}
+                  highlightItem={highlightItem && index === 40}
+                  index={index}
+                  currentCase={currentCase}
+                  seat={seat || 0}
+                  onUpdate={() => handleUpdate(index)}
+
+                />
+              ))
               : generatedItems.map((item, index) => (
-                  <SpinnerItem
-                    key={`${item.id}-${index}`}
-                    item={item}
-                    seat={seat || 0}
-                    index={index}
-                    highlightItem={highlightItem && index === 40}
-                    currentCase={currentCase}
-                    onUpdate={() => handleUpdate(index)}
-                  />
-                ))}
+                <SpinnerItem
+                  key={`${item.id}-${index}`}
+                  item={item}
+                  seat={seat || 0}
+                  index={index}
+                  highlightItem={highlightItem && index === 40}
+                  currentCase={currentCase}
+                  onUpdate={() => handleUpdate(index)}
+
+                />
+              ))}
           </div>
         )}
         {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-b via-transparent" /> */}

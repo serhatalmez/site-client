@@ -27,7 +27,6 @@ interface ServerTime {
 interface AppStore {
   me: IUser | null;
   isSiteLoading: boolean;
-  volume: number;
   fontFamily: string;
   isTablet: boolean;
   isMobile: boolean;
@@ -39,8 +38,6 @@ interface AppStore {
   houseEdge: Record<GameType, number>;
   getServerTime: () => number;
   setTabsState: (tab: ClosableTabs, state: boolean) => void;
-  setVolume: (volume: number) => void;
-  playSound: (sound: keyof typeof SOUND_KEYS) => void;
   isTwoFactorEnabled: boolean;
   enableTwoFactor: () => Promise<IEnableTwoFactor | null>;
   verifyTwoFactor: (code: string) => Promise<boolean>;

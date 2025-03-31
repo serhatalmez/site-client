@@ -1,89 +1,109 @@
-import { Howl } from "howler";
-
-import type { SoundConfig } from "./type";
+'use client';
+import type { SoundConfig, SoundKey } from "./type";
 import { SOUND_KEYS, SOUND_PATHS } from "./type";
-
-const Path = (path: string) => `/assets/sound/${path}`;
-
 class SoundManager {
-  private sounds: Map<string, Howl> = new Map();
-  private globalVolume: number = 0.5;
+  private audioContext: AudioContext | null = null;
+  private soundBuffers: Map<string, AudioBuffer> = new Map();
+  private globalVolume: number = 0.25;
+  private gainNode!: GainNode;
+  private readonly volumeKey = "globalVolume";
 
-  constructor(initialVolume: number = 0.5) {
-    this.globalVolume = initialVolume;
-    this.initializeSounds();
+  constructor() {
+    if (typeof window !== 'undefined' && window.AudioContext) {
+      this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      this.gainNode = this.audioContext.createGain();
+      this.gainNode.connect(this.audioContext.destination);
+      this.initializeSounds();
+    }
+
+    this.loadStoredVolume();
   }
 
-  private initializeSounds(): void {
-    this.registerSound(SOUND_KEYS.WIN, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.WIN])],
-      volume: 0.7,
-    });
+  private async initializeSounds(): Promise<void> {
+    if (!this.audioContext) return;
 
-    this.registerSound(SOUND_KEYS.ROULETTE_TICK, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.ROULETTE_TICK])],
-      volume: 0.5,
-    });
-
-    this.registerSound(SOUND_KEYS.PLINKO_PAYOUT, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.PLINKO_PAYOUT])],
-      volume: 0.6,
-    });
-
-    this.registerSound(SOUND_KEYS.BATTLES_CLICK, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.BATTLES_CLICK])],
-      volume: 0.5,
-    });
-
-    this.registerSound(SOUND_KEYS.GOLD_BAG, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.GOLD_BAG])],
-      volume: 0.6,
-    });
-
-    this.registerSound(SOUND_KEYS.GOLD_BAG, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.GOLD_BAG])],
-      volume: 0.6,
-    });
-
-    this.registerSound(SOUND_KEYS.GOLD_SPIN, {
-      src: [Path(SOUND_PATHS[SOUND_KEYS.GOLD_SPIN])],
-      volume: 0.6,
-    });
-  }
-
-  registerSound(key: string, config: SoundConfig): void {
-    const sound = new Howl({
-      src: config.src,
-      volume:
-        config.volume !== undefined
-          ? config.volume * this.globalVolume
-          : this.globalVolume,
-      loop: config.loop || false,
-      autoplay: config.autoplay || false,
-    });
-
-    this.sounds.set(key, sound);
-  }
-
-  play(key: string): void {
-    const sound = this.sounds.get(key);
-    if (sound) {
-      sound.play();
+    console.log('Initializing sounds...');
+    for (const key in SOUND_PATHS) {
+      await this.loadSoundBuffer(key as SoundKey, SOUND_PATHS[key as keyof typeof SOUND_PATHS]);
     }
   }
 
-  stop(key: string): void {
-    const sound = this.sounds.get(key);
-    if (sound) {
-      sound.stop();
+  private async loadSoundBuffer(key: SoundKey, path: string): Promise<void> {
+    if (!this.audioContext) return;
+
+    try {
+      const response = await fetch(path);
+      const arrayBuffer = await response.arrayBuffer();
+      const buffer = await this.audioContext.decodeAudioData(arrayBuffer);
+      console.log(`Sound buffer for "${key}" loaded successfully.`);
+
+      this.soundBuffers.set(key, buffer);
+    } catch (error) {
+      console.error(`Failed to load sound buffer for "${key}":`, error);
+    }
+  }
+
+
+  private createNewAudioSource(key: SoundKey): AudioBufferSourceNode {
+    const source = this.audioContext!.createBufferSource();
+    const buffer = this.soundBuffers.get(key);
+    if (buffer) {
+      source.buffer = buffer;
+    }
+    source.connect(this.gainNode);
+    return source;
+  }
+
+  play(key: SoundKey): void {
+    if (!this.audioContext) {
+      console.error('AudioContext is not initialized.');
+      return;
+    }
+
+    const buffer = this.soundBuffers.get(key);
+    if (buffer) {
+      const source = this.createNewAudioSource(key);
+      source.start();
+
+      source.onended = () => {
+        source.disconnect();
+        source.stop();
+      };
+    } else {
+      console.warn(`Sound buffer for "${key}" not found.`);
+    }
+  }
+
+  stop(key: SoundKey): void {
+    console.warn('Stop operation is redundant with current sound management.');
+  }
+
+
+  private loadStoredVolume() {
+    if (typeof window !== "undefined") {
+      const storedVolume = localStorage.getItem(this.volumeKey);
+      if (storedVolume !== null) {
+        this.globalVolume = parseFloat(storedVolume);
+      }
+      this.applyVolume();
+    }
+  }
+  private applyVolume() {
+    if (this.gainNode) {
+      this.gainNode.gain.value = this.globalVolume;
     }
   }
 
   setGlobalVolume(volume: number): void {
     this.globalVolume = volume;
-    this.sounds.forEach((sound) => {
-      sound.volume(volume);
-    });
+    if (typeof window !== "undefined") {
+      localStorage.setItem(this.volumeKey, String(volume));
+    }
+    this.applyVolume();
+  }
+
+  getGlobalVolume(): number {
+    return this.globalVolume;
   }
 }
 
