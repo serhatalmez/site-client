@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
@@ -88,8 +88,8 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           <Cases
             cases={battle.cases}
             currentRound={currentRound}
-            selector={false}
             battle={battle}
+            selector={false}
           />
         </div>
 

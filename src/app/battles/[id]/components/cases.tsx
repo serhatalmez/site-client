@@ -5,41 +5,35 @@ import type { ICase, ICaseBattle } from "@/features/battles/types";
 
 import CaseItem from "./case-item";
 
-const Cases = ({ cases, currentRound, battle }: ICasesProps) => {
+const Cases = ({ cases, currentRound, selector, battle }: ICasesProps) => {
   const flatCases = cases.reduce<ICase[]>((acc, caseItem) => {
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
   }, []);
 
   return (
-    <div className="w-full md:flex-1">
-      <div className="h-20 w-full rounded-lg border border-gray-secondary bg-[#13141B] p-2 md:h-24 md:p-3">
-        {battle?.cases && (
-          <div className="relative">
-            <RoundsIndicator battle={battle} currentRound={currentRound} />
-            <div className="relative flex h-16 w-full items-center overflow-hidden">
-              <div
-                className="absolute flex gap-1 transition-all duration-300"
-                style={{
-                  transform: `translateX(-${
-                    currentRound >= 2 ? 80 * (currentRound - 2) : 0
-                  }px)`,
-                }}
-              >
-                {flatCases &&
-                  flatCases.map((battleCase, index) => {
-                    return (
-                      <CaseItem
-                        key={index}
-                        index={index}
-                        battleCase={battleCase}
-                        currentRound={currentRound}
-                      />
-                    );
-                  })}
-              </div>
-            </div>
-          </div>
-        )}
+    <div className="relative flex h-20 w-full gap-0.5 rounded-lg border border-gray-secondary bg-[#13141B] p-2 md:h-24 md:p-3">
+      {selector && <div className="selector" />}
+
+      {battle && (
+        <RoundsIndicator battle={battle} currentRound={currentRound} />
+      )}
+
+      <div className="relative flex h-16 w-full items-center justify-start overflow-hidden pl-2">
+        <div
+          className="flex gap-1 transition-all duration-300"
+          style={{
+            transform: `translateX(-${currentRound >= 2 ? 80 * (currentRound - 2) : 0}px)`,
+          }}
+        >
+          {flatCases.map((battleCase, index) => (
+            <CaseItem
+              key={index}
+              index={index}
+              battleCase={battleCase}
+              currentRound={currentRound}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -62,7 +56,7 @@ const RoundsIndicator = ({
   currentRound: number;
 }) => {
   return (
-    <div className="absolute left-0 top-0 z-10 flex h-7 items-center justify-center gap-2 rounded bg-[#313643] p-2">
+    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-[#313643] p-2">
       {battle.state === "PREPARING" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
