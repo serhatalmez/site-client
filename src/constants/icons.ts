@@ -25,6 +25,7 @@ import chevron from "../assets/icons/chevron.svg";
 import clock from "../assets/icons/clock.svg";
 import clock_stopwatch from "../assets/icons/clock_stopwatch.svg";
 import close from "../assets/icons/close.svg";
+import clover from "../assets/icons/clover.svg";
 import coin from "../assets/icons/coin.svg";
 import coinflip from "../assets/icons/coinflip.svg";
 import coinsdollar from "../assets/icons/coinsdollar.svg";
@@ -65,6 +66,7 @@ import rewards_bonuses from "../assets/icons/rewards_bonuses.svg";
 import rewards_here from "../assets/icons/rewards_here.svg";
 import rewards_medal from "../assets/icons/rewards_medal.svg";
 import rewards_sparks from "../assets/icons/rewards_sparks.svg";
+import rounds from "../assets/icons/rounds.svg";
 import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
@@ -99,8 +101,9 @@ import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import withdraw from "../assets/icons/withdraw.svg";
-
 const Icons = {
+  clover: clover,
+  Rounds: rounds,
   SteamNew: steam_new,
   NoPurchase: no_purchase,
   RewardsBonuses: rewards_bonuses,

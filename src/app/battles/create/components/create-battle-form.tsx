@@ -310,11 +310,11 @@ export function CreateBattleForm() {
             }}
           >
             <div className="flex items-center">
-              <Icons.ArrowDown
+              <Icons.clover
                 className={twMerge(
                   "size-6",
                   selectedMode === EBattleMode.JACKPOT
-                    ? "text-[#FFC107]"
+                    ? "text-[#58F67B]"
                     : "text-[#707689]",
                 )}
               />

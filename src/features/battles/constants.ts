@@ -102,11 +102,18 @@ const BattleModeTexts = {
   [EBattleMode.TICKET]: "Ticket",
 };
 
+const BattleModeColors = {
+  [EBattleMode.NORMAL]: "text-[#FFC91A]",
+  [EBattleMode.GROUP]: "text-[#58F67B]",
+  [EBattleMode.TERMINAL]: "text-[#FF7676]",
+  [EBattleMode.JACKPOT]: "text-[#58F67B]",
+};
+
 const BattleModeIcons = {
-  [EBattleMode.NORMAL]: Icons.BattleNormal,
+  [EBattleMode.NORMAL]: Icons.Cases,
   [EBattleMode.GROUP]: Icons.BattleGroup,
   [EBattleMode.TERMINAL]: Icons.Warning,
-  [EBattleMode.JACKPOT]: Icons.ArrowDown,
+  [EBattleMode.JACKPOT]: Icons.clover,
 };
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
@@ -200,6 +207,7 @@ export const BATTLE_GAMEMODES = [
 
 export {
   BattleGamemodeForm,
+  BattleModeColors,
   BattleModeIcons,
   BattleModeTexts,
   BattlePlayerIsOnRight,

@@ -28,7 +28,7 @@ const CaseItem = ({
   return (
     <div
       className={twMerge(
-        "relative flex w-24 -mr-4 h-24 items-center justify-center overflow-hidden rounded-md transition",
+        "relative flex w-28 -mr-4 h-28 items-center justify-center overflow-hidden rounded-md transition",
         !isActive && "opacity-50",
         isActive && "scale-[1.05]",
       )}

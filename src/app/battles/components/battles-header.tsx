@@ -37,7 +37,7 @@ const BattlesHeader = ({
   const SortIcon = SORT_OPTIONS[currentSort].icon;
 
   return (
-    <div className="flex size-full justify-between rounded bg-dark-secondary p-4 max-md:flex-col max-md:gap-3 md:items-center">
+    <div className="flex size-full justify-between rounded  p-4 max-md:flex-col max-md:gap-3 md:items-center">
       <div className="left relative z-10 flex items-center gap-4">
         <Link href="/" className="relative">
           <Button size={"sm-icon"} variant="secondary" className="relative">
@@ -46,8 +46,8 @@ const BattlesHeader = ({
         </Link>
 
         <div className="flex items-center gap-2 font-medium  text-foreground">
-          <Icons.Battles className="size-5" />
-          <span className="text-[#F0F2F5]">{totalBattles} Battles</span>
+          <span className="font-light text-foreground">Active Battles</span>
+          <span className="text-[#F0F2F5]">{totalBattles} </span>
         </div>
         <div className="ml-auto flex gap-2 md:hidden">
           <Button

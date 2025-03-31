@@ -89,6 +89,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             cases={battle.cases}
             currentRound={currentRound}
             selector={false}
+            battle={battle}
           />
         </div>
 
