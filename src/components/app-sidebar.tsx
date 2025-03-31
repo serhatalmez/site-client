@@ -48,6 +48,7 @@ import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
+import { KYCInfo } from "./modals/kyc-info";
 
 const items = [
   {
@@ -203,6 +204,8 @@ export function AppSidebar() {
       <XPBreakdown /> {/* Add the XPBreakdown modal here */}
       <SelfBan /> {/* Add the SelfBan modal here */}
       <KYC /> {/* Add the KYC modal here */}
+      <KYCInfo />
+
       <BigWin /> {/* Add the BigWin modal here */}
       <OtherProfile /> {/* Add the OtherProfile modal here */}
       <MuteModal /> {/* Add the MuteModal modal here */}
@@ -304,7 +307,6 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
-                        // isGreen={item.green}
                       >
                         <Link
                           href={item.url}

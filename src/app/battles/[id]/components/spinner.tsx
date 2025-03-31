@@ -206,16 +206,9 @@ const Spinner: React.FC<SpinnerProps> = ({
     const activeTile = document.getElementById(
       `spinner-item-${seat}-${newTile - (useVertical)}`,
     );
-    const leavingTile = document.getElementById(
-      `spinner-item-${seat}-${newTile - (1 + useVertical)}`,
-    );
 
     const activeTileImage = document.getElementById(
       `spinner-item-${seat}-${newTile - (useVertical)}-image`,
-    );
-
-    const leavingTileImage = document.getElementById(
-      `spinner-item-${seat}-${newTile - (1 + useVertical)}-image`,
     );
 
 
@@ -223,26 +216,20 @@ const Spinner: React.FC<SpinnerProps> = ({
       if (
         activeTile &&
         activeTile.style &&
-        leavingTile &&
-        leavingTile.style &&
         newTile < 42 + useVertical
       ) {
 
         soundManager.play(SOUND_KEYS.BATTLES_CLICK);
 
         activeTile.style.opacity = "1";
-        leavingTile.style.opacity = "0.5";
       }
 
       if (
         activeTileImage &&
         activeTileImage.style &&
-        leavingTileImage &&
-        leavingTileImage.style &&
         newTile < 42 + useVertical
       ) {
         activeTileImage.style.transform = "scale(1.25)";
-        leavingTileImage.style.transform = "scale(1)";
       }
     }
   }
