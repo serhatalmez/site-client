@@ -11,6 +11,7 @@ import React, { Suspense } from "react";
 import { AppChat } from "@/components/app-chat";
 import { AppSidebar } from "@/components/app-sidebar";
 import { BlockedPage } from "@/components/blocked";
+import { Header } from "@/components/header/header";
 import { MaintenancePage } from "@/components/maintenance";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { Visitor } from "@/components/modals/kyc-visitor";
@@ -149,6 +150,10 @@ export default function RootLayout({
                   <CrispWithNoSSR />
 
                   <main className="relative flex size-full h-screen flex-col overflow-hidden">
+                    <div className="z-20">
+                      <Header />
+                    </div>
+
                     <Suspense
                       fallback={
                         <div className="flex size-full animate-spin items-center justify-center">

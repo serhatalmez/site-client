@@ -3,7 +3,6 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
 import Footer from "./footer";
-import { Header } from "./header";
 import { KYCInfo } from "./modals/kyc-info";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
@@ -23,7 +22,6 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
         <KYCInfo />
-        <Header />
       </div>
       <div className="relative flex grow py-4 transition-all lg:py-8">
         <span className="flex min-h-screen w-full justify-center">
