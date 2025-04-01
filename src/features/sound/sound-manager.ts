@@ -1,6 +1,6 @@
-'use client';
-import type { SoundConfig, SoundKey } from "./type";
-import { SOUND_KEYS, SOUND_PATHS } from "./type";
+"use client";
+import type { SoundKey } from "@/constants/sounds";
+import { SOUND_PATHS } from "@/constants/sounds";
 class SoundManager {
   private audioContext: AudioContext | null = null;
   private soundBuffers: Map<string, AudioBuffer> = new Map();
@@ -9,8 +9,9 @@ class SoundManager {
   private readonly volumeKey = "globalVolume";
 
   constructor() {
-    if (typeof window !== 'undefined' && window.AudioContext) {
-      this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (typeof window !== "undefined" && window.AudioContext) {
+      this.audioContext = new (window.AudioContext ||
+        window.webkitAudioContext)();
       this.gainNode = this.audioContext.createGain();
       this.gainNode.connect(this.audioContext.destination);
       this.initializeSounds();
@@ -22,9 +23,12 @@ class SoundManager {
   private async initializeSounds(): Promise<void> {
     if (!this.audioContext) return;
 
-    console.log('Initializing sounds...');
+    // console.log("Initializing sounds...");
     for (const key in SOUND_PATHS) {
-      await this.loadSoundBuffer(key as SoundKey, SOUND_PATHS[key as keyof typeof SOUND_PATHS]);
+      await this.loadSoundBuffer(
+        key as SoundKey,
+        SOUND_PATHS[key as keyof typeof SOUND_PATHS],
+      );
     }
   }
 
@@ -35,14 +39,13 @@ class SoundManager {
       const response = await fetch(path);
       const arrayBuffer = await response.arrayBuffer();
       const buffer = await this.audioContext.decodeAudioData(arrayBuffer);
-      console.log(`Sound buffer for "${key}" loaded successfully.`);
+      // console.log(`Sound buffer for "${key}" loaded successfully.`);
 
       this.soundBuffers.set(key, buffer);
     } catch (error) {
-      console.error(`Failed to load sound buffer for "${key}":`, error);
+      // console.error(`Failed to load sound buffer for "${key}":`, error);
     }
   }
-
 
   private createNewAudioSource(key: SoundKey): AudioBufferSourceNode {
     const source = this.audioContext!.createBufferSource();
@@ -56,7 +59,7 @@ class SoundManager {
 
   play(key: SoundKey): void {
     if (!this.audioContext) {
-      console.error('AudioContext is not initialized.');
+      // console.error("AudioContext is not initialized.");
       return;
     }
 
@@ -70,14 +73,13 @@ class SoundManager {
         source.stop();
       };
     } else {
-      console.warn(`Sound buffer for "${key}" not found.`);
+      // console.warn(`Sound buffer for "${key}" not found.`);
     }
   }
 
   stop(key: SoundKey): void {
-    console.warn('Stop operation is redundant with current sound management.');
+    // console.warn("Stop operation is redundant with current sound management.");
   }
-
 
   private loadStoredVolume() {
     if (typeof window !== "undefined") {

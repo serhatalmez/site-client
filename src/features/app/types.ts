@@ -2,7 +2,6 @@ import type { APIResponse } from "@/types/api";
 import type { LevelInfo } from "@/types/level";
 
 import type { GameType, IServerInfo } from "../site/types";
-import type { SOUND_KEYS } from "../sound/type";
 import type { IEnableTwoFactor, IUser } from "../user/types";
 
 type ClosableTabs = "chat" | "sidebar" | "plinkoHistory";

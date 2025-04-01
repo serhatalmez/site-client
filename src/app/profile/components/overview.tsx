@@ -10,10 +10,9 @@ import OverviewSettings from "./overview-settings";
 import OverviewStatistics from "./overview-statistics";
 
 const Overview = () => {
-  const { me, volume } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      volume: state.volume,
     })),
   );
 
@@ -24,7 +23,7 @@ const Overview = () => {
           <OverviewProfile me={me} />
           <OverviewStatistics />
           <OverviewConnectAccounts me={me} />
-          <OverviewSettings me={me} volume={volume} />
+          <OverviewSettings me={me} />
         </div>
       )}
     </>

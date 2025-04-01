@@ -1,7 +1,6 @@
 import seedrandom from "seedrandom";
 
 import type { ICase, ICaseSkin } from "@/features/battles/types";
-import type { SOUND_KEYS } from "@/features/sound/type";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 const CONSTANTS = {
@@ -145,7 +144,6 @@ const generateGoldenItems = ({
     return goldenItems[fallbackIndex];
   });
 };
-
 
 export {
   generateGoldenItems,

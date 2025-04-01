@@ -9,7 +9,6 @@ import {
   verifyTwoFactor as verify2FA,
 } from "@/features/user/domain";
 
-import { soundManager } from "../sound/sound-manager";
 import type { AppStore } from "./types";
 
 const montserrat = Montserrat({

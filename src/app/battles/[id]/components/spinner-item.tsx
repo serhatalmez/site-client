@@ -37,7 +37,6 @@ export const SpinnerItem = ({
 
   useEffect(() => {
     if (isVisible && !wasVisible.current) {
-      console.log("onUpdate", highlightItem);
       onUpdate();
       wasVisible.current = true;
     } else if (!isVisible) {

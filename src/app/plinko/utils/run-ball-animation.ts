@@ -2,9 +2,9 @@ import * as Matter from "matter-js";
 
 import { lightUpPeg } from "@/app/plinko/utils/light-up-peg";
 import { movePayoutDown } from "@/app/plinko/utils/move-payout-down";
+import { SOUND_KEYS } from "@/constants/sounds";
 import { claimPayout } from "@/features/plinko/domain";
 import type { IBetResponse, IRoundResponse } from "@/features/plinko/types";
-import { SOUND_KEYS } from "@/features/sound/type";
 import { soundManager } from "@/features/sound/sound-manager";
 
 const generateRandomColorWithOpacity = () => {

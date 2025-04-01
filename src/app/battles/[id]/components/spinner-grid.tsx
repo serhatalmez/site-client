@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import React from "react";
+
 import Spinner from "@/app/battles/[id]/components/spinner";
 import { Button } from "@/components/ui/button";
 import type {

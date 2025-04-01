@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Icons } from "@/constants/icons";
@@ -21,7 +22,6 @@ const VolumeSlider = ({
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
 
-
   useEffect(() => {
     const updateVolume = () => setVolume(soundManager.getGlobalVolume());
 
@@ -35,7 +35,6 @@ const VolumeSlider = ({
     setVolume(newVolume);
     soundManager.setGlobalVolume(newVolume);
 
-    // Dispatch a custom event to notify all components
     window.dispatchEvent(new Event("volumeChange"));
   };
 

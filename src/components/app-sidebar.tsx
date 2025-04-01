@@ -39,6 +39,7 @@ import { CaseInspector } from "./modals/case-inspector";
 import { EnableTwoFactor } from "./modals/enable-two-factor";
 import InfoCardModal from "./modals/info-card-modal";
 import { KYC } from "./modals/kyc";
+import { KYCInfo } from "./modals/kyc-info";
 import { MuteModal } from "./modals/mute-user";
 import { OtherProfile } from "./modals/other-profile";
 import { RedeemAffiliate } from "./modals/redeem-affiliate";
@@ -48,7 +49,6 @@ import { TipModal } from "./modals/TipModal";
 import { VerifyTwoFactor } from "./modals/verify-two-factor";
 import { XPBreakdown } from "./modals/xp-breakdown";
 import { Button } from "./ui/button";
-import { KYCInfo } from "./modals/kyc-info";
 
 const items = [
   {
@@ -205,7 +205,6 @@ export function AppSidebar() {
       <SelfBan /> {/* Add the SelfBan modal here */}
       <KYC /> {/* Add the KYC modal here */}
       <KYCInfo />
-
       <BigWin /> {/* Add the BigWin modal here */}
       <OtherProfile /> {/* Add the OtherProfile modal here */}
       <MuteModal /> {/* Add the MuteModal modal here */}
