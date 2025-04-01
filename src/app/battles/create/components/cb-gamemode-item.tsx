@@ -112,9 +112,9 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         <div className="flex items-center gap-3">
           <ItemIcon
             className={twMerge(
-              "text-white",
-              IconColorsForTitleType[itemTitle],
-              !isGamemodeSelectable && "text-gray-500",
+              "text-[#707689]",
+              shouldHighlight && IconColorsForTitleType[itemTitle],
+              // IconColorsForTitleType[itemTitle],
             )}
           />
           <div
@@ -126,7 +126,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             {itemTitle}
           </div>
         </div>
-        <Icons.InfoToaster className="size-3 text-gray-extra-light" />
+        <Icons.InfoFilled className="size-5 text-gray-extra-light" />
       </div>
       <div
         className={twMerge(

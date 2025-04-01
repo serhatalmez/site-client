@@ -10,9 +10,30 @@ interface CaseTagSelectorProps {
 }
 
 export const CASE_TAGS = {
-  LOW_RISK: { label: "Low Risk", icon: Icons.LowRisk },
-  MEDIUM_RISK: { label: "Medium Risk", icon: Icons.MediumRisk },
-  HIGH_RISK: { label: "High Risk", icon: Icons.HighRisk },
+  LOW_RISK: {
+    label: "Low Risk",
+    icon: Icons.LowRisk,
+    colors: {
+      background: "#25392E",
+      text: "#58F67B",
+    },
+  },
+  MEDIUM_RISK: {
+    label: "Medium Risk",
+    icon: Icons.MediumRisk,
+    colors: {
+      background: "#463124",
+      text: "#FF9640",
+    },
+  },
+  HIGH_RISK: {
+    label: "High Risk",
+    icon: Icons.HighRisk,
+    colors: {
+      background: "#46242B",
+      text: "#FF4D4D",
+    },
+  },
 };
 
 const CaseTags = ({ tags }: { tags: (keyof typeof CASE_TAGS)[] }) => {
@@ -24,12 +45,15 @@ const CaseTags = ({ tags }: { tags: (keyof typeof CASE_TAGS)[] }) => {
           <div
             key={index}
             className={twMerge(
-              "h-6 rounded text-[10px] bg-gray-secondary text-foreground shadow-gray flex items-center justify-center px-1.5",
+              "rounded text-[10px] flex items-center justify-center px-2 py-1",
             )}
+            style={{
+              background: tag.colors.background,
+              color: tag.colors.text,
+            }}
           >
             <div className="flex items-center gap-1">
-              <tag.icon className="!size-2" />
-              {tag.label}
+              <div className="text-[10px]">{tag.label}</div>
             </div>
           </div>
         ))}

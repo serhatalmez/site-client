@@ -9,7 +9,6 @@ import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
@@ -150,44 +149,6 @@ export function CreateBattleHeader() {
             className="pointer-events-none absolute -bottom-6 left-1/2 z-50 -translate-x-1/2"
           />
         )}
-      </div>
-      <div className="flex gap-4 xl:gap-8">
-        <div className="flex items-center gap-2.5">
-          <span className="text-sm text-[#707689]">Rounds</span>
-          <span className="font-bold text-white">{totalRounds}</span>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <span className="text-sm text-[#707689]">Join Cost</span>
-          <span className="flex items-center gap-2 text-white">
-            <Icons.Coin className="size-4" />
-            <span className="font-bold">{totalCost.toFixed(2)}</span>
-          </span>
-        </div>
-        <div className="relative flex gap-2">
-          <Button
-            className="hidden h-10 w-28 md:block"
-            size="sm"
-            onClick={onCreateBattle}
-            requiresAuth
-            loading={loading}
-            disabled={
-              totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
-            }
-          >
-            {totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
-              ? "Maximum exceed"
-              : "Create Battle"}
-            {settings.eventMode === "xmas" && (
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
-                alt="snow"
-                width={36}
-                height={32}
-                className="pointer-events-none absolute -bottom-3 -right-1 z-50"
-              />
-            )}
-          </Button>
-        </div>
       </div>
     </div>
   );

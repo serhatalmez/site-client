@@ -42,6 +42,7 @@ import get_started from "../assets/icons/get_started.svg";
 import gift_filled from "../assets/icons/gift_filled.svg";
 import handshake from "../assets/icons/handshake.svg";
 import high_risk from "../assets/icons/high_risk.svg";
+import info_filled from "../assets/icons/info_filled.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
@@ -57,6 +58,7 @@ import no_purchase from "../assets/icons/no_purchase.svg";
 import notification from "../assets/icons/notification.svg";
 import plays from "../assets/icons/plays.svg";
 import plinko from "../assets/icons/plinko.svg";
+import plus_filled from "../assets/icons/plus_filled.svg";
 import probfair from "../assets/icons/probfair.svg";
 import rank from "../assets/icons/rank.svg";
 import redeem_code from "../assets/icons/redeem.svg";
@@ -112,6 +114,7 @@ const Icons = {
   RewardsSparks: rewards_sparks,
   Dice: dice,
   Mines: mines,
+  PlusFilled: plus_filled,
   Advantages: advantages,
   ChatGeneral: chat_general,
   Support: support,
@@ -123,6 +126,7 @@ const Icons = {
   UserSafety: user_safety,
   LowRisk: low_risk,
   MediumRisk: medium_risk,
+  InfoFilled: info_filled,
   TierLocked: tier_locked,
   TierUnlocked: tier_unlocked,
   HighRisk: high_risk,

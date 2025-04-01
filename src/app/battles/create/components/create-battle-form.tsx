@@ -100,7 +100,7 @@ export function CreateBattleForm() {
   };
   return (
     <div className="flex h-auto w-full flex-col items-center gap-6">
-      <div className="flex w-full flex-col gap-6">
+      <div className="flex w-full flex-col gap-4">
         <div className="font-medium text-[#707689]">Gamemode</div>
         <div className="flex w-full items-center gap-3">
           {BATTLE_GAMEMODES.map((mode) => (
@@ -123,8 +123,8 @@ export function CreateBattleForm() {
           ))}
         </div>
       </div>
-      <div className="flex w-full flex-col gap-6">
-        <div className="flex w-full flex-row justify-between gap-6">
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex w-full flex-row justify-between">
           <div className="font-medium text-[#707689]">Battle Options</div>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
@@ -164,10 +164,10 @@ export function CreateBattleForm() {
           </div>
         </div>
 
-        <div className="flex w-full items-center gap-3">
+        <div className="flex h-fit w-full items-center gap-3">
           <div
             className={twMerge(
-              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isPrivate && "bg-[#29181D] border-[#5D292B]",
             )}
             onClick={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
@@ -195,7 +195,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isCrazy && "bg-[#232034] border-[#473C68]",
             )}
             onClick={() => useBattlesStore.setState({ isCrazy: !isCrazy })}
@@ -224,7 +224,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               selectedMode === EBattleMode.TERMINAL &&
                 "bg-[#292418] border-[#614A11]",
             )}
@@ -266,9 +266,9 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               selectedMode === EBattleMode.JACKPOT &&
-                "bg-[#29231A] border-[#8B6B3D]",
+                "bg-[#1E302B] border-[#21482C]",
             )}
             onClick={() => {
               useBattlesStore.setState({
@@ -290,12 +290,12 @@ export function CreateBattleForm() {
               />
             </div>
             <div className="flex flex-col gap-3">
-              <div className="font-bold text-white">JackPot Mode</div>
+              <div className="font-bold text-white">Jackpot Mode</div>
               <div
                 className={twMerge(
                   "text-sm text-[#707689]",
                   selectedMode === EBattleMode.JACKPOT
-                    ? "text-[#FFC107]"
+                    ? "text-[#58F67B]"
                     : "text-[#707689]",
                 )}
               >

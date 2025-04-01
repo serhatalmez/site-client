@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { InfoIcon, Minus, Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
@@ -67,61 +67,73 @@ const CreationCase = ({
         }
       }}
       className={twMerge(
-        "z-5 relative flex h-[250px]  pb-3 w-full flex-col items-center cursor-pointer justify-center gap-2 rounded shadow-dark-secondary-box bg-dark-secondary transition",
-        lightBg && "bg-gray-secondary border-dark-secondary",
+        "z-5 relative flex h-[250px] pb-3 w-full flex-col items-center cursor-move border border-[#202430] justify-between gap-2 rounded",
       )}
+      style={{
+        background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
+      }}
     >
-      <div className="absolute left-2 top-2">
-        <CaseTags tags={content.tags} />
-      </div>
-      <div
-        className="absolute right-2 top-2 z-10 cursor-pointer"
-        onClick={(e) => {
-          e.stopPropagation();
-          openModal({
-            content: content,
-            previous: "CREATE",
-          });
-        }}
-      >
-        <InfoIcon className="size-5 text-foreground" />
-      </div>
+      <div className="relative flex size-full flex-col items-center gap-1">
+        <div className="absolute left-2 top-2">
+          <CaseTags tags={content.tags} />
+        </div>
+        <div
+          className="absolute right-2 top-2 z-10 cursor-pointer"
+          onClick={(e) => {
+            e.stopPropagation();
+            openModal({
+              content: content,
+              previous: "CREATE",
+            });
+          }}
+        >
+          <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+        </div>
 
-      {settings.eventMode === "xmas" && (
-        <Image
-          src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-          alt="snow"
-          width={140}
-          height={17}
-          className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
-        />
-      )}
-      <div className="relative flex size-full cursor-pointer items-center justify-center">
-        <Image
-          className="z-1 absolute h-[130px] min-w-[220px]"
-          src={content.imageUrl}
-          alt={content.name}
-          width={500}
-          height={500}
-          draggable={false}
-          unoptimized
-        />
-      </div>
-      <div
-        className={twMerge(
-          "flex flex-col w-full items-center justify-center text-sm px-3 -mt-2",
+        {settings.eventMode === "xmas" && (
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
+            alt="snow"
+            width={140}
+            height={17}
+            className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
+          />
         )}
-      >
-        <span className="text-white/50">{content.name}</span>
+        <div className="relative flex size-full items-center justify-center">
+          <Image
+            className="z-1 absolute h-[95px] min-w-[125px]"
+            src={content.imageUrl}
+            alt={content.name}
+            width={500}
+            height={500}
+            draggable={false}
+            unoptimized
+          />
+        </div>
+        <div
+          className={twMerge(
+            "flex flex-col w-full items-center justify-center text-sm px-3 -mt-2",
+          )}
+        >
+          <span className="text-sm font-bold text-white">{content.name}</span>
+        </div>
+        <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
+          <Icons.Coin className="size-4" />
+          {commafy(content.price)}
+        </span>
       </div>
 
       <div className="relative bottom-0 mt-2 flex h-12 w-full items-center justify-center px-3">
         {amount === undefined || amount <= 0 ? (
-          <span className="flex h-10 items-center justify-center gap-1 font-semibold leading-none text-white">
-            <Icons.Coin className="size-5" />
-
-            {commafy(content.price)}
-          </span>
+          <Button
+            variant="deposit"
+            className="w-full text-sm font-semibold"
+            onClick={() => {
+              updateAmount(amount + 1);
+            }}
+          >
+            Add
+          </Button>
         ) : (
           <div
             className={twMerge(
