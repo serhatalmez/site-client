@@ -2,11 +2,8 @@ import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import type {
-  BattleGamemodeForm,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
-import { EBattleMode } from "@/features/battles/constants";
+import type { BattleGamemodeForm } from "@/features/battles/constants";
+import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 
 interface CreateBattleGamemodeItemProps {
   itemTitle: BattleGamemodeForm;
@@ -43,24 +40,57 @@ const GradientColorForTitleType = {
 const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   itemTitle,
   itemGamemode,
-  itemDescription,
   itemIcon: ItemIcon,
   selectedMode,
   selectedVersus,
   data,
   onSelect,
 }) => {
+  const isSelectable = () => {
+    if (
+      itemGamemode === EBattleMode.TERMINAL &&
+      selectedMode === EBattleMode.GROUP
+    ) {
+      return false;
+    }
+
+    if (
+      itemGamemode === EBattleMode.GROUP &&
+      selectedMode === EBattleMode.TERMINAL
+    ) {
+      return false;
+    }
+
+    if (
+      (itemGamemode === EBattleMode.JACKPOT &&
+        selectedMode === EBattleMode.GROUP) ||
+      (itemGamemode === EBattleMode.GROUP &&
+        selectedMode === EBattleMode.JACKPOT)
+    ) {
+      return false;
+    }
+
+    return true;
+  };
+
   const hasSelectedVersus = data.some((item) => item.value === selectedVersus);
 
   const isSpecialMode =
     selectedMode === EBattleMode.TERMINAL ||
     selectedMode === EBattleMode.JACKPOT;
 
-  const isGroupWithSpecialMode = itemTitle === "Group" && isSpecialMode;
-
   const shouldHighlight =
     selectedMode === itemGamemode ||
-    (isSpecialMode && hasSelectedVersus && !isGroupWithSpecialMode);
+    (isSpecialMode && hasSelectedVersus && itemTitle !== "Group");
+
+  const isGamemodeSelectable = isSelectable();
+
+  const isValidPlayerMode = (playerMode: string) => {
+    if (itemTitle === "Group" && playerMode === EBattlePlayerMode.TWO_V_TWO) {
+      return false;
+    }
+    return true;
+  };
 
   return (
     <div
@@ -68,9 +98,10 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         "flex flex-col gap-6 p-6 border-l-2 w-full bg-[#181A22] rounded",
         BorderColorsForTitleType[itemTitle],
         !shouldHighlight && "bg-sidebar border-none",
+        !isGamemodeSelectable && "opacity-50 cursor-not-allowed",
       )}
       style={
-        shouldHighlight
+        shouldHighlight && isGamemodeSelectable
           ? {
               background: `linear-gradient(90deg, ${GradientColorForTitleType[itemTitle]} 0%, #181A22 50%)`,
             }
@@ -80,9 +111,20 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <ItemIcon
-            className={twMerge("text-white", IconColorsForTitleType[itemTitle])}
+            className={twMerge(
+              "text-white",
+              IconColorsForTitleType[itemTitle],
+              !isGamemodeSelectable && "text-gray-500",
+            )}
           />
-          <div className="font-bold text-white">{itemTitle}</div>
+          <div
+            className={twMerge(
+              "font-bold text-white",
+              !isGamemodeSelectable && "text-gray-500",
+            )}
+          >
+            {itemTitle}
+          </div>
         </div>
         <Icons.InfoToaster className="size-3 text-gray-extra-light" />
       </div>
@@ -92,27 +134,37 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
           !shouldHighlight && "bg-dark-secondary border-none",
         )}
       >
-        {data.map((item) => (
-          <Button
-            key={item.value}
-            size="sm"
-            variant={
-              (selectedMode === itemGamemode &&
-                selectedVersus === item.value) ||
-              (isSpecialMode &&
-                selectedVersus === item.value &&
-                itemTitle !== "Group")
-                ? "default"
-                : "ghost"
-            }
-            onClick={() =>
-              onSelect(itemGamemode, item.value as EBattlePlayerMode)
-            }
-            className="font-semibold"
-          >
-            {item.label}
-          </Button>
-        ))}
+        {data.map((item) => {
+          const isValid = isValidPlayerMode(item.value);
+          return (
+            <Button
+              key={item.value}
+              size="sm"
+              variant={
+                (selectedMode === itemGamemode &&
+                  selectedVersus === item.value) ||
+                (isSpecialMode &&
+                  selectedVersus === item.value &&
+                  itemTitle !== "Group")
+                  ? "default"
+                  : "ghost"
+              }
+              onClick={() => {
+                if (isGamemodeSelectable && isValid) {
+                  onSelect(itemGamemode, item.value as EBattlePlayerMode);
+                }
+              }}
+              className={twMerge(
+                "font-semibold",
+                (!isValid || !isGamemodeSelectable) &&
+                  "opacity-50 cursor-not-allowed",
+              )}
+              disabled={!isValid || !isGamemodeSelectable}
+            >
+              {item.label}
+            </Button>
+          );
+        })}
       </div>
     </div>
   );

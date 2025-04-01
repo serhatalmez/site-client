@@ -1,4 +1,3 @@
-// CreateBattleForm.jsx
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
@@ -199,17 +198,7 @@ export function CreateBattleForm() {
               "flex w-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isCrazy && "bg-[#232034] border-[#473C68]",
             )}
-            onClick={() => {
-              if (!isCrazy) {
-                useBattlesStore.setState({
-                  isCrazy: true,
-                });
-              } else {
-                useBattlesStore.setState({
-                  isCrazy: false,
-                });
-              }
-            }}
+            onClick={() => useBattlesStore.setState({ isCrazy: !isCrazy })}
           >
             <div className="flex items-center">
               <Icons.BattleCursed
@@ -227,7 +216,8 @@ export function CreateBattleForm() {
                   isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
                 )}
               >
-                Only people with the battle will be able to join.
+                The player/team that get the least coins dropped will win the
+                battle.
               </div>
             </div>
           </div>
@@ -239,23 +229,13 @@ export function CreateBattleForm() {
                 "bg-[#292418] border-[#614A11]",
             )}
             onClick={() => {
-              if (selectedMode !== EBattleMode.TERMINAL) {
-                const previousMode = selectedMode;
-                useBattlesStore.setState({
-                  selectedMode: EBattleMode.TERMINAL,
-                  previousMode: previousMode,
-                });
-              } else {
-                const prevMode = useBattlesStore.getState().previousMode;
-                const previousMode =
-                  prevMode && prevMode !== EBattleMode.JACKPOT
-                    ? prevMode
-                    : EBattleMode.NORMAL;
-
-                useBattlesStore.setState({
-                  selectedMode: previousMode,
-                });
-              }
+              // Simply toggle between TERMINAL and NORMAL modes
+              useBattlesStore.setState({
+                selectedMode:
+                  selectedMode === EBattleMode.TERMINAL
+                    ? EBattleMode.NORMAL
+                    : EBattleMode.TERMINAL,
+              });
             }}
           >
             <div className="flex items-center">
@@ -278,7 +258,8 @@ export function CreateBattleForm() {
                     : "text-[#707689]",
                 )}
               >
-                Only people with the battle will be able to join.
+                Only the last the round matters. Who wins the last round wins
+                the entire battle.
               </div>
             </div>
           </div>
@@ -290,23 +271,12 @@ export function CreateBattleForm() {
                 "bg-[#29231A] border-[#8B6B3D]",
             )}
             onClick={() => {
-              if (selectedMode !== EBattleMode.JACKPOT) {
-                const previousMode = selectedMode;
-                useBattlesStore.setState({
-                  selectedMode: EBattleMode.JACKPOT,
-                  previousMode: previousMode,
-                });
-              } else {
-                const prevMode = useBattlesStore.getState().previousMode;
-                const previousMode =
-                  prevMode && prevMode !== EBattleMode.TERMINAL
-                    ? prevMode
-                    : EBattleMode.NORMAL;
-
-                useBattlesStore.setState({
-                  selectedMode: previousMode,
-                });
-              }
+              useBattlesStore.setState({
+                selectedMode:
+                  selectedMode === EBattleMode.JACKPOT
+                    ? EBattleMode.NORMAL
+                    : EBattleMode.JACKPOT,
+              });
             }}
           >
             <div className="flex items-center">
