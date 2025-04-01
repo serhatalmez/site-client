@@ -102,7 +102,7 @@ export function CreateBattleForm() {
     <div className="flex h-auto w-full flex-col items-center gap-6">
       <div className="flex w-full flex-col gap-4">
         <div className="font-medium text-[#707689]">Gamemode</div>
-        <div className="flex w-full items-center gap-3">
+        <div className="flex w-full flex-col items-center gap-3 md:flex-row">
           {BATTLE_GAMEMODES.map((mode) => (
             <CreateBattleGamemodeItem
               key={mode.title}
@@ -164,7 +164,7 @@ export function CreateBattleForm() {
           </div>
         </div>
 
-        <div className="flex h-fit w-full items-center gap-3">
+        <div className="flex h-fit w-full flex-col items-center gap-3 md:flex-row">
           <div
             className={twMerge(
               "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
