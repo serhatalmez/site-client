@@ -45,4 +45,4 @@ const Referrals = () => {
   );
 };
 
-export { Referrals };
+export default Referrals;
