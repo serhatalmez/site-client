@@ -27,6 +27,7 @@ import { Cashier } from "../modals/cashier";
 import { KYC } from "../modals/kyc";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+import { Crypto } from "../modals/crypto";
 // import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 const Header = () => {
   useSocketListeners();
@@ -184,7 +185,7 @@ const Header = () => {
     <div className="sticky top-0  mb-0 flex justify-center  bg-dark-main">
       {/* <AuthModal isOpen={isAuthModalOpen} setIsOpen={setIsAuthModalOpen} /> */}
       <Cashier />
-
+      <Crypto />
       <KYC />
       <div className="main-padding flex h-[59px] w-full items-center justify-start">
         <Button
