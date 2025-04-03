@@ -41,7 +41,6 @@
     "embla-carousel-autoplay": "^8.5.2",
     "embla-carousel-react": "^8.5.2",
     "framer-motion": "^11.3.29",
-    "howler": "^2.2.4",
     "intersection-observer": "^0.12.2",
     "lucide-react": "^0.454.0",
     "matter-js": "^0.20.0",
@@ -59,7 +58,6 @@
     "tailwind-merge": "^2.5.4",
     "tailwindcss-animate": "^1.0.7",
     "tailwindcss-mixins": "^0.0.11",
-    "use-debounce": "^10.0.3",
     "zustand": "^5.0.2"
   },
   "devDependencies": {
