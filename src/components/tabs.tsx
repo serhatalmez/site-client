@@ -87,7 +87,7 @@ const Tabs = ({
                 {tab.icon}
               </span>
             )}
-            <span className="font-bold">{tab.name}</span>
+            <span>{tab.name}</span>
           </Button>
         ))}
       </div>

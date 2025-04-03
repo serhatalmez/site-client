@@ -25,6 +25,17 @@ const getActiveBattles = async () => {
     };
   }
 };
+const getMeBattles = async () => {
+  try {
+    return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles/me"))
+      .data;
+  } catch {
+    return {
+      success: false,
+      data: [],
+    };
+  }
+};
 
 const getBattleWithId = async (id: string) => {
   try {
@@ -168,6 +179,7 @@ export {
   getCase,
   getCaseHistory,
   getCases,
+  getMeBattles,
   joinBattle,
   openDemoCase as openDemoCaseDomain,
   openSoloCase as openSoloCaseDomain,

@@ -1,9 +1,9 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useShallow } from "zustand/react/shallow";
 
+import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -12,11 +12,17 @@ import {
   SelectTrigger,
 } from "@/components/ui/select";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
 type SortOption = keyof typeof SORT_OPTIONS;
+
+enum BattleTab {
+  ACTIVE = 0,
+  HISTORY = 1,
+}
 
 const BattlesHeader = ({
   totalBattles,
@@ -24,30 +30,60 @@ const BattlesHeader = ({
   setCurrentSort,
   battlesLoading,
   refetchBattles,
+  onTabChange,
+  currentIndex = 0,
 }: {
   totalBattles: number;
   currentSort: SortOption;
   battlesLoading: boolean;
   refetchBattles: () => void;
   setCurrentSort: (sort: SortOption) => void;
+  onTabChange?: (tabIndex: number) => void;
+  currentIndex?: number;
 }) => {
   const router = useRouter();
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const SortIcon = SORT_OPTIONS[currentSort].icon;
+
+  const handleTabChange = (index: number) => {
+    if (onTabChange) {
+      onTabChange(index);
+    }
+  };
 
   return (
     <div className="flex size-full justify-between rounded  p-4 max-md:flex-col max-md:gap-3 md:items-center">
       <div className="left relative z-10 flex items-center gap-4">
-        <Link href="/" className="relative">
-          <Button size={"sm-icon"} variant="secondary" className="relative">
-            <ChevronLeft />
-          </Button>
-        </Link>
+        {me && (
+          <Tabs
+            tabs={[
+              {
+                name: "Battles",
+                content: <></>,
+              },
+              {
+                name: "History",
+                content: <></>,
+              },
+            ]}
+            defaultIndex={BattleTab.ACTIVE}
+            currentIndex={currentIndex}
+            onTabChange={handleTabChange}
+            showContent={false}
+          />
+        )}
 
-        <div className="flex items-center gap-2 font-medium  text-foreground">
-          <span className="font-light text-foreground">Active Battles</span>
-          <span className="text-[#F0F2F5]">{totalBattles} </span>
+        <div className="flex items-center gap-2 font-medium text-foreground">
+          <span className="gap-2 font-normal text-foreground">
+            {currentIndex === BattleTab.ACTIVE && (
+              <>
+                Active Battles{" "}
+                <span className="text-[#F0F2F5]">{totalBattles}</span>
+              </>
+            )}
+          </span>
         </div>
         <div className="ml-auto flex gap-2 md:hidden">
           <Button
