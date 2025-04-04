@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Read CSGOLD's Terms of Service. Learn about our gaming rules, user responsibilities, account policies, and fair gameplay guarantees. Operated by Opuline LTD, providing transparent and secure gaming experiences.",
   keywords:
-    "CSGOLD terms of service, gaming rules, user agreement, fair gaming, CS:2 gaming platform, CSGOLD policies, CS:GO betting, CS:GO casino, casino, betting, gambling, gaming, esports, CSGOLD, skin betting, case opening, case battles, provably fair, instant withdrawals, skin gambling, CS2 skins, CS:GO skins trading, secure gaming platform",
+    "CSGOLD terms of service, gaming rules, user agreement, fair gaming, CS:2 gaming platform, CSGOLD policies, CS:GO betting, betting, gaming, esports, CSGOLD, skin betting, case opening, case battles, provably fair, instant withdrawals, skin unboxing, CS2 skins, CS:GO skins trading, secure gaming platform",
   openGraph: {
     type: "website",
     locale: "en_US",

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Find answers to all your questions about CSGOLD. From how to play to tips on maximizing your wins, our FAQ covers everything you need to know.",
   keywords:
-    "CSGOLD FAQ, frequently asked questions, CSGO gambling questions, how to use CSGOLD, CSGOLD support, CSGOLD help",
+    "CSGOLD FAQ, frequently asked questions, How to use CSGOLD, CSGOLD support, CSGOLD help",
   openGraph: {
     type: "website",
     locale: "en_US",
