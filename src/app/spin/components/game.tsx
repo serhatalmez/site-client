@@ -1,14 +1,10 @@
 "use client";
-import Image from "next/image";
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
-import { numberToBgColor } from "@/utils/number-to-color";
 
 import type { IRouletteRound } from "../constants/types";
-import { getBlurColor, getImagePath } from "./helpers/utils";
 import SpinnerTile from "./spinner-tile";
-
 
 const Game = ({
   round,
