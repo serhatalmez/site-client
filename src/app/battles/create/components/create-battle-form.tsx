@@ -192,7 +192,7 @@ export function CreateBattleForm() {
           </div>
         </div>
 
-        <div className="flex h-fit w-full flex-col items-center gap-3 md:flex-row">
+        <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
           <div
             className={twMerge(
               "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",

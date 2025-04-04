@@ -78,15 +78,15 @@ const CaseSummary = memo(
   ({ totalCost, totalRounds }: { totalCost: number; totalRounds: number }) => (
     <div className="flex gap-4 xl:gap-8">
       <div className="flex items-center gap-2.5">
+        <span className="text-sm text-[#707689]">Rounds</span>
+        <span className="font-bold text-white">{totalRounds}</span>
+      </div>
+      <div className="flex items-center gap-2.5">
         <span className="text-sm text-[#707689]">Join Cost</span>
         <span className="flex items-center gap-2 text-white">
           <Icons.Coin className="size-4" />
           <span className="font-bold">{totalCost.toFixed(2)}</span>
         </span>
-      </div>
-      <div className="flex items-center gap-2.5">
-        <span className="text-sm text-[#707689]">Rounds</span>
-        <span className="font-bold text-white">{totalRounds}</span>
       </div>
     </div>
   ),
