@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import {
   Tooltip,
@@ -13,6 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { VolumeSliderSimple } from "@/components/volume-slider-simple";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
@@ -22,10 +22,9 @@ import { useModal } from "@/hooks/useModal";
 
 interface OverviewSettingsProps {
   me: IUser;
-  volume: number;
 }
 
-const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
+const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
   const [tradeLink, setTradeLink] = useState("");
 
   const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
@@ -62,6 +61,14 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
       "_blank",
     );
   };
+
+  // const handleVolumeChange = (value: number[]) => {
+  //   const newVolume = value[0] / 100;
+  //   setVolume(newVolume);
+  //   soundManager.setGlobalVolume(newVolume);
+
+  //   window.dispatchEvent(new Event("volumeChange"));
+  // };
 
   return (
     <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-4">
@@ -117,15 +124,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me, volume }) => {
             </TooltipProvider>
           </div>
           <div className="w-1/4">
-            <Slider
-              value={[volume * 100]}
-              max={100}
-              min={0}
-              step={1}
-              onValueChange={(value) => {
-                useAppStore.setState({ volume: value[0] / 100 });
-              }}
-            />
+            <VolumeSliderSimple />
           </div>
         </div>
 

@@ -26,10 +26,9 @@ const verticalFriction = 0.8;
 const maxRows = 16;
 
 const Screen = () => {
-  const { playSound, fontFamily } = useAppStore(
+  const { fontFamily } = useAppStore(
     useShallow((state) => ({
       fontFamily: state.fontFamily,
-      playSound: state.playSound,
     })),
   );
 
@@ -209,7 +208,6 @@ const Screen = () => {
         horizontalFriction,
         verticalFriction,
         engine,
-        playSound,
         updateUserHistory,
         updateHistory,
         bet,
@@ -232,7 +230,6 @@ const Screen = () => {
         horizontalFriction,
         verticalFriction,
         engine,
-        playSound,
         updateUserHistory,
         updateHistory,
         undefined,

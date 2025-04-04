@@ -6,10 +6,10 @@ import type { INewBalance, INewXp } from "@/features/app/types";
 import { useSocket } from "./useSocket";
 
 export const useSocketListeners = () => {
-  const { me, playSound } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      playSound: state.playSound,
+      // playSound: state.playSound,
     })),
   );
 
