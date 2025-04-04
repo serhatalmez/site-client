@@ -1,6 +1,12 @@
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
@@ -40,6 +46,7 @@ const GradientColorForTitleType = {
 const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   itemTitle,
   itemGamemode,
+  itemDescription,
   itemIcon: ItemIcon,
   selectedMode,
   selectedVersus,
@@ -126,7 +133,16 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             {itemTitle}
           </div>
         </div>
-        <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+        <TooltipProvider delayDuration={0}>
+          <Tooltip>
+            <TooltipTrigger>
+              <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+            </TooltipTrigger>
+            <TooltipContent className="text-white">
+              {itemDescription}
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </div>
       <div
         className={twMerge(

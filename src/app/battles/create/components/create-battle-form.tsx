@@ -6,6 +6,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
@@ -128,6 +134,18 @@ export function CreateBattleForm() {
           <div className="font-medium text-[#707689]">Battle Options</div>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+                  </TooltipTrigger>
+                  <TooltipContent className="text-white">
+                    <p>
+                      Toggle to highlight premium items during case openings.
+                    </p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
               <Label className="text-sm"> Golden Spin</Label>
               <Switch
                 checked={isGoldenSpin}
@@ -139,6 +157,16 @@ export function CreateBattleForm() {
               />
             </div>
             <div className="flex flex-row items-center gap-2">
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+                  </TooltipTrigger>
+                  <TooltipContent className="text-white">
+                    <p>Toggle to speed up the battle.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
               <Label className="text-sm">Fast Spin</Label>
               <Switch
                 checked={isFastSpin}
@@ -224,21 +252,34 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full relative h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               selectedMode === EBattleMode.TERMINAL &&
                 "bg-[#292418] border-[#614A11]",
+              selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
             )}
             onClick={() => {
               // Simply toggle between TERMINAL and NORMAL modes
-              useBattlesStore.setState({
-                selectedMode:
-                  selectedMode === EBattleMode.TERMINAL
-                    ? EBattleMode.NORMAL
-                    : EBattleMode.TERMINAL,
-              });
+              if (selectedMode !== EBattleMode.GROUP) {
+                useBattlesStore.setState({
+                  selectedMode:
+                    selectedMode === EBattleMode.TERMINAL
+                      ? EBattleMode.NORMAL
+                      : EBattleMode.TERMINAL,
+                });
+              }
             }}
           >
-            <div className="flex items-center">
+            {selectedMode === EBattleMode.GROUP && (
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center p-6 text-center text-sm text-[#707689]">
+                Terminal mode is not available in group battles.
+              </div>
+            )}
+            <div
+              className={twMerge(
+                "flex items-center",
+                selectedMode === EBattleMode.GROUP && "blur",
+              )}
+            >
               <Icons.Warning
                 className={twMerge(
                   "size-6",
@@ -248,7 +289,12 @@ export function CreateBattleForm() {
                 )}
               />
             </div>
-            <div className="flex flex-col gap-3">
+            <div
+              className={twMerge(
+                "flex flex-col gap-3",
+                selectedMode === EBattleMode.GROUP && "blur",
+              )}
+            >
               <div className="font-bold text-white">Terminal Mode</div>
               <div
                 className={twMerge(
@@ -266,20 +312,33 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full relative h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               selectedMode === EBattleMode.JACKPOT &&
                 "bg-[#1E302B] border-[#21482C]",
+              selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
             )}
             onClick={() => {
-              useBattlesStore.setState({
-                selectedMode:
-                  selectedMode === EBattleMode.JACKPOT
-                    ? EBattleMode.NORMAL
-                    : EBattleMode.JACKPOT,
-              });
+              if (selectedMode !== EBattleMode.GROUP) {
+                useBattlesStore.setState({
+                  selectedMode:
+                    selectedMode === EBattleMode.JACKPOT
+                      ? EBattleMode.NORMAL
+                      : EBattleMode.JACKPOT,
+                });
+              }
             }}
           >
-            <div className="flex items-center">
+            {selectedMode === EBattleMode.GROUP && (
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center p-6 text-center text-sm text-[#707689]">
+                Jackpot mode is not available in group battles.
+              </div>
+            )}
+            <div
+              className={twMerge(
+                "flex items-center",
+                selectedMode === EBattleMode.GROUP && "blur",
+              )}
+            >
               <Icons.clover
                 className={twMerge(
                   "size-6",
@@ -289,7 +348,12 @@ export function CreateBattleForm() {
                 )}
               />
             </div>
-            <div className="flex flex-col gap-3">
+            <div
+              className={twMerge(
+                "flex flex-col gap-3",
+                selectedMode === EBattleMode.GROUP && "blur",
+              )}
+            >
               <div className="font-bold text-white">Jackpot Mode</div>
               <div
                 className={twMerge(
