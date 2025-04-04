@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { memo, useCallback, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { CaseTagSelector } from "@/components/case-tag-selector";
+import { CASE_TAGS } from "@/components/case-tag-selector";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,7 +23,6 @@ import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { commafy } from "@/utils/commafy";
 
 import { CreationCase } from "./creation-case";
 
@@ -37,6 +36,11 @@ const PRICE_RANGES = [
   { label: "5.00 - 10.00", min: 5, max: 10 },
   { label: "0.50 - 5.00", min: 0.5, max: 5 },
 ] as const;
+
+const TAG_OPTIONS = {
+  ALL_TAGS: { label: "All Tags", value: "" },
+  ...CASE_TAGS,
+};
 
 const SORT_OPTIONS = ["Ascending", "Descending"] as const;
 
@@ -72,17 +76,17 @@ const filterCases = (
 // Memoized summary component
 const CaseSummary = memo(
   ({ totalCost, totalRounds }: { totalCost: number; totalRounds: number }) => (
-    <div className="flex items-center gap-8">
-      <div className="flex flex-col items-start gap-1">
-        <Label>Join cost</Label>
-        <span className="flex items-center gap-1 font-bold">
+    <div className="flex gap-4 xl:gap-8">
+      <div className="flex items-center gap-2.5">
+        <span className="text-sm text-[#707689]">Join Cost</span>
+        <span className="flex items-center gap-2 text-white">
           <Icons.Coin className="size-4" />
-          {commafy(totalCost)}
+          <span className="font-bold">{totalCost.toFixed(2)}</span>
         </span>
       </div>
-      <div className="flex flex-col items-start gap-1">
-        <Label>Rounds</Label>
-        <span className="font-bold">{totalRounds}</span>
+      <div className="flex items-center gap-2.5">
+        <span className="text-sm text-[#707689]">Rounds</span>
+        <span className="font-bold text-white">{totalRounds}</span>
       </div>
     </div>
   ),
@@ -162,80 +166,82 @@ const CaseSelector = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      className="max-w-[1000px]"
+      className="max-w-[1000px] border-[#313643] bg-gray-secondary"
       title="Select your cases"
     >
       <div className="flex w-full flex-col items-center">
         <div className="flex w-full flex-col gap-4">
-          <div className="flex w-full gap-4">
-            <div className="flex w-1/2 flex-col gap-2 md:w-full">
-              <Label htmlFor="search">Search</Label>
+          <div className="flex w-full flex-col gap-4">
+            <div className="flex w-full flex-col gap-2 md:w-full">
               <Input
-                type="text"
+                type="search"
                 variant={"secondary"}
                 id="search"
-                placeholder="e.g. Hellfire"
+                placeholder="Search for cases..."
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
-                className="input h-9 w-full"
+                className="input h-10 w-full bg-[#13141B] shadow-none"
                 autoComplete="off"
               />
             </div>
 
-            <div className="flex w-1/2 flex-col gap-2">
-              <Label htmlFor="price-range">Price Range</Label>
-              <Select
-                onValueChange={(value) =>
-                  updateFilter("priceRange", parseInt(value))
-                }
-                value={filters.priceRange.toString()}
-              >
-                <SelectTrigger variant="dark" size="sm">
-                  <SelectValue placeholder="Price Range" />
-                </SelectTrigger>
-                <SelectContent>
-                  {PRICE_RANGES.map((range, index) => (
-                    <SelectItem key={range.label} value={index.toString()}>
-                      <div className="flex flex-row items-center gap-2">
-                        <Icons.Coin />
-                        <span className="truncate">{range.label}</span>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <div className="flex w-full items-center gap-2">
+              <div className="flex w-1/2 flex-col gap-3">
+                <Label htmlFor="price-range">Tags</Label>
+                <Select
+                  onValueChange={(value) =>
+                    updateFilter("tagFilter", value === "ALL_TAGS" ? "" : value)
+                  }
+                  value={filters.tagFilter || "ALL_TAGS"}
+                >
+                  <SelectTrigger
+                    variant="dark"
+                    size="sm"
+                    className="h-10 shadow-none"
+                  >
+                    <SelectValue placeholder="All Tags" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
+                      <SelectItem key={key} value={key}>
+                        <div className="flex flex-row items-center gap-2">
+                          <span className="truncate">{tag.label}</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
-            <div className="flex w-1/2 flex-col gap-2">
-              <Label htmlFor="sort-order">Sort Order</Label>
-              <Select
-                onValueChange={(value) =>
-                  updateFilter("sortOrder", parseInt(value))
-                }
-                value={filters.sortOrder.toString()}
-              >
-                <SelectTrigger variant="dark" size="sm">
-                  <SelectValue placeholder="Sort Order" />
-                </SelectTrigger>
-                <SelectContent>
-                  {SORT_OPTIONS.map((option, index) => (
-                    <SelectItem key={option} value={index.toString()}>
-                      {option}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="flex w-1/2 flex-col gap-3">
+                <Label htmlFor="sort-order">Sort Order</Label>
+                <Select
+                  onValueChange={(value) =>
+                    updateFilter("sortOrder", parseInt(value))
+                  }
+                  value={filters.sortOrder.toString()}
+                >
+                  <SelectTrigger
+                    variant="dark"
+                    size="sm"
+                    className="h-10 shadow-none"
+                  >
+                    <SelectValue placeholder="Sort Order" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SORT_OPTIONS.map((option, index) => (
+                      <SelectItem key={option} value={index.toString()}>
+                        {option}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-          </div>
-          <div className="flex w-full gap-3">
-            <CaseTagSelector
-              selectedTag={filters.tagFilter}
-              setSelectedTag={(tag) => updateFilter("tagFilter", tag)}
-            />
           </div>
         </div>
 
-        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[520px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden max-md:grid-cols-2 max-md:gap-2">
+        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[520px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden rounded bg-dark-secondary p-2 max-md:grid-cols-2 max-md:gap-2">
           {filteredCases.map((battleCase) => (
             <CreationCase key={battleCase.id} content={battleCase} />
           ))}
@@ -247,11 +253,15 @@ const CaseSelector = () => {
           </div>
 
           <div className="flex w-full gap-2 md:w-auto">
-            <Button variant="secondary" className="px-3" onClick={resetFilters}>
-              Clear Selection
+            <Button
+              variant="secondary"
+              className="h-11 bg-dark-secondary px-3 shadow-dark-secondary-box"
+              onClick={resetFilters}
+            >
+              Clear
             </Button>
-            <Button className="w-full md:w-32" onClick={() => closeModal()}>
-              Confirm
+            <Button className="h-10 w-full px-3" onClick={() => closeModal()}>
+              Add Cases
             </Button>
           </div>
         </div>
