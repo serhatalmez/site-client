@@ -98,7 +98,7 @@ const BattleUsers = memo(
     return (
       <div className="flex flex-col gap-4 md:gap-6">
         {/* Game mode and tags section */}
-        <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center justify-between md:gap-4">
           <div className={cn("flex items-center gap-2", colortext)}>
             <Icon className="size-3.5" />
             <span className="text-sm font-bold capitalize text-white md:text-base">
@@ -164,12 +164,10 @@ BattleUsers.displayName = "BattleUsers";
 const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:gap-2">
-      <Label className="text-xs font-normal text-[#707689] md:text-sm">
-        Battle Cost
-      </Label>
+      <Label className="text-sm font-normal text-[#707689]">Battle Cost</Label>
       <div className="flex items-center gap-1.5 md:gap-2">
-        <Icons.Coin className="size-3.5" />
-        <span className="text-sm font-bold text-white md:text-base">
+        <Icons.Coin className="size-4" />
+        <span className="text-base font-bold text-white">
           {battle.isFunded ? "Free" : commafy(battle.joinCost)}
         </span>
       </div>
@@ -263,7 +261,7 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
       <div className="w-full shrink-0 md:w-72">
         <BattleUsers battle={battle} users={users} newSlots={newSlots} />
       </div>
-      <div className="w-full md:flex-1">
+      <div className="w-full md:w-0 md:flex-1">
         <Cases
           cases={battle.cases}
           selector
