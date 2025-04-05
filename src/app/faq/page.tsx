@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Find answers to all your questions about CSGOLD. From how to play to tips on maximizing your wins, our FAQ covers everything you need to know.",
   keywords:
-    "CSGOLD FAQ, frequently asked questions, How to use CSGOLD, CSGOLD support, CSGOLD help",
+    "CSGOLD FAQ, frequently asked questions, How to use CSGOLD, CSGOLD support, CSGOLD help, CSGOLD news CSGOLD HOW TO",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FAQ - All Your Questions Answered | CSGOLD",
     description:
-      "Get all your questions answered with the CSGOLD FAQ. Whether you're new or a pro, find out how to make the most of your gaming experience!",
+      "Get all your questions answered with the CSGOLD FAQ. Whether you're new or a pro, find out how to make the most of your experience!",
   },
   alternates: {
     canonical: "https://csgold.gg/faq",

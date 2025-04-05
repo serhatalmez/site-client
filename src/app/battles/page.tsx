@@ -7,9 +7,9 @@ import { BattlesClient } from "./components/battles-client";
 export const metadata: Metadata = {
   title: "Case Battles | Challenge Players & Win Big | CSGOLD",
   description:
-    "Join thrilling CS case battles on CSGOLD. Challenge other players in real-time, open cases head-to-head, and win valuable skins. Instant payouts, fair competition, multiple battle modes available.",
+    "Browse new CS2 and CSGO cases to get Dragon Lore, Howl, or Asiimov skins. Browse gloves, knives, and AWP skins. Win case battles and get unique CS:GO skins on your Steam account.",
   keywords:
-    "CS case battles, skin battles, CSGOLD battles, case opening competition, CS case duels, multiplayer case opening",
+    "CS case battles, skin battles, CSGOLD battles, case opening competition, case unboxing 1v1, csgo case 1v1, CS case duels, multiplayer case opening, case unboxing, cs2 case unboxing website",
   openGraph: {
     type: "website",
     locale: "en_US",

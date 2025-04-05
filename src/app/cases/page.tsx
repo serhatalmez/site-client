@@ -5,9 +5,9 @@ import CasesClient from "./components/cases-client";
 export const metadata: Metadata = {
   title: "Cases | Open Exclusive Skins | CSGOLD",
   description:
-    "Explore and open a variety of CS cases on CSGOLD. Discover exclusive skins, rare items, and get instant access to your winnings. Join the fun now!",
+    "Browse new CS2 (CS:GO) cases to get Dragon Lore, Howl, or Asiimov skins. Browse gloves, knives, and AWP skins. Win case battles and get unique CS:GO skins on your Steam account",
   keywords:
-    "CS cases, case opening, CSGOLD cases, skin cases, open cases, CS case simulator",
+    "CS cases, case opening, CSGOLD cases, skin cases, open cases, CS case simulator, CS case battles, skin battles, CSGOLD battles, case opening competition, case unboxing 1v1, csgo case 1v1, CS case duels, multiplayer case opening, case unboxing, cs2 case unboxing website",
   openGraph: {
     type: "website",
     locale: "en_US",

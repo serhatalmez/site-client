@@ -59,11 +59,11 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: "CSGOLD - Premium Gaming & Trading Platform",
+  title: "CSGOLD - Premium Unboxing & Trading Platform",
   description:
-    "Experience the future of CS gaming at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted gaming community.",
+    "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted community.",
   keywords:
-    "CSGOLD, CS skins, gaming platform, provably fair, instant withdrawals, trading platform, CS rewards, trusted gaming",
+    "CSGOLD, CSGO skins, CS2 skins, skins unboxing website, cs CSGO skins unboxing, skin unboxing platform, provably fair, instant withdrawals, trading platform, CS rewards, trusted",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -73,26 +73,26 @@ export const metadata: Metadata = {
         url: "https://csgold.gg/assets/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CSGOLD - Premium Gaming & Trading Platform",
+        alt: "CSGOLD - Premium Unboxing & Trading Platform",
       },
     ],
     siteName: "CSGOLD",
-    title: "CSGOLD - Premium Gaming & Trading Platform",
+    title: "CSGOLD - Premium Unboxing & Trading Platform",
     description:
-      "Experience the future of CS gaming at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join our trusted gaming community today.",
+      "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join our trusted community today.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSGOLD - Premium Gaming & Trading Platform",
+    title: "CSGOLD - Premium Unboxing & Trading Platform",
     description:
-      "Experience the future of CS gaming at CSGOLD. Provably fair games, instant withdrawals, and the most rewarding bonuses await.",
+      "Experience the future of CS unboxing at CSGOLD. Provably fair games, instant withdrawals, and the most rewarding bonuses await.",
     creator: "@CSGOLD",
     images: [
       {
         url: "https://csgold.gg/assets/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "CSGOLD - Premium Gaming & Trading Platform",
+        alt: "CSGOLD - Premium Unboxing & Trading Platform",
       },
     ],
   },
