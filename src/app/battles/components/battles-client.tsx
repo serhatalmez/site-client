@@ -145,8 +145,6 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
   const isLoading = activeTab === 0 ? loadingActive : loadingHistory;
 
-  const refetchData = activeTab === 0 ? refetchActive : refetchHistory;
-
   const totalCount =
     activeTab === 0
       ? sortedBattles?.length || 0
@@ -169,7 +167,6 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           currentSort={currentSort}
           setCurrentSort={setCurrentSort}
           battlesLoading={isLoading}
-          refetchBattles={refetchData}
           onTabChange={handleTabChange}
           currentIndex={activeTab}
         />

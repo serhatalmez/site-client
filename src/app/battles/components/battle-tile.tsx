@@ -306,6 +306,7 @@ const BattleTile = ({
             selector
             currentRound={currentRound}
             battle={battle}
+            isHistory={isHistory}
           />
         </div>
 

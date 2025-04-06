@@ -27,7 +27,7 @@ const buttonVariants = cva(
           "bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main",
         ghost: "bg-transparent text-foreground hover:text-gold-main",
         gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
-        red: "border-2 border-[#2E1919] bg-[#FF4D4D] text-white transition-shadow",
+        red: "border-2 border-[#2E1919] bg-red-2 text-white transition-shadow",
         black:
           "border-2 border-white/80 bg-dark-secondary text-white transition-shadow",
         skeleton:

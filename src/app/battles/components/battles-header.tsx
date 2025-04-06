@@ -29,14 +29,12 @@ const BattlesHeader = ({
   currentSort,
   setCurrentSort,
   battlesLoading,
-  refetchBattles,
   onTabChange,
   currentIndex = 0,
 }: {
   totalBattles: number;
   currentSort: SortOption;
   battlesLoading: boolean;
-  refetchBattles: () => void;
   setCurrentSort: (sort: SortOption) => void;
   onTabChange?: (tabIndex: number) => void;
   currentIndex?: number;
@@ -86,15 +84,6 @@ const BattlesHeader = ({
           </span>
         </div>
         <div className="ml-auto flex gap-2 md:hidden">
-          <Button
-            size={"sm-icon"}
-            className="z-0"
-            variant={"secondary"}
-            loading={battlesLoading}
-            onClick={() => refetchBattles()}
-          >
-            <Icons.Refresh className="size-4" />
-          </Button>
           <Select
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
@@ -104,7 +93,6 @@ const BattlesHeader = ({
               variant="secondary"
               icon={<SortIcon className="size-5" />}
             />
-
             <SelectContent>
               {Object.entries(SORT_OPTIONS).map(([key, { name }]) => (
                 <SelectItem key={key} value={key}>
@@ -130,13 +118,12 @@ const BattlesHeader = ({
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
-            <SelectTrigger
-              size="sm-icon"
-              wrapperClassName="max-md:hidden"
-              variant="secondary"
-              icon={<SortIcon className="size-5" />}
-            />
-
+            <SelectTrigger size="sm" variant="secondary" className="text-white">
+              <div className="flex min-w-24 items-start gap-2">
+                <SortIcon className="size-4 text-gold-main" />
+                {SORT_OPTIONS[currentSort]?.name || "Lowest Price"}
+              </div>
+            </SelectTrigger>
             <SelectContent>
               {Object.entries(SORT_OPTIONS).map(([key, { name }]) => (
                 <SelectItem key={key} value={key}>
@@ -145,15 +132,7 @@ const BattlesHeader = ({
               ))}
             </SelectContent>
           </Select>
-          <Button
-            size={"sm-icon"}
-            className="max-md:hidden"
-            variant={"secondary"}
-            loading={battlesLoading}
-            onClick={() => refetchBattles()}
-          >
-            <Icons.Refresh className="size-4" />
-          </Button>
+
           <div className="hidden gap-2 md:flex">
             <Button
               variant="secondary"

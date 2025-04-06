@@ -5,16 +5,22 @@ import type { ICase, ICaseBattle } from "@/features/battles/types";
 
 import CaseItem from "./case-item";
 
-const Cases = ({ cases, currentRound, selector, battle }: ICasesProps) => {
+const Cases = ({
+  cases,
+  currentRound,
+  selector,
+  battle,
+  isHistory,
+}: ICasesProps) => {
   const flatCases = cases.reduce<ICase[]>((acc, caseItem) => {
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
   }, []);
 
   return (
-    <div className="relative flex h-20 w-full gap-0.5 rounded-lg border border-gray-secondary bg-[#13141B] p-2 md:h-24 md:p-3">
+    <div className="relative flex h-20 w-full gap-0.5 rounded-lg border border-gray-secondary bg-dark-4 p-2 md:h-24 md:p-3">
       {selector && <div className="selector" />}
 
-      {battle && (
+      {battle && !isHistory && (
         <RoundsIndicator battle={battle} currentRound={currentRound} />
       )}
 
@@ -22,7 +28,9 @@ const Cases = ({ cases, currentRound, selector, battle }: ICasesProps) => {
         <div
           className="flex gap-1 transition-all duration-300"
           style={{
-            transform: `translateX(-${currentRound >= 2 ? 80 * (currentRound - 2) : 0}px)`,
+            transform: isHistory
+              ? "none"
+              : `translateX(-${currentRound >= 2 ? 80 * (currentRound - 2) : 0}px)`,
           }}
         >
           {flatCases.map((battleCase, index) => (
@@ -44,6 +52,7 @@ interface ICasesProps {
   currentRound: number;
   selector: boolean;
   battle?: ICaseBattle;
+  isHistory?: boolean;
 }
 
 export { Cases };
@@ -56,7 +65,7 @@ const RoundsIndicator = ({
   currentRound: number;
 }) => {
   return (
-    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-[#313643] p-2">
+    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2">
       {battle.state === "PREPARING" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
