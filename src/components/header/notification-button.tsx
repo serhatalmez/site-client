@@ -1,0 +1,41 @@
+import React from "react";
+
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
+import type { INotificationButtonProps } from "@/contexts/NotificationContext/types";
+import { markAsRead } from "@/features/notification/domain";
+
+export default function NotificationButton({
+  setDropdownOpen,
+  setNotifications,
+  readCount,
+}: INotificationButtonProps) {
+  return (
+    <Button
+      variant="secondary"
+      size="sm-icon"
+      className="relative"
+      onClick={async () => {
+        setDropdownOpen((prev) => !prev);
+
+        const { success } = await markAsRead();
+
+        if (success) {
+          setNotifications((prevNotifications) => {
+            return prevNotifications.map((n) => ({
+              ...n,
+              isRead: true,
+            }));
+          });
+        }
+      }}
+    >
+      <Icons.Bell />
+      {readCount > 0 && (
+        <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-gold-main text-xs text-black">
+          {readCount > 0 ? (readCount > 99 ? "99+" : readCount) : ""}
+        </div>
+      )}
+    </Button>
+  );
+}

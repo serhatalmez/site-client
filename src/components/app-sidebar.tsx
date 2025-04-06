@@ -20,7 +20,6 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarSeparator,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
@@ -153,11 +152,6 @@ export function AppSidebar() {
     }
   }, [me]);
 
-  const handleSidebarChange = (state: boolean) => {
-    // console.log("sidebar state", tabsState, state);
-    setTabsState("sidebar", state);
-  };
-
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -194,6 +188,16 @@ export function AppSidebar() {
     }
   }, [crispOpen]);
 
+  const handleSidebarChange = () => {
+    const state = !tabsState.sidebar;
+
+    if (activeView !== "games") {
+      handleActiveView("games");
+    }
+
+    setTabsState("sidebar", state);
+  };
+
   return (
     <SidebarProvider
       open={tabsState.sidebar}
@@ -221,16 +225,25 @@ export function AppSidebar() {
       >
         <SidebarHeader
           className={twMerge(
-            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
+            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2.5",
           )}
         >
-          <div className="flex items-center gap-2">
-            <SidebarTrigger
+          <div className="flex items-center justify-center gap-2">
+            {/* <SidebarTrigger
               onClick={() =>
                 activeView !== "games" && handleActiveView("games")
               }
-            />
+            /> */}
+            <Button
+              variant="ghost"
+              size="sm-icon"
+              onClick={() => handleSidebarChange()}
+              className="relative z-[99] flex cursor-pointer items-center justify-center"
+            >
+              <Icons.Sidebar />
+            </Button>
           </div>
+
           <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
             <Button
               className={"w-full truncate"}

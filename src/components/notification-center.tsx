@@ -4,6 +4,7 @@ import { XIcon } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 import { useNotificationContext } from "@/contexts/NotificationContext/NotificationContext";
+import type { INotification } from "@/features/notification/types";
 
 import { NotificationCard } from "./notification-card";
 import { Button } from "./ui/button";
@@ -15,7 +16,7 @@ const NotificationCenter = () => {
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const loadMore = () => {
-    setPage((prev) => prev + 1);
+    setPage((prev: number) => prev + 1);
   };
 
   useEffect(() => {
@@ -64,7 +65,7 @@ const NotificationCenter = () => {
             </Button>
           </div>
           <div className="hide-scrollbar flex flex-col gap-3 overflow-y-scroll">
-            {notifications.map((notification) => (
+            {notifications.map((notification: INotification) => (
               <NotificationCard
                 key={notification.id}
                 notification={notification}
