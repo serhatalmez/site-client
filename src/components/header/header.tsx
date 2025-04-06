@@ -16,6 +16,7 @@ import { getServerInfo } from "@/features/site/domain";
 import { USER_QUERY_KEYS } from "@/features/user/constants";
 import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
+// import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
@@ -176,7 +177,7 @@ const Header = () => {
             >
               <div className="flex w-full items-center gap-2">
                 <Icons.Coin className="!size-4" />
-                <span className="text-base text-white">
+                <span className="text-[.9rem] text-white">
                   {commafy(me.wallet?.balance)}
                 </span>
               </div>
@@ -193,20 +194,22 @@ const Header = () => {
           {me ? (
             <>
               <NotificationsContainer />
-              <div
+              <Button
+                variant={"secondary"}
+                size="sm-icon"
                 onClick={() => {
                   router.push("/profile");
                 }}
-                className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
+                className="relative"
               >
                 <Image
                   src={me.avatar}
                   alt="avatar"
                   width={48}
                   height={48}
-                  className="size-9 rounded"
+                  className="size-8"
                 />
-              </div>
+              </Button>
             </>
           ) : (
             <Button
@@ -221,6 +224,7 @@ const Header = () => {
         </div>
       </div>
     </header>
+    // </WalletContextProvider>
   );
 };
 
