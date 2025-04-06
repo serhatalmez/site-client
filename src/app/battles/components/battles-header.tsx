@@ -84,24 +84,6 @@ const BattlesHeader = ({
           </span>
         </div>
         <div className="ml-auto flex gap-2 md:hidden">
-          <Select
-            value={currentSort}
-            onValueChange={(value) => setCurrentSort(value as SortOption)}
-          >
-            <SelectTrigger
-              size="sm-icon"
-              variant="secondary"
-              icon={<SortIcon className="size-5" />}
-            />
-            <SelectContent>
-              {Object.entries(SORT_OPTIONS).map(([key, { name }]) => (
-                <SelectItem key={key} value={key}>
-                  {name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
           <Button
             variant="secondary"
             size="sm-icon"
