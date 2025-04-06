@@ -182,7 +182,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       ) : (
         <LoadingWrapper loading={loadingHistory}>
           {sortedHistoryBattles && sortedHistoryBattles.length > 0 ? (
-            <BattlesList battles={sortedHistoryBattles} />
+            <BattlesList battles={sortedHistoryBattles} isHistory={true} />
           ) : (
             <div className="flex h-40 w-full items-center justify-center rounded bg-dark-secondary">
               <div className="text-center text-gray-400">

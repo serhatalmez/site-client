@@ -8,6 +8,7 @@ import { Cases } from "@/app/battles/[id]/components/cases";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import {
   BattleModeColors,
   BattleModeIcons,
@@ -47,20 +48,20 @@ const BattleUser = memo(
                 `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="size-10 rounded-md border border-[#313643]"
+              className="size-10 rounded-md border border-light-4"
               width={40}
               height={40}
               style={{ objectFit: "cover" }}
             />
           </div>
         ) : (
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-[#13141B]">
-            <span className="text-base font-semibold text-[#313643]">?</span>
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-dark-4">
+            <span className="text-base font-semibold text-light-4">?</span>
           </div>
         )}
 
         {shouldShowVs && (
-          <span className="text-xs font-semibold text-[#707689]">VS</span>
+          <span className="text-xs font-semibold text-light-2">VS</span>
         )}
       </>
     );
@@ -115,12 +116,12 @@ const BattleUsers = memo(
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isPrivate && (
               <div className="flex size-7 items-center justify-center rounded-full bg-[#46242B]">
-                <Icons.TierLocked className="size-3.5 text-[#FF7676]" />
+                <Icons.TierLocked className="size-3.5 text-red-1" />
               </div>
             )}
             {battle.isCrazy && (
               <div className="flex size-7 items-center justify-center rounded-full bg-[#38325A]">
-                <Icons.BattleCursed className="size-3.5 text-[#9C7BFF]" />
+                <Icons.BattleCursed className="size-3.5 text-purple-2" />
               </div>
             )}
             {battle.mode === EBattleMode.TERMINAL && (
@@ -130,7 +131,7 @@ const BattleUsers = memo(
             )}
             {battle.mode === EBattleMode.JACKPOT && (
               <div className="flex size-7 items-center justify-center rounded-full bg-[#25392E]">
-                <Icons.clover className="size-3.5 text-[#58F67B]" />
+                <Icons.clover className="size-3.5 text-green-1" />
               </div>
             )}
 
@@ -164,7 +165,7 @@ BattleUsers.displayName = "BattleUsers";
 const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:gap-2">
-      <Label className="text-sm font-normal text-[#707689]">Battle Cost</Label>
+      <Label className="text-sm font-normal text-light-2">Battle Cost</Label>
       <div className="flex items-center gap-1.5 md:gap-2">
         <Icons.Coin className="size-4" />
         <span className="text-base font-bold text-white">
@@ -213,9 +214,15 @@ const GradientColorsForBattleMode = {
   CURSED: ["#261930", "#191B22"],
   TERMINAL: ["#2E1919", "#191B22"],
 };
-
-const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
+const BattleTile = ({
+  battle,
+  isHistory,
+}: {
+  battle: ICaseBattle;
+  isHistory?: boolean;
+}) => {
   const users = battle.users?.flat() ?? [];
+  const { me } = useAppStore();
 
   const newSlots = useMemo(() => {
     switch (battle.playerMode) {
@@ -245,36 +252,68 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
     battle.mode as keyof typeof GradientColorsForBattleMode
   ] || ["#2B2822", "#191B22"];
 
-  return (
-    <div
-      className={cn(
-        "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
-        "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
-        "border-l-2",
-      )}
-      style={{
+  const tileStyle = isHistory
+    ? {
+        background: "#191B22",
+        boxShadow: "inset 0px 0px 0px 1px #202430",
+      }
+    : {
         background: `linear-gradient(90deg, ${gradientStart} 0%, ${gradientEnd} 19.88%)`,
         boxShadow: "inset 0px 0px 0px 1px #202430",
         borderLeftColor: borderColor,
-      }}
-    >
-      <div className="w-full shrink-0 md:w-72">
-        <BattleUsers battle={battle} users={users} newSlots={newSlots} />
-      </div>
-      <div className="w-full md:w-0 md:flex-1">
-        <Cases
-          cases={battle.cases}
-          selector
-          currentRound={currentRound}
-          battle={battle}
-        />
-      </div>
+      };
 
-      <div className="w-full shrink-0 md:w-56">
-        <BattleInfo battle={battle} />
+  const isWinner = useMemo(() => {
+    if (!battle.winners || !me) return false;
+    return battle?.winners?.winningTeamUsers?.includes(me.id || "");
+  }, [battle.winners, me]);
+
+  return (
+    <div className="flex flex-row gap-2">
+      {isHistory && (
+        <div
+          className={cn(
+            "flex items-center justify-center w-8 md:h-32 h-full rounded-lg",
+            isWinner
+              ? "bg-green-4 border border-green-3"
+              : "bg-red-4 border border-red-3",
+          )}
+        >
+          <div className="flex items-center justify-center">
+            {isWinner ? (
+              <Icons.WinB className="size-4 text-green-400" />
+            ) : (
+              <Icons.Loss className="size-4 text-red-400" />
+            )}
+          </div>
+        </div>
+      )}
+
+      <div
+        className={cn(
+          "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
+          "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
+          isHistory ? "" : "border-l-2",
+        )}
+        style={tileStyle}
+      >
+        <div className="w-full shrink-0 md:w-72">
+          <BattleUsers battle={battle} users={users} newSlots={newSlots} />
+        </div>
+        <div className="w-full md:w-0 md:flex-1">
+          <Cases
+            cases={battle.cases}
+            selector
+            currentRound={currentRound}
+            battle={battle}
+          />
+        </div>
+
+        <div className="w-full shrink-0 md:w-56">
+          <BattleInfo battle={battle} />
+        </div>
       </div>
     </div>
   );
 };
-
 export default memo(BattleTile);

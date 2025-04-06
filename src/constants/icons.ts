@@ -50,6 +50,7 @@ import link from "../assets/icons/link_white.svg";
 import lock from "../assets/icons/lock.svg";
 import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
+import loss from "../assets/icons/loss.svg";
 import low_risk from "../assets/icons/low_risk.svg";
 import medium_risk from "../assets/icons/medium_risk.svg";
 import mines from "../assets/icons/mines.svg";
@@ -102,8 +103,11 @@ import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
+import winB from "../assets/icons/win_b.svg";
 import withdraw from "../assets/icons/withdraw.svg";
 const Icons = {
+  WinB: winB,
+  Loss: loss,
   clover: clover,
   Rounds: rounds,
   SteamNew: steam_new,

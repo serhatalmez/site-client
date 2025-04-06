@@ -6,6 +6,29 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        "dark-1": "#202430",
+        "dark-2": "#181A22",
+        "dark-3": "#15171E",
+        "dark-4": "#13141B",
+        background: "#0E0E11",
+        "light-1": "#FFFFFF",
+        "light-2": "#707689",
+        "light-3": "#5A6071",
+        "light-4": "#313643",
+        "yellow-1": "#FDD869",
+        "yellow-2": "#FFC91A",
+        "yellow-3": "#E4A50C",
+        "yellow-4": "#4A3D13",
+        "green-1": "#58F67B",
+        "green-2": "#71E42A",
+        "green-3": "#51D600",
+        "green-4": "#21482C",
+        "red-1": "#FF7676",
+        "red-2": "#FF4D4D",
+        "red-3": "#B14141",
+        "red-4": "#4A1E20",
+        "purple-1": "#6B39FF",
+        "purple-2": "#9C7BFF",
         "gold-main": "#FFC91A",
         "gold-light": "#FFD94A",
         "gold-light-1": "#F5BE39",
@@ -21,7 +44,7 @@ module.exports = {
         "gray-main": "#111218",
         "gray-secondary": "#202430",
         "gray-dark": "#0F1015",
-        "gray-dark-1": '#1B1D23',
+        "gray-dark-1": "#1B1D23",
         "gray-lighter": "#1C1D27",
         "gray-b": "#1D1E25",
         "light-b": "#191B24",
@@ -130,7 +153,7 @@ module.exports = {
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
         "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
-        "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)"
+        "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)",
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
@@ -169,10 +192,14 @@ module.exports = {
           "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
         "qr-secret":
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
-        "rewards-banner": "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
-        "affiliates-banner": "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
-        "landing-banner": "radial-gradient(93.42% 330.18% at 6.59% -35.69%, #606D94 0%, #1E222E 38%)",
-        "affiliates-icon": "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
+        "rewards-banner":
+          "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
+        "affiliates-banner":
+          "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
+        "landing-banner":
+          "radial-gradient(93.42% 330.18% at 6.59% -35.69%, #606D94 0%, #1E222E 38%)",
+        "affiliates-icon":
+          "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
       },
       animation: {
         stripes: "stripes 1s linear infinite",
@@ -258,8 +285,8 @@ module.exports = {
         "bebas-neue": "var(--font-bebas-neue)",
       },
       screens: {
-        "xs": "430px"
-      }
+        xs: "430px",
+      },
     },
   },
   plugins: [

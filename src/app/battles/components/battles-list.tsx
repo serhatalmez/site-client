@@ -8,9 +8,10 @@ import BattleTile from "./battle-tile";
 
 interface BattlesListProps {
   battles: ICaseBattle[];
+  isHistory?: boolean;
 }
 
-export function BattlesList({ battles }: BattlesListProps) {
+export function BattlesList({ battles, isHistory }: BattlesListProps) {
   return (
     <AnimatePresence mode="popLayout">
       <motion.div
@@ -32,7 +33,7 @@ export function BattlesList({ battles }: BattlesListProps) {
             layout
             layoutId={`battle-${battle.id}-${index}`}
           >
-            <BattleTile battle={battle} />
+            <BattleTile battle={battle} isHistory={isHistory} />
           </motion.div>
         ))}
       </motion.div>
