@@ -54,7 +54,7 @@ const BattlesHeader = ({
   };
 
   return (
-    <div className="flex size-full justify-between rounded  p-4 max-md:flex-col max-md:gap-3 md:items-center">
+    <div className="flex size-full justify-between rounded max-md:flex-col max-md:gap-3 md:items-center">
       <div className="left relative z-10 flex items-center gap-4">
         {me && (
           <Tabs

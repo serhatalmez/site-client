@@ -52,7 +52,7 @@ const InfoCardModal = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title={gameInfo?.title}
-      titleIcon={<Icons.Info />}
+      // titleIcon={<Icons.Info />}
       className={twMerge("md:max-w-[550px]", gameInfo?.className)}
     >
       {gameInfo && (

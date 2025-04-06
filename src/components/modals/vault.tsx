@@ -149,7 +149,7 @@ const Vault = () => {
         className="!min-h-0 overflow-hidden md:!w-[25rem]"
         isOpen={isOpen}
         onClose={closeModal}
-        titleIcon={<Icons.Vault />}
+        // titleIcon={<Icons.Vault />}
         title="My Vault"
         layoutClassName="md:!pt-24 block absolute"
       >

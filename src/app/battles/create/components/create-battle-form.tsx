@@ -195,8 +195,9 @@ export function CreateBattleForm() {
         <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
           <div
             className={twMerge(
-              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full items-center  cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isPrivate && "bg-[#29181D] border-[#5D292B]",
+              !isPrivate && "hover:bg-[#202430] hover:border-[#202430]",
             )}
             onClick={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
           >
@@ -225,6 +226,7 @@ export function CreateBattleForm() {
             className={twMerge(
               "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isCrazy && "bg-[#232034] border-[#473C68]",
+              !isCrazy && "hover:bg-[#202430] hover:border-[#202430]",
             )}
             onClick={() => useBattlesStore.setState({ isCrazy: !isCrazy })}
           >
@@ -253,8 +255,9 @@ export function CreateBattleForm() {
           <div
             className={twMerge(
               "flex w-full relative h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
-              selectedMode === EBattleMode.TERMINAL &&
-                "bg-[#292418] border-[#614A11]",
+              selectedMode === EBattleMode.TERMINAL
+                ? "bg-[#292418] border-[#614A11]"
+                : "hover:bg-[#202430] hover:border-[#202430]",
               selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
             )}
             onClick={() => {
@@ -313,8 +316,9 @@ export function CreateBattleForm() {
           <div
             className={twMerge(
               "flex w-full relative h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
-              selectedMode === EBattleMode.JACKPOT &&
-                "bg-[#1E302B] border-[#21482C]",
+              selectedMode === EBattleMode.JACKPOT
+                ? "bg-[#1E302B] border-[#21482C]"
+                : "hover:bg-[#202430] hover:border-[#202430]",
               selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
             )}
             onClick={() => {

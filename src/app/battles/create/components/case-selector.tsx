@@ -167,7 +167,8 @@ const CaseSelector = () => {
       isOpen={isOpen}
       onClose={closeModal}
       className="max-w-[1000px] border-[#313643] bg-gray-secondary"
-      title="Select your cases"
+      title="Select cases"
+      titleIcon={<Icons.PlusFilled className="size-5" />}
     >
       <div className="flex w-full flex-col items-center">
         <div className="flex w-full flex-col gap-4">
