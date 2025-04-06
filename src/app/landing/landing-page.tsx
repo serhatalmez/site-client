@@ -19,7 +19,6 @@ import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./components/creator-leaderboard";
-import GameCard from "./components/game-card";
 import GameCardAlternative from "./components/game-card-alternative";
 import WelcomeBanner from "./components/welcome-banner";
 import WelcomeBannerAlternative from "./components/welcome-banner-alternative";
@@ -63,32 +62,28 @@ const annoucementData = [
 
 const gameLinks = [
   {
-    name: "Plinko",
-    img: "plinko.webp",
-    link: "/plinko",
-    tag: "House games",
-    color: "#FF212199",
-  },
-  {
-    name: "Roulette",
-    img: "roulette.webp",
+    name: "Spin",
+    img: "spin-alternative.png",
     link: "/spin",
     tag: "House games",
-    color: "#E521FF99",
+    color: "#FDD869",
+    icon: Icons.Roulette,
   },
   {
     name: "Cases",
-    img: "cases.webp",
+    img: "cases-alternative.webp",
     link: "/cases",
     tag: "House games",
-    color: "#2172FF99",
+    color: "#7EAAE5",
+    icon: Icons.Cases,
   },
   {
     name: "Battles",
-    img: "battles.webp",
+    img: "battles-alternative.webp",
     link: "/battles",
     tag: "House games",
-    color: "#21FF9F99",
+    color: "#FF7676",
+    icon: Icons.Battles,
   },
 ];
 
@@ -194,10 +189,10 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         ) : (
           <Carousel
             opts={{
-              loop: true,
+              // loop: true,
               align: "start",
               containScroll: "trimSnaps",
-              skipSnaps: true,
+              // skipSnaps: true,
             }}
             className="h-max"
           >
@@ -205,9 +200,9 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
               {gameLinks.map((game, index) => (
                 <CarouselItem
                   key={index}
-                  className="h-max basis-1/2 transition-transform duration-300 ease-out xs:basis-1/3 sm:basis-1/4 md:basis-1/5 md:hover:-translate-y-3 lg:basis-1/6"
+                  className="h-max basis-full transition-transform duration-300 ease-out xs:basis-full sm:basis-full md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
                 >
-                  <GameCard game={game} />
+                  <GameCardAlternative game={game} />
                 </CarouselItem>
               ))}
             </CarouselContent>
