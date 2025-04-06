@@ -28,23 +28,23 @@ import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 const aeonik = localFont({
   src: [
     {
-      path: "../assets/fonts/Aeonik-Light.otf",
+      path: "../assets/fonts/Aeonik-Light.woff2",
       weight: "300",
     },
     {
-      path: "../assets/fonts/Aeonik-Regular.otf",
+      path: "../assets/fonts/Aeonik-Regular.woff2",
       weight: "400",
     },
     {
-      path: "../assets/fonts/Aeonik-Medium.otf",
+      path: "../assets/fonts/Aeonik-Medium.woff2",
       weight: "500",
     },
     {
-      path: "../assets/fonts/Aeonik-SemiBold.otf",
+      path: "../assets/fonts/Aeonik-SemiBold.woff2",
       weight: "600",
     },
     {
-      path: "../assets/fonts/Aeonik-Bold.otf",
+      path: "../assets/fonts/Aeonik-Bold.woff2",
       weight: "700",
     },
   ],

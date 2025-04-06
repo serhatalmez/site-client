@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 html {
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 body {
@@ -70,7 +73,6 @@ body {
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
-
 
 @keyframes stripes {
   0% {
