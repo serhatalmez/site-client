@@ -149,10 +149,6 @@ export default function RootLayout({
                   <CrispWithNoSSR />
 
                   <main className="relative flex size-full h-screen flex-col overflow-hidden">
-                    {/* <div className="z-20">
-                      <Header />
-                    </div> */}
-
                     <Suspense
                       fallback={
                         <div className="flex size-full animate-spin items-center justify-center">

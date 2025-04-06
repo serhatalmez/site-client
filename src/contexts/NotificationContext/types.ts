@@ -8,18 +8,6 @@ enum NotificationType {
   ERROR = "error",
 }
 
-interface INotificationButtonProps {
-  setDropdownOpen: Dispatch<SetStateAction<boolean>>;
-  setNotifications: Dispatch<SetStateAction<INotification[]>>;
-  readCount: number;
-}
-
-interface INotificationDropDownProps {
-  notifications: INotification[];
-  dropDownOpen: boolean;
-  setPage: Dispatch<SetStateAction<number>>;
-}
-
 interface INotificationContextProps {
   notifications: INotification[];
   page: number;
@@ -29,10 +17,4 @@ interface INotificationContextProps {
   setTabVisible: Dispatch<SetStateAction<boolean>>;
 }
 
-export {
-  type INotification,
-  type INotificationButtonProps,
-  type INotificationContextProps,
-  type INotificationDropDownProps,
-  NotificationType,
-};
+export { type INotification, type INotificationContextProps, NotificationType };

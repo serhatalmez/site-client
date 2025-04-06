@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
 import Footer from "./footer";
-import { Header } from "./header/header";
+import { Header } from "./header";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();

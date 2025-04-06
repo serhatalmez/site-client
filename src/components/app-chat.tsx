@@ -111,8 +111,7 @@ export function AppChat() {
 
   const MemoizedChatRain = useMemo(() => <ChatRain />, []);
 
-  const handleChatChange = () => {
-    const state = !tabsState.chat;
+  const handleChatChange = (state: boolean) => {
     setTabsState("chat", state);
   };
 
@@ -127,14 +126,16 @@ export function AppChat() {
       open={tabsState.chat}
       onOpenChange={handleChatChange}
     >
-      <Button
-        variant="secondary"
-        size="sm-icon"
-        onClick={() => handleChatChange()}
-        className="fixed right-[20px] top-[11px] z-[99] flex cursor-pointer items-center justify-center"
-      >
-        <MessageSquareIcon />
-      </Button>
+      {!tabsState.chat && (
+        <Button
+          variant="secondary"
+          size="sm-icon"
+          onClick={() => handleChatChange(true)}
+          className="fixed right-[20px] top-[11px] z-[1000] flex cursor-pointer items-center justify-center"
+        >
+          <MessageSquareIcon />
+        </Button>
+      )}
 
       <Sidebar
         className="overflow-hidden !border-gray-b !shadow-chat"
