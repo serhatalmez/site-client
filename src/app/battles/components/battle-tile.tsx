@@ -115,28 +115,28 @@ const BattleUsers = memo(
 
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isPrivate && (
-              <div className="flex size-7 items-center justify-center rounded-full bg-[#46242B]">
+              <div className="flex size-7 items-center justify-center rounded-full bg-red-4">
                 <Icons.TierLocked className="size-3.5 text-red-1" />
               </div>
             )}
             {battle.isCrazy && (
-              <div className="flex size-7 items-center justify-center rounded-full bg-[#38325A]">
+              <div className="flex size-7 items-center justify-center rounded-full bg-purple-1/20">
                 <Icons.BattleCursed className="size-3.5 text-purple-2" />
               </div>
             )}
             {battle.mode === EBattleMode.TERMINAL && (
-              <div className="flex size-7 items-center justify-center rounded-full bg-[#463D20]">
+              <div className="flex size-7 items-center justify-center rounded-full bg-yellow-4">
                 <Icons.Warning className="size-3.5 text-gold-main" />
               </div>
             )}
             {battle.mode === EBattleMode.JACKPOT && (
-              <div className="flex size-7 items-center justify-center rounded-full bg-[#25392E]">
+              <div className="flex size-7 items-center justify-center rounded-full bg-green-4">
                 <Icons.clover className="size-3.5 text-green-1" />
               </div>
             )}
 
             {battle.isGoldenSpin && (
-              <div className="flex size-7 items-center justify-center rounded-full bg-[#463D20]">
+              <div className="flex size-7 items-center justify-center rounded-full bg-yellow-4">
                 <Icons.Logo className="size-3.5 text-gold-main" />
               </div>
             )}
@@ -269,11 +269,11 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex flex-row gap-2">
+    <div className="flex h-full flex-row gap-2">
       {isHistory && (
         <div
           className={cn(
-            "flex items-center justify-center w-8 md:h-32 h-full rounded-lg",
+            "flex items-center justify-center w-8 rounded-lg",
             isWinner
               ? "bg-green-4 border border-green-3"
               : "bg-red-4 border border-red-3",
