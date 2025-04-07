@@ -70,7 +70,7 @@ const gameLinks = [
     color: "#FF212199",
   },
   {
-    name: "Roulette",
+    name: "Spin",
     img: "roulette.webp",
     link: "/spin",
     tag: "House games",
