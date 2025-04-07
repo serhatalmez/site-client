@@ -15,9 +15,13 @@ const getCases = async () => {
   return (await api.get<APIResponse<ICase[]>>("/cases")).data;
 };
 
-const getActiveBattles = async () => {
+const getActiveBattles = async (sortBy?: string, sortType?: "asc" | "desc") => {
   try {
-    return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles")).data;
+    return (
+      await api.get<APIResponse<ICaseBattle[]>>("/cases/battles", {
+        params: { sortBy, sortType },
+      })
+    ).data;
   } catch {
     return {
       success: false,
@@ -25,14 +29,30 @@ const getActiveBattles = async () => {
     };
   }
 };
-const getMeBattles = async () => {
+const getMeBattles = async (
+  page: number,
+  limit: number,
+  sortBy?: string,
+  sortType?: "asc" | "desc",
+) => {
   try {
-    return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles/me"))
-      .data;
+    return (
+      await api.get<
+        APIResponse<{
+          total: number;
+          battles: ICaseBattle[];
+        }>
+      >("/cases/battles/me", {
+        params: { page, limit, sortBy, sortType },
+      })
+    ).data;
   } catch {
     return {
       success: false,
-      data: [],
+      data: {
+        total: 0,
+        battles: [],
+      },
     };
   }
 };

@@ -14,10 +14,9 @@ import {
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
+import type { SortOption } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-
-type SortOption = keyof typeof SORT_OPTIONS;
 
 enum BattleTab {
   ACTIVE = 0,
