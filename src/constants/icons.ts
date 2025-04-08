@@ -5,6 +5,7 @@ import affiliate_banners from "../assets/icons/affiliate_banners.svg";
 import affiliate_redeem from "../assets/icons/affiliate_redeem_code.svg";
 import affiliate_rewards from "../assets/icons/affiliate_rewards.svg";
 import announcement from "../assets/icons/announcement.svg";
+import arrow from "../assets/icons/arrow.svg";
 import arrow_down from "../assets/icons/arrow_down.svg";
 import arrow_down_circle from "../assets/icons/arrow_down_circle.svg";
 import arrow_up_circle from "../assets/icons/arrow_up_circle.svg";
@@ -33,6 +34,7 @@ import collapse from "../assets/icons/collapse.svg";
 import csgoldVector from "../assets/icons/csgold_vector.svg";
 import deposit from "../assets/icons/deposit.svg";
 import dice from "../assets/icons/dice.svg";
+import diceNoBorder from "../assets/icons/dice_no_border.svg";
 import discord from "../assets/icons/discord.svg";
 import earn_cashout from "../assets/icons/earn_cashout.svg";
 import emoji from "../assets/icons/emoji.svg";
@@ -44,9 +46,10 @@ import handshake from "../assets/icons/handshake.svg";
 import high_risk from "../assets/icons/high_risk.svg";
 import info_filled from "../assets/icons/info_filled.svg";
 import info_toaster from "../assets/icons/info_toaster.svg";
+import item_glow from "../assets/icons/item_glow.svg";
 import leaderboard from "../assets/icons/leaderboard.svg";
 import left_arrow from "../assets/icons/left_arrow.svg";
-import link from "../assets/icons/link_white.svg";
+import link from "../assets/icons/link.svg";
 import lock from "../assets/icons/lock.svg";
 import logo from "../assets/icons/logo.svg";
 import logout from "../assets/icons/logout.svg";
@@ -73,6 +76,7 @@ import rounds from "../assets/icons/rounds.svg";
 import chat_rules from "../assets/icons/rules.svg";
 import santa_hat from "../assets/icons/santa-hat.svg";
 import search from "../assets/icons/search.svg";
+import seperator from "../assets/icons/seperator.svg";
 import share from "../assets/icons/share.svg";
 import share_code from "../assets/icons/share_code.svg";
 import sidebar from "../assets/icons/sidebar.svg";
@@ -100,6 +104,8 @@ import users from "../assets/icons/users.svg";
 import vault from "../assets/icons/vault.svg";
 import verification from "../assets/icons/verification.svg";
 import verify_two_factor from "../assets/icons/verify_two_factor.svg";
+import versus from "../assets/icons/versus.svg";
+import volume from "../assets/icons/volume.svg";
 import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
@@ -213,6 +219,12 @@ const Icons = {
   Sparkle: sparkle,
   StarFolder: star_folder,
   ClockStopwatch: clock_stopwatch,
+  Arrow: arrow,
+  DiceNoBorder: diceNoBorder,
+  Versus: versus,
+  Seperator: seperator,
+  Volume: volume,
+  ItemGlow: item_glow,
 };
 
 export { Icons };

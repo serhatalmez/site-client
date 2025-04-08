@@ -117,6 +117,13 @@ const BattleModeIcons = {
   [EBattleMode.JACKPOT]: Icons.clover,
 };
 
+// const BattleModeColors = {
+//   [EBattleMode.NORMAL]: "bg-[#463D20] text-gold-main",
+//   [EBattleMode.CURSED]: "bg-[#38325A] text-purple-2",
+//   [EBattleMode.GROUP]: "bg-[#25392E] text-green-1",
+//   [EBattleMode.TERMINAL]: "bg-yellow-3 text-yellow-1",
+// };
+
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   LATEST: {
     name: "Latest",

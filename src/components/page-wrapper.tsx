@@ -23,7 +23,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   return (
     <div
       ref={containerRef}
-      className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden"
+      className="relative flex flex-col h-screen overflow-x-hidden hide-scrollbar "
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
         <KYCInfo />
@@ -36,13 +36,13 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         exit={{ opacity: 0 }}
         key={pathname}
       > */}
-      <div className="app-h relative flex flex-col items-center py-4 transition-all lg:py-8">
+      <div className="relative flex flex-col items-center py-4 transition-all lg:py-8">
         {children}
       </div>
       {/* </motion.div> */}
       <Footer />
       {/* {settings.eventMode === "xmas" && (
-        <div className="pointer-events-none fixed inset-0 -z-50 opacity-30">
+        <div className="fixed inset-0 pointer-events-none -z-50 opacity-30">
           <Snowfall
             style={{ background: "transparent" }}
             snowflakeCount={150}
