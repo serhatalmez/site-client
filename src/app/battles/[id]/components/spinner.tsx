@@ -10,7 +10,10 @@ import React, {
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { Icons } from "@/constants/icons";
+// import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
+import { EBattleMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICase,
@@ -21,7 +24,6 @@ import { SOUND_KEYS } from "@/features/sound/type";
 import { cn } from "@/lib/utils";
 
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
-import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
 import { SpinnerItem } from "./spinner-item";
 
@@ -218,47 +220,54 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Animation update handler
   const handleUpdate = useCallback(
     (newTile: number) => {
-      if (newTile === 0) return;
+      // if (newTile % 2 === 1) return;
 
       // Make this choose middle item
       const activeTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - (1 + useVertical)}`,
-      );
-      const leavingTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - (2 + useVertical)}`,
+        `spinner-item-${seat}-${newTile - 1}`,
       );
 
       const activeTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - (1 + useVertical)}-image`,
+        `spinner-item-${seat}-${newTile - 1}-image`,
       );
 
-      const leavingTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - (2 + useVertical)}-image`,
+      const deactivateTile = document.getElementById(
+        `spinner-item-${seat}-${newTile - 2}`,
       );
+
+      const deactivateTileImage = document.getElementById(
+        `spinner-item-${seat}-${newTile - 2}-image`,
+      );
+
+      const computedStyle = window.getComputedStyle(spinnerRef.current!);
+      const computedStyleArray = computedStyle.transform.split(",");
+      const translateY = parseFloat(computedStyleArray[5]);
+      console.log(translateY / 162);
+
+      // console.log(spinnerRef)
+
+ 
 
       if (newTile >= 3) {
         if (
           activeTile &&
           activeTile.style &&
-          leavingTile &&
-          leavingTile.style &&
+
           newTile < 42 + useVertical
         ) {
           throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
 
           activeTile.style.opacity = "1";
-          leavingTile.style.opacity = "0.5";
         }
 
         if (
           activeTileImage &&
           activeTileImage.style &&
-          leavingTileImage &&
-          leavingTileImage.style &&
           newTile < 42 + useVertical
         ) {
           activeTileImage.style.transform = "scale(1.25)";
-          leavingTileImage.style.transform = "scale(1)";
+          deactivateTile?.style.setProperty("opacity", "0.5");
+          deactivateTileImage?.style.setProperty("transform", "scale(1)");
         }
       }
     },
@@ -445,6 +454,12 @@ const Spinner: React.FC<SpinnerProps> = ({
       )}
       ref={spinnerHolderRef}
     >
+      {seat !== 0 &&
+        (battle?.mode === EBattleMode.GROUP ? (
+          <Icons.Seperator className="absolute -left-3.5 h-full w-7" />
+        ) : (
+          <Icons.Versus className={cn("absolute -left-3.5 h-full w-7")} />
+        ))}
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",
@@ -499,13 +514,13 @@ const Spinner: React.FC<SpinnerProps> = ({
         />
       )}
 
-      {!isSolo && (
+      {/* {!isSolo && (
         <GameEndState
           isEnded={isEnded}
           user={user}
           amountWon={wonAmountPerPlayer}
         />
-      )}
+      )} */}
     </div>
   );
 };

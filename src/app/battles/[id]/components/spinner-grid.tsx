@@ -19,6 +19,8 @@ import type {
   ICaseSkin,
 } from "@/features/battles/types";
 
+import { GameOverlay } from "./game-overlay";
+
 interface SpinnerGridProps {
   battle: ICaseBattle;
   users: IBattleUser[];
@@ -69,7 +71,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="relative flex size-full items-center justify-center overflow-hidden md:h-[30rem] md:flex-row">
+    <div className="relative flex max-h-[343px] w-full items-center justify-center overflow-hidden rounded-lg border border-light-4  bg-gradient-to-b from-dark-main via-gray-secondary-100 to-dark-main md:h-[30rem] md:flex-row">
       {isEnded && (
         <motion.div
           className="absolute bottom-0 z-10 w-48 pb-4 md:pb-8"
@@ -88,13 +90,14 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
           battle={battle}
           user={user}
+          drops={drops[user.seat]}
           seat={i}
           type="BATTLE"
-          drops={drops[user.seat]}
           isVertical={true}
           className={getSpinnerClass()}
         />
       ))}
+      <GameOverlay battle={battle} />
     </div>
   );
 };
