@@ -107,17 +107,18 @@ const BorderGradient: React.FC<{ mode: string }> = ({ mode }) => {
         gradientBorderColor,
       )}
     >
+
+      <Icons.Arrow className="absolute -left-[14px] z-50 h-auto w-12 text-gray-main" />
+      <Icons.Arrow className="absolute -right-[14px] z-50 h-auto w-12 rotate-180 text-gray-main" />
       <Icons.Arrow
         className={cn(
-          "absolute -left-[13px] z-20 h-auto w-9 text-green-2",
+          "absolute -left-[13px] z-50 h-auto w-9 text-green-2",
           selectorColor,
         )}
       />
-      <Icons.Arrow className="absolute -left-[14px] z-10 h-auto w-12 text-gray-main" />
-      <Icons.Arrow className="absolute -right-[14px] z-10 h-auto w-12 rotate-180 text-gray-main" />
       <Icons.Arrow
         className={cn(
-          "absolute -right-[13px] z-20 h-auto w-9 rotate-180 text-green-2",
+          "absolute -right-[13px] z-50 h-auto w-9 rotate-180 text-green-2",
           selectorColor,
         )}
       />

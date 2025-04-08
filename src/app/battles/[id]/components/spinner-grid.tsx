@@ -56,23 +56,23 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
     return twMerge(baseClass, slotClass, isEnded && "pointer-events-none z-10");
   };
 
-  const createSameBattle = () => {
-    if (!battle) return;
+  // const createSameBattle = () => {
+  //   if (!battle) return;
 
-    useBattlesStore.setState({
-      selectedCases: battle.cases || [],
-      selectedVersus: battle.playerMode,
-      selectedMode: battle.mode as EBattleMode,
-      isGoldenSpin: battle.isGoldenSpin,
-      isFastSpin: battle.isFastSpin,
-    });
+  //   useBattlesStore.setState({
+  //     selectedCases: battle.cases || [],
+  //     selectedVersus: battle.playerMode,
+  //     selectedMode: battle.mode as EBattleMode,
+  //     isGoldenSpin: battle.isGoldenSpin,
+  //     isFastSpin: battle.isFastSpin,
+  //   });
 
-    router.push(`/battles/create`);
-  };
+  //   router.push(`/battles/create`);
+  // };
 
   return (
     <div className="relative flex max-h-[343px] w-full items-center justify-center overflow-hidden rounded-lg border border-light-4  bg-gradient-to-b from-dark-main via-gray-secondary-100 to-dark-main md:h-[30rem] md:flex-row">
-      {isEnded && (
+      {/* {isEnded && (
         <motion.div
           className="absolute bottom-0 z-10 w-48 pb-4 md:pb-8"
           initial={{ opacity: 0, y: 20 }}
@@ -83,7 +83,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
             Recreate Battle
           </Button>
         </motion.div>
-      )}
+      )} */}
 
       {users.map((user, i) => (
         <Spinner
