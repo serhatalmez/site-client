@@ -115,27 +115,20 @@ export const ItemName: React.FC<ItemNameProps> = ({
       className={twMerge(
         "flex space-y-1 items-center",
         breakLine ? "flex-col" : "flex-row",
-        spinItem && "flex-col-reverse justify-center",
+        spinItem && "flex-col justify-center",
         className,
       )}
     >
       {displayWearContainer && components.wear && (
-        <span className="max-w-48 truncate text-xs leading-none">
+        <span className="text-xs leading-none truncate max-w-48">
           {components.wear && (
-            <span
-              className={twMerge(
-                "font-medium opacity-80 text-white",
-                spinItem && "text-white",
-              )}
-            >
+            <span className={twMerge("font-medium text-white/50")}>
               {"["}
               {displayWear}
               {"]"}{" "}
             </span>
           )}
-          <span
-            className={twMerge("text-foreground", spinItem && "text-white")}
-          >
+          <span className={twMerge("text-foreground")}>
             {components.weaponName}
           </span>
         </span>
@@ -150,7 +143,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       >
         <span
           className={twMerge(
-            " text-balance max-md:max-w-16 font-medium  text-center text-white max-w-48 max-md:text-xs ",
+            " text-balance max-md:max-w-16 font-bold text-sm text-center text-white max-w-48 max-md:text-xs ",
           )}
         >
           {components.skinName}
