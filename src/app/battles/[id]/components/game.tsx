@@ -3,14 +3,15 @@
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { BattleSlots } from "@/features/battles/constants";
+import { Icons } from "@/constants/icons";
+import { BattleSlots, EBattleMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 
-import { GameOverlay } from "./game-overlay";
 import { SpinnerGrid } from "./spinner-grid";
 
 type GameProps = {
@@ -41,40 +42,87 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
   return (
     <div
       className={twMerge(
-        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded bg-dark-secondary`,
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded-2xl p-2`,
       )}
     >
       {/* {tieBreaker && (
         <TieBreaker scope={scope} tieBreakerX={0} users={tieBreakerUsers} />
       )} */}
+      <BorderGradient mode={battle.mode} />
 
       <div
         className={
-          "relative flex w-full flex-wrap items-center justify-center rounded-md"
+          "relative flex w-full flex-wrap items-center justify-center rounded-lg"
         }
       >
-        {battle.state !== "FINISHED" && battle.state !== "PREPARING" && (
+        {/* {battle.state !== "FINISHED" && battle.state !== "PREPARING" && (
           <div className="absolute flex w-[105%] justify-between overflow-visible">
             <div
-              className="size-4 rounded-md bg-white drop-shadow-lg"
+              className="bg-white rounded-md size-4 drop-shadow-lg"
               style={{
                 clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                 transform: "rotate(90deg)",
               }}
             ></div>
             <div
-              className="size-4 rounded-md bg-white drop-shadow-lg"
+              className="bg-white rounded-md size-4 drop-shadow-lg"
               style={{
                 clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
                 transform: "rotate(270deg)",
               }}
             ></div>
           </div>
-        )}
+        )} */}
         <SpinnerGrid battle={battle} users={usersWithSlots} drops={drops} />
       </div>
+    </div>
+  );
+};
 
-      <GameOverlay battle={battle} />
+const BorderGradient: React.FC<{ mode: string }> = ({ mode }) => {
+  const gradientBorderColor = useMemo(() => {
+    switch (mode) {
+      case EBattleMode.GROUP:
+        return "bg-battle-border-green";
+      default:
+        return "bg-battle-border-yellow";
+    }
+  }, [mode]);
+
+  const selectorColor = useMemo(() => {
+    switch (mode) {
+      case EBattleMode.GROUP:
+        return "text-green-2";
+      case EBattleMode.TERMINAL:
+        return "text-red-1";
+      default:
+        return "text-yellow-3";
+    }
+  }, [mode]);
+
+  return (
+    <div
+      className={cn(
+        "absolute flex size-full items-center rounded-2xl p-[2px]",
+        gradientBorderColor,
+      )}
+    >
+      <Icons.Arrow
+        className={cn(
+          "absolute -left-[13px] z-20 h-auto w-9 text-green-2",
+          selectorColor,
+        )}
+      />
+      <Icons.Arrow className="absolute -left-[14px] z-10 h-auto w-12 text-gray-main" />
+      <Icons.Arrow className="absolute -right-[14px] z-10 h-auto w-12 rotate-180 text-gray-main" />
+      <Icons.Arrow
+        className={cn(
+          "absolute -right-[13px] z-20 h-auto w-9 rotate-180 text-green-2",
+          selectorColor,
+        )}
+      />
+
+      <div className="size-full rounded-2xl bg-gray-main"></div>
     </div>
   );
 };
