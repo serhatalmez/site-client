@@ -60,7 +60,7 @@ const Drops: React.FC<DropsProps> = ({
   return (
     <div className={twMerge(hasLost && "opacity-50", className)}>
       {/* User Avatar Header */}
-      <div className="flex w-full items-center rounded-t bg-dark-secondary p-3">
+      <div className="flex w-full items-center rounded-t bg-dark-1 p-3">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           totalWon={totalWinnings}
