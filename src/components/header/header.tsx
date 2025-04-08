@@ -89,7 +89,7 @@ const Header = () => {
         window.gtag("config", {
           user_id: getMeUID,
         });
-      } catch (error) {}
+      } catch (error) { }
     }
   }, [getMeQuery]);
 
@@ -184,7 +184,7 @@ const Header = () => {
                 }}
                 unoptimized
                 className={`relative size-8 cursor-pointer rounded 
-                border border-gold-main object-cover opacity-0 xl:pointer-events-none 
+                border border-gold-main object-cover opacity-0  
                 xl:size-9 xl:opacity-100`}
               />
 
