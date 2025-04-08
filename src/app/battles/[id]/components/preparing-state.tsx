@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
-import { CheckCircle } from "lucide-react";
-import { twMerge } from "tailwind-merge";
+import { Loader2 } from "lucide-react";
+import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
@@ -35,20 +35,43 @@ const PreparingState: React.FC<PreparingStateProps> = ({
 
   return (
     <div className="absolute z-20 flex items-center justify-center">
-      <div
+      {/* <div
         className={twMerge(
           "absolute size-32 rounded-full blur-2xl max-md:size-18",
           user.displayName ? "bg-green-500/30" : "bg-gold-main/30",
         )}
-      />
+      /> */}
 
       {user?.displayName ? (
-        <div className="flex items-center gap-2 text-green-500">
-          <p className="text-lg max-md:text-xs">Ready</p>
-          <CheckCircle className="size-4" />
+        <div className="flex flex-col items-center gap-6 ">
+          <Image
+            src={
+              user.avatar
+                ? user.avatar
+                : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+            }
+            alt="user avatar"
+            width={72}
+            height={72}
+            className="border rounded-2xl border-green-1 shadow-green-glow"
+          />
+
+          <span className="text-base font-bold text-white">
+            {user.displayName}
+          </span>
+          <span className="flex items-center gap-2 text-sm font-medium text-green-1 max-md:text-xs">
+            <Icons.Checkbox className="size-4" /> Ready
+          </span>
+          {isSelf && user.avatar && (
+            <Button variant="ghost" className="absolute -bottom-16">
+              Cancel Battle
+            </Button>
+          )}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-4 max-md:gap-1">
+        <div className="flex flex-col items-center justify-center gap-6 max-md:gap-1">
+          <Loader2 className="size-[72px] animate-spin text-gold-main" />
+          <span className="text-light-2">Awaiting player</span>
           <Button
             onClick={() => {
               if (!id) return;
@@ -67,8 +90,8 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           </Button>
 
           {isSelf && (
-            <span className="flex items-center justify-center gap-2 text-lg text-white max-md:gap-1 max-md:text-xs">
-              <Icons.Coin className="size-5 max-md:size-3" />
+            <span className="flex items-center justify-center gap-2 text-base font-bold text-white max-md:gap-1 max-md:text-xs">
+              <Icons.Coin className=" size-4 max-md:size-3" />
               <span>{commafy(joinPrice)}</span>
             </span>
           )}
