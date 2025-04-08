@@ -24,7 +24,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
   };
 
   return (
-    <div className="flex size-full items-center gap-4 px-1 text-white">
+    <div className="flex items-center gap-4 px-1 text-white size-full">
       <div
         className={twMerge(
           "flex items-center gap-2 relative justify-end w-full h-full",
@@ -40,29 +40,18 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                   : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="size-8 rounded"
+              className="rounded size-8"
               width={128}
               height={128}
             />
           ) : (
-            <div className="relative flex size-10 items-center justify-center overflow-hidden rounded border border-gray-b">
+            <div className="relative flex items-center justify-center overflow-hidden border rounded size-10 border-gray-b">
               <Loader2 className="size-4 animate-spin text-foreground" />
             </div>
           )}
         </div>
-        <div className="relative flex size-full items-center justify-between">
-          <div className="flex h-10 items-center justify-start gap-2">
-            <span
-              className={twMerge(
-                "truncate max-w-[100px]",
-                user?.displayName ? "text-white" : "text-foreground",
-              )}
-            >
-              {user?.isBot
-                ? botToName(seat)
-                : user?.displayName || "Waiting for player..."}
-            </span>
-
+        <div className="relative flex items-center justify-between size-full">
+          <div className="flex items-center justify-start h-10 gap-2">
             {user?.displayName && (
               <LevelArea
                 level={XpToLevel(user?.xp || 0)}
@@ -72,17 +61,27 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                 size="sm"
               />
             )}
+            <span
+              className={twMerge(
+                "truncate max-w-[100px] font-medium text-sm",
+                user?.displayName ? "text-white" : "text-foreground",
+              )}
+            >
+              {user?.isBot
+                ? botToName(seat)
+                : user?.displayName || "Waiting for player..."}
+            </span>
           </div>
 
           {user?.displayName && (
             <div
               className={twMerge(
-                "flex items-center gap-1.5",
+                "flex items-center gap-1.5 bg-white/20 py-1 px-2 rounded",
                 reverse ? "md:justify-end" : "justify-start",
               )}
             >
-              <Icons.Coin className="size-5" />
-              <div className="text-lg">
+              <Icons.Coin className="size-4" />
+              <div className="text-sm font-bold">
                 <AnimatedNumber value={totalWon} />
               </div>
             </div>
