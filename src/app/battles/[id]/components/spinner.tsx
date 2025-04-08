@@ -10,6 +10,7 @@ import React, {
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import type {
   IBattleUser,
@@ -76,14 +77,15 @@ const Spinner: React.FC<SpinnerProps> = ({
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
 
-  const { playSound, me, serverInfo, isMobile } = useAppStore(
+  const { playSound, me, serverInfo } = useAppStore(
     useShallow((state) => ({
       playSound: state.playSound,
       me: state.me,
       serverInfo: state.serverInfo,
-      isMobile: state.isMobile,
     })),
   );
+
+  const { isMobile } = useDeviceSize();
 
   const state = battle?.state || "PREPARING";
 

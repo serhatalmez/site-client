@@ -25,8 +25,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       isSiteLoading: true,
       volume: 0.5,
       fontFamily: montserrat.style.fontFamily,
-      isTablet: false,
-      isMobile: false,
       isTwoFactorEnabled: false,
       serverInfo: null,
       houseEdge: {

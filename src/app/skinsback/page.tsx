@@ -1,16 +1,11 @@
 "use client";
 
-import { useShallow } from "zustand/react/shallow";
-
 import { Cart } from "@/app/skinsback/components/cart";
 import { Market } from "@/app/skinsback/components/market";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 const Skinsback = () => {
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({ isTablet: state.isTablet })),
-  );
-
+  const { isTablet } = useDeviceSize();
   return (
     <div className="main-padding flex">
       <Market />

@@ -8,15 +8,18 @@ import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
-import { AppChat } from "@/components/app-chat";
-import { AppSidebar } from "@/components/app-sidebar";
 import { BlockedPage } from "@/components/blocked";
-import { Header } from "@/components/header/header";
+import { AppChat } from "@/components/chat/app-chat";
 import { MaintenancePage } from "@/components/maintenance";
+import { Cashier } from "@/components/modals/cashier";
 import { ChatTipModal } from "@/components/modals/chat-tip";
+import { Crypto } from "@/components/modals/crypto";
+import { KYC } from "@/components/modals/kyc";
+import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
 import RainTip from "@/components/modals/rain-tip";
 import { Vault } from "@/components/modals/vault";
+import { AppSidebar } from "@/components/navbar/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
@@ -140,9 +143,15 @@ export default function RootLayout({
                 className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
                 data-mode="dark"
               >
+                <KYCInfo />
+
                 <BlockedPage />
                 <SiteLoader />
                 <MaintenancePage />
+                <Cashier />
+                <Crypto />
+                <KYC />
+
                 <div className="max-w-screen flex">
                   <Vault />
                   <AppSidebar />
@@ -150,10 +159,6 @@ export default function RootLayout({
                   <CrispWithNoSSR />
 
                   <main className="relative flex size-full h-screen flex-col overflow-hidden">
-                    <div className="z-20">
-                      <Header />
-                    </div>
-
                     <Suspense
                       fallback={
                         <div className="flex size-full animate-spin items-center justify-center">

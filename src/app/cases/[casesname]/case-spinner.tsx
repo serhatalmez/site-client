@@ -10,8 +10,6 @@ interface CaseSpinnerProps {
 }
 
 const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
-  // const isTablet = useAppStore(useShallow((state) => state.isTablet));
-
   return (
     <div
       className={twMerge(

@@ -2,11 +2,9 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
 import { Button } from "@/components/ui/button";
-import { useAppStore } from "@/features/app/store";
 import type {
   EBattleMode,
   EBattlePlayerMode,
@@ -31,12 +29,6 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   drops,
 }) => {
   const router = useRouter();
-
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({
-      isTablet: state.isTablet,
-    })),
-  );
 
   const isEnded = battle.state === "FINISHED";
 

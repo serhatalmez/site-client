@@ -16,14 +16,15 @@ import { Icons } from "@/constants/icons";
 import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
 import { getMyAffiliate } from "@/features/affiliates/domain";
 import { useAffiliatesStore } from "@/features/affiliates/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 
 import { TierCard } from "./tier-card";
 
 export const AffiliatesClient: React.FC = () => {
-  const { me, isMobile } = useAppStore(
-    useShallow((state) => ({ me: state.me, isMobile: state.isMobile })),
-  );
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+
+  const { isMobile } = useDeviceSize();
 
   const { data: affiliate, isLoading } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.GET_MY_AFFILIATE],

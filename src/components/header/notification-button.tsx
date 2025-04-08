@@ -14,7 +14,7 @@ export default function NotificationButton({
     <Button
       variant="secondary"
       size="sm-icon"
-      className="relative"
+      className="relative size-8 xl:size-9"
       onClick={async () => {
         setDropdownOpen((prev) => !prev);
 

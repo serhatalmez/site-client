@@ -1,10 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { PlusIcon } from "lucide-react";
+import { MessageSquareIcon, PlusIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -17,18 +17,13 @@ import { getServerInfo } from "@/features/site/domain";
 import { USER_QUERY_KEYS } from "@/features/user/constants";
 import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
-// import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
-import { Cashier } from "../modals/cashier";
-import { KYC } from "../modals/kyc";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
-import { Crypto } from "../modals/crypto";
-// import { WalletContextProvider } from "@/contexts/WalletContext/WalletContext";
 const Header = () => {
   useSocketListeners();
   const router = useRouter();
@@ -36,47 +31,12 @@ const Header = () => {
   const kycModal = useModal(EModalType.KYC_INFO);
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
-  // const { openModal } = useModalStore(useShallow((state) => ({ openModal: state.openModal })));
 
-  const [isCashierModalOpen, setIsCashierModalOpen] = useState(false);
-  const [isKYCModalOpen, setIsKYCModalOpen] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-
-  const [data, setData] = useState({
-    type: "",
-  });
-
-  const { me, tabsState, setTabsState } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      tabsState: state.tabsState,
-      setTabsState: state.setTabsState,
-      isTablet: state.isTablet,
     })),
   );
-
-  useEffect(() => {
-    let lastWidth = window.innerWidth;
-
-    const handleResize = () => {
-      const currentWidth = window.innerWidth;
-
-      if (Math.abs(currentWidth - lastWidth) >= 50) {
-        lastWidth = currentWidth;
-
-        useAppStore.setState({
-          isTablet: currentWidth < 1280,
-          isMobile: currentWidth < 768,
-        });
-      }
-    };
-
-    handleResize();
-
-    window.addEventListener("resize", handleResize);
-
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const getMeQuery = useQuery({
     queryKey: [USER_QUERY_KEYS.GET_ME],
@@ -121,13 +81,17 @@ const Header = () => {
 
   useEffect(() => {
     if (getMeQuery.data) {
-      useAppStore.setState({ me: getMeQuery.data.data });
+      try {
+        const getMe = getMeQuery.data.data;
+        const getMeUID = getMeQuery.data.data.id;
+        useAppStore.setState({ me: getMe });
 
-      window.gtag("config", {
-        user_id: getMeQuery.data.data.id,
-      });
+        window.gtag("config", {
+          user_id: getMeUID,
+        });
+      } catch (error) {}
     }
-  }, [getMeQuery.data]);
+  }, [getMeQuery]);
 
   const navigateTo = (url: string, newTab = true) => {
     if (newTab) {
@@ -146,68 +110,41 @@ const Header = () => {
 
     if (me && me.role === "UNVERIFIED_USER") {
       kycModal.openModal();
-      // setIsKYCModalOpen(true);
-
-      // setIsAuthModalOpen(false);
-      // setIsCashierModalOpen(false);
     } else {
-      // setIsCashierModalOpen(true);
-      // setData({
-      //   type: "DEPOSIT",
-      // });
       cashierModal.openModal({
         type: "DEPOSIT",
       });
-
-      // setIsAuthModalOpen(false);
-      // setIsKYCModalOpen(false);
     }
   }
 
   function handleSignInClick() {
     if (me) return;
     loginModal.openModal();
-
-    setIsAuthModalOpen(!isAuthModalOpen);
-
-    // navigateTo(
-    //   `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-    //   false,
-    // )
   }
-  const handleSidebarChange = () => {
-    const state = !tabsState.sidebar;
-    setTabsState("sidebar", state);
+  const handleNavbarChange = () => {
+    window.toggleAppNavbarState?.();
+  };
+
+  const handleChatBarChange = () => {
+    window.toggleAppChatState?.();
   };
 
   return (
-    // <WalletContextProvider>
-    <div className="sticky top-0  mb-0 flex justify-center  bg-dark-main">
-      {/* <AuthModal isOpen={isAuthModalOpen} setIsOpen={setIsAuthModalOpen} /> */}
-      <Cashier />
-      <Crypto />
-      <KYC />
-      <div className="main-padding flex h-[59px] w-full items-center justify-start">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => handleSidebarChange()}
-          className="z-[10000] ml-[-4px] mr-[-11px] block cursor-pointer transition xl:hidden"
-        >
-          <Icons.Sidebar />
-        </Button>
-
+    <div className="relative top-0 mb-0  flex w-full justify-center  bg-dark-main">
+      <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
-        {/* <Button
-          variant="ghost"
-          size="sm-icon"
-          onClick={() => handleSidebarChange()}
-          className="absolute left-[12px] block xl:hidden z-[99]  cursor-pointer items-center justify-center"
-        >
-          <Icons.Sidebar />
-        </Button> */}
+        <div className="flex items-center">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleNavbarChange}
+            className="relative left-0 ml-[-11px] cursor-pointer transition xl:fixed xl:ml-2 "
+          >
+            <Icons.Sidebar />
+          </Button>
 
-        <HeaderLogo />
+          <HeaderLogo />
+        </div>
 
         {/* Centered Content */}
         <div className="absolute left-1/2 -translate-x-1/2">
@@ -233,54 +170,51 @@ const Header = () => {
         </div>
 
         {/* Right Content */}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flow-row flex gap-2">
           {me ? (
             <>
               <NotificationsContainer />
-              <Button
-                variant={"secondary"}
-                size="sm-icon"
+              <Image
+                src={me.avatar}
+                alt="avatar"
+                width={48}
+                height={48}
                 onClick={() => {
                   router.push("/profile");
                 }}
-                className="relative border border-gold-main"
-              >
-                <Image
-                  src={me.avatar}
-                  alt="avatar"
-                  width={48}
-                  height={48}
-                  className="size-8"
-                />
-              </Button>
+                unoptimized
+                className={`relative size-8 cursor-pointer rounded 
+                border border-gold-main object-cover opacity-0 xl:pointer-events-none 
+                xl:size-9 xl:opacity-100`}
+              />
 
-              {/* <Button
-                onClick={() => {
-                  setTabsState("chat", !tabsState.chat);
-                }}
+              <Button
+                onClick={handleChatBarChange}
                 variant="secondary"
-                className="size-8"
+                className="fixed right-[20px] z-[200] size-8 cursor-pointer items-center justify-center xl:size-9"
               >
                 <MessageSquareIcon />
-              </Button> */}
-              {/* <Button
-                variant={"secondary"}
-                size="sm-icon"
-                // onClick={() => { console.log("collapse chat pressed in non-collapsed state (RIGHT SIDEBAR)"); setIsChatOpen(!isChatOpen) }}
-                className="z-[10000] block cursor-pointer sm:hidden"
-              >
-                <MessageSquareIcon size={48} />
-              </Button> */}
+              </Button>
             </>
           ) : (
-            <Button
-              variant="default"
-              className="px-4"
-              size="sm"
-              onClick={handleSignInClick}
-            >
-              Sign In
-            </Button>
+            <>
+              <Button
+                onClick={handleChatBarChange}
+                variant="secondary"
+                className="right-[20px] z-[200] size-8 cursor-pointer items-center justify-center xl:fixed xl:size-9"
+              >
+                <MessageSquareIcon />
+              </Button>
+
+              <Button
+                variant="default"
+                className="px-4"
+                size="sm"
+                onClick={handleSignInClick}
+              >
+                Sign In
+              </Button>
+            </>
           )}
         </div>
       </div>

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import React, { createElement, useEffect, useRef } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 const CarousalData = [
   {
@@ -28,9 +27,7 @@ const WelcomeBannerAlternative = () => {
   const [mobileActiveElement, setMobileActiveElement] = React.useState(0);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
-  );
+  const { isMobile } = useDeviceSize();
 
   // +1 to the current active element and reset to 0 if it exceeds the length of the array every 5 seconds for mobile
   // and timerWidth (0-100) to show progress of the timer

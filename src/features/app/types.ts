@@ -29,8 +29,6 @@ interface AppStore {
   isSiteLoading: boolean;
   volume: number;
   fontFamily: string;
-  isTablet: boolean;
-  isMobile: boolean;
   tabsState: Record<ClosableTabs, boolean>;
   serverTime: ServerTime;
   onlines: {
