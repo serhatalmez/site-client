@@ -220,7 +220,7 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
-                      onMention={() => {}}
+                      onMention={() => { }}
                     />
                   </motion.div>
                 );

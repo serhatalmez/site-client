@@ -1,7 +1,6 @@
 import seedrandom from "seedrandom";
 
 import type { ICase, ICaseSkin } from "@/features/battles/types";
-import type { SOUND_KEYS } from "@/features/sound/type";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 const CONSTANTS = {
@@ -144,24 +143,6 @@ const generateGoldenItems = ({
     const fallbackIndex = Math.floor(randomNumber * goldenItems.length);
     return goldenItems[fallbackIndex];
   });
-};
-
-/**
- * Creates a debounced version of the sound playing function
- */
-const createDebouncedSound = (
-  playSound: (sound: keyof typeof SOUND_KEYS) => void,
-  delay: number = 60,
-) => {
-  let lastPlayed = 0;
-
-  return (sound: keyof typeof SOUND_KEYS) => {
-    const now = Date.now();
-    if (now - lastPlayed >= delay) {
-      playSound(sound);
-      lastPlayed = now;
-    }
-  };
 };
 
 export {

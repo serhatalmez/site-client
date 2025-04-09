@@ -264,7 +264,7 @@ export function AppSidebar() {
       >
         <SidebarHeader
           className={twMerge(
-            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2.5",
+            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
           )}
         >
           <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
@@ -341,7 +341,6 @@ export function AppSidebar() {
                         isActive={item.url === activeURL}
                         asChild
                         size="lg"
-                        // isGreen={item.green}
                       >
                         <Link
                           href={item.url}

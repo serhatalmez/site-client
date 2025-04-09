@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 
 interface SpinnerGridProps {
   battle: ICaseBattle;
@@ -43,7 +43,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
 
     const slotClass = slotClasses[BattleSlots[versus]];
 
-    return twMerge(baseClass, slotClass, isEnded && "pointer-events-none z-10");
+    return cn(baseClass, slotClass, isEnded && "pointer-events-none z-10");
   };
 
   const createSameBattle = () => {

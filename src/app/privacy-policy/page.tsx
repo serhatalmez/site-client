@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Learn how CSGOLD protects your privacy and secures your data. Our comprehensive privacy policy details data collection, usage, security measures, and your rights as a user.",
   keywords:
-    "CSGOLD privacy policy, user data protection, gaming privacy, secure platform, data security",
+    "CSGOLD privacy policy, user data protection, privacy, secure platform, data security",
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "CSGOLD",
     title: "Privacy Policy | CSGOLD - Your Data Security Matters",
     description:
-      "Read about how CSGOLD protects your privacy and ensures a secure gaming experience. Transparent data practices for our trusted gaming community.",
+      "Read about how CSGOLD protects your privacy and ensures a secure experience. Transparent data practices for our trusted community.",
   },
   robots: {
     index: true,

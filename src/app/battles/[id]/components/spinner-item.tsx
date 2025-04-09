@@ -33,11 +33,16 @@ export const SpinnerItem = ({
   const nodeRef = useRef<HTMLDivElement>(null);
   const isVisible = useIsVisible(nodeRef);
 
+  const wasVisible = useRef(false);
+
   useEffect(() => {
-    if (isVisible) {
+    if (isVisible && !wasVisible.current) {
       onUpdate();
+      wasVisible.current = true;
+    } else if (!isVisible) {
+      wasVisible.current = false;
     }
-  }, [isVisible, onUpdate]);
+  }, [isVisible]);
 
   return (
     <AnimatePresence>

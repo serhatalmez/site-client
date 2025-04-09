@@ -1,4 +1,4 @@
-import { useAffiliatesStore } from "@/features/affiliates/store";
+import type { IAffiliate } from "@/features/affiliates/types";
 
 import { TierCard } from "./tier-card";
 
@@ -69,8 +69,18 @@ const TierList: TierProps[] = [
   },
 ];
 
-const Tiers = () => {
-  const { affiliate } = useAffiliatesStore();
+export default function Tiers({ affiliate }: { affiliate: IAffiliate | null }) {
+  // const { affiliate } = useAffiliatesStore();
+
+  // const [affiliate, setAffiliate] = useState({});
+
+  // const affiliate = {
+  //   level: 1,
+  //   levelName: "Rookie",
+  //   commission: 5,
+  //   wagered: 0,
+  //   minimumReferrals: 10,
+  // }
 
   return (
     <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-3">
@@ -83,7 +93,7 @@ const Tiers = () => {
       ))}
     </div>
   );
-};
+}
 
-export { TierList, Tiers };
+export { TierList };
 export type { TierProps };

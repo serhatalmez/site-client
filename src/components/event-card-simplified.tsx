@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from "react";
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 import { calculateTimeLeft } from "@/utils/time-formatter";
+import { Loader2 } from "lucide-react";
 
 interface EventCardProps {
   title: string;
@@ -38,7 +39,7 @@ const EventCardSimplified = (eventData: EventCardProps) => {
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-between gap-3 overflow-hidden rounded-lg bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
+        "relative w-full h-[78px] flex flex-col justify-between gap-3 overflow-hidden rounded-lg bg-sidebar hover:bg-gray-main p-3 transition-all duration-200",
       )}
       style={{
         border: `1px solid ${color}80`,
@@ -46,7 +47,7 @@ const EventCardSimplified = (eventData: EventCardProps) => {
       onClick={() =>
         router.push(
           route +
-            (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
+          (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
         )
       }
       onMouseEnter={(e) => {
@@ -79,8 +80,13 @@ const EventCardSimplified = (eventData: EventCardProps) => {
       <div>
         <div className="flex flex-col gap-2 truncate text-left">
           <div className="flex items-center gap-2 text-sm font-medium text-white/50">
-            <Icons.Clock className="size-3.5 shrink-0" />
+            {/* <Icons.Clock className="size-3.5 shrink-0" /> */}
 
+            {endDate ? (
+              <Icons.Clock className="size-3.5 shrink-0" />
+            ) : (
+              <Loader2 className="size-3.5 animate-spin" />
+            )}
             <span ref={timeLeftRef}>{"00:00:00:00"}</span>
           </div>
         </div>

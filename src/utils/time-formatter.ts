@@ -3,6 +3,12 @@ export const calculateTimeLeft = (endDate: string) => {
   const now = new Date().getTime();
   const difference = end - now;
 
+  if (isNaN(difference)) {
+    // return small spinner if the date is invalid
+    return null
+  }
+
+
   if (difference <= 0) {
     return "00:00:00:00";
   }

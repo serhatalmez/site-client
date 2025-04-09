@@ -9,7 +9,6 @@ import {
   verifyTwoFactor as verify2FA,
 } from "@/features/user/domain";
 
-import { soundManager } from "../sound/sound-manager";
 import type { AppStore } from "./types";
 
 const montserrat = Montserrat({
@@ -23,7 +22,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
     (set, get) => ({
       me: null,
       isSiteLoading: true,
-      volume: 0.5,
       fontFamily: montserrat.style.fontFamily,
       isTwoFactorEnabled: false,
       serverInfo: null,
@@ -51,15 +49,8 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       },
       setTabsState: (tab, tabsState) =>
         set({ tabsState: { ...get().tabsState, [tab]: tabsState } }),
-      setVolume: (volume: number) => {
-        soundManager.setGlobalVolume(volume);
-        set({ volume });
-      },
       setOnlines: ({ chat }: AppStore["onlines"]) => {
         set({ onlines: { chat } });
-      },
-      playSound: (sound) => {
-        soundManager.play(sound);
       },
       enableTwoFactor: async () => {
         const response = await enable2FA();
@@ -88,14 +79,11 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       name: "app-store",
       storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({
-        volume: state.volume,
         tabsState: state.tabsState,
         isTwoFactorEnabled: state.isTwoFactorEnabled,
       }),
     },
   ),
 );
-
-soundManager.setGlobalVolume(useAppStore.getState().volume);
 
 export { useAppStore };

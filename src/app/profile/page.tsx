@@ -39,25 +39,25 @@ const ProfileTabs = [
 ];
 
 export const metadata: Metadata = {
-  title: "My Gaming Profile | CSGOLD Dashboard",
+  title: "My Profile | CSGOLD Dashboard",
   description:
-    "Access your CSGOLD gaming profile. View your stats, manage your inventory, track your battle history, and customize your experience. Secure profile management for CSGOLD players.",
+    "Access your CSGOLD profile. View your stats, manage your inventory, track your battle history, and customize your experience. Secure profile management for CSGOLD players.",
   keywords:
-    "CSGOLD profile, gaming stats, player dashboard, battle history, inventory management",
+    "CSGOLD profile, player stats, player dashboard, battle history, inventory management",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "https://csgold.gg/profile/bets",
     siteName: "CSGOLD",
-    title: "My Gaming Profile | CSGOLD Dashboard",
+    title: "My Profile | CSGOLD Dashboard",
     description:
-      "Access your personal CSGOLD dashboard. View stats, manage inventory, and track your gaming journey. Your complete gaming profile in one secure place.",
+      "Access your personal CSGOLD dashboard. View stats, manage inventory, and track your journey. Your complete profile in one secure place.",
   },
   twitter: {
     card: "summary",
-    title: "My Gaming Profile | CSGOLD Dashboard",
+    title: "My Profile | CSGOLD Dashboard",
     description:
-      "Access your personal CSGOLD dashboard. View stats, manage inventory, and track your gaming journey.",
+      "Access your personal CSGOLD dashboard. View stats, manage inventory, and track your journey.",
   },
   robots: {
     index: true,
