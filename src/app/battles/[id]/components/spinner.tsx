@@ -9,8 +9,8 @@ import React, {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { SOUND_KEYS } from "@/constants/sounds";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import type {
   IBattleUser,
@@ -333,7 +333,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       // ROLL SPINNER TO ENDING POSITION
       const transform =
         (isVertical ? ITEM_HEIGHT + ITEM_GAP : ITEM_WIDTH + ITEM_GAP) *
-        (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
+          (CONSTANTS.NUMBER_OF_ITEMS - (isVertical ? 11 : 11)) -
         (!isVertical ? (isMobile ? 6125 : 4325) : isMobile ? 1603 : 3800);
 
       const timeoutId = setTimeout(() => {
@@ -346,15 +346,17 @@ const Spinner: React.FC<SpinnerProps> = ({
 
           spinnerRef.current.style.transition = `transform ${currentDuration - 2700 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
 
-          spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${!isVertical ? "0" : `-${transform + randomPositon}px`
-            }, 0)`;
+          spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${
+            !isVertical ? "0" : `-${transform + randomPositon}px`
+          }, 0)`;
 
           const correctingTimeoutId = setTimeout(() => {
             if (spinnerRef.current) {
               spinnerRef.current.style.transition = `transform 120ms`;
 
-              spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform}px`}, ${!isVertical ? "0" : `-${transform}px`
-                }, 0)`;
+              spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform}px`}, ${
+                !isVertical ? "0" : `-${transform}px`
+              }, 0)`;
             }
 
             const highlightTimeoutId = setTimeout(() => {
@@ -441,27 +443,27 @@ const Spinner: React.FC<SpinnerProps> = ({
           >
             {isGoldenSpin
               ? generatedGoldenItems.map((item, index) => (
-                <SpinnerItem
-                  key={`${item.id}-${index}`}
-                  item={item}
-                  highlightItem={highlightItem && index === 40}
-                  index={index}
-                  currentCase={currentCase}
-                  seat={seat || 0}
-                  onUpdate={() => handleUpdate(index)}
-                />
-              ))
+                  <SpinnerItem
+                    key={`${item.id}-${index}`}
+                    item={item}
+                    highlightItem={highlightItem && index === 40}
+                    index={index}
+                    currentCase={currentCase}
+                    seat={seat || 0}
+                    onUpdate={() => handleUpdate(index)}
+                  />
+                ))
               : generatedItems.map((item, index) => (
-                <SpinnerItem
-                  key={`${item.id}-${index}`}
-                  item={item}
-                  seat={seat || 0}
-                  index={index}
-                  highlightItem={highlightItem && index === 40}
-                  currentCase={currentCase}
-                  onUpdate={() => handleUpdate(index)}
-                />
-              ))}
+                  <SpinnerItem
+                    key={`${item.id}-${index}`}
+                    item={item}
+                    seat={seat || 0}
+                    index={index}
+                    highlightItem={highlightItem && index === 40}
+                    currentCase={currentCase}
+                    onUpdate={() => handleUpdate(index)}
+                  />
+                ))}
           </div>
         )}
         {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-b via-transparent" /> */}

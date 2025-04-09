@@ -12,7 +12,6 @@ import SignedoutWelcome from "./signedout-welcome";
 export const AffiliatesClient: React.FC = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-
   const {
     data: affiliate,
     isLoading,

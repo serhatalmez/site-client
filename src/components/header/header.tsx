@@ -89,7 +89,7 @@ const Header = () => {
         window.gtag("config", {
           user_id: getMeUID,
         });
-      } catch (error) { }
+      } catch (error) {}
     }
   }, [getMeQuery]);
 

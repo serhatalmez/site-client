@@ -5,9 +5,8 @@ export const calculateTimeLeft = (endDate: string) => {
 
   if (isNaN(difference)) {
     // return small spinner if the date is invalid
-    return null
+    return null;
   }
-
 
   if (difference <= 0) {
     return "00:00:00:00";

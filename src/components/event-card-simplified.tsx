@@ -1,3 +1,4 @@
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useRef } from "react";
@@ -5,7 +6,6 @@ import React, { useEffect, useRef } from "react";
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 import { calculateTimeLeft } from "@/utils/time-formatter";
-import { Loader2 } from "lucide-react";
 
 interface EventCardProps {
   title: string;
@@ -47,7 +47,7 @@ const EventCardSimplified = (eventData: EventCardProps) => {
       onClick={() =>
         router.push(
           route +
-          (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
+            (title === "Weekly Leaderboard" ? "?tab=weekly" : "?tab=raffle"),
         )
       }
       onMouseEnter={(e) => {
