@@ -264,11 +264,13 @@ export function AppSidebar() {
       >
         <SidebarHeader
           className={twMerge(
-            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
+            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3",
           )}
         >
           <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
-            <SidebarTrigger />
+            <div className="flex w-9 items-center">
+              <SidebarTrigger className="fixed ml-[-3px] xl:hidden" />
+            </div>
           </div>
           <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
             <Button
