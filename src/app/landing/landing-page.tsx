@@ -20,6 +20,9 @@ import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./components/creator-leaderboard";
 import GameCardAlternative from "./components/game-card-alternative";
+import BattlesGamecard from "./components/game-cards/battles-card";
+import CasesGamecard from "./components/game-cards/cases-card";
+import SpinGamecard from "./components/game-cards/spin-card";
 import WelcomeBanner from "./components/welcome-banner";
 import WelcomeBannerAlternative from "./components/welcome-banner-alternative";
 
@@ -68,6 +71,7 @@ const gameLinks = [
     tag: "House games",
     color: "#FDD869",
     icon: Icons.Roulette,
+    card: <SpinGamecard />,
   },
   {
     name: "Cases",
@@ -76,6 +80,7 @@ const gameLinks = [
     tag: "House games",
     color: "#7EAAE5",
     icon: Icons.Cases,
+    card: <CasesGamecard />,
   },
   {
     name: "Battles",
@@ -84,6 +89,7 @@ const gameLinks = [
     tag: "House games",
     color: "#FF7676",
     icon: Icons.Battles,
+    card: <BattlesGamecard />,
   },
 ];
 
@@ -200,7 +206,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
               {gameLinks.map((game, index) => (
                 <CarouselItem
                   key={index}
-                  className="h-max basis-full transition-transform duration-300 ease-out xs:basis-full sm:basis-full md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
+                  className="h-max basis-full xs:basis-full sm:basis-full md:basis-1/2 lg:basis-1/3"
                 >
                   <GameCardAlternative game={game} />
                 </CarouselItem>
