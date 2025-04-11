@@ -34,7 +34,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         PLINKO: 0.0,
       },
       tabsState: {
-        chat: true,
+        chat: false,
         sidebar: true,
         plinkoHistory: false,
       },
