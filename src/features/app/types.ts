@@ -4,7 +4,7 @@ import type { LevelInfo } from "@/types/level";
 import type { GameType, IServerInfo } from "../site/types";
 import type { IEnableTwoFactor, IUser } from "../user/types";
 
-type ClosableTabs = "chat" | "sidebar" | "plinkoHistory";
+type ClosableTabs = "plinkoHistory";
 
 interface INewBalance {
   balance: number;
@@ -34,7 +34,6 @@ interface AppStore {
   };
   houseEdge: Record<GameType, number>;
   getServerTime: () => number;
-  setTabsState: (tab: ClosableTabs, state: boolean) => void;
   isTwoFactorEnabled: boolean;
   enableTwoFactor: () => Promise<IEnableTwoFactor | null>;
   verifyTwoFactor: (code: string) => Promise<boolean>;

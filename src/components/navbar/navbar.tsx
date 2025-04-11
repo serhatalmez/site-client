@@ -195,16 +195,25 @@ export function AppSidebar() {
   function toggleSidebar() {
     handleActiveView("games");
 
-    setOpen((prev) => !prev);
+    setOpen((prev) => {
+      const newState = !prev;
+      sessionStorage.setItem("navbarOpen", String(newState));
+      return newState;
+    });
   }
 
   useEffect(() => {
-    if (window !== undefined) {
+    if (typeof window !== "undefined") {
+      const savedState = sessionStorage.getItem("navbarOpen");
+      if (savedState !== null) {
+        setOpen(savedState === "true");
+      }
+
       window.toggleAppNavbarState = toggleSidebar;
     }
 
     return () => {
-      if (window !== undefined) {
+      if (typeof window !== "undefined") {
         window.toggleAppNavbarState = null;
       }
     };
@@ -230,10 +239,9 @@ export function AppSidebar() {
   }, [isMobile, isTablet]);
 
   useEffect(() => {
-    if (isMobileMode) {
-      setOpen(false);
-    } else {
-      setOpen(true);
+    const savedState = sessionStorage.getItem("navbarOpen");
+    if (savedState === null) {
+      setOpen(!isMobileMode);
     }
   }, [isMobileMode]);
 

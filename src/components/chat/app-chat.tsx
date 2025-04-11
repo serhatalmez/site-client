@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { MessageSquareIcon } from "lucide-react";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -98,23 +98,31 @@ export function AppChat() {
   //   }
   // }, []);
 
-  const MemoizedChatRain = useMemo(() => <ChatRain />, []);
   const [open, setOpen] = useState(true);
   const [isMobileMode, setIsMobileMode] = useState(false);
 
   const { isMobile, isTablet } = useDeviceSize();
 
   function toggleSidebar() {
-    setOpen((prev) => !prev);
+    setOpen((prev) => {
+      const newState = !prev;
+      sessionStorage.setItem("chatOpen", String(newState));
+      return newState;
+    });
   }
 
   useEffect(() => {
-    if (window !== undefined) {
+    if (typeof window !== "undefined") {
+      const savedState = sessionStorage.getItem("chatOpen");
+      if (savedState !== null) {
+        setOpen(savedState === "true");
+      }
+
       window.toggleAppChatState = toggleSidebar;
     }
 
     return () => {
-      if (window !== undefined) {
+      if (typeof window !== "undefined") {
         window.toggleAppChatState = null;
       }
     };
@@ -132,16 +140,12 @@ export function AppChat() {
     }
 
     handleResize();
-
-    // window.addEventListener("resize", handleResize);
-    // return () => window.removeEventListener("resize", handleResize);
   }, [isMobile, isTablet]);
 
   useEffect(() => {
-    if (isMobileMode) {
-      setOpen(false);
-    } else {
-      setOpen(true);
+    const savedState = sessionStorage.getItem("chatOpen");
+    if (savedState === null) {
+      setOpen(!isMobileMode);
     }
   }, [isMobileMode]);
 
@@ -206,7 +210,7 @@ export function AppChat() {
               ref={chatContainerRef}
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col overflow-y-auto overflow-x-hidden"
             >
-              {MemoizedChatRain}
+              <ChatRain />
               {messages.map((message, i) => {
                 return (
                   <motion.div

@@ -176,7 +176,7 @@ const Header = () => {
                   alt="avatar"
                   width={48}
                   height={48}
-                  className="size-9 rounded"
+                  className="size-8 rounded xl:size-9"
                 />
               </div>
 
