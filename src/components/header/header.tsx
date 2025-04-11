@@ -92,15 +92,6 @@ const Header = () => {
       } catch (error) {}
     }
   }, [getMeQuery]);
-
-  const navigateTo = (url: string, newTab = true) => {
-    if (newTab) {
-      window.open(url, "_blank");
-    } else {
-      window.open(url, "_self")?.focus();
-    }
-  };
-
   function handleDepositPress() {
     trackButtonClick({
       button_type: ButtonTypes.DEPOSIT,
@@ -157,7 +148,7 @@ const Header = () => {
             >
               <div className="flex w-[100px] items-center gap-2">
                 <Icons.Coin className="-mr-0.5 !size-4" />
-                <span className="text-[.9rem] text-white">
+                <span className="text-base text-white">
                   {commafy(me.wallet?.balance)}
                 </span>
               </div>
@@ -174,19 +165,20 @@ const Header = () => {
           {me ? (
             <>
               <NotificationsContainer />
-              <Image
-                src={me.avatar}
-                alt="avatar"
-                width={48}
-                height={48}
+              <div
                 onClick={() => {
                   router.push("/profile");
                 }}
-                unoptimized
-                className={`relative size-8 cursor-pointer rounded 
-                border border-gold-main object-cover opacity-0  
-                xl:size-9 xl:opacity-100`}
-              />
+                className="relative cursor-pointer transition-all duration-200 ease-in-out hover:brightness-110"
+              >
+                <Image
+                  src={me.avatar}
+                  alt="avatar"
+                  width={48}
+                  height={48}
+                  className="size-9 rounded"
+                />
+              </div>
 
               <Button
                 onClick={handleChatBarChange}

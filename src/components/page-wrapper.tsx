@@ -21,8 +21,8 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         <Header />
       </div>
 
-      <div className="relative flex grow py-4 transition-all lg:py-8">
-        <span className="flex min-h-screen w-full justify-center">
+      <div className="relative flex grow transition-all">
+        <span className="flex min-h-screen w-full justify-center py-4 lg:py-8">
           {children}
         </span>
       </div>
