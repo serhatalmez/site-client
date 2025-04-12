@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
 import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
 
 import { Button } from "./ui/button";
 
@@ -58,9 +56,13 @@ const ToastTimer = ({
 };
 
 const Toaster = () => {
-  const { tabsState } = useAppStore(
-    useShallow((state) => ({ tabsState: state.tabsState })),
-  );
+  const [isChatOpen, setIsChatOpen] = useState(true);
+  useEffect(() => {
+    const stored = sessionStorage.getItem("chatOpen");
+    if (stored !== null) {
+      setIsChatOpen(stored === "true");
+    }
+  }, []);
 
   return (
     <ToasterHot
@@ -76,7 +78,7 @@ const Toaster = () => {
           <div
             className={twMerge(
               "mr-72 flex w-96 flex-col items-end transition-all duration-300",
-              !tabsState.chat && "!mr-12",
+              !isChatOpen && "!mr-12",
             )}
           >
             <div

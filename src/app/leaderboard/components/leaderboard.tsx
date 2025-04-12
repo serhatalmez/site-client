@@ -11,6 +11,7 @@ import { Modal } from "@/components/modal";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
   getLastRaffleBoard,
@@ -89,12 +90,7 @@ const LeaderBoard = () => {
     }
   }, [initialData]);
 
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({
-      isTablet: state.isTablet,
-      me: state.me,
-    })),
-  );
+  const { isTablet, isMobile } = useDeviceSize();
 
   return (
     <div className="flex w-full flex-col">
@@ -116,7 +112,7 @@ const LeaderBoard = () => {
           </div>
         ) : (
           <div className="relative mt-4">
-            {!isTablet && (
+            {!isTablet && !isMobile && (
               <>
                 <div className="h-36" />
                 <TopThree />

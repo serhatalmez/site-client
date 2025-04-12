@@ -9,12 +9,8 @@ import { useAppStore } from "@/features/app/store";
 import Overview from "./overview";
 import SignedoutWelcome from "./signedout-welcome";
 
-const AffiliatesClient = () => {
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
+export const AffiliatesClient: React.FC = () => {
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const {
     data: affiliate,

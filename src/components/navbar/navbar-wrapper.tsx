@@ -14,11 +14,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
-  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
-import { useIsTablet } from "@/features/app/hooks/useMobile";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";
@@ -69,7 +68,7 @@ const SidebarProvider = React.forwardRef<
     },
     ref,
   ) => {
-    const isTablet = useIsTablet();
+    const { isTablet } = useDeviceSize();
     const [openMobile, setOpenMobile] = React.useState(true);
 
     // This is the internal state of the sidebar.
@@ -150,25 +149,25 @@ const SidebarProvider = React.forwardRef<
 
     return (
       <SidebarContext.Provider value={contextValue}>
-        <TooltipProvider delayDuration={0}>
-          <div
-            style={
-              {
-                "--sidebar-width": SIDEBAR_WIDTH,
-                "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-                ...style,
-              } as React.CSSProperties
-            }
-            className={cn(
-              "group/sidebar-wrapper flex min-h-svh has-[[data-variant=inset]]:bg-sidebar",
-              className,
-            )}
-            ref={ref}
-            {...props}
-          >
-            {children}
-          </div>
-        </TooltipProvider>
+        {/* <TooltipProvider delayDuration={0}> */}
+        <div
+          style={
+            {
+              "--sidebar-width": SIDEBAR_WIDTH,
+              "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+              ...style,
+            } as React.CSSProperties
+          }
+          className={cn(
+            "group/sidebar-wrapper flex min-h-svh has-[[data-variant=inset]]:bg-sidebar",
+            className,
+          )}
+          ref={ref}
+          {...props}
+        >
+          {children}
+        </div>
+        {/* </TooltipProvider> */}
       </SidebarContext.Provider>
     );
   },
@@ -181,6 +180,9 @@ const Sidebar = React.forwardRef<
     side?: "left" | "right";
     variant?: "sidebar" | "floating" | "inset";
     collapsible?: "offcanvas" | "icon" | "none";
+    open?: boolean;
+    setOpen?: (open: boolean) => void;
+    mobileMode?: boolean;
   }
 >(
   (
@@ -188,36 +190,49 @@ const Sidebar = React.forwardRef<
       side = "left",
       variant = "sidebar",
       collapsible = "offcanvas",
+      open,
+      setOpen = () => {},
+      mobileMode = false,
       className,
       children,
       ...props
     },
     ref,
   ) => {
-    const { isTablet, state, openMobile, setOpenMobile } = useSidebar();
+    const [openMobile, setOpenMobile] = React.useState(false);
 
-    if (collapsible === "none") {
-      return (
-        <div
-          className={cn(
-            "flex h-full w-[--sidebar-width] flex-col bg-sidebar text-sidebar-foreground",
-            className,
-          )}
-          ref={ref}
-          {...props}
-        >
-          {children}
-        </div>
-      );
+    const [state, setState] = React.useState<"expanded" | "collapsed">(
+      "expanded",
+    );
+
+    React.useEffect(() => {
+      if (open) {
+        setState("expanded");
+        setOpenMobile(true);
+      } else {
+        setState("collapsed");
+        setOpenMobile(false);
+      }
+    }, [open]);
+
+    function onOpenChange(open: boolean) {
+      setState(open ? "expanded" : "collapsed");
+      setOpenMobile(open);
     }
 
-    if (isTablet) {
+    React.useEffect(() => {
+      if (!openMobile) {
+        setOpen(false);
+      }
+    }, [openMobile]);
+
+    if (mobileMode) {
       return (
-        <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
+        <Sheet open={open} onOpenChange={onOpenChange} {...props}>
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground"
+            className="z-[200] w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground"
             style={
               {
                 "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -284,7 +299,7 @@ const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
   React.ComponentProps<typeof Button>
 >(({ onClick, children, ...props }, ref) => {
-  const { toggleSidebar } = useSidebar();
+  // const { toggleSidebar } = useSidebar();
 
   return (
     <Button
@@ -295,7 +310,7 @@ const SidebarTrigger = React.forwardRef<
       className="transition"
       onClick={(event) => {
         onClick?.(event);
-        toggleSidebar();
+        // toggleSidebar();
       }}
       {...props}
     >

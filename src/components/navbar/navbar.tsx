@@ -10,6 +10,33 @@ import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Event } from "@/components/modals/event";
+import { Icons } from "@/constants/icons";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import { useAppStore } from "@/features/app/store";
+import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
+import { useLeaderboardStore } from "@/features/leaderboard/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import { isBrowser } from "@/utils/is-browser";
+
+import AppSidebarUser from "../app-sidebar-user";
+import { EventCard } from "../event-card";
+import { EventCardSimplified } from "../event-card-simplified";
+import { BigWin } from "../modals/big-win";
+import { BlockModal } from "../modals/BlockModal";
+import { CaseInspector } from "../modals/case-inspector";
+import { EnableTwoFactor } from "../modals/enable-two-factor";
+import InfoCardModal from "../modals/info-card-modal";
+import { KYC } from "../modals/kyc";
+import { MuteModal } from "../modals/mute-user";
+import { OtherProfile } from "../modals/other-profile";
+import { RedeemAffiliate } from "../modals/redeem-affiliate";
+import { SelfBan } from "../modals/self-ban";
+import { SSOModal } from "../modals/sso-modal";
+import { TipModal } from "../modals/TipModal";
+import { VerifyTwoFactor } from "../modals/verify-two-factor";
+import { XPBreakdown } from "../modals/xp-breakdown";
+import { Button } from "../ui/button";
 import {
   Sidebar,
   SidebarContent,
@@ -21,34 +48,7 @@ import {
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
-} from "@/components/ui/sidebar";
-import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
-import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
-import { useLeaderboardStore } from "@/features/leaderboard/store";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
-import { isBrowser } from "@/utils/is-browser";
-
-import AppSidebarUser from "./app-sidebar-user";
-import { EventCard } from "./event-card";
-import { EventCardSimplified } from "./event-card-simplified";
-import { BigWin } from "./modals/big-win";
-import { BlockModal } from "./modals/BlockModal";
-import { CaseInspector } from "./modals/case-inspector";
-import { EnableTwoFactor } from "./modals/enable-two-factor";
-import InfoCardModal from "./modals/info-card-modal";
-import { KYC } from "./modals/kyc";
-import { KYCInfo } from "./modals/kyc-info";
-import { MuteModal } from "./modals/mute-user";
-import { OtherProfile } from "./modals/other-profile";
-import { RedeemAffiliate } from "./modals/redeem-affiliate";
-import { SelfBan } from "./modals/self-ban";
-import { SSOModal } from "./modals/sso-modal";
-import { TipModal } from "./modals/TipModal";
-import { VerifyTwoFactor } from "./modals/verify-two-factor";
-import { XPBreakdown } from "./modals/xp-breakdown";
-import { Button } from "./ui/button";
+} from "./navbar-wrapper";
 
 const items = [
   {
@@ -95,14 +95,14 @@ const divided_items = [
 ];
 
 export function AppSidebar() {
-  const { tabsState, setTabsState, me, isTablet } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
-      tabsState: state.tabsState,
-      setTabsState: state.setTabsState,
       me: state.me,
-      isTablet: state.isTablet,
     })),
   );
+
+  const [open, setOpen] = useState(false);
+  const [isMobileMode, setIsMobileMode] = useState(false);
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
   const vaultModal = useModal(EModalType.VAULT);
@@ -153,11 +153,6 @@ export function AppSidebar() {
     }
   }, [me]);
 
-  const handleSidebarChange = (state: boolean) => {
-    // console.log("sidebar state", tabsState, state);
-    setTabsState("sidebar", state);
-  };
-
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -176,13 +171,16 @@ export function AppSidebar() {
     Crisp.chat.onChatClosed(() => {
       setCrispOpen(false);
     });
-  }, [isTablet]);
+  }, [isMobileMode]);
 
   const [crispOpen, setCrispOpen] = useState(false);
 
   const handleCrispToggle = useCallback(() => {
     if (!isBrowser()) return;
 
+    if (isMobileMode) {
+      setOpen(false);
+    }
     if (crispOpen) {
       Crisp.chat.hide();
       setCrispOpen(false);
@@ -194,42 +192,104 @@ export function AppSidebar() {
     }
   }, [crispOpen]);
 
+  function toggleSidebar() {
+    handleActiveView("games");
+
+    setOpen((prev) => {
+      const newState = !prev;
+      sessionStorage.setItem("navbarOpen", String(newState));
+      return newState;
+    });
+  }
+
+  useEffect(() => {
+    if (sessionStorage.getItem("navbarOpen") === null) {
+      sessionStorage.setItem("navbarOpen", "false");
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedState = sessionStorage.getItem("navbarOpen");
+      if (savedState !== null) {
+        setOpen(savedState === "true");
+      }
+
+      window.toggleAppNavbarState = toggleSidebar;
+    }
+
+    return () => {
+      if (typeof window !== "undefined") {
+        window.toggleAppNavbarState = null;
+      }
+    };
+  }, []);
+
+  const { isMobile, isTablet } = useDeviceSize();
+
+  useEffect(() => {
+    function handleResize() {
+      const width = window.innerWidth;
+
+      if (width < 1280) {
+        setIsMobileMode(true);
+      } else {
+        setIsMobileMode(false);
+      }
+    }
+
+    handleResize();
+
+    // window.addEventListener("resize", handleResize);
+    // return () => window.removeEventListener("resize", handleResize);
+  }, [isMobile, isTablet]);
+
+  useEffect(() => {
+    const savedState = sessionStorage.getItem("navbarOpen");
+    if (savedState === null) {
+      setOpen(!isMobileMode);
+    }
+  }, [isMobileMode]);
+  useEffect(() => {
+    if (isMobileMode) {
+      setOpen(false);
+    }
+  }, [isMobileMode]);
+
   return (
-    <SidebarProvider
-      open={tabsState.sidebar}
-      onOpenChange={handleSidebarChange}
-    >
-      <Event /> {/* Add the Event modal here */}
-      <RedeemAffiliate /> {/* Add the RedeemAffiliate modal here */}
-      <XPBreakdown /> {/* Add the XPBreakdown modal here */}
-      <SelfBan /> {/* Add the SelfBan modal here */}
-      <KYC /> {/* Add the KYC modal here */}
-      <KYCInfo />
-      <BigWin /> {/* Add the BigWin modal here */}
-      <OtherProfile /> {/* Add the OtherProfile modal here */}
-      <MuteModal /> {/* Add the MuteModal modal here */}
-      <TipModal /> {/* Add the TipModal modal here */}
-      <BlockModal /> {/* Add the BlockModal modal here */}
-      <CaseInspector /> {/* Add the CaseInspector modal here */}
-      <EnableTwoFactor /> {/* Add the EnableTwoFactor modal here */}
-      <VerifyTwoFactor /> {/* Add the VerifyTwoFactor modal here */}
-      <InfoCardModal /> {/* Add the InfoCardModal modal here */}
+    <SidebarProvider>
+      <Event />
+      <RedeemAffiliate />
+      <XPBreakdown />
+      <SelfBan />
+      <KYC />
+      <BigWin />
+      <OtherProfile />
+      <MuteModal />
+      <TipModal />
+      <BlockModal />
+      <CaseInspector />
+      <EnableTwoFactor />
+      <VerifyTwoFactor />
+      <InfoCardModal />
       <SSOModal />
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
+        open={open}
+        mobileMode={isMobileMode}
+        side="left"
+        setOpen={setOpen}
       >
         <SidebarHeader
           className={twMerge(
-            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-2",
+            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3",
           )}
         >
-          <div className="flex items-center gap-2">
-            <SidebarTrigger
-              onClick={() =>
-                activeView !== "games" && handleActiveView("games")
-              }
-            />
+          <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
+            <div className="flex w-9 items-center">
+              <SidebarTrigger className="fixed ml-[-3px] xl:hidden" />
+            </div>
           </div>
           <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
             <Button
@@ -268,9 +328,7 @@ export function AppSidebar() {
                     item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
                         key={item.title} // Ensure unique key
-                        onClick={() =>
-                          isTablet ? setTabsState("sidebar", false) : null
-                        }
+                        onClick={() => isMobileMode && setOpen(false)}
                       >
                         <SidebarMenuButton
                           isActive={
@@ -298,9 +356,7 @@ export function AppSidebar() {
                   {divided_items.map((item) => (
                     <SidebarMenuItem
                       key={item.title}
-                      onClick={() =>
-                        isTablet ? setTabsState("sidebar", false) : null
-                      }
+                      onClick={() => isMobileMode && setOpen(false)}
                     >
                       <SidebarMenuButton
                         isActive={item.url === activeURL}
@@ -372,7 +428,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return ssoModal.openModal();
                         vaultModal.openModal({ amount: "20" });
-                        if (isTablet) setTabsState("sidebar", false);
+                        if (isMobileMode) setOpen(false);
                       }}
                     >
                       <span>
@@ -389,7 +445,7 @@ export function AppSidebar() {
                       onClick={() => {
                         if (!me) return ssoModal.openModal();
                         redeemAffiliateModal.openModal({ code: "" });
-                        if (isTablet) setTabsState("sidebar", false);
+                        if (isMobileMode) setOpen(false);
                       }}
                     >
                       <span>
@@ -403,10 +459,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       size="lg"
-                      onClick={() => {
-                        handleCrispToggle();
-                        if (isTablet) setTabsState("sidebar", false);
-                      }}
+                      onClick={handleCrispToggle}
                     >
                       <span>
                         {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
