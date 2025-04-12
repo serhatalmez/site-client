@@ -23,6 +23,7 @@ import { trackButtonClick } from "@/utils/google";
 
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+import { commafy } from "@/utils/commafy";
 const Header = () => {
   useSocketListeners();
   const router = useRouter();
@@ -88,7 +89,7 @@ const Header = () => {
         window.gtag("config", {
           user_id: getMeUID,
         });
-      } catch (error) {}
+      } catch (error) { }
     }
   }, [getMeQuery.data]);
 
@@ -149,7 +150,7 @@ const Header = () => {
               <div className="flex w-[100px] items-center gap-2">
                 <Icons.Coin className="-mr-0.5 !size-4" />
                 <span className="text-base text-white">
-                  {me?.wallet?.balance}
+                  {commafy(me?.wallet?.balance)}
                 </span>
               </div>
 
