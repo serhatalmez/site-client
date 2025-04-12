@@ -101,7 +101,7 @@ export function AppSidebar() {
     })),
   );
 
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [isMobileMode, setIsMobileMode] = useState(false);
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
@@ -203,6 +203,12 @@ export function AppSidebar() {
   }
 
   useEffect(() => {
+    if (sessionStorage.getItem("navbarOpen") === null) {
+      sessionStorage.setItem("navbarOpen", "false");
+    }
+  }, []);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       const savedState = sessionStorage.getItem("navbarOpen");
       if (savedState !== null) {
@@ -242,6 +248,11 @@ export function AppSidebar() {
     const savedState = sessionStorage.getItem("navbarOpen");
     if (savedState === null) {
       setOpen(!isMobileMode);
+    }
+  }, [isMobileMode]);
+  useEffect(() => {
+    if (isMobileMode) {
+      setOpen(false);
     }
   }, [isMobileMode]);
 

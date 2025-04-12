@@ -98,7 +98,7 @@ export function AppChat() {
   //   }
   // }, []);
 
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [isMobileMode, setIsMobileMode] = useState(false);
 
   const { isMobile, isTablet } = useDeviceSize();
@@ -110,6 +110,12 @@ export function AppChat() {
       return newState;
     });
   }
+
+  useEffect(() => {
+    if (sessionStorage.getItem("chatOpen") === null) {
+      sessionStorage.setItem("chatOpen", "false");
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -146,6 +152,12 @@ export function AppChat() {
     const savedState = sessionStorage.getItem("chatOpen");
     if (savedState === null) {
       setOpen(!isMobileMode);
+    }
+  }, [isMobileMode]);
+
+  useEffect(() => {
+    if (isMobileMode) {
+      setOpen(false);
     }
   }, [isMobileMode]);
 
