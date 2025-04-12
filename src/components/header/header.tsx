@@ -19,7 +19,6 @@ import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
-import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
 import HeaderLogo from "./header-logo";
@@ -91,7 +90,8 @@ const Header = () => {
         });
       } catch (error) {}
     }
-  }, [getMeQuery]);
+  }, [getMeQuery.data]);
+
   function handleDepositPress() {
     trackButtonClick({
       button_type: ButtonTypes.DEPOSIT,
@@ -149,7 +149,7 @@ const Header = () => {
               <div className="flex w-[100px] items-center gap-2">
                 <Icons.Coin className="-mr-0.5 !size-4" />
                 <span className="text-base text-white">
-                  {commafy(me.wallet?.balance)}
+                  {me?.wallet?.balance}
                 </span>
               </div>
 
