@@ -12,9 +12,8 @@ export default function NotificationButton({
 }: INotificationButtonProps) {
   return (
     <Button
-      variant="secondary"
+      variant="ghost"
       size="sm-icon"
-      className="relative size-8 xl:size-9"
       onClick={async () => {
         setDropdownOpen((prev) => !prev);
 
@@ -30,7 +29,7 @@ export default function NotificationButton({
         }
       }}
     >
-      <Icons.Bell />
+      <Icons.Notification />
       {readCount > 0 && (
         <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-gold-main text-xs text-black">
           {readCount > 0 ? (readCount > 99 ? "99+" : readCount) : ""}

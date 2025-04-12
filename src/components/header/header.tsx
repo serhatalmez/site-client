@@ -1,11 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { MessageSquareIcon, PlusIcon } from "lucide-react";
+import { MessageSquareIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -109,6 +108,18 @@ const Header = () => {
     }
   }
 
+  function handleWithdrawPress() {
+    trackButtonClick({
+      button_type: ButtonTypes.WITHDRAW,
+      button_context: ButtonContexts.HEADER,
+      isKYCNeeded: me && me.role === "UNVERIFIED_USER" ? true : false,
+    });
+
+    cashierModal.openModal({
+      type: "WITHDRAW",
+    });
+  }
+
   function handleSignInClick() {
     if (me) return;
     loginModal.openModal();
@@ -141,23 +152,38 @@ const Header = () => {
         {/* Centered Content */}
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
-            <Button
-              className={twMerge("text-xs")}
-              onClick={handleDepositPress}
-              variant="secondary"
-              size="sm"
-            >
-              <div className="flex w-[100px] items-center gap-2">
-                <Icons.Coin className="-mr-0.5 !size-4" />
-                <span className="text-base text-white">
+            <div className="flex items-center gap-2">
+              <div className="flex h-10 items-center gap-2 rounded border border-gray-secondary bg-dark-secondary px-4 py-3">
+                <Icons.Coin className="!size-4" />
+                <span className="text-sm font-bold text-white">
                   {commafy(me?.wallet?.balance)}
                 </span>
               </div>
-
-              <div className="flex size-4 items-center justify-center rounded bg-deposit-green text-black">
-                <PlusIcon />
-              </div>
-            </Button>
+              <Button
+                variant="ghost"
+                size="sm-icon"
+                className="flex px-4 md:hidden"
+                onClick={handleDepositPress}
+              >
+                <Icons.Deposit />
+              </Button>
+              <Button
+                variant="deposit"
+                className="hidden px-6 md:flex"
+                size="sm"
+                onClick={handleDepositPress}
+              >
+                Deposit
+              </Button>
+              <Button
+                variant="ghost"
+                className="hidden px-4 md:flex"
+                size="sm"
+                onClick={handleWithdrawPress}
+              >
+                Withdraw
+              </Button>
+            </div>
           )}
         </div>
 

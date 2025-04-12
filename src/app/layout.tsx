@@ -29,30 +29,30 @@ import { NotificationContextProvider } from "@/contexts/NotificationContext/Noti
 import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 
-const aeonik = localFont({
+const satoshi = localFont({
   src: [
     {
-      path: "../assets/fonts/Aeonik-Light.woff2",
+      path: "../assets/fonts/Satoshi-Light.woff2",
       weight: "300",
     },
     {
-      path: "../assets/fonts/Aeonik-Regular.woff2",
+      path: "../assets/fonts/Satoshi-Regular.woff2",
       weight: "400",
     },
     {
-      path: "../assets/fonts/Aeonik-Medium.woff2",
+      path: "../assets/fonts/Satoshi-Medium.woff2",
       weight: "500",
     },
     {
-      path: "../assets/fonts/Aeonik-SemiBold.woff2",
+      path: "../assets/fonts/Satoshi-Bold.woff2",
       weight: "600",
     },
     {
-      path: "../assets/fonts/Aeonik-Bold.woff2",
+      path: "../assets/fonts/Satoshi-Black.woff2",
       weight: "700",
     },
   ],
-  variable: "--font-aeonik",
+  variable: "--font-satoshi",
   display: "swap",
 });
 
@@ -140,7 +140,7 @@ export default function RootLayout({
             <RewardContextProvider>
               {/* <WalletContextProvider> */}
               <body
-                className={`${aeonik.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main tracking-wide`}
+                className={`${satoshi.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main`}
                 data-mode="dark"
               >
                 <KYCInfo />
