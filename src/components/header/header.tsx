@@ -19,11 +19,11 @@ import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
+import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
-import { commafy } from "@/utils/commafy";
 const Header = () => {
   useSocketListeners();
   const router = useRouter();
@@ -89,7 +89,7 @@ const Header = () => {
         window.gtag("config", {
           user_id: getMeUID,
         });
-      } catch (error) { }
+      } catch (error) {}
     }
   }, [getMeQuery.data]);
 
