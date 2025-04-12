@@ -211,7 +211,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   if (!filledDrops) return null;
 
   return (
-    <div className="main-padding relative flex size-full flex-col items-center gap-4">
+    <div className="relative flex flex-col items-center gap-4 main-padding size-full">
       <div
         className={twMerge(
           "w-full flex items-center justify-between gap-3 flex-col",
@@ -227,17 +227,18 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       <Game drops={filledDrops || []} battle={battle} />
 
       <div className={twMerge("grid w-full gap-4", getGridColumns())}>
-        {usersWithSlots.map((user) => (
-          <Drops
-            key={`drop-section-${user.seat}`}
-            battle={battle}
-            user={user}
-            drops={filledDrops?.[user.seat] || []}
-            totalRounds={totalRounds}
-            seat={user.seat}
-            amountWon={calculateAmountWon(user.id)}
-          />
-        ))}
+        {usersWithSlots &&
+          usersWithSlots.map((user) => (
+            <Drops
+              key={`drop-section-${user.seat}`}
+              battle={battle}
+              user={user}
+              drops={filledDrops?.[user.seat] || []}
+              totalRounds={totalRounds}
+              seat={user.seat}
+              amountWon={calculateAmountWon(user.id)}
+            />
+          ))}
       </div>
     </div>
   );

@@ -55,24 +55,6 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
           "relative flex w-full flex-wrap items-center justify-center rounded-lg"
         }
       >
-        {/* {battle.state !== "FINISHED" && battle.state !== "PREPARING" && (
-          <div className="absolute flex w-[105%] justify-between overflow-visible">
-            <div
-              className="bg-white rounded-md size-4 drop-shadow-lg"
-              style={{
-                clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                transform: "rotate(90deg)",
-              }}
-            ></div>
-            <div
-              className="bg-white rounded-md size-4 drop-shadow-lg"
-              style={{
-                clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                transform: "rotate(270deg)",
-              }}
-            ></div>
-          </div>
-        )} */}
         <SpinnerGrid battle={battle} users={usersWithSlots} drops={drops} />
       </div>
     </div>
@@ -107,20 +89,21 @@ const BorderGradient: React.FC<{ mode: string }> = ({ mode }) => {
         gradientBorderColor,
       )}
     >
-      <Icons.Arrow className="absolute left-[-25px] z-50 h-auto w-16 text-gray-main" />
-      <Icons.Arrow className="absolute right-[-25px] z-50 h-auto w-16 rotate-180 text-gray-main" />
+
+      {/* <Icons.Arrow className="absolute -left-[14px] z-50 h-auto w-12 text-gray-main" />
+      <Icons.Arrow className="absolute -right-[14px] z-50 h-auto w-12 rotate-180 text-gray-main" />
       <Icons.Arrow
         className={cn(
-          "absolute left-[-15px] z-50 h-auto w-10 text-green-2",
+          "absolute -left-[13px] z-50 h-auto w-9 text-green-2",
           selectorColor,
         )}
       />
       <Icons.Arrow
         className={cn(
-          "absolute right-[-15px] z-50 h-auto w-10 rotate-180 text-green-2",
+          "absolute -right-[13px] z-50 h-auto w-9 rotate-180 text-green-2",
           selectorColor,
         )}
-      />
+      /> */}
 
       <div className="size-full rounded-2xl bg-gray-main"></div>
     </div>

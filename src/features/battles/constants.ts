@@ -117,6 +117,16 @@ const BattleModeIcons = {
   [EBattleMode.JACKPOT]: Icons.clover,
 };
 
+const BattleTeamColors:{
+  [key: number]: string;
+} = {
+  0: "border-green-2 shadow-[0_5px_0px_#51D600]",
+  1: "border-yellow-2 shadow-[0_5px_0px_#E4A50C]",
+  2: "border-purple-1 shadow-[0_5px_0px_#9C7BFF]",
+  3: "border-red-2 shadow-[0_5px_0px_#B14141]",
+}
+
+
 // const BattleModeColors = {
 //   [EBattleMode.NORMAL]: "bg-[#463D20] text-gold-main",
 //   [EBattleMode.CURSED]: "bg-[#38325A] text-purple-2",
@@ -222,6 +232,7 @@ export {
   BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
   BattleSlots,
+  BattleTeamColors,
   EBattleMode,
   EBattlePlayerMode,
   SORT_OPTIONS,

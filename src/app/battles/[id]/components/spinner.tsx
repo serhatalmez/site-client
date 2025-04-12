@@ -242,19 +242,12 @@ const Spinner: React.FC<SpinnerProps> = ({
       const computedStyle = window.getComputedStyle(spinnerRef.current!);
       const computedStyleArray = computedStyle.transform.split(",");
       const translateY = parseFloat(computedStyleArray[5]);
-      console.log(translateY / 162);
+      // console.log(translateY / 162);
 
       // console.log(spinnerRef)
 
- 
-
       if (newTile >= 3) {
-        if (
-          activeTile &&
-          activeTile.style &&
-
-          newTile < 42 + useVertical
-        ) {
+        if (activeTile && activeTile.style && newTile < 42 + useVertical) {
           throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
 
           activeTile.style.opacity = "1";
@@ -372,7 +365,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           // +- 300
           const randomTime = Math.random() * 600 - 300;
 
-          spinnerRef.current.style.transition = `transform ${currentDuration - 2700 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+          spinnerRef.current.style.transition = `transform ${currentDuration - 1700 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
 
           spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${
             !isVertical ? "0" : `-${transform + randomPositon}px`
@@ -407,12 +400,12 @@ const Spinner: React.FC<SpinnerProps> = ({
                   playSound(SOUND_KEYS.GOLD_BAG);
                   onFinish?.();
 
-                  setTimeout(() => {
-                    if (isSolo && spinnerRef.current) {
-                      // spinnerRef.current.style.transition = `transform 0ms`;
-                      // spinnerRef.current.style.transform = ``;
-                    }
-                  }, 3000);
+                  // setTimeout(() => {
+                  //   if (isSolo && spinnerRef.current) {
+                  //     // spinnerRef.current.style.transition = `transform 0ms`;
+                  //     // spinnerRef.current.style.transform = ``;
+                  //   }
+                  // }, 3000);
                 }
 
                 setTimeoutIds([...timoutIds, timeoutId]);
@@ -430,7 +423,7 @@ const Spinner: React.FC<SpinnerProps> = ({
             }, 200);
 
             setTimeoutIds([...timoutIds, highlightTimeoutId]);
-          }, currentDuration - 2800);
+          }, currentDuration - 1500);
 
           setTimeoutIds([...timoutIds, correctingTimeoutId]);
         }

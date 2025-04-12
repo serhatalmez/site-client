@@ -178,7 +178,6 @@ input[type="number"] {
 
 .mask-me-down {
   mask-image: linear-gradient(to bottom, black, transparent);
-  opacity: 0.7;
 }
 
 .gold-spin {

@@ -95,9 +95,11 @@ interface ICaseBattle {
   isPrivate: boolean;
   isFastSpin: boolean;
   isTie: boolean;
+  round?: number;
   tieTeamsIndexes: number[];
   winningTeam: number;
   spin: boolean;
+  activeRound?: number;
   duration?: number;
   isCrazy: boolean;
 }

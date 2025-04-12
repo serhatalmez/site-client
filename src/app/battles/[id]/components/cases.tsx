@@ -4,6 +4,7 @@ import { Icons } from "@/constants/icons";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
 
 import CaseItem from "./case-item";
+import { cn } from "@/lib/utils";
 
 const Cases = ({
   cases,
@@ -11,26 +12,27 @@ const Cases = ({
   selector,
   battle,
   isHistory,
+  noBorder
 }: ICasesProps) => {
   const flatCases = cases.reduce<ICase[]>((acc, caseItem) => {
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
   }, []);
 
   return (
-    <div className="relative flex h-20 w-full gap-0.5 rounded-lg border border-gray-secondary bg-dark-4 p-2 md:h-24 md:p-3">
+    <div className={cn("relative flex h-20 w-full gap-0.5 rounded-lg bg-dark-4 p-2 md:h-24 md:p-3", !noBorder && "border border-gray-secondary")}>
       {selector && <div className="selector" />}
 
       {battle && !isHistory && (
         <RoundsIndicator battle={battle} currentRound={currentRound} />
       )}
 
-      <div className="relative flex h-16 w-full items-center justify-start overflow-hidden pl-2">
+      <div className="relative flex items-center justify-start w-full h-16 pl-2 overflow-hidden">
         <div
-          className="flex gap-1 transition-all duration-300"
+          className="absolute flex items-center gap-2 transition-all duration-300"
           style={{
             transform: isHistory
               ? "none"
-              : `translateX(-${currentRound >= 2 ? 80 * (currentRound - 2) : 0}px)`,
+              : `translateX(-${currentRound >= 2 ? 80 * (currentRound - 1) : 0}px)`,
           }}
         >
           {flatCases.map((battleCase, index) => (
@@ -53,9 +55,9 @@ interface ICasesProps {
   selector: boolean;
   battle?: ICaseBattle;
   isHistory?: boolean;
+  noBorder?: boolean;
 }
 
-export { Cases };
 
 const RoundsIndicator = ({
   battle,
@@ -63,14 +65,20 @@ const RoundsIndicator = ({
 }: {
   battle: ICaseBattle;
   currentRound: number;
-}) => {
+  }) => {
+    
+  const casesTotal = battle.cases.reduce((acc, caseItem) => {
+    return acc + (caseItem.amount || 1);
+  }
+  , 0);
+  
   return (
-    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2">
+    <div className="absolute z-10 flex items-center justify-center gap-2 p-2 rounded left-2 top-2 h-7 bg-light-4">
       {battle.state === "PREPARING" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
-          <span className="text-xs  text-white">
-            {battle.cases.length} Rounds
+          <span className="text-xs text-white">
+            {casesTotal} Rounds
           </span>
         </>
       )}
@@ -78,18 +86,20 @@ const RoundsIndicator = ({
       {battle.state === "FINISHED" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
-          <span className="text-xs  text-white">Finished</span>
+          <span className="text-xs text-white">Finished</span>
         </>
       )}
 
       {battle.state === "PLAYING" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
-          <span className="text-xs  text-white">
-            {currentRound + 1} / {battle.cases.length}
+          <span className="text-xs text-white">
+            {currentRound + 1} / {casesTotal}
           </span>
         </>
       )}
     </div>
   );
 };
+
+export { Cases };

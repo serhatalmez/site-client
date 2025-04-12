@@ -2,9 +2,11 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
+import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { cn } from "@/lib/utils";
 
 const CaseItem = ({
   index,
@@ -28,7 +30,7 @@ const CaseItem = ({
   return (
     <div
       className={twMerge(
-        "relative flex w-28 -mr-4 h-28 items-center justify-center overflow-hidden rounded-md transition",
+        "relative flex h-32 w-max items-center justify-center overflow-hidden rounded-md transition",
         !isActive && "opacity-50",
         isActive && "scale-[1.05]",
       )}
@@ -39,11 +41,20 @@ const CaseItem = ({
     >
       <Image
         src={battleCase.imageUrl}
-        className="absolute z-10 mb-3.5"
+        className={cn("z-10 w-24 mb-3", isActive && "scale-110")}
         alt="Cases"
         width={200}
         height={130}
       />
+      {isActive && (
+        <div className="flex flex-col justify-center gap-1">
+          <span className="text-xs text-light-2">{battleCase.name}</span>
+          <div className="flex items-center gap-1 text-sm font-bold text-white">
+            <Icons.Coin />
+            <span>{battleCase.price}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

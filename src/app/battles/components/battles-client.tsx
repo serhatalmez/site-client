@@ -88,10 +88,13 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   const updateBattle = useCallback(
     (battle: ICaseBattle) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
-        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
         (data) => {
           if (!data) return data;
-
           return {
             ...data,
             data: data.data.map((b) =>
@@ -106,16 +109,19 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         },
       );
     },
-    [queryClient],
+    [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
   const addBattle = useCallback(
     (battle: ICaseBattle) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
-        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
         (data) => {
           if (!data) return data;
-
           return {
             ...data,
             data: [battle, ...data.data],
@@ -123,13 +129,17 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         },
       );
     },
-    [queryClient],
+    [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
   const addUserToBattle = useCallback(
     (user: IBattleUser) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
-        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
         (data) => {
           if (!data) return data;
 
@@ -147,7 +157,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         },
       );
     },
-    [queryClient],
+    [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
   useSocket({
@@ -158,6 +168,11 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   useSocket({
     event: "game:battles:create",
     handler: addBattle,
+  });
+
+  useSocket({
+    event: "game:battles:round",
+    handler: updateBattle,
   });
 
   useSocket({
@@ -184,7 +199,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         : historyData?.data || 0;
 
   return (
-    <div className="w-full flex-col gap-4">
+    <div className="flex-col w-full gap-4">
       <div className="mb-4">
         <BattlesHeader
           totalBattles={totalCount}
@@ -208,8 +223,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
                 battles={historyData?.data.battles}
                 isHistory={true}
               />
-              <div className="mt-4 flex flex-col items-center justify-between  p-4 sm:flex-row">
-                <div className="flex w-full items-center justify-between">
+              <div className="flex flex-col items-center justify-between p-4 mt-4 sm:flex-row">
+                <div className="flex items-center justify-between w-full">
                   <div className="flex-1 text-sm text-muted-foreground">
                     {historyData?.data.battles.length > 0 ? (
                       <>
@@ -224,8 +239,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
                     )}
                   </div>
                 </div>
-                <div className="flex w-full items-center justify-end gap-2">
-                  <div className="flex items-center space-x-1 rounded p-1">
+                <div className="flex items-center justify-end w-full gap-2">
+                  <div className="flex items-center p-1 space-x-1 rounded">
                     <Button
                       aria-label="Go to previous page"
                       variant="ghost"
@@ -248,7 +263,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
                             key={`page-${pageNum}`}
                             variant={page === pageNum ? "secondary" : "ghost"}
                             onClick={() => setPage(pageNum)}
-                            className="size-8 p-0"
+                            className="p-0 size-8"
                           >
                             {pageNum}
                           </Button>
@@ -269,7 +284,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               </div>
             </div>
           ) : (
-            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-secondary">
+            <div className="flex items-center justify-center w-full h-40 rounded bg-dark-secondary">
               <div className="text-center text-foreground">
                 There are no previous battles to show. Start by creating a new
                 one.

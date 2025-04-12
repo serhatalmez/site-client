@@ -73,20 +73,6 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </Button>
           </Link>
         </div>
-
-        {/* <div
-          className={twMerge(
-            "flex items-center justify-center gap-4 max-md:hidden",
-            battle.state === "FINISHED" && "opacity-25",
-          )}
-        >
-          <Cases
-            cases={battle.cases}
-            currentRound={currentRound}
-            battle={battle}
-            selector={false}
-          />
-        </div> */}
         <div className="flex items-center ">
           {battle.cases.map((_, index) => (
             <div className="flex items-center" key={index}>
@@ -142,7 +128,6 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </Button>
         </div>
       </div>
-      {/* <div className="w-full h-px bg-gray-secondary"></div> */}
       <div className="flex items-center justify-between w-full">
         <div className="flex flex-col items-start justify-start gap-3 text-sm w-max">
           <span className="flex items-center gap-2 text-xs text-white/50">
@@ -154,19 +139,9 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             {battle?.joinCost}
           </div>
         </div>
-        {/* <div className="flex gap-3">
-          <div className="items-center hidden px-6 py-2 text-sm text-center rounded min-w-10 bg-gray-secondary text-foreground shadow-gray md:flex">
-            {BattlePlayerModeTexts[battle.playerMode]}
-          </div>
-
-          <div className="flex items-center px-3 py-2 text-sm text-center rounded min-w-10 bg-gray-secondary text-foreground shadow-gray">
-            {currentRound + 1}/{totalRounds}
-          </div>
-        </div> */}
-
         <div
           className={twMerge(
-            "flex items-center justify-center gap-4 max-md:hidden",
+            "flex items-center justify-center gap-4 max-md:hidden max-w-96 w-full mask-right",
             battle.state === "FINISHED" && "opacity-25",
           )}
         >
@@ -174,34 +149,10 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             cases={battle.cases}
             currentRound={currentRound}
             selector={false}
+            noBorder
           />
         </div>
 
-        {/* <div className="absolute inset-x-0 flex items-center justify-center">
-          {currentCase ? (
-            <motion.div
-              key={`${currentCase.id}-currentCase`}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              className="flex items-center gap-2 px-3 py-2"
-            >
-              <span className="flex flex-col items-center">
-                <span className="text-sm text-foreground">
-                  {currentCase.name}
-                </span>
-                <span className="flex items-center gap-1 text-sm text-white">
-                  <Icons.Coin className="size-3.5 text-gold-main" />
-                  {commafy(currentCase.price)}
-                </span>
-              </span>
-            </motion.div>
-          ) : (
-            <div className={twMerge("text-sm", States.PLAYING.color)}>
-              {state.label}
-            </div>
-          )}
-        </div> */}
         <div className="flex items-center gap-2">
           <BattleModeBadge mode={battle?.mode ?? ""} />
         </div>

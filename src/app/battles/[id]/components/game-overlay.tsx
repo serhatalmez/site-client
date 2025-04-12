@@ -1,15 +1,19 @@
 import { AnimatePresence, motion } from "framer-motion";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
+import { Bungee } from "next/font/google";
 
 import { Loader } from "@/components/loader";
-import type { ICaseBattle } from "@/features/battles/types";
+import type { IBattleUser, ICaseBattle, ICaseBattleWinners } from "@/features/battles/types";
 import { Icons } from "@/constants/icons";
 import { commafy } from "@/utils/commafy";
 import { Button } from "@/components/ui/button";
 import { useBattlesStore } from "@/features/battles/store";
 import { EBattleMode } from "@/features/battles/constants";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { GameTie } from "./game-tie";
 
 interface GameOverlayProps {
   battle: ICaseBattle;
@@ -19,6 +23,18 @@ interface OverlayContainerProps {
   children: React.ReactNode;
   className?: string;
 }
+
+interface WinnersProps { 
+  users: IBattleUser[];
+  winners: ICaseBattleWinners;
+}
+
+const bungee = Bungee({
+  weight: ["400"],  // Available weights for Bungee
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-bungee",  // Optional: for use with CSS variables
+});
 
 const OverlayContainer: React.FC<OverlayContainerProps> = ({
   children,
@@ -34,11 +50,75 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
     exit={{ opacity: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" }}
   >
-    <div className="flex flex-col items-center justify-center gap-3 text-foreground ">
+    <div className="flex flex-col items-center justify-center gap-3 text-foreground size-full">
       {children}
     </div>
   </motion.div>
 );
+
+const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
+  const winnerUsers = users.filter((user) => winners.winningTeamUsers.includes(user.id));
+
+  return (
+    <div className="flex items-center gap-2 text-sm font-bold text-white">
+      {
+        winnerUsers.map((user, index) => (
+          <div key={index + user.id + "winners"} className="flex items-center gap-2 text-lg">
+            <Image 
+              src={user.avatar || `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`}
+              alt="user avatar"
+              width={18}
+              height={18}
+              className="rounded"
+            />
+            {user?.displayName}
+            {index === winnerUsers.length - 1 ? "" : " &"}
+          </div>
+        ))
+      }
+    </div>
+  );
+}
+
+const CountDown: React.FC = () => {
+  const [count, setCount] = useState(2);
+  
+  useEffect(() => {
+    if (count > 0) {
+      const timer = setTimeout(() => {
+        setCount(count - 1);
+      }, 1000);
+      
+      return () => clearTimeout(timer);
+    } 
+  }, [count]);
+  
+
+  
+  return (
+    <div className={cn("flex items-center justify-center w-full h-full relative", bungee.className)}>
+      <motion.div
+      
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+        key={count + "countdown-small"}
+        className="font-bold text-yellow-2 text-[56px] text-countdown-small-shadow z-10">
+        {count + 1}
+      </motion.div>
+      <motion.div className="absolute font-bold text-yellow-2 text-[268px] text-countdown-big-shadow opacity-20 rotate-12 mask-me-down"
+        initial={{ opacity: 0, y: 50, rotate: 6, scale: 0.8 }}
+        animate={{ opacity: .2, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -50 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+        key={count + "countdown"}
+      >
+        {count + 1}
+      </motion.div>
+    </div>
+  );
+}
+
 
 export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
 
@@ -60,18 +140,22 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
 
   return (
     <AnimatePresence>
+      {/* <CountDown /> */}
       {battle.eosBlockId !== null && !battle.publicSeed && (
-        <OverlayContainer>
+      <OverlayContainer>
+        <div className="h-32">
+          
           <Loader />
+         </div>
           <span className="mt-4">Awaiting EOS block</span>
           <span className="font-bold text-gold-main">{battle.eosBlockId}</span>
         </OverlayContainer>
-      )}
+       )}
 
-      {!battle.spin &&
+      {
         battle.state === "PLAYING" &&
         battle.eosBlockId &&
-        battle.publicSeed && (
+        battle.publicSeed && battle.activeRound && !battle.spin && (
           <OverlayContainer>
             <Loader />
             <span className="mt-4 font-bold text-white">
@@ -79,6 +163,15 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             </span>
           </OverlayContainer>
         )}
+      {
+        battle.state === "PLAYING" &&
+        battle.eosBlockId &&
+        battle.publicSeed && !battle.spin && !battle.activeRound && (
+          <OverlayContainer>
+            <CountDown />
+          </OverlayContainer>
+        )
+      }
       {
         battle?.state === "FINISHED" && (
           <OverlayContainer
@@ -88,23 +181,16 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <div
              className="flex items-center gap-2 text-sm font-bold text-white"
             >
-              {
-                battle.winners.winningTeamUsers.map((user, index) => (
-                  <div
-                    key={index}
-                    className="text-lg"
-                  >
-                    { battle.users.find((u) => u.id === user)?.displayName }
-                    { index === 0 && " &"}
-                  </div>
-                ))
-              }
+              <Winners
+                users={battle.users}
+                winners={battle.winners}
+              />
             </div>
             <span className="flex items-center gap-2 text-5xl font-bold text-green-1">
               <Icons.Coin className="size-10" />
               { commafy(battle.winners.amountPerPlayer) }
             </span>
-            <Button onClick={createSameBattle} className="w-full">
+            <Button onClick={createSameBattle} >
               <Icons.Cases />
               Recreate Battle
             </Button>
@@ -112,17 +198,18 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
           </OverlayContainer>
         )
       }
+      {
+        // battle.isTie && (
+        battle?.state === "FINISHED" && (
+         
+          <OverlayContainer className="w-full h-full" key={battle.id + "game-tie"}>
+            <GameTie users={battle.users} winners={battle.winners.winningTeamUsers} seed={battle.serverSeed + battle.eosBlockId} mode={battle.playerMode} />
+          </OverlayContainer>
+        )
+        // )
+      }
     </AnimatePresence>
   );
-
-  // if (showCountdown) {
-  //   return (
-  //     <OverlayContainer>
-  //       <span>Next round in:</span>
-  //       <span className="tabular-nums">{countdown.toFixed(2)}s</span>
-  //     </OverlayContainer>
-  //   );
-  // }
 
   return null;
 };

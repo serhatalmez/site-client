@@ -44,24 +44,6 @@ module.exports = {
         "gray-main": "#111218",
         "gray-secondary": "#202430",
         "gray-secondary-100": "#30303E",
-
-        // NEW COLORS
-        "green-1": "#58F67B",
-        "green-2": "#71E42A",
-
-        "light-2": "#707689",
-        "light-3": "#5A6071",
-        "light-4": "#313643",
-
-        "dark-1": "#202430",
-        "dark-3": "#15171E",
-
-        "yellow-3": "#E4A50C",
-
-        "purple-1": "#6B39FF",
-        "purple-2": "#9C7BFF",
-
-
         "gray-dark": "#0F1015",
         "gray-dark-1": "#1B1D23",
         "gray-lighter": "#1C1D27",
@@ -320,5 +302,21 @@ module.exports = {
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
     },
+    function({ addUtilities }) {
+      const newUtilities = {
+        '.text-countdown-small-shadow': {
+          'color': '#FFC91A',
+          'text-shadow': '0 2.5px 0px #B2810A, 0 -2.5px 0em #FFD753, 0 0 0.75em #FFD753',
+        },
+        '.text-countdown-big-shadow': {
+          'color': '#FFC91A',
+          'text-shadow': '0 8px 0px #B2810A, 0 -8px 0em #FFD753',
+        },
+        '.mask-right': {
+          'mask-image': 'linear-gradient(to right, black, black 80%, transparent 100%)'
+        }
+      }
+      addUtilities(newUtilities)
+    }
   ],
 };

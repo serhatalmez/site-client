@@ -148,7 +148,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
           orientation === "vertical" ? "w-full h-56" : "h-[105px] w-full",
         )}
       >
-        <Icons.DiceNoBorder className="size-20 text-foreground" />
+        <Icons.DiceNoBorder className="size-20 text-dark-1" />
       </div>
     );
   }
