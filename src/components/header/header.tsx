@@ -91,7 +91,8 @@ const Header = () => {
         });
       } catch (error) {}
     }
-  }, [getMeQuery]);
+  }, [getMeQuery.data]);
+
   function handleDepositPress() {
     trackButtonClick({
       button_type: ButtonTypes.DEPOSIT,
@@ -149,7 +150,7 @@ const Header = () => {
               <div className="flex w-[100px] items-center gap-2">
                 <Icons.Coin className="-mr-0.5 !size-4" />
                 <span className="text-base text-white">
-                  {commafy(me.wallet?.balance)}
+                  {commafy(me?.wallet?.balance)}
                 </span>
               </div>
 
