@@ -288,7 +288,7 @@ export function AppSidebar() {
         >
           <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
             <div className="flex w-9 items-center">
-              <SidebarTrigger className="fixed ml-[-3px] xl:hidden" />
+              <SidebarTrigger className="fixed ml-[-3px]" />
             </div>
           </div>
           <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">

@@ -16,7 +16,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { cn } from "@/lib/utils";
 
@@ -314,7 +313,7 @@ const SidebarTrigger = React.forwardRef<
       }}
       {...props}
     >
-      {children || <Icons.Sidebar />}
+      {children}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );
