@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const LogoArea = () => {
@@ -10,9 +11,13 @@ const LogoArea = () => {
   };
 
   return (
-    <div
+    <Link
+      href="/"
+      onClick={(e) => {
+        e.preventDefault();
+        goToHome();
+      }}
       className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98]"
-      onClick={goToHome}
     >
       <Image
         src={"/shared/logo.svg"}
@@ -21,7 +26,7 @@ const LogoArea = () => {
         height={42}
         priority
       />
-    </div>
+    </Link>
   );
 };
 
