@@ -168,7 +168,7 @@ const Header = () => {
                 <Icons.Deposit />
               </Button>
               <Button
-                variant="deposit"
+                variant="green"
                 className="hidden px-6 md:flex"
                 size="sm"
                 onClick={handleDepositPress}

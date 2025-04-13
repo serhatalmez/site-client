@@ -34,7 +34,7 @@ const ChatRainMessage = ({ participants, prize }: IChatRainProps) => {
         <span>joined</span>
         <span>and</span>
         <span>received</span>
-        <span className="flex w-fit items-center gap-0.5 font-medium text-gold-main">
+        <span className="flex w-fit items-center gap-0.5 font-medium text-yellow-2">
           <Icons.Coin />
           {commafy(prize)}
         </span>

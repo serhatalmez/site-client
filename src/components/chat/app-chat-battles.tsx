@@ -56,7 +56,7 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
               </div>
               <div className="flex items-center gap-1">
                 <Icons.Coin />
-                <span className="font-medium text-gold-main">
+                <span className="font-medium text-yellow-2">
                   {battle?.joinCost}
                 </span>
               </div>

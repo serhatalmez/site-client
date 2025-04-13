@@ -62,7 +62,7 @@ const VolumeSlider = ({
             )}
           >
             <div
-              className="cursor-pointer text-foreground transition-colors hover:text-gold-main"
+              className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
               onClick={() => handleVolumeChange([volume === 0 ? 50 : 0])}
             >
               {(volume === 0 && <Icons.Mute className="text-foreground" />) || (

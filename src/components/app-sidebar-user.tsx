@@ -23,7 +23,7 @@ const AppSidebarUser = () => {
   if (!me) return null;
 
   return (
-    <div className="flex w-full flex-col gap-3 p-2 transition-all duration-300 group-data-[collapsible=icon]:px-0">
+    <div className="flex w-full flex-col gap-3 p-2 transition-all duration-300 group-data-[collapsible=icon]:px-0 transiti">
       <div
         className="flex w-full cursor-pointer items-center gap-2"
         onClick={() => router.push("/profile")}
@@ -50,7 +50,7 @@ const AppSidebarUser = () => {
           </div>
           <div className="h-1 w-full rounded-full bg-gray-secondary">
             <div
-              className="h-full rounded-full bg-gold-main"
+              className="h-full rounded-full bg-yellow-2"
               style={{ width: `${me.levelProgress}%` }}
             />
           </div>
@@ -58,7 +58,7 @@ const AppSidebarUser = () => {
       </div>
 
       <Button
-        variant={"deposit"}
+        variant="green"
         className="w-full truncate"
         size={"sm"}
         onClick={() => router.push("/rewards")}

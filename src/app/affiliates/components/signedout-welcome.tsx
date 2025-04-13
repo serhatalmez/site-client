@@ -56,7 +56,7 @@ function SignedoutWelcome() {
           </Button>
         </div>
         <div className="flex w-full flex-col gap-4">
-          <div className="flex items-center gap-2 text-gold-main">
+          <div className="flex items-center gap-2 text-yellow-2">
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <Icons.GetStarted className="size-4" />
             </div>
@@ -66,7 +66,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <Icons.User className="text-gold-main" />
+                  <Icons.User className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   Create Account
@@ -81,7 +81,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <Icons.ShareCode className="text-gold-main" />
+                  <Icons.ShareCode className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   Share Your Code
@@ -96,7 +96,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <Icons.EarnCashout className="text-gold-main" />
+                  <Icons.EarnCashout className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   Earn & Cashout
@@ -110,7 +110,7 @@ function SignedoutWelcome() {
           </div>
         </div>
         <div className="flex w-full flex-col gap-5">
-          <div className="flex items-center gap-2 text-gold-main">
+          <div className="flex items-center gap-2 text-yellow-2">
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <Icons.AffiliateRewards />
             </div>

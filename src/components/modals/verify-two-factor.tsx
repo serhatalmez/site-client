@@ -60,7 +60,7 @@ const VerifyTwoFactor = () => {
 
   return (
     <Modal
-      className="border border-modal-b bg-gray-main lg:!max-w-[300px]"
+      className="lg:!max-w-[300px]"
       isOpen={isOpen}
       onClose={handleClose}
       showHeader={false}
@@ -68,7 +68,7 @@ const VerifyTwoFactor = () => {
       <div className="flex flex-col gap-5 p-4">
         <div className="flex w-full flex-col items-center justify-center gap-2">
           <div className="flex w-full items-center justify-center gap-2">
-            <Icons.VerifyTwoFactor className="size-4 text-gold-main" />
+            <Icons.VerifyTwoFactor className="size-4 text-yellow-2" />
             <div className="font-medium">Enter Verification Code</div>
           </div>
           <div className="text-center text-xs text-foreground">

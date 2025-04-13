@@ -74,16 +74,6 @@ body {
   }
 }
 
-@keyframes stripes {
-  0% {
-    background-position: 0 0;
-  }
-
-  100% {
-    background-position: 100% 0;
-  }
-}
-
 ::-webkit-scrollbar {
   width: 16px;
   height: 16px;

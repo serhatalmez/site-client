@@ -72,7 +72,7 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
-          <span className="text-gold-main">
+          <span className="text-yellow-2">
             {getGameIcon(row.original.gameType)}
           </span>
           <span className=" text-foreground">

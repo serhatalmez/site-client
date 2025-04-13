@@ -190,7 +190,7 @@ const ChatTipModal = () => {
 
             <div className="flex flex-row gap-3">
               <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                <Icons.Coin className="size-6 text-gold-main" />
+                <Icons.Coin className="size-6 text-yellow-2" />
                 <Input
                   value={amount}
                   onChange={handleTipAmountChange}

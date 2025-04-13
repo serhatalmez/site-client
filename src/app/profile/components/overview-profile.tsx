@@ -45,7 +45,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
             <span className="font-medium">{me.displayName}</span>
             {/* <div className="flex items-center gap-2">
               <span
-                className="cursor-pointer text-xs text-white/50 transition-colors hover:text-gold-main"
+                className="cursor-pointer text-xs text-white/50 transition-colors hover:text-yellow-2"
                 onClick={() => copy(me.steamId)}
               >
                 
@@ -108,7 +108,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
               </span>
             </div>
             <span
-              className="cursor-pointer text-xs text-gold-main"
+              className="cursor-pointer text-xs text-yellow-2"
               onClick={openModal}
             >
               XP Breakdown
@@ -117,7 +117,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
           <div className="flex h-10 items-center">
             <div className="h-2 w-full rounded-md bg-white/20">
               <div
-                className="h-full rounded-md bg-gold-main transition-all"
+                className="h-full rounded-md bg-yellow-2 transition-all"
                 style={{ width: `${me.levelProgress}%` }}
               />
             </div>

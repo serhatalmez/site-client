@@ -156,8 +156,8 @@ const RedeemAffiliate = () => {
           <div className="relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded bg-gray-secondary px-3 py-[6px] text-sm shadow-[0px_2px_0px_0px_#111218]">
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-gold-main opacity-50 blur-[54px]"></div>
             <p>
-              Redeem an <span className="text-gold-main">affiliate code</span>{" "}
-              to support your favorite creator!
+              Redeem an <span className="text-yellow-2">affiliate code</span> to
+              support your favorite creator!
             </p>
             <p className="text-white/50">
               Can be changed {timeLeft === "00:00" ? "now" : `in ${timeLeft}`}.

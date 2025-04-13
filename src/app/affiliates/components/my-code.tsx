@@ -33,10 +33,10 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
     <div className="flex size-full flex-col justify-between gap-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex h-10 w-full items-center gap-4 rounded bg-dark-main p-4">
-          <div className="hidden text-xs text-affiliates-tc md:block md:text-sm">
+          <div className="hidden text-xs text-light-3 md:block md:text-sm">
             Your code
           </div>
-          <div className="text-xs text-affiliates-tc md:hidden">Code</div>
+          <div className="text-xs text-light-3 md:hidden">Code</div>
           <Divider size="one-md" />
           <Input
             type="text"
@@ -58,9 +58,9 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
       </div>
       <div className="flex items-center justify-between gap-3">
         <div className="flex size-full h-10 items-center gap-4 rounded bg-dark-main p-4">
-          <div className="text-xs text-affiliates-tc md:text-sm">
+          <div className="text-xs text-light-3 md:text-sm">
             https://<span className="text-white">csgold.gg/r/</span>
-            <span className="text-gold-main">{affiliate.code}</span>
+            <span className="text-yellow-2">{affiliate.code}</span>
           </div>
         </div>
         <Button
