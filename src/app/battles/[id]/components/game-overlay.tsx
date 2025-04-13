@@ -19,6 +19,7 @@ import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 import { GameTie } from "./game-tie";
+import { formatName } from "@/utils/format-name";
 
 interface GameOverlayProps {
   battle: ICaseBattle;
@@ -83,7 +84,7 @@ const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
             height={18}
             className="rounded"
           />
-          {user?.displayName}
+          {formatName(user.seat, user.id, user.displayName)}
           {index === winnerUsers.length - 1 ? "" : " &"}
         </div>
       ))}
@@ -166,18 +167,6 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
 
   return (
     <AnimatePresence>
-      {/* Awaiting eos block */}
-      {/* {battle.eosBlockId !== null && !battle.publicSeed && (
-        <OverlayContainer>
-          <div className="h-32">
-            <Loader />
-          </div>
-          <span className="mt-4">Awaiting EOS block</span>
-          <span className="font-bold text-gold-main">{battle.eosBlockId}</span>
-        </OverlayContainer>
-      )} */}
-
-      {/* Waiting for round */}
       {battle.state === "PLAYING" &&
         battle.eosBlockId &&
         battle.publicSeed &&
@@ -193,7 +182,8 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
       {battle.state === "PLAYING" &&
         battle.eosBlockId &&
         !battle.spin &&
-        !battle.activeRound && (
+        !battle.activeRound &&
+        !battle.winners && (
           <OverlayContainer>
             <CountDown
               eosBlockId={battle.eosBlockId}
@@ -221,8 +211,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
       )}
       {/* Battle tie */}
       {
-        // battle.isTie && (
-        battle?.state === "FINISHED" && battle.isTie && (
+        battle.isTie && battle?.state !== "FINISHED" && (
           <OverlayContainer className="size-full" key={battle.id + "game-tie"}>
             <GameTie
               users={battle.users}
@@ -232,7 +221,6 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             />
           </OverlayContainer>
         )
-        // )
       }
     </AnimatePresence>
   );

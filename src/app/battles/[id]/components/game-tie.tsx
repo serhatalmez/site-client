@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Icons } from "@/constants/icons";
 import { BattleTeamColors, EBattlePlayerMode } from "@/features/battles/constants";
 import { motion } from "framer-motion";
+import { formatName } from "@/utils/format-name";
 
 interface GameTieProps {
   users: IBattleUser[];
@@ -75,11 +76,10 @@ export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) 
     }
   }, [winners]);
 
+
+
   return (
     <div className="relative flex items-center justify-center overflow-x-hidden overflow-y-hidden size-full bg-dark-1 animate-accordion-up">
-      {/* <div
-        className={cn("z-10 h-full w-px bg-white", displayWinner && "-z-0")}
-      ></div> */}
 
       <div className={cn("absolute w-64 h-32 opacity-50 bg-yellow-1 blur-3xl", displayWinner && "bg-green-1 blur-[100px] opacity-100 ")}></div>
       <div
@@ -110,10 +110,6 @@ export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) 
                 key={`user-${index}-${user.seat}-tiebreaker`}
                 className={cn(
                   "size-24 rounded-md border transition-all duration-300",
-                  // displayWinner &&
-                  //   index === LANDING_TILE &&
-                  //   "transition-all ease-in-out duration-300 scale-105 shadow-gold-glow border border-gold-main z-10",
-                  //  BattleTeamColors[mode][0]
                   displayWinner && "opacity-50",
                   displayWinner && index === LANDING_TILE && "size-32 mb-8 mx-1 opacity-100",
                   BattleTeamColors[user.seat],
@@ -140,7 +136,7 @@ export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) 
               <Image src="https://cdn.csgold.bet/assets/v2/battle/flare.webp" width={522} height={311} alt="flare" className="absolute opacity-50 mix-blend-lighten "/>
               
               <div className="absolute font-semibold text-white bottom-20">
-                {winningUser.displayName}
+                {formatName(winningUser.seat, winningUser.id, winningUser.displayName)}
               </div>
             </motion.div>
           )

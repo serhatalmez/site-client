@@ -7,6 +7,7 @@ import { Icons } from "@/constants/icons";
 import { callBot, joinBattle } from "@/features/battles/domain";
 import type { IBattleUser } from "@/features/battles/types";
 import { commafy } from "@/utils/commafy";
+import { formatName } from "@/utils/format-name";
 
 interface PreparingStateProps {
   id?: string;
@@ -57,7 +58,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           />
 
           <span className="text-base font-bold text-white">
-            {user.displayName}
+            {formatName(user.seat, user.id, user.displayName)}
           </span>
           <span className="flex items-center gap-2 text-sm font-medium text-green-1 max-md:text-xs">
             <Icons.Checkbox className="size-4" /> Ready
