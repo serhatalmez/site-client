@@ -92,9 +92,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
             <>
               <gameMode.icon className="text-foreground" />
               <span className="text-sm font-medium text-foreground">
-                {gameMode.displayName === "CASE_BATTLES"
-                  ? "Battles"
-                  : gameMode.displayName}
+                {gameMode.displayName}
               </span>
             </>
           )}
