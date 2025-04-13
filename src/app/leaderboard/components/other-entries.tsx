@@ -189,16 +189,18 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardStore();
 
-  const { isTablet } = useDeviceSize();
+  const { isTablet, isMobile } = useDeviceSize();
+
+  const showingTopThree = isTablet || isMobile;
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(isTablet ? 0 : 3)
+      ? [...leaderboard.entries].splice(showingTopThree ? 0 : 3)
       : []
   ) as LeaderboardEntry[];
 
   const placeholders: LeaderboardEntry[] = new Array(
-    isTablet ? 20 : 17 - entries.length,
+    showingTopThree ? 20 : 17 - entries.length,
   )
     .fill(null)
     .map(() => ({
@@ -229,11 +231,11 @@ const OtherEntriesNormal = () => {
           <LeaderboardEntryComponent
             key={entry.userId}
             entry={entry}
-            rank={index + (isTablet ? 0 : 3) + 1}
+            rank={index + (showingTopThree ? 0 : 3) + 1}
             isRaffle={false}
             prize={getPrizeForPosition(
               leaderboard?.prize ?? 3000,
-              index + (isTablet ? 0 : 3),
+              index + (showingTopThree ? 0 : 3),
             )}
           />
         </motion.div>

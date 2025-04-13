@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-import { games } from "@/constants/games";
 import { Icons } from "@/constants/icons";
 import type { GameType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
@@ -9,31 +8,47 @@ import { useModal } from "@/hooks/useModal";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
 
-const gameNameParse = {
-  Roulette: ["while", "spinning the", "%GAME%"],
-  Plinko: ["while", "dropping", "%GAME%", "balls"],
-  CASE_BATTLES: ["during", "%GAME%"],
-  Cases: ["during", "opening", "%GAME%"],
+const chatGameMessages = {
+  ROULETTE: {
+    displayName: "Roulette",
+    icon: Icons.Roulette,
+    routes: ["/", "/roulette"],
+    message: ["while", "spinning the", "%GAME%"],
+  },
+  PLINKO: {
+    displayName: "Plinko",
+    icon: Icons.Plinko,
+    routes: ["/plinko"],
+    message: ["while", "dropping", "%GAME%", "balls"],
+  },
+  CASE_BATTLES: {
+    displayName: "Case Battles",
+    icon: Icons.Battles,
+    routes: ["/battles"],
+    message: ["during", "%GAME%"],
+  },
+  CASES: {
+    displayName: "Cases",
+    icon: Icons.Cases,
+    routes: ["/cases"],
+    message: ["during", "opening", "%GAME%"],
+  },
 };
 
 const GameNameToType = ({ gameName }: { gameName: string }) => {
-  const gameMode = games.find((g) => g.name === gameName);
+  const gameMode = chatGameMessages[gameName as keyof typeof chatGameMessages];
   if (!gameMode) return gameName;
-  const parsed = gameNameParse[gameName as keyof typeof gameNameParse].map(
-    (part) =>
-      part === "%GAME%"
-        ? gameName === "CASE_BATTLES"
-          ? "Case Battles"
-          : gameMode.name
-        : part,
+
+  const parsed = gameMode.message.map((part) =>
+    part === "%GAME%" ? gameMode.displayName : part,
   );
 
   return (
     <>
       {parsed.map((part, i) =>
-        part === gameMode.name || part === "Case Battles" ? (
+        part === gameMode.displayName ? (
           <div key={i} className="break-words text-white">
-            {part}
+            {part}!
           </div>
         ) : (
           <span key={i} className="break-words text-white/50">
@@ -52,7 +67,9 @@ interface IChatUserWon {
 }
 const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
   const otherProfile = useModal(EModalType.OTHER_PROFILE);
-  const gameMode = games.find((g) => g.name.toUpperCase() === game);
+  const gameMode = chatGameMessages[game as keyof typeof chatGameMessages];
+
+  if (!gameMode) return null;
   return (
     <div className="my-1 flex w-full flex-col items-center rounded-md py-2">
       <div className="flex h-10 w-full justify-between border border-secondary-b bg-secondary-500 px-4 py-2 shadow-neutral">
@@ -75,7 +92,9 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
             <>
               <gameMode.icon className="text-foreground" />
               <span className="text-sm font-medium text-foreground">
-                {gameMode.name === "CASE_BATTLES" ? "Battles" : gameMode.name}
+                {gameMode.displayName === "CASE_BATTLES"
+                  ? "Battles"
+                  : gameMode.displayName}
               </span>
             </>
           )}
@@ -109,7 +128,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           <Icons.Coin />
           {commafy(prize)}
         </span>
-        <GameNameToType gameName={gameMode?.name || "Unknown Game"} />
+        <GameNameToType gameName={game || "Unknown Game"} />
       </div>
     </div>
   );

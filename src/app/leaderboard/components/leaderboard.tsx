@@ -68,12 +68,6 @@ const RaffleBoard = () => {
 };
 
 const LeaderBoard = () => {
-  const [isTicketScreen, setIsTicketScreen] = useState(false);
-
-  useEffect(() => {
-    useLeaderboardStore.setState({ isRaffle: false, loading: true });
-  }, []);
-
   const { data: initialData } = useQuery({
     queryKey: ["leaderboard"],
     queryFn: getLeaderboard,
@@ -98,34 +92,22 @@ const LeaderBoard = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        key={isTicketScreen ? "raffle" : "leaderboard"}
+        key={"leaderboard"}
       >
-        {isTicketScreen ? (
-          <div className="relative mt-32">
-            <Image
-              src="https://cdn.csgold.bet/assets/v2/artworks/ticket-case-v2.png"
-              alt="BK"
-              width={434}
-              height={534}
-              className="mx-auto"
-            />
-          </div>
-        ) : (
-          <div className="relative mt-4">
-            {!isTablet && !isMobile && (
-              <>
-                <div className="h-36" />
-                <TopThree />
-              </>
-            )}
+        <div className="relative mt-4">
+          {!isTablet && !isMobile && (
+            <>
+              <div className="h-36" />
+              <TopThree />
+            </>
+          )}
 
-            <div className="h-8" />
-            <div className="flex flex-col gap-5">
-              <OtherEntries isRaffle={false} />
-              <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
-            </div>
+          <div className="h-8" />
+          <div className="flex flex-col gap-5">
+            <OtherEntries isRaffle={false} />
+            <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
           </div>
-        )}
+        </div>
       </motion.div>
     </div>
   );
