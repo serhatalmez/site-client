@@ -99,10 +99,10 @@ const LeaderBoard = () => {
             <>
               <div className="h-36" />
               <TopThree />
+              <div className="h-8" />
             </>
           )}
 
-          <div className="h-8" />
           <div className="flex flex-col gap-5">
             <OtherEntries isRaffle={false} />
             <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
