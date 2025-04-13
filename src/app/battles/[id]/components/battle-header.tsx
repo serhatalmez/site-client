@@ -58,6 +58,8 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
     setTimeout(() => setShowTooltip(false), 2000);
   };
 
+  
+
   return (
     <div className="relative flex flex-col justify-between w-full gap-4 rounded-md ">
       <div className="grid w-full grid-cols-3">
@@ -73,9 +75,13 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </Button>
           </Link>
         </div>
-        <div className="relative flex items-center justify-center w-full overflow-hidden max-w-96">
-          <div className="absolute flex items-center ">
-            {battle.cases.map((_, index) => (
+        <div className={cn( "relative flex w-full items-center  overflow-hidden max-w-96 justify-start",  totalRounds && totalRounds <= 10 && "justify-center" )}>
+          <div className={"absolute flex items-center"}
+            style={{
+              transform: `translateX(calc(-${(currentRound >= 5 ? 32 * (currentRound - 1) : 0)}px + ${currentRound >= 5 && "50%"}))`
+            }}
+          >
+            {flatCases.map((_, index) => (
               <div className="flex items-center" key={index}>
                 {/* This is a gap */}
                 <div

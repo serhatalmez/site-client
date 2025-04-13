@@ -40,7 +40,7 @@ const Cases = ({
           style={{
             transform: isHistory
               ? "none"
-              : `translateX(-${currentRound >= 2 ? 80 * (currentRound - 1) : 0}px)`,
+              : `translateX(-${currentRound >= 2 ? 80 * (currentRound ) : 0}px)`,
           }}
         >
           {flatCases.map((battleCase, index) => (
@@ -53,7 +53,7 @@ const Cases = ({
             />
           ))}
         </div>
-      </div>
+      </div> 
     </div>
   );
 };
