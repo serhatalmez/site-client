@@ -126,59 +126,61 @@ const CreationCase = ({
         </span>
       </div>
 
-      <div className="relative bottom-0 flex items-center justify-center w-full h-12 px-3 mt-2">
-        {amount === undefined || amount <= 0 ? (
-          <Button
-            variant="deposit"
-            className="w-full text-sm font-semibold"
-            onClick={() => {
-              updateAmount(amount + 1);
-            }}
-          >
-            Add
-          </Button>
-        ) : (
-          <div
-            className={twMerge(
-              "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
-              lightBg && "border-dark-secondary bg-gray-main/40",
-            )}
-          >
+      {haveAmount && (
+        <div className="relative bottom-0 flex items-center justify-center w-full h-12 px-3 mt-2">
+          {amount === undefined || amount <= 0 ? (
             <Button
-              variant="ghost"
-              size="sm-icon"
-              onClick={() => {
-                updateAmount(amount !== 0 ? amount - 1 : 0);
-              }}
-            >
-              <Minus />
-            </Button>
-            <input
-              type="number"
-              value={amount}
-              className="w-12 text-center text-white"
-              onChange={(e) => {
-                const newAmount = parseInt(e.target.value, 10);
-
-                if (newAmount < 0 || newAmount > 100) {
-                  return;
-                }
-
-                updateAmount(newAmount);
-              }}
-            />
-            <Button
-              variant="ghost"
-              size="sm-icon"
+              variant="deposit"
+              className="w-full text-sm font-semibold"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
             >
-              <Plus />
+              Add
             </Button>
-          </div>
-        )}
-      </div>
+          ) : (
+            <div
+              className={twMerge(
+                "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
+                lightBg && "border-dark-secondary bg-gray-main/40",
+              )}
+            >
+              <Button
+                variant="ghost"
+                size="sm-icon"
+                onClick={() => {
+                  updateAmount(amount !== 0 ? amount - 1 : 0);
+                }}
+              >
+                <Minus />
+              </Button>
+              <input
+                type="number"
+                value={amount}
+                className="w-12 text-center text-white"
+                onChange={(e) => {
+                  const newAmount = parseInt(e.target.value, 10);
+
+                  if (newAmount < 0 || newAmount > 100) {
+                    return;
+                  }
+
+                  updateAmount(newAmount);
+                }}
+              />
+              <Button
+                variant="ghost"
+                size="sm-icon"
+                onClick={() => {
+                  updateAmount(amount + 1);
+                }}
+              >
+                <Plus />
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };
