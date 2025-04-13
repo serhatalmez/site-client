@@ -107,7 +107,7 @@ export function CreateBattleForm() {
   return (
     <div className="flex h-auto w-full flex-col items-center gap-6">
       <div className="flex w-full flex-col gap-4">
-        <div className="font-medium text-[#707689]">Gamemode</div>
+        <div className="font-medium text-light-2">Gamemode</div>
         <div className="flex w-full flex-col items-center gap-3 md:flex-row">
           {BATTLE_GAMEMODES.map((mode) => (
             <CreateBattleGamemodeItem
@@ -131,7 +131,7 @@ export function CreateBattleForm() {
       </div>
       <div className="flex w-full flex-col gap-4">
         <div className="flex w-full flex-row justify-between">
-          <div className="font-medium text-[#707689]">Battle Options</div>
+          <div className="font-medium text-light-2">Battle Options</div>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
               <TooltipProvider delayDuration={0}>
@@ -195,7 +195,7 @@ export function CreateBattleForm() {
         <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
           <div
             className={twMerge(
-              "flex w-full h-full items-center  cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isPrivate && "bg-[#29181D] border-[#5D292B]",
               !isPrivate && "hover:bg-[#202430] hover:border-[#202430]",
             )}
@@ -224,7 +224,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               isCrazy && "bg-[#232034] border-[#473C68]",
               !isCrazy && "hover:bg-[#202430] hover:border-[#202430]",
             )}
@@ -254,7 +254,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full relative h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full relative h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               selectedMode === EBattleMode.TERMINAL
                 ? "bg-[#292418] border-[#614A11]"
                 : "hover:bg-[#202430] hover:border-[#202430]",
@@ -273,7 +273,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center p-6 text-center text-sm text-[#707689]">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center p-6 text-center text-sm text-light-2">
                 Terminal mode is not available in group battles.
               </div>
             )}
@@ -315,7 +315,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full relative h-full items-center cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full relative h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
               selectedMode === EBattleMode.JACKPOT
                 ? "bg-[#1E302B] border-[#21482C]"
                 : "hover:bg-[#202430] hover:border-[#202430]",
@@ -333,7 +333,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center p-6 text-center text-sm text-[#707689]">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center p-6 text-center text-sm text-light-2">
                 Jackpot mode is not available in group battles.
               </div>
             )}
