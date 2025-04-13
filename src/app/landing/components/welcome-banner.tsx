@@ -81,7 +81,7 @@ const WelcomeBanner = () => {
       {/* Content */}
       <div className="z-20 grid h-32 w-full grid-cols-4 items-center px-8 max-md:h-auto max-md:grid-cols-1 max-md:gap-4 max-md:p-4 ">
         {/* User */}
-        <div className="relative flex h-full items-center gap-4">
+        <div className="relative flex h-full items-center gap-4 pb-2 sm:pb-0">
           {renderUserSection()}
         </div>
         {/* Level */}
@@ -126,7 +126,7 @@ const WelcomeBanner = () => {
         </div>
 
         {/* Rewards */}
-        <div className="relative flex size-full items-center justify-end">
+        <div className="relative flex size-full items-center justify-end pt-2 sm:pt-0">
           <Image
             src="https://cdn.csgold.bet/assets/v2/landing/agent-ct.webp"
             alt=""
