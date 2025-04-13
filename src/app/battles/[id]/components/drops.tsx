@@ -60,7 +60,7 @@ const Drops: React.FC<DropsProps> = ({
   return (
     <div className={twMerge(hasLost && "opacity-50", className)}>
       {/* User Avatar Header */}
-      <div className="flex w-full items-center rounded-t bg-dark-1 p-3">
+      <div className="flex items-center w-full p-3 rounded-t bg-dark-1">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           totalWon={totalWinnings}
@@ -69,7 +69,7 @@ const Drops: React.FC<DropsProps> = ({
       </div>
 
       {/* Items Grid */}
-      <div className="mt-3 grid w-full grid-cols-drops justify-between gap-3 last-odd:col-span-full">
+      <div className="grid justify-between w-full gap-3 mt-3 grid-cols-drops last-odd:col-span-full">
         {displayItems.map((drop, index) => {
           return <ItemCard key={index} item={drop} orientation="vertical" />;
         })}

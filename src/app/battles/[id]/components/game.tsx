@@ -48,7 +48,7 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
       {/* {tieBreaker && (
         <TieBreaker scope={scope} tieBreakerX={0} users={tieBreakerUsers} />
       )} */}
-      <BorderGradient mode={battle.mode} />
+      <BorderGradient mode={battle.mode} isTie={battle.isTie} />
 
       <div
         className={
@@ -61,7 +61,7 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
   );
 };
 
-const BorderGradient: React.FC<{ mode: string }> = ({ mode }) => {
+const BorderGradient: React.FC<{ mode: string, isTie: boolean }> = ({ mode, isTie }) => {
   const gradientBorderColor = useMemo(() => {
     switch (mode) {
       case EBattleMode.GROUP:
@@ -89,21 +89,27 @@ const BorderGradient: React.FC<{ mode: string }> = ({ mode }) => {
         gradientBorderColor,
       )}
     >
-
-      {/* <Icons.Arrow className="absolute -left-[14px] z-50 h-auto w-12 text-gray-main" />
-      <Icons.Arrow className="absolute -right-[14px] z-50 h-auto w-12 rotate-180 text-gray-main" />
-      <Icons.Arrow
-        className={cn(
-          "absolute -left-[13px] z-50 h-auto w-9 text-green-2",
-          selectorColor,
-        )}
-      />
-      <Icons.Arrow
-        className={cn(
-          "absolute -right-[13px] z-50 h-auto w-9 rotate-180 text-green-2",
-          selectorColor,
-        )}
-      /> */}
+      {
+        !isTie && (
+          <>
+            <Icons.Arrow className="absolute -left-[14px] z-50 h-auto w-12 text-gray-main" />
+            <Icons.Arrow className="absolute -right-[14px] z-50 h-auto w-12 rotate-180 text-gray-main" />
+            <Icons.Arrow
+              className={cn(
+                "absolute -left-[13px] z-50 h-auto w-9 text-green-2",
+                selectorColor,
+              )}
+            />
+            <Icons.Arrow
+              className={cn(
+                "absolute -right-[13px] z-50 h-auto w-9 rotate-180 text-green-2",
+                selectorColor,
+              )}
+            />
+          </>
+    
+        )
+      }
 
       <div className="size-full rounded-2xl bg-gray-main"></div>
     </div>

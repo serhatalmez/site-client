@@ -64,11 +64,11 @@ export function CreateBattleCases() {
   };
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="font-medium text-[#707689]">Cases</div>
-      <div className="flex w-full flex-row justify-between">
+    <div className="flex flex-col w-full gap-4">
+      <div className="font-medium text-light-2">Cases</div>
+      <div className="flex flex-row justify-between w-full">
         <CaseSelector />
-        <div className="grid size-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
+        <div className="grid items-center gap-4 transition-all size-full grid-cols-battle-cases max-md:grid-cols-2 max-md:gap-2">
           <div
             className="relative z-10 flex h-[250px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded border border-transparent"
             onClick={() => openModal("open")}
@@ -85,11 +85,9 @@ export function CreateBattleCases() {
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-gray-extra-light">
+            <div className="flex flex-col items-center justify-center gap-2 cursor-pointer text-gray-extra-light">
               <Icons.PlusFilled className="size-8" />
-              <div className="text-sm font-medium text-[#707689]">
-                Add Cases
-              </div>
+              <div className="text-sm font-medium text-light-2">Add Cases</div>
             </div>
           </div>
           {selectedCases.map((battleCase, index) => (
@@ -101,7 +99,7 @@ export function CreateBattleCases() {
               onDragEnter={onDragEnter}
               onDragEnd={onDragEnd}
             >
-              <CreationCase content={battleCase} />
+              <CreationCase content={battleCase} draggable={true} />
             </div>
           ))}
         </div>

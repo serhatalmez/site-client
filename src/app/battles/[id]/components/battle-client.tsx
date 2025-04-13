@@ -162,6 +162,24 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   });
 
   useSocket({
+    event: "game:battles:tie",
+    handler: (updatedBattle: ICaseBattle) => {
+      if (updatedBattle.id !== id) return;
+
+      const newBattle = {
+        ...battle,
+        ...updatedBattle,
+        spin: false,
+      };
+
+      queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
+        data: newBattle,
+        success: true,
+      });
+    },
+  });
+
+  useSocket({
     event: "game:battles:join",
     handler: (user: IBattleUser) => {
       if (!battle) return;

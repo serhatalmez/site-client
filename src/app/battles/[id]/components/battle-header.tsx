@@ -60,7 +60,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 
   return (
     <div className="relative flex flex-col justify-between w-full gap-4 rounded-md ">
-      <div className="flex justify-between w-full">
+      <div className="grid w-full grid-cols-3">
         <div className="relative z-10 flex items-center left max-md:justify-between">
           <Link href="/battles/" className="relative">
             <Button
@@ -73,24 +73,27 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </Button>
           </Link>
         </div>
-        <div className="flex items-center ">
-          {battle.cases.map((_, index) => (
-            <div className="flex items-center" key={index}>
-              {/* This is a gap */}
-              <div
-                className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
-              ></div>
-              {/* This is a case count */}
-              <div
-                key={"case-count-" + index}
-                className={cn(
-                  "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
-                )}
-              >
-                {index + 1}
+        <div className="relative flex items-center justify-center w-full overflow-hidden max-w-96">
+          <div className="absolute flex items-center ">
+            {battle.cases.map((_, index) => (
+              <div className="flex items-center" key={index}>
+                {/* This is a gap */}
+                <div
+                  className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
+                ></div>
+                {/* This is a case count */}
+                <div
+                  key={"case-count-" + index}
+                  className={cn(
+                    "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
+                    index === currentRound && "bg-light-3 text-light-1",
+                  )}
+                >
+                  {index + 1}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <div className="flex items-center justify-end">
@@ -119,7 +122,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
                 game: "Case Battle",
                 eosBlockId: battle?.eosBlockId,
                 serverSeed: battle?.serverSeed,
-                publicSeed: battle?.publicSeed,
+
                 timestampCreatedAt: battle?.createdAt,
               })
             }
@@ -128,8 +131,8 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </Button>
         </div>
       </div>
-      <div className="flex items-center justify-between w-full">
-        <div className="flex flex-col items-start justify-start gap-3 text-sm w-max">
+      <div className="grid w-full grid-cols-3 ">
+        <div className="flex flex-col justify-center gap-3 text-sm w-max">
           <span className="flex items-center gap-2 text-xs text-white/50">
             <Icons.CaseIcon />
             Battle Cost
@@ -153,7 +156,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <BattleModeBadge mode={battle?.mode ?? ""} />
         </div>
       </div>
