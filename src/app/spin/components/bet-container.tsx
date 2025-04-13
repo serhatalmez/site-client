@@ -67,9 +67,8 @@ const BetContainer = ({
             >
               <Button
                 onClick={() => handlePlaceBet(localBetAmount, color)}
-                // onClick={() => { console.log("click") }}
                 className={cn(
-                  "relative overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-[4px] px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full",
+                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-[4px] px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full",
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold",
                   ),
