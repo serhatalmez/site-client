@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Cases } from "@/app/battles/[id]/components/cases";
 import { Button } from "@/components/ui/button";
@@ -48,14 +49,14 @@ const BattleUser = memo(
                 `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="border rounded-md size-10 border-light-4"
+              className="size-10 rounded-md border border-light-4"
               width={40}
               height={40}
               style={{ objectFit: "cover" }}
             />
           </div>
         ) : (
-          <div className="flex items-center justify-center border rounded-md size-10 shrink-0 border-gray-secondary bg-dark-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-dark-4">
             <span className="text-base font-semibold text-light-4">?</span>
           </div>
         )}
@@ -75,10 +76,12 @@ const BattleUsers = memo(
     battle,
     users,
     newSlots,
+    isHistory,
   }: {
     battle: ICaseBattle;
     users: IBattleUser[];
     newSlots: number;
+    isHistory?: boolean;
   }) => {
     const Icon = BattleModeIcons[battle.mode as keyof typeof BattleModeIcons];
     const colortext =
@@ -101,8 +104,15 @@ const BattleUsers = memo(
         {/* Game mode and tags section */}
         <div className="flex items-center justify-between md:gap-4">
           <div className={cn("flex items-center gap-2", colortext)}>
-            <Icon className="size-3.5" />
-            <span className="text-sm font-bold text-white capitalize md:text-base">
+            <Icon
+              className={twMerge("size-3.5", isHistory && "text-[#5A6071]")}
+            />
+            <span
+              className={twMerge(
+                "text-sm font-bold capitalize text-white md:text-base",
+                isHistory && "text-[#5A6071]",
+              )}
+            >
               {battle.mode === EBattleMode.JACKPOT ||
               battle.mode === EBattleMode.TERMINAL
                 ? battle.playerMode === EBattlePlayerMode.TWO_V_TWO
@@ -115,28 +125,28 @@ const BattleUsers = memo(
 
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isPrivate && (
-              <div className="flex items-center justify-center rounded-full size-7 bg-red-4">
+              <div className="flex size-7 items-center justify-center rounded-full bg-red-4">
                 <Icons.TierLocked className="size-3.5 text-red-1" />
               </div>
             )}
             {battle.isCrazy && (
-              <div className="flex items-center justify-center rounded-full size-7 bg-purple-1/20">
+              <div className="flex size-7 items-center justify-center rounded-full bg-purple-1/20">
                 <Icons.BattleCursed className="size-3.5 text-purple-2" />
               </div>
             )}
             {battle.mode === EBattleMode.TERMINAL && (
-              <div className="flex items-center justify-center rounded-full size-7 bg-yellow-4">
+              <div className="flex size-7 items-center justify-center rounded-full bg-yellow-4">
                 <Icons.Warning className="size-3.5 text-gold-main" />
               </div>
             )}
             {battle.mode === EBattleMode.JACKPOT && (
-              <div className="flex items-center justify-center rounded-full size-7 bg-green-4">
+              <div className="flex size-7 items-center justify-center rounded-full bg-green-4">
                 <Icons.clover className="size-3.5 text-green-1" />
               </div>
             )}
 
             {battle.isGoldenSpin && (
-              <div className="flex items-center justify-center rounded-full size-7 bg-yellow-4">
+              <div className="flex size-7 items-center justify-center rounded-full bg-yellow-4">
                 <Icons.Logo className="size-3.5 text-gold-main" />
               </div>
             )}
@@ -163,7 +173,7 @@ const BattleUsers = memo(
 BattleUsers.displayName = "BattleUsers";
 
 const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
-  <div className="flex items-center justify-between w-full md:justify-end md:gap-8">
+  <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:gap-2">
       <Label className="text-sm font-normal text-light-2">Battle Cost</Label>
       <div className="flex items-center gap-1.5 md:gap-2">
@@ -176,7 +186,7 @@ const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
 
     <Link href={`/battles/${battle.id}`} className="w-24 md:w-auto">
       <Button
-        className="w-full h-8 text-sm rounded-md md:h-10 md:w-24"
+        className="h-8 w-full rounded-md text-sm md:h-10 md:w-24"
         variant={
           battle.state === "FINISHED"
             ? "secondary"
@@ -269,7 +279,7 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex flex-row h-full gap-2">
+    <div className="flex h-full flex-row gap-2">
       {isHistory && (
         <div
           className={cn(
@@ -281,9 +291,9 @@ const BattleTile = ({
         >
           <div className="flex items-center justify-center">
             {isWinner ? (
-              <Icons.WinB className="text-green-400 size-4" />
+              <Icons.WinB className="size-4 text-green-400" />
             ) : (
-              <Icons.Loss className="text-red-400 size-4" />
+              <Icons.Loss className="size-4 text-red-400" />
             )}
           </div>
         </div>
@@ -298,9 +308,14 @@ const BattleTile = ({
         style={tileStyle}
       >
         <div className="w-full shrink-0 md:w-72">
-          <BattleUsers battle={battle} users={users} newSlots={newSlots} />
+          <BattleUsers
+            battle={battle}
+            users={users}
+            newSlots={newSlots}
+            isHistory={isHistory}
+          />
         </div>
-        <div className="w-full md:w-0 md:flex-1">
+        <div className="h-24 w-full md:h-fit md:w-0 md:flex-1">
           <Cases
             cases={battle.cases}
             selector

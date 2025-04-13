@@ -2,9 +2,9 @@ import React from "react";
 
 import { Icons } from "@/constants/icons";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 
 import CaseItem from "./case-item";
-import { cn } from "@/lib/utils";
 
 const Cases = ({
   cases,
@@ -12,21 +12,31 @@ const Cases = ({
   selector,
   battle,
   isHistory,
-  noBorder
+  noBorder,
 }: ICasesProps) => {
   const flatCases = cases.reduce<ICase[]>((acc, caseItem) => {
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
   }, []);
 
+  const isBattleFinished = battle?.state === "FINISHED";
+  if (isBattleFinished) {
+    currentRound = flatCases.length - 1;
+  }
+
   return (
-    <div className={cn("relative flex h-20 w-full gap-0.5 rounded-lg bg-dark-4 p-2 md:h-24 md:p-3", !noBorder && "border border-gray-secondary")}>
+    <div
+      className={cn(
+        "relative flex h-full w-full gap-0.5 rounded-lg bg-dark-4 md:h-24",
+        !noBorder && "border border-gray-secondary",
+      )}
+    >
       {selector && <div className="selector" />}
 
       {battle && !isHistory && (
         <RoundsIndicator battle={battle} currentRound={currentRound} />
       )}
 
-      <div className="relative flex items-center justify-start w-full h-16 pl-2 overflow-hidden">
+      <div className="relative flex size-full items-center justify-start overflow-hidden pl-2">
         <div
           className="absolute flex items-center gap-2 transition-all duration-300"
           style={{
@@ -58,28 +68,23 @@ interface ICasesProps {
   noBorder?: boolean;
 }
 
-
 const RoundsIndicator = ({
   battle,
   currentRound,
 }: {
   battle: ICaseBattle;
   currentRound: number;
-  }) => {
-    
+}) => {
   const casesTotal = battle.cases.reduce((acc, caseItem) => {
     return acc + (caseItem.amount || 1);
-  }
-  , 0);
-  
+  }, 0);
+
   return (
-    <div className="absolute z-10 flex items-center justify-center gap-2 p-2 rounded left-2 top-2 h-7 bg-light-4">
+    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2">
       {battle.state === "PREPARING" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
-          <span className="text-xs text-white">
-            {casesTotal} Rounds
-          </span>
+          <span className="text-xs text-white">{casesTotal} Rounds</span>
         </>
       )}
 

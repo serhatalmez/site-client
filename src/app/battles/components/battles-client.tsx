@@ -82,7 +82,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         sortParams.sortType,
       );
     },
-    enabled: activeTab === 1,
+    // enabled: activeTab === 1,
   });
 
   const updateBattle = useCallback(
@@ -185,8 +185,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   };
 
   const calculateTotalPages = () => {
-    if (!historyData?.data?.total) return 1;
-    return Math.max(1, Math.floor(historyData.data.total / pageSize));
+    if (!historyData?.data?.length) return 1;
+    return Math.max(1, Math.floor(historyData.data.length / pageSize));
   };
 
   const isLoading = activeTab === 0 ? loadingActive : loadingHistory;
@@ -195,11 +195,11 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     activeTab === 0
       ? battles?.length || 0
       : typeof historyData?.data === "object"
-        ? historyData?.data.total
-        : historyData?.data || 0;
+        ? historyData?.data.length || 0
+        : 0;
 
   return (
-    <div className="flex-col w-full gap-4">
+    <div className="w-full flex-col gap-4">
       <div className="mb-4">
         <BattlesHeader
           totalBattles={totalCount}
@@ -217,21 +217,17 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         </LoadingWrapper>
       ) : (
         <LoadingWrapper loading={loadingHistory}>
-          {historyData?.data.battles && historyData.data.battles.length > 0 ? (
+          {historyData?.data && historyData.data.length > 0 ? (
             <div className="flex flex-col gap-4">
-              <BattlesList
-                battles={historyData?.data.battles}
-                isHistory={true}
-              />
-              <div className="flex flex-col items-center justify-between p-4 mt-4 sm:flex-row">
-                <div className="flex items-center justify-between w-full">
+              <BattlesList battles={historyData?.data} isHistory={true} />
+              <div className="mt-4 flex flex-col items-center justify-between p-4 sm:flex-row">
+                <div className="flex w-full items-center justify-between">
                   <div className="flex-1 text-sm text-muted-foreground">
-                    {historyData?.data.battles.length > 0 ? (
+                    {historyData?.data.length > 0 ? (
                       <>
                         Total Battles{" "}
                         <span className="text-white">
-                          {historyData?.data?.total ||
-                            historyData?.data.battles.length}
+                          {historyData?.data.length}{" "}
                         </span>{" "}
                       </>
                     ) : (
@@ -239,8 +235,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
                     )}
                   </div>
                 </div>
-                <div className="flex items-center justify-end w-full gap-2">
-                  <div className="flex items-center p-1 space-x-1 rounded">
+                <div className="flex w-full items-center justify-end gap-2">
+                  <div className="flex items-center space-x-1 rounded p-1">
                     <Button
                       aria-label="Go to previous page"
                       variant="ghost"
@@ -263,7 +259,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
                             key={`page-${pageNum}`}
                             variant={page === pageNum ? "secondary" : "ghost"}
                             onClick={() => setPage(pageNum)}
-                            className="p-0 size-8"
+                            className="size-8 p-0"
                           >
                             {pageNum}
                           </Button>
@@ -284,7 +280,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               </div>
             </div>
           ) : (
-            <div className="flex items-center justify-center w-full h-40 rounded bg-dark-secondary">
+            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-secondary">
               <div className="text-center text-foreground">
                 There are no previous battles to show. Start by creating a new
                 one.
