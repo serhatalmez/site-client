@@ -14,6 +14,7 @@ import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
 
@@ -21,6 +22,7 @@ const CreationCase = ({
   content,
   lightBg,
   haveAmount = true,
+  draggable,
 }: ICreationCaseProps) => {
   const { selectedCases } = useBattlesStore(useShallow((state) => state));
 
@@ -66,19 +68,20 @@ const CreationCase = ({
           });
         }
       }}
-      className={twMerge(
-        "z-5 relative flex h-[250px] pb-3 w-full flex-col items-center cursor-move border border-[#202430] justify-between gap-2 rounded",
+      className={cn(
+        "z-5 relative flex h-[250px] pb-3 w-full flex-col items-center cursor-pointer border border-[#202430] justify-between gap-2 rounded",
+        draggable && "cursor-move",
       )}
       style={{
         background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
       }}
     >
-      <div className="relative flex size-full flex-col items-center gap-1">
+      <div className="relative flex flex-col items-center gap-1 size-full">
         <div className="absolute left-2 top-2">
           <CaseTags tags={content.tags} />
         </div>
         <div
-          className="absolute right-2 top-2 z-10 cursor-pointer"
+          className="absolute z-10 cursor-pointer right-2 top-2"
           onClick={(e) => {
             e.stopPropagation();
             openModal({
@@ -96,10 +99,10 @@ const CreationCase = ({
             alt="snow"
             width={140}
             height={17}
-            className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
+            className="absolute -translate-x-1/2 pointer-events-none z-5 -top-2 left-1/2"
           />
         )}
-        <div className="relative flex size-full items-center justify-center">
+        <div className="relative flex items-center justify-center size-full">
           <Image
             className="z-1 absolute h-[95px] min-w-[125px]"
             src={content.imageUrl}
@@ -117,13 +120,13 @@ const CreationCase = ({
         >
           <span className="text-sm font-bold text-white">{content.name}</span>
         </div>
-        <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
+        <span className="flex items-center justify-center h-10 gap-2 text-sm font-semibold leading-none text-white">
           <Icons.Coin className="size-4" />
           {commafy(content.price)}
         </span>
       </div>
 
-      <div className="relative bottom-0 mt-2 flex h-12 w-full items-center justify-center px-3">
+      <div className="relative bottom-0 flex items-center justify-center w-full h-12 px-3 mt-2">
         {amount === undefined || amount <= 0 ? (
           <Button
             variant="deposit"
@@ -184,6 +187,7 @@ interface ICreationCaseProps {
   content: ICase;
   lightBg?: boolean;
   haveAmount?: boolean;
+  draggable?: boolean;
 }
 
 export { CreationCase };
