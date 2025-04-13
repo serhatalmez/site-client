@@ -99,7 +99,6 @@ const EnableTwoFactor = () => {
           </div>
           <Button
             variant={"secondary"}
-            shadows={"secondary"}
             className="h-8 w-1/3 text-xs font-medium"
             onClick={() => copy(data?.secret || "")}
             size="sm"

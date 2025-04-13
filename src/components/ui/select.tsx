@@ -17,7 +17,7 @@ const SelectValue = SelectPrimitive.Value;
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
-    variant?: "default" | "secondary" | "dark";
+    variant?: "default" | "green" | "secondary" | "ghost" | null | undefined;
     icon?: React.ReactNode;
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;

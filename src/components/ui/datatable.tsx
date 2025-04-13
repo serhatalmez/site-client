@@ -94,7 +94,7 @@ export default function DataTable({
             onChange={(e) => setSearchTerm(e.target.value)}
             className="max-w-sm"
           />
-          <Button variant="outline" size="icon">
+          <Button size="icon">
             <Search className="size-4" />
             <span className="sr-only">Search</span>
           </Button>

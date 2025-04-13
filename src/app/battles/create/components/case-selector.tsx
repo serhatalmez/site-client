@@ -190,7 +190,7 @@ const CaseSelector = () => {
                 }
                 value={filters.priceRange.toString()}
               >
-                <SelectTrigger variant="dark" size="sm">
+                <SelectTrigger variant="ghost" size="sm">
                   <SelectValue placeholder="Price Range" />
                 </SelectTrigger>
                 <SelectContent>
@@ -214,7 +214,7 @@ const CaseSelector = () => {
                 }
                 value={filters.sortOrder.toString()}
               >
-                <SelectTrigger variant="dark" size="sm">
+                <SelectTrigger variant="ghost" size="sm">
                   <SelectValue placeholder="Sort Order" />
                 </SelectTrigger>
                 <SelectContent>
