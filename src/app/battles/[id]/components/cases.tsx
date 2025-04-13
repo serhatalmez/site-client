@@ -31,12 +31,10 @@ const Cases = ({
       )}
     >
       {selector && <div className="selector" />}
-
       {battle && !isHistory && (
         <RoundsIndicator battle={battle} currentRound={currentRound} />
       )}
-
-      <div className="relative flex size-full items-center justify-start overflow-hidden pl-2">
+      <div className="relative flex items-center justify-start pl-2 overflow-hidden size-full">
         <div
           className="absolute flex items-center gap-2 transition-all duration-300"
           style={{
@@ -51,6 +49,7 @@ const Cases = ({
               index={index}
               battleCase={battleCase}
               currentRound={currentRound}
+              details={noBorder}
             />
           ))}
         </div>
@@ -80,7 +79,7 @@ const RoundsIndicator = ({
   }, 0);
 
   return (
-    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2">
+    <div className="absolute z-10 flex items-center justify-center gap-2 p-2 rounded left-2 top-2 h-7 bg-light-4">
       {battle.state === "PREPARING" && (
         <>
           <Icons.Rounds className="size-3.5 text-gold-main" />
