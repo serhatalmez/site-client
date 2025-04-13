@@ -138,7 +138,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             <TooltipTrigger>
               <Icons.InfoFilled className="size-5 text-gray-extra-light" />
             </TooltipTrigger>
-            <TooltipContent className="text-white">
+            <TooltipContent className="max-w-64 border border-light-4 bg-dark-1 text-light-2">
               {itemDescription}
             </TooltipContent>
           </Tooltip>
