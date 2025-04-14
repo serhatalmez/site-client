@@ -130,7 +130,7 @@ const CreationCase = ({
         <div className="relative bottom-0 flex items-center justify-center w-full h-12 px-3 mt-2">
           {amount === undefined || amount <= 0 ? (
             <Button
-              variant="deposit"
+              variant="green"
               className="w-full text-sm font-semibold"
               onClick={() => {
                 updateAmount(amount + 1);
