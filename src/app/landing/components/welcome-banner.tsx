@@ -2,7 +2,7 @@
 
 import { Gift } from "lucide-react";
 import Image from "next/image";
-import router from "next/router";
+import router from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";

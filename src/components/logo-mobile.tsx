@@ -21,8 +21,8 @@ export default function LogoAreaMobile() {
       <Image
         src={`/shared/logo-mobile.svg`}
         alt="CSGOLD.bet"
-        width={48}
-        height={48}
+        width={44}
+        height={44}
         unoptimized
       />
     </Link>

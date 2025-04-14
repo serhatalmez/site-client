@@ -136,12 +136,12 @@ const Header = () => {
     <div className="bg-0 relative top-0  mb-0 flex w-full  justify-center">
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
-        <div className="flex items-center">
+        <div className="flex items-center gap-3">
           <Button
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
-            className="relative left-0 ml-[-11px] hidden cursor-pointer  transition xl:fixed xl:ml-2 "
+            className="relative left-0 ml-[-10px] mr-[-4px] cursor-pointer transition xl:fixed xl:ml-2 xl:hidden"
           >
             <Icons.Sidebar />
           </Button>
