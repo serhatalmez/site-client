@@ -88,7 +88,7 @@ const Header = () => {
         window.gtag("config", {
           user_id: getMeUID,
         });
-      } catch (error) { }
+      } catch (error) {}
     }
   }, [getMeQuery.data]);
 
@@ -141,7 +141,7 @@ const Header = () => {
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
-            className="relative left-0 cursor-pointer transition xl:fixed xl:ml-2 xl:hidden ml-[-10px] mr-[-4px]"
+            className="relative left-0 ml-[-10px] mr-[-4px] cursor-pointer transition xl:fixed xl:ml-2 xl:hidden"
           >
             <Icons.Sidebar />
           </Button>
