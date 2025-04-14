@@ -6,6 +6,44 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        yellow: {
+          1: "#FDD869",
+          2: "#FFC91A",
+          3: "#FFDA63",
+          4: "#4A3D13",
+        },
+        dark: {
+          1: "#202430",
+          2: "#181A22",
+          3: "#15171E",
+          4: "#13141B",
+        },
+        light: {
+          1: "#FFFFFF",
+          2: "#707689",
+          3: "#5A6071",
+          4: "#313643",
+        },
+        red: {
+          1: "#FF7676",
+          2: "#FF4D4D",
+          3: "#B14141",
+          4: "#4A1E20",
+        },
+        green: {
+          1: "#58F67B",
+          2: "#71E42A",
+          3: "#51D600",
+          4: "#21482C",
+        },
+        purple: {
+          1: "#6B39FF",
+          2: "#9C7BFF",
+        },
+        secondary: {
+          dark: "#202430z",
+          light: "#4E5262",
+        },
         "gold-main": "#FFC91A",
         "gold-light": "#FFD94A",
         "gold-light-1": "#F5BE39",
@@ -21,7 +59,7 @@ module.exports = {
         "gray-main": "#111218",
         "gray-secondary": "#202430",
         "gray-dark": "#0F1015",
-        "gray-dark-1": '#1B1D23',
+        "gray-dark-1": "#1B1D23",
         "gray-lighter": "#1C1D27",
         "gray-b": "#1D1E25",
         "light-b": "#191B24",
@@ -40,7 +78,6 @@ module.exports = {
         "secondary-500": "#13151B",
         "secondary-b": "#171921",
         "modal-b": "#1D202A",
-        "affiliates-tc": "#5A6071",
         transparent: "transparent",
         background: "hsl(var(--background))",
         card: {
@@ -88,8 +125,31 @@ module.exports = {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
-
       boxShadow: {
+        // PRIMARY BUTTON
+        "buttons-primary-default":
+          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(228, 165, 12, 1)",
+        "buttons-primary-hover":
+          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset, 0px 2px 0px 0px rgba(218, 172, 62, 1)",
+        "buttons-primary-active":
+          "0px 1px 0px 0px rgba(253, 216, 105, 1) inset",
+        // SECONDARY BUTTON
+        "buttons-secondary-default":
+          "0px 1px 0px 0px rgba(39, 44, 58, 1) inset",
+        "buttons-secondary-hover": "0px 1px 0px 0px rgba(46, 52, 70, 1) inset",
+        "buttons-secondary-active": "0px 1px 0px 0px rgba(46, 52, 70, 1) inset",
+        // RED BUTTON
+        "buttons-red-default":
+          "0px 1px 0px 0px rgba(255, 118, 118, 1) inset, 0px 2px 0px 0px rgba(177, 65, 65, 1)",
+        "buttons-red-hover":
+          "0px 1px 0px 0px rgba(255, 140, 140, 1) inset, 0px 2px 0px 0px rgba(211, 81, 81, 1)",
+        "buttons-red-active": "0px 1px 0px 0px rgba(255, 140, 140, 1 inset",
+        // GREEN BUTTON
+        "buttons-green-default":
+          "0px 1px 0px 0px rgba(88, 246, 123, 1) inset, 0px 2px 0px 0px rgba(81, 214, 0, 1)",
+        "buttons-green-hover":
+          "0px 1px 0px 0px rgba(88, 246, 123, 1) inset, 0px 2px 0px 0px rgba(72, 187, 68, 1)",
+        "buttons-green-active": "0px 1px 0px 0px rgba(88, 246, 123, 1) inset",
         avatar: "0px 0px 10px 0px rgba(0, 0, 0, 0.1) inset",
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
@@ -130,7 +190,7 @@ module.exports = {
         "top-three":
           "0px 2px 0px #1B1E28, 0px 6px 9px -4px rgba(0, 0, 0, 0.13), inset 0px 1.5px 0px #272C3A",
         "lb-entries": "0px 2px 0px #1B1E28, inset 0px 1.5px 0px #272C3A",
-        "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)"
+        "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)",
       },
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
@@ -141,8 +201,6 @@ module.exports = {
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
         "maintenance-bg":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/bg.jpg")',
-        "main-gradient":
-          "linear-gradient(180deg, rgba(10, 10, 10, 0.85) 0%, rgba(8, 8, 8, 0.85) 100%)",
         "roulette-gradient":
           "linear-gradient(90deg, #11100F 0%, transparent 20%)",
         "gold-card": "linear-gradient(180deg, #FFC91A 0%, #FFC91A 100%)",
@@ -153,35 +211,24 @@ module.exports = {
           "repeating-linear-gradient(-65deg, #F8D07C, #F8D07C 10px, #F5BE39 10px, #F5BE39 20px)",
         "gold-stripe-announcement":
           "repeating-linear-gradient(45deg, #F4B62010 0px, #0d0d0d 1px, #0d0d0d 5px)",
-        "gold-stripe-rain":
-          "repeating-linear-gradient(45deg, transparent 0px, transparent 2px, rgba(230, 162, 0, 0.07) 2px, rgba(230, 162, 0, 0.07) 3px)",
-        "roulette-text-gradient":
-          "radial-gradient(42.52% 107.21% at 50% 50%, rgba(0, 0, 0, 0.33) 0%, rgba(0, 0, 0, 0) 100%)",
-        "roulette-text-gradient-secondary":
-          "radial-gradient(42.52% 107.21% at 50% 50%, rgba(245, 190, 57, 0.19) 0%, rgba(245, 190, 57, 0) 100%)",
-        "battle-item-card-gradient":
-          "repeating-linear-gradient(45deg, #26253730 0px,#181726 1px,#181726 5px),#181726",
         "fade-to-background":
           "linear-gradient(180deg, rgba(19, 20, 27, 0) 0%, #121319 100%)",
         "white-fade-to-background":
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0) 100%)",
-        indicator:
-          "linear-gradient(180deg, rgba(255, 239, 128, 0) 0%, #FFEF80 50%, rgba(255, 239, 128, 0) 100%)",
         "qr-secret":
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
-        "rewards-banner": "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
-        "affiliates-banner": "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
-        "landing-banner": "radial-gradient(93.42% 330.18% at 6.59% -35.69%, #606D94 0%, #1E222E 38%)",
-        "affiliates-icon": "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
+        "rewards-banner":
+          "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
+        "affiliates-banner":
+          "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
+        "affiliates-icon":
+          "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
       },
       animation: {
-        stripes: "stripes 1s linear infinite",
         hide: "hide 0.5s forwards",
         "play-sprite": "play-sprite 2s steps(120) infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "border-spin": "border-spin 1s  ease-out forwards",
-        "border-spin-reverse": "border-spin-reverse 1s ease-out forwards",
       },
       keyframes: {
         "play-sprite": {
@@ -208,32 +255,6 @@ module.exports = {
             height: "0",
           },
         },
-        "border-spin": {
-          "0%": {
-            opacity: 0,
-            transform: "rotate(0deg)",
-          },
-          "5%": {
-            opacity: 1,
-          },
-          "100%": {
-            transform: "rotate(-180deg)",
-            opacity: 1,
-          },
-        },
-        "border-spin-reverse": {
-          "0%": {
-            opacity: 0,
-            transform: "rotate(0deg)",
-          },
-          "5%": {
-            opacity: 1,
-          },
-          "100%": {
-            transform: "rotate(180deg)",
-            opacity: 1,
-          },
-        },
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
@@ -241,25 +262,14 @@ module.exports = {
         "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",
         "item-cards-horizontal": "repeat(auto-fill, minmax(9rem, 1fr))",
-        "landing-games": "repeat(auto-fill, minmax(10.75rem, 1fr))",
         "landing-grid": "0.4fr 1fr 0.4fr",
         "leaderboard-grid": "0.5fr 1fr 1fr 1fr",
-        "battle-header": "auto 430px auto",
         "3x-auto": "auto auto auto",
         auto: "auto",
       },
-      rarity: {
-        purple: "#8F0FFF",
-        blue: "#4060FF",
-        orange: "#FF730F",
-        gray: "#BFBFBF",
-      },
-      fontFamily: {
-        "bebas-neue": "var(--font-bebas-neue)",
-      },
       screens: {
-        "xs": "430px"
-      }
+        xs: "430px",
+      },
     },
   },
   plugins: [

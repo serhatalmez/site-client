@@ -424,7 +424,7 @@ const SidebarSeparator = React.forwardRef<
     <Separator
       ref={ref}
       data-sidebar="separator"
-      className={cn("w-auto bg-sidebar-border", className)}
+      className={cn("w-auto bg-dark-1", className)}
       {...props}
     />
   );
@@ -554,17 +554,17 @@ const SidebarMenuItem = React.forwardRef<
 SidebarMenuItem.displayName = "SidebarMenuItem";
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button transation  flex w-full items-center gap-2 overflow-hidden rounded-md  p-3 text-left text-sm outline-none ring-sidebar-ring transition  hover:text-foreground focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:border-gray-b data-[active=true]:font-medium data-[active=true]:text-gold-main data-[state=open]:hover:text-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 ",
+  "peer/menu-button flex w-full items-center gap-3 overflow-hidden rounded p-5 text-left text-sm font-semibold outline-none ring-sidebar-ring transition-all focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 group-has-[[data-sidebar=menu-action]]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-dark-1 data-[active=true]:text-yellow-2 group-data-[collapsible=icon]:px-3 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 ",
   {
     variants: {
       variant: {
-        default: "font-base text-foreground hover:text-gold-main",
-        outline: "bg-gray-secondary  hover:text-foreground",
+        default: "text-light-2 hover:bg-dark-1",
+        outline: "bg-gray-secondary hover:text-foreground",
       },
       size: {
         default: "h-8",
         sm: "h-7",
-        lg: "h-10",
+        lg: "h-14",
       },
     },
     defaultVariants: {
@@ -631,7 +631,7 @@ const SidebarMenuButton = React.forwardRef<
           {...tooltip}
         >
           {tooltip.children}
-          <TooltipArrow className="fill-gray-secondary " />
+          <TooltipArrow className="fill-gray-secondary" />
         </TooltipContent>
       </Tooltip>
     );

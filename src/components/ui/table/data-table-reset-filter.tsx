@@ -13,7 +13,7 @@ export function DataTableResetFilter({
   return (
     <>
       {isFilterActive ? (
-        <Button variant="outline" onClick={onReset}>
+        <Button variant="default" onClick={onReset}>
           Reset Filters
         </Button>
       ) : null}

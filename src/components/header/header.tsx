@@ -141,7 +141,7 @@ const Header = () => {
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
-            className="relative left-0 ml-[-11px] cursor-pointer transition xl:fixed xl:ml-2 "
+            className="relative left-0 ml-[-11px] hidden cursor-pointer  transition xl:fixed xl:ml-2 "
           >
             <Icons.Sidebar />
           </Button>
@@ -168,7 +168,7 @@ const Header = () => {
                 <Icons.Deposit />
               </Button>
               <Button
-                variant="deposit"
+                variant="green"
                 className="hidden px-6 md:flex"
                 size="sm"
                 onClick={handleDepositPress}

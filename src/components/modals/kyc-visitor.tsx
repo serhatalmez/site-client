@@ -58,7 +58,7 @@ const Visitor = () => {
         title={
           <div className="w-full border-b border-gray-main pb-4">
             <div className="flex h-8 w-full items-center gap-2">
-              <UserCircle className="size-4 text-gold-main" />
+              <UserCircle className="size-4 text-yellow-2" />
               <span className="text-sm font-normal text-white">
                 Welcome to CSGOLD
               </span>

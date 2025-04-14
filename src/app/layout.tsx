@@ -4,7 +4,6 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { Bebas_Neue } from "next/font/google";
 import localFont from "next/font/local";
 import React, { Suspense } from "react";
 
@@ -54,12 +53,6 @@ const satoshi = localFont({
   ],
   variable: "--font-satoshi",
   display: "swap",
-});
-
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-bebas-neue",
 });
 
 export const metadata: Metadata = {
@@ -140,7 +133,7 @@ export default function RootLayout({
             <RewardContextProvider>
               {/* <WalletContextProvider> */}
               <body
-                className={`${satoshi.className} ${bebasNeue.variable}  size-full  overflow-hidden bg-dark-main`}
+                className={`${satoshi.className} size-full  overflow-hidden bg-dark-main`}
                 data-mode="dark"
               >
                 <KYCInfo />
@@ -162,7 +155,7 @@ export default function RootLayout({
                     <Suspense
                       fallback={
                         <div className="flex size-full animate-spin items-center justify-center">
-                          <Loader2 className="size-12 text-gold-main" />
+                          <Loader2 className="size-12 text-yellow-2" />
                         </div>
                       }
                     >

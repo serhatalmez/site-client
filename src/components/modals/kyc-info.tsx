@@ -56,7 +56,7 @@ const KYCInfo = () => {
         title={
           <div className="w-full border-b border-gray-main pb-4">
             <div className="flex h-8 w-full items-center gap-2">
-              <UserCircle className="size-4 text-gold-main" />
+              <UserCircle className="size-4 text-yellow-2" />
               <span className="text-sm font-normal text-white">
                 Your Details
               </span>
@@ -129,7 +129,7 @@ const KYCInfo = () => {
             {/* Submit Button */}
             <Button
               type="submit"
-              className="mt-2 h-9 bg-gold-main p-3 text-xs font-normal text-black shadow-gold hover:bg-gold-main/90"
+              className="mt-2 h-9 bg-yellow-2 p-3 text-xs font-normal text-black shadow-gold hover:bg-yellow-2/90"
               disabled={!isValid()}
             >
               Register

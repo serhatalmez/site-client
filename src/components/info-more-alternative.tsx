@@ -137,7 +137,7 @@ const CSGoldDescAlt = () => {
         )}
 
         <div className="relative z-10 flex justify-center px-6 pb-6">
-          <Button onClick={() => setExpanded(!expanded)} variant="dark">
+          <Button onClick={() => setExpanded(!expanded)} variant={"ghost"}>
             {expanded ? "Show Less" : "Show More"}
           </Button>
         </div>

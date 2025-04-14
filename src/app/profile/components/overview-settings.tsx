@@ -84,7 +84,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
             <span className="flex flex-col text-white/50">
               Trade URL
               <span
-                className="text-sm text-white/25 underline hover:cursor-pointer hover:text-gold-main"
+                className="text-sm text-white/25 underline hover:cursor-pointer hover:text-yellow-2"
                 onClick={findMyTradeUrl}
               >
                 Find your trade url here

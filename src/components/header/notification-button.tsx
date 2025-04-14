@@ -32,7 +32,7 @@ export default function NotificationButton({
     >
       <Icons.Notification />
       {readCount > 0 && (
-        <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-gold-main text-xs text-black">
+        <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-yellow-2 text-xs text-black">
           {readCount > 0 ? (readCount > 99 ? "99+" : readCount) : ""}
         </div>
       )}

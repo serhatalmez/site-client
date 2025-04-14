@@ -202,7 +202,7 @@ export function AppChat() {
               <MessageSquareIcon />
             </Button>
 
-            <span className="flex items-center gap-2 text-center font-bold text-gold-main">
+            <span className="flex items-center gap-2 text-center font-bold text-yellow-2">
               <Icons.ChatGeneral />
               GENERAL CHAT
             </span>

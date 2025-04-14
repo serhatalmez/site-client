@@ -24,7 +24,7 @@ const Cart = () => {
           <FaCartArrowDown />
           <span className="ml-1">Cart</span>
         </div>
-        <div className="flex items-center gap-1 text-center font-bold text-gold-main">
+        <div className="flex items-center gap-1 text-center font-bold text-yellow-2">
           <Icons.Coin />
           {(cart.totalPrice > 0 ? cart.totalPrice : 0).toFixed(2)}
         </div>

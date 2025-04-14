@@ -194,7 +194,7 @@ const Tickets = () => {
                       <p className="text-sm text-white/50">Amount Wagered</p>
                       <div className="flex items-center">
                         <Icons.Coin className="mr-1 size-5" />
-                        <p className="font-bold text-gold-main">
+                        <p className="font-bold text-yellow-2">
                           {ticketInfo.amountWagered}
                         </p>
                       </div>

@@ -78,7 +78,7 @@ export default function ChatInput() {
 
       {/* Emoji's */}
       <Popover>
-        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main active:shadow-gray-reverse">
+        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-yellow-2 active:shadow-gray-reverse">
           <Icons.Emoji />
         </PopoverTrigger>
         <PopoverContent variant="secondary" className="z-[100]">
@@ -88,7 +88,7 @@ export default function ChatInput() {
 
       {/* Options */}
       <Popover>
-        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main active:shadow-gray-reverse">
+        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-yellow-2 active:shadow-gray-reverse">
           <Icons.ThreeDots />
         </PopoverTrigger>
         <PopoverContent variant="secondary" className="z-[100]">

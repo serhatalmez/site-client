@@ -36,10 +36,10 @@ function PrivacyPolicy() {
   return (
     <div className="main-padding w-full p-8 text-white">
       <div className="mb-4 flex items-center gap-2.5 text-white">
-        <Icons.Info className="size-5 text-gold-main" />
+        <Icons.Info className="size-5 text-yellow-2" />
         <span className="text-xl">Privacy Policy</span>
       </div>
-      <h6 className="text-lg font-bold text-gold-main">Consent</h6>
+      <h6 className="text-lg font-bold text-yellow-2">Consent</h6>
       <p>
         By accessing and using our Website, you consent to the collection and
         use of your information as outlined in this Privacy Policy. If you do
@@ -49,7 +49,7 @@ function PrivacyPolicy() {
 
       {policyMatters.map((policyMatter, index) => (
         <div className="mb-4" key={`tos-matter-${index}`}>
-          <h6 className="mb-2 text-lg font-bold text-gold-main">
+          <h6 className="mb-2 text-lg font-bold text-yellow-2">
             {index + 1}. {policyMatter.title}
           </h6>
           <p dangerouslySetInnerHTML={{ __html: policyMatter.explanation }} />

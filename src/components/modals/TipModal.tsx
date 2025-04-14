@@ -50,7 +50,7 @@ const TipModal = () => {
     >
       <div className="flex w-full flex-col gap-4 p-4">
         <div className="flex h-12 items-center rounded-md border border-white/10 p-1">
-          <Icons.Coin className="size-8 text-gold-main" />
+          <Icons.Coin className="size-8 text-yellow-2" />
           <Input
             type="number"
             variant={"transparent"}

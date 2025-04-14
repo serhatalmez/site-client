@@ -65,6 +65,7 @@ interface IChatUserWon {
   game: GameType;
   prize: number;
 }
+
 const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
   const otherProfile = useModal(EModalType.OTHER_PROFILE);
   const gameMode = chatGameMessages[game as keyof typeof chatGameMessages];

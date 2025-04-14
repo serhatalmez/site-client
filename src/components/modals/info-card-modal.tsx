@@ -72,7 +72,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="flex items-center justify-center gap-1.5 rounded bg-gray-secondary p-3 shadow-gray"
                     >
-                      <feature.icon className="size-3.5 text-gold-main" />
+                      <feature.icon className="size-3.5 text-yellow-2" />
                       <span className="text-xs leading-none text-white-b">
                         {feature.text}
                       </span>
@@ -107,7 +107,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="flex flex-col items-center justify-center rounded bg-gray-secondary p-3 shadow-gray"
                     >
-                      <p className="mb-1 text-sm font-bold text-gold-main">
+                      <p className="mb-1 text-sm font-bold text-yellow-2">
                         {info.name}
                       </p>
                       <p className="text-gray-t mb-2 text-xs">{info.text}</p>
@@ -177,7 +177,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="flex flex-col items-center justify-center rounded bg-gray-secondary p-3 shadow-gray"
                     >
-                      <p className="mb-1 text-sm font-bold text-gold-main">
+                      <p className="mb-1 text-sm font-bold text-yellow-2">
                         {info.name}
                       </p>
                       <p className="text-gray-t mb-2 text-xs">{info.text}</p>
@@ -197,8 +197,8 @@ const InfoCardModal = () => {
                         {tip.name} deposited
                       </span>
                       <div className="flex items-center gap-2">
-                        <Icons.Clock className="size-3.5 text-gold-main" />
-                        <span className="text-xs font-normal text-gold-main">
+                        <Icons.Clock className="size-3.5 text-yellow-2" />
+                        <span className="text-xs font-normal text-yellow-2">
                           {tip.description}
                         </span>
                       </div>
@@ -228,7 +228,7 @@ const InfoCardModal = () => {
                       key={index}
                       className="rounded bg-dark-main p-3 text-center transition-colors duration-200 hover:border-gold-main"
                     >
-                      <stat.icon className="mx-auto mb-2 size-5 text-gold-main" />
+                      <stat.icon className="mx-auto mb-2 size-5 text-yellow-2" />
                       <p className="text-sm font-medium text-white-b">
                         {stat.title}
                       </p>
