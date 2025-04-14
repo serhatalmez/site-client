@@ -65,7 +65,6 @@ const BattlesHeader = ({
           >
             <SelectTrigger
               size="sm-icon"
-              variant="secondary"
               icon={<SortIcon className="size-5" />}
             />
 
@@ -97,7 +96,6 @@ const BattlesHeader = ({
             <SelectTrigger
               size="sm-icon"
               wrapperClassName="max-md:hidden"
-              variant="secondary"
               icon={<SortIcon className="size-5" />}
             />
 

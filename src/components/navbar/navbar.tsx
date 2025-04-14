@@ -21,7 +21,6 @@ import { isBrowser } from "@/utils/is-browser";
 
 import AppSidebarUser from "../app-sidebar-user";
 import { EventCard } from "../event-card";
-import { EventCardSimplified } from "../event-card-simplified";
 import { BigWin } from "../modals/big-win";
 import { BlockModal } from "../modals/BlockModal";
 import { CaseInspector } from "../modals/case-inspector";
@@ -36,7 +35,7 @@ import { SSOModal } from "../modals/sso-modal";
 import { TipModal } from "../modals/TipModal";
 import { VerifyTwoFactor } from "../modals/verify-two-factor";
 import { XPBreakdown } from "../modals/xp-breakdown";
-import { Button } from "../ui/button";
+import { Tabs } from "../tabs";
 import {
   Sidebar,
   SidebarContent,
@@ -283,35 +282,34 @@ export function AppSidebar() {
       >
         <SidebarHeader
           className={twMerge(
-            "flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3",
+            "flex h-[60px] flex-row items-center justify-between gap-3 border-b border-gray-secondary px-4 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
           )}
         >
           <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
-            <div className="flex w-9 items-center">
-              <SidebarTrigger className="fixed ml-[-3px]" />
+            <div className="flex items-center">
+              <SidebarTrigger />
             </div>
           </div>
-          <div className="flex w-full justify-between gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
-            <Button
-              className={"w-full truncate"}
-              variant={activeView === "games" ? "default" : "secondary"}
-              size="sm"
-              onClick={() => handleActiveView("games")}
-            >
-              Games
-            </Button>
-            <Button
-              className={"w-full truncate"}
-              variant={activeView === "events" ? "default" : "secondary"}
-              size="sm"
-              onClick={() => handleActiveView("events")}
-            >
-              Events
-            </Button>
+          <div className="flex w-full items-center justify-center gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
+            <Tabs
+              containerClassName="relative overflow-hidden w-full"
+              tabsClassName="p-0 pb-0.5 rounded flex-nowrap gap-0 w-full"
+              showContent={false}
+              tabs={[
+                {
+                  name: "Games",
+                  onClick: () => handleActiveView("games"),
+                },
+                {
+                  name: "Events",
+                  onClick: () => handleActiveView("events"),
+                },
+              ]}
+            />
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarGroup>
+          <SidebarGroup className="mt-2">
             {activeView === "games" && (
               <>
                 {me && (
@@ -319,11 +317,10 @@ export function AppSidebar() {
                     <SidebarMenu>
                       <AppSidebarUser />
                     </SidebarMenu>
-                    <SidebarSeparator className="my-2" />
                   </>
                 )}
 
-                <SidebarMenu>
+                <SidebarMenu className="mt-3 gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {items.map((item) =>
                     item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
@@ -331,16 +328,13 @@ export function AppSidebar() {
                         onClick={() => isMobileMode && setOpen(false)}
                       >
                         <SidebarMenuButton
-                          isActive={
-                            activeURL.startsWith(item.url) ||
-                            (item.url === "/roulette" && activeURL === "/")
-                          }
+                          isActive={activeURL.startsWith(item.url)}
                           asChild
                           size="lg"
                         >
                           <Link
                             href={item.url}
-                            className="flex items-center gap-2"
+                            className="flex items-center gap-3"
                           >
                             <item.icon className="size-5" />
                             <span>{item.title}</span>
@@ -349,34 +343,6 @@ export function AppSidebar() {
                       </SidebarMenuItem>
                     ),
                   )}
-                </SidebarMenu>
-                <SidebarSeparator className="my-2" />
-
-                <SidebarMenu>
-                  {divided_items.map((item) => (
-                    <SidebarMenuItem
-                      key={item.title}
-                      onClick={() => isMobileMode && setOpen(false)}
-                    >
-                      <SidebarMenuButton
-                        isActive={item.url === activeURL}
-                        asChild
-                        size="lg"
-                      >
-                        <Link
-                          href={item.url}
-                          className={twMerge(
-                            "flex items-center gap-2",
-                            // item.green && "text-green-500/80",
-                          )}
-                        >
-                          <item.icon className="size-5" />
-
-                          <span>{item.title}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
                 </SidebarMenu>
               </>
             )}
@@ -417,99 +383,90 @@ export function AppSidebar() {
                 </SidebarMenu>
               </div>
             )}
-            {activeView === "games" && (
-              <>
-                <SidebarSeparator className="my-2" />
-                <SidebarMenu>
-                  <SidebarMenuItem>
+
+            <>
+              <SidebarSeparator className="my-3" />
+              <SidebarMenu className="gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+                {divided_items.map((item) => (
+                  <SidebarMenuItem
+                    key={item.title}
+                    onClick={() => isMobileMode && setOpen(false)}
+                  >
                     <SidebarMenuButton
+                      isActive={item.url === activeURL}
                       asChild
                       size="lg"
-                      onClick={() => {
-                        if (!me) return ssoModal.openModal();
-                        vaultModal.openModal({ amount: "20" });
-                        if (isMobileMode) setOpen(false);
-                      }}
                     >
-                      <span>
-                        <Icons.Vault />
-                        <span>Vault</span>
-                      </span>
+                      <Link
+                        href={item.url}
+                        className={twMerge(
+                          "flex items-center gap-2",
+                          // item.green && "text-green-500/80",
+                        )}
+                      >
+                        <item.icon className="size-5" />
+
+                        <span>{item.title}</span>
+                      </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
+                ))}
 
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      asChild
-                      size="lg"
-                      onClick={() => {
-                        if (!me) return ssoModal.openModal();
-                        redeemAffiliateModal.openModal({ code: "" });
-                        if (isMobileMode) setOpen(false);
-                      }}
-                    >
-                      <span>
-                        <Icons.RedeemCode />
-                        <span>Redeem Code</span>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    size="lg"
+                    onClick={() => {
+                      if (!me) return ssoModal.openModal();
+                      vaultModal.openModal({ amount: "20" });
+                      if (isMobileMode) setOpen(false);
+                    }}
+                  >
+                    <span>
+                      <Icons.Vault />
+                      <span>Vault</span>
+                    </span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    size="lg"
+                    onClick={() => {
+                      if (!me) return ssoModal.openModal();
+                      redeemAffiliateModal.openModal({ code: "" });
+                      if (isMobileMode) setOpen(false);
+                    }}
+                  >
+                    <span>
+                      <Icons.RedeemCode />
+                      <span>Redeem Code</span>
+                    </span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    size="lg"
+                    onClick={handleCrispToggle}
+                  >
+                    <span>
+                      {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
+                      <span className="relative flex w-[70px] items-center  overflow-visible text-left">
+                        Support
+                        {count > 0 && (
+                          <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
+                            {count > 0 ? (count > 99 ? "99+" : count) : ""}
+                          </div>
+                        )}
                       </span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-
-                  <SidebarMenuItem>
-                    <SidebarMenuButton
-                      asChild
-                      size="lg"
-                      onClick={handleCrispToggle}
-                    >
-                      <span>
-                        {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
-                        <span className="relative flex w-[70px] items-center  overflow-visible text-left">
-                          Support
-                          {count > 0 && (
-                            <div className=" absolute right-0 top-0 flex size-3.5 items-center justify-center rounded-full bg-red-500 p-1 text-[10px] font-medium text-white">
-                              {count > 0 ? (count > 99 ? "99+" : count) : ""}
-                            </div>
-                          )}
-                        </span>
-                      </span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <div className="mt-3 flex flex-col gap-3 px-2">
-                      <EventCardSimplified
-                        title="Weekly Leaderboard"
-                        description="Bet and win to climb the leaderboard" // not being used
-                        endDate={leaderboardEndDate}
-                        items={{
-                          Prize:
-                            "Win a share of 5,000 gold in the weekly leaderboard.",
-                        }} // not being used
-                        link="/leaderboard" //not being used
-                        icon="https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png"
-                        color="#58F67B"
-                        route="/leaderboard"
-                      />
-                      <EventCardSimplified
-                        title="Weekly Raffle"
-                        description="Bet and win tickets to the raffle" // not being used
-                        endDate={raffleEndDate}
-                        items={{
-                          Prize:
-                            "Win a share of 500 gold in the weekly raffle.",
-                        }} // not being used
-                        link="/leaderboard" //not being used
-                        icon="https://cdn.csgold.bet/assets/v2/event/raffle-event.png"
-                        color="#FF2D30"
-                        route="/leaderboard"
-                      />
-                    </div>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </>
-            )}
+                    </span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </>
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>

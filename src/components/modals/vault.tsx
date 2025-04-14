@@ -214,10 +214,7 @@ const Vault = () => {
                       <div className="mt-2 flex flex-row gap-3">
                         <div className="flex w-full gap-3">
                           <Select onValueChange={(value) => setDays(value)}>
-                            <SelectTrigger
-                              variant="secondary"
-                              wrapperClassName="w-full"
-                            >
+                            <SelectTrigger wrapperClassName="w-full">
                               <SelectValue placeholder="0" />
                             </SelectTrigger>
                             <SelectContent>
@@ -229,10 +226,7 @@ const Vault = () => {
                             </SelectContent>
                           </Select>
                           <Select onValueChange={(value) => setHours(value)}>
-                            <SelectTrigger
-                              variant="secondary"
-                              wrapperClassName="w-full"
-                            >
+                            <SelectTrigger wrapperClassName="w-full">
                               <SelectValue placeholder="0" />
                             </SelectTrigger>
                             <SelectContent>

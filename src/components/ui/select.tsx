@@ -17,22 +17,13 @@ const SelectValue = SelectPrimitive.Value;
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
-    variant?: "default" | "green" | "secondary" | "ghost" | null | undefined;
     icon?: React.ReactNode;
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;
   }
 >(
   (
-    {
-      className,
-      children,
-      variant = "default",
-      icon,
-      size = "md",
-      wrapperClassName,
-      ...props
-    },
+    { className, children, icon, size = "md", wrapperClassName, ...props },
     ref,
   ) => (
     <SelectPrimitive.Trigger
@@ -42,7 +33,7 @@ const SelectTrigger = React.forwardRef<
       className={cn(wrapperClassName)}
     >
       <Button
-        variant={variant}
+        variant={"secondary"}
         size={size}
         className={cn(!size.includes("icon") && "w-full", className)}
       >
