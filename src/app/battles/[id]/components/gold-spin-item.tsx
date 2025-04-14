@@ -88,7 +88,7 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
       )}
     >
       <SpriteSheetAnimation
-        frameDuration={6}
+        frameDuration={12}
         location={spriteUrl}
         startFrame={0}
         totalFrames={165}
