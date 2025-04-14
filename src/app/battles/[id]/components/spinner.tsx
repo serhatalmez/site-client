@@ -449,9 +449,18 @@ const Spinner: React.FC<SpinnerProps> = ({
     >
       {seat !== 0 &&
         (battle?.mode === EBattleMode.GROUP ? (
-          <Icons.Seperator className="absolute -left-3.5 h-full w-7" />
+          <Icons.Seperator className="absolute -left-3.5 h-full w-7 max-md:hidden" />
         ) : (
-          <Icons.Versus className={cn("absolute -left-3.5 h-full w-7")} />
+          <>
+            <Icons.Versus
+              className={cn("absolute -left-3.5 h-full w-7 max-md:hidden")}
+            />
+            <Icons.versusMobile
+              className={cn(
+                "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
+              )}
+            />
+          </>
         ))}
       <div
         className={cn(

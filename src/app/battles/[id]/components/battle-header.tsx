@@ -58,12 +58,10 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
     setTimeout(() => setShowTooltip(false), 2000);
   };
 
-  
-
   return (
-    <div className="relative flex flex-col justify-between w-full gap-4 rounded-md ">
+    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md ">
       <div className="grid w-full grid-cols-3">
-        <div className="relative z-10 flex items-center left max-md:justify-between">
+        <div className="left relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">
             <Button
               size={"icon"}
@@ -75,10 +73,21 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </Button>
           </Link>
         </div>
-        <div className={cn( "relative flex w-full items-center  overflow-hidden max-w-96 justify-start",  totalRounds && totalRounds <= 10 && "justify-center" )}>
-          <div className={"absolute flex items-center"}
+        <div
+          className={cn(
+            "relative flex w-full items-center  overflow-hidden max-w-96 justify-start transition-all duration-300 ease-in-out",
+            totalRounds && totalRounds <= 10 && "justify-center",
+          )}
+        >
+          <div
+            className={
+              "absolute flex items-center transition-all duration-300 ease-in-out"
+            }
             style={{
-              transform: `translateX(calc(-${(currentRound >= 5 ? 32 * (currentRound - 1) : 0)}px + ${currentRound >= 5 && "50%"}))`
+              transform:
+                battle.state !== "FINISHED"
+                  ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound - 1) : 0}px + ${currentRound >= 5 && "50%"}))`
+                  : "none",
             }}
           >
             {flatCases.map((_, index) => (
@@ -138,7 +147,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
       </div>
       <div className="grid w-full grid-cols-3 ">
-        <div className="flex flex-col justify-center gap-3 text-sm w-max">
+        <div className="flex w-max flex-col justify-center gap-3 text-sm">
           <span className="flex items-center gap-2 text-xs text-white/50">
             <Icons.CaseIcon />
             Battle Cost

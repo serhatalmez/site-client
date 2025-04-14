@@ -105,12 +105,14 @@ import vault from "../assets/icons/vault.svg";
 import verification from "../assets/icons/verification.svg";
 import verify_two_factor from "../assets/icons/verify_two_factor.svg";
 import versus from "../assets/icons/versus.svg";
+import versus_mobile from "../assets/icons/versus-mobile.svg";
 import volume from "../assets/icons/volume.svg";
 import wagered from "../assets/icons/wagered.svg";
 import warning from "../assets/icons/warning.svg";
 import win from "../assets/icons/win.svg";
 import winB from "../assets/icons/win_b.svg";
 import withdraw from "../assets/icons/withdraw.svg";
+
 const Icons = {
   WinB: winB,
   Loss: loss,
@@ -225,6 +227,7 @@ const Icons = {
   Seperator: seperator,
   Volume: volume,
   ItemGlow: item_glow,
+  versusMobile: versus_mobile,
 };
 
 export { Icons };

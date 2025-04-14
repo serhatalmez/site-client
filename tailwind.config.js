@@ -270,6 +270,7 @@ module.exports = {
       },
       gridTemplateColumns: {
         drops: "repeat(auto-fill, minmax(calc(9rem), 1fr))",
+        "mobile-drops": "repeat(auto-fill, minmax(calc(5rem), 1fr))",
         "battle-cases": "repeat(auto-fill, minmax(10rem, 1fr))",
         "case-items": "repeat(auto-fill, minmax(19rem, 1fr))",
         "cases-page": "repeat(auto-fill, minmax(11rem, 1fr))",

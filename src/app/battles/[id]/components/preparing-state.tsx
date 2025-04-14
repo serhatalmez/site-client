@@ -35,7 +35,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   if (!user) return null;
 
   return (
-    <div className="absolute z-20 flex items-center justify-center">
+    <div className="absolute z-20 flex items-center justify-center ">
       {/* <div
         className={twMerge(
           "absolute size-32 rounded-full blur-2xl max-md:size-18",
@@ -44,7 +44,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       /> */}
 
       {user?.displayName ? (
-        <div className="flex flex-col items-center gap-6 ">
+        <div className="flex flex-col items-center gap-6 max-md:gap-3">
           <Image
             src={
               user.avatar
@@ -54,25 +54,30 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             alt="user avatar"
             width={72}
             height={72}
-            className="border rounded-2xl border-green-1 shadow-green-glow"
+            className="rounded-2xl border border-green-1 shadow-green-glow max-md:size-12 max-md:rounded-lg"
           />
 
-          <span className="text-base font-bold text-white">
+          <span className="text-base font-bold text-white max-md:text-xs">
             {formatName(user.seat, user.id, user.displayName)}
           </span>
           <span className="flex items-center gap-2 text-sm font-medium text-green-1 max-md:text-xs">
             <Icons.Checkbox className="size-4" /> Ready
           </span>
           {isSelf && user.avatar && (
-            <Button variant="ghost" className="absolute -bottom-16">
+            <Button
+              variant="ghost"
+              className="absolute -bottom-16 max-md:text-[10px]"
+            >
               Cancel Battle
             </Button>
           )}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-6 max-md:gap-1">
-          <Loader2 className="size-[72px] animate-spin text-gold-main" />
-          <span className="text-light-2">Awaiting player</span>
+        <div className="flex flex-col items-center justify-center gap-6 max-md:gap-3">
+          <Loader2 className="size-[72px] animate-spin text-gold-main max-md:size-12" />
+          <span className="text-light-2 max-md:text-center max-md:text-[10px]">
+            Awaiting player
+          </span>
           <Button
             onClick={() => {
               if (!id) return;

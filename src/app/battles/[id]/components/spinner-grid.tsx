@@ -40,7 +40,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   };
 
   return (
-    <div className="relative flex max-h-[343px] w-full items-center justify-center overflow-hidden rounded-lg border border-light-4  bg-gradient-to-b from-dark-main via-gray-secondary-100 to-dark-main md:h-[30rem] md:flex-row">
+    <div className="relative flex max-h-[343px] w-full items-center justify-center rounded-lg border border-light-4  bg-gradient-to-b from-dark-main via-gray-secondary-100 to-dark-main md:h-[30rem] md:flex-row">
       {users.map((user, i) => (
         <Spinner
           key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
