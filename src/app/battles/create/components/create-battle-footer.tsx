@@ -128,7 +128,7 @@ export function CreateBattleFooter() {
   };
 
   return (
-    <div className="flex items-center justify-end rounded size-full">
+    <div className="flex size-full items-center justify-end rounded">
       <div className="flex gap-4 xl:gap-8">
         <div className="flex items-center gap-2.5">
           <span className="text-sm text-light-2">Join Cost</span>
@@ -161,7 +161,7 @@ export function CreateBattleFooter() {
                 alt="snow"
                 width={36}
                 height={32}
-                className="absolute z-50 pointer-events-none -bottom-3 -right-1"
+                className="pointer-events-none absolute -bottom-3 -right-1 z-50"
               />
             )}
           </Button>
