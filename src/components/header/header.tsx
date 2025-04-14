@@ -141,7 +141,7 @@ const Header = () => {
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
-            className="relative left-0 cursor-pointer transition xl:fixed xl:ml-2 "
+            className="relative left-0 ml-[-10px] mr-[-4px] cursor-pointer transition xl:fixed xl:ml-2 xl:hidden"
           >
             <Icons.Sidebar />
           </Button>
