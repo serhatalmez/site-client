@@ -447,21 +447,23 @@ const Spinner: React.FC<SpinnerProps> = ({
       )}
       ref={spinnerHolderRef}
     >
-      {seat !== 0 &&
-        (battle?.mode === EBattleMode.GROUP ? (
-          <Icons.Seperator className="absolute -left-3.5 h-full w-7 max-md:hidden" />
-        ) : (
-          <>
-            <Icons.Versus
-              className={cn("absolute -left-3.5 h-full w-7 max-md:hidden")}
-            />
-            <Icons.versusMobile
-              className={cn(
-                "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
-              )}
-            />
-          </>
-        ))}
+      {battle?.state !== "PREPARING" && battle?.state !== "FINISHED"
+        ? seat !== 0 &&
+          (battle?.mode === EBattleMode.GROUP ? (
+            <Icons.Seperator className="absolute -left-3.5 h-full w-7 max-md:hidden" />
+          ) : (
+            <>
+              <Icons.Versus
+                className={cn("absolute -left-3.5 h-full w-7 max-md:hidden")}
+              />
+              <Icons.versusMobile
+                className={cn(
+                  "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
+                )}
+              />
+            </>
+          ))
+        : ""}
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",

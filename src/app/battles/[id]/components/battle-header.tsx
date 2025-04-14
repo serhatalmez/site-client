@@ -6,12 +6,12 @@ import { twMerge } from "tailwind-merge";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
+import { EBattleMode } from "@/features/battles/constants";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
-import { BattleModeBadge } from "./battle-mode-badge";
 import { Cases } from "./cases";
 
 interface BattleHeaderProps {
@@ -172,7 +172,37 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
 
         <div className="flex items-center justify-end gap-2">
-          <BattleModeBadge mode={battle?.mode ?? ""} />
+          {/* <BattleModeBadge mode={battle?.mode ?? ""} /> */}
+          {battle.isPrivate && (
+            <div className="flex items-center justify-center gap-1 rounded-full bg-red-4 p-2 py-1 text-red-1">
+              <Icons.TierLocked className="size-3.5" />
+              Private
+            </div>
+          )}
+          {battle.isCrazy && (
+            <div className="flex items-center justify-center gap-1 rounded-full bg-purple-1/20 p-2 py-1 text-purple-2">
+              <Icons.BattleCursed className="size-3.5" />
+              Cursed
+            </div>
+          )}
+          {battle.mode === EBattleMode.TERMINAL && (
+            <div className="flex items-center justify-center gap-1 rounded-full bg-yellow-4 p-2 py-1 text-gold-main">
+              <Icons.Warning className="size-3.5" />
+              Terminal
+            </div>
+          )}
+          {battle.mode === EBattleMode.JACKPOT && (
+            <div className="flex items-center justify-center gap-1 rounded-full bg-green-4 p-2 py-1 text-green-1">
+              <Icons.clover className="size-3.5" />
+              Jackpot
+            </div>
+          )}
+
+          {battle.isGoldenSpin && (
+            <div className="flex items-center justify-center gap-1 rounded-full bg-yellow-4 p-2 py-1 text-gold-main">
+              <Icons.Logo className="size-3.5" />
+            </div>
+          )}
         </div>
       </div>
     </div>
