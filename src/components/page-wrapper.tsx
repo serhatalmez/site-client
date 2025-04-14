@@ -30,7 +30,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         exit={{ opacity: 0 }}
         key={pathname}
       > */}
-      <div className="app-h relative flex flex-col items-center py-4 transition-all lg:py-8">
+      <div className="app-h relative flex flex-col items-center overflow-y-auto py-4 transition-all lg:py-8">
         {children}
       </div>
       <div className="shrink-0">
