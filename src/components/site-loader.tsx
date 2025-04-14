@@ -1,5 +1,6 @@
 "use client";
 
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
@@ -11,10 +12,13 @@ const SiteLoader = () => {
     useShallow((state) => ({ isSiteLoading: state.isSiteLoading })),
   );
 
-  if (!isSiteLoading) return null;
-
   return (
-    <div className="fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-gray-main">
+    <div
+      className={twMerge(
+        isSiteLoading ? "opacity-100" : "opacity-0 pointer-events-none",
+        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-gray-main transition-all",
+      )}
+    >
       <SpriteSheetAnimation
         frameDuration={14}
         height={360}
