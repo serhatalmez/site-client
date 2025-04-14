@@ -9,7 +9,6 @@ import { useCallback, useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { Event } from "@/components/modals/event";
 import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
@@ -21,20 +20,6 @@ import { isBrowser } from "@/utils/is-browser";
 
 import AppSidebarUser from "../app-sidebar-user";
 import { EventCard } from "../event-card";
-import { BigWin } from "../modals/big-win";
-import { BlockModal } from "../modals/BlockModal";
-import { CaseInspector } from "../modals/case-inspector";
-import { EnableTwoFactor } from "../modals/enable-two-factor";
-import InfoCardModal from "../modals/info-card-modal";
-import { KYC } from "../modals/kyc";
-import { MuteModal } from "../modals/mute-user";
-import { OtherProfile } from "../modals/other-profile";
-import { RedeemAffiliate } from "../modals/redeem-affiliate";
-import { SelfBan } from "../modals/self-ban";
-import { SSOModal } from "../modals/sso-modal";
-import { TipModal } from "../modals/TipModal";
-import { VerifyTwoFactor } from "../modals/verify-two-factor";
-import { XPBreakdown } from "../modals/xp-breakdown";
 import { Tabs } from "../tabs";
 import {
   Sidebar,
@@ -257,21 +242,6 @@ export function AppSidebar() {
 
   return (
     <SidebarProvider>
-      <Event />
-      <RedeemAffiliate />
-      <XPBreakdown />
-      <SelfBan />
-      <KYC />
-      <BigWin />
-      <OtherProfile />
-      <MuteModal />
-      <TipModal />
-      <BlockModal />
-      <CaseInspector />
-      <EnableTwoFactor />
-      <VerifyTwoFactor />
-      <InfoCardModal />
-      <SSOModal />
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"

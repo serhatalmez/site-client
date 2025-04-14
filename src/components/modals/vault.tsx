@@ -37,7 +37,6 @@ const VaultTabs = [
 
 const Vault = () => {
   const { isOpen, closeModal } = useModal(EModalType.VAULT);
-  // const { lockVault } = useVaultContext();
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const [vault, setVault] = useState<IVault>({
     balanceLocked: "0",

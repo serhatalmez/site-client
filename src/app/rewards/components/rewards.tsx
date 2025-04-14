@@ -15,24 +15,22 @@ import CaseDisplay from "@/app/rewards/components/case-display";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
 import RakebackSection from "@/app/rewards/components/rake-case";
 import { Icons } from "@/constants/icons";
-import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import {
+  fetchKeysForUser,
+  fetchRakeCaseForUser,
+  fetchRankcaseForUser,
+  fetchRankCaseId,
+} from "../api/rewards-api";
 import ProgressBar from "./progress-bar";
 import RankLevels from "./rank-levels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-
-  const {
-    fetchRakeCaseForUser,
-    fetchRankcaseForUser,
-    fetchKeysForUser,
-    fetchRankCaseId,
-  } = useRewardContext();
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
