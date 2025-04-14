@@ -314,13 +314,13 @@ export function AppSidebar() {
               <>
                 {me && (
                   <>
-                    <SidebarMenu>
+                    <SidebarMenu className="mb-3">
                       <AppSidebarUser />
                     </SidebarMenu>
                   </>
                 )}
 
-                <SidebarMenu className="mt-3 gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+                <SidebarMenu className="gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {items.map((item) =>
                     item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
