@@ -69,6 +69,9 @@ const BorderGradient: React.FC<{ mode: string; isTie: boolean }> = ({
     switch (mode) {
       case EBattleMode.GROUP:
         return "bg-battle-border-green";
+      case EBattleMode.TERMINAL:
+        return "bg-battle-border-red";
+
       default:
         return "bg-battle-border-yellow";
     }
@@ -79,7 +82,7 @@ const BorderGradient: React.FC<{ mode: string; isTie: boolean }> = ({
       case EBattleMode.GROUP:
         return "text-green-2";
       case EBattleMode.TERMINAL:
-        return "text-red-1";
+        return "text-red-1 ";
       default:
         return "text-yellow-3";
     }

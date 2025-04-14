@@ -179,7 +179,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               Private
             </div>
           )}
-          {battle.isCrazy && (
+          {battle.mode === EBattleMode.CURSED && (
             <div className="flex items-center justify-center gap-1 rounded-full bg-purple-1/20 p-2 py-1 text-purple-2">
               <Icons.BattleCursed className="size-3.5" />
               Cursed
@@ -198,11 +198,11 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </div>
           )}
 
-          {battle.isGoldenSpin && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-yellow-4 p-2 py-1 text-gold-main">
+          {/* {battle.isGoldenSpin && (
+            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-yellow-4 text-gold-main">
               <Icons.Logo className="size-3.5" />
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </div>

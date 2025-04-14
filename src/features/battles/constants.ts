@@ -25,6 +25,7 @@ enum EBattleMode {
   "TERMINAL" = "TERMINAL",
   "JACKPOT" = "JACKPOT",
   "TICKET" = "TICKET",
+  "CURSED" = "CURSED",
 }
 
 const BattlePlayerIsOnTop: Record<
@@ -108,6 +109,7 @@ const BattleModeColors = {
   [EBattleMode.GROUP]: "text-[#58F67B]",
   [EBattleMode.TERMINAL]: "text-[#FF7676]",
   [EBattleMode.JACKPOT]: "text-[#58F67B]",
+  [EBattleMode.CURSED]: "text-[#9C7BFF]",
 };
 
 const BattleModeIcons = {
@@ -115,6 +117,7 @@ const BattleModeIcons = {
   [EBattleMode.GROUP]: Icons.BattleGroup,
   [EBattleMode.TERMINAL]: Icons.Warning,
   [EBattleMode.JACKPOT]: Icons.clover,
+  [EBattleMode.CURSED]: Icons.Sparkle,
 };
 
 const BattleTeamColors: {

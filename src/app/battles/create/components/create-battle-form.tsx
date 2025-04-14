@@ -228,7 +228,9 @@ export function CreateBattleForm() {
               isCrazy && "bg-[#232034] border-[#473C68]",
               !isCrazy && "hover:bg-[#202430] hover:border-[#202430]",
             )}
-            onClick={() => useBattlesStore.setState({ isCrazy: !isCrazy })}
+            onClick={() =>
+              useBattlesStore.setState({ selectedMode: EBattleMode.CURSED })
+            }
           >
             <div className="flex items-center">
               <Icons.BattleCursed
