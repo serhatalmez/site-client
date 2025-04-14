@@ -1,9 +1,8 @@
 import type { SortingState } from "@tanstack/react-table";
 
+import { getRouletteHistory } from "@/app/spin/api/domains";
 import { getBattleHistory, getCaseHistory } from "@/features/battles/domain";
-import { getCoinflipHistory } from "@/features/coinflip/domain";
 import { getPlinkoHistory } from "@/features/plinko/domain";
-import { getRouletteHistory } from "@/features/roulette/domains";
 import type { APIResponse } from "@/types/api";
 
 import type { GameHistory } from "../page";
@@ -21,11 +20,11 @@ interface Verifier {
 
 const verifiers: Verifier[] = [
   {
-    title: "Roulette",
-    description: `Our roulette game uses a combination of server-generated randomness and public blockchain data to ensure fair and verifiable outcomes.<br /><br />
+    title: "Spin",
+    description: `Our spin game uses a combination of server-generated randomness and public blockchain data to ensure fair and verifiable outcomes.<br /><br />
 When a new round starts, our server creates a random seed. We immediately create a hash of this seed and share it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
 Next, we wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the roulette spin.<br /><br />
-In our roulette game:<br />
+In our spin game:<br />
 • Number 0 is gold <br />
 • Numbers 1 to 7 are white<br />
 • Numbers 8 to 14 are black<br />`,
@@ -62,17 +61,6 @@ We then wait for the next block on the EOS blockchain. The hash of this block be
     iframe:
       "<iframe src='https://codepen.io/zntj/embed/GgRgOBG?default-tab=html%2Cresult&theme-id=dark' </iframe>",
     history: getCaseHistory,
-  },
-  {
-    title: "Coinflip",
-    description: `Our Coinflip game ensures fairness by using a combination of server-generated randomness and public blockchain data.<br /><br />
-When a new round starts, our server creates a random seed and immediately creates a hash of this seed, sharing it publicly. This hash acts like a fingerprint of our secret seed.<br /><br />
-We then wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the Coinflip.<br /><br />
-In our Coinflip game:<br />
-• The coin can land on either yellow or white, each with a 50% chance.`,
-    iframe:
-      "<iframe src='https://codepen.io/zntj/embed/YPzzEzx?default-tab=html%2Cresult&theme-id=dark' </iframe>",
-    history: getCoinflipHistory,
   },
 ];
 

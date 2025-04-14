@@ -15,14 +15,17 @@ import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
+import { GameType } from "@/features/site/types";
 import { useModal } from "@/hooks/useModal";
-import { ButtonContexts, ButtonTypes } from "@/types/google";
-import { trackButtonClick } from "@/utils/google";
+import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
   const router = useRouter();
-  const { serverInfo } = useAppStore();
+  const { serverInfo, houseEdge } = useAppStore(
+    useShallow(({ serverInfo, houseEdge }) => ({ serverInfo, houseEdge })),
+  );
+
   const {
     selectedCases,
     selectedVersus,
@@ -32,15 +35,25 @@ export function CreateBattleHeader() {
     isFunded,
     isFastSpin,
   } = useBattlesStore(
-    useShallow((state) => ({
-      selectedCases: state.selectedCases,
-      selectedVersus: state.selectedVersus,
-      selectedMode: state.selectedMode,
-      isPrivate: state.isPrivate,
-      isGoldenSpin: state.isGoldenSpin,
-      isFunded: state.isFunded,
-      isFastSpin: state.isFastSpin,
-    })),
+    useShallow(
+      ({
+        selectedCases,
+        selectedVersus,
+        selectedMode,
+        isPrivate,
+        isGoldenSpin,
+        isFunded,
+        isFastSpin,
+      }) => ({
+        selectedCases: selectedCases,
+        selectedVersus: selectedVersus,
+        selectedMode: selectedMode,
+        isPrivate: isPrivate,
+        isGoldenSpin: isGoldenSpin,
+        isFunded: isFunded,
+        isFastSpin: isFastSpin,
+      }),
+    ),
   );
 
   const { openModal } = useModal(EModalType.INFO_MODAL);
@@ -94,17 +107,19 @@ export function CreateBattleHeader() {
           isFunded: false,
         });
 
+        trackBet(
+          res.data.transactionId,
+          houseEdge.CASE_BATTLES,
+          GameType.CASE_BATTLES,
+          res.data.totalCost,
+        );
+
         router.push(`/battles/${res.data.id}`);
       }
     },
   });
 
   const onCreateBattle = () => {
-    trackButtonClick({
-      button_type: ButtonTypes.PLAY_GAME,
-      button_context: ButtonContexts.GAME_PAGE,
-      game_name: "battle",
-    });
     const battleCases = selectedCases.map((item) => ({
       id: item.id,
       amount: item.amount ? item.amount : 0,
@@ -122,7 +137,7 @@ export function CreateBattleHeader() {
   };
 
   return (
-    <div className="flex size-full items-center justify-between rounded bg-dark-secondary p-4">
+    <div className="flex w-full items-center justify-between rounded bg-dark-secondary p-4">
       <div className="relative flex gap-4">
         <Link href="/battles">
           <Button size="sm-icon" variant="secondary">

@@ -76,7 +76,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={mode}
           >
-            <SelectTrigger variant="secondary" size="sm">
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Difficulty" />
             </SelectTrigger>
 
@@ -99,7 +99,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={rows.toString()}
           >
-            <SelectTrigger variant="secondary" size="sm">
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Rows" />
             </SelectTrigger>
             <SelectContent>
@@ -120,7 +120,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={socialBalls.toString()}
           >
-            <SelectTrigger variant="secondary" size="sm">
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Social Balls" />
             </SelectTrigger>
             <SelectContent>

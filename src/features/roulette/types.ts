@@ -1,4 +1,4 @@
-import { ERouletteColors } from "@/contexts/RouletteContext/types";
+import { ERouletteColors } from "@/app/spin/constants/types";
 import type { LevelInfo } from "@/types/level";
 
 interface IRouletteRoundResponse {
@@ -27,10 +27,8 @@ interface IRoundHashedInfo {
 }
 
 interface IBet {
-  success: boolean;
-  data: {
-    id: number;
-  };
+  transactionId: number;
+  totalCost: number;
 }
 
 enum ERouletteStates {

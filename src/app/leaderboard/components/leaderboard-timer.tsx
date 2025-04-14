@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 
 import { Icons } from "@/constants/icons";
 
@@ -13,37 +13,41 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   variant = "default",
   duration,
 }) => {
-  const [timeUnits, setTimeUnits] = useState({
-    days: "00",
-    hours: "00",
-    minutes: "00",
-    seconds: "00",
-  });
+  const daysRef = useRef<HTMLSpanElement>(null);
+  const hoursRef = useRef<HTMLSpanElement>(null);
+  const minutesRef = useRef<HTMLSpanElement>(null);
+  const secondsRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const updateTimer = () => {
-      if (endDate) {
-        const end = new Date(endDate).getTime();
-        const now = new Date().getTime();
-        const difference = end - now;
+      if (!endDate) return;
 
-        if (difference > 0) {
-          const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-          const hours = Math.floor(
-            (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
-          );
-          const minutes = Math.floor(
-            (difference % (1000 * 60 * 60)) / (1000 * 60),
-          );
-          const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+      const end = new Date(endDate).getTime();
+      const now = new Date().getTime();
+      const difference = end - now;
 
-          setTimeUnits({
-            days: days.toString().padStart(2, "0"),
-            hours: hours.toString().padStart(2, "0"),
-            minutes: minutes.toString().padStart(2, "0"),
-            seconds: seconds.toString().padStart(2, "0"),
-          });
-        }
+      if (difference > 0) {
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24))
+          .toString()
+          .padStart(2, "0");
+        const hours = Math.floor(
+          (difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        )
+          .toString()
+          .padStart(2, "0");
+        const minutes = Math.floor(
+          (difference % (1000 * 60 * 60)) / (1000 * 60),
+        )
+          .toString()
+          .padStart(2, "0");
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000)
+          .toString()
+          .padStart(2, "0");
+
+        if (daysRef.current) daysRef.current.textContent = days;
+        if (hoursRef.current) hoursRef.current.textContent = hours;
+        if (minutesRef.current) minutesRef.current.textContent = minutes;
+        if (secondsRef.current) secondsRef.current.textContent = seconds;
       }
     };
 
@@ -58,9 +62,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
       <div className="relative flex h-12 items-center justify-center gap-8 rounded bg-gray-secondary p-2 px-4 shadow-top-three">
         {/* Days */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main">
-            {timeUnits.days}
-          </span>
+          <span
+            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-yellow-2"
+            ref={daysRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Days
           </span>
@@ -68,9 +73,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Hours */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-gold-main">
-            {timeUnits.hours}
-          </span>
+          <span
+            className="w-full text-center text-sm  font-semibold uppercase tabular-nums leading-4 text-yellow-2"
+            ref={hoursRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Hours
           </span>
@@ -78,9 +84,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Minutes */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-gold-main">
-            {timeUnits.minutes}
-          </span>
+          <span
+            className="w-full text-center text-sm font-semibold uppercase tabular-nums leading-4 text-yellow-2"
+            ref={minutesRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Mins
           </span>
@@ -88,9 +95,10 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
         {/* Seconds */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
-          <span className="w-full text-center text-sm font-medium uppercase tabular-nums leading-4 text-white/40">
-            {timeUnits.seconds}
-          </span>
+          <span
+            className="w-full text-center text-sm font-medium uppercase tabular-nums leading-4 text-white/40"
+            ref={secondsRef}
+          ></span>
           <span className="text-xs leading-3 tracking-tight text-white">
             Seconds
           </span>
@@ -106,7 +114,8 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
         {duration}
       </span>
       <span className="text-xs font-semibold tabular-nums tracking-widest text-white">
-        {`${timeUnits.days}:${timeUnits.hours}:${timeUnits.minutes}:${timeUnits.seconds}`}
+        <span ref={daysRef}>00</span>:<span ref={hoursRef}>00</span>:
+        <span ref={minutesRef}>00</span>:<span ref={secondsRef}>00</span>
       </span>
     </div>
   );

@@ -1,7 +1,7 @@
+"use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-
-import { settings } from "@/utils/settings";
 
 const LogoArea = () => {
   const router = useRouter();
@@ -11,22 +11,22 @@ const LogoArea = () => {
   };
 
   return (
-    <div
+    <Link
+      href="/"
+      onClick={(e) => {
+        e.preventDefault();
+        goToHome();
+      }}
       className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98]"
-      onClick={goToHome}
     >
       <Image
-        src={
-          settings.eventMode !== "xmas"
-            ? "https://cdn.csgold.bet/assets/v2/logo.svg"
-            : "https://cdn.csgold.bet/assets/v2/xmas/xmas-logo-v2.svg"
-        }
+        src={"/shared/logo.svg"}
         alt="CSGOLD.bet"
-        width={164}
-        height={32}
+        width={166}
+        height={42}
         priority
       />
-    </div>
+    </Link>
   );
 };
 

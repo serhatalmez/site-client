@@ -17,12 +17,12 @@ const Links = [
 const Community = [
   { name: "X (Twitter)", href: "https://x.com/csgoldbet" },
   { name: "Bluesky", href: "https://bsky.app/profile/csgold.bsky.social" },
-  { name: "Discord", href: "https://discord.com/invite/csgoldbet" },
+  { name: "Discord", href: "https://discord.gg/Q654UnUqU7" },
 ];
 
 function Footer() {
   return (
-    <div className="relative flex justify-center bg-gray-main py-12 lg:min-h-80">
+    <div className="relative flex w-full justify-center bg-gray-main py-12 lg:min-h-80">
       <div className="main-padding flex size-full text-foreground">
         <div className="flex size-full flex-col-reverse justify-between gap-6 lg:flex-row lg:gap-0">
           <div className="font-sm flex w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
@@ -45,6 +45,7 @@ function Footer() {
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
+                    unoptimized
                     className="size-4"
                   />
                 ))}
@@ -62,7 +63,9 @@ function Footer() {
                   <a
                     key={link.name}
                     href={link.href}
-                    className="transition-colors hover:text-gold-main"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-yellow-2"
                   >
                     {link.name}
                   </a>
@@ -76,7 +79,9 @@ function Footer() {
                   <a
                     key={link.name}
                     href={link.href}
-                    className="transition-colors hover:text-gold-main"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-yellow-2"
                   >
                     {link.name}
                   </a>

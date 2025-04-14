@@ -9,7 +9,6 @@ import {
   verifyTwoFactor as verify2FA,
 } from "@/features/user/domain";
 
-import { soundManager } from "../sound/sound-manager";
 import type { AppStore } from "./types";
 
 const montserrat = Montserrat({
@@ -23,15 +22,16 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
     (set, get) => ({
       me: null,
       isSiteLoading: true,
-      volume: 0.5,
       fontFamily: montserrat.style.fontFamily,
-      isTablet: false,
-      isMobile: false,
       isTwoFactorEnabled: false,
       serverInfo: null,
+      houseEdge: {
+        ROULETTE: 0.0,
+        CASES: 0.0,
+        CASE_BATTLES: 0.0,
+        PLINKO: 0.0,
+      },
       tabsState: {
-        chat: true,
-        sidebar: true,
         plinkoHistory: false,
       },
       onlines: {
@@ -45,17 +45,8 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
       },
-      setTabsState: (tab, tabsState) =>
-        set({ tabsState: { ...get().tabsState, [tab]: tabsState } }),
-      setVolume: (volume: number) => {
-        soundManager.setGlobalVolume(volume);
-        set({ volume });
-      },
       setOnlines: ({ chat }: AppStore["onlines"]) => {
         set({ onlines: { chat } });
-      },
-      playSound: (sound) => {
-        soundManager.play(sound);
       },
       enableTwoFactor: async () => {
         const response = await enable2FA();
@@ -84,14 +75,11 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       name: "app-store",
       storage: createJSONStorage(() => sessionStorage),
       partialize: (state) => ({
-        volume: state.volume,
         tabsState: state.tabsState,
         isTwoFactorEnabled: state.isTwoFactorEnabled,
       }),
     },
   ),
 );
-
-soundManager.setGlobalVolume(useAppStore.getState().volume);
 
 export { useAppStore };

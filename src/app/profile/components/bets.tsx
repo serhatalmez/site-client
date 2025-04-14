@@ -52,7 +52,12 @@ const Bets: React.FC = () => {
   const { data, isFetching: loading } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize, sortFields, type],
     queryFn: () =>
-      getGameTransactions(page, pageSize, sortFields, type.toLocaleUpperCase()),
+      getGameTransactions(
+        page,
+        pageSize,
+        sortFields,
+        type.replaceAll(" ", "_").toLocaleUpperCase(),
+      ),
   });
 
   const onSortingChange = (newSortFields: SortingState) => {
@@ -67,7 +72,7 @@ const Bets: React.FC = () => {
     {
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
-          <span className="text-gold-main">
+          <span className="text-yellow-2">
             {getGameIcon(row.original.gameType)}
           </span>
           <span className=" text-foreground">

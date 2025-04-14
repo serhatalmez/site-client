@@ -2,7 +2,6 @@
 /* eslint-disable prettier/prettier */
 import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
-import { useShallow } from "zustand/react/shallow";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
 import {
@@ -13,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
@@ -47,9 +46,7 @@ const Market = () => {
     setGame,
     game,
   } = useSkinsbackContext();
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({ isTablet: state.isTablet })),
-  );
+  const { isTablet } = useDeviceSize();
   const [nameFilter, setNameFilter] = useState("");
   const debouncedSearchTerm = useDebounce(nameFilter, 300);
 

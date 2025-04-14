@@ -130,7 +130,7 @@ const TopThreeNormal = () => {
                           </span>
                           <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-xs font-bold uppercase leading-tight text-gold-main">
+                            <span className="truncate text-xs font-bold uppercase leading-tight text-yellow-2">
                               {entry.totalWager >= 1_000_000
                                 ? (entry.totalWager / 1_000_000).toFixed(1) +
                                   "M"
@@ -142,7 +142,7 @@ const TopThreeNormal = () => {
                         </div>
                       </div>
                       <div className="h-6" />
-                      <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                      <div className="font-bold text-yellow-2 drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
                         {`${getPrizeForPosition(leaderboard?.prize ?? 3000, orderIndex)} Coins`}
                       </div>
                     </div>
@@ -281,7 +281,7 @@ const TopThreeRaffle = () => {
                           </span>
                           <div className="h-2 w-0 border-l border-dashed border-gray-600 opacity-20" />
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold uppercase leading-tight text-gold-main">
+                            <span className="text-xs font-bold uppercase leading-tight text-yellow-2">
                               {entry.tickets >= 1_000_000
                                 ? (entry.tickets / 1_000_000).toFixed(1) + "M"
                                 : entry.tickets >= 1_000
@@ -292,7 +292,7 @@ const TopThreeRaffle = () => {
                         </div>
                       </div>
                       <div className="h-6" />
-                      <div className="font-bold text-gold-main drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
+                      <div className="font-bold text-yellow-2 drop-shadow-[0_0_8px_rgba(245,190,57,0.4)]">
                         {`${getPrizeForPosition(leaderboard?.prize ?? 3000, orderIndex)} Coins`}
                       </div>
                     </div>

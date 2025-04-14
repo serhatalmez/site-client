@@ -53,7 +53,7 @@ const ModalHeader = memo(
     <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-3">
         {/* {titleIcon && (
-          <span className=" [&>*]:text-gold-main">{titleIcon}</span>
+          <span className=" [&>*]:text-yellow-2">{titleIcon}</span>
         )} */}
         <span className="text-xl font-semibold leading-none text-white">
           {title}
@@ -62,7 +62,7 @@ const ModalHeader = memo(
 
       {!disableXButton && (
         <div
-          className="cursor-pointer text-foreground transition-colors hover:text-gold-main"
+          className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
           onClick={() => {
             if (!onClickOutsideFunction) {
               onClose();

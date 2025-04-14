@@ -1,0 +1,215 @@
+"use client";
+import { useCallback, useState } from "react";
+
+import { BetComponent } from "@/app/spin/components/bet-input-component";
+import { Game } from "@/app/spin/components/game";
+import { Header } from "@/app/spin/components/header";
+import type {
+  IRouletteBet,
+  IRouletteRound,
+  IRoulleteProvablyFair,
+} from "@/app/spin/constants/types";
+import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
+import { useServerTime } from "@/features/app/hooks/useServerTime";
+import type { IRouletteRoundResponse } from "@/features/roulette/types";
+import { useSocket } from "@/hooks/useSocket";
+import { useSocketRoom } from "@/hooks/useSocketRoom";
+
+function SpinClient() {
+  useSocketRoom("roulette");
+
+  const getServerTime = useServerTime();
+  const [history, setHistory] = useState<number[]>([]);
+
+  const [round, setRound] = useState<IRouletteRound>({
+    id: 0,
+    state: ERouletteStates.PREPARATION,
+    result: null,
+    wobble: 0,
+    bets: {
+      [ERouletteColors.RED]: {},
+      [ERouletteColors.BLACK]: {},
+      [ERouletteColors.GOLD]: {},
+      [ERouletteColors.BAIT]: {},
+    },
+    provablyFair: {
+      eosBlockId: null,
+      serverSeed: "",
+      publicSeed: "",
+    },
+  });
+
+  const [counts, setCounts] = useState<Record<ERouletteColors, number>>({
+    [ERouletteColors.RED]: 0,
+    [ERouletteColors.BLACK]: 0,
+    [ERouletteColors.GOLD]: 0,
+    [ERouletteColors.BAIT]: 0,
+  });
+
+  const [startingAt, setStartingAt] = useState<number>(0);
+
+  const handleLastRoundInfo = useCallback(
+    ({
+      roundId,
+      bets,
+      timestamp,
+      last10Rolls,
+      wobble,
+      isFinished,
+      counts,
+      publicSeed,
+      serverSeed,
+      eosBlockId,
+    }: IRouletteRoundResponse) => {
+      setHistory(last10Rolls);
+      setCounts(counts);
+      setStartingAt((timestamp + 15) * 1000);
+
+      setRound((prev) => ({
+        ...prev,
+        id: roundId,
+        bets,
+        provablyFair: {
+          eosBlockId,
+          serverSeed,
+          publicSeed,
+        },
+      }));
+
+      const timeElapsed = getServerTime() - (timestamp + 15) * 1000;
+
+      if (isFinished) {
+        setRound((prev) => ({
+          ...prev,
+          wobble,
+          state: ERouletteStates.SPINNING,
+          result: last10Rolls[0],
+        }));
+
+        setTimeout(() => {
+          setRound((prev) => ({
+            ...prev,
+            state: ERouletteStates.FINISHED,
+          }));
+        }, 8000 - timeElapsed);
+      }
+    },
+    [getServerTime],
+  );
+
+  const handlePushBet = (bet: IRouletteBet) => {
+    setRound((prev) => ({
+      ...prev,
+      bets: {
+        ...prev.bets,
+        [bet.color]: {
+          ...prev.bets[bet.color],
+          [bet.id]: bet,
+        },
+      },
+    }));
+  };
+
+  const handleUpdateRound = (update: IRouletteRoundResponse) => {
+    if (update.startingAt) {
+      setStartingAt(update.startingAt * 1000);
+
+      setRound((prev) => ({
+        ...prev,
+        id: update.roundId,
+        state: ERouletteStates.PREPARATION,
+        result: null,
+        bets: {
+          [ERouletteColors.RED]: {},
+          [ERouletteColors.BLACK]: {},
+          [ERouletteColors.GOLD]: {},
+          [ERouletteColors.BAIT]: {},
+        },
+      }));
+      return;
+    }
+
+    if (update.last10Rolls?.length && update.wobble !== undefined) {
+      setRound((prev) => ({
+        ...prev,
+        id: update.roundId,
+        wobble: update.wobble,
+        state: ERouletteStates.SPINNING,
+        result: update.last10Rolls[0],
+      }));
+
+      const spinTimeout = setTimeout(() => {
+        setHistory(update.last10Rolls);
+        if (update.counts) {
+          setCounts(update.counts);
+        }
+
+        setRound((prev) => ({
+          ...prev,
+          state: ERouletteStates.FINISHED,
+        }));
+      }, 8000);
+
+      return () => clearTimeout(spinTimeout);
+    }
+  };
+
+  const handleProvablyFair = ({
+    eosBlockId,
+    serverSeed,
+  }: IRoulleteProvablyFair) => {
+    setRound((prev) => {
+      const newState = {
+        ...prev,
+        provablyFair: {
+          ...prev.provablyFair,
+          eosBlockId: eosBlockId ?? prev.provablyFair.eosBlockId,
+          serverSeed: serverSeed ?? prev.provablyFair.serverSeed,
+        },
+      };
+
+      return newState;
+    });
+  };
+
+  useSocket({
+    event: "game:roulette:lastRoundInfo",
+    handler: handleLastRoundInfo,
+  });
+
+  useSocket({
+    event: "game:roulette:pushBet",
+    handler: handlePushBet,
+  });
+
+  useSocket({
+    emit: "game:roulette:getLastRoundInfo",
+  });
+
+  useSocket({
+    event: "game:roulette:update",
+    handler: handleUpdateRound,
+  });
+
+  useSocket({
+    event: "game:roulette:hashedServerSeed",
+    handler: handleProvablyFair,
+  });
+
+  useSocket({
+    event: "game:roulette:eosId",
+    handler: handleProvablyFair,
+  });
+
+  return (
+    <div className="main-padding flex w-full flex-col items-center">
+      <Header history={history} counts={counts} round={round} />
+
+      <Game round={round} startingAt={startingAt} />
+
+      <BetComponent round={round} />
+    </div>
+  );
+}
+
+export default SpinClient;

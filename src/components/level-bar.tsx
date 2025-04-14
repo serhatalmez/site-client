@@ -22,7 +22,7 @@ const LevelBarCard = ({
       </div>
       <div className="h-2 w-full rounded-md bg-white/20">
         <div
-          className="h-full rounded-md bg-gold-main transition-all"
+          className="h-full rounded-md bg-yellow-2 transition-all"
           style={{ width: `${progress}%` }}
         />
       </div>

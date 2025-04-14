@@ -1,31 +1,11 @@
-import { BetContainer } from "@/app/spin/components/bet-container";
-import { BetInput } from "@/app/spin/components/bet-input";
-import { Game } from "@/app/spin/components/game";
-import { Header } from "@/app/spin/components/header";
-import { RouletteContextProvider } from "@/contexts/RouletteContext/RouletteContext";
+import SpinClient from "./components/spin-client";
 
-const Roulette = () => {
+const Spin = () => {
   return (
-    <div className="flex w-full justify-center">
-      <div className="main-padding w-full">
-        <Header />
-
-        <Game />
-
-        <BetInput />
-
-        <BetContainer />
-      </div>
+    <div className=" flex w-full flex-col items-center">
+      <SpinClient />
     </div>
   );
 };
 
-const Wrapper = () => {
-  return (
-    <RouletteContextProvider>
-      <Roulette />
-    </RouletteContextProvider>
-  );
-};
-
-export default Wrapper;
+export default Spin;

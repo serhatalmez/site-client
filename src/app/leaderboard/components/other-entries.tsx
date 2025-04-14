@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import React from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import DisplayUser from "@/components/display-user";
 import { Icons } from "@/constants/icons";
@@ -10,7 +9,7 @@ import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
 } from "@/contexts/LeaderBoardContext/types";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -68,9 +67,7 @@ const LeaderboardEntryComponent = ({
     return `${rank}th`;
   };
 
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
-  );
+  const { isMobile } = useDeviceSize();
 
   return (
     <LoadingWrapper loading={loading}>
@@ -191,18 +188,19 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
 
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardStore();
-  const { isTablet } = useAppStore(
-    useShallow((state) => ({ isTablet: state.isTablet })),
-  );
+
+  const { isTablet, isMobile } = useDeviceSize();
+
+  const showingTopThree = isTablet || isMobile;
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0
-      ? [...leaderboard.entries].splice(isTablet ? 0 : 3)
+      ? [...leaderboard.entries].splice(showingTopThree ? 0 : 3)
       : []
   ) as LeaderboardEntry[];
 
   const placeholders: LeaderboardEntry[] = new Array(
-    isTablet ? 20 : 17 - entries.length,
+    showingTopThree ? 20 : 17 - entries.length,
   )
     .fill(null)
     .map(() => ({
@@ -233,11 +231,11 @@ const OtherEntriesNormal = () => {
           <LeaderboardEntryComponent
             key={entry.userId}
             entry={entry}
-            rank={index + (isTablet ? 0 : 3) + 1}
+            rank={index + (showingTopThree ? 0 : 3) + 1}
             isRaffle={false}
             prize={getPrizeForPosition(
               leaderboard?.prize ?? 3000,
-              index + (isTablet ? 0 : 3),
+              index + (showingTopThree ? 0 : 3),
             )}
           />
         </motion.div>

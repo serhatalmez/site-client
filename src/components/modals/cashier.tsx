@@ -356,7 +356,7 @@ const Cashier = () => {
                   className="h-10"
                 />
 
-                <Button size="md" variant="deposit" onClick={handleRedeemCode}>
+                <Button size="md" variant="green" onClick={handleRedeemCode}>
                   Redeem Giftcard
                 </Button>
               </div>

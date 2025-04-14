@@ -30,6 +30,7 @@ const GameCard = ({ game }: GameCardProps) => {
         alt={game.name}
         width={172}
         height={234}
+        unoptimized
         className="size-full rounded"
       />
       {/* </TiltCard> */}

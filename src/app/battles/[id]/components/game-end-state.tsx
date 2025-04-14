@@ -22,7 +22,7 @@ export const GameEndState = ({
 
   return (
     <motion.div
-      className="absolute z-10 flex flex-col items-center justify-center gap-2 size-full max-md:text-xs"
+      className="absolute z-10 flex size-full flex-col items-center justify-center gap-2 max-md:text-xs"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}

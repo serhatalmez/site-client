@@ -1,6 +1,6 @@
 import type { GameHistory } from "@/app/provably-fair/page";
+import type { ERouletteColors } from "@/app/spin/constants/types";
 import { api } from "@/config/api";
-import type { ERouletteColors } from "@/contexts/RouletteContext/types";
 import type { IBet } from "@/features/roulette/types";
 import type { APIResponse } from "@/types/api";
 
