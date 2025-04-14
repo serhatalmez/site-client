@@ -218,14 +218,18 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Animation update handler
   const handleUpdate = useCallback(
     (newTile: number) => {
-      if (newTile % 2 === 1) return;
+      // if (newTile % 2 === 1) return;
 
       const activeTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - useVertical}`,
+        `spinner-item-${seat}-${newTile - 1}`,
       );
 
       const activeTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - useVertical}-image`,
+        `spinner-item-${seat}-${newTile - 1}-image`,
+      );
+
+      const deactivateTile = document.getElementById(
+        `spinner-item-${seat}-${newTile - 2}`,
       );
 
       const deactivateTileImage = document.getElementById(
@@ -249,9 +253,13 @@ const Spinner: React.FC<SpinnerProps> = ({
         if (
           activeTileImage &&
           activeTileImage.style &&
+          deactivateTileImage &&
+          deactivateTile &&
           newTile < 42 + useVertical
         ) {
           activeTileImage.style.transform = "scale(1.25)";
+          deactivateTileImage.style.transform = "scale(1)"
+          deactivateTile.style.opacity = "0.4"
         }
       }
     },
