@@ -18,6 +18,7 @@ interface CreateBattleGamemodeItemProps {
   itemIcon: React.FC<React.SVGProps<SVGSVGElement>>;
   selectedMode: EBattleMode;
   selectedVersus: EBattlePlayerMode;
+  isCrazy?: boolean;
   data: {
     label: string;
     value: string;
@@ -52,12 +53,17 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   selectedVersus,
   data,
   onSelect,
+  isCrazy,
 }) => {
   const isSelectable = () => {
     if (
       itemGamemode === EBattleMode.TERMINAL &&
       selectedMode === EBattleMode.GROUP
     ) {
+      return false;
+    }
+
+    if (isCrazy && itemGamemode === EBattleMode.GROUP) {
       return false;
     }
 
@@ -102,9 +108,9 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   return (
     <div
       className={twMerge(
-        "flex flex-col gap-6 p-6 border-l-2 w-full bg-[#181A22] rounded",
+        "flex flex-col gap-6 p-6 border-l-2 w-full bg-dark-3 rounded transition-colors duration-200 ease-out",
         BorderColorsForTitleType[itemTitle],
-        !shouldHighlight && "bg-sidebar border-none",
+        !shouldHighlight && "border-transparent",
         !isGamemodeSelectable && "opacity-50 cursor-not-allowed",
       )}
       style={
@@ -119,7 +125,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         <div className="flex items-center gap-3">
           <ItemIcon
             className={twMerge(
-              "text-[#707689]",
+              "text-[#707689] transition-colors duration-200 ease-out",
               shouldHighlight && IconColorsForTitleType[itemTitle],
               // IconColorsForTitleType[itemTitle],
             )}
@@ -138,9 +144,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
             <TooltipTrigger>
               <Icons.InfoFilled className="size-5 text-gray-extra-light" />
             </TooltipTrigger>
-            <TooltipContent className="max-w-64 border border-light-4 bg-dark-1 text-light-2">
-              {itemDescription}
-            </TooltipContent>
+            <TooltipContent>{itemDescription}</TooltipContent>
           </Tooltip>
         </TooltipProvider>
       </div>

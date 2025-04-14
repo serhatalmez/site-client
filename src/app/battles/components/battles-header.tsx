@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Tabs } from "@/components/tabs";
@@ -11,7 +12,6 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import type { SortOption } from "@/features/battles/types";
@@ -52,44 +52,39 @@ const BattlesHeader = ({
 
   return (
     <div className="flex size-full justify-between rounded max-md:flex-col max-md:gap-3 md:items-center">
-      <div className="left relative z-10 flex w-full flex-col gap-4 md:flex-row md:items-center">
+      <div
+        className={twMerge(
+          "left relative z-10 flex w-full flex-col gap-3 md:flex-row md:items-center",
+          !me && "max-md:hidden",
+        )}
+      >
         {me && (
           <Tabs
             tabs={[
               {
                 name: "Battles",
-                content: <></>,
               },
               {
                 name: "History",
-                content: <></>,
               },
             ]}
             defaultIndex={BattleTab.ACTIVE}
             currentIndex={currentIndex}
             onTabChange={handleTabChange}
+            buttonClassName="min-w-20"
+            containerClassName="max-md:w-full"
+            tabsClassName="max-md:w-full"
             showContent={false}
           />
         )}
 
-        <div className="flex items-center gap-2 font-medium text-foreground">
-          <span className="gap-2 font-normal text-foreground">
-            {currentIndex === BattleTab.ACTIVE && (
-              <>
-                Active Battles{" "}
-                <span className="text-[#F0F2F5]">{totalBattles}</span>
-              </>
-            )}
-          </span>
-        </div>
-        <div className="ml-auto flex gap-2 md:hidden">
-          <Button
-            variant="secondary"
-            size="sm-icon"
-            onClick={() => openInfoModal({ type: "BATTLES" })}
-          >
-            <Icons.Info />
-          </Button>
+        <div className="hidden items-center gap-2 font-medium text-foreground md:flex">
+          {currentIndex === BattleTab.ACTIVE && (
+            <>
+              Active Battles{" "}
+              <span className="text-[#F0F2F5]">{totalBattles}</span>
+            </>
+          )}
         </div>
       </div>
 
@@ -101,8 +96,6 @@ const BattlesHeader = ({
           >
             <SelectTrigger
               size="sm-icon"
-              wrapperClassName="max-md:hidden"
-              variant="secondary"
               icon={<SortIcon className="size-5" />}
             />
 
@@ -114,16 +107,6 @@ const BattlesHeader = ({
               ))}
             </SelectContent>
           </Select>
-
-          <div className="hidden gap-2 md:flex">
-            <Button
-              variant="secondary"
-              size="sm-icon"
-              onClick={() => openInfoModal({ type: "BATTLES" })}
-            >
-              <Icons.Info />
-            </Button>
-          </div>
           <Button
             variant={"default"}
             size={"sm"}

@@ -46,7 +46,6 @@ export function CreateBattleFooter() {
     })),
   );
 
-  const { openModal } = useModal(EModalType.INFO_MODAL);
 
   const totalRounds = selectedCases.reduce(
     (acc, curr) => acc + (curr.amount ? curr.amount : 0),

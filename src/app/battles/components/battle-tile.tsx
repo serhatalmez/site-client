@@ -105,7 +105,7 @@ const BattleUsers = memo(
         <div className="flex items-center justify-between md:gap-4">
           <div className={cn("flex items-center gap-2", colortext)}>
             <Icon
-              className={twMerge("size-3.5", isHistory && "text-[#5A6071]")}
+              className={twMerge("size-4", isHistory && "text-[#5A6071]")}
             />
             <span
               className={twMerge(
@@ -180,11 +180,11 @@ BattleUsers.displayName = "BattleUsers";
 
 const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
   <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
-    <div className="flex flex-col gap-1 md:gap-2">
-      <Label className="text-sm font-normal text-light-2">Battle Cost</Label>
+    <div className="flex flex-col gap-1 md:items-center md:gap-2">
+      <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
       <div className="flex items-center gap-1.5 md:gap-2">
         <Icons.Coin className="size-4" />
-        <span className="text-base font-bold text-white">
+        <span className="font-bold text-white">
           {battle.isFunded ? "Free" : commafy(battle.joinCost)}
         </span>
       </div>
@@ -192,12 +192,12 @@ const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
 
     <Link href={`/battles/${battle.id}`} className="w-24 md:w-auto">
       <Button
-        className="h-8 w-full rounded-md text-sm md:h-10 md:w-24"
+        className="w-full md:w-24"
         variant={
           battle.state === "FINISHED"
             ? "secondary"
             : battle.mode === "GROUP"
-              ? "deposit"
+              ? "green"
               : battle.playerMode === "TWO_V_TWO"
                 ? "red"
                 : "default"

@@ -37,14 +37,22 @@ const getMeBattles = async (
 ) => {
   try {
     return (
-      await api.get<APIResponse<ICaseBattle[]>>("/cases/battles/me", {
+      await api.get<
+        APIResponse<{
+          battles: ICaseBattle[];
+          total: number;
+        }>
+      >("/cases/battles/me", {
         params: { page, limit, sortBy, sortType },
       })
     ).data;
   } catch {
     return {
       success: false,
-      data: [],
+      data: {
+        battles: [],
+        total: 0,
+      },
     };
   }
 };

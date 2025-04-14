@@ -59,15 +59,11 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex flex-col justify-between w-full gap-4 rounded-md ">
+    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md ">
       <div className="grid w-full grid-cols-3">
-        <div className="relative z-10 flex items-center left max-md:justify-between">
+        <div className="left relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">
-            <Button
-              size={"icon"}
-              variant="ghost"
-              className="relative font-semibold"
-            >
+            <Button variant="ghost" className="relative font-semibold">
               <ChevronLeft className="size-5" />
               Back
             </Button>
@@ -112,7 +108,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end gap-1">
           <div className="relative">
             <Button variant="ghost" size="icon" onClick={handleCopyLink}>
               <Icons.Link className="size-5" />
@@ -125,7 +121,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </div>
           <VolumeSlider
             className="!relative !w-auto "
-            sliderClassName="right-0 !bg-transparent"
+            sliderClassName="right-0"
             left
           />
           <Button
@@ -148,7 +144,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
       </div>
       <div className="grid w-full grid-cols-3 ">
-        <div className="flex flex-col justify-center gap-3 text-sm w-max">
+        <div className="flex w-max flex-col justify-center gap-3 text-sm">
           <span className="flex items-center gap-2 text-xs text-white/50">
             <Icons.CaseIcon />
             Battle Cost
@@ -174,29 +170,28 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 
         <div className="flex items-center justify-end gap-2">
           {battle.isPrivate && (
-            <div className="flex items-center justify-center p-2 rounded-full bg-red-4">
+            <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
               <Icons.TierLocked className="size-3.5 text-red-1" />
             </div>
           )}
           {battle.mode === EBattleMode.CURSED && (
-            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-purple-1/20 text-purple-2">
+            <div className="flex items-center justify-center gap-1 rounded-full bg-purple-1/20 p-2 py-1 text-purple-2">
               <Icons.BattleCursed className="size-3.5" />
               Cursed
             </div>
           )}
           {battle.mode === EBattleMode.TERMINAL && (
-            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-yellow-4 text-gold-main">
+            <div className="flex items-center justify-center gap-1 rounded-full bg-yellow-4 p-2 py-1 text-gold-main">
               <Icons.Warning className="size-3.5" />
               Terminal
             </div>
           )}
           {battle.mode === EBattleMode.JACKPOT && (
-            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-green-4 text-green-1">
+            <div className="flex items-center justify-center gap-1 rounded-full bg-green-4 p-2 py-1 text-green-1">
               <Icons.clover className="size-3.5" />
               Jackpot
             </div>
           )}
-
         </div>
       </div>
     </div>

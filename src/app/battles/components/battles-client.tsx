@@ -30,7 +30,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   const [currentSort, setCurrentSort] = useState<SortOption>("LATEST");
   const [activeTab, setActiveTab] = useState(0);
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(5);
 
   const getSortParams = (
     sortOption: SortOption,
@@ -76,7 +76,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     ],
     queryFn: async () => {
       return await getMeBattles(
-        page,
+        page - 1,
         pageSize,
         sortParams.sortBy,
         sortParams.sortType,
@@ -185,8 +185,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   };
 
   const calculateTotalPages = () => {
-    if (!historyData?.data?.length) return 1;
-    return Math.max(1, Math.floor(historyData.data.length / pageSize));
+    if (!historyData?.data?.total) return 1;
+    return Math.max(1, Math.floor(historyData.data?.total / pageSize));
   };
 
   const isLoading = activeTab === 0 ? loadingActive : loadingHistory;
@@ -195,7 +195,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     activeTab === 0
       ? battles?.length || 0
       : typeof historyData?.data === "object"
-        ? historyData?.data.length || 0
+        ? historyData?.data?.battles.length || 0
         : 0;
 
   return (
@@ -217,17 +217,20 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         </LoadingWrapper>
       ) : (
         <LoadingWrapper loading={loadingHistory}>
-          {historyData?.data && historyData.data.length > 0 ? (
+          {historyData?.data && historyData.data?.battles.length > 0 ? (
             <div className="flex flex-col gap-4">
-              <BattlesList battles={historyData?.data} isHistory={true} />
+              <BattlesList
+                battles={historyData?.data.battles}
+                isHistory={true}
+              />
               <div className="mt-4 flex flex-col items-center justify-between p-4 sm:flex-row">
                 <div className="flex w-full items-center justify-between">
                   <div className="flex-1 text-sm text-muted-foreground">
-                    {historyData?.data.length > 0 ? (
+                    {historyData?.data?.battles.length > 0 ? (
                       <>
                         Total Battles{" "}
                         <span className="text-white">
-                          {historyData?.data.length}{" "}
+                          {historyData?.data?.battles.length}{" "}
                         </span>{" "}
                       </>
                     ) : (
