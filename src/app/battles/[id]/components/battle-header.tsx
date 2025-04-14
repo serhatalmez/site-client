@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -12,7 +11,6 @@ import type { ICase, ICaseBattle } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
-import { commafy } from "@/utils/commafy";
 
 import { Cases } from "./cases";
 
@@ -61,9 +59,9 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md ">
+    <div className="relative flex flex-col justify-between w-full gap-4 rounded-md ">
       <div className="grid w-full grid-cols-3">
-        <div className="left relative z-10 flex items-center max-md:justify-between">
+        <div className="relative z-10 flex items-center left max-md:justify-between">
           <Link href="/battles/" className="relative">
             <Button
               size={"icon"}
@@ -75,18 +73,42 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </Button>
           </Link>
         </div>
+
         <div
           className={cn(
-            "relative flex w-full items-center  overflow-hidden max-w-96 justify-start transition-all duration-300 ease-in-out",
+            "flex items-center overflow-hidden max-w-96 relative ",
             totalRounds && totalRounds <= 10 && "justify-center",
           )}
         >
-          <div className="flex flex-col items-center text-sm">
-            <span className="text-xs text-white/50">Battle Cost</span>
-            <div className="flex items-center gap-1 text-sm font-medium text-yellow-2">
-              <Icons.Coin />
-              {battle?.joinCost}
-            </div>
+          <div
+            className={
+              "absolute flex items-center transition-all duration-300 ease-in-out"
+            }
+            style={{
+              transform:
+                battle.state !== "FINISHED"
+                  ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound + 5) : 0}px + ${currentRound >= 5 && "50%"}))`
+                  : "none",
+            }}
+          >
+            {flatCases.map((_, index) => (
+              <div className="flex items-center" key={index}>
+                {/* This is a gap */}
+                <div
+                  className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
+                ></div>
+                {/* This is a case count */}
+                <div
+                  key={"case-count-" + index}
+                  className={cn(
+                    "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
+                    index === currentRound && "bg-light-3 text-light-1",
+                  )}
+                >
+                  {index + 1}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -126,7 +148,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
       </div>
       <div className="grid w-full grid-cols-3 ">
-        <div className="flex w-max flex-col justify-center gap-3 text-sm">
+        <div className="flex flex-col justify-center gap-3 text-sm w-max">
           <span className="flex items-center gap-2 text-xs text-white/50">
             <Icons.CaseIcon />
             Battle Cost
@@ -150,54 +172,31 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           />
         </div>
 
-        <div className="absolute inset-x-0 flex items-center justify-center">
-          {currentCase ? (
-            <motion.div
-              key={`${currentCase.id}-currentCase`}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              className="flex items-center gap-2 px-3 py-2"
-            >
-              <span className="flex flex-col items-center">
-                <span className="text-sm text-foreground">
-                  {currentCase.name}
-                </span>
-                <span className="flex items-center gap-1 text-sm text-white">
-                  <Icons.Coin className="size-3.5 text-yellow-2" />
-                  {commafy(currentCase.price)}
-                </span>
-              </span>
-            </motion.div>
-          ) : (
-            <div className={twMerge("text-sm", States.PLAYING.color)}>
-              {state.label}
+        <div className="flex items-center justify-end gap-2">
+          {battle.isPrivate && (
+            <div className="flex items-center justify-center p-2 rounded-full bg-red-4">
+              <Icons.TierLocked className="size-3.5 text-red-1" />
             </div>
           )}
           {battle.mode === EBattleMode.CURSED && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-purple-1/20 p-2 py-1 text-purple-2">
+            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-purple-1/20 text-purple-2">
               <Icons.BattleCursed className="size-3.5" />
               Cursed
             </div>
           )}
           {battle.mode === EBattleMode.TERMINAL && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-yellow-4 p-2 py-1 text-gold-main">
+            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-yellow-4 text-gold-main">
               <Icons.Warning className="size-3.5" />
               Terminal
             </div>
           )}
           {battle.mode === EBattleMode.JACKPOT && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-green-4 p-2 py-1 text-green-1">
+            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-green-4 text-green-1">
               <Icons.clover className="size-3.5" />
               Jackpot
             </div>
           )}
 
-          {/* {battle.isGoldenSpin && (
-            <div className="flex items-center justify-center gap-1 p-2 py-1 rounded-full bg-yellow-4 text-gold-main">
-              <Icons.Logo className="size-3.5" />
-            </div>
-          )} */}
         </div>
       </div>
     </div>
