@@ -154,7 +154,13 @@ const BattleUsers = memo(
         </div>
 
         {/* Players section */}
-        <div className="flex items-center gap-3">
+        <div
+          className={twMerge(
+            "flex items-center gap-3",
+            battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
+              "justify-between",
+          )}
+        >
           {formatedUsers.map((user, index) => (
             <BattleUser
               key={`battle-${battle.id}-avatar-${index}`}
