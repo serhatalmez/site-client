@@ -55,7 +55,6 @@ const EnableTwoFactor = () => {
   };
   return (
     <Modal
-      className="border border-modal-b bg-gray-main lg:!max-w-sm"
       isOpen={enableTwoFactorModal.isOpen}
       onClose={enableTwoFactorModal.closeModal}
       showHeader={false}
@@ -63,7 +62,7 @@ const EnableTwoFactor = () => {
       <div className="flex flex-col gap-7 p-4">
         <div className="flex w-full flex-col items-center justify-center gap-2">
           <div className="flex w-full items-center justify-center gap-2">
-            <Icons.TwoFactor className="size-4 text-gold-main" />
+            <Icons.TwoFactor className="size-4 text-yellow-2" />
             <div className="font-medium">Turn on 2-Step Verification</div>
           </div>
           <div className="text-xs text-foreground">
@@ -100,7 +99,6 @@ const EnableTwoFactor = () => {
           </div>
           <Button
             variant={"secondary"}
-            shadows={"secondary"}
             className="h-8 w-1/3 text-xs font-medium"
             onClick={() => copy(data?.secret || "")}
             size="sm"

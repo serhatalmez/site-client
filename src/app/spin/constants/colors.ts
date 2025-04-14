@@ -16,7 +16,7 @@ const rouletteColors = {
   [ERouletteColors.GOLD]: {
     name: "GOLD",
     multiplier: 14,
-    counterClassName: "bg-gold-main",
+    counterClassName: "bg-yellow-2",
     counterTextClassName: "text-black",
   },
   [ERouletteColors.BAIT]: {

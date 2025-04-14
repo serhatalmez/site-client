@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import { memo } from "react";
-import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
 import type { IRouletteHeaderProps } from "@/app/spin/constants/types";
 import { ERouletteColors } from "@/app/spin/constants/types";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 
 import { rouletteColors } from "../constants/colors";
@@ -31,13 +30,13 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
   return (
     <>
       <div
-        className={twMerge(
+        className={cn(
           "bold flex items-center justify-center gap-1 rounded px-3.5 py-1.5 mx-0.3 border border-gray-500 border-opacity-50",
           rouletteColors[color].counterClassName,
         )}
       >
         <span
-          className={twMerge(
+          className={cn(
             "text-sm font-medium text-black text-center w-4",
             rouletteColors[color].counterTextClassName,
           )}
@@ -82,11 +81,7 @@ const HistorySection = memo(
 HistorySection.displayName = "HistorySection";
 
 const Header = ({ history, counts, round }: IRouletteHeaderProps) => {
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({
-      isMobile: state.isMobile,
-    })),
-  );
+  const { isMobile } = useDeviceSize();
 
   const { openModal } = useModal(EModalType.INFO_MODAL);
 

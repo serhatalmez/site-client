@@ -7,11 +7,11 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Icons } from "@/constants/icons";
-// import { SOUND_KEYS } from "@/constants/sounds";
+import { SOUND_KEYS } from "@/constants/sounds";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { EBattleMode } from "@/features/battles/constants";
 import type {
@@ -20,7 +20,7 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
-import { SOUND_KEYS } from "@/features/sound/type";
+import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
@@ -77,15 +77,16 @@ const Spinner: React.FC<SpinnerProps> = ({
 }) => {
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
+  const lastSoundTimeRef = useRef(0);
 
-  const { playSound, me, serverInfo, isMobile } = useAppStore(
+  const { me, serverInfo } = useAppStore(
     useShallow((state) => ({
-      playSound: state.playSound,
       me: state.me,
       serverInfo: state.serverInfo,
-      isMobile: state.isMobile,
     })),
   );
+
+  const { isMobile } = useDeviceSize();
 
   const state = battle?.state || "PREPARING";
 
@@ -196,20 +197,17 @@ const Spinner: React.FC<SpinnerProps> = ({
     return generateGoldenItems({ seed, winningItem, currentCase });
   }, [battle?.id, currentCase, currentRound, seat, user, winningItem, isSolo]);
 
-  // Throttled sound playing
   const throttledPlaySound = useCallback(
     (soundKey: keyof typeof SOUND_KEYS) => {
-      const now = Date.now();
-      const lastSoundTime =
-        parseInt(localStorage.getItem("bs-th-lst") || "0") || 0;
+      if (isEnded) return;
 
-      if (now - lastSoundTime >= CONSTANTS.SOUND_THROTTLE) {
-        if (isEnded) return;
-        playSound(soundKey);
-        localStorage.setItem("bs-th-lst", now.toString());
+      const now = Date.now();
+      if (now - lastSoundTimeRef.current >= CONSTANTS.SOUND_THROTTLE) {
+        soundManager.play(soundKey);
+        lastSoundTimeRef.current = now;
       }
     },
-    [isEnded, playSound],
+    [isEnded],
   );
 
   const useVertical = useMemo(
@@ -220,19 +218,14 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Animation update handler
   const handleUpdate = useCallback(
     (newTile: number) => {
-      // if (newTile % 2 === 1) return;
+      if (newTile % 2 === 1) return;
 
-      // Make this choose middle item
       const activeTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - 1}`,
+        `spinner-item-${seat}-${newTile - useVertical}`,
       );
 
       const activeTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - 1}-image`,
-      );
-
-      const deactivateTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - 2}`,
+        `spinner-item-${seat}-${newTile - useVertical}-image`,
       );
 
       const deactivateTileImage = document.getElementById(
@@ -259,13 +252,11 @@ const Spinner: React.FC<SpinnerProps> = ({
           newTile < 42 + useVertical
         ) {
           activeTileImage.style.transform = "scale(1.25)";
-          deactivateTile?.style.setProperty("opacity", "0.5");
-          deactivateTileImage?.style.setProperty("transform", "scale(1)");
         }
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [seat, throttledPlaySound, playSound],
+    [seat],
   );
 
   // Run spin animation
@@ -332,7 +323,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
       setHighlightItem(false);
 
-      requestAnimationFrame(handleUpdate);
+      // requestAnimationFrame(handleUpdate);
 
       for (const timeoutId of timoutIds) {
         clearTimeout(timeoutId);
@@ -385,7 +376,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
               if (isGoldenRound && !goldenSpin && isGoldenSpinRound) {
                 setTimeout(() => {
-                  playSound(SOUND_KEYS.GOLD_SPIN);
+                  soundManager.play(SOUND_KEYS.GOLD_SPIN);
                 }, 200);
 
                 const goldenTimeoutId = setTimeout(() => {
@@ -397,7 +388,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 setTimeoutIds([...timoutIds, goldenTimeoutId]);
               } else {
                 if (seat === 0 || goldenSpin || isSolo) {
-                  playSound(SOUND_KEYS.GOLD_BAG);
+                  soundManager.play(SOUND_KEYS.GOLD_BAG);
                   onFinish?.();
 
                   // setTimeout(() => {
@@ -430,17 +421,15 @@ const Spinner: React.FC<SpinnerProps> = ({
       }, 500);
 
       setTimeoutIds([...timoutIds, timeoutId]);
-
-      // playSound(SOUND_KEYS.GOLD_SPIN);
     };
 
     runSpinnerAnimation();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentRound, winningItem, battle?.id, currentCase, seat, playSound]);
+  }, [currentRound, winningItem, battle?.id, currentCase, seat]);
 
   return (
     <div
-      className={twMerge(
+      className={cn(
         "relative grow-1 flex h-full items-center justify-center  max-md:h-48 w-full",
         className,
         isVertical ? "h-full w-full max-md:min-h-64" : "w-full h-80",
@@ -472,7 +461,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       >
         {(user || isSolo) && !isEnded && currentCase && (
           <div
-            className={twMerge(
+            className={cn(
               "absolute flex size-full flex-col items-center justify-center gap-3",
               isVertical
                 ? "flex-col top-0 translate-y-[3800px]"
@@ -528,5 +517,6 @@ const Spinner: React.FC<SpinnerProps> = ({
     </div>
   );
 };
+Spinner.displayName = "Spinner";
 
 export default Spinner;

@@ -2,7 +2,6 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Loader2 } from "lucide-react";
 import * as React from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
@@ -11,48 +10,27 @@ import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium ring-offset-background focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:shadow-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-offset-2 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-30 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "relative z-10 bg-gold-main text-black shadow-gold hover:bg-gold-main/90",
-        deposit:
-          "relative z-10 bg-deposit-green text-black shadow-deposit-button hover:bg-deposit-green/80 active:shadow-deposit-reverse",
-        sprite:
-          "relative z-10 bg-gold-stripe text-black shadow-gold active:shadow-gold-reverse",
-        dark: "bg-dark-secondary text-foreground shadow-dark-secondary-box hover:bg-dark-secondary/80 hover:fill-white hover:text-white",
-        outline: "border border-input bg-background !text-foreground",
+          "bg-yellow-2 text-black shadow-buttons-primary-default hover:bg-yellow-3 hover:shadow-buttons-primary-hover active:shadow-buttons-primary-active",
+        green:
+          "bg-green-2 text-black shadow-buttons-green-default hover:bg-green-3 hover:shadow-buttons-green-hover active:shadow-buttons-green-active",
         secondary:
-          "bg-gray-secondary text-foreground hover:bg-[#1e212b] hover:fill-gold-main hover:text-gold-main",
-        ghost: "bg-transparent text-foreground hover:text-gold-main",
-        gold: "border-2 border-[#FFD780] bg-gold-card text-black transition-shadow",
-        red: "border-2 border-[#2E1919] bg-red-2 text-white transition-shadow",
-        black:
-          "border-2 border-white/80 bg-dark-secondary text-white transition-shadow",
-        skeleton:
-          "!animate-pulse !border-none !bg-skeleton-gray text-skeleton-gray !shadow-none",
+          "bg-dark-1 text-light-3 shadow-buttons-secondary-default hover:bg-light-4 hover:shadow-buttons-secondary-hover active:shadow-buttons-secondary-active",
+        ghost: "bg-transparent text-foreground hover:bg-dark-1",
       },
       size: {
         default: "h-10 px-4",
-        sm: "h-9 px-3",
+        sm: "h-9 px-4",
         md: "h-10 px-4",
         lg: "h-10 px-8",
         icon: "size-10 p-0",
         "sm-icon": "size-9 p-0 text-sm",
         "xs-icon": "size-6 p-0 text-sm",
         gradient: "h-8 px-4",
-      },
-      shadows: {
-        default: "",
-        secondary: "shadow-gray active:shadow-gray-reverse",
-        gold: "shadow-gold active:shadow-gold-reverse",
-        "gold-card": "shadow-gold-card",
-        "white-card": "shadow-white-card",
-        "dark-card": "shadow-dark-card",
-        "bait-card": "shadow-bait-card",
-        none: "!shadow-none",
-        deposit: "shadow-deposit-button active:shadow-deposit-reverse",
       },
     },
     defaultVariants: {
@@ -77,7 +55,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       size,
       asChild = false,
-      shadows,
       loading,
       disabled,
       requiresAuth,
@@ -97,12 +74,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           buttonVariants({
             variant,
             size,
-            shadows:
-              shadows || variant === "secondary" ? "secondary" : "default",
             className,
           }),
           "",
-          variant !== "ghost" && " active:translate-y-0.5",
         )}
         ref={ref}
         {...props}
@@ -125,16 +99,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           },
         })}
       >
-        {loading && (
-          <Loader2
-            className={twMerge(
-              "size-3 animate-spin mr-1",
-              variant === "gold" || !variant || variant === "default"
-                ? "text-black"
-                : "text-white",
-            )}
-          />
-        )}
+        {loading && <Loader2 className="mr-1 size-3 animate-spin" />}
         {loading && isIcon ? null : props.children}
       </Comp>
     );

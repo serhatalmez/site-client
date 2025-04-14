@@ -24,7 +24,7 @@ const levelAreaVariants = cva(
       },
       size: {
         default: "gap-1.5 px-2 py-0.5 text-sm ",
-        sm: "gap-1 px-1.5 text-xs",
+        sm: "gap-1 px-1.5 py-px text-[10px]",
         sidebar: "text-md !size-10",
       },
     },
@@ -67,8 +67,8 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
           <img
             src={`https://cdn.csgold.bet/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
             alt={rank}
-            width={size === "sm" ? 10 : 13}
-            height={size === "sm" ? 12 : 16}
+            width={size === "sm" ? 8 : 13}
+            height={size === "sm" ? 10 : 16}
           />
         )}
         {!isStaff ? (

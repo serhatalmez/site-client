@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -11,6 +12,7 @@ import type { ICase, ICaseBattle } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
 
 import { Cases } from "./cases";
 
@@ -79,35 +81,12 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             totalRounds && totalRounds <= 10 && "justify-center",
           )}
         >
-          <div
-            className={
-              "absolute flex items-center transition-all duration-300 ease-in-out"
-            }
-            style={{
-              transform:
-                battle.state !== "FINISHED"
-                  ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound - 1) : 0}px + ${currentRound >= 5 && "50%"}))`
-                  : "none",
-            }}
-          >
-            {flatCases.map((_, index) => (
-              <div className="flex items-center" key={index}>
-                {/* This is a gap */}
-                <div
-                  className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
-                ></div>
-                {/* This is a case count */}
-                <div
-                  key={"case-count-" + index}
-                  className={cn(
-                    "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
-                    index === currentRound && "bg-light-3 text-light-1",
-                  )}
-                >
-                  {index + 1}
-                </div>
-              </div>
-            ))}
+          <div className="flex flex-col items-center text-sm">
+            <span className="text-xs text-white/50">Battle Cost</span>
+            <div className="flex items-center gap-1 text-sm font-medium text-yellow-2">
+              <Icons.Coin />
+              {battle?.joinCost}
+            </div>
           </div>
         </div>
 
@@ -171,12 +150,28 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2">
-          {/* <BattleModeBadge mode={battle?.mode ?? ""} /> */}
-          {battle.isPrivate && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-red-4 p-2 py-1 text-red-1">
-              <Icons.TierLocked className="size-3.5" />
-              Private
+        <div className="absolute inset-x-0 flex items-center justify-center">
+          {currentCase ? (
+            <motion.div
+              key={`${currentCase.id}-currentCase`}
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -40 }}
+              className="flex items-center gap-2 px-3 py-2"
+            >
+              <span className="flex flex-col items-center">
+                <span className="text-sm text-foreground">
+                  {currentCase.name}
+                </span>
+                <span className="flex items-center gap-1 text-sm text-white">
+                  <Icons.Coin className="size-3.5 text-yellow-2" />
+                  {commafy(currentCase.price)}
+                </span>
+              </span>
+            </motion.div>
+          ) : (
+            <div className={twMerge("text-sm", States.PLAYING.color)}>
+              {state.label}
             </div>
           )}
           {battle.mode === EBattleMode.CURSED && (

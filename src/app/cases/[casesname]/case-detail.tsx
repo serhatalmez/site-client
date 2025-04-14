@@ -124,7 +124,7 @@ const CaseDetail = ({
       </div>
       <div className="flex w-full flex-col items-center gap-2">
         <Button
-          variant={"deposit"}
+          variant="green"
           className="w-full"
           onClick={handleOpenCase}
           disabled={isSpinning}

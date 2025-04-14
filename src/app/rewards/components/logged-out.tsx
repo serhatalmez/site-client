@@ -93,7 +93,7 @@ const RankCard = ({ rank }: RankCardProps) => {
           <div className="mb-1 flex items-center gap-1.5">
             {/* TODO: Add Icons.TierLocked after Affiliates Push  */}
             {/* <Icons.Lock className="size-3 text-[#5A6071]" /> */}
-            <div className="font-semibold text-[#5A6071]">
+            <div className="font-semibold text-gray-extra-light">
               {rank.xpAmount >= 1000000
                 ? `${(rank.xpAmount / 1000000).toFixed(1)}M XP to unlock`
                 : rank.xpAmount >= 1000
@@ -103,8 +103,8 @@ const RankCard = ({ rank }: RankCardProps) => {
           </div>
           {rank.topics.map((topic, index) => (
             <div key={index} className="flex items-center gap-1.5">
-              <Icons.Checkbox className="size-3 text-[#5A6071]" />
-              <span className="text-sm text-[#5A6071]">{topic}</span>
+              <Icons.Checkbox className="size-3 text-gray-extra-light" />
+              <span className="text-sm text-gray-extra-light">{topic}</span>
             </div>
           ))}
         </div>
@@ -151,7 +151,7 @@ const RewardsLoggedOut = () => {
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xl font-semibold">
-              <Icons.Rank className="mt-1 text-gold-main" />
+              <Icons.Rank className="mt-1 text-yellow-2" />
               <div>Ranking System</div>
             </div>
             <div className="flex items-center gap-2">
@@ -189,14 +189,14 @@ const RewardsLoggedOut = () => {
         </div>
         <div className="flex flex-col gap-8">
           <div className="flex items-center gap-2 text-xl font-semibold">
-            <Icons.Advantages className="mt-1 text-gold-main" />
+            <Icons.Advantages className="mt-1 text-yellow-2" />
             <div>The Advantages</div>
           </div>
           <div className="grid w-full grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <Icons.RewardsHere className="size-6 text-gold-main" />
+                  <Icons.RewardsHere className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
                     Always Here For You
                   </div>
@@ -211,7 +211,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <Icons.RewardsMedal className="size-6 text-gold-main" />
+                  <Icons.RewardsMedal className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
                     Personal Concierge Service
                   </div>
@@ -226,7 +226,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <Icons.RewardsSparks className="size-6 text-gold-main" />
+                  <Icons.RewardsSparks className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">
                     Hassle-Free Benefits
                   </div>
@@ -241,7 +241,7 @@ const RewardsLoggedOut = () => {
             <div className="flex size-full items-center gap-6 rounded border border-[#323849] bg-[#1E212B] p-6">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3">
-                  <Icons.RewardsBonuses className="size-6 text-gold-main" />
+                  <Icons.RewardsBonuses className="size-6 text-yellow-2" />
                   <div className="font-semibold text-white">Bonuses</div>
                 </div>
                 <div className="text-sm text-foreground">

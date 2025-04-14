@@ -1,19 +1,14 @@
 "use client";
-// import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useRef } from "react";
 
-// import Snowfall from "react-snowfall";
-// import { settings } from "@/utils/settings";
 import Footer from "./footer";
-import { Header } from "./header";
-import { KYCInfo } from "./modals/kyc-info";
+import { Header } from "./header/header";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // This is for the scroll fix when changing pages
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollTop = 0;
@@ -23,10 +18,9 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   return (
     <div
       ref={containerRef}
-      className="relative flex flex-col h-screen overflow-x-hidden hide-scrollbar "
+      className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden"
     >
       <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
-        <KYCInfo />
         <Header />
       </div>
       {/* <motion.div
@@ -36,19 +30,14 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         exit={{ opacity: 0 }}
         key={pathname}
       > */}
-      <div className="relative flex flex-col items-center py-4 transition-all lg:py-8">
+      <div className="app-h relative flex flex-col items-center py-4 transition-all lg:py-8">
         {children}
       </div>
-      {/* </motion.div> */}
-      <Footer />
-      {/* {settings.eventMode === "xmas" && (
-        <div className="fixed inset-0 pointer-events-none -z-50 opacity-30">
-          <Snowfall
-            style={{ background: "transparent" }}
-            snowflakeCount={150}
-          />
+      <div className="shrink-0">
+        <div className="sticky bottom-0 z-[99] flex w-full justify-center border-t border-gray-secondary bg-dark-main">
+          <Footer />
         </div>
-      )} */}
+      </div>
     </div>
   );
 };

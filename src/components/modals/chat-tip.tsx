@@ -3,7 +3,6 @@ import { Checkbox } from "@headlessui/react";
 import { CheckIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { useDebounce } from "use-debounce";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
@@ -27,8 +26,16 @@ const ChatTipModal = () => {
   const [selectedUser, setSelectedUser] = useState<ISearchUser | null>(null);
   const [searchResults, setSearchResults] = useState<ISearchUser[]>([]);
   const [showResults, setShowResults] = useState(false);
-  const [debouncedSearch] = useDebounce(searchQuery, 300);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 300);
+
+    return () => clearTimeout(handler);
+  }, [searchQuery]);
 
   useEffect(() => {
     if (debouncedSearch) {
@@ -36,7 +43,6 @@ const ChatTipModal = () => {
     } else {
       setSearchResults([]);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
   const handleSearch = async (query: string) => {
@@ -184,7 +190,7 @@ const ChatTipModal = () => {
 
             <div className="flex flex-row gap-3">
               <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                <Icons.Coin className="size-6 text-gold-main" />
+                <Icons.Coin className="size-6 text-yellow-2" />
                 <Input
                   value={amount}
                   onChange={handleTipAmountChange}

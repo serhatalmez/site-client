@@ -10,11 +10,14 @@ interface TabsProps {
   tabs: {
     name: string;
     icon?: React.ReactNode;
-    content: React.ReactNode;
+    content?: React.ReactNode;
     onClick?: () => void;
   }[];
   defaultIndex?: number;
   currentIndex?: number;
+  containerClassName?: string;
+  buttonClassName?: string;
+  tabsClassName?: string;
   onTabChange?: (index: number) => void;
   showContent?: boolean;
   onClick?: () => void;
@@ -25,6 +28,9 @@ const Tabs = ({
   defaultIndex = 0,
   currentIndex,
   onTabChange,
+  containerClassName,
+  buttonClassName,
+  tabsClassName,
   showContent = true,
 }: TabsProps) => {
   const [selectedIndex, setSelectedIndex] = useState(
@@ -67,17 +73,20 @@ const Tabs = ({
   };
 
   return (
-    <div className="flex flex-col items-start gap-4">
+    <div
+      className={twMerge("flex flex-col items-start gap-4", containerClassName)}
+    >
       <div
         ref={containerRef}
-        className="relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-secondary p-1 pb-1.5"
+        className={twMerge(
+          "relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-1 p-1 pb-1.5",
+          tabsClassName,
+        )}
       >
         {tabs.map((tab, index) => (
           <Button
             key={tab.name}
-            className={twMerge(
-              "relative z-10 h-9 gap-1.5 px-6 transition-colors duration-100 ease-out flex-grow",
-            )}
+            className={twMerge("flex-grow", buttonClassName)}
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? "default" : "ghost"}
             size="sm"

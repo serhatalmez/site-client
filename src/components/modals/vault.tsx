@@ -180,7 +180,7 @@ const Vault = () => {
 
                       <div className="flex flex-row gap-3">
                         <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                          <Icons.Coin className="mr-1 size-8 text-gold-main" />
+                          <Icons.Coin className="mr-1 size-8 text-yellow-2" />
                           <Input
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
@@ -214,10 +214,7 @@ const Vault = () => {
                       <div className="mt-2 flex flex-row gap-3">
                         <div className="flex w-full gap-3">
                           <Select onValueChange={(value) => setDays(value)}>
-                            <SelectTrigger
-                              variant="secondary"
-                              wrapperClassName="w-full"
-                            >
+                            <SelectTrigger wrapperClassName="w-full">
                               <SelectValue placeholder="0" />
                             </SelectTrigger>
                             <SelectContent>
@@ -229,10 +226,7 @@ const Vault = () => {
                             </SelectContent>
                           </Select>
                           <Select onValueChange={(value) => setHours(value)}>
-                            <SelectTrigger
-                              variant="secondary"
-                              wrapperClassName="w-full"
-                            >
+                            <SelectTrigger wrapperClassName="w-full">
                               <SelectValue placeholder="0" />
                             </SelectTrigger>
                             <SelectContent>
@@ -300,7 +294,7 @@ const Vault = () => {
 
                       <div className="flex flex-row gap-3">
                         <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                          <Icons.Coin className="mr-1 size-8 text-gold-main" />
+                          <Icons.Coin className="mr-1 size-8 text-yellow-2" />
                           <Input
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}

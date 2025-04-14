@@ -51,7 +51,7 @@ export const TierCard: React.FC<TierCardProps> = ({
           <div
             className={twMerge(
               "flex flex-col gap-0.5",
-              locked ? "text-[#5A6071]" : "text-gold-main",
+              locked ? "text-[#5A6071]" : "text-yellow-2",
             )}
           >
             <div className="text-lg font-semibold text-white">{name}</div>

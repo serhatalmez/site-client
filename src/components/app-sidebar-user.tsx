@@ -23,9 +23,9 @@ const AppSidebarUser = () => {
   if (!me) return null;
 
   return (
-    <div className="flex w-full flex-col gap-3 p-2 transition-all duration-300 group-data-[collapsible=icon]:px-0">
+    <div className="flex w-full flex-col gap-3 p-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
       <div
-        className="flex w-full cursor-pointer items-center gap-2"
+        className="flex w-full cursor-pointer items-center gap-3"
         onClick={() => router.push("/profile")}
       >
         <Image
@@ -33,12 +33,12 @@ const AppSidebarUser = () => {
           alt="avatar"
           width={48}
           height={48}
-          className="size-8 rounded transition-all duration-300 group-data-[collapsible=icon]:size-10"
+          className="size-10 rounded transition-all duration-300 group-data-[collapsible=icon]:size-10"
         />
-        <div className="flex w-full flex-col gap-2">
+        <div className="flex size-full flex-col justify-between">
           <div className="flex items-center gap-2">
-            <p className="max-w-[100px] truncate text-sm font-medium">
-              {me.displayName}
+            <p className="max-w-[100px] truncate text-sm font-medium leading-5">
+              {me?.displayName}
             </p>
             <LevelArea
               level={XpToLevel(me.xp)}
@@ -48,9 +48,9 @@ const AppSidebarUser = () => {
               useRank
             />
           </div>
-          <div className="h-1 w-full rounded-full bg-gray-secondary">
+          <div className="mb-0.5 h-2 w-full rounded-full bg-gray-secondary">
             <div
-              className="h-full rounded-full bg-gold-main"
+              className="h-full rounded-full bg-yellow-2"
               style={{ width: `${me.levelProgress}%` }}
             />
           </div>
@@ -58,9 +58,8 @@ const AppSidebarUser = () => {
       </div>
 
       <Button
-        variant={"deposit"}
-        className="w-full truncate"
-        size={"sm"}
+        variant="secondary"
+        className="w-full truncate text-green-2"
         onClick={() => router.push("/rewards")}
       >
         <Gift className="size-4 transition-all duration-300 group-data-[collapsible=icon]:ml-2" />

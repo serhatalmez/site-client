@@ -1,10 +1,9 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
 
 import { SpriteSheetAnimation } from "@/components/sprite-sheet-animation";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 interface GoldenSpinItemProps {
   highlightItem: boolean;
   isActive: boolean;
@@ -19,11 +18,7 @@ export const GoldenSpinItem: React.FC<GoldenSpinItemProps> = ({
   const isWinningTransition = highlightItem;
   const [animate, setAnimate] = useState(false);
   const [spriteUrl, setSpriteUrl] = useState("");
-  const { isMobile } = useAppStore(
-    useShallow((state) => {
-      return { isMobile: state.isMobile };
-    }),
-  );
+  const { isMobile } = useDeviceSize();
 
   const useIsMobile = useMemo(() => {
     return isMobile ? 56 : 160;

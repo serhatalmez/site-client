@@ -22,7 +22,7 @@ const Community = [
 
 function Footer() {
   return (
-    <div className="relative flex justify-center bg-gray-main py-12 lg:min-h-80">
+    <div className="relative flex w-full justify-center bg-gray-main py-12 lg:min-h-80">
       <div className="main-padding flex size-full text-foreground">
         <div className="flex size-full flex-col-reverse justify-between gap-6 lg:flex-row lg:gap-0">
           <div className="font-sm flex w-full flex-col justify-between gap-6 lg:h-full lg:w-[600px]">
@@ -65,7 +65,7 @@ function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-gold-main"
+                    className="transition-colors hover:text-yellow-2"
                   >
                     {link.name}
                   </a>
@@ -81,7 +81,7 @@ function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-colors hover:text-gold-main"
+                    className="transition-colors hover:text-yellow-2"
                   >
                     {link.name}
                   </a>

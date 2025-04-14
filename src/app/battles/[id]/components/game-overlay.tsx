@@ -17,9 +17,9 @@ import type {
 } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
+import { formatName } from "@/utils/format-name";
 
 import { GameTie } from "./game-tie";
-import { formatName } from "@/utils/format-name";
 
 interface GameOverlayProps {
   battle: ICaseBattle;
@@ -56,7 +56,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
     exit={{ opacity: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" }}
   >
-    <div className="flex flex-col items-center justify-center gap-3 size-full text-foreground">
+    <div className="flex size-full flex-col items-center justify-center gap-3 text-foreground">
       {children}
     </div>
   </motion.div>
@@ -167,7 +167,16 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
 
   return (
     <AnimatePresence>
-      {battle.state === "PLAYING" &&
+      {battle.eosBlockId !== null && !battle.publicSeed && (
+        <OverlayContainer>
+          <Loader />
+          <span className="mt-4">Awaiting EOS block</span>
+          <span className="font-bold text-yellow-2">{battle.eosBlockId}</span>
+        </OverlayContainer>
+      )}
+
+      {!battle.spin &&
+        battle.state === "PLAYING" &&
         battle.eosBlockId &&
         battle.publicSeed &&
         battle.activeRound &&
@@ -193,7 +202,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         )}
       {/* Ended */}
       {battle?.state === "FINISHED" && (
-        <OverlayContainer className="gap-3 size-full">
+        <OverlayContainer className="size-full gap-3">
           <span className="text-xs font-semibold text-yellow-2">WINNERS</span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Winners users={battle.users} winners={battle.winners} />
@@ -206,22 +215,20 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Icons.Cases />
             Recreate Battle
           </Button>
-          <div className="absolute rounded-full opacity-25 -z-10 size-56 bg-green-1 blur-3xl"></div>
+          <div className="absolute -z-10 size-56 rounded-full bg-green-1 opacity-25 blur-3xl"></div>
         </OverlayContainer>
       )}
       {/* Battle tie */}
-      {
-        battle.isTie && battle?.state !== "FINISHED" && (
-          <OverlayContainer className="size-full" key={battle.id + "game-tie"}>
-            <GameTie
-              users={battle.users}
-              winners={battle.winners.winningTeamUsers}
-              seed={battle.serverSeed + battle.eosBlockId}
-              mode={battle.playerMode}
-            />
-          </OverlayContainer>
-        )
-      }
+      {battle.isTie && battle?.state !== "FINISHED" && (
+        <OverlayContainer className="size-full" key={battle.id + "game-tie"}>
+          <GameTie
+            users={battle.users}
+            winners={battle.winners.winningTeamUsers}
+            seed={battle.serverSeed + battle.eosBlockId}
+            mode={battle.playerMode}
+          />
+        </OverlayContainer>
+      )}
     </AnimatePresence>
   );
 

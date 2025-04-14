@@ -214,31 +214,32 @@ const CaseSelector = () => {
                 </Select>
               </div>
 
-              <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="sort-order">Sort Order</Label>
-                <Select
-                  onValueChange={(value) =>
-                    updateFilter("sortOrder", parseInt(value))
-                  }
-                  value={filters.sortOrder.toString()}
-                >
-                  <SelectTrigger
-                    variant="dark"
-                    size="sm"
-                    className="h-10 shadow-none"
-                  >
-                    <SelectValue placeholder="Sort Order" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {SORT_OPTIONS.map((option, index) => (
-                      <SelectItem key={option} value={index.toString()}>
-                        {option}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+            <div className="flex w-1/2 flex-col gap-2">
+              <Label htmlFor="sort-order">Sort Order</Label>
+              <Select
+                onValueChange={(value) =>
+                  updateFilter("sortOrder", parseInt(value))
+                }
+                value={filters.sortOrder.toString()}
+              >
+                <SelectTrigger variant="dark" size="sm">
+                  <SelectValue placeholder="Sort Order" />
+                </SelectTrigger>
+                <SelectContent>
+                  {SORT_OPTIONS.map((option, index) => (
+                    <SelectItem key={option} value={index.toString()}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
+          </div>
+          <div className="flex w-full gap-3">
+            <CaseTagSelector
+              selectedTag={filters.tagFilter}
+              setSelectedTag={(tag) => updateFilter("tagFilter", tag)}
+            />
           </div>
         </div>
 

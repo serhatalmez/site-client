@@ -17,22 +17,13 @@ const SelectValue = SelectPrimitive.Value;
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
-    variant?: "default" | "secondary" | "dark";
     icon?: React.ReactNode;
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;
   }
 >(
   (
-    {
-      className,
-      children,
-      variant = "default",
-      icon,
-      size = "md",
-      wrapperClassName,
-      ...props
-    },
+    { className, children, icon, size = "md", wrapperClassName, ...props },
     ref,
   ) => (
     <SelectPrimitive.Trigger
@@ -42,7 +33,7 @@ const SelectTrigger = React.forwardRef<
       className={cn(wrapperClassName)}
     >
       <Button
-        variant={variant}
+        variant={"secondary"}
         size={size}
         className={cn(!size.includes("icon") && "w-full", className)}
       >
@@ -147,7 +138,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full select-none items-center text-foreground py-2 pl-8 pr-2 text-sm outline-none cursor-pointer focus:bg-gold-main focus:shadow-gold rounded focus:text-black data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full select-none items-center text-foreground py-2 pl-8 pr-2 text-sm outline-none cursor-pointer focus:bg-yellow-2 focus:shadow-gold rounded focus:text-black data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}

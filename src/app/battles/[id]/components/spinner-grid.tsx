@@ -1,5 +1,5 @@
+import { useRouter } from "next/navigation";
 import React from "react";
-import { twMerge } from "tailwind-merge";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
@@ -9,6 +9,7 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 
 import { GameOverlay } from "./game-overlay";
 
@@ -23,6 +24,8 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   users,
   drops,
 }) => {
+  const router = useRouter();
+
   const isEnded = battle.state === "FINISHED";
 
   const getSpinnerClass = (): string => {
@@ -36,7 +39,7 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
 
     const slotClass = slotClasses[BattleSlots[versus]];
 
-    return twMerge(baseClass, slotClass, isEnded && "pointer-events-none z-10");
+    return cn(baseClass, slotClass, isEnded && "pointer-events-none z-10");
   };
 
   return (

@@ -39,7 +39,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       {/* <div
         className={twMerge(
           "absolute size-32 rounded-full blur-2xl max-md:size-18",
-          user.displayName ? "bg-green-500/30" : "bg-gold-main/30",
+          user.displayName ? "bg-green-500/30" : "bg-yellow-2/30",
         )}
       /> */}
 

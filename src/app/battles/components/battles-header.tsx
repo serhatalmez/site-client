@@ -99,12 +99,13 @@ const BattlesHeader = ({
             value={currentSort}
             onValueChange={(value) => setCurrentSort(value as SortOption)}
           >
-            <SelectTrigger size="sm" variant="secondary" className="text-white">
-              <div className="flex min-w-24 items-start gap-2">
-                <SortIcon className="size-4 text-gold-main" />
-                {SORT_OPTIONS[currentSort]?.name || "Lowest Price"}
-              </div>
-            </SelectTrigger>
+            <SelectTrigger
+              size="sm-icon"
+              wrapperClassName="max-md:hidden"
+              variant="secondary"
+              icon={<SortIcon className="size-5" />}
+            />
+
             <SelectContent>
               {Object.entries(SORT_OPTIONS).map(([key, { name }]) => (
                 <SelectItem key={key} value={key}>

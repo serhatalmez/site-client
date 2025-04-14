@@ -73,7 +73,7 @@ const SkinCard = ({
             }}
           ></span>
         </div>
-        <div className="mr-3 flex items-center font-bold text-gold-main">
+        <div className="mr-3 flex items-center font-bold text-yellow-2">
           <Image
             src="/assets/img/app/chips.svg"
             alt="Chips"
@@ -96,7 +96,7 @@ const SkinCard = ({
       onClick={() => addToCart(skin)}
     >
       <div className="relative mb-[5px] w-full text-center">
-        <h3 className="m-0 text-base text-gold-main">
+        <h3 className="m-0 text-base text-yellow-2">
           {weaponName.startsWith("Sticker")
             ? weaponName.replace("Sticker | ", "")
             : weaponName}
@@ -149,7 +149,7 @@ const SkinCard = ({
 
       <div className="flex w-full items-end justify-end">
         <FaEye
-          className="z-50 cursor-pointer text-right text-white/50 transition-colors hover:text-gold-main"
+          className="z-50 cursor-pointer text-right text-white/50 transition-colors hover:text-yellow-2"
           onClick={(e) => {
             e.stopPropagation();
             window.open(skin.link, "_blank");
@@ -164,7 +164,7 @@ const SkinCard = ({
           </div>
         )}
 
-        <div className="flex flex-1 items-center justify-end font-bold text-gold-main">
+        <div className="flex flex-1 items-center justify-end font-bold text-yellow-2">
           <Image
             src="/assets/img/app/chips.svg"
             alt="Chips"

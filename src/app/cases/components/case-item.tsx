@@ -102,7 +102,7 @@ const CaseItem: React.FC<CaseItemProps> = React.memo(
             >
               {(item.odds * 100).toFixed(2)}%
             </span>
-            <div className="mb-1 flex items-center text-gold-main">
+            <div className="mb-1 flex items-center text-yellow-2">
               <Icons.Coin
                 className={`mr-0.5 ${
                   scaleFactor === 1

@@ -34,7 +34,7 @@ const Loader = () => {
           ease: "linear",
         }}
       >
-        <Loader2 className="size-12 text-gold-main" />
+        <Loader2 className="size-12 text-yellow-2" />
       </motion.div>
     </motion.div>
   );

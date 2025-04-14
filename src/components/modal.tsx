@@ -62,7 +62,7 @@ const ModalHeader = memo(
 
       {!disableXButton && (
         <div
-          className="cursor-pointer text-foreground transition-colors hover:text-gold-main"
+          className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
           onClick={() => {
             if (!onClickOutsideFunction) {
               onClose();

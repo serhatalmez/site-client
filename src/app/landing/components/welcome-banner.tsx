@@ -30,7 +30,7 @@ const WelcomeBanner = () => {
             className="rounded-lg border border-white/20"
           />
           <div className="flex flex-col gap-1">
-            <span className="text-sm text-gold-main">Welcome back,</span>
+            <span className="text-sm text-yellow-2">Welcome back,</span>
             <div className="flex items-center gap-2 text-balance font-bold text-white">
               <span>{me.displayName}</span>
               <LevelArea
@@ -50,9 +50,7 @@ const WelcomeBanner = () => {
       <div className="flex w-full items-center gap-3 max-md:justify-between">
         <div className="flex flex-col gap-1">
           <span className="font-bold text-white">Sign Up / Login</span>
-          <span className="text-sm text-gold-main">
-            & start farming rewards
-          </span>
+          <span className="text-sm text-yellow-2">& start farming rewards</span>
         </div>
         <Button size="md" onClick={() => ssoModal.openModal()}>
           Login
@@ -81,7 +79,7 @@ const WelcomeBanner = () => {
       {/* Content */}
       <div className="z-20 grid h-32 w-full grid-cols-4 items-center px-8 max-md:h-auto max-md:grid-cols-1 max-md:gap-4 max-md:p-4 ">
         {/* User */}
-        <div className="relative flex h-full items-center gap-4">
+        <div className="relative flex h-full items-center gap-4 pb-2 sm:pb-0">
           {renderUserSection()}
         </div>
         {/* Level */}
@@ -102,7 +100,7 @@ const WelcomeBanner = () => {
             />
             <div className="flex h-2 w-full place-self-center rounded-full bg-gray-dark-1">
               <div
-                className="h-full rounded-full bg-gold-main shadow-gold-glow"
+                className="h-full rounded-full bg-yellow-2 shadow-gold-glow"
                 style={{ width: xpProgress }}
               ></div>
             </div>
@@ -118,7 +116,7 @@ const WelcomeBanner = () => {
           <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:place-self-center">
             <span>{me ? me.currentLevel.Tier : "centurion"}</span>
             <span className="font-semibold text-white/30">
-              <span className="text-gold-main">{currentXP}</span> /{" "}
+              <span className="text-yellow-2">{currentXP}</span> /{" "}
               <span className="text-white">{nextXP} XP</span>
             </span>
             <span>{me ? me.nextTier.Tier : "senator"}</span>
@@ -126,7 +124,7 @@ const WelcomeBanner = () => {
         </div>
 
         {/* Rewards */}
-        <div className="relative flex size-full items-center justify-end">
+        <div className="relative flex size-full items-center justify-end pt-2 sm:pt-0">
           <Image
             src="https://cdn.csgold.bet/assets/v2/landing/agent-ct.webp"
             alt=""
@@ -139,7 +137,7 @@ const WelcomeBanner = () => {
             }}
           />
           <Button
-            variant="deposit"
+            variant="green"
             className="min-md:max-w-32 flex items-center justify-center truncate max-md:w-full"
             size="sm"
             onClick={() => router.push("/rewards")}

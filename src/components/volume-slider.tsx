@@ -1,13 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { twMerge } from "tailwind-merge";
-import { useShallow } from "zustand/react/shallow";
+import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
+import { soundManager } from "@/features/sound/sound-manager";
+import { cn } from "@/lib/utils";
 
 const VolumeSlider = ({
   className,
@@ -21,18 +20,28 @@ const VolumeSlider = ({
   left?: boolean;
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
+  const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
 
-  const { volume, setVolume } = useAppStore(
-    useShallow((state) => ({
-      volume: state.volume,
-      setVolume: state.setVolume,
-    })),
-  );
+  useEffect(() => {
+    const updateVolume = () => setVolume(soundManager.getGlobalVolume());
+
+    window.addEventListener("volumeChange", updateVolume);
+
+    return () => window.removeEventListener("volumeChange", updateVolume);
+  }, []);
+
+  const handleVolumeChange = (value: number[]) => {
+    const newVolume = value[0] / 100;
+    setVolume(newVolume);
+    soundManager.setGlobalVolume(newVolume);
+
+    window.dispatchEvent(new Event("volumeChange"));
+  };
 
   return (
     <>
       <div
-        className={twMerge(
+        className={cn(
           "absolute left-0 top-0 flex w-1/6 flex-col gap-3",
           className,
         )}
@@ -46,15 +55,15 @@ const VolumeSlider = ({
         </Button>
         {volumeSliderOpen && (
           <div
-            className={twMerge(
+            className={cn(
               "absolute top-12 z-20 flex !w-48 items-center gap-3 p-3 bg-gray-secondary rounded shadow-gray",
               sliderClassName,
               left ? "right-0" : "left-0",
             )}
           >
             <div
-              className="cursor-pointer text-foreground transition-colors hover:text-gold-main"
-              onClick={() => (volume === 0 ? setVolume(0.5) : setVolume(0))}
+              className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
+              onClick={() => handleVolumeChange([volume === 0 ? 50 : 0])}
             >
               {(volume === 0 && <Icons.Mute className="text-foreground" />) || (
                 <Icons.Volume />
@@ -64,8 +73,8 @@ const VolumeSlider = ({
               value={[volume * 100]}
               max={100}
               min={0}
-              step={1}
-              onValueChange={(value) => setVolume(value[0] / 100)}
+              step={5}
+              onValueChange={handleVolumeChange}
             />
           </div>
         )}
