@@ -16,7 +16,7 @@ const NotificationDropDown = ({
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && notifications.length > 0) {
-          setPage((prev) => prev + 1); // loadMore();
+          setPage((prev) => prev + 1);
         }
       },
       {
@@ -33,7 +33,7 @@ const NotificationDropDown = ({
     return () => {
       if (observerRef.current) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        observer.unobserve(observerRef.current); // Cleanup observer
+        observer.unobserve(observerRef.current);
       }
     };
   }, [notifications]);

@@ -19,8 +19,6 @@ export default function NotificationContainer() {
   const fetchNotifications = async (pageNum: number) => {
     if (!hasMoreNotifications) return;
 
-    // setIsLoading(true);
-
     const { success, data } = await getPaginatedNotifications(pageNum);
 
     if (success) {
@@ -36,8 +34,6 @@ export default function NotificationContainer() {
         }
       }
     }
-
-    // setIsLoading(false);
   };
 
   useEffect(() => {
