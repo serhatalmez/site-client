@@ -20,16 +20,15 @@ const BigWin = () => {
     >
       <div className="flex size-full flex-col gap-4 px-4 py-5">
         <div className="flex flex-col items-center justify-center gap-2">
-          <div className="text-xl font-semibold text-gold-main">Big Win💰</div>
+          <div className="text-xl font-semibold text-yellow-2">Big Win💰</div>
           <div className="text-center">
             Remember, playing smart means knowing when to take your profits.
-            Ready to <span className="text-gold-main">cash out?</span>
+            Ready to <span className="text-yellow-2">cash out?</span>
           </div>
         </div>
         <div className="flex items-center justify-center gap-4">
           <Button
             size="md"
-            variant="sprite"
             onClick={() => {
               bigWinModal.closeModal();
               cashierModal.openModal({ type: "WITHDRAW" });

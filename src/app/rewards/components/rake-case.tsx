@@ -47,13 +47,13 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
 
           <div className="inline-flex flex-col gap-2 rounded  bg-dark-secondary p-4 shadow-dark-secondary-box">
             <div className="flex items-center gap-2">
-              <Icons.Logo className="size-4 text-gold-main" />
+              <Icons.Logo className="size-4 text-yellow-2" />
               <p className="text-sm text-white">
                 This case is openable for free every 1 day
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Icons.Logo className="size-4 text-gold-main" />
+              <Icons.Logo className="size-4 text-yellow-2" />
               <p className="text-sm text-white">
                 The more you play, the higher the value of the case
               </p>
@@ -63,12 +63,12 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
           <div className="flex justify-start gap-2">
             <p className="flex items-center gap-2 rounded bg-dark-secondary p-3 px-6 text-sm text-foreground shadow-dark-secondary-box">
               Next Claim Value | <Icons.Coin className="size-4" />
-              <span className="text-gold-main">{value}</span>
+              <span className="text-yellow-2">{value}</span>
             </p>
           </div>
         </div>
         <div className="relative mt-6 lg:ml-6 lg:mt-0">
-          <div className="absolute left-1/2 top-1/2 h-48 w-96 -translate-x-1/2 -translate-y-1/2 bg-gold-main/20 blur-3xl" />
+          <div className="absolute left-1/2 top-1/2 h-48 w-96 -translate-x-1/2 -translate-y-1/2 bg-yellow-2/20 blur-3xl" />
 
           <div className="absolute left-1/2 top-1/2 h-32 w-64 -translate-x-1/2 -translate-y-1/2 bg-white/10 blur-2xl" />
 

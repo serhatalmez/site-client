@@ -12,26 +12,54 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
 import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { useAppStore } from "@/features/app/store";
 import type { EPlinkoMode } from "@/features/plinko/constants";
 import { multipliers } from "@/features/plinko/constants";
+import { placeBet as placePlinkoBet } from "@/features/plinko/domain";
+import type { IBetResponse } from "@/features/plinko/types";
+import { GameType } from "@/features/site/types";
+import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
-const Bets = ({ placeBet }: { placeBet: () => void }) => {
-  const {
-    betAmount,
-    setBetAmount,
-    rows,
-    setRows,
-    mode,
-    setMode,
-    setSocialBalls,
-    socialBalls,
-  } = usePlinkoContext();
+const Bets = ({
+  rows,
+  setRows,
+  mode,
+  setMode,
+  setSocialBalls,
+  socialBalls,
+  setBet,
+}: {
+  rows: RowCount;
+  setRows: React.Dispatch<React.SetStateAction<RowCount>>;
+  mode: EPlinkoMode;
+  setMode: (mode: EPlinkoMode) => void;
+  setSocialBalls: React.Dispatch<React.SetStateAction<boolean>>;
+  socialBalls: boolean;
+  setBet: React.Dispatch<React.SetStateAction<IBetResponse | null>>;
+}) => {
+  const { serverInfo, houseEdge } = useAppStore();
 
-  const { serverInfo } = useAppStore();
+  const [betAmount, setBetAmount] = React.useState(0);
+
+  const placeBet = async () => {
+    const response = await placePlinkoBet(betAmount, rows, mode);
+
+    trackBet(
+      response.data.transactionId,
+      houseEdge.PLINKO,
+      GameType.PLINKO,
+      betAmount,
+    );
+
+    if (response.success) {
+      setBet(response.data);
+      return response.data;
+    }
+
+    return {} as IBetResponse;
+  };
 
   return (
     <div className="flex min-h-full flex-col gap-3 rounded bg-dark-secondary p-4 lg:w-1/3">
@@ -76,7 +104,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={mode}
           >
-            <SelectTrigger variant="secondary" size="sm">
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Difficulty" />
             </SelectTrigger>
 
@@ -99,7 +127,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={rows.toString()}
           >
-            <SelectTrigger variant="secondary" size="sm">
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Rows" />
             </SelectTrigger>
             <SelectContent>
@@ -120,7 +148,7 @@ const Bets = ({ placeBet }: { placeBet: () => void }) => {
             }}
             value={socialBalls.toString()}
           >
-            <SelectTrigger variant="secondary" size="sm">
+            <SelectTrigger size="sm">
               <SelectValue placeholder="Social Balls" />
             </SelectTrigger>
             <SelectContent>

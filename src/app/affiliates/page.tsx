@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Affiliates Program - Earn with CSGOLD",
     description:
-      "Join the CSGOLD affiliates program to earn commissions by promoting our gaming platform. Discover how you can benefit!",
+      "Join the CSGOLD affiliates program to earn commissions by promoting our platform. Discover how you can benefit!",
   },
   alternates: {
     canonical: "https://csgold.gg/affiliates",

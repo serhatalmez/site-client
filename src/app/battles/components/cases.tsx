@@ -74,7 +74,7 @@ const Cases = ({
                           />
 
                           {isActive && (
-                            <div className="absolute -bottom-2 h-2 w-full rounded-md bg-gold-main blur-md"></div>
+                            <div className="absolute -bottom-2 h-2 w-full rounded-md bg-yellow-2 blur-md"></div>
                           )}
                         </div>
                       </TooltipTrigger>

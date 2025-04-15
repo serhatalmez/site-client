@@ -64,7 +64,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
               <span key={index} className="pl-1">
                 {textParts.map((textPart, textIndex) =>
                   textPart.toLowerCase() === `@${readerName}`.toLowerCase() ? (
-                    <span key={textIndex} className="text-gold-main">
+                    <span key={textIndex} className="text-yellow-2">
                       {textPart}
                     </span>
                   ) : (

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import React, { createElement, useEffect, useRef } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
-import { useAppStore } from "@/features/app/store";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 const CarousalData = [
   {
@@ -28,9 +27,7 @@ const WelcomeBannerAlternative = () => {
   const [mobileActiveElement, setMobileActiveElement] = React.useState(0);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
-  const { isMobile } = useAppStore(
-    useShallow((state) => ({ isMobile: state.isMobile })),
-  );
+  const { isMobile } = useDeviceSize();
 
   // +1 to the current active element and reset to 0 if it exceeds the length of the array every 5 seconds for mobile
   // and timerWidth (0-100) to show progress of the timer
@@ -102,7 +99,7 @@ const WelcomeBannerAlternative = () => {
                 className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary px-6 py-5"
               >
                 <div className="flex items-center gap-2.5">
-                  <data.icon className="text-gold-main" />
+                  <data.icon className="text-yellow-2" />
                   <div className="font-medium text-white">{data.name}</div>
                 </div>
                 <div className="text-sm font-light text-[#707689]">
@@ -116,7 +113,7 @@ const WelcomeBannerAlternative = () => {
             <div className="flex flex-col justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 {createElement(CarousalData[mobileActiveElement].icon, {
-                  className: "text-gold-main size-4",
+                  className: "text-yellow-2 size-4",
                 })}
                 <div className="font-medium text-white">
                   {CarousalData[mobileActiveElement].name}

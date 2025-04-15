@@ -10,6 +10,7 @@ import React, {
 import { useShallow } from "zustand/react/shallow";
 
 import { SOUND_KEYS } from "@/constants/sounds";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import type {
   IBattleUser,
@@ -77,13 +78,14 @@ const Spinner: React.FC<SpinnerProps> = ({
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
   const lastSoundTimeRef = useRef(0);
 
-  const { me, serverInfo, isMobile } = useAppStore(
+  const { me, serverInfo } = useAppStore(
     useShallow((state) => ({
       me: state.me,
       serverInfo: state.serverInfo,
-      isMobile: state.isMobile,
     })),
   );
+
+  const { isMobile } = useDeviceSize();
 
   const state = battle?.state || "PREPARING";
 

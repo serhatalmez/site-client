@@ -31,7 +31,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
           />
         </div>
         <div className="flex items-center gap-1.5">
-          <Icons.Announcement className="text-sm text-gold-main" />
+          <Icons.Announcement className="text-sm text-yellow-2" />
           <span className="text-sm text-secondary-300">Announcement</span>
         </div>
       </div>
@@ -45,7 +45,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
           useRank
         />
         <span>tipped</span>
-        <span className="flex w-fit items-center gap-0.5 font-medium text-gold-main">
+        <span className="flex w-fit items-center gap-0.5 font-medium text-yellow-2">
           <Icons.Coin />
           {commafy(prize)}
         </span>

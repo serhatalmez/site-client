@@ -33,13 +33,13 @@ export default function OverviewMain({
         <div className="col-span-1 row-span-1 flex w-full flex-col items-center justify-between gap-3 rounded border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1 md:flex-row">
           <div className="flex items-center gap-6">
             <div className="flex items-center justify-center">
-              <Icons.AffiliateBanners className="size-8 text-gold-main" />
+              <Icons.AffiliateBanners className="size-8 text-yellow-2" />
             </div>
             <div className="flex flex-col gap-2">
               <div className="text-sm font-semibold text-white">
                 Affiliate Banners
               </div>
-              <div className="text-sm text-affiliates-tc">
+              <div className="text-sm text-light-3">
                 Reach bigger audiences with customised CSGold graphics
               </div>
             </div>

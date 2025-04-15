@@ -3,10 +3,14 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
 import ItemCard from "@/app/battles/components/item-card";
+import {
+  redeemRakeCaseForUser,
+  redeemRankCaseForUser,
+} from "@/app/rewards/api/rewards-api";
 import { Modal } from "@/components/modal";
-import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import type { ICaseSkin, RakeCase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
+import type { IRedeemRakeCase } from "@/features/reward/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
@@ -37,7 +41,6 @@ const formatRakeItem = (item: RakeCase["items"][0]): ICaseSkin => {
 
 const InspectRewardCard = () => {
   const { closeModal, isOpen, data } = useModal(EModalType.INSPECT_REWARD_CASE);
-  const { redeemRakeCaseForUser, redeemRankCaseForUser } = useRewardContext();
 
   const [drops, setDrops] = useState<ICaseSkin[]>([]);
   const [isRedeeming, setIsRedeeming] = useState(false);
@@ -126,12 +129,17 @@ const InspectRewardCard = () => {
       : await redeemRakeCaseForUser();
 
     if (response?.data) {
-      if (response.data.items) {
+      if (response.data.data.items) {
         setIsRedeeming(true);
-        setDrops([formatWinningItem(response.data.items[0])]);
+        setDrops([formatWinningItem(response.data.data.items[0])]);
       } else {
         setIsRedeeming(true);
-        setDrops([formatWinningItem(response.data.redeemedAmount.skin)]);
+        setDrops([
+          formatWinningItem(
+            (response.data.data as unknown as IRedeemRakeCase).redeemedAmount
+              .skin,
+          ),
+        ]);
       }
     }
 

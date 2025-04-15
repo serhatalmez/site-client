@@ -90,7 +90,7 @@ const CustomAccordionTrigger = React.forwardRef<
     {...props}
   >
     <span className="text-white">{children as React.ReactNode}</span>
-    <ChevronDown className="size-5 text-gold-main transition-transform duration-200 group-data-[state=open]:rotate-180" />
+    <ChevronDown className="size-5 text-yellow-2 transition-transform duration-200 group-data-[state=open]:rotate-180" />
   </AccordionTrigger>
 ));
 

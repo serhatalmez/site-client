@@ -23,8 +23,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       me: null,
       isSiteLoading: true,
       fontFamily: montserrat.style.fontFamily,
-      isTablet: false,
-      isMobile: false,
       isTwoFactorEnabled: false,
       serverInfo: null,
       houseEdge: {
@@ -34,8 +32,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         PLINKO: 0.0,
       },
       tabsState: {
-        chat: true,
-        sidebar: true,
         plinkoHistory: false,
       },
       onlines: {
@@ -49,8 +45,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
       },
-      setTabsState: (tab, tabsState) =>
-        set({ tabsState: { ...get().tabsState, [tab]: tabsState } }),
       setOnlines: ({ chat }: AppStore["onlines"]) => {
         set({ onlines: { chat } });
       },

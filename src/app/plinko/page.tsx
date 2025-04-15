@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Experience the fun of Plinko at CSGOLD. Drop your coins, watch them bounce, and bet for the chance to win skins or crypto. Simple gameplay, big rewards.",
   keywords:
-    "CSGO Plinko, Plinko game, CSGOLD Plinko, coin drop game, skin gambling, crypto gambling, Plinko betting",
+    "CSGO Plinko, Plinko game, CSGOLD Plinko, coin drop game, unbox skins, play crypto, play csgo plinko",
   openGraph: {
     type: "website",
     locale: "en_US",

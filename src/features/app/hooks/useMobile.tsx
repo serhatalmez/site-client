@@ -1,11 +1,36 @@
-"use client";
+import { useEffect, useRef, useState } from "react";
 
-import { useShallow } from "zustand/react/shallow";
+export function useDeviceSize() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
 
-import { useAppStore } from "../store";
+  const prevWidth = useRef(0);
 
-export function useIsTablet() {
-  const isTablet = useAppStore(useShallow((state) => state.isTablet));
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const check = () => {
+        const width = window.innerWidth;
+        if (width !== prevWidth.current) {
+          const mobile = width < 768;
+          const tablet = width >= 768 && width < 1280;
 
-  return isTablet;
+          if (mobile !== isMobile) {
+            setIsMobile(mobile);
+          }
+          if (tablet !== isTablet) {
+            setIsTablet(tablet);
+          }
+
+          prevWidth.current = width;
+        }
+      };
+
+      check(); // Initial check
+
+      window.addEventListener("resize", check);
+      return () => window.removeEventListener("resize", check);
+    }
+  }, [isMobile, isTablet]);
+
+  return { isMobile, isTablet };
 }

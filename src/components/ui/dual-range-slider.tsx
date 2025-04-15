@@ -29,7 +29,7 @@ const DualRangeSlider = React.forwardRef<
       {...props}
     >
       <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full border border-gray-b bg-gray-secondary">
-        <SliderPrimitive.Range className="absolute h-full bg-gold-main" />
+        <SliderPrimitive.Range className="absolute h-full bg-yellow-2" />
       </SliderPrimitive.Track>
       {initialValue.map((value, index) => (
         <React.Fragment key={index}>

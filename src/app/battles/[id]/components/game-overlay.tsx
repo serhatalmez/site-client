@@ -41,7 +41,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         <OverlayContainer>
           <Loader />
           <span className="mt-4">Awaiting EOS block</span>
-          <span className="font-bold text-gold-main">{battle.eosBlockId}</span>
+          <span className="font-bold text-yellow-2">{battle.eosBlockId}</span>
         </OverlayContainer>
       )}
 

@@ -19,7 +19,7 @@ function SignedoutWelcome() {
                 alt="Bloodsport"
                 width={309}
                 height={263}
-                className="pointer-events-none absolute right-[-90px] top-2 z-50 size-52 -rotate-2 sm:size-56 md:h-60 md:w-64 lg:-top-16 lg:right-36 lg:h-72 lg:w-80 lg:-rotate-6"
+                className="pointer-events-none absolute -top-[25px] right-[-90px] z-50 size-52 -rotate-2 sm:-top-[70px] sm:size-56 md:-top-[70px] md:h-[60] md:w-64 lg:-top-16 lg:right-36 lg:h-72 lg:w-80 lg:-rotate-6"
               />
             </div>
           </div>
@@ -30,17 +30,22 @@ function SignedoutWelcome() {
                 alt="Lore"
                 width={265}
                 height={265}
-                className="pointer-events-none absolute -bottom-10 -left-12 z-50 size-28 rotate-180 sm:size-32 md:size-40 lg:-right-20 lg:-top-20 lg:size-48 lg:rotate-6 xl:size-64"
+                className={`pointer-events-none absolute -bottom-10 -left-[40px] z-50 size-28 rotate-180 
+                  sm:size-32 
+                  md:-bottom-[54px] md:-left-[60px] md:size-40 
+                  lg:-bottom-[64px] lg:-left-[80px] lg:size-48
+                  xl:-bottom-[74px] xl:-left-[130px] xl:size-64`}
               />
             </div>
           </div>
           <div className="absolute left-0 top-0 size-full overflow-hidden">
             <div>
               <div
-                className="pointer-events-none absolute -right-20 
-                bottom-12 z-50 size-40 rotate-[-110deg] bg-[url('https://cdn.csgold.bet/assets/v2/affiliates/glock_flipped.svg')] bg-contain 
-                bg-no-repeat sm:size-44 sm:bg-[url('https://cdn.csgold.bet/assets/v2/affiliates/glock.svg')] md:size-52 lg:right-4 lg:top-10 
-                lg:size-64 lg:rotate-6"
+                className="pointer-events-none absolute -right-[60px] 
+                bottom-2 z-50 size-40 rotate-[-110deg] bg-[url('https://cdn.csgold.bet/assets/v2/affiliates/glock_flipped.svg')] bg-contain 
+                bg-no-repeat sm:size-44  md:-bottom-[50px] md:-right-10 md:size-52 
+                lg:right-4 lg:top-10 lg:size-64 
+                lg:rotate-6 lg:bg-[url('https://cdn.csgold.bet/assets/v2/affiliates/glock.svg')]"
               />
             </div>
           </div>
@@ -56,7 +61,7 @@ function SignedoutWelcome() {
           </Button>
         </div>
         <div className="flex w-full flex-col gap-4">
-          <div className="flex items-center gap-2 text-gold-main">
+          <div className="flex items-center gap-2 text-yellow-2">
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <Icons.GetStarted className="size-4" />
             </div>
@@ -66,7 +71,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <Icons.User className="text-gold-main" />
+                  <Icons.User className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   Create Account
@@ -81,7 +86,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <Icons.ShareCode className="text-gold-main" />
+                  <Icons.ShareCode className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   Share Your Code
@@ -96,7 +101,7 @@ function SignedoutWelcome() {
             <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
-                  <Icons.EarnCashout className="text-gold-main" />
+                  <Icons.EarnCashout className="text-yellow-2" />
                 </div>
                 <div className="text-lg font-semibold text-white">
                   Earn & Cashout
@@ -110,7 +115,7 @@ function SignedoutWelcome() {
           </div>
         </div>
         <div className="flex w-full flex-col gap-5">
-          <div className="flex items-center gap-2 text-gold-main">
+          <div className="flex items-center gap-2 text-yellow-2">
             <div className="mt-0.5 flex size-5 items-center justify-center">
               <Icons.AffiliateRewards />
             </div>

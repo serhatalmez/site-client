@@ -41,7 +41,7 @@ function MobileBetListItem({
           </span>
         </div>
         <div className="flex items-center gap-1">
-          <span className="text-sm text-gold-main">
+          <span className="text-sm text-yellow-2">
             <BetAnimatedNumber
               value={calculateColorTotalAmount(color, winningColor, round)}
             />

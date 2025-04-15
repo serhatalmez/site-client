@@ -63,7 +63,7 @@ export function CreateBattleCases() {
           className="relative z-10 flex h-[250px] w-full flex-col items-center justify-center gap-2 rounded bg-dark-secondary shadow-dark-secondary-box"
           onClick={() => openModal("open")}
         >
-          <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-foreground transition-all hover:text-gold-main">
+          <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-foreground transition-all hover:text-yellow-2">
             <PlusSquare className="size-10" />
           </div>
         </div>

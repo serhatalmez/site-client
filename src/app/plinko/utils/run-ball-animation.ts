@@ -27,8 +27,6 @@ const runBallAnimation = async (
   horizontalFriction: number,
   verticalFriction: number,
   engine: Matter.Engine,
-  updateUserHistory: (multiplier: number) => void,
-  updateHistory: (round: IRoundResponse) => void,
   bet?: IBetResponse,
   socialBallRound?: IRoundResponse,
 ) => {
@@ -133,11 +131,7 @@ const runBallAnimation = async (
         if (isBallMine) {
           soundManager.play(SOUND_KEYS.PLINKO_PAYOUT);
 
-          updateUserHistory(bet?.ticket.multiplier as number);
-
           void claimPayout(bet?.bet.id ?? -1);
-        } else {
-          updateHistory(socialBallRound!);
         }
 
         Matter.World.remove(engine.world, ballBody);

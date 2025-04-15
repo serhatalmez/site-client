@@ -182,7 +182,7 @@ const Crypto = () => {
                 key={method.network}
                 className={`flex cursor-pointer items-center gap-2 rounded-full px-6 py-1 transition-all ${
                   selectedMethod?.network === method.network
-                    ? "bg-gold-main text-black"
+                    ? "bg-yellow-2 text-black"
                     : "text-foreground"
                 }`}
                 onClick={() => changeSelectedMethod(method.network)}

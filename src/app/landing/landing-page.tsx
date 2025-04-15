@@ -42,7 +42,7 @@ const annoucementData = [
     icon: <Icons.StarFolder />,
     image: "vip-rewards.webp",
     label: "Exclusive",
-    colors: "bg-gold-main/20 text-gold-main",
+    colors: "bg-yellow-2/20 text-yellow-2",
     link: "/rewards",
   },
   {
@@ -101,6 +101,7 @@ const alternativeGameLinks = [
     tag: "House games",
     color: "#FF7676",
     icon: Icons.Battles,
+    card: <BattlesGamecard />,
   },
   {
     name: "Cases",
@@ -109,6 +110,7 @@ const alternativeGameLinks = [
     tag: "House games",
     color: "#7EAAE5",
     icon: Icons.Cases,
+    card: <CasesGamecard />,
   },
 ];
 
@@ -183,7 +185,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
 
       <div className="flex h-max flex-col gap-3">
         <div className="flex items-center gap-1.5 text-lg font-medium text-white">
-          <Icons.CsgoldVector className="size-5 text-gold-main" />
+          <Icons.CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
         {useAlternative ? (

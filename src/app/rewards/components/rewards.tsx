@@ -15,24 +15,22 @@ import CaseDisplay from "@/app/rewards/components/case-display";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
 import RakebackSection from "@/app/rewards/components/rake-case";
 import { Icons } from "@/constants/icons";
-import { useRewardContext } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 
+import {
+  fetchKeysForUser,
+  fetchRakeCaseForUser,
+  fetchRankcaseForUser,
+  fetchRankCaseId,
+} from "../api/rewards-api";
 import ProgressBar from "./progress-bar";
 import RankLevels from "./rank-levels";
 
 const Rewards = () => {
   const [rakebackOpened, setRakebackOpened] = useState(false);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-
-  const {
-    fetchRakeCaseForUser,
-    fetchRankcaseForUser,
-    fetchKeysForUser,
-    fetchRankCaseId,
-  } = useRewardContext();
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
@@ -188,11 +186,11 @@ const Rewards = () => {
 
           <div className="relative -top-6 flex w-full items-center justify-between p-4 px-6">
             <div className="flex flex-col gap-4">
-              <span className="text-base text-gold-main">
+              <span className="text-base text-yellow-2">
                 Welcome back, {me?.displayName}
               </span>
               <div className="flex items-center gap-3">
-                <Gift className="size-6 text-gold-main" />
+                <Gift className="size-6 text-yellow-2" />
                 <h2 className="text-2xl font-bold text-white">
                   Exclusive Rewards
                 </h2>
@@ -239,9 +237,9 @@ const Rewards = () => {
               </span>
             </span>
             <span>
-              <span className="text-gold-main">{nextTierXp} xp </span>
+              <span className="text-yellow-2">{nextTierXp} xp </span>
               <span className="text-white">missing to </span>
-              <span className="text-gold-main">{nextRank.toUpperCase()} </span>
+              <span className="text-yellow-2">{nextRank.toUpperCase()} </span>
             </span>
           </div>
         </div>

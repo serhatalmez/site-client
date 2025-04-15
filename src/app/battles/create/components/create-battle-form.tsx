@@ -140,7 +140,7 @@ export function CreateBattleForm() {
                 useBattlesStore.setState({ selectedMode: value as EBattleMode })
               }
             >
-              <SelectTrigger variant="secondary" size="sm" className="w-36">
+              <SelectTrigger size="sm" className="w-36">
                 <div className="flex items-center gap-2">
                   <Icon className="size-4" />
                   {BattleModeTexts[selectedMode]}
