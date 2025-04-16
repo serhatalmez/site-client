@@ -160,7 +160,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   const backgroundColor = colorSet.background;
 
   const DetailOverlay = () => (
-    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded p-4 text-xs font-medium text-white">
+    <div className="absolute inset-0 z-40 flex flex-col gap-2 p-4 text-xs font-medium text-white rounded-lg">
       <div className="flex flex-col">
         <span>Price</span>
         <div className="flex items-center gap-1 text-sm">
@@ -190,14 +190,14 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border border-transparent p-4 hover:border-current"
+        className="relative z-10 flex flex-col items-center justify-center w-full h-56 p-4 overflow-hidden border border-transparent rounded-lg cursor-pointer hover:border-current"
         style={{ backgroundColor, color: colorSet.stroke }}
         onClick={handleCardClick}
       >
         {showDetails && <DetailOverlay />}
         <div className={twMerge("w-full", showDetails && "opacity-30 blur-sm")}>
           <span
-            className="absolute right-2 top-2 rounded px-2 py-1 text-xs"
+            className="absolute px-2 py-1 text-xs rounded right-2 top-2"
             style={{
               background: colorSet.oddContainerBackground,
               color: colorSet.oddContainerText,
@@ -206,13 +206,13 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             {(itemData.odds * 100).toFixed(2)}%
           </span>
 
-          <div className="relative z-10 mt-8 flex items-center justify-center">
+          <div className="relative z-10 flex items-center justify-center mt-8">
             <div
               className="absolute size-4 rounded-full opacity-90 blur-[10px]"
               style={{ backgroundColor: mainColor }}
             />
             <div
-              className="absolute size-10 rounded-full opacity-80 blur-xl"
+              className="absolute rounded-full size-10 opacity-80 blur-xl"
               style={{ backgroundColor: mainColor }}
             />
             <Image
@@ -224,9 +224,9 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             />
           </div>
 
-          <div className="mt-4 flex w-full flex-col items-center text-center text-white">
+          <div className="flex flex-col items-center w-full mt-4 text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
-            <span className="mt-1 flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
+            <span className="flex items-center justify-center gap-1 mt-1 text-sm font-bold text-gold-light-1">
               <Icons.Coin className="size-3.5" />
               <AnimatedNumber value={itemData.price} />
             </span>
@@ -258,7 +258,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             style={{ backgroundColor: mainColor }}
           />
           <div
-            className="absolute mb-2 ml-2 size-10 rounded-full opacity-80 blur-xl"
+            className="absolute mb-2 ml-2 rounded-full size-10 opacity-80 blur-xl"
             style={{ backgroundColor: mainColor }}
           />
           <Image
@@ -269,8 +269,8 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             height={itemData.name === "GOLD" ? 200 : 64}
           />
         </div>
-        <div className="flex w-full flex-col text-white">
-          <span className="w-full items-center overflow-hidden truncate">
+        <div className="flex flex-col w-full text-white">
+          <span className="items-center w-full overflow-hidden truncate">
             <ItemName breakLine name={itemData.name} className="text-white" />
           </span>
           <span className="mt-1 flex items-center gap-1.5 text-white">
@@ -280,7 +280,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
         </div>
 
         <span
-          className="absolute right-3 top-3 rounded px-2 py-1 text-xs"
+          className="absolute px-2 py-1 text-xs rounded right-3 top-3"
           style={{
             background: mainColor + "1A",
             color: mainColor,

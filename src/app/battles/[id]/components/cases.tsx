@@ -18,7 +18,8 @@ const Cases = ({
     return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
   }, []);
 
-  const isBattleFinished = battle?.state === "FINISHED";
+  const isBattleFinished =
+    battle?.state === "FINISHED" || battle?.state === "PREPARING";
   if (isBattleFinished) {
     currentRound = flatCases.length - 1;
   }

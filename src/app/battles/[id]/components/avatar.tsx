@@ -1,4 +1,3 @@
-import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
@@ -24,7 +23,7 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
   };
 
   return (
-    <div className="flex size-full items-center gap-4 px-1 text-white ">
+    <div className="flex items-center gap-4 px-1 text-white size-full ">
       <div
         className={twMerge(
           "flex items-center gap-2 relative w-full h-full ",
@@ -32,9 +31,9 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
         )}
       >
         {/* Content wrapper with strict width controls */}
-        <div className="flex h-8 w-full items-center gap-3 max-md:h-32 max-md:flex-col">
+        <div className="flex items-center w-full h-8 gap-3 max-md:h-32 max-md:flex-col">
           {/* Avatar - fixed width */}
-          <div className="flex shrink-0 items-center justify-between rounded bg-gray-main">
+          <div className="flex items-center justify-between rounded-md shrink-0 bg-gray-main">
             {user?.displayName ? (
               <Image
                 src={
@@ -43,18 +42,18 @@ const Avatar: React.FC<AvatarProps> = ({ user, totalWon, seat, reverse }) => {
                     : `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
                 }
                 alt="Avatar"
-                className="size-full max-h-8 min-h-8 min-w-8 max-w-8 rounded"
+                className="rounded size-full max-h-8 min-h-8 min-w-8 max-w-8"
                 width={128}
                 height={128}
               />
             ) : (
-              <div className="relative flex size-10 items-center justify-center overflow-hidden rounded border border-gray-b">
-                <Loader2 className="size-4 animate-spin text-foreground" />
+              <div className="flex items-center justify-center border rounded-md size-10 shrink-0 border-gray-secondary bg-dark-4">
+                <span className="text-base font-semibold text-light-4">?</span>
               </div>
             )}
           </div>
           {/* Calculate space for AnimatedNumber + add buffer */}
-          <div className="flex grow items-center gap-3 max-md:flex-col">
+          <div className="flex items-center gap-3 grow max-md:flex-col">
             {user?.displayName && (
               <div className="shrink-0">
                 <LevelArea

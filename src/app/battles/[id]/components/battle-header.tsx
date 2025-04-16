@@ -59,11 +59,14 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md ">
+    <div className="relative flex flex-col justify-between w-full gap-4 rounded-md">
       <div className="grid w-full grid-cols-3">
-        <div className="left relative z-10 flex items-center max-md:justify-between">
+        <div className="relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">
-            <Button variant="ghost" className="relative font-semibold">
+            <Button
+              variant="ghost"
+              className="relative px-0 font-semibold transition-all duration-300 ease-in-out hover:px-3"
+            >
               <ChevronLeft className="size-5" />
               Back
             </Button>
@@ -127,7 +130,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           <Button
             variant="ghost"
             size="icon"
-            className="relative"
+            className="relative !px-0 duration-300 ease-in-out hover:px-3"
             onClick={() =>
               openModal({
                 id: battle?.id,
@@ -144,13 +147,13 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
       </div>
       <div className="grid w-full grid-cols-3 ">
-        <div className="flex w-max flex-col justify-center gap-3 text-sm">
+        <div className="flex flex-col justify-center gap-3 text-sm w-max">
           <span className="flex items-center gap-2 text-xs text-white/50">
             <Icons.CaseIcon />
             Battle Cost
           </span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <Icons.Coin />
+            <Icons.Coin className="size-[18px]" />
             {battle?.joinCost}
           </div>
         </div>
@@ -168,26 +171,26 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2 text-xs font-normal">
           {battle.isPrivate && (
-            <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
+            <div className="flex h-[26px] items-center justify-center rounded-full bg-red-4 px-2 py-1">
               <Icons.TierLocked className="size-3.5 text-red-1" />
             </div>
           )}
           {battle.mode === EBattleMode.CURSED && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-purple-1/20 p-2 py-1 text-purple-2">
+            <div className="flex h-[26px] items-center justify-center gap-1 rounded-full bg-purple-1/20 px-2 py-1 text-purple-2">
               <Icons.BattleCursed className="size-3.5" />
               Cursed
             </div>
           )}
           {battle.mode === EBattleMode.TERMINAL && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-yellow-4 p-2 py-1 text-gold-main">
+            <div className="flex h-[26px] items-center justify-center gap-1 rounded-full bg-yellow-4 px-2 py-1 text-gold-main">
               <Icons.Warning className="size-3.5" />
               Terminal
             </div>
           )}
           {battle.mode === EBattleMode.JACKPOT && (
-            <div className="flex items-center justify-center gap-1 rounded-full bg-green-4 p-2 py-1 text-green-1">
+            <div className="flex h-[26px] items-center justify-center gap-1 rounded-full bg-green-4 px-2 py-1 text-green-1">
               <Icons.clover className="size-3.5" />
               Jackpot
             </div>
