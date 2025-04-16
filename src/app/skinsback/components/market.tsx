@@ -154,8 +154,8 @@ const Market = () => {
         <div className="flex w-full flex-col">
           <Input
             type="text"
-            variant={"secondary"}
-            className="rounded-md size-full"
+            // variant={"secondary"}
+            // className="rounded-md size-full"
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}

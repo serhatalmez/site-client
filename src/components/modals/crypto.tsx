@@ -224,7 +224,7 @@ const Crypto = () => {
                     value={cryptoAddress?.address}
                     readOnly
                     className="!h-full w-full"
-                    variant="secondary"
+                    // variant="secondary"
                   />
                   <Button
                     size="icon"
