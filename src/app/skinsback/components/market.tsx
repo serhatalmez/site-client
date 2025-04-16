@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -149,11 +150,12 @@ const Market = () => {
         </div>
       )}
 
-      <div className="sticky top-5 z-50 my-2 flex flex-col items-center justify-center gap-4 align-middle md:flex-row">
-        <div className="gradient-border flex w-full flex-col md:w-3/5">
-          <input
+      <div className="sticky top-5 z-50 my-2 flex flex-col items-center justify-between gap-4 w-full md:flex-row">
+        <div className="flex w-full flex-col">
+          <Input
             type="text"
-            className="rounded-md border border-white/50 bg-dark-secondary px-3 py-2 text-white/50 focus:outline-none"
+            variant={"secondary"}
+            className="rounded-md size-full"
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
@@ -161,50 +163,52 @@ const Market = () => {
           />
         </div>
 
-        <Select
-          onValueChange={(value) => handlePriceRange(value)}
-          defaultValue={priceRange.toString()}
-          value={priceRange.toString()}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Sort Order" />
-          </SelectTrigger>
-          <SelectContent className="z-[100]">
-            {[
-              "All",
-              "500.00+",
-              "250.00 - 500.00",
-              "100.00 - 250.00",
-              "25.00 - 100.00",
-              "10.00 - 25.00",
-              "5.00 - 10.00",
-              "0.00 - 5.00",
-            ].map((row) => (
-              <SelectItem key={row} value={row.toString()}>
-                {row}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="flex items-center gap-1.5">
+          <Select
+            onValueChange={(value) => handlePriceRange(value)}
+            defaultValue={priceRange.toString()}
+            value={priceRange.toString()}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Sort Order" />
+            </SelectTrigger>
+            <SelectContent className="z-[100]">
+              {[
+                "All",
+                "500.00+",
+                "250.00 - 500.00",
+                "100.00 - 250.00",
+                "25.00 - 100.00",
+                "10.00 - 25.00",
+                "5.00 - 10.00",
+                "0.00 - 5.00",
+              ].map((row) => (
+                <SelectItem key={row} value={row.toString()}>
+                  {row}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-        <Select
-          onValueChange={(value) =>
-            setSort(value === "Descending" ? "desc" : "asc")
-          }
-          defaultValue={sort === "desc" ? "Descending" : "Ascending"}
-          value={sort === "desc" ? "Descending" : "Ascending"}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Sort Order" />
-          </SelectTrigger>
-          <SelectContent className="z-[100]">
-            {["Ascending", "Descending"].map((row) => (
-              <SelectItem key={row} value={row.toString()}>
-                {row}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          <Select
+            onValueChange={(value) =>
+              setSort(value === "Descending" ? "desc" : "asc")
+            }
+            defaultValue={sort === "desc" ? "Descending" : "Ascending"}
+            value={sort === "desc" ? "Descending" : "Ascending"}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Sort Order" />
+            </SelectTrigger>
+            <SelectContent className="z-[100]">
+              {["Ascending", "Descending"].map((row) => (
+                <SelectItem key={row} value={row.toString()}>
+                  {row}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {skins.length > 0 ? (

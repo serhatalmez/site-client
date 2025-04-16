@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { Input } from "@headlessui/react";
 import { InfoIcon, Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import { useMemo } from "react";
@@ -138,10 +139,10 @@ const CreationCase = ({
             >
               <Minus />
             </Button>
-            <input
+            <Input
               type="number"
-              value={amount}
               className="w-12 text-center text-white"
+              value={amount}
               onChange={(e) => {
                 const newAmount = parseInt(e.target.value, 10);
 

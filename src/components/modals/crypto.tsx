@@ -288,7 +288,7 @@ const Crypto = () => {
                   <div className="text-xl">
                     <Icons.Coin />
                   </div>
-                  <input
+                  <Input
                     value={coinAmount}
                     onChange={onCoinAmountChange}
                     type="number"
