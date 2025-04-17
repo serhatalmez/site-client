@@ -87,7 +87,7 @@ const Rewards = () => {
       setCurrentRank(me.currentLevel.Tier.toLowerCase());
       setNextRank(me.nextTier.Tier.toLowerCase());
       setProgressRank(parseFloat(((me.xp / me.nextTier.XP) * 100).toFixed(2)));
-      setNextTierXp(me.nextTier.XP - me.xp);
+      setNextTierXp(parseFloat((me.nextTier.XP - me.xp).toFixed(2)));
       rankInitialized.current = true;
       setCheckReload(false);
     }
