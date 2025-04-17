@@ -2,7 +2,7 @@
 
 import { Gift } from "lucide-react";
 import Image from "next/image";
-import router from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 
 const WelcomeBanner = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const router = useRouter();
 
   const ssoModal = useModal(EModalType.SSO_MODAL);
 
