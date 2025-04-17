@@ -85,7 +85,7 @@ export function AppSidebar() {
     })),
   );
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [isMobileMode, setIsMobileMode] = useState(false);
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
@@ -135,6 +135,7 @@ export function AppSidebar() {
     if (me) {
       fetchTicketInfo.mutate();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me]);
 
   const [count, setCount] = useState(0);
@@ -174,6 +175,7 @@ export function AppSidebar() {
       setCrispOpen(true);
       setCount(0);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crispOpen]);
 
   function toggleSidebar() {
@@ -185,12 +187,6 @@ export function AppSidebar() {
       return newState;
     });
   }
-
-  useEffect(() => {
-    if (sessionStorage.getItem("navbarOpen") === null) {
-      sessionStorage.setItem("navbarOpen", "false");
-    }
-  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -207,6 +203,7 @@ export function AppSidebar() {
         window.toggleAppNavbarState = null;
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const { isMobile, isTablet } = useDeviceSize();
@@ -224,14 +221,14 @@ export function AppSidebar() {
 
     handleResize();
 
-    // window.addEventListener("resize", handleResize);
-    // return () => window.removeEventListener("resize", handleResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMobile, isTablet]);
 
   useEffect(() => {
     const savedState = sessionStorage.getItem("navbarOpen");
     if (savedState === null) {
       setOpen(!isMobileMode);
+      setOpen(true);
     }
   }, [isMobileMode]);
   useEffect(() => {

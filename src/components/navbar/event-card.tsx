@@ -41,10 +41,10 @@ const EventCard = (eventData: EventCardProps) => {
   return (
     <div
       className={cn(
-        `flex overflow-hidden rounded-md hover:brightness-[1.22] min-w-[225px] w-full h-[192px] p-[1px]`,
+        `flex overflow-hidden rounded-md hover:brightness-[1.2] min-w-[225px] w-full h-[192px] p-[1px]`,
       )}
       style={{
-        background: `linear-gradient(to top, ${color}, ${color} 60%, ${color}00 100%)`,
+        background: `linear-gradient(to top, ${color}00, ${color}00 60%, ${color}00 100%)`,
         transition: "all 0.16s ease",
       }}
       onMouseEnter={(e) => {
@@ -95,8 +95,8 @@ const EventCard = (eventData: EventCardProps) => {
             style={{
               backgroundColor: color,
               color: fontColor || "inherit",
-              borderTop: "2px solid rgba(255, 255, 255, 0.1)",
-              borderRight: "1px solid rgba(255, 255, 255, 0.1)",
+              borderTop: "2px solid rgba(255, 255, 255, 0.12)",
+              borderRight: "1px solid rgba(255, 255, 255, 0.12)",
               borderBottom: "2px solid rgba(255, 255, 255, 0)",
               borderLeft: "1px solid rgba(255, 255, 255, 0)",
             }}
@@ -113,12 +113,12 @@ const EventCard = (eventData: EventCardProps) => {
           }}
         />
 
-        <div className="absolute -bottom-[50px] -right-[30px] scale-[.55]">
-          <img
+        <div className="absolute bottom-[-50px] right-[-30px] scale-[.55]">
+          <Image
             src={icon}
             alt={title}
             width={130}
-            height={0}
+            height={130}
             className="object-cover"
           />
         </div>
