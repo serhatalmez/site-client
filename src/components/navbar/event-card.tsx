@@ -43,7 +43,7 @@ const EventCard = (eventData: EventCardProps) => {
   return (
     <div
       className={cn(
-        `flex overflow-hidden rounded-md hover:brightness-[1.2] min-w-[225px] w-full h-[192px] p-[1px]`,
+        `flex overflow-hidden rounded-md hover:brightness-[1.2] min-w-[226px] w-full h-[192px] p-[1px]`, // this has to be rounded-md for border effect to work
       )}
       style={{
         background: `linear-gradient(to top, ${color}00, ${color}00 60%, ${color}00 100%)`,

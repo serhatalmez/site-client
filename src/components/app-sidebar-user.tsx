@@ -21,7 +21,7 @@ const AppSidebarUser = () => {
   );
 
   return (
-    <div className="flex w-full flex-col gap-3 p-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+    <div className="flex w-full flex-col gap-6 px-4 pb-6 pt-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
       {me && (
         <div
           className="flex w-full cursor-pointer items-center gap-3"

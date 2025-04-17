@@ -250,7 +250,7 @@ export function AppSidebar() {
       >
         <SidebarHeader
           className={cn(
-            "flex h-[60px] flex-row items-center justify-between gap-3 border-b border-gray-secondary px-4 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
+            "flex h-[60px] flex-row items-center justify-between gap-4 mt-2 px-6 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
           )}
         >
           <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
@@ -262,7 +262,7 @@ export function AppSidebar() {
             <div className="relative flex w-full flex-nowrap gap-0.5 overflow-hidden rounded p-0 pb-0.5">
               <Button
                 className={cn(
-                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-sm !shadow-none`,
+                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-2 !shadow-none`,
                   activeView === "games" ? "" : "bg-dark-1",
                 )}
                 variant={activeView === "games" ? "default" : "ghost"}
@@ -272,7 +272,7 @@ export function AppSidebar() {
               </Button>
               <Button
                 className={cn(
-                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-sm !shadow-none`,
+                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-2 !shadow-none`,
                   activeView === "events" ? "" : "bg-dark-1",
                 )}
                 variant={activeView === "events" ? "default" : "ghost"}
@@ -285,12 +285,12 @@ export function AppSidebar() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup className="hide-scrollbar mt-2 overflow-y-auto overflow-x-hidden">
-            <div className="mb-3">
+            <div className="w-full">
               <AppSidebarUser />
             </div>
             {activeView === "games" && (
               <>
-                <SidebarMenu className="gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+                <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {items.map((item) =>
                     item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
@@ -321,7 +321,7 @@ export function AppSidebar() {
               <div className="-group-data-[state=expanded]:hidden block">
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col items-center justify-center gap-3 px-4">
                       <EventCard
                         title="Weekly Leaderboard"
                         description="Bet and win to climb the leaderboard"
@@ -347,8 +347,8 @@ export function AppSidebar() {
             )}
 
             <>
-              <SidebarSeparator className="my-3" />
-              <SidebarMenu className="gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+              <SidebarSeparator className="m-4" />
+              <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                 {divided_items.map((item) => (
                   <SidebarMenuItem
                     key={item.title}
