@@ -284,17 +284,12 @@ export function AppSidebar() {
           </div>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarGroup className="mt-2">
+          <SidebarGroup className="hide-scrollbar mt-2 overflow-y-auto overflow-x-hidden">
+            <div className="mb-3">
+              <AppSidebarUser />
+            </div>
             {activeView === "games" && (
               <>
-                {me && (
-                  <>
-                    <SidebarMenu className="mb-3">
-                      <AppSidebarUser />
-                    </SidebarMenu>
-                  </>
-                )}
-
                 <SidebarMenu className="gap-1 px-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {items.map((item) =>
                     item.isGambling && activeURL === "/play" ? null : (

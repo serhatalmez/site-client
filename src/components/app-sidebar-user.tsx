@@ -20,43 +20,42 @@ const AppSidebarUser = () => {
     }),
   );
 
-  if (!me) return null;
-
   return (
     <div className="flex w-full flex-col gap-3 p-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-      <div
-        className="flex w-full cursor-pointer items-center gap-3"
-        onClick={() => router.push("/profile")}
-      >
-        <Image
-          src={me?.avatar}
-          alt="avatar"
-          width={48}
-          height={48}
-          className="size-10 rounded transition-all duration-300 group-data-[collapsible=icon]:size-10"
-        />
-        <div className="flex size-full flex-col justify-between">
-          <div className="flex items-center gap-2">
-            <p className="max-w-[100px] truncate text-sm font-medium leading-5">
-              {me?.displayName}
-            </p>
-            <LevelArea
-              level={XpToLevel(me.xp)}
-              rank={me.currentLevel?.Tier}
-              role={me.role}
-              size="sm"
-              useRank
-            />
-          </div>
-          <div className="mb-0.5 h-2 w-full rounded-full bg-gray-secondary">
-            <div
-              className="h-full rounded-full bg-yellow-2"
-              style={{ width: `${me.levelProgress}%` }}
-            />
+      {me && (
+        <div
+          className="flex w-full cursor-pointer items-center gap-3"
+          onClick={() => router.push("/profile")}
+        >
+          <Image
+            src={me?.avatar}
+            alt="avatar"
+            width={48}
+            height={48}
+            className="size-10 rounded transition-all duration-300 group-data-[collapsible=icon]:size-10"
+          />
+          <div className="flex size-full flex-col justify-between">
+            <div className="flex items-center gap-2">
+              <p className="max-w-[100px] truncate text-sm font-medium leading-5">
+                {me?.displayName}
+              </p>
+              <LevelArea
+                level={XpToLevel(me.xp)}
+                rank={me.currentLevel?.Tier}
+                role={me.role}
+                size="sm"
+                useRank
+              />
+            </div>
+            <div className="mb-0.5 h-2 w-full rounded-full bg-gray-secondary">
+              <div
+                className="h-full rounded-full bg-yellow-2"
+                style={{ width: `${me.levelProgress}%` }}
+              />
+            </div>
           </div>
         </div>
-      </div>
-
+      )}
       <Button
         variant="secondary"
         className="w-full truncate text-green-2"
