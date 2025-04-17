@@ -1,11 +1,11 @@
 "use client";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useModalContext } from "@/contexts/ModalContext";
+import { useModalStore } from "@/features/modal/store";
 import type { EModalType } from "@/features/modal/types";
 
 const useModal = (modal: EModalType) => {
-  const { open, close, datas, modals } = useModalContext();
+  const { open, close, datas, modals } = useModalStore((state) => state);
 
   const openModal = (data?: any) => {
     open(modal, data);

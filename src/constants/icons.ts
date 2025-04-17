@@ -24,7 +24,6 @@ import chatToggle from "../assets/icons/chat-toggle.svg";
 import check from "../assets/icons/check.svg";
 import chevron from "../assets/icons/chevron.svg";
 import clock from "../assets/icons/clock.svg";
-import clock_stopwatch from "../assets/icons/clock_stopwatch.svg";
 import close from "../assets/icons/close.svg";
 import clover from "../assets/icons/clover.svg";
 import coin from "../assets/icons/coin.svg";
@@ -220,7 +219,6 @@ const Icons = {
   GiftFilled: gift_filled,
   Sparkle: sparkle,
   StarFolder: star_folder,
-  ClockStopwatch: clock_stopwatch,
   Arrow: arrow,
   DiceNoBorder: diceNoBorder,
   Versus: versus,

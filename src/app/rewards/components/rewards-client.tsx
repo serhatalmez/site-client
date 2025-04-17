@@ -2,8 +2,6 @@
 
 import { useShallow } from "zustand/react/shallow";
 
-import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
-import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { useAppStore } from "@/features/app/store";
 
 import RewardsLoggedOut from "../components/logged-out";
@@ -16,18 +14,7 @@ const RewardClient = () => {
     })),
   );
 
-  return (
-    <RewardContextProvider>
-      {me ? (
-        <>
-          <InspectRewardCard />
-          <Rewards />
-        </>
-      ) : (
-        <RewardsLoggedOut />
-      )}
-    </RewardContextProvider>
-  );
+  return <>{me ? <Rewards /> : <RewardsLoggedOut />}</>;
 };
 
 export default RewardClient;
