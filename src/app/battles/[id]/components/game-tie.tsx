@@ -1,14 +1,17 @@
-"use client"
+"use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import seedrandom from "seedrandom";
+import { motion } from "framer-motion";
 import Image from "next/image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import seedrandom from "seedrandom";
 
+import { Icons } from "@/constants/icons";
+import {
+  BattleTeamColors,
+  EBattlePlayerMode,
+} from "@/features/battles/constants";
 import type { IBattleUser } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
-import { Icons } from "@/constants/icons";
-import { BattleTeamColors, EBattlePlayerMode } from "@/features/battles/constants";
-import { motion } from "framer-motion";
 import { formatName } from "@/utils/format-name";
 
 interface GameTieProps {
@@ -23,7 +26,12 @@ const TILE_GAP = 4;
 const TILE_AMOUNT = 70;
 const LANDING_TILE = 58;
 
-export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) => {
+export const GameTie: React.FC<GameTieProps> = ({
+  users,
+  winners,
+  mode,
+  seed,
+}) => {
   const tieRef = useRef<HTMLDivElement>(null);
   const [displayWinner, setDisplayWinner] = useState(false);
 
@@ -61,9 +69,9 @@ export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) 
 
         setTimeout(() => {
           setDisplayWinner(true);
-            if (!tieRef.current) return;
-            tieRef.current.style.transition = "transform 0.3s ease-in-out";
-            tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + 65}px)`;
+          if (!tieRef.current) return;
+          tieRef.current.style.transition = "transform 0.3s ease-in-out";
+          tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * LANDING_TILE + 65}px)`;
         }, 4600);
       }, 300);
     }
@@ -76,29 +84,45 @@ export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) 
     }
   }, [winners]);
 
-
+  const playerModeToColor = useCallback(
+    (seat: number) => {
+      if (mode === EBattlePlayerMode.TWO_V_TWO) {
+        switch (seat) {
+          case 0:
+            return BattleTeamColors[0];
+          case 1:
+            return BattleTeamColors[0];
+          case 2:
+            return BattleTeamColors[1];
+          case 3:
+            return BattleTeamColors[1];
+        }
+      } else {
+        return BattleTeamColors[seat];
+      }
+    },
+    [mode],
+  );
 
   return (
-    <div className="relative flex items-center justify-center overflow-x-hidden overflow-y-hidden size-full bg-dark-1 animate-accordion-up">
-
-      <div className={cn("absolute w-64 h-32 opacity-50 bg-yellow-1 blur-3xl", displayWinner && "bg-green-1 blur-[100px] opacity-100 ")}></div>
+    <div className="relative flex size-full animate-accordion-up items-center justify-center overflow-hidden bg-dark-1">
       <div
-        className="absolute flex flex-col items-center justify-between h-64 gap-2 text-yellow-2"
-      >
-
-        <Icons.Arrow  className="rotate-90 size-7"/>
-        <Icons.Arrow  className="-rotate-90 size-7"/>
-      
+        className={cn(
+          "absolute w-64 h-32 opacity-50 bg-yellow-1 blur-3xl",
+          displayWinner && "bg-green-1 blur-[100px] opacity-100 ",
+        )}
+      ></div>
+      <div className="absolute flex h-64 flex-col items-center justify-between gap-2 text-yellow-2">
+        <Icons.Arrow className="size-7 rotate-90" />
+        <Icons.Arrow className="size-7 -rotate-90" />
       </div>
-      <div className="relative flex items-center justify-center size-full mask-me">
-
+      <div className="mask-me relative flex size-full items-center justify-center">
         <div
-          className="absolute left-1/2 flex -translate-x-[616px] items-center gap-1 z-10"
+          className="absolute left-1/2 z-10 flex -translate-x-[616px] items-center gap-1"
           ref={tieRef}
         >
           {generateTieBreakerUsers().map((user, index) =>
             user ? (
-    
               <Image
                 src={
                   user.avatar ||
@@ -109,39 +133,46 @@ export const GameTie: React.FC<GameTieProps> = ({ users, winners, mode, seed }) 
                 height={48}
                 key={`user-${index}-${user.seat}-tiebreaker`}
                 className={cn(
-                  "size-24 rounded-md border transition-all duration-300",
+                  "size-24 rounded-md border transition-all duration-300 shadow-[0_5px_0]",
                   displayWinner && "opacity-50",
-                  displayWinner && index === LANDING_TILE && "size-32 mb-8 mx-1 opacity-100",
-                  BattleTeamColors[user.seat],
+                  displayWinner &&
+                    index === LANDING_TILE &&
+                    "size-32 mb-8 mx-1 opacity-100",
+                  playerModeToColor(user.seat),
                 )}
               />
-             
             ) : null,
           )}
-          
-          
         </div>
-        {
-          displayWinner && winningUser && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="absolute flex items-center justify-center size-full"
-            >
-              <div className="absolute flex items-center justify-center w-2/3 mask-me">
-                <Icons.DiceNoBorder className="w-full h-auto text-green-1 opacity-[0.03]"/>
-              </div>
-              <Image src="https://cdn.csgold.bet/assets/v2/battle/flare.webp" width={522} height={311} alt="flare" className="absolute opacity-50 mix-blend-lighten "/>
-              
-              <div className="absolute font-semibold text-white bottom-20">
-                {formatName(winningUser.seat, winningUser.id, winningUser.displayName)}
-              </div>
-            </motion.div>
-          )
-        }
-        </div>
+        {displayWinner && winningUser && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="absolute flex size-full items-center justify-center"
+          >
+            <div className="mask-me absolute flex w-2/3 items-center justify-center">
+              <Icons.DiceNoBorder className="h-auto w-full text-green-1 opacity-[0.03]" />
+            </div>
+            <Image
+              src="https://cdn.csgold.bet/assets/v2/battle/flare.webp"
+              width={522}
+              height={311}
+              alt="flare"
+              className="absolute opacity-50 mix-blend-lighten "
+            />
+
+            <div className="absolute bottom-20 font-semibold text-white">
+              {formatName(
+                winningUser.seat,
+                winningUser.id,
+                winningUser.displayName,
+              )}
+            </div>
+          </motion.div>
+        )}
+      </div>
     </div>
   );
 };

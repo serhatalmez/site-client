@@ -258,8 +258,8 @@ const Spinner: React.FC<SpinnerProps> = ({
           newTile < 42 + useVertical
         ) {
           activeTileImage.style.transform = "scale(1.25)";
-          deactivateTileImage.style.transform = "scale(1)"
-          deactivateTile.style.opacity = "0.4"
+          deactivateTileImage.style.transform = "scale(1)";
+          deactivateTile.style.opacity = "0.4";
         }
       }
     },
@@ -444,14 +444,14 @@ const Spinner: React.FC<SpinnerProps> = ({
       )}
       ref={spinnerHolderRef}
     >
-      {battle?.state !== "PREPARING" && battle?.state !== "FINISHED"
-        ? seat !== 0 &&
-          (battle?.mode === EBattleMode.GROUP ? (
-            <Icons.Seperator className="absolute -left-3.5 h-full w-7 max-md:hidden" />
-          ) : (
+      {user?.seat !== 0 &&
+        (battle?.mode === EBattleMode.GROUP ? (
+          <Icons.Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
+        ) : battle?.playerMode === "TWO_V_TWO" ? (
+          user?.seat === 2 && (
             <>
               <Icons.Versus
-                className={cn("absolute -left-3.5 h-full w-7 max-md:hidden")}
+                className={cn("absolute left-0 h-full w-7 max-md:hidden")}
               />
               <Icons.versusMobile
                 className={cn(
@@ -459,8 +459,19 @@ const Spinner: React.FC<SpinnerProps> = ({
                 )}
               />
             </>
-          ))
-        : ""}
+          )
+        ) : (
+          <>
+            <Icons.Versus
+              className={cn("absolute left-0 h-full w-7 max-md:hidden")}
+            />
+            <Icons.versusMobile
+              className={cn(
+                "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
+              )}
+            />
+          </>
+        ))}
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",
@@ -506,12 +517,14 @@ const Spinner: React.FC<SpinnerProps> = ({
         {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-b via-transparent" /> */}
       </div>
 
-      {isPreparing && !isSolo && (
+      {isPreparing && !isSolo && battle && (
         <PreparingState
-          id={battle?.id}
+          id={battle.id}
           user={user}
           isSelf={isSelf}
-          joinPrice={battle?.joinCost}
+          joinPrice={battle.joinCost}
+          mode={battle.mode}
+          playerMode={battle.playerMode}
         />
       )}
 
