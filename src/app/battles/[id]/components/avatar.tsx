@@ -77,7 +77,7 @@ const Avatar: React.FC<AvatarProps> = ({
   }, [seat, playerMode]);
 
   return (
-    <div className="flex size-full items-center gap-4 px-1 text-white ">
+    <div className="flex items-center gap-4 px-1 text-white size-full ">
       <div
         className={twMerge(
           "flex items-center gap-2 relative w-full h-full ",
@@ -85,9 +85,9 @@ const Avatar: React.FC<AvatarProps> = ({
         )}
       >
         {/* Content wrapper with strict width controls */}
-        <div className="flex h-8 w-full items-center gap-3 max-md:h-32 max-md:flex-col">
+        <div className="flex items-center w-full h-8 gap-3 max-md:h-32 max-md:flex-col">
           {/* Avatar - fixed width */}
-          <div className="flex shrink-0 items-center justify-between rounded-md bg-gray-main">
+          <div className="flex items-center justify-between rounded-md shrink-0 bg-gray-main">
             {user?.displayName ? (
               <Image
                 src={
@@ -104,13 +104,13 @@ const Avatar: React.FC<AvatarProps> = ({
                 height={128}
               />
             ) : (
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-dark-4">
+              <div className="flex items-center justify-center border rounded-md size-10 shrink-0 border-gray-secondary bg-dark-4">
                 <span className="text-base font-semibold text-light-4">?</span>
               </div>
             )}
           </div>
           {/* Calculate space for AnimatedNumber + add buffer */}
-          <div className="flex grow items-center gap-3 max-md:flex-col">
+          <div className="flex items-center w-full gap-3 md:truncate grow max-md:flex-col">
             {user?.displayName && (
               <div className="shrink-0">
                 <LevelArea
@@ -124,7 +124,7 @@ const Avatar: React.FC<AvatarProps> = ({
             )}
             <span
               className={twMerge(
-                "truncate max-md:max-w-16 font-medium text-sm block w-full",
+                "truncate font-medium text-sm inline-block max-md:w-16 ",
                 user?.displayName ? "text-white" : "text-foreground",
               )}
             >
@@ -138,7 +138,7 @@ const Avatar: React.FC<AvatarProps> = ({
           {user?.displayName && (
             <div
               className={twMerge(
-                "flex-shrink-0 flex items-center gap-1.5 bg-white/20 py-1 px-2 rounded",
+                "flex-shrink-0 flex items-center gap-1.5 bg-white/20 py-1 px-2 rounded max-md:w-full",
                 reverse ? "md:justify-end" : "justify-start",
                 priceColor,
               )}

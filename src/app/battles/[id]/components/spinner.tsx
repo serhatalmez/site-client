@@ -527,14 +527,6 @@ const Spinner: React.FC<SpinnerProps> = ({
           playerMode={battle.playerMode}
         />
       )}
-
-      {/* {!isSolo && (
-        <GameEndState
-          isEnded={isEnded}
-          user={user}
-          amountWon={wonAmountPerPlayer}
-        />
-      )} */}
     </div>
   );
 };

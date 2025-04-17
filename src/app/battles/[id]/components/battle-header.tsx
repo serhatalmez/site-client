@@ -21,6 +21,14 @@ interface BattleHeaderProps {
   totalRounds: number | null;
 }
 
+interface ECaseCounterProps {
+  totalRounds: number | null;
+  state: BattleState;
+  currentRound: number;
+  cases: ICase[];
+  className?: string;
+}
+
 type BattleState = "PREPARING" | "FINISHED" | "PLAYING";
 
 const States: Record<BattleState, { label: string; color: string }> = {
@@ -37,6 +45,55 @@ const States: Record<BattleState, { label: string; color: string }> = {
     color: "text-foreground",
   },
 } as const;
+
+const CaseCounter: React.FC<ECaseCounterProps> = ({
+  totalRounds,
+  state,
+  currentRound,
+  cases,
+  className,
+}) => {
+  return (
+    <div
+      className={cn(
+        "flex items-center overflow-hidden max-w-96 relative ",
+        totalRounds && totalRounds <= 10 && "justify-center",
+        className,
+      )}
+    >
+      <div
+        className={
+          "absolute flex items-center transition-all duration-300 ease-in-out"
+        }
+        style={{
+          transform:
+            state !== "FINISHED"
+              ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound + 5) : 0}px + ${currentRound >= 5 && "50%"}))`
+              : "none",
+        }}
+      >
+        {cases.map((_, index) => (
+          <div className="flex items-center" key={index}>
+            {/* This is a gap */}
+            <div
+              className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
+            ></div>
+            {/* This is a case count */}
+            <div
+              key={"case-count-" + index}
+              className={cn(
+                "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
+                index === currentRound && "bg-light-3 text-light-1",
+              )}
+            >
+              {index + 1}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export const BattleHeader: React.FC<BattleHeaderProps> = ({
   battle,
@@ -61,7 +118,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 
   return (
     <div className="relative flex w-full flex-col justify-between gap-4 rounded-md">
-      <div className="grid w-full grid-cols-3">
+      <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
         <div className="relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">
             <Button
@@ -74,43 +131,13 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </Link>
         </div>
 
-        <div
-          className={cn(
-            "flex items-center overflow-hidden max-w-96 relative ",
-            totalRounds && totalRounds <= 10 && "justify-center",
-          )}
-        >
-          <div
-            className={
-              "absolute flex items-center transition-all duration-300 ease-in-out"
-            }
-            style={{
-              transform:
-                battle.state !== "FINISHED"
-                  ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound + 5) : 0}px + ${currentRound >= 5 && "50%"}))`
-                  : "none",
-            }}
-          >
-            {flatCases.map((_, index) => (
-              <div className="flex items-center" key={index}>
-                {/* This is a gap */}
-                <div
-                  className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
-                ></div>
-                {/* This is a case count */}
-                <div
-                  key={"case-count-" + index}
-                  className={cn(
-                    "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
-                    index === currentRound && "bg-light-3 text-light-1",
-                  )}
-                >
-                  {index + 1}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <CaseCounter
+          totalRounds={totalRounds}
+          state={battle.state}
+          currentRound={currentRound}
+          cases={flatCases}
+          className="max-md:hidden"
+        />
 
         <div className="flex items-center justify-end gap-1">
           <div className="relative">
@@ -147,7 +174,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           </Button>
         </div>
       </div>
-      <div className="grid w-full grid-cols-3 ">
+      <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
         <div className="flex w-max flex-col justify-center gap-3 text-sm">
           <span className="flex items-center gap-2 text-xs text-white/50">
             <Icons.CaseIcon />
@@ -207,6 +234,21 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </div>
           )}
         </div>
+      </div>
+      <CaseCounter
+        totalRounds={totalRounds}
+        state={battle.state}
+        currentRound={currentRound}
+        cases={flatCases}
+        className="h-6 md:hidden"
+      />
+      <div className="h-16 md:hidden">
+        <Cases
+          cases={battle.cases}
+          currentRound={currentRound}
+          selector={false}
+          noBorder
+        />
       </div>
     </div>
   );
