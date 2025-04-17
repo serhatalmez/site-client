@@ -250,7 +250,7 @@ export function AppSidebar() {
       >
         <SidebarHeader
           className={cn(
-            "flex h-[60px] flex-row items-center justify-between gap-4 mt-2 px-6 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
+            "flex h-[60px] flex-row items-center justify-between gap-4 px-6 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
           )}
         >
           <div className="flex w-9 items-center gap-2" onClick={toggleSidebar}>
