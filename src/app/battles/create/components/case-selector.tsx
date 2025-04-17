@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
@@ -101,6 +102,14 @@ const CaseSelector = () => {
     })),
   );
 
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
+  const playerBalance = me?.wallet.balance || 0;
+
   const { data: { data: cases } = { data: [] } } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_CASES],
     queryFn: getCases,
@@ -113,7 +122,7 @@ const CaseSelector = () => {
     nameFilter: "",
     tagFilter: "",
     priceRange: 0,
-    sortOrder: 0,
+    sortOrder: playerBalance > 1500 ? 0 : 1,
   });
 
   // Update the updateFilter function to use setFilters
@@ -222,11 +231,7 @@ const CaseSelector = () => {
                   }
                   value={filters.sortOrder.toString()}
                 >
-                  <SelectTrigger
-                   
-                    size="sm"
-                    className="h-10 shadow-none"
-                  >
+                  <SelectTrigger size="sm" className="h-10 shadow-none">
                     <SelectValue placeholder="Sort Order" />
                   </SelectTrigger>
                   <SelectContent>
