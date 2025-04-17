@@ -13,6 +13,7 @@ import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "../app-chat-emoji";
 import { Button } from "../ui/button";
+import { Input } from "../ui/input";
 import { Popover, PopoverContent } from "../ui/popover";
 
 export default function ChatInput() {
@@ -68,9 +69,9 @@ export default function ChatInput() {
   return (
     <div className="relative flex w-full items-center gap-1">
       {/* Input */}
-      <input
+      <Input
         placeholder="Type something..."
-        className="flex size-full h-10 resize-none rounded-md bg-gray-main px-2 text-sm text-white placeholder:text-foreground"
+        className="flex size-full h-10"
         value={inputContent}
         onChange={(e) => handleInputChange(e.target.value)}
         onKeyDown={handleKeyDown}

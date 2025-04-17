@@ -76,12 +76,12 @@ const CreationCase = ({
         background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
       }}
     >
-      <div className="relative flex flex-col items-center gap-1 size-full">
+      <div className="relative flex size-full flex-col items-center gap-1">
         <div className="absolute left-2 top-2">
           <CaseTags tags={content.tags} />
         </div>
         <div
-          className="absolute z-10 cursor-pointer right-2 top-2"
+          className="absolute right-2 top-2 z-10 cursor-pointer"
           onClick={(e) => {
             e.stopPropagation();
             openModal({
@@ -99,10 +99,10 @@ const CreationCase = ({
             alt="snow"
             width={140}
             height={17}
-            className="absolute -translate-x-1/2 pointer-events-none z-5 -top-2 left-1/2"
+            className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
           />
         )}
-        <div className="relative flex items-center justify-center size-full">
+        <div className="relative flex size-full items-center justify-center">
           <Image
             className="z-1 absolute h-[95px] min-w-[125px]"
             src={content.imageUrl}
@@ -120,14 +120,14 @@ const CreationCase = ({
         >
           <span className="text-sm font-bold text-white">{content.name}</span>
         </div>
-        <span className="flex items-center justify-center h-10 gap-2 text-sm font-semibold leading-none text-white">
+        <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
           <Icons.Coin className="size-4" />
           {commafy(content.price)}
         </span>
       </div>
 
       {haveAmount && (
-        <div className="relative bottom-0 flex items-center justify-center w-full h-12 px-3 mt-2">
+        <div className="relative bottom-0 mt-2 flex h-12 w-full items-center justify-center px-3">
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="green"

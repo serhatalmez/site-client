@@ -224,7 +224,7 @@ const Crypto = () => {
                     value={cryptoAddress?.address}
                     readOnly
                     className="!h-full w-full"
-                    variant="secondary"
+                    // variant="secondary"
                   />
                   <Button
                     size="icon"
@@ -288,7 +288,7 @@ const Crypto = () => {
                   <div className="text-xl">
                     <Icons.Coin />
                   </div>
-                  <input
+                  <Input
                     value={coinAmount}
                     onChange={onCoinAmountChange}
                     type="number"
