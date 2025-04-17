@@ -332,9 +332,9 @@ export function AppSidebar() {
                         description="Bet and win to climb the leaderboard"
                         endDate={leaderboardEndDate}
                         icon="/shared/event-coins.svg"
-                        fontColor="#000000"
                         color="#71E42A"
                         route="/leaderboard"
+                        buttonVariant="green"
                       />
                       <EventCard
                         title="Weekly Raffle"
@@ -343,6 +343,7 @@ export function AppSidebar() {
                         icon="/shared/event-tickets.svg"
                         color="#FF4D4D"
                         route="/leaderboard"
+                        buttonVariant="red"
                       />
                     </div>
                   </SidebarMenuItem>

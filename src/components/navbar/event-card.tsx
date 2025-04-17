@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 import { calculateTimeLeft } from "@/utils/time-formatter";
 
@@ -11,16 +12,16 @@ interface EventCardProps {
   title: string;
   description: string;
   endDate: string;
-  color: string;
   icon: string;
-  fontColor?: string;
   route: string;
+  color: string;
+  buttonVariant?: "green" | "red";
 }
 
 const EventCard = (eventData: EventCardProps) => {
   const router = useRouter();
 
-  const { endDate, title, description, color, icon, route, fontColor } =
+  const { endDate, title, description, color, icon, route, buttonVariant } =
     eventData;
 
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
@@ -38,6 +39,7 @@ const EventCard = (eventData: EventCardProps) => {
 
     return () => clearInterval(timer);
   }, [endDate]);
+
   return (
     <div
       className={cn(
@@ -59,29 +61,28 @@ const EventCard = (eventData: EventCardProps) => {
       <div
         className={cn(
           `relative flex flex-col w-full justify-between gap-3 overflow-hidden
-        cursor-auto px-4 py-5 transition-all duration-200 
+        cursor-auto px-5 py-5 transition-all duration-200 
         before:absolute before:inset-0 before:bg-gradient-to-b before:from-dark-1 
-        before:to-transparent before:h-[25%] before:z-10 before:pointer-events-none rounded-md bg-dark-3`,
+        before:to-transparent before:h-[25%] before:z-10 before:pointer-events-none rounded bg-dark-3`,
         )}
       >
-        <div className="z-20 -mt-1 flex flex-col items-start">
+        <div className="z-20 flex flex-col items-start gap-3">
           <p className="items-center truncate text-left text-sm font-semibold text-light-1">
             {title}
           </p>
-          <p className="mt-2.5 text-xs leading-relaxed text-light-2">
-            {description}
-          </p>
+          <p className="text-xs leading-relaxed text-light-2">{description}</p>
         </div>
         <div className="absolute bottom-[70px] items-center gap-1.5 text-xs font-medium text-yellow-2">
           <div className="flex items-center gap-1.5 text-xs font-medium text-yellow-2">
             {endDate ? (
-              <Image
-                src="/icons/clock.svg"
-                alt="Clock Icon"
-                width={14}
-                height={14}
-                className="shrink-0"
-              />
+              // <Image
+              //   src="/icons/clock.svg"
+              //   alt="Clock Icon"
+              //   width={14}
+              //   height={14}
+              //   className="shrink-0"
+              // />
+              <Icons.Clock className="size-3.5" />
             ) : (
               <Loader2 className="size-3.5 animate-spin" />
             )}
@@ -90,17 +91,10 @@ const EventCard = (eventData: EventCardProps) => {
         </div>
         <div className="relative flex w-full items-center justify-center">
           <Button
-            variant="ghost"
-            className="rounded-1 h-[32px] w-full py-0 text-sm font-semibold !shadow-none hover:bg-current"
-            style={{
-              backgroundColor: color,
-              color: fontColor || "inherit",
-              borderTop: "2px solid rgba(255, 255, 255, 0.12)",
-              borderRight: "1px solid rgba(255, 255, 255, 0.12)",
-              borderBottom: "2px solid rgba(255, 255, 255, 0)",
-              borderLeft: "1px solid rgba(255, 255, 255, 0)",
-            }}
+            variant={buttonVariant}
             onClick={() => router.push(route)}
+            size={"sm"}
+            className="h-[32px] w-full"
           >
             View Event
           </Button>
