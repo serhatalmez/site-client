@@ -200,7 +200,12 @@ const CaseSelector = () => {
   return (
     <Modal
       isOpen={isOpen}
-      onClose={closeModal}
+      onClose={() => {
+        if (document.activeElement?.role === "combobox") {
+          return;
+        }
+        closeModal();
+      }}
       className="max-w-[1000px] border-[#313643] bg-gray-secondary"
       title="Select cases"
       titleIcon={<Icons.PlusFilled className="size-5" />}
@@ -302,7 +307,7 @@ const CaseSelector = () => {
             <Button variant="ghost" onClick={resetFilters}>
               Clear
             </Button>
-            <Button onClick={() => closeModal()}>Add Cases</Button>
+            <Button onClick={closeModal}>Add Cases</Button>
           </div>
         </div>
       </div>

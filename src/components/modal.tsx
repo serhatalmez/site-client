@@ -7,7 +7,6 @@ import { twMerge } from "tailwind-merge";
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onClickOutsideFunction?: () => void;
   disableXButton?: boolean;
   title?: string | React.ReactNode;
   titleIcon?: React.ReactElement;
@@ -36,55 +35,10 @@ const overlayVariants = {
   },
 };
 
-const ModalHeader = memo(
-  ({
-    title,
-    titleIcon,
-    disableXButton,
-    onClose,
-    onClickOutsideFunction,
-  }: {
-    title: string | React.ReactNode;
-    titleIcon?: React.ReactElement;
-    disableXButton?: boolean;
-    onClose: () => void;
-    onClickOutsideFunction?: () => void;
-  }) => (
-    <div className="mb-4 flex items-center justify-between">
-      <div className="flex items-center gap-3">
-        {titleIcon && (
-          <span className=" [&>*]:text-gold-main">{titleIcon}</span>
-        )}
-        <span className="text-xl font-semibold leading-none text-white">
-          {title}
-        </span>
-      </div>
-
-      {!disableXButton && (
-        <div
-          className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
-          onClick={() => {
-            if (!onClickOutsideFunction) {
-              onClose();
-            } else {
-              onClickOutsideFunction();
-            }
-          }}
-        >
-          <XIcon className="size-5" />
-        </div>
-      )}
-    </div>
-  ),
-);
-
-ModalHeader.displayName = "ModalHeader";
-
 const Modal = memo(
   ({
     isOpen,
     onClose,
-    onClickOutsideFunction,
     disableXButton,
     children,
     className,
@@ -107,7 +61,6 @@ const Modal = memo(
                 "flex inset-0 min-h-screen items-center w-full",
                 layoutClassName,
               )} // Removed backdrop-blur, increased opacity
-              onClick={onClickOutsideFunction}
               initial="hidden"
               animate="visible"
               exit="hidden"
@@ -122,13 +75,28 @@ const Modal = memo(
               >
                 <div className="flex size-full flex-col">
                   {showHeader && title && (
-                    <ModalHeader
-                      title={title}
-                      titleIcon={titleIcon}
-                      disableXButton={disableXButton}
-                      onClose={onClose}
-                      onClickOutsideFunction={onClickOutsideFunction}
-                    />
+                    <div className="mb-4 flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        {titleIcon && (
+                          <span className=" [&>*]:text-gold-main">
+                            {titleIcon}
+                          </span>
+                        )}
+                        <span className="text-xl font-semibold leading-none text-white">
+                          {title}
+                        </span>
+                      </div>
+                      {disableXButton || (
+                        <div
+                          className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
+                          onClick={() => {
+                            onClose();
+                          }}
+                        >
+                          <XIcon className="size-5" />
+                        </div>
+                      )}
+                    </div>
                   )}
                   <div className="hide-scrollbar flex size-full flex-col overflow-y-auto">
                     {children}

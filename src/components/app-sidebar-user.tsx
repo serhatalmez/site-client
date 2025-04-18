@@ -1,8 +1,8 @@
-import { Gift } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
+import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { XpToLevel } from "@/utils/xp-to-level";
 
@@ -58,10 +58,10 @@ const AppSidebarUser = () => {
       )}
       <Button
         variant="secondary"
-        className="w-full truncate text-green-2"
+        className="h-[42px] w-full gap-1 truncate text-green-2"
         onClick={() => router.push("/rewards")}
       >
-        <Gift className="size-4 transition-all duration-300 group-data-[collapsible=icon]:ml-2" />
+        <Icons.Rewards className="mr-0" />
 
         <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
           Rewards
