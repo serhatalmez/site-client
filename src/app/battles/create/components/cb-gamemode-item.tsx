@@ -63,10 +63,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
       return false;
     }
 
-    if (
-      selectedMode === EBattleMode.CURSED &&
-      itemGamemode === EBattleMode.GROUP
-    ) {
+    if (isCrazy && itemGamemode === EBattleMode.GROUP) {
       return false;
     }
 
@@ -94,7 +91,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
   const isSpecialMode =
     selectedMode === EBattleMode.TERMINAL ||
     selectedMode === EBattleMode.JACKPOT ||
-    selectedMode === EBattleMode.CURSED;
+    isCrazy;
 
   const shouldHighlight =
     selectedMode === itemGamemode ||
