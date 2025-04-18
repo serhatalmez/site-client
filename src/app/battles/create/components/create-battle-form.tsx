@@ -173,19 +173,14 @@ export function CreateBattleForm() {
           <div
             className={twMerge(
               "flex w-full h-full relative cursor-pointer transition-colors duration-200 ease-out gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
-              selectedMode === EBattleMode.CURSED &&
-                "bg-[#232034] border-[#473C68]",
-              selectedMode !== EBattleMode.CURSED &&
-                "hover:bg-[#202430] hover:border-[#202430]",
+              isCrazy && "bg-[#232034] border-[#473C68]",
+              !isCrazy && "hover:bg-[#202430] hover:border-[#202430]",
               selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
             )}
             onClick={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({
-                  selectedMode:
-                    selectedMode === EBattleMode.CURSED
-                      ? EBattleMode.NORMAL
-                      : EBattleMode.CURSED,
+                  isCrazy: !isCrazy,
                 });
               }
             }}
@@ -199,9 +194,7 @@ export function CreateBattleForm() {
               <Icons.BattleCursed
                 className={twMerge(
                   "size-6 transition-colors duration-200 ease-out",
-                  selectedMode === EBattleMode.CURSED
-                    ? "text-[#9C7BFF]"
-                    : "text-[#707689]",
+                  isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
                 )}
               />
             </div>
@@ -210,9 +203,7 @@ export function CreateBattleForm() {
               <div
                 className={twMerge(
                   "text-sm text-[#707689] transition-colors duration-200 ease-out",
-                  selectedMode === EBattleMode.CURSED
-                    ? "text-[#9C7BFF]"
-                    : "text-[#707689]",
+                  isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
                 )}
               >
                 The player/team that get the least coins dropped will win the

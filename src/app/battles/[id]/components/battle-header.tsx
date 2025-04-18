@@ -215,13 +215,13 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               <LightningBoltIcon className="fill-gold-main text-gold-main" />
             </div>
           )}
-          {battle.mode === EBattleMode.CURSED && (
+          {battle.isCrazy && (
             <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-[#38325A] px-3  py-2 text-purple-2">
               <Icons.BattleCursed className="size-4" />
               Cursed
             </div>
           )}
-          {battle.mode === EBattleMode.CURSED && (
+          {battle.mode === EBattleMode.TERMINAL && (
             <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-gold-main">
               <Icons.Warning className="size-4" />
               Terminal

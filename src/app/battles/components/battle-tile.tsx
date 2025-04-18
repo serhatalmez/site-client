@@ -134,7 +134,7 @@ const BattleUsers = memo(
                 <Icons.TierLocked className="size-3.5 text-red-1" />
               </div>
             )}
-            {battle.mode === EBattleMode.CURSED && (
+            {battle.isCrazy && (
               <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
                 <Icons.BattleCursed className="size-3.5 text-purple-2" />
               </div>
