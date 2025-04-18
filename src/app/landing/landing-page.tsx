@@ -1,6 +1,7 @@
 "use client";
 
 import Autoplay from "embla-carousel-autoplay";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -62,13 +63,13 @@ const annoucementData = [
 ];
 
 const gameLinks = [
-  {
-    name: "Plinko",
-    img: "plinko.webp",
-    link: "/plinko",
-    tag: "House games",
-    color: "#FF212199",
-  },
+  // {
+  //   name: "Plinko",
+  //   img: "plinko.webp",
+  //   link: "/plinko",
+  //   tag: "House games",
+  //   color: "#FF212199",
+  // },
   {
     name: "Spin",
     img: "roulette.webp",
@@ -155,14 +156,13 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
               className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
               onClick={() => router.push(data.link)}
             >
-              <img
+              <Image
                 src={CDN_URL + data.image}
                 alt={data.name}
-                width={"418px"}
-                height={"195px"}
-                // unoptimized
+                width={418}
+                height={195}
                 className="w-full object-contain"
-              />
+              />{" "}
               <Label label={data.label} colors={data.colors} icon={data.icon} />
               <span className="absolute bottom-5 left-10 text-2xl font-bold">
                 {data.name}

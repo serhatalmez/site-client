@@ -41,12 +41,12 @@ const items = [
     icon: Icons.Roulette,
     isGambling: true,
   },
-  {
-    title: "Plinko",
-    url: "/plinko",
-    icon: Icons.Plinko,
-    isGambling: true,
-  },
+  // {
+  //   title: "Plinko",
+  //   url: "/plinko",
+  //   icon: Icons.Plinko,
+  //   isGambling: true,
+  // },
   {
     title: "Cases",
     url: "/cases",
