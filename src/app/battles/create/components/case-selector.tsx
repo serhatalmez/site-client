@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { CASE_TAGS } from "@/components/case-tag-selector";
@@ -45,11 +45,11 @@ const TAG_OPTIONS = {
 
 const SORT_OPTIONS = [
   {
-    label: "Highest Price",
+    label: "Lowest Price",
     icon: <Icons.LowestPrice className="size-4" />,
   },
   {
-    label: "Lowest Price",
+    label: "Highest Price",
     icon: <Icons.HighestPrice className="size-4" />,
   },
   {
@@ -141,7 +141,7 @@ const CaseSelector = () => {
     nameFilter: "",
     tagFilter: "",
     priceRange: 0,
-    sortOrder: playerBalance > 1500 ? 0 : 1,
+    sortOrder: 0,
   });
 
   // Update the updateFilter function to use setFilters
@@ -151,6 +151,13 @@ const CaseSelector = () => {
     },
     [],
   );
+
+  // Automatically set sortOrder to 1 if playerBalance is 1500 or above
+  useEffect(() => {
+    if (playerBalance >= 1500) {
+      setFilters((prevFilters) => ({ ...prevFilters, sortOrder: 1 }));
+    }
+  }, [playerBalance]);
 
   // Memoize filtered cases
   const filteredCases = useMemo(
