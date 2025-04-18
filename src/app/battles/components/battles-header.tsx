@@ -15,8 +15,6 @@ import {
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import type { SortOption } from "@/features/battles/types";
-import { EModalType } from "@/features/modal/types";
-import { useModal } from "@/hooks/useModal";
 
 enum BattleTab {
   ACTIVE = 0,
@@ -27,19 +25,17 @@ const BattlesHeader = ({
   totalBattles,
   currentSort,
   setCurrentSort,
-  battlesLoading,
   onTabChange,
   currentIndex = 0,
 }: {
   totalBattles: number;
   currentSort: SortOption;
-  battlesLoading: boolean;
   setCurrentSort: (sort: SortOption) => void;
   onTabChange?: (tabIndex: number) => void;
   currentIndex?: number;
 }) => {
   const router = useRouter();
-  const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
+
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const SortIcon = SORT_OPTIONS[currentSort].icon;

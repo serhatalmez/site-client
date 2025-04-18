@@ -77,7 +77,7 @@ const Avatar: React.FC<AvatarProps> = ({
   }, [seat, playerMode]);
 
   return (
-    <div className="flex items-center gap-4 px-1 text-white size-full ">
+    <div className="flex size-full items-center gap-4 px-1 text-white ">
       <div
         className={twMerge(
           "flex items-center gap-2 relative w-full h-full ",
@@ -85,9 +85,9 @@ const Avatar: React.FC<AvatarProps> = ({
         )}
       >
         {/* Content wrapper with strict width controls */}
-        <div className="flex items-center w-full h-8 gap-3 max-md:h-32 max-md:flex-col">
+        <div className="flex h-8 w-full items-center gap-3 max-md:h-32 max-md:flex-col">
           {/* Avatar - fixed width */}
-          <div className="flex items-center justify-between rounded-md shrink-0 bg-gray-main">
+          <div className="flex shrink-0 items-center justify-between rounded-md bg-gray-main">
             {user?.displayName ? (
               <Image
                 src={
@@ -104,13 +104,13 @@ const Avatar: React.FC<AvatarProps> = ({
                 height={128}
               />
             ) : (
-              <div className="flex items-center justify-center border rounded-md size-10 shrink-0 border-gray-secondary bg-dark-4">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded border border-gray-secondary bg-dark-4">
                 <span className="text-base font-semibold text-light-4">?</span>
               </div>
             )}
           </div>
           {/* Calculate space for AnimatedNumber + add buffer */}
-          <div className="flex items-center w-full gap-3 md:truncate grow max-md:flex-col">
+          <div className="flex w-full grow items-center gap-3 max-md:flex-col md:truncate">
             {user?.displayName && (
               <div className="shrink-0">
                 <LevelArea

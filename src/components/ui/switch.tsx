@@ -6,7 +6,7 @@ import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 
 const switchVariants = cva(
-  "bg-gray-secondary shadow-gray focus-visible:ring-gold-main focus-visible:ring-ring peer inline-flex shrink-0 cursor-pointer items-center rounded transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
+  "peer inline-flex shrink-0 cursor-pointer items-center rounded bg-gray-secondary shadow-gray transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-main focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       size: {
@@ -22,7 +22,7 @@ const switchVariants = cva(
 );
 
 const thumbVariants = cva(
-  "bg-foreground text-foreground data-[state=checked]:bg-gold-main pointer-events-none ml-0.5 flex items-center justify-center rounded shadow-inner transition-all duration-300 ease-in-out data-[state=checked]:text-black/80",
+  "pointer-events-none ml-0.5 flex items-center justify-center rounded bg-foreground text-foreground shadow-inner transition-all duration-300 ease-in-out data-[state=checked]:bg-gold-main data-[state=checked]:text-black/80",
   {
     variants: {
       size: {

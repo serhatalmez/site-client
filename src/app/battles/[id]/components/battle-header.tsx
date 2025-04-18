@@ -175,9 +175,9 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
       </div>
       <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
-        <div className="flex w-max flex-col justify-center gap-3 text-sm">
-          <span className="flex items-center gap-2 text-xs text-white/50">
-            <Icons.CaseIcon />
+        <div className="flex w-max flex-col justify-center gap-3">
+          <span className="flex items-center gap-2 text-sm text-light-2">
+            <Icons.CaseIcon className="size-4" />
             Battle Cost
           </span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
@@ -199,37 +199,37 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 text-xs font-normal">
+        <div className="flex items-center justify-end gap-2 text-sm font-medium">
           {battle.isPrivate && (
-            <div className="flex h-[26px] items-center justify-center rounded-full bg-red-4 px-2 py-1">
-              <Icons.TierLocked className="size-3.5 text-red-1" />
+            <div className="flex size-8 items-center justify-center rounded-full bg-red-4 px-2 py-1">
+              <Icons.TierLocked className="size-4 text-red-1" />
             </div>
           )}
           {battle.isGoldenSpin && (
-            <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-              <Icons.Logo className="size-3.5 text-gold-main" />
+            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
+              <Icons.Logo className="size-4 text-gold-main" />
             </div>
           )}
           {battle.isFastSpin && (
-            <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
               <LightningBoltIcon className="fill-gold-main text-gold-main" />
             </div>
           )}
           {battle.mode === EBattleMode.CURSED && (
-            <div className="flex h-[26px] items-center justify-center gap-1 rounded-full bg-purple-1/20 px-2 py-1 text-purple-2">
-              <Icons.BattleCursed className="size-3.5" />
+            <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-[#38325A] px-3  py-2 text-purple-2">
+              <Icons.BattleCursed className="size-4" />
               Cursed
             </div>
           )}
-          {battle.mode === EBattleMode.TERMINAL && (
-            <div className="flex h-[26px] items-center justify-center gap-1 rounded-full bg-yellow-4 px-2 py-1 text-gold-main">
-              <Icons.Warning className="size-3.5" />
+          {battle.mode === EBattleMode.CURSED && (
+            <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-gold-main">
+              <Icons.Warning className="size-4" />
               Terminal
             </div>
           )}
           {battle.mode === EBattleMode.JACKPOT && (
-            <div className="flex h-[26px] items-center justify-center gap-1 rounded-full bg-green-4 px-2 py-1 text-green-1">
-              <Icons.clover className="size-3.5" />
+            <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-green-4 px-3 py-2 text-green-1">
+              <Icons.Clover className="size-4" />
               Jackpot
             </div>
           )}

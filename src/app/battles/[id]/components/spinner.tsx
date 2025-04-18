@@ -236,16 +236,11 @@ const Spinner: React.FC<SpinnerProps> = ({
         `spinner-item-${seat}-${newTile - 2}-image`,
       );
 
-      const computedStyle = window.getComputedStyle(spinnerRef.current!);
-      const computedStyleArray = computedStyle.transform.split(",");
-      const translateY = parseFloat(computedStyleArray[5]);
-      // console.log(translateY / 162);
-
-      // console.log(spinnerRef)
-
       if (newTile >= 3) {
         if (activeTile && activeTile.style && newTile < 42 + useVertical) {
-          throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
+          if (seat === 0 || isGoldenSpin || isSolo) {
+            throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
+          }
 
           activeTile.style.opacity = "1";
         }
@@ -264,7 +259,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [seat],
+    [seat, isGoldenSpin],
   );
 
   // Run spin animation
@@ -364,7 +359,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           // +- 300
           const randomTime = Math.random() * 600 - 300;
 
-          spinnerRef.current.style.transition = `transform ${currentDuration - 1700 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+          spinnerRef.current.style.transition = `transform ${currentDuration - 3000 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
 
           spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${
             !isVertical ? "0" : `-${transform + randomPositon}px`
@@ -422,7 +417,7 @@ const Spinner: React.FC<SpinnerProps> = ({
             }, 200);
 
             setTimeoutIds([...timoutIds, highlightTimeoutId]);
-          }, currentDuration - 1500);
+          }, currentDuration - 2800);
 
           setTimeoutIds([...timoutIds, correctingTimeoutId]);
         }
@@ -445,6 +440,8 @@ const Spinner: React.FC<SpinnerProps> = ({
       ref={spinnerHolderRef}
     >
       {user?.seat !== 0 &&
+        battle?.activeRound &&
+        battle.state === "PLAYING" &&
         (battle?.mode === EBattleMode.GROUP ? (
           <Icons.Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
         ) : battle?.playerMode === "TWO_V_TWO" ? (

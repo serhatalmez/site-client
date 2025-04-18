@@ -13,6 +13,8 @@ export const CASE_TAGS = {
   LOW_RISK: {
     label: "Low Risk",
     icon: Icons.LowRisk,
+    selectClassName: "focus:bg-[#25392E] !text-green-1",
+
     colors: {
       background: "#25392E",
       text: "#58F67B",
@@ -21,6 +23,7 @@ export const CASE_TAGS = {
   MEDIUM_RISK: {
     label: "Medium Risk",
     icon: Icons.MediumRisk,
+    selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
     colors: {
       background: "#463124",
       text: "#FF9640",
@@ -29,6 +32,7 @@ export const CASE_TAGS = {
   HIGH_RISK: {
     label: "High Risk",
     icon: Icons.HighRisk,
+    selectClassName: "focus:bg-[#46242B] !text-red-2",
     colors: {
       background: "#46242B",
       text: "#FF4D4D",

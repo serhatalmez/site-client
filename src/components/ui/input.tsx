@@ -20,33 +20,60 @@ const inputVariants = cva(
         sm: "h-7",
         lg: "h-10",
       },
+      hasIcon: {
+        true: "pl-10", // Add padding to the left when there's an icon
+        false: "",
+      },
     },
     defaultVariants: {
       variant: "default",
       inputSize: "default",
+      hasIcon: false,
     },
   },
 );
 
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement>,
-    VariantProps<typeof inputVariants> {}
+    VariantProps<typeof inputVariants> {
+  icon?: React.ReactNode;
+  iconClassName?: string;
+}
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, variant, inputSize, type, ...props }, ref) => {
+  (
+    { className, variant, inputSize, type, icon, iconClassName, ...props },
+    ref,
+  ) => {
+    // Determine if we have an icon
+    const hasIcon = !!icon;
+
     return (
-      <input
-        type={type}
-        className={cn(
-          inputVariants({
-            variant,
-            inputSize,
-            className,
-          }),
+      <div className="relative w-full">
+        {icon && (
+          <div
+            className={cn(
+              "absolute left-3 top-1/2 -translate-y-1/2 text-light-4",
+              iconClassName,
+            )}
+          >
+            {icon}
+          </div>
         )}
-        ref={ref}
-        {...props}
-      />
+        <input
+          type={type}
+          className={cn(
+            inputVariants({
+              variant,
+              inputSize,
+              hasIcon,
+              className,
+            }),
+          )}
+          ref={ref}
+          {...props}
+        />
+      </div>
     );
   },
 );

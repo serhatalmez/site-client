@@ -1,4 +1,3 @@
-import { useRouter } from "next/navigation";
 import React from "react";
 
 import Spinner from "@/app/battles/[id]/components/spinner";
@@ -24,8 +23,6 @@ export const SpinnerGrid: React.FC<SpinnerGridProps> = ({
   users,
   drops,
 }) => {
-  const router = useRouter();
-
   const isEnded = battle.state === "FINISHED";
 
   const getSpinnerClass = (): string => {

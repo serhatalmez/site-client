@@ -48,7 +48,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
 }) => (
   <motion.div
     className={twMerge(
-      "absolute z-40 flex size-full items-center justify-center bg-dark-secondary/60 backdrop-blur-sm",
+      "absolute z-40 flex size-full items-center justify-center",
       className,
     )}
     initial={{ opacity: 0 }}
@@ -56,7 +56,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
     exit={{ opacity: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" }}
   >
-    <div className="flex size-full flex-col items-center justify-center gap-3 text-foreground">
+    <div className="flex size-full flex-col items-center justify-center gap-3 text-light-2">
       {children}
     </div>
   </motion.div>
@@ -91,6 +91,7 @@ const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
     </div>
   );
 };
+
 interface CountDownProps {
   eosBlockId: number;
   publicSeed: string | null;
@@ -175,7 +176,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         !battle.spin && (
           <OverlayContainer>
             <Loader />
-            <span className="mt-4 font-bold text-white">
+            <span className="mt-3 font-bold text-white">
               Waiting next round
             </span>
           </OverlayContainer>
@@ -203,7 +204,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Icons.Coin className="size-10" />
             {commafy(battle.winners.amountPerPlayer)}
           </span>
-          <Button onClick={createSameBattle}>
+          <Button onClick={createSameBattle} size={"sm"}>
             <Icons.Cases />
             Recreate Battle
           </Button>

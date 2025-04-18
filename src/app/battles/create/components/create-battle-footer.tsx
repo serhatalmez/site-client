@@ -12,9 +12,7 @@ import { useAppStore } from "@/features/app/store";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
-import { EModalType } from "@/features/modal/types";
 import { GameType } from "@/features/site/types";
-import { useModal } from "@/hooks/useModal";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
@@ -45,7 +43,6 @@ export function CreateBattleFooter() {
       isCrazy: state.isCrazy,
     })),
   );
-
 
   const totalRounds = selectedCases.reduce(
     (acc, curr) => acc + (curr.amount ? curr.amount : 0),

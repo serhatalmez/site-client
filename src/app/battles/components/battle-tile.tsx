@@ -146,7 +146,7 @@ const BattleUsers = memo(
             )}
             {battle.mode === EBattleMode.JACKPOT && (
               <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
-                <Icons.clover className="size-3.5 text-green-1" />
+                <Icons.Clover className="size-3.5 text-green-1" />
               </div>
             )}
             {battle.isGoldenSpin && (

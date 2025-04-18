@@ -120,7 +120,7 @@ export const ItemName: React.FC<ItemNameProps> = ({
       )}
     >
       {displayWearContainer && components.wear && (
-        <span className="text-xs leading-none truncate max-w-48">
+        <span className="max-w-48 truncate text-xs leading-none">
           {components.wear && (
             <span className={twMerge("font-medium text-white/50")}>
               {"["}

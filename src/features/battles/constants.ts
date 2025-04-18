@@ -116,7 +116,7 @@ const BattleModeIcons = {
   [EBattleMode.NORMAL]: Icons.Cases,
   [EBattleMode.GROUP]: Icons.BattleGroup,
   [EBattleMode.TERMINAL]: Icons.Warning,
-  [EBattleMode.JACKPOT]: Icons.clover,
+  [EBattleMode.JACKPOT]: Icons.Clover,
   [EBattleMode.CURSED]: Icons.Sparkle,
 };
 

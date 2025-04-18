@@ -52,10 +52,10 @@ export function CreateBattleForm() {
   );
 
   return (
-    <div className="flex flex-col items-center w-full h-auto gap-6">
-      <div className="flex flex-col w-full gap-4">
+    <div className="flex h-auto w-full flex-col items-center gap-6">
+      <div className="flex w-full flex-col gap-4">
         <div className="font-medium text-light-2">Gamemode</div>
-        <div className="flex flex-col items-center w-full gap-3 md:flex-row">
+        <div className="flex w-full flex-col items-center gap-3 md:flex-row">
           {BATTLE_GAMEMODES.map((mode) => (
             <CreateBattleGamemodeItem
               key={mode.title}
@@ -77,8 +77,8 @@ export function CreateBattleForm() {
           ))}
         </div>
       </div>
-      <div className="flex flex-col w-full gap-4">
-        <div className="flex flex-row justify-between w-full">
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex w-full flex-row justify-between">
           <div className="font-medium text-light-2">Battle Options</div>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
@@ -140,7 +140,7 @@ export function CreateBattleForm() {
           </div>
         </div>
 
-        <div className="grid items-center w-full grid-cols-1 gap-3 h-fit md:grid-cols-2 2xl:grid-cols-4">
+        <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
           <div
             className={twMerge(
               "flex w-full transition-colors duration-200 ease-out  h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
@@ -191,7 +191,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute top-0 left-0 flex items-center justify-center p-6 text-sm font-medium text-center size-full bg-dark-2/40 text-light-2 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/40 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
                 Cursed mode is not available in group battles.
               </div>
             )}
@@ -242,7 +242,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute top-0 left-0 flex items-center justify-center p-6 text-sm font-medium text-center size-full bg-dark-2/40 text-light-2 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/40 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
                 Terminal mode is not available in group battles.
               </div>
             )}
@@ -292,12 +292,12 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute top-0 left-0 flex items-center justify-center p-6 text-sm font-medium text-center size-full bg-dark-2/40 text-light-2 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/40 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
                 Jackpot mode is not available in group battles.
               </div>
             )}
             <div className={"flex items-center"}>
-              <Icons.clover
+              <Icons.Clover
                 className={twMerge(
                   "size-6 transition-colors duration-200 ease-out ",
                   selectedMode === EBattleMode.JACKPOT

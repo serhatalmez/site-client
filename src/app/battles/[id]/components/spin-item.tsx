@@ -30,11 +30,11 @@ const WinningItemDisplay = memo(
   }) => (
     <motion.div
       id={`winning-item-${seat}`}
-      className="absolute z-40 flex flex-col justify-start w-full h-24 font-bold text-white opacity-0 -bottom-4 max-md:text-xs"
+      className="absolute -bottom-4 z-40 flex h-24 w-full flex-col justify-start font-bold text-white opacity-0 max-md:text-xs"
       initial={{ y: 0, opacity: 0 }}
       animate={{ y: 60, opacity: 1 }}
     >
-      <span className="w-auto mt-2 overflow-hidden truncate max-md:mt-0 ">
+      <span className="mt-2 w-auto overflow-hidden truncate max-md:mt-0 ">
         <ItemName
           spinItem
           name={item.name}

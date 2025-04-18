@@ -39,11 +39,30 @@ const PRICE_RANGES = [
 ] as const;
 
 const TAG_OPTIONS = {
-  ALL_TAGS: { label: "All Tags", value: "" },
+  ALL_TAGS: { label: "All Tags", value: "", selectClassName: "" },
   ...CASE_TAGS,
 };
 
-const SORT_OPTIONS = ["Ascending", "Descending"] as const;
+const SORT_OPTIONS = [
+  {
+    label: "Highest Price",
+    icon: <Icons.LowestPrice className="size-4" />,
+  },
+  {
+    label: "Lowest Price",
+    icon: <Icons.HighestPrice className="size-4" />,
+  },
+  {
+    label: "Newest",
+    icon: <Icons.Newest className="size-4" />,
+    disabled: true,
+  },
+  {
+    label: "Most Popular",
+    icon: <Icons.MostPopular className="size-4" />,
+    disabled: true,
+  },
+];
 
 // Memoized filter function
 const filterCases = (
@@ -187,6 +206,7 @@ const CaseSelector = () => {
                 type="search"
                 variant={"secondary"}
                 id="search"
+                icon={<Icons.Search className="size-4" />}
                 placeholder="Search for cases..."
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
@@ -205,7 +225,7 @@ const CaseSelector = () => {
                   value={filters.tagFilter || "ALL_TAGS"}
                 >
                   <SelectTrigger
-                    variant="dark"
+                    variant="battleSortBy"
                     size="sm"
                     className="h-10 shadow-none"
                   >
@@ -213,7 +233,11 @@ const CaseSelector = () => {
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
-                      <SelectItem key={key} value={key}>
+                      <SelectItem
+                        key={key}
+                        value={key}
+                        className={tag.selectClassName}
+                      >
                         <div className="flex flex-row items-center gap-2">
                           <span className="truncate">{tag.label}</span>
                         </div>
@@ -231,13 +255,22 @@ const CaseSelector = () => {
                   }
                   value={filters.sortOrder.toString()}
                 >
-                  <SelectTrigger size="sm" className="h-10 shadow-none">
+                  <SelectTrigger
+                    size="sm"
+                    className="h-10 shadow-none"
+                    variant="battleSortBy"
+                  >
                     <SelectValue placeholder="Sort Order" />
                   </SelectTrigger>
                   <SelectContent>
                     {SORT_OPTIONS.map((option, index) => (
-                      <SelectItem key={option} value={index.toString()}>
-                        {option}
+                      <SelectItem
+                        key={option.label}
+                        value={index.toString()}
+                        icon={option.icon}
+                        disabled={option.disabled}
+                      >
+                        {option.label}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -259,16 +292,10 @@ const CaseSelector = () => {
           </div>
 
           <div className="flex w-full gap-2 md:w-auto">
-            <Button
-              variant="secondary"
-              className="h-11 bg-dark-secondary px-3 shadow-dark-secondary-box"
-              onClick={resetFilters}
-            >
+            <Button variant="ghost" onClick={resetFilters}>
               Clear
             </Button>
-            <Button className="h-10 w-full px-3" onClick={() => closeModal()}>
-              Add Cases
-            </Button>
+            <Button onClick={() => closeModal()}>Add Cases</Button>
           </div>
         </div>
       </div>

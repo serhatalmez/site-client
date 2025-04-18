@@ -49,7 +49,7 @@ const CaseItem = ({
         height={130}
       />
       {isActive && !details ? (
-        <div className="absolute z-50 flex items-center justify-center size-full">
+        <div className="absolute z-50 flex size-full items-center justify-center">
           <div className="absolute -top-2 z-50 size-0 rotate-180 border-x-8 border-b-[10px] border-x-transparent border-b-light-4" />
           <div className="absolute -bottom-2 z-50 size-0 border-x-8 border-b-[10px] border-x-transparent border-b-light-4" />
         </div>

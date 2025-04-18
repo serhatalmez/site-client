@@ -205,7 +205,6 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           totalBattles={totalCount}
           currentSort={currentSort}
           setCurrentSort={setCurrentSort}
-          battlesLoading={isLoading}
           onTabChange={handleTabChange}
           currentIndex={activeTab}
         />

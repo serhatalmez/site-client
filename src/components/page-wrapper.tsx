@@ -11,7 +11,11 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (containerRef.current) {
-      containerRef.current.scrollTop = 0;
+      //smooth scroll to top
+      containerRef.current.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
     }
   }, [pathname]);
 
@@ -34,7 +38,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
         {children}
       </div>
       <div className="shrink-0">
-        <div className="sticky bottom-0 z-[99] flex w-full justify-center border-t border-gray-secondary bg-dark-main">
+        <div className="bottom-0 z-[99] flex w-full justify-center border-t border-gray-secondary bg-dark-main">
           <Footer />
         </div>
       </div>

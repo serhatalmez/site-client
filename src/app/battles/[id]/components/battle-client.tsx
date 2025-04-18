@@ -229,7 +229,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   if (!filledDrops) return null;
 
   return (
-    <div className="relative flex size-full flex-col items-center  gap-4">
+    <div className="relative flex size-full flex-col items-center gap-3">
       <div className={twMerge("w-full flex items-center  gap-3 flex-col")}>
         <BattleHeader
           battle={battle}

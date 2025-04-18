@@ -10,10 +10,14 @@ import { settings } from "@/utils/settings";
 export function CreateBattleHeader() {
   return (
     <div className="flex size-full items-center justify-between rounded">
-      <div className="relative flex gap-4">
+      <div className="relative flex gap-3">
         <Link href="/battles">
-          <Button size="sm-icon" variant="secondary">
-            <ChevronLeft />
+          <Button
+            variant="ghost"
+            className="relative !pl-0 font-semibold transition-all duration-300 ease-in-out hover:!px-4"
+          >
+            <ChevronLeft className="size-5" />
+            Back
           </Button>
         </Link>
         <div className="flex items-center gap-2 text-xl font-bold text-foreground">

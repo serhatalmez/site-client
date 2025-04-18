@@ -42,7 +42,7 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
   return (
     <div
       className={twMerge(
-        `mode-${slots} relative flex w-full flex-wrap items-center justify-center rounded-2xl p-2`,
+        `mode-${slots} relative flex w-full flex-wrap items-center justify-center p-2`,
       )}
     >
       {/* {tieBreaker && (
@@ -97,8 +97,8 @@ const BorderGradient: React.FC<{ mode: string; isTie: boolean }> = ({
     >
       {!isTie && (
         <>
-          <Icons.Arrow className="absolute -left-[14px] z-50 h-auto w-12 text-gray-main" />
-          <Icons.Arrow className="absolute -right-[14px] z-50 h-auto w-12 rotate-180 text-gray-main" />
+          <Icons.Arrow className="absolute left-[-14px] z-50 h-auto w-12 text-dark-4" />
+          <Icons.Arrow className="absolute right-[-14px] z-50 h-auto w-12 rotate-180 text-dark-4" />
           <Icons.Arrow
             className={cn(
               "absolute -left-[13px] z-50 h-auto w-9 text-green-2",
@@ -114,7 +114,7 @@ const BorderGradient: React.FC<{ mode: string; isTie: boolean }> = ({
         </>
       )}
 
-      <div className="size-full rounded-2xl bg-gray-main"></div>
+      <div className="size-full rounded-2xl bg-dark-4"></div>
     </div>
   );
 };

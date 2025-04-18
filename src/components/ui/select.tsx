@@ -1,9 +1,10 @@
 "use client";
 
 import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import * as React from "react";
 
+import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
@@ -18,12 +19,21 @@ const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & {
     icon?: React.ReactNode;
+    variant?: "secondary" | "battleSortBy";
     size?: "sm" | "md" | "sm-icon" | "icon";
     wrapperClassName?: string;
   }
 >(
   (
-    { className, children, icon, size = "md", wrapperClassName, ...props },
+    {
+      className,
+      children,
+      icon,
+      size = "md",
+      variant = "secondary",
+      wrapperClassName,
+      ...props
+    },
     ref,
   ) => (
     <SelectPrimitive.Trigger
@@ -33,7 +43,7 @@ const SelectTrigger = React.forwardRef<
       className={cn(wrapperClassName)}
     >
       <Button
-        variant={"secondary"}
+        variant={variant}
         size={size}
         className={cn(!size.includes("icon") && "w-full", className)}
       >
@@ -95,9 +105,9 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "relative z-[102] max-h-96 min-w-[8rem] overflow-hidden rounded border border-gray-secondary bg-dark-secondary text-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+        "relative z-[102] max-h-96 gap-1 min-w-[8rem] overflow-hidden rounded-lg border border-dark-1 bg-dark-2 text-light-2 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
         position === "popper" &&
-          "data-[side=bottom]:translate-y-2 data-[side=left]:-translate-x-2 data-[side=right]:translate-x-2 data-[side=top]:-translate-y-2",
+          "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-2 data-[side=right]:translate-x-2 data-[side=top]:-translate-y-2",
         className,
       )}
       position={position}
@@ -106,7 +116,7 @@ const SelectContent = React.forwardRef<
       <SelectScrollUpButton />
       <SelectPrimitive.Viewport
         className={cn(
-          "p-1",
+          "p-1 gap-1",
           position === "popper" &&
             "h-[var(--radix-select-trigger-height)] w-full min-w-[var(--radix-select-trigger-width)]",
         )}
@@ -133,23 +143,30 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName;
 
 const SelectItem = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Item> & {
+    icon?: React.ReactElement;
+  }
+>(({ className, children, icon, ...props }, ref) => (
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full select-none items-center text-foreground py-2 pl-8 pr-2 text-sm outline-none cursor-pointer focus:bg-yellow-2 focus:shadow-gold rounded focus:text-black data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full select-none items-center text-light-2 h-10 px-3 text-sm outline-none cursor-pointer focus:bg-dark-1 rounded focus:text-light-1 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}
   >
-    <span className="absolute left-2 flex size-3.5 items-center justify-center">
+    <span className="absolute right-3 flex size-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="size-4" />
+        <Icons.Check className="size-4" />
       </SelectPrimitive.ItemIndicator>
     </span>
 
-    <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+    <SelectPrimitive.ItemText>
+      <div className="flex flex-row items-center gap-2">
+        {icon}
+        <span className="truncate font-semibold">{children}</span>
+      </div>
+    </SelectPrimitive.ItemText>
   </SelectPrimitive.Item>
 ));
 SelectItem.displayName = SelectPrimitive.Item.displayName;
