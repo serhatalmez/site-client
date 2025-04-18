@@ -6,10 +6,8 @@ import { HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
-import { Event } from "@/components/modals/event";
 import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
@@ -17,25 +15,12 @@ import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import { cn } from "@/lib/utils";
 import { isBrowser } from "@/utils/is-browser";
 
 import AppSidebarUser from "../app-sidebar-user";
-import { EventCard } from "../event-card";
-import { BigWin } from "../modals/big-win";
-import { BlockModal } from "../modals/BlockModal";
-import { CaseInspector } from "../modals/case-inspector";
-import { EnableTwoFactor } from "../modals/enable-two-factor";
-import InfoCardModal from "../modals/info-card-modal";
-import { KYC } from "../modals/kyc";
-import { MuteModal } from "../modals/mute-user";
-import { OtherProfile } from "../modals/other-profile";
-import { RedeemAffiliate } from "../modals/redeem-affiliate";
-import { SelfBan } from "../modals/self-ban";
-import { SSOModal } from "../modals/sso-modal";
-import { TipModal } from "../modals/TipModal";
-import { VerifyTwoFactor } from "../modals/verify-two-factor";
-import { XPBreakdown } from "../modals/xp-breakdown";
-import { Tabs } from "../tabs";
+import { Button } from "../ui/button";
+import { EventCard } from "./event-card";
 import {
   Sidebar,
   SidebarContent,
@@ -100,7 +85,7 @@ export function AppSidebar() {
     })),
   );
 
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [isMobileMode, setIsMobileMode] = useState(false);
 
   const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
@@ -150,6 +135,7 @@ export function AppSidebar() {
     if (me) {
       fetchTicketInfo.mutate();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [me]);
 
   const [count, setCount] = useState(0);
@@ -189,6 +175,7 @@ export function AppSidebar() {
       setCrispOpen(true);
       setCount(0);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [crispOpen]);
 
   function toggleSidebar() {
@@ -200,12 +187,6 @@ export function AppSidebar() {
       return newState;
     });
   }
-
-  useEffect(() => {
-    if (sessionStorage.getItem("navbarOpen") === null) {
-      sessionStorage.setItem("navbarOpen", "false");
-    }
-  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -222,6 +203,7 @@ export function AppSidebar() {
         window.toggleAppNavbarState = null;
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const { isMobile, isTablet } = useDeviceSize();
@@ -239,39 +221,25 @@ export function AppSidebar() {
 
     handleResize();
 
-    // window.addEventListener("resize", handleResize);
-    // return () => window.removeEventListener("resize", handleResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isMobile, isTablet]);
 
   useEffect(() => {
     const savedState = sessionStorage.getItem("navbarOpen");
     if (savedState === null) {
       setOpen(!isMobileMode);
+      setOpen(true);
     }
   }, [isMobileMode]);
   useEffect(() => {
     if (isMobileMode) {
       setOpen(false);
+      handleActiveView("games");
     }
   }, [isMobileMode]);
 
   return (
     <SidebarProvider>
-      <Event />
-      <RedeemAffiliate />
-      <XPBreakdown />
-      <SelfBan />
-      <KYC />
-      <BigWin />
-      <OtherProfile />
-      <MuteModal />
-      <TipModal />
-      <BlockModal />
-      <CaseInspector />
-      <EnableTwoFactor />
-      <VerifyTwoFactor />
-      <InfoCardModal />
-      <SSOModal />
       <Sidebar
         className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
         collapsible="icon"
@@ -281,7 +249,7 @@ export function AppSidebar() {
         setOpen={setOpen}
       >
         <SidebarHeader
-          className={twMerge(
+          className={cn(
             "flex h-[60px] flex-row items-center justify-between gap-3 border-b border-gray-secondary px-4 w-full group-data-[collapsible=icon]:px-2 transition-all duration-200",
           )}
         >
@@ -291,21 +259,28 @@ export function AppSidebar() {
             </div>
           </div>
           <div className="flex w-full items-center justify-center gap-1.5 group-data-[collapsible=icon]:pointer-events-none">
-            <Tabs
-              containerClassName="relative overflow-hidden w-full"
-              tabsClassName="p-0 pb-0.5 rounded flex-nowrap gap-0 w-full"
-              showContent={false}
-              tabs={[
-                {
-                  name: "Games",
-                  onClick: () => handleActiveView("games"),
-                },
-                {
-                  name: "Events",
-                  onClick: () => handleActiveView("events"),
-                },
-              ]}
-            />
+            <div className="relative flex w-full flex-nowrap gap-0.5 overflow-hidden rounded p-0 pb-0.5">
+              <Button
+                className={cn(
+                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-sm !shadow-none`,
+                  activeView === "games" ? "" : "bg-dark-1",
+                )}
+                variant={activeView === "games" ? "default" : "ghost"}
+                onClick={() => handleActiveView("games")}
+              >
+                Games
+              </Button>
+              <Button
+                className={cn(
+                  `relative overflow-hidden size-auto flex-grow p-2 text-sm font-large rounded-sm !shadow-none`,
+                  activeView === "events" ? "" : "bg-dark-1",
+                )}
+                variant={activeView === "events" ? "default" : "ghost"}
+                onClick={() => handleActiveView("events")}
+              >
+                Events
+              </Button>
+            </div>
           </div>
         </SidebarHeader>
         <SidebarContent>
@@ -348,7 +323,7 @@ export function AppSidebar() {
             )}
 
             {activeView === "events" && (
-              <div className="block group-data-[state=expanded]:block md:hidden">
+              <div className="-group-data-[state=expanded]:hidden block">
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <div className="flex flex-col gap-3">
@@ -356,27 +331,19 @@ export function AppSidebar() {
                         title="Weekly Leaderboard"
                         description="Bet and win to climb the leaderboard"
                         endDate={leaderboardEndDate}
-                        items={{
-                          Prize:
-                            "Win a share of 5,000 gold in the weekly leaderboard.",
-                        }} // not being used
-                        link="/leaderboard" //not being used
-                        icon="https://cdn.csgold.bet/assets/v2/event/leaderboard-event.png"
-                        color="#58F67B"
+                        icon="/shared/event-coins.svg"
+                        color="#71E42A"
                         route="/leaderboard"
+                        buttonVariant="green"
                       />
                       <EventCard
                         title="Weekly Raffle"
                         description="Bet and win tickets to the raffle"
                         endDate={raffleEndDate}
-                        items={{
-                          Prize:
-                            "Win a share of 500 gold in the weekly raffle.",
-                        }} // not being used
-                        link="/leaderboard" //not being used
-                        icon="https://cdn.csgold.bet/assets/v2/event/raffle-event.png"
-                        color="#FF2D30"
+                        icon="/shared/event-tickets.svg"
+                        color="#FF4D4D"
                         route="/leaderboard"
+                        buttonVariant="red"
                       />
                     </div>
                   </SidebarMenuItem>
@@ -399,7 +366,7 @@ export function AppSidebar() {
                     >
                       <Link
                         href={item.url}
-                        className={twMerge(
+                        className={cn(
                           "flex items-center gap-2",
                           // item.green && "text-green-500/80",
                         )}

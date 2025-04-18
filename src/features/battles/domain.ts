@@ -1,9 +1,7 @@
 import type { GameHistory } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
-import type {
-  EBattleMode,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
+import type { EBattlePlayerMode } from "@/features/battles/constants";
+import { EBattleMode } from "@/features/battles/constants";
 import type {
   ICase,
   ICaseBattle,
@@ -17,13 +15,44 @@ const getCases = async () => {
   return (await api.get<APIResponse<ICase[]>>("/cases")).data;
 };
 
-const getActiveBattles = async () => {
+const getActiveBattles = async (sortBy?: string, sortType?: "asc" | "desc") => {
   try {
-    return (await api.get<APIResponse<ICaseBattle[]>>("/cases/battles")).data;
+    return (
+      await api.get<APIResponse<ICaseBattle[]>>("/cases/battles", {
+        params: { sortBy, sortType },
+      })
+    ).data;
   } catch {
     return {
       success: false,
       data: [],
+    };
+  }
+};
+const getMeBattles = async (
+  page: number,
+  limit: number,
+  sortBy?: string,
+  sortType?: "asc" | "desc",
+) => {
+  try {
+    return (
+      await api.get<
+        APIResponse<{
+          battles: ICaseBattle[];
+          total: number;
+        }>
+      >("/cases/battles/me", {
+        params: { page, limit, sortBy, sortType },
+      })
+    ).data;
+  } catch {
+    return {
+      success: false,
+      data: {
+        battles: [],
+        total: 0,
+      },
     };
   }
 };
@@ -66,6 +95,7 @@ const createBattle = async ({
   isPrivate,
   isFunded,
   isFastSpin,
+  isCrazy,
 }: {
   cases: ICreateBattleCase[];
   playerMode: EBattlePlayerMode;
@@ -74,7 +104,11 @@ const createBattle = async ({
   isPrivate: boolean;
   isFunded: boolean;
   isFastSpin: boolean;
+  isCrazy: boolean;
 }) => {
+  if (mode === EBattleMode.TEAM) {
+    mode = EBattleMode.NORMAL;
+  }
   if (isFunded) {
     return (
       await api.post<
@@ -90,6 +124,7 @@ const createBattle = async ({
         isGoldenSpin,
         isPrivate,
         isFastSpin,
+        isCrazy,
       })
     ).data;
   } else {
@@ -107,6 +142,7 @@ const createBattle = async ({
         isGoldenSpin,
         isPrivate,
         isFastSpin,
+        isCrazy,
       })
     ).data;
   }
@@ -163,6 +199,7 @@ export {
   getCase,
   getCaseHistory,
   getCases,
+  getMeBattles,
   joinBattle,
   openDemoCase as openDemoCaseDomain,
   openSoloCase as openSoloCaseDomain,

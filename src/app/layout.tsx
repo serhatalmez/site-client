@@ -10,22 +10,12 @@ import React, { Suspense } from "react";
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
 import { MaintenancePage } from "@/components/maintenance";
-import { Cashier } from "@/components/modals/cashier";
-import { ChatTipModal } from "@/components/modals/chat-tip";
-import { Crypto } from "@/components/modals/crypto";
-import { KYC } from "@/components/modals/kyc";
-import { KYCInfo } from "@/components/modals/kyc-info";
-import { Visitor } from "@/components/modals/kyc-visitor";
-import RainTip from "@/components/modals/rain-tip";
-import { Vault } from "@/components/modals/vault";
+import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import { NotificationContextProvider } from "@/contexts/NotificationContext/NotificationContext";
-// import { RainContextProvider } from "@/contexts/RainContext/RainContext";
-import { RewardContextProvider } from "@/contexts/RewardsContext/RewardsContext";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 
 const satoshi = localFont({
@@ -129,49 +119,34 @@ export default function RootLayout({
         />
 
         <SkinsbackContextProvider>
-          <NotificationContextProvider>
-            <RewardContextProvider>
-              {/* <WalletContextProvider> */}
-              <body
-                className={`${satoshi.className} size-full  overflow-hidden bg-dark-main`}
-                data-mode="dark"
-              >
-                <KYCInfo />
+          <body
+            className={`${satoshi.className} size-full  overflow-hidden bg-dark-main`}
+            data-mode="dark"
+          >
+            <BlockedPage />
+            <SiteLoader />
+            <MaintenancePage />
 
-                <BlockedPage />
-                <SiteLoader />
-                <MaintenancePage />
-                <Cashier />
-                <Crypto />
-                <KYC />
+            <div className="max-w-screen flex">
+              <AppSidebar />
+              <CrispWithNoSSR />
+              <ModalsWrapper />
+              <main className="relative flex size-full h-screen flex-col overflow-hidden">
+                <Suspense
+                  fallback={
+                    <div className="flex size-full animate-spin items-center justify-center">
+                      <Loader2 className="size-12 text-yellow-2" />
+                    </div>
+                  }
+                >
+                  <PageWrapper>{children}</PageWrapper>
+                </Suspense>
 
-                <div className="max-w-screen flex">
-                  <Vault />
-                  <AppSidebar />
-                  <Visitor />
-                  <CrispWithNoSSR />
-
-                  <main className="relative flex size-full h-screen flex-col overflow-hidden">
-                    <Suspense
-                      fallback={
-                        <div className="flex size-full animate-spin items-center justify-center">
-                          <Loader2 className="size-12 text-yellow-2" />
-                        </div>
-                      }
-                    >
-                      <PageWrapper>{children}</PageWrapper>
-                    </Suspense>
-
-                    <Toaster />
-                  </main>
-                  <ChatTipModal />
-                  <RainTip />
-                  <AppChat />
-                </div>
-              </body>
-              {/* </WalletContextProvider> */}
-            </RewardContextProvider>
-          </NotificationContextProvider>
+                <Toaster />
+              </main>
+              <AppChat />
+            </div>
+          </body>
         </SkinsbackContextProvider>
       </Providers>
     </html>

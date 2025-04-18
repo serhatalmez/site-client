@@ -9,9 +9,11 @@ import React, {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { Icons } from "@/constants/icons";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
+import { EBattleMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICase,
@@ -22,7 +24,6 @@ import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
-import { GameEndState } from "./game-end-state";
 import PreparingState from "./preparing-state";
 import { SpinnerItem } from "./spinner-item";
 
@@ -217,19 +218,29 @@ const Spinner: React.FC<SpinnerProps> = ({
   // Animation update handler
   const handleUpdate = useCallback(
     (newTile: number) => {
-      if (newTile % 2 === 1) return;
+      // if (newTile % 2 === 1) return;
 
       const activeTile = document.getElementById(
-        `spinner-item-${seat}-${newTile - useVertical}`,
+        `spinner-item-${seat}-${newTile - 1}`,
       );
 
       const activeTileImage = document.getElementById(
-        `spinner-item-${seat}-${newTile - useVertical}-image`,
+        `spinner-item-${seat}-${newTile - 1}-image`,
+      );
+
+      const deactivateTile = document.getElementById(
+        `spinner-item-${seat}-${newTile - 2}`,
+      );
+
+      const deactivateTileImage = document.getElementById(
+        `spinner-item-${seat}-${newTile - 2}-image`,
       );
 
       if (newTile >= 3) {
         if (activeTile && activeTile.style && newTile < 42 + useVertical) {
-          throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
+          if (seat === 0 || isGoldenSpin || isSolo) {
+            throttledPlaySound(SOUND_KEYS.BATTLES_CLICK);
+          }
 
           activeTile.style.opacity = "1";
         }
@@ -237,14 +248,18 @@ const Spinner: React.FC<SpinnerProps> = ({
         if (
           activeTileImage &&
           activeTileImage.style &&
+          deactivateTileImage &&
+          deactivateTile &&
           newTile < 42 + useVertical
         ) {
           activeTileImage.style.transform = "scale(1.25)";
+          deactivateTileImage.style.transform = "scale(1)";
+          deactivateTile.style.opacity = "0.4";
         }
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [seat],
+    [seat, isGoldenSpin],
   );
 
   // Run spin animation
@@ -344,7 +359,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           // +- 300
           const randomTime = Math.random() * 600 - 300;
 
-          spinnerRef.current.style.transition = `transform ${currentDuration - 2700 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
+          spinnerRef.current.style.transition = `transform ${currentDuration - 3000 - randomTime}ms cubic-bezier(0.25, 1, 0.5, 1)`;
 
           spinnerRef.current.style.transform = `translate3d(${isVertical ? "0" : `-${transform + randomPositon}px`}, ${
             !isVertical ? "0" : `-${transform + randomPositon}px`
@@ -379,12 +394,12 @@ const Spinner: React.FC<SpinnerProps> = ({
                   soundManager.play(SOUND_KEYS.GOLD_BAG);
                   onFinish?.();
 
-                  setTimeout(() => {
-                    if (isSolo && spinnerRef.current) {
-                      // spinnerRef.current.style.transition = `transform 0ms`;
-                      // spinnerRef.current.style.transform = ``;
-                    }
-                  }, 3000);
+                  // setTimeout(() => {
+                  //   if (isSolo && spinnerRef.current) {
+                  //     // spinnerRef.current.style.transition = `transform 0ms`;
+                  //     // spinnerRef.current.style.transform = ``;
+                  //   }
+                  // }, 3000);
                 }
 
                 setTimeoutIds([...timoutIds, timeoutId]);
@@ -424,6 +439,36 @@ const Spinner: React.FC<SpinnerProps> = ({
       )}
       ref={spinnerHolderRef}
     >
+      {user?.seat !== 0 &&
+        battle?.activeRound &&
+        battle.state === "PLAYING" &&
+        (battle?.mode === EBattleMode.GROUP ? (
+          <Icons.Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
+        ) : battle?.playerMode === "TWO_V_TWO" ? (
+          user?.seat === 2 && (
+            <>
+              <Icons.Versus
+                className={cn("absolute left-0 h-full w-7 max-md:hidden")}
+              />
+              <Icons.versusMobile
+                className={cn(
+                  "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
+                )}
+              />
+            </>
+          )
+        ) : (
+          <>
+            <Icons.Versus
+              className={cn("absolute left-0 h-full w-7 max-md:hidden")}
+            />
+            <Icons.versusMobile
+              className={cn(
+                "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
+              )}
+            />
+          </>
+        ))}
       <div
         className={cn(
           "relative top-0 flex items-center size-full overflow-hidden",
@@ -469,20 +514,14 @@ const Spinner: React.FC<SpinnerProps> = ({
         {/* <div className="absolute from-bg-secondary to-bg-secondary size-full bg-gradient-to-b via-transparent" /> */}
       </div>
 
-      {isPreparing && !isSolo && (
+      {isPreparing && !isSolo && battle && (
         <PreparingState
-          id={battle?.id}
+          id={battle.id}
           user={user}
           isSelf={isSelf}
-          joinPrice={battle?.joinCost}
-        />
-      )}
-
-      {!isSolo && (
-        <GameEndState
-          isEnded={isEnded}
-          user={user}
-          amountWon={wonAmountPerPlayer}
+          joinPrice={battle.joinCost}
+          mode={battle.mode}
+          playerMode={battle.playerMode}
         />
       )}
     </div>

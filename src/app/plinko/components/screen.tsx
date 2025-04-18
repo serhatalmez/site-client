@@ -1,5 +1,4 @@
 import Matter from "matter-js";
-import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -7,11 +6,12 @@ import { Bets } from "@/app/plinko/components/bets";
 import { createPayoutTexture } from "@/app/plinko/utils/create-payout-texture";
 import { plinkoPayoutToColor } from "@/app/plinko/utils/plinko-payout-to-color";
 import { runBallAnimation } from "@/app/plinko/utils/run-ball-animation";
-import { usePlinkoContext } from "@/contexts/PlinkoContext/PlinkoContext";
+import type { RowCount } from "@/contexts/PlinkoContext/types";
 import { useAppStore } from "@/features/app/store";
-import { multipliers } from "@/features/plinko/constants";
-import type { IBetResponse } from "@/features/plinko/types";
-import { settings } from "@/utils/settings";
+import { EPlinkoMode, multipliers } from "@/features/plinko/constants";
+import type { IBetResponse, IRoundResponse } from "@/features/plinko/types";
+import { useSocket } from "@/hooks/useSocket";
+import { generateSha256Hash } from "@/utils/generate-sha256-hash";
 
 const ratio = 1.5;
 
@@ -32,16 +32,37 @@ const Screen = () => {
     })),
   );
 
-  const {
-    placeBet,
-    bet,
-    rows,
-    mode,
-    updateUserHistory,
-    updateHistory,
-    socialBallRound,
-    socialBalls,
-  } = usePlinkoContext();
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
+  const [bet, setBet] = useState<IBetResponse | null>(null);
+  const [socialBalls, setSocialBalls] = useState(true);
+  const [mode, setMode] = useState<EPlinkoMode>(EPlinkoMode.EASY);
+  const [rows, setRows] = useState<RowCount>(16);
+  const [socialBallRound, setSocialBallRound] = useState<IRoundResponse | null>(
+    null,
+  );
+
+  const handleEndRound = (plinkoRound: IRoundResponse) => {
+    if (
+      plinkoRound.isAnon
+        ? plinkoRound.userId !== generateSha256Hash(me?.id ?? "")
+        : plinkoRound.userId !== me?.id
+    ) {
+    }
+  };
+
+  useSocket({
+    event: "game:plinko:endRound",
+    handler: handleEndRound,
+  });
+
+  useSocket({
+    emit: "game:plinko:getLastRoundsInfo",
+  });
 
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const parentRef = useRef<HTMLDivElement | null>(null);
@@ -208,8 +229,6 @@ const Screen = () => {
         horizontalFriction,
         verticalFriction,
         engine,
-        updateUserHistory,
-        updateHistory,
         bet,
       );
 
@@ -218,64 +237,22 @@ const Screen = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bet, rows, engine]);
 
-  useEffect(() => {
-    if (socialBallRound && socialBalls) {
-      runBallAnimation(
-        false,
-        rows,
-        pegSpacing,
-        ballRadius,
-        pegRadius,
-        gravity,
-        horizontalFriction,
-        verticalFriction,
-        engine,
-        updateUserHistory,
-        updateHistory,
-        undefined,
-        socialBallRound,
-      );
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [socialBallRound, socialBalls]);
-
   return (
     <div className="relative flex w-full flex-col-reverse justify-center gap-4 lg:flex-row">
-      <Bets placeBet={placeBet} />
+      <Bets
+        rows={rows}
+        setRows={setRows}
+        mode={mode}
+        setMode={setMode}
+        setSocialBalls={setSocialBalls}
+        socialBalls={socialBalls}
+        setBet={setBet}
+      />
 
-      <div className="relative flex size-full flex-col items-center  justify-center gap-4 rounded bg-dark-secondary py-4">
-        {settings.eventMode === "xmas" && (
-          <>
-            <div className="absolute -top-3 left-0 flex w-full items-center justify-between">
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/snow_left_md.webp"
-                alt="snow"
-                width={70}
-                height={50}
-                className="pointer-events-none z-50"
-              />
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/snow_right_md.webp"
-                alt="snow"
-                width={70}
-                height={50}
-                className="pointer-events-none z-50"
-              />
-            </div>
-            <div className="absolute -bottom-1 right-0 flex w-full items-center justify-end">
-              <Image
-                src="https://cdn.csgold.bet/assets/v2/xmas/snow_man_plinko.webp"
-                alt="snow"
-                width={70}
-                height={50}
-                className="pointer-events-none z-50"
-              />
-            </div>
-          </>
-        )}
-
-        <div ref={sceneRef} />
-      </div>
+      <div
+        ref={sceneRef}
+        className="py- relative flex w-full items-center justify-center gap-4 rounded bg-dark-secondary"
+      />
     </div>
   );
 };

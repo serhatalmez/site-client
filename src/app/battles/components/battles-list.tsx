@@ -8,9 +8,10 @@ import BattleTile from "./battle-tile";
 
 interface BattlesListProps {
   battles: ICaseBattle[];
+  isHistory?: boolean;
 }
 
-export function BattlesList({ battles }: BattlesListProps) {
+export function BattlesList({ battles, isHistory }: BattlesListProps) {
   return (
     <AnimatePresence mode="popLayout">
       <motion.div
@@ -21,7 +22,7 @@ export function BattlesList({ battles }: BattlesListProps) {
       >
         {battles.map((battle, index) => (
           <motion.div
-            key={`battle-${battle.id}`}
+            key={`battle-${battle.id}-${index}`}
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -30,9 +31,9 @@ export function BattlesList({ battles }: BattlesListProps) {
               ease: "circInOut",
             }}
             layout
-            layoutId={`battle-${battle.id}`}
+            layoutId={`battle-${battle.id}-${index}`}
           >
-            <BattleTile battle={battle} />
+            <BattleTile battle={battle} isHistory={isHistory} />
           </motion.div>
         ))}
       </motion.div>

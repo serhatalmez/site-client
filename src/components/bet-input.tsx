@@ -9,6 +9,7 @@ import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 
 import { Divider } from "./ui/divider";
+import { Input } from "./ui/input";
 
 const BetInput = ({
   type,
@@ -73,10 +74,10 @@ const BetInput = ({
           <Divider size="one-md" />
           <div className="flex w-full items-center gap-2 pl-4">
             <Icons.Coin size="size-8" />
-            <input
+            <Input
               type="number"
               className={twMerge(
-                "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
+                "font-semibold text-white placeholder:font-normal placeholder:text-foreground pl-0",
                 inputClassName && inputClassName,
               )}
               onChange={handleInput}
@@ -89,10 +90,10 @@ const BetInput = ({
       )) || (
         <div className="flex w-full items-center gap-2 pl-4">
           <Icons.Coin size="size-8" />
-          <input
+          <Input
             type="number"
             className={twMerge(
-              "font-semibold text-white placeholder:font-normal placeholder:text-foreground",
+              "font-semibold text-white placeholder:font-normal placeholder:text-foreground pl-0",
               inputClassName && inputClassName,
             )}
             onChange={handleInput}

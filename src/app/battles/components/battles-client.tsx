@@ -1,13 +1,13 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { useCallback, useState } from "react";
 
 import { LoadingWrapper } from "@/components/loading-wrapper";
-import { useAppStore } from "@/features/app/store";
-import { BATTLES_QUERY_KEYS, SORT_OPTIONS } from "@/features/battles/constants";
-import { getActiveBattles } from "@/features/battles/domain";
+import { Button } from "@/components/ui/button";
+import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
+import { getActiveBattles, getMeBattles } from "@/features/battles/domain";
 import type {
   IBattleUser,
   ICaseBattle,
@@ -15,6 +15,7 @@ import type {
 } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
 import type { APIResponse } from "@/types/api";
+import { getPaginationRange } from "@/utils/pagination";
 
 import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
@@ -27,29 +28,73 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   const queryClient = useQueryClient();
 
   const [currentSort, setCurrentSort] = useState<SortOption>("LATEST");
+  const [activeTab, setActiveTab] = useState(0);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(5);
 
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const getSortParams = (
+    sortOption: SortOption,
+  ): { sortBy: string; sortType: "asc" | "desc" } => {
+    switch (sortOption) {
+      case "LATEST":
+        return { sortBy: "createdAt", sortType: "desc" };
+      case "OLDEST":
+        return { sortBy: "createdAt", sortType: "asc" };
+      case "PRICE_DESC":
+        return { sortBy: "joinCost", sortType: "desc" };
+      case "PRICE_ASC":
+        return { sortBy: "joinCost", sortType: "asc" };
+      default:
+        return { sortBy: "createdAt", sortType: "desc" };
+    }
+  };
+
+  const sortParams = getSortParams(currentSort);
 
   const {
     data: { data: battles },
-    isFetching: loading,
-    refetch,
+    isFetching: loadingActive,
   } = useQuery({
-    queryKey: [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+    queryKey: [
+      BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+      sortParams.sortBy,
+      sortParams.sortType,
+    ],
     queryFn: async () => {
-      const response = await getActiveBattles();
-      return response;
+      return await getActiveBattles(sortParams.sortBy, sortParams.sortType);
     },
     initialData: initialData,
+  });
+
+  const { data: historyData, isFetching: loadingHistory } = useQuery({
+    queryKey: [
+      BATTLES_QUERY_KEYS.GET_BATTLE_HISTORY,
+      page,
+      pageSize,
+      sortParams.sortBy,
+      sortParams.sortType,
+    ],
+    queryFn: async () => {
+      return await getMeBattles(
+        page - 1,
+        pageSize,
+        sortParams.sortBy,
+        sortParams.sortType,
+      );
+    },
+    // enabled: activeTab === 1,
   });
 
   const updateBattle = useCallback(
     (battle: ICaseBattle) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
-        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
         (data) => {
           if (!data) return data;
-
           return {
             ...data,
             data: data.data.map((b) =>
@@ -64,16 +109,19 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         },
       );
     },
-    [queryClient],
+    [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
   const addBattle = useCallback(
     (battle: ICaseBattle) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
-        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
         (data) => {
           if (!data) return data;
-
           return {
             ...data,
             data: [battle, ...data.data],
@@ -81,13 +129,17 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         },
       );
     },
-    [queryClient],
+    [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
   const addUserToBattle = useCallback(
     (user: IBattleUser) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
-        [BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES],
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
         (data) => {
           if (!data) return data;
 
@@ -105,7 +157,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
         },
       );
     },
-    [queryClient],
+    [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
   useSocket({
@@ -119,31 +171,126 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   });
 
   useSocket({
+    event: "game:battles:round",
+    handler: updateBattle,
+  });
+
+  useSocket({
     event: "game:battles:join",
     handler: addUserToBattle,
   });
 
-  const sortedBattles = useMemo(() => {
-    if (!battles) return [];
+  const handleTabChange = (tabIndex: number) => {
+    setActiveTab(tabIndex);
+  };
 
-    return battles.sort(SORT_OPTIONS[currentSort].sortFunction);
-  }, [battles, currentSort]);
+  const calculateTotalPages = () => {
+    if (!historyData?.data?.total) return 1;
+    return Math.max(1, Math.floor(historyData.data?.total / pageSize));
+  };
+
+  const isLoading = activeTab === 0 ? loadingActive : loadingHistory;
+
+  const totalCount =
+    activeTab === 0
+      ? battles?.length || 0
+      : typeof historyData?.data === "object"
+        ? historyData?.data?.battles.length || 0
+        : 0;
 
   return (
     <div className="w-full flex-col gap-4">
       <div className="mb-4">
         <BattlesHeader
-          totalBattles={sortedBattles.length}
+          totalBattles={totalCount}
           currentSort={currentSort}
           setCurrentSort={setCurrentSort}
-          battlesLoading={loading}
-          refetchBattles={refetch}
+          onTabChange={handleTabChange}
+          currentIndex={activeTab}
         />
       </div>
 
-      <LoadingWrapper loading={loading}>
-        <BattlesList battles={sortedBattles} />
-      </LoadingWrapper>
+      {activeTab === 0 ? (
+        <LoadingWrapper loading={loadingActive}>
+          <BattlesList battles={battles} />
+        </LoadingWrapper>
+      ) : (
+        <LoadingWrapper loading={loadingHistory}>
+          {historyData?.data && historyData.data?.battles.length > 0 ? (
+            <div className="flex flex-col gap-4">
+              <BattlesList
+                battles={historyData?.data.battles}
+                isHistory={true}
+              />
+              <div className="mt-4 flex flex-col items-center justify-between p-4 sm:flex-row">
+                <div className="flex w-full items-center justify-between">
+                  <div className="flex-1 text-sm text-muted-foreground">
+                    {historyData?.data?.battles.length > 0 ? (
+                      <>
+                        Total Battles{" "}
+                        <span className="text-white">
+                          {historyData?.data?.battles.length}{" "}
+                        </span>{" "}
+                      </>
+                    ) : (
+                      "No entries found"
+                    )}
+                  </div>
+                </div>
+                <div className="flex w-full items-center justify-end gap-2">
+                  <div className="flex items-center space-x-1 rounded p-1">
+                    <Button
+                      aria-label="Go to previous page"
+                      variant="ghost"
+                      onClick={() => setPage(page > 1 ? page - 1 : 1)}
+                      disabled={page <= 1}
+                    >
+                      <ChevronLeftIcon className="size-4" aria-hidden="true" />
+                    </Button>
+                    {getPaginationRange(page, calculateTotalPages(), true).map(
+                      (pageNum, index) =>
+                        pageNum === -1 ? (
+                          <span
+                            key={`ellipsis-${index}`}
+                            className="px-2 text-muted-foreground"
+                          >
+                            ...
+                          </span>
+                        ) : (
+                          <Button
+                            key={`page-${pageNum}`}
+                            variant={page === pageNum ? "secondary" : "ghost"}
+                            onClick={() => setPage(pageNum)}
+                            className="size-8 p-0"
+                          >
+                            {pageNum}
+                          </Button>
+                        ),
+                    )}
+                    <Button
+                      aria-label="Go to next page"
+                      variant="ghost"
+                      onClick={() => {
+                        setPage(page + 1);
+                      }}
+                      disabled={page >= calculateTotalPages()}
+                    >
+                      <ChevronRightIcon className="size-4" aria-hidden="true" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-secondary">
+              <div className="text-center text-foreground">
+                There are no previous battles to show. Start by creating a new
+                one.
+              </div>
+            </div>
+          )}
+        </LoadingWrapper>
+      )}
     </div>
   );
 }

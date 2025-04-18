@@ -5,12 +5,12 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded px-3 py-2 text-sm text-white transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-foreground focus-visible:!border-white/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded px-4 py-3 text-sm font-medium text-light-2 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-gray-main text-white shadow-gray-main hover:bg-gray-main/90",
+          "border border-transparent bg-dark-4 hover:border-dark-1 focus-visible:border-dark-1 disabled:border-transparent disabled:bg-dark-3",
         secondary:
           "bg-dark-secondary text-white shadow-dark-secondary-box hover:bg-dark-secondary/90",
         transparent: "bg-transparent shadow-none",
@@ -20,33 +20,60 @@ const inputVariants = cva(
         sm: "h-7",
         lg: "h-10",
       },
+      hasIcon: {
+        true: "pl-10", // Add padding to the left when there's an icon
+        false: "",
+      },
     },
     defaultVariants: {
       variant: "default",
       inputSize: "default",
+      hasIcon: false,
     },
   },
 );
 
 export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement>,
-    VariantProps<typeof inputVariants> {}
+    VariantProps<typeof inputVariants> {
+  icon?: React.ReactNode;
+  iconClassName?: string;
+}
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, variant, inputSize, type, ...props }, ref) => {
+  (
+    { className, variant, inputSize, type, icon, iconClassName, ...props },
+    ref,
+  ) => {
+    // Determine if we have an icon
+    const hasIcon = !!icon;
+
     return (
-      <input
-        type={type}
-        className={cn(
-          inputVariants({
-            variant,
-            inputSize,
-            className,
-          }),
+      <div className="relative w-full">
+        {icon && (
+          <div
+            className={cn(
+              "absolute left-3 top-1/2 -translate-y-1/2 text-light-4",
+              iconClassName,
+            )}
+          >
+            {icon}
+          </div>
         )}
-        ref={ref}
-        {...props}
-      />
+        <input
+          type={type}
+          className={cn(
+            inputVariants({
+              variant,
+              inputSize,
+              hasIcon,
+              className,
+            }),
+          )}
+          ref={ref}
+          {...props}
+        />
+      </div>
     );
   },
 );

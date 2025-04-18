@@ -95,10 +95,13 @@ interface ICaseBattle {
   isPrivate: boolean;
   isFastSpin: boolean;
   isTie: boolean;
+  round?: number;
   tieTeamsIndexes: number[];
   winningTeam: number;
   spin: boolean;
+  activeRound?: number;
   duration?: number;
+  isCrazy: boolean;
 }
 
 interface ICaseBattleWinners {
@@ -121,11 +124,13 @@ interface RankCaseResponse {
 interface BattlesStore {
   selectedCases: ICase[];
   selectedVersus: EBattlePlayerMode;
+  previousMode: EBattleMode;
   selectedMode: EBattleMode;
   isPrivate: boolean;
   isGoldenSpin: boolean;
   isFastSpin: boolean;
   isFunded: boolean;
+  isCrazy: boolean;
   currentRound: number;
   setCurrentRound: (round: number) => void;
 }

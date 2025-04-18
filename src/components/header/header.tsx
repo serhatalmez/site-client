@@ -238,7 +238,6 @@ const Header = () => {
         </div>
       </div>
     </div>
-    // </WalletContextProvider>
   );
 };
 

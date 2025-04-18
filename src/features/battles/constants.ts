@@ -8,6 +8,7 @@ export const BATTLES_QUERY_KEYS = {
   GET_CASES: "GET_CASES",
   GET_ACTIVE_BATTLES: "GET_ACTIVE_BATTLES",
   GET_BATTLE_WITH_ID: "GET_BATTLE_WITH_ID",
+  GET_BATTLE_HISTORY: "GET_BATTLE_HISTORY",
 };
 
 enum EBattlePlayerMode {
@@ -19,9 +20,12 @@ enum EBattlePlayerMode {
 
 enum EBattleMode {
   "NORMAL" = "NORMAL",
-  "CURSED" = "CURSED",
+  "TEAM" = "TEAM",
   "GROUP" = "GROUP",
   "TERMINAL" = "TERMINAL",
+  "JACKPOT" = "JACKPOT",
+  "TICKET" = "TICKET",
+  "CURSED" = "CURSED",
 }
 
 const BattlePlayerIsOnTop: Record<
@@ -94,16 +98,35 @@ const BattlePlayerModeTexts = {
 
 const BattleModeTexts = {
   [EBattleMode.NORMAL]: "Normal",
-  [EBattleMode.CURSED]: "Cursed",
   [EBattleMode.GROUP]: "Group",
   [EBattleMode.TERMINAL]: "Terminal",
+  [EBattleMode.JACKPOT]: "Jackpot",
+  [EBattleMode.TICKET]: "Ticket",
+};
+
+const BattleModeColors = {
+  [EBattleMode.NORMAL]: "text-[#FFC91A]",
+  [EBattleMode.GROUP]: "text-[#58F67B]",
+  [EBattleMode.TERMINAL]: "text-[#FF7676]",
+  [EBattleMode.JACKPOT]: "text-[#58F67B]",
+  [EBattleMode.CURSED]: "text-[#9C7BFF]",
 };
 
 const BattleModeIcons = {
-  [EBattleMode.NORMAL]: Icons.BattleNormal,
-  [EBattleMode.CURSED]: Icons.BattleCursed,
+  [EBattleMode.NORMAL]: Icons.Cases,
   [EBattleMode.GROUP]: Icons.BattleGroup,
   [EBattleMode.TERMINAL]: Icons.Warning,
+  [EBattleMode.JACKPOT]: Icons.Clover,
+  [EBattleMode.CURSED]: Icons.Sparkle,
+};
+
+const BattleTeamColors: {
+  [key: number]: string;
+} = {
+  0: "border-green-2 shadow-green-3",
+  1: "border-yellow-2 shadow-[#E4A50C]",
+  2: "border-purple-1 shadow-purple-2 ",
+  3: "border-red-2 shadow-red-3",
 };
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
@@ -131,13 +154,80 @@ const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   },
 };
 
+enum BattleGamemodeForm {
+  "Normal" = "Normal",
+  "Group" = "Group",
+  "Team" = "Team",
+}
+
+export const BATTLE_GAMEMODES = [
+  {
+    title: "Normal",
+    icon: Icons.Cases,
+    gamemode: EBattleMode.NORMAL,
+    description:
+      "Classic 1v1 battle mode. Open cases against opponents and win skins.",
+    data: [
+      {
+        label: "1v1",
+        value: EBattlePlayerMode.ONE_V_ONE,
+      },
+      {
+        label: "1v1v1",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE,
+      },
+      {
+        label: "1v1v1v1",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE,
+      },
+    ],
+  },
+  {
+    title: "Group",
+    icon: Icons.BattleGroup,
+    gamemode: EBattleMode.GROUP,
+    description:
+      "Open cases together with friends. Earn your share of the winnings.",
+    data: [
+      {
+        label: "2 Way",
+        value: EBattlePlayerMode.ONE_V_ONE,
+      },
+      {
+        label: "3 Way",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE,
+      },
+      {
+        label: "4 Way",
+        value: EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE,
+      },
+    ],
+  },
+  {
+    title: "Team",
+    icon: Icons.BattleNormal,
+    gamemode: EBattleMode.TEAM,
+    description:
+      "Battle with a friend against other teams. Open cases and win skins.",
+    data: [
+      {
+        label: "2v2",
+        value: EBattlePlayerMode.TWO_V_TWO,
+      },
+    ],
+  },
+];
+
 export {
+  BattleGamemodeForm,
+  BattleModeColors,
   BattleModeIcons,
   BattleModeTexts,
   BattlePlayerIsOnRight,
   BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
   BattleSlots,
+  BattleTeamColors,
   EBattleMode,
   EBattlePlayerMode,
   SORT_OPTIONS,

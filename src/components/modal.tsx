@@ -52,9 +52,9 @@ const ModalHeader = memo(
   }) => (
     <div className="mb-4 flex items-center justify-between">
       <div className="flex items-center gap-3">
-        {/* {titleIcon && (
-          <span className=" [&>*]:text-yellow-2">{titleIcon}</span>
-        )} */}
+        {titleIcon && (
+          <span className=" [&>*]:text-gold-main">{titleIcon}</span>
+        )}
         <span className="text-xl font-semibold leading-none text-white">
           {title}
         </span>

@@ -162,6 +162,24 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   });
 
   useSocket({
+    event: "game:battles:tie",
+    handler: (updatedBattle: ICaseBattle) => {
+      if (updatedBattle.id !== id) return;
+
+      const newBattle = {
+        ...battle,
+        ...updatedBattle,
+        spin: false,
+      };
+
+      queryClient.setQueryData([BATTLES_QUERY_KEYS.GET_BATTLE_WITH_ID, id], {
+        data: newBattle,
+        success: true,
+      });
+    },
+  });
+
+  useSocket({
     event: "game:battles:join",
     handler: (user: IBattleUser) => {
       if (!battle) return;
@@ -197,11 +215,11 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   // Grid columns based on player mode
   const getGridColumns = useCallback(() => {
     const columns = {
-      [EBattlePlayerMode.ONE_V_ONE]: "grid-cols-2 max-md:grid-cols-1",
-      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "grid-cols-3 max-md:grid-cols-1",
-      [EBattlePlayerMode.TWO_V_TWO]: "grid-cols-4 max-md:grid-cols-1",
+      [EBattlePlayerMode.ONE_V_ONE]: "grid-cols-2 max-md:grid-cols-2",
+      [EBattlePlayerMode.ONE_V_ONE_V_ONE]: "grid-cols-3 max-md:grid-cols-3",
+      [EBattlePlayerMode.TWO_V_TWO]: "grid-cols-4 max-md:grid-cols-4",
       [EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE]:
-        "grid-cols-4 max-md:grid-cols-1",
+        "grid-cols-4 max-md:grid-cols-4",
     };
 
     return columns[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
@@ -211,12 +229,8 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   if (!filledDrops) return null;
 
   return (
-    <div className="main-padding relative flex size-full flex-col items-center gap-4">
-      <div
-        className={twMerge(
-          "w-full flex items-center justify-between gap-3 flex-col",
-        )}
-      >
+    <div className="relative flex size-full flex-col items-center gap-3">
+      <div className={twMerge("w-full flex items-center  gap-3 flex-col")}>
         <BattleHeader
           battle={battle}
           currentRound={currentRound}
@@ -226,18 +240,21 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
       <Game drops={filledDrops || []} battle={battle} />
 
-      <div className={twMerge("grid w-full gap-4", getGridColumns())}>
-        {usersWithSlots.map((user) => (
-          <Drops
-            key={`drop-section-${user.seat}`}
-            battle={battle}
-            user={user}
-            drops={filledDrops?.[user.seat] || []}
-            totalRounds={totalRounds}
-            seat={user.seat}
-            amountWon={calculateAmountWon(user.id)}
-          />
-        ))}
+      <div
+        className={twMerge("grid gap-3 w-full max-md:gap-1", getGridColumns())}
+      >
+        {usersWithSlots &&
+          usersWithSlots.map((user) => (
+            <Drops
+              key={`drop-section-${user.seat}`}
+              battle={battle}
+              user={user}
+              drops={filledDrops?.[user.seat] || []}
+              totalRounds={totalRounds}
+              seat={user.seat}
+              amountWon={calculateAmountWon(user.id)}
+            />
+          ))}
       </div>
     </div>
   );
