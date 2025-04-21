@@ -144,11 +144,13 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
     return (
       <div
         className={twMerge(
-          "flex items-center justify-center rounded bg-dark-secondary",
-          orientation === "vertical" ? "w-full h-56" : "h-[105px] w-full",
+          "flex items-center justify-center rounded bg-dark-3",
+          orientation === "vertical"
+            ? "w-full h-56 max-md:h-36 "
+            : "h-[105px] w-full max-md:h-36 ",
         )}
       >
-        <Icons.Logo className="size-12 text-foreground" />
+        <Icons.DiceNoBorder className="size-20 text-dark-1" />
       </div>
     );
   }
@@ -158,7 +160,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   const backgroundColor = colorSet.background;
 
   const DetailOverlay = () => (
-    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded p-4 text-xs font-medium text-white">
+    <div className="absolute inset-0 z-40 flex flex-col gap-2 rounded-lg p-4 text-xs font-medium text-white">
       <div className="flex flex-col">
         <span>Price</span>
         <div className="flex items-center gap-1 text-sm">
@@ -188,7 +190,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
   if (orientation === "vertical") {
     return (
       <div
-        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded border border-transparent p-4 hover:border-current"
+        className="relative z-10 flex h-56 w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-lg border border-transparent p-4 hover:border-current"
         style={{ backgroundColor, color: colorSet.stroke }}
         onClick={handleCardClick}
       >
@@ -224,7 +226,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
 
           <div className="mt-4 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
-            <span className="mt-1 flex items-center justify-center gap-1 text-sm font-light">
+            <span className="mt-1 flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
               <Icons.Coin className="size-3.5" />
               <AnimatedNumber value={itemData.price} />
             </span>

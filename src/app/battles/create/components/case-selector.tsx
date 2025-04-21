@@ -1,10 +1,10 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { CaseTagSelector } from "@/components/case-tag-selector";
+import { CASE_TAGS } from "@/components/case-tag-selector";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,13 +17,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { commafy } from "@/utils/commafy";
 
 import { CreationCase } from "./creation-case";
 
@@ -38,7 +38,31 @@ const PRICE_RANGES = [
   { label: "0.50 - 5.00", min: 0.5, max: 5 },
 ] as const;
 
-const SORT_OPTIONS = ["Ascending", "Descending"] as const;
+const TAG_OPTIONS = {
+  ALL_TAGS: { label: "All Tags", value: "", selectClassName: "" },
+  ...CASE_TAGS,
+};
+
+const SORT_OPTIONS = [
+  {
+    label: "Lowest Price",
+    icon: <Icons.LowestPrice className="size-4" />,
+  },
+  {
+    label: "Highest Price",
+    icon: <Icons.HighestPrice className="size-4" />,
+  },
+  {
+    label: "Newest",
+    icon: <Icons.Newest className="size-4" />,
+    disabled: true,
+  },
+  {
+    label: "Most Popular",
+    icon: <Icons.MostPopular className="size-4" />,
+    disabled: true,
+  },
+];
 
 // Memoized filter function
 const filterCases = (
@@ -72,17 +96,17 @@ const filterCases = (
 // Memoized summary component
 const CaseSummary = memo(
   ({ totalCost, totalRounds }: { totalCost: number; totalRounds: number }) => (
-    <div className="flex items-center gap-8">
-      <div className="flex flex-col items-start gap-1">
-        <Label>Join cost</Label>
-        <span className="flex items-center gap-1 font-bold">
-          <Icons.Coin className="size-4" />
-          {commafy(totalCost)}
-        </span>
+    <div className="flex gap-4 xl:gap-8">
+      <div className="flex items-center gap-2.5">
+        <span className="text-sm text-[#707689]">Rounds</span>
+        <span className="font-bold text-white">{totalRounds}</span>
       </div>
-      <div className="flex flex-col items-start gap-1">
-        <Label>Rounds</Label>
-        <span className="font-bold">{totalRounds}</span>
+      <div className="flex items-center gap-2.5">
+        <span className="text-sm text-[#707689]">Join Cost</span>
+        <span className="flex items-center gap-2 text-white">
+          <Icons.Coin className="size-4" />
+          <span className="font-bold">{totalCost.toFixed(2)}</span>
+        </span>
       </div>
     </div>
   ),
@@ -96,6 +120,14 @@ const CaseSelector = () => {
       selectedCases: state.selectedCases,
     })),
   );
+
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+
+  const playerBalance = me?.wallet.balance || 0;
 
   const { data: { data: cases } = { data: [] } } = useQuery({
     queryKey: [BATTLES_QUERY_KEYS.GET_CASES],
@@ -119,6 +151,13 @@ const CaseSelector = () => {
     },
     [],
   );
+
+  // Automatically set sortOrder to 1 if playerBalance is 1500 or above
+  useEffect(() => {
+    if (playerBalance >= 1500) {
+      setFilters((prevFilters) => ({ ...prevFilters, sortOrder: 1 }));
+    }
+  }, [playerBalance]);
 
   // Memoize filtered cases
   const filteredCases = useMemo(
@@ -161,81 +200,99 @@ const CaseSelector = () => {
   return (
     <Modal
       isOpen={isOpen}
-      onClose={closeModal}
-      className="max-w-[1000px]"
-      title="Select your cases"
+      onClose={() => {
+        if (document.activeElement?.role === "combobox") {
+          return;
+        }
+        closeModal();
+      }}
+      className="max-w-[1000px] border-[#313643] bg-gray-secondary"
+      title="Select cases"
+      titleIcon={<Icons.PlusFilled className="size-5" />}
     >
       <div className="flex w-full flex-col items-center">
         <div className="flex w-full flex-col gap-4">
-          <div className="flex w-full gap-4">
-            <div className="flex w-1/2 flex-col gap-2 md:w-full">
-              <Label htmlFor="search">Search</Label>
+          <div className="flex w-full flex-col gap-4">
+            <div className="flex w-full flex-col gap-2 md:w-full">
               <Input
-                type="text"
+                type="search"
                 variant={"secondary"}
                 id="search"
-                placeholder="e.g. Hellfire"
+                icon={<Icons.Search className="size-4" />}
+                placeholder="Search for cases..."
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
-                className="input h-9 w-full"
+                className="input h-10 w-full bg-[#13141B] shadow-none"
                 autoComplete="off"
               />
             </div>
 
-            <div className="flex w-1/2 flex-col gap-2">
-              <Label htmlFor="price-range">Price Range</Label>
-              <Select
-                onValueChange={(value) =>
-                  updateFilter("priceRange", parseInt(value))
-                }
-                value={filters.priceRange.toString()}
-              >
-                <SelectTrigger size="sm">
-                  <SelectValue placeholder="Price Range" />
-                </SelectTrigger>
-                <SelectContent>
-                  {PRICE_RANGES.map((range, index) => (
-                    <SelectItem key={range.label} value={index.toString()}>
-                      <div className="flex flex-row items-center gap-2">
-                        <Icons.Coin />
-                        <span className="truncate">{range.label}</span>
-                      </div>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <div className="flex w-full items-center gap-2">
+              <div className="flex w-1/2 flex-col gap-3">
+                <Label htmlFor="price-range">Tags</Label>
+                <Select
+                  onValueChange={(value) =>
+                    updateFilter("tagFilter", value === "ALL_TAGS" ? "" : value)
+                  }
+                  value={filters.tagFilter || "ALL_TAGS"}
+                >
+                  <SelectTrigger
+                    variant="battleSortBy"
+                    size="sm"
+                    className="h-10 shadow-none"
+                  >
+                    <SelectValue placeholder="All Tags" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
+                      <SelectItem
+                        key={key}
+                        value={key}
+                        className={tag.selectClassName}
+                      >
+                        <div className="flex flex-row items-center gap-2">
+                          <span className="truncate">{tag.label}</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
-            <div className="flex w-1/2 flex-col gap-2">
-              <Label htmlFor="sort-order">Sort Order</Label>
-              <Select
-                onValueChange={(value) =>
-                  updateFilter("sortOrder", parseInt(value))
-                }
-                value={filters.sortOrder.toString()}
-              >
-                <SelectTrigger size="sm">
-                  <SelectValue placeholder="Sort Order" />
-                </SelectTrigger>
-                <SelectContent>
-                  {SORT_OPTIONS.map((option, index) => (
-                    <SelectItem key={option} value={index.toString()}>
-                      {option}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="flex w-1/2 flex-col gap-3">
+                <Label htmlFor="sort-order">Sort Order</Label>
+                <Select
+                  onValueChange={(value) =>
+                    updateFilter("sortOrder", parseInt(value))
+                  }
+                  value={filters.sortOrder.toString()}
+                >
+                  <SelectTrigger
+                    size="sm"
+                    className="h-10 shadow-none"
+                    variant="battleSortBy"
+                  >
+                    <SelectValue placeholder="Sort Order" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {SORT_OPTIONS.map((option, index) => (
+                      <SelectItem
+                        key={option.label}
+                        value={index.toString()}
+                        icon={option.icon}
+                        disabled={option.disabled}
+                      >
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-          </div>
-          <div className="flex w-full gap-3">
-            <CaseTagSelector
-              selectedTag={filters.tagFilter}
-              setSelectedTag={(tag) => updateFilter("tagFilter", tag)}
-            />
           </div>
         </div>
 
-        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[520px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden max-md:grid-cols-2 max-md:gap-2">
+        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[520px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden rounded bg-dark-secondary p-2 max-md:grid-cols-2 max-md:gap-2">
           {filteredCases.map((battleCase) => (
             <CreationCase key={battleCase.id} content={battleCase} />
           ))}
@@ -247,12 +304,10 @@ const CaseSelector = () => {
           </div>
 
           <div className="flex w-full gap-2 md:w-auto">
-            <Button variant="secondary" className="px-3" onClick={resetFilters}>
-              Clear Selection
+            <Button variant="ghost" onClick={resetFilters}>
+              Clear
             </Button>
-            <Button className="w-full md:w-32" onClick={() => closeModal()}>
-              Confirm
-            </Button>
+            <Button onClick={closeModal}>Add Cases</Button>
           </div>
         </div>
       </div>

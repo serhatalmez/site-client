@@ -1,68 +1,74 @@
 "use client";
 
+import { LightningBoltIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useMemo } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { Cases } from "@/app/battles/[id]/components/cases";
-import Loader from "@/app/battles/components/loader";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Icons } from "@/constants/icons";
+import { useAppStore } from "@/features/app/store";
 import {
+  BattleModeColors,
   BattleModeIcons,
+  EBattleMode,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { settings } from "@/utils/settings";
-
-// Constants
-const SPIN_DURATION = 10000; // duration of each roll in milliseconds
-const UPDATE_INTERVAL = 100;
 
 interface BattleUserProps {
   user: IBattleUser;
   battle: ICaseBattle;
-  showDivider: boolean;
+  index: number;
+  totalUsers: number;
 }
 
-const BattleUser = memo(({ user, battle, showDivider }: BattleUserProps) => (
-  <div className="flex items-center gap-3">
-    {!user.id.includes("empty") ? (
-      <Image
-        src={
-          user.avatar ||
-          `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
-        }
-        alt="Avatar"
-        className={cn(
-          "size-10 border border-transparent rounded shadow-inner",
-          !user.avatar && "size-10 border-gold-main",
-        )}
-        width={256}
-        height={256}
-      />
-    ) : (
-      <div className="flex size-10 items-center justify-center rounded bg-gray-main">
-        <Link href={`/battles/${battle.id}`} className="size-10">
-          <Loader type="list" />
-        </Link>
-      </div>
-    )}
+const BattleUser = memo(
+  ({ user, battle, index, totalUsers }: BattleUserProps) => {
+    const shouldShowVs = useMemo(() => {
+      if (battle.mode === EBattleMode.GROUP) {
+        return false;
+      }
+      if (battle.playerMode === EBattlePlayerMode.TWO_V_TWO) {
+        return index === 1;
+      }
+      return index < totalUsers - 1;
+    }, [battle.mode, battle.playerMode, index, totalUsers]);
 
-    {showDivider && battle.playerMode && (
+    return (
       <>
-        {battle.mode === "GROUP" ? (
-          <Icons.Handshake className="size-3.5 text-[#4b4f58]" />
+        {!user.id.includes("empty") ? (
+          <div className="size-10 shrink-0">
+            <Image
+              src={
+                user.avatar ||
+                `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
+              }
+              alt="Avatar"
+              className="size-10 rounded-md border border-light-4"
+              width={40}
+              height={40}
+              style={{ objectFit: "cover" }}
+            />
+          </div>
         ) : (
-          <Icons.Battles className="size-3.5 text-[#4b4f58]" />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-dark-4">
+            <span className="text-base font-semibold text-light-4">?</span>
+          </div>
+        )}
+
+        {shouldShowVs && (
+          <span className="text-xs font-semibold text-light-2">VS</span>
         )}
       </>
-    )}
-  </div>
-));
+    );
+  },
+);
 
 BattleUser.displayName = "BattleUser";
 
@@ -71,13 +77,16 @@ const BattleUsers = memo(
     battle,
     users,
     newSlots,
+    isHistory,
   }: {
     battle: ICaseBattle;
     users: IBattleUser[];
     newSlots: number;
+    isHistory?: boolean;
   }) => {
-    const Icon = BattleModeIcons[battle.mode];
-    const showSnow = useMemo(() => Math.random() > 0.5, []);
+    const Icon = BattleModeIcons[battle.mode as keyof typeof BattleModeIcons];
+    const colortext =
+      BattleModeColors[battle.mode as keyof typeof BattleModeColors];
     const formatedUsers = useMemo(() => {
       return Array.from(
         { length: newSlots },
@@ -89,71 +98,82 @@ const BattleUsers = memo(
       ) as IBattleUser[];
     }, [users, newSlots]);
 
-    const showDivider = (
-      index: number,
-      playerType: EBattlePlayerMode,
-      gameMode: string,
-    ) => {
-      if (
-        gameMode === "NORMAL" ||
-        gameMode === "CURSED" ||
-        gameMode === "GROUP" ||
-        gameMode === "TERMINAL"
-      ) {
-        if (playerType === EBattlePlayerMode.ONE_V_ONE) {
-          return index === 0;
-        }
-
-        if (playerType === EBattlePlayerMode.ONE_V_ONE_V_ONE) {
-          return index === 0 || index === 1;
-        }
-
-        if (playerType === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE) {
-          return index === 0 || index === 1 || index === 2;
-        }
-
-        if (playerType === EBattlePlayerMode.TWO_V_TWO) {
-          return index === 1;
-        }
-      }
-
-      return false;
-    };
-
     if (!battle) return null;
 
     return (
-      <div className="flex items-center justify-center md:w-full">
-        <div className="relative flex flex-col items-center gap-2">
-          <div className="flex items-center gap-1.5">
-            <Icon className="size-2.5" />
-            <Label className="text-sm capitalize">
-              {battle.mode.toLowerCase()} Mode
-            </Label>
+      <div className="flex flex-col gap-4 md:gap-6">
+        {/* Game mode and tags section */}
+        <div className="flex items-center justify-between md:gap-4">
+          <div className={cn("flex items-center gap-2", colortext)}>
+            <Icon
+              className={twMerge("size-4", isHistory && "text-[#5A6071]")}
+            />
+            <span
+              className={twMerge(
+                "text-sm font-bold capitalize text-white md:text-base",
+                isHistory && "text-[#5A6071]",
+              )}
+            >
+              {battle.mode === EBattleMode.JACKPOT
+                ? battle.playerMode === EBattlePlayerMode.TWO_V_TWO
+                  ? "Team"
+                  : "Normal"
+                : battle.mode.charAt(0).toUpperCase() +
+                  battle.mode.slice(1).toLowerCase()}
+            </span>
           </div>
-          <div className="relative flex h-full items-center justify-start gap-3 overflow-hidden max-md:w-full max-md:scale-90 max-md:items-end max-md:justify-end max-md:pt-2">
-            {settings.eventMode === "xmas" && (
-              <>
-                {showSnow && (
-                  <Image
-                    src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-                    alt="snow"
-                    width={200}
-                    height={30}
-                    className="pointer-events-none absolute -top-2 left-1/2 z-50 -translate-x-1/2"
-                  />
-                )}
-              </>
+
+          <div className="flex items-center gap-1 md:gap-2">
+            {battle.isFastSpin && (
+              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+                <LightningBoltIcon className="fill-gold-main text-gold-main" />
+              </div>
             )}
-            {formatedUsers.map((user, index) => (
-              <BattleUser
-                key={`battle-${battle.id}-avatar-${index}`}
-                user={user}
-                battle={battle}
-                showDivider={showDivider(index, battle.playerMode, battle.mode)}
-              />
-            ))}
+            {battle.isPrivate && (
+              <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
+                <Icons.TierLocked className="size-3.5 text-red-1" />
+              </div>
+            )}
+            {battle.isCrazy && (
+              <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
+                <Icons.BattleCursed className="size-3.5 text-purple-2" />
+              </div>
+            )}
+            {battle.mode === EBattleMode.TERMINAL && (
+              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+                <Icons.Warning className="size-3.5 text-gold-main" />
+              </div>
+            )}
+            {battle.mode === EBattleMode.JACKPOT && (
+              <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
+                <Icons.Clover className="size-3.5 text-green-1" />
+              </div>
+            )}
+            {battle.isGoldenSpin && (
+              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
+                <Icons.Logo className="size-3.5 text-gold-main" />
+              </div>
+            )}
           </div>
+        </div>
+
+        {/* Players section */}
+        <div
+          className={twMerge(
+            "flex items-center gap-3",
+            battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
+              "justify-between",
+          )}
+        >
+          {formatedUsers.map((user, index) => (
+            <BattleUser
+              key={`battle-${battle.id}-avatar-${index}`}
+              user={user}
+              battle={battle}
+              index={index}
+              totalUsers={formatedUsers.length}
+            />
+          ))}
         </div>
       </div>
     );
@@ -162,50 +182,67 @@ const BattleUsers = memo(
 
 BattleUsers.displayName = "BattleUsers";
 
-const BattleInfo = memo(
-  ({
-    battle,
-    isRunning,
-    isFinished,
-  }: {
-    battle: ICaseBattle;
-    isRunning: boolean;
-    isFinished: boolean;
-  }) => (
-    <div className="z-0 flex w-full items-center justify-end gap-2 max-md:flex-col max-md:items-center max-md:justify-between md:gap-12">
-      <div className="flex flex-col gap-2 max-md:pb-1">
-        <Label>Battle Cost</Label>
-        <span className="flex items-center gap-1.5 text-left text-white">
-          <Icons.Coin className="size-5" />
-          {battle.isFunded ? (
-            <span>Free</span>
-          ) : (
-            <span>{commafy(battle.joinCost)}</span>
-          )}
+const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
+  <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
+    <div className="flex flex-col gap-1 md:items-center md:gap-2">
+      <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
+      <div className="flex items-center gap-1.5 md:gap-2">
+        <Icons.Coin className="size-4" />
+        <span className="font-bold text-white">
+          {battle.isFunded ? "Free" : commafy(battle.joinCost)}
         </span>
       </div>
-
-      <Link href={`/battles/${battle.id}`} className="max-md:w-full">
-        <Button
-          className="max-md:!w-full md:w-[120px]"
-          variant={isFinished ? "secondary" : "default"}
-        >
-          {isFinished
-            ? "View Battle"
-            : isRunning
-              ? "Join Battle"
-              : "View Battle"}
-        </Button>
-      </Link>
     </div>
-  ),
-);
+
+    <Link href={`/battles/${battle.id}`} className="w-24 md:w-auto">
+      <Button
+        className="w-full md:w-24"
+        variant={
+          battle.state === "FINISHED"
+            ? "secondary"
+            : battle.mode === "GROUP"
+              ? "green"
+              : battle.playerMode === "TWO_V_TWO"
+                ? "red"
+                : "default"
+        }
+      >
+        {battle.state === "FINISHED"
+          ? "View Battle"
+          : battle.state === "PREPARING"
+            ? "Join Battle"
+            : "View Battle"}
+      </Button>
+    </Link>
+  </div>
+));
 
 BattleInfo.displayName = "BattleInfo";
 
-const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
+const BorderColorsForBattleMode = {
+  NORMAL: "#FFC91A",
+  GROUP: "#71E42A",
+  TEAM: "#FF4D4D",
+  CURSED: "#9C7BFF",
+  TERMINAL: "#FF4D4D",
+};
+
+const GradientColorsForBattleMode = {
+  NORMAL: ["#2B2822", "#191B22"],
+  GROUP: ["#1E2E19", "#191B22"],
+  TEAM: ["#2E1919", "#191B22"],
+  CURSED: ["#261930", "#191B22"],
+  TERMINAL: ["#2E1919", "#191B22"],
+};
+const BattleTile = ({
+  battle,
+  isHistory,
+}: {
+  battle: ICaseBattle;
+  isHistory?: boolean;
+}) => {
   const users = battle.users?.flat() ?? [];
-  const isRunning = battle.state === "PLAYING" && battle.timestampCreatedAt > 0;
+  const { me } = useAppStore();
 
   const newSlots = useMemo(() => {
     switch (battle.playerMode) {
@@ -222,37 +259,87 @@ const BattleTile = ({ battle }: { battle: ICaseBattle }) => {
   }, [battle.playerMode]);
 
   const currentRound = useMemo(() => {
-    if (!battle || !battle.users) return 0;
-    return battle.users[0].drops.length - 1;
+    if (!battle || !battle.users || !battle.round) return 0;
+    return battle.round - 1;
   }, [battle]);
 
+  const borderColor =
+    BorderColorsForBattleMode[
+      battle.mode as keyof typeof BorderColorsForBattleMode
+    ] || "#FFC91A";
+
+  const [gradientStart, gradientEnd] = GradientColorsForBattleMode[
+    battle.mode as keyof typeof GradientColorsForBattleMode
+  ] || ["#2B2822", "#191B22"];
+
+  const tileStyle = isHistory
+    ? {
+        background: "#191B22",
+        boxShadow: "inset 0px 0px 0px 1px #202430",
+      }
+    : {
+        background: `linear-gradient(90deg, ${gradientStart} 0%, ${gradientEnd} 19.88%)`,
+        boxShadow: "inset 0px 0px 0px 1px #202430",
+        borderLeftColor: borderColor,
+      };
+
+  const isWinner = useMemo(() => {
+    if (!battle.winners || !me) return false;
+    return battle?.winners?.winningTeamUsers?.includes(me.id || "");
+  }, [battle.winners, me]);
+
   return (
-    <div
-      className={cn(
-        "relative flex h-[120px] w-full items-center rounded shadow-inner-sm bg-gray-secondary px-6 max-md:h-auto max-md:flex-col max-md:p-4",
-        battle.state === "FINISHED" &&
-          "bg-dark-secondary shadow-dark-secondary-box",
+    <div className="flex h-full flex-row gap-2">
+      {isHistory && (
+        <div
+          className={cn(
+            "flex items-center justify-center w-8 rounded-lg",
+            isWinner
+              ? "bg-green-4 border border-green-3"
+              : "bg-red-4 border border-red-3",
+          )}
+        >
+          <div className="flex items-center justify-center">
+            {isWinner ? (
+              <Icons.WinB className="size-4 text-green-400" />
+            ) : (
+              <Icons.Loss className="size-4 text-red-400" />
+            )}
+          </div>
+        </div>
       )}
-    >
-      <BattleUsers battle={battle} users={users} newSlots={newSlots} />
 
-      <div className="flex w-full max-md:my-4 max-md:scale-90 max-md:items-center max-md:justify-center">
-        <Cases
-          cases={battle.cases}
-          selector
-          currentRound={currentRound}
-          // isFinished={battle.state === "FINISHED"}
-          // isRunning={isRunning}
-        />
+      <div
+        className={cn(
+          "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
+          "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
+          isHistory ? "" : "border-l-2",
+        )}
+        style={tileStyle}
+      >
+        <div className="w-full shrink-0 md:w-72">
+          <BattleUsers
+            battle={battle}
+            users={users}
+            newSlots={newSlots}
+            isHistory={isHistory}
+          />
+        </div>
+        <div className="h-24 w-full md:h-fit md:w-0 md:flex-1">
+          <Cases
+            cases={battle.cases}
+            selector
+            currentRound={currentRound}
+            battle={battle}
+            isHistory={isHistory}
+          />
+        </div>
+
+        <div className="w-full shrink-0 md:w-56">
+          <BattleInfo battle={battle} />
+        </div>
       </div>
-
-      <BattleInfo
-        battle={battle}
-        isRunning={isRunning}
-        isFinished={battle.state === "FINISHED"}
-      />
     </div>
   );
 };
-
 export default memo(BattleTile);

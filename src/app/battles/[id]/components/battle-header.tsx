@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { LightningBoltIcon } from "@radix-ui/react-icons";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -7,19 +7,26 @@ import { twMerge } from "tailwind-merge";
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
 import { Icons } from "@/constants/icons";
-import { BattlePlayerModeTexts } from "@/features/battles/constants";
+import { EBattleMode } from "@/features/battles/constants";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import { commafy } from "@/utils/commafy";
+import { cn } from "@/lib/utils";
 
-import { BattleModeBadge } from "./battle-mode-badge";
 import { Cases } from "./cases";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
   currentRound: number;
   totalRounds: number | null;
+}
+
+interface ECaseCounterProps {
+  totalRounds: number | null;
+  state: BattleState;
+  currentRound: number;
+  cases: ICase[];
+  className?: string;
 }
 
 type BattleState = "PREPARING" | "FINISHED" | "PLAYING";
@@ -38,6 +45,55 @@ const States: Record<BattleState, { label: string; color: string }> = {
     color: "text-foreground",
   },
 } as const;
+
+const CaseCounter: React.FC<ECaseCounterProps> = ({
+  totalRounds,
+  state,
+  currentRound,
+  cases,
+  className,
+}) => {
+  return (
+    <div
+      className={cn(
+        "flex items-center overflow-hidden max-w-96 relative ",
+        totalRounds && totalRounds <= 10 && "justify-center",
+        className,
+      )}
+    >
+      <div
+        className={
+          "absolute flex items-center transition-all duration-300 ease-in-out"
+        }
+        style={{
+          transform:
+            state !== "FINISHED"
+              ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound + 5) : 0}px + ${currentRound >= 5 && "50%"}))`
+              : "none",
+        }}
+      >
+        {cases.map((_, index) => (
+          <div className="flex items-center" key={index}>
+            {/* This is a gap */}
+            <div
+              className={cn("h-px w-3 bg-dark-1", index === 0 && "hidden")}
+            ></div>
+            {/* This is a case count */}
+            <div
+              key={"case-count-" + index}
+              className={cn(
+                "bg-dark-1 text-light-3 rounded size-5 flex items-center justify-center text-xs font-bold",
+                index === currentRound && "bg-light-3 text-light-1",
+              )}
+            >
+              {index + 1}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export const BattleHeader: React.FC<BattleHeaderProps> = ({
   battle,
@@ -61,41 +117,32 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md bg-dark-secondary p-4">
-      <div className="flex w-full justify-between">
-        <div className="left relative z-10 flex items-center max-md:justify-between">
+    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md">
+      <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
+        <div className="relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">
-            <Button size={"icon"} variant="secondary" className="relative">
+            <Button
+              variant="ghost"
+              className="relative px-0 font-semibold transition-all duration-300 ease-in-out hover:px-3"
+            >
               <ChevronLeft className="size-5" />
+              Back
             </Button>
           </Link>
         </div>
 
-        <div
-          className={twMerge(
-            "flex items-center justify-center gap-4 max-md:hidden",
-            battle.state === "FINISHED" && "opacity-25",
-          )}
-        >
-          <div className="flex flex-col items-center text-sm">
-            <span className="text-xs text-white/50">Battle Cost</span>
-            <div className="flex items-center gap-1 text-sm font-medium text-yellow-2">
-              <Icons.Coin />
-              {battle?.joinCost}
-            </div>
-          </div>
+        <CaseCounter
+          totalRounds={totalRounds}
+          state={battle.state}
+          currentRound={currentRound}
+          cases={flatCases}
+          className="max-md:hidden"
+        />
 
-          <Cases
-            cases={battle.cases}
-            currentRound={currentRound}
-            selector={false}
-          />
-        </div>
-
-        <div className="flex items-center justify-end gap-4">
+        <div className="flex items-center justify-end gap-1">
           <div className="relative">
-            <Button variant="secondary" size="icon" onClick={handleCopyLink}>
-              <Icons.Share className="size-5" />
+            <Button variant="ghost" size="icon" onClick={handleCopyLink}>
+              <Icons.Link className="size-5" />
             </Button>
             {showTooltip && (
               <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-b px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-b">
@@ -103,70 +150,105 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               </div>
             )}
           </div>
+          <VolumeSlider
+            className="!relative !w-auto "
+            sliderClassName="right-0"
+            left
+          />
           <Button
-            variant="secondary"
+            variant="ghost"
             size="icon"
-            className="relative"
+            className="relative !px-0 duration-300 ease-in-out hover:px-3"
             onClick={() =>
               openModal({
                 id: battle?.id,
                 game: "Case Battle",
                 eosBlockId: battle?.eosBlockId,
                 serverSeed: battle?.serverSeed,
-                publicSeed: battle?.publicSeed,
+
                 timestampCreatedAt: battle?.createdAt,
               })
             }
           >
             <Icons.Info className="size-5" />
           </Button>
-          <VolumeSlider
-            className="!relative !w-auto"
-            sliderClassName="right-0"
-            left
-          />
         </div>
       </div>
-      <div className="h-px w-full bg-gray-secondary"></div>
-      <div className="flex w-full items-center justify-between">
-        <div className="flex gap-3">
-          <div className="hidden min-w-10 items-center rounded bg-gray-secondary px-6 py-2 text-center text-sm text-foreground shadow-gray md:flex">
-            {BattlePlayerModeTexts[battle.playerMode]}
-          </div>
-
-          <div className="flex min-w-10 items-center rounded bg-gray-secondary px-3 py-2 text-center text-sm text-foreground shadow-gray">
-            {currentRound + 1}/{totalRounds}
+      <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
+        <div className="flex w-max flex-col justify-center gap-3">
+          <span className="flex items-center gap-2 text-sm text-light-2">
+            <Icons.CaseIcon className="size-4" />
+            Battle Cost
+          </span>
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <Icons.Coin className="size-[18px]" />
+            {battle?.joinCost}
           </div>
         </div>
+        <div
+          className={twMerge(
+            "flex items-center justify-center gap-4 max-md:hidden max-w-96 w-full mask-right",
+            battle.state === "FINISHED" && "opacity-25",
+          )}
+        >
+          <Cases
+            cases={battle.cases}
+            currentRound={currentRound}
+            selector={false}
+            noBorder
+          />
+        </div>
 
-        <div className="absolute inset-x-0 flex items-center justify-center">
-          {currentCase ? (
-            <motion.div
-              key={`${currentCase.id}-currentCase`}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              className="flex items-center gap-2 px-3 py-2"
-            >
-              <span className="flex flex-col items-center">
-                <span className="text-sm text-foreground">
-                  {currentCase.name}
-                </span>
-                <span className="flex items-center gap-1 text-sm text-white">
-                  <Icons.Coin className="size-3.5 text-yellow-2" />
-                  {commafy(currentCase.price)}
-                </span>
-              </span>
-            </motion.div>
-          ) : (
-            <div className={twMerge("text-sm", States.PLAYING.color)}>
-              {state.label}
+        <div className="flex items-center justify-end gap-2 text-sm font-medium">
+          {battle.isPrivate && (
+            <div className="flex size-8 items-center justify-center rounded-full bg-red-4 px-2 py-1">
+              <Icons.TierLocked className="size-4 text-red-1" />
+            </div>
+          )}
+          {battle.isGoldenSpin && (
+            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
+              <Icons.Logo className="size-4 text-gold-main" />
+            </div>
+          )}
+          {battle.isFastSpin && (
+            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
+              <LightningBoltIcon className="fill-gold-main text-gold-main" />
+            </div>
+          )}
+          {battle.isCrazy && (
+            <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-[#38325A] px-3  py-2 text-purple-2">
+              <Icons.BattleCursed className="size-4" />
+              Cursed
+            </div>
+          )}
+          {battle.mode === EBattleMode.TERMINAL && (
+            <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-gold-main">
+              <Icons.Warning className="size-4" />
+              Terminal
+            </div>
+          )}
+          {battle.mode === EBattleMode.JACKPOT && (
+            <div className="flex h-8 items-center justify-center gap-1.5 rounded-full bg-green-4 px-3 py-2 text-green-1">
+              <Icons.Clover className="size-4" />
+              Jackpot
             </div>
           )}
         </div>
-        <div className="flex items-center gap-2">
-          <BattleModeBadge mode={battle?.mode ?? ""} />
-        </div>
+      </div>
+      <CaseCounter
+        totalRounds={totalRounds}
+        state={battle.state}
+        currentRound={currentRound}
+        cases={flatCases}
+        className="h-6 md:hidden"
+      />
+      <div className="h-16 md:hidden">
+        <Cases
+          cases={battle.cases}
+          currentRound={currentRound}
+          selector={false}
+          noBorder
+        />
       </div>
     </div>
   );

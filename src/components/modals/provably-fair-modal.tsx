@@ -1,6 +1,5 @@
 "use client";
 
-import { Info } from "lucide-react";
 import React from "react";
 
 import { Modal } from "@/components/modal";
@@ -24,7 +23,7 @@ const ProvablyFairModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      titleIcon={<Info className="size-5 text-dark-main" />}
+      // titleIcon={<Info className="size-5 text-dark-main" />}
       title={`${data?.game || "Game"} Information`}
       className="!w-[400px]"
     >

@@ -1,9 +1,9 @@
 "use client";
 
-import { PlusSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { Icons } from "@/constants/icons";
 import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
@@ -55,31 +55,55 @@ export function CreateBattleCases() {
     }
   }, [draggedCase?.id, hoverIndex, selectedCases]);
 
+  const [hoverOnButton, setHoverOnButton] = useState(false);
+  const handleMouseEnter = () => {
+    setHoverOnButton(true);
+  };
+  const handleMouseLeave = () => {
+    setHoverOnButton(false);
+  };
+
   return (
-    <>
-      <CaseSelector />
-      <div className="grid w-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
-        <div
-          className="relative z-10 flex h-[250px] w-full flex-col items-center justify-center gap-2 rounded bg-dark-secondary shadow-dark-secondary-box"
-          onClick={() => openModal("open")}
-        >
-          <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-foreground transition-all hover:text-yellow-2">
-            <PlusSquare className="size-10" />
-          </div>
-        </div>
-        {selectedCases.map((battleCase, index) => (
+    <div className="flex w-full flex-col gap-4">
+      <div className="font-medium text-light-2">Cases</div>
+      <div className="flex w-full flex-row justify-between">
+        <CaseSelector />
+        <div className="grid size-full grid-cols-battle-cases items-center gap-4 transition-all max-md:grid-cols-2 max-md:gap-2">
           <div
-            key={`cases-${index}`}
-            draggable
-            onDragStart={(e) => onDragStart(e, index)}
-            onDragOver={(e) => onDragOver(e, index)}
-            onDragEnter={onDragEnter}
-            onDragEnd={onDragEnd}
+            className="relative z-10 flex h-[250px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded border border-transparent"
+            onClick={() => openModal("open")}
+            style={
+              hoverOnButton
+                ? {
+                    background: `radial-gradient(73% 54.75% at 4.67% 0%, #292C38 0%, #1C1E28 100%)`,
+                    borderColor: "#313643",
+                  }
+                : {
+                    background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,
+                  }
+            }
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
           >
-            <CreationCase content={battleCase} />
+            <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-gray-extra-light">
+              <Icons.PlusFilled className="size-8" />
+              <div className="text-sm font-medium text-light-2">Add Cases</div>
+            </div>
           </div>
-        ))}
+          {selectedCases.map((battleCase, index) => (
+            <div
+              key={`cases-${index}`}
+              draggable
+              onDragStart={(e) => onDragStart(e, index)}
+              onDragOver={(e) => onDragOver(e, index)}
+              onDragEnter={onDragEnter}
+              onDragEnd={onDragEnd}
+            >
+              <CreationCase content={battleCase} draggable={true} />
+            </div>
+          ))}
+        </div>
       </div>
-    </>
+    </div>
   );
 }

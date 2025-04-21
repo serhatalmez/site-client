@@ -1,6 +1,7 @@
 "use client";
 
 import Autoplay from "embla-carousel-autoplay";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -141,41 +142,46 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   return (
-    <div className="main-padding flex w-full flex-col gap-8 max-md:w-full">
-      <Carousel
-        opts={{
-          loop: true,
-          align: "start",
-          containScroll: "trimSnaps",
-          skipSnaps: true,
-        }}
-        plugins={[Autoplay({ delay: 20000 })]}
-      >
-        <CarouselContent>
-          {annoucementData.map((data, index) => (
-            <CarouselItem
-              key={index}
-              className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
-              onClick={() => router.push(data.link)}
-            >
-              <img
-                src={CDN_URL + data.image}
-                alt={data.name}
-                width={"418px"}
-                height={"195px"}
-                // unoptimized
-                className="w-full object-contain"
-              />
-              <Label label={data.label} colors={data.colors} icon={data.icon} />
-              <span className="absolute bottom-5 left-10 text-2xl font-bold">
-                {data.name}
-              </span>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
-      </Carousel>
+    <div className="main-padding mt-[-16px] flex w-full flex-col gap-8">
+      <div className="overflow-x-hidden pt-4">
+        <Carousel
+          opts={{
+            loop: true,
+            align: "start",
+            containScroll: "trimSnaps",
+            skipSnaps: true,
+          }}
+          plugins={[Autoplay({ delay: 20000 })]}
+        >
+          <CarouselContent>
+            {annoucementData.map((data, index) => (
+              <CarouselItem
+                key={index}
+                className="relative basis-full cursor-pointer text-white transition-transform duration-300 md:basis-1/2 md:hover:-translate-y-3 lg:basis-1/3"
+                onClick={() => router.push(data.link)}
+              >
+                <Image
+                  src={CDN_URL + data.image}
+                  alt={data.name}
+                  width={418}
+                  height={195}
+                  className="w-full object-contain"
+                />
+                <Label
+                  label={data.label}
+                  colors={data.colors}
+                  icon={data.icon}
+                />
+                <span className="absolute bottom-5 left-10 text-2xl font-bold">
+                  {data.name}
+                </span>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
 
       {useAlternative ? (
         <>{me ? <WelcomeBanner /> : <WelcomeBannerAlternative />}</>
@@ -183,16 +189,18 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <WelcomeBanner />
       )}
 
-      <div className="flex h-max flex-col gap-3">
-        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
+      <div className="flex h-max flex-col gap-3 ">
+        <div className="mb-[-16px] flex items-center gap-1.5 text-lg font-medium text-white">
           <Icons.CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
         {useAlternative ? (
-          <div className="flex flex-col gap-4 rounded md:h-80 md:flex-row">
-            {alternativeGameLinks.map((game, index) => (
-              <GameCardAlternative key={index} game={game} />
-            ))}
+          <div className="overflow-hidden">
+            <div className="flex flex-col gap-4 rounded md:h-80 md:flex-row">
+              {alternativeGameLinks.map((game, index) => (
+                <GameCardAlternative key={index} game={game} />
+              ))}
+            </div>
           </div>
         ) : (
           <Carousel
