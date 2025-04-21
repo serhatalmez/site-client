@@ -19,6 +19,7 @@ import blackjack from "../../public/icons/blackjack.svg";
 import block from "../../public/icons/block.svg";
 import calendar from "../../public/icons/calendar.svg";
 import cases from "../../public/icons/cases.svg";
+import chat from "../../public/icons/chat.svg";
 import chat_general from "../../public/icons/chat_general.svg";
 import chatToggle from "../../public/icons/chat-toggle.svg";
 import check from "../../public/icons/check.svg";
@@ -60,11 +61,16 @@ import medium_risk from "../../public/icons/medium_risk.svg";
 import mines from "../../public/icons/mines.svg";
 import mostPopular from "../../public/icons/most_popular.svg";
 import mute from "../../public/icons/mute.svg";
+import navbar_browse from "../../public/icons/navbar_browse.svg";
+import navbar_games from "../../public/icons/navbar_games.svg";
+import navbar_gift from "../../public/icons/navbar_gift.svg";
+import navbar_notification from "../../public/icons/navbar_notification.svg";
 import newest from "../../public/icons/newest.svg";
 import no_purchase from "../../public/icons/no_purchase.svg";
 import notification from "../../public/icons/notification.svg";
 import plays from "../../public/icons/plays.svg";
 import plinko from "../../public/icons/plinko.svg";
+import plus from "../../public/icons/plus.svg";
 import plus_filled from "../../public/icons/plus_filled.svg";
 import probfair from "../../public/icons/probfair.svg";
 import rank from "../../public/icons/rank.svg";
@@ -115,8 +121,12 @@ import warning from "../../public/icons/warning.svg";
 import win from "../../public/icons/win.svg";
 import winB from "../../public/icons/win_b.svg";
 import withdraw from "../../public/icons/withdraw.svg";
-
 const Icons = {
+  Chat: chat,
+  NavbarBrowse: navbar_browse,
+  NavbarGames: navbar_games,
+  NavbarGift: navbar_gift,
+  NavbarNotification: navbar_notification,
   WinB: winB,
   Loss: loss,
   Clover: clover,
@@ -129,6 +139,7 @@ const Icons = {
   RewardsSparks: rewards_sparks,
   Dice: dice,
   Mines: mines,
+  Plus: plus,
   PlusFilled: plus_filled,
   Advantages: advantages,
   ChatGeneral: chat_general,

@@ -137,14 +137,14 @@ const Header = () => {
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
         <div className="flex items-center gap-3">
-          <Button
+          {/* <Button
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
             className="relative left-0 ml-[-10px] mr-[-4px] cursor-pointer transition xl:fixed xl:ml-2 xl:hidden"
           >
             <Icons.Sidebar />
-          </Button>
+          </Button> */}
 
           <HeaderLogo />
         </div>
@@ -160,12 +160,12 @@ const Header = () => {
                 </span>
               </div>
               <Button
-                variant="ghost"
+                variant="green"
                 size="sm-icon"
-                className="flex px-4 md:hidden"
+                className="flex md:hidden"
                 onClick={handleDepositPress}
               >
-                <Icons.Deposit />
+                <Icons.Plus className="!size-3" />
               </Button>
               <Button
                 variant="green"
@@ -192,6 +192,13 @@ const Header = () => {
           {me ? (
             <>
               <NotificationsContainer />
+              <Button
+                onClick={handleChatBarChange}
+                variant="ghost"
+                className="size-8 cursor-pointer items-center justify-center max-lg:fixed max-lg:right-4 xl:size-9"
+              >
+                <Icons.Chat />
+              </Button>
               <div
                 onClick={() => {
                   router.push("/profile");
@@ -203,17 +210,9 @@ const Header = () => {
                   alt="avatar"
                   width={48}
                   height={48}
-                  className="size-8 rounded xl:size-9"
+                  className="size-8 rounded max-lg:opacity-0 xl:size-9"
                 />
               </div>
-
-              <Button
-                onClick={handleChatBarChange}
-                variant="secondary"
-                className="fixed right-[20px] z-[200] size-8 cursor-pointer items-center justify-center xl:size-9"
-              >
-                <MessageSquareIcon />
-              </Button>
             </>
           ) : (
             <>

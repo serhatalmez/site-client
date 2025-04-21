@@ -2,11 +2,9 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { MessageSquareIcon } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Button } from "@/components/ui/button";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { getChatMessages } from "@/features/chat/domain";
@@ -181,20 +179,12 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2.5 border-b border-gray-secondary pr-10",
+            " z-20 flex h-[60px] relative flex-row !p-0 items-center justify-between gap-2.5 border-b border-gray-secondary",
           )}
         >
-          <div className="relative flex w-full items-center justify-between text-sm">
+          <div className="relative flex w-full items-center justify-between text-sm max-lg:px-4">
             <ChatOverlay />
             <ChatRain />
-            <Button
-              variant="ghost"
-              size="sm-icon"
-              className="fixed right-[20px] top-[11px] z-[1000] flex cursor-pointer items-center justify-center group-data-[collapsible=icon]:hidden"
-              onClick={toggleSidebar}
-            >
-              <MessageSquareIcon />
-            </Button>
             <span className="text-base font-semibold text-white">Chat</span>
             <span className="flex items-center gap-2.5">
               <div className="relative flex size-1.5 items-center justify-center rounded-full">
