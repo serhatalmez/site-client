@@ -61,7 +61,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
             const textParts = part.split(regex);
 
             return (
-              <span key={index} className="pl-1">
+              <span key={index}>
                 {textParts.map((textPart, textIndex) =>
                   textPart.toLowerCase() === `@${readerName}`.toLowerCase() ? (
                     <span key={textIndex} className="text-yellow-2">
@@ -75,13 +75,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
             );
           }
 
-          return (
-            part && (
-              <span key={index} className="pl-1">
-                {part}
-              </span>
-            )
-          );
+          return part && <span key={index}>{part}</span>;
         });
       },
       [],
@@ -93,7 +87,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
     );
 
     const contentClassNames = twMerge(
-      "flex max-w-[247px] flex-wrap pt-2 text-sm text-white/80",
+      "flex flex-wrap pt-1 text-sm text-light-2",
       message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
       message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
     );

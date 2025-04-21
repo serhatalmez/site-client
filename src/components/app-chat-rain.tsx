@@ -109,7 +109,7 @@ const ChatRain: React.FC = () => {
   }, [getServerTime, rain]);
 
   return (
-    <div className="fixed top-16 z-20 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary shadow-inner-sm">
+    <div className="absolute left-1.5 top-12 z-20 flex h-20 w-[260px] items-center justify-between overflow-hidden rounded-lg border border-light-4 bg-dark-1 lg:-left-4">
       <div className="ml-2 flex items-center gap-2">
         <button
           className="relative flex items-center justify-center"

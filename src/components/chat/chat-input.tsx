@@ -67,32 +67,37 @@ export default function ChatInput() {
   };
 
   return (
-    <div className="relative flex w-full items-center gap-1">
+    <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-3 pl-4">
       {/* Input */}
       <Input
         placeholder="Type something..."
-        className="flex size-full h-10"
+        className="flex size-full text-wrap p-0"
         value={inputContent}
+        variant={"transparent"}
         onChange={(e) => handleInputChange(e.target.value)}
         onKeyDown={handleKeyDown}
       />
 
-      {/* Emoji's */}
       <Popover>
-        <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-yellow-2 active:shadow-gray-reverse">
-          <Icons.Emoji />
+        <PopoverTrigger className="flex items-center justify-center p-2 text-light-3 hover:text-yellow-2">
+          <Icons.Emoji className="size-4" />
         </PopoverTrigger>
-        <PopoverContent variant="secondary" className="z-[100]">
+        <PopoverContent
+          variant="secondary"
+          className="right-2 z-[100] mb-4 mr-5 bg-none"
+        >
           <ChatEmoji insertEmoji={handleEmojiInsert} />
         </PopoverContent>
       </Popover>
 
-      {/* Options */}
       <Popover>
         <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-yellow-2 active:shadow-gray-reverse">
           <Icons.ThreeDots />
         </PopoverTrigger>
-        <PopoverContent variant="secondary" className="z-[100]">
+        <PopoverContent
+          variant="secondary"
+          className="z-[100] mb-4 mr-5 max-w-56 bg-none"
+        >
           <Button
             variant="secondary"
             className="w-full"

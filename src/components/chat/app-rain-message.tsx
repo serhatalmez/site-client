@@ -10,7 +10,7 @@ interface IChatRainProps {
 
 const ChatRainMessage = ({ participants, prize }: IChatRainProps) => {
   return (
-    <div className="my-1 flex w-full flex-col items-center rounded-md py-2">
+    <div className="flex w-full flex-col items-center rounded-md">
       <div className="flex h-10 w-full justify-center border border-secondary-b bg-secondary-500 px-4 py-2 shadow-neutral">
         <div className="flex">
           <Image
