@@ -16,8 +16,6 @@ const WelcomeBanner = () => {
   const router = useRouter();
 
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-  const router = useRouter();
-
   const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const renderUserSection = () => {

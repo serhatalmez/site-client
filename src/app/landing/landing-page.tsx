@@ -190,7 +190,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
       )}
 
       <div className="flex h-max flex-col gap-3 ">
-        <div className="mb-[-16px] flex items-center gap-1.5 text-lg font-medium text-white">
+        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
           <Icons.CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
