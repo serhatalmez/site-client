@@ -50,7 +50,7 @@ const BattlesHeader = ({
     <div className="flex size-full justify-between rounded max-md:flex-col max-md:gap-3 md:items-center">
       <div
         className={twMerge(
-          "left relative z-10 flex w-full flex-col gap-3 md:flex-row md:items-center",
+          "left relative z-10 flex w-full flex-col gap-4 md:flex-row md:items-center",
           !me && "max-md:hidden",
         )}
       >

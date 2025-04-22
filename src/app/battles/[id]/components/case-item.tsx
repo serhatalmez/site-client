@@ -49,15 +49,15 @@ const CaseItem = ({
         height={130}
       />
       {isActive && !details ? (
-        <div className="absolute z-50 flex size-full items-center justify-center">
+        <div className="absolute z-50 flex items-center justify-center size-full">
           <div className="absolute -top-2 z-50 size-0 rotate-180 border-x-8 border-b-[10px] border-x-transparent border-b-light-4" />
           <div className="absolute -bottom-2 z-50 size-0 border-x-8 border-b-[10px] border-x-transparent border-b-light-4" />
         </div>
       ) : (
         index === currentRound && (
-          <div className="flex flex-col justify-center gap-1">
+          <div className="flex flex-col justify-center gap-1 pr-4">
             <span className="text-xs text-light-2">{battleCase.name}</span>
-            <div className="flex items-center gap-1 text-sm font-bold text-white">
+            <div className="flex items-center gap-1 text-sm font-semibold text-white">
               <Icons.Coin />
               <span>{battleCase.price}</span>
             </div>

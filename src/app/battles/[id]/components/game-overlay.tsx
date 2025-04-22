@@ -56,7 +56,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
     exit={{ opacity: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" }}
   >
-    <div className="flex size-full flex-col items-center justify-center gap-3 text-light-2">
+    <div className="flex flex-col items-center justify-center gap-3 size-full text-light-2">
       {children}
     </div>
   </motion.div>
@@ -128,11 +128,11 @@ const CountDown: React.FC<CountDownProps> = ({ eosBlockId, publicSeed }) => {
       </motion.div>
       <motion.div
         className={cn(
-          "mask-me-down absolute rotate-12 text-[268px] font-bold text-yellow-2 opacity-20 text-countdown-big-shadow",
+          "mask-down absolute rotate-12 text-[268px] font-bold text-yellow-2 opacity-5 text-countdown-big-shadow",
           bungee.className,
         )}
         initial={{ opacity: 0, y: 50, rotate: 6, scale: 0.8 }}
-        animate={{ opacity: 0.2, y: 0, scale: 1 }}
+        animate={{ opacity: 0.1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -50 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
         key={count + "countdown"}
@@ -195,7 +195,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         )}
       {/* Ended */}
       {battle?.state === "FINISHED" && (
-        <OverlayContainer className="size-full gap-3">
+        <OverlayContainer className="gap-3 size-full">
           <span className="text-xs font-semibold text-yellow-2">WINNERS</span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Winners users={battle.users} winners={battle.winners} />
@@ -208,7 +208,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Icons.Cases />
             Recreate Battle
           </Button>
-          <div className="absolute -z-10 size-56 rounded-full bg-green-1 opacity-25 blur-3xl"></div>
+          <div className="absolute rounded-full opacity-25 -z-10 size-56 bg-green-1 blur-3xl"></div>
         </OverlayContainer>
       )}
       {/* Battle tie */}

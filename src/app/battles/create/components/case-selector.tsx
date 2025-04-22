@@ -9,6 +9,7 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -39,7 +40,7 @@ const PRICE_RANGES = [
 ] as const;
 
 const TAG_OPTIONS = {
-  ALL_TAGS: { label: "All Tags", value: "", selectClassName: "" },
+  ALL_TAGS: { label: "Any Risk", value: "", selectClassName: "" },
   ...CASE_TAGS,
 };
 
@@ -96,7 +97,7 @@ const filterCases = (
 // Memoized summary component
 const CaseSummary = memo(
   ({ totalCost, totalRounds }: { totalCost: number; totalRounds: number }) => (
-    <div className="flex gap-4 xl:gap-8">
+    <div className="flex w-full gap-4 max-md:justify-between xl:gap-8">
       <div className="flex items-center gap-2.5">
         <span className="text-sm text-[#707689]">Rounds</span>
         <span className="font-bold text-white">{totalRounds}</span>
@@ -206,14 +207,14 @@ const CaseSelector = () => {
         }
         closeModal();
       }}
-      className="max-w-[1000px] border-[#313643] bg-gray-secondary"
+      className="max-h-[720px] max-w-[1000px] border-[#313643] bg-gray-secondary"
       title="Select cases"
       titleIcon={<Icons.PlusFilled className="size-5" />}
     >
-      <div className="flex w-full flex-col items-center">
-        <div className="flex w-full flex-col gap-4">
-          <div className="flex w-full flex-col gap-4">
-            <div className="flex w-full flex-col gap-2 md:w-full">
+      <div className="flex flex-col items-center w-full gap-2">
+        <div className="flex flex-col w-full gap-4">
+          <div className="flex flex-col w-full gap-4">
+            <div className="flex flex-col w-full gap-2 md:w-full">
               <Input
                 type="search"
                 variant={"secondary"}
@@ -227,9 +228,9 @@ const CaseSelector = () => {
               />
             </div>
 
-            <div className="flex w-full items-center gap-2">
-              <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="price-range">Tags</Label>
+            <div className="flex items-center w-full gap-2">
+              <div className="flex flex-col w-1/2 gap-3">
+                <Label htmlFor="price-range">Risk</Label>
                 <Select
                   onValueChange={(value) =>
                     updateFilter("tagFilter", value === "ALL_TAGS" ? "" : value)
@@ -241,7 +242,7 @@ const CaseSelector = () => {
                     size="sm"
                     className="h-10 shadow-none"
                   >
-                    <SelectValue placeholder="All Tags" />
+                    <SelectValue placeholder="Any Risk" />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(TAG_OPTIONS).map(([key, tag]) => (
@@ -250,7 +251,7 @@ const CaseSelector = () => {
                         value={key}
                         className={tag.selectClassName}
                       >
-                        <div className="flex flex-row items-center gap-2">
+                        <div className="flex flex-row items-center gap-2 ">
                           <span className="truncate">{tag.label}</span>
                         </div>
                       </SelectItem>
@@ -259,8 +260,8 @@ const CaseSelector = () => {
                 </Select>
               </div>
 
-              <div className="flex w-1/2 flex-col gap-3">
-                <Label htmlFor="sort-order">Sort Order</Label>
+              <div className="flex flex-col w-1/2 gap-3">
+                <Label htmlFor="sort-order">Sort By</Label>
                 <Select
                   onValueChange={(value) =>
                     updateFilter("sortOrder", parseInt(value))
@@ -272,7 +273,7 @@ const CaseSelector = () => {
                     className="h-10 shadow-none"
                     variant="battleSortBy"
                   >
-                    <SelectValue placeholder="Sort Order" />
+                    <SelectValue placeholder="Sort By" />
                   </SelectTrigger>
                   <SelectContent>
                     {SORT_OPTIONS.map((option, index) => (
@@ -292,22 +293,30 @@ const CaseSelector = () => {
           </div>
         </div>
 
-        <div className="md:h-[500px hide-scrollbar relative mt-4 grid h-[520px] w-full grid-cols-battle-cases justify-center gap-4 overflow-y-auto overflow-x-hidden rounded bg-dark-secondary p-2 max-md:grid-cols-2 max-md:gap-2">
-          {filteredCases.map((battleCase) => (
-            <CreationCase key={battleCase.id} content={battleCase} />
-          ))}
+        <div className="w-full p-2 rounded bg-dark-secondary">
+          <div className="grid justify-center max-h-[420px] max-md:max-h-96 w-full gap-2 overflow-hidden overflow-y-scroll grid-cols-battle-cases max-md:grid-cols-2 max-md:gap-2">
+            {filteredCases.map((battleCase) => (
+              <CreationCase key={battleCase.id} content={battleCase} />
+            ))}
+          </div>
         </div>
 
-        <div className="absolute bottom-0 z-10 mt-6 w-full flex-col justify-between pb-1 md:relative md:flex md:flex-row">
-          <div className="mb-4 flex w-full justify-between gap-8 md:mb-0 md:justify-normal">
+        <div className="z-30 flex flex-col gap-3 size-full md:flex-row md:justify-between">
+          <div className="flex justify-between w-full gap-8 md:justify-normal">
             <CaseSummary totalCost={totalCost} totalRounds={totalRounds} />
           </div>
 
-          <div className="flex w-full gap-2 md:w-auto">
-            <Button variant="ghost" onClick={resetFilters}>
+          <div className="flex items-center w-full h-12 gap-2 md:w-auto">
+            <Button
+              variant="secondary"
+              onClick={resetFilters}
+              className="max-md:hidden"
+            >
               Clear
             </Button>
-            <Button onClick={closeModal}>Add Cases</Button>
+            <Button onClick={closeModal} className="max-md:w-full">
+              Add Cases
+            </Button>
           </div>
         </div>
       </div>

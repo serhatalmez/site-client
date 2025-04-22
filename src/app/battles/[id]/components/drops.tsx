@@ -66,7 +66,7 @@ const Drops: React.FC<DropsProps> = ({
       )}
     >
       {/* User Avatar Header */}
-      <div className="flex w-full items-center rounded-t bg-dark-1 p-3 max-md:px-0 max-md:py-2">
+      <div className="flex items-center w-full p-3 rounded bg-dark-1 max-md:px-0 max-md:py-2">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           totalWon={totalWinnings}
@@ -76,7 +76,7 @@ const Drops: React.FC<DropsProps> = ({
       </div>
 
       {/* Items Grid */}
-      <div className="relative mt-3 grid w-full grid-cols-drops justify-between gap-3 overflow-hidden last-odd:col-span-full max-md:grid-cols-mobile-drops">
+      <div className="relative grid justify-between w-full gap-3 mt-3 overflow-hidden grid-cols-drops last-odd:col-span-full max-md:grid-cols-mobile-drops">
         {displayItems.map((drop, index) => {
           return <ItemCard key={index} item={drop} orientation="vertical" />;
         })}
