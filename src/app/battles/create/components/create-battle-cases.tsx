@@ -55,14 +55,6 @@ export function CreateBattleCases() {
     }
   }, [draggedCase?.id, hoverIndex, selectedCases]);
 
-  const [hoverOnButton, setHoverOnButton] = useState(false);
-  const handleMouseEnter = () => {
-    setHoverOnButton(true);
-  };
-  const handleMouseLeave = () => {
-    setHoverOnButton(false);
-  };
-
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="font-medium text-light-2">Cases</div>
@@ -70,20 +62,11 @@ export function CreateBattleCases() {
         <CaseSelector />
         <div className="grid size-full grid-cols-battle-cases items-center gap-3 transition-all max-md:grid-cols-2 max-md:gap-2">
           <div
-            className="relative z-10 flex h-[250px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded border border-transparent"
+            className="relative z-10 flex h-[250px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded border border-transparent transition-all duration-300 hover:border-[#313643]"
             onClick={() => openModal("open")}
-            style={
-              hoverOnButton
-                ? {
-                    background: `radial-gradient(73% 54.75% at 4.67% 0%, #292C38 0%, #1C1E28 100%)`,
-                    borderColor: "#313643",
-                  }
-                : {
-                    background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,
-                  }
-            }
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
+            style={{
+              background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,
+            }}
           >
             <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-gray-extra-light">
               <Icons.PlusFilled className="size-8" />

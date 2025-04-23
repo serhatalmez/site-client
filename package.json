@@ -63,7 +63,6 @@
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
     "@types/crypto-js": "^4.2.2",
-    "@types/howler": "^2.2.12",
     "@types/matter-js": "^0.19.7",
     "@types/node": "^20",
     "@types/react": "^18",

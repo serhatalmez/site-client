@@ -16,7 +16,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { settings } from "@/utils/settings";
 
 const CreationCase = ({
   content,
@@ -93,22 +92,13 @@ const CreationCase = ({
           <Icons.InfoFilled className="size-5 text-gray-extra-light" />
         </div>
 
-        {settings.eventMode === "xmas" && (
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-            alt="snow"
-            width={140}
-            height={17}
-            className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
-          />
-        )}
         <div className="relative flex size-full items-center justify-center">
           <Image
-            className="z-1 absolute h-[95px] min-w-[125px]"
+            className="z-1 absolute"
             src={content.imageUrl}
             alt={content.name}
-            width={500}
-            height={500}
+            width={200}
+            height={100}
             draggable={false}
             unoptimized
           />
