@@ -178,10 +178,10 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         battle.publicSeed &&
         battle.activeRound &&
         !battle.spin && (
-          <OverlayContainer>
+          <OverlayContainer className="flex-col items-center justify-center h-32 gap-3">
             <Loader />
             <span className="mt-3 font-bold text-white">
-              Waiting next round
+              Waiting for next round
             </span>
           </OverlayContainer>
         )}
