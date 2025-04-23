@@ -117,6 +117,7 @@ import winB from "../../public/icons/win_b.svg";
 import withdraw from "../../public/icons/withdraw.svg";
 import chevron_left from "../../public/icons/chevron_left.svg"
 import safety from "../../public/icons/safety.svg"
+import bolt from "../../public/icons/bolt.svg"
 
 const Icons = {
   WinB: winB,
@@ -238,7 +239,8 @@ const Icons = {
   MostPopular: mostPopular,
   Check: check,
   ChevronLeft: chevron_left,
-  Safety: safety
+  Safety: safety,
+  Bolt: bolt
 };
 
 export { Icons };

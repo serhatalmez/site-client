@@ -14,6 +14,7 @@ import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 import { Cases } from "./cases";
+import { FaBolt } from "react-icons/fa";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
@@ -212,7 +213,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           )}
           {battle.isFastSpin && (
             <div className="flex items-center justify-center p-2 rounded-full size-8 bg-yellow-4">
-              <LightningBoltIcon className="fill-gold-main text-gold-main" />
+              <Icons.Bolt className="fill-gold-main text-gold-main" />
             </div>
           )}
           {battle.isCrazy && (

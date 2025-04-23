@@ -85,7 +85,11 @@ const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
             className="rounded"
           />
           {formatName(user.seat, user.id, user.displayName)}
-          {index === winnerUsers.length - 1 ? "" : " &"}
+          {index !== winnerUsers.length - 1 && (
+            <span className="font-normal">
+              &
+            </span>
+          )}
         </div>
       ))}
     </div>
@@ -195,7 +199,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         )}
       {/* Ended */}
       {battle?.state === "FINISHED" && (
-        <OverlayContainer className="gap-3 size-full">
+        <OverlayContainer className="flex flex-col gap-3 size-full">
           <span className="text-xs font-semibold text-yellow-2">WINNERS</span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Winners users={battle.users} winners={battle.winners} />
@@ -204,7 +208,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Icons.Coin className="size-10" />
             {commafy(battle.winners.amountPerPlayer)}
           </span>
-          <Button onClick={createSameBattle} size={"sm"}>
+          <Button onClick={createSameBattle} className="mt-1 w-max" >
             <Icons.Cases />
             Recreate Battle
           </Button>
