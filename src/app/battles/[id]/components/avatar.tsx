@@ -19,6 +19,7 @@ const Avatar: React.FC<AvatarProps> = ({
   seat,
   reverse,
   playerMode,
+  isPostGame,
 }) => {
   totalWon = totalWon || 0;
 
@@ -118,13 +119,13 @@ const Avatar: React.FC<AvatarProps> = ({
                   rank={user?.isBot ? "Gladiator" : user?.currentLevel?.Tier}
                   role={user?.isBot ? "BOT" : user?.role}
                   useRank
-                  size="sm"
+                  size="default"
                 />
               </div>
             )}
             <span
               className={twMerge(
-                "truncate font-medium text-sm inline-block max-md:w-16 ",
+                "truncate font-medium text-md inline-block max-md:w-16 ",
                 user?.displayName ? "text-white" : "text-foreground",
               )}
             >
@@ -138,15 +139,16 @@ const Avatar: React.FC<AvatarProps> = ({
           {user?.displayName && (
             <div
               className={twMerge(
-                "flex-shrink-0 flex items-center gap-1.5 bg-white/20 py-1 px-2 rounded max-md:w-full",
+                "flex-shrink-0 flex items-center gap-1 bg-white/20 py-1 px-2 rounded max-md:w-full",
                 reverse ? "md:justify-end" : "justify-start",
                 priceColor,
               )}
             >
-              <Icons.Coin className="size-4" />
+              {isPostGame || <Icons.Coin className="size-4" />}
               <div className="text-sm font-bold">
                 <AnimatedNumber value={totalWon} />
               </div>
+              {isPostGame && <span className="text-sm font-bold"> % </span>}
             </div>
           )}
         </div>
@@ -161,6 +163,7 @@ interface AvatarProps {
   seat: number;
   reverse?: boolean;
   playerMode?: EBattlePlayerMode;
+  isPostGame?: boolean;
 }
 
 export default Avatar;
