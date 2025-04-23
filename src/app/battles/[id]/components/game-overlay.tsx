@@ -85,7 +85,9 @@ const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
             className="rounded"
           />
           {formatName(user.seat, user.id, user.displayName)}
-          {index === winnerUsers.length - 1 ? "" : " &"}
+          {index !== winnerUsers.length - 1 && (
+            <span className="font-normal">&</span>
+          )}
         </div>
       ))}
     </div>
@@ -128,11 +130,11 @@ const CountDown: React.FC<CountDownProps> = ({ eosBlockId, publicSeed }) => {
       </motion.div>
       <motion.div
         className={cn(
-          "mask-me-down absolute rotate-12 text-[268px] font-bold text-yellow-2 opacity-20 text-countdown-big-shadow",
+          "mask-down absolute rotate-12 text-[268px] font-bold text-yellow-2 opacity-5 text-countdown-big-shadow",
           bungee.className,
         )}
         initial={{ opacity: 0, y: 50, rotate: 6, scale: 0.8 }}
-        animate={{ opacity: 0.2, y: 0, scale: 1 }}
+        animate={{ opacity: 0.1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: -50 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
         key={count + "countdown"}
@@ -174,10 +176,10 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         battle.publicSeed &&
         battle.activeRound &&
         !battle.spin && (
-          <OverlayContainer>
+          <OverlayContainer className="h-32 flex-col items-center justify-center gap-3">
             <Loader />
             <span className="mt-3 font-bold text-white">
-              Waiting next round
+              Waiting for next round
             </span>
           </OverlayContainer>
         )}
@@ -195,7 +197,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         )}
       {/* Ended */}
       {battle?.state === "FINISHED" && (
-        <OverlayContainer className="size-full gap-3">
+        <OverlayContainer className="flex size-full flex-col gap-3">
           <span className="text-xs font-semibold text-yellow-2">WINNERS</span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Winners users={battle.users} winners={battle.winners} />
@@ -204,7 +206,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Icons.Coin className="size-10" />
             {commafy(battle.winners.amountPerPlayer)}
           </span>
-          <Button onClick={createSameBattle} size={"sm"}>
+          <Button onClick={createSameBattle} className="mt-1 w-max">
             <Icons.Cases />
             Recreate Battle
           </Button>

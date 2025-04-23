@@ -1,12 +1,12 @@
 "use client";
 
-import { Gift } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
@@ -147,7 +147,7 @@ const WelcomeBanner = () => {
             size="sm"
             onClick={() => router.push("/rewards")}
           >
-            <Gift className="size-4 transition-all duration-300 group-data-[collapsible=icon]:ml-2" />
+            <Icons.Rewards />
             <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0 ">
               Rewards
             </span>

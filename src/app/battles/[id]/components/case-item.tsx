@@ -32,9 +32,9 @@ const CaseItem = ({
   return (
     <div
       className={twMerge(
-        "flex h-fit w-max items-center scale-110 justify-center rounded-md transition",
+        "flex h-fit w-20 items-center justify-center rounded-md transition",
         !isActive && "opacity-20",
-        isActive && "scale-[1.25]",
+        isActive && "scale-[1.15] w-32 mx-4",
       )}
       key={`case-${index.toString()}`}
       onClick={() => viewCase(battleCase)}
@@ -43,9 +43,9 @@ const CaseItem = ({
     >
       <Image
         src={battleCase.imageUrl}
-        className={cn("z-10 w-24 mb-3", isActive && "scale-125")}
+        className={cn("z-10 mb-3 w-20", isActive && "scale-125")}
         alt="Cases"
-        width={200}
+        width={54}
         height={130}
       />
       {isActive && !details ? (
@@ -56,8 +56,10 @@ const CaseItem = ({
       ) : (
         index === currentRound && (
           <div className="flex flex-col justify-center gap-1">
-            <span className="text-xs text-light-2">{battleCase.name}</span>
-            <div className="flex items-center gap-1 text-sm font-bold text-white">
+            <span className="max-w-20 truncate text-xs text-light-2">
+              {battleCase.name}
+            </span>
+            <div className="flex items-center gap-1 text-sm font-semibold text-white">
               <Icons.Coin />
               <span>{battleCase.price}</span>
             </div>

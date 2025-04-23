@@ -16,7 +16,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { settings } from "@/utils/settings";
 
 const CreationCase = ({
   content,
@@ -76,7 +75,7 @@ const CreationCase = ({
         background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
       }}
     >
-      <div className="relative flex size-full flex-col items-center gap-1">
+      <div className="relative flex size-full flex-col items-center">
         <div className="absolute left-2 top-2">
           <CaseTags tags={content.tags} />
         </div>
@@ -93,41 +92,34 @@ const CreationCase = ({
           <Icons.InfoFilled className="size-5 text-gray-extra-light" />
         </div>
 
-        {settings.eventMode === "xmas" && (
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/xmas/snow-center.webp"
-            alt="snow"
-            width={140}
-            height={17}
-            className="z-5 pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2"
-          />
-        )}
         <div className="relative flex size-full items-center justify-center">
           <Image
-            className="z-1 absolute h-[95px] min-w-[125px]"
+            className="z-1 absolute"
             src={content.imageUrl}
             alt={content.name}
-            width={500}
-            height={500}
+            width={200}
+            height={100}
             draggable={false}
             unoptimized
           />
         </div>
         <div
           className={twMerge(
-            "flex flex-col w-full items-center justify-center text-sm px-3 -mt-2",
+            "flex flex-col w-full items-center justify-center text-sm px-3",
           )}
         >
-          <span className="text-sm font-bold text-white">{content.name}</span>
+          <span className="text-balance text-center text-sm font-bold text-white">
+            {content.name}
+          </span>
+          <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
+            <Icons.Coin className="size-4" />
+            {commafy(content.price)}
+          </span>
         </div>
-        <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
-          <Icons.Coin className="size-4" />
-          {commafy(content.price)}
-        </span>
       </div>
 
       {haveAmount && (
-        <div className="relative bottom-0 mt-2 flex h-12 w-full items-center justify-center px-3">
+        <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-3">
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="green"
@@ -157,7 +149,7 @@ const CreationCase = ({
               <input
                 type="number"
                 value={amount}
-                className="w-12 text-center text-white"
+                className="w-12 text-center font-bold text-white"
                 onChange={(e) => {
                   const newAmount = parseInt(e.target.value, 10);
 
@@ -168,6 +160,7 @@ const CreationCase = ({
                   updateAmount(newAmount);
                 }}
               />
+
               <Button
                 variant="ghost"
                 size="sm-icon"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { ERoomType } from "@/constants/rooms";
@@ -20,6 +20,7 @@ import { getPriceColorKey } from "@/utils/price-to-color";
 import { BattleHeader } from "./battle-header";
 import Drops from "./drops";
 import { Game } from "./game";
+import PlayerStats from "./player-stats";
 
 interface BattleProps {
   id: string;
@@ -49,6 +50,9 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     if (!battle) return 0;
     return battle.users[0].drops.length - 1;
   }, [battle]);
+
+  const [roundEndedId, setRoundEndedId] = useState<number>(0);
+  const [isPostGame, setIsPostGame] = useState<boolean>(false);
 
   const filledDrops = useMemo(() => {
     if (!battle) return null;
@@ -86,7 +90,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   useSocketRoom(id, ERoomType.BATTLE);
 
   const calculateAmountWon = useCallback(
-    (userId: string) => {
+    (userId: string, isPostGame: boolean) => {
       if (!battle) return 0;
       if (!filledDrops) return 0;
 
@@ -104,6 +108,43 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       }, 0);
     },
     [battle, filledDrops],
+  );
+
+  const totalWinnings = useMemo(() => {
+    if (!battle || !filledDrops) return 0;
+
+    return battle.users.reduce((total, user) => {
+      const userDrops = filledDrops[user.seat];
+      if (!userDrops) return total;
+
+      return (
+        total +
+        userDrops.reduce((userTotal, drop) => {
+          if (!drop) return userTotal;
+          return userTotal + drop.price;
+        }, 0)
+      );
+    }, 0);
+  }, [battle, filledDrops]);
+
+  const calculateWinningPercentage = useCallback(
+    (userId: string) => {
+      if (!battle || !filledDrops || totalWinnings === 0) return 0;
+
+      const user = battle.users.find((user) => user.id === userId);
+      if (!user) return 0;
+
+      const userDrops = filledDrops[user.seat];
+      if (!userDrops) return 0;
+
+      const userTotal = userDrops.reduce((total, drop) => {
+        if (!drop) return total;
+        return total + drop.price;
+      }, 0);
+
+      return (userTotal / totalWinnings) * 100;
+    },
+    [battle, filledDrops, totalWinnings],
   );
 
   // Socket connection for real-time updates
@@ -162,9 +203,22 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   });
 
   useSocket({
+    event: "game:battles:round:end",
+    handler: (roundData: { round: number; id: string }) => {
+      setRoundEndedId(roundData.round);
+    },
+  });
+
+  useSocket({
     event: "game:battles:tie",
     handler: (updatedBattle: ICaseBattle) => {
       if (updatedBattle.id !== id) return;
+
+      const isPostGame = updatedBattle.isPostGame || false;
+
+      if (updatedBattle.isPostGame) {
+        setIsPostGame(isPostGame);
+      }
 
       const newBattle = {
         ...battle,
@@ -245,14 +299,30 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       >
         {usersWithSlots &&
           usersWithSlots.map((user) => (
-            <Drops
+            <PlayerStats
               key={`drop-section-${user.seat}`}
               battle={battle}
               user={user}
               drops={filledDrops?.[user.seat] || []}
-              totalRounds={totalRounds}
+              lastRoundId={roundEndedId}
+              isPostGame={isPostGame}
               seat={user.seat}
-              amountWon={calculateAmountWon(user.id)}
+              amountWon={
+                isPostGame
+                  ? calculateWinningPercentage(user.id)
+                  : calculateAmountWon(user.id, isPostGame)
+              }
+            />
+          ))}
+        {usersWithSlots &&
+          usersWithSlots.map((user) => (
+            <Drops
+              key={`drop-section-${user.seat}`}
+              battle={battle}
+              drops={filledDrops?.[user.seat] || []}
+              totalRounds={totalRounds}
+              lastRoundId={roundEndedId}
+              amountWon={calculateAmountWon(user.id, isPostGame)}
             />
           ))}
       </div>

@@ -75,6 +75,7 @@ interface IBattleUser {
 
 interface ICaseBattle {
   id: string;
+  isPostGame?: boolean;
   createdBy: string;
   gameId: number;
   playerMode: EBattlePlayerMode;

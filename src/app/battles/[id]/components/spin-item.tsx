@@ -6,6 +6,7 @@ import { twMerge } from "tailwind-merge";
 import AnimatedNumber from "@/components/animated-number";
 import { Icons } from "@/constants/icons";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
+import { cn } from "@/lib/utils";
 import { getPriceColor, getPriceColorKey } from "@/utils/price-to-color";
 
 import { ItemName } from "../../components/item-name";
@@ -211,7 +212,7 @@ export const SpinItem = ({
         <Image
           src={item.imageUrl}
           alt={`${item.name} skin`}
-          className={imageClassName}
+          className={cn(imageClassName, "drop-shadow-item-shadow")}
           id={`spinner-item-${seat}-${index}-image`}
           {...imageDimensions}
         />

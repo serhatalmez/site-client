@@ -78,7 +78,7 @@ export function CreateBattleForm() {
         </div>
       </div>
       <div className="flex w-full flex-col gap-4">
-        <div className="flex w-full flex-row justify-between">
+        <div className="flex w-full flex-row justify-between gap-3 max-md:flex-col">
           <div className="font-medium text-light-2">Battle Options</div>
           <div className="flex flex-row gap-4">
             <div className="flex flex-row items-center gap-2">
@@ -94,14 +94,13 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm"> Golden Spin</Label>
+              <Label className="text-sm font-semibold"> Golden Spin</Label>
               <Switch
                 checked={isGoldenSpin}
                 onCheckedChange={() => {
                   useBattlesStore.setState({ isGoldenSpin: !isGoldenSpin });
                 }}
                 size={"sm"}
-                logo
               />
             </div>
             <div className="flex flex-row items-center gap-2">
@@ -115,7 +114,7 @@ export function CreateBattleForm() {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-              <Label className="text-sm">Fast Spin</Label>
+              <Label className="text-sm font-semibold">Fast Spin</Label>
               <Switch
                 checked={isFastSpin}
                 onCheckedChange={() => {
@@ -186,7 +185,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/40 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
                 Cursed mode is not available in group battles.
               </div>
             )}
@@ -233,7 +232,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/40 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
                 Terminal mode is not available in group battles.
               </div>
             )}
@@ -283,7 +282,7 @@ export function CreateBattleForm() {
             }}
           >
             {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/40 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
+              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
                 Jackpot mode is not available in group battles.
               </div>
             )}
