@@ -1,4 +1,3 @@
-import { LightningBoltIcon } from "@radix-ui/react-icons";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -14,7 +13,6 @@ import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 import { Cases } from "./cases";
-import { FaBolt } from "react-icons/fa";
 
 interface BattleHeaderProps {
   battle: ICaseBattle;
@@ -118,7 +116,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
   };
 
   return (
-    <div className="relative flex flex-col justify-between w-full gap-4 rounded-md">
+    <div className="relative flex w-full flex-col justify-between gap-4 rounded-md">
       <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
         <div className="relative z-10 flex items-center max-md:justify-between">
           <Link href="/battles/" className="relative">
@@ -176,7 +174,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
         </div>
       </div>
       <div className="grid w-full grid-cols-3 max-md:grid-cols-2">
-        <div className="flex flex-col justify-center gap-3 w-max">
+        <div className="flex w-max flex-col justify-center gap-3">
           <span className="flex items-center gap-2 text-sm text-light-2">
             <Icons.CaseIcon className="size-4" />
             Battle Cost
@@ -202,17 +200,17 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
 
         <div className="flex items-center justify-end gap-2 text-sm font-medium">
           {battle.isPrivate && (
-            <div className="flex items-center justify-center px-2 py-1 rounded-full size-8 bg-red-4">
+            <div className="flex size-8 items-center justify-center rounded-full bg-red-4 px-2 py-1">
               <Icons.TierLocked className="size-4 text-red-1" />
             </div>
           )}
           {battle.isGoldenSpin && (
-            <div className="flex items-center justify-center p-2 rounded-full size-8 bg-yellow-4">
+            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
               <Icons.Logo className="size-4 text-gold-main" />
             </div>
           )}
           {battle.isFastSpin && (
-            <div className="flex items-center justify-center p-2 rounded-full size-8 bg-yellow-4">
+            <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
               <Icons.Bolt className="fill-gold-main text-gold-main" />
             </div>
           )}
@@ -223,7 +221,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </div>
           )}
           {battle.mode === EBattleMode.TERMINAL && (
-            <div className="flex items-center justify-center h-8 gap-1 px-3 py-2 rounded-full bg-yellow-4 text-gold-main">
+            <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-gold-main">
               <Icons.Warning className="size-4" />
               Terminal
             </div>

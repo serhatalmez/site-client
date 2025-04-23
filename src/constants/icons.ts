@@ -17,12 +17,14 @@ import battles from "../../public/icons/battles.svg";
 import bell from "../../public/icons/bell.svg";
 import blackjack from "../../public/icons/blackjack.svg";
 import block from "../../public/icons/block.svg";
+import bolt from "../../public/icons/bolt.svg";
 import calendar from "../../public/icons/calendar.svg";
 import cases from "../../public/icons/cases.svg";
 import chat_general from "../../public/icons/chat_general.svg";
 import chatToggle from "../../public/icons/chat-toggle.svg";
 import check from "../../public/icons/check.svg";
 import chevron from "../../public/icons/chevron.svg";
+import chevron_left from "../../public/icons/chevron_left.svg";
 import clock from "../../public/icons/clock.svg";
 import close from "../../public/icons/close.svg";
 import clover from "../../public/icons/clover.svg";
@@ -77,6 +79,7 @@ import rewards_medal from "../../public/icons/rewards_medal.svg";
 import rewards_sparks from "../../public/icons/rewards_sparks.svg";
 import rounds from "../../public/icons/rounds.svg";
 import chat_rules from "../../public/icons/rules.svg";
+import safety from "../../public/icons/safety.svg";
 import santa_hat from "../../public/icons/santa-hat.svg";
 import search from "../../public/icons/search.svg";
 import seperator from "../../public/icons/seperator.svg";
@@ -115,9 +118,6 @@ import warning from "../../public/icons/warning.svg";
 import win from "../../public/icons/win.svg";
 import winB from "../../public/icons/win_b.svg";
 import withdraw from "../../public/icons/withdraw.svg";
-import chevron_left from "../../public/icons/chevron_left.svg"
-import safety from "../../public/icons/safety.svg"
-import bolt from "../../public/icons/bolt.svg"
 
 const Icons = {
   WinB: winB,
@@ -240,7 +240,7 @@ const Icons = {
   Check: check,
   ChevronLeft: chevron_left,
   Safety: safety,
-  Bolt: bolt
+  Bolt: bolt,
 };
 
 export { Icons };

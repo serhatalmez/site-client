@@ -9,7 +9,6 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -211,10 +210,10 @@ const CaseSelector = () => {
       title="Select cases"
       titleIcon={<Icons.PlusFilled className="size-5" />}
     >
-      <div className="flex flex-col items-center w-full gap-2">
-        <div className="flex flex-col w-full gap-4">
-          <div className="flex flex-col w-full gap-4">
-            <div className="flex flex-col w-full gap-2 md:w-full">
+      <div className="flex w-full flex-col items-center gap-2">
+        <div className="flex w-full flex-col gap-4">
+          <div className="flex w-full flex-col gap-4">
+            <div className="flex w-full flex-col gap-2 md:w-full">
               <Input
                 type="search"
                 variant={"secondary"}
@@ -228,8 +227,8 @@ const CaseSelector = () => {
               />
             </div>
 
-            <div className="flex items-center w-full gap-2">
-              <div className="flex flex-col w-1/2 gap-3">
+            <div className="flex w-full items-center gap-2">
+              <div className="flex w-1/2 flex-col gap-3">
                 <Label htmlFor="price-range">Risk</Label>
                 <Select
                   onValueChange={(value) =>
@@ -260,7 +259,7 @@ const CaseSelector = () => {
                 </Select>
               </div>
 
-              <div className="flex flex-col w-1/2 gap-3">
+              <div className="flex w-1/2 flex-col gap-3">
                 <Label htmlFor="sort-order">Sort By</Label>
                 <Select
                   onValueChange={(value) =>
@@ -293,20 +292,20 @@ const CaseSelector = () => {
           </div>
         </div>
 
-        <div className="w-full p-2 rounded bg-dark-secondary">
-          <div className="grid justify-center max-h-[420px] max-md:max-h-96 w-full gap-2 overflow-hidden overflow-y-scroll grid-cols-battle-cases max-md:grid-cols-2 max-md:gap-2">
+        <div className="w-full rounded bg-dark-secondary p-2">
+          <div className="grid max-h-[420px] w-full grid-cols-battle-cases justify-center gap-2 overflow-hidden overflow-y-scroll max-md:max-h-96 max-md:grid-cols-2 max-md:gap-2">
             {filteredCases.map((battleCase) => (
               <CreationCase key={battleCase.id} content={battleCase} />
             ))}
           </div>
         </div>
 
-        <div className="z-30 flex flex-col gap-3 size-full md:flex-row md:justify-between">
-          <div className="flex justify-between w-full gap-8 md:justify-normal">
+        <div className="z-30 flex size-full flex-col gap-3 md:flex-row md:justify-between">
+          <div className="flex w-full justify-between gap-8 md:justify-normal">
             <CaseSummary totalCost={totalCost} totalRounds={totalRounds} />
           </div>
 
-          <div className="flex items-center w-full h-12 gap-2 md:w-auto">
+          <div className="flex h-12 w-full items-center gap-2 md:w-auto">
             <Button
               variant="secondary"
               onClick={resetFilters}

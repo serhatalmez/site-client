@@ -41,6 +41,10 @@ const SelectTrigger = React.forwardRef<
       onClick={(e) => e.stopPropagation()}
       {...props}
       className={cn(wrapperClassName)}
+      //////////////////////////////////////////
+      asChild // THIS IS FOR THE HYDRATION ERROR
+      /////// // IF WE REMOVE IT ///////////////
+      /////// // COMPANY GOES BANKRUPT /////////
     >
       <Button
         variant={variant}

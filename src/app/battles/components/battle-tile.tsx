@@ -1,6 +1,5 @@
 "use client";
 
-import { LightningBoltIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useMemo } from "react";
@@ -20,7 +19,6 @@ import {
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
-import { FaBolt } from "react-icons/fa";
 
 interface BattleUserProps {
   user: IBattleUser;
@@ -51,14 +49,14 @@ const BattleUser = memo(
                 `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="border rounded-md size-10 border-light-4"
+              className="size-10 rounded-md border border-light-4"
               width={40}
               height={40}
               style={{ objectFit: "cover" }}
             />
           </div>
         ) : (
-          <div className="flex items-center justify-center border rounded-md size-10 shrink-0 border-gray-secondary bg-dark-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-dark-4">
             <span className="text-base font-semibold text-light-4">?</span>
           </div>
         )}
@@ -126,32 +124,32 @@ const BattleUsers = memo(
 
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isFastSpin && (
-              <div className="flex items-center justify-center p-2 rounded-full bg-yellow-4">
+              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
                 <Icons.Bolt className="fill-gold-main text-gold-main" />
               </div>
             )}
             {battle.isPrivate && (
-              <div className="flex items-center justify-center p-2 rounded-full bg-red-4">
+              <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
                 <Icons.TierLocked className="size-3.5 text-red-1" />
               </div>
             )}
             {battle.isCrazy && (
-              <div className="flex items-center justify-center p-2 rounded-full bg-purple-1/20">
+              <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
                 <Icons.BattleCursed className="size-3.5 text-purple-2" />
               </div>
             )}
             {battle.mode === EBattleMode.TERMINAL && (
-              <div className="flex items-center justify-center p-2 rounded-full bg-yellow-4">
+              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
                 <Icons.Warning className="size-3.5 text-gold-main" />
               </div>
             )}
             {battle.mode === EBattleMode.JACKPOT && (
-              <div className="flex items-center justify-center p-2 rounded-full bg-green-4">
+              <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
                 <Icons.Clover className="size-3.5 text-green-1" />
               </div>
             )}
             {battle.isGoldenSpin && (
-              <div className="flex items-center justify-center p-2 rounded-full bg-yellow-4">
+              <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
                 <Icons.Logo className="size-3.5 text-gold-main" />
               </div>
             )}
@@ -159,9 +157,7 @@ const BattleUsers = memo(
         </div>
 
         {/* Players section */}
-        <div
-          className="flex items-center gap-3"
-        >
+        <div className="flex items-center gap-3">
           {formatedUsers.map((user, index) => (
             <BattleUser
               key={`battle-${battle.id}-avatar-${index}`}
@@ -180,7 +176,7 @@ const BattleUsers = memo(
 BattleUsers.displayName = "BattleUsers";
 
 const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
-  <div className="flex items-center justify-between w-full md:justify-end md:gap-8">
+  <div className="flex w-full items-center justify-between md:justify-end md:gap-8">
     <div className="flex flex-col gap-1 md:items-center md:gap-2">
       <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
       <div className="flex items-center gap-1.5 md:gap-2">
@@ -286,7 +282,7 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex flex-row h-full gap-2">
+    <div className="flex h-full flex-row gap-2">
       {isHistory && (
         <div
           className={cn(
@@ -298,9 +294,9 @@ const BattleTile = ({
         >
           <div className="flex items-center justify-center">
             {isWinner ? (
-              <Icons.WinB className="text-green-400 size-4" />
+              <Icons.WinB className="size-4 text-green-400" />
             ) : (
-              <Icons.Loss className="text-red-400 size-4" />
+              <Icons.Loss className="size-4 text-red-400" />
             )}
           </div>
         </div>
@@ -322,7 +318,7 @@ const BattleTile = ({
             isHistory={isHistory}
           />
         </div>
-        <div className="w-full h-24 md:h-fit md:w-0 md:flex-1">
+        <div className="h-24 w-full md:h-fit md:w-0 md:flex-1">
           <Cases
             cases={battle.cases}
             selector

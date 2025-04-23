@@ -56,7 +56,7 @@ const OverlayContainer: React.FC<OverlayContainerProps> = ({
     exit={{ opacity: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" }}
   >
-    <div className="flex flex-col items-center justify-center gap-3 size-full text-light-2">
+    <div className="flex size-full flex-col items-center justify-center gap-3 text-light-2">
       {children}
     </div>
   </motion.div>
@@ -86,9 +86,7 @@ const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
           />
           {formatName(user.seat, user.id, user.displayName)}
           {index !== winnerUsers.length - 1 && (
-            <span className="font-normal">
-              &
-            </span>
+            <span className="font-normal">&</span>
           )}
         </div>
       ))}
@@ -178,7 +176,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         battle.publicSeed &&
         battle.activeRound &&
         !battle.spin && (
-          <OverlayContainer className="flex-col items-center justify-center h-32 gap-3">
+          <OverlayContainer className="h-32 flex-col items-center justify-center gap-3">
             <Loader />
             <span className="mt-3 font-bold text-white">
               Waiting for next round
@@ -199,7 +197,7 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
         )}
       {/* Ended */}
       {battle?.state === "FINISHED" && (
-        <OverlayContainer className="flex flex-col gap-3 size-full">
+        <OverlayContainer className="flex size-full flex-col gap-3">
           <span className="text-xs font-semibold text-yellow-2">WINNERS</span>
           <div className="flex items-center gap-2 text-sm font-bold text-white">
             <Winners users={battle.users} winners={battle.winners} />
@@ -208,11 +206,11 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Icons.Coin className="size-10" />
             {commafy(battle.winners.amountPerPlayer)}
           </span>
-          <Button onClick={createSameBattle} className="mt-1 w-max" >
+          <Button onClick={createSameBattle} className="mt-1 w-max">
             <Icons.Cases />
             Recreate Battle
           </Button>
-          <div className="absolute rounded-full opacity-25 -z-10 size-56 bg-green-1 blur-3xl"></div>
+          <div className="absolute -z-10 size-56 rounded-full bg-green-1 opacity-25 blur-3xl"></div>
         </OverlayContainer>
       )}
       {/* Battle tie */}

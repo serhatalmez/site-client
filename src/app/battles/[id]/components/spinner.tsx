@@ -439,7 +439,8 @@ const Spinner: React.FC<SpinnerProps> = ({
       )}
       ref={spinnerHolderRef}
     >
-      {user?.seat !== 0 && battle?.spin &&
+      {user?.seat !== 0 &&
+        battle?.spin &&
         battle?.activeRound &&
         battle.state === "PLAYING" &&
         (battle?.mode === EBattleMode.GROUP ? (
