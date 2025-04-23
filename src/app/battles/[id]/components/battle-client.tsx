@@ -139,10 +139,32 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
       const userTotal = userDrops.reduce((total, drop) => {
         if (!drop) return total;
+
         return total + drop.price;
       }, 0);
 
-      return (userTotal / totalWinnings) * 100;
+      const totalInvertedValue = Object.values(filledDrops).reduce(
+        (acc, item) => {
+          if (!item) return acc;
+
+          return (
+            acc +
+            totalWinnings -
+            item.reduce((total, drop) => {
+              if (!drop) return total;
+
+              return total + drop.price;
+            }, 0)
+          );
+        },
+        0,
+      );
+
+      return (
+        (battle.isCrazy
+          ? (totalWinnings - userTotal) / totalInvertedValue
+          : userTotal / totalWinnings) * 100
+      );
     },
     [battle, filledDrops, totalWinnings],
   );
