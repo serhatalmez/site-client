@@ -51,10 +51,6 @@ interface IUser {
   totalWager: number;
 }
 
-interface ITradeURLForm {
-  tradeUrl: string;
-}
-
 interface IRedeemCodeForm {
   code: string;
 }
@@ -72,15 +68,6 @@ interface ISetSettingsResponse {
 interface IEnableTwoFactor {
   qrCode: string;
   secret: string;
-}
-
-interface ICashier {
-  type: "DEPOSIT" | "WITHDRAW";
-}
-
-interface ICryptoModal {
-  type: "DEPOSIT" | "WITHDRAW";
-  provider: string;
 }
 
 type IMinUser = Pick<
@@ -112,15 +99,11 @@ interface IKYCInfo {
 export { EUserRoles };
 
 export type {
-  ICashier,
-  ICryptoModal,
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
-  IRedeemCodeForm,
   ISearchUser,
   ISetSettings,
   ISetSettingsResponse,
-  ITradeURLForm,
   IUser,
 };

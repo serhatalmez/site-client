@@ -145,9 +145,4 @@ const generateGoldenItems = ({
   });
 };
 
-export {
-  generateGoldenItems,
-  generateItems,
-  type GenerateItemsConfig,
-  GOLD_DUMMY_ITEM,
-};
+export { generateGoldenItems, generateItems };

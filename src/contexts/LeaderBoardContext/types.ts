@@ -53,20 +53,6 @@ interface CreatorLeaderboard {
   type: "DEPOSIT" | "WAGER";
 }
 
-interface LeaderboardContextType {
-  leaderboard: Leaderboard | LeaderboardRaffle | null;
-  fetchRegularLeaderboard: () => void;
-  fetchRaffleBoard: () => void;
-  fetchTicketInfo: () => void;
-  isRaffle: boolean;
-  isTicketScreen: boolean;
-  toggleTicketScreen: () => void;
-  ticketInfo: TicketInfo | null;
-  loading: boolean;
-  raffleEndDate: string;
-  leaderboardEndDate: string;
-}
-
 interface TicketInfo {
   tickets: number;
   amountWagered: number;
@@ -80,7 +66,6 @@ export type {
   CreatorLeaderboard,
   IParticipant,
   Leaderboard,
-  LeaderboardContextType,
   LeaderboardEntry,
   LeaderboardRaffle,
   LeaderboardRaffleEntry,

@@ -151,8 +151,6 @@ interface OpenCaseResponse {
 
 export type {
   BattlesStore,
-  IBaseCase,
-  IBaseItem,
   IBattleUser,
   ICase,
   ICaseBattle,
@@ -162,5 +160,4 @@ export type {
   OpenCaseResponse,
   RakeCase,
   RankCaseResponse,
-  SoloCase,
 };

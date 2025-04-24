@@ -1,4 +1,4 @@
-import Landing from "./landing-page";
+import Landing from "./components/landing-page";
 
 const LandingPage = () => {
   return <Landing useAlternative={true} />;

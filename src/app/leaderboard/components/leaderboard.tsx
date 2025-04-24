@@ -294,4 +294,4 @@ const LeaderBoardWrapper = () => {
   );
 };
 
-export { LeaderBoard, LeaderBoardWrapper, RaffleBoard };
+export { LeaderBoardWrapper };

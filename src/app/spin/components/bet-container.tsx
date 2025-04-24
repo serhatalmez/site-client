@@ -8,13 +8,13 @@ import { rouletteColors } from "@/app/spin/constants/colors";
 import type { IRouletteRound } from "@/app/spin/constants/types";
 import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
 import { Button } from "@/components/ui/button";
+import { placeBet as placeRouletteBet } from "@/features/spin/domains";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 import { colorToClassName, numberToColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
-import { placeBet as placeRouletteBet } from "../api/domains";
 import DesktopBetListItem from "./desktop-bet-container";
 import {
   getBlurColor,

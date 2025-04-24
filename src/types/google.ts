@@ -1,8 +1,3 @@
-export interface GAParams {
-  measurementId: string;
-  debug?: boolean;
-}
-
 export interface ButtonClickParams {
   button_type: ButtonType;
   button_context: ButtonContext;

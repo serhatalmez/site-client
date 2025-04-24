@@ -11,7 +11,7 @@ import type {
 } from "@/app/spin/constants/types";
 import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
-import type { IRouletteRoundResponse } from "@/features/roulette/types";
+import type { IRouletteRoundResponse } from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useSocketRoom } from "@/hooks/useSocketRoom";
 

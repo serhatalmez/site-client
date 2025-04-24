@@ -19,13 +19,13 @@ import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
-import { CreatorLeaderboard } from "./components/creator-leaderboard";
-import GameCardAlternative from "./components/game-card-alternative";
-import BattlesGamecard from "./components/game-cards/battles-card";
-import CasesGamecard from "./components/game-cards/cases-card";
-import SpinGamecard from "./components/game-cards/spin-card";
-import WelcomeBanner from "./components/welcome-banner";
-import WelcomeBannerAlternative from "./components/welcome-banner-alternative";
+import { CreatorLeaderboard } from "./creator-leaderboard";
+import GameCardAlternative from "./game-card-alternative";
+import BattlesGamecard from "./game-cards/battles-card";
+import CasesGamecard from "./game-cards/cases-card";
+import SpinGamecard from "./game-cards/spin-card";
+import WelcomeBanner from "./welcome-banner";
+import WelcomeBannerAlternative from "./welcome-banner-alternative";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
@@ -107,7 +107,6 @@ const alternativeGameLinks = [
   },
 ];
 
-
 interface LandingProps {
   useAlternative?: boolean;
 }
@@ -149,7 +148,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                     data.colors,
                   )}
                 >
-                  <data.icon className="size-5" />
+                  {data.icon}
                   <span>{data.label}</span>
                 </div>
                 <span className="absolute bottom-5 left-10 text-2xl font-bold">

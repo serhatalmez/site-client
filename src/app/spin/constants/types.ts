@@ -40,16 +40,6 @@ interface IRoulleteProvablyFair {
   publicSeed: string;
 }
 
-interface IRouletteContextProps {
-  round: IRouletteRound;
-  startingAt: number;
-  history: number[];
-  counts: Record<ERouletteColors, number>;
-  betAmount: number;
-  setBetAmount: (amount: number) => void;
-  placeBet: (color: ERouletteColors) => void;
-}
-
 interface IRouletteHeaderProps {
   round: IRouletteRound;
   history: number[];
@@ -60,7 +50,6 @@ export { ERouletteColors, ERouletteStates };
 
 export type {
   IRouletteBet,
-  IRouletteContextProps,
   IRouletteHeaderProps,
   IRouletteRound,
   IRoulleteProvablyFair,

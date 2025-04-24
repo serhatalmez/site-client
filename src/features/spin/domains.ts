@@ -1,7 +1,7 @@
 import type { GameHistory } from "@/app/provably-fair/page";
 import type { ERouletteColors } from "@/app/spin/constants/types";
 import { api } from "@/config/api";
-import type { IBet } from "@/features/roulette/types";
+import type { IBet } from "@/features/spin/types";
 import type { APIResponse } from "@/types/api";
 
 const placeBet = async ({

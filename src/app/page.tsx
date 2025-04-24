@@ -1,7 +1,5 @@
-"use client";
-
-import LandingWrapper from "./landing/landing-page";
+import LandingPage from "./landing/components/landing-page";
 
 export default function Home() {
-  return <LandingWrapper />;
+  return <LandingPage />;
 }

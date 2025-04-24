@@ -1,4 +1,4 @@
-import Landing from "../landing/landing-page";
+import Landing from "../landing/components/landing-page";
 
 const Play = () => {
   return <Landing useAlternative={true} />;

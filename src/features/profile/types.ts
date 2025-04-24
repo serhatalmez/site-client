@@ -3,8 +3,7 @@ import type { FunctionComponent, SVGProps } from "react";
 
 import { Icons } from "@/constants/icons";
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
-
-import type { ISkin } from "../skin/types";
+import type { ISkin } from "@/features/skin/types";
 
 interface IGameTransaction {
   gameId: number;

@@ -7,17 +7,6 @@ interface IRedeemRakeCase {
   };
   newPrizePoolAmount: number;
 }
-interface IResultRankSkin {
-  totalWin: number;
-  skins: {
-    ticketValue: number;
-    id: number;
-    name: string;
-    price: number;
-    ticketStart: number;
-    ticketEnd: number;
-  }[];
-}
 
 interface IRakeCaseInfo {
   rakeCase: ICase;
@@ -33,4 +22,4 @@ interface IRakeCaseSkin {
   ticketValue?: number;
 }
 
-export type { IRakeCaseInfo, IRakeCaseSkin, IRedeemRakeCase, IResultRankSkin };
+export type { IRakeCaseInfo, IRedeemRakeCase };

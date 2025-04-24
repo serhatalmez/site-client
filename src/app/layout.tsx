@@ -105,14 +105,6 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      {/* <head>
-        {process.env.DEBUG_SCAN === "true" && (
-          <script
-            src="https://unpkg.com/react-scan/dist/auto.global.js"
-            async
-          />
-        )}
-      </head> */}
       <Providers>
         <GoogleTagManager
           gtmId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}

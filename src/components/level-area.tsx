@@ -34,7 +34,7 @@ const levelAreaVariants = cva(
   },
 );
 
-export interface LevelAreaProps
+interface LevelAreaProps
   extends React.ButtonHTMLAttributes<HTMLDivElement>,
     VariantProps<typeof levelAreaVariants> {
   level: number;

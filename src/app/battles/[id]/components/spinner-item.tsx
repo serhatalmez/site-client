@@ -9,7 +9,7 @@ import { twMerge } from "tailwind-merge";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 
 import { GoldenSpinItem } from "./gold-spin-item";
-import { SpinItem } from "./spin-item";
+import SpinItem from "./spin-item";
 
 // SpinnerItem.tsx
 

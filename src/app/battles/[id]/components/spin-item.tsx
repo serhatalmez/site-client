@@ -167,7 +167,7 @@ const ItemGlowIcon = memo(({ color }: { color: string }) => {
 
 ItemGlowIcon.displayName = "ItemGlowIcon";
 
-export const SpinItem = ({
+const SpinItem = ({
   item,
   highlightItem,
   currentCase,
