@@ -1,13 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { EBattleMode } from "@/features/battles/constants";
-import { callBot, joinBattle } from "@/features/battles/domain";
-import type { IBattleUser } from "@/features/battles/types";
+import { callBot, cancelBattle, joinBattle } from "@/features/battles/domain";
+import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatName } from "@/utils/format-name";
@@ -19,6 +20,8 @@ interface PreparingStateProps {
   joinPrice?: number;
   mode: EBattleMode;
   playerMode: EBattlePlayerMode;
+  battle: ICaseBattle;
+  hasPlayers: boolean;
 }
 
 const PreparingState: React.FC<PreparingStateProps> = ({
@@ -28,7 +31,11 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   joinPrice,
   mode,
   playerMode,
+  battle,
+  hasPlayers,
 }) => {
+  const router = useRouter();
+
   const joinBattleMutation = useMutation({
     mutationFn: joinBattle,
   });
@@ -36,6 +43,32 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   const callBotsMutation = useMutation({
     mutationFn: callBot,
   });
+
+  const cancelBattleMutation = useMutation({
+    mutationFn: cancelBattle,
+  });
+
+  function handleCancelBattle() {
+    if (!id) return;
+
+    if (isSelf) {
+      cancelBattleMutation.mutate(id, {
+        onSuccess: () => {
+          router.push("/battles");
+        },
+      });
+    }
+  }
+
+  function handleJoinBattle() {
+    if (!id || !user) return;
+
+    if (isSelf) {
+      callBotsMutation.mutate({ id, seat: user.seat });
+    } else {
+      joinBattleMutation.mutate({ id, seat: user.seat });
+    }
+  }
 
   const loading = joinBattleMutation.isPending || callBotsMutation.isPending;
 
@@ -96,7 +129,9 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             {isSelf && user.avatar && (
               <Button
                 variant="ghost"
-                className="absolute bottom-6 max-md:text-[10px]"
+                className={cn(`absolute bottom-6 max-md:text-[10px]`)}
+                disabled={hasPlayers}
+                onClick={handleCancelBattle}
               >
                 Cancel Battle
               </Button>
@@ -109,15 +144,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               Awaiting player
             </span>
             <Button
-              onClick={() => {
-                if (!id) return;
-
-                if (isSelf) {
-                  callBotsMutation.mutate({ id, seat: user.seat });
-                } else {
-                  joinBattleMutation.mutate({ id, seat: user.seat });
-                }
-              }}
+              onClick={handleJoinBattle}
               className="w-32 max-md:max-h-6 max-md:max-w-16 max-md:text-xs"
               size="sm"
               loading={loading}

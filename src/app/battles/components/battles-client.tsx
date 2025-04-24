@@ -132,6 +132,27 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
     [queryClient, sortParams.sortBy, sortParams.sortType],
   );
 
+  const removeBattle = useCallback(
+    (data: { id: string }) => {
+      queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
+        [
+          BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
+          sortParams.sortBy,
+          sortParams.sortType,
+        ],
+        (prevData) => {
+          if (!prevData) return prevData;
+
+          return {
+            ...prevData,
+            data: prevData.data.filter((battle) => battle.id !== data.id),
+          };
+        },
+      );
+    },
+    [queryClient, sortParams.sortBy, sortParams.sortType],
+  );
+
   const addUserToBattle = useCallback(
     (user: IBattleUser) => {
       queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
@@ -173,6 +194,11 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   useSocket({
     event: "game:battles:round",
     handler: updateBattle,
+  });
+
+  useSocket({
+    event: "game:battles:cancel",
+    handler: removeBattle,
   });
 
   useSocket({
