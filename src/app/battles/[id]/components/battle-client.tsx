@@ -50,17 +50,16 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
     if (isPostGame) return true;
 
-    const isJackpotOver = battle.mode === "JACKPOT" && battle.state === "FINISHED";
+    const isJackpotOver =
+      battle.mode === "JACKPOT" && battle.state === "FINISHED";
 
-    return isJackpotOver
+    return isJackpotOver;
   }, [battle, isPostGame]);
 
   const isCursedMode = useMemo(() => {
     if (!battle) return false;
     return battle.isCrazy;
   }, [battle]);
-
-
 
   const totalRounds = useMemo(() => {
     if (!battle) return 0;
@@ -104,7 +103,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
     return finalDrops;
   }, [battle]);
-
 
   const calculateAmountWon = useCallback(
     (userId: string) => {
@@ -182,7 +180,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
           : userTotal / totalWinnings) * 100
       );
     },
-    [battle, filledDrops, totalWinnings,],
+    [battle, filledDrops, totalWinnings],
   );
 
   // Socket connection for real-time updates

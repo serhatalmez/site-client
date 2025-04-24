@@ -66,7 +66,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
       )}
     >
       {/* User Avatar Header */}
-      <div className="flex w-full items-center rounded-t bg-dark-1 pt-2 pb-0 px-0 md:px-3 md:pt-3 md:pb-3">
+      <div className="flex w-full items-center rounded-t bg-dark-1 px-0 pb-0 pt-2 md:p-3">
         <Avatar
           user={user.id.includes("empty") ? undefined : user}
           totalWon={totalWinnings}

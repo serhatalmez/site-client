@@ -1,18 +1,17 @@
 import Image from "next/image";
 import React, { useMemo } from "react";
+
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
 import { Icons } from "@/constants/icons";
-import {
-  BattleTeamColors,
-  EBattlePlayerMode,
-} from "@/features/battles/constants";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { IBattleUser } from "@/features/battles/types";
 import { cn } from "@/lib/utils";
-import { XpToLevel } from "@/utils/xp-to-level";
 import botToName from "@/utils/bot-to-name";
+import { XpToLevel } from "@/utils/xp-to-level";
+
 import { getPlayerModeColor, getPriceColor } from "../../utils/color-utils";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 const Avatar: React.FC<AvatarProps> = ({
   user,
@@ -21,19 +20,19 @@ const Avatar: React.FC<AvatarProps> = ({
   playerMode,
   isPostGame,
 }) => {
-
-  const playerModeToColor = useMemo(() => getPlayerModeColor(playerMode, seat), [seat, playerMode]);
-  const priceColor = useMemo(() => getPriceColor(playerMode, seat), [seat, playerMode]);
+  const playerModeToColor = useMemo(
+    () => getPlayerModeColor(playerMode, seat),
+    [seat, playerMode],
+  );
+  const priceColor = useMemo(
+    () => getPriceColor(playerMode, seat),
+    [seat, playerMode],
+  );
 
   const { isMobile } = useDeviceSize();
 
-
   return (
-    <div
-      className={cn(
-        "flex items-center 1 relative w-full h-full ",
-      )}
-    >
+    <div className={cn("flex items-center 1 relative w-full h-full ")}>
       <div className="flex h-8 w-full items-center gap-3 max-md:h-32 max-md:flex-col">
         <div className="flex shrink-0 items-center justify-between rounded-md bg-gray-main">
           {user?.displayName ? (
@@ -60,7 +59,7 @@ const Avatar: React.FC<AvatarProps> = ({
         <div
           className={cn(
             "flex w-full grow items-center gap-1 overflow-hidden",
-            isMobile ? "flex-col-reverse" : "max-md:flex-col md:truncate"
+            isMobile ? "flex-col-reverse" : "max-md:flex-col md:truncate",
           )}
         >
           {user?.displayName && (

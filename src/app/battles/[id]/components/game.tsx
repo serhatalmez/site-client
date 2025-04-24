@@ -4,7 +4,8 @@ import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Icons } from "@/constants/icons";
-import { BattleSlots, EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
+import type { EBattlePlayerMode } from "@/features/battles/constants";
+import { BattleSlots, EBattleMode } from "@/features/battles/constants";
 import type {
   IBattleUser,
   ICaseBattle,
@@ -56,7 +57,6 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
     return cn(baseClass, slotClass, isEnded && "pointer-events-none z-10");
   };
 
-
   return (
     <div
       className={twMerge(
@@ -88,7 +88,6 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
           ))}
           {battle && <GameOverlay battle={battle} />}
         </div>
-
       </div>
     </div>
   );
