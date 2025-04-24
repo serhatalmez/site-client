@@ -29,6 +29,7 @@ interface BattleProps {
 
 export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
   const queryClient = useQueryClient();
+  useSocketRoom(id, ERoomType.BATTLE);
 
   // Query hook for battle data
   const {
@@ -41,6 +42,26 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
   const slots = BattleSlots[battle?.playerMode || EBattlePlayerMode.ONE_V_ONE];
 
+  const [roundEndedId, setRoundEndedId] = useState<number>(0);
+  const [isPostGame, setIsPostGame] = useState<boolean>(false);
+
+  const isJackPotPostBattle = useMemo(() => {
+    if (!battle) return false;
+
+    if (isPostGame) return true;
+
+    const isJackpotOver = battle.mode === "JACKPOT" && battle.state === "FINISHED";
+
+    return isJackpotOver
+  }, [battle, isPostGame]);
+
+  const isCursedMode = useMemo(() => {
+    if (!battle) return false;
+    return battle.isCrazy;
+  }, [battle]);
+
+
+
   const totalRounds = useMemo(() => {
     if (!battle) return 0;
     return battle.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0);
@@ -50,9 +71,6 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     if (!battle) return 0;
     return battle.users[0].drops.length - 1;
   }, [battle]);
-
-  const [roundEndedId, setRoundEndedId] = useState<number>(0);
-  const [isPostGame, setIsPostGame] = useState<boolean>(false);
 
   const filledDrops = useMemo(() => {
     if (!battle) return null;
@@ -87,10 +105,9 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
     return finalDrops;
   }, [battle]);
 
-  useSocketRoom(id, ERoomType.BATTLE);
 
   const calculateAmountWon = useCallback(
-    (userId: string, isPostGame: boolean) => {
+    (userId: string) => {
       if (!battle) return 0;
       if (!filledDrops) return 0;
 
@@ -142,9 +159,30 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
         return total + drop.price;
       }, 0);
 
-      return (userTotal / totalWinnings) * 100;
+      const totalInvertedValue = Object.values(filledDrops).reduce(
+        (acc, item) => {
+          if (!item) return acc;
+
+          return (
+            acc +
+            totalWinnings -
+            item.reduce((total, drop) => {
+              if (!drop) return total;
+
+              return total + drop.price;
+            }, 0)
+          );
+        },
+        0,
+      );
+
+      return (
+        (isCursedMode || isJackPotPostBattle
+          ? (totalWinnings - userTotal) / totalInvertedValue
+          : userTotal / totalWinnings) * 100
+      );
     },
-    [battle, filledDrops, totalWinnings],
+    [battle, filledDrops, totalWinnings,],
   );
 
   // Socket connection for real-time updates
@@ -305,12 +343,12 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
               user={user}
               drops={filledDrops?.[user.seat] || []}
               lastRoundId={roundEndedId}
-              isPostGame={isPostGame}
+              isPostGame={isJackPotPostBattle}
               seat={user.seat}
               amountWon={
-                isPostGame
+                isJackPotPostBattle
                   ? calculateWinningPercentage(user.id)
-                  : calculateAmountWon(user.id, isPostGame)
+                  : calculateAmountWon(user.id)
               }
             />
           ))}
@@ -322,7 +360,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
               drops={filledDrops?.[user.seat] || []}
               totalRounds={totalRounds}
               lastRoundId={roundEndedId}
-              amountWon={calculateAmountWon(user.id, isPostGame)}
+              amountWon={calculateAmountWon(user.id)}
             />
           ))}
       </div>
