@@ -13,8 +13,8 @@ import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
 
 import { ChatMessage } from "../app-chat-message";
-import { ChatRain } from "../app-chat-rain";
 import { ChatOverlay } from "./app-chat-overlay";
+import { RainPopup } from "./app-rain-popup";
 import ChatInput from "./chat-input";
 import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 
@@ -184,7 +184,7 @@ export function AppChat() {
         >
           <div className="relative flex w-full items-center justify-between text-sm max-lg:px-4">
             <ChatOverlay />
-            <ChatRain />
+            <RainPopup />
             <span className="text-base font-semibold text-white">Chat</span>
             <span className="flex items-center gap-2.5">
               <div className="relative flex size-1.5 items-center justify-center rounded-full">

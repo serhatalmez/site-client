@@ -131,7 +131,14 @@ const ChatRain: React.FC = () => {
             )}
           </span>
           <div className="-mt-1 flex items-center gap-1 text-xs text-foreground">
-            <Icons.Clock className="size-3" /> <span ref={timeLeftRef}></span>
+            <Icons.Clock className="size-3" />{" "}
+            {rain.entries && rain.entries.length > 0 ? (
+              <span className="font-semibold text-white">
+                {rain.entries.length}
+              </span>
+            ) : (
+              <span className="font-semibold text-white">0</span>
+            )}{" "}
           </div>
         </span>
       </div>
