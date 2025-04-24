@@ -154,6 +154,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
 
       const userTotal = userDrops.reduce((total, drop) => {
         if (!drop) return total;
+
         return total + drop.price;
       }, 0);
 

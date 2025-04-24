@@ -20,8 +20,10 @@ import { useAppStore } from "@/features/app/store";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./components/creator-leaderboard";
-import GameCard from "./components/game-card";
 import GameCardAlternative from "./components/game-card-alternative";
+import BattlesGamecard from "./components/game-cards/battles-card";
+import CasesGamecard from "./components/game-cards/cases-card";
+import SpinGamecard from "./components/game-cards/spin-card";
 import WelcomeBanner from "./components/welcome-banner";
 import WelcomeBannerAlternative from "./components/welcome-banner-alternative";
 
@@ -63,33 +65,32 @@ const annoucementData = [
 ];
 
 const gameLinks = [
-  // {
-  //   name: "Plinko",
-  //   img: "plinko.webp",
-  //   link: "/plinko",
-  //   tag: "House games",
-  //   color: "#FF212199",
-  // },
   {
     name: "Spin",
-    img: "roulette.webp",
+    img: "spin-alternative.png",
     link: "/spin",
     tag: "House games",
-    color: "#E521FF99",
+    color: "#FDD869",
+    icon: Icons.Roulette,
+    card: <SpinGamecard />,
   },
   {
     name: "Cases",
-    img: "cases.webp",
+    img: "cases-alternative.webp",
     link: "/cases",
     tag: "House games",
-    color: "#2172FF99",
+    color: "#7EAAE5",
+    icon: Icons.Cases,
+    card: <CasesGamecard />,
   },
   {
     name: "Battles",
-    img: "battles.webp",
+    img: "battles-alternative.webp",
     link: "/battles",
     tag: "House games",
-    color: "#21FF9F99",
+    color: "#FF7676",
+    icon: Icons.Battles,
+    card: <BattlesGamecard />,
   },
 ];
 
@@ -101,6 +102,7 @@ const alternativeGameLinks = [
     tag: "House games",
     color: "#FF7676",
     icon: Icons.Battles,
+    card: <BattlesGamecard />,
   },
   {
     name: "Cases",
@@ -109,6 +111,7 @@ const alternativeGameLinks = [
     tag: "House games",
     color: "#7EAAE5",
     icon: Icons.Cases,
+    card: <CasesGamecard />,
   },
 ];
 
@@ -187,7 +190,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
       )}
 
       <div className="flex h-max flex-col gap-3 ">
-        <div className="mb-[-16px] flex items-center gap-1.5 text-lg font-medium text-white">
+        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
           <Icons.CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
@@ -200,30 +203,28 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
             </div>
           </div>
         ) : (
-          <div className="overflow-x-hidden pt-4">
-            <Carousel
-              opts={{
-                loop: true,
-                align: "start",
-                containScroll: "trimSnaps",
-                skipSnaps: true,
-              }}
-              className="h-max"
-            >
-              <CarouselContent>
-                {gameLinks.map((game, index) => (
-                  <CarouselItem
-                    key={index}
-                    className="h-max basis-1/2 transition-transform duration-300 ease-out xs:basis-1/3 sm:basis-1/4 md:basis-1/5 md:hover:-translate-y-3 lg:basis-1/6"
-                  >
-                    <GameCard game={game} />
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-          </div>
+          <Carousel
+            opts={{
+              // loop: true,
+              align: "start",
+              containScroll: "trimSnaps",
+              // skipSnaps: true,
+            }}
+            className="h-max"
+          >
+            <CarouselContent>
+              {gameLinks.map((game, index) => (
+                <CarouselItem
+                  key={index}
+                  className="h-max basis-full xs:basis-full sm:basis-full md:basis-1/2 lg:basis-1/3"
+                >
+                  <GameCardAlternative game={game} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
         )}
       </div>
       <CreatorLeaderboard />

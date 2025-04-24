@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { twMerge } from "tailwind-merge";
@@ -12,7 +11,7 @@ interface IGame {
   link: string;
   tag: string;
   color: string;
-  // svg
+  card: React.ReactNode;
   icon: React.FC<React.SVGProps<SVGSVGElement>>;
 }
 
@@ -23,13 +22,11 @@ const GameCardAlternative = ({ game }: GameCardProps) => {
     <Link
       href={game.link}
       className={twMerge(
-        "relative flex flex-col size-full bg-gray-secondary cursor-pointer items-center justify-center rounded",
+        "relative flex flex-col size-full bg-gray-secondary rounded overflow-hidden cursor-pointer border border-[#202430] items-center justify-center",
       )}
     >
-      <div className="relative h-40 w-full md:h-60">
-        <Image src={`${url}${game.img}`} alt={game.name} fill unoptimized />
-      </div>
-      <div className="flex h-16 w-full items-center justify-between bg-gray-secondary p-6 md:h-20">
+      <div className="relative h-40 w-full md:h-48">{game.card}</div>
+      <div className="flex h-[72px] w-full items-center justify-between bg-gray-secondary p-6">
         <div className="flex items-center gap-3">
           <game.icon
             className="size-6"

@@ -13,9 +13,9 @@ import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const WelcomeBanner = () => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const router = useRouter();
 
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const ssoModal = useModal(EModalType.SSO_MODAL);
 
   const renderUserSection = () => {
@@ -94,10 +94,10 @@ const WelcomeBanner = () => {
             <Image
               src={`https://cdn.csgold.bet/assets/v2/ICONS/${currentTier}.webp`}
               alt=""
-              width={32}
-              height={32}
+              width={30}
+              height={35}
               unoptimized
-              className="size-[32px] place-self-center"
+              className="h-9 w-8 place-self-center"
             />
             <div className="flex h-2 w-full place-self-center rounded-full bg-gray-dark-1">
               <div
@@ -108,19 +108,23 @@ const WelcomeBanner = () => {
             <Image
               src={`https://cdn.csgold.bet/assets/v2/ICONS/${nextTier}.webp`}
               alt=""
-              width={32}
-              height={32}
+              width={30}
+              height={35}
               unoptimized
-              className="size-[32px] place-self-center"
+              className="h-9 w-8 place-self-center"
             />
           </div>
           <div className="grid w-full grid-cols-landing-grid items-center text-center text-sm uppercase [&_span]:place-self-center">
-            <span>{me ? me.currentLevel.Tier : "centurion"}</span>
+            <span className="font-medium">
+              {me ? me.currentLevel.Tier : "centurion"}
+            </span>
             <span className="font-semibold text-white/30">
               <span className="text-yellow-2">{currentXP}</span> /{" "}
               <span className="text-white">{nextXP} XP</span>
             </span>
-            <span>{me ? me.nextTier.Tier : "senator"}</span>
+            <span className="font-medium">
+              {me ? me.nextTier.Tier : "senator"}
+            </span>
           </div>
         </div>
 
