@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { claimAffiliate as claimAffiliateDomain } from "@/features/affiliates/domain";
 import { useAffiliatesStore } from "@/features/affiliates/store";
 import type { IAffiliate } from "@/features/affiliates/types";
+import CoinIcon from "@/icons/coin.svg";
 
 function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
   const claimAffiliate = async () => {
@@ -18,7 +18,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
       <div className="col-span-1 row-span-1 flex w-full items-center justify-between rounded border border-gray-secondary bg-dark-secondary p-4">
         <div className="text-xs text-light-3">TOTAL EARNINGS</div>
         <div className="flex items-center gap-1">
-          <Icons.Coin className="size-3 text-yellow-2" />
+          <CoinIcon className="size-3 text-yellow-2" />
           <div className="text-sm text-white">{affiliate.totalEarnings}</div>
         </div>
       </div>
@@ -26,7 +26,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
         <div className="flex flex-col justify-between gap-3">
           <div className="text-xs text-[#58F67B]">CLAIMABLE EARNINGS</div>
           <div className="flex items-center gap-1">
-            <Icons.Coin className="size-4 text-yellow-2" />
+            <CoinIcon className="size-4 text-yellow-2" />
             <div className="font-semibold text-white">
               {affiliate.waitingClaimAmount}
             </div>

@@ -54,14 +54,6 @@ const annoucementData = [
     colors: "bg-light-blue/20 text-light-blue",
     link: "/leaderboard",
   },
-  // {
-  //   name: "Mines",
-  //   icon: <Icons.Sparkle />,
-  //   image: "mines.webp",
-  //   label: "New",
-  //   colors: "bg-light-green/20 text-light-green",
-  //   link: "/mines",
-  // },
 ];
 
 const gameLinks = [
@@ -115,23 +107,6 @@ const alternativeGameLinks = [
   },
 ];
 
-interface LabelProps {
-  label: string;
-  colors: string;
-  icon: React.ReactNode;
-}
-
-const Label: React.FC<LabelProps> = ({ label, colors, icon }) => (
-  <div
-    className={cn(
-      "flex items-center gap-2 text-base font-semibold py-2 px-4 rounded-md w-max absolute z-10 top-5 left-10",
-      colors,
-    )}
-  >
-    {React.cloneElement(icon as React.ReactElement, { className: "size-4" })}
-    <span>{label}</span>
-  </div>
-);
 
 interface LandingProps {
   useAlternative?: boolean;
@@ -167,11 +142,16 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
                   height={195}
                   className="w-full object-contain"
                 />
-                <Label
-                  label={data.label}
-                  colors={data.colors}
-                  icon={data.icon}
-                />
+
+                <div
+                  className={cn(
+                    "flex items-center gap-2 text-base font-semibold py-2 px-4 rounded-md w-max absolute z-10 top-5 left-10",
+                    data.colors,
+                  )}
+                >
+                  <data.icon className="size-5" />
+                  <span>{data.label}</span>
+                </div>
                 <span className="absolute bottom-5 left-10 text-2xl font-bold">
                   {data.name}
                 </span>
