@@ -190,8 +190,20 @@ const getCase = async (caseId: string) => {
   ).data;
 };
 
+const cancelBattle = async (id: string) => {
+  try {
+    return (await api.delete<APIResponse<null>>(`/cases/battle/${id}`)).data;
+  } catch {
+    return {
+      success: false,
+      data: null,
+    };
+  }
+};
+
 export {
   callBot,
+  cancelBattle,
   createBattle,
   getActiveBattles,
   getBattleHistory,

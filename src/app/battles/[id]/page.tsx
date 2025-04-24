@@ -1,6 +1,7 @@
 import { getBattleWithId } from "@/features/battles/domain";
 
 import { Battle } from "./components/battle-client";
+import BattleNotFound from "./components/battle-not-found";
 
 export default async function BattlePage({
   params,
@@ -11,7 +12,7 @@ export default async function BattlePage({
   const initialData = await getBattleWithId(battleId);
 
   if (!initialData.success || !initialData.data) {
-    return null;
+    return <BattleNotFound />;
   }
 
   return (

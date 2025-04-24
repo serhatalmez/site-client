@@ -86,6 +86,12 @@ const Spinner: React.FC<SpinnerProps> = ({
     })),
   );
 
+  const hasPlayers = useMemo(() => {
+    if (!battle || !battle.users) return false;
+    const players = battle.users;
+    return players.length > 1;
+  }, [battle]);
+
   const { isMobile } = useDeviceSize();
 
   const state = battle?.state || "PREPARING";
@@ -518,11 +524,13 @@ const Spinner: React.FC<SpinnerProps> = ({
       {isPreparing && !isSolo && battle && (
         <PreparingState
           id={battle.id}
+          battle={battle}
           user={user}
           isSelf={isSelf}
           joinPrice={battle.joinCost}
           mode={battle.mode}
           playerMode={battle.playerMode}
+          hasPlayers={hasPlayers}
         />
       )}
     </div>
