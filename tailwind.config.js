@@ -151,6 +151,12 @@ module.exports = {
         "buttons-green-hover":
           "0px 1px 0px 0px rgba(88, 246, 123, 1) inset, 0px 2px 0px 0px rgba(72, 187, 68, 1)",
         "buttons-green-active": "0px 1px 0px 0px rgba(88, 246, 123, 1) inset",
+        // SWITCH DEFAULT
+        "switch-default":
+          "0px 1.2px 0px 0px #444958, 0px 0.6px 0px 0px #7D859E inset",
+        "switch-primary":
+          "0px 0px 6px 0px rgba(255, 201, 26, 0.40), 0px 1.2px 0px 0px #E4A50C, 0px 0.6px 0px 0px #FDD869 inset",
+
         avatar: "0px 0px 10px 0px rgba(0, 0, 0, 0.1) inset",
         timer: "0px 4px 4px 0px #00000040 inset",
         "inner-sm":
@@ -194,6 +200,10 @@ module.exports = {
         "affiliate-icon": "inset 0px 0.5px 0px rgba(255, 255, 255, 0.25)",
         "green-glow": "0 0 37spx 5px #58F67B50",
       },
+      dropShadow: {
+        "item-shadow": "0px 13px 8px #00000075",
+      },
+
       backgroundImage: {
         "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
         "footer-logo": 'url("/assets/icons/footer-logo.svg")',
@@ -227,10 +237,14 @@ module.exports = {
           "radial-gradient(93.42% 330.18% at 6.59% -35.69%, #606D94 0%, #1E222E 38%)",
         "affiliates-icon":
           "linear-gradient(137.12deg, #4E5262 0%, #2B3045 84.49%)",
-        "battle-border-green": 'linear-gradient(to right, #71E42A 0%, transparent 10%, transparent 90%, #71E42A 100%)',
-        "battle-border-yellow": 'linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)',
-        "battle-border-red": 'linear-gradient(to right, #FF4D4D 0%, transparent 10%, transparent 90%, #FF4D4D 100%)',
-
+        "battle-border-green":
+          "linear-gradient(to right, #71E42A 0%, transparent 10%, transparent 90%, #71E42A 100%)",
+        "battle-border-yellow":
+          "linear-gradient(to right, #E4A50C 0%, transparent 10%, transparent 90%, #E4A50C 100%)",
+        "battle-border-red":
+          "linear-gradient(to right, #FF4D4D 0%, transparent 10%, transparent 90%, #FF4D4D 100%)",
+        "spin-card-ct":
+          "radial-gradient(192.92% 192.92% at -55.42% -98.33%, #657597 0%, #212631 100%)",
       },
       animation: {
         hide: "hide 0.5s forwards",
@@ -279,6 +293,9 @@ module.exports = {
       screens: {
         xs: "430px",
       },
+      transitionTimingFunction: {
+        "ultra-ease-in": "cubic-bezier(0,0,0.5,.5)",
+      },
     },
   },
   plugins: [
@@ -288,21 +305,27 @@ module.exports = {
     function ({ addVariant }) {
       addVariant("last-odd", "&:nth-child(odd):last-child");
     },
-    function({ addUtilities }) {
+    function ({ addUtilities }) {
       const newUtilities = {
-        '.text-countdown-small-shadow': {
-          'color': '#FFC91A',
-          'text-shadow': '0 2.5px 0px #B2810A, 0 -2.5px 0em #FFD753, 0 0 0.75em #FFD753',
+        ".text-countdown-small-shadow": {
+          color: "#FFC91A",
+          "text-shadow":
+            "0 2.5px 0px #B2810A, 0 -2.5px 0em #FFD753, 0 0 0.75em #FFD753",
         },
-        '.text-countdown-big-shadow': {
-          'color': '#FFC91A',
-          'text-shadow': '0 8px 0px #B2810A, 0 -8px 0em #FFD753',
+        ".text-countdown-big-shadow": {
+          color: "#FFC91A",
+          "text-shadow": "0 8px 0px #B2810A, 0 -8px 0em #FFD753",
         },
-        '.mask-right': {
-          'mask-image': 'linear-gradient(to right, black, black 80%, transparent 100%)'
-        }
-      }
-      addUtilities(newUtilities)
-    }
+        ".mask-right": {
+          "mask-image":
+            "linear-gradient(to right, black, black 80%, transparent 100%)",
+        },
+        ".mask-down": {
+          "mask-image":
+            "linear-gradient(to bottom, black, black 10%, transparent 70%, transparent 100%)",
+        },
+      };
+      addUtilities(newUtilities);
+    },
   ],
 };

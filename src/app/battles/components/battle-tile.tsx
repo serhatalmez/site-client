@@ -1,6 +1,5 @@
 "use client";
 
-import { LightningBoltIcon } from "@radix-ui/react-icons";
 import Image from "next/image";
 import Link from "next/link";
 import { memo, useMemo } from "react";
@@ -126,7 +125,7 @@ const BattleUsers = memo(
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isFastSpin && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <LightningBoltIcon className="fill-gold-main text-gold-main" />
+                <Icons.Bolt className="fill-gold-main text-gold-main" />
               </div>
             )}
             {battle.isPrivate && (
@@ -158,13 +157,7 @@ const BattleUsers = memo(
         </div>
 
         {/* Players section */}
-        <div
-          className={twMerge(
-            "flex items-center gap-3",
-            battle.playerMode === EBattlePlayerMode.ONE_V_ONE_V_ONE_V_ONE &&
-              "justify-between",
-          )}
-        >
+        <div className="flex items-center gap-3">
           {formatedUsers.map((user, index) => (
             <BattleUser
               key={`battle-${battle.id}-avatar-${index}`}

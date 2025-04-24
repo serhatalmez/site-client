@@ -42,7 +42,7 @@ const Cases = ({
             transform:
               isHistory || isBattleFinished
                 ? "none"
-                : `translateX(-${!isBattleFinished && (currentRound >= 2 ? 105.6 * (currentRound - 1) : 0)}px)`,
+                : `translateX(-${!isBattleFinished && (currentRound >= 2 ? 88 * (currentRound - 1) : 0)}px)`,
           }}
         >
           {flatCases.map((battleCase, index) => (

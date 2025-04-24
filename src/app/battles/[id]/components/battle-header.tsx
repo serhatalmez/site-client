@@ -1,4 +1,3 @@
-import { LightningBoltIcon } from "@radix-ui/react-icons";
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -56,7 +55,7 @@ const CaseCounter: React.FC<ECaseCounterProps> = ({
   return (
     <div
       className={cn(
-        "flex items-center overflow-hidden max-w-96 relative ",
+        "flex items-center overflow-hidden max-w-[308px] relative ",
         totalRounds && totalRounds <= 10 && "justify-center",
         className,
       )}
@@ -68,7 +67,7 @@ const CaseCounter: React.FC<ECaseCounterProps> = ({
         style={{
           transform:
             state !== "FINISHED"
-              ? `translateX(calc(-${currentRound >= 5 ? 32 * (currentRound + 5) : 0}px + ${currentRound >= 5 && "50%"}))`
+              ? `translateX(calc(-${currentRound >= 10 ? 32 * (currentRound + 5) : 0}px + ${currentRound >= 10 && "320px"}))`
               : "none",
         }}
       >
@@ -170,7 +169,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
               })
             }
           >
-            <Icons.Info className="size-5" />
+            <Icons.Safety className="" />
           </Button>
         </div>
       </div>
@@ -212,7 +211,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           )}
           {battle.isFastSpin && (
             <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
-              <LightningBoltIcon className="fill-gold-main text-gold-main" />
+              <Icons.Bolt className="fill-gold-main text-gold-main" />
             </div>
           )}
           {battle.isCrazy && (

@@ -1,6 +1,6 @@
 import "@/app/globals.css";
 
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Loader2 } from "lucide-react";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -114,8 +114,8 @@ export default function RootLayout({
         )}
       </head> */}
       <Providers>
-        <GoogleAnalytics
-          gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
+        <GoogleTagManager
+          gtmId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
         />
 
         <SkinsbackContextProvider>

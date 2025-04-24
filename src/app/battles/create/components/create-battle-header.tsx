@@ -1,10 +1,10 @@
 "use client";
 
-import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { Icons } from "@/constants/icons";
 import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
@@ -12,12 +12,8 @@ export function CreateBattleHeader() {
     <div className="flex size-full items-center justify-between rounded">
       <div className="relative flex gap-3">
         <Link href="/battles">
-          <Button
-            variant="ghost"
-            className="relative !pl-0 font-semibold transition-all duration-300 ease-in-out hover:!px-4"
-          >
-            <ChevronLeft className="size-5" />
-            Back
+          <Button variant="secondary" size="icon">
+            <Icons.ChevronLeft className="size-10" />
           </Button>
         </Link>
         <div className="flex items-center gap-2 text-xl font-bold text-foreground">

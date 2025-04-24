@@ -96,7 +96,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             {isSelf && user.avatar && (
               <Button
                 variant="ghost"
-                className="absolute bottom-4 max-md:text-[10px]"
+                className="absolute bottom-6 max-md:text-[10px]"
               >
                 Cancel Battle
               </Button>

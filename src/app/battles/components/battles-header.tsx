@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
@@ -38,7 +39,13 @@ const BattlesHeader = ({
 
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const SortIcon = SORT_OPTIONS[currentSort].icon;
+  const [SortIcon, setSortIcon] = useState(
+    () => SORT_OPTIONS[currentSort].icon,
+  );
+
+  useEffect(() => {
+    setSortIcon(SORT_OPTIONS[currentSort].icon);
+  }, [currentSort]);
 
   const handleTabChange = (index: number) => {
     if (onTabChange) {
@@ -50,7 +57,7 @@ const BattlesHeader = ({
     <div className="flex size-full justify-between rounded max-md:flex-col max-md:gap-3 md:items-center">
       <div
         className={twMerge(
-          "left relative z-10 flex w-full flex-col gap-3 md:flex-row md:items-center",
+          "left relative z-10 flex w-full flex-col gap-4 md:flex-row md:items-center",
           !me && "max-md:hidden",
         )}
       >
@@ -92,7 +99,7 @@ const BattlesHeader = ({
           >
             <SelectTrigger
               size="sm-icon"
-              icon={<SortIcon className="size-5" />}
+              icon={SortIcon ? <SortIcon className="size-5" /> : null}
             />
 
             <SelectContent>

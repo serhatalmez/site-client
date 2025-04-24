@@ -254,7 +254,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         ) {
           activeTileImage.style.transform = "scale(1.25)";
           deactivateTileImage.style.transform = "scale(1)";
-          deactivateTile.style.opacity = "0.4";
+          deactivateTile.style.opacity = "0.3";
         }
       }
     },
@@ -409,7 +409,7 @@ const Spinner: React.FC<SpinnerProps> = ({
                 if (!isSolo) {
                   setHighlightItem(false);
                 }
-              }, 3000);
+              }, 2000);
 
               setTimeoutIds([...timoutIds, highlightTimeoutId]);
 
@@ -417,7 +417,7 @@ const Spinner: React.FC<SpinnerProps> = ({
             }, 200);
 
             setTimeoutIds([...timoutIds, highlightTimeoutId]);
-          }, currentDuration - 2800);
+          }, currentDuration - 2000);
 
           setTimeoutIds([...timoutIds, correctingTimeoutId]);
         }
@@ -440,6 +440,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       ref={spinnerHolderRef}
     >
       {user?.seat !== 0 &&
+        battle?.spin &&
         battle?.activeRound &&
         battle.state === "PLAYING" &&
         (battle?.mode === EBattleMode.GROUP ? (
