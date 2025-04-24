@@ -5,72 +5,93 @@ import { getImagePath } from "@/app/spin/components/helpers/utils";
 import { numberToColor } from "@/utils/number-to-color";
 
 const colorToClassName = (color: "red" | "black" | "gold" | "bait") => {
-  if (color === "red") return `bg-white-card border border-[#D6D6D6]`;
-  if (color === "black") return `bg-spin-card-ct border border-[#2D3443]`;
-  if (color === "gold") return `bg-gold-card border border-[#FEDF78]`;
+  if (color === "red")
+    return `bg-[radial-gradient(192.92%_192.92%_at_-55.42%_-98.33%,#657597_0%,#212631_100%)] border border-[#2D3443] [&>img]:invert [&>img]:opacity-30`;
+  if (color === "black")
+    return `bg-white border border-[#D6D6D6] [&>img]:invert [&>img]:opacity-50`;
+  if (color === "gold") return `bg-gold-main border border-[#FEDF78]`;
   if (color === "bait") return `bg-bait-card border border-[#E17070]`;
+  return "";
+};
+
+const colorToShadowColor = (color: "red" | "black" | "gold" | "bait") => {
+  if (color === "red") return `#1B1F28`;
+  if (color === "black") return `#A3A3A3`;
+  if (color === "gold") return `#F6BC00`;
+  if (color === "bait") return `#C62A2A`;
   return "";
 };
 
 const SetArray = [
   "2",
   "8",
-  "3",
-  "8",
+  "0",
+  "15",
   "4",
   "16",
   "12",
   "5",
   "10",
-  "0",
+  "3",
   "15",
   "6",
+  "2",
+  "8",
+  "0",
+  "15",
+  "4",
+  "16",
+  "12",
+  "5",
+  "10",
+  "3",
+  "15",
+  "6",
+  "8",
+  "0",
+  "15",
 ];
 
 const SpinGamecard = () => {
   return (
     <div className="group relative flex size-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F161F] to-dark-1">
-      <div className="absolute top-56 z-20 mx-auto size-64 scale-[2.25] transition-transform duration-1000 ease-in group-hover:rotate-[360deg]">
-        {SetArray.map((value, index) => {
-          const angle = (index * 30 * Math.PI) / 180; // 30 degrees per square
-          const radius = 46; // Increased from 40 to create a gap
-          const left = 50 + radius * Math.cos(angle);
-          const top = 50 + radius * Math.sin(angle);
-          const number = parseInt(value, 10);
-          const imagePath = getImagePath(number);
-          const color = numberToColor(number);
-          const bgColor = colorToClassName(color);
+      <div className="absolute top-52 z-20 size-64 -translate-y-2 scale-[2.25]">
+        <div className="absolute flex -translate-x-1 space-x-1.5 transition-transform duration-1000 ease-in-out group-hover:translate-x-[-1084px]">
+          {SetArray.map((value, index) => {
+            const number = parseInt(value, 10);
+            const imagePath = getImagePath(number);
+            const color = numberToColor(number);
+            const bgColor = colorToClassName(color);
 
-          return (
-            <div
-              key={index}
-              className={twMerge(
-                "absolute size-12 -translate-x-1/2 -translate-y-1/2 rounded-lg flex items-center justify-center",
-                bgColor,
-                color === "gold" && "shadow-gold-glow",
-              )}
-              style={{
-                left: `${left}%`,
-                top: `${top}%`,
-                transform: `translate(-50%, -50%) rotate(${index * 30}deg)`,
-              }}
-            >
-              <Image
-                width={20}
-                height={20}
-                src={imagePath}
-                alt={`spin-tile`}
-                className="z-10 rotate-90"
-                loading="eager"
-              />
-            </div>
-          );
-        })}
-        <div className="absolute left-1/2 top-1/2 z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-dark-1"></div>
+            return (
+              <div
+                key={index}
+                className={twMerge(
+                  "size-12 rounded-md flex items-center justify-center",
+                  bgColor,
+                  color === "gold" &&
+                    "shadow-gold-glow [filter:drop-shadow(0px_0px_8px_rgba(253,210,90,0.6))]",
+                  index === 2 && "scale-110 z-20 ",
+                )}
+                style={{
+                  boxShadow: `0px 2.5px 0px ${colorToShadowColor(color)}`,
+                }}
+              >
+                <Image
+                  width={20}
+                  height={20}
+                  src={imagePath}
+                  alt={`spin-tile`}
+                  className="z-10 grayscale"
+                  loading="eager"
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="pointer-events-none absolute top-32 size-96 rounded-full bg-[#FFD570] opacity-50 blur-[150px]"></div>
-      <div className="pointer-events-none absolute -top-64 size-96 rounded-full bg-[#ffffff0f] blur-[150px]"></div>
+      <div className="pointer-events-none absolute top-24 size-[500px] rounded-full bg-[#FFD570] opacity-50 blur-[100px]"></div>
       <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 mx-auto h-full w-[2px] bg-light-1"></div>
     </div>
   );
