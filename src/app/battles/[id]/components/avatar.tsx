@@ -34,9 +34,7 @@ const Avatar: React.FC<AvatarProps> = ({
         "flex items-center 1 relative w-full h-full ",
       )}
     >
-      {/* Content wrapper with strict width controls */}
       <div className="flex h-8 w-full items-center gap-3 max-md:h-32 max-md:flex-col">
-        {/* Avatar - fixed width */}
         <div className="flex shrink-0 items-center justify-between rounded-md bg-gray-main">
           {user?.displayName ? (
             <Image
@@ -59,8 +57,12 @@ const Avatar: React.FC<AvatarProps> = ({
             </div>
           )}
         </div>
-        {/* Calculate space for AnimatedNumber + add buffer */}
-        <div className="flex w-full grow items-center gap-1 overflow-hidden max-md:flex-col md:truncate">
+        <div
+          className={cn(
+            "flex w-full grow items-center gap-1 overflow-hidden",
+            isMobile ? "flex-col-reverse" : "max-md:flex-col md:truncate"
+          )}
+        >
           {user?.displayName && (
             <div className="shrink-0">
               <LevelArea
@@ -84,7 +86,6 @@ const Avatar: React.FC<AvatarProps> = ({
           </span>
         </div>
 
-        {/* AnimatedNumber with fixed position and no flex influence */}
         {user?.displayName && (
           <div
             className={cn(
