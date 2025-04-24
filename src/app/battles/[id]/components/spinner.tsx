@@ -88,7 +88,7 @@ const Spinner: React.FC<SpinnerProps> = ({
 
   const hasPlayers = useMemo(() => {
     if (!battle || !battle.users) return false;
-    const players = battle.users.filter((user) => !user.empty);
+    const players = battle.users;
     return players.length > 1;
   }, [battle]);
 

@@ -61,7 +61,6 @@ interface IBattleUser {
   id: string;
   displayName: string;
   avatar: string;
-  empty?: boolean;
   drops: number[];
   xp: number;
   isBot: boolean;
