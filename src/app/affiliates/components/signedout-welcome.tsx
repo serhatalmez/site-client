@@ -19,7 +19,7 @@ function SignedoutWelcome() {
           <div className="absolute left-0 top-0 size-full overflow-hidden">
             <div>
               <Image
-                src="https://cdn.csgold.bet/assets/v2/affiliates/ak.svg"
+                src="/assets/affiliates/ak.webp"
                 alt="Bloodsport"
                 width={309}
                 height={263}
@@ -30,7 +30,7 @@ function SignedoutWelcome() {
           <div className="absolute left-0 top-0 size-full">
             <div>
               <Image
-                src="https://cdn.csgold.bet/assets/v2/affiliates/lore.svg"
+                src="/assets/affiliates/lore.webp"
                 alt="Lore"
                 width={265}
                 height={265}
@@ -46,10 +46,10 @@ function SignedoutWelcome() {
             <div>
               <div
                 className="pointer-events-none absolute bottom-2 
-                right-[-60px] z-50 size-40 rotate-[-110deg] bg-[url('https://cdn.csgold.bet/assets/v2/affiliates/glock_flipped.svg')] bg-contain 
+                right-[-60px] z-50 size-40 rotate-[-110deg] bg-[url('/assets/affiliates/glock_flipped.webp')] bg-contain 
                 bg-no-repeat sm:size-44  md:-right-10 md:bottom-[-50px] md:size-52 
                 lg:right-4 lg:top-10 lg:size-64 
-                lg:rotate-6 lg:bg-[url('https://cdn.csgold.bet/assets/v2/affiliates/glock.svg')]"
+                lg:rotate-6 lg:bg-[url('/assets/affiliates/glock.webp')]"
               />
             </div>
           </div>

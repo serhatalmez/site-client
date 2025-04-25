@@ -22,7 +22,7 @@ const SiteLoader = () => {
       <SpriteSheetAnimation
         frameDuration={14}
         height={360}
-        location={"https://cdn.csgold.bet/assets/v2/logo_sprite.png"}
+        location={"/assets/logo_sprite.webp"}
         startFrame={0}
         totalFrames={150}
         isLooping={true}

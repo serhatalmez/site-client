@@ -200,7 +200,7 @@ const Rewards = () => {
             <div className="relative ml-auto">
               <div className="absolute left-36 top-1/2 h-12 w-24 -translate-x-1/2 -translate-y-1/2 bg-white blur-2xl" />
               <Image
-                src="https://cdn.csgold.bet/assets/v2/rewards/exclusive_rewards_onlyagent.png"
+                src="/assets/rewards/exclusive_rewards_onlyagent.webp"
                 alt="agent"
                 width={336}
                 height={189}

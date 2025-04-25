@@ -91,7 +91,7 @@ const WelcomeBanner = () => {
         >
           <div className="relative grid w-full grid-cols-landing-grid items-center justify-center text-center">
             <Image
-              src={`https://cdn.csgold.bet/assets/v2/ICONS/${currentTier}.webp`}
+              src={`/assets/${currentTier}.webp`}
               alt=""
               width={30}
               height={35}
@@ -105,7 +105,7 @@ const WelcomeBanner = () => {
               ></div>
             </div>
             <Image
-              src={`https://cdn.csgold.bet/assets/v2/ICONS/${nextTier}.webp`}
+              src={`/assets/${nextTier}.webp`}
               alt=""
               width={30}
               height={35}
@@ -130,7 +130,7 @@ const WelcomeBanner = () => {
         {/* Rewards */}
         <div className="relative flex size-full items-center justify-end pt-2 sm:pt-0">
           <Image
-            src="https://cdn.csgold.bet/assets/v2/landing/agent-ct.webp"
+            src="/assets/agent-ct.webp"
             alt=""
             width={44}
             height={36}

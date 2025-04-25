@@ -30,7 +30,7 @@ const SetArray = [
 const SpinGamecard = () => {
   return (
     <div className="group relative flex size-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F161F] to-dark-1">
-      <div className="absolute top-56 z-20 mx-auto size-64 scale-[2.25] transition-transform duration-1000 ease-in group-hover:rotate-[360deg]">
+      <div className="absolute top-56 z-20 mx-auto size-64 scale-[2.25] transition-transform duration-1000 ease-in-out group-hover:rotate-[360deg]">
         {SetArray.map((value, index) => {
           const angle = (index * 30 * Math.PI) / 180; // 30 degrees per square
           const radius = 46; // Increased from 40 to create a gap
