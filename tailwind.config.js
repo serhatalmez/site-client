@@ -67,6 +67,10 @@ module.exports = {
         "secondary-500": "#13151B",
         "secondary-b": "#171921",
         "modal-b": "#1D202A",
+        "gray-extra-light": "#5A6071",
+        "white-dark": "#CED1D8",
+        foreground: "#838593",
+
         transparent: "transparent",
         background: "hsl(var(--background))",
         card: {

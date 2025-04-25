@@ -10,11 +10,11 @@ const CreatorProgramFooter = () => {
       <div className="relative  w-full">
         <div className="relative w-full overflow-hidden rounded border border-dark-1 bg-dark-1 shadow-dark-2-box">
           <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
-            <div className="from-gray-main absolute inset-0 bg-gradient-to-t to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-dark-4 to-transparent" />
             {[...Array(200)].map((_, i) => (
               <CsgoldVector key={i} className="size-10 text-gray-700" />
             ))}
-            <div className="from-gray-main absolute inset-0 bg-gradient-to-b to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-dark-4 to-transparent" />
           </div>
 
           <div className="relative flex h-full flex-col items-center justify-between p-8 md:flex-row">
