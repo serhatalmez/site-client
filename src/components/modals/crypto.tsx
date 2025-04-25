@@ -285,7 +285,7 @@ const Crypto = () => {
                 )}
               </div>
               <div className="flex  w-full items-center gap-4">
-                <div className="flex h-10 w-full items-center gap-2 rounded-md border border-modal-b bg-gray-main p-2 shadow-counter">
+                <div className="bg-gray-main flex h-10 w-full items-center gap-2 rounded-md border border-modal-b p-2 shadow-counter">
                   <div className="text-xl">
                     <Coin />
                   </div>
@@ -298,7 +298,7 @@ const Crypto = () => {
                   />
                 </div>
                 <div className="text-white">=</div>
-                <div className="flex h-10 w-full items-center gap-2 rounded-md border border-modal-b bg-gray-main p-2 shadow-counter">
+                <div className="bg-gray-main flex h-10 w-full items-center gap-2 rounded-md border border-modal-b p-2 shadow-counter">
                   <div className="min-w-1/3 text-xl">
                     <Image
                       src={

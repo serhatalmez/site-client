@@ -36,7 +36,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
           <span className="text-sm text-white">Announcement</span>
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-gray-main p-4 text-sm text-white shadow-neutral">
+      <div className="bg-gray-main flex flex-wrap gap-x-1 break-words border border-secondary-b p-4 text-sm text-white shadow-neutral">
         <span>{user.displayName}</span>
         <LevelArea
           level={user.currentLevel.Level}

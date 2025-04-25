@@ -45,7 +45,7 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
   ];
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-dark-1 bg-gray-main p-4">
+    <div className="bg-gray-main box-border flex size-full flex-col items-center gap-4 rounded-md border border-dark-1 p-4">
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center justify-center gap-3">
           <span className="font-medium">Connect Accounts</span>

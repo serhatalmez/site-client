@@ -13,7 +13,7 @@ const RankLevels: React.FC<RankLevelsProps> = ({
   levels,
 }) => {
   return (
-    <div className="mt-4 inline-flex items-center justify-center rounded-lg bg-gray-main">
+    <div className="bg-gray-main mt-4 inline-flex items-center justify-center rounded-lg">
       <div className="inline-flex items-start justify-start gap-2 p-2">
         {levels.map((level) => (
           <div

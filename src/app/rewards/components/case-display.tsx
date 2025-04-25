@@ -38,11 +38,11 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             )}
           />
           <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
+            <div className="from-gray-main absolute inset-0 bg-gradient-to-t to-transparent" />
             {[...Array(100)].map((_, i) => (
               <Logo key={i} className="size-10 text-gray-700" />
             ))}
-            <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
+            <div className="from-gray-main absolute inset-0 bg-gradient-to-b to-transparent" />
           </div>
         </div>
 

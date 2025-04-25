@@ -27,7 +27,7 @@ const ChatRainMessage = ({ participants, prize }: IChatRainProps) => {
           />
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-gray-main p-4 text-sm text-white/50 shadow-neutral">
+      <div className="bg-gray-main flex flex-wrap gap-x-1 break-words border border-secondary-b p-4 text-sm text-white/50 shadow-neutral">
         <span>Rain completed!</span>
         <span className="font-medium text-white">{participants}</span>
         <span className="font-medium text-white">users</span>

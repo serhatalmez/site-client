@@ -102,7 +102,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           )}
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-gray-main p-4 text-sm text-foreground shadow-neutral">
+      <div className="bg-gray-main flex flex-wrap gap-x-1 break-words border border-secondary-b p-4 text-sm text-foreground shadow-neutral">
         {users?.map((user, index) => (
           <span
             key={index}

@@ -48,7 +48,7 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
     }
   }, [battle]);
   return (
-    <div className="flex flex-wrap justify-center gap-x-1 break-words rounded-md border border-secondary-b bg-gray-main p-4 text-sm shadow-neutral">
+    <div className="bg-gray-main flex flex-wrap justify-center gap-x-1 break-words rounded-md border border-secondary-b p-4 text-sm shadow-neutral">
       {!isLoading && !isError && battle ? (
         <>
           <div className="flex w-full flex-col gap-2">
