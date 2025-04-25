@@ -181,10 +181,12 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         </div>
         {useAlternative ? (
           <div className="overflow-hidden">
-            <div className="flex flex-col gap-4 rounded md:h-80 md:flex-row">
+            <div className="flex flex-col gap-4 rounded md:flex-row">
               {alternativeGameLinks.map((game, index) => (
                 <GameCardAlternative key={index} game={game} />
               ))}
+              <div className="w-full" />
+              {/* Filler div to make the cards align properly */}
             </div>
           </div>
         ) : (
