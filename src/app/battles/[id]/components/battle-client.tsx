@@ -176,7 +176,7 @@ export const Battle: React.FC<BattleProps> = ({ id, initialData }) => {
       );
 
       return (
-        (isCursedMode || isJackPotPostBattle
+        (isCursedMode
           ? (totalWinnings - userTotal) / totalInvertedValue
           : userTotal / totalWinnings) * 100
       );
