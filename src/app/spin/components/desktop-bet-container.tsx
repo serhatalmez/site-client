@@ -7,7 +7,7 @@ import type {
 import { ERouletteStates } from "@/app/spin/constants/types";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { BetItem } from "@/components/bet-item";
-import { Icons } from "@/constants/icons";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { numberToColor } from "@/utils/number-to-color";
 
@@ -46,7 +46,7 @@ function DesktopBetListItem({
               value={calculateColorTotalAmount(color, winningColor, round)}
             />
           </span>
-          <Icons.Coin className="size-4" />
+          <Coin className="size-4" />
         </div>
       </div>
 

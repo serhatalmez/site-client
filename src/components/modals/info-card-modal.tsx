@@ -3,10 +3,10 @@ import React, { useEffect } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { Modal } from "@/components/modal";
-import { Icons } from "@/constants/icons";
 import { GameInfoCards } from "@/constants/info-cards";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Clock from "@/icons/clock.svg";
 
 import CopyableField from "../copyable-field";
 import { Label } from "../ui/label";
@@ -52,7 +52,6 @@ const InfoCardModal = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title={gameInfo?.title}
-      // titleIcon={<Icons.Info />}
       className={twMerge("md:max-w-[550px]", gameInfo?.className)}
     >
       {gameInfo && (
@@ -197,7 +196,7 @@ const InfoCardModal = () => {
                         {tip.name} deposited
                       </span>
                       <div className="flex items-center gap-2">
-                        <Icons.Clock className="size-3.5 text-yellow-2" />
+                        <Clock className="size-3.5 text-yellow-2" />
                         <span className="text-xs font-normal text-yellow-2">
                           {tip.description}
                         </span>

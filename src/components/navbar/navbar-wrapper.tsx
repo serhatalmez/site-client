@@ -16,8 +16,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import SidebarIcon from "@/icons/sidebar.svg";
 import { cn } from "@/lib/utils";
 
 const SIDEBAR_COOKIE_NAME = "sidebar:state";
@@ -314,7 +314,7 @@ const SidebarTrigger = React.forwardRef<
       }}
       {...props}
     >
-      {children || <Icons.Sidebar />}
+      {children || <SidebarIcon />}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   );

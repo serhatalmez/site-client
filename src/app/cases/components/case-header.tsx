@@ -11,8 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Icons } from "@/constants/icons";
-
+import Search from "@/icons/search.svg";
 // Types
 interface CasesHeaderProps {
   selectedTag: string;
@@ -49,7 +48,7 @@ const SearchInput = memo(
         className="h-9 pl-9"
         variant={"secondary"}
       />
-      <Icons.Search className="absolute left-2.5 top-2.5 size-4 text-foreground" />
+      <Search className="absolute left-2.5 top-2.5 size-4 text-foreground" />
     </div>
   ),
 );

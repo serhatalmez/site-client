@@ -15,8 +15,11 @@ import {
 } from "@/components/carousel";
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
+import CsgoldVector from "@/icons/csgold_vector.svg";
+import GiftFilled from "@/icons/gift_filled.svg";
+import Sparkle from "@/icons/sparkle.svg";
+import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./creator-leaderboard";
@@ -26,13 +29,12 @@ import CasesGamecard from "./game-cards/cases-card";
 import SpinGamecard from "./game-cards/spin-card";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";
-
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
   {
     name: "Case Drop",
-    icon: <Icons.Sparkle />,
+    icon: <Sparkle />,
     image: "case-drop.webp",
     label: "New",
     colors: "bg-white/20 text-white",
@@ -40,7 +42,7 @@ const annoucementData = [
   },
   {
     name: "VIP Rewards",
-    icon: <Icons.StarFolder />,
+    icon: <StarFolder />,
     image: "vip-rewards.webp",
     label: "Exclusive",
     colors: "bg-yellow-2/20 text-yellow-2",
@@ -48,13 +50,17 @@ const annoucementData = [
   },
   {
     name: "Leaderboard",
-    icon: <Icons.GiftFilled />,
+    icon: <GiftFilled />,
     label: "Bonus",
     image: "leaderboard.webp",
     colors: "bg-light-blue/20 text-light-blue",
     link: "/leaderboard",
   },
 ];
+
+import BattlesIcon from "@/icons/battles.svg";
+import CasesIcon from "@/icons/cases.svg";
+import RouletteIcon from "@/icons/spin.svg";
 
 const gameLinks = [
   {
@@ -63,7 +69,7 @@ const gameLinks = [
     link: "/spin",
     tag: "House games",
     color: "#FDD869",
-    icon: Icons.Roulette,
+    icon: RouletteIcon,
     card: <SpinGamecard />,
   },
   {
@@ -72,7 +78,7 @@ const gameLinks = [
     link: "/cases",
     tag: "House games",
     color: "#7EAAE5",
-    icon: Icons.Cases,
+    icon: CasesIcon,
     card: <CasesGamecard />,
   },
   {
@@ -81,7 +87,7 @@ const gameLinks = [
     link: "/battles",
     tag: "House games",
     color: "#FF7676",
-    icon: Icons.Battles,
+    icon: BattlesIcon,
     card: <BattlesGamecard />,
   },
 ];
@@ -93,7 +99,7 @@ const alternativeGameLinks = [
     link: "/battles",
     tag: "House games",
     color: "#FF7676",
-    icon: Icons.Battles,
+    icon: BattlesIcon,
     card: <BattlesGamecard />,
   },
   {
@@ -102,7 +108,7 @@ const alternativeGameLinks = [
     link: "/cases",
     tag: "House games",
     color: "#7EAAE5",
-    icon: Icons.Cases,
+    icon: CasesIcon,
     card: <CasesGamecard />,
   },
 ];
@@ -170,7 +176,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
 
       <div className="flex h-max flex-col gap-3 ">
         <div className="flex items-center gap-1.5 text-lg font-medium text-white">
-          <Icons.CsgoldVector className="size-5 text-yellow-2" />
+          <CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
         {useAlternative ? (

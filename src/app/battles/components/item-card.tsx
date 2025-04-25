@@ -3,7 +3,8 @@ import React, { useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 import AnimatedNumber from "@/components/animated-number";
-import { Icons } from "@/constants/icons";
+import Coin from "@/icons/coin.svg";
+import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { commafy } from "@/utils/commafy";
 
 import { ItemName } from "./item-name";
@@ -150,7 +151,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             : "h-[105px] w-full max-md:h-36 ",
         )}
       >
-        <Icons.DiceNoBorder className="size-20 text-dark-1" />
+        <DiceNoBorder className="size-20 text-dark-1" />
       </div>
     );
   }
@@ -164,7 +165,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
       <div className="flex flex-col">
         <span>Price</span>
         <div className="flex items-center gap-1 text-sm">
-          <Icons.Coin className="size-3" />
+          <Coin className="size-3" />
           <span className="opacity-80">{commafy(itemData?.price)}</span>
         </div>
       </div>
@@ -227,7 +228,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
           <div className="mt-4 flex w-full flex-col items-center text-center text-white">
             <ItemName breakLine name={itemData.name} className="text-white" />
             <span className="mt-1 flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
-              <Icons.Coin className="size-3.5" />
+              <Coin className="size-3.5" />
               <AnimatedNumber value={itemData.price} />
             </span>
           </div>
@@ -274,7 +275,7 @@ const ItemCard: React.FC<ItemCardProps> = (props) => {
             <ItemName breakLine name={itemData.name} className="text-white" />
           </span>
           <span className="mt-1 flex items-center gap-1.5 text-white">
-            <Icons.Coin className="size-4" />
+            <Coin className="size-4" />
             <AnimatedNumber value={itemData.price} />
           </span>
         </div>

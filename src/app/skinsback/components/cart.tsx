@@ -4,8 +4,8 @@ import { FaCartArrowDown } from "react-icons/fa";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext/SkinsbackContext";
+import Coin from "@/icons/coin.svg";
 
 const Cart = () => {
   const {
@@ -25,7 +25,7 @@ const Cart = () => {
           <span className="ml-1">Cart</span>
         </div>
         <div className="flex items-center gap-1 text-center font-bold text-yellow-2">
-          <Icons.Coin />
+          <Coin />
           {(cart.totalPrice > 0 ? cart.totalPrice : 0).toFixed(2)}
         </div>
       </div>

@@ -5,7 +5,6 @@ import { useShallow } from "zustand/react/shallow";
 import LeaderboardTimer from "@/app/leaderboard/components/leaderboard-timer";
 import { LeaderboardEntriesNormal } from "@/app/leaderboard/components/other-entries";
 import { Tabs } from "@/components/tabs";
-import { Icons } from "@/constants/icons";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
 import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { useAppStore } from "@/features/app/store";
@@ -14,6 +13,9 @@ import {
   getLeaderboard,
 } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
+import Coin from "@/icons/coin.svg";
+import GiftFilled from "@/icons/gift_filled.svg";
+import Leaderboard from "@/icons/leaderboard.svg";
 import { commafy } from "@/utils/commafy";
 
 import ParticipantEntry from "./participiant-entry";
@@ -88,14 +90,14 @@ export const CreatorLeaderboard = () => {
             tabs={[
               {
                 name: "Leaderboard",
-                icon: <Icons.Leaderboard />,
+                icon: <Leaderboard />,
                 content: null,
               },
               ...(me && haveUsedCode
                 ? [
                     {
                       name: "Creator LB",
-                      icon: <Icons.GiftFilled />,
+                      icon: <GiftFilled />,
                       content: null,
                     },
                   ]
@@ -111,7 +113,7 @@ export const CreatorLeaderboard = () => {
             <span className="">Total Value</span>
 
             <span className="flex items-center gap-2 text-yellow-2 max-md:gap-1">
-              <Icons.Coin className="size-5 max-md:size-3" />
+              <Coin className="size-5 max-md:size-3" />
               {commafy(totalPrize)}
             </span>
           </div>

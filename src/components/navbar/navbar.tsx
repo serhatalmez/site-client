@@ -8,13 +8,21 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { getLeaderboard, getTicketInfo } from "@/features/leaderboard/domain";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import BattlesIcon from "@/icons/battles.svg";
+import CasesIcon from "@/icons/cases.svg";
+import LeaderboardIcon from "@/icons/leaderboard.svg";
+import LinkIcon from "@/icons/link.svg";
+import RedeemCode from "@/icons/redeem.svg";
+import RewardsIcon from "@/icons/rewards.svg";
+import RouletteIcon from "@/icons/spin.svg";
+import Support from "@/icons/support.svg";
+import Vault from "@/icons/vault.svg";
 import { cn } from "@/lib/utils";
 import { isBrowser } from "@/utils/is-browser";
 
@@ -38,7 +46,7 @@ const items = [
   {
     title: "Spin",
     url: "/spin",
-    icon: Icons.Roulette,
+    icon: RouletteIcon,
     isGambling: true,
   },
   // {
@@ -50,12 +58,12 @@ const items = [
   {
     title: "Cases",
     url: "/cases",
-    icon: Icons.Cases,
+    icon: CasesIcon,
   },
   {
     title: "Battles",
     url: "/battles",
-    icon: Icons.Battles,
+    icon: BattlesIcon,
   },
 ];
 
@@ -63,18 +71,18 @@ const divided_items = [
   {
     title: "Affiliates",
     url: "/affiliates",
-    icon: Icons.Link,
+    icon: LinkIcon,
   },
   {
     title: "Rewards",
     url: "/rewards",
-    icon: Icons.Rewards,
+    icon: RewardsIcon,
     // green: true,
   },
   {
     title: "Leaderboard",
     url: "/leaderboard",
-    icon: Icons.Leaderboard,
+    icon: LeaderboardIcon,
   },
 ];
 
@@ -385,7 +393,7 @@ export function AppSidebar() {
                     }}
                   >
                     <span>
-                      <Icons.Vault />
+                      <Vault />
                       <span>Vault</span>
                     </span>
                   </SidebarMenuButton>
@@ -402,7 +410,7 @@ export function AppSidebar() {
                     }}
                   >
                     <span>
-                      <Icons.RedeemCode />
+                      <RedeemCode />
                       <span>Redeem Code</span>
                     </span>
                   </SidebarMenuButton>
@@ -415,7 +423,7 @@ export function AppSidebar() {
                     onClick={handleCrispToggle}
                   >
                     <span>
-                      {crispOpen ? <HeadphoneOff /> : <Icons.Support />}
+                      {crispOpen ? <HeadphoneOff /> : <Support />}
                       <span className="relative flex w-[70px] items-center  overflow-visible text-left">
                         Support
                         {count > 0 && (

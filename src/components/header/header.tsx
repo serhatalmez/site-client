@@ -8,7 +8,6 @@ import { useEffect } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { SITE_QUERY_KEYS } from "@/features/site/constants";
@@ -17,6 +16,9 @@ import { USER_QUERY_KEYS } from "@/features/user/constants";
 import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
+import Coin from "@/icons/coin.svg";
+import Deposit from "@/icons/deposit.svg";
+import Sidebar from "@/icons/sidebar.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
@@ -143,7 +145,7 @@ const Header = () => {
             onClick={handleNavbarChange}
             className="relative left-0 ml-[-10px] mr-[-4px] cursor-pointer transition xl:fixed xl:ml-2 xl:hidden"
           >
-            <Icons.Sidebar />
+            <Sidebar />
           </Button>
 
           <HeaderLogo />
@@ -154,7 +156,7 @@ const Header = () => {
           {me && (
             <div className="flex items-center gap-2">
               <div className="flex h-10 items-center gap-2 rounded border border-gray-secondary bg-dark-secondary px-4 py-3">
-                <Icons.Coin className="!size-4" />
+                <Coin className="!size-4" />
                 <span className="text-sm font-bold text-white">
                   {commafy(me?.wallet?.balance)}
                 </span>
@@ -165,7 +167,7 @@ const Header = () => {
                 className="flex px-4 md:hidden"
                 onClick={handleDepositPress}
               >
-                <Icons.Deposit />
+                <Deposit />
               </Button>
               <Button
                 variant="green"

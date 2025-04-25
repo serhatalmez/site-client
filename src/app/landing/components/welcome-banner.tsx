@@ -6,12 +6,11 @@ import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Rewards from "@/icons/rewards.svg";
 import { cn } from "@/lib/utils";
-
 const WelcomeBanner = () => {
   const router = useRouter();
 
@@ -147,7 +146,7 @@ const WelcomeBanner = () => {
             size="sm"
             onClick={() => router.push("/rewards")}
           >
-            <Icons.Rewards />
+            <Rewards />
             <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0 ">
               Rewards
             </span>

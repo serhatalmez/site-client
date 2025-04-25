@@ -6,7 +6,6 @@ import React from "react";
 
 import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
-import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getCashierTransactions } from "@/features/profile/domain";
 import type {
@@ -14,6 +13,7 @@ import type {
   TransactionStatus,
 } from "@/features/profile/types";
 import { CashierTransactions, STATUS_COLORS } from "@/features/profile/types";
+import Coin from "@/icons/coin.svg";
 import {
   formatTransactionTime,
   stringCleaner,
@@ -24,7 +24,7 @@ const TransactionAmount = ({ amount }: { amount: number | null }) => {
 
   return (
     <div className="flex items-center gap-1.5">
-      <Icons.Coin className="size-4" />
+      <Coin className="size-4" />
       <span>{amount.toLocaleString()}</span>
     </div>
   );

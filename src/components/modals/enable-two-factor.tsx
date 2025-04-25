@@ -6,12 +6,12 @@ import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import type { IEnableTwoFactor } from "@/features/user/types";
 import useClipboard from "@/hooks/useClipboard";
 import { useModal } from "@/hooks/useModal";
+import TwoFactor from "@/icons/two_factor.svg";
 
 import { LoadingWrapper } from "../loading-wrapper";
 import { Button } from "../ui/button";
@@ -62,7 +62,7 @@ const EnableTwoFactor = () => {
       <div className="flex flex-col gap-7 p-4">
         <div className="flex w-full flex-col items-center justify-center gap-2">
           <div className="flex w-full items-center justify-center gap-2">
-            <Icons.TwoFactor className="size-4 text-yellow-2" />
+            <TwoFactor className="size-4 text-yellow-2" />
             <div className="font-medium">Turn on 2-Step Verification</div>
           </div>
           <div className="text-xs text-foreground">

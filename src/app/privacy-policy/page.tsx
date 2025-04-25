@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import React from "react";
 
 import { policyMatters } from "@/app/privacy-policy/constants/matters";
-import { Icons } from "@/constants/icons";
-
+import Info from "@/icons/info.svg";
 export const metadata: Metadata = {
   title: "Privacy Policy | CSGOLD - Your Data Security Matters",
   description:
@@ -36,7 +35,7 @@ function PrivacyPolicy() {
   return (
     <div className="main-padding w-full p-8 text-white">
       <div className="mb-4 flex items-center gap-2.5 text-white">
-        <Icons.Info className="size-5 text-yellow-2" />
+        <Info className="size-5 text-yellow-2" />
         <span className="text-xl">Privacy Policy</span>
       </div>
       <h6 className="text-lg font-bold text-yellow-2">Consent</h6>

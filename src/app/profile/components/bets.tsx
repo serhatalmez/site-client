@@ -8,16 +8,16 @@ import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
-import { Icons } from "@/constants/icons";
 import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
 import { type IGameTransaction, STATUS_COLORS } from "@/features/profile/types";
 import { useModal } from "@/hooks/useModal";
+import Cases from "@/icons/cases.svg";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
-
 const getGameIcon = (gameType: string) => {
   const game = games.find(
     (g) => stringCleaner(g.name) === stringCleaner(gameType),
@@ -97,7 +97,7 @@ const Bets: React.FC = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
           <span>
-            <Icons.Coin />
+            <Coin />
           </span>
           <span className="text-foreground">
             {commafy(row.original.betAmount)}
@@ -124,7 +124,7 @@ const Bets: React.FC = () => {
       cell: ({ row }) => (
         <div className="flex items-center gap-1.5">
           <span>
-            <Icons.Coin />
+            <Coin />
           </span>
           <span
             className={
@@ -161,7 +161,7 @@ const Bets: React.FC = () => {
             variant={"ghost"}
             className="text-table-gray-dark-text"
           >
-            <Icons.Cases /> Case
+            <Cases /> Case
           </Button>
         );
       },

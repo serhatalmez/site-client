@@ -4,11 +4,15 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { EBattleMode } from "@/features/battles/constants";
 import { callBot, cancelBattle, joinBattle } from "@/features/battles/domain";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
+import Checkbox from "@/icons/check.svg";
+import Coin from "@/icons/coin.svg";
+import Seperator from "@/icons/seperator.svg";
+import Versus from "@/icons/versus.svg";
+import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatName } from "@/utils/format-name";
@@ -79,14 +83,14 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       <div className="relative flex size-full items-center justify-center">
         {user.seat !== 0 &&
           (mode === EBattleMode.GROUP ? (
-            <Icons.Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
+            <Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
           ) : playerMode === "TWO_V_TWO" ? (
             user.seat === 2 && (
               <>
-                <Icons.Versus
+                <Versus
                   className={cn("absolute left-0 h-full w-7 max-md:hidden")}
                 />
-                <Icons.versusMobile
+                <VersusMobile
                   className={cn(
                     "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
                   )}
@@ -95,10 +99,10 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             )
           ) : (
             <>
-              <Icons.Versus
+              <Versus
                 className={cn("absolute left-0 h-full w-7 max-md:hidden")}
               />
-              <Icons.versusMobile
+              <VersusMobile
                 className={cn(
                   "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
                 )}
@@ -124,7 +128,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               {formatName(user.seat, user.id, user.displayName)}
             </span>
             <span className="flex items-center gap-2 text-sm font-medium text-green-1 max-md:text-xs">
-              <Icons.Checkbox className="size-4" /> Ready
+              <Checkbox className="size-4" /> Ready
             </span>
             {isSelf && user.avatar && (
               <Button
@@ -154,7 +158,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
 
             {isSelf && (
               <span className="flex items-center justify-center gap-2 text-base font-bold text-white max-md:gap-1 max-md:text-xs">
-                <Icons.Coin className=" size-4 max-md:size-3" />
+                <Coin className=" size-4 max-md:size-3" />
                 <span>{commafy(joinPrice)}</span>
               </span>
             )}

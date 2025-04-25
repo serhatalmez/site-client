@@ -1,11 +1,10 @@
 import React from "react";
 
-import { Icons } from "@/constants/icons";
 import type { ICase, ICaseBattle } from "@/features/battles/types";
+import Rounds from "@/icons/rounds.svg";
 import { cn } from "@/lib/utils";
 
 import CaseItem from "./case-item";
-
 const Cases = ({
   cases,
   currentRound,
@@ -84,21 +83,21 @@ const RoundsIndicator = ({
     <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2 font-medium">
       {battle.state === "PREPARING" && (
         <>
-          <Icons.Rounds className="size-3.5 text-gold-main" />
+          <Rounds className="size-3.5 text-gold-main" />
           <span className="text-xs text-white">{casesTotal} Rounds</span>
         </>
       )}
 
       {battle.state === "FINISHED" && (
         <>
-          <Icons.Rounds className="size-3.5 text-gold-main" />
+          <Rounds className="size-3.5 text-gold-main" />
           <span className="text-xs text-white">Finished</span>
         </>
       )}
 
       {battle.state === "PLAYING" && (
         <>
-          <Icons.Rounds className="size-3.5 text-gold-main" />
+          <Rounds className="size-3.5 text-gold-main" />
           <span className="text-xs text-white">
             {currentRound + 1} / {casesTotal}
           </span>

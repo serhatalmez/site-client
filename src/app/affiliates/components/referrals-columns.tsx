@@ -2,8 +2,8 @@
 import type { ColumnDef } from "@tanstack/react-table";
 
 import DisplayUser from "@/components/display-user";
-import { Icons } from "@/constants/icons";
 import type { IAffiliateReferral } from "@/features/affiliates/types";
+import Coin from "@/icons/coin.svg";
 
 export const columns: ColumnDef<IAffiliateReferral>[] = [
   {
@@ -35,7 +35,7 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
     cell: ({ row }) => (
       <div className="flex items-center gap-1">
         <span>
-          <Icons.Coin />
+          <Coin />
         </span>
         <span>{row.original.wagered}</span>
       </div>

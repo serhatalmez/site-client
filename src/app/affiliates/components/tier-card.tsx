@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
+import Checkbox from "@/icons/check.svg";
+import Coin from "@/icons/coin.svg";
+import TierLocked from "@/icons/tier_locked.svg";
+import TierUnlocked from "@/icons/tier_unlocked.svg";
 import { commafy } from "@/utils/commafy";
 
 import type { TierProps } from "./tiers";
@@ -57,9 +60,9 @@ export const TierCard: React.FC<TierCardProps> = ({
             <div className="text-lg font-semibold text-white">{name}</div>
             <div className="flex items-center gap-2">
               {locked ? (
-                <Icons.TierLocked className="size-3.5" />
+                <TierLocked className="size-3.5" />
               ) : (
-                <Icons.TierUnlocked className="size-3.5" />
+                <TierUnlocked className="size-3.5" />
               )}
               <div className="text-sm">{locked ? "Locked" : "Unlocked"}</div>
             </div>
@@ -68,7 +71,7 @@ export const TierCard: React.FC<TierCardProps> = ({
         <div className="flex items-center gap-3 text-sm opacity-80">
           <div className="font-normal text-[#7E88A3]">Wagered</div>
           <div className="flex items-center gap-2">
-            <Icons.Coin className="size-4" />
+            <Coin className="size-4" />
             <div className="text-sm text-white">{commafy(wagered)}</div>
           </div>
         </div>
@@ -80,7 +83,7 @@ export const TierCard: React.FC<TierCardProps> = ({
             locked ? "text-[#5A6071]" : "text-[#58F67B]",
           )}
         >
-          <Icons.Checkbox className="size-3" />
+          <Checkbox className="size-3" />
           <div className="text-sm text-[#7E88A3]">{commission} Commission</div>
         </div>
         <div
@@ -89,7 +92,7 @@ export const TierCard: React.FC<TierCardProps> = ({
             locked ? "text-[#5A6071]" : "text-[#58F67B]",
           )}
         >
-          <Icons.Checkbox className="size-3" />
+          <Checkbox className="size-3" />
           <div className="text-sm text-[#7E88A3]">
             {minimumReferrals} Minimum referrals to claim
           </div>

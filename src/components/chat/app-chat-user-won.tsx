@@ -1,35 +1,38 @@
 import Image from "next/image";
 
-import { Icons } from "@/constants/icons";
 import type { GameType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
 import type { IMinUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
+import BattlesIcon from "@/icons/battles.svg";
+import CasesIcon from "@/icons/cases.svg";
+import Coin from "@/icons/coin.svg";
+import PlinkoIcon from "@/icons/plinko.svg";
+import RouletteIcon from "@/icons/spin.svg";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
-
 const chatGameMessages = {
   ROULETTE: {
     displayName: "Roulette",
-    icon: Icons.Roulette,
+    icon: RouletteIcon,
     routes: ["/", "/roulette"],
     message: ["while", "spinning the", "%GAME%"],
   },
   PLINKO: {
     displayName: "Plinko",
-    icon: Icons.Plinko,
+    icon: PlinkoIcon,
     routes: ["/plinko"],
     message: ["while", "dropping", "%GAME%", "balls"],
   },
   CASE_BATTLES: {
     displayName: "Case Battles",
-    icon: Icons.Battles,
+    icon: BattlesIcon,
     routes: ["/battles"],
     message: ["during", "%GAME%"],
   },
   CASES: {
     displayName: "Cases",
-    icon: Icons.Cases,
+    icon: CasesIcon,
     routes: ["/cases"],
     message: ["during", "opening", "%GAME%"],
   },
@@ -124,7 +127,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
         ))}
         <span>won</span>
         <span className="flex w-fit items-center gap-0.5 break-words text-white">
-          <Icons.Coin />
+          <Coin />
           {commafy(prize)}
         </span>
         <GameNameToType gameName={game || "Unknown Game"} />

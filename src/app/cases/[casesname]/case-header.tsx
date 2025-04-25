@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
-import { Icons } from "@/constants/icons";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-
+import Cases from "@/icons/cases.svg";
+import Info from "@/icons/info.svg";
 const CaseHeader = () => {
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
 
@@ -19,7 +19,7 @@ const CaseHeader = () => {
           </Button>
         </Link>
         <div className="flex items-center gap-2 font-medium text-foreground">
-          <Icons.Cases className="size-5" />
+          <Cases className="size-5" />
           <span className="text-[#F0F2F5]">Case Opening</span>
         </div>
       </div>
@@ -30,7 +30,7 @@ const CaseHeader = () => {
           size="sm-icon"
           onClick={() => openInfoModal({ type: "CASE" })}
         >
-          <Icons.Info />
+          <Info />
         </Button>
       </div>
     </div>

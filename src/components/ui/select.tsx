@@ -4,7 +4,7 @@ import * as SelectPrimitive from "@radix-ui/react-select";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import * as React from "react";
 
-import { Icons } from "@/constants/icons";
+import Check from "@/icons/check.svg";
 import { cn } from "@/lib/utils";
 
 import { Button } from "./button";
@@ -161,7 +161,7 @@ const SelectItem = React.forwardRef<
   >
     <span className="absolute right-3 flex size-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Icons.Check className="size-4" />
+        <Check className="size-4" />
       </SelectPrimitive.ItemIndicator>
     </span>
 

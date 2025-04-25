@@ -6,10 +6,10 @@ import { memo } from "react";
 import type { IRouletteHeaderProps } from "@/app/spin/constants/types";
 import { ERouletteColors } from "@/app/spin/constants/types";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Info from "@/icons/info.svg";
 import { cn } from "@/lib/utils";
 import { settings } from "@/utils/settings";
 
@@ -104,7 +104,7 @@ const Header = ({ history, counts, round }: IRouletteHeaderProps) => {
     <div className="flex w-full flex-col items-center justify-between gap-2.5 ">
       <div className="right-0 top-0 mb-[-50px] flex w-full items-center justify-end">
         <Button variant="secondary" size="icon" onClick={handleOpenModal}>
-          <Icons.Info />
+          <Info />
         </Button>
       </div>
 

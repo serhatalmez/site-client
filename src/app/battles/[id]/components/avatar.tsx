@@ -3,10 +3,10 @@ import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import type { IBattleUser } from "@/features/battles/types";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
 import { XpToLevel } from "@/utils/xp-to-level";
@@ -99,7 +99,7 @@ const Avatar: React.FC<AvatarProps> = ({
               priceColor,
             )}
           >
-            {isPostGame || <Icons.Coin className="size-4" />}
+            {isPostGame || <Coin className="size-4" />}
             <div className="text-xs font-bold">
               <AnimatedNumber value={totalWon} />
             </div>

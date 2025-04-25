@@ -5,9 +5,9 @@ import { twMerge } from "tailwind-merge";
 import type { IRouletteBet } from "@/app/spin/constants/types";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { LevelArea } from "@/components/level-area";
-import { Icons } from "@/constants/icons";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
@@ -61,7 +61,7 @@ const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
             {commafy(won ? bet.amount * multiplier : 0)}
           </span>
         )}
-        <Icons.Coin />
+        <Coin />
       </div>
     </div>
   );

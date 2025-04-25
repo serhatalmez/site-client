@@ -5,12 +5,16 @@ import { useEffect, useState } from "react";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { LevelTier } from "@/constants/level";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { fetchUserByUserId } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
+import Battles from "@/icons/battles.svg";
+import Block from "@/icons/block.svg";
+import Coin from "@/icons/coin.svg";
+import TipRain from "@/icons/tip-rain.svg";
+import Wagered from "@/icons/wagered.svg";
 import { commafy } from "@/utils/commafy";
 
 import DisplayUser from "../display-user";
@@ -134,7 +138,7 @@ const OtherProfile = () => {
                   className="h-8"
                   onClick={handleTip}
                 >
-                  <Icons.TipRain />
+                  <TipRain />
                 </Button>
                 <Button
                   variant={"secondary"}
@@ -142,7 +146,7 @@ const OtherProfile = () => {
                   className="h-8"
                   onClick={handleBlock}
                 >
-                  <Icons.Block />
+                  <Block />
                 </Button>
               </div>
             </div>
@@ -150,7 +154,7 @@ const OtherProfile = () => {
           <div className="mt-8 flex w-full flex-col gap-5 p-4">
             <div className="grid grid-cols-2 gap-4">
               <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
-                <Icons.Battles className="size-8 text-yellow-2" />
+                <Battles className="size-8 text-yellow-2" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Bets</span>
                   <span className="font-semibold text-white">
@@ -159,11 +163,11 @@ const OtherProfile = () => {
                 </div>
               </div>
               <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
-                <Icons.Wagered className="size-8 text-yellow-2" />
+                <Wagered className="size-8 text-yellow-2" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Played</span>
                   <div className="flex items-center gap-1 font-semibold text-white">
-                    <Icons.Coin className="size-4" />
+                    <Coin className="size-4" />
                     <span>{commafy(profile?.totalWager ?? 0)}</span>
                   </div>
                 </div>

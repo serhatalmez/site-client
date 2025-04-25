@@ -8,7 +8,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import { useAppStore } from "@/features/app/store";
@@ -21,6 +20,9 @@ import {
   redeemPromoCode,
 } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import Deposit from "@/icons/deposit.svg";
+import Withdraw from "@/icons/withdraw.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
@@ -250,12 +252,12 @@ const Cashier = () => {
             tabs={[
               {
                 name: "Deposit",
-                icon: <Icons.Deposit />,
+                icon: <Deposit />,
                 content: <></>,
               },
               {
                 name: "Withdraw",
-                icon: <Icons.Withdraw />,
+                icon: <Withdraw />,
                 content: <></>,
               },
             ]}
@@ -376,12 +378,12 @@ const Cashier = () => {
                 <div className="mt-6 flex flex-col gap-1.5 text-white">
                   <div className="flex items-center gap-2 text-left">
                     <div className="flex items-center gap-1.5">
-                      <Icons.Coin className="size-4" />
+                      <Coin className="size-4" />
                       <span>{commafy(wagered)}</span>
                     </div>
                     <span>/</span>
                     <div className="flex items-center gap-1.5">
-                      <Icons.Coin className="size-4" />
+                      <Coin className="size-4" />
                       <span>{commafy(wagerToWithdraw)}</span>
                     </div>
                   </div>

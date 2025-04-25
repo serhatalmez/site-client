@@ -4,9 +4,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import type { IMaintenance } from "@/features/site/types";
+import Discord from "@/icons/discord.svg";
+import Twitter from "@/icons/twitter.svg";
 import { settings } from "@/utils/settings";
 
 import { Button } from "./ui/button";
@@ -79,7 +80,7 @@ const MaintenancePage = () => {
                 window.open("https://discord.com/invite/csgoldbet", "_blank");
               }}
             >
-              <Icons.Discord className="!size-6" />
+              <Discord className="!size-6" />
             </Button>
             <Button
               variant={"secondary"}
@@ -88,7 +89,7 @@ const MaintenancePage = () => {
                 window.open("https://x.com/csgoldbet", "_blank");
               }}
             >
-              <Icons.Twitter className="!size-6" />
+              <Twitter className="!size-6" />
             </Button>
           </div>
         </div>

@@ -2,7 +2,9 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
+import Coin from "@/icons/coin.svg";
+import Logo from "@/icons/logo.svg";
+
 interface RakebackSectionProps {
   handleOpenRakeCase: () => void;
   handleViewRakeCase: () => void;
@@ -47,13 +49,13 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
 
           <div className="inline-flex flex-col gap-2 rounded  bg-dark-secondary p-4 shadow-dark-secondary-box">
             <div className="flex items-center gap-2">
-              <Icons.Logo className="size-4 text-yellow-2" />
+              <Logo className="size-4 text-yellow-2" />
               <p className="text-sm text-white">
                 This case is openable for free every 1 day
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Icons.Logo className="size-4 text-yellow-2" />
+              <Logo className="size-4 text-yellow-2" />
               <p className="text-sm text-white">
                 The more you play, the higher the value of the case
               </p>
@@ -62,7 +64,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
 
           <div className="flex justify-start gap-2">
             <p className="flex items-center gap-2 rounded bg-dark-secondary p-3 px-6 text-sm text-foreground shadow-dark-secondary-box">
-              Next Claim Value | <Icons.Coin className="size-4" />
+              Next Claim Value | <Coin className="size-4" />
               <span className="text-yellow-2">{value}</span>
             </p>
           </div>

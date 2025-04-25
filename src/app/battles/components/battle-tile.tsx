@@ -8,7 +8,6 @@ import { twMerge } from "tailwind-merge";
 import { Cases } from "@/app/battles/[id]/components/cases";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import {
   BattleModeColors,
@@ -17,6 +16,15 @@ import {
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
+import BattleCursed from "@/icons/battle_cursed.svg";
+import Bolt from "@/icons/bolt.svg";
+import Clover from "@/icons/clover.svg";
+import Coin from "@/icons/coin.svg";
+import Logo from "@/icons/logo.svg";
+import Loss from "@/icons/loss.svg";
+import TierLocked from "@/icons/tier_locked.svg";
+import Warning from "@/icons/warning.svg";
+import WinB from "@/icons/win_b.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
@@ -125,32 +133,32 @@ const BattleUsers = memo(
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isFastSpin && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Icons.Bolt className="fill-gold-main text-gold-main" />
+                <Bolt className="fill-gold-main text-gold-main" />
               </div>
             )}
             {battle.isPrivate && (
               <div className="flex items-center justify-center rounded-full bg-red-4 p-2">
-                <Icons.TierLocked className="size-3.5 text-red-1" />
+                <TierLocked className="size-3.5 text-red-1" />
               </div>
             )}
             {battle.isCrazy && (
               <div className="flex items-center justify-center rounded-full bg-purple-1/20 p-2">
-                <Icons.BattleCursed className="size-3.5 text-purple-2" />
+                <BattleCursed className="size-3.5 text-purple-2" />
               </div>
             )}
             {battle.mode === EBattleMode.TERMINAL && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Icons.Warning className="size-3.5 text-gold-main" />
+                <Warning className="size-3.5 text-gold-main" />
               </div>
             )}
             {battle.mode === EBattleMode.JACKPOT && (
               <div className="flex items-center justify-center rounded-full bg-green-4 p-2">
-                <Icons.Clover className="size-3.5 text-green-1" />
+                <Clover className="size-3.5 text-green-1" />
               </div>
             )}
             {battle.isGoldenSpin && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Icons.Logo className="size-3.5 text-gold-main" />
+                <Logo className="size-3.5 text-gold-main" />
               </div>
             )}
           </div>
@@ -180,7 +188,7 @@ const BattleInfo = memo(({ battle }: { battle: ICaseBattle }) => (
     <div className="flex flex-col gap-1 md:items-center md:gap-2">
       <Label className="text-sm font-medium text-light-2">Battle Cost</Label>
       <div className="flex items-center gap-1.5 md:gap-2">
-        <Icons.Coin className="size-4" />
+        <Coin className="size-4" />
         <span className="font-bold text-white">
           {battle.isFunded ? "Free" : commafy(battle.joinCost)}
         </span>
@@ -294,9 +302,9 @@ const BattleTile = ({
         >
           <div className="flex items-center justify-center">
             {isWinner ? (
-              <Icons.WinB className="size-4 text-green-400" />
+              <WinB className="size-4 text-green-400" />
             ) : (
-              <Icons.Loss className="size-4 text-red-400" />
+              <Loss className="size-4 text-red-400" />
             )}
           </div>
         </div>

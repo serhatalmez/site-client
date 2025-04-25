@@ -2,8 +2,8 @@
 
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
 import type { INotification } from "@/contexts/NotificationContext/types";
+import Notification from "@/icons/notification.svg";
 
 interface NotificationCardProps {
   notification: INotification;
@@ -37,7 +37,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
             getColorByType(notification.type),
           )}
         >
-          <Icons.Notification className="!size-5" />
+          <Notification className="!size-5" />
         </div>
       </div>
       <div className="flex w-full flex-col gap-1">

@@ -4,8 +4,8 @@ import React, { memo, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
 import AnimatedNumber from "@/components/animated-number";
-import { Icons } from "@/constants/icons";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { getPriceColor, getPriceColorKey } from "@/utils/price-to-color";
 
@@ -44,7 +44,7 @@ const WinningItemDisplay = memo(
         />
       </span>
       <span className="flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
-        <Icons.Coin className="size-3.5 max-md:size-3" />
+        <Coin className="size-3.5 max-md:size-3" />
         <AnimatedNumber value={item.price} />
       </span>
     </motion.div>

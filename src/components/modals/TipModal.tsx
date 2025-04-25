@@ -4,10 +4,10 @@ import toast from "react-hot-toast";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Icons } from "@/constants/icons";
 import { EModalType } from "@/features/modal/types";
 import { tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
 
 const TipModal = () => {
   const { isOpen, closeModal, data } = useModal(EModalType.TIP_USER);
@@ -50,7 +50,7 @@ const TipModal = () => {
     >
       <div className="flex w-full flex-col gap-4 p-4">
         <div className="flex h-12 items-center rounded-md border border-white/10 p-1">
-          <Icons.Coin className="size-8 text-yellow-2" />
+          <Coin className="size-8 text-yellow-2" />
           <Input
             type="number"
             variant={"transparent"}

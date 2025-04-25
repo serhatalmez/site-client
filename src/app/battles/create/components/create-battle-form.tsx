@@ -11,7 +11,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import type {
   BattleGamemodeForm,
@@ -20,6 +19,11 @@ import type {
 import { BATTLE_GAMEMODES, EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import { EUserRoles } from "@/features/user/types";
+import BattleCursed from "@/icons/battle_cursed.svg";
+import Clover from "@/icons/clover.svg";
+import InfoFilled from "@/icons/info_filled.svg";
+import TierLocked from "@/icons/tier_locked.svg";
+import Warning from "@/icons/warning.svg";
 
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
 
@@ -85,7 +89,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+                    <InfoFilled className="size-5 text-gray-extra-light" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -107,7 +111,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+                    <InfoFilled className="size-5 text-gray-extra-light" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>Toggle to speed up the battle.</p>
@@ -149,7 +153,7 @@ export function CreateBattleForm() {
             onClick={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
           >
             <div className="flex items-center">
-              <Icons.TierLocked
+              <TierLocked
                 className={twMerge(
                   "size-6 transition-colors duration-200 ease-out ",
                   isPrivate ? "text-[#FF7676]" : "text-[#707689]",
@@ -190,7 +194,7 @@ export function CreateBattleForm() {
               </div>
             )}
             <div className="flex items-center">
-              <Icons.BattleCursed
+              <BattleCursed
                 className={twMerge(
                   "size-6 transition-colors duration-200 ease-out",
                   isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
@@ -237,7 +241,7 @@ export function CreateBattleForm() {
               </div>
             )}
             <div className={"flex items-center"}>
-              <Icons.Warning
+              <Warning
                 className={twMerge(
                   "size-6 transition-colors duration-200 ease-out",
                   selectedMode === EBattleMode.TERMINAL
@@ -287,7 +291,7 @@ export function CreateBattleForm() {
               </div>
             )}
             <div className={"flex items-center"}>
-              <Icons.Clover
+              <Clover
                 className={twMerge(
                   "size-6 transition-colors duration-200 ease-out ",
                   selectedMode === EBattleMode.JACKPOT

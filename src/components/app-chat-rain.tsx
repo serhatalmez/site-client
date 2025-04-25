@@ -4,7 +4,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { joinRain } from "@/features/rain/domain";
@@ -12,7 +11,9 @@ import { useRainStore } from "@/features/rain/store";
 import type { IRain } from "@/features/rain/types";
 import { useModal } from "@/hooks/useModal";
 import { useSocket } from "@/hooks/useSocket";
-
+import Clock from "@/icons/clock.svg";
+import Coin from "@/icons/coin.svg";
+import TipRain from "@/icons/tip-rain.svg";
 const ChatRain: React.FC = () => {
   const { me, getServerTime } = useAppStore(
     useShallow((state) => ({
@@ -116,7 +117,7 @@ const ChatRain: React.FC = () => {
           aria-label="Rain Prize Pool Info"
           onClick={() => rainInfoModal.openModal({ type: "RAIN" })}
         >
-          <Icons.Coin className="size-10" />
+          <Coin className="size-10" />
           <span className="absolute inset-0 flex items-center justify-center text-xl font-bold text-gray-b opacity-0 transition-opacity hover:opacity-70">
             ?
           </span>
@@ -131,7 +132,7 @@ const ChatRain: React.FC = () => {
             )}
           </span>
           <div className="-mt-1 flex items-center gap-1 text-xs text-foreground">
-            <Icons.Clock className="size-3" /> <span ref={timeLeftRef}></span>
+            <Clock className="size-3" /> <span ref={timeLeftRef}></span>
           </div>
         </span>
       </div>
@@ -142,7 +143,7 @@ const ChatRain: React.FC = () => {
           onClick={rainTipModal.openModal}
           {...(!me && { disabled: true })}
         >
-          <Icons.TipRain />
+          <TipRain />
         </Button>
         <Button
           className="h-8 w-[60px]"

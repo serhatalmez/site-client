@@ -2,13 +2,12 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
+import Rewards from "@/icons/rewards.svg";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { LevelArea } from "./level-area";
 import { Button } from "./ui/button";
-
 const AppSidebarUser = () => {
   const router = useRouter();
 
@@ -61,7 +60,7 @@ const AppSidebarUser = () => {
         className="h-[42px] w-full gap-1 truncate text-green-2"
         onClick={() => router.push("/rewards")}
       >
-        <Icons.Rewards className="mr-0" />
+        <Rewards className="mr-0" />
 
         <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
           Rewards

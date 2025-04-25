@@ -3,7 +3,6 @@
 import React, { useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { BattleSlots, EBattleMode } from "@/features/battles/constants";
 import type {
@@ -11,6 +10,7 @@ import type {
   ICaseBattle,
   ICaseSkin,
 } from "@/features/battles/types";
+import Arrow from "@/icons/arrow.svg";
 import { cn } from "@/lib/utils";
 
 import { GameOverlay } from "./game-overlay";
@@ -129,15 +129,15 @@ const BorderGradient: React.FC<{ mode: string; isTie: boolean }> = ({
     >
       {!isTie && (
         <>
-          <Icons.Arrow className="absolute left-[-14px] z-50 h-auto w-12 text-dark-4" />
-          <Icons.Arrow className="absolute right-[-14px] z-50 h-auto w-12 rotate-180 text-dark-4" />
-          <Icons.Arrow
+          <Arrow className="absolute left-[-14px] z-50 h-auto w-12 text-dark-4" />
+          <Arrow className="absolute right-[-14px] z-50 h-auto w-12 rotate-180 text-dark-4" />
+          <Arrow
             className={cn(
               "absolute -left-[13px] z-50 h-auto w-9 text-green-2",
               selectorColor,
             )}
           />
-          <Icons.Arrow
+          <Arrow
             className={cn(
               "absolute -right-[13px] z-50 h-auto w-9 rotate-180 text-green-2",
               selectorColor,

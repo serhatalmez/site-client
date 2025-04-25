@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
-import { Icons } from "@/constants/icons";
 import type {
   LeaderboardEntry,
   LeaderboardRaffleEntry,
@@ -13,6 +12,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
 const LoadingWrapper = ({
@@ -111,7 +111,7 @@ const LeaderboardEntryComponent = ({
         <div className="flex w-full flex-wrap justify-end gap-3">
           {/* Prize Section */}
           <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-white-dark lg:w-32">
-            <Icons.Coin className="size-3.5" />
+            <Coin className="size-3.5" />
             <span>
               {prize >= 1_000_000
                 ? (prize / 1_000_000).toFixed(2) + "M"

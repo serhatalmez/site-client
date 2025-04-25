@@ -1,9 +1,9 @@
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { INotificationButtonProps } from "@/contexts/NotificationContext/types";
 import { markAsRead } from "@/features/notification/domain";
+import Notification from "@/icons/notification.svg";
 
 export default function NotificationButton({
   setDropdownOpen,
@@ -30,7 +30,7 @@ export default function NotificationButton({
         }
       }}
     >
-      <Icons.Notification />
+      <Notification />
       {readCount > 0 && (
         <div className="absolute -right-1 -top-1 flex size-[1.2rem] items-center justify-center rounded bg-yellow-2 text-xs text-black">
           {readCount > 0 ? (readCount > 99 ? "99+" : readCount) : ""}

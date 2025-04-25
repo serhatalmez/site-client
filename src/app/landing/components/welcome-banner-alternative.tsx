@@ -2,23 +2,26 @@ import Image from "next/image";
 import React, { createElement, useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
-
+import NoPurchase from "@/icons/no_purchase.svg";
+import RewardsBonusesIcon from "@/icons/rewards_bonuses.svg";
+import SteamNew from "@/icons/steam_new.svg";
+import TicketYellowIcon from "@/icons/ticketYellow.svg";
+import TipRainIcon from "@/icons/tip-rain.svg";
 const CarousalData = [
   {
     name: "Rain Drops",
-    icon: Icons.TipRain,
+    icon: TipRainIcon,
     description: "Join in on active rains & win free coins",
   },
   {
     name: "Raffle Events",
-    icon: Icons.TicketYellow,
+    icon: TicketYellowIcon,
     description: "Join in on active rains & win free coins",
   },
   {
     name: "Daily Giveaways",
-    icon: Icons.RewardsBonuses,
+    icon: RewardsBonusesIcon,
     description: "Join in on active rains & win free coins",
   },
 ];
@@ -71,14 +74,14 @@ const WelcomeBannerAlternative = () => {
               Play For Free Today
             </div>
             <div className="flex items-center gap-2.5">
-              <Icons.NoPurchase className="size-5 text-[#707689]" />
+              <NoPurchase className="size-5 text-[#707689]" />
               <div className="text-sm font-medium text-[#707689] md:text-base">
                 No Purchase Required
               </div>
             </div>
           </div>
           <Button className="h-8 w-24">
-            <Icons.SteamNew className="text-[#13141B]" />
+            <SteamNew className="text-[#13141B]" />
             Login
           </Button>
         </div>

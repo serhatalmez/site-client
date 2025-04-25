@@ -1,6 +1,6 @@
 import DisplayUser from "@/components/display-user";
-import { Icons } from "@/constants/icons";
 import type { IParticipant } from "@/contexts/LeaderBoardContext/types";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
@@ -56,12 +56,12 @@ const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
         />
       </div>
       <div className="max-md:1/3 flex w-1/4 items-center gap-2">
-        <Icons.Coin className="size-4 max-md:hidden" />
+        <Coin className="size-4 max-md:hidden" />
         <div>{commafy(parseInt(item.totalAmount.toString()))}</div>
       </div>
       <div className="w-1/4 text-right max-md:hidden">
         <div className="flex items-center justify-end gap-2 text-sm">
-          <Icons.Coin />
+          <Coin />
           {getPrizeForPosition(1000, index)}
         </div>
       </div>

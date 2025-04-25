@@ -7,10 +7,10 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { OTPInput } from "@/components/otp-input";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import VerifyTwoFactorIcon from "@/icons/verify_two_factor.svg";
 
 import { Steps } from "../ui/steps";
 
@@ -68,7 +68,7 @@ const VerifyTwoFactor = () => {
       <div className="flex flex-col gap-5 p-4">
         <div className="flex w-full flex-col items-center justify-center gap-2">
           <div className="flex w-full items-center justify-center gap-2">
-            <Icons.VerifyTwoFactor className="size-4 text-yellow-2" />
+            <VerifyTwoFactorIcon className="size-4 text-yellow-2" />
             <div className="font-medium">Enter Verification Code</div>
           </div>
           <div className="text-center text-xs text-foreground">

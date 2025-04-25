@@ -5,12 +5,13 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import seedrandom from "seedrandom";
 
-import { Icons } from "@/constants/icons";
 import {
   BattleTeamColors,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { IBattleUser } from "@/features/battles/types";
+import Arrow from "@/icons/arrow.svg";
+import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { cn } from "@/lib/utils";
 import { formatName } from "@/utils/format-name";
 
@@ -113,8 +114,8 @@ export const GameTie: React.FC<GameTieProps> = ({
         )}
       ></div>
       <div className="absolute flex h-64 flex-col items-center justify-between gap-2 text-yellow-2">
-        <Icons.Arrow className="size-7 rotate-90" />
-        <Icons.Arrow className="size-7 -rotate-90" />
+        <Arrow className="size-7 rotate-90" />
+        <Arrow className="size-7 -rotate-90" />
       </div>
       <div className="mask-me relative flex size-full items-center justify-center">
         <div
@@ -153,7 +154,7 @@ export const GameTie: React.FC<GameTieProps> = ({
             className="absolute flex size-full items-center justify-center"
           >
             <div className="mask-me absolute flex w-2/3 items-center justify-center">
-              <Icons.DiceNoBorder className="h-auto w-full text-green-1 opacity-[0.03]" />
+              <DiceNoBorder className="h-auto w-full text-green-1 opacity-[0.03]" />
             </div>
             <Image
               src="https://cdn.csgold.bet/assets/v2/battle/flare.webp"

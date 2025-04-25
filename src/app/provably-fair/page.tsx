@@ -8,11 +8,12 @@ import React from "react";
 import { verifiers } from "@/app/provably-fair/constants/verifiers";
 import CopyableField from "@/components/copyable-field";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { BattlePlayerModeTexts } from "@/features/battles/constants";
 import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Cases from "@/icons/cases.svg";
+import Users from "@/icons/users.svg";
 
 import TableSection from "./components/TableSection";
 import { VerifierDescription } from "./components/VerifierDescription";
@@ -95,7 +96,7 @@ const ProbablyFair: React.FC = () => {
                       size={"xs-icon"}
                       variant={"ghost"}
                     >
-                      <Icons.Users />
+                      <Users />
                     </Button>
                   )}
                 </React.Fragment>
@@ -229,7 +230,7 @@ const ProbablyFair: React.FC = () => {
             size={"xs-icon"}
             variant={"ghost"}
           >
-            <Icons.Cases /> Case
+            <Cases /> Case
           </Button>
         ),
         header: "Case Opened",

@@ -7,7 +7,6 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Icons } from "@/constants/icons";
 import type { Vault as IVault } from "@/contexts/VaultContext/types";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
@@ -18,6 +17,10 @@ import {
   withdrawVault as withdrawVaultApi,
 } from "@/features/vault/domain";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import Deposit from "@/icons/deposit.svg";
+import Lock from "@/icons/lock.svg";
+import Withdraw from "@/icons/withdraw.svg";
 import { commafy } from "@/utils/commafy";
 
 import { Tabs } from "../tabs";
@@ -31,8 +34,8 @@ import {
 } from "../ui/select";
 
 const VaultTabs = [
-  { name: "Deposit", icon: <Icons.Deposit /> },
-  { name: "Withdraw", icon: <Icons.Withdraw /> },
+  { name: "Deposit", icon: <Deposit /> },
+  { name: "Withdraw", icon: <Withdraw /> },
 ];
 
 const Vault = () => {
@@ -148,7 +151,6 @@ const Vault = () => {
         className="!min-h-0 overflow-hidden md:!w-[25rem]"
         isOpen={isOpen}
         onClose={closeModal}
-        // titleIcon={<Icons.Vault />}
         title="My Vault"
         layoutClassName="md:!pt-24 block absolute"
       >
@@ -159,14 +161,14 @@ const Vault = () => {
             tabs={[
               {
                 name: "Deposit",
-                icon: <Icons.Deposit />,
+                icon: <Deposit />,
                 content: (
                   <div className="flex w-full flex-col gap-6">
                     <div className="flex w-full flex-col gap-3">
                       <div className="flex w-full flex-col gap-1">
                         <Label>Account balance</Label>
                         <div className="flex items-center gap-1">
-                          <Icons.Coin className="size-6" />
+                          <Coin className="size-6" />
                           <span className="text-xl font-semibold text-white">
                             {commafy(balance ?? 0)}
                           </span>
@@ -179,7 +181,7 @@ const Vault = () => {
 
                       <div className="flex flex-row gap-3">
                         <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                          <Icons.Coin className="mr-1 size-8 text-yellow-2" />
+                          <Coin className="mr-1 size-8 text-yellow-2" />
                           <Input
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
@@ -251,13 +253,13 @@ const Vault = () => {
                           }
                           className="h-10 min-w-24"
                         >
-                          <Icons.Lock /> Lock
+                          <Lock /> Lock
                         </Button>
                       </div>
                       {isLocked() && (
                         <span className="mt-3 flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
-                          <Icons.Lock className="size-3 text-red-500" /> Locked
-                          until {new Date(lockUntil).toLocaleString()}
+                          <Lock className="size-3 text-red-500" /> Locked until{" "}
+                          {new Date(lockUntil).toLocaleString()}
                         </span>
                       )}
                       <div className="mt-6 flex flex-col gap-1.5">
@@ -274,14 +276,14 @@ const Vault = () => {
               },
               {
                 name: "Withdraw",
-                icon: <Icons.Withdraw />,
+                icon: <Withdraw />,
                 content: (
                   <div className="flex w-full flex-col gap-6 pb-1">
                     <div className="flex w-full flex-col gap-3">
                       <div className="flex w-full flex-col gap-1">
                         <Label>Vault balance</Label>
                         <div className="flex items-center gap-1">
-                          <Icons.Coin className="size-6" />
+                          <Coin className="size-6" />
                           <span className="text-xl font-semibold text-white">
                             {commafy(Number(vaultBalance) ?? 0)}
                           </span>
@@ -293,7 +295,7 @@ const Vault = () => {
 
                       <div className="flex flex-row gap-3">
                         <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                          <Icons.Coin className="mr-1 size-8 text-yellow-2" />
+                          <Coin className="mr-1 size-8 text-yellow-2" />
                           <Input
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
@@ -322,8 +324,8 @@ const Vault = () => {
                       </div>
                       {isLocked() && (
                         <span className="flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
-                          <Icons.Lock className="size-3 text-red-500" /> Locked
-                          until {new Date(lockUntil).toLocaleString()}
+                          <Lock className="size-3 text-red-500" /> Locked until{" "}
+                          {new Date(lockUntil).toLocaleString()}
                         </span>
                       )}
                     </div>

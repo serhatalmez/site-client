@@ -8,12 +8,13 @@ import { useShallow } from "zustand/react/shallow";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import type { ISearchUser } from "@/features/user/types";
 import { searchUser, tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import Search from "@/icons/search.svg";
 
 import { Label } from "../ui/label";
 
@@ -136,7 +137,7 @@ const ChatTipModal = () => {
                   </div>
                 ) : (
                   <>
-                    <Icons.Search className="mx-1 size-6 text-foreground" />
+                    <Search className="mx-1 size-6 text-foreground" />
                     <Input
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
@@ -190,7 +191,7 @@ const ChatTipModal = () => {
 
             <div className="flex flex-row gap-3">
               <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
-                <Icons.Coin className="size-6 text-yellow-2" />
+                <Coin className="size-6 text-yellow-2" />
                 <Input
                   value={amount}
                   onChange={handleTipAmountChange}

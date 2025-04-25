@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Icons } from "@/constants/icons";
 import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import PlusFilled from "@/icons/plus_filled.svg";
 
 import { CaseSelector } from "./case-selector";
 import { CreationCase } from "./creation-case";
@@ -69,7 +69,7 @@ export function CreateBattleCases() {
             }}
           >
             <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-gray-extra-light">
-              <Icons.PlusFilled className="size-8" />
+              <PlusFilled className="size-8" />
               <div className="text-sm font-medium text-light-2">Add Cases</div>
             </div>
           </div>

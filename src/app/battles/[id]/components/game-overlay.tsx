@@ -7,7 +7,6 @@ import { twMerge } from "tailwind-merge";
 
 import { Loader } from "@/components/loader";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { EBattleMode } from "@/features/battles/constants";
 import { useBattlesStore } from "@/features/battles/store";
 import type {
@@ -15,6 +14,8 @@ import type {
   ICaseBattle,
   ICaseBattleWinners,
 } from "@/features/battles/types";
+import Cases from "@/icons/cases.svg";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatName } from "@/utils/format-name";
@@ -203,11 +204,11 @@ export const GameOverlay: React.FC<GameOverlayProps> = ({ battle }) => {
             <Winners users={battle.users} winners={battle.winners} />
           </div>
           <span className="flex items-center gap-2 text-5xl font-bold text-green-1">
-            <Icons.Coin className="size-10" />
+            <Coin className="size-10" />
             {commafy(battle.winners.amountPerPlayer)}
           </span>
           <Button onClick={createSameBattle} className="mt-1 w-max">
-            <Icons.Cases />
+            <Cases />
             Recreate Battle
           </Button>
           <div className="absolute -z-10 size-56 rounded-full bg-green-1 opacity-25 blur-3xl"></div>

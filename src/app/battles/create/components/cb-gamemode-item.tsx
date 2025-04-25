@@ -7,10 +7,9 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Icons } from "@/constants/icons";
 import type { BattleGamemodeForm } from "@/features/battles/constants";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
-
+import InfoFilled from "@/icons/info_filled.svg";
 interface CreateBattleGamemodeItemProps {
   itemTitle: BattleGamemodeForm;
   itemGamemode: EBattleMode;
@@ -143,7 +142,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+              <InfoFilled className="size-5 text-gray-extra-light" />
             </TooltipTrigger>
             <TooltipContent>{itemDescription}</TooltipContent>
           </Tooltip>

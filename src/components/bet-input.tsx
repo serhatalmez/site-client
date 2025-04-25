@@ -5,8 +5,8 @@ import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
+import Coin from "@/icons/coin.svg";
 
 import { Divider } from "./ui/divider";
 import { Input } from "./ui/input";
@@ -73,7 +73,7 @@ const BetInput = ({
           </div>
           <Divider size="one-md" />
           <div className="flex w-full items-center gap-2 pl-4">
-            <Icons.Coin size="size-8" />
+            <Coin size="size-8" />
             <Input
               type="number"
               className={twMerge(
@@ -89,7 +89,7 @@ const BetInput = ({
         </div>
       )) || (
         <div className="flex w-full items-center gap-2 pl-4">
-          <Icons.Coin size="size-8" />
+          <Coin size="size-8" />
           <Input
             type="number"
             className={twMerge(

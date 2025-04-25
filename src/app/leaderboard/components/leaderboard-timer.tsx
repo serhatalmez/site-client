@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 
-import { Icons } from "@/constants/icons";
-
+import Clock from "@/icons/clock.svg";
 interface LeaderboardTimerProps {
   endDate: string | undefined;
   variant?: "default" | "boxed";
@@ -110,7 +109,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   return (
     <div className="flex h-full flex-row items-center gap-2 rounded  bg-gray-secondary  px-4 py-2.5 shadow-gray max-md:w-full">
       <span className="flex items-center gap-1 text-xs font-semibold uppercase text-gray-extra-light">
-        <Icons.Clock className="size-4" />
+        <Clock className="size-4" />
         {duration}
       </span>
       <span className="text-xs font-semibold tabular-nums tracking-widest text-white">

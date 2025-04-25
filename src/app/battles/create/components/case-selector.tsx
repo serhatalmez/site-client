@@ -16,13 +16,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import HighestPrice from "@/icons/highest_price.svg";
+import LowestPrice from "@/icons/lowest_price.svg";
+import MostPopular from "@/icons/most_popular.svg";
+import Newest from "@/icons/newest.svg";
+import PlusFilled from "@/icons/plus_filled.svg";
+import Search from "@/icons/search.svg";
 
 import { CreationCase } from "./creation-case";
 import filterCases from "./filter-cases";
@@ -35,20 +41,20 @@ const TAG_OPTIONS = {
 const SORT_OPTIONS = [
   {
     label: "Lowest Price",
-    icon: <Icons.LowestPrice className="size-4" />,
+    icon: <LowestPrice className="size-4" />,
   },
   {
     label: "Highest Price",
-    icon: <Icons.HighestPrice className="size-4" />,
+    icon: <HighestPrice className="size-4" />,
   },
   {
     label: "Newest",
-    icon: <Icons.Newest className="size-4" />,
+    icon: <Newest className="size-4" />,
     disabled: true,
   },
   {
     label: "Most Popular",
-    icon: <Icons.MostPopular className="size-4" />,
+    icon: <MostPopular className="size-4" />,
     disabled: true,
   },
 ];
@@ -149,7 +155,7 @@ const CaseSelector = () => {
       }}
       className="max-h-[720px] max-w-[1000px] border-[#313643] bg-gray-secondary"
       title="Select cases"
-      titleIcon={<Icons.PlusFilled className="size-5" />}
+      titleIcon={<PlusFilled className="size-5" />}
     >
       <div className="flex w-full flex-col items-center gap-2">
         <div className="flex w-full flex-col gap-4">
@@ -159,7 +165,7 @@ const CaseSelector = () => {
                 type="search"
                 variant={"secondary"}
                 id="search"
-                icon={<Icons.Search className="size-4" />}
+                icon={<Search className="size-4" />}
                 placeholder="Search for cases..."
                 value={filters.nameFilter}
                 onChange={(e) => updateFilter("nameFilter", e.target.value)}
@@ -245,7 +251,7 @@ const CaseSelector = () => {
               <div className="flex items-center gap-2.5">
                 <span className="text-sm text-[#707689]">Join Cost</span>
                 <span className="flex items-center gap-2 text-white">
-                  <Icons.Coin className="size-4" />
+                  <Coin className="size-4" />
                   <span className="font-bold">{totalCost.toFixed(2)}</span>
                 </span>
               </div>

@@ -9,11 +9,12 @@ import { useShallow } from "zustand/react/shallow";
 
 import { CaseTags } from "@/components/case-tag-selector";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useBattlesStore } from "@/features/battles/store";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import InfoFilled from "@/icons/info_filled.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
@@ -89,7 +90,7 @@ const CreationCase = ({
             });
           }}
         >
-          <Icons.InfoFilled className="size-5 text-gray-extra-light" />
+          <InfoFilled className="size-5 text-gray-extra-light" />
         </div>
 
         <div className="relative flex size-full items-center justify-center">
@@ -112,7 +113,7 @@ const CreationCase = ({
             {content.name}
           </span>
           <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
-            <Icons.Coin className="size-4" />
+            <Coin className="size-4" />
             {commafy(content.price)}
           </span>
         </div>

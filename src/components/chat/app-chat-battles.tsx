@@ -8,8 +8,11 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Icons } from "@/constants/icons";
 import { getBattleWithId } from "@/features/battles/domain";
+import BattleCursed from "@/icons/battle_cursed.svg";
+import BattleGroup from "@/icons/battle_group.svg";
+import BattleNormal from "@/icons/battle_normal.svg";
+import Coin from "@/icons/coin.svg";
 
 import { Button } from "../ui/button";
 
@@ -30,15 +33,15 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
     if (battle) {
       switch (battle?.mode) {
         case "NORMAL":
-          setIcon(<Icons.BattleNormal />);
+          setIcon(<BattleNormal />);
           setText("Normal");
           break;
         case "CURSED":
-          setIcon(<Icons.BattleCursed />);
+          setIcon(<BattleCursed />);
           setText("Cursed");
           break;
         case "GROUP":
-          setIcon(<Icons.BattleGroup />);
+          setIcon(<BattleGroup />);
           setText("Group");
           break;
       }
@@ -55,7 +58,7 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
                 <span className="font-medium text-white">{text}</span>
               </div>
               <div className="flex items-center gap-1">
-                <Icons.Coin />
+                <Coin />
                 <span className="font-medium text-yellow-2">
                   {battle?.joinCost}
                 </span>

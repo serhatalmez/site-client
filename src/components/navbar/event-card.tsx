@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
+import Clock from "@/icons/clock.svg";
 import { cn } from "@/lib/utils";
 import { calculateTimeLeft } from "@/utils/time-formatter";
 
@@ -82,7 +82,7 @@ const EventCard = (eventData: EventCardProps) => {
               //   height={14}
               //   className="shrink-0"
               // />
-              <Icons.Clock className="size-3.5" />
+              <Clock className="size-3.5" />
             ) : (
               <Loader2 className="size-3.5 animate-spin" />
             )}

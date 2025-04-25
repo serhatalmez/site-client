@@ -7,12 +7,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
+import ChatGeneral from "@/icons/chat_general.svg";
 import { cn } from "@/lib/utils";
 
 import { ChatMessage } from "../app-chat-message";
@@ -203,7 +203,7 @@ export function AppChat() {
             </Button>
 
             <span className="flex items-center gap-2 text-center font-bold text-yellow-2">
-              <Icons.ChatGeneral />
+              <ChatGeneral />
               GENERAL CHAT
             </span>
             <span className="flex items-center gap-2.5">

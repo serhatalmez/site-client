@@ -1,9 +1,13 @@
 import { SortAscIcon, SortDescIcon } from "lucide-react";
 
-import { Icons } from "@/constants/icons";
+import BattleGroup from "@/icons/battle_group.svg";
+import BattleNormal from "@/icons/battle_normal.svg";
+import CasesIcon from "@/icons/cases.svg";
+import Clover from "@/icons/clover.svg";
+import Sparkle from "@/icons/sparkle.svg";
+import Warning from "@/icons/warning.svg";
 
 import type { SortOption, SortOptionConfig } from "./types";
-
 export const BATTLES_QUERY_KEYS = {
   GET_CASES: "GET_CASES",
   GET_ACTIVE_BATTLES: "GET_ACTIVE_BATTLES",
@@ -113,11 +117,11 @@ const BattleModeColors = {
 };
 
 const BattleModeIcons = {
-  [EBattleMode.NORMAL]: Icons.Cases,
-  [EBattleMode.GROUP]: Icons.BattleGroup,
-  [EBattleMode.TERMINAL]: Icons.Warning,
-  [EBattleMode.JACKPOT]: Icons.Clover,
-  [EBattleMode.CURSED]: Icons.Sparkle,
+  [EBattleMode.NORMAL]: CasesIcon,
+  [EBattleMode.GROUP]: BattleGroup,
+  [EBattleMode.TERMINAL]: Warning,
+  [EBattleMode.JACKPOT]: Clover,
+  [EBattleMode.CURSED]: Sparkle,
 };
 
 const BattleTeamColors: {
@@ -163,7 +167,7 @@ enum BattleGamemodeForm {
 export const BATTLE_GAMEMODES = [
   {
     title: "Normal",
-    icon: Icons.Cases,
+    icon: CasesIcon,
     gamemode: EBattleMode.NORMAL,
     description:
       "Classic 1v1 battle mode. Open cases against opponents and win skins.",
@@ -184,7 +188,7 @@ export const BATTLE_GAMEMODES = [
   },
   {
     title: "Group",
-    icon: Icons.BattleGroup,
+    icon: BattleGroup,
     gamemode: EBattleMode.GROUP,
     description:
       "Open cases together with friends. Earn your share of the winnings.",
@@ -205,7 +209,7 @@ export const BATTLE_GAMEMODES = [
   },
   {
     title: "Team",
-    icon: Icons.BattleNormal,
+    icon: BattleNormal,
     gamemode: EBattleMode.TEAM,
     description:
       "Battle with a friend against other teams. Open cases and win skins.",

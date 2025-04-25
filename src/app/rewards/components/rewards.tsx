@@ -14,10 +14,10 @@ import { useShallow } from "zustand/react/shallow";
 import CaseDisplay from "@/app/rewards/components/case-display";
 import CreatorProgramFooter from "@/app/rewards/components/creator";
 import RakebackSection from "@/app/rewards/components/rake-case";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import CsgoldVector from "@/icons/csgold_vector.svg";
 
 import {
   fetchKeysForUser,
@@ -179,7 +179,7 @@ const Rewards = () => {
           <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
             <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
             {[...Array(200)].map((_, i) => (
-              <Icons.CsgoldVector key={i} className="size-10 text-gray-700" />
+              <CsgoldVector key={i} className="size-10 text-gray-700" />
             ))}
             <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
           </div>

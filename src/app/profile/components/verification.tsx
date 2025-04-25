@@ -4,7 +4,6 @@ import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { EModalType } from "@/features/modal/types";
 import {
   EKYCLevel,
@@ -13,7 +12,9 @@ import {
 } from "@/features/profile/constants";
 import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
-
+import CoinsDollar from "@/icons/coinsdollar.svg";
+import TicketYellow from "@/icons/ticketYellow.svg";
+import Unlocked from "@/icons/unlocked.svg";
 const formatLevel = (level: EKYCLevel) => {
   if (level === EKYCLevel.LEVEL_1) return "Level 1";
   if (level === EKYCLevel.LEVEL_2) return "Level 2";
@@ -88,17 +89,17 @@ const Verification: React.FC = () => {
 
   const benefits = [
     {
-      icon: <Icons.Unlocked className="size-8 md:size-10" />,
+      icon: <Unlocked className="size-8 md:size-10" />,
       title: "Unlock Rain",
       description: "Join the rain and win free coins.",
     },
     {
-      icon: <Icons.TicketYellow className="size-8 text-yellow-2 md:size-10" />,
+      icon: <TicketYellow className="size-8 text-yellow-2 md:size-10" />,
       title: "Free raffle tickets",
       description: "Win free raffle tickets. See raffle page for details.",
     },
     {
-      icon: <Icons.CoinsDollar className="size-8 md:size-10" />,
+      icon: <CoinsDollar className="size-8 md:size-10" />,
       title: "VIP Rewards",
       description: "Tip other users and get tipped.",
     },

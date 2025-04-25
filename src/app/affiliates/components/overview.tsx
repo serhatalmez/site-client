@@ -5,9 +5,11 @@ import { useState } from "react";
 import Referrals from "@/app/affiliates/components/referrals";
 import Tiers from "@/app/affiliates/components/tiers";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { IAffiliate } from "@/features/affiliates/types";
 import type { IUser } from "@/features/user/types";
+import Eye from "@/icons/eye.svg";
+import Rank from "@/icons/rank.svg";
+import Users from "@/icons/users.svg";
 import { cn } from "@/lib/utils";
 
 import OverviewMain from "./overview-main";
@@ -21,17 +23,17 @@ const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
   const tabs = [
     {
       name: "Overview",
-      icon: <Icons.Eye />,
+      icon: <Eye />,
       component: <OverviewMain me={me} affiliate={affiliate} />,
     },
     {
       name: "Tiers",
-      icon: <Icons.Rank />,
+      icon: <Rank />,
       component: <Tiers affiliate={affiliate} />,
     },
     {
       name: "Referrals",
-      icon: <Icons.Users />,
+      icon: <Users />,
       component: <Referrals />,
     },
   ];

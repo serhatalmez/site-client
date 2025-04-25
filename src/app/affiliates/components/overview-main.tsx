@@ -1,14 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { IAffiliate } from "@/features/affiliates/types";
 import type { IUser } from "@/features/user/types";
+import AffiliateBanners from "@/icons/affiliate_banners.svg";
 
 import AffiliateEarnings from "./affiliate-earnings";
 import AffiliateStats from "./affiliate-stats";
 import Avatar from "./avatar";
 import LevelTimeline from "./level-timeline";
 import MyCode from "./my-code";
-
 export default function OverviewMain({
   me,
   affiliate,
@@ -33,7 +32,7 @@ export default function OverviewMain({
         <div className="col-span-1 row-span-1 flex w-full flex-col items-center justify-between gap-3 rounded border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1 md:flex-row">
           <div className="flex items-center gap-6">
             <div className="flex items-center justify-center">
-              <Icons.AffiliateBanners className="size-8 text-yellow-2" />
+              <AffiliateBanners className="size-8 text-yellow-2" />
             </div>
             <div className="flex flex-col gap-2">
               <div className="text-sm font-semibold text-white">

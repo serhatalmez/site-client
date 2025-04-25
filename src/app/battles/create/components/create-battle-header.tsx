@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
+import ChevronLeft from "@/icons/chevron_left.svg";
 import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
@@ -13,7 +13,7 @@ export function CreateBattleHeader() {
       <div className="relative flex gap-3">
         <Link href="/battles">
           <Button variant="secondary" size="icon">
-            <Icons.ChevronLeft className="size-10" />
+            <ChevronLeft className="size-10" />
           </Button>
         </Link>
         <div className="flex items-center gap-2 text-xl font-bold text-foreground">

@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import toast, { resolveValue, Toaster as ToasterHot } from "react-hot-toast";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
+import ErrorToaster from "@/icons/error_toaster.svg";
+import InfoToaster from "@/icons/info_toaster.svg";
+import SuccessToaster from "@/icons/success_toaster.svg";
 
 import { Button } from "./ui/button";
 
@@ -101,16 +103,12 @@ const Toaster = () => {
                 <div className="flex flex-col items-start gap-1">
                   <div className={`flex items-center justify-center gap-2`}>
                     {type === "success" && (
-                      <Icons.SuccessToaster className="size-4" />
+                      <SuccessToaster className="size-4" />
                     )}
 
-                    {type === "info" && (
-                      <Icons.InfoToaster className="size-4" />
-                    )}
+                    {type === "info" && <InfoToaster className="size-4" />}
 
-                    {type === "error" && (
-                      <Icons.ErrorToaster className="size-4" />
-                    )}
+                    {type === "error" && <ErrorToaster className="size-4" />}
 
                     <p
                       className={twMerge(

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Icons } from "@/constants/icons";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 import { settings } from "@/utils/settings";
 interface IChatRainProps {
@@ -35,7 +35,7 @@ const ChatRainMessage = ({ participants, prize }: IChatRainProps) => {
         <span>and</span>
         <span>received</span>
         <span className="flex w-fit items-center gap-0.5 font-medium text-yellow-2">
-          <Icons.Coin />
+          <Coin />
           {commafy(prize)}
         </span>
       </div>

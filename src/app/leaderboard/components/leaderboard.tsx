@@ -10,7 +10,6 @@ import { TopThree } from "@/app/leaderboard/components/top-three";
 import { Modal } from "@/components/modal";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import {
@@ -21,6 +20,10 @@ import {
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import Info from "@/icons/info.svg";
+import Leaderboard from "@/icons/leaderboard.svg";
+import TicketYellow from "@/icons/ticketYellow.svg";
 
 import LeaderboardTimer from "./leaderboard-timer";
 
@@ -193,7 +196,7 @@ const Tickets = () => {
                     <div className="flex items-center justify-between">
                       <p className="text-sm text-white/50">Amount Wagered</p>
                       <div className="flex items-center">
-                        <Icons.Coin className="mr-1 size-5" />
+                        <Coin className="mr-1 size-5" />
                         <p className="font-bold text-yellow-2">
                           {ticketInfo.amountWagered}
                         </p>
@@ -250,17 +253,17 @@ const LeaderBoardWrapper = () => {
               tabs={[
                 {
                   name: "Weekly",
-                  icon: <Icons.Leaderboard />,
+                  icon: <Leaderboard />,
                   content: <></>,
                 },
                 {
                   name: "Raffle",
-                  icon: <Icons.Leaderboard />,
+                  icon: <Leaderboard />,
                   content: <></>,
                 },
                 {
                   name: "Tickets",
-                  icon: <Icons.TicketYellow />,
+                  icon: <TicketYellow />,
                   content: <></>,
                 },
               ]}
@@ -281,7 +284,7 @@ const LeaderBoardWrapper = () => {
               variant={"secondary"}
               size={"icon"}
             >
-              <Icons.Info className="size-4" />
+              <Info className="size-4" />
             </Button>
           </div>
         </div>

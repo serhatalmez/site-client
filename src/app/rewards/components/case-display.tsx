@@ -3,7 +3,7 @@ import Image from "next/image";
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
+import Logo from "@/icons/logo.svg";
 import { cn } from "@/lib/utils";
 import { rankToGradient } from "@/utils/role-to-color";
 
@@ -40,7 +40,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
           <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
             <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
             {[...Array(100)].map((_, i) => (
-              <Icons.Logo key={i} className="size-10 text-gray-700" />
+              <Logo key={i} className="size-10 text-gray-700" />
             ))}
             <div className="absolute inset-0 bg-gradient-to-b from-gray-main to-transparent" />
           </div>

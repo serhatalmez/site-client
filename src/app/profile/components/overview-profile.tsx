@@ -6,13 +6,13 @@ import Image from "next/image";
 import CopyableField, { IconSize } from "@/components/copyable-field";
 import { LevelArea } from "@/components/level-area";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { logout } from "@/features/user/domain";
 import type { IUser } from "@/features/user/types";
 import useClipboard from "@/hooks/useClipboard";
 import { useModal } from "@/hooks/useModal";
+import Logout from "@/icons/logout.svg";
 
 interface OverviewProfileProps {
   me: IUser;
@@ -66,7 +66,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
           loading={logoutMutation.isPending}
           size="sm"
         >
-          Log Out <Icons.Logout />
+          Log Out <Logout />
         </Button>
       </div>
       <div className="h-px w-full bg-gray-b" />

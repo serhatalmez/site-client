@@ -2,8 +2,8 @@ import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 interface CaseDetailProps {
@@ -103,7 +103,7 @@ const CaseDetail = ({
         </div>
       </div>
       <div className="flex w-full items-center justify-center gap-1">
-        <Icons.Coin className="size-4" />
+        <Coin className="size-4" />
         <span className="text-sm font-semibold">
           {caseData?.price.toLocaleString()}
         </span>
@@ -133,7 +133,7 @@ const CaseDetail = ({
           <div className="flex items-center gap-2">
             <span>Open for</span>
             <div className="flex items-center gap-0.5">
-              <Icons.Coin />
+              <Coin />
               <span>{commafy(caseAmount * (caseData?.price ?? 0))}</span>
             </div>
           </div>

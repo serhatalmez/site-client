@@ -7,12 +7,12 @@ import { useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EBattleMode, EBattlePlayerMode } from "@/features/battles/constants";
 import { createBattle } from "@/features/battles/domain";
 import { useBattlesStore } from "@/features/battles/store";
 import { GameType } from "@/features/site/types";
+import Coin from "@/icons/coin.svg";
 import { trackBet } from "@/utils/google";
 import { settings } from "@/utils/settings";
 
@@ -129,7 +129,7 @@ export function CreateBattleFooter() {
         <div className="flex items-center gap-2.5">
           <span className="text-sm text-light-2">Join Cost</span>
           <span className="flex items-center gap-2 text-white">
-            <Icons.Coin className="size-4" />
+            <Coin className="size-4" />
             <span className="font-bold">{totalCost.toFixed(2)}</span>
           </span>
         </div>

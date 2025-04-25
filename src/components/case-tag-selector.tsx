@@ -1,9 +1,10 @@
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
+import HighRiskIcon from "@/icons/high_risk.svg";
+import LowRiskIcon from "@/icons/low_risk.svg";
+import MediumRiskIcon from "@/icons/medium_risk.svg";
 
 import { Button } from "./ui/button";
-
 interface CaseTagSelectorProps {
   selectedTag: string;
   setSelectedTag: (tag: string) => void;
@@ -12,7 +13,7 @@ interface CaseTagSelectorProps {
 export const CASE_TAGS = {
   LOW_RISK: {
     label: "Low Risk",
-    icon: Icons.LowRisk,
+    icon: LowRiskIcon,
     selectClassName: "focus:bg-[#25392E] !text-green-1",
 
     colors: {
@@ -22,7 +23,7 @@ export const CASE_TAGS = {
   },
   MEDIUM_RISK: {
     label: "Medium Risk",
-    icon: Icons.MediumRisk,
+    icon: MediumRiskIcon,
     selectClassName: "focus:bg-[#463124] !text-[#FF9640]",
     colors: {
       background: "#463124",
@@ -31,7 +32,7 @@ export const CASE_TAGS = {
   },
   HIGH_RISK: {
     label: "High Risk",
-    icon: Icons.HighRisk,
+    icon: HighRiskIcon,
     selectClassName: "focus:bg-[#46242B] !text-red-2",
     colors: {
       background: "#46242B",

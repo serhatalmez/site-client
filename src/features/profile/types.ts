@@ -1,9 +1,11 @@
 import { CreditCard, Gift, HandCoins, Landmark, Users } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";
 
-import { Icons } from "@/constants/icons";
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import type { ISkin } from "@/features/skin/types";
+import CasesIcon from "@/icons/cases.svg";
+import LeaderboardIcon from "@/icons/leaderboard.svg";
+import VaultIcon from "@/icons/vault.svg";
 
 interface IGameTransaction {
   gameId: number;
@@ -61,12 +63,12 @@ interface CashierTransactionType {
 const CashierTransactions: CashierTransactionType[] = [
   { type: "Cashier", icon: Landmark, trueType: ["CASHIER"] },
   { type: "Tip", icon: HandCoins, trueType: ["TIP"] },
-  { type: "Vault", icon: Icons.Vault, trueType: ["VAULT"] },
-  { type: "Rewards", icon: Icons.Cases, trueType: ["RANKCASES", "RAKECASE"] },
+  { type: "Vault", icon: VaultIcon, trueType: ["VAULT"] },
+  { type: "Rewards", icon: CasesIcon, trueType: ["RANKCASES", "RAKECASE"] },
   { type: "Affiliates", icon: Users, trueType: ["AFFILIATE"] },
   {
     type: "Leaderboard",
-    icon: Icons.Leaderboard,
+    icon: LeaderboardIcon,
     trueType: ["LEADERBOARD", "RAFFLE"],
   },
   { type: "Gift Cards", icon: CreditCard, trueType: ["GIFTCARD"] },

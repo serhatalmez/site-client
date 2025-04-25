@@ -2,10 +2,10 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
-import { Icons } from "@/constants/icons";
 import type { ICase } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 
 const CaseItem = ({
@@ -60,7 +60,7 @@ const CaseItem = ({
               {battleCase.name}
             </span>
             <div className="flex items-center gap-1 text-sm font-semibold text-white">
-              <Icons.Coin />
+              <Coin />
               <span>{battleCase.price}</span>
             </div>
           </div>

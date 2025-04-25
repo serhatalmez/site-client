@@ -10,7 +10,6 @@ import { twMerge } from "tailwind-merge";
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Icons } from "@/constants/icons";
 import type {
   ICryptoAddress,
   IWalletMethods,
@@ -23,6 +22,8 @@ import {
   makeCryptoWithdraw as makeCryptoWithdrawDomain,
 } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
+import Coin from "@/icons/coin.svg";
+import Warning from "@/icons/warning.svg";
 
 import type { CryptoMethod } from "./cashier";
 
@@ -286,7 +287,7 @@ const Crypto = () => {
               <div className="flex  w-full items-center gap-4">
                 <div className="flex h-10 w-full items-center gap-2 rounded-md border border-modal-b bg-gray-main p-2 shadow-counter">
                   <div className="text-xl">
-                    <Icons.Coin />
+                    <Coin />
                   </div>
                   <Input
                     value={coinAmount}
@@ -385,7 +386,7 @@ const Crypto = () => {
 
         <div className="flex w-full flex-col rounded bg-dark-secondary px-4 py-3 shadow-dark-secondary-box">
           <div className="flex items-center gap-1.5">
-            <Icons.Warning className="size-4" />
+            <Warning className="size-4" />
 
             <div className="font-semibold text-white">
               {data?.type === "DEPOSIT"

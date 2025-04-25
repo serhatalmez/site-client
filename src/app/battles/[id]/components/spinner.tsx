@@ -9,7 +9,6 @@ import React, {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Icons } from "@/constants/icons";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
@@ -21,6 +20,9 @@ import type {
   ICaseSkin,
 } from "@/features/battles/types";
 import { soundManager } from "@/features/sound/sound-manager";
+import Seperator from "@/icons/seperator.svg";
+import Versus from "@/icons/versus.svg";
+import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
 
 import { generateGoldenItems, generateItems } from "../../lib/spinner";
@@ -450,14 +452,14 @@ const Spinner: React.FC<SpinnerProps> = ({
         battle?.activeRound &&
         battle.state === "PLAYING" &&
         (battle?.mode === EBattleMode.GROUP ? (
-          <Icons.Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
+          <Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
         ) : battle?.playerMode === "TWO_V_TWO" ? (
           user?.seat === 2 && (
             <>
-              <Icons.Versus
+              <Versus
                 className={cn("absolute left-0 h-full w-7 max-md:hidden")}
               />
-              <Icons.versusMobile
+              <VersusMobile
                 className={cn(
                   "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
                 )}
@@ -466,10 +468,10 @@ const Spinner: React.FC<SpinnerProps> = ({
           )
         ) : (
           <>
-            <Icons.Versus
+            <Versus
               className={cn("absolute left-0 h-full w-7 max-md:hidden")}
             />
-            <Icons.versusMobile
+            <VersusMobile
               className={cn(
                 "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
               )}

@@ -13,12 +13,12 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { VolumeSliderSimple } from "@/components/volume-slider-simple";
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { setUserSettings } from "@/features/user/domain";
 import type { IUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
+import Info from "@/icons/info.svg";
 
 interface OverviewSettingsProps {
   me: IUser;
@@ -115,7 +115,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
             <TooltipProvider key={"overall-volume"} delayDuration={200}>
               <Tooltip>
                 <TooltipTrigger>
-                  <Icons.Info className="size-4 text-foreground" />
+                  <Info className="size-4 text-foreground" />
                 </TooltipTrigger>
                 <TooltipContent className="text-white">
                   <p>Overall volume is the volume of all sounds in the site.</p>

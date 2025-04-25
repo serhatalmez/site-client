@@ -3,9 +3,10 @@
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/constants/icons";
 import type { IUser } from "@/features/user/types";
-
+import DiscordIcon from "@/icons/discord.svg";
+import SteamIcon from "@/icons/steam.svg";
+import TwitterIcon from "@/icons/twitter.svg";
 interface OverviewConnectAccountsProps {
   me: IUser;
 }
@@ -16,7 +17,7 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
   const accounts = [
     {
       type: "Steam",
-      icon: Icons.Steam,
+      icon: SteamIcon,
       color: "#171a21",
       secondaryColor: "#ffffff",
       connected: true,
@@ -25,7 +26,7 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
     },
     {
       type: "Discord",
-      icon: Icons.Discord,
+      icon: DiscordIcon,
       color: "#7289DA",
       secondaryColor: "#7289DA",
       connected: Boolean(me.discordId),
@@ -34,7 +35,7 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
     },
     {
       type: "Twitter",
-      icon: Icons.Twitter,
+      icon: TwitterIcon,
       color: "#000000",
       secondaryColor: "#ffffff",
       connected: Boolean(me.twitterId),

@@ -2,10 +2,10 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { LoadingWrapper } from "@/components/loading-wrapper";
-import { Icons } from "@/constants/icons";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getStatistics } from "@/features/profile/domain";
 import type { IStatisticsResponse } from "@/features/profile/types";
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 interface IStatsConfig {
@@ -67,7 +67,7 @@ const OverviewStatistics = () => {
                     {statistic.label}
                   </span>
                   <span className="flex items-center gap-1 text-lg font-semibold">
-                    <Icons.Coin />
+                    <Coin />
                     {commafy(data?.data[statistic.key])}
                   </span>
                 </div>

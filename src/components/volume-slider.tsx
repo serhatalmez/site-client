@@ -4,8 +4,9 @@ import React, { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
-import { Icons } from "@/constants/icons";
 import { soundManager } from "@/features/sound/sound-manager";
+import Mute from "@/icons/mute.svg";
+import Volume from "@/icons/volume.svg";
 import { cn } from "@/lib/utils";
 
 const VolumeSlider = ({
@@ -51,7 +52,7 @@ const VolumeSlider = ({
           size={buttonSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
-          <Icons.Volume />
+          <Volume />
         </Button>
         {volumeSliderOpen && (
           <div
@@ -65,8 +66,8 @@ const VolumeSlider = ({
               className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
               onClick={() => handleVolumeChange([volume === 0 ? 50 : 0])}
             >
-              {(volume === 0 && <Icons.Mute className="text-foreground" />) || (
-                <Icons.Volume />
+              {(volume === 0 && <Mute className="text-foreground" />) || (
+                <Volume />
               )}
             </div>
             <Slider

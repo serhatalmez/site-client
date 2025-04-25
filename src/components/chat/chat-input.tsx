@@ -3,19 +3,21 @@ import { useMutation } from "@tanstack/react-query";
 import { useCallback, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
 import { sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Emoji from "@/icons/emoji.svg";
+import ChatRules from "@/icons/rules.svg";
+import ThreeDots from "@/icons/three_dots.svg";
+import TipRain from "@/icons/tip-rain.svg";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "../app-chat-emoji";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Popover, PopoverContent } from "../ui/popover";
-
 export default function ChatInput() {
   const mentionAddedRef = useRef(false);
   const tipModal = useModal(EModalType.TIP);
@@ -80,7 +82,7 @@ export default function ChatInput() {
       {/* Emoji's */}
       <Popover>
         <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-yellow-2 active:shadow-gray-reverse">
-          <Icons.Emoji />
+          <Emoji />
         </PopoverTrigger>
         <PopoverContent variant="secondary" className="z-[100]">
           <ChatEmoji insertEmoji={handleEmojiInsert} />
@@ -90,7 +92,7 @@ export default function ChatInput() {
       {/* Options */}
       <Popover>
         <PopoverTrigger className="size-8 rounded bg-gray-secondary p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-gold-main hover:text-yellow-2 active:shadow-gray-reverse">
-          <Icons.ThreeDots />
+          <ThreeDots />
         </PopoverTrigger>
         <PopoverContent variant="secondary" className="z-[100]">
           <Button
@@ -98,7 +100,7 @@ export default function ChatInput() {
             className="w-full"
             onClick={() => tipModal.openModal()}
           >
-            <Icons.TipRain />
+            <TipRain />
             Send a tip
           </Button>
           <Button
@@ -106,7 +108,7 @@ export default function ChatInput() {
             className="w-full"
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
-            <Icons.ChatRules /> Chat rules
+            <ChatRules /> Chat rules
           </Button>
         </PopoverContent>
       </Popover>
