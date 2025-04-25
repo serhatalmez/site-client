@@ -1,6 +1,6 @@
 import type { IAffiliate } from "@/features/affiliates/types";
 
-import { TierCard } from "./tier-card";
+import TierCard from "./tier-card";
 
 interface TierProps {
   name: string;
