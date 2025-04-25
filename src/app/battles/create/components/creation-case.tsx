@@ -135,7 +135,7 @@ const CreationCase = ({
             <div
               className={twMerge(
                 "flex bg-dark-1 w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
-                lightBg && "border-dark-2 bg-gray-main/40",
+                lightBg && "border-dark-2 bg-dark-4/40",
               )}
             >
               <Button

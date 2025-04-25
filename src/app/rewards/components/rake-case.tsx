@@ -47,7 +47,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
             </p>
           </div>
 
-          <div className="inline-flex flex-col gap-2 rounded  bg-dark-2 p-4 shadow-dark-2-box">
+          <div className="shadow-dark-2-box inline-flex flex-col gap-2  rounded bg-dark-2 p-4">
             <div className="flex items-center gap-2">
               <Logo className="size-4 text-yellow-2" />
               <p className="text-sm text-white">
@@ -63,7 +63,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
           </div>
 
           <div className="flex justify-start gap-2">
-            <p className="flex items-center gap-2 rounded bg-dark-2 p-3 px-6 text-sm text-foreground shadow-dark-2-box">
+            <p className="shadow-dark-2-box flex items-center gap-2 rounded bg-dark-2 p-3 px-6 text-sm text-foreground">
               Next Claim Value | <Coin className="size-4" />
               <span className="text-yellow-2">{value}</span>
             </p>

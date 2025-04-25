@@ -170,7 +170,7 @@ const InspectRewardCard = () => {
       className={"size-full md:max-h-[850px] md:max-w-[1000px]"}
     >
       <div className="relative flex size-full flex-col gap-4">
-        <div className="relative flex w-full rounded bg-dark-2 p-2 shadow-dark-2-box">
+        <div className="shadow-dark-2-box relative flex w-full rounded bg-dark-2 p-2">
           <div className="absolute flex size-full flex-col items-center justify-between overflow-visible pb-5 pt-2">
             <div
               className="size-4 rounded-md bg-white drop-shadow-lg"

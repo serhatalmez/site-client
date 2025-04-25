@@ -54,7 +54,7 @@ const SelfBan = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="border-gray-main bg-gray-main overflow-hidden rounded-lg border md:max-w-[440px]"
+        className="overflow-hidden rounded-lg border border-dark-4 bg-dark-4 md:max-w-[440px]"
         isOpen={isOpen}
         onClose={closeModal}
         title={"Self Ban"}
