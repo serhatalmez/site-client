@@ -83,7 +83,7 @@ const OtherProfile = () => {
 
   return (
     <Modal
-      className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-gray-secondary bg-dark-secondary !p-0"
+      className="flex !max-w-md flex-col items-center justify-center rounded-xl border border-dark-1 bg-dark-2 !p-0"
       isOpen={otherProfileModal.isOpen}
       onClose={otherProfileModal.closeModal}
       showHeader={false}
@@ -153,7 +153,7 @@ const OtherProfile = () => {
           </div>
           <div className="mt-8 flex w-full flex-col gap-5 p-4">
             <div className="grid grid-cols-2 gap-4">
-              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
+              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-dark-1 px-4 shadow-gray">
                 <Battles className="size-8 text-yellow-2" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Bets</span>
@@ -162,7 +162,7 @@ const OtherProfile = () => {
                   </span>
                 </div>
               </div>
-              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-gray-secondary px-4 shadow-gray">
+              <div className="flex h-16 w-full items-center gap-5 rounded-md bg-dark-1 px-4 shadow-gray">
                 <Wagered className="size-8 text-yellow-2" />
                 <div className="flex flex-col">
                   <span className="text-xs text-white/50">Total Played</span>

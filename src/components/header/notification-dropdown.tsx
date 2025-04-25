@@ -41,7 +41,7 @@ const NotificationDropDown = ({
   if (!dropDownOpen) return null;
   return (
     <>
-      <div className="absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded bg-[#1a1c25] p-4 py-2 text-white shadow-dark-secondary-box max-[1200px]:w-[90%]">
+      <div className="absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded bg-[#1a1c25] p-4 py-2 text-white shadow-dark-2-box max-[1200px]:w-[90%]">
         <div className="flex w-full justify-between pb-2">
           <p className="flex items-center gap-1.5 text-lg font-semibold text-white">
             Notifications

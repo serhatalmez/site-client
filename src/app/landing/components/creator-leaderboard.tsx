@@ -109,7 +109,7 @@ export const CreatorLeaderboard = () => {
           />
         </div>
         <div className="flex h-9 items-center gap-2 max-md:gap-2">
-          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-xs font-bold text-gray-extra-light max-md:w-full max-md:gap-1 max-md:text-xs">
+          <div className="flex h-9 items-center gap-4 rounded-md border border-modal-b bg-gray-main px-3 py-2 text-xs font-bold text-light-5 max-md:w-full max-md:gap-1 max-md:text-xs">
             <span className="">Total Value</span>
 
             <span className="flex items-center gap-2 text-yellow-2 max-md:gap-1">
@@ -142,7 +142,7 @@ export const CreatorLeaderboard = () => {
               ))}
 
             {!haveUsedCode && (
-              <div className="flex w-full items-center justify-center py-4 text-gray-extra-light ">
+              <div className="flex w-full items-center justify-center py-4 text-light-5 ">
                 <span>
                   Use a creator code to support your favorite creator!
                 </span>

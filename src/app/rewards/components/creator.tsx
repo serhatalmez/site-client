@@ -8,7 +8,7 @@ const CreatorProgramFooter = () => {
   return (
     <div className="w-full">
       <div className="relative  w-full">
-        <div className="relative w-full overflow-hidden rounded border border-gray-secondary bg-gray-secondary shadow-dark-secondary-box">
+        <div className="relative w-full overflow-hidden rounded border border-dark-1 bg-dark-1 shadow-dark-2-box">
           <div className="absolute inset-0 grid auto-rows-[2.5rem] grid-cols-[repeat(auto-fill,2.5rem)] gap-2">
             <div className="absolute inset-0 bg-gradient-to-t from-gray-main to-transparent" />
             {[...Array(200)].map((_, i) => (

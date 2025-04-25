@@ -18,7 +18,7 @@ export default function OverviewMain({
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="grid w-full gap-4 sm:grid-cols-1 md:grid-cols-3">
-        <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded border border-gray-secondary bg-dark-secondary p-6 md:col-span-2 md:row-span-2 md:flex-row">
+        <div className="col-span-1 row-span-1 flex w-full flex-col justify-between gap-6 rounded border border-dark-1 bg-dark-2 p-6 md:col-span-2 md:row-span-2 md:flex-row">
           <div className="flex size-full flex-col justify-between gap-6">
             <Avatar me={me} />
             <LevelTimeline affiliate={affiliate} />
@@ -29,7 +29,7 @@ export default function OverviewMain({
         <AffiliateEarnings affiliate={affiliate} />
 
         <AffiliateStats affiliate={affiliate} />
-        <div className="col-span-1 row-span-1 flex w-full flex-col items-center justify-between gap-3 rounded border border-gray-secondary bg-dark-secondary p-4 md:col-span-3 md:row-span-1 md:flex-row">
+        <div className="col-span-1 row-span-1 flex w-full flex-col items-center justify-between gap-3 rounded border border-dark-1 bg-dark-2 p-4 md:col-span-3 md:row-span-1 md:flex-row">
           <div className="flex items-center gap-6">
             <div className="flex items-center justify-center">
               <AffiliateBanners className="size-8 text-yellow-2" />

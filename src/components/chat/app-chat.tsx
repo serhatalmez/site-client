@@ -183,7 +183,7 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            " z-20 flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-gray-secondary px-3.5",
+            " z-20 flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-dark-1 px-3.5",
           )}
         >
           <div className="flex-col items-center text-sm">

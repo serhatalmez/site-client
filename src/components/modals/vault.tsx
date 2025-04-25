@@ -180,7 +180,7 @@ const Vault = () => {
                       <Label>Deposit Amount</Label>
 
                       <div className="flex flex-row gap-3">
-                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
                           <Coin className="mr-1 size-8 text-yellow-2" />
                           <Input
                             value={amount}
@@ -294,7 +294,7 @@ const Vault = () => {
                       <Label>Deposit Amount</Label>
 
                       <div className="flex flex-row gap-3">
-                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
                           <Coin className="mr-1 size-8 text-yellow-2" />
                           <Input
                             value={amount}

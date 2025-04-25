@@ -85,7 +85,7 @@ const Toaster = () => {
           >
             <div
               className={twMerge(
-                "relative w-full max-w-96 overflow-hidden rounded-md border border-gray-secondary bg-dark-secondary opacity-0 transition-all",
+                "relative w-full max-w-96 overflow-hidden rounded-md border border-dark-1 bg-dark-2 opacity-0 transition-all",
                 t.visible ? "opacity-100" : "opacity-0",
               )}
             >

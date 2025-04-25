@@ -99,7 +99,7 @@ const WelcomeBannerAlternative = () => {
             {CarousalData.map((data, index) => (
               <div
                 key={index}
-                className="flex h-full w-52 flex-col justify-between rounded bg-dark-secondary px-6 py-5"
+                className="flex h-full w-52 flex-col justify-between rounded bg-dark-2 px-6 py-5"
               >
                 <div className="flex items-center gap-2.5">
                   <data.icon className="text-yellow-2" />
@@ -112,7 +112,7 @@ const WelcomeBannerAlternative = () => {
             ))}
           </>
         ) : (
-          <div className="flex size-full flex-col justify-between gap-6 rounded bg-dark-secondary px-6 py-5">
+          <div className="flex size-full flex-col justify-between gap-6 rounded bg-dark-2 px-6 py-5">
             <div className="flex flex-col justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 {createElement(CarousalData[mobileActiveElement].icon, {
@@ -126,9 +126,9 @@ const WelcomeBannerAlternative = () => {
                 {CarousalData[mobileActiveElement].description}
               </div>
             </div>
-            <div className="h-1 w-full rounded bg-gray-secondary">
+            <div className="h-1 w-full rounded bg-dark-1">
               <div
-                className="h-full rounded bg-gray-extra-light"
+                className="h-full rounded bg-light-5"
                 ref={progressBarRef}
               />
             </div>

@@ -143,7 +143,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-6 max-md:gap-3">
-            <Loader2 className="size-[72px] animate-spin text-gold-main max-md:size-12" />
+            <Loader2 className="size-[72px] animate-spin text-yellow-2 max-md:size-12" />
             <span className="text-light-2 max-md:text-center max-md:text-[10px]">
               Awaiting player
             </span>

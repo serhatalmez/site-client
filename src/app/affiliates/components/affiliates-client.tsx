@@ -12,17 +12,13 @@ import SignedoutWelcome from "./signedout-welcome";
 const AffiliatesClient: React.FC = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const {
-    data: affiliate,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
+  const { data: affiliate, isLoading } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.GET_MY_AFFILIATE],
     queryFn: getMyAffiliate,
+    enabled: !!me,
   });
 
-  if (!me && !isLoading) return <SignedoutWelcome />;
+  if (!me) return <SignedoutWelcome />;
 
   if (me && affiliate && !isLoading)
     return <Overview me={me} affiliate={affiliate.data} />;

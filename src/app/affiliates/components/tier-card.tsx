@@ -14,14 +14,14 @@ interface TierCardProps {
   locked: boolean;
 }
 
-export const TierCard: React.FC<TierCardProps> = ({
+const TierCard: React.FC<TierCardProps> = ({
   tier: { name, icon, wagered, commission, minimumReferrals, gradientColor },
   locked,
 }) => {
   return (
     <div
       className={twMerge(
-        "flex flex-col items-center justify-center overflow-hidden gap-8 rounded-md border border-gray-secondary bg-dark-secondary px-8 py-6 text-white",
+        "flex flex-col items-center justify-center overflow-hidden gap-8 rounded-md border border-dark-1 bg-dark-2 px-8 py-6 text-white",
       )}
       style={
         !locked
@@ -101,3 +101,5 @@ export const TierCard: React.FC<TierCardProps> = ({
     </div>
   );
 };
+
+export default TierCard;

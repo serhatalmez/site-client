@@ -73,7 +73,7 @@ export const Game: React.FC<GameProps> = ({ battle, drops }) => {
           "relative flex w-full flex-wrap items-center justify-center rounded-lg"
         }
       >
-        <div className="relative flex max-h-[343px] w-full items-center justify-center rounded-lg border border-light-4  bg-gradient-to-b from-dark-main via-gray-secondary-100 to-dark-main md:h-[30rem] md:flex-row">
+        <div className="relative flex max-h-[343px] w-full items-center justify-center rounded-lg border border-light-4  bg-gradient-to-b from-dark-4 via-dark-1-100 to-dark-4 md:h-[30rem] md:flex-row">
           {usersWithSlots.map((user, i) => (
             <Spinner
               key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}

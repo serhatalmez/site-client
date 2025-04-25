@@ -9,7 +9,7 @@ interface IChatEmojiProps {
 
 const ChatEmoji = ({ insertEmoji }: IChatEmojiProps) => {
   return (
-    <div className="flex w-64 flex-wrap items-center justify-start gap-4 rounded bg-gray-secondary p-3 shadow-gray">
+    <div className="flex w-64 flex-wrap items-center justify-start gap-4 rounded bg-dark-1 p-3 shadow-gray">
       {emojis.map((emoji, index) => (
         <Image
           src={`https://cdn.csgold.bet/assets/img/app/sidebar/chat/emojis/${emoji.path}`}

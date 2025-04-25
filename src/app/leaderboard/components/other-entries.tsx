@@ -27,7 +27,7 @@ const LoadingWrapper = ({
   return (
     <div className="relative">
       {children}
-      <div className="absolute inset-0 bg-dark-secondary/5 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 bg-dark-2/5 backdrop-blur-[1px]" />
       <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
     </div>
   );
@@ -71,8 +71,8 @@ const LeaderboardEntryComponent = ({
 
   return (
     <LoadingWrapper loading={loading}>
-      <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-gray-secondary px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
-        <div className="text-left text-sm text-gray-extra-light lg:w-6">
+      <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-dark-1 px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
+        <div className="text-left text-sm text-light-5 lg:w-6">
           {formatedRank()}
         </div>
         <div className="flex max-w-36 shrink-0 items-center justify-start gap-2 lg:max-w-full lg:gap-6">

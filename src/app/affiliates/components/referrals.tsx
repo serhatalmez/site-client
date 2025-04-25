@@ -28,7 +28,7 @@ const Referrals = () => {
   }, [referralsData]);
 
   return (
-    <div className="flex h-auto w-full gap-4 border-gray-b bg-dark-main">
+    <div className="flex h-auto w-full gap-4 border-gray-b bg-dark-4">
       <DataTable
         data={data}
         columns={columns}

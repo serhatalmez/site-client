@@ -15,7 +15,7 @@ function AffiliateEarnings({ affiliate }: { affiliate: IAffiliate }) {
 
   return (
     <>
-      <div className="col-span-1 row-span-1 flex w-full items-center justify-between rounded border border-gray-secondary bg-dark-secondary p-4">
+      <div className="col-span-1 row-span-1 flex w-full items-center justify-between rounded border border-dark-1 bg-dark-2 p-4">
         <div className="text-xs text-light-3">TOTAL EARNINGS</div>
         <div className="flex items-center gap-1">
           <CoinIcon className="size-3 text-yellow-2" />

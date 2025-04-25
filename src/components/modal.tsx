@@ -69,7 +69,7 @@ const Modal = memo(
             >
               <Dialog.Panel
                 className={twMerge(
-                  "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-gray-main bg-gray-main md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
+                  "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-dark-4 bg-dark-4 md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
                   className,
                 )}
               >
@@ -78,7 +78,7 @@ const Modal = memo(
                     <div className="mb-4 flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         {titleIcon && (
-                          <span className=" [&>*]:text-gold-main">
+                          <span className=" [&>*]:text-yellow-2">
                             {titleIcon}
                           </span>
                         )}

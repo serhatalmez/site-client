@@ -20,8 +20,8 @@ const BlockedPage = () => {
   }
 
   return (
-    <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-dark-main/25 backdrop-blur-sm">
-      <div className="rounded-md border border-modal-b bg-gray-main p-6 text-center shadow-md">
+    <div className="fixed inset-0 z-[999999] flex items-center justify-center bg-dark-4/25 backdrop-blur-sm">
+      <div className="rounded-md border border-modal-b bg-dark-4 p-6 text-center shadow-md">
         <Image
           src="https://cdn.csgold.bet/assets/v2/logo.svg"
           alt="CSGOLD.bet"

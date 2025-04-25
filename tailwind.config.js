@@ -40,25 +40,15 @@ module.exports = {
           1: "#6B39FF",
           2: "#9C7BFF",
         },
-        secondary: {
-          dark: "#202430z",
-          light: "#4E5262",
-        },
-        "gold-main": "#FFC91A",
         "gold-light": "#FFD94A",
         "gold-light-1": "#F5BE39",
         "light-blue": "#51A8FF",
-        "dark-main": "#13141b",
-        "dark-secondary": "#181A22",
         "gray-light": "#1D1E25",
         "gray-light-1": "#1E222E",
-        "gray-extra-light": "#5A6071",
+        "light-5": "#5A6071",
         "white-dark": "#CED1D8",
         foreground: "#838593",
-        "dark-0a": "#0A0A0A",
-        "gray-main": "#111218",
-        "gray-secondary": "#202430",
-        "gray-secondary-100": "#30303E",
+        "dark-4": "#111218",
         "gray-dark": "#0F1015",
         "gray-dark-1": "#1B1D23",
         "gray-lighter": "#1C1D27",
@@ -74,8 +64,6 @@ module.exports = {
         "light-green": "#51FF8B",
         "info-toast": "#ffc919",
         "error-toast": "#ff2d30",
-        "secondary-100": "#B1B1B1",
-        "secondary-300": "#626262",
         "secondary-500": "#13151B",
         "secondary-b": "#171921",
         "modal-b": "#1D202A",
@@ -168,11 +156,11 @@ module.exports = {
         inner: "inset 0px 2px 5.9px 0px #00000080",
         "bet-inner": "inset 0px 5px 7.4px -2px #0000001A",
         gray: "0px 1.5px 0px 0px #272C3A inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
-        "gray-main":
+        "dark-4":
           "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         "gray-reverse":
           "0px -1.5px 0px 0px #272C3A inset, 0px -6px 9px -4px rgba(0, 0, 0, 0.1), 0px -2px 0px 0px #1B1E28",
-        "dark-secondary-box":
+        "dark-2-box":
           "0px 1.5px 0px 0px #1B1F28 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #1B1E28",
         gold: "0px 1.5px 0px 0px #FFDA63 inset, 0px 6px 9px -4px rgba(0, 0, 0, 0.1), 0px 2px 0px 0px #E4A50C",
         "gold-reverse":

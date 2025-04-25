@@ -26,13 +26,13 @@ interface CreateBattleGamemodeItemProps {
 }
 
 const BorderColorsForTitleType = {
-  Normal: "border-gold-main",
+  Normal: "border-yellow-2",
   Group: "border-[#71E42A]",
   Team: "border-[#FF4D4D]",
 };
 
 const IconColorsForTitleType = {
-  Normal: "text-gold-main",
+  Normal: "text-yellow-2",
   Group: "text-[#71E42A]",
   Team: "text-[#FF4D4D]",
 };
@@ -142,7 +142,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <InfoFilled className="size-5 text-gray-extra-light" />
+              <InfoFilled className="size-5 text-light-5" />
             </TooltipTrigger>
             <TooltipContent>{itemDescription}</TooltipContent>
           </Tooltip>
@@ -150,8 +150,8 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
       </div>
       <div
         className={twMerge(
-          "flex w-fit items-center gap-1 rounded-md bg-gray-secondary p-1 pb-1.5",
-          !shouldHighlight && "bg-dark-secondary border-none",
+          "flex w-fit items-center gap-1 rounded-md bg-dark-1 p-1 pb-1.5",
+          !shouldHighlight && "bg-dark-2 border-none",
         )}
       >
         {data.map((item) => {

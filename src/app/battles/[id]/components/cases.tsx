@@ -27,7 +27,7 @@ const Cases = ({
     <div
       className={cn(
         "relative flex h-full w-full gap-0.5 rounded-lg bg-dark-4 md:h-24",
-        !noBorder && "border border-gray-secondary",
+        !noBorder && "border border-dark-1",
       )}
     >
       {selector && <div className="selector" />}
@@ -83,21 +83,21 @@ const RoundsIndicator = ({
     <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2 font-medium">
       {battle.state === "PREPARING" && (
         <>
-          <Rounds className="size-3.5 text-gold-main" />
+          <Rounds className="size-3.5 text-yellow-2" />
           <span className="text-xs text-white">{casesTotal} Rounds</span>
         </>
       )}
 
       {battle.state === "FINISHED" && (
         <>
-          <Rounds className="size-3.5 text-gold-main" />
+          <Rounds className="size-3.5 text-yellow-2" />
           <span className="text-xs text-white">Finished</span>
         </>
       )}
 
       {battle.state === "PLAYING" && (
         <>
-          <Rounds className="size-3.5 text-gold-main" />
+          <Rounds className="size-3.5 text-yellow-2" />
           <span className="text-xs text-white">
             {currentRound + 1} / {casesTotal}
           </span>

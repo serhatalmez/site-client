@@ -116,7 +116,7 @@ const ChatTipModal = () => {
             <Label>Select User</Label>
 
             <div className="flex flex-row gap-3">
-              <div className="flex !max-h-10 flex-1 items-center justify-between rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+              <div className="flex !max-h-10 flex-1 items-center justify-between rounded bg-dark-2 p-3 shadow-dark-2-box">
                 {selectedUser ? (
                   <div className="flex items-center gap-3">
                     <Image
@@ -156,7 +156,7 @@ const ChatTipModal = () => {
 
           <div className="relative flex w-full flex-col px-6">
             {showResults && searchResults.length > 0 && (
-              <div className="absolute left-0 z-10 w-full rounded-md border border-gray-secondary bg-dark-secondary">
+              <div className="absolute left-0 z-10 w-full rounded-md border border-dark-1 bg-dark-2">
                 {searchResults.map((user) => (
                   <div
                     key={user.userId}
@@ -190,7 +190,7 @@ const ChatTipModal = () => {
             <Label>Tip Amount</Label>
 
             <div className="flex flex-row gap-3">
-              <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-secondary p-3 shadow-dark-secondary-box">
+              <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
                 <Coin className="size-6 text-yellow-2" />
                 <Input
                   value={amount}
@@ -218,7 +218,7 @@ const ChatTipModal = () => {
               checked={confirmed}
               onChange={setConfirmed}
               className={
-                "cursor-pointer- size-6 min-h-6 min-w-6 rounded bg-gray-secondary p-1 ring-1 ring-inset ring-white/15"
+                "cursor-pointer- size-6 min-h-6 min-w-6 rounded bg-dark-1 p-1 ring-1 ring-inset ring-white/15"
               }
             >
               {confirmed && <CheckIcon className="size-4 fill-black" />}

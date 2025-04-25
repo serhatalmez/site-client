@@ -25,7 +25,7 @@ const Steps = ({
           key={index}
           className={twMerge(
             `size-${size} rounded-full`,
-            currentStep === index + 1 ? "bg-yellow-2" : "bg-gray-secondary",
+            currentStep === index + 1 ? "bg-yellow-2" : "bg-dark-1",
           )}
         />
       ))}

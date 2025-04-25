@@ -90,7 +90,7 @@ const CreationCase = ({
             });
           }}
         >
-          <InfoFilled className="size-5 text-gray-extra-light" />
+          <InfoFilled className="size-5 text-light-5" />
         </div>
 
         <div className="relative flex size-full items-center justify-center">
@@ -134,8 +134,8 @@ const CreationCase = ({
           ) : (
             <div
               className={twMerge(
-                "flex bg-gray-secondary w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
-                lightBg && "border-dark-secondary bg-gray-main/40",
+                "flex bg-dark-1 w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
+                lightBg && "border-dark-2 bg-gray-main/40",
               )}
             >
               <Button

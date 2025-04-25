@@ -39,7 +39,7 @@ const DisplayUser = ({
   avatarRounded?: string;
   onClick?: () => void;
   extra?: React.ReactNode;
-  borderColor?: "gold-main" | "gray-800";
+  borderColor?: "yellow-2" | "gray-800";
   truncateAt?: number;
 }) => {
   if (!user) return null;

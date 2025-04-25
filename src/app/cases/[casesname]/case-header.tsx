@@ -11,7 +11,7 @@ const CaseHeader = () => {
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
 
   return (
-    <div className="flex size-full h-32 items-center justify-between rounded bg-dark-secondary p-4">
+    <div className="flex size-full h-32 items-center justify-between rounded bg-dark-2 p-4">
       <div className="left relative z-10 flex items-center gap-4">
         <Link href="/cases/" className="relative">
           <Button size={"sm-icon"} variant="secondary" className="relative">

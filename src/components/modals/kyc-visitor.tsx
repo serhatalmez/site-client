@@ -38,7 +38,7 @@ const Visitor = () => {
       <Checkbox
         checked={checked}
         onChange={onChange}
-        className={`group size-6 cursor-pointer rounded-md bg-gray-secondary p-1 ring-1 ring-inset ring-white/15`}
+        className={`group size-6 cursor-pointer rounded-md bg-dark-1 p-1 ring-1 ring-inset ring-white/15`}
       >
         {checked && <CheckIcon className="size-icon fill-black" />}
       </Checkbox>
@@ -51,7 +51,7 @@ const Visitor = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-secondary bg-dark-secondary p-2"
+        className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-dark-1 bg-dark-2 p-2"
         isOpen={isOpen}
         onClose={closeModal}
         disableXButton

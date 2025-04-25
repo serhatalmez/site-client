@@ -308,7 +308,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               </div>
             </div>
           ) : (
-            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-secondary">
+            <div className="flex h-40 w-full items-center justify-center rounded bg-dark-2">
               <div className="text-center text-foreground">
                 There are no previous battles to show. Start by creating a new
                 one.

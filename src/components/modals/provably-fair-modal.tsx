@@ -23,20 +23,20 @@ const ProvablyFairModal = () => {
     <Modal
       isOpen={isOpen}
       onClose={closeModal}
-      // titleIcon={<Info className="size-5 text-dark-main" />}
+      // titleIcon={<Info className="size-5 text-dark-4" />}
       title={`${data?.game || "Game"} Information`}
       className="!w-[400px]"
     >
       <div className="space-y-4">
         {/* Battle ID and Block ID */}
         <div className="grid grid-cols-1 gap-4">
-          <div className="rounded bg-dark-secondary p-4 text-foreground shadow-dark-secondary-box">
+          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
             <Label className="text-white">{data?.game || "Game"} ID</Label>
 
             <CopyableField text={data?.id || ""} label="coinflipId" />
           </div>
 
-          <div className="rounded bg-dark-secondary p-4 text-foreground shadow-dark-secondary-box">
+          <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
             <Label className="text-white">EOS Block ID</Label>
 
             <CopyableField
@@ -49,7 +49,7 @@ const ProvablyFairModal = () => {
         </div>
 
         {/* Seeds */}
-        <div className="rounded bg-dark-secondary p-4 text-foreground shadow-dark-secondary-box">
+        <div className="rounded bg-dark-2 p-4 text-foreground shadow-dark-2-box">
           <div className="space-y-3">
             <div className="group">
               <Label className="text-white">Server Seed</Label>
@@ -72,7 +72,7 @@ const ProvablyFairModal = () => {
 
         {/* Timestamp */}
         {data?.showCreationTime && (
-          <div className="rounded bg-dark-secondary p-4 shadow-dark-secondary-box">
+          <div className="rounded bg-dark-2 p-4 shadow-dark-2-box">
             <Label className="text-white">Created At</Label>
 
             <CopyableField

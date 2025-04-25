@@ -31,7 +31,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-4">
+    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-dark-1 bg-dark-2 p-4">
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center justify-center gap-3">
           <Image

@@ -249,7 +249,7 @@ export function AppSidebar() {
   return (
     <SidebarProvider>
       <Sidebar
-        className="overflow-hidden !border-gray-secondary !shadow-sidebarbox"
+        className="overflow-hidden !border-dark-1 !shadow-sidebarbox"
         collapsible="icon"
         open={open}
         mobileMode={isMobileMode}

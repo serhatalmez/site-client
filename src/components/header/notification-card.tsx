@@ -27,7 +27,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
 
   return (
     <div
-      className="relative mr-[6px] flex w-full items-center gap-3 rounded bg-gray-secondary p-3 text-white shadow-gray"
+      className="relative mr-[6px] flex w-full items-center gap-3 rounded bg-dark-1 p-3 text-white shadow-gray"
       style={{ direction: "ltr" }}
     >
       <div className="bg-gray-21 flex size-full min-h-14 w-14 items-center justify-center rounded-l-md">

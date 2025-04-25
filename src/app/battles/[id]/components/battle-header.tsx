@@ -215,12 +215,12 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
           )}
           {battle.isGoldenSpin && (
             <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
-              <Logo className="size-4 text-gold-main" />
+              <Logo className="size-4 text-yellow-2" />
             </div>
           )}
           {battle.isFastSpin && (
             <div className="flex size-8 items-center justify-center rounded-full bg-yellow-4 p-2">
-              <Bolt className="fill-gold-main text-gold-main" />
+              <Bolt className="fill-yellow-2 text-yellow-2" />
             </div>
           )}
           {battle.isCrazy && (
@@ -230,7 +230,7 @@ export const BattleHeader: React.FC<BattleHeaderProps> = ({
             </div>
           )}
           {battle.mode === EBattleMode.TERMINAL && (
-            <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-gold-main">
+            <div className="flex h-8 items-center justify-center gap-1 rounded-full bg-yellow-4 px-3 py-2 text-yellow-2">
               <Warning className="size-4" />
               Terminal
             </div>

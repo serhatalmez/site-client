@@ -30,7 +30,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
         `relative mt-10 md:mt-20 w-full rounded p-px bg-gradient-to-r ${rankToGradient(selectedRank)} via-transparent via-20% `,
       )}
     >
-      <div className="relative w-full rounded border border-gray-secondary bg-gray-secondary">
+      <div className="relative w-full rounded border border-dark-1 bg-dark-1">
         <div className="absolute inset-0 overflow-hidden rounded">
           <div
             className={cn(
@@ -79,7 +79,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                 The higher your VIP Rank is, the better your VIP Case Rewards
                 get, which you can open every 1 hour.
                 <br />
-                <span className="inline-flex items-center rounded bg-dark-main p-2 text-xs text-foreground shadow-dark-secondary-box">
+                <span className="inline-flex items-center rounded bg-dark-4 p-2 text-xs text-foreground shadow-dark-2-box">
                   <Key className="mr-1 size-4 text-gold-light" />
                   {keys} remaining
                 </span>

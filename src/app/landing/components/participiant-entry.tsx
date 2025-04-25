@@ -38,7 +38,7 @@ const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
   return (
     <div
       key={index}
-      className="mb-4 flex w-full items-center justify-between gap-6 overflow-hidden rounded-md bg-gray-secondary p-4 font-medium text-white shadow-lb-entries max-md:gap-0"
+      className="mb-4 flex w-full items-center justify-between gap-6 overflow-hidden rounded-md bg-dark-1 p-4 font-medium text-white shadow-lb-entries max-md:gap-0"
     >
       <div className="w-1/4 max-md:w-[10px]">
         <div className="text-foreground">{numSuffix(index + 1)}</div>

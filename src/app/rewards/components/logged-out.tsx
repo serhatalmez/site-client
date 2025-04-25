@@ -98,7 +98,7 @@ const RankCard = ({ rank }: RankCardProps) => {
         <div className="flex w-full flex-col gap-4">
           <div className="mb-1 flex items-center gap-1.5">
             {/* TODO: Add Icons.TierLocked after Affiliates Push  */}
-            <div className="font-semibold text-gray-extra-light">
+            <div className="font-semibold text-light-5">
               {rank.xpAmount >= 1000000
                 ? `${(rank.xpAmount / 1000000).toFixed(1)}M XP to unlock`
                 : rank.xpAmount >= 1000
@@ -108,8 +108,8 @@ const RankCard = ({ rank }: RankCardProps) => {
           </div>
           {rank.topics.map((topic, index) => (
             <div key={index} className="flex items-center gap-1.5">
-              <Checkbox className="size-3 text-gray-extra-light" />
-              <span className="text-sm text-gray-extra-light">{topic}</span>
+              <Checkbox className="size-3 text-light-5" />
+              <span className="text-sm text-light-5">{topic}</span>
             </div>
           ))}
         </div>

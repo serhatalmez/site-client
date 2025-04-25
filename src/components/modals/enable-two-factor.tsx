@@ -92,7 +92,7 @@ const EnableTwoFactor = () => {
           <div className="h-px w-full rounded-sm bg-foreground/50 opacity-35" />
         </div>
         <div className="flex w-full items-center justify-between gap-2">
-          <div className="flex h-8 w-2/3 items-center justify-center rounded border border-gold-main bg-gray-main bg-qr-secret shadow-bet-inner">
+          <div className="flex h-8 w-2/3 items-center justify-center rounded border border-yellow-2 bg-gray-main bg-qr-secret shadow-bet-inner">
             <span className="select-text text-[10px]">
               {data?.secret || "Loading..."}
             </span>

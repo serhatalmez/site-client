@@ -62,7 +62,7 @@ const BetInput = ({
   return (
     <div
       className={twMerge(
-        "flex justify-between rounded-md p-2 bg-gray-main !shadow-bet-inner border border-gray-b",
+        "flex justify-between rounded-md p-2 bg-dark-4 !shadow-bet-inner border border-gray-b",
         className && className,
       )}
     >

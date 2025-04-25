@@ -16,7 +16,7 @@ const SiteLoader = () => {
     <div
       className={twMerge(
         isSiteLoading ? "opacity-100" : "opacity-0 pointer-events-none",
-        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-gray-main transition-all",
+        "fixed z-[99999999] flex h-screen w-screen items-center justify-center bg-dark-4 transition-all",
       )}
     >
       <SpriteSheetAnimation

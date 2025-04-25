@@ -64,7 +64,7 @@ const EventTimer = ({ endDate }: { endDate: string }) => {
       }).map(([label, value]) => (
         <div
           key={label}
-          className="flex w-20 flex-col items-center justify-center rounded-lg border border-gray-secondary bg-dark-secondary p-3"
+          className="flex w-20 flex-col items-center justify-center rounded-lg border border-dark-1 bg-dark-2 p-3"
         >
           <span className="text-2xl font-semibold text-white">{value}</span>
           <span className="text-gray-t text-sm">{label}</span>
@@ -86,7 +86,7 @@ const CustomAccordionTrigger = React.forwardRef<
 >(({ children, _className, ...props }, ref) => (
   <AccordionTrigger
     ref={ref}
-    className="group flex w-full items-center justify-between rounded-lg bg-dark-secondary p-4 text-left hover:bg-gray-b"
+    className="group flex w-full items-center justify-between rounded-lg bg-dark-2 p-4 text-left hover:bg-gray-b"
     {...props}
   >
     <span className="text-white">{children as React.ReactNode}</span>
@@ -105,7 +105,7 @@ const Event = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] bg-dark-main text-white"
+        className="!max-h-[80vh] !w-[400px] !max-w-[400px] overflow-y-auto rounded-2xl border border-[#111111] bg-dark-4 text-white"
         isOpen={isOpen}
         onClose={closeModal}
         showHeader={true}
@@ -125,7 +125,7 @@ const Event = () => {
         <div className="flex flex-col space-y-4 p-4">
           {/* Hero section */}
 
-          <div className="relative overflow-hidden rounded-lg border border-gray-secondary bg-dark-secondary">
+          <div className="relative overflow-hidden rounded-lg border border-dark-1 bg-dark-2">
             <div className="absolute right-0 top-0">
               <Coin className="size-40 opacity-20" />
               <Coin className="absolute right-2 top-1/2 size-12 -translate-y-1/2 opacity-80" />

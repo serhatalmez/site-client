@@ -58,7 +58,7 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
 
   if (variant === "boxed") {
     return (
-      <div className="relative flex h-12 items-center justify-center gap-8 rounded bg-gray-secondary p-2 px-4 shadow-top-three">
+      <div className="relative flex h-12 items-center justify-center gap-8 rounded bg-dark-1 p-2 px-4 shadow-top-three">
         {/* Days */}
         <div className="z-10 flex h-full w-1/4 flex-col items-center gap-0.5">
           <span
@@ -107,8 +107,8 @@ const LeaderboardTimer: React.FC<LeaderboardTimerProps> = ({
   }
 
   return (
-    <div className="flex h-full flex-row items-center gap-2 rounded  bg-gray-secondary  px-4 py-2.5 shadow-gray max-md:w-full">
-      <span className="flex items-center gap-1 text-xs font-semibold uppercase text-gray-extra-light">
+    <div className="flex h-full flex-row items-center gap-2 rounded  bg-dark-1  px-4 py-2.5 shadow-gray max-md:w-full">
+      <span className="flex items-center gap-1 text-xs font-semibold uppercase text-light-5">
         <Clock className="size-4" />
         {duration}
       </span>

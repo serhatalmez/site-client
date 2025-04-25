@@ -153,8 +153,8 @@ const RedeemAffiliate = () => {
             />
           </div>
 
-          <div className="relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded bg-gray-secondary px-3 py-[6px] text-sm shadow-[0px_2px_0px_0px_#111218]">
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-gold-main opacity-50 blur-[54px]"></div>
+          <div className="relative flex flex-col items-center justify-center gap-1 overflow-hidden rounded bg-dark-1 px-3 py-[6px] text-sm shadow-[0px_2px_0px_0px_#111218]">
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-yellow-2 opacity-50 blur-[54px]"></div>
             <p>
               Redeem an <span className="text-yellow-2">affiliate code</span> to
               support your favorite creator!

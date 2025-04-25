@@ -100,7 +100,7 @@ export default function DataTable({
           </Button>
         </div>
       )}
-      <div className="flex size-full flex-col justify-between rounded-md border border-gray-secondary bg-dark-secondary">
+      <div className="flex size-full flex-col justify-between rounded-md border border-dark-1 bg-dark-2">
         <Table>
           <TableHeader>
             <TableRow>

@@ -19,10 +19,10 @@ const RankLevels: React.FC<RankLevelsProps> = ({
           <div
             key={level}
             onClick={() => onRankSelect(level)}
-            className={`relative flex h-10 w-28 cursor-pointer flex-col items-center justify-center rounded bg-gray-secondary p-2 backdrop-blur-sm transition-all duration-200 ease-in-out hover:-translate-y-1 hover:scale-105 ${
+            className={`relative flex h-10 w-28 cursor-pointer flex-col items-center justify-center rounded bg-dark-1 p-2 backdrop-blur-sm transition-all duration-200 ease-in-out hover:-translate-y-1 hover:scale-105 ${
               level === selectedRank.toLowerCase()
-                ? " bg-gray-secondary "
-                : "bg-gray-secondary/20"
+                ? " bg-dark-1 "
+                : "bg-dark-1/20"
             }`}
           >
             <Image
@@ -36,7 +36,7 @@ const RankLevels: React.FC<RankLevelsProps> = ({
             />
             {level === selectedRank.toLowerCase() && (
               <>
-                <div className="bg-gradient-radial absolute -top-2 left-0 h-4 w-full from-gold-main/30 to-transparent blur-lg" />
+                <div className="bg-gradient-radial absolute -top-2 left-0 h-4 w-full from-yellow-2/30 to-transparent blur-lg" />
                 <div className="bg-gradient-radial absolute -bottom-2 left-8 h-4 w-11 from-white/30 to-transparent blur-lg" />
               </>
             )}

@@ -64,7 +64,7 @@ const BattleUser = memo(
             />
           </div>
         ) : (
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-gray-secondary bg-dark-4">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dark-1 bg-dark-4">
             <span className="text-base font-semibold text-light-4">?</span>
           </div>
         )}
@@ -133,7 +133,7 @@ const BattleUsers = memo(
           <div className="flex items-center gap-1 md:gap-2">
             {battle.isFastSpin && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Bolt className="fill-gold-main text-gold-main" />
+                <Bolt className="fill-yellow-2 text-yellow-2" />
               </div>
             )}
             {battle.isPrivate && (
@@ -148,7 +148,7 @@ const BattleUsers = memo(
             )}
             {battle.mode === EBattleMode.TERMINAL && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Warning className="size-3.5 text-gold-main" />
+                <Warning className="size-3.5 text-yellow-2" />
               </div>
             )}
             {battle.mode === EBattleMode.JACKPOT && (
@@ -158,7 +158,7 @@ const BattleUsers = memo(
             )}
             {battle.isGoldenSpin && (
               <div className="flex items-center justify-center rounded-full bg-yellow-4 p-2">
-                <Logo className="size-3.5 text-gold-main" />
+                <Logo className="size-3.5 text-yellow-2" />
               </div>
             )}
           </div>

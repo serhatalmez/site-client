@@ -23,7 +23,7 @@ function FAQClient() {
           <div
             key={index}
             className={twMerge(
-              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded shadow-dark-secondary-box bg-dark-secondary px-6 py-4",
+              "flex w-full cursor-pointer flex-col gap-4 overflow-hidden rounded shadow-dark-2-box bg-dark-2 px-6 py-4",
               "transition-all duration-200 ease-in-out",
               selectedQuestion === questions[index] ? "h-auto" : "h-14",
             )}

@@ -22,26 +22,18 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
   return (
     <div
       ref={containerRef}
-      className="hide-scrollbar relative flex size-full h-screen flex-col overflow-x-hidden"
+      className="hide-scrollbar relative flex size-full flex-col overflow-x-hidden"
     >
-      <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-gray-secondary bg-dark-main">
+      <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-dark-1 bg-dark-4">
         <Header />
       </div>
-      {/* <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        exit={{ opacity: 0 }}
-        key={pathname}
-      > */}
-      <div className="app-h hide-scrollbar relative flex flex-col items-center overflow-y-auto py-4 transition-all lg:py-8">
-        {children}
-      </div>
-      <div className="shrink-0">
-        <div className="bottom-0 z-[99] flex w-full justify-center border-t border-gray-secondary bg-dark-main">
-          <Footer />
+      <div className="w-full">
+        <div className="hide-scrollbar flex min-h-[calc(100vh-60px)] w-full justify-center py-4 lg:py-8">
+          {children}
         </div>
       </div>
+
+      <Footer />
     </div>
   );
 };

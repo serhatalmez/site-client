@@ -24,7 +24,7 @@ function MobileBetListItem({
 }) {
   return (
     <div
-      className="mt-4 w-full rounded-[4px] border border-gray-secondary bg-dark-secondary p-3"
+      className="mt-4 w-full rounded-[4px] border border-dark-1 bg-dark-2 p-3"
       key={`bets-container-${color}`}
     >
       <div

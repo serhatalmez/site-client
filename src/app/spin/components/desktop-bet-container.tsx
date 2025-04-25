@@ -24,7 +24,7 @@ function DesktopBetListItem({
 }) {
   return (
     <div
-      className="mt-4 w-full rounded-md border border-gray-secondary bg-gray-main p-3"
+      className="mt-4 w-full rounded-md border border-dark-1 bg-gray-main p-3"
       key={`bets-container-${color}`}
     >
       <div

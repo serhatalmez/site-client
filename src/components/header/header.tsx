@@ -155,7 +155,7 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 items-center gap-2 rounded border border-gray-secondary bg-dark-secondary px-4 py-3">
+              <div className="flex h-10 items-center gap-2 rounded border border-dark-1 bg-dark-2 px-4 py-3">
                 <Coin className="!size-4" />
                 <span className="text-sm font-bold text-white">
                   {commafy(me?.wallet?.balance)}

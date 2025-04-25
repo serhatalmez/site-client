@@ -18,7 +18,7 @@ const Cart = () => {
   } = useSkinsbackContext();
 
   return (
-    <div className="sticky top-5 m-5 flex h-[90vh] w-[400px] flex-col items-center rounded-[10px] bg-dark-secondary">
+    <div className="sticky top-5 m-5 flex h-[90vh] w-[400px] flex-col items-center rounded-[10px] bg-dark-2">
       <div className="relative flex w-full items-center justify-between p-[10px]">
         <div className="flex items-center justify-between text-white/50">
           <FaCartArrowDown />

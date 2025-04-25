@@ -46,7 +46,7 @@ const TableCell = ({
 }) => (
   <div
     className={twMerge(
-      "flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-[#858A99]",
+      "flex h-14 w-32 min-w-32 max-w-32 flex-col items-center justify-center rounded-md border border-gray-b bg-dark-1 text-[#858A99]",
       "text-xs md:text-xs lg:text-sm",
       className,
     )}
@@ -65,7 +65,7 @@ const RankCell = ({
 }) => (
   <div
     className={twMerge(
-      "flex h-14 w-36 min-w-36 max-w-36 items-center justify-center rounded-md border border-gray-b bg-gray-secondary text-[#858A99]",
+      "flex h-14 w-36 min-w-36 max-w-36 items-center justify-center rounded-md border border-gray-b bg-dark-1 text-[#858A99]",
       "text-xs md:text-xs lg:text-sm",
       className,
     )}
@@ -135,7 +135,7 @@ const XPBreakdown = () => {
 
   return (
     <Modal
-      className="flex !max-w-fit flex-col items-center justify-center overflow-hidden rounded-xl border border-gray-secondary bg-dark-secondary"
+      className="flex !max-w-fit flex-col items-center justify-center overflow-hidden rounded-xl border border-dark-1 bg-dark-2"
       isOpen={isOpen}
       onClose={closeModal}
       showHeader={false}
@@ -151,10 +151,10 @@ const XPBreakdown = () => {
               value={currentPage.toString()}
               onValueChange={(value) => setCurrentPage(Number(value))}
             >
-              <SelectTrigger className="h-full w-32 bg-gray-secondary !text-foreground shadow-gray max-md:hidden">
+              <SelectTrigger className="h-full w-32 bg-dark-1 !text-foreground shadow-gray max-md:hidden">
                 <SelectValue>{getPageTitle(currentPage)}</SelectValue>
               </SelectTrigger>
-              <SelectContent className="bg-gray-secondary shadow-gray">
+              <SelectContent className="bg-dark-1 shadow-gray">
                 {Array.from({ length: totalPages }, (_, i) => i).map((page) => (
                   <SelectItem key={page} value={page.toString()}>
                     {getPageTitle(page)}

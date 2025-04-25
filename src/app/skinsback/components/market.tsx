@@ -142,7 +142,7 @@ const Market = () => {
       {isTablet && (
         <div className="block">
           <div
-            className="fixed bottom-[10vh] right-0 z-[99999] flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-main p-[10px] text-white"
+            className="fixed bottom-[10vh] right-0 z-[99999] flex max-h-[44px] max-w-[40px] items-center justify-center rounded-l-lg bg-dark-4 p-[10px] text-white"
             onClick={mobileCartModal.openModal}
           >
             <FaCartArrowDown size={20} color="#9999BB" />

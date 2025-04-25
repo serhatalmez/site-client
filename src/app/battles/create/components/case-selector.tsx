@@ -153,7 +153,7 @@ const CaseSelector = () => {
         }
         closeModal();
       }}
-      className="max-h-[720px] max-w-[1000px] border-[#313643] bg-gray-secondary"
+      className="max-h-[720px] max-w-[1000px] border-[#313643] bg-dark-1"
       title="Select cases"
       titleIcon={<PlusFilled className="size-5" />}
     >
@@ -234,7 +234,7 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full rounded bg-dark-secondary p-2">
+        <div className="w-full rounded bg-dark-2 p-2">
           <div className="grid max-h-[420px] w-full grid-cols-battle-cases justify-center gap-2 overflow-hidden overflow-y-scroll max-md:max-h-96 max-md:grid-cols-2 max-md:gap-2">
             {filteredCases.map((battleCase) => (
               <CreationCase key={battleCase.id} content={battleCase} />

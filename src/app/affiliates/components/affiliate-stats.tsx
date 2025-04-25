@@ -7,7 +7,7 @@ import WageredIcon from "@/icons/wagered.svg";
 function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
   return (
     <>
-      <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-gray-secondary bg-dark-secondary p-4 px-6">
+      <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-dark-1 bg-dark-2 p-4 px-6">
         <div className="flex items-center justify-center">
           <LinkIcon className="size-6 text-yellow-2" />
         </div>
@@ -16,7 +16,7 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           <div className="font-semibold text-white">{affiliate.usersCount}</div>
         </div>
       </div>
-      <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-gray-secondary bg-dark-secondary p-4 px-6">
+      <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-dark-1 bg-dark-2 p-4 px-6">
         <div className="flex items-center justify-center">
           <WageredIcon className="size-6 text-yellow-2" />
         </div>
@@ -30,7 +30,7 @@ function AffiliateStats({ affiliate }: { affiliate: IAffiliate }) {
           </div>
         </div>
       </div>
-      <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-gray-secondary bg-dark-secondary p-4 px-6">
+      <div className="col-span-1 row-span-1 flex w-full gap-6 rounded border border-dark-1 bg-dark-2 p-4 px-6">
         <div className="flex items-center justify-center">
           <DepositIcon className="size-6 text-yellow-2" />
         </div>

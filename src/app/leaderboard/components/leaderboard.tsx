@@ -179,7 +179,7 @@ const Tickets = () => {
             isOpen={showTicketInfo}
             onClose={() => setShowTicketInfo(false)}
             title="Ticket Info"
-            className="border border-gray-secondary bg-dark-secondary"
+            className="border border-dark-1 bg-dark-2"
           >
             <div className="space-y-4 p-4">
               {ticketInfo ? (

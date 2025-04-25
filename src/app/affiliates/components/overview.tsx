@@ -41,7 +41,7 @@ const Overview = ({ me, affiliate }: { me: IUser; affiliate: IAffiliate }) => {
   return (
     <div className="main-padding flex w-full flex-col gap-3">
       <div className="relative flex w-full flex-wrap gap-2 overflow-hidden ">
-        <div className="relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-secondary p-1 pb-1.5">
+        <div className="relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-2 p-1 pb-1.5">
           {tabs.map((tab, index) => (
             <Button
               key={tab.name}

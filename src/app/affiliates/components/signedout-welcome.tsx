@@ -9,7 +9,7 @@ import GetStarted from "@/icons/get_started.svg";
 import ShareCode from "@/icons/share_code.svg";
 import User from "@/icons/user.svg";
 
-import { TierCard } from "./tier-card";
+import TierCard from "./tier-card";
 
 function SignedoutWelcome() {
   return (
@@ -72,7 +72,7 @@ function SignedoutWelcome() {
             <div className="text-lg font-bold text-white">Getting Started</div>
           </div>
           <div className="flex h-fit items-center gap-4 max-md:grid max-md:grid-cols-2 max-sm:grid-cols-1">
-            <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
+            <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
                   <User className="text-yellow-2" />
@@ -87,7 +87,7 @@ function SignedoutWelcome() {
                 to start your journey.
               </div>
             </div>
-            <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
+            <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
                   <ShareCode className="text-yellow-2" />
@@ -102,7 +102,7 @@ function SignedoutWelcome() {
                 to start your journey.
               </div>
             </div>
-            <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-gray-secondary p-6 md:w-1/3">
+            <div className="flex size-full flex-col items-start gap-4 rounded border border-[#323849] bg-dark-1 p-6 md:w-1/3">
               <div className="flex items-center gap-4">
                 <div className="flex size-8 items-center justify-center rounded-full bg-affiliates-icon shadow-affiliate-icon">
                   <EarnCashout className="text-yellow-2" />

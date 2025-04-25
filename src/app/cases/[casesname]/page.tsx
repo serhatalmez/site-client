@@ -157,7 +157,7 @@ const CasePage = () => {
                   handleOpenDemoCase={handleOpenDemoCase}
                 />
               )}
-              <div className="relative z-10 flex w-full gap-2 rounded border-gray-secondary bg-dark-secondary">
+              <div className="relative z-10 flex w-full gap-2 rounded border-dark-1 bg-dark-2">
                 {caseAmount > 1 ? (
                   <div
                     className={cn(

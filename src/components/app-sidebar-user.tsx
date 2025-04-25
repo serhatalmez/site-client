@@ -46,7 +46,7 @@ const AppSidebarUser = () => {
                 useRank
               />
             </div>
-            <div className="mb-0.5 mt-2 h-2 w-full rounded-full bg-gray-secondary">
+            <div className="mb-0.5 mt-2 h-2 w-full rounded-full bg-dark-1">
               <div
                 className="h-full rounded-full bg-yellow-2"
                 style={{ width: `${me.levelProgress}%` }}

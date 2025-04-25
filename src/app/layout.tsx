@@ -112,7 +112,7 @@ export default function RootLayout({
 
         <SkinsbackContextProvider>
           <body
-            className={`${satoshi.className} size-full  overflow-hidden bg-dark-main`}
+            className={`${satoshi.className} size-full  overflow-hidden bg-dark-4`}
             data-mode="dark"
           >
             <BlockedPage />

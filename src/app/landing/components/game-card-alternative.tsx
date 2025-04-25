@@ -22,11 +22,11 @@ const GameCardAlternative = ({ game }: GameCardProps) => {
     <Link
       href={game.link}
       className={twMerge(
-        "relative flex flex-col size-full bg-gray-secondary rounded overflow-hidden cursor-pointer border border-[#202430] items-center justify-center",
+        "relative flex flex-col size-full bg-dark-1 rounded overflow-hidden cursor-pointer border border-[#202430] items-center justify-center",
       )}
     >
       <div className="relative h-40 w-full md:h-48">{game.card}</div>
-      <div className="flex h-[72px] w-full items-center justify-between bg-gray-secondary p-6">
+      <div className="flex h-[72px] w-full items-center justify-between bg-dark-1 p-6">
         <div className="flex items-center gap-3">
           <game.icon
             className="size-6"

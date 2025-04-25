@@ -50,7 +50,7 @@ const KYCInfo = () => {
   return (
     <div className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2">
       <Modal
-        className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-gray-secondary bg-dark-secondary p-2"
+        className="!min-h-0 !w-[440px] overflow-hidden rounded-lg border border-dark-1 bg-dark-2 p-2"
         isOpen={isOpen}
         onClose={closeModal}
         title={
@@ -75,7 +75,7 @@ const KYCInfo = () => {
             </div>
             <div className="flex gap-2">
               {/* First Name Input */}
-              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
+              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-dark-1 p-3">
                 <Input
                   name="firstName"
                   value={formData.firstName}
@@ -87,7 +87,7 @@ const KYCInfo = () => {
               </div>
 
               {/* Last Name Input */}
-              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
+              <div className="flex h-9 flex-1 items-center rounded-md border border-gray-b bg-dark-1 p-3">
                 <Input
                   name="lastName"
                   value={formData.lastName}
@@ -100,7 +100,7 @@ const KYCInfo = () => {
             </div>
 
             {/* Email Input */}
-            <div className="flex h-9 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
+            <div className="flex h-9 items-center rounded-md border border-gray-b bg-dark-1 p-3">
               <Input
                 name="email"
                 type="email"
@@ -115,7 +115,7 @@ const KYCInfo = () => {
             </div>
 
             {/* Date of Birth Input */}
-            <div className="flex h-9 items-center rounded-md border border-gray-b bg-gray-secondary p-3">
+            <div className="flex h-9 items-center rounded-md border border-gray-b bg-dark-1 p-3">
               <Input
                 name="dob"
                 type="date"

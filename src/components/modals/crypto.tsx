@@ -177,7 +177,7 @@ const Crypto = () => {
     >
       <div className="flex size-full flex-col gap-6 pb-1">
         {filteredMethods.length > 1 && (
-          <div className="flex w-fit rounded-full bg-dark-secondary">
+          <div className="flex w-fit rounded-full bg-dark-2">
             {filteredMethods.map((method) => (
               <div
                 key={method.network}
@@ -384,7 +384,7 @@ const Crypto = () => {
           </div>
         )}
 
-        <div className="flex w-full flex-col rounded bg-dark-secondary px-4 py-3 shadow-dark-secondary-box">
+        <div className="flex w-full flex-col rounded bg-dark-2 px-4 py-3 shadow-dark-2-box">
           <div className="flex items-center gap-1.5">
             <Warning className="size-4" />
 

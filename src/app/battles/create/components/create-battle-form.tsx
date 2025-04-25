@@ -89,7 +89,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-gray-extra-light" />
+                    <InfoFilled className="size-5 text-light-5" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>
@@ -111,7 +111,7 @@ export function CreateBattleForm() {
               <TooltipProvider delayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger>
-                    <InfoFilled className="size-5 text-gray-extra-light" />
+                    <InfoFilled className="size-5 text-light-5" />
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>Toggle to speed up the battle.</p>
@@ -146,7 +146,7 @@ export function CreateBattleForm() {
         <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
           <div
             className={twMerge(
-              "flex w-full transition-colors duration-200 ease-out  h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full transition-colors duration-200 ease-out  h-full cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 p-6",
               isPrivate && "bg-[#29181D] border-[#5D292B]",
               !isPrivate && "hover:bg-[#202430] hover:border-[#202430]",
             )}
@@ -175,7 +175,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full h-full relative cursor-pointer transition-colors duration-200 ease-out gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full h-full relative cursor-pointer transition-colors duration-200 ease-out gap-6 rounded border border-dark-1 bg-dark-2 p-6",
               isCrazy && "bg-[#232034] border-[#473C68]",
               !isCrazy && "hover:bg-[#202430] hover:border-[#202430]",
               selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
@@ -217,7 +217,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "transition-colors duration-200 ease-out flex w-full relative h-full cursor-pointer gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "transition-colors duration-200 ease-out flex w-full relative h-full cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 p-6",
               selectedMode === EBattleMode.TERMINAL
                 ? "bg-[#292418] border-[#614A11]"
                 : "hover:bg-[#202430] hover:border-[#202430]",
@@ -268,7 +268,7 @@ export function CreateBattleForm() {
 
           <div
             className={twMerge(
-              "flex w-full relative h-full cursor-pointer transition-colors duration-200 ease-out  gap-6 rounded border border-gray-secondary bg-dark-secondary p-6",
+              "flex w-full relative h-full cursor-pointer transition-colors duration-200 ease-out  gap-6 rounded border border-dark-1 bg-dark-2 p-6",
               selectedMode === EBattleMode.JACKPOT
                 ? "bg-[#1E302B] border-[#21482C]"
                 : "hover:bg-[#202430] hover:border-[#202430]",

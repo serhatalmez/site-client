@@ -22,7 +22,7 @@ const LoadingWrapper = ({
   return (
     <div className="relative">
       {children}
-      <div className="absolute inset-0 bg-dark-secondary/5 backdrop-blur-[1px]" />
+      <div className="absolute inset-0 bg-dark-2/5 backdrop-blur-[1px]" />
       <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
     </div>
   );
@@ -123,7 +123,7 @@ const TopThreeNormal = () => {
                       </div>
                     </div>
                     <div className="text-center">
-                      <div className="mb- flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-top-three">
+                      <div className="mb- flex h-6 min-w-[128px] items-center justify-center rounded-lg border border-gray-b bg-dark-1 p-2.5 shadow-top-three">
                         <div className="flex items-center gap-1.5">
                           <span className="text-xs leading-tight text-white/50">
                             Points
@@ -274,7 +274,7 @@ const TopThreeRaffle = () => {
                       <div className="mb-2 truncate text-xs text-white">
                         {entry.user.displayName}
                       </div>
-                      <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-gray-secondary p-2.5 shadow-sm">
+                      <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-dark-1 p-2.5 shadow-sm">
                         <div className="flex items-center gap-1.5">
                           <span className="flex items-center gap-1 text-xs leading-tight text-white/50">
                             Snowballs

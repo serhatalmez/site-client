@@ -16,7 +16,7 @@ interface IChatRainTipProps {
 const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
   return (
     <div className="my-1 flex w-full flex-col items-center rounded-md py-2">
-      <div className="flex h-10 w-full justify-between border border-secondary-b bg-secondary-500 px-4 py-2 shadow-neutral">
+      <div className="bg-dark-main flex h-10 w-full justify-between border border-secondary-b px-4 py-2 shadow-neutral">
         <div className="flex">
           <Image
             src={
@@ -33,7 +33,7 @@ const ChatRainTipMessage = ({ user, prize }: IChatRainTipProps) => {
         </div>
         <div className="flex items-center gap-1.5">
           <Announcement className="text-sm text-yellow-2" />
-          <span className="text-sm text-secondary-300">Announcement</span>
+          <span className="text-sm text-white">Announcement</span>
         </div>
       </div>
       <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-gray-main p-4 text-sm text-white shadow-neutral">

@@ -365,7 +365,7 @@ const Cashier = () => {
             </div>
           )}
           {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
-            <div className="mb-0.5 flex flex-col rounded bg-dark-secondary p-6 shadow-dark-secondary-box">
+            <div className="mb-0.5 flex flex-col rounded bg-dark-2 p-6 shadow-dark-2-box">
               <div className="text-lg font-semibold">Play Required</div>
               <div className="text-foreground">
                 <span className="text-sm">
@@ -387,7 +387,7 @@ const Cashier = () => {
                       <span>{commafy(wagerToWithdraw)}</span>
                     </div>
                   </div>
-                  <div className="h-2 w-full rounded bg-gray-secondary">
+                  <div className="h-2 w-full rounded bg-dark-1">
                     <div
                       className="h-full rounded-md bg-primary"
                       style={{ width: `${wagerProgress}%` }}

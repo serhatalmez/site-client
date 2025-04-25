@@ -91,7 +91,7 @@ const SSOModal: React.FC = () => {
           </div>
           <div
             onClick={toggleMode}
-            className="mt-2 w-full cursor-pointer text-center text-gray-extra-light"
+            className="mt-2 w-full cursor-pointer text-center text-light-5"
           >
             {isLogin ? "Don't have an account?" : "Already have an account?"}
             <span className="text-white">

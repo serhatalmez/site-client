@@ -52,7 +52,7 @@ const Avatar: React.FC<AvatarProps> = ({
             />
           ) : (
             <div className="flex flex-col items-center justify-center md:flex-row">
-              <div className="flex size-8 shrink-0 items-center justify-center rounded border border-gray-secondary bg-dark-4">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded border border-dark-1 bg-dark-4">
                 <span className="text-base font-semibold text-light-4">?</span>
               </div>
               <div

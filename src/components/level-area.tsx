@@ -9,18 +9,17 @@ const levelAreaVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-gray-b bg-gray-secondary text-white",
+        default: "border border-gray-b bg-dark-1 text-white",
         gladiator: "border border-[#554530] bg-[#3a3021] text-[#EFBB6F]",
         archer: "border border-[#562F1F] bg-[#371e13] text-[#B0532E]",
         centurion: "border border-[#384521] bg-[#1a2110] text-[#ABCC79]",
         senator: "border border-[#1B2950] bg-[#141d39] text-[#1C4BCE]",
         amethyst: "border border-[#501811] bg-[#2f0e0a] text-[#D33F44]",
         emperor: "border border-[#5B585B] bg-[#363536] text-[#BBBBBB]",
-        moderator: "border border-gray-b bg-gray-secondary text-[#00B2FF]",
-        administrator:
-          "border border-gray-b bg-gray-secondary text-gold-light-1",
-        owner: "border border-gray-b bg-gray-secondary text-gold-light-1",
-        bot: "border border-gray-b bg-gray-secondary text-gold-light-1",
+        moderator: "border border-gray-b bg-dark-1 text-[#00B2FF]",
+        administrator: "border border-gray-b bg-dark-1 text-gold-light-1",
+        owner: "border border-gray-b bg-dark-1 text-gold-light-1",
+        bot: "border border-gray-b bg-dark-1 text-gold-light-1",
       },
       size: {
         default: "gap-1.5 px-2 py-0.5 text-sm ",

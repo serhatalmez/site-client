@@ -24,7 +24,7 @@ const CaseDetail = ({
   isSpinning,
 }: CaseDetailProps) => {
   return (
-    <div className="flex size-full flex-col items-center justify-center gap-4 rounded bg-dark-secondary p-4 capitalize md:w-72">
+    <div className="flex size-full flex-col items-center justify-center gap-4 rounded bg-dark-2 p-4 capitalize md:w-72">
       <span className="text-lg font-semibold text-white">{caseData?.name}</span>
       <div className="relative h-32 w-full">
         {caseData && (

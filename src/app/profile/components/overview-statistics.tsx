@@ -47,7 +47,7 @@ const OverviewStatistics = () => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-gray-secondary bg-dark-secondary p-4">
+    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-dark-1 bg-dark-2 p-4">
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center justify-center gap-3">
           <span className="font-medium">Statistics</span>
@@ -61,7 +61,7 @@ const OverviewStatistics = () => {
               {statsConfig.map((statistic, index) => (
                 <div
                   key={index}
-                  className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-gray-secondary px-6 py-4"
+                  className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-dark-1 px-6 py-4"
                 >
                   <span className="text-sm font-light text-white/50">
                     {statistic.label}

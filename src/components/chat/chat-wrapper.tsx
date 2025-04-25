@@ -558,7 +558,7 @@ const sidebarMenuButtonVariants = cva(
     variants: {
       variant: {
         default: "font-base text-foreground hover:text-yellow-2",
-        outline: "bg-gray-secondary  hover:text-foreground",
+        outline: "bg-dark-1  hover:text-foreground",
       },
       size: {
         default: "h-8",
@@ -630,7 +630,7 @@ const SidebarMenuButton = React.forwardRef<
           {...tooltip}
         >
           {tooltip.children}
-          <TooltipArrow className="fill-gray-secondary " />
+          <TooltipArrow className="fill-dark-1 " />
         </TooltipContent>
       </Tooltip>
     );
@@ -652,7 +652,7 @@ const SidebarMenuAction = React.forwardRef<
       ref={ref}
       data-sidebar="menu-action"
       className={cn(
-        "absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-gray-secondary hover:text-foreground focus-visible:ring-2 peer-hover/menu-button:text-foreground [&>svg]:size-4 [&>svg]:shrink-0",
+        "absolute right-1 top-1.5 flex aspect-square w-5 items-center justify-center rounded-md p-0 text-sidebar-foreground outline-none ring-sidebar-ring transition-transform hover:bg-dark-1 hover:text-foreground focus-visible:ring-2 peer-hover/menu-button:text-foreground [&>svg]:size-4 [&>svg]:shrink-0",
         // Increases the hit area of the button on mobile.
         "after:absolute after:-inset-2 after:md:hidden",
         "peer-data-[size=sm]/menu-button:top-1",
@@ -769,7 +769,7 @@ const SidebarMenuSubButton = React.forwardRef<
       data-active={isActive}
       className={cn(
         "flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground outline-none ring-sidebar-ring hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-foreground",
-        "data-[active=true]:bg-gray-secondary data-[active=true]:text-foreground",
+        "data-[active=true]:bg-dark-1 data-[active=true]:text-foreground",
         size === "sm" && "text-xs",
         size === "md" && "",
         "group-data-[collapsible=icon]:hidden",
