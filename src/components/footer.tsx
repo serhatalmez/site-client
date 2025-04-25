@@ -41,7 +41,7 @@ function Footer() {
                 {Providers.map((provider) => (
                   <Image
                     key={provider}
-                    src={`https://cdn.csgold.bet/assets/v2/cashier/providers-new/${provider}-provider.png`}
+                    src={`/assets/providers/${provider}-provider.webp`}
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}

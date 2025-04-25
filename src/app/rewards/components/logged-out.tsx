@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/constants/icons";
 import { cn } from "@/lib/utils";
 import { rankToColor } from "@/utils/role-to-color";
+
+import LoggedOutBanner from "./logged-out-banner";
 interface RankInfo {
   id: string;
   name: string;
@@ -17,42 +19,42 @@ const RANK_DATA: RankInfo[] = [
   {
     id: "gladiator",
     name: "Gladiator",
-    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/gladiator.webp",
+    imageUrl: "/assets/gladiator.webp",
     xpAmount: 0,
     topics: ["Exclusive Gladiator Case", "15% Rakeback Case"],
   },
   {
     id: "archer",
     name: "Archer",
-    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/archer.webp",
+    imageUrl: "/assets/archer.webp",
     xpAmount: 58000,
     topics: ["Exclusive Archer Case", "15% Rakeback Case"],
   },
   {
     id: "centurion",
     name: "Centurion",
-    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/centurion.webp",
+    imageUrl: "/assets/centurion.webp",
     xpAmount: 878000,
     topics: ["Exclusive Centurion Case", "15% Rakeback Case"],
   },
   {
     id: "senator",
     name: "Senator",
-    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/senator.webp",
+    imageUrl: "/assets/senator.webp",
     xpAmount: 9500000,
     topics: ["Exclusive Senator Case", "Previous Perks", "Tailored Bonuses"],
   },
   {
     id: "amethyst",
     name: "Amethyst",
-    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/amethyst.webp",
+    imageUrl: "/assets/amethyst.webp",
     xpAmount: 40000000,
     topics: ["Exclusive Amethyst Case", "Previous Perks", "VIP Perks"],
   },
   {
     id: "emperor",
     name: "Emperor",
-    imageUrl: "https://cdn.csgold.bet/assets/v2/ICONS/emperor.webp",
+    imageUrl: "/assets/emperor.webp",
     xpAmount: 300000000,
     topics: ["Exclusive Emperor Case", "Previous Perks", "VIP Perks"],
   },
@@ -116,37 +118,10 @@ const RankCard = ({ rank }: RankCardProps) => {
 // Main Component
 const RewardsLoggedOut = () => {
   return (
-    <div className="flex size-full items-center justify-center">
-      <div className="main-padding mt-4 flex size-full flex-col gap-12 text-white">
-        <div className="relative flex flex-col gap-6 rounded border border-white/5 bg-rewards-banner p-8">
-          <div className="absolute bottom-0 left-0 hidden size-full md:block xl:h-[113%]">
-            <div className="size-full bg-[url(https://cdn.csgold.bet/assets/v2/rewards/rewards-artwork.svg)] bg-contain bg-right bg-no-repeat"></div>
-          </div>
-          <div className="absolute -top-40 left-0 size-full md:hidden">
-            <div className="size-full scale-75 bg-[url(https://cdn.csgold.bet/assets/v2/rewards/rewards-artwork-mobile.svg)] bg-contain bg-center bg-no-repeat"></div>
-          </div>
-          <div className="h-24 md:hidden"></div>
-          <div className="z-50 text-2xl font-semibold">
-            Enjoy Premier Rewards at CSGOLD!
-          </div>
-          <div className="z-50 text-lg leading-8 text-foreground lg:w-2/3">
-            Tailored to suit players of all types, our program allows you to
-            progress through levels and unlock daily, weekly, and monthly cases.
-          </div>
-          <Button
-            className="w-full md:w-fit"
-            size="md"
-            onClick={() =>
-              window
-                .open(
-                  `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-                  "_self",
-                )
-                ?.focus()
-            }
-          >
-            Get Started
-          </Button>
+    <div className=" main-padding size-full min-h-screen w-full items-center justify-center">
+      <div className=" my-2 flex size-full w-full flex-col gap-12 text-white">
+        <div className="flex flex-col gap-12 text-white">
+          <LoggedOutBanner />
         </div>
         <div className="flex flex-col gap-8">
           <div className="flex items-center justify-between">

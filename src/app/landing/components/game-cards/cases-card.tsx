@@ -1,61 +1,66 @@
 import Image from "next/image";
 
 const CasesGamecard = () => {
-  const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/case-card";
-
   return (
     <div className="group relative h-40 w-full overflow-hidden bg-white md:h-48">
-      <div className="absolute size-full">
+      <div className="absolute inset-0">
         <Image
-          src={`${CDN_URL}/background.jpg`}
+          src={`/assets/background.webp`}
           alt="Cases Background"
           fill
-          className="size-full"
+          className="object-cover"
         />
       </div>
-      <div className="absolute top-4 flex size-full scale-[1.9] flex-col items-center justify-center transition-transform duration-300 group-hover:-translate-y-4 group-hover:scale-[2.25]">
+      <div className="absolute top-[32px] z-30 flex w-full scale-100 flex-col items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
         <Image
-          src={`${CDN_URL}/case_lid.svg`}
+          src={`/assets/case_lid.webp`}
           alt="Case Lid"
           width={281}
           height={117}
-          className="size-fit"
+          className="object-contain"
         />
       </div>
-      <div className="absolute left-12 top-28 z-30 scale-150 transition-transform duration-300 group-hover:-translate-x-2 group-hover:-translate-y-6 group-hover:rotate-[-20deg] group-hover:scale-150">
-        <Image
-          src={`${CDN_URL}/karambit.svg`}
-          alt="Karambit Knife"
-          width={319}
-          height={239}
-          className="size-fit"
-        />
+
+      {/* Wrapper for Karambit and M9 */}
+      <div className="absolute left-1/2 top-[55px] z-30 flex size-[200px] -translate-x-1/2 items-center justify-center">
+        <div className="relative size-full">
+          <div className="absolute left-[-150px] top-0 z-30 rotate-[33deg] scale-[.62] transition-transform duration-300 group-hover:-translate-x-3 group-hover:-translate-y-3 group-hover:rotate-[25deg] group-hover:scale-[0.7]">
+            <Image
+              src={`/assets/karambit.webp`}
+              alt="Karambit Knife"
+              width={319}
+              height={239}
+              className="object-contain"
+            />
+          </div>
+          <div className="absolute bottom-[10px] right-[-130px] z-30 rotate-90 scale-[.55] transition-transform duration-300 group-hover:-translate-y-2 group-hover:translate-x-6 group-hover:rotate-[100deg] group-hover:scale-[0.72]">
+            <Image
+              src={`/assets/m9.webp`}
+              alt="M9 Knife"
+              width={319}
+              height={239}
+              className="object-contain"
+            />
+          </div>
+        </div>
       </div>
-      <div className="absolute left-24 top-16 z-30 scale-125 transition-transform duration-300 group-hover:-translate-y-6 group-hover:translate-x-2 group-hover:rotate-[10deg] group-hover:scale-150">
+
+      <div className="group-hover:scale-1 absolute left-1/2 top-[75px] z-30 -translate-x-1/2 rotate-[50deg] scale-100 transition-transform duration-300 group-hover:-translate-y-5 group-hover:rotate-[55deg]">
         <Image
-          src={`${CDN_URL}/classic.svg`}
+          src={`/assets/classic.webp`}
           alt="Classic Knife"
           width={319}
           height={239}
-          className="size-fit"
+          className="object-contain"
         />
       </div>
-      <div className="absolute left-48 top-20 z-30 scale-150 transition-transform duration-300 group-hover:-translate-y-6 group-hover:translate-x-2 group-hover:rotate-[10deg]">
+      <div className="absolute left-1/2 top-[32px] z-50 flex w-full -translate-x-1/2 scale-100 flex-col items-center justify-center transition-transform duration-300 group-hover:scale-110">
         <Image
-          src={`${CDN_URL}/m9.svg`}
-          alt="M9 Knife"
-          width={319}
-          height={239}
-          className="size-fit"
-        />
-      </div>
-      <div className="absolute top-28 z-50 flex size-full scale-[1.9] flex-col items-center justify-center transition-transform duration-300 group-hover:scale-[2.25]">
-        <Image
-          src={`${CDN_URL}/case_main.svg`}
+          src={`/assets/case_main.webp`}
           alt="Case Main"
           width={281}
           height={94}
-          className="-mt-1.5 size-auto"
+          className="object-contain"
         />
       </div>
     </div>

@@ -74,7 +74,7 @@ const RakebackSection: React.FC<RakebackSectionProps> = ({
 
           <div className="relative">
             <Image
-              src="https://cdn.csgold.bet/assets/v2/rewards/t_on_cases.png"
+              src="/assets/rewards/t_on_cases.webp"
               alt="Daily Rakeback Case"
               width={700}
               height={400}

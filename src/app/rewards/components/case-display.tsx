@@ -50,7 +50,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
           {/* Case Image Section */}
           <div className="relative -mt-8 md:-mb-8 md:-ml-16 md:-mt-40">
             <Image
-              src={`https://cdn.csgold.bet/assets/v2/rewards/${selectedRank}.png`}
+              src={`/assets/rank_cases/${selectedRank}.webp`}
               alt={`${selectedRank} Case`}
               priority
               width={96}
@@ -68,7 +68,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                 </h2>
                 <div className="relative size-6 md:h-7 md:w-8">
                   <Image
-                    src={`https://cdn.csgold.bet/assets/v2/ICONS/${selectedRank.toLowerCase()}.webp`}
+                    src={`/assets/${selectedRank.toLowerCase()}.webp`}
                     alt="badge"
                     fill
                     className="object-contain"

@@ -9,15 +9,10 @@ import { useAppStore } from "@/features/app/store";
 import Overview from "./overview";
 import SignedoutWelcome from "./signedout-welcome";
 
-export const AffiliatesClient: React.FC = () => {
+const AffiliatesClient: React.FC = () => {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const {
-    data: affiliate,
-    isLoading,
-    isError,
-    error,
-  } = useQuery({
+  const { data: affiliate, isLoading } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.GET_MY_AFFILIATE],
     queryFn: getMyAffiliate,
   });
