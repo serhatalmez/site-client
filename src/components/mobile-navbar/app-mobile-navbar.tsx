@@ -13,27 +13,21 @@ import UserIcon from "@/icons/user.svg";
 
 import type { TabsItem } from "./mobile-navbar-item";
 import { MobileNavbarItem } from "./mobile-navbar-item";
+import { NavbarBrowse } from "./navbar-browse";
+import { NavbarGames } from "./navbar-games";
 import { NavbarNotificationCenter } from "./navbar-notification-center";
 const Tabs: Array<TabsItem> = [
   {
     name: "Browse",
     icon: NavbarBrowseIcon,
     type: "popup",
-    page: (
-      <>
-        <div className="text-gold-main">Test</div>
-      </>
-    ),
+    page: <NavbarBrowse />,
   },
   {
     name: "Games",
     icon: NavbarGamesIcon,
     type: "popup",
-    page: (
-      <>
-        <div className="text-gold-main">Test</div>
-      </>
-    ),
+    page: <NavbarGames />,
   },
   {
     name: "Rewards",
@@ -93,11 +87,15 @@ const AppMobileNavbar = () => {
           );
         })}
       </div>
-      <div className="fixed bottom-16 left-0 z-40 flex w-full items-center justify-center gap-2 bg-dark-2 lg:hidden">
+      <div className="fixed bottom-16 left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg border-t-2 border-dark-1 bg-dark-2 lg:hidden">
         {Tabs.map((item, index) => {
           if (item.type === "popup") {
             if (currentTab === item.name) {
-              return <div key={index}>{item.page}</div>;
+              return (
+                <div key={index} className="w-full">
+                  {item.page}
+                </div>
+              );
             }
           }
           return null; // Return null for non-popup items
