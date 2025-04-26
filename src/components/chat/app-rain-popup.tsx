@@ -168,14 +168,7 @@ const RainPopup = () => {
           >
             Tip Rain
           </Button>
-          <Button
-            className="w-full font-semibold"
-            onClick={() => {
-              if (rainTipModal) {
-                rainTipModal.openModal();
-              }
-            }}
-          >
+          <Button className="w-full font-semibold" onClick={handleJoinRain}>
             Join
           </Button>
         </div>
