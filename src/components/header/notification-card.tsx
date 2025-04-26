@@ -25,23 +25,45 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
     }
   };
 
+  const getBgColorByType = (type: string) => {
+    switch (type) {
+      case "SUCCESS":
+        return "bg-green-500/10";
+      case "ERROR":
+        return "bg-red-500/10";
+      case "INFO":
+        return "bg-blue-500/10";
+      default:
+        return "bg-green-500/10";
+    }
+  };
+
   return (
     <div
-      className="relative mr-[6px] flex w-full items-center gap-3 rounded bg-dark-1 p-3 text-white shadow-gray"
+      className={twMerge(
+        "relative flex w-full items-center gap-3 rounded text-white pl-3",
+        getBgColorByType(notification.type),
+      )}
       style={{ direction: "ltr" }}
     >
-      <div className="bg-gray-21 flex size-full min-h-14 w-14 items-center justify-center rounded-l-md">
+      <div
+        className={twMerge(
+          "flex size-16 items-center justify-center rounded-l-md",
+        )}
+      >
         <div
           className={twMerge(
-            "flex items-center justify-center",
+            "flex items-center justify-center size-full",
             getColorByType(notification.type),
           )}
         >
           <Notification className="!size-5" />
         </div>
       </div>
-      <div className="flex w-full flex-col gap-1">
-        <div className="text-sm font-bold">{notification.type}</div>
+      <div className="bg-gray-secondary flex w-full flex-col gap-1 rounded-r p-3">
+        <div className="text-sm font-bold capitalize">
+          {notification.type.toLowerCase()}
+        </div>
         <div className="text-sm text-foreground">{notification.content}</div>
       </div>
     </div>

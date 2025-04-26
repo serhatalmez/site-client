@@ -18,6 +18,7 @@ interface INotificationDropDownProps {
   notifications: INotification[];
   dropDownOpen: boolean;
   setPage: Dispatch<SetStateAction<number>>;
+  className?: string;
 }
 
 interface INotificationContextProps {

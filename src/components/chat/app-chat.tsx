@@ -2,21 +2,19 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { MessageSquareIcon } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { Button } from "@/components/ui/button";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
-import ChatGeneral from "@/icons/chat_general.svg";
 import { cn } from "@/lib/utils";
 
 import { ChatMessage } from "../app-chat-message";
-import { ChatRain } from "../app-chat-rain";
+import { ChatOverlay } from "./app-chat-overlay";
+import { RainPopup } from "./app-rain-popup";
 import ChatInput from "./chat-input";
 import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 
@@ -169,12 +167,10 @@ export function AppChat() {
           "--sidebar-width-icon": "280px",
         } as React.CSSProperties
       }
-      className={cn(
-        "group/sidebar-wrapper flex min-h-svh has-[[data-variant=inset]]:bg-sidebar",
-      )}
+      className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b !shadow-chat"
+        className="overflow-hidden !border-gray-b px-5 py-6 pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -183,46 +179,30 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            " z-20 flex h-[60px] flex-row items-center justify-between gap-2.5 border-b border-dark-1 px-3.5",
+            " z-20 flex h-[60px] relative flex-row !p-0 items-center justify-between gap-2.5 border-b border-dark-1",
           )}
         >
-          <div className="flex-col items-center text-sm">
-            {/* <div className="flex items-center gap-2 " >
-              <SidebarTrigger
-                onClick={toggleSidebar}
-                className="group-data-[collapsible=icon]:hidden"
-              />
-            </div> */}
-            <Button
-              variant="ghost"
-              size="sm-icon"
-              className="fixed right-[20px] top-[11px] z-[1000] flex cursor-pointer items-center justify-center group-data-[collapsible=icon]:hidden"
-              onClick={toggleSidebar}
-            >
-              <MessageSquareIcon />
-            </Button>
-
-            <span className="flex items-center gap-2 text-center font-bold text-yellow-2">
-              <ChatGeneral />
-              GENERAL CHAT
-            </span>
+          <div className="relative flex w-full items-center justify-between text-sm max-lg:px-4">
+            <ChatOverlay />
+            <RainPopup />
+            <span className="text-base font-semibold text-white">Chat</span>
             <span className="flex items-center gap-2.5">
-              <div className="drop- relative flex size-2 items-center justify-center rounded-full bg-gradient-to-b from-[#5AEA01] to-[#2F7A01] p-px drop-shadow">
-                <div className="absolute size-[7px] rounded-full bg-[#5AEA01]"></div>
+              <div className="relative flex size-1.5 items-center justify-center rounded-full">
+                <div className="absolute size-full rounded-full bg-green-1"></div>
               </div>
-              <span className="text-center text-foreground">
-                Players: {onlines.chat}
+              <span className="flex items-center gap-2 text-center text-sm font-medium text-light-2">
+                Players:
+                <span className="font-semibold text-white">{onlines.chat}</span>
               </span>
             </span>
           </div>
         </SidebarHeader>
-        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden p-2">
-          <div className="relative flex w-full flex-col items-center">
+        <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden">
+          <div className="relative flex w-full flex-col items-center gap-6 max-lg:px-4">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
-              <ChatRain />
               {messages.map((message, i) => {
                 return (
                   <motion.div

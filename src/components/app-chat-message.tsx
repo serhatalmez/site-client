@@ -15,6 +15,7 @@ import { EModalType } from "@/features/modal/types";
 import { EUserRoles } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 
+import { ChatBigGame } from "./chat/app-chat-big-game";
 import { Button } from "./ui/button";
 import {
   Popover,
@@ -56,39 +57,45 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     );
 
     const messageClassNames = twMerge(
-      `relative flex w-full cursor-pointer border-b border-b-gray-b px-4 py-4 transition-all duration-300 ease-in-out ${
+      `relative flex w-full cursor-pointer transition-all duration-300 ease-in-out ${
         isExpanded ? "bg-opacity-10" : ""
       }`,
       message.type === EMessageType.SYSTEM &&
-        "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement px-4 text-sm",
+        "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement text-sm",
       message.type === EMessageType.RAIN && "!p-0",
       message.type === EMessageType.BIG_WIN && "!p-0",
+      message.type === EMessageType.BIG_GAME && "!p-0",
     );
 
-    if (message.type === EMessageType.BIG_GAME) {
-      return null;
-    }
+    const isMessageUserOrSystem = useMemo(() => {
+      return (
+        message.type === EMessageType.USER ||
+        message.type === EMessageType.SYSTEM
+      );
+    }, [message.type]);
 
     return (
       <div className={messageClassNames} onClick={handleUserClick}>
         <div className="relative grow">
-          <div className="flex items-center gap-2 text-xs">
-            {message.type !== EMessageType.USER && (
-              <span className="text-4xl text-red-500">
-                <i className="fas fa-exclamation-circle" />
-              </span>
-            )}
+          {isMessageUserOrSystem && (
+            <div className="flex items-center gap-2 text-xs">
+              {message.type !== EMessageType.USER && (
+                <span className="text-4xl text-red-500">
+                  <i className="fas fa-exclamation-circle" />
+                </span>
+              )}
 
-            {message.type === EMessageType.USER && (
-              <DisplayUser
-                user={message.user}
-                truncateAt={176}
-                onClick={() =>
-                  userProfileModal.openModal({ userId: message.user.id })
-                }
-              />
-            )}
-          </div>
+              {message.type === EMessageType.USER && (
+                <DisplayUser
+                  user={message.user}
+                  truncateAt={176}
+                  onClick={() =>
+                    userProfileModal.openModal({ userId: message.user.id })
+                  }
+                />
+              )}
+            </div>
+          )}
           <Popover>
             {message && message.user?.displayName && (
               <PopoverTrigger>
@@ -163,9 +170,13 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 prize={message.additionalData.prize}
               />
             )}
-
-          {/* {message.type === EMessageType.BIG_GAME &&
-            message.additionalData.type === "BIG_GAME" && <div>Big game</div>} */}
+          {message.type === EMessageType.BIG_GAME &&
+            message.additionalData.type === "BIG_GAME" && (
+              <ChatBigGame
+                user={message.additionalData.user}
+                game={message.additionalData.gameType}
+              />
+            )}
         </div>
       </div>
     );

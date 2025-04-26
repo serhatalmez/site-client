@@ -1,0 +1,187 @@
+import { useMutation } from "@tanstack/react-query";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+
+import { BetAnimatedNumber } from "@/components/bet-animated-number";
+import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
+import { joinRain } from "@/features/rain/domain";
+import { useRainStore } from "@/features/rain/store";
+import type { IRain } from "@/features/rain/types";
+import { useModal } from "@/hooks/useModal";
+import { useSocket } from "@/hooks/useSocket";
+import Clock from "@/icons/clock.svg";
+import Coin from "@/icons/coin.svg";
+import User from "@/icons/user.svg";
+
+import { Button } from "../ui/button";
+
+const RainPopup = () => {
+  const { me, getServerTime } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      getServerTime: state.getServerTime,
+    })),
+  );
+  const timeLeftRef = useRef<HTMLParagraphElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const [playerJoined, setPlayerJoined] = useState<boolean>(false);
+  const rainTipModal = useModal(EModalType.RAIN_TIP);
+  const rainInfoModal = useModal(EModalType.INFO_MODAL);
+  const { rain, setRain } = useRainStore();
+
+  const handleNewRain = (rainUpdate: IRain) => {
+    setRain(rainUpdate);
+  };
+
+  const onJoinRain = useMutation({
+    mutationFn: joinRain,
+    mutationKey: ["JOIN_RAIN"],
+  });
+
+  const handleJoinRain = () => {
+    onJoinRain.mutate();
+  };
+
+  useSocket({
+    event: "chat:rain:update",
+    handler: handleNewRain,
+  });
+
+  useSocket({
+    emit: "chat:rain:getLastInfo",
+  });
+
+  useEffect(() => {
+    if (rain.entries && rain.entries.length > 0 && !playerJoined && me) {
+      if (rain.entries.includes(me.id)) {
+        setPlayerJoined(true);
+      }
+    } else {
+      setPlayerJoined(false);
+    }
+  }, [me, rain]);
+
+  useEffect(() => {
+    const calculateTimeLeft = () => {
+      const endDate = new Date(rain.updatedTimer);
+      const difference = endDate.getTime() - getServerTime();
+
+      if (difference > 0) {
+        const hours = Math.floor(difference / 1000 / 60 / 60);
+        const minutes = Math.floor((difference / 1000 / 60) % 60);
+        const seconds = Math.floor((difference / 1000) % 60);
+
+        const totalMinutes = 60;
+        const remainingMinutes = minutes + seconds / 60;
+        const progress = (remainingMinutes / totalMinutes) * 100;
+
+        let timeString;
+
+        if (hours > 0) {
+          timeString = `${hours < 10 ? "0" : ""}${hours}:${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+        } else {
+          timeString = `${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+        }
+
+        return {
+          timeString,
+          progress,
+        };
+      }
+
+      return {
+        timeString: "00:00",
+        progress: 100,
+      };
+    };
+
+    const timer = setInterval(() => {
+      const time = calculateTimeLeft();
+
+      if (timeLeftRef.current) {
+        timeLeftRef.current.textContent = time.timeString;
+      }
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${time.progress}%`;
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [getServerTime, rain]);
+
+  return (
+    <div className="absolute top-14 z-20 flex w-[calc(100%-2rem)] flex-col items-start rounded-lg bg-dark-2 xl:-left-2 xl:w-64">
+      <div className="relative h-14 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
+        <div className="absolute size-full overflow-hidden">
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/chat/polkadot.png"
+            alt=""
+            fill
+            className="object-cover"
+          />
+        </div>
+        <div className="absolute bottom-2 left-1 size-full">
+          <Image
+            src="https://cdn.csgold.bet/assets/v2/chat/rain-image.png"
+            alt=""
+            width={134}
+            height={63}
+            className="object-cover [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
+          />
+        </div>
+        <div className="flex size-full items-center justify-end gap-1 p-3 pl-2">
+          <div className="flex items-center justify-start gap-1 rounded bg-white/30 px-3 py-2 font-semibold text-light-1 backdrop-blur-sm">
+            <Coin />
+            <BetAnimatedNumber value={rain.updatedPrize} />
+          </div>
+        </div>
+      </div>
+      <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5">
+        <div className="flex w-full items-center justify-between">
+          <div className="flex items-center gap-1 font-medium text-light-2">
+            <Clock className="size-4" />
+            <span className="text-xs font-semibold" ref={timeLeftRef}></span>
+          </div>
+          <div className="flex items-center gap-1 font-medium text-light-2">
+            <User className="size-4" />
+            {rain.entries && rain.entries.length > 0 ? (
+              <span className="text-xs font-semibold">
+                {rain.entries.length}
+              </span>
+            ) : (
+              <span className="text-xs font-semibold">112</span>
+            )}
+          </div>
+        </div>
+        <div className="flex w-full gap-3">
+          <Button
+            variant="secondary"
+            className="w-full"
+            onClick={() => {
+              if (rainTipModal) {
+                rainTipModal.openModal();
+              }
+            }}
+          >
+            Tip Rain
+          </Button>
+          <Button
+            className="w-full font-semibold"
+            onClick={() => {
+              if (rainTipModal) {
+                rainTipModal.openModal();
+              }
+            }}
+          >
+            Join
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export { RainPopup };
