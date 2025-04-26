@@ -12,67 +12,78 @@ const colorToClassName = (color: "red" | "black" | "gold" | "bait") => {
   return "";
 };
 
-const SetArray = [
-  "2",
-  "8",
-  "3",
-  "8",
-  "4",
-  "16",
-  "12",
-  "5",
-  "10",
-  "0",
-  "15",
-  "6",
-];
+const colorToShadowColor = (color: "red" | "black" | "gold" | "bait") => {
+  if (color === "red") return `#1B1F28`;
+  if (color === "black") return `#A3A3A3`;
+  if (color === "gold") return `#F6BC00`;
+  if (color === "bait") return `#C62A2A`;
+  return "";
+};
+
+const SetArray = ["8", "2", "0", "15", "4"];
 
 const SpinGamecard = () => {
+  const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing";
+
   return (
-    <div className="group relative flex size-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F161F] to-dark-1">
-      <div className="absolute top-56 z-20 mx-auto size-64 scale-[2.25] transition-transform duration-1000 ease-in-out group-hover:rotate-[360deg]">
-        {SetArray.map((value, index) => {
-          const angle = (index * 30 * Math.PI) / 180; // 30 degrees per square
-          const radius = 46; // Increased from 40 to create a gap
-          const left = 50 + radius * Math.cos(angle);
-          const top = 50 + radius * Math.sin(angle);
-          const number = parseInt(value, 10);
-          const imagePath = getImagePath(number);
-          const color = numberToColor(number);
-          const bgColor = colorToClassName(color);
+    <>
+      <div className="group relative flex size-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F161F] to-dark-1 max-xl:hidden">
+        <div className="pointer-events-none absolute top-20 size-[450px] rounded-full bg-[#FFD570] opacity-20 blur-3xl" />
+        <div className="pointer-events-none absolute top-40 size-[134px] rounded-full bg-[#FFC170] opacity-100 mix-blend-plus-lighter blur-3xl" />
 
-          return (
-            <div
-              key={index}
-              className={twMerge(
-                "absolute size-12 -translate-x-1/2 -translate-y-1/2 rounded-lg flex items-center justify-center",
-                bgColor,
-                color === "gold" && "shadow-gold-glow",
-              )}
-              style={{
-                left: `${left}%`,
-                top: `${top}%`,
-                transform: `translate(-50%, -50%) rotate(${index * 30}deg)`,
-              }}
-            >
-              <Image
-                width={20}
-                height={20}
-                src={imagePath}
-                alt={`spin-tile`}
-                className="z-10 rotate-90"
-                loading="eager"
-              />
-            </div>
-          );
-        })}
-        <div className="absolute left-1/2 top-1/2 z-10 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-dark-1"></div>
+        <div className="absolute top-0 flex size-full items-center justify-center">
+          <div className="absolute flex items-center gap-2 transition-transform duration-1000 ease-in-out">
+            {SetArray.map((value, index) => {
+              const number = parseInt(value, 10);
+              const imagePath = getImagePath(number);
+              const color = numberToColor(number);
+              const bgColor = colorToClassName(color);
+
+              return (
+                <div
+                  key={index}
+                  className={twMerge(
+                    "size-24 rounded-md flex items-center justify-center",
+                    bgColor,
+                    color === "gold" &&
+                      "[filter:drop-shadow(0px_0px_8px_rgba(253,210,90,0.6))] size-28 group-hover:size-32 transition-all duration-500 ease-in-out",
+                    index === 0 && "mix-blend-soft-light opacity-50",
+                    index === 4 && "opacity-60",
+                  )}
+                  style={{
+                    boxShadow: `0px 5px 0px ${colorToShadowColor(color)}`,
+                  }}
+                >
+                  <Image
+                    width={0}
+                    height={0}
+                    src={imagePath}
+                    alt={`spin-tile`}
+                    className={twMerge(
+                      "z-10 size-12 grayscale",
+                      color === "gold" &&
+                        "group-hover:size-16 transition-all duration-500 ease-in-out",
+                    )}
+                    loading="eager"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute top-20 size-[500px] rounded-full bg-[#FFC170] opacity-40 blur-3xl" />
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 mx-auto h-full w-[2px] bg-light-1"></div>
       </div>
-
-      <div className="pointer-events-none absolute top-32 size-96 rounded-full bg-[#FFD570] opacity-50 blur-[150px]"></div>
-      <div className="pointer-events-none absolute -top-64 size-96 rounded-full bg-[#ffffff0f] blur-[150px]"></div>
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 mx-auto h-full w-[2px] bg-light-1"></div>
-    </div>
+      <div className="h-40 w-full xl:hidden">
+        <Image
+          src={`${CDN_URL}/spin-alternative.png`}
+          alt="Case Bottom"
+          fill
+          className="size-full"
+        />
+      </div>
+    </>
   );
 };
 
