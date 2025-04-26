@@ -18,6 +18,7 @@ import { tipUser } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import BlockIcon from "@/icons/block.svg";
 import Coin from "@/icons/coin.svg";
+import Hidden from "@/icons/hidden.svg";
 import TipRainIcon from "@/icons/tip-rain.svg";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +38,7 @@ export interface IProfileUser {
   role: string;
   totalBetCount: number;
   totalWager: number;
+  hiddenNumbers?: boolean;
 }
 
 const OtherProfile = () => {
@@ -268,25 +270,52 @@ const OtherProfile = () => {
                   <div className="text-xs font-medium text-light-3">
                     Total Bets
                   </div>
-                  <div className="text-lg font-semibold text-light-2">
-                    {profile?.totalBetCount}
-                  </div>
+                  {profile?.hiddenNumbers ? (
+                    <div className="flex items-center gap-1">
+                      <Hidden className="size-5 text-light-2" />
+                      <div className="text-lg font-semibold text-light-2">
+                        Hidden
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-lg font-semibold text-light-2">
+                      {profile?.totalBetCount}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="flex w-full justify-between gap-3 rounded bg-dark-1 px-4 py-3">
                 <div className="flex flex-col gap-2">
                   <div className="text-xs font-medium text-light-3">Wins</div>
-                  <div className="text-lg font-semibold text-light-2">
-                    {profile?.totalBetCount}
-                  </div>
+                  {profile?.hiddenNumbers ? (
+                    <div className="flex items-center gap-1">
+                      <Hidden className="size-5 text-light-2" />
+                      <div className="text-lg font-semibold text-light-2">
+                        Hidden
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-lg font-semibold text-light-2">
+                      {profile?.totalBetCount}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="flex w-full justify-between gap-3 rounded bg-dark-1 px-4 py-3">
                 <div className="flex flex-col gap-2">
                   <div className="text-xs font-medium text-light-3">Losses</div>
-                  <div className="text-lg font-semibold text-light-2">
-                    {profile?.totalBetCount}
-                  </div>
+                  {profile?.hiddenNumbers ? (
+                    <div className="flex items-center gap-1">
+                      <Hidden className="size-5 text-light-2" />
+                      <div className="text-lg font-semibold text-light-2">
+                        Hidden
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="text-lg font-semibold text-light-2">
+                      {profile?.totalBetCount}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
