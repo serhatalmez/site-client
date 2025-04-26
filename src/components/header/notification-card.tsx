@@ -60,7 +60,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
           <Notification className="!size-5" />
         </div>
       </div>
-      <div className="bg-gray-secondary flex w-full flex-col gap-1 rounded-r p-3">
+      <div className="flex w-full flex-col gap-3 rounded-r bg-dark-1 p-3 px-4">
         <div className="text-sm font-bold capitalize">
           {notification.type.toLowerCase()}
         </div>
