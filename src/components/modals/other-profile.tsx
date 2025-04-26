@@ -158,23 +158,25 @@ const OtherProfile = () => {
               </div>
             </div>
             <div className="flex items-center gap-1">
-              <Button
-                variant={"ghost"}
-                className="h-8 text-light-3"
-                onClick={handleBlock}
-              >
-                <BlockIcon />
-                Block
-              </Button>
               {profile?.id !== me?.id && (
-                <Button
-                  variant={tipOpen ? "secondary" : "ghost"}
-                  className="h-8 text-light-3"
-                  onClick={handleTip}
-                >
-                  <TipRainIcon />
-                  Tip
-                </Button>
+                <>
+                  <Button
+                    variant={"ghost"}
+                    className="h-8 text-light-3"
+                    onClick={handleBlock}
+                  >
+                    <BlockIcon />
+                    Block
+                  </Button>
+                  <Button
+                    variant={tipOpen ? "secondary" : "ghost"}
+                    className="h-8 text-light-3"
+                    onClick={handleTip}
+                  >
+                    <TipRainIcon />
+                    Tip
+                  </Button>
+                </>
               )}
               <Button
                 variant={"ghost"}
