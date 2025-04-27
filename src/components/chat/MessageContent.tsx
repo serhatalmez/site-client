@@ -87,7 +87,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
     );
 
     const contentClassNames = twMerge(
-      "flex flex-wrap pt-1 text-sm text-light-2",
+      "flex flex-wrap pt-1 text-sm font-semibold text-light-2",
       message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
       message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
     );

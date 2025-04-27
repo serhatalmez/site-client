@@ -48,7 +48,6 @@ module.exports = {
         "light-5": "#5A6071",
         "white-dark": "#CED1D8",
         foreground: "#838593",
-        "dark-4": "#111218",
         "gray-dark": "#0F1015",
         "gray-dark-1": "#1B1D23",
         "gray-lighter": "#1C1D27",

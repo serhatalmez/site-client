@@ -22,8 +22,8 @@ const levelAreaVariants = cva(
         bot: "border border-gray-b bg-dark-1 text-gold-light-1",
       },
       size: {
-        default: "gap-1.5 px-2 py-0.5 text-sm ",
-        sm: "gap-1 px-1.5 py-px text-[10px]",
+        default: "gap-1.5 px-2 py-0.5 text-sm",
+        sm: "gap-1 px-1.5 py-0.5 text-[10px]",
         sidebar: "text-md !size-10",
       },
     },
