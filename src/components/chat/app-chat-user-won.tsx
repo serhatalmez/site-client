@@ -75,8 +75,8 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
 
   if (!gameMode) return null;
   return (
-    <div className="my-1 flex w-full flex-col items-center rounded-md py-2">
-      <div className="flex h-10 w-full justify-between border border-dark-2 bg-dark-1 px-4 py-2 shadow-neutral">
+    <div className="flex w-full flex-col items-center rounded-md">
+      <div className="flex h-10 w-full justify-between rounded-t border border-light-4 bg-dark-1 px-3 py-2">
         <div className="flex">
           <Image
             src={
@@ -102,7 +102,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
           )}
         </div>
       </div>
-      <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-dark-4 p-4 text-sm text-foreground shadow-neutral">
+      <div className="flex flex-wrap gap-x-1 break-words rounded-b border border-light-4 bg-dark-2 p-4 text-sm text-light-2">
         {users?.map((user, index) => (
           <span
             key={index}

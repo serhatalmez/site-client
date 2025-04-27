@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { FaQuestionCircle } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -131,6 +132,28 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
         <div className="flex h-8 w-full items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-white/50">Anonymous Mode</span>
+          </div>
+          <div className="flex w-1/4 justify-end">
+            <Switch
+              checked={me?.isAnon}
+              onCheckedChange={() => updateIsAnon(!me?.isAnon)}
+            />
+          </div>
+        </div>
+
+        <div className="flex h-8 w-full items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-white/50">Hidden Numbers Mode</span>
+            <TooltipProvider key={"overall-volume"} delayDuration={200}>
+              <Tooltip>
+                <TooltipTrigger>
+                  <FaQuestionCircle className="size-3 rounded-full text-light-3" />
+                </TooltipTrigger>
+                <TooltipContent className="text-white">
+                  <p>Hide your numbers that you have in your profile modal.</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
           <div className="flex w-1/4 justify-end">
             <Switch

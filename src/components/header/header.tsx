@@ -16,9 +16,9 @@ import { USER_QUERY_KEYS } from "@/features/user/constants";
 import { getMe } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
+import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
 import Deposit from "@/icons/deposit.svg";
-import Sidebar from "@/icons/sidebar.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
@@ -139,7 +139,7 @@ const Header = () => {
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
         <div className="flex items-center gap-3">
-          <Button
+          {/* <Button
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
@@ -147,7 +147,7 @@ const Header = () => {
           >
             <Sidebar />
           </Button>
-
+        */}
           <HeaderLogo />
         </div>
 
@@ -162,9 +162,9 @@ const Header = () => {
                 </span>
               </div>
               <Button
-                variant="ghost"
+                variant="green"
                 size="sm-icon"
-                className="flex px-4 md:hidden"
+                className="flex md:hidden"
                 onClick={handleDepositPress}
               >
                 <Deposit />
@@ -194,6 +194,13 @@ const Header = () => {
           {me ? (
             <>
               <NotificationsContainer />
+              <Button
+                onClick={handleChatBarChange}
+                variant="ghost"
+                className="size-8 cursor-pointer items-center justify-center max-lg:fixed max-lg:right-4 xl:size-9"
+              >
+                <Chat />
+              </Button>
               <div
                 onClick={() => {
                   router.push("/profile");
@@ -205,17 +212,9 @@ const Header = () => {
                   alt="avatar"
                   width={48}
                   height={48}
-                  className="size-8 rounded xl:size-9"
+                  className="size-8 rounded max-lg:opacity-0 xl:size-9"
                 />
               </div>
-
-              <Button
-                onClick={handleChatBarChange}
-                variant="secondary"
-                className="fixed right-[20px] z-[200] size-8 cursor-pointer items-center justify-center xl:size-9"
-              >
-                <MessageSquareIcon />
-              </Button>
             </>
           ) : (
             <>

@@ -68,7 +68,7 @@ export function CreateBattleCases() {
               background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,
             }}
           >
-            <div className="text-light-5 flex cursor-pointer flex-col items-center justify-center gap-2">
+            <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-light-5">
               <PlusFilled className="size-8" />
               <div className="text-sm font-medium text-light-2">Add Cases</div>
             </div>

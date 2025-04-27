@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
-import Eye from "@/icons/eye.svg";
-import Plays from "@/icons/plays.svg";
-import Rank from "@/icons/rank.svg";
-import UserSafety from "@/icons/user-safety.svg";
+import EyeIcon from "@/icons/eye.svg";
+import PlaysIcon from "@/icons/plays.svg";
+import RankIcon from "@/icons/rank.svg";
+import UserSafetyIcon from "@/icons/user-safety.svg";
+import VerificationIcon from "@/icons/verification.svg";
 
 import Bets from "./components/bets";
 import Overview from "./components/overview";
@@ -16,27 +17,27 @@ import Verification from "./components/verification";
 const ProfileTabs = [
   {
     name: "Overview",
-    icon: <Eye />,
+    icon: <EyeIcon />,
     content: <Overview />,
   },
   {
     name: "Transactions",
-    icon: <Rank />,
+    icon: <RankIcon />,
     content: <Transactions />,
   },
   {
     name: "Plays",
-    icon: <Plays />,
+    icon: <PlaysIcon />,
     content: <Bets />,
   },
   {
     name: "User Safety",
-    icon: <UserSafety />,
+    icon: <UserSafetyIcon />,
     content: <Safety />,
   },
   {
     name: "Verification",
-    icon: <Verification />,
+    icon: <VerificationIcon />,
     content: <Verification />,
   },
 ];

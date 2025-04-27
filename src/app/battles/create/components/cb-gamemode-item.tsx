@@ -142,7 +142,7 @@ const CreateBattleGamemodeItem: React.FC<CreateBattleGamemodeItemProps> = ({
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger>
-              <InfoFilled className="text-light-5 size-5" />
+              <InfoFilled className="size-5 text-light-5" />
             </TooltipTrigger>
             <TooltipContent>{itemDescription}</TooltipContent>
           </Tooltip>

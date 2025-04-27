@@ -10,6 +10,7 @@ import React, { Suspense } from "react";
 import { BlockedPage } from "@/components/blocked";
 import { AppChat } from "@/components/chat/app-chat";
 import { MaintenancePage } from "@/components/maintenance";
+import { AppMobileNavbar } from "@/components/mobile-navbar/app-mobile-navbar";
 import ModalsWrapper from "@/components/modals/modals-wrapper";
 import { AppSidebar } from "@/components/navbar/navbar";
 import { PageWrapper } from "@/components/page-wrapper";
@@ -17,7 +18,6 @@ import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
-
 const satoshi = localFont({
   src: [
     {
@@ -140,6 +140,7 @@ export default function RootLayout({
                 <Toaster />
               </main>
               <AppChat />
+              <AppMobileNavbar />
             </div>
           </body>
         </SkinsbackContextProvider>

@@ -54,7 +54,7 @@ export default function NotificationContainer() {
   });
 
   return (
-    <div className="z-[10000]">
+    <div className="z-[10000] max-lg:hidden">
       <NotificationButton
         setDropdownOpen={setDropdownOpen}
         setNotifications={setNotifications}

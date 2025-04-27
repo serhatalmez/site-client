@@ -127,7 +127,7 @@ const WelcomeBannerAlternative = () => {
               </div>
             </div>
             <div className="h-1 w-full rounded bg-dark-1">
-              <div className="bg-light-5 h-full rounded" ref={progressBarRef} />
+              <div className="h-full rounded bg-light-5" ref={progressBarRef} />
             </div>
           </div>
         )}

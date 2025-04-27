@@ -10,7 +10,7 @@ const BattlesGamecard = () => {
         <div className="absolute -bottom-36 -right-24 size-[300px] rounded-full bg-[#FFFFFF] blur-[154px]"></div>
         <div className="absolute -left-24 top-2 transition-all duration-300 ease-in-out group-hover:-translate-x-4 group-hover:-rotate-6 group-hover:scale-[0.9] group-hover:opacity-70">
           <Image
-            src={`${CDN_URL}/left-case.png`}
+            src={`${CDN_URL}/left-case.webp`}
             alt="Cases Background"
             width={330}
             height={222}
@@ -18,7 +18,7 @@ const BattlesGamecard = () => {
         </div>
         <div className="absolute -right-36 -top-10 transition-all duration-300 ease-in-out group-hover:-translate-y-4 group-hover:rotate-6 group-hover:scale-110">
           <Image
-            src={`${CDN_URL}/right-case.png`}
+            src={`${CDN_URL}/right-case.webp`}
             alt="Cases Background"
             width={481}
             height={271}

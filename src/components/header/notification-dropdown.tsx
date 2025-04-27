@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { twMerge } from "tailwind-merge";
 
 import { type INotificationDropDownProps } from "@/contexts/NotificationContext/types";
+import Notification from "@/icons/notification.svg";
 
 import { NotificationCard } from "./notification-card";
 const NotificationDropDown = ({
   notifications,
   dropDownOpen,
   setPage,
+  className,
 }: INotificationDropDownProps) => {
   const observerRef = useRef<HTMLDivElement | null>(null);
 
@@ -41,14 +44,28 @@ const NotificationDropDown = ({
   if (!dropDownOpen) return null;
   return (
     <>
-      <div className="absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded bg-[#1a1c25] p-4 py-2 text-white shadow-dark-2-box max-[1200px]:w-[90%]">
-        <div className="flex w-full justify-between pb-2">
-          <p className="flex items-center gap-1.5 text-lg font-semibold text-white">
+      <div
+        className={twMerge(
+          "absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 bg-dark-2 p-6 text-white max-[1200px]:w-[90%]",
+          className &&
+            className === "popup-notification-center" &&
+            "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
+        )}
+      >
+        <div className="flex w-full justify-between">
+          <div className="flex items-center gap-2 font-semibold text-white">
+            <Notification className="text-light-2" />
             Notifications
-          </p>
+          </div>
+          <div className="cursor-pointer text-sm font-semibold text-light-3">
+            Clear All
+          </div>
         </div>
         <div
-          className=" ml-[-18px] flex flex-col gap-3 overflow-x-hidden overflow-y-scroll"
+          className={twMerge(
+            "hide-scrollbar flex flex-col gap-3 overflow-x-hidden overflow-y-scroll",
+            className && className === "popup-notification-center" && "ml-0",
+          )}
           style={{ direction: "rtl" }} // Moves scrollbar to the left
         >
           {notifications.map((notification) => (
