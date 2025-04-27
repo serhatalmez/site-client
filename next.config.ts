@@ -4,7 +4,7 @@ import TsconfigPathsPlugin from "tsconfig-paths-webpack-plugin";
 
 const nextConfig: NextConfig = {
   experimental: {
-    reactCompiler: true,
+    reactCompiler: false,
   },
   webpack(config) {
     config.resolve.plugin?.push(new TsconfigPathsPlugin());
