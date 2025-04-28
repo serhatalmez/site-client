@@ -113,7 +113,7 @@ const RainPopup = () => {
   }, [getServerTime, rain]);
 
   return (
-    <div className="absolute top-14 z-20 flex w-[calc(100%-2rem)] flex-col items-start rounded-lg bg-dark-2 xl:-left-2 xl:w-64">
+    <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
       <div className="relative h-14 w-full rounded-t-lg border-b-2 border-[#FFC107] bg-rain-popup-gold">
         <div className="absolute size-full overflow-hidden">
           <Image

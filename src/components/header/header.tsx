@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { MessageSquareIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -19,12 +18,14 @@ import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
 import Deposit from "@/icons/deposit.svg";
+import SidebarIcon from "@/icons/sidebar.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
+
 const Header = () => {
   useSocketListeners();
   const router = useRouter();
@@ -139,15 +140,15 @@ const Header = () => {
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
         <div className="flex items-center gap-3">
-          {/* <Button
+          <Button
             variant="ghost"
             size="icon"
             onClick={handleNavbarChange}
-            className="relative left-0 ml-[-10px] mr-[-4px] cursor-pointer transition xl:fixed xl:ml-2 xl:hidden"
+            className="relative left-0 -ml-2 mr-[-4px] hidden cursor-pointer pl-3 transition lg:block xl:hidden"
           >
-            <Sidebar />
+            <SidebarIcon />
           </Button>
-        */}
+
           <HeaderLogo />
         </div>
 
@@ -192,7 +193,7 @@ const Header = () => {
         {/* Right Content */}
         <div className="flow-row flex gap-2">
           {me ? (
-            <>
+            <div className="flex flex-row items-center gap-2">
               <NotificationsContainer />
               <Button
                 onClick={handleChatBarChange}
@@ -215,26 +216,26 @@ const Header = () => {
                   className="size-8 rounded max-lg:opacity-0 xl:size-9"
                 />
               </div>
-            </>
+            </div>
           ) : (
-            <>
+            <div className="flex items-center">
               <Button
                 onClick={handleChatBarChange}
-                variant="secondary"
-                className="right-[20px] z-[200] size-8 cursor-pointer items-center justify-center xl:fixed xl:size-9"
+                variant="ghost"
+                className="relative right-0 mr-2 size-8 cursor-pointer items-center justify-center xl:size-9"
               >
-                <MessageSquareIcon />
+                <Chat />
               </Button>
 
               <Button
                 variant="default"
-                className="px-4"
+                className="relative px-3 xl:px-4"
                 size="sm"
                 onClick={handleSignInClick}
               >
                 Sign In
               </Button>
-            </>
+            </div>
           )}
         </div>
       </div>
