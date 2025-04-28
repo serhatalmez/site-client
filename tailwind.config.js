@@ -9,7 +9,7 @@ module.exports = {
         yellow: {
           1: "#FDD869",
           2: "#FFC91A",
-          3: "#FFDA63",
+          3: "#E4A50C",
           4: "#4A3D13",
         },
         dark: {

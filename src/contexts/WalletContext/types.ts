@@ -1,7 +1,7 @@
 export enum EWithdrawSpeed {
-  FAST = "FAST",
-  NORMAL = "NORMAL",
-  SLOW = "SLOW",
+  HIGH = "HIGH",
+  MEDIUM = "MEDIUM",
+  LOW = "LOW",
 }
 
 interface ICryptoAddress {

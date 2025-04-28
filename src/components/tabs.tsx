@@ -13,6 +13,7 @@ interface TabsProps {
     content?: React.ReactNode;
     onClick?: () => void;
   }[];
+  buttonVariant?: "default" | "ghost" | "green";
   defaultIndex?: number;
   currentIndex?: number;
   containerClassName?: string;
@@ -31,6 +32,7 @@ const Tabs = ({
   containerClassName,
   buttonClassName,
   tabsClassName,
+  buttonVariant = "default",
   showContent = true,
 }: TabsProps) => {
   const [selectedIndex, setSelectedIndex] = useState(
@@ -88,7 +90,7 @@ const Tabs = ({
             key={tab.name}
             className={twMerge("flex-grow", buttonClassName)}
             onClick={() => handleTabChange(index)}
-            variant={index === selectedIndex ? "default" : "ghost"}
+            variant={index === selectedIndex ? buttonVariant : "ghost"}
             size="sm"
           >
             {tab.icon && (
