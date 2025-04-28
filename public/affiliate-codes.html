@@ -1,0 +1,58 @@
+<style>
+    body {
+        background-color: #2c2c2c;
+        color: white;
+    }
+</style>
+
+<head>
+    <title>Affiliate Codes</title>
+</head>
+
+<div id="capture"
+    style="font-family: Impact, Arial Black, sans-serif; position: relative; width: 1000px; height: 312px; background-color: #000000; user-select: none; ">
+    <img src="shared/logo.svg" style="height: 70%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 0;">
+    <div style="position: absolute; bottom: 8px; left: 33px; font-size: 72px;  z-index: 1; display: flex; gap: 10px;">
+        <div style="color: rgb(216, 201, 151);">CODE:</div>
+        <div id="your-code" style="color: rgb(179, 179, 179);">CSGOLD </div>
+
+        <div style="display: flex; flex-direction: column; margin-left: 4px; margin-top: -8px;">
+            <div style="color: rgb(253, 253, 253); font-style: italic; font-size: 42px; margin-left: 4px;">+10% DEPOSIT
+                BONUS</div>
+            <div style="color: rgb(253, 253, 253); font-style: italic; font-size: 42px; margin-left: 4px;">+5K COMMUNITY
+                LB</div>
+        </div>
+
+    </div>
+</div>
+
+<br>
+<label for="codeInput">Affiliate Code:</label>
+<input type="text" id="codeInput" value="" style="width: 100px;">
+<button id="updateCode">EDIT</button>
+<br>
+<br>
+<button id="download">Download as PNG</button>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+    document.getElementById('updateCode').addEventListener('click', () => {
+        const newText = document.getElementById('codeInput').value;
+        document.getElementById('your-code').innerText = newText;
+    });
+
+    document.getElementById('download').addEventListener('click', () => {
+        const element = document.getElementById('capture');
+        const scale = 1;
+
+        html2canvas(element, {
+            scale: scale,
+            backgroundColor: '#000000'
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = 'edited-image.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    });
+</script>
