@@ -10,7 +10,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Emoji from "@/icons/emoji.svg";
 import ChatRules from "@/icons/rules.svg";
-import ThreeDots from "@/icons/three_dots.svg";
+import SendIcon from "@/icons/send.svg";
 import TipRain from "@/icons/tip-rain.svg";
 import type { IEmoji } from "@/types/emoji";
 
@@ -69,54 +69,67 @@ export default function ChatInput() {
   };
 
   return (
-    <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-3 pl-4">
-      {/* Input */}
-      <Input
-        placeholder="Type something..."
-        className="flex size-full text-wrap p-0"
-        value={inputContent}
-        variant={"transparent"}
-        onChange={(e) => handleInputChange(e.target.value)}
-        onKeyDown={handleKeyDown}
-      />
+    <>
+      <div className="flex w-full flex-col items-center gap-2">
+        <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-1 pl-4">
+          {/* Input */}
+          <Input
+            placeholder="Type something..."
+            className="flex size-full text-wrap p-0 font-semibold placeholder:text-light-3"
+            value={inputContent}
+            variant={"transparent"}
+            onChange={(e) => handleInputChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
 
-      <Popover>
-        <PopoverTrigger className="flex items-center justify-center p-2 text-light-3 hover:text-yellow-2">
-          <Emoji className="size-4" />
-        </PopoverTrigger>
-        <PopoverContent
-          variant="secondary"
-          className="right-2 z-[100] mb-4 mr-5 bg-none"
-        >
-          <ChatEmoji insertEmoji={handleEmojiInsert} />
-        </PopoverContent>
-      </Popover>
-
-      <Popover>
-        <PopoverTrigger className="size-8 rounded bg-dark-1 p-2 text-foreground shadow-gray hover:bg-[#1e212b] hover:fill-yellow-2 hover:text-yellow-2 active:shadow-gray-reverse">
-          <ThreeDots />
-        </PopoverTrigger>
-        <PopoverContent
-          variant="secondary"
-          className="z-[100] mb-4 mr-5 max-w-56 bg-none"
-        >
+          <Popover>
+            <PopoverTrigger className="flex items-center justify-center p-2 text-light-3 hover:text-yellow-2">
+              <Emoji className="size-5" />
+            </PopoverTrigger>
+            <PopoverContent
+              variant="secondary"
+              className="right-2 z-[100] mb-4 mr-5 bg-none"
+            >
+              <ChatEmoji insertEmoji={handleEmojiInsert} />
+            </PopoverContent>
+          </Popover>
           <Button
-            variant="secondary"
-            className="w-full"
+            variant={"secondary"}
+            size={"icon"}
+            className="px-4"
+            onClick={() => {
+              if (inputContent.trim()) {
+                onSendMessage.mutate({
+                  room: EChatRoom.EN,
+                  message: inputContent,
+                });
+                mentionAddedRef.current = false;
+              }
+            }}
+          >
+            <SendIcon />
+          </Button>
+        </div>
+        <div className="flex w-full justify-between">
+          {/* <div className="text-sm font-semibold text-light-4">
+            <p>{inputContent.length}/160</p>
+          </div> */}
+          <div
+            className="flex cursor-pointer items-center gap-1 text-light-4 hover:text-light-2"
             onClick={() => tipModal.openModal()}
           >
             <TipRain />
-            Send a tip
-          </Button>
-          <Button
-            variant="secondary"
-            className="w-full"
+            <div className="text-sm font-semibold">Send Tip</div>
+          </div>
+          <div
+            className="flex cursor-pointer items-center gap-1 text-light-4 hover:text-light-2"
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
-            <ChatRules /> Chat rules
-          </Button>
-        </PopoverContent>
-      </Popover>
-    </div>
+            <ChatRules className="size-4" />
+            <div className="text-sm font-semibold">Chat Rules</div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

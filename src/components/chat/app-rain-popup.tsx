@@ -152,7 +152,7 @@ const RainPopup = () => {
                 {rain.entries.length}
               </span>
             ) : (
-              <span className="text-xs font-semibold">112</span>
+              <span className="text-xs font-semibold">0</span>
             )}
           </div>
         </div>

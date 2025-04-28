@@ -89,6 +89,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 <DisplayUser
                   user={message.user}
                   truncateAt={176}
+                  levelSize="sm"
                   onClick={() =>
                     userProfileModal.openModal({ userId: message.user.id })
                   }
