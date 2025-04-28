@@ -2,9 +2,8 @@
 
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,12 +20,18 @@ import {
 import Coin from "@/icons/coin.svg";
 import Copy from "@/icons/copy.svg";
 import Warning from "@/icons/warning.svg";
-
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
-import type { CryptoMethod } from "./cashier";
 import { cn } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
 import { commafy } from "@/utils/commafy";
+
+import { Tabs } from "../tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
+import type { CryptoMethod } from "./cashier";
 
 interface SelectedCryptoMethod {
   name: string;
@@ -143,37 +148,51 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
     });
   }, [method, type]);
 
-  useEffect(() => {
-    console.log("retarded shit", estimatedFee)
-  }, [estimatedFee])
-
   if (!selectedMethod) {
     return;
   }
 
   const convertFee = (fee: number) => {
     return commafy(fee * rate);
-  }
-
+  };
 
   const filteredMethods = ((method?.data as CryptoMethod["data"]) ?? []).filter(
     (method) =>
       !method.method.disabledCashierMethods.includes(type ?? "DEPOSIT"),
   );
 
+  const handleSpeedChange = (index: number) => {
+    switch (index) {
+      case 0:
+        setWithdrawSpeed(EWithdrawSpeed.LOW);
+        break;
+      case 1:
+        setWithdrawSpeed(EWithdrawSpeed.MEDIUM);
+        break;
+      case 2:
+        setWithdrawSpeed(EWithdrawSpeed.HIGH);
+        break;
+      default:
+        break;
+    }
+  };
   const networkColors = {
-    "ERC20": "text-[#627EEA] bg-[#272E4A]",
-    "TRC20": "text-[#C70000] bg-[#C7000025]",
-    "LTC": "text-[#949494] bg-[#94949450]",
-    "BTC": "text-[#f69c3d] bg-[#f69c3d25]",
-  
-  }
+    ERC20: "text-[#627EEA] bg-[#272E4A]",
+    TRC20: "text-[#C70000] bg-[#C7000025]",
+    LTC: "text-[#949494] bg-[#94949450]",
+    BTC: "text-[#f69c3d] bg-[#f69c3d25]",
+  };
 
   return (
-    <div className={cn("flex flex-col size-full gap-6", type === "DEPOSIT" && "max-w-60")}>
+    <div
+      className={cn(
+        "flex flex-col size-full gap-6 transition-all duration-300 ease-in-out animate-in",
+        type === "DEPOSIT" && "max-w-60",
+      )}
+    >
       {type === "DEPOSIT" && (
-        <div className="flex flex-col items-center w-full h-full gap-4">
-          <div className="flex items-center justify-center p-6 border w-max rounded-3xl border-dark-1 bg-dark-4">
+        <div className="flex size-full flex-col items-center gap-4">
+          <div className="flex w-max items-center justify-center rounded-3xl border border-dark-1 bg-dark-4 p-6">
             <Image
               src={
                 cryptoAddress?.qrCode ||
@@ -185,17 +204,22 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
               height={192}
             />
           </div>
-          <div className="flex flex-col justify-between pb-1 size-full">
+          <div className="flex size-full flex-col justify-between pb-1">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between text-sm font-semibold text-light-2">
                 <span className="font-semibold">Address</span>
-  
+
                 <Select
                   value={selectedMethod.network}
                   onValueChange={changeSelectedMethod}
                 >
                   <SelectTrigger
-                    className={cn("flex items-center gap-2 rounded-full h-7 w-max px-3 py-1  text-xs  ", networkColors[selectedMethod.network as keyof typeof networkColors])}
+                    className={cn(
+                      "flex items-center gap-2 rounded-full h-7 w-max px-3 py-1  text-xs  ",
+                      networkColors[
+                        selectedMethod.network as keyof typeof networkColors
+                      ],
+                    )}
                     size="sm"
                   >
                     <SelectValue className="">
@@ -219,7 +243,12 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                       <SelectItem
                         key={method.network}
                         value={method.network}
-                        className={cn("flex w-full ", networkColors[method.network as keyof typeof networkColors])}
+                        className={cn(
+                          "flex w-full ",
+                          networkColors[
+                            method.network as keyof typeof networkColors
+                          ],
+                        )}
                       >
                         <div className="flex items-center gap-2">
                           <Image
@@ -243,7 +272,6 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                   value={cryptoAddress?.address}
                   readOnly
                   className="!h-full w-full truncate font-semibold"
-                
                 />
                 <Button
                   size="icon"
@@ -286,9 +314,9 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
       )}
 
       {type === "WITHDRAW" && (
-        <div className="flex flex-col w-full gap-6 text-sm">
-          <div className="flex flex-col w-full gap-2">
-            <div className="flex items-center w-full gap-1">
+        <div className="flex w-full flex-col gap-6 text-sm">
+          <div className="flex w-full flex-col gap-2">
+            <div className="flex w-full items-center gap-1">
               <span className="text-sm font-medium text-foreground">
                 Amount
               </span>
@@ -302,8 +330,8 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
               )} */}
             </div>
 
-            <div className="flex items-center w-full gap-4">
-              <div className="flex items-center w-full h-12 gap-2 p-2 border rounded-md border-modal-b bg-dark-4 ">
+            <div className="flex w-full items-center gap-4">
+              <div className="flex h-12 w-full items-center gap-2 rounded-md border border-modal-b bg-dark-4 p-2 ">
                 <div className="text-xl">
                   <Coin />
                 </div>
@@ -311,13 +339,13 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                   value={coinAmount}
                   onChange={onCoinAmountChange}
                   type="number"
-                  className="w-full pl-0 text-xs font-semibold text-white bg-transparent border-none"
+                  className="w-full border-none bg-transparent pl-0 text-xs font-semibold text-white"
                   placeholder="0.00"
                 />
               </div>
               <div className="text-sm text-light-3">=</div>
-              <div className="flex items-center w-full h-12 gap-2 p-2 border rounded-md border-modal-b bg-dark-4 ">
-                <div className="text-xl min-w-1/3">
+              <div className="flex h-12 w-full items-center gap-2 rounded-md border border-modal-b bg-dark-4 p-2 ">
+                <div className="min-w-1/3 text-xl">
                   <Image
                     src={
                       selectedMethod?.method.icon ||
@@ -335,23 +363,18 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                 </span>
               </div>
             </div>
-
-        
           </div>
-          
+
           {/* Withdraw Address */}
           <div className="flex flex-col gap-1">
-            <div className="text-sm font-semibold text-light-2">
-              Address
-            </div>
-            <div className="flex items-center w-full gap-4">
+            <div className="text-sm font-semibold text-light-2">Address</div>
+            <div className="flex w-full items-center gap-4">
               <Input
                 value={withdrawAddress}
                 onChange={(e) => setWithdrawAddress(e.target.value)}
                 placeholder={`Paste ${method?.name} address to withdraw...`}
-                className="w-full h-12"
+                className="h-12 w-full"
               />
-      
             </div>
 
             {/* <span className="w-full mt-1 text-sm font-medium text-foreground">
@@ -360,78 +383,85 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
             </span> */}
           </div>
 
-          {/* Withdraw Speed */}
-          <div className="flex items-center justify-between w-full gap-2">
-            <div className="flex items-center w-full max-w-md">
-              <Button
-                variant="secondary"
-                className={twMerge(
+          {/* Withdraw Speed Tabs*/}
+          <div className="flex w-full items-center justify-between gap-2">
+            <div className="flex w-full max-w-md items-center">
+              <Tabs
+                tabs={[
+                  {
+                    name: (
+                      <div className="flex size-full items-center gap-2">
+                        Slow
+                        <span className="flex items-center gap-1 text-sm text-white">
+                          <Coin className="size-4" />
+                          {convertFee(estimatedFee.LOW)}
+                        </span>
+                      </div>
+                    ),
+                  },
+                  {
+                    name: (
+                      <div className="flex size-full items-center gap-2">
+                        Normal
+                        <span className="flex items-center gap-1 text-sm text-white">
+                          <Coin className="size-4" />
+                          {convertFee(estimatedFee.MEDIUM)}
+                        </span>
+                      </div>
+                    ),
+                  },
+                  {
+                    name: (
+                      <div className="flex size-full items-center gap-2">
+                        Fast
+                        <span className="flex items-center gap-1 text-sm text-white">
+                          <Coin className="size-4" />
+                          {convertFee(estimatedFee.HIGH)}
+                        </span>
+                      </div>
+                    ),
+                  },
+                ]}
+                buttonVariant="default"
+                containerClassName="w-full "
+                buttonClassName="h-8"
+                tabsClassName="w-full "
+                showContent={false}
+                currentIndex={
                   withdrawSpeed === EWithdrawSpeed.LOW
-                    ? "opacity-60"
-                    : "opacity-100",
-                  "w-full text-xs",
-                )}
-                onClick={() => setWithdrawSpeed(EWithdrawSpeed.LOW)}
-              >
-                Slow
-                <span className="flex items-center gap-1 text-sm text-white">
-                  <Coin className="size-4" />
-                  {convertFee(estimatedFee.LOW)}
-                </span>
-              </Button>
-              <Button
-                variant="secondary"
-                className={twMerge(
-                  withdrawSpeed === EWithdrawSpeed.MEDIUM
-                    ? "opacity-60"
-                    : "opacity-100",
-                  "w-full text-xs",
-                )}
-                onClick={() => setWithdrawSpeed(EWithdrawSpeed.MEDIUM)}
-              >
-                Normal
-                <span className="flex items-center gap-1 text-sm text-white">
-                <Coin className="size-4" />
-                  {convertFee(estimatedFee.MEDIUM)}
-                </span>
-              </Button>
-              <Button
-                variant="secondary"
-                className={twMerge(
-                  withdrawSpeed === EWithdrawSpeed.HIGH
-                    ? "opacity-60"
-                    : "opacity-100",
-                  "w-full text-xs",
-                )}
-                onClick={() => setWithdrawSpeed(EWithdrawSpeed.HIGH)}
-              >
-                Fast
-                <span className="flex items-center gap-1 text-sm text-white">
-                <Coin className="size-4" />
-                  {convertFee(estimatedFee.HIGH)}
-                </span>
-              </Button>
-              </div>
-              <Button
-                className="h-full p-2 px-4 font-semibold"
-                onClick={() => handleWithdraw(selectedMethod)}
-              >
-                Request Withdraw
-              </Button>
+                    ? 0
+                    : withdrawSpeed === EWithdrawSpeed.MEDIUM
+                      ? 1
+                      : 2
+                }
+                onTabChange={(index) => {
+                  handleSpeedChange(index);
+                }}
+              />
+            </div>
+            <Button
+              className="h-10 p-2 px-4 font-semibold"
+              onClick={() => handleWithdraw(selectedMethod)}
+            >
+              Request Withdraw
+            </Button>
           </div>
         </div>
       )}
       {/* Warning (styles are hardcoded cuz borders are wack) */}
-      <div className="flex flex-col w-full gap-4 p-4 overflow-hidden rounded-lg border-light-4 bg-dark-1"
-        style={{    backgroundImage: `
+      <div
+        className="flex w-full flex-col gap-4 overflow-hidden rounded-lg border-light-4 bg-dark-1 p-4"
+        style={{
+          backgroundImage: `
           repeating-linear-gradient(90deg, #313643, #313643 6px, transparent 6px, transparent 12px),
           repeating-linear-gradient(180deg, #313643, #313643 6px, transparent 6px, transparent 12px),
           repeating-linear-gradient(90deg, #313643, #313643 6px, transparent 6px, transparent 12px),
           repeating-linear-gradient(180deg, #313643, #313643 6px, transparent 6px, transparent 12px)
         `,
-        backgroundPosition: 'left top, right top, left bottom, left top',
-        backgroundRepeat: 'repeat-x, repeat-y, repeat-x, repeat-y',
-        backgroundSize: '100% 1px, 1px 100%, 100% 1px, 1px 100%',}}
+          backgroundPosition: "left top, right top, left bottom, left top",
+          backgroundRepeat: "repeat-x, repeat-y, repeat-x, repeat-y",
+          backgroundSize: "100% 1px, 1px 100%, 100% 1px, 1px 100%",
+        }}
       >
         <div className="flex items-center gap-1.5">
           <Warning className="size-4 text-yellow-3" />

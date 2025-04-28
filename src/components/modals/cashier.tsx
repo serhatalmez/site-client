@@ -21,6 +21,7 @@ import {
 } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
@@ -30,7 +31,6 @@ import { Tabs } from "../tabs";
 import { Input } from "../ui/input";
 import { ProviderCard } from "./cashier-provider-card";
 import { CashierProviderCrypto } from "./cashier-provider-crypto";
-import { cn } from "@/lib/utils";
 
 interface CryptoMethod {
   name: string;
@@ -42,9 +42,8 @@ interface CryptoMethod {
 
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
-  const cryptoModal = useModal(EModalType.CRYPTO);
+
   const [methods, setMethods] = useState<IWalletMethods[]>([]);
-  // const { makeSkinsbackDeposit } = useWalletContext();
 
   const router = useRouter();
   const [wagered, setWagered] = useState<number>(0);
@@ -173,11 +172,6 @@ const Cashier = () => {
 
     setCashierType(cashierModal.data?.type);
     setCashierMethod(method);
-
-    // cryptoModal.openModal({
-    //   type: cashierModal.data?.type,
-    //   method: method,
-    // });
   };
 
   const handleSkinsProvider = async (method: IWalletMethods) => {
@@ -240,7 +234,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex !max-w-[920px] bg-dark-2 "
+      className="flex !max-w-[920px] bg-dark-2"
       layoutClassName="md:!pt-8 block absolute "
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
@@ -248,7 +242,12 @@ const Cashier = () => {
       disableXButton
       showHeader={false}
     >
-      <div className={cn("relative flex flex-row gap-6 size-full max-md:flex-col", cashierType === "WITHDRAW" && "flex-col")}>
+      <div
+        className={cn(
+          "relative flex flex-row gap-6 size-full max-md:flex-col",
+          cashierType === "WITHDRAW" && "flex-col",
+        )}
+      >
         <div className="flex w-full flex-col !justify-start gap-6">
           <div className="text-lg font-semibold">Cashier</div>
           {giftcardsToggle ? (
@@ -257,7 +256,7 @@ const Cashier = () => {
               setGiftcardsToggle={setGiftcardsToggle}
             />
           ) : (
-            <div className="flex flex-col gap-3 size-full ">
+            <div className="flex size-full flex-col gap-3 ">
               <Tabs
                 tabs={[
                   {
@@ -279,16 +278,16 @@ const Cashier = () => {
                   cashierModal.openModal({
                     type: index === 0 ? "DEPOSIT" : "WITHDRAW",
                   });
+                  setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
+                  setCashierMethod(undefined);
                 }}
               />
               {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-                <div className="flex flex-col gap-3 size-full">
+                <div className="flex size-full flex-col gap-3">
                   <div className="flex flex-col pt-2">
                     <div className="flex items-center justify-between text-sm font-semibold text-light-2">
-                      <span>
-                        Skins
-                      </span>
-                      <span className="text-[10px] uppercase font-light text-light-3">
+                      <span>Skins</span>
+                      <span className="text-[10px] font-light uppercase text-light-3">
                         Provided by Skinsback
                       </span>
                     </div>
@@ -368,16 +367,16 @@ const Cashier = () => {
                 </div>
               )}
               {cashierModal.data?.type === "DEPOSIT" && (
-                <div className="flex flex-col w-full gap-1 mt-auto lg:my-2">
+                <div className="mt-auto flex w-full flex-col gap-1 lg:my-2">
                   <span className="text-sm font-semibold text-light-2">
                     Redeem Code
                   </span>
-                  <div className="flex items-center gap-3 size-full">
+                  <div className="flex size-full items-center gap-3">
                     <Input
                       value={redeemCode}
                       onChange={handleRedeemCodeInput}
                       placeholder="XXXX-XXXX-XXXX-XXXX"
-                      className="h-12 font-semibold bg-dark-4"
+                      className="h-12 bg-dark-4 font-semibold"
                     />
 
                     <Button
@@ -414,7 +413,7 @@ const Cashier = () => {
                           <span>{commafy(wagerToWithdraw)}</span>
                         </div>
                       </div>
-                      <div className="w-full h-2 rounded bg-dark-1">
+                      <div className="h-2 w-full rounded bg-dark-1">
                         <div
                           className="h-full rounded-md bg-primary"
                           style={{ width: `${wagerProgress}%` }}

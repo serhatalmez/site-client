@@ -8,9 +8,10 @@ import { Button } from "./ui/button";
 
 interface TabsProps {
   tabs: {
-    name: string;
+    name: string | React.ReactNode;
     icon?: React.ReactNode;
     content?: React.ReactNode;
+    id?: string;
     onClick?: () => void;
   }[];
   buttonVariant?: "default" | "ghost" | "green";
@@ -87,7 +88,7 @@ const Tabs = ({
       >
         {tabs.map((tab, index) => (
           <Button
-            key={tab.name}
+            key={"tab.name" + index}
             className={twMerge("flex-grow", buttonClassName)}
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? buttonVariant : "ghost"}
@@ -109,7 +110,7 @@ const Tabs = ({
             (tab, index) =>
               index === selectedIndex && (
                 <motion.div
-                  key={tab.name}
+                  key={"tab.name" + index + selectedIndex}
                   custom={direction}
                   variants={slideVariants}
                   initial="enter"
