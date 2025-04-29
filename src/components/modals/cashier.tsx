@@ -291,7 +291,7 @@ const Cashier = () => {
                         Provided by Skinsback
                       </span>
                     </div>
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-3 gap-3">
                       {methods.map((method) => {
                         if (method.providerKey === "SKINSBACK") {
                           return (
@@ -314,7 +314,7 @@ const Cashier = () => {
                       <span className="text-sm font-semibold text-light-2">
                         Fiat
                       </span>
-                      <div className="grid grid-cols-3 gap-4">
+                      <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
                         {methods.map((method) => {
                           if (method.providerKey === "FIAT") {
                             return (
@@ -346,13 +346,14 @@ const Cashier = () => {
                     <span className="text-sm font-semibold text-light-2">
                       Crypto
                     </span>
-                    <div className="grid grid-cols-3 gap-4">
+                    <div className="grid grid-cols-3 gap-3 max-md:grid-cols-2 max-md:[&>div:last-child]:col-span-2">
                       {cryptoMethods.map((method) => {
                         return (
                           <ProviderCard
                             key={method.name}
                             logo={method.icon}
                             name={method.name}
+                            active={cashierMethod?.name === method.name}
                             disabled={
                               cashierModal.data?.type === "DEPOSIT"
                                 ? method.disableDeposit

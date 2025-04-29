@@ -10,6 +10,7 @@ interface IProviderCardProps {
   disabled?: boolean;
   onClick?: () => void;
   giftcard?: boolean;
+  active?: boolean;
 }
 
 const capitalizeWords = (str: string) => {
@@ -27,18 +28,29 @@ const NameToWidth: { [name: string]: number } = {
   "Gift Cards": 40,
 };
 
+// Constants for colors
+const cryptoColros = {
+  USDC: "border-2 border-[#2775CA50] bg-[#2775CA25]",
+  USDT: "border-2 border-[#50AF9550] bg-[#243430]",
+  ETH: "border-2 border-[#1E90FF50] bg-[#1E90FF25]",
+  LTC: "border-2 border-[#94949450] bg-[#94949450]",
+  BTC: "border-2 border-[#f69c3d50] bg-[#f69c3d25]",
+};
+
 const ProviderCard = ({
   logo,
   name,
   disabled,
   onClick,
   giftcard,
+  active,
 }: IProviderCardProps) => {
   return (
     <div
       className={twMerge(
-        "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3",
+        "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300 ease-in-out",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+        active && cryptoColros[name as keyof typeof cryptoColros],
       )}
       onClick={() => !disabled && onClick && onClick()}
     >

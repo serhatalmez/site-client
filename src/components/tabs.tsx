@@ -14,7 +14,7 @@ interface TabsProps {
     id?: string;
     onClick?: () => void;
   }[];
-  buttonVariant?: "default" | "ghost" | "green";
+  buttonVariant?: "default" | "ghost" | "green" | "secondary";
   defaultIndex?: number;
   currentIndex?: number;
   containerClassName?: string;
@@ -99,7 +99,7 @@ const Tabs = ({
                 {tab.icon}
               </span>
             )}
-            <span>{tab.name}</span>
+            <span className="w-full">{tab.name}</span>
           </Button>
         ))}
       </div>

@@ -2,7 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,14 @@ interface CashierProviderCryptoProps {
   type: "DEPOSIT" | "WITHDRAW";
   method: CryptoMethod;
 }
+
+// Constants
+const networkColors = {
+  ERC20: "text-[#627EEA] bg-[#272E4A]",
+  TRC20: "text-[#C70000] bg-[#C7000025]",
+  LTC: "text-[#949494] bg-[#94949450]",
+  BTC: "text-[#f69c3d] bg-[#f69c3d25]",
+};
 
 const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
   type,
@@ -176,12 +184,6 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
         break;
     }
   };
-  const networkColors = {
-    ERC20: "text-[#627EEA] bg-[#272E4A]",
-    TRC20: "text-[#C70000] bg-[#C7000025]",
-    LTC: "text-[#949494] bg-[#94949450]",
-    BTC: "text-[#f69c3d] bg-[#f69c3d25]",
-  };
 
   return (
     <div
@@ -310,11 +312,13 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
               </div>
             </div> */}
           </div>
+
+          <WarningBanner type={type} selectedMethod={selectedMethod} />
         </div>
       )}
 
       {type === "WITHDRAW" && (
-        <div className="flex w-full flex-col gap-6 text-sm">
+        <div className="flex w-full flex-col gap-6 text-sm ">
           <div className="flex w-full flex-col gap-2">
             <div className="flex w-full items-center gap-1">
               <span className="text-sm font-medium text-foreground">
@@ -383,14 +387,16 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
             </span> */}
           </div>
 
+          <WarningBanner type={type} selectedMethod={selectedMethod} />
+
           {/* Withdraw Speed Tabs*/}
-          <div className="flex w-full items-center justify-between gap-2">
+          <div className="flex w-full items-center justify-between gap-2 max-md:flex-wrap">
             <div className="flex w-full max-w-md items-center">
               <Tabs
                 tabs={[
                   {
                     name: (
-                      <div className="flex size-full items-center gap-2">
+                      <div className="flex size-full items-center gap-3 text-light-2">
                         Slow
                         <span className="flex items-center gap-1 text-sm text-white">
                           <Coin className="size-4" />
@@ -401,7 +407,7 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                   },
                   {
                     name: (
-                      <div className="flex size-full items-center gap-2">
+                      <div className="flex size-full items-center gap-3 text-light-2">
                         Normal
                         <span className="flex items-center gap-1 text-sm text-white">
                           <Coin className="size-4" />
@@ -412,7 +418,7 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                   },
                   {
                     name: (
-                      <div className="flex size-full items-center gap-2">
+                      <div className="flex size-full justify-between gap-3 text-light-2">
                         Fast
                         <span className="flex items-center gap-1 text-sm text-white">
                           <Coin className="size-4" />
@@ -422,10 +428,10 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                     ),
                   },
                 ]}
-                buttonVariant="default"
-                containerClassName="w-full "
-                buttonClassName="h-8"
-                tabsClassName="w-full "
+                buttonVariant="secondary"
+                containerClassName="w-full rounded"
+                buttonClassName="h-8 border-none "
+                tabsClassName="w-full bg-dark-4 max-md:flex-col"
                 showContent={false}
                 currentIndex={
                   withdrawSpeed === EWithdrawSpeed.LOW
@@ -448,39 +454,46 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
           </div>
         </div>
       )}
-      {/* Warning (styles are hardcoded cuz borders are wack) */}
-      <div
-        className="flex w-full flex-col gap-4 overflow-hidden rounded-lg border-light-4 bg-dark-1 p-4"
-        style={{
-          backgroundImage: `
+    </div>
+  );
+};
+
+// Warning Banner
+const WarningBanner: React.FC<{
+  type: "DEPOSIT" | "WITHDRAW";
+  selectedMethod: SelectedCryptoMethod;
+}> = ({ type, selectedMethod }) => {
+  return (
+    <div
+      className="flex w-full flex-col gap-4 overflow-hidden rounded-lg border-light-4 bg-dark-1 p-4"
+      style={{
+        backgroundImage: `
           repeating-linear-gradient(90deg, #313643, #313643 6px, transparent 6px, transparent 12px),
           repeating-linear-gradient(180deg, #313643, #313643 6px, transparent 6px, transparent 12px),
           repeating-linear-gradient(90deg, #313643, #313643 6px, transparent 6px, transparent 12px),
           repeating-linear-gradient(180deg, #313643, #313643 6px, transparent 6px, transparent 12px)
         `,
-          backgroundPosition: "left top, right top, left bottom, left top",
-          backgroundRepeat: "repeat-x, repeat-y, repeat-x, repeat-y",
-          backgroundSize: "100% 1px, 1px 100%, 100% 1px, 1px 100%",
-        }}
-      >
-        <div className="flex items-center gap-1.5">
-          <Warning className="size-4 text-yellow-3" />
-          <span className="text-sm font-bold">Warning</span>
-          {/* <div className="font-semibold text-white">
+        backgroundPosition: "left top, right top, left bottom, left top",
+        backgroundRepeat: "repeat-x, repeat-y, repeat-x, repeat-y",
+        backgroundSize: "100% 1px, 1px 100%, 100% 1px, 1px 100%",
+      }}
+    >
+      <div className="flex items-center gap-1.5">
+        <Warning className="size-4 text-yellow-3" />
+        <span className="text-sm font-bold">Warning</span>
+        {/* <div className="font-semibold text-white">
             {type === "DEPOSIT"
               ? `Only send ${selectedMethod.name} to this address.`
               : `Make sure your wallet supports the ${selectedMethod.network} network.`}
           </div> */}
-        </div>
+      </div>
 
-        <div className="text-sm font-medium text-light-2">
-          {type === "DEPOSIT"
-            ? `Only transfer ${selectedMethod.name} to this wallet using the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`
-            : `Your wallet must support the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`}
-        </div>
+      <div className="text-sm font-medium text-light-2">
+        {type === "DEPOSIT"
+          ? `Only transfer ${selectedMethod.name} to this wallet using the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`
+          : `Your wallet must support the ${selectedMethod.network} network. Sending anything else, will result in a permanent loss.`}
       </div>
     </div>
   );
 };
-
 export { CashierProviderCrypto };
