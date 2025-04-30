@@ -1,5 +1,4 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { AnimatePresence } from "framer-motion";
 import { XIcon } from "lucide-react";
 import { memo } from "react";
 import { twMerge } from "tailwind-merge";
@@ -16,25 +15,6 @@ interface ModalProps {
   layoutClassName?: string;
 }
 
-const overlayVariants = {
-  hidden: {
-    opacity: 0,
-    backgroundColor: "rgba(0, 0, 0, 0)",
-    backdropFilter: "blur(0px)",
-    transition: {
-      duration: 0.15, // Faster overlay transition
-    },
-  },
-  visible: {
-    opacity: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.6)",
-    backdropFilter: "blur(8px)",
-    transition: {
-      duration: 0.15, // Faster overlay transition
-    },
-  },
-};
-
 const Modal = memo(
   ({
     isOpen,
@@ -48,17 +28,17 @@ const Modal = memo(
     layoutClassName,
   }: ModalProps) => {
     return (
-      <AnimatePresence mode="wait">
+      <>
         {isOpen && (
           <Dialog
             as="div"
-            className="fixed inset-0 z-[101] flex h-screen w-screen items-center justify-center bg-black/20 text-white backdrop-blur-sm max-md:items-end"
+            className="fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in items-center justify-center bg-black/20 text-white backdrop-blur-sm max-md:items-end"
             onClose={onClose}
             open={isOpen}
           >
             <DialogPanel
               className={twMerge(
-                "!max-w-screen p-6 relative overflow-hidden border border-dark-1 bg-dark-4 md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5",
+                "!max-w-screen p-6 relative overflow-hidden border border-dark-1 bg-dark-4 md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5 ",
                 className,
               )}
             >
@@ -94,7 +74,7 @@ const Modal = memo(
             </DialogPanel>
           </Dialog>
         )}
-      </AnimatePresence>
+      </>
     );
   },
 );
