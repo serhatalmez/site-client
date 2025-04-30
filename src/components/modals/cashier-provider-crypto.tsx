@@ -369,7 +369,7 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                 tabs={[
                   {
                     name: (
-                      <div className="flex size-full items-center gap-3 text-light-2">
+                      <div className="flex size-full justify-between gap-3 text-light-2">
                         Slow
                         <span className="flex items-center gap-1 text-sm text-white">
                           <Coin className="size-4" />
@@ -380,7 +380,7 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                   },
                   {
                     name: (
-                      <div className="flex size-full items-center gap-3 text-light-2">
+                      <div className="flex size-full justify-between gap-3 text-light-2">
                         Normal
                         <span className="flex items-center gap-1 text-sm text-white">
                           <Coin className="size-4" />
@@ -418,12 +418,18 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                 }}
               />
             </div>
-            <Button
-              className="h-10 p-2 px-4 font-semibold"
-              onClick={() => handleWithdraw(selectedMethod)}
-            >
-              Request Withdraw
-            </Button>
+            <div className="flex items-center justify-end gap-6 max-md:w-full max-md:justify-between">
+              <span className="flex items-center gap-1 text-base font-semibold">
+                <Coin className="size-3" />
+                {commafy(coinAmount > 0 ? coinAmount : 0.0)}
+              </span>
+              <Button
+                className="h-10 p-2 px-4 font-semibold"
+                onClick={() => handleWithdraw(selectedMethod)}
+              >
+                Request Withdraw
+              </Button>
+            </div>
           </div>
         </div>
       )}
