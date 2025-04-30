@@ -15,7 +15,6 @@ import { EModalType } from "@/features/modal/types";
 import { EUserRoles } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 
-import { ChatBigGame } from "./chat/app-chat-big-game";
 import { Button } from "./ui/button";
 import {
   Popover,
@@ -171,13 +170,13 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 prize={message.additionalData.prize}
               />
             )}
-          {message.type === EMessageType.BIG_GAME &&
+          {/* {message.type === EMessageType.BIG_GAME &&
             message.additionalData.type === "BIG_GAME" && (
               <ChatBigGame
                 user={message.additionalData.user}
                 game={message.additionalData.gameType}
               />
-            )}
+            )} */}
         </div>
       </div>
     );
