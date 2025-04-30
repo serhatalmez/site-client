@@ -62,9 +62,9 @@ const Modal = memo(
                 className,
               )}
             >
-              <div className="flex flex-col size-full">
+              <div className="flex size-full flex-col">
                 {showHeader && title && (
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       {titleIcon && (
                         <span className=" [&>*]:text-yellow-2">
@@ -77,7 +77,7 @@ const Modal = memo(
                     </div>
                     {disableXButton || (
                       <div
-                        className="transition-colors cursor-pointer text-foreground hover:text-yellow-2"
+                        className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
                         onClick={() => {
                           onClose();
                         }}
@@ -87,7 +87,7 @@ const Modal = memo(
                     )}
                   </div>
                 )}
-                <div className="flex flex-col overflow-y-auto hide-scrollbar size-full">
+                <div className="hide-scrollbar flex size-full flex-col overflow-y-auto">
                   {children}
                 </div>
               </div>

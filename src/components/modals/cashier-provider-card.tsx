@@ -48,7 +48,7 @@ const ProviderCard = ({
   return (
     <div
       className={twMerge(
-        "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300 ease-in-out",
+        "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300 ",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
         active && cryptoColros[name as keyof typeof cryptoColros],
       )}

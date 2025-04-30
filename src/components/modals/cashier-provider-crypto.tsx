@@ -188,8 +188,8 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
   return (
     <div
       className={cn(
-        "flex flex-col size-full gap-6 transition-all duration-300 ease-in-out animate-in",
-        type === "DEPOSIT" && "max-w-60",
+        "flex flex-col size-full gap-6 transition-all duration-300 ease-in-out animate-in  ",
+        type === "DEPOSIT" && "max-w-60 max-md:max-w-max",
       )}
     >
       {type === "DEPOSIT" && (
@@ -206,111 +206,84 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
               height={192}
             />
           </div>
-          <div className="flex size-full flex-col justify-between pb-1">
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between text-sm font-semibold text-light-2">
-                <span className="font-semibold">Address</span>
+          <div className="flex w-full flex-col gap-4">
+            <div className="flex items-center justify-between text-sm font-semibold text-light-2">
+              <span className="font-semibold">Address</span>
 
-                <Select
-                  value={selectedMethod.network}
-                  onValueChange={changeSelectedMethod}
+              <Select
+                value={selectedMethod.network}
+                onValueChange={changeSelectedMethod}
+              >
+                <SelectTrigger
+                  className={cn(
+                    "flex items-center gap-2 rounded-full h-7 w-max px-3 py-1  text-xs  ",
+                    networkColors[
+                      selectedMethod.network as keyof typeof networkColors
+                    ],
+                  )}
+                  size="sm"
                 >
-                  <SelectTrigger
-                    className={cn(
-                      "flex items-center gap-2 rounded-full h-7 w-max px-3 py-1  text-xs  ",
-                      networkColors[
-                        selectedMethod.network as keyof typeof networkColors
-                      ],
-                    )}
-                    size="sm"
-                  >
-                    <SelectValue className="">
+                  <SelectValue className="">
+                    <div className="flex items-center gap-2">
+                      <Image
+                        src={`/assets/v2/cashier/networks/${selectedMethod.network.toLowerCase()}.png`}
+                        alt={`${selectedMethod.network} Icon`}
+                        className="rounded-full"
+                        width={18}
+                        height={18}
+                      />
+                      <span className="font-semibold capitalize">
+                        {selectedMethod.network}
+                      </span>
+                      {/* <ChevronDown className="size-4" /> */}
+                    </div>
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {filteredMethods.map((method) => (
+                    <SelectItem
+                      key={method.network}
+                      value={method.network}
+                      className={cn(
+                        "flex w-full ",
+                        networkColors[
+                          method.network as keyof typeof networkColors
+                        ],
+                      )}
+                    >
                       <div className="flex items-center gap-2">
                         <Image
-                          src={`/assets/v2/cashier/networks/${selectedMethod.network.toLowerCase()}.png`}
-                          alt={`${selectedMethod.network} Icon`}
+                          src={`/assets/v2/cashier/networks/${method.network.toLowerCase()}.png`}
+                          alt={`${method.network} Icon`}
                           className="rounded-full"
-                          width={18}
-                          height={18}
+                          width={20}
+                          height={20}
                         />
-                        <span className="font-semibold capitalize">
-                          {selectedMethod.network}
+                        <span className="text-xs font-medium capitalize">
+                          {method.network}
                         </span>
-                        {/* <ChevronDown className="size-4" /> */}
                       </div>
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    {filteredMethods.map((method) => (
-                      <SelectItem
-                        key={method.network}
-                        value={method.network}
-                        className={cn(
-                          "flex w-full ",
-                          networkColors[
-                            method.network as keyof typeof networkColors
-                          ],
-                        )}
-                      >
-                        <div className="flex items-center gap-2">
-                          <Image
-                            src={`/assets/v2/cashier/networks/${method.network.toLowerCase()}.png`}
-                            alt={`${method.network} Icon`}
-                            className="rounded-full"
-                            width={20}
-                            height={20}
-                          />
-                          <span className="text-xs font-medium capitalize">
-                            {method.network}
-                          </span>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="flex items-center gap-2 rounded bg-dark-4">
-                <Input
-                  value={cryptoAddress?.address}
-                  readOnly
-                  className="!h-full w-full truncate font-semibold"
-                />
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() =>
-                    navigator.clipboard.writeText(cryptoAddress?.address || "")
-                  }
-                >
-                  <Copy />
-                </Button>
-              </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
-            {/* <div className="flex flex-col items-start justify-center w-full gap-1">
-              <span className="text-sm font-medium text-white">
-                Exchange Rate
-              </span>
-              <div className="flex items-center w-1/2 gap-4">
-                <Input
-                  value={coinAmount}
-                  onChange={onCoinAmountChange}
-                  type="number"
-                  className="w-full"
-                  variant="secondary"
-                />
-                =
-                <Input
-                  value={
-                    isNaN(coinAmount / rate)
-                      ? 0
-                      : (coinAmount / rate).toFixed(5)
-                  }
-                  readOnly
-                  className="w-full"
-                  variant="secondary"
-                />
-              </div>
-            </div> */}
+            <div className="flex items-center gap-2 rounded bg-dark-4">
+              <Input
+                value={cryptoAddress?.address}
+                readOnly
+                className="!h-full w-full truncate font-semibold"
+              />
+              <Button
+                size="icon"
+                variant="ghost"
+                onClick={() =>
+                  navigator.clipboard.writeText(cryptoAddress?.address || "")
+                }
+              >
+                <Copy />
+              </Button>
+            </div>
           </div>
 
           <WarningBanner type={type} selectedMethod={selectedMethod} />
@@ -465,7 +438,7 @@ const WarningBanner: React.FC<{
 }> = ({ type, selectedMethod }) => {
   return (
     <div
-      className="flex w-full flex-col gap-4 overflow-hidden rounded-lg border-light-4 bg-dark-1 p-4"
+      className="flex w-full flex-col gap-4 overflow-hidden rounded-lg border-light-4 bg-dark-1 p-4 "
       style={{
         backgroundImage: `
           repeating-linear-gradient(90deg, #313643, #313643 6px, transparent 6px, transparent 12px),

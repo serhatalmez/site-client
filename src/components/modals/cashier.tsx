@@ -50,7 +50,6 @@ const Cashier = () => {
   const [wagerToWithdraw, setWagerToWithdraw] = useState<number>(1);
   const [wagerLock, setWagerLock] = useState<boolean>(false);
   const [wagerProgress, setWagerProgress] = useState<number>(0);
-  const [redeemCode, setRedeemCode] = useState<string>("");
   const [giftcardsToggle, setGiftcardsToggle] = useState<boolean>(false);
   const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">();
   const [cashierMethod, setCashierMethod] = useState<CryptoMethod>();
@@ -198,29 +197,6 @@ const Cashier = () => {
     }
   };
 
-  const handleRedeemCodeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/[^a-zA-Z0-9]/g, "");
-    value = value.slice(0, 16);
-    const formattedValue = value.match(/.{1,4}/g)?.join("-") || value;
-    setRedeemCode(formattedValue);
-  };
-
-  const handleRedeemCode = async () => {
-    if (redeemCode.length === 19) {
-      trackButtonClick({
-        button_type: ButtonTypes.DEPOSIT,
-        button_context: ButtonContexts.MODAL,
-        mode: "PROMO_CODE",
-      });
-      const response = await redeemPromoCode(redeemCode);
-      if (response.success) {
-        toast.success("Promo code redeemed successfully");
-        cashierModal.closeModal();
-      }
-      setRedeemCode("");
-    }
-  };
-
   const handleGiftcardsToggle = () => {
     if (!giftcardsToggle) {
       trackButtonClick({
@@ -234,8 +210,8 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex !max-w-[920px] bg-dark-2"
-      layoutClassName="md:!pt-8 block absolute "
+      className="flex size-full !max-w-[920px] bg-dark-2"
+      layoutClassName=" block absolute "
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
       title="Wallet"
@@ -367,31 +343,9 @@ const Cashier = () => {
                   </div>
                 </div>
               )}
-              {cashierModal.data?.type === "DEPOSIT" && (
-                <div className="mt-auto flex w-full flex-col gap-1 lg:my-2">
-                  <span className="text-sm font-semibold text-light-2">
-                    Redeem Code
-                  </span>
-                  <div className="flex size-full items-center gap-3">
-                    <Input
-                      value={redeemCode}
-                      onChange={handleRedeemCodeInput}
-                      placeholder="XXXX-XXXX-XXXX-XXXX"
-                      className="h-12 bg-dark-4 font-semibold"
-                    />
-
-                    <Button
-                      variant="secondary"
-                      onClick={handleRedeemCode}
-                      className="h-12"
-                    >
-                      Redeem
-                    </Button>
-                  </div>
-                </div>
-              )}
+              {cashierModal.data?.type === "DEPOSIT" && <RedeemCode />}
               {cashierModal.data?.type === "WITHDRAW" && wagerLock && (
-                <div className="mb-0.5 flex flex-col rounded bg-dark-2 p-6 shadow-dark-2-box">
+                <div className="flex flex-col rounded bg-dark-2 p-6 shadow-dark-2-box">
                   <div className="text-lg font-semibold">Play Required</div>
                   <div className="text-foreground">
                     <span className="text-sm">
@@ -402,7 +356,7 @@ const Cashier = () => {
                       support.
                     </span>
 
-                    <div className="mt-6 flex flex-col gap-1.5 text-white">
+                    <div className="flex flex-col gap-1.5 text-white">
                       <div className="flex items-center gap-2 text-left">
                         <div className="flex items-center gap-1.5">
                           <Coin className="size-4" />
@@ -430,6 +384,7 @@ const Cashier = () => {
         {cashierType && cashierMethod && (
           <CashierProviderCrypto type={cashierType} method={cashierMethod} />
         )}
+        <RedeemCode mobile />
       </div>
     </Modal>
   );
@@ -507,6 +462,59 @@ const GiftCards = ({
             }}
           />
         ))}
+      </div>
+    </div>
+  );
+};
+
+const RedeemCode: React.FC<{ mobile?: boolean }> = ({ mobile }) => {
+  const [redeemCode, setRedeemCode] = useState<string>("");
+  const cashierModal = useModal(EModalType.CASHIER);
+
+  const handleRedeemCodeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.replace(/[^a-zA-Z0-9]/g, "");
+    value = value.slice(0, 16);
+    const formattedValue = value.match(/.{1,4}/g)?.join("-") || value;
+    setRedeemCode(formattedValue);
+  };
+
+  const handleRedeemCode = async () => {
+    if (redeemCode.length === 19) {
+      trackButtonClick({
+        button_type: ButtonTypes.DEPOSIT,
+        button_context: ButtonContexts.MODAL,
+        mode: "PROMO_CODE",
+      });
+      const response = await redeemPromoCode(redeemCode);
+      if (response.success) {
+        toast.success("Promo code redeemed successfully");
+        cashierModal.closeModal();
+      } else {
+        toast.error("Invalid promo code");
+      }
+      setRedeemCode("");
+    }
+  };
+
+  return (
+    <div
+      className={cn(
+        "flex flex-col w-full gap-1 max-md:hidden",
+        mobile && "max-md:block md:hidden",
+      )}
+    >
+      <span className="text-sm font-semibold text-light-2">Redeem Code</span>
+      <div className="flex size-full items-center gap-3">
+        <Input
+          value={redeemCode}
+          onChange={handleRedeemCodeInput}
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          className="h-12 bg-dark-4 font-semibold"
+        />
+
+        <Button variant="secondary" onClick={handleRedeemCode} className="h-12">
+          Redeem
+        </Button>
       </div>
     </div>
   );
