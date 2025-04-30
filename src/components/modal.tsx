@@ -58,7 +58,7 @@ const Modal = memo(
           >
             <DialogPanel
               className={twMerge(
-                "!max-w-screen p-6 relative overflow-hidden border border-dark-4 bg-dark-4 md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5",
+                "!max-w-screen p-6 relative overflow-hidden border border-dark-1 bg-dark-4 md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5",
                 className,
               )}
             >
