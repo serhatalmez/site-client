@@ -1,5 +1,5 @@
-import { Dialog } from "@headlessui/react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Dialog, DialogPanel } from "@headlessui/react";
+import { AnimatePresence } from "framer-motion";
 import { XIcon } from "lucide-react";
 import { memo } from "react";
 import { twMerge } from "tailwind-merge";
@@ -52,58 +52,46 @@ const Modal = memo(
         {isOpen && (
           <Dialog
             as="div"
-            className="fixed inset-0 z-[101] overflow-y-auto text-white"
+            className="fixed inset-0 z-[101] flex h-screen w-screen items-center justify-center bg-black/20 text-white backdrop-blur-sm max-md:items-end"
             onClose={onClose}
             open={isOpen}
           >
-            <motion.div
+            <DialogPanel
               className={twMerge(
-                "flex inset-0 min-h-screen items-center w-full",
-                layoutClassName,
-              )} // Removed backdrop-blur, increased opacity
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              variants={overlayVariants}
-              aria-hidden="true"
+                "!max-w-screen p-6 relative overflow-hidden border border-dark-4 bg-dark-4 md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5",
+                className,
+              )}
             >
-              <Dialog.Panel
-                className={twMerge(
-                  "!max-w-screen p-6 relative m-auto h-screen w-screen overflow-hidden border border-dark-4 bg-dark-4 md:h-auto md:w-full md:max-w-[800px] md:rounded-md",
-                  className,
-                )}
-              >
-                <div className="flex size-full flex-col">
-                  {showHeader && title && (
-                    <div className="mb-4 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        {titleIcon && (
-                          <span className=" [&>*]:text-yellow-2">
-                            {titleIcon}
-                          </span>
-                        )}
-                        <span className="text-xl font-semibold leading-none text-white">
-                          {title}
+              <div className="flex flex-col size-full">
+                {showHeader && title && (
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      {titleIcon && (
+                        <span className=" [&>*]:text-yellow-2">
+                          {titleIcon}
                         </span>
-                      </div>
-                      {disableXButton || (
-                        <div
-                          className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
-                          onClick={() => {
-                            onClose();
-                          }}
-                        >
-                          <XIcon className="size-5" />
-                        </div>
                       )}
+                      <span className="text-xl font-semibold leading-none text-white">
+                        {title}
+                      </span>
                     </div>
-                  )}
-                  <div className="hide-scrollbar flex size-full flex-col overflow-y-auto">
-                    {children}
+                    {disableXButton || (
+                      <div
+                        className="transition-colors cursor-pointer text-foreground hover:text-yellow-2"
+                        onClick={() => {
+                          onClose();
+                        }}
+                      >
+                        <XIcon className="size-5" />
+                      </div>
+                    )}
                   </div>
+                )}
+                <div className="flex flex-col overflow-y-auto hide-scrollbar size-full">
+                  {children}
                 </div>
-              </Dialog.Panel>
-            </motion.div>
+              </div>
+            </DialogPanel>
           </Dialog>
         )}
       </AnimatePresence>
