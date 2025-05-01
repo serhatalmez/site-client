@@ -109,9 +109,6 @@ export default function RootLayout({
         <GoogleTagManager
           gtmId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
         />
-        <GoogleTagManager
-          gtmId={process.env.NEXT_PUBLIC_ADS_MEASUREMENT_ID || ""}
-        />
 
         <SkinsbackContextProvider>
           <body
