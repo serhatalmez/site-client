@@ -308,6 +308,7 @@ export function AppSidebar() {
                         <SidebarMenuButton
                           isActive={activeURL.startsWith(item.url)}
                           asChild
+                          tooltip={item.title}
                           size="lg"
                         >
                           <Link
@@ -365,6 +366,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       isActive={item.url === activeURL}
                       asChild
+                      tooltip={item.title}
                       size="lg"
                     >
                       <Link
@@ -386,6 +388,7 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
+                    tooltip={"Vault"}
                     onClick={() => {
                       if (!me) return ssoModal.openModal();
                       vaultModal.openModal({ amount: "20" });
@@ -403,6 +406,7 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
+                    tooltip={"Redeem Code"}
                     onClick={() => {
                       if (!me) return ssoModal.openModal();
                       redeemAffiliateModal.openModal({ code: "" });
@@ -420,6 +424,7 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
+                    tooltip={"Support"}
                     onClick={handleCrispToggle}
                   >
                     <span>

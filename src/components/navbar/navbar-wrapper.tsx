@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import {
   Tooltip,
   TooltipContent,
+  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -597,7 +598,6 @@ const SidebarMenuButton = React.forwardRef<
     ref,
   ) => {
     const Comp = asChild ? Slot : "button";
-    const { isTablet, state } = useSidebar();
 
     const button = (
       <Comp
@@ -620,20 +620,29 @@ const SidebarMenuButton = React.forwardRef<
       };
     }
 
+    // fetch state from cookie
+    let state = sessionStorage.getItem("navbarOpen");
+    if (state === "false") {
+      state = "collapsed";
+    } else {
+      state = "expanded";
+    }
     return (
-      <Tooltip>
-        <TooltipTrigger asChild>{button}</TooltipTrigger>
-        <TooltipContent
-          side="right"
-          align="center"
-          hidden={state !== "collapsed" || isTablet}
-          sideOffset={-2}
-          {...tooltip}
-        >
-          {tooltip.children}
-          <TooltipArrow className="fill-dark-1" />
-        </TooltipContent>
-      </Tooltip>
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>{button}</TooltipTrigger>
+          <TooltipContent
+            side="right"
+            align="center"
+            hidden={state !== "collapsed"}
+            sideOffset={2}
+            {...tooltip}
+          >
+            {tooltip.children}
+            <TooltipArrow className="fill-dark-1" />
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
     );
   },
 );
