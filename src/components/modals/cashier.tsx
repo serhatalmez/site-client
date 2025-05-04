@@ -224,7 +224,7 @@ const Cashier = () => {
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col !justify-start gap-6">
+        <div className="flex w-full flex-col !justify-start gap-6 ">
           <div className="text-lg font-semibold">Cashier</div>
           {giftcardsToggle ? (
             <GiftCards
@@ -259,7 +259,7 @@ const Cashier = () => {
                 }}
               />
               {(!wagerLock || cashierModal.data?.type === "DEPOSIT") && (
-                <div className="flex size-full flex-col gap-3">
+                <div className="flex size-full flex-col gap-3 transition-all duration-300 ease-in-out">
                   <div className="flex flex-col pt-2">
                     <div className="flex items-center justify-between text-sm font-semibold text-light-2">
                       <span>Skins</span>
@@ -267,7 +267,7 @@ const Cashier = () => {
                         Provided by Skinsback
                       </span>
                     </div>
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-3 gap-3 ">
                       {methods.map((method) => {
                         if (method.providerKey === "SKINSBACK") {
                           return (
@@ -286,7 +286,7 @@ const Cashier = () => {
                     </div>
                   </div>
                   {cashierModal.data?.type === "DEPOSIT" && (
-                    <div className="flex flex-col gap-3 pt-2">
+                    <div className="flex animate-fade-in flex-col gap-3 pt-2 ">
                       <span className="text-sm font-semibold text-light-2">
                         Fiat
                       </span>
@@ -318,7 +318,7 @@ const Cashier = () => {
                       </div>
                     </div>
                   )}
-                  <div className="flex flex-col gap-3 pt-2">
+                  <div className="flex animate-fade-in flex-col gap-3 pt-2">
                     <span className="text-sm font-semibold text-light-2">
                       Crypto
                     </span>
@@ -499,7 +499,7 @@ const RedeemCode: React.FC<{ mobile?: boolean }> = ({ mobile }) => {
   return (
     <div
       className={cn(
-        "flex flex-col w-full gap-1 max-md:hidden",
+        "flex flex-col w-full gap-1 max-md:hidden animate-fade-in",
         mobile && "max-md:block md:hidden",
       )}
     >

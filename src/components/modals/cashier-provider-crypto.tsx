@@ -188,8 +188,10 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
   return (
     <div
       className={cn(
-        "flex flex-col size-full gap-6 transition-all duration-300 ease-in-out animate-in  ",
-        type === "DEPOSIT" && "max-w-60 max-md:max-w-max",
+        "flex flex-col size-full gap-6",
+        type === "DEPOSIT"
+          ? "max-w-60 max-md:max-w-max animate-slide-in-right"
+          : "animate-slide-in-bottom",
       )}
     >
       {type === "DEPOSIT" && (
