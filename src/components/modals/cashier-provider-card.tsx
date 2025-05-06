@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -9,6 +10,7 @@ interface IProviderCardProps {
   disabled?: boolean;
   onClick?: () => void;
   giftcard?: boolean;
+  active?: boolean;
 }
 
 const capitalizeWords = (str: string) => {
@@ -26,32 +28,41 @@ const NameToWidth: { [name: string]: number } = {
   "Gift Cards": 40,
 };
 
+// Constants for colors
+const cryptoColros = {
+  USDC: "border-2 border-[#2775CA50] bg-[#2775CA25]",
+  USDT: "border-2 border-[#50AF9550] bg-[#243430]",
+  ETH: "border-2 border-[#1E90FF50] bg-[#1E90FF25]",
+  LTC: "border-2 border-[#94949450] bg-[#94949450]",
+  BTC: "border-2 border-[#f69c3d50] bg-[#f69c3d25]",
+};
+
 const ProviderCard = ({
   logo,
   name,
   disabled,
   onClick,
   giftcard,
+  active,
 }: IProviderCardProps) => {
   return (
     <div
       className={twMerge(
-        "flex flex-col h-28 max-h-28 min-h-28 w-full items-center justify-between overflow-hidden rounded-md border border-[#1F222D] bg-light-b",
+        "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300 ",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
+        active && cryptoColros[name as keyof typeof cryptoColros],
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <div className="relative flex size-full items-center justify-center overflow-hidden">
-        <img
-          src={logo}
-          alt="provider-logo"
-          width={NameToWidth[name] || 36}
-          height={0}
-          className={twMerge(giftcard && "w-full absolute rounded-md")}
-        />
-      </div>
-      <div className="flex h-8 max-h-8 min-h-8 w-full flex-col items-center justify-center bg-[#1F222D]">
-        <div className="whitespace-nowrap text-xs font-medium text-white">
+      <Image
+        src={logo}
+        alt="provider-logo"
+        width={NameToWidth[name] || 32}
+        height={0}
+        className={twMerge(giftcard && "size-8 rounded-md")}
+      />
+      <div className="items-center justify-center ">
+        <div className="whitespace-nowrap text-sm font-semibold text-white">
           {capitalizeWords(name)}
         </div>
       </div>

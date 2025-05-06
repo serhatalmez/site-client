@@ -8,11 +8,13 @@ import { Button } from "./ui/button";
 
 interface TabsProps {
   tabs: {
-    name: string;
+    name: string | React.ReactNode;
     icon?: React.ReactNode;
     content?: React.ReactNode;
+    id?: string;
     onClick?: () => void;
   }[];
+  buttonVariant?: "default" | "ghost" | "green" | "secondary";
   defaultIndex?: number;
   currentIndex?: number;
   containerClassName?: string;
@@ -31,6 +33,7 @@ const Tabs = ({
   containerClassName,
   buttonClassName,
   tabsClassName,
+  buttonVariant = "default",
   showContent = true,
 }: TabsProps) => {
   const [selectedIndex, setSelectedIndex] = useState(
@@ -85,10 +88,10 @@ const Tabs = ({
       >
         {tabs.map((tab, index) => (
           <Button
-            key={tab.name}
+            key={"tab.name" + index}
             className={twMerge("flex-grow", buttonClassName)}
             onClick={() => handleTabChange(index)}
-            variant={index === selectedIndex ? "default" : "ghost"}
+            variant={index === selectedIndex ? buttonVariant : "ghost"}
             size="sm"
           >
             {tab.icon && (
@@ -96,7 +99,7 @@ const Tabs = ({
                 {tab.icon}
               </span>
             )}
-            <span>{tab.name}</span>
+            <span className="w-full">{tab.name}</span>
           </Button>
         ))}
       </div>
@@ -107,7 +110,7 @@ const Tabs = ({
             (tab, index) =>
               index === selectedIndex && (
                 <motion.div
-                  key={tab.name}
+                  key={"tab.name" + index + selectedIndex}
                   custom={direction}
                   variants={slideVariants}
                   initial="enter"
