@@ -83,15 +83,9 @@ const Header = () => {
 
   useEffect(() => {
     if (getMeQuery.data) {
-      try {
-        const getMe = getMeQuery.data.data;
-        const getMeUID = getMeQuery.data.data.id;
-        useAppStore.setState({ me: getMe });
+      const me = getMeQuery.data.data;
 
-        window.gtag("config", {
-          user_id: getMeUID,
-        });
-      } catch (error) {}
+      useAppStore.setState({ me });
     }
   }, [getMeQuery.data]);
 
