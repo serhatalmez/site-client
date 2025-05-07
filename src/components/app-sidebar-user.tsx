@@ -25,6 +25,7 @@ const AppSidebarUser = () => {
       };
     }),
   );
+
   let state = sessionStorage.getItem("navbarOpen");
   if (state === "false") {
     state = "collapsed";
@@ -86,7 +87,7 @@ const AppSidebarUser = () => {
             side="right"
             align="center"
             hidden={state !== "collapsed"}
-            sideOffset={2}
+            sideOffset={6}
           >
             Rewards
             <TooltipArrow className="fill-dark-1" />

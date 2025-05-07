@@ -635,11 +635,11 @@ const SidebarMenuButton = React.forwardRef<
             side="right"
             align="center"
             hidden={state !== "collapsed"}
-            sideOffset={2}
+            sideOffset={6}
             {...tooltip}
           >
             {tooltip.children}
-            <TooltipArrow className="fill-dark-1" />
+            <TooltipArrow className="fill-light-4" />
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
