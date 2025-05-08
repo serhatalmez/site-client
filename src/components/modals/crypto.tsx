@@ -14,7 +14,7 @@ import type {
   ICryptoAddress,
   IWalletMethods,
 } from "@/contexts/WalletContext/types";
-import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
+import { EWithdrawFeeLevel } from "@/contexts/WalletContext/types";
 import { EModalType } from "@/features/modal/types";
 import {
   getCryptoAddressForMethod,
@@ -46,12 +46,12 @@ const Crypto = () => {
 
   const [rate, setRate] = useState<number>(1);
   const [coinAmount, setCoinAmount] = useState<number>(0);
-  const [withdrawSpeed, setWithdrawSpeed] = useState<EWithdrawSpeed>(
-    EWithdrawSpeed.MEDIUM,
+  const [withdrawSpeed, setWithdrawSpeed] = useState<EWithdrawFeeLevel>(
+    EWithdrawFeeLevel.MEDIUM,
   );
   const [withdrawAddress, setWithdrawAddress] = useState<string>("");
   const [estimatedFee, setEstimatedFee] = useState<
-    Record<EWithdrawSpeed, number>
+    Record<EWithdrawFeeLevel, number>
   >({
     HIGH: 0,
     MEDIUM: 0,
@@ -321,36 +321,36 @@ const Crypto = () => {
                 <Button
                   variant="secondary"
                   className={twMerge(
-                    withdrawSpeed === EWithdrawSpeed.LOW
+                    withdrawSpeed === EWithdrawFeeLevel.LOW
                       ? "opacity-60"
                       : "opacity-100",
                     "w-full",
                   )}
-                  onClick={() => setWithdrawSpeed(EWithdrawSpeed.LOW)}
+                  onClick={() => setWithdrawSpeed(EWithdrawFeeLevel.LOW)}
                 >
                   Slow
                 </Button>
                 <Button
                   variant="secondary"
                   className={twMerge(
-                    withdrawSpeed === EWithdrawSpeed.MEDIUM
+                    withdrawSpeed === EWithdrawFeeLevel.MEDIUM
                       ? "opacity-60"
                       : "opacity-100",
                     "w-full",
                   )}
-                  onClick={() => setWithdrawSpeed(EWithdrawSpeed.MEDIUM)}
+                  onClick={() => setWithdrawSpeed(EWithdrawFeeLevel.MEDIUM)}
                 >
                   Normal
                 </Button>
                 <Button
                   variant="secondary"
                   className={twMerge(
-                    withdrawSpeed === EWithdrawSpeed.HIGH
+                    withdrawSpeed === EWithdrawFeeLevel.HIGH
                       ? "opacity-60"
                       : "opacity-100",
                     "w-full",
                   )}
-                  onClick={() => setWithdrawSpeed(EWithdrawSpeed.HIGH)}
+                  onClick={() => setWithdrawSpeed(EWithdrawFeeLevel.HIGH)}
                 >
                   Fast
                 </Button>

@@ -10,7 +10,6 @@ import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { logout } from "@/features/user/domain";
 import type { IUser } from "@/features/user/types";
-import useClipboard from "@/hooks/useClipboard";
 import { useModal } from "@/hooks/useModal";
 import Logout from "@/icons/logout.svg";
 
@@ -19,8 +18,6 @@ interface OverviewProfileProps {
 }
 
 const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
-  const { copy } = useClipboard();
-
   const { openModal } = useModal(EModalType.XP_BREAKDOWN);
 
   const logoutMutation = useMutation({

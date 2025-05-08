@@ -5,6 +5,8 @@ import { twMerge } from "tailwind-merge";
 
 import { cn } from "@/lib/utils";
 
+import { Loader } from "./loader";
+
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -15,6 +17,7 @@ interface ModalProps {
   className?: string;
   showHeader?: boolean;
   layoutClassName?: string;
+  loading?: boolean;
 }
 
 const Modal = memo(
@@ -27,6 +30,7 @@ const Modal = memo(
     title,
     titleIcon,
     showHeader = true,
+    loading = false,
   }: ModalProps) => {
     return (
       <Dialog
@@ -66,8 +70,14 @@ const Modal = memo(
                 )}
               </div>
             )}
-            <div className="hide-scrollbar flex size-full flex-col overflow-y-auto ">
-              {children}
+            <div className="hide-scrollbar flex size-full flex-col overflow-y-auto">
+              {loading ? (
+                <div className="flex size-full items-center justify-center">
+                  <Loader />
+                </div>
+              ) : (
+                <>{children}</>
+              )}
             </div>
           </div>
         </DialogPanel>

@@ -1,4 +1,4 @@
-export enum EWithdrawSpeed {
+export enum EWithdrawFeeLevel {
   HIGH = "HIGH",
   MEDIUM = "MEDIUM",
   LOW = "LOW",
@@ -33,10 +33,10 @@ interface IWalletContextProps {
     method: IWalletMethods,
     amount: number,
     address: string,
-    feeLevel: EWithdrawSpeed,
+    feeLevel: EWithdrawFeeLevel,
   ) => Promise<{ success: boolean }>;
   getRequiredWager: () => Promise<IRequiredWager>;
-  getEstimatedFee: (key: string) => Promise<Record<EWithdrawSpeed, number>>;
+  getEstimatedFee: (key: string) => Promise<Record<EWithdrawFeeLevel, number>>;
 }
 
 interface IWalletMethods {

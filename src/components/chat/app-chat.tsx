@@ -179,7 +179,7 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2 border-b border-dark-1",
+            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
           )}
         >
           <div className="relative flex w-full items-center justify-between text-sm ">

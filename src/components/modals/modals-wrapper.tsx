@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { BigWin } from "@/components/modals/big-win";
-import { BlockModal } from "@/components/modals/BlockModal";
 import { CaseInspector } from "@/components/modals/case-inspector";
 import { Cashier } from "@/components/modals/cashier";
 import { ChatTipModal } from "@/components/modals/chat-tip";
@@ -15,7 +14,6 @@ import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
 import { KYC } from "@/components/modals/kyc";
 import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
-import { MuteModal } from "@/components/modals/mute-user";
 import { OtherProfile } from "@/components/modals/other-profile";
 import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import RainTip from "@/components/modals/rain-tip";
@@ -45,9 +43,7 @@ export default function ModalsWrapper() {
       <KYC />
       <BigWin />
       <OtherProfile />
-      <MuteModal />
       <TipModal />
-      <BlockModal />
       <CaseInspector />
       <EnableTwoFactor />
       <VerifyTwoFactor />

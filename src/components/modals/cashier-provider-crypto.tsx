@@ -11,7 +11,7 @@ import type {
   ICryptoAddress,
   IWalletMethods,
 } from "@/contexts/WalletContext/types";
-import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
+import { EWithdrawFeeLevel } from "@/contexts/WalletContext/types";
 import {
   getCryptoAddressForMethod,
   getEstimatedFee as getEstimatedFeeDomain,
@@ -66,12 +66,12 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
 
   const [rate, setRate] = useState<number>(1);
   const [coinAmount, setCoinAmount] = useState<number>(0);
-  const [withdrawSpeed, setWithdrawSpeed] = useState<EWithdrawSpeed>(
-    EWithdrawSpeed.MEDIUM,
+  const [withdrawSpeed, setWithdrawSpeed] = useState<EWithdrawFeeLevel>(
+    EWithdrawFeeLevel.MEDIUM,
   );
   const [withdrawAddress, setWithdrawAddress] = useState<string>("");
   const [estimatedFee, setEstimatedFee] = useState<
-    Record<EWithdrawSpeed, number>
+    Record<EWithdrawFeeLevel, number>
   >({
     HIGH: 0,
     MEDIUM: 0,
@@ -172,13 +172,13 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
   const handleSpeedChange = (index: number) => {
     switch (index) {
       case 0:
-        setWithdrawSpeed(EWithdrawSpeed.LOW);
+        setWithdrawSpeed(EWithdrawFeeLevel.LOW);
         break;
       case 1:
-        setWithdrawSpeed(EWithdrawSpeed.MEDIUM);
+        setWithdrawSpeed(EWithdrawFeeLevel.MEDIUM);
         break;
       case 2:
-        setWithdrawSpeed(EWithdrawSpeed.HIGH);
+        setWithdrawSpeed(EWithdrawFeeLevel.HIGH);
         break;
       default:
         break;
@@ -409,9 +409,9 @@ const CashierProviderCrypto: React.FC<CashierProviderCryptoProps> = ({
                 tabsClassName="w-full bg-dark-4 max-md:flex-col"
                 showContent={false}
                 currentIndex={
-                  withdrawSpeed === EWithdrawSpeed.LOW
+                  withdrawSpeed === EWithdrawFeeLevel.LOW
                     ? 0
-                    : withdrawSpeed === EWithdrawSpeed.MEDIUM
+                    : withdrawSpeed === EWithdrawFeeLevel.MEDIUM
                       ? 1
                       : 2
                 }

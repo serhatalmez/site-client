@@ -1,5 +1,6 @@
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
+import Image from "next/image";
 import React from "react";
 
 import type { LevelTier } from "@/constants/level";
@@ -63,12 +64,27 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
         {...props}
       >
         {useRank && rank && !isStaff && (
-          <img
-            src={`https://cdn.csgold.bet/assets/v2/ICONS/${rank.toLowerCase()}.webp`}
-            alt={rank}
-            width={size === "sm" ? 8 : 13}
-            height={size === "sm" ? 10 : 16}
-          />
+          <>
+            {size === "sm" ? (
+              <Image
+                className={"h-[9px] w-[8px]"}
+                src={`/assets/${rank.toLowerCase()}.webp`}
+                alt={rank}
+                width={8}
+                height={9}
+              />
+            ) : (
+              <div className={"flex size-[18px] items-center justify-center"}>
+                <Image
+                  className={"h-[16px] w-[13px]"}
+                  src={`/assets/${rank.toLowerCase()}.webp`}
+                  alt={rank}
+                  width={13}
+                  height={16}
+                />
+              </div>
+            )}
+          </>
         )}
         {!isStaff ? (
           <span>{role?.toLowerCase() === "bot" ? "Bot" : `${level}`}</span>

@@ -5,11 +5,17 @@ import type {
   IWalletMethods,
   IWithdrawCrypto,
 } from "@/contexts/WalletContext/types";
-import { EWithdrawSpeed } from "@/contexts/WalletContext/types";
+import { EWithdrawFeeLevel } from "@/contexts/WalletContext/types";
 import type { ISearchUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
-const tipUser = async (amount: number, userId: string) => {
+const tipUser = async ({
+  amount,
+  userId,
+}: {
+  amount: number;
+  userId: string;
+}): Promise<APIResponse<null>> => {
   return api.post("wallet/tip", { amount, userId });
 };
 
@@ -34,18 +40,18 @@ const makeCryptoWithdraw = async ({
   method: IWalletMethods;
   amount: number;
   address: string;
-  feeLevel: EWithdrawSpeed;
+  feeLevel: EWithdrawFeeLevel;
 }) => {
   let realFeeLevel: string;
 
   switch (feeLevel) {
-    case EWithdrawSpeed.FAST:
+    case EWithdrawFeeLevel.HIGH:
       realFeeLevel = "HIGH";
       break;
-    case EWithdrawSpeed.NORMAL:
+    case EWithdrawFeeLevel.MEDIUM:
       realFeeLevel = "MEDIUM";
       break;
-    case EWithdrawSpeed.SLOW:
+    case EWithdrawFeeLevel.LOW:
       realFeeLevel = "LOW";
       break;
     default:

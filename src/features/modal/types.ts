@@ -3,7 +3,6 @@ import type { ReactElement } from "react";
 
 import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
-import type { IMinUser } from "@/features/user/types";
 
 enum EModalType {
   "CASE_SELECTOR" = "CASE_SELECTOR",
@@ -14,7 +13,7 @@ enum EModalType {
   "VERIFY_TWO_FACTOR" = "VERIFY_TWO_FACTOR",
   "OPEN_REWARD_CASE" = "OPEN_REWARD_CASE",
   "TIP_USER" = "TIP_USER",
-  "BLOCK_USER" = "BLOCK_USER",
+
   "CASHIER" = "CASHIER",
   "CRYPTO" = "CRYPTO",
   "SELFBAN" = "SELFBAN",
@@ -42,7 +41,6 @@ enum EModalType {
   "BIG_WIN" = "BIG_WIN",
   "OTHER_PROFILE" = "OTHER_PROFILE",
   "PROVABLY_FAIR" = "PROVABLY_FAIR",
-  "MUTE_USER" = "MUTE_USER",
   "CASE_INFO" = "CASE_INFO",
   "INFO_MODAL" = "INFO_MODAL",
   "RAIN_TIP" = "RAIN_TIP",
@@ -93,15 +91,6 @@ type IModalData = {
     serverSeed: string;
     publicSeed: string | null;
     eosBlockId: number | null;
-  };
-  [EModalType.BLOCK_USER]: {
-    user?: IMinUser;
-  };
-  [EModalType.MUTE_USER]: {
-    user?: IMinUser;
-  };
-  [EModalType.TIP_USER]: {
-    user?: IMinUser;
   };
   [EModalType.MANUAL_WITHDRAW]: {
     title: string;

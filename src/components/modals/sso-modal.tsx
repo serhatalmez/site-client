@@ -41,7 +41,7 @@ const SSOModal: React.FC = () => {
       onClose={closeModal}
     >
       <div className="relative grid h-full grid-cols-8 max-md:flex max-md:flex-col">
-        <div className="col-span-5 flex flex-col gap-3 p-8 max-md:order-2">
+        <div className="col-span-5 flex h-full flex-col justify-between gap-3 p-8 max-md:order-2">
           <h1 className="text-xl font-semibold">
             {isLogin ? "Login" : "Register"}
           </h1>

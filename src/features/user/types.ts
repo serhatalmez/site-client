@@ -83,7 +83,7 @@ type IMinUser = Pick<
 >;
 
 interface ISearchUser {
-  displayName: string;
+  username: string;
   userId: string;
   avatar: string;
   steamId: string;
