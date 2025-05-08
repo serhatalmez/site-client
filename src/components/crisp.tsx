@@ -30,7 +30,7 @@ const CrispChat = () => {
 
     if (!me) return;
 
-    Crisp.user.setNickname(me?.displayName || "Guest");
+    Crisp.user.setNickname(me?.username || "Guest");
     Crisp.user.setAvatar(me?.avatar || "");
 
     Crisp.session.onLoaded(() => {

@@ -42,7 +42,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
             className="rounded-md"
           />
           <div className="flex flex-col">
-            <span className="font-medium">{me.displayName}</span>
+            <span className="font-medium">{me.username}</span>
             {/* <div className="flex items-center gap-2">
               <span
                 className="cursor-pointer text-xs text-white/50 transition-colors hover:text-yellow-2"

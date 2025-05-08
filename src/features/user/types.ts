@@ -17,8 +17,8 @@ interface IRedeemCodeForm {
 interface IUser {
   id: string;
   avatar: string;
+  username: string;
   role: EUserRoles;
-  displayName: string;
   xp: number;
   wallet: {
     id: string;
@@ -75,7 +75,7 @@ type IMinUser = Pick<
   | "steamId"
   | "id"
   | "avatar"
-  | "displayName"
+  | "username"
   | "xp"
   | "role"
   | "isAnon"

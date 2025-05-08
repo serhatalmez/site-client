@@ -59,7 +59,7 @@ interface ICreateBattleCase {
 interface IBattleUser {
   seat: number;
   id: string;
-  displayName: string;
+  username: string;
   avatar: string;
   drops: number[];
   xp: number;

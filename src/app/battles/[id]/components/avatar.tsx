@@ -35,7 +35,7 @@ const Avatar: React.FC<AvatarProps> = ({
     <div className={cn("flex items-center relative w-full h-full ")}>
       <div className="flex h-8 w-full items-center gap-3 max-md:h-32 max-md:flex-col">
         <div className="flex shrink-0 items-center justify-between rounded-md ">
-          {user?.displayName ? (
+          {user?.username ? (
             <Image
               src={
                 user.avatar
@@ -58,7 +58,7 @@ const Avatar: React.FC<AvatarProps> = ({
               <div
                 className={cn(
                   "flex overflow-hidden text-ellipsis font-small text-sm md:font-medium md:text-md w-full text-center px-3 mt-3 md:mt-0",
-                  user?.displayName ? "text-white" : "text-foreground",
+                  user?.username ? "text-white" : "text-foreground",
                 )}
               >
                 Waiting for player...
@@ -72,7 +72,7 @@ const Avatar: React.FC<AvatarProps> = ({
             isMobile ? "flex-col-reverse" : "max-md:flex-col md:truncate",
           )}
         >
-          {user?.displayName && (
+          {user?.username && (
             <LevelArea
               level={XpToLevel(user?.xp || 0)}
               rank={user?.isBot ? "Gladiator" : user?.currentLevel?.Tier}
@@ -85,14 +85,14 @@ const Avatar: React.FC<AvatarProps> = ({
           <div
             className={cn(
               "justify-center md:justify-start flex overflow-hidden text-ellipsis font-small text-sm md:font-medium md:text-md w-full text-center",
-              user?.displayName ? "text-white" : "text-foreground",
+              user?.username ? "text-white" : "text-foreground",
             )}
           >
-            {user?.isBot ? botToName(seat) : user?.displayName}
+            {user?.isBot ? botToName(seat) : user?.username}
           </div>
         </div>
 
-        {user?.displayName && (
+        {user?.username && (
           <div
             className={cn(
               "flex-shrink-0 flex items-center gap-1 h-[30px] bg-white/20 px-2 md:rounded max-md:w-full justify-center",

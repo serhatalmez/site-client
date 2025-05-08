@@ -23,7 +23,7 @@ const MuteModal = () => {
   const [userName, setUserName] = useState("");
   const [userId, setUserId] = useState("");
   const [description, setDescription] = useState(
-    `Muted by ${me?.displayName || "an staff member"}`,
+    `Muted by ${me?.username || "an staff member"}`,
   );
   const handleMute = (duration?: number) => {
     muteUser(userId, description, duration).then((res) => {

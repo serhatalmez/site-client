@@ -85,7 +85,7 @@ const Winners: React.FC<WinnersProps> = ({ users, winners }) => {
             height={18}
             className="rounded"
           />
-          {formatName(user.seat, user.id, user.displayName)}
+          {formatName(user.seat, user.id, user.username)}
           {index !== winnerUsers.length - 1 && (
             <span className="font-normal">&</span>
           )}

@@ -6,7 +6,7 @@ import type { LevelTier } from "@/constants/level";
 import { LevelArea } from "./level-area";
 
 type IShortUser = {
-  displayName?: string;
+  username?: string;
   avatar?: string;
   currentLevel?: {
     Level: number;
@@ -51,13 +51,13 @@ const DisplayUser = ({
         type === "vertical" && "flex-col",
       )}
     >
-      {user.avatar && user.displayName && (
+      {user.avatar && user.username && (
         <img
           src={
             user.avatar ??
             "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
           }
-          alt={user.displayName}
+          alt={user.username}
           width={avatarSize || 32}
           height={avatarSize || 32}
           className={twMerge(
@@ -87,7 +87,7 @@ const DisplayUser = ({
               )}
               onClick={onClick}
             >
-              {user.displayName}
+              {user.username}
             </span>
             {!noLevel && user.currentLevel && (
               <LevelArea

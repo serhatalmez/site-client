@@ -168,7 +168,7 @@ export const GameTie: React.FC<GameTieProps> = ({
               {formatName(
                 winningUser.seat,
                 winningUser.id,
-                winningUser.displayName,
+                winningUser.username,
               )}
             </div>
           </motion.div>

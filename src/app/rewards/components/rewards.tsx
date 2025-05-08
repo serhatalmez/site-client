@@ -187,7 +187,7 @@ const Rewards = () => {
           <div className="relative -top-6 flex w-full items-center justify-between p-4 px-6">
             <div className="flex flex-col gap-4">
               <span className="text-base text-yellow-2">
-                Welcome back, {me?.displayName}
+                Welcome back, {me?.username}
               </span>
               <div className="flex items-center gap-3">
                 <Gift className="size-6 text-yellow-2" />

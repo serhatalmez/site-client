@@ -109,7 +109,7 @@ const ChatBigGame = ({ game, user }: IChatBigGame) => {
             })
           }
         >
-          {user.displayName}
+          {user.username}
           <Image
             src={`https://cdn.csgold.bet/assets/v2/ICONS/${user.currentLevel.Tier.toLowerCase()}.webp`}
             alt=""

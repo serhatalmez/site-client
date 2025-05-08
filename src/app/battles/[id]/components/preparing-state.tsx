@@ -109,7 +109,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               />
             </>
           ))}
-        {user?.displayName ? (
+        {user?.username ? (
           <div className="flex flex-col items-center gap-6 max-md:gap-3">
             <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-green-1 shadow-green-glow max-md:size-12 max-md:rounded-lg">
               <Image
@@ -125,7 +125,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             </div>
 
             <span className="text-balance text-center text-base font-bold text-white max-md:text-xs">
-              {formatName(user.seat, user.id, user.displayName)}
+              {formatName(user.seat, user.id, user.username)}
             </span>
             <span className="flex items-center gap-2 text-sm font-medium text-green-1 max-md:text-xs">
               <Checkbox className="size-4" /> Ready

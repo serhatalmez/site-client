@@ -105,9 +105,9 @@ const NavbarBrowse = () => {
               className="size-10 rounded transition-all duration-300 group-data-[collapsible=icon]:size-10"
             />
             <div className="flex size-full flex-col justify-between">
-              <div className="flex items-center gap-2">
+              <div className="flex w-full items-center gap-2">
                 <p className="max-w-[100px] truncate text-sm font-medium leading-5">
-                  {me?.displayName}
+                  {me?.username}
                 </p>
                 <LevelArea
                   level={XpToLevel(me.xp)}
@@ -163,7 +163,7 @@ const NavbarBrowse = () => {
             {items.map((game) => (
               <div
                 key={game.name}
-                className="flex w-full cursor-pointer items-center gap-2 rounded bg-dark-3 p-5"
+                className="flex w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"
                 onClick={() => handleClick(game.href || "", game.type)}
               >
                 <game.icon className="size-4 text-light-2" />

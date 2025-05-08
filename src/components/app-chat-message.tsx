@@ -36,7 +36,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     const muteModal = useModal(EModalType.MUTE_USER);
     const { me } = useAppStore();
     const handleMessageClick = () => {
-      onMention(message.user?.displayName || "");
+      onMention(message.user?.username || "");
     };
 
     const isCurrentUser = useMemo(
@@ -97,11 +97,11 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
             </div>
           )}
           <Popover>
-            {message && message.user?.displayName && (
+            {message && message.user?.username && (
               <PopoverTrigger>
                 <MessageContent
                   message={message}
-                  readerName={message.user?.displayName || ""}
+                  readerName={message.user?.username || ""}
                 />
               </PopoverTrigger>
             )}

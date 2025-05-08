@@ -263,7 +263,7 @@ const TopThreeRaffle = () => {
                       <div className="mb-2">
                         <Image
                           src={entry.user.avatar}
-                          alt={`${entry.user.displayName}'s avatar`}
+                          alt={`${entry.user.username}'s avatar`}
                           className="rounded-full object-cover"
                           width={50}
                           height={50}
@@ -272,7 +272,7 @@ const TopThreeRaffle = () => {
                     </div>
                     <div className="text-center">
                       <div className="mb-2 truncate text-xs text-white">
-                        {entry.user.displayName}
+                        {entry.user.username}
                       </div>
                       <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-dark-1 p-2.5 shadow-sm">
                         <div className="flex items-center gap-1.5">

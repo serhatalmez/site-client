@@ -50,9 +50,7 @@ const LeaderboardEntryComponent = ({
     return "tickets" in entry;
   };
 
-  const displayName = isRaffleEntry(entry)
-    ? entry.user.displayName
-    : entry.displayName;
+  const username = isRaffleEntry(entry) ? entry.user.username : entry.username;
   const avatar = isRaffleEntry(entry) ? entry.user.avatar : entry.avatar;
   const wagered = isRaffleEntry(entry)
     ? entry.totalWageredDuring
@@ -79,7 +77,7 @@ const LeaderboardEntryComponent = ({
           <DisplayUser
             user={{
               avatar,
-              displayName,
+              username,
               currentLevel: isRaffleEntry(entry)
                 ? entry.user.currentLevel
                 : entry.currentLevel,
@@ -155,7 +153,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
         Tier: "Gladiator",
         XP: 0,
       },
-      displayName: "User",
+      username: "User",
       isAnon: true,
       totalWager: 0,
       userId: Math.random().toString(),

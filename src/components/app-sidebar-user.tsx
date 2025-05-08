@@ -36,7 +36,7 @@ const AppSidebarUser = () => {
           <div className="flex size-full flex-col justify-between">
             <div className="flex items-center gap-2">
               <p className="max-w-[100px] truncate text-sm font-medium leading-5">
-                {me?.displayName}
+                {me?.username}
               </p>
               <LevelArea
                 level={XpToLevel(me.xp)}

@@ -173,7 +173,7 @@ const ChatTipModal = () => {
                       />
                       <div className="flex flex-col">
                         <span className="text-sm font-normal text-white">
-                          {user.displayName}
+                          {user.username}
                         </span>
                         <span className="text-gray-t text-xs font-normal">
                           {user.steamId}

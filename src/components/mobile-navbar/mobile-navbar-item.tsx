@@ -52,7 +52,7 @@ const MobileNavbarItem: React.FC<MobileNavbarItemProps> = ({
       </div>
       <span
         className={twMerge(
-          "text-xs font-semibold transition-all duration-200 ease-in-out",
+          "text-[10px] font-medium transition-all duration-200 ease-in-out",
           isActive ? "text-yellow-2" : "text-light-2",
           item.name === "Rewards" && "text-green-1",
         )}
