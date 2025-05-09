@@ -144,13 +144,8 @@ export function CreateBattleFooter() {
             onClick={onCreateBattle}
             requiresAuth
             loading={loading}
-            disabled={
-              totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
-            }
           >
-            {totalMaxPayout > (serverInfo?.maxPayout.BATTLES.USER ?? Infinity)
-              ? "Maximum exceed"
-              : "Create Battle"}
+            Create Battle
             {settings.eventMode === "xmas" && (
               <Image
                 src="https://cdn.csgold.bet/assets/v2/xmas/create_battle_snow.webp"
