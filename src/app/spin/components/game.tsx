@@ -173,10 +173,10 @@ const Game = ({
       }
 
       // Select the div and update its boxShadow
-      if (bgElementRef.current) {
-        bgElementRef.current.style.backgroundColor =
-          diff > 0 ? "rgba(0, 0, 0, 0.25)" : "rgba(0, 0, 0, 0)";
-      }
+      // if (bgElementRef.current) {
+      //   bgElementRef.current.style.backgroundColor =
+      //     diff > 0 ? "rgba(0, 0, 0, 0.25)" : "rgba(0, 0, 0, 0)";
+      // }
 
       if (tickerElementRef.current) {
         tickerElementRef.current.style.visibility =
@@ -192,8 +192,8 @@ const Game = ({
   }, [startingAt, round]);
 
   return (
-    <div className="relative mt-4 h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
-      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-dark-1 bg-dark-4 shadow-inner max-lg:h-[90px]">
+    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
+      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md max-lg:h-[90px]">
         <div className="absolute left-0 top-0 z-10 h-full bg-roulette-gradient opacity-50" />
         <div className="absolute left-0 top-0 z-10 h-full rotate-180 bg-roulette-gradient opacity-50" />
 
@@ -215,7 +215,7 @@ const Game = ({
         >
           <div
             ref={bgElementRef}
-            className="header-timer-faded-bg absolute z-[9] flex size-full items-center bg-black/30 transition-all"
+            className="header-timer-faded-bg absolute z-[9] flex size-full items-center bg-transparent transition-all"
           />
 
           <p className="text-md z-10 -mt-2 flex items-center tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">

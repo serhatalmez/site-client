@@ -5,8 +5,13 @@ import type {
 import { ERouletteStates } from "@/app/spin/constants/types";
 import { numberToColor } from "@/utils/number-to-color";
 
+import { rouletteColors } from "../../constants/colors";
+
 export const getImagePath = (number: number) => {
-  return `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${numberToColor(number)}-counter.svg`;
+  const color = numberToColor(number);
+  const tileColor = color.toUpperCase() as ERouletteColors;
+  const imagePath = rouletteColors[tileColor]?.tileImage || "";
+  return imagePath;
 };
 
 export const getBlurColor = (number: number) => {

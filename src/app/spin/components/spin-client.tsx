@@ -203,9 +203,8 @@ function SpinClient() {
 
   return (
     <div className="main-padding flex w-full flex-col items-center">
-      <Header history={history} counts={counts} round={round} />
-
       <Game round={round} startingAt={startingAt} />
+      <Header history={history} counts={counts} round={round} />
 
       <BetComponent round={round} />
     </div>
