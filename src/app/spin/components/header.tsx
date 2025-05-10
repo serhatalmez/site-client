@@ -5,16 +5,16 @@ import { memo } from "react";
 
 import type { IRouletteHeaderProps } from "@/app/spin/constants/types";
 import { ERouletteColors } from "@/app/spin/constants/types";
-import { Button } from "@/components/ui/button";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info.svg";
-import { cn } from "@/lib/utils";
+import Volume from "@/icons/volume.svg";
+import { colorToNumber } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
-import { rouletteColors } from "../constants/colors";
 import HeaderHistoryTile from "./header-history-tile";
+import { getImagePath } from "./helpers/utils";
 
 interface ColorCounterProps {
   color: ERouletteColors;
@@ -25,24 +25,11 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
   const imagePath =
     settings.eventMode === "xmas"
       ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}-counter.svg`
-      : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${color.toLowerCase()}-counter.svg`;
+      : `${getImagePath(colorToNumber(color))}`;
 
   return (
     <>
-      <div
-        className={cn(
-          "bold flex items-center justify-center gap-1 rounded px-3.5 py-1.5 mx-0.3 border border-gray-500 border-opacity-50",
-          rouletteColors[color].counterClassName,
-        )}
-      >
-        <span
-          className={cn(
-            "text-sm font-medium text-black text-center w-4",
-            rouletteColors[color].counterTextClassName,
-          )}
-        >
-          {count}
-        </span>
+      <div className="flex items-center justify-between gap-1.5">
         <Image
           className="size-[16px]"
           width={16}
@@ -50,6 +37,9 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
           src={imagePath}
           alt={"counter"}
         />
+        <span className={"text-center text-sm font-semibold text-white"}>
+          {count}
+        </span>
       </div>
     </>
   );
@@ -64,15 +54,18 @@ const HistorySection = memo(
       : [...history].reverse();
 
     return (
-      <div className="flex items-center justify-center gap-1">
-        {shownHistory.map((entry, index) => (
-          <HeaderHistoryTile
-            key={`entry-${index}`}
-            entry={entry}
-            index={index}
-            active={index === shownHistory.length - 1}
-          />
-        ))}
+      <div className="flex w-full items-center justify-center gap-4">
+        <div className="text-sm font-semibold text-light-3">Previous Rolls</div>
+        <div className="flex items-center justify-center gap-1">
+          {shownHistory.map((entry, index) => (
+            <HeaderHistoryTile
+              key={`entry-${index}`}
+              entry={entry}
+              index={index}
+              active={index === shownHistory.length - 1}
+            />
+          ))}
+        </div>
       </div>
     );
   },
@@ -101,14 +94,8 @@ const Header = ({ history, counts, round }: IRouletteHeaderProps) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-between gap-2.5 ">
-      <div className="right-0 top-0 mb-[-50px] flex w-full items-center justify-end">
-        <Button variant="secondary" size="icon" onClick={handleOpenModal}>
-          <Info />
-        </Button>
-      </div>
-
-      <div className="flex items-center justify-center gap-1 rounded-md border-none bg-transparent px-3.5 py-1.5">
+    <div className="flex w-full items-center justify-between">
+      <div className="flex items-center gap-4 rounded-md">
         {Object.values(ERouletteColors).map((color) => (
           <ColorCounter
             key={`count-${color}`}
@@ -118,8 +105,25 @@ const Header = ({ history, counts, round }: IRouletteHeaderProps) => {
         ))}
       </div>
 
-      <div className="flex w-full items-center justify-center">
+      <div className="flex w-fit items-center justify-center">
         <HistorySection history={history} isMobile={isMobile} />
+      </div>
+
+      <div className="flex w-fit items-center justify-end gap-2">
+        <div
+          className="flex cursor-pointer items-center gap-1 px-3"
+          onClick={handleOpenModal}
+        >
+          <Volume className="size-5 text-light-4" />
+          <div className="text-sm font-semibold text-light-4">Sound On</div>
+        </div>
+        <div
+          className="flex cursor-pointer items-center gap-1 px-3"
+          onClick={handleOpenModal}
+        >
+          <Info className="size-5 text-light-4" />
+          <div className="text-sm font-semibold text-light-4">Fairness</div>
+        </div>
       </div>
     </div>
   );

@@ -2,8 +2,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { numberToColor } from "@/utils/number-to-color";
 
-import type { IRouletteRound } from "../constants/types";
+import type { ERouletteColors, IRouletteRound } from "../constants/types";
+import { getGlowColor } from "./helpers/bet-container-utils";
 import SpinnerTile from "./spinner-tile";
 
 const Game = ({
@@ -28,6 +30,7 @@ const Game = ({
   ];
 
   const [TILE_SIZE, setTileSize] = useState<number>(120);
+  const [glowColor, setGlowColor] = useState<string>("bg-light-5");
 
   useEffect(() => {
     const updateTileSize = () => {
@@ -116,6 +119,11 @@ const Game = ({
 
   useEffect(() => {
     if (round && round.state === "FINISHED") {
+      // find the winning color
+      const winningIndex = round.result!;
+      const winningColor = numberToColor(winningIndex);
+      const color = winningColor.toUpperCase() as ERouletteColors;
+      setGlowColor(getGlowColor(color, round.state));
       const resetTimer = setTimeout(() => {
         resetToGold();
       }, HIGHLIGHT_DURATION);
@@ -128,6 +136,7 @@ const Game = ({
     const shouldSpin = round && round.state === "SPINNING";
     if (shouldSpin) {
       const result = round.result!;
+      setGlowColor(getGlowColor("BLACK" as ERouletteColors.BLACK, "STOP"));
       spin(result, startingAt);
     }
   }, [round, startingAt]);
@@ -192,46 +201,60 @@ const Game = ({
   }, [startingAt, round]);
 
   return (
-    <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
-      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md max-lg:h-[90px]">
-        <div className="absolute left-0 top-0 z-10 h-full bg-roulette-gradient opacity-50" />
-        <div className="absolute left-0 top-0 z-10 h-full rotate-180 bg-roulette-gradient opacity-50" />
-
-        <div
-          className={cn("z-[5] flex w-0 items-center")}
-          style={{ transform: `translateX(${initialGoldOffset}px)` }}
-          ref={scope}
-        >
-          {replicators}
-        </div>
-      </div>
-
-      {/* the timer */}
-      <div className="absolute left-0 top-0 size-full items-center justify-center">
+    <>
+      <div
+        className={cn(
+          "absolute left-1/2 z-50 h-96 w-2/4 -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full",
+          glowColor,
+        )}
+      />
+      <div className="relative h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px]">
+        <div className="absolute left-0 top-0 z-40 size-full bg-spin-overlay"></div>
         <div
           className={cn(
-            "relative flex size-full flex-col items-center justify-center gap-2",
+            "flex h-[142px] items-center justify-center overflow-hidden rounded-md max-lg:h-[90px]",
+            round.state === "PREPARATION" && "opacity-20",
           )}
         >
+          <div className="absolute left-0 top-0 z-10 h-full bg-roulette-gradient opacity-50" />
+          <div className="absolute right-0 top-0 z-10 h-full rotate-180 bg-roulette-gradient opacity-50" />
+
           <div
-            ref={bgElementRef}
-            className="header-timer-faded-bg absolute z-[9] flex size-full items-center bg-transparent transition-all"
-          />
-
-          <p className="text-md z-10 -mt-2 flex items-center tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
-            <span ref={roundStateMessage}></span>
-          </p>
-          <p className="z-10 flex items-center text-2xl font-semibold tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
-            <span ref={timeLeftRef}></span>
-          </p>
+            className={cn("z-[5] flex w-0 items-center")}
+            style={{ transform: `translateX(${initialGoldOffset}px)` }}
+            ref={scope}
+          >
+            {replicators}
+          </div>
         </div>
-      </div>
 
-      <div
-        ref={tickerElementRef}
-        className="absolute left-1/2 top-1/2 z-[9] h-full w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100 shadow-[0px_4px_13.6px_rgba(0,0,0,0.25)]"
-      />
-    </div>
+        {/* the timer */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div
+            className={cn(
+              "relative flex size-full flex-col items-center justify-center gap-2",
+            )}
+          >
+            <div
+              ref={bgElementRef}
+              className="header-timer-faded-bg absolute z-[9] flex size-full items-center justify-center bg-transparent transition-all"
+            />
+
+            <p className="text-md z-10 -mt-2 flex items-center justify-center tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
+              <span ref={roundStateMessage}></span>
+            </p>
+            <p className="z-10 flex items-center justify-center text-2xl font-semibold tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
+              <span ref={timeLeftRef}></span>
+            </p>
+          </div>
+        </div>
+
+        <div
+          ref={tickerElementRef}
+          className="absolute left-1/2 top-1/2 z-[9] h-full w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100 shadow-[0px_4px_13.6px_rgba(0,0,0,0.25)]"
+        />
+      </div>
+    </>
   );
 };
 

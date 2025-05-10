@@ -237,6 +237,8 @@ module.exports = {
         "spin-card-ct":
           "radial-gradient(192.92% 192.92% at -55.42% -98.33%, #657597 0%, #212631 100%)",
         "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
+        "spin-overlay":
+          "linear-gradient(90deg, #13141B 0%, rgba(19, 20, 27, 0) 30%, rgba(19, 20, 27, 0) 70%, #13141B 100%)",
       },
       animation: {
         hide: "hide 0.5s forwards",

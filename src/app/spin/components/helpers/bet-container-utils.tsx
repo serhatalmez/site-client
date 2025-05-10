@@ -13,19 +13,6 @@ const getTextColorForColor = (color: ERouletteColors) => {
   }
 };
 
-const getTextForColor = (color: ERouletteColors) => {
-  switch (color) {
-    case ERouletteColors.GOLD:
-      return "Play Gold";
-    case ERouletteColors.RED:
-      return "Play White";
-    case ERouletteColors.BLACK:
-      return "Play Black";
-    case ERouletteColors.BAIT:
-      return "Play Inferno";
-  }
-};
-
 const getMultiplierColor = (color: ERouletteColors) => {
   switch (color) {
     case ERouletteColors.GOLD:
@@ -52,9 +39,23 @@ const getBlurColor = (color: ERouletteColors) => {
   }
 };
 
-export {
-  getBlurColor,
-  getMultiplierColor,
-  getTextColorForColor,
-  getTextForColor,
+const getGlowColor = (color: ERouletteColors, state: string) => {
+  if (state !== "FINISHED") {
+    return "bg-light-5";
+  }
+
+  switch (color) {
+    case ERouletteColors.RED:
+      return "bg-light-4";
+    case ERouletteColors.BLACK:
+      return "bg-[#5059B0]";
+    case ERouletteColors.BAIT:
+      return "bg-red-3";
+    case ERouletteColors.GOLD:
+      return "bg-[#AF792D]";
+    default:
+      return "bg-light-5";
+  }
 };
+
+export { getBlurColor, getGlowColor, getMultiplierColor, getTextColorForColor };

@@ -116,7 +116,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
             <TooltipProvider key={"overall-volume"} delayDuration={200}>
               <Tooltip>
                 <TooltipTrigger>
-                  <Info className="size-4 text-foreground" />
+                  <Info className="size-4 text-light-3" />
                 </TooltipTrigger>
                 <TooltipContent className="text-white">
                   <p>Overall volume is the volume of all sounds in the site.</p>

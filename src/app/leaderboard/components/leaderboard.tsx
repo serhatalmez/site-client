@@ -284,7 +284,7 @@ const LeaderBoardWrapper = () => {
               variant={"secondary"}
               size={"icon"}
             >
-              <Info className="size-4" />
+              <Info className="size-4 text-light-3" />
             </Button>
           </div>
         </div>

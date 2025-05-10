@@ -12,7 +12,11 @@ import { placeBet as placeRouletteBet } from "@/features/spin/domains";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
-import { colorToClassName, numberToColor } from "@/utils/number-to-color";
+import {
+  colorToClassName,
+  colorToNumber,
+  numberToColor,
+} from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 import DesktopBetListItem from "./desktop-bet-container";
@@ -20,8 +24,8 @@ import {
   getBlurColor,
   getMultiplierColor,
   getTextColorForColor,
-  getTextForColor,
 } from "./helpers/bet-container-utils";
+import { getImagePath } from "./helpers/utils";
 import MobileBetListItem from "./mobile-bet-item";
 
 const BetContainer = ({
@@ -96,7 +100,7 @@ const BetContainer = ({
                       src={
                         settings.eventMode === "xmas"
                           ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${color.toLowerCase()}.svg`
-                          : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${color.toLowerCase()}-counter.svg`
+                          : `${getImagePath(colorToNumber(color))}`
                       }
                       alt={`${color} icon`}
                       style={{ width: 32, height: 32 }}
@@ -108,9 +112,7 @@ const BetContainer = ({
                         getTextColorForColor(color),
                       )}
                     >
-                      <span className="hidden lg:inline">
-                        {getTextForColor(color)}
-                      </span>
+                      <span className="hidden lg:inline">PLACE BET</span>
                     </span>
                   </div>
 

@@ -1,8 +1,18 @@
+import { ERouletteColors } from "@/features/spin/types";
+
 const numberToColor = (num: number): "red" | "black" | "gold" | "bait" => {
   if (num >= 1 && num <= 7) return "red";
   if (num >= 8 && num <= 14) return "black";
   if (num == 15 || num == 16) return "bait";
   return "gold";
+};
+
+const colorToNumber = (color: ERouletteColors) => {
+  if (color === ERouletteColors.GOLD) return 0;
+  if (color === ERouletteColors.RED) return 1;
+  if (color === ERouletteColors.BLACK) return 8;
+  if (color === ERouletteColors.BAIT) return 15;
+  return -1; // Invalid color
 };
 
 const numberToBgColor = (num: number, tile?: boolean) => {
@@ -26,4 +36,4 @@ const colorToClassName = (
   return "";
 };
 
-export { colorToClassName, numberToBgColor, numberToColor };
+export { colorToClassName, colorToNumber, numberToBgColor, numberToColor };
