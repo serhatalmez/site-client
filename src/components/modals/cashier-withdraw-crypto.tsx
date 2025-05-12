@@ -1,0 +1,220 @@
+import { useMutation, useQuery } from "@tanstack/react-query";
+import Image from "next/image";
+import React, { useMemo, useState } from "react";
+import toast from "react-hot-toast";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { WithdrawFeeLevelLabels } from "@/features/wallet/constants";
+import {
+  getEstimatedFee as getEstimatedFeeDomain,
+  makeCryptoWithdraw as makeCryptoWithdrawDomain,
+} from "@/features/wallet/domain";
+import type { WalletCryptoMethodType } from "@/features/wallet/types";
+import { WithdrawFeeLevelEnum } from "@/features/wallet/types";
+import Coin from "@/icons/coin.svg";
+import { commafy } from "@/utils/commafy";
+
+import { Loader } from "../loader";
+import { Tabs } from "../tabs";
+import WarningBanner from "./cashier-warning-banner";
+
+interface CryptoWithdrawProps {
+  method: WalletCryptoMethodType;
+}
+
+const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
+  const makeCryptoWithdraw = useMutation({
+    mutationFn: makeCryptoWithdrawDomain,
+    mutationKey: ["MAKE_CRYPTO_WITHDRAW"],
+  });
+
+  const rate = useMemo(() => {
+    if (method && method.coinData) {
+      return method.coinData.coinPrice;
+    }
+    return 0;
+  }, [method]);
+
+  const [coinAmount, setCoinAmount] = useState<number>(0);
+  const [selectedNetworkId, setSelectedNetworkId] = useState<string>(
+    method.networks[0].id,
+  );
+
+  const selectedNetwork = useMemo(() => {
+    return (
+      method.networks.find((network) => network.id === selectedNetworkId) ||
+      method.networks[0]
+    );
+  }, [method, selectedNetworkId]);
+
+  const [feeLevel, setFeeLevel] = useState<WithdrawFeeLevelEnum>(
+    WithdrawFeeLevelEnum.MEDIUM,
+  );
+  const [withdrawAddress, setWithdrawAddress] = useState<string>("");
+
+  const estimatedFeeQuery = useQuery({
+    queryKey: ["GET_ESTIMATED_FEE", method.key],
+    queryFn: () => {
+      if (!method.key) return null;
+      return getEstimatedFeeDomain({
+        key: method.key,
+      });
+    },
+    enabled: !!method.key,
+  });
+
+  const estimatedFee = useMemo(() => {
+    if (estimatedFeeQuery.data) {
+      return estimatedFeeQuery.data.data;
+    }
+    return null;
+  }, [estimatedFeeQuery.data]);
+
+  const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setCoinAmount(parseFloat(e.target.value));
+  };
+
+  const handleWithdraw = () => {
+    if (!method) return;
+
+    makeCryptoWithdraw.mutate(
+      {
+        methodKey: selectedNetwork.key,
+        amount: coinAmount,
+        address: withdrawAddress,
+        feeLevel: feeLevel,
+      },
+      {
+        onSuccess: () => {
+          toast.success("Withdrawal request sent successfully");
+        },
+      },
+    );
+  };
+
+  const convertFee = (fee: number) => {
+    return commafy(fee * rate);
+  };
+
+  return (
+    <div className="flex size-full animate-slide-in-bottom flex-col gap-6">
+      <div className="flex w-full flex-col gap-6 text-sm">
+        <div className="flex w-full flex-col gap-2">
+          <div className="flex w-full items-center gap-1">
+            <span className="text-sm font-medium text-foreground">Amount</span>
+          </div>
+
+          <div className="flex w-full items-center gap-4">
+            <Input
+              value={coinAmount}
+              onChange={onCoinAmountChange}
+              type="number"
+              className="h-12 w-full font-semibold text-white"
+              placeholder="0.00"
+              icon={<Coin className="size-[18px]" />}
+            />
+
+            <div className="text-sm text-light-3">=</div>
+            <Input
+              value={coinAmount > 0 ? coinAmount / rate : 0}
+              readOnly
+              className="h-12 w-full font-semibold text-white"
+              placeholder="0.00"
+              icon={
+                <Image
+                  src={method.metadata.icon}
+                  alt={`${method.metadata.name} Icon`}
+                  className="size-[18px]"
+                  width={18}
+                  height={18}
+                />
+              }
+            />
+          </div>
+        </div>
+
+        {/* Withdraw Address */}
+        <div className="flex flex-col gap-1">
+          <div className="text-sm font-semibold text-light-2">Address</div>
+          <div className="flex w-full items-center gap-4">
+            <Input
+              value={withdrawAddress}
+              onChange={(e) => setWithdrawAddress(e.target.value)}
+              placeholder={`Paste ${method?.metadata.name} address to withdraw...`}
+              className="h-12 w-full"
+            />
+          </div>
+        </div>
+
+        <WarningBanner
+          type="WITHDRAW"
+          method={method}
+          networkName={selectedNetwork?.name}
+        />
+
+        {/* Withdraw Speed Tabs*/}
+        <div className="flex w-full items-center justify-between gap-2 max-md:flex-wrap max-md:gap-6">
+          <div className="flex w-full items-center md:max-w-md">
+            {estimatedFeeQuery.isLoading ? (
+              <div className="flex w-full items-center justify-center">
+                <Loader />
+              </div>
+            ) : (
+              <Tabs
+                tabs={Object.values(WithdrawFeeLevelEnum)
+                  .reverse()
+                  .map((level) => ({
+                    name: (
+                      <div className="flex size-full justify-between gap-3 text-light-2">
+                        {WithdrawFeeLevelLabels[level]}
+                        <span className="flex items-center gap-1 text-sm text-white">
+                          <Coin className="size-4" />
+                          {convertFee(estimatedFee?.[level] as number)}
+                        </span>
+                      </div>
+                    ),
+                  }))}
+                buttonVariant="secondary"
+                containerClassName="w-full rounded"
+                buttonClassName="h-8 w-full border-none"
+                tabsClassName="w-full bg-dark-4 max-md:flex-col gap-1 flex-nowrap"
+                showContent={false}
+                currentIndex={
+                  feeLevel === WithdrawFeeLevelEnum.LOW
+                    ? 0
+                    : feeLevel === WithdrawFeeLevelEnum.MEDIUM
+                      ? 1
+                      : 2
+                }
+                onTabChange={(index) => {
+                  setFeeLevel(
+                    index === 0
+                      ? WithdrawFeeLevelEnum.LOW
+                      : index === 1
+                        ? WithdrawFeeLevelEnum.MEDIUM
+                        : WithdrawFeeLevelEnum.HIGH,
+                  );
+                }}
+              />
+            )}
+          </div>
+          <div className="flex items-center justify-end gap-6 max-md:w-full max-md:justify-between">
+            <span className="flex items-center gap-1 text-base font-semibold">
+              <Coin className="size-3" />
+              {commafy(coinAmount > 0 ? coinAmount : 0.0)}
+            </span>
+            <Button
+              className="h-10 p-2 px-4 font-semibold"
+              onClick={() => handleWithdraw()}
+            >
+              Request Withdraw
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CryptoWithdraw;

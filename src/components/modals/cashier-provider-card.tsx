@@ -70,4 +70,4 @@ const ProviderCard = ({
   );
 };
 
-export { ProviderCard };
+export default ProviderCard;

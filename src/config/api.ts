@@ -28,6 +28,8 @@ api.interceptors.response.use(
     };
 
     if (!error.response.data.success && !notify) {
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
       const { description } = englishErrors[service][error_code];
       if (description) {
         toast.error(description);

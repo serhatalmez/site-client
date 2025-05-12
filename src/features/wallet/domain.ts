@@ -1,12 +1,11 @@
 import { api } from "@/config/api";
-import type {
-  ICryptoAddress,
-  IRequiredWager,
-  IWalletMethods,
-  IWithdrawCrypto,
-} from "@/contexts/WalletContext/types";
-import { EWithdrawFeeLevel } from "@/contexts/WalletContext/types";
 import type { ISearchUser } from "@/features/user/types";
+import type {
+  CryptoAddressResponseType,
+  RequiredWagerResponseType,
+  WalletMethodType,
+  WithdrawFeeLevelEnum,
+} from "@/features/wallet/types";
 import type { APIResponse } from "@/types/api";
 
 const tipUser = async ({
@@ -20,62 +19,48 @@ const tipUser = async ({
 };
 
 const getMethods = async () => {
-  return (await api.get<APIResponse<IWalletMethods[]>>("wallet/methods")).data;
+  return (await api.get<APIResponse<WalletMethodType[]>>("wallet/methods"))
+    .data;
 };
 
-const getCryptoAddressForMethod = async (method: IWalletMethods) => {
+const getCryptoAddressForMethod = async ({ key }: { key: string }) => {
   return (
-    await api.get<APIResponse<ICryptoAddress>>(
-      `fireblocks/${method.key}/address`,
+    await api.get<APIResponse<CryptoAddressResponseType>>(
+      `/fireblocks/${key}/address`,
     )
   ).data;
 };
 
 const makeCryptoWithdraw = async ({
-  method,
+  methodKey,
   amount,
   address,
   feeLevel,
 }: {
-  method: IWalletMethods;
+  methodKey: string;
   amount: number;
   address: string;
-  feeLevel: EWithdrawFeeLevel;
+  feeLevel: WithdrawFeeLevelEnum;
 }) => {
-  let realFeeLevel: string;
-
-  switch (feeLevel) {
-    case EWithdrawFeeLevel.HIGH:
-      realFeeLevel = "HIGH";
-      break;
-    case EWithdrawFeeLevel.MEDIUM:
-      realFeeLevel = "MEDIUM";
-      break;
-    case EWithdrawFeeLevel.LOW:
-      realFeeLevel = "LOW";
-      break;
-    default:
-      realFeeLevel = "MEDIUM";
-  }
-
   return (
-    await api.post<APIResponse<IWithdrawCrypto>>(`/fireblocks/withdraw`, {
+    await api.post<APIResponse<null>>(`/fireblocks/withdraw`, {
       amount,
       address,
-      method: method.key,
-      feeLevel: realFeeLevel,
+      method: methodKey,
+      feeLevel,
     })
   ).data;
 };
 
 const getRequiredWager = async () => {
-  return (await api.get<APIResponse<IRequiredWager>>("user/required-wager"))
-    .data;
+  return (
+    await api.get<APIResponse<RequiredWagerResponseType>>("user/required-wager")
+  ).data;
 };
 
 const getEstimatedFee = async ({ key }: { key: string }) => {
   return (
-    await api.get<APIResponse<Record<string, number>>>(
+    await api.get<APIResponse<Record<WithdrawFeeLevelEnum, number>>>(
       `/fireblocks/estimated-fees?assetId=${key}`,
     )
   ).data;
@@ -86,7 +71,7 @@ const searchUser = async (nameOrId: string) => {
     .data;
 };
 
-const redeemPromoCode = async (code: string) => {
+const redeemPromoCode = async ({ code }: { code: string }) => {
   return (await api.post<APIResponse<null>>(`promocode/redeem`, { code })).data;
 };
 

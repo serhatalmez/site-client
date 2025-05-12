@@ -15,6 +15,7 @@ import { XpToLevel } from "@/utils/xp-to-level";
 
 import { LevelArea } from "./level-area";
 import { Button } from "./ui/button";
+
 const AppSidebarUser = () => {
   const router = useRouter();
 
@@ -26,12 +27,6 @@ const AppSidebarUser = () => {
     }),
   );
 
-  let state = sessionStorage.getItem("navbarOpen");
-  if (state === "false") {
-    state = "collapsed";
-  } else {
-    state = "expanded";
-  }
   return (
     <div className="flex w-full flex-col gap-6 px-4 pb-6 pt-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
       {me && (
@@ -76,7 +71,7 @@ const AppSidebarUser = () => {
               className="h-[42px] w-full gap-1 truncate text-green-2"
               onClick={() => router.push("/rewards")}
             >
-              <Rewards className="mr-0" />
+              <Rewards className="group-data-[collapsible=icon]:ml-1" />
 
               <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
                 Rewards
@@ -86,7 +81,7 @@ const AppSidebarUser = () => {
           <TooltipContent
             side="right"
             align="center"
-            hidden={state !== "collapsed"}
+            className="group-data-[collapsible=icon]:hidden"
             sideOffset={6}
           >
             Rewards

@@ -1,4 +1,4 @@
-import { AtSign, VolumeOff } from "lucide-react";
+import { AtSign } from "lucide-react";
 import React, { useCallback, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -12,7 +12,6 @@ import { useAppStore } from "@/features/app/store";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
-import { EUserRoles } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 
 import { Button } from "./ui/button";
@@ -33,7 +32,7 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
   ({ message, currentUserId, onMention }) => {
     const [isExpanded, setIsExpanded] = useState(false);
     const userProfileModal = useModal(EModalType.OTHER_PROFILE);
-    const muteModal = useModal(EModalType.MUTE_USER);
+
     const { me } = useAppStore();
     const handleMessageClick = () => {
       onMention(message.user?.username || "");
@@ -125,24 +124,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                     </div>
                   </Button>
                 </PopoverClose>
-                {me?.role === EUserRoles.ADMINISTRATOR && (
-                  <PopoverClose>
-                    <Button
-                      onClick={() =>
-                        muteModal.openModal({ userId: message.user.id })
-                      }
-                      variant="ghost"
-                      className="w-full  text-gray-300"
-                    >
-                      <div className="flex w-full items-center">
-                        <span className="w-8">
-                          <VolumeOff size={16} />
-                        </span>
-                        Mute
-                      </div>
-                    </Button>
-                  </PopoverClose>
-                )}
               </PopoverContent>
             )}
           </Popover>

@@ -46,7 +46,7 @@ const ParticipantEntry = ({ index, item }: ParticipantEntryProps) => {
       <div className="max-md:1/2 flex w-3/4 overflow-x-auto">
         <DisplayUser
           user={{
-            displayName: item.displayName,
+            username: item.username,
             avatar: item.avatar,
             currentLevel: {
               Level: 5,

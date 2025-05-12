@@ -6,7 +6,6 @@ import { BigWin } from "@/components/modals/big-win";
 import { CaseInspector } from "@/components/modals/case-inspector";
 import { Cashier } from "@/components/modals/cashier";
 import { ChatTipModal } from "@/components/modals/chat-tip";
-import { Crypto } from "@/components/modals/crypto";
 import { EnableTwoFactor } from "@/components/modals/enable-two-factor";
 import { Event } from "@/components/modals/event";
 import InfoCardModal from "@/components/modals/info-card-modal";
@@ -53,7 +52,6 @@ export default function ModalsWrapper() {
       <KYCInfo />
       <ChatTipModal />
       <RainTip />
-      <Crypto />
       <ProvablyFairModal />
       <Cashier />
       <SSOModal />

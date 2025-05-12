@@ -1,8 +1,8 @@
 import { Dialog, DialogPanel } from "@headlessui/react";
-import { XIcon } from "lucide-react";
 import { memo } from "react";
 import { twMerge } from "tailwind-merge";
 
+import CloseIcon from "@/icons/close.svg";
 import { cn } from "@/lib/utils";
 
 import { Loader } from "./loader";
@@ -18,6 +18,7 @@ interface ModalProps {
   showHeader?: boolean;
   layoutClassName?: string;
   loading?: boolean;
+  titleClassName?: string;
 }
 
 const Modal = memo(
@@ -31,6 +32,7 @@ const Modal = memo(
     titleIcon,
     showHeader = true,
     loading = false,
+    titleClassName,
   }: ModalProps) => {
     return (
       <Dialog
@@ -54,7 +56,7 @@ const Modal = memo(
                   {titleIcon && (
                     <span className=" [&>*]:text-yellow-2">{titleIcon}</span>
                   )}
-                  <span className="text-xl font-semibold leading-none text-white">
+                  <span className="text-lg font-semibold leading-none text-white">
                     {title}
                   </span>
                 </div>
@@ -65,7 +67,7 @@ const Modal = memo(
                       onClose();
                     }}
                   >
-                    <XIcon className="size-5" />
+                    <CloseIcon className="size-5" />
                   </div>
                 )}
               </div>

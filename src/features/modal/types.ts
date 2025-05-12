@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { ReactElement } from "react";
 
-import type { IWalletMethods } from "@/contexts/WalletContext/types";
 import type { ICase, ICaseSkin } from "@/features/battles/types";
 
 enum EModalType {
@@ -13,9 +12,7 @@ enum EModalType {
   "VERIFY_TWO_FACTOR" = "VERIFY_TWO_FACTOR",
   "OPEN_REWARD_CASE" = "OPEN_REWARD_CASE",
   "TIP_USER" = "TIP_USER",
-
   "CASHIER" = "CASHIER",
-  "CRYPTO" = "CRYPTO",
   "SELFBAN" = "SELFBAN",
   "MOBILECART" = "MOBILECART",
   "CASE_INSPECTOR" = "CASE_INSPECTOR",
@@ -58,14 +55,6 @@ type IModalData = {
   };
   [EModalType.CASHIER]: {
     type: "DEPOSIT" | "WITHDRAW";
-  };
-  [EModalType.CRYPTO]: {
-    type: "DEPOSIT" | "WITHDRAW";
-    method: IWalletMethods | null;
-    cryptoAddress?: {
-      address: string;
-      qrCode: string;
-    } | null;
   };
   [EModalType.CASE_INSPECTOR]: {
     _case: ICase;

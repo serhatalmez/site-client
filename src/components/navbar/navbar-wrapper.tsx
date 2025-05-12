@@ -620,13 +620,6 @@ const SidebarMenuButton = React.forwardRef<
       };
     }
 
-    // fetch state from cookie
-    let state = sessionStorage.getItem("navbarOpen");
-    if (state === "false") {
-      state = "collapsed";
-    } else {
-      state = "expanded";
-    }
     return (
       <TooltipProvider delayDuration={0}>
         <Tooltip>
@@ -634,7 +627,7 @@ const SidebarMenuButton = React.forwardRef<
           <TooltipContent
             side="right"
             align="center"
-            hidden={state !== "collapsed"}
+            className="group-data-[collapsible=icon]:hidden"
             sideOffset={6}
             {...tooltip}
           >
