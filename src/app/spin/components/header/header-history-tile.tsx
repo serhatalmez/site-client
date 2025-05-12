@@ -6,7 +6,7 @@ import { twMerge } from "tailwind-merge";
 
 import { settings } from "@/utils/settings";
 
-import { getImagePath } from "./helpers/utils";
+import { getImagePath } from "../helpers/utils";
 
 export default function HeaderHistoryTile({
   entry,

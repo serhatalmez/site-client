@@ -39,22 +39,38 @@ const getBlurColor = (color: ERouletteColors) => {
   }
 };
 
-const getGlowColor = (color: ERouletteColors, state: string) => {
+const getGlowColor = (
+  color: ERouletteColors,
+  state: string,
+  isMobile?: boolean,
+) => {
   if (state !== "FINISHED") {
-    return "bg-light-5";
+    return "bg-light-4";
   }
 
   switch (color) {
     case ERouletteColors.RED:
-      return "bg-light-4";
-    case ERouletteColors.BLACK:
-      return "bg-[#5059B0]";
-    case ERouletteColors.BAIT:
-      return "bg-red-3";
-    case ERouletteColors.GOLD:
-      return "bg-[#AF792D]";
-    default:
       return "bg-light-5";
+    case ERouletteColors.BLACK:
+      if (isMobile) {
+        return "bg-[#444BB2]";
+      } else {
+        return "bg-[#5059B0]";
+      }
+    case ERouletteColors.BAIT:
+      if (isMobile) {
+        return "bg-[#8B4646]";
+      } else {
+        return "bg-red-3";
+      }
+    case ERouletteColors.GOLD:
+      if (isMobile) {
+        return "bg-[#82642D]";
+      } else {
+        return "bg-[#AF792D]";
+      }
+    default:
+      return "bg-light-4";
   }
 };
 

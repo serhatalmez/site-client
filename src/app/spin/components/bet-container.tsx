@@ -61,7 +61,7 @@ const BetContainer = ({
   };
 
   return (
-    <div className="mt-16 flex w-full flex-col gap-3 max-md:mt-3">
+    <div className="mt-8 flex w-full flex-col gap-3 max-md:mt-3">
       <div className="grid grid-cols-4 gap-8 max-md:justify-between max-md:gap-2">
         {Object.values(ERouletteColors).map((color) => {
           return (

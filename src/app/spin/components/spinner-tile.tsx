@@ -10,8 +10,8 @@ const SpinnerTile = memo(({ number }: { number: number }) => {
   return (
     <div
       className={cn(
-        `relative overflow-hidden mx-1 my-3 mb-2 lg:mx-[4px] lg:my-[12px] 
-        inline-block aspect-square h-[100px] max-lg:h-[72px] 
+        `relative overflow-hidden
+        inline-block aspect-square h-[100px]
         rounded-sm transition-shadow duration-200`,
       )}
     >
@@ -19,7 +19,7 @@ const SpinnerTile = memo(({ number }: { number: number }) => {
         fill
         src={imagePath}
         alt={`spin-tile`}
-        className="z-10 w-6 lg:w-8"
+        className="z-10"
         loading="eager"
       />
     </div>

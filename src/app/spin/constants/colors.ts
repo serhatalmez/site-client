@@ -6,14 +6,14 @@ const rouletteColors = {
     multiplier: 2,
     counterClassName: "bg-[#d6d6d6]",
     counterTextClassName: "text-black",
-    tileImage: "/assets/spin_tiles/CT.webp",
+    tileImage: "/assets/spin_tiles/T.webp",
   },
   [ERouletteColors.BLACK]: {
     name: "BLACK",
     multiplier: 2,
     counterClassName: "bg-[#1a1e27]",
     counterTextClassName: "text-white",
-    tileImage: "/assets/spin_tiles/T.webp",
+    tileImage: "/assets/spin_tiles/CT.webp",
   },
   [ERouletteColors.GOLD]: {
     name: "GOLD",
