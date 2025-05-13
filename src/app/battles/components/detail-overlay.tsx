@@ -1,0 +1,60 @@
+/* eslint-disable @next/next/no-img-element */
+import type { CaseSkinInterface } from "@/features/battles/types";
+import Coin from "@/icons/coin.svg";
+import { commafy } from "@/utils/commafy";
+
+function DetailOverlay({
+  itemData,
+  showDetails,
+}: {
+  itemData: CaseSkinInterface;
+  showDetails: boolean;
+}) {
+  if (!showDetails || !itemData) {
+    return null;
+  }
+
+  const nameMatch = itemData.name.match(/^(.*?)(\s*\(.*\))?$/);
+  const mainName = nameMatch?.[1] ?? itemData.name;
+  const grade = nameMatch?.[2] ?? null;
+
+  return (
+    <div className="absolute z-[101] flex size-full flex-col justify-between gap-1 overflow-hidden rounded-lg bg-black/50 px-1.5 pb-0.5 pt-1.5 text-xs font-medium text-white backdrop-blur-sm">
+      <div className="flex flex-col text-xs font-semibold">
+        {/* <div>Price</div> */}
+        <div className="left-0 flex items-center gap-1 md:right-0 md:justify-end ">
+          {/* <img src="/icons/coin.webp" alt="coin" className="size-3 " /> */}
+          <Coin className="size-3" />
+          <div className="text-xxs opacity-80">{commafy(itemData.price)}</div>
+        </div>
+      </div>
+
+      <div className="absolute top-0 mt-[6px] flex-col">
+        <div className=" font-semibold opacity-0 md:opacity-100">Full Name</div>
+        <div className="opacity-80 ">
+          {grade && (
+            <div className="-mb-[2px] mt-0.5 text-[8px]">{grade.trim()}</div>
+          )}
+          <div className="text-xxs md:text-xs">{mainName}</div>
+        </div>
+      </div>
+
+      <div className="mb-1 mt-auto flex flex-col justify-between md:flex-row md:gap-2">
+        <div className="text-xxs flex flex-col">
+          <div>Ticket Range:</div>
+          <div className="text-[8px] opacity-80">
+            {itemData.ticketStart} - {itemData.ticketEnd}
+          </div>
+        </div>
+        <div className="text-xxs flex flex-row gap-1.5 md:flex-col md:gap-0">
+          <div className="text-xxs -mt-px md:mt-0 ">Odds</div>
+          <div className="text-[8px] opacity-80">
+            {(itemData.odds * 100).toFixed(2)}%
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default DetailOverlay;

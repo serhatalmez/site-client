@@ -1,7 +1,7 @@
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
 export default function filterCases(
-  cases: ICase[],
+  cases: CaseWithSkinsInterface[],
   nameFilter: string,
   tagFilter: string,
   priceRange: number,

@@ -105,8 +105,14 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <GoogleTagManager gtmId={process.env.GA_MEASUREMENT_ID || ""} />
       <Providers>
+        <GoogleTagManager
+          gtmId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
+        />
+        <GoogleTagManager
+          gtmId={process.env.NEXT_PUBLIC_ADS_MEASUREMENT_ID || ""}
+        />
+
         <SkinsbackContextProvider>
           <body
             className={`${satoshi.className} size-full  overflow-hidden bg-dark-4`}
