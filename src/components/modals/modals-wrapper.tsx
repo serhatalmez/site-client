@@ -4,12 +4,11 @@ import { createPortal } from "react-dom";
 
 import { BigWin } from "@/components/modals/big-win";
 import { CaseInspector } from "@/components/modals/case-inspector";
-import { Cashier } from "@/components/modals/cashier";
 import { ChatTipModal } from "@/components/modals/chat-tip";
 import { EnableTwoFactor } from "@/components/modals/enable-two-factor";
 import { Event } from "@/components/modals/event";
 import InfoCardModal from "@/components/modals/info-card-modal";
-import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
+// import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
 import { KYC } from "@/components/modals/kyc";
 import { KYCInfo } from "@/components/modals/kyc-info";
 import { Visitor } from "@/components/modals/kyc-visitor";
@@ -53,10 +52,10 @@ export default function ModalsWrapper() {
       <ChatTipModal />
       <RainTip />
       <ProvablyFairModal />
-      <Cashier />
+      {/* <Cashier /> */}
       <SSOModal />
       <Event />
-      <InspectRewardCard />
+      {/* <InspectRewardCard /> */}
     </>,
     document.body,
   );

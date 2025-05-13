@@ -3,22 +3,22 @@ import { api } from "@/config/api";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { EBattleMode } from "@/features/battles/constants";
 import type {
-  ICase,
-  ICaseBattle,
-  ICaseSkin,
-  ICreateBattleCase,
+  CaseBattleInterface,
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+  CreateBattleCaseInterface,
   OpenCaseResponse,
 } from "@/features/battles/types";
 import type { APIResponse } from "@/types/api";
 
 const getCases = async () => {
-  return (await api.get<APIResponse<ICase[]>>("/cases")).data;
+  return (await api.get<APIResponse<CaseWithSkinsInterface[]>>("/cases")).data;
 };
 
 const getActiveBattles = async (sortBy?: string, sortType?: "asc" | "desc") => {
   try {
     return (
-      await api.get<APIResponse<ICaseBattle[]>>("/cases/battles", {
+      await api.get<APIResponse<CaseBattleInterface[]>>("/cases/battles", {
         params: { sortBy, sortType },
       })
     ).data;
@@ -39,7 +39,7 @@ const getMeBattles = async (
     return (
       await api.get<
         APIResponse<{
-          battles: ICaseBattle[];
+          battles: CaseBattleInterface[];
           total: number;
         }>
       >("/cases/battles/me", {
@@ -59,8 +59,9 @@ const getMeBattles = async (
 
 const getBattleWithId = async (id: string) => {
   try {
-    return (await api.get<APIResponse<ICaseBattle>>(`/cases/battle/${id}`))
-      .data;
+    return (
+      await api.get<APIResponse<CaseBattleInterface>>(`/cases/battle/${id}`)
+    ).data;
   } catch {
     return {
       success: false,
@@ -80,7 +81,7 @@ const openSoloCase = async (caseId: number, amount: number) => {
 
 const openDemoCase = async (caseId: number, amount: number) => {
   return (
-    await api.post<APIResponse<ICaseSkin[]>>(`/cases/open-demo`, {
+    await api.post<APIResponse<CaseSkinInterface[]>>(`/cases/open-demo`, {
       caseId,
       amount,
     })
@@ -97,7 +98,7 @@ const createBattle = async ({
   isFastSpin,
   isCrazy,
 }: {
-  cases: ICreateBattleCase[];
+  cases: CreateBattleCaseInterface[];
   playerMode: EBattlePlayerMode;
   mode: EBattleMode;
   isGoldenSpin: boolean;
@@ -150,7 +151,7 @@ const createBattle = async ({
 
 const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
   return (
-    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/join`, {
+    await api.post<APIResponse<CaseBattleInterface>>(`/cases/battle/join`, {
       seat,
       id,
     })
@@ -159,7 +160,7 @@ const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
 
 const callBot = async ({ id, seat }: { id: string; seat: number }) => {
   return (
-    await api.post<APIResponse<ICaseBattle>>(`/cases/battle/call-bot`, {
+    await api.post<APIResponse<CaseBattleInterface>>(`/cases/battle/call-bot`, {
       seatIndex: seat,
       id,
     })
@@ -184,7 +185,7 @@ const getCaseHistory = async (page: number, limit: number) => {
 
 const getCase = async (caseId: string) => {
   return (
-    await api.get<APIResponse<ICase>>(`/cases`, {
+    await api.get<APIResponse<CaseWithSkinsInterface>>(`/cases`, {
       params: { caseId },
     })
   ).data;

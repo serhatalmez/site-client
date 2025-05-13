@@ -1,11 +1,13 @@
 import { twMerge } from "tailwind-merge";
 
-import Spinner from "@/app/battles/[id]/components/spinner";
-import type { ICase, ICaseSkin } from "@/features/battles/types";
+import type {
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
 
 interface CaseSpinnerProps {
-  drops: ICaseSkin[];
-  caseData?: ICase;
+  drops: CaseSkinInterface[];
+  caseData?: CaseWithSkinsInterface;
   amount: number;
 }
 
@@ -19,13 +21,12 @@ const CaseSpinner = ({ drops, caseData, amount }: CaseSpinnerProps) => {
     >
       {Array.from({ length: amount }).map((_, index) => (
         <div className="w-full" key={index}>
-          <Spinner
-            type="SOLO"
+          {/* <Spinner
             drops={drops[index] ? [{ ...drops[index] }] : []}
             caseData={caseData}
             seat={index}
             isVertical={amount > 1}
-          />
+          /> */}
         </div>
       ))}
     </div>

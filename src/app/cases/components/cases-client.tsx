@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { LoadingWrapper } from "@/components/loading-wrapper";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
 import { CreationCase } from "../../battles/create/components/creation-case";
 import { CasesHeader } from "../components/case-header";
@@ -31,7 +31,11 @@ const parsePriceRange = (range: string): [number, number] => {
   return [min || 0, max || Infinity];
 };
 
-const applySortOption = (a: ICase, b: ICase, sortOption: string): number => {
+const applySortOption = (
+  a: CaseWithSkinsInterface,
+  b: CaseWithSkinsInterface,
+  sortOption: string,
+): number => {
   switch (sortOption) {
     case "Price Descending":
       return b.price - a.price;
@@ -53,7 +57,7 @@ const CasesGrid = ({
   cases,
   sortOption,
 }: {
-  cases: ICase[];
+  cases: CaseWithSkinsInterface[];
   sortOption: string;
 }) => {
   const router = useRouter();

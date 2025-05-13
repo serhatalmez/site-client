@@ -2,12 +2,12 @@ import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 interface CaseDetailProps {
-  caseData: ICase;
+  caseData: CaseWithSkinsInterface;
   caseAmount: number;
   setCaseAmount: (amount: number) => void;
   handleOpenCase: () => void;

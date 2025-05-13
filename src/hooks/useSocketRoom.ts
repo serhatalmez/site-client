@@ -4,7 +4,7 @@ import { ERoomType } from "@/constants/rooms";
 
 import { useSocket } from "./useSocket";
 
-export const useSocketRoom = (value: string, roomType?: ERoomType) => {
+export const useJoinRoom = (value: string, roomType?: ERoomType) => {
   useSocket({
     emit: "join_room",
     emitData: {
@@ -12,5 +12,16 @@ export const useSocketRoom = (value: string, roomType?: ERoomType) => {
       value,
     },
     dependencies: [value, roomType],
+  });
+};
+
+export const useLeaveRoom = (value: string, roomType: ERoomType) => {
+  useSocket({
+    emit: "leave_room",
+    emitData: {
+      roomType,
+      value,
+    },
+    dependencies: [roomType, value],
   });
 };

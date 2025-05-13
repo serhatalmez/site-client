@@ -22,14 +22,22 @@ enum EBattlePlayerMode {
   "TWO_V_TWO" = "TWO_V_TWO",
 }
 
+enum BattleStates {
+  PREPARING = "PREPARING",
+  PLAYING = "PLAYING",
+  FINISHED = "FINISHED",
+  CANCELED = "CANCELED",
+  COUNTDOWN = "COUNTDOWN",
+}
+
 enum EBattleMode {
-  "NORMAL" = "NORMAL",
-  "TEAM" = "TEAM",
-  "GROUP" = "GROUP",
-  "TERMINAL" = "TERMINAL",
-  "JACKPOT" = "JACKPOT",
-  "TICKET" = "TICKET",
-  "CURSED" = "CURSED",
+  NORMAL = "NORMAL",
+  GROUP = "GROUP",
+  TERMINAL = "TERMINAL",
+  JACKPOT = "JACKPOT",
+  TICKET = "TICKET",
+  TEAM = "TEAM",
+  CRAZY = "CRAZY",
 }
 
 const BattlePlayerIsOnTop: Record<
@@ -113,7 +121,7 @@ const BattleModeColors = {
   [EBattleMode.GROUP]: "text-[#58F67B]",
   [EBattleMode.TERMINAL]: "text-[#FF7676]",
   [EBattleMode.JACKPOT]: "text-[#58F67B]",
-  [EBattleMode.CURSED]: "text-[#9C7BFF]",
+  CURSED: "text-[#9C7BFF]",
 };
 
 const BattleModeIcons = {
@@ -121,7 +129,7 @@ const BattleModeIcons = {
   [EBattleMode.GROUP]: BattleGroup,
   [EBattleMode.TERMINAL]: Warning,
   [EBattleMode.JACKPOT]: Clover,
-  [EBattleMode.CURSED]: Sparkle,
+  CURSED: Sparkle,
 };
 
 const BattleTeamColors: {
@@ -231,6 +239,7 @@ export {
   BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
   BattleSlots,
+  BattleStates,
   BattleTeamColors,
   EBattleMode,
   EBattlePlayerMode,

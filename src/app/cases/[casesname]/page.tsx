@@ -12,7 +12,7 @@ import {
   openDemoCaseDomain,
   openSoloCaseDomain,
 } from "@/features/battles/domain";
-import type { ICaseSkin } from "@/features/battles/types";
+import type { CaseSkinInterface } from "@/features/battles/types";
 import { GameType } from "@/features/site/types";
 import { cn } from "@/lib/utils";
 import { trackBet } from "@/utils/google";
@@ -25,7 +25,7 @@ import CaseSpinner from "./case-spinner";
 
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);
-  const [drops, setDrops] = useState<ICaseSkin[]>([]);
+  const [drops, setDrops] = useState<CaseSkinInterface[]>([]);
   const [isSpinning, setIsSpinning] = useState(false);
 
   const params = useParams();
@@ -68,7 +68,7 @@ const CasePage = () => {
       const wonItem = result.items[0];
       const matchedSkin = caseData.skins.find((skin) => skin.id === wonItem.id);
 
-      const finalItem: ICaseSkin = {
+      const finalItem: CaseSkinInterface = {
         ...(matchedSkin || {}),
         id: wonItem.id,
         name: wonItem.name,
@@ -77,7 +77,6 @@ const CasePage = () => {
         ticketStart: wonItem.ticketStart,
         ticketEnd: wonItem.ticketEnd,
         odds: matchedSkin?.odds || 0,
-        rarity: matchedSkin?.rarity || "consumer",
         color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
       };
 
@@ -99,29 +98,26 @@ const CasePage = () => {
     const res = await openDemoCaseDomain(caseData.id, caseAmount);
     if (!res?.data) return;
 
-    const newDrops = (res.data as unknown as { items: ICaseSkin[] }[]).map(
-      (result) => {
-        const wonItem = result.items[0];
-        const matchedSkin = caseData.skins.find(
-          (skin) => skin.id === wonItem.id,
-        );
+    const newDrops = (
+      res.data as unknown as { items: CaseSkinInterface[] }[]
+    ).map((result) => {
+      const wonItem = result.items[0];
+      const matchedSkin = caseData.skins.find((skin) => skin.id === wonItem.id);
 
-        const finalItem: ICaseSkin = {
-          ...(matchedSkin || {}),
-          id: wonItem.id,
-          name: wonItem.name,
-          price: wonItem.price,
-          imageUrl: wonItem.imageUrl,
-          ticketStart: wonItem.ticketStart,
-          ticketEnd: wonItem.ticketEnd,
-          odds: matchedSkin?.odds || 0,
-          rarity: matchedSkin?.rarity || "consumer",
-          color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
-        };
+      const finalItem: CaseSkinInterface = {
+        ...(matchedSkin || {}),
+        id: wonItem.id,
+        name: wonItem.name,
+        price: wonItem.price,
+        imageUrl: wonItem.imageUrl,
+        ticketStart: wonItem.ticketStart,
+        ticketEnd: wonItem.ticketEnd,
+        odds: matchedSkin?.odds || 0,
+        color: matchedSkin?.color || PRICE_COLORS.LIGHT_GRAY,
+      };
 
-        return finalItem;
-      },
-    );
+      return finalItem;
+    });
 
     setIsSpinning(true);
     setDrops(newDrops);

@@ -13,10 +13,10 @@ import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
 import type { IRouletteRoundResponse } from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
-import { useSocketRoom } from "@/hooks/useSocketRoom";
+import { useJoinRoom } from "@/hooks/useSocketRoom";
 
 function SpinClient() {
-  useSocketRoom("roulette");
+  useJoinRoom("roulette");
 
   const getServerTime = useServerTime();
   const [history, setHistory] = useState<number[]>([]);

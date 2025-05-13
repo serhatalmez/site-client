@@ -1,4 +1,4 @@
-import type { ICase } from "../battles/types";
+import type { CaseWithSkinsInterface } from "../battles/types";
 
 interface IRedeemRakeCase {
   redeemedAmount: {
@@ -9,7 +9,7 @@ interface IRedeemRakeCase {
 }
 
 interface IRakeCaseInfo {
-  rakeCase: ICase;
+  rakeCase: CaseWithSkinsInterface;
   isDecaying: boolean;
   time: number;
 }

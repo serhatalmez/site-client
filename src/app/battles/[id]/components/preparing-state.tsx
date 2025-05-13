@@ -4,39 +4,33 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
-import type { EBattlePlayerMode } from "@/features/battles/constants";
-import { EBattleMode } from "@/features/battles/constants";
+import { BattleStates } from "@/features/battles/constants";
 import { callBot, cancelBattle, joinBattle } from "@/features/battles/domain";
-import type { IBattleUser, ICaseBattle } from "@/features/battles/types";
+import type { DetailedBattleUserInterface } from "@/features/battles/types";
 import Checkbox from "@/icons/check.svg";
 import Coin from "@/icons/coin.svg";
-import Seperator from "@/icons/seperator.svg";
-import Versus from "@/icons/versus.svg";
-import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { formatName } from "@/utils/format-name";
 
 interface PreparingStateProps {
-  id?: string;
-  user?: IBattleUser;
+  battleId?: string;
+  user?: DetailedBattleUserInterface;
   isSelf?: boolean;
   joinPrice?: number;
-  mode: EBattleMode;
-  playerMode: EBattlePlayerMode;
-  battle: ICaseBattle;
-  hasPlayers: boolean;
+  hasPlayers: boolean | undefined;
+  currentBattleState: BattleStates;
+  className?: string;
 }
 
 const PreparingState: React.FC<PreparingStateProps> = ({
-  id,
+  battleId,
   user,
   isSelf,
   joinPrice,
-  mode,
-  playerMode,
-  battle,
   hasPlayers,
+  currentBattleState,
+  className,
 }) => {
   const router = useRouter();
 
@@ -52,11 +46,13 @@ const PreparingState: React.FC<PreparingStateProps> = ({
     mutationFn: cancelBattle,
   });
 
+  if (!user || currentBattleState !== BattleStates.PREPARING) return null;
+
   function handleCancelBattle() {
-    if (!id) return;
+    if (!battleId) return;
 
     if (isSelf) {
-      cancelBattleMutation.mutate(id, {
+      cancelBattleMutation.mutate(battleId, {
         onSuccess: () => {
           router.push("/battles");
         },
@@ -65,7 +61,9 @@ const PreparingState: React.FC<PreparingStateProps> = ({
   }
 
   function handleJoinBattle() {
-    if (!id || !user) return;
+    if (!battleId || !user) return;
+
+    const id = battleId;
 
     if (isSelf) {
       callBotsMutation.mutate({ id, seat: user.seat });
@@ -76,42 +74,17 @@ const PreparingState: React.FC<PreparingStateProps> = ({
 
   const loading = joinBattleMutation.isPending || callBotsMutation.isPending;
 
-  if (!user) return null;
-
   return (
-    <div className="absolute z-20 flex size-full items-center justify-center">
+    <div
+      className={cn(
+        "absolute z-30 flex size-full items-center justify-center",
+        className,
+      )}
+    >
       <div className="relative flex size-full items-center justify-center">
-        {user.seat !== 0 &&
-          (mode === EBattleMode.GROUP ? (
-            <Seperator className="absolute left-0 h-full w-7 max-md:hidden" />
-          ) : playerMode === "TWO_V_TWO" ? (
-            user.seat === 2 && (
-              <>
-                <Versus
-                  className={cn("absolute left-0 h-full w-7 max-md:hidden")}
-                />
-                <VersusMobile
-                  className={cn(
-                    "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
-                  )}
-                />
-              </>
-            )
-          ) : (
-            <>
-              <Versus
-                className={cn("absolute left-0 h-full w-7 max-md:hidden")}
-              />
-              <VersusMobile
-                className={cn(
-                  "absolute -left-3.5 h-full w-7 hidden max-md:block top-1/2",
-                )}
-              />
-            </>
-          ))}
-        {user?.username ? (
-          <div className="flex flex-col items-center gap-6 max-md:gap-3">
-            <div className="flex items-center justify-center overflow-hidden rounded-2xl border border-green-1 shadow-green-glow max-md:size-12 max-md:rounded-lg">
+        {user.username ? (
+          <div className="flex flex-col items-center gap-3 md:gap-6">
+            <div className="flex size-12 items-center justify-center  overflow-hidden rounded-lg border border-green-1 shadow-green-glow">
               <Image
                 src={
                   user.avatar
@@ -124,16 +97,18 @@ const PreparingState: React.FC<PreparingStateProps> = ({
               />
             </div>
 
-            <span className="text-balance text-center text-base font-bold text-white max-md:text-xs">
+            <div className="text-balance text-center font-bold text-white max-md:text-xs md:text-base">
               {formatName(user.seat, user.id, user.username)}
-            </span>
-            <span className="flex items-center gap-2 text-sm font-medium text-green-1 max-md:text-xs">
+            </div>
+
+            <div className="flex items-center gap-2 font-medium text-green-1 max-md:text-xs md:text-sm">
               <Checkbox className="size-4" /> Ready
-            </span>
+            </div>
+
             {isSelf && user.avatar && (
               <Button
                 variant="ghost"
-                className={cn(`absolute bottom-6 max-md:text-[10px]`)}
+                className={cn(`absolute bottom-6 text-[10px]`)}
                 disabled={hasPlayers}
                 onClick={handleCancelBattle}
               >
@@ -142,14 +117,14 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             )}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center gap-6 max-md:gap-3">
-            <Loader2 className="size-[72px] animate-spin text-yellow-2 max-md:size-12" />
-            <span className="text-light-2 max-md:text-center max-md:text-[10px]">
+          <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
+            <Loader2 className=" size-12 animate-spin text-yellow-2" />
+            <div className="text-xxs text-center text-light-2 md:text-base">
               Awaiting player
-            </span>
+            </div>
             <Button
               onClick={handleJoinBattle}
-              className="w-32 max-md:max-h-6 max-md:max-w-16 max-md:text-xs"
+              className="h-6 w-16 text-xs md:h-8 md:w-32"
               size="sm"
               loading={loading}
             >
@@ -157,10 +132,10 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             </Button>
 
             {isSelf && (
-              <span className="flex items-center justify-center gap-2 text-base font-bold text-white max-md:gap-1 max-md:text-xs">
-                <Coin className=" size-4 max-md:size-3" />
-                <span>{commafy(joinPrice)}</span>
-              </span>
+              <div className="flex items-center justify-center gap-1 text-xs font-bold text-white md:gap-2 md:text-base">
+                <Coin className="size-3 md:size-4" />
+                <div>{commafy(joinPrice)}</div>
+              </div>
             )}
           </div>
         )}

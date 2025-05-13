@@ -1,9 +1,9 @@
 import ItemCard from "@/app/battles/components/item-card";
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 interface CaseContainProps {
-  caseData: ICase;
+  caseData: CaseWithSkinsInterface;
 }
 
 const CaseContain = ({ caseData }: CaseContainProps) => {

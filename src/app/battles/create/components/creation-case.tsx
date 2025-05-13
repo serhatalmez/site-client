@@ -10,7 +10,7 @@ import { useShallow } from "zustand/react/shallow";
 import { CaseTags } from "@/components/case-tag-selector";
 import { Button } from "@/components/ui/button";
 import { useBattlesStore } from "@/features/battles/store";
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
@@ -32,7 +32,7 @@ const CreationCase = ({
     return selectedCases.find((c) => c.id === content.id)?.amount ?? 0;
   }, [selectedCases, content.id]);
 
-  const addCase = (newCrate: ICase) => {
+  const addCase = (newCrate: CaseWithSkinsInterface) => {
     if (!haveAmount) return;
     const newCases = [...selectedCases, newCrate];
     useBattlesStore.setState({ selectedCases: newCases });
@@ -180,7 +180,7 @@ const CreationCase = ({
 };
 
 interface ICreationCaseProps {
-  content: ICase;
+  content: CaseWithSkinsInterface;
   lightBg?: boolean;
   haveAmount?: boolean;
   draggable?: boolean;

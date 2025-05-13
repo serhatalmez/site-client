@@ -5,15 +5,53 @@ const SOUND_KEYS = {
   PLINKO_PAYOUT: "PLINKO_PAYOUT",
   GOLD_BAG: "GOLD_BAG",
   GOLD_SPIN: "GOLD_SPIN",
+  RACE_COUNTDOWN: "RACE_COUNTDOWN",
+
+  NEW_COUNTDOWN: "NEW_COUNTDOWN",
+  PLAYER_JOIN: "PLAYER_JOIN",
+  BATTLE_BOINK: "BATTLE_BOINK",
+  BATTLE_ROUND_START: "BATTLE_ROUND_START",
+  BATTLE_POSTGAME_START: "BATTLE_POSTGAME_START",
+  BATTLE_ROUND_END: "BATTLE_ROUND_END",
+  BATTLE_SPINNER_START: "BATTLE_SPINNER_START",
+
+  BATTLE_POSTGAME_WIN: "BATTLE_POSTGAME_WIN",
+
+  BATTLE_BAG_DROP: "BATTLE_BAG_DROP",
+
+  WIN_HORN: "WIN_HORN",
+
+  SPIN_SUBTLE: "SPIN_SUBTLE",
+
+  SMALL_BASS_BOOM: "SMALL_BASS_BOOM",
 } as const;
 
 const SOUND_PATHS = {
   [SOUND_KEYS.WIN]: "/sound/win.ogg",
   [SOUND_KEYS.ROULETTE_TICK]: "/sound/tick.ogg",
   [SOUND_KEYS.PLINKO_PAYOUT]: "/sound/payout.ogg",
-  [SOUND_KEYS.BATTLES_CLICK]: "/sound/battles-click-sound.ogg",
   [SOUND_KEYS.GOLD_BAG]: "/sound/gold-bag.ogg",
-  [SOUND_KEYS.GOLD_SPIN]: "/sound/gold-spin-new.ogg",
+  [SOUND_KEYS.GOLD_SPIN]: "/sound/battle/gold-spin-new-reverb.ogg",
+  [SOUND_KEYS.RACE_COUNTDOWN]: "/sound/race-countdown2.ogg",
+
+  [SOUND_KEYS.BATTLES_CLICK]: "/sound/battle/new-new-tick.ogg",
+
+  [SOUND_KEYS.PLAYER_JOIN]: "/sound/battle/player-join.ogg",
+  [SOUND_KEYS.NEW_COUNTDOWN]: "/sound/battle/new-countdown.ogg",
+  [SOUND_KEYS.BATTLE_BOINK]: "/sound/battle/battle-boink.ogg",
+  [SOUND_KEYS.BATTLE_POSTGAME_START]: "/sound/battle/battle-postgame-start.ogg",
+  [SOUND_KEYS.BATTLE_ROUND_END]: "/sound/battle/battle-round-end.ogg",
+  [SOUND_KEYS.BATTLE_SPINNER_START]: "/sound/battle/battle-spinner-start.ogg",
+
+  [SOUND_KEYS.BATTLE_POSTGAME_WIN]: "/sound/battle/postgame-win.ogg",
+
+  [SOUND_KEYS.WIN_HORN]: "/sound/battle/win-horn.ogg",
+
+  [SOUND_KEYS.SMALL_BASS_BOOM]: "/sound/battle/small-bass-boom.ogg",
+
+  [SOUND_KEYS.SPIN_SUBTLE]: "/sound/battle/spin-subtle.ogg",
+
+  [SOUND_KEYS.BATTLE_BAG_DROP]: "/sound/battle/bag-drop.ogg",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;

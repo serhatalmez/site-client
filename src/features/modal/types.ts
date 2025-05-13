@@ -1,7 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { ReactElement } from "react";
 
-import type { ICase, ICaseSkin } from "@/features/battles/types";
+import type {
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+} from "../battles/types";
 
 enum EModalType {
   "CASE_SELECTOR" = "CASE_SELECTOR",
@@ -57,7 +60,7 @@ type IModalData = {
     type: "DEPOSIT" | "WITHDRAW";
   };
   [EModalType.CASE_INSPECTOR]: {
-    _case: ICase;
+    _case: CaseWithSkinsInterface;
     previous: "CREATE" | "BATTLE" | null;
   };
   [EModalType.OPEN_REWARD_CASE]: {
@@ -89,7 +92,7 @@ type IModalData = {
   [EModalType.INSPECT_REWARD_CASE]: {
     response: {
       data: {
-        items: ICaseSkin[];
+        items: CaseSkinInterface[];
         rakeCase?: {
           price: number;
         };
