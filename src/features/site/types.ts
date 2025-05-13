@@ -28,6 +28,8 @@ interface RoundTimingsInterface {
 
   GOLDEN_ANIMATION: number;
 
+  CENTER_DELAY: number;
+
   COUNTDOWN: number;
   POST_GAME_SPIN: number;
 }

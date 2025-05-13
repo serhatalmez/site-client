@@ -188,7 +188,7 @@ export default function Spinner({
 
           setGeneratedItems(items);
         }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
-      }, spinTimeRef.current);
+      }, spinTimeRef.current + serverInfo.spinnerTimings.CENTER_DELAY);
     }
   }, [isGoldenSpinRound]);
 
@@ -280,12 +280,12 @@ export default function Spinner({
               spinnerRef.current.style.transform = `translate3d(0, -${transform}px, 0)`;
 
               if (activeTileInfo && activeTileImg) {
-                activeTileInfo.style.transition = "all 300ms";
+                activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
                 activeTileInfo.style.opacity = "1";
                 activeTileInfo.style.marginTop = "135px";
 
                 activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
-                activeTileImg.style.transition = "all 300ms";
+                activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
                 activeTileImg.style.marginTop = "-25px";
                 activeTileImg.style.filter = "brightness(1.2)";
               }
