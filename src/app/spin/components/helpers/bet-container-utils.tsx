@@ -16,13 +16,13 @@ const getTextColorForColor = (color: ERouletteColors) => {
 const getMultiplierColor = (color: ERouletteColors) => {
   switch (color) {
     case ERouletteColors.GOLD:
-      return "text-[#302100]";
+      return "text-[#FFC178]";
     case ERouletteColors.RED:
-      return "text-black";
+      return "text-[#EBEBEB]";
     case ERouletteColors.BLACK:
-      return "text-white";
+      return "text-[#8A9BFF]";
     case ERouletteColors.BAIT:
-      return "text-white";
+      return "text-[#E25D5D]";
   }
 };
 

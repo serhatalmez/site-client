@@ -26,13 +26,13 @@ const colorToClassName = (
   tile?: boolean,
 ) => {
   if (color === "red")
-    return `bg-white-card border border-[#D6D6D6] ${tile ? "shadow-white-card-tile" : "shadow-white-card"}`;
+    return `bg-[#4F4E5A]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#4F4E5A]`;
   if (color === "black")
-    return `bg-dark-card border border-[#2D3443] ${tile ? "shadow-dark-card-tile" : "shadow-dark-card"}`;
+    return `bg-[#2A325F]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#2A325F]`;
   if (color === "gold")
-    return `bg-gold-card border border-[#FEDF78] ${tile ? "shadow-gold-card-tile" : "shadow-gold-card"}`;
+    return `bg-[#57452F]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#57452F]`;
   if (color === "bait")
-    return `bg-bait-card border border-[#E17070] ${tile ? "shadow-bait-card-tile" : "shadow-bait-card"}`;
+    return `bg-[#673131]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#673131]`;
   return "";
 };
 

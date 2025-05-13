@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 import { rouletteColors } from "@/app/spin/constants/colors";
 import type { IRouletteRound } from "@/app/spin/constants/types";
-import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
+import { ERouletteColors } from "@/app/spin/constants/types";
 import { Button } from "@/components/ui/button";
 import { placeBet as placeRouletteBet } from "@/features/spin/domains";
 import { cn } from "@/lib/utils";
@@ -20,11 +20,7 @@ import {
 import { settings } from "@/utils/settings";
 
 import DesktopBetListItem from "./desktop-bet-container";
-import {
-  getBlurColor,
-  getMultiplierColor,
-  getTextColorForColor,
-} from "./helpers/bet-container-utils";
+import { getMultiplierColor } from "./helpers/bet-container-utils";
 import { getImagePath } from "./helpers/utils";
 import MobileBetListItem from "./mobile-bet-item";
 
@@ -72,26 +68,14 @@ const BetContainer = ({
               <Button
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
-                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-[4px] px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full",
+                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-lg px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full",
                   colorToClassName(
-                    color.toLowerCase() as "red" | "black" | "gold",
+                    color.toLowerCase() as "red" | "black" | "gold" | "bait",
                   ),
                 )}
-                disabled={round.state !== ERouletteStates.PREPARATION}
+                // disabled={round.state !== ERouletteStates.PREPARATION}
                 requiresAuth
               >
-                <div
-                  className={cn(
-                    "absolute -left-2 -top-2 h-8 w-1/2 blur-[15px] opacity-50",
-                    getBlurColor(color),
-                  )}
-                />
-                <div
-                  className={cn(
-                    "absolute -right-2 -bottom-2 h-8 w-1/2 blur-[15px] opacity-50",
-                    getBlurColor(color),
-                  )}
-                />
                 <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
                   <div className="flex items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
                     <Image
@@ -106,12 +90,7 @@ const BetContainer = ({
                       style={{ width: 32, height: 32 }}
                       // className="z-10 max-md:mb-1"
                     />
-                    <span
-                      className={cn(
-                        "text-sm truncate",
-                        getTextColorForColor(color),
-                      )}
-                    >
+                    <span className="truncate text-sm text-white/60">
                       <span className="hidden lg:inline">PLACE BET</span>
                     </span>
                   </div>

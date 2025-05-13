@@ -119,11 +119,6 @@ const Game = ({
     }
   }, [round]);
 
-  // useEffect(() => {
-  //   if (round.state === "SPINNING") return;
-  //   // resetToGold();
-  // }, [TILE_SIZE, round]);
-
   useEffect(() => {
     if (round && round.state === "FINISHED") {
       // find the winning color
@@ -187,14 +182,8 @@ const Game = ({
       }
 
       if (roundStateMessage.current) {
-        roundStateMessage.current.textContent = diff > 0 ? "Rolling in" : null;
+        roundStateMessage.current.textContent = diff > 0 ? "ROLLING IN" : null;
       }
-
-      // Select the div and update its boxShadow
-      // if (bgElementRef.current) {
-      //   bgElementRef.current.style.backgroundColor =
-      //     diff > 0 ? "rgba(0, 0, 0, 0.25)" : "rgba(0, 0, 0, 0)";
-      // }
 
       if (tickerElementRef.current) {
         tickerElementRef.current.style.opacity = diff <= 0 ? "1.0" : "0.2";
@@ -212,7 +201,7 @@ const Game = ({
     <div className="relative flex w-full flex-col items-center gap-6">
       <div
         className={cn(
-          "absolute left-1/2 z-40 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-500",
+          "absolute left-1/2 z-20 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-500",
           glowColor,
         )}
       />
@@ -241,7 +230,7 @@ const Game = ({
         </div>
 
         {/* the timer */}
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 z-50 flex items-center justify-center">
           <div
             className={cn(
               "relative flex size-full flex-col items-center justify-center gap-0",
@@ -249,13 +238,13 @@ const Game = ({
           >
             <div
               ref={bgElementRef}
-              className="header-timer-faded-bg absolute z-[9] flex size-full items-center justify-center bg-transparent transition-all"
+              className="header-timer-faded-bg absolute flex size-full items-center justify-center bg-transparent transition-all"
             />
 
-            <p className="text-md z-10 -mt-2 flex items-center justify-center font-semibold text-white/50">
+            <p className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-white/50">
               <span ref={roundStateMessage}></span>
             </p>
-            <p className="z-10 flex items-center justify-center text-2xl font-bold text-white">
+            <p className="z-50 flex items-center justify-center text-2xl font-bold text-white">
               <span ref={timeLeftRef}></span>
             </p>
           </div>
