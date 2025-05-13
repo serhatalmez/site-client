@@ -52,22 +52,43 @@ const GRADE_TO_COLORS = {
     oddContainerBackground: "#2D2A18",
     oddContainerText: "#CAAC05",
   },
-  CONTRABAND: {
+  GOLD: {
     background: "#1E1C1C",
     stroke: "#282525",
     oddContainerBackground: "#332B1F",
     oddContainerText: "#F1AE35",
   },
+
+  unknown: {
+    background: "#15171E",
+    stroke: "#242733",
+    oddContainerBackground: "#282C35",
+    oddContainerText: "#B0C4D8",
+  },
+  LIGHT_BLUE: {
+    background: "#161826",
+    stroke: "#202337",
+    oddContainerBackground: "#1B203C",
+    oddContainerText: "#4B69FE",
+  },
+  PINK: {
+    background: "#1B1523",
+    stroke: "#251D30",
+    oddContainerBackground: "#2A1833",
+    oddContainerText: "#B12FC1",
+  },
 };
 
 const MAIN_COLORS = {
-  CONTRABAND: "#F1AE35",
+  GOLD: "#F1AE35",
   RED: "#EB4C4B",
   ORANGE: "#CAAC05",
   PURPLE: "#B12FC1",
   BLUE: "#4B69FE",
   GRAY: "#4BBCFE",
   LIGHT_GRAY: "#B0C4D8",
+  LIGHT_BLUE: "#4B69FE",
+  unknown: "#15171E",
 };
 
 interface UnifiedItem {

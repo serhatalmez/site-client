@@ -9,7 +9,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { getBattleWithId } from "@/features/battles/domain";
-import BattleCursed from "@/icons/battle_cursed.svg";
 import BattleGroup from "@/icons/battle_group.svg";
 import BattleNormal from "@/icons/battle_normal.svg";
 import Coin from "@/icons/coin.svg";
@@ -31,15 +30,15 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
   const router = useRouter();
   useEffect(() => {
     if (battle) {
-      switch (battle?.mode) {
+      switch (battle?.battleMode) {
         case "NORMAL":
           setIcon(<BattleNormal />);
           setText("Normal");
           break;
-        case "CURSED":
-          setIcon(<BattleCursed />);
-          setText("Cursed");
-          break;
+        // case "CURSED":
+        //   setIcon(<BattleCursed />);
+        //   setText("Cursed");
+        //   break;
         case "GROUP":
           setIcon(<BattleGroup />);
           setText("Group");
@@ -47,6 +46,7 @@ const ChatBattles = ({ battleId }: IChatBattleProps) => {
       }
     }
   }, [battle]);
+
   return (
     <div className="flex flex-wrap justify-center gap-x-1 break-words rounded-md border border-secondary-b bg-dark-4 p-4 text-sm shadow-neutral">
       {!isLoading && !isError && battle ? (
