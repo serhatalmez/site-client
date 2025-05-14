@@ -28,7 +28,7 @@ import { settings } from "@/utils/settings";
 import DesktopBetListItem from "./desktop-bet-container";
 import { getMultiplierColor } from "./helpers/bet-container-utils";
 import { getBetsWithColor, getImagePath } from "./helpers/utils";
-import MobileBetListItem from "./mobile-bet-item";
+import MobileBetListItem from "./mobile-bet-container";
 
 interface IColorsThatPlayed {
   color: ERouletteColors;
@@ -116,7 +116,7 @@ const BetContainer = ({
               <Button
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
-                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-lg px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full ",
+                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-lg px-4 max-md:h-[160px] max-md:flex-col max-md:py-4 md:w-full ",
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold" | "bait",
                   ),
@@ -128,8 +128,8 @@ const BetContainer = ({
                 disabled={round.state !== ERouletteStates.PREPARATION}
                 requiresAuth
               >
-                <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
-                  <div className="flex items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center max-md:pl-0 max-md:pt-4">
+                <div className="flex size-full items-center justify-between max-md:flex-col">
+                  <div className="flex items-center gap-4 text-base max-md:w-auto max-md:flex-col max-md:items-center">
                     <Image
                       width={32}
                       height={32}
@@ -144,41 +144,52 @@ const BetContainer = ({
                     />
                     <span className="truncate text-sm text-white/60">
                       {colorsThatPlayed.some((bet) => bet.color === color) ? (
-                        <div className="flex items-center gap-4">
-                          <span className="text-white/50">BET PLACED</span>
-                          <div className="flex items-center gap-1">
-                            <Coin />
-                            <span className="text-sm text-white">
-                              <BetAnimatedNumber
-                                value={
-                                  colorsThatPlayed.find(
-                                    (bet) => bet.color === color,
-                                  )?.amount || 0
-                                }
-                              />
-                            </span>
+                        <div className="flex items-center gap-4 max-md:flex-col">
+                          <div className="flex items-center gap-1 max-md:flex-col">
+                            <span className="text-white/50">BET</span>
+                            <span className="text-white/50">PLACED</span>
                           </div>
                         </div>
                       ) : (
-                        <span className="text-white/50">
+                        <span className="text-white/50 max-md:flex max-md:flex-col max-md:items-center">
                           PLAY{" "}
-                          {
-                            rouletteColors[
-                              color.toUpperCase() as ERouletteColors
-                            ].name
-                          }
+                          <span>
+                            {
+                              rouletteColors[
+                                color.toUpperCase() as ERouletteColors
+                              ].name
+                            }
+                          </span>
                         </span>
                       )}
                     </span>
                   </div>
 
-                  <div
-                    className={cn(
-                      "text-right text-sm font-semibold max-md:w-auto max-md:pr-0 max-md:text-center",
-                      getMultiplierColor(color),
+                  <div className="flex items-center gap-4 max-md:flex-col">
+                    {colorsThatPlayed.some((bet) => bet.color === color) && (
+                      <div className="flex items-center gap-1">
+                        <Coin />
+                        <span className="text-sm text-white">
+                          <BetAnimatedNumber
+                            value={
+                              colorsThatPlayed.find(
+                                (bet) => bet.color === color,
+                              )?.amount || 0
+                            }
+                          />
+                        </span>
+                      </div>
                     )}
-                  >
-                    X{rouletteColors[color].multiplier}
+                    <div
+                      className={cn(
+                        "text-right text-sm font-semibold max-md:w-auto max-md:pr-0 max-md:text-center",
+                        getMultiplierColor(color),
+                        colorsThatPlayed.some((bet) => bet.color === color) &&
+                          "max-md:hidden",
+                      )}
+                    >
+                      X{rouletteColors[color].multiplier}
+                    </div>
                   </div>
                 </div>
               </Button>
@@ -195,14 +206,15 @@ const BetContainer = ({
         })}
       </div>
 
-      <div className="sm:hidden">
-        {Object.values(ERouletteColors).map((color) => {
+      <div className="flex gap-px sm:hidden">
+        {Object.values(ERouletteColors).map((color, index) => {
           return (
             <MobileBetListItem
               key={color}
               color={color}
               round={round}
               winningColor={winningColor}
+              index={index}
             />
           );
         })}
