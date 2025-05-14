@@ -210,7 +210,7 @@ const Game = ({
         <Last100 counts={counts} />
       </div>
       <div className="relative h-[110px] w-full overflow-hidden whitespace-nowrap">
-        <div className="absolute left-0 top-0 z-30 size-full bg-spin-overlay"></div>
+        <div className="absolute left-0 top-0 z-30 size-full bg-spin-overlay max-md:z-10"></div>
         <div
           className={cn(
             "flex h-[110px] items-center justify-center overflow-hidden rounded-md z-50",
