@@ -1,7 +1,8 @@
 import { Volume2, VolumeOff } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { EModalType } from "@/features/modal/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info.svg";
 
@@ -28,9 +29,15 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
     });
   };
 
+  useEffect(() => {
+    const isVolumeOn = soundManager.getGlobalVolume() > 0;
+    setSoundOn(isVolumeOn);
+  }, []);
+
   const handleToggleSound = () => {
     setSoundOn((prev) => !prev);
-    // Add logic to toggle sound in the game
+    soundManager.setGlobalVolume(soundOn ? 0 : 1);
+    window.dispatchEvent(new Event("volumeChange"));
   };
 
   return (

@@ -32,7 +32,7 @@ const SpinGamecard = () => {
         <div className="pointer-events-none absolute top-40 size-[134px] rounded-full bg-[#FFC170] opacity-100 mix-blend-plus-lighter blur-3xl" />
 
         <div className="absolute top-0 flex size-full items-center justify-center">
-          <div className="absolute flex items-center gap-2 transition-transform duration-1000 ease-in-out">
+          <div className="absolute flex items-center gap-1 transition-transform duration-1000 ease-in-out">
             {SetArray.map((value, index) => {
               const number = parseInt(value, 10);
               const imagePath = getImagePath(number);
@@ -43,26 +43,22 @@ const SpinGamecard = () => {
                 <div
                   key={index}
                   className={twMerge(
-                    "size-24 rounded-md flex items-center justify-center",
-                    bgColor,
+                    "size-28 rounded-md flex items-center justify-center",
                     color === "gold" &&
-                      "[filter:drop-shadow(0px_0px_8px_rgba(253,210,90,0.6))] size-28 group-hover:size-32 transition-all duration-500 ease-in-out",
-                    index === 0 && "mix-blend-soft-light opacity-50",
+                      "group-hover:size-32 transition-all duration-500 ease-in-out",
+                    index === 0 && " opacity-50",
                     index === 4 && "opacity-60",
                   )}
-                  style={{
-                    boxShadow: `0px 5px 0px ${colorToShadowColor(color)}`,
-                  }}
                 >
                   <Image
-                    width={0}
-                    height={0}
+                    width={112}
+                    height={112}
                     src={imagePath}
                     alt={`spin-tile`}
                     className={twMerge(
-                      "z-10 size-12 grayscale",
+                      "z-10 size-28",
                       color === "gold" &&
-                        "group-hover:size-16 transition-all duration-500 ease-in-out",
+                        "group-hover:size-32 transition-all duration-500 ease-in-out",
                     )}
                     loading="eager"
                   />
@@ -72,7 +68,7 @@ const SpinGamecard = () => {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute top-20 size-[500px] rounded-full bg-[#FFC170] opacity-40 blur-3xl" />
+        <div className="pointer-events-none absolute top-20 size-[500px] rounded-full bg-[#FFC170] opacity-30 blur-3xl" />
         <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 mx-auto h-full w-[2px] bg-light-1"></div>
       </div>
       <div className="h-40 w-full xl:hidden">
