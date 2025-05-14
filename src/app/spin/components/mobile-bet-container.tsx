@@ -38,10 +38,12 @@ function MobileBetListItem({
     <div className="flex h-fit w-1/4 flex-col items-start rounded-lg p-0">
       <div
         className={cn(
-          "z-20 flex h-16 w-full items-center justify-center flex-col gap-3 border border-b-0 border-dark-1 bg-dark-2 p-3",
+          "z-20 flex h-16 w-full items-center justify-center flex-col gap-3 border border-dark-1 bg-dark-2 p-3",
           betsWithColor.length > 0 && "rounded-b-none",
           index === 0 && "rounded-tl-lg",
           index === 3 && "rounded-tr-lg",
+          index === 0 && betsWithColor.length === 0 && "rounded-bl-lg",
+          index === 3 && betsWithColor.length === 0 && "rounded-br-lg",
         )}
       >
         <div className="text-[10px] font-semibold text-light-4">
