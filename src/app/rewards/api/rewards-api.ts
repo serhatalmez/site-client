@@ -1,21 +1,15 @@
-import type { RankCaseResponse } from "@/features/battles/types";
+import type {
+  RankCaseResponse,
+  RewardsInfoResponse,
+  TPrizePoolType,
+} from "@/features/battles/types";
 import {
-  fetchKeys,
-  fetchRakeCase,
+  fetchInfo,
   fetchRankcase,
-  fetchRankCaseById,
   redeemRakeCase,
   redeemRankCase,
 } from "@/features/reward/domains";
-import type { IRakeCaseInfo } from "@/features/reward/types";
 import type { APIResponse } from "@/types/api";
-
-export const fetchRakeCaseForUser = async (): Promise<
-  APIResponse<IRakeCaseInfo>
-> => {
-  const response = await fetchRakeCase();
-  return response.data;
-};
 
 export const fetchRankcaseForUser = async (
   caseId: number,
@@ -24,24 +18,12 @@ export const fetchRankcaseForUser = async (
   return response.data;
 };
 
-export const fetchKeysForUser = async (
-  caseId: number,
-): Promise<APIResponse<number>> => {
-  const response = await fetchKeys(caseId);
-  return response.data;
-};
+export const redeemRakeCaseForUser = async (
+  poolType: TPrizePoolType = "daily",
+): Promise<APIResponse<RankCaseResponse>> => {
+  const rakeType = poolType.toUpperCase() as "DAILY" | "WEEKLY" | "MONTHLY";
 
-export const fetchRankCaseId = async (
-  caseName: string,
-): Promise<APIResponse<number>> => {
-  const response = await fetchRankCaseById(caseName);
-  return response.data;
-};
-
-export const redeemRakeCaseForUser = async (): Promise<
-  APIResponse<RankCaseResponse>
-> => {
-  const response = await redeemRakeCase();
+  const response = await redeemRakeCase(rakeType);
   return response.data;
 };
 
@@ -49,5 +31,12 @@ export const redeemRankCaseForUser = async (
   caseId: number,
 ): Promise<APIResponse<RankCaseResponse>> => {
   const response = await redeemRankCase(caseId);
+  return response.data;
+};
+
+export const fetchInfoUser = async (): Promise<
+  APIResponse<RewardsInfoResponse>
+> => {
+  const response = await fetchInfo();
   return response.data;
 };

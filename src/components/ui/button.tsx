@@ -10,7 +10,7 @@ import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-30 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "z-10 inline-flex items-center justify-center gap-2 whitespace-nowrap rounded  text-sm font-semibold ring-offset-background transition-colors duration-200 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-yellow-2 focus-visible:ring-offset-2 active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-30 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -27,11 +27,12 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-10 px-4",
-        sm: "h-9 px-4",
+        sm: "h-8 px-3 py-2 text-sm",
         md: "h-10 px-4",
         lg: "h-10 px-8",
         icon: "size-10 p-0",
-        "sm-icon": "size-9 p-0 text-sm",
+        "md-icon": "size-9 p-0 text-sm",
+        "sm-icon": "size-8 p-0 text-sm",
         "xs-icon": "size-6 p-0 text-sm",
         gradient: "h-8 px-4",
       },
