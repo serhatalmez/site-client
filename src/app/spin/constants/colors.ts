@@ -2,14 +2,14 @@ import { ERouletteColors } from "@/app/spin/constants/types";
 
 const rouletteColors = {
   [ERouletteColors.RED]: {
-    name: "RED",
+    name: "T",
     multiplier: 2,
     counterClassName: "bg-[#d6d6d6]",
     counterTextClassName: "text-black",
     tileImage: "/assets/spin_tiles/T.webp",
   },
   [ERouletteColors.BLACK]: {
-    name: "BLACK",
+    name: "CT",
     multiplier: 2,
     counterClassName: "bg-[#1a1e27]",
     counterTextClassName: "text-white",

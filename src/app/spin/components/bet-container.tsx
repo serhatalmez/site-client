@@ -3,26 +3,37 @@
 import { useMutation } from "@tanstack/react-query";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { rouletteColors } from "@/app/spin/constants/colors";
 import type { IRouletteRound } from "@/app/spin/constants/types";
 import { ERouletteColors } from "@/app/spin/constants/types";
+import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { Button } from "@/components/ui/button";
+import { useAppStore } from "@/features/app/store";
 import { placeBet as placeRouletteBet } from "@/features/spin/domains";
+import { ERouletteStates } from "@/features/spin/types";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 import {
   colorToClassName,
   colorToNumber,
+  colorToPlayedClassName,
   numberToColor,
 } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 import DesktopBetListItem from "./desktop-bet-container";
 import { getMultiplierColor } from "./helpers/bet-container-utils";
-import { getImagePath } from "./helpers/utils";
+import { getBetsWithColor, getImagePath } from "./helpers/utils";
 import MobileBetListItem from "./mobile-bet-item";
+
+interface IColorsThatPlayed {
+  color: ERouletteColors;
+  amount: number;
+}
 
 const BetContainer = ({
   localBetAmount,
@@ -34,6 +45,12 @@ const BetContainer = ({
   const { mutate: placeBet } = useMutation({
     mutationFn: placeRouletteBet,
   });
+
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+
+  const [colorsThatPlayed, setColorsThatPlayed] = useState<IColorsThatPlayed[]>(
+    [],
+  );
 
   const [winningColor, setWinningColor] = useState<string>("");
 
@@ -56,6 +73,37 @@ const BetContainer = ({
     });
   };
 
+  useEffect(() => {
+    if (!me) return;
+    if (!round) return;
+
+    if (round.state === ERouletteStates.FINISHED) {
+      setTimeout(() => {
+        setColorsThatPlayed([]);
+      }, 2500);
+      return;
+    } else {
+      setColorsThatPlayed([]);
+    }
+
+    Object.values(ERouletteColors).forEach((color) => {
+      const allBets = getBetsWithColor(color, round);
+      if (allBets.length > 0) {
+        allBets.forEach((bet) => {
+          if (bet.id === me?.id) {
+            setColorsThatPlayed((prev) => [
+              ...prev,
+              {
+                color,
+                amount: bet.amount,
+              },
+            ]);
+          }
+        });
+      }
+    });
+  }, [round]);
+
   return (
     <div className="mt-8 flex w-full flex-col gap-3 max-md:mt-3">
       <div className="grid grid-cols-4 gap-8 max-md:justify-between max-md:gap-2">
@@ -63,17 +111,21 @@ const BetContainer = ({
           return (
             <div
               key={`bet-container-${color}`}
-              className="margin-0 flex flex-col items-center"
+              className="flex flex-col items-center"
             >
               <Button
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
-                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-lg px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full",
+                  "relative !shadow-none overflow-hidden z-0 flex h-[60px] w-full items-center justify-between rounded-lg px-4 max-md:h-[120px] max-md:flex-col max-md:py-4 md:w-full ",
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold" | "bait",
                   ),
+                  colorsThatPlayed.some((bet) => bet.color === color) &&
+                    colorToPlayedClassName(
+                      color.toLowerCase() as "red" | "black" | "gold" | "bait",
+                    ),
                 )}
-                // disabled={round.state !== ERouletteStates.PREPARATION}
+                disabled={round.state !== ERouletteStates.PREPARATION}
                 requiresAuth
               >
                 <div className="flex size-full items-center justify-between max-md:flex-col max-md:justify-center">
@@ -91,7 +143,32 @@ const BetContainer = ({
                       // className="z-10 max-md:mb-1"
                     />
                     <span className="truncate text-sm text-white/60">
-                      <span className="hidden lg:inline">PLACE BET</span>
+                      {colorsThatPlayed.some((bet) => bet.color === color) ? (
+                        <div className="flex items-center gap-4">
+                          <span className="text-white/50">BET PLACED</span>
+                          <div className="flex items-center gap-1">
+                            <Coin />
+                            <span className="text-sm text-white">
+                              <BetAnimatedNumber
+                                value={
+                                  colorsThatPlayed.find(
+                                    (bet) => bet.color === color,
+                                  )?.amount || 0
+                                }
+                              />
+                            </span>
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-white/50">
+                          PLAY{" "}
+                          {
+                            rouletteColors[
+                              color.toUpperCase() as ERouletteColors
+                            ].name
+                          }
+                        </span>
+                      )}
                     </span>
                   </div>
 
@@ -101,11 +178,11 @@ const BetContainer = ({
                       getMultiplierColor(color),
                     )}
                   >
-                    Win x{rouletteColors[color].multiplier}
+                    X{rouletteColors[color].multiplier}
                   </div>
                 </div>
               </Button>
-              <div className="hidden w-full justify-center sm:flex">
+              <div className="mt-3 hidden w-full justify-center sm:flex">
                 <DesktopBetListItem
                   key={color}
                   color={color}

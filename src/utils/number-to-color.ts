@@ -26,14 +26,32 @@ const colorToClassName = (
   tile?: boolean,
 ) => {
   if (color === "red")
-    return `bg-[#4F4E5A]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#4F4E5A]`;
+    return `bg-[#4F4E5A]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#4F4E5A]/70`;
   if (color === "black")
-    return `bg-[#2A325F]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#2A325F]`;
+    return `bg-[#2A325F]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#2A325F]/70`;
   if (color === "gold")
-    return `bg-[#57452F]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#57452F]`;
+    return `bg-[#57452F]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#57452F]/70`;
   if (color === "bait")
-    return `bg-[#673131]/70 border-2 border-transparent hover:border-white/5 hover:bg-[#673131]`;
+    return `bg-[#673131]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#673131]/70`;
   return "";
 };
 
-export { colorToClassName, colorToNumber, numberToBgColor, numberToColor };
+const colorToPlayedClassName = (color: "red" | "black" | "gold" | "bait") => {
+  if (color === "red")
+    return `bg-[#B4B2C3] border-[#FFFFFF]/50 hover:bg-[#B4B2C3] hover:border-[#FFFFFF]/50`;
+  if (color === "black")
+    return `bg-[#4150A8] border-[#7B91FF]/50 hover:bg-[#4150A8] hover:border-[#7B91FF]/50`;
+  if (color === "gold")
+    return `bg-[#E69F4B] border-[#FFE2C1]/50 hover:bg-[#E69F4B] hover:border-[#FFE2C1]/50`;
+  if (color === "bait")
+    return `bg-[#E14141] border-[#E26565]/50 hover:bg-[#E14141] hover:border-[#E26565]/50`;
+  return "";
+};
+
+export {
+  colorToClassName,
+  colorToNumber,
+  colorToPlayedClassName,
+  numberToBgColor,
+  numberToColor,
+};
