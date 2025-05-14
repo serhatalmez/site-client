@@ -1,15 +1,15 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { Key } from "lucide-react";
 import Image from "next/image";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
-import Spinner from "@/app/battles/[id]/components/spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
 } from "@/app/rewards/api/rewards-api";
+import { CaseSpinner } from "@/components/case-spinner";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
@@ -52,6 +52,9 @@ const InspectRewardCard = () => {
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
 
+  const [isGoldenSpinEnabled, setIsGoldenSpinEnabled] = useState(false);
+  const [isFastSpinEnabled, setIsFastSpinEnabled] = useState(false);
+
   useEffect(() => {
     if (!isOpen) {
       setDrops([]);
@@ -70,6 +73,10 @@ const InspectRewardCard = () => {
       } else {
         setTimeRemaining(0);
       }
+
+      // Check if golden spin and fast spin should be enabled
+      setIsGoldenSpinEnabled(data.isGoldenSpin === true);
+      setIsFastSpinEnabled(data.isFastSpin === true);
     }
   }, [isOpen, data]);
 
@@ -189,8 +196,10 @@ const InspectRewardCard = () => {
     }
   };
 
-  const isGoldenSpinBattleRef = useRef<boolean>(false);
-  const isFastSpinBattleRef = useRef<boolean>(false);
+  const generateSeed = () => {
+    const caseData = formatCaseData();
+    return `case-${caseData?.id}-${Date.now()}`;
+  };
 
   const getCaseTitle = () => {
     if (data?.rank) {
@@ -248,20 +257,21 @@ const InspectRewardCard = () => {
         >
           <div className="relative rounded-[calc(0.5rem-1px)] bg-dark-1 p-2">
             <div className="relative rounded-lg bg-dark-2 p-px">
-              <div className="z-96 relative flex max-h-[230px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
-                <Spinner
+              <div className=" relative flex h-[230px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
+                <CaseSpinner
+                  orientation="horizontal"
                   drops={drops}
-                  currentRound={0}
                   currentCase={formatCaseData()}
-                  localClientId={""}
                   serverInfo={serverInfo!}
-                  isGoldenSpinBattleRef={isGoldenSpinBattleRef}
-                  isFastSpinBattleRef={isFastSpinBattleRef}
-                />{" "}
+                  isGoldenSpinEnabled={isGoldenSpinEnabled}
+                  isFastSpinEnabled={isFastSpinEnabled}
+                  seed={generateSeed()}
+                />
               </div>
             </div>
           </div>
         </div>
+
         {!data?.inspecting && (
           <div className="flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
             <div className="mb-4 w-full sm:absolute sm:left-1/2 sm:top-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2">
@@ -306,10 +316,10 @@ const InspectRewardCard = () => {
             </div>
           </div>
         )}
-        <span className="z-10 flex w-full justify-start  text-sm font-medium text-foreground">
+        <span className="z-10 flex w-full justify-start text-sm font-medium text-foreground">
           Items in this case
         </span>
-        <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto  pb-4 sm:grid-cols-3">
+        <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto pb-4 sm:grid-cols-3">
           {getItems()?.map((item: CaseSkinInterface, index: number) => (
             <ItemCard key={index} item={item} />
           ))}
