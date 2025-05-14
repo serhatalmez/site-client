@@ -11,7 +11,6 @@ import type {
   CaseSkinInterface,
   DetailedBattleUserInterface,
 } from "@/features/battles/types";
-import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import botToName from "@/utils/bot-to-name";
 import { XpToLevel } from "@/utils/xp-to-level";
@@ -138,18 +137,11 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
         <div
           className={cn(
-            "inline-flex items-center gap-1 px-3 h-8 md:h-7 md:rounded-md md:w-auto w-full justify-center rounded-b-md",
+            "inline-flex items-center gap-1  h-8 md:h-7 md:rounded-md md:w-auto w-[100%] justify-center rounded-b-md",
             priceColor,
           )}
         >
-          <Coin className="size-3 md:size-3.5" />
-
-          {/* <img
-            src="/icons/coin.webp"
-            alt="coins"
-            className="size-3 md:size-3.5 -mt-[2px] -mr-[2px]"
-          /> */}
-          <AnimatedNumber value={totalWinningsRef.current} />
+          <AnimatedNumber value={totalWinningsRef.current} showCoins />
         </div>
       </div>
     </div>

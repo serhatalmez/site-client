@@ -1,4 +1,5 @@
 import { ChevronLeft } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -11,7 +12,6 @@ import BattleCursed from "@/icons/battle_cursed.svg";
 import Bolt from "@/icons/bolt.svg";
 import CaseIcon from "@/icons/cases.svg";
 import Clover from "@/icons/clover.svg";
-import Coin from "@/icons/coin.svg";
 import LinkIcon from "@/icons/link.svg";
 import Logo from "@/icons/logo.svg";
 import Safety from "@/icons/safety.svg";
@@ -108,8 +108,16 @@ export function BattleHeader({
             <CaseIcon className="size-4" />
             Battle Cost
           </span>
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <Coin className="size-3 md:size-3.5" />
+          <div className="flex items-center gap-1 text-sm font-bold text-white">
+            {/* <Coin className="size-3 md:size-3.5" /> */}
+            <Image
+              src="/icons/coin.svg"
+              alt=""
+              className="size-3 md:size-3.5"
+              width={16}
+              height={16}
+            />
+
             {joinCost}
           </div>
         </div>

@@ -5,7 +5,6 @@ import { twMerge } from "tailwind-merge";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 
 const CaseItem = ({
@@ -63,7 +62,14 @@ const CaseItem = ({
           {battleCase.name}
         </span>
         <div className="flex items-center gap-1 text-xs font-semibold text-white">
-          <Coin className="size-3 md:size-3.5" />
+          {/* <Coin className="size-3 md:size-3.5" /> */}
+          <Image
+            src="/icons/coin.svg"
+            alt=""
+            className="size-3 md:size-3.5"
+            width={16}
+            height={16}
+          />
 
           <span>{battleCase.price}</span>
         </div>

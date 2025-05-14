@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -14,7 +13,7 @@ interface IProviderCardProps {
 }
 
 const capitalizeWords = (str: string) => {
-  if (str.length > 4) {
+  if (str && str.length > 4) {
     return str
       .split(" ")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -54,13 +53,13 @@ const ProviderCard = ({
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <Image
+      {/* <Image
         src={logo}
         alt="provider-logo"
         width={NameToWidth[name] || 32}
         height={0}
         className={twMerge(giftcard && "size-8 rounded-md")}
-      />
+      /> */}
       <div className="items-center justify-center ">
         <div className="whitespace-nowrap text-sm font-semibold text-white">
           {capitalizeWords(name)}

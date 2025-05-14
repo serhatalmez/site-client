@@ -98,7 +98,7 @@ interface CaseBattleInterface {
   isPrivate: boolean;
   isFunded: boolean;
   isFastSpin: boolean;
-  createdAt: Date;
+  createdAt: string;
   updatedAt: Date;
   spin?: boolean;
 }
