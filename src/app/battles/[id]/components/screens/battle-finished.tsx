@@ -36,6 +36,9 @@ function BattleFinished({
       selectedMode: battle.battleMode,
       isGoldenSpin: battle.isGoldenSpin,
       isFastSpin: battle.isFastSpin,
+      isPrivate: battle.isPrivate,
+      isCrazy: battle.isCrazy,
+      isFunded: battle.isFunded,
     });
 
     router.push(`/battles/create`);
