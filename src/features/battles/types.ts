@@ -98,7 +98,7 @@ interface CaseBattleInterface {
   isPrivate: boolean;
   isFunded: boolean;
   isFastSpin: boolean;
-  createdAt: Date;
+  createdAt: string;
   updatedAt: Date;
   spin?: boolean;
 }
@@ -143,25 +143,41 @@ interface OpenCaseResponse {
   transactionId: number;
 }
 
+type TPrizePoolPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
+type TPrizePoolType = "daily" | "weekly" | "monthly";
+
+interface PrizePoolInfo {
+  period: TPrizePoolPeriod;
+  rakeCase: RakeCaseInterface;
+  isDecaying: boolean;
+  timer: string;
+  redeemable: number;
+  amount: number;
+  poolType?: TPrizePoolType;
+}
+
 interface Info {
-  keysAmount?: number;
-  timer?: Date | number;
   id: number;
   name: string;
   imageUrl?: string;
-  rakeCase?: RakeCaseInterface;
-  isDecaying?: boolean;
-  userPrizePool?: {
-    userId: string;
-    id?: string;
-    createdAt?: Date;
-    updatedAt?: Date;
-    prizePoolAmount?: number;
-    prizePoolLastRedeem?: Date;
-    originalPrizePoolAmount?: number;
+  keysAmount?: number;
+  timer?: Date | number | string;
+}
+
+interface RewardsInfoResponse {
+  rankCases: Info[];
+  rakeCases: {
+    daily?: PrizePoolInfo;
+    weekly?: PrizePoolInfo;
+    monthly?: PrizePoolInfo;
   };
 }
 
+type RakeCaseData = {
+  timer?: string;
+  redeemable?: number;
+  rakeCase?: { price?: number };
+};
 export type {
   BattlesStore,
   BattleWinnersInterface,
@@ -172,6 +188,10 @@ export type {
   DetailedBattleUserInterface,
   Info,
   OpenCaseResponse,
+  PrizePoolInfo,
+  RakeCaseData,
   RakeCaseResponse,
   RankCaseResponse,
+  RewardsInfoResponse,
+  TPrizePoolType,
 };

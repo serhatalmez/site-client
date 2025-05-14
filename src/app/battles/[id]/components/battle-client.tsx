@@ -30,6 +30,8 @@ import type {
 import { soundManager } from "@/features/sound/sound-manager";
 import { useSocket } from "@/hooks/useSocket";
 import Arrow from "@/icons/arrow.svg";
+import BattleDivider from "@/icons/battle_divider.svg";
+import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
 import Versus from "@/icons/versus.svg";
 import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
@@ -120,6 +122,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const needsSyncRef = useRef<boolean>(true);
   const joinedOnRoundRef = useRef<number>(-1);
 
+  const battleCreatedAtRef = useRef<string>("");
+
   useEffect(() => {
     if (!initialData || !initialData.data) return;
 
@@ -190,6 +194,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     const isPrivateBattle = initialData.data.isPrivate;
     const joinCost = initialData.data.joinCost;
     const serverSeed = initialData.data.serverSeed;
+    const createdAtTimestamp = initialData.data.createdAt;
 
     const playerMode =
       playerModeRef.current ||
@@ -209,6 +214,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     isPrivateBattleRef.current = isPrivateBattle;
     battleJoinCostRef.current = joinCost;
     battleServerSeedRef.current = serverSeed;
+    battleCreatedAtRef.current = createdAtTimestamp;
 
     setIsTie(false);
     // setIsCursedMode(isCrazyBattle);
@@ -601,6 +607,14 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       columns[initialData.data.userMode || EBattlePlayerMode.ONE_V_ONE];
   }, []);
 
+  const spinnerSeparatorRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const is2v2 = initialData.data.userMode === EBattlePlayerMode.TWO_V_TWO;
+
+    spinnerSeparatorRef.current = is2v2 ? true : false;
+  }, [usersWithSlots]);
+
   const isSelf = initialData.data.createdBy === localClientId;
 
   function getPlayerAmountWon(): number {
@@ -629,7 +643,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
             isFastSpin={isFastSpinBattleRef.current}
             isGoldenSpin={isGoldenSpinBattleRef.current}
             isPrivate={isPrivateBattleRef.current}
-            createdAt={"2023-08-30T00:00:00.000Z"}
+            createdAt={battleCreatedAtRef.current}
             battleId={id}
             eosBlockId={eosBlockId}
             serverSeed={battleServerSeedRef.current}
@@ -653,24 +667,26 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           hudColorRef.current,
         )}
       >
-        {!shouldPlayTieBreaker && (
-          <>
-            <Arrow className="absolute left-[-14px] z-[11] h-auto w-12 text-dark-4" />
-            <Arrow className="absolute right-[-14px] z-[11] h-auto w-12 rotate-180 text-dark-4" />
-            <Arrow
-              className={cn(
-                "absolute -left-[13px] z-[12] h-auto w-9",
-                selectorColorRef.current,
-              )}
-            />
-            <Arrow
-              className={cn(
-                "absolute -right-[13px] z-[12] h-auto w-9 rotate-180",
-                selectorColorRef.current,
-              )}
-            />
-          </>
-        )}
+        <React.Fragment>
+          {!shouldPlayTieBreaker && (
+            <React.Fragment>
+              <Arrow className="absolute left-[-14px] z-[11] h-auto w-12 text-dark-4" />
+              <Arrow className="absolute right-[-14px] z-[11] h-auto w-12 rotate-180 text-dark-4" />
+              <Arrow
+                className={cn(
+                  "absolute -left-[13px] z-[12] h-auto w-9",
+                  selectorColorRef.current,
+                )}
+              />
+              <Arrow
+                className={cn(
+                  "absolute -right-[13px] z-[12] h-auto w-9 rotate-180",
+                  selectorColorRef.current,
+                )}
+              />
+            </React.Fragment>
+          )}
+        </React.Fragment>
 
         <div className="size-full rounded-[8px] bg-dark-4">
           <div
@@ -724,7 +740,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                       battleId={id}
                       user={user}
                       isSelf={isSelf}
-                      joinPrice={battle.joinCost}
+                      joinPrice={battleJoinCostRef.current}
                       hasPlayers={hasPlayers}
                       currentBattleState={currentBattleState}
                       className="pointer-events-auto"
@@ -745,7 +761,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
             {((currentBattleState === BattleStates.PLAYING &&
               !shouldPlayTieBreaker) ||
               currentBattleState === BattleStates.PREPARING) && (
-              <>
+              <React.Fragment>
                 {usersWithSlots.slice(0, -1).map((_, index) => (
                   <div
                     key={`divider-${index}`}
@@ -755,11 +771,20 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                       transform: "translateX(-50%)",
                     }}
                   >
-                    <Versus className="hidden h-full w-[24px] md:block" />
-                    <VersusMobile className="absolute bottom-[-36px] h-[74px] w-[21px] md:hidden" />
+                    {index % 2 ? (
+                      <>
+                        <Versus className="hidden h-full w-[24px] md:block" />
+                        <VersusMobile className="absolute bottom-[-36px] h-[74px] w-[21px] md:hidden" />
+                      </>
+                    ) : (
+                      <>
+                        <BattleDivider className="hidden h-full w-[24px] md:block" />
+                        <BattleDividerMobile className="absolute bottom-[-34px] h-[74px] w-[21px] md:hidden" />
+                      </>
+                    )}
                   </div>
                 ))}
-              </>
+              </React.Fragment>
             )}
 
             <OverlayContainer className="absolute z-30 flex size-full flex-wrap items-center justify-center p-2">

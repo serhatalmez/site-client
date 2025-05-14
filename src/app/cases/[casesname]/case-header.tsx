@@ -30,7 +30,7 @@ const CaseHeader = () => {
           size="sm-icon"
           onClick={() => openInfoModal({ type: "CASE" })}
         >
-          <Info />
+          <Info className="text-light-3" />
         </Button>
       </div>
     </div>

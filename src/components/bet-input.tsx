@@ -62,14 +62,14 @@ const BetInput = ({
   return (
     <div
       className={twMerge(
-        "flex justify-between rounded-md p-2 bg-dark-4 !shadow-bet-inner border border-gray-b",
+        "flex justify-between rounded-xl p-2 bg-dark-1 border border-dark-1",
         className && className,
       )}
     >
       {(type !== "no-label" && (
         <div className="flex w-full">
           <div className="flex items-center whitespace-nowrap pl-4 pr-6 text-sm text-foreground">
-            Play Amount
+            Enter play amount
           </div>
           <Divider size="one-md" />
           <div className="flex w-full items-center gap-2 pl-4">
@@ -77,11 +77,11 @@ const BetInput = ({
             <Input
               type="number"
               className={twMerge(
-                "font-semibold text-white placeholder:font-normal placeholder:text-foreground pl-0",
+                "font-semibold text-white placeholder:font-semibold placeholder:text-foreground pl-0 bg-transparent",
                 inputClassName && inputClassName,
               )}
               onChange={handleInput}
-              placeholder="10.00"
+              placeholder="Enter bet amount"
               value={betAmount > 0 ? betAmount : ""}
               ref={inputRef}
             />
@@ -93,11 +93,11 @@ const BetInput = ({
           <Input
             type="number"
             className={twMerge(
-              "font-semibold text-white placeholder:font-normal placeholder:text-foreground pl-0",
+              "font-semibold text-white placeholder:font-semibold placeholder:text-foreground pl-0 bg-transparent",
               inputClassName && inputClassName,
             )}
             onChange={handleInput}
-            placeholder="10.00"
+            placeholder="Enter bet amount"
             value={betAmount > 0 ? betAmount : ""}
             ref={inputRef}
           />
@@ -106,8 +106,8 @@ const BetInput = ({
       <div className="flex items-center gap-2 max-md:pr-px">
         {!disableExtraButtons && (
           <div className="flex gap-2 max-md:hidden">
-            <Button variant="secondary" className="h-9 px-8" onClick={clear}>
-              <span>Clear</span>
+            <Button variant="secondary" className="h-9 px-2" onClick={clear}>
+              <span>CLEAR</span>
             </Button>
 
             {[0.1, 0.5, 1, 5, 10].map((amount) => (
@@ -271,18 +271,16 @@ const BetInput = ({
             >
               <span>x2</span>
             </Button>
-            {type !== "no-label" && (
-              <Button
-                variant="secondary"
-                className="h-9 w-12 max-md:w-12 max-md:px-0"
-                onClick={() => {
-                  setAmount(Math.min(balance, maxAmount));
-                  setTicker(ticker + 1);
-                }}
-              >
-                <span>Max</span>
-              </Button>
-            )}
+            <Button
+              variant="secondary"
+              className="h-9 w-12 max-md:w-12 max-md:px-0"
+              onClick={() => {
+                setAmount(Math.min(balance, maxAmount));
+                setTicker(ticker + 1);
+              }}
+            >
+              <span>MAX</span>
+            </Button>
           </>
         )}
       </div>

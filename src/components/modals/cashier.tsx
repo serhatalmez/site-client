@@ -251,7 +251,7 @@ const Cashier = () => {
                           <ProviderCard
                             key={method.id}
                             logo={method.metadata?.icon}
-                            name={method.metadata.name}
+                            name={method.metadata?.name}
                             disabled={method.disabledCashierMethods.includes(
                               cashierModal.data?.type,
                             )}
@@ -296,10 +296,10 @@ const Cashier = () => {
                     Crypto
                   </span>
                   <div className="grid grid-cols-5 gap-3 max-md:grid-cols-2 max-md:[&>div:last-child]:col-span-2">
-                    {cryptoMethods.map((method) => {
+                    {cryptoMethods.map((method, index) => {
                       return (
                         <ProviderCard
-                          key={method.metadata?.name}
+                          key={index}
                           logo={method.metadata?.icon}
                           name={method.metadata.name}
                           active={currentMethodId === method.id}

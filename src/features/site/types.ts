@@ -51,7 +51,9 @@ interface IServerInfo {
   maxBet: {
     ROULETTE: {
       GOLD: number;
-      "RED/BLACK": number;
+      RED: number;
+      BLACK: number;
+      BAIT: number;
     };
     BATTLES: {
       USER: number;

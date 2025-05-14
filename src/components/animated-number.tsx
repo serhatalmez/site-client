@@ -8,10 +8,12 @@ export default function AnimatedNumber({
   value,
   formatter = commafy,
   animate = true,
+  showCoins = false,
 }: {
   value: number | null;
   formatter?: ((value: number) => string) | false;
   animate?: boolean;
+  showCoins?: boolean;
 }) {
   const [display, setDisplay] = useState(formatter ? formatter(0) : "0");
   const raf = useRef(0);
@@ -55,7 +57,16 @@ export default function AnimatedNumber({
   }, [value, formatter]);
 
   return (
-    <div className="flex size-auto items-center justify-start text-xs font-semibold tabular-nums">
+    <div className="mx-1 inline-flex items-center justify-start gap-0.5 text-xs font-semibold tabular-nums">
+      {/* {showCoins && (
+        <Image
+          src="/icons/coin.svg"
+          alt=""
+          className="size-3 shrink-0 md:size-3.5"
+          width={14}
+          height={14}
+        />
+      )} */}
       {display}
     </div>
   );

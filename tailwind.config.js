@@ -221,7 +221,7 @@ module.exports = {
         "qr-secret":
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
         "rewards-banner":
-          "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
+          "radial-gradient(50% 100% at 50% 0%, #202430 0%, #111218 100%);",
         "affiliates-banner":
           "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
         "landing-banner":
@@ -237,6 +237,8 @@ module.exports = {
         "spin-card-ct":
           "radial-gradient(192.92% 192.92% at -55.42% -98.33%, #657597 0%, #212631 100%)",
         "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
+        "spin-overlay":
+          "linear-gradient(90deg, #13141B 0%, transparent 30%, transparent 70%, #13141B 100%)",
       },
       animation: {
         hide: "hide 0.5s forwards",

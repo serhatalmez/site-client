@@ -6,7 +6,7 @@ import React from "react";
 import type { LevelTier } from "@/constants/level";
 
 const levelAreaVariants = cva(
-  "flex items-center justify-center rounded font-bold",
+  "flex items-center justify-center rounded-[4px] font-bold",
   {
     variants: {
       variant: {
@@ -26,6 +26,7 @@ const levelAreaVariants = cva(
         default: "gap-1.5 px-2 py-0.5 text-sm",
         sm: "gap-1 px-1.5 py-0.5 text-[10px]",
         sidebar: "text-md !size-10",
+        rewards: "gap-1 px-2 py-1 text-sm ",
       },
     },
     defaultVariants: {

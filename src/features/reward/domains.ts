@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "@/config/api";
-import type { APIResponse } from "@/types/api";
-
+const fetchInfo = async () => {
+  return api.get(`/rewards/info`);
+};
 const fetchRakeCase = async () => {
   return api.get("/rewards/rake-case/redeemable-amount");
 };
@@ -18,9 +18,8 @@ const fetchAllTimeWinsByUserId = async () => {
   return api.get("/rewards/rank-case/all-time-vip-wins");
 };
 
-// JOSE_TYPE: (delete the comment and disable rule line after adding the type)
-const redeemRakeCase = async (): Promise<APIResponse<any>> => {
-  return api.post("/rewards/rake-case/redeem");
+const redeemRakeCase = async (rakeType: "DAILY" | "WEEKLY" | "MONTHLY") => {
+  return api.post("/rewards/rake-case/redeem", { rakeType });
 };
 
 const redeemRankCase = async (caseId: number) => {
@@ -33,6 +32,7 @@ const fetchKeys = async (caseId: number) => {
 
 export {
   fetchAllTimeWinsByUserId,
+  fetchInfo,
   fetchKeys,
   fetchRakeCase,
   fetchRankcase,

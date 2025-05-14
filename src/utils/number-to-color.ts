@@ -1,8 +1,18 @@
+import { ERouletteColors } from "@/features/spin/types";
+
 const numberToColor = (num: number): "red" | "black" | "gold" | "bait" => {
   if (num >= 1 && num <= 7) return "red";
   if (num >= 8 && num <= 14) return "black";
   if (num == 15 || num == 16) return "bait";
   return "gold";
+};
+
+const colorToNumber = (color: ERouletteColors) => {
+  if (color === ERouletteColors.GOLD) return 0;
+  if (color === ERouletteColors.RED) return 1;
+  if (color === ERouletteColors.BLACK) return 8;
+  if (color === ERouletteColors.BAIT) return 15;
+  return -1; // Invalid color
 };
 
 const numberToBgColor = (num: number, tile?: boolean) => {
@@ -16,14 +26,32 @@ const colorToClassName = (
   tile?: boolean,
 ) => {
   if (color === "red")
-    return `bg-white-card border border-[#D6D6D6] ${tile ? "shadow-white-card-tile" : "shadow-white-card"}`;
+    return `bg-[#4F4E5A]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#4F4E5A]/70`;
   if (color === "black")
-    return `bg-dark-card border border-[#2D3443] ${tile ? "shadow-dark-card-tile" : "shadow-dark-card"}`;
+    return `bg-[#2A325F]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#2A325F]/70`;
   if (color === "gold")
-    return `bg-gold-card border border-[#FEDF78] ${tile ? "shadow-gold-card-tile" : "shadow-gold-card"}`;
+    return `bg-[#57452F]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#57452F]/70`;
   if (color === "bait")
-    return `bg-bait-card border border-[#E17070] ${tile ? "shadow-bait-card-tile" : "shadow-bait-card"}`;
+    return `bg-[#673131]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#673131]/70`;
   return "";
 };
 
-export { colorToClassName, numberToBgColor, numberToColor };
+const colorToPlayedClassName = (color: "red" | "black" | "gold" | "bait") => {
+  if (color === "red")
+    return `bg-[#B4B2C3] border-[#FFFFFF]/50 hover:bg-[#B4B2C3] hover:border-[#FFFFFF]/50`;
+  if (color === "black")
+    return `bg-[#4150A8] border-[#7B91FF]/50 hover:bg-[#4150A8] hover:border-[#7B91FF]/50`;
+  if (color === "gold")
+    return `bg-[#E69F4B] border-[#FFE2C1]/50 hover:bg-[#E69F4B] hover:border-[#FFE2C1]/50`;
+  if (color === "bait")
+    return `bg-[#E14141] border-[#E26565]/50 hover:bg-[#E14141] hover:border-[#E26565]/50`;
+  return "";
+};
+
+export {
+  colorToClassName,
+  colorToNumber,
+  colorToPlayedClassName,
+  numberToBgColor,
+  numberToColor,
+};

@@ -4,8 +4,9 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
-import { numberToBgColor } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
+
+import { getImagePath } from "../helpers/utils";
 
 export default function HeaderHistoryTile({
   entry,
@@ -25,7 +26,7 @@ export default function HeaderHistoryTile({
   const imagePath =
     settings.eventMode === "xmas"
       ? `https://cdn.csgold.bet/assets/v2/roulette/xmas/${rollToColor(entry).toLowerCase()}.svg`
-      : `https://cdn.csgold.bet/assets/v2/roulette/v2.2/${rollToColor(entry).toLowerCase()}-counter.svg`;
+      : `${getImagePath(entry)}`;
 
   return (
     <motion.div
@@ -33,16 +34,12 @@ export default function HeaderHistoryTile({
       animate={{ opacity: 1, scale: 1, x: 0 }}
       transition={{ duration: 0.2, delay: index * 0.05 }}
       key={`entry-${index}`}
-      className={twMerge(
-        "flex h-8 w-8 items-center justify-center rounded-sm brightness-[0.85]",
-        numberToBgColor(entry, true),
-        active && "brightness-[1]",
-      )}
+      className={twMerge("flex h-8 w-8 items-center justify-center")}
     >
       <Image
-        width={16}
-        height={16}
-        className="inner-image-roulette size-[16px]"
+        width={32}
+        height={32}
+        className="size-[32px]"
         src={imagePath}
         alt={`${rollToColor(entry)} circle`}
       />

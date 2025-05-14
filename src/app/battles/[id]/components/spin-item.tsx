@@ -61,14 +61,13 @@ const SpinItem = ({
               <ItemName spinItem name={item.name} displayWearContainer={true} />
             </div>
             <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
-              {/* <img
+              {/* <Image
+                src="/icons/coin.svg"
+                alt=""
+                className="size-3 md:size-3.5"
                 width={16}
                 height={16}
-                src="/icons/coin.webp"
-                alt="coin"
-                className="size-3 md:size-3.5"
               /> */}
-              {/* <Coin className="size-3 md:size-3.5" /> */}
 
               <AnimatedNumber value={item.price} animate={false} />
             </div>

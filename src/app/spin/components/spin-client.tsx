@@ -3,7 +3,7 @@ import { useCallback, useState } from "react";
 
 import { BetComponent } from "@/app/spin/components/bet-input-component";
 import { Game } from "@/app/spin/components/game";
-import { Header } from "@/app/spin/components/header";
+import { Header } from "@/app/spin/components/header/header";
 import type {
   IRouletteBet,
   IRouletteRound,
@@ -203,9 +203,13 @@ function SpinClient() {
 
   return (
     <div className="main-padding flex w-full flex-col items-center">
+      <Game
+        round={round}
+        startingAt={startingAt}
+        history={history}
+        counts={counts}
+      />
       <Header history={history} counts={counts} round={round} />
-
-      <Game round={round} startingAt={startingAt} />
 
       <BetComponent round={round} />
     </div>

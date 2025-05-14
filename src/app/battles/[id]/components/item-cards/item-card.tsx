@@ -5,7 +5,6 @@ import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
 import AnimatedNumber from "@/components/animated-number";
 import type { CaseSkinInterface } from "@/features/battles/types";
-import Coin from "@/icons/coin.svg";
 import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { cn } from "@/lib/utils";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
@@ -182,14 +181,12 @@ const ItemCard = ({ item }: ItemCardProps) => {
               className="mb-1 w-full text-center text-white"
             />
 
-            <div className="flex items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
-              {/* <img
-                src="/icons/coin.webp"
-                alt="coin"
-                className="size-3 md:size-3.5"
-              /> */}
-              <Coin className="size-3 md:size-3.5" />
-              <AnimatedNumber value={itemData.price} animate={false} />
+            <div className=" flex items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
+              <AnimatedNumber
+                value={itemData.price}
+                animate={false}
+                showCoins
+              />
             </div>
           </div>
         </>
