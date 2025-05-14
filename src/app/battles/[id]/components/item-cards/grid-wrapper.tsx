@@ -31,7 +31,7 @@ function VirtualUserGrid({
   currentBattleState: BattleStates;
   totalRounds: number;
   lastRoundId: number;
-  gridColumnsStyleRef: React.RefObject<string>;
+  gridColumnsStyleRef: React.MutableRefObject<string>;
   initialData: APIResponse<CaseBattleInterface>;
 }) {
   const [windowSize, setWindowSize] = useState(window.innerWidth);
@@ -49,6 +49,7 @@ function VirtualUserGrid({
   }, []);
 
   // Map screen size to grid columns based on window width
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const columns = {
     [EBattlePlayerMode.ONE_V_ONE]:
       windowSize >= 1024 ? "md:grid-cols-2 grid-cols-2" : "grid-cols-1",
