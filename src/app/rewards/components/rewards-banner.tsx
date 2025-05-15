@@ -57,7 +57,7 @@ const RewardsBanner = ({
               level={currentLevelInfo.Level}
               rank={currentLevelInfo.Tier}
               useRank
-              size={"rewards"}
+              size={"default"}
             />
 
             {/* Progress Bar */}
@@ -73,7 +73,7 @@ const RewardsBanner = ({
               level={nextLevelInfo.Level}
               rank={nextLevelInfo.Tier}
               useRank
-              size={"rewards"}
+              size={"default"}
             />
           </div>
 

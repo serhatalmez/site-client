@@ -3,6 +3,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
+import SpinItem from "@/app/battles/[id]/components/spin-item";
 import { playGoldSpinner } from "@/app/battles/[id]/components/util/play-gold-anim";
 import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -18,7 +19,6 @@ import {
   generateGoldenItems,
   generateItems,
 } from "../../app/battles/lib/spinner";
-import SpinnerItem from "./spinner-item";
 
 // Constants for the spinner
 const CONSTANTS = {
@@ -40,7 +40,7 @@ const CONSTANTS = {
 interface CaseSpinnerProps {
   orientation: "vertical" | "horizontal";
   drops: CaseSkinInterface[];
-  currentCase: CaseWithSkinsInterface | null;
+  currentCase: CaseWithSkinsInterface | undefined;
   serverInfo: IServerInfo;
   isGoldenSpinEnabled?: boolean;
   isFastSpinEnabled?: boolean;
@@ -114,8 +114,7 @@ export default function CaseSpinner({
       () => {
         soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
-        playGoldSpinner(`csg-special-spinner-item-0-0-40`);
-        console.log("golden spin activated for solo case");
+        playGoldSpinner(`csg-special-spinner-${seed}-40-gold`);
 
         setTimeout(() => {
           const items = getGoldenItems(winningItem);
@@ -150,8 +149,12 @@ export default function CaseSpinner({
     timeoutIdsRef.current.forEach(clearTimeout);
     timeoutIdsRef.current = [];
 
-    const activeTileInfo = document.getElementById(`spinner-item-0-0-40-info`);
-    const activeTileImg = document.getElementById(`spinner-item-0-0-40-img`);
+    const activeTileInfo = document.getElementById(
+      `spinner-item-${seed}-40-info`,
+    );
+    const activeTileImg = document.getElementById(
+      `spinner-item-${seed}-40-img`,
+    );
 
     if (activeTileInfo && activeTileImg) {
       activeTileInfo.style.transition = "all 0ms";
@@ -378,13 +381,13 @@ export default function CaseSpinner({
                 "relative opacity-100 scale-[0.87]",
               )}
             >
-              <SpinnerItem
-                orientation={orientation}
+              <SpinItem
                 index={index}
                 item={item}
                 currentCase={currentCase}
                 seat={0}
                 currentRound={0}
+                isSeededRound={seed}
               />
             </div>
           ))}

@@ -13,7 +13,10 @@ import { CaseSpinner } from "@/components/case-spinner";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
-import type { CaseSkinInterface } from "@/features/battles/types";
+import type {
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColorKey } from "@/utils/price-to-color";
@@ -181,8 +184,10 @@ const InspectRewardCard = () => {
             ticketStart: winningItem.ticketStart,
             ticketEnd: winningItem.ticketEnd,
             color:
-              getPriceColorKey(winningItem.price, [winningItem]) ||
-              "LIGHT_GRAY",
+              getPriceColorKey(
+                winningItem.price,
+                data.response.data.caseInfo.price,
+              ) || "LIGHT_GRAY",
           };
           setDrops([formattedWinningItem]);
         } else {
@@ -261,7 +266,7 @@ const InspectRewardCard = () => {
                 <CaseSpinner
                   orientation="horizontal"
                   drops={drops}
-                  currentCase={formatCaseData()}
+                  currentCase={formatCaseData() as CaseWithSkinsInterface}
                   serverInfo={serverInfo!}
                   isGoldenSpinEnabled={isGoldenSpinEnabled}
                   isFastSpinEnabled={isFastSpinEnabled}
@@ -276,7 +281,7 @@ const InspectRewardCard = () => {
           <div className="flex w-full flex-col items-center sm:relative sm:flex-row sm:justify-between">
             <div className="mb-4 w-full sm:absolute sm:left-1/2 sm:top-1/2 sm:mb-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2">
               <Button
-                onClick={() => handleRedeem()}
+                onClick={handleRedeem}
                 className="w-full sm:w-auto"
                 disabled={isRedeeming || timeRemaining > 0 || data?.keys === 0}
               >

@@ -11,22 +11,31 @@ const levelAreaVariants = cva(
     variants: {
       variant: {
         default: "border border-gray-b bg-dark-1 text-white",
-        gladiator: "border border-[#554530] bg-[#3a3021] text-[#EFBB6F]",
-        archer: "border border-[#562F1F] bg-[#371e13] text-[#B0532E]",
-        centurion: "border border-[#384521] bg-[#1a2110] text-[#ABCC79]",
-        senator: "border border-[#1B2950] bg-[#141d39] text-[#1C4BCE]",
-        amethyst: "border border-[#501811] bg-[#2f0e0a] text-[#D33F44]",
-        emperor: "border border-[#5B585B] bg-[#363536] text-[#BBBBBB]",
-        moderator: "border border-gray-b bg-dark-1 text-[#00B2FF]",
-        administrator: "border border-gray-b bg-dark-1 text-gold-light-1",
-        owner: "border border-gray-b bg-dark-1 text-gold-light-1",
-        bot: "border border-gray-b bg-dark-1 text-gold-light-1",
+        gladiator:
+          "border-l border-[#EFBB6F] bg-[linear-gradient(90deg,_#554530_0%,_#3a3021_100%)] text-[#EFBB6F]",
+        archer:
+          "border-l border-[#B0532E] bg-[linear-gradient(90deg,_#562F1F_0%,_#371e13_100%)] text-[#B0532E]",
+        centurion:
+          "border-l border-[#ABCC79] bg-[linear-gradient(90deg,_#384521_0%,_#1a2110_100%)] text-[#ABCC79]",
+        senator:
+          "border-l border-[#1C4BCE] bg-[linear-gradient(90deg,_#1B2950_0%,_#141d39_100%)] text-[#1C4BCE]",
+        amethyst:
+          "border-l border-[#F43138] bg-[linear-gradient(90deg,_#63181B_0%,_#411617_100%)] text-white",
+        emperor:
+          "border-l border-[#BBBBBB] bg-[linear-gradient(90deg,_#5B585B_0%,_#363536_100%)] text-[#BBBBBB]",
+        moderator:
+          "border-l border-[#00B2FF] bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-[#00B2FF]",
+        administrator:
+          "border-l border-[#FFD700] bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-gold-light-1",
+        owner:
+          "border-l border-[#FFD700] bg-[linear-gradient(90deg,_#2E2E2E_0%,_#1C1C1C_100%)] text-gold-light-1",
+        bot: "border-l border-[#FFD700] bg-[linear-gradient(90deg,_rgba(255,255,255,0.1)_0%,_rgba(255,255,255,0.05)_100%)] text-gold-light-1",
       },
       size: {
-        default: "gap-1.5 px-2 py-0.5 text-sm",
-        sm: "gap-1 px-1.5 py-0.5 text-[10px]",
+        default:
+          "text-xxs gap-1 px-1.5 py-0.5 md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
+        sm: "text-xxs gap-1 px-1.5 py-0.5 md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
         sidebar: "text-md !size-10",
-        rewards: "gap-1 px-2 py-1 text-sm ",
       },
     },
     defaultVariants: {
@@ -34,7 +43,6 @@ const levelAreaVariants = cva(
     },
   },
 );
-
 interface LevelAreaProps
   extends React.ButtonHTMLAttributes<HTMLDivElement>,
     VariantProps<typeof levelAreaVariants> {
@@ -66,22 +74,22 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
       >
         {useRank && rank && !isStaff && (
           <>
-            {size === "sm" ? (
+            {!(size === "sm") ? (
               <Image
-                className={"h-[9px] w-[8px]"}
+                className={"h-[11px] min-w-[11px] items-center justify-center"}
                 src={`/assets/${rank.toLowerCase()}.webp`}
                 alt={rank}
-                width={8}
-                height={9}
+                width={11}
+                height={11}
               />
             ) : (
-              <div className={"flex size-[18px] items-center justify-center"}>
+              <div className={"flex min-w-[13px] items-center justify-center"}>
                 <Image
-                  className={"h-[16px] w-[13px]"}
+                  className={"h-[14px] w-[13px]"}
                   src={`/assets/${rank.toLowerCase()}.webp`}
                   alt={rank}
                   width={13}
-                  height={16}
+                  height={14}
                 />
               </div>
             )}

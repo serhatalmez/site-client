@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
@@ -97,15 +97,13 @@ interface ItemCardProps {
 
 const ItemCard = ({ item }: ItemCardProps) => {
   const [showDetails, setShowDetails] = useState(false);
-  const [itemData, setItemData] = useState<CaseSkinInterface | undefined>();
-
-  useEffect(() => {
-    setItemData(item);
-  }, [item]);
 
   function handleCardClick() {
     setShowDetails(!showDetails);
   }
+
+  const itemData = item;
+
   // const mainColor =
   //   MAIN_COLORS[itemData?.color as keyof typeof MAIN_COLORS] ||
   //   MAIN_COLORS.unknown;
@@ -114,12 +112,12 @@ const ItemCard = ({ item }: ItemCardProps) => {
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
     GRADE_TO_COLORS.unknown;
 
-  const color = itemData?.color.toLowerCase() || "white";
+  const color = itemData?.color?.toLowerCase() || "white";
 
   const backgroundImage = `url(/battles/glows/${color}.webp)`;
 
   const backgroundColor =
-    colorSet.background || GRADE_TO_COLORS.unknown.background;
+    colorSet?.background || GRADE_TO_COLORS.unknown.background;
 
   return (
     <div
@@ -156,7 +154,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
             )}
           >
             <div
-              className="text-xxs absolute right-2 top-2 w-auto rounded px-1 py-0.5 md:px-2 md:py-1 md:text-xs "
+              className="absolute right-2 top-2 w-auto rounded px-1 py-0.5 text-[10px] md:px-2 md:py-1 md:text-xs "
               style={{
                 background: colorSet.oddContainerBackground,
                 color: colorSet.oddContainerText,
