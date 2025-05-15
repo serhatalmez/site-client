@@ -17,7 +17,7 @@ const ITEM_HEIGHT = 202;
 
 import type { APIResponse } from "@/types/api";
 
-function VirtualUserGrid({
+function GridWrapper({
   usersWithSlots,
   filledDrops,
   currentBattleState,
@@ -109,4 +109,4 @@ function VirtualUserGrid({
   );
 }
 
-export default VirtualUserGrid;
+export default GridWrapper;

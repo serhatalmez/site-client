@@ -126,7 +126,7 @@ export default function RootLayout({
               <AppSidebar />
               <CrispWithNoSSR />
               <ModalsWrapper />
-              <main className="relative flex size-full h-screen flex-col overflow-hidden">
+              <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
                 <Suspense
                   fallback={
                     <div className="flex size-full animate-spin items-center justify-center">

@@ -4,13 +4,11 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import seedrandom from "seedrandom";
 
-import { SOUND_KEYS } from "@/constants/sounds";
 import {
   BattleTeamColors,
   EBattlePlayerMode,
 } from "@/features/battles/constants";
 import type { DetailedBattleUserInterface } from "@/features/battles/types";
-import { soundManager } from "@/features/sound/sound-manager";
 import Arrow from "@/icons/arrow.svg";
 import DiceNoBorder from "@/icons/dice_no_border.svg";
 import { cn } from "@/lib/utils";
@@ -130,26 +128,26 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   useEffect(() => {
     if (hasSoundPlayedRef.current) return;
     hasSoundPlayedRef.current = true;
-    soundManager.play(SOUND_KEYS.SMALL_BASS_BOOM);
-    soundManager.play(SOUND_KEYS.BATTLE_POSTGAME_START);
+    // soundManager.play(SOUND_KEYS.SMALL_BASS_BOOM);
+    // soundManager.play(SOUND_KEYS.BATTLE_POSTGAME_START);
 
     runAnimation();
-    const timeoutId = setTimeout(() => {
-      if (intervalId.current) {
-        clearInterval(intervalId.current);
-        // soundManager.play(SOUND_KEYS.BATTLE_POSTGAME_WIN);
-        // setTimeout(() => {
-        soundManager.play(SOUND_KEYS.WIN_HORN);
-        // }, 1500);
-      }
-    }, 4600);
+    // const timeoutId = setTimeout(() => {
+    //   if (intervalId.current) {
+    //     clearInterval(intervalId.current);
+    //     // soundManager.play(SOUND_KEYS.BATTLE_POSTGAME_WIN);
+    //     // setTimeout(() => {
+    //     // soundManager.play(SOUND_KEYS.WIN_HORN);
+    //     // }, 1500);
+    //   }
+    // }, 4600);
 
-    return () => {
-      clearTimeout(timeoutId);
-      if (intervalId.current) {
-        clearInterval(intervalId.current);
-      }
-    };
+    // return () => {
+    //   clearTimeout(timeoutId);
+    //   if (intervalId.current) {
+    //     clearInterval(intervalId.current);
+    //   }
+    // };
   }, []);
 
   const playerModeToColor = (seat: number) => {

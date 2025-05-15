@@ -57,40 +57,17 @@
 
 export const getPriceColorKey = (
   price: number,
-  allItems: { price: number }[] | undefined,
+  casePrice: number,
 ): PRICE_COLORS => {
-  if (!price || !allItems?.length) return PRICE_COLORS.GRAY;
+  if (!price || !casePrice) return PRICE_COLORS.GRAY;
 
-  const validPrices = allItems
-    .map((item) => item.price)
-    .filter((p) => typeof p === "number" && !isNaN(p));
+  if (price >= casePrice * 10) return PRICE_COLORS.GOLD;
+  if (price >= casePrice * 5.5) return PRICE_COLORS.RED;
+  if (price >= casePrice * 2) return PRICE_COLORS.PINK;
+  if (price >= casePrice) return PRICE_COLORS.BLUE;
+  if (price >= casePrice / 2) return PRICE_COLORS.LIGHT_BLUE;
+  if (price >= casePrice / 3.33) return PRICE_COLORS.GRAY;
 
-  if (!validPrices.length) return PRICE_COLORS.GRAY;
-
-  const sorted = [...validPrices].sort((a, b) => a - b);
-
-  let low = 0;
-  let high = sorted.length - 1;
-  let index = sorted.length;
-
-  while (low <= high) {
-    const mid = (low + high) >> 1;
-    if (sorted[mid] >= price) {
-      index = mid;
-      high = mid - 1;
-    } else {
-      low = mid + 1;
-    }
-  }
-
-  const percentile = index / sorted.length;
-
-  if (percentile >= 0.97) return PRICE_COLORS.GOLD;
-  if (percentile >= 0.9) return PRICE_COLORS.RED;
-  if (percentile >= 0.71) return PRICE_COLORS.PINK;
-  if (percentile >= 0.5) return PRICE_COLORS.PURPLE;
-  if (percentile >= 0.255) return PRICE_COLORS.BLUE;
-  if (percentile >= 0.1) return PRICE_COLORS.LIGHT_BLUE;
   return PRICE_COLORS.GRAY;
 };
 

@@ -12,10 +12,11 @@ import { cn } from "@/lib/utils";
 
 interface SpinItemProps {
   item: CaseSkinInterface;
-  currentCase: CaseWithSkinsInterface | null;
+  currentCase: CaseWithSkinsInterface | null | undefined;
   seat: number;
   index: number;
   currentRound: number;
+  isSeededRound?: string | null;
 }
 
 const SpinItem = ({
@@ -24,16 +25,27 @@ const SpinItem = ({
   seat,
   index,
   currentRound,
+  isSeededRound,
 }: SpinItemProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   if (!currentCase || !item) return null;
 
-  const backgroundImage = item.color
+  const backgroundImage = item?.color
     ? `url(/battles/glows/${item.color.toLowerCase()}.webp)`
     : `url(/battles/glows/white.webp)`;
 
   const isGold = item.id === -1;
+
+  const itemInfoDivId = isSeededRound
+    ? `spinner-item-${isSeededRound}-${index}-info`
+    : `spinner-item-${currentRound}-${seat}-${index}-info`;
+  const itemImgDivId = isSeededRound
+    ? `spinner-item-${isSeededRound}-${index}-img`
+    : `spinner-item-${currentRound}-${seat}-${index}-img`;
+  const goldItemDivId = isSeededRound
+    ? `csg-special-spinner-item-${isSeededRound}-${index}-gold`
+    : `csg-special-spinner-item-${currentRound}-${seat}-${index}-gold`;
 
   if (!isGold)
     return (
@@ -54,27 +66,19 @@ const SpinItem = ({
           style={{ willChange: "transform" }}
         >
           <div
-            id={`spinner-item-${currentRound}-${seat}-${index}-info`}
+            id={itemInfoDivId}
             className={` left-0 top-0 z-[999] mt-[110px] flex size-full scale-[0.7] flex-col items-center justify-center opacity-0 md:scale-100`}
           >
             <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate md:mt-0 ">
               <ItemName spinItem name={item.name} displayWearContainer={true} />
             </div>
             <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
-              {/* <Image
-                src="/icons/coin.svg"
-                alt=""
-                className="size-3 md:size-3.5"
-                width={16}
-                height={16}
-              /> */}
-
-              <AnimatedNumber value={item.price} animate={false} />
+              <AnimatedNumber value={item.price} animate={false} showCoins />
             </div>
           </div>
           <img
             src={item.imageUrl}
-            id={`spinner-item-${currentRound}-${seat}-${index}-img`}
+            id={itemImgDivId}
             alt={`${item.name} skin`}
             className={cn(
               "absolute z-[5] w-[56px] md:w-[130px]",
@@ -107,20 +111,16 @@ const SpinItem = ({
     );
 
   return (
-    <div
-      className="flex items-center justify-center"
-      style={{ willChange: "transform" }}
-    >
+    <div className="flex items-center justify-center">
       <div
         className={cn(
           "relative flex z-[9999] items-center justify-center h-[150px] w-[150px] rounded-full",
         )}
-        style={{ willChange: "transform" }}
       >
         <video
           style={{ willChange: "transform" }}
           ref={videoRef}
-          id={`csg-special-spinner-item-${currentRound}-${seat}-${index}`}
+          id={goldItemDivId}
           src="/battles/200x200.webm"
           preload="auto"
           playsInline
@@ -131,6 +131,7 @@ const SpinItem = ({
             "drop-shadow-item-shadow",
           )}
           onLoadedMetadata={(e) => (e.currentTarget.currentTime = 0)}
+          onAnimationEnd={(e) => (e.currentTarget.currentTime = 0)}
         />
       </div>
 

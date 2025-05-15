@@ -363,7 +363,7 @@ export default function Spinner({
 
     const intervalId = setInterval(() => {
       findClosestToCenter();
-    }, 1000 / 45);
+    }, 1000 / 32);
 
     return () => {
       clearInterval(intervalId);
