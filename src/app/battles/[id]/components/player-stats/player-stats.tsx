@@ -4,6 +4,7 @@ import Image from "next/image";
 import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
+import { LevelArea } from "@/components/level-area";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { BattleStates } from "@/features/battles/constants";
@@ -16,7 +17,6 @@ import botToName from "@/utils/bot-to-name";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { getPlayerModeColor, getPriceColor } from "../../../utils/color-utils";
-import BattlesPlayerLevel from "./battles-player-level";
 interface PlayerStatsProps {
   user: DetailedBattleUserInterface;
   currentBattleState: BattleStates;
@@ -48,7 +48,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
       return;
     }
 
-    if (isPostGame) {
+    if (isPostGame || currentBattleState === BattleStates.FINISHED) {
       const amount = amountWon();
       totalWinningsRef.current = amount;
       return;
@@ -119,7 +119,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           height={32}
         />
 
-        <BattlesPlayerLevel
+        <LevelArea
           level={XpToLevel(user.xp || 0)}
           rank={isBot ? "Gladiator" : user.currentLevel.Tier}
           role={isBot ? "BOT" : user.role}

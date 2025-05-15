@@ -2,7 +2,7 @@ import type { BattleStates } from "@/features/battles/constants";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
 import CaseCounter from "./case-counter";
-import { Cases } from "./cases";
+import Cases from "./cases";
 
 interface BattleSubHeaderProps {
   flatCases: CaseWithSkinsInterface[] | undefined;
@@ -36,6 +36,7 @@ export function BattleSubHeader({
           selector={false}
           totalRounds={totalRounds}
           noBorder
+          isTile={false}
         />
       </div>
     </div>

@@ -125,23 +125,34 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const battleCreatedAtRef = useRef<string>("");
 
   useEffect(() => {
-    if (!initialData || !initialData.data) return;
+    if (!initialData || !initialData.data) {
+      const syncingText = document.getElementById("csg-battles-syncing-text");
+
+      if (syncingText) {
+        syncingText.style.visibility = "hidden";
+      }
+      return;
+    }
+
+    const syncingText = document.getElementById("csg-battles-syncing-text");
+
+    if (syncingText) {
+      syncingText.style.visibility = "visible";
+    }
 
     const initData = initialData.data.activeRound || -1;
     const isMidGame = initData > 0;
 
     needsSyncRef.current = isMidGame;
-    const syncingText = document.getElementById("csg-battles-syncing-text");
-
-    if (isMidGame) {
-      joinedOnRoundRef.current = initData;
-      return;
-    }
 
     if (syncingText) {
       syncingText.style.visibility = "hidden";
     }
-  }, [isInitialized]);
+
+    if (isMidGame) {
+      joinedOnRoundRef.current = initData;
+    }
+  }, [initialData]);
 
   useEffect(() => {
     if (needsSyncRef.current && roundEndedId >= joinedOnRoundRef.current) {
@@ -232,6 +243,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       battleJoinCostRef.current = 0;
       battleServerSeedRef.current = "";
 
+      joinedOnRoundRef.current = -1;
+
       setIsInitialized(false);
     };
   }, []);
@@ -297,8 +310,10 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           );
 
           if (!foundItem) return currentCase.skins[0];
-
-          foundItem.color = getPriceColorKey(foundItem.price, flatCases);
+          foundItem.color = getPriceColorKey(
+            foundItem.price,
+            currentCase.price,
+          );
 
           return foundItem;
         });
@@ -389,7 +404,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           : userTotal / totalWinnings) * 100
       );
     },
-    [roundEndedId],
+    [battle, filledDrops, totalWinnings],
   );
 
   const calculateAmountWon = useCallback(
@@ -561,7 +576,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
         md:bg-[linear-gradient(90deg,_#FF4D4D_0px,_transparent_150px,_transparent_calc(100%-150px),_#FF4D4D_100%)]
         `;
 
-      selectorColorRef.current = "text-red-1";
+      selectorColorRef.current = "text-[#FF4D4D]";
 
       return;
     }
@@ -574,21 +589,21 @@ export default function BattleClient({ id, initialData }: BattleProps) {
         bg-[linear-gradient(90deg,_#71E42A_0px,_transparent_50px,_transparent_calc(100%-50px),_#71E42A_100%)] 
         md:bg-[linear-gradient(90deg,_#71E42A_0px,_transparent_150px,_transparent_calc(100%-150px),_#71E42A_100%)]
         `;
-        selector = `text-green-2`;
+        selector = `text-[#71E42A]`;
         break;
       case BattleStates.PREPARING:
         hud = `
         bg-[linear-gradient(90deg,_#E4A50C_0px,_transparent_50px,_transparent_calc(100%-50px),_#E4A50C_100%)] 
         md:bg-[linear-gradient(90deg,_#E4A50C_0px,_transparent_150px,_transparent_calc(100%-150px),_#E4A50C_100%)]
         `;
-        selector = `text-yellow-1`;
+        selector = `text-[#E4A50C]`;
         break;
       default:
         hud = `
         bg-[linear-gradient(90deg,_#71E42A_0px,_transparent_50px,_transparent_calc(100%-50px),_#71E42A_100%)] 
         md:bg-[linear-gradient(90deg,_#71E42A_0px,_transparent_150px,_transparent_calc(100%-150px),_#71E42A_100%)]
         `;
-        selector = `text-green-2`;
+        selector = `text-[#71E42A]`;
     }
 
     hudColorRef.current = hud;
@@ -617,15 +632,16 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
   const isSelf = initialData.data.createdBy === localClientId;
 
-  function getPlayerAmountWon(): number {
+  function getPlayerAmountWon(playerId: string): number {
     let won = 0;
 
     switch (isJackPotPostBattle) {
       case true:
-        won = calculateWinningPercentage(localClientId);
+        won = calculateWinningPercentage(playerId);
         break;
       case false:
-        won = calculateAmountWon(localClientId);
+        won = calculateAmountWon(playerId);
+        break;
     }
     return won;
   }
@@ -633,9 +649,9 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   if (!serverInfo) return null;
 
   return (
-    <div className="relative flex size-full flex-col items-center gap-3">
+    <div className="relative flex size-full flex-col items-center gap-3 ">
       {/* header */}
-      <div className={"relative flex w-full flex-col items-center gap-3"}>
+      <div className="relative flex w-full flex-col items-center gap-3">
         <div className="relative z-10 mb-[101px] w-full md:mb-2">
           <BattleHeader
             isCrazyMode={isCursedModeBattleRef.current}
@@ -667,44 +683,39 @@ export default function BattleClient({ id, initialData }: BattleProps) {
           hudColorRef.current,
         )}
       >
-        <React.Fragment>
-          {!shouldPlayTieBreaker && (
-            <React.Fragment>
-              <Arrow className="absolute left-[-14px] z-[11] h-auto w-12 text-dark-4" />
-              <Arrow className="absolute right-[-14px] z-[11] h-auto w-12 rotate-180 text-dark-4" />
-              <Arrow
-                className={cn(
-                  "absolute -left-[13px] z-[12] h-auto w-9",
-                  selectorColorRef.current,
-                )}
-              />
-              <Arrow
-                className={cn(
-                  "absolute -right-[13px] z-[12] h-auto w-9 rotate-180",
-                  selectorColorRef.current,
-                )}
-              />
-            </React.Fragment>
-          )}
-        </React.Fragment>
+        {!shouldPlayTieBreaker && (
+          <>
+            <Arrow className="absolute left-[-14px] z-[11] h-auto w-12 text-dark-4" />
+            <Arrow className="absolute right-[-14px] z-[11] h-auto w-12 rotate-180 text-dark-4" />
+            <Arrow
+              className={cn(
+                "absolute -left-[13px] z-[12] h-auto w-9",
+                selectorColorRef.current,
+              )}
+            />
+            <Arrow
+              className={cn(
+                "absolute -right-[13px] z-[12] h-auto w-9 rotate-180",
+                selectorColorRef.current,
+              )}
+            />
+          </>
+        )}
 
         <div className="size-full rounded-[8px] bg-dark-4">
           <div
             className={cn(
-              `main-battles-game-view mode-${slots} relative w-full h-[263px] md:h-[343px] flex flex-wrap items-center justify-center md:p-2 md:mb-4 p-1 z-10 mb-2 `,
+              `main-battles-game-view mode-${slots} relative w-full h-[263px] md:h-[343px] flex flex-wrap items-center justify-center md:p-2 md:mb-4 p-1 z-10 mb-2`,
             )}
           >
             <div className="relative flex h-[263px] w-full items-center justify-center rounded-md border-[.15rem] border-light-4/50 bg-[linear-gradient(0deg,rgba(25,27,35,1)_0%,rgba(48,48,62,1)_50%,rgba(25,27,35,1)_100%)] md:h-[343px] md:w-full md:flex-row">
               <div className="pointer-events-none absolute inset-0 z-[9999] rounded-md bg-[linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(255,255,255,0)_50%,rgba(0,0,0,0.2)_100%)]" />
-
               <div
                 className="pointer-events-none absolute top-[40%] z-10 h-px w-full translate-y-[-50%] md:top-[50%]"
                 id="csg-spinner-center-marker"
               />
-
-              {/* centered bottom text  */}
               <div
-                className="animate-flicker absolute bottom-0 z-10  flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
+                className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
                 id="csg-battles-syncing-text"
               >
                 syncing with next round...
@@ -715,8 +726,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                   className="pointer-events-none relative z-20 flex size-full items-center justify-center"
                   key={user.id}
                 >
-                  {!isPostGame &&
-                    currentBattleState === BattleStates.PLAYING && (
+                  {currentBattleState === BattleStates.PLAYING &&
+                    !isPostGame && (
                       <Spinner
                         key={`spinner-${user.id}-${user.isBot ? "bot" : "user"}`}
                         battle={battle}
@@ -733,7 +744,6 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                         isFastSpinBattleRef={isFastSpinBattleRef}
                       />
                     )}
-
                   {currentBattleState === BattleStates.PREPARING && (
                     <PreparingState
                       key={`preparing-state-${user.id}`}
@@ -760,9 +770,21 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
             {((currentBattleState === BattleStates.PLAYING &&
               !shouldPlayTieBreaker) ||
-              currentBattleState === BattleStates.PREPARING) && (
-              <React.Fragment>
-                {usersWithSlots.slice(0, -1).map((_, index) => (
+              currentBattleState === BattleStates.PREPARING) &&
+              usersWithSlots.slice(0, -1).map((_, index) => {
+                const isEven = index % 2 === 0;
+                const isTeamMode =
+                  (isEven &&
+                    initialData.data.userMode ===
+                      EBattlePlayerMode.TWO_V_TWO) ||
+                  initialData.data.battleMode === EBattleMode.GROUP;
+
+                const DesktopIcon = isTeamMode ? BattleDivider : Versus;
+                const MobileIcon = isTeamMode
+                  ? BattleDividerMobile
+                  : VersusMobile;
+
+                return (
                   <div
                     key={`divider-${index}`}
                     className="absolute z-30 flex h-full w-[21px] flex-col items-center justify-center"
@@ -771,21 +793,11 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                       transform: "translateX(-50%)",
                     }}
                   >
-                    {index % 2 ? (
-                      <>
-                        <Versus className="hidden h-full w-[24px] md:block" />
-                        <VersusMobile className="absolute bottom-[-36px] h-[74px] w-[21px] md:hidden" />
-                      </>
-                    ) : (
-                      <>
-                        <BattleDivider className="hidden h-full w-[24px] md:block" />
-                        <BattleDividerMobile className="absolute bottom-[-34px] h-[74px] w-[21px] md:hidden" />
-                      </>
-                    )}
+                    <DesktopIcon className="hidden h-full w-[24px] md:block" />
+                    <MobileIcon className="absolute bottom-[-36px] h-[74px] w-[21px] md:hidden" />
                   </div>
-                ))}
-              </React.Fragment>
-            )}
+                );
+              })}
 
             <OverlayContainer className="absolute z-30 flex size-full flex-wrap items-center justify-center p-2">
               {currentBattleState === BattleStates.COUNTDOWN && (
@@ -815,45 +827,47 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       {/* player stats */}
       <div
         className={cn(
-          " px-1.5 grid md:gap-3 w-full h-[136px] md:h-[56px] gap-1",
+          "px-1.5 grid md:gap-3 w-full h-[136px] md:h-[56px] gap-1",
           gridColumnsStyleRef.current,
         )}
       >
-        {usersWithSlots &&
-          usersWithSlots.map((user) => (
-            <div key={`player-${user.seat}-${user.id}`}>
-              <PlayerStats
-                currentBattleState={currentBattleState}
-                user={user}
-                playerMode={playerModeRef.current}
-                drops={filledDrops[user.seat]}
-                lastRoundId={roundEndedId}
-                isPostGame={isJackPotPostBattle}
-                seat={user.seat}
-                amountWon={getPlayerAmountWon}
-              />
-            </div>
-          ))}
+        {usersWithSlots.map((user) => (
+          <div key={`player-${user.seat}-${user.id}`}>
+            <PlayerStats
+              currentBattleState={currentBattleState}
+              user={user}
+              playerMode={playerModeRef.current}
+              drops={filledDrops[user.seat]}
+              lastRoundId={roundEndedId}
+              isPostGame={isJackPotPostBattle}
+              seat={user.seat}
+              amountWon={() => getPlayerAmountWon(user.id)}
+            />
+          </div>
+        ))}
       </div>
 
       {/* drops */}
       <div
         className={cn(
-          " px-1.5 grid md:gap-3 w-full h-full gap-1",
+          "px-1.5 grid md:gap-3 w-full h-full gap-1",
           gridColumnsStyleRef.current,
         )}
       >
-        {usersWithSlots &&
-          usersWithSlots.map((user) => (
-            <div key={`player-${user.seat}}-${user.id}`}>
-              <Drops
-                drops={filledDrops[user.seat]}
-                currentBattleState={currentBattleState}
-                totalRounds={totalRoundsRef.current}
-                lastRoundId={roundEndedId}
-              />
-            </div>
-          ))}
+        {usersWithSlots.map((user) => (
+          <div
+            key={`drops-${user.id}`}
+            className="relative mt-0 grid w-full grid-cols-1 justify-between gap-3 overflow-hidden"
+          >
+            <Drops
+              key={`player-${user.seat}}-${user.id}`}
+              drops={filledDrops[user.seat]}
+              currentBattleState={currentBattleState}
+              totalRounds={totalRoundsRef.current}
+              lastRoundId={roundEndedId}
+            />
+          </div>
+        ))}
       </div>
     </div>
   );

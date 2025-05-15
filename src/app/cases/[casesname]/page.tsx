@@ -21,7 +21,7 @@ import { PRICE_COLORS } from "@/utils/price-to-color";
 import CaseContain from "./case-contain";
 import CaseDetail from "./case-detail";
 import CaseHeader from "./case-header";
-import CaseSpinner from "./case-spinner";
+import CaseSpinnerWrapper from "./case-spinner";
 
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);
@@ -129,7 +129,11 @@ const CasePage = () => {
 
   const Spinners = useMemo(() => {
     return (
-      <CaseSpinner drops={drops} caseData={caseData} amount={caseAmount} />
+      <CaseSpinnerWrapper
+        drops={drops}
+        caseData={caseData || undefined}
+        amount={caseAmount}
+      />
     );
   }, [caseAmount, caseData, drops]);
 
