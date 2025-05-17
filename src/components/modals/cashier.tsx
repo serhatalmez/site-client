@@ -6,7 +6,6 @@ import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
-import { Button } from "@/components/ui/button";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
@@ -25,7 +24,9 @@ import { trackButtonClick } from "@/utils/google";
 import { isBrowser } from "@/utils/is-browser";
 
 import { Tabs } from "../tabs";
+import CashierCardInfo from "./cashier-card-info";
 import CryptoDeposit from "./cashier-deposit-crypto";
+import GiftCards from "./cashier-giftcards";
 import PlayRequired from "./cashier-play-required";
 import ProviderCard from "./cashier-provider-card";
 import RedeemCode from "./cashier-redeem-code";
@@ -41,6 +42,7 @@ const Cashier = () => {
   const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">();
   const [currentMethodId, setCurrentMethodId] = useState<string>();
   const [giftcardsToggle, setGiftcardsToggle] = useState(false);
+  const [creditCardsToggle, setCreditCardsToggle] = useState(false);
 
   const {
     setGame,
@@ -152,6 +154,14 @@ const Cashier = () => {
     setCurrentMethodId(method.id);
   };
 
+  const handleGiftcardsToggle = () => {
+    setGiftcardsToggle(!giftcardsToggle);
+  };
+
+  const handleCreditCardsToggle = () => {
+    setCreditCardsToggle(!creditCardsToggle);
+  };
+
   const handleSkinsProvider = async (method: WalletMethodType) => {
     trackButtonClick({
       button_type:
@@ -192,49 +202,45 @@ const Cashier = () => {
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        {giftcardsToggle ? (
-          <GiftCards
-            giftcardsToggle={giftcardsToggle}
-            setGiftcardsToggle={setGiftcardsToggle}
-          />
-        ) : (
-          <div className="flex w-full flex-col gap-6 p-6">
-            <div className="flex items-center justify-between">
-              <span className="text-lg font-semibold text-white">Wallet</span>
-              <div
-                className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
-                onClick={() => {
-                  cashierModal.closeModal();
-                }}
-              >
-                <CloseIcon className="size-[12px]" />
-              </div>
-            </div>
-            <Tabs
-              tabs={[
-                {
-                  name: "Deposit",
-                },
-                {
-                  name: "Withdraw",
-                },
-              ]}
-              buttonVariant="green"
-              containerClassName="w-full"
-              tabsClassName="w-full"
-              showContent={false}
-              currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
-              onTabChange={(index) => {
-                cashierModal.openModal({
-                  type: index === 0 ? "DEPOSIT" : "WITHDRAW",
-                });
-
-                setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
-                setCurrentMethodId("");
+        <div className="flex w-full flex-col gap-6 p-6">
+          <div className="flex items-center justify-between">
+            <span className="text-lg font-semibold text-white">Wallet</span>
+            <div
+              className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
+              onClick={() => {
+                cashierModal.closeModal();
               }}
-            />
+            >
+              <CloseIcon className="size-[12px]" />
+            </div>
+          </div>
+          <Tabs
+            tabs={[
+              {
+                name: "Deposit",
+              },
+              {
+                name: "Withdraw",
+              },
+            ]}
+            buttonVariant="green"
+            containerClassName="w-full"
+            tabsClassName="w-full"
+            showContent={false}
+            currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
+            onTabChange={(index) => {
+              cashierModal.openModal({
+                type: index === 0 ? "DEPOSIT" : "WITHDRAW",
+              });
 
-            {(!wagerLockEnabled || cashierModal.data?.type === "DEPOSIT") && (
+              setCashierType(index === 0 ? "DEPOSIT" : "WITHDRAW");
+              setCurrentMethodId("");
+            }}
+          />
+
+          {(!wagerLockEnabled || cashierModal.data?.type === "DEPOSIT") &&
+            !giftcardsToggle &&
+            !creditCardsToggle && (
               <div className="flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center justify-between text-sm font-semibold text-light-3">
@@ -280,9 +286,9 @@ const Cashier = () => {
                               )}
                               onClick={() => {
                                 if (method.key === "GIFT_CARD" && isBrowser()) {
-                                  // handleGiftcardsToggle();
+                                  handleGiftcardsToggle();
                                 } else {
-                                  handleSkinsProvider(method);
+                                  handleCreditCardsToggle();
                                 }
                               }}
                             />
@@ -315,16 +321,27 @@ const Cashier = () => {
               </div>
             )}
 
-            {wagerLock?.data && wagerLockEnabled && (
-              <PlayRequired
-                wagered={wagerLock.data.wagered}
-                wagerToWithdraw={wagerLock.data.wagerToWithdraw}
-              />
-            )}
+          {wagerLock?.data && wagerLockEnabled && (
+            <PlayRequired
+              wagered={wagerLock.data.wagered}
+              wagerToWithdraw={wagerLock.data.wagerToWithdraw}
+            />
+          )}
 
-            {cashierModal.data?.type === "DEPOSIT" && <RedeemCode />}
-          </div>
-        )}
+          <GiftCards
+            giftcardsToggle={giftcardsToggle}
+            setGiftcardsToggle={setGiftcardsToggle}
+          />
+
+          <CashierCardInfo
+            creditCardsToggle={creditCardsToggle}
+            setCreditCardsToggle={setCreditCardsToggle}
+          />
+
+          {cashierModal.data?.type === "DEPOSIT" && !creditCardsToggle && (
+            <RedeemCode />
+          )}
+        </div>
 
         {cashierModal.data?.type === "WITHDRAW" &&
           currentMethod?.category === "CRYPTO" && (
@@ -337,83 +354,6 @@ const Cashier = () => {
           )}
       </div>
     </Modal>
-  );
-};
-
-interface IGiftCardsProps {
-  giftcardsToggle: boolean;
-  setGiftcardsToggle: (value: boolean) => void;
-}
-
-const GiftCards = ({
-  giftcardsToggle,
-  setGiftcardsToggle,
-}: IGiftCardsProps) => {
-  const giftcardVariants = [
-    {
-      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-5.png",
-      link: "https://www.kinguin.net/category/294287/csgold-5-gift-card",
-      name: "$5 Giftcard",
-    },
-    // {
-    //   logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-10.png",
-    //   link: "",
-    //   name: "$10 Giftcard",
-    // },
-    {
-      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-25.png",
-      link: "https://www.kinguin.net/category/294293/csgold-25-gift-card",
-      name: "$25 Giftcard",
-    },
-    {
-      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-50.png",
-      link: "https://www.kinguin.net/category/294294/csgold-50-gift-card",
-      name: "$50 Giftcard",
-    },
-    {
-      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-100.png",
-      link: "https://www.kinguin.net/category/294296/csgold-100-gift-card",
-      name: "$100 Giftcard",
-    },
-    {
-      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-250.png",
-      link: "https://www.kinguin.net/category/294298/csgold-250-gift-card",
-      name: "$250 Giftcard",
-    },
-    {
-      logo: "/assets/v2/cashier/providers-new/giftcards/giftcard-code-500.png",
-      link: "https://www.kinguin.net/category/294299/csgold-500-gift-card/",
-      name: "$500 Giftcard",
-    },
-  ];
-
-  return (
-    <div className="flex flex-col gap-3 ">
-      <div className="flex items-center justify-between">
-        <span className="font-medium text-white">Giftcards</span>
-        <Button variant="ghost" onClick={() => setGiftcardsToggle(false)}>
-          Back
-        </Button>
-      </div>
-      <div className="grid grid-cols-3 gap-4">
-        {giftcardVariants.map((variant) => (
-          <ProviderCard
-            key={variant.name}
-            logo={variant.logo}
-            name={variant.name}
-            giftcard
-            onClick={() => {
-              trackButtonClick({
-                button_type: ButtonTypes.DEPOSIT,
-                button_context: ButtonContexts.MODAL,
-                mode: variant.name,
-              });
-              window.open(variant.link, "_blank");
-            }}
-          />
-        ))}
-      </div>
-    </div>
   );
 };
 

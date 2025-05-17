@@ -98,7 +98,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
   };
 
   return (
-    <div className="flex size-full animate-slide-in-bottom flex-col gap-6">
+    <div className="flex size-full animate-slide-in-bottom flex-col gap-6 px-6 pb-6">
       <div className="flex w-full flex-col gap-6 text-sm">
         <div className="flex w-full flex-col gap-2">
           <div className="flex w-full items-center gap-1">

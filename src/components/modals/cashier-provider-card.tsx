@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -50,16 +51,17 @@ const ProviderCard = ({
         "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300 ",
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
         active && cryptoColros[name as keyof typeof cryptoColros],
+        giftcard && "flex-col max-h-full h-fit items-start p-3",
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      {/* <Image
+      <Image
         src={logo}
         alt="provider-logo"
         width={NameToWidth[name] || 32}
         height={0}
-        className={twMerge(giftcard && "size-8 rounded-md")}
-      /> */}
+        className={twMerge(giftcard && "size-full rounded")}
+      />
       <div className="items-center justify-center ">
         <div className="whitespace-nowrap text-sm font-semibold text-white">
           {capitalizeWords(name)}

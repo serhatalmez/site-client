@@ -41,7 +41,7 @@ function Footer() {
                 {Providers.map((provider) => (
                   <Image
                     key={provider}
-                    src={`/assets/providers/${provider}-provider.webp`}
+                    src={`/assets/v2/cashier/providers-v.2.3/${provider}-provider.webp`}
                     width="32"
                     height="32"
                     alt={`${provider} Provider`}
