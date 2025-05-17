@@ -41,6 +41,7 @@ const Game = ({
   const roundStateMessage = useRef<HTMLParagraphElement>(null);
   const bgElementRef = useRef<HTMLDivElement>(null);
   const tickerElementRef = useRef<HTMLDivElement>(null);
+  const scopeContainerRef = useRef<HTMLDivElement>(null);
   const GOLD_POSITION = 8;
   const DURATION = 8;
   const REPLICATOR_COUNT = 6;
@@ -80,7 +81,6 @@ const Game = ({
   }, [roundId]);
 
   const tileSizeRef = useRef<number>(100);
-  const [glowColor, setGlowColor] = useState<string>("bg-light-4");
   const { isMobile } = useDeviceSize();
 
   useEffect(() => {
@@ -88,7 +88,7 @@ const Game = ({
       const winningIndex = round.result!;
       const winningColor = numberToColor(winningIndex);
       const color = winningColor.toUpperCase() as ERouletteColors;
-      setGlowColor(getGlowColor(color, currentRoundState, isMobile));
+      setGlowColorClass(getGlowColor(color, currentRoundState, isMobile));
     }
   }, [round]);
 
@@ -131,14 +131,15 @@ const Game = ({
         (17 * cycles + resultIndex) * tileSizeRef.current +
         tileSizeRef.current / 2;
 
-      const offset = rng * (tileSizeRef.current / 2) - 3;
+      const realRng = Math.min(Math.max(rng - 0.5, -0.44), 0.44);
+      const offset = realRng * tileSizeRef.current;
 
       soundManager.play(SOUND_KEYS.BATTLE_SPINNER_START);
 
       scope.current.style.transition = `transform ${remainingDuration}s cubic-bezier(0.2, 1, 0.2, 1)`;
       scope.current.style.transform = `translateX(${-distance + offset}px)`;
 
-      cycles = 1;
+      cycles = 0;
       distance =
         (17 * cycles + resultIndex) * tileSizeRef.current +
         tileSizeRef.current / 2;
@@ -147,7 +148,7 @@ const Game = ({
         () => {
           if (!scope.current) return;
 
-          scope.current.style.transition = "none";
+          scope.current.style.transition = "transform 1s ease";
           scope.current.style.transform = `translateX(${-distance + offset}px)`;
           void scope.current.offsetHeight;
 
@@ -162,12 +163,12 @@ const Game = ({
       round?.result !== undefined
     ) {
       const result = round.result!;
-      setGlowColor(
+      setGlowColorClass(
         getGlowColor("BLACK" as ERouletteColors.BLACK, "STOP", isMobile),
       );
       spin(result, startingAt, round.wobble, scope);
     } else if (currentRoundState === ERouletteStates.PREPARATION) {
-      setGlowColor("bg-light-4");
+      setGlowColorClass("bg-light-4");
     }
   }, [currentRoundState, scope]);
 
@@ -200,7 +201,16 @@ const Game = ({
   }
 
   useEffect(() => {
-    const updateCountdown = () => {
+    let lastUpdate = 0;
+
+    const updateCountdown = (now: number) => {
+      if (now - lastUpdate < 1000 / 24) {
+        requestAnimationFrame(updateCountdown);
+        return;
+      }
+
+      lastUpdate = now;
+
       const diff = startingAt - Date.now();
       const diffInSeconds = (diff / 1000).toFixed(2);
 
@@ -216,37 +226,49 @@ const Game = ({
         tickerElementRef.current.style.opacity = diff <= 0 ? "1.0" : "0.2";
       }
 
+      if (scopeContainerRef.current) {
+        scopeContainerRef.current.style.opacity = diff <= 0 ? "1.0" : "0.2";
+      }
+
       if (diff > 0) {
         requestAnimationFrame(updateCountdown);
       }
     };
 
-    updateCountdown();
+    requestAnimationFrame(updateCountdown);
   }, [currentRound]);
+
+  function setGlowColorClass(className: string) {
+    const glowEl = document.getElementById("game-glow");
+    if (glowEl) {
+      glowEl.className = cn(
+        "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-500",
+        className,
+      );
+    }
+  }
 
   return (
     <div className="relative flex w-full flex-col items-center gap-6">
       <div
+        id="game-glow"
         className={cn(
-          "absolute left-1/2 z-20 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-500",
-          glowColor,
+          "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-400",
+          "bg-light-4",
         )}
       />
       <div className="flex w-full flex-col items-center gap-6 lg:hidden">
         <SpinHeaderButtons round={round} />
         <Last100 counts={counts} />
       </div>
-      <div className="relative h-[110px] w-full overflow-hidden whitespace-nowrap">
-        <div className="absolute left-0 top-0 z-30 size-full bg-spin-overlay max-md:z-10"></div>
+
+      <div className="relative h-[110px] w-full whitespace-nowrap lg:overflow-hidden">
         <div
+          ref={scopeContainerRef}
           className={cn(
-            "flex h-[110px] items-center justify-center overflow-hidden rounded-md z-50",
-            currentRoundState === ERouletteStates.PREPARATION && "opacity-20",
+            "flex h-[110px] items-center justify-center lg:overflow-hidden rounded-md z-50",
           )}
         >
-          <div className="absolute left-0 top-0 z-10 h-full bg-roulette-gradient opacity-50" />
-          <div className="absolute right-0 top-0 z-10 h-full rotate-180 bg-roulette-gradient opacity-50" />
-
           <div
             className={cn("z-[5] flex min-w-fit items-center mt-1")}
             ref={scope}
@@ -254,6 +276,13 @@ const Game = ({
             {replicators}
           </div>
         </div>
+        {/* layered left fade */}
+        <div className="pointer-events-none absolute left-0 top-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+        <div className="pointer-events-none absolute left-0 top-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+
+        {/* layered right fade */}
+        <div className="pointer-events-none absolute right-0 top-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+        <div className="pointer-events-none absolute right-0 top-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
 
         {/* the timer */}
         <div className="absolute inset-0 z-50 flex items-center justify-center">

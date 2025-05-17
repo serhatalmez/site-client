@@ -1,7 +1,9 @@
 import { Volume2, VolumeOff } from "lucide-react";
 import { useState } from "react";
 
+import { VolumeSliderSimple } from "@/components/volume-slider-simple";
 import { EModalType } from "@/features/modal/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
 import Info from "@/icons/info.svg";
 
@@ -13,6 +15,7 @@ interface IHeaderButtonsProps {
 const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
   const { openModal } = useModal(EModalType.INFO_MODAL);
   const [soundOn, setSoundOn] = useState(true);
+
   const handleOpenModal = () => {
     openModal({
       type: "ROULETTE",
@@ -28,26 +31,41 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
     });
   };
 
-  const handleToggleSound = () => {
+  const handleMute = () => {
     setSoundOn((prev) => !prev);
-    // Add logic to toggle sound in the game
+    soundManager.toggleMuteOn();
+
+    window.dispatchEvent(new Event("volumeChange"));
+  };
+
+  const handleUnmute = () => {
+    setSoundOn((prev) => !prev);
+    soundManager.toggleMuteOff();
+
+    window.dispatchEvent(new Event("volumeChange"));
   };
 
   return (
-    <div className="z-50 flex w-fit items-center justify-end gap-2">
-      <div
-        className="flex cursor-pointer items-center gap-2 px-3"
-        onClick={handleToggleSound}
-      >
-        {soundOn ? (
-          <Volume2 className="size-4 text-light-3" />
-        ) : (
-          <VolumeOff className="size-4 text-light-3" />
-        )}
-        <div className="text-sm font-semibold text-light-3">
-          {soundOn ? "Sound On" : "Sound Off"}
+    <div className="z-50 flex w-fit items-center justify-between gap-2">
+      <div className="relative flex cursor-pointer items-center gap-2 px-3">
+        <div className="group relative flex cursor-pointer items-center gap-2 px-3">
+          {soundOn ? (
+            <>
+              <Volume2 className="size-4 text-light-3" onClick={handleMute} />
+              <div className="absolute left-0 top-full mt-1 w-[120px] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <VolumeSliderSimple className="flex size-5 text-light-3" />
+              </div>
+            </>
+          ) : (
+            <VolumeOff className="size-4 text-light-3" onClick={handleUnmute} />
+          )}
+          <div className="text-sm font-semibold text-light-3">
+            {soundOn ? "Sound On" : "Sound Off"}
+          </div>
         </div>
       </div>
+
+      {/* Rest unchanged */}
       <div
         className="flex cursor-pointer items-center gap-1 px-3"
         onClick={handleOpenModal}
@@ -58,5 +76,4 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
     </div>
   );
 };
-
 export default SpinHeaderButtons;
