@@ -20,9 +20,10 @@ module.exports = {
         },
         light: {
           1: "#FFFFFF",
-          2: "#707689",
-          3: "#5A6071",
-          4: "#313643",
+          2: "#9DA6C0",
+          3: "#707689",
+          4: "#5A6071",
+          5: "#313643",
         },
         red: {
           1: "#FF7676",
@@ -45,7 +46,6 @@ module.exports = {
         "light-blue": "#51A8FF",
         "gray-light": "#1D1E25",
         "gray-light-1": "#1E222E",
-        "light-5": "#5A6071",
         "white-dark": "#CED1D8",
         foreground: "#838593",
         "gray-dark": "#0F1015",

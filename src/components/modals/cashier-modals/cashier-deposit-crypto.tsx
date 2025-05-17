@@ -55,7 +55,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
   }, [cryptoAddressQuery.data]);
 
   return (
-    <div className="flex h-auto animate-slide-in-right flex-col gap-6 bg-dark-3 p-6 md:w-96">
+    <div className="flex h-auto animate-slide-in-right flex-col justify-between gap-6 bg-dark-3 p-6 md:w-96">
       <div className="flex aspect-square items-center justify-center rounded-3xl border border-dark-1 bg-dark-4 p-6">
         <div className="flex aspect-square size-[192px] items-center justify-center">
           {cryptoAddressQuery.isLoading ? (
@@ -72,7 +72,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-sm font-semibold text-light-2">
+      <div className="flex items-center justify-between text-sm font-semibold">
         <div className="flex items-center gap-2">
           <Image
             src={method.metadata.icon}
@@ -133,24 +133,29 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
           </SelectContent>
         </Select>
       </div>
-      <div className="flex items-center rounded bg-dark-4">
-        <Input
-          value={
-            cryptoAddressQuery.isLoading ? "Loading..." : cryptoAddress?.address
-          }
-          readOnly
-          className="!h-full w-full truncate font-semibold"
-        />
-        <Button
-          size="icon"
-          variant="ghost"
-          className="mr-0.5 px-4"
-          onClick={() =>
-            navigator.clipboard.writeText(cryptoAddress?.address || "")
-          }
-        >
-          <Copy />
-        </Button>
+      <div className="flex flex-col gap-2">
+        <span className="text-sm font-medium text-light-3">Address</span>
+        <div className="flex items-center rounded bg-dark-4">
+          <Input
+            value={
+              cryptoAddressQuery.isLoading
+                ? "Loading..."
+                : cryptoAddress?.address
+            }
+            readOnly
+            className="!h-full w-full truncate font-semibold text-light-3 placeholder:text-light-3"
+          />
+          <Button
+            size="icon"
+            variant="ghost"
+            className="mr-0.5 px-4"
+            onClick={() =>
+              navigator.clipboard.writeText(cryptoAddress?.address || "")
+            }
+          >
+            <Copy />
+          </Button>
+        </div>
       </div>
 
       <WarningBanner
