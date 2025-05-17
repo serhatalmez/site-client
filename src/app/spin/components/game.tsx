@@ -131,7 +131,7 @@ const Game = ({
         (17 * cycles + resultIndex) * tileSizeRef.current +
         tileSizeRef.current / 2;
 
-      const offset = rng * (tileSizeRef.current / 2) + 3;
+      const offset = rng * (tileSizeRef.current / 2) - 3;
 
       soundManager.play(SOUND_KEYS.BATTLE_SPINNER_START);
 
