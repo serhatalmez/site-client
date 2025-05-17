@@ -11,6 +11,7 @@ interface IProviderCardProps {
   onClick?: () => void;
   giftcard?: boolean;
   active?: boolean;
+  className?: string;
 }
 
 const capitalizeWords = (str: string) => {
@@ -43,6 +44,7 @@ const ProviderCard = ({
   disabled,
   onClick,
   giftcard,
+  className,
   active,
 }: IProviderCardProps) => {
   return (
@@ -52,6 +54,7 @@ const ProviderCard = ({
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
         active && cryptoColros[name as keyof typeof cryptoColros],
         giftcard && "flex-col max-h-full h-fit items-start p-3",
+        className,
       )}
       onClick={() => !disabled && onClick && onClick()}
     >

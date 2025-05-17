@@ -1,4 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 import toast from "react-hot-toast";
@@ -15,7 +16,6 @@ import { WithdrawFeeLevelEnum } from "@/features/wallet/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
-import { Loader } from "../../loader";
 import { Tabs } from "../../tabs";
 import WarningBanner from "./cashier-warning-banner";
 
@@ -100,10 +100,8 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
   return (
     <div className="flex size-full animate-slide-in-bottom flex-col gap-6 px-6 pb-6">
       <div className="flex w-full flex-col gap-6 text-sm">
-        <div className="flex w-full flex-col gap-2">
-          <div className="flex w-full items-center gap-1">
-            <span className="text-sm font-medium text-foreground">Amount</span>
-          </div>
+        <div className="flex w-full flex-col gap-4">
+          <span className="text-sm font-semibold text-light-2">Amount</span>
 
           <div className="flex w-full items-center gap-4">
             <Input
@@ -116,6 +114,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
             />
 
             <div className="text-sm text-light-3">=</div>
+
             <Input
               value={coinAmount > 0 ? coinAmount / rate : 0}
               readOnly
@@ -135,8 +134,8 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
         </div>
 
         {/* Withdraw Address */}
-        <div className="flex flex-col gap-1">
-          <div className="text-sm font-semibold text-light-2">Address</div>
+        <div className="flex animate-fade-in flex-col gap-4">
+          <span className="text-sm font-semibold text-light-2">Address</span>
           <div className="flex w-full items-center gap-4">
             <Input
               value={withdrawAddress}
@@ -156,52 +155,50 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
         {/* Withdraw Speed Tabs*/}
         <div className="flex w-full items-center justify-between gap-2 max-md:flex-wrap max-md:gap-6">
           <div className="flex w-full items-center md:max-w-md">
-            {estimatedFeeQuery.isLoading ? (
-              <div className="flex w-full items-center justify-center">
-                <Loader />
-              </div>
-            ) : (
-              <Tabs
-                tabs={Object.values(WithdrawFeeLevelEnum)
-                  .reverse()
-                  .map((level) => ({
-                    name: (
-                      <div className="flex size-full justify-between gap-3 text-light-2">
-                        {WithdrawFeeLevelLabels[level]}
-                        <span className="flex items-center gap-1 text-sm text-white">
-                          <Coin className="size-4" />
-                          {convertFee(estimatedFee?.[level] as number)}
-                        </span>
-                      </div>
-                    ),
-                  }))}
-                buttonVariant="secondary"
-                containerClassName="w-full rounded"
-                buttonClassName="h-8 w-full border-none"
-                tabsClassName="w-full bg-dark-4 max-md:flex-col gap-1 flex-nowrap"
-                showContent={false}
-                currentIndex={
-                  feeLevel === WithdrawFeeLevelEnum.LOW
-                    ? 0
-                    : feeLevel === WithdrawFeeLevelEnum.MEDIUM
-                      ? 1
-                      : 2
-                }
-                onTabChange={(index) => {
-                  setFeeLevel(
-                    index === 0
-                      ? WithdrawFeeLevelEnum.LOW
-                      : index === 1
-                        ? WithdrawFeeLevelEnum.MEDIUM
-                        : WithdrawFeeLevelEnum.HIGH,
-                  );
-                }}
-              />
-            )}
+            <Tabs
+              tabs={Object.values(WithdrawFeeLevelEnum)
+                .reverse()
+                .map((level) => ({
+                  name: (
+                    <div className="flex size-full justify-center gap-3 text-light-2">
+                      {WithdrawFeeLevelLabels[level]}
+                      <span className="flex items-center gap-1 text-sm text-white">
+                        <Coin className="size-4" />
+                        {estimatedFee?.[level] ? (
+                          <span>{convertFee(estimatedFee[level])}</span>
+                        ) : (
+                          <Loader2 className="size-4 animate-spin" />
+                        )}
+                      </span>
+                    </div>
+                  ),
+                }))}
+              buttonVariant="secondary"
+              containerClassName="w-full rounded"
+              buttonClassName="h-8 !w-[150px] border-none"
+              tabsClassName="w-full bg-dark-4 max-md:flex-col gap-1 flex-nowrap"
+              showContent={false}
+              currentIndex={
+                feeLevel === WithdrawFeeLevelEnum.LOW
+                  ? 0
+                  : feeLevel === WithdrawFeeLevelEnum.MEDIUM
+                    ? 1
+                    : 2
+              }
+              onTabChange={(index) => {
+                setFeeLevel(
+                  index === 0
+                    ? WithdrawFeeLevelEnum.LOW
+                    : index === 1
+                      ? WithdrawFeeLevelEnum.MEDIUM
+                      : WithdrawFeeLevelEnum.HIGH,
+                );
+              }}
+            />
           </div>
           <div className="flex items-center justify-end gap-6 max-md:w-full max-md:justify-between">
             <span className="flex items-center gap-1 text-base font-semibold">
-              <Coin className="size-3" />
+              <Coin className="size-3.5" />
               {commafy(coinAmount > 0 ? coinAmount : 0.0)}
             </span>
             <Button

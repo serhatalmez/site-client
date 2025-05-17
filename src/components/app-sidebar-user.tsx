@@ -81,11 +81,11 @@ const AppSidebarUser = () => {
           <TooltipContent
             side="right"
             align="center"
-            className="group-data-[collapsible=icon]:hidden"
+            className="hidden group-data-[collapsible=icon]:flex"
             sideOffset={6}
           >
             Rewards
-            <TooltipArrow className="fill-dark-1" />
+            <TooltipArrow className="fill-light-3" />
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>

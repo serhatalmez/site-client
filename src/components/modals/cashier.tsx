@@ -21,13 +21,11 @@ import CloseIcon from "@/icons/close.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
-import { isBrowser } from "@/utils/is-browser";
 
 import { Tabs } from "../tabs";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
-import CashierPixInfo from "./cashier-modals/cashier-pix-info";
 import PlayRequired from "./cashier-modals/cashier-play-required";
 import ProviderCard from "./cashier-modals/cashier-provider-card";
 import RedeemCode from "./cashier-modals/cashier-redeem-code";
@@ -42,9 +40,7 @@ const Cashier = () => {
 
   const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">();
   const [currentMethodId, setCurrentMethodId] = useState<string>();
-  const [giftcardsToggle, setGiftcardsToggle] = useState(false);
-  const [creditCardsToggle, setCreditCardsToggle] = useState(false);
-  const [pixToggle, setPixToggle] = useState(false);
+
   const {
     setGame,
     setPage,
@@ -142,6 +138,11 @@ const Cashier = () => {
   }, [walletMethods]);
 
   const handleCryptoProvider = async (method: WalletMethodType) => {
+    if (currentMethod?.id === method.id) {
+      setCurrentMethodId("");
+      return;
+    }
+
     trackButtonClick({
       button_type:
         cashierModal.data?.type === "DEPOSIT"
@@ -153,21 +154,6 @@ const Cashier = () => {
 
     setCashierType(cashierModal.data?.type);
     setCurrentMethodId(method.id);
-  };
-
-  const handleGiftcardsToggle = () => {
-    setCurrentMethodId("");
-    setGiftcardsToggle(!giftcardsToggle);
-  };
-
-  const handleCreditCardsToggle = () => {
-    setCurrentMethodId("");
-    setCreditCardsToggle(!creditCardsToggle);
-  };
-
-  const handlePixToggle = () => {
-    setCurrentMethodId("");
-    setPixToggle(!pixToggle);
   };
 
   const handleSkinsProvider = async (method: WalletMethodType) => {
@@ -198,7 +184,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex size-full !max-w-[920px] bg-dark-2 p-0"
+      className="flex size-full !max-w-[1000px] bg-dark-2 p-0"
       layoutClassName=" block absolute "
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
@@ -247,12 +233,10 @@ const Cashier = () => {
           />
 
           {(!wagerLockEnabled || cashierModal.data?.type === "DEPOSIT") &&
-            !giftcardsToggle &&
-            !creditCardsToggle &&
-            !pixToggle && (
+            currentMethod?.category !== "FIAT" && (
               <div className="flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
                 <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between text-sm font-semibold text-light-3">
+                  <div className="flex items-center justify-between text-sm font-semibold text-light-2">
                     <span>Skins</span>
                     <span className="text-[10px] uppercase text-light-4">
                       Provided by Skinsback
@@ -278,7 +262,7 @@ const Cashier = () => {
                 </div>
                 {cashierModal.data?.type === "DEPOSIT" && (
                   <div className="flex animate-fade-in flex-col gap-4">
-                    <span className="text-sm font-semibold text-light-3">
+                    <span className="text-sm font-semibold text-light-2">
                       Fiat
                     </span>
                     <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
@@ -294,13 +278,7 @@ const Cashier = () => {
                                 cashierModal.data?.type,
                               )}
                               onClick={() => {
-                                if (method.key === "GIFT_CARD" && isBrowser()) {
-                                  handleGiftcardsToggle();
-                                } else if (method.key === "BASIC_CARD") {
-                                  handleCreditCardsToggle();
-                                } else if (method.key === "PIX") {
-                                  handlePixToggle();
-                                }
+                                setCurrentMethodId(method.id);
                               }}
                             />
                           );
@@ -309,7 +287,7 @@ const Cashier = () => {
                   </div>
                 )}
                 <div className="flex animate-fade-in flex-col gap-4">
-                  <span className="text-sm font-semibold text-light-3">
+                  <span className="text-sm font-semibold text-light-2">
                     Crypto
                   </span>
                   <div className="grid grid-cols-5 gap-3 max-md:grid-cols-2 max-md:[&>div:last-child]:col-span-2">
@@ -324,6 +302,12 @@ const Cashier = () => {
                             cashierModal.data?.type,
                           )}
                           onClick={() => handleCryptoProvider(method)}
+                          className={
+                            cashierModal.data?.type === "DEPOSIT" &&
+                            currentMethod?.category === "CRYPTO"
+                              ? "justify-center"
+                              : ""
+                          }
                         />
                       );
                     })}
@@ -340,20 +324,26 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            giftcardsToggle={giftcardsToggle}
-            setGiftcardsToggle={setGiftcardsToggle}
+            toggled={currentMethod?.key === "GIFT_CARD"}
+            onBack={() => {
+              setCurrentMethodId("");
+            }}
           />
 
           <CashierCardInfo
-            creditCardsToggle={creditCardsToggle}
-            setCreditCardsToggle={setCreditCardsToggle}
+            toggled={
+              currentMethod?.key === "BASIC_CARD" ||
+              currentMethod?.key === "PIX"
+            }
+            onBack={() => {
+              setCurrentMethodId("");
+            }}
+            isPix={currentMethod?.key === "PIX"}
           />
 
-          <CashierPixInfo pixToggle={pixToggle} setPixToggle={setPixToggle} />
-
           {cashierModal.data?.type === "DEPOSIT" &&
-            !creditCardsToggle &&
-            !pixToggle && <RedeemCode />}
+            (currentMethod?.category !== "FIAT" ||
+              currentMethod?.key === "GIFT_CARD") && <RedeemCode />}
         </div>
 
         {cashierModal.data?.type === "WITHDRAW" &&

@@ -627,7 +627,7 @@ const SidebarMenuButton = React.forwardRef<
           <TooltipContent
             side="right"
             align="center"
-            className="group-data-[collapsible=icon]:hidden"
+            className="hidden group-data-[collapsible=icon]:flex"
             sideOffset={6}
             {...tooltip}
           >

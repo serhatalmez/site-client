@@ -57,19 +57,19 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
   return (
     <div className="flex h-auto animate-slide-in-right flex-col gap-6 bg-dark-3 p-6 md:w-96">
       <div className="flex aspect-square items-center justify-center rounded-3xl border border-dark-1 bg-dark-4 p-6">
-        {cryptoAddressQuery.isLoading ? (
-          <div className="flex aspect-square items-center justify-center">
+        <div className="flex aspect-square size-[192px] items-center justify-center">
+          {cryptoAddressQuery.isLoading ? (
             <Loader2 className="size-12 animate-spin text-yellow-2" />
-          </div>
-        ) : (
-          <Image
-            src={cryptoAddress?.qrCode || ""}
-            alt="QR Code"
-            className="rounded-lg"
-            width={192}
-            height={192}
-          />
-        )}
+          ) : (
+            <Image
+              src={cryptoAddress?.qrCode || ""}
+              alt="QR Code"
+              className="rounded-lg"
+              width={192}
+              height={192}
+            />
+          )}
+        </div>
       </div>
 
       <div className="flex items-center justify-between text-sm font-semibold text-light-2">

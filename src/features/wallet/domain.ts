@@ -24,9 +24,11 @@ const getMethods = async () => {
 };
 
 const getCryptoAddressForMethod = async ({ key }: { key: string }) => {
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+
   return (
     await api.get<APIResponse<CryptoAddressResponseType>>(
-      `/fireblocks/${key}/address`,
+      `/fireblocks/address?method=${key}`,
     )
   ).data;
 };
@@ -75,12 +77,28 @@ const redeemPromoCode = async ({ code }: { code: string }) => {
   return (await api.post<APIResponse<null>>(`promocode/redeem`, { code })).data;
 };
 
+const makeNicheclearDeposit = async ({
+  paymentMethod,
+  amount,
+}: {
+  paymentMethod: string;
+  amount: number;
+}) => {
+  return (
+    await api.post<APIResponse<string>>(`/nicheclear/deposit`, {
+      paymentMethod,
+      amount,
+    })
+  ).data;
+};
+
 export {
   getCryptoAddressForMethod,
   getEstimatedFee,
   getMethods,
   getRequiredWager,
   makeCryptoWithdraw,
+  makeNicheclearDeposit,
   redeemPromoCode,
   searchUser,
   tipUser,
