@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 import { BetComponent } from "@/app/spin/components/bet-input-component";
 import { Game } from "@/app/spin/components/game";
@@ -11,6 +12,7 @@ import type {
 } from "@/app/spin/constants/types";
 import { ERouletteColors, ERouletteStates } from "@/app/spin/constants/types";
 import { useServerTime } from "@/features/app/hooks/useServerTime";
+import { useAppStore } from "@/features/app/store";
 import type { IRouletteRoundResponse } from "@/features/spin/types";
 import { useSocket } from "@/hooks/useSocket";
 import { useJoinRoom } from "@/hooks/useSocketRoom";
@@ -201,6 +203,16 @@ function SpinClient() {
     handler: handleProvablyFair,
   });
 
+  const { serverInfo } = useAppStore(
+    useShallow((state) => ({
+      serverInfo: state.serverInfo,
+    })),
+  );
+
+  if (!serverInfo) {
+    return null;
+  }
+
   return (
     <div className="main-padding flex w-full flex-col items-center">
       <Game
@@ -208,6 +220,9 @@ function SpinClient() {
         startingAt={startingAt}
         history={history}
         counts={counts}
+        roundId={round.id}
+        currentRoundState={round.state}
+        serverInfo={serverInfo}
       />
       <Header history={history} counts={counts} round={round} />
 

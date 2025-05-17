@@ -1,11 +1,18 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { SOUND_KEYS } from "@/constants/sounds";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import type { IServerInfo } from "@/features/site/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 import { numberToColor } from "@/utils/number-to-color";
 
-import type { ERouletteColors, IRouletteRound } from "../constants/types";
+import {
+  type ERouletteColors,
+  ERouletteStates,
+  type IRouletteRound,
+} from "../constants/types";
 import { HistorySection } from "./header/header";
 import SpinHeaderButtons from "./header/header-buttons";
 import Last100 from "./header/last-100";
@@ -14,145 +21,164 @@ import SpinnerTile from "./spinner-tile";
 
 const Game = ({
   round,
+  roundId,
+  currentRoundState,
   startingAt,
   counts,
   history,
+  serverInfo,
 }: {
   startingAt: number;
   round: IRouletteRound;
   counts: Record<ERouletteColors, number>;
   history: number[];
+  roundId: number | null;
+  currentRoundState: ERouletteStates | null;
+  serverInfo: IServerInfo;
 }) => {
   const scope = useRef<HTMLDivElement>(null);
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const roundStateMessage = useRef<HTMLParagraphElement>(null);
   const bgElementRef = useRef<HTMLDivElement>(null);
   const tickerElementRef = useRef<HTMLDivElement>(null);
-
   const GOLD_POSITION = 8;
   const DURATION = 8;
-  const REPLICATOR_COUNT = 15;
-  const HIGHLIGHT_DURATION = 3000;
+  const REPLICATOR_COUNT = 6;
   const SPINNER_INDEXES = [
     1, 14, 2, 13, 3, 12, 4, 15, 0, 16, 11, 5, 10, 6, 9, 7, 8,
   ];
 
-  const [TILE_SIZE, setTileSize] = useState<number>(100);
+  const lastRoundIdRef = useRef<number | null>(null);
+
+  const [currentRound, setCurrentRound] = useState<number | null>(null);
+
+  const goldOffsetRef = useRef<number | null>(null);
+
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  useEffect(() => {
+    if (!scope.current || currentRoundState === null) {
+      return;
+    }
+
+    if (isInitialized) return;
+
+    goldOffsetRef.current = getInitialGoldOffset();
+    lastRoundIdRef.current = roundId;
+
+    slowScroll(0);
+
+    setIsInitialized(true);
+  }, [currentRoundState]);
+
+  useEffect(() => {
+    if (lastRoundIdRef.current !== roundId) {
+      setCurrentRound(roundId);
+
+      lastRoundIdRef.current = roundId;
+    }
+  }, [roundId]);
+
+  const tileSizeRef = useRef<number>(100);
   const [glowColor, setGlowColor] = useState<string>("bg-light-4");
   const { isMobile } = useDeviceSize();
 
   useEffect(() => {
-    const updateTileSize = () => {
-      setTileSize(window.innerWidth < 768 ? 100 : 100);
-    };
-
-    updateTileSize();
-    window.addEventListener("resize", updateTileSize);
-
-    return () => {
-      window.removeEventListener("resize", updateTileSize);
-    };
-  }, []);
-
-  const getGoldCenterOffset = () => {
-    const k = Math.floor(REPLICATOR_COUNT / 2);
-    const goldIndex = k * SPINNER_INDEXES.length + GOLD_POSITION;
-    return goldIndex * TILE_SIZE + TILE_SIZE / 2;
-  };
-
-  const resetToGold = () => {
-    if (!scope.current) return;
-    setGlowColor("bg-light-4");
-    const transformValue = scope.current.style.transform;
-    const translateXMatch = transformValue.match(/translateX\(([^)]+)\)/);
-
-    if (translateXMatch) {
-      const translateXStr = translateXMatch[1];
-      const translateXValue = parseFloat(translateXStr);
-
-      const current_offset = -translateXValue;
-
-      const winning_index = Math.floor(current_offset / TILE_SIZE);
-
-      const k = Math.round((winning_index - 8) / 17);
-      const clamped_k = Math.max(0, Math.min(k, 14));
-
-      const gold_index = 8 + clamped_k * 17;
-
-      const gold_offset = gold_index * TILE_SIZE + TILE_SIZE / 2;
-
-      scope.current.style.transition = `transform 0.5s cubic-bezier(0.25, 0.5, 0.25, 1)`;
-      scope.current.style.transform = `translateX(-${gold_offset}px)`;
-    }
-  };
-
-  const spin = (roll: number, startingAt: number) => {
-    const resultIndex = SPINNER_INDEXES.indexOf(roll);
-    const elapsedTime = (Date.now() - startingAt) / 1000;
-
-    const cycles = 11;
-    const distance = (17 * cycles + resultIndex) * TILE_SIZE + TILE_SIZE / 2;
-    const goldOffset = getGoldCenterOffset();
-    const progress = Math.min(elapsedTime / DURATION, 1);
-    const initialX = -(distance * progress) - goldOffset;
-
-    const randomOffset = (Math.random() * 0.95 - 0.45) * TILE_SIZE;
-
-    const remainingDuration = Math.max(DURATION - elapsedTime, 0);
-
-    if (!scope.current) return;
-
-    scope.current.style.transition = `transform 1.5s cubic-bezier(0, 0, 0.1, 1)`;
-    scope.current.style.transform = `translateX(${initialX}px)`;
-
-    setTimeout(() => {
-      if (!scope.current) return;
-
-      scope.current.style.transition = `transform ${remainingDuration - 1.5}s cubic-bezier(0, 0, 0.2, 1)`;
-      scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
-    }, 350);
-  };
-
-  useEffect(() => {
-    if (round && round.state === "PREPARATION") {
-      resetToGold();
-    }
-  }, [round]);
-
-  useEffect(() => {
-    if (round && round.state === "FINISHED") {
-      // find the winning color
+    if (currentRoundState === ERouletteStates.FINISHED) {
       const winningIndex = round.result!;
       const winningColor = numberToColor(winningIndex);
       const color = winningColor.toUpperCase() as ERouletteColors;
-      setGlowColor(getGlowColor(color, round.state, isMobile));
-      const resetTimer = setTimeout(() => {
-        resetToGold();
-      }, HIGHLIGHT_DURATION);
-
-      return () => clearTimeout(resetTimer);
+      setGlowColor(getGlowColor(color, currentRoundState, isMobile));
     }
   }, [round]);
 
+  const slowScroll = (startFrom: number = 0) => {
+    if (isIdleScrollingRef.current || !scope.current) return;
+    isIdleScrollingRef.current = true;
+
+    const slowScrollDistance = 10000;
+    const slowScrollDuration = 300;
+
+    scope.current.style.transition = "none";
+    scope.current.style.transform = `translateX(${startFrom}px)`;
+    void scope.current.offsetHeight;
+    scope.current.style.transition = `transform ${slowScrollDuration}s linear`;
+    scope.current.style.transform = `translateX(${startFrom - slowScrollDistance}px)`;
+  };
+
+  const isIdleScrollingRef = useRef(false);
+
   useEffect(() => {
-    const shouldSpin = round && round.state === "SPINNING";
-    if (shouldSpin) {
+    if (!scope.current || !isInitialized) return;
+
+    isIdleScrollingRef.current = false;
+
+    const spin = (
+      roll: number,
+      startingAt: number,
+      rng: number,
+      scope: React.RefObject<HTMLDivElement>,
+    ) => {
+      if (!scope.current) return;
+      isIdleScrollingRef.current = false;
+
+      const resultIndex = SPINNER_INDEXES.indexOf(roll);
+      const elapsedTime = (Date.now() - startingAt) / 1000;
+      const remainingDuration = Math.max(DURATION - elapsedTime, 0);
+
+      let cycles = 4;
+      let distance =
+        (17 * cycles + resultIndex) * tileSizeRef.current +
+        tileSizeRef.current / 2;
+
+      const offset = rng * (tileSizeRef.current / 2) + 3;
+
+      soundManager.play(SOUND_KEYS.BATTLE_SPINNER_START);
+
+      scope.current.style.transition = `transform ${remainingDuration}s cubic-bezier(0.2, 1, 0.2, 1)`;
+      scope.current.style.transform = `translateX(${-distance + offset}px)`;
+
+      cycles = 1;
+      distance =
+        (17 * cycles + resultIndex) * tileSizeRef.current +
+        tileSizeRef.current / 2;
+
+      setTimeout(
+        () => {
+          if (!scope.current) return;
+
+          scope.current.style.transition = "none";
+          scope.current.style.transform = `translateX(${-distance + offset}px)`;
+          void scope.current.offsetHeight;
+
+          slowScroll(-distance + offset);
+        },
+        remainingDuration * 1000 + 3000,
+      );
+    };
+
+    if (
+      currentRoundState === ERouletteStates.SPINNING &&
+      round?.result !== undefined
+    ) {
       const result = round.result!;
       setGlowColor(
         getGlowColor("BLACK" as ERouletteColors.BLACK, "STOP", isMobile),
       );
-      spin(result, startingAt);
+      spin(result, startingAt, round.wobble, scope);
+    } else if (currentRoundState === ERouletteStates.PREPARATION) {
+      setGlowColor("bg-light-4");
     }
-  }, [round, startingAt]);
+  }, [currentRoundState, scope]);
 
   const Replicator = () => {
     const spinnerTiles = useMemo(() => {
-      return SPINNER_INDEXES.map((number) => (
-        <SpinnerTile key={number} number={number} />
+      return [...SPINNER_INDEXES, ...SPINNER_INDEXES].map((number, i) => (
+        <SpinnerTile key={`tile-${i}`} number={number} />
       ));
     }, []);
 
-    return <div className="items-replicator">{spinnerTiles}</div>;
+    return <div>{spinnerTiles}</div>;
   };
 
   const replicators = useMemo(
@@ -162,15 +188,16 @@ const Game = ({
       )),
     [],
   );
-  const initialGoldOffset = useMemo(() => {
+  function getInitialGoldOffset() {
     const k = Math.floor(REPLICATOR_COUNT / 2);
 
     const goldIndex = k * SPINNER_INDEXES.length + GOLD_POSITION;
 
-    const goldOffset = goldIndex * TILE_SIZE + TILE_SIZE / 2;
+    const goldOffset =
+      goldIndex * tileSizeRef.current + tileSizeRef.current / 2;
 
     return -goldOffset;
-  }, []);
+  }
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -195,7 +222,7 @@ const Game = ({
     };
 
     updateCountdown();
-  }, [startingAt, round]);
+  }, [currentRound]);
 
   return (
     <div className="relative flex w-full flex-col items-center gap-6">
@@ -214,15 +241,14 @@ const Game = ({
         <div
           className={cn(
             "flex h-[110px] items-center justify-center overflow-hidden rounded-md z-50",
-            round.state === "PREPARATION" && "opacity-20",
+            currentRoundState === ERouletteStates.PREPARATION && "opacity-20",
           )}
         >
           <div className="absolute left-0 top-0 z-10 h-full bg-roulette-gradient opacity-50" />
           <div className="absolute right-0 top-0 z-10 h-full rotate-180 bg-roulette-gradient opacity-50" />
 
           <div
-            className={cn("z-[5] flex w-0 items-center mt-1")}
-            style={{ transform: `translateX(${initialGoldOffset}px)` }}
+            className={cn("z-[5] flex min-w-fit items-center mt-1")}
             ref={scope}
           >
             {replicators}
@@ -241,17 +267,18 @@ const Game = ({
               className="header-timer-faded-bg absolute flex size-full items-center justify-center bg-transparent transition-all"
             />
 
-            <p className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-white/50">
-              <span ref={roundStateMessage}></span>
-            </p>
-            <p className="z-50 flex items-center justify-center text-2xl font-bold text-white">
-              <span ref={timeLeftRef}></span>
-            </p>
+            <div className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-white/50">
+              <div ref={roundStateMessage}></div>
+            </div>
+            <div className="z-50 flex items-center justify-center text-2xl font-bold tabular-nums text-white">
+              <div ref={timeLeftRef}></div>
+            </div>
           </div>
         </div>
 
         <div
           ref={tickerElementRef}
+          id="csg-spin-spinner-center-marker"
           className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white"
         />
       </div>

@@ -11,8 +11,8 @@ const SpinnerTile = memo(({ number }: { number: number }) => {
     <div
       className={cn(
         `relative overflow-hidden
-        inline-block aspect-square h-[100px]
-        rounded-sm transition-shadow duration-200`,
+    inline-block h-[100px] w-[100px]
+    rounded-sm transition-shadow duration-200`,
       )}
     >
       <Image
