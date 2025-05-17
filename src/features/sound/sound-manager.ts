@@ -104,6 +104,15 @@ class SoundManager {
     this.applyVolume();
   }
 
+  toggleMuteOn(): void {
+    this.globalVolume = 0;
+    this.applyVolume();
+  }
+
+  toggleMuteOff(): void {
+    this.loadStoredVolume();
+  }
+
   getGlobalVolume(): number {
     return this.globalVolume;
   }
