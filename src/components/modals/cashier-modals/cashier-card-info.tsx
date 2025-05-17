@@ -3,8 +3,10 @@ import { ChevronLeft } from "lucide-react";
 import { useState } from "react";
 
 import { makeNicheclearDeposit } from "@/features/wallet/domain";
+import Check from "@/icons/check.svg";
 import Coin from "@/icons/coin.svg";
 import Info from "@/icons/info_filled.svg";
+import { cn } from "@/lib/utils";
 
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";
@@ -21,6 +23,10 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
   const [lastName, setLastName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
   const [cpfNumber, setCpfNumber] = useState<string>("");
+  const [message, setMessage] = useState<{
+    type: "error" | "success";
+    message: string;
+  } | null>(null);
 
   const rate = 1.64; // Placeholder for the rate, replace with actual logic to get the rate
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -32,9 +38,80 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
     mutationKey: ["MAKE_NICHECLEAR_DEPOSIT"],
     onSuccess: (data) => {
       window.open(data.data, "_blank");
+      setMessage({
+        type: "success",
+        message: "Deposit link created successfully, redirecting...",
+      });
+    },
+    onError: () => {
+      setMessage({
+        type: "error",
+        message: "An error occurred.",
+      });
     },
   });
 
+  const handleBuyCoins = () => {
+    setMessage(null);
+    if (coinAmount <= 0) {
+      setMessage({
+        type: "error",
+        message: "Amount must be greater than 0.",
+      });
+      return;
+    }
+
+    if (isPix && !cpfNumber) {
+      setMessage({
+        type: "error",
+        message: "CPF Number is required for PIX payments.",
+      });
+      return;
+    }
+
+    if (!isPix && (!firstName || !lastName)) {
+      setMessage({
+        type: "error",
+        message: "First and Last Name are required for Credit Card payments.",
+      });
+      return;
+    }
+
+    if (!email) {
+      setMessage({
+        type: "error",
+        message: "Email is required.",
+      });
+      return;
+    }
+
+    if (isPix) {
+      handleNicheclearDeposit.mutate({
+        paymentMethod: "PIX",
+        amount: coinAmount,
+        email,
+        cpfNumber,
+      });
+    } else {
+      handleNicheclearDeposit.mutate({
+        paymentMethod: "CREDIT_CARD",
+        amount: coinAmount,
+        firstName,
+        lastName,
+        email,
+      });
+    }
+  };
+
+  const clearOnBack = () => {
+    setCoinAmount(0);
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setCpfNumber("");
+    setMessage(null);
+    onBack();
+  };
   if (!toggled) return null;
 
   return (
@@ -43,7 +120,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         <Button
           variant="secondary"
           className="w-fit px-3"
-          onClick={() => onBack()}
+          onClick={() => clearOnBack()}
         >
           <ChevronLeft className="-ml-1" />
           Back
@@ -51,8 +128,8 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       </div>
       <div className="flex flex-col gap-6">
         <div className="flex w-full items-center justify-between">
-          <span className="text-sm font-semibold text-light-2">Fiat</span>
-          <span className="text-[10px] font-light text-light-2">
+          <span className="text-sm font-semibold text-light-3">Fiat</span>
+          <span className="text-[10px] font-light text-light-4">
             PROVIDED BY NICHECLEAR
           </span>
         </div>
@@ -62,7 +139,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
               value={coinAmount}
               onChange={onCoinAmountChange}
               type="number"
-              className="h-12 w-full font-semibold text-[#9DA6C0] placeholder:font-semibold"
+              className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
               placeholder="0.00"
               icon={<Coin className="ml-1 size-[18px]" />}
             />
@@ -71,7 +148,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             <Input
               value={coinAmount > 0 ? (coinAmount / rate).toFixed(2) : 0}
               readOnly
-              className="h-12 w-full font-semibold text-[#9DA6C0] placeholder:font-semibold"
+              className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
               placeholder="0.00"
               icon={
                 <span className="ml-2 text-sm font-semibold text-yellow-1">
@@ -80,9 +157,9 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
               }
             />
           </div>
-          <div className="flex w-full items-center justify-between text-xs font-medium text-light-2">
+          <div className="flex w-full items-center justify-between text-xs font-medium text-light-5">
             <span>Min. 5 / Max. 1000</span>
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1 text-light-4">
               $1 = <Coin />
               1.64
             </span>
@@ -91,12 +168,12 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         {(isPix && (
           <div className="flex w-full gap-2.5">
             <div className="flex w-full flex-col gap-3">
-              <span className="text-xs font-semibold text-light-2">
+              <span className="text-xs font-semibold text-light-3">
                 CPF Number
               </span>
               <Input
                 value={cpfNumber}
-                className="] h-12 w-full font-semibold text-[#9DA6C0] placeholder:font-semibold"
+                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
                 placeholder="CPF Number"
                 onChange={(e) => setCpfNumber(e.target.value)}
               />
@@ -105,23 +182,23 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         )) || (
           <div className="flex w-full gap-2.5">
             <div className="flex w-full flex-col gap-3">
-              <span className="text-xs font-semibold text-light-2">
+              <span className="text-xs font-semibold text-light-3">
                 First Name
               </span>
               <Input
                 value={firstName}
-                className="] h-12 w-full font-semibold text-[#9DA6C0] placeholder:font-semibold"
+                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
                 placeholder="John"
                 onChange={(e) => setFirstName(e.target.value)}
               />
             </div>
             <div className="flex w-full flex-col gap-3">
-              <span className="text-xs font-semibold text-light-2">
+              <span className="text-xs font-semibold text-light-3">
                 Last Name
               </span>
               <Input
                 value={lastName}
-                className="] h-12 w-full font-semibold text-[#9DA6C0] placeholder:font-semibold"
+                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
                 placeholder="Doe"
                 onChange={(e) => setLastName(e.target.value)}
               />
@@ -129,17 +206,35 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
           </div>
         )}
         <div className="flex w-full flex-col gap-3">
-          <span className="text-xs font-semibold text-light-2">Email</span>
+          <span className="text-xs font-semibold text-light-3">Email</span>
           <Input
             value={email}
-            className="h-12 w-full font-semibold text-[#9DA6C0] placeholder:font-semibold"
+            className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
             placeholder="email@example.com"
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-4 bg-dark-1 p-4">
-          <Info className="text-light-3" />
-          <span className="text-sm font-semibold text-light-2">
+
+        {message && (
+          <div
+            className={cn(
+              "flex h-fit w-full items-center justify-between p-4 rounded",
+              message?.type === "error"
+                ? "bg-gradient-to-r from-[#3c1d1d] to-[#311b1b] text-red-1"
+                : "bg-gradient-to-r from-[#132618] to-[#202430] text-green-1",
+            )}
+          >
+            <div className="flex items-center gap-2">
+              <Check />
+              {message?.message && (
+                <span className="text-sm font-semibold">{message.message}</span>
+              )}
+            </div>
+          </div>
+        )}
+        <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4">
+          <Info className="text-light-4" />
+          <span className="text-sm font-semibold text-light-4">
             Payment methods on NicheClear may carry a processing fee.
           </span>
         </div>
@@ -153,15 +248,13 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
                 <Coin className="size-5" />
                 <span className="font-bold text-white">{coinAmount}</span>
               </div>
-              <span className="text-sm font-semibold text-[#9DA6C0]">
+              <span className="text-sm font-semibold text-light-2">
                 $ {(coinAmount / rate).toFixed(2)}
               </span>
             </div>
             <Button
               className="h-12 w-fit px-4 text-sm font-bold"
-              onClick={() => {
-                // Handle the button click
-              }}
+              onClick={handleBuyCoins}
             >
               Buy {coinAmount} Coins
             </Button>

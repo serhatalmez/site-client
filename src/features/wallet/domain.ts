@@ -80,14 +80,26 @@ const redeemPromoCode = async ({ code }: { code: string }) => {
 const makeNicheclearDeposit = async ({
   paymentMethod,
   amount,
+  firstName,
+  lastName,
+  email,
+  cpfNumber,
 }: {
   paymentMethod: string;
   amount: number;
+  email: string;
+  firstName?: string;
+  lastName?: string;
+  cpfNumber?: string;
 }) => {
   return (
     await api.post<APIResponse<string>>(`/nicheclear/deposit`, {
       paymentMethod,
       amount,
+      email,
+      firstName,
+      lastName,
+      cpfNumber,
     })
   ).data;
 };
