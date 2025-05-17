@@ -24,13 +24,14 @@ import { trackButtonClick } from "@/utils/google";
 import { isBrowser } from "@/utils/is-browser";
 
 import { Tabs } from "../tabs";
-import CashierCardInfo from "./cashier-card-info";
-import CryptoDeposit from "./cashier-deposit-crypto";
-import GiftCards from "./cashier-giftcards";
-import PlayRequired from "./cashier-play-required";
-import ProviderCard from "./cashier-provider-card";
-import RedeemCode from "./cashier-redeem-code";
-import CryptoWithdraw from "./cashier-withdraw-crypto";
+import CashierCardInfo from "./cashier-modals/cashier-card-info";
+import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
+import GiftCards from "./cashier-modals/cashier-giftcards";
+import CashierPixInfo from "./cashier-modals/cashier-pix-info";
+import PlayRequired from "./cashier-modals/cashier-play-required";
+import ProviderCard from "./cashier-modals/cashier-provider-card";
+import RedeemCode from "./cashier-modals/cashier-redeem-code";
+import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
 
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
@@ -43,7 +44,7 @@ const Cashier = () => {
   const [currentMethodId, setCurrentMethodId] = useState<string>();
   const [giftcardsToggle, setGiftcardsToggle] = useState(false);
   const [creditCardsToggle, setCreditCardsToggle] = useState(false);
-
+  const [pixToggle, setPixToggle] = useState(false);
   const {
     setGame,
     setPage,
@@ -155,11 +156,18 @@ const Cashier = () => {
   };
 
   const handleGiftcardsToggle = () => {
+    setCurrentMethodId("");
     setGiftcardsToggle(!giftcardsToggle);
   };
 
   const handleCreditCardsToggle = () => {
+    setCurrentMethodId("");
     setCreditCardsToggle(!creditCardsToggle);
+  };
+
+  const handlePixToggle = () => {
+    setCurrentMethodId("");
+    setPixToggle(!pixToggle);
   };
 
   const handleSkinsProvider = async (method: WalletMethodType) => {
@@ -240,7 +248,8 @@ const Cashier = () => {
 
           {(!wagerLockEnabled || cashierModal.data?.type === "DEPOSIT") &&
             !giftcardsToggle &&
-            !creditCardsToggle && (
+            !creditCardsToggle &&
+            !pixToggle && (
               <div className="flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center justify-between text-sm font-semibold text-light-3">
@@ -287,8 +296,10 @@ const Cashier = () => {
                               onClick={() => {
                                 if (method.key === "GIFT_CARD" && isBrowser()) {
                                   handleGiftcardsToggle();
-                                } else {
+                                } else if (method.key === "BASIC_CARD") {
                                   handleCreditCardsToggle();
+                                } else if (method.key === "PIX") {
+                                  handlePixToggle();
                                 }
                               }}
                             />
@@ -338,9 +349,11 @@ const Cashier = () => {
             setCreditCardsToggle={setCreditCardsToggle}
           />
 
-          {cashierModal.data?.type === "DEPOSIT" && !creditCardsToggle && (
-            <RedeemCode />
-          )}
+          <CashierPixInfo pixToggle={pixToggle} setPixToggle={setPixToggle} />
+
+          {cashierModal.data?.type === "DEPOSIT" &&
+            !creditCardsToggle &&
+            !pixToggle && <RedeemCode />}
         </div>
 
         {cashierModal.data?.type === "WITHDRAW" &&

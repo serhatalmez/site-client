@@ -17,7 +17,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select";
+} from "../../ui/select";
 import WarningBanner from "./cashier-warning-banner";
 
 interface CryptoDepositProps {

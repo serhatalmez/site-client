@@ -15,8 +15,8 @@ import { WithdrawFeeLevelEnum } from "@/features/wallet/types";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
-import { Loader } from "../loader";
-import { Tabs } from "../tabs";
+import { Loader } from "../../loader";
+import { Tabs } from "../../tabs";
 import WarningBanner from "./cashier-warning-banner";
 
 interface CryptoWithdrawProps {

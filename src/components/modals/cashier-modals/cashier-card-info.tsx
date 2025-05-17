@@ -4,8 +4,8 @@ import { useState } from "react";
 import Coin from "@/icons/coin.svg";
 import Info from "@/icons/info_filled.svg";
 
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+import { Button } from "../../ui/button";
+import { Input } from "../../ui/input";
 interface ICreditCardProps {
   creditCardsToggle: boolean;
   setCreditCardsToggle: (value: boolean) => void;

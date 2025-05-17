@@ -6,8 +6,8 @@ import { EModalType } from "@/features/modal/types";
 import { redeemPromoCode } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+import { Button } from "../../ui/button";
+import { Input } from "../../ui/input";
 
 const RedeemCode = () => {
   const [code, setCode] = useState<string>("");

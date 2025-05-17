@@ -3,7 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import ProviderCard from "./cashier-provider-card";
 
 interface IGiftCardsProps {
