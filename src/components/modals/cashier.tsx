@@ -184,8 +184,8 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="flex size-full !max-w-[1000px] bg-dark-2 p-0"
-      layoutClassName=" block absolute "
+      className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-24"
+      layoutClassName="md:!justfiy-start"
       isOpen={cashierModal.isOpen}
       onClose={() => cashierModal.closeModal()}
       showHeader={false}
@@ -242,7 +242,7 @@ const Cashier = () => {
                       Provided by Skinsback
                     </span>
                   </div>
-                  <div className="grid grid-cols-3 gap-3 ">
+                  <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
                     {methods
                       .filter((method) => method.category === "SKINS")
                       .map((method) => {
@@ -305,7 +305,7 @@ const Cashier = () => {
                           className={
                             cashierModal.data?.type === "DEPOSIT" &&
                             currentMethod?.category === "CRYPTO"
-                              ? "justify-center"
+                              ? "md:justify-center"
                               : ""
                           }
                         />

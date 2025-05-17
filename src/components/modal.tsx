@@ -33,12 +33,14 @@ const Modal = memo(
     showHeader = true,
     loading = false,
     titleClassName,
+    layoutClassName,
   }: ModalProps) => {
     return (
       <Dialog
         as="div"
         className={cn(
           "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  items-center justify-center bg-black/40 text-white max-md:items-end",
+          layoutClassName,
         )}
         onClose={onClose}
         open={isOpen}

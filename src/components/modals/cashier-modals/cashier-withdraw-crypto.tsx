@@ -175,7 +175,7 @@ const CryptoWithdraw: React.FC<CryptoWithdrawProps> = ({ method }) => {
                 }))}
               buttonVariant="secondary"
               containerClassName="w-full rounded"
-              buttonClassName="h-8 !w-[150px] border-none"
+              buttonClassName="h-8 md:!w-[150px] border-none"
               tabsClassName="w-full bg-dark-4 max-md:flex-col gap-1 flex-nowrap"
               showContent={false}
               currentIndex={
