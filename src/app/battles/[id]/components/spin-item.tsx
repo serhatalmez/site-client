@@ -131,7 +131,6 @@ const SpinItem = ({
             "drop-shadow-item-shadow",
           )}
           onLoadedMetadata={(e) => (e.currentTarget.currentTime = 0)}
-          onAnimationEnd={(e) => (e.currentTarget.currentTime = 0)}
         />
       </div>
 

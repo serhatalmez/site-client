@@ -187,7 +187,12 @@ const Cashier = () => {
       className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-24"
       layoutClassName="md:!justfiy-start"
       isOpen={cashierModal.isOpen}
-      onClose={() => cashierModal.closeModal()}
+      onClose={() => {
+        if (document.activeElement?.role === "combobox") {
+          return;
+        }
+        cashierModal.closeModal();
+      }}
       showHeader={false}
     >
       <div
