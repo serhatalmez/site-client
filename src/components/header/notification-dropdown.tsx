@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
 import { type INotificationDropDownProps } from "@/contexts/NotificationContext/types";
+import Ghost from "@/icons/ghost.svg";
 import Notification from "@/icons/notification.svg";
 
 import { NotificationCard } from "./notification-card";
@@ -46,7 +47,7 @@ const NotificationDropDown = ({
     <>
       <div
         className={twMerge(
-          "absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 bg-dark-2 p-6 text-white max-[1200px]:w-[90%]",
+          "absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 border border-dark-1 bg-dark-2 p-6 text-white max-[1200px]:w-[90%]",
           className &&
             className === "popup-notification-center" &&
             "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
@@ -54,10 +55,10 @@ const NotificationDropDown = ({
       >
         <div className="flex w-full justify-between">
           <div className="flex items-center gap-2 font-semibold text-white">
-            <Notification className="text-light-2" />
+            <Notification className="text-light-3" />
             Notifications
           </div>
-          <div className="cursor-pointer text-sm font-semibold text-light-3">
+          <div className="cursor-pointer text-sm font-semibold text-light-4">
             Clear All
           </div>
         </div>
@@ -74,7 +75,20 @@ const NotificationDropDown = ({
               notification={notification}
             />
           ))}
-
+          {notifications.length === 0 && (
+            <div className="flex h-64 w-full flex-col items-center justify-center gap-6 text-sm font-semibold text-light-4">
+              <Ghost className="size-8 text-light-4" />
+              <div className="flex w-full flex-col items-center gap-3">
+                <span className="text-sm font-semibold text-light-1">
+                  No Notifications Yet
+                </span>
+                <span className="text-sm font-medium text-light-4">
+                  Your site activity will be visible here
+                </span>
+              </div>
+            </div>
+          )}
+          {/* Observer div to trigger loading more notifications */}
           <div ref={observerRef} className="observer-div" />
         </div>
       </div>
