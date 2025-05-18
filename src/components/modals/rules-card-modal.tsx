@@ -56,7 +56,7 @@ const RulesCardModal = () => {
           {gameInfo.rules && (
             <div className="flex flex-col gap-5">
               {gameInfo.rules.map((rule, index) => (
-                <div key={index} className="text-xs font-bold text-light-3">
+                <div key={index} className="text-sm font-bold text-light-3">
                   {rule}
                 </div>
               ))}
