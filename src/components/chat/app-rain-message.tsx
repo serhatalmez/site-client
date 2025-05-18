@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
-import { settings } from "@/utils/settings";
 interface IChatRainProps {
   participants: number;
   prize: number;
@@ -10,34 +9,30 @@ interface IChatRainProps {
 
 const ChatRainMessage = ({ participants, prize }: IChatRainProps) => {
   return (
-    <div className="flex w-full flex-col items-center rounded-md">
-      <div className="flex h-10 w-full justify-center border border-secondary-b bg-secondary-500 px-4 py-2 shadow-neutral">
-        <div className="flex">
-          <Image
-            src={
-              settings.eventMode !== "xmas"
-                ? "https://cdn.csgold.bet/assets/v2/logo.svg"
-                : "https://cdn.csgold.bet/assets/v2/xmas/xmas-logo-v2.svg"
-            }
-            alt="CSGOLD.bet"
-            width={78}
-            height={22}
-            className="size-full"
-            priority
-          />
-        </div>
+    <div className="relative flex w-full flex-col gap-4 rounded border border-light-5 bg-gradient-to-r from-dark-1 to-[#292F40] p-4">
+      <div className="absolute left-0 top-0 size-full overflow-hidden opacity-30 bg-blend-color-dodge">
+        <Image
+          src="https://cdn.csgold.bet/assets/v2/chat/polkadot.png"
+          alt=""
+          fill
+          className="object-cover"
+        />
       </div>
-      <div className="flex flex-wrap gap-x-1 break-words border border-secondary-b bg-dark-4 p-4 text-sm text-white/50 shadow-neutral">
+      <div className="z-10 flex items-center gap-1">
+        <Coin className="text-yellow-2" />
+        <span className="text-xs font-semibold text-light-1">Rain</span>
+      </div>
+      <div className="z-10 flex flex-wrap items-center gap-x-1 break-words text-xs font-semibold text-light-2">
         <span>Rain completed!</span>
         <span className="font-medium text-white">{participants}</span>
         <span className="font-medium text-white">users</span>
         <span>joined</span>
         <span>and</span>
         <span>received</span>
-        <span className="flex w-fit items-center gap-0.5 font-medium text-yellow-2">
+        <div className="flex items-center gap-1 break-words text-white">
           <Coin />
-          {commafy(prize)}
-        </span>
+          <span>{commafy(prize)}</span>
+        </div>
       </div>
     </div>
   );

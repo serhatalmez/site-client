@@ -1,9 +1,7 @@
 import { PopoverTrigger } from "@radix-ui/react-popover";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useRef, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
-import { useAppStore } from "@/features/app/store";
 import { sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
@@ -18,19 +16,16 @@ import { ChatEmoji } from "../app-chat-emoji";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Popover, PopoverContent } from "../ui/popover";
-export default function ChatInput() {
+
+interface IChatInputProps {
+  setInputRef: React.Dispatch<React.SetStateAction<HTMLInputElement | null>>;
+}
+
+export default function ChatInput({ setInputRef }: IChatInputProps) {
   const mentionAddedRef = useRef(false);
   const tipModal = useModal(EModalType.TIP);
   const chatRulesModal = useModal(EModalType.RULES_MODAL);
-  const [isEmojisOpen, setIsEmojisOpen] = useState(false);
-  const [isOptionsOpen, setIsOptionsOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
-
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
 
   const onSendMessage = useMutation({
     mutationFn: sendChatMessage,
@@ -42,16 +37,6 @@ export default function ChatInput() {
   const handleInputChange = useCallback((newContent: string) => {
     setInputContent(newContent);
   }, []);
-
-  const handleOptionsToggle = () => {
-    setIsOptionsOpen(!isOptionsOpen);
-    setIsEmojisOpen(false);
-  };
-
-  const handleToggleEmojis = () => {
-    setIsEmojisOpen(!isEmojisOpen);
-    setIsOptionsOpen(false);
-  };
 
   const handleEmojiInsert = useCallback((emoji: IEmoji) => {
     setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
@@ -80,6 +65,9 @@ export default function ChatInput() {
             variant={"transparent"}
             onChange={(e) => handleInputChange(e.target.value)}
             onKeyDown={handleKeyDown}
+            ref={(el) => {
+              setInputRef(el);
+            }}
           />
 
           <Popover>

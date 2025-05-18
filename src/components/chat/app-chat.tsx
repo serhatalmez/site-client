@@ -20,7 +20,7 @@ import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 
 export function AppChat() {
   const [messages, setMessages] = useState<IChatMessage[]>([]);
-
+  const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null);
   const { me, onlines } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -159,6 +159,26 @@ export function AppChat() {
     }
   }, [isMobileMode]);
 
+  const handleMention = (username: string) => {
+    if (inputRef) {
+      const inputValue = inputRef.value;
+      const mentionText = `@${username} `;
+      const cursorPosition = inputRef.selectionStart;
+
+      // Insert the mention at the cursor position
+      const cursorPos = cursorPosition ?? 0; // Default to 0 if null
+      const newValue =
+        inputValue.slice(0, cursorPos) +
+        mentionText +
+        inputValue.slice(cursorPos);
+
+      // Update the input value and set the cursor position
+      inputRef.value = newValue;
+      const newCursorPos = cursorPos + mentionText.length;
+      inputRef.setSelectionRange(newCursorPos, newCursorPos);
+    }
+  };
+
   return (
     <div
       style={
@@ -216,14 +236,14 @@ export function AppChat() {
                       key={i}
                       message={message}
                       currentUserId={me?.id ?? ""}
-                      onMention={() => {}}
+                      onMention={handleMention}
                     />
                   </motion.div>
                 );
               })}
             </div>
             <div className="bottom-2 flex w-full items-center">
-              <ChatInput />
+              <ChatInput setInputRef={setInputRef} />
             </div>
           </div>
         </SidebarContent>

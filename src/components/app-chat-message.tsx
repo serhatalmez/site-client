@@ -13,6 +13,7 @@ import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import User from "@/icons/user.svg";
 
 import { Button } from "./ui/button";
 import {
@@ -100,28 +101,34 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
               <PopoverTrigger>
                 <MessageContent
                   message={message}
-                  readerName={message.user?.username || ""}
+                  readerName={me?.username || ""}
                 />
               </PopoverTrigger>
             )}
 
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent
-                className="flex min-w-28 flex-col p-0"
+                className="flex w-fit flex-col gap-1 rounded border border-light-5 bg-dark-1 p-1"
                 variant="ghost"
               >
                 <PopoverClose>
                   <Button
-                    onClick={handleMessageClick}
-                    variant="ghost"
-                    className="w-full text-gray-300"
+                    onClick={() =>
+                      userProfileModal.openModal({
+                        userId: message.user.id,
+                      })
+                    }
+                    variant="secondary"
+                    className="w-fit text-light-4 hover:text-light-2"
                   >
-                    <div className="flex w-full items-center">
-                      <span className="w-8">
-                        <AtSign size={16} />
-                      </span>
-                      Mention
-                    </div>
+                    <User size={18} />
+                  </Button>
+                  <Button
+                    onClick={handleMessageClick}
+                    variant="secondary"
+                    className="w-fit text-light-4 hover:text-light-2"
+                  >
+                    <AtSign size={18} />
                   </Button>
                 </PopoverClose>
               </PopoverContent>

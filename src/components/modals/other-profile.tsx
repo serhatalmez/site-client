@@ -123,7 +123,7 @@ const OtherProfile = () => {
                   className="size-14 rounded-lg"
                 />
               </div>
-              <div className="flex flex-col items-center justify-between gap-3">
+              <div className="flex flex-col justify-between gap-3">
                 <div className="text-lg font-semibold text-white">
                   {profile?.username}
                 </div>
