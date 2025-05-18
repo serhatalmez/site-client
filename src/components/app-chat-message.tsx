@@ -2,9 +2,9 @@ import { AtSign } from "lucide-react";
 import React, { useCallback, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
+import { ChatRainMessage } from "@/components/chat/app-chat-rain-message";
 import { ChatRainTipMessage } from "@/components/chat/app-chat-rain-tip";
 import { ChatUserWon } from "@/components/chat/app-chat-user-won";
-import { ChatRainMessage } from "@/components/chat/app-rain-message";
 import { MessageContent } from "@/components/chat/MessageContent";
 import { SystemMessage } from "@/components/chat/SystemMessage";
 import DisplayUser from "@/components/display-user";
@@ -63,7 +63,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
         "flex flex-col flex-wrap gap-1 rounded border border-dashed border-primary bg-gold-stripe-announcement text-sm",
       message.type === EMessageType.RAIN && "!p-0",
       message.type === EMessageType.BIG_WIN && "!p-0",
-      message.type === EMessageType.BIG_GAME && "!p-0",
     );
 
     const isMessageUserOrSystem = useMemo(() => {
@@ -158,13 +157,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                 prize={message.additionalData.prize}
               />
             )}
-          {/* {message.type === EMessageType.BIG_GAME &&
-            message.additionalData.type === "BIG_GAME" && (
-              <ChatBigGame
-                user={message.additionalData.user}
-                game={message.additionalData.gameType}
-              />
-            )} */}
         </div>
       </div>
     );

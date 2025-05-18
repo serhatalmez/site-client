@@ -2,7 +2,6 @@ import Image from "next/image";
 import React, { useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { ChatBattles } from "@/components/chat/app-chat-battles";
 import { emojis } from "@/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
@@ -43,14 +42,6 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
                   className="inline-block"
                 />
               );
-            }
-          }
-
-          // Handle battle links
-          if (part.includes("/battles/")) {
-            const battleId = part.split("/battles/")[1];
-            if (battleId) {
-              return <ChatBattles key={index} battleId={battleId} />;
             }
           }
 

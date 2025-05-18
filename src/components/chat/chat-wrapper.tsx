@@ -228,7 +228,7 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="z-[1000] w-[--sidebar-width] bg-dark-4 px-4 text-sidebar-foreground max-md:mt-[59px] max-md:!h-[calc(100%-59px)]"
+            className="z-[1000] w-[--sidebar-width] bg-dark-4 px-4 pt-0 text-sidebar-foreground max-md:mt-[59px] max-md:!h-[calc(100%-59px)]"
             style={
               {
                 "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
