@@ -48,8 +48,24 @@ const colorToPlayedClassName = (color: "red" | "black" | "gold" | "bait") => {
   return "";
 };
 
+function colorToConfetti(color: ERouletteColors) {
+  switch (color) {
+    case ERouletteColors.RED:
+      return "#ffffff";
+    case ERouletteColors.BLACK:
+      return "#424A97";
+    case ERouletteColors.GOLD:
+      return "#FFC537";
+    case ERouletteColors.BAIT:
+      return "#FF4D4D";
+    default:
+      return "#ffffff";
+  }
+}
+
 export {
   colorToClassName,
+  colorToConfetti,
   colorToNumber,
   colorToPlayedClassName,
   numberToBgColor,

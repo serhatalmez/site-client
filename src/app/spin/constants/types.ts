@@ -46,9 +46,17 @@ interface IRouletteHeaderProps {
   counts: Record<ERouletteColors, number>;
 }
 
+interface ConfettiTriggerOptions {
+  count?: number;
+  color?: string;
+  originX?: string;
+  originY?: string;
+}
+
 export { ERouletteColors, ERouletteStates };
 
 export type {
+  ConfettiTriggerOptions,
   IRouletteBet,
   IRouletteHeaderProps,
   IRouletteRound,
