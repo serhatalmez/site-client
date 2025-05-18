@@ -93,14 +93,16 @@ const makeNicheclearDeposit = async ({
   cpfNumber?: string;
 }) => {
   return (
-    await api.post<APIResponse<string>>(`/nicheclear/deposit`, {
-      paymentMethod,
-      amount,
-      email,
-      firstName,
-      lastName,
-      cpfNumber,
-    })
+    await api.post<APIResponse<string>>(
+      `/nicheclear/deposit?method=${paymentMethod}`,
+      {
+        amount,
+        email,
+        firstName,
+        lastName,
+        cpfNumber,
+      },
+    )
   ).data;
 };
 

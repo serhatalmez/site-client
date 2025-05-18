@@ -94,7 +94,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       });
     } else {
       handleNicheclearDeposit.mutate({
-        paymentMethod: "CREDIT_CARD",
+        paymentMethod: "BASIC_CARD",
         amount: coinAmount,
         firstName,
         lastName,
