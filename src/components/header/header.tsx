@@ -17,7 +17,7 @@ import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
-import Deposit from "@/icons/deposit.svg";
+import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
@@ -168,7 +168,7 @@ const Header = () => {
                 className="flex md:hidden"
                 onClick={handleDepositPress}
               >
-                <Deposit />
+                <Plus className="!size-3" />
               </Button>
               <Button
                 variant="green"

@@ -69,7 +69,6 @@ const AppSidebarUser = () => {
             <Button
               variant="secondary"
               className="h-[42px] w-full gap-1 truncate text-green-2"
-              onClick={() => router.push("/rewards")}
             >
               <Rewards className="group-data-[collapsible=icon]:ml-1" />
 
