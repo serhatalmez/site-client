@@ -33,8 +33,8 @@ const levelAreaVariants = cva(
       },
       size: {
         default:
-          "text-xxs gap-1 px-1.5 py-0.5 md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
-        sm: "text-xxs gap-1 px-1.5 py-0.5 md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
+          "gap-1 px-1.5 py-0.5 text-[10px] md:gap-1.5 md:px-3 md:py-0.5 md:text-sm",
+        sm: "gap-1 px-1 py-0.5 text-[10px] md:gap-1 md:px-2 md:py-0.5 md:text-[10px]",
         sidebar: "text-md !size-10",
       },
     },
@@ -74,13 +74,13 @@ const LevelArea = React.forwardRef<HTMLDivElement, LevelAreaProps>(
       >
         {useRank && rank && !isStaff && (
           <>
-            {!(size === "sm") ? (
+            {size === "sm" ? (
               <Image
-                className={"h-[11px] min-w-[11px] items-center justify-center"}
+                className={"h-[9px] min-w-[7px] items-center justify-center"}
                 src={`/assets/${rank.toLowerCase()}.webp`}
                 alt={rank}
-                width={11}
-                height={11}
+                width={7}
+                height={9}
               />
             ) : (
               <div className={"flex min-w-[13px] items-center justify-center"}>

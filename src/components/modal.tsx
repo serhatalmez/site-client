@@ -64,12 +64,12 @@ const Modal = memo(
                 </div>
                 {disableXButton || (
                   <div
-                    className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
+                    className="cursor-pointer text-light-4 transition-colors hover:text-yellow-2"
                     onClick={() => {
                       onClose();
                     }}
                   >
-                    <CloseIcon className="size-5" />
+                    <CloseIcon className="size-3" />
                   </div>
                 )}
               </div>

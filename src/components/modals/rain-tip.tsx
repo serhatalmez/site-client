@@ -45,11 +45,11 @@ const RainTip = () => {
       onClose={closeModal}
       title={
         <div className="flex items-center gap-2 text-lg font-bold text-white">
-          <TipIcon className="text-light-2" />
+          <TipIcon className="text-light-3" />
           <span>Rain Tip</span>
         </div>
       }
-      className="flex !max-w-[460px] border border-dark-1 bg-dark-2 p-6"
+      className="flex !max-w-[570px] border border-dark-1 bg-dark-2 p-6"
     >
       <motion.div
         initial={{ opacity: 0 }}
@@ -58,7 +58,7 @@ const RainTip = () => {
         className="flex flex-col items-center"
       >
         <div className="flex w-full flex-col gap-6">
-          <div className="text-sm font-semibold text-light-3">
+          <div className="text-sm font-semibold text-light-4">
             Tip the rain pool to increase the prize pool for everyone!
           </div>
 
@@ -75,7 +75,7 @@ const RainTip = () => {
                 onChange={handleInputChange}
                 inputMode="decimal"
                 placeholder="Enter tip amount"
-                className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-4"
+                className="h-[44px] w-full rounded-md bg-transparent px-2 text-sm font-semibold placeholder:text-light-5"
               />
             </div>
             <motion.div

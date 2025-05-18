@@ -21,7 +21,7 @@ import { Popover, PopoverContent } from "../ui/popover";
 export default function ChatInput() {
   const mentionAddedRef = useRef(false);
   const tipModal = useModal(EModalType.TIP);
-  const chatRulesModal = useModal(EModalType.INFO_MODAL);
+  const chatRulesModal = useModal(EModalType.RULES_MODAL);
   const [isEmojisOpen, setIsEmojisOpen] = useState(false);
   const [isOptionsOpen, setIsOptionsOpen] = useState(false);
   const [inputContent, setInputContent] = useState("");
