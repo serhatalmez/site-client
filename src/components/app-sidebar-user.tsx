@@ -1,24 +1,19 @@
-import { TooltipArrow } from "@radix-ui/react-tooltip";
+import { ChevronDown, GiftIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { useAppStore } from "@/features/app/store";
-import Rewards from "@/icons/rewards.svg";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { LevelArea } from "./level-area";
+import { RewardsDropDown } from "./rewards-dropdown";
 import { Button } from "./ui/button";
 
 const AppSidebarUser = () => {
   const router = useRouter();
-
+  const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
   const { me } = useAppStore(
     useShallow((state) => {
       return {
@@ -63,32 +58,23 @@ const AppSidebarUser = () => {
           </div>
         </div>
       )}
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="secondary"
-              className="h-[42px] w-full gap-1 truncate text-green-2"
-              onClick={() => router.push("/rewards")}
-            >
-              <Rewards className="group-data-[collapsible=icon]:ml-1" />
 
-              <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
-                Rewards
-              </span>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent
-            side="right"
-            align="center"
-            className="group-data-[collapsible=icon]:hidden"
-            sideOffset={6}
-          >
+      <div className="relative overflow-visible">
+        <Button
+          onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
+          variant="ghost"
+          className="flex w-56 items-center gap-2 rounded-md bg-dark-2 px-5 py-4 text-white"
+        >
+          <GiftIcon className="text-green-2" />
+          <span className="font-semibold text-green-2 group-data-[collapsible=icon]:hidden">
             Rewards
-            <TooltipArrow className="fill-dark-1" />
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+          </span>
+          <span className="flex-1" />
+          <ChevronDown className="" />
+        </Button>
+
+        <RewardsDropDown dropDownOpen={rewardsDropdownOpen} />
+      </div>
     </div>
   );
 };
