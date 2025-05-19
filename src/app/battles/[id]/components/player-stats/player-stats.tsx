@@ -124,12 +124,13 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           rank={isBot ? "Gladiator" : user.currentLevel.Tier}
           role={isBot ? "BOT" : user.role}
           useRank
+          size={"sm"}
           // size={isMobile ? "sm" : "md"}
         />
 
         <div
           className={
-            " font-small md:text-md flex w-full justify-center overflow-hidden text-ellipsis text-center text-sm text-white md:justify-start md:font-medium"
+            " font-small md:text-md flex w-full justify-center overflow-hidden text-ellipsis text-center text-sm text-white md:justify-start md:font-semibold"
           }
         >
           {isBot ? botToName(seat) : user.username}
@@ -137,7 +138,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
         <div
           className={cn(
-            "inline-flex items-center gap-1  h-8 md:h-7 md:rounded-md md:w-auto w-[100%] justify-center rounded-b-md",
+            "inline-flex items-center gap-1 md:rounded-md px-2 py-1.5 justify-center rounded-b-md",
             priceColor,
           )}
         >

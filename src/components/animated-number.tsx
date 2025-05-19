@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 export default function AnimatedNumber({
@@ -59,15 +59,7 @@ export default function AnimatedNumber({
 
   return (
     <div className="mx-1 inline-flex items-center justify-start gap-0.5 text-xs font-semibold tabular-nums">
-      {showCoins && (
-        <Image
-          src="/icons/coin.svg"
-          alt=""
-          className="size-3 shrink-0 md:size-3.5"
-          width={14}
-          height={14}
-        />
-      )}
+      {showCoins && <Coin className="!size-4" />}
       {display}
     </div>
   );
