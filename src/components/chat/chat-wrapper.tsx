@@ -627,7 +627,7 @@ const SidebarMenuButton = React.forwardRef<
           {...tooltip}
         >
           {tooltip.children}
-          <TooltipArrow className="fill-dark-1 " />
+          <TooltipArrow className="fill-light-5" />
         </TooltipContent>
       </Tooltip>
     );

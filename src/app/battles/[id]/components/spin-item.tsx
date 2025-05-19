@@ -1,4 +1,5 @@
 // import Image from "next/image";
+import Image from "next/image";
 import React, { useRef } from "react";
 
 import { ItemName } from "@/app/battles/components/item-name";
@@ -51,7 +52,7 @@ const SpinItem = ({
     return (
       <div className="flex items-center justify-center">
         <div
-          className="size-[80px] -scale-100  rounded-full md:size-[135px] "
+          className="size-[80px] -scale-100 rounded-full opacity-75 md:size-[135px]"
           style={{
             position: "absolute",
             backgroundImage,
@@ -76,8 +77,10 @@ const SpinItem = ({
               <AnimatedNumber value={item.price} animate={false} showCoins />
             </div>
           </div>
-          <img
+          <Image
             src={item.imageUrl}
+            width={150}
+            height={150}
             id={itemImgDivId}
             alt={`${item.name} skin`}
             className={cn(

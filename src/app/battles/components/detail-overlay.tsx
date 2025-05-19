@@ -33,7 +33,7 @@ function DetailOverlay({
         <div className=" font-semibold opacity-0 md:opacity-100">Full Name</div>
         <div className="opacity-80 ">
           {grade && (
-            <div className="-mb-[2px] mt-0.5 text-[8px]">{grade.trim()}</div>
+            <div className="mb-[-2px] mt-0.5 text-[8px]">{grade.trim()}</div>
           )}
           <div className="text-xxs md:text-xs">{mainName}</div>
         </div>

@@ -689,13 +689,13 @@ export default function BattleClient({ id, initialData }: BattleProps) {
             <Arrow className="absolute right-[-14px] z-[11] h-auto w-12 rotate-180 text-dark-4" />
             <Arrow
               className={cn(
-                "absolute -left-[13px] z-[12] h-auto w-9",
+                "absolute -left-[9px] z-[12] h-auto w-6",
                 selectorColorRef.current,
               )}
             />
             <Arrow
               className={cn(
-                "absolute -right-[13px] z-[12] h-auto w-9 rotate-180",
+                "absolute -right-[9px] z-[12] h-auto w-6 rotate-180",
                 selectorColorRef.current,
               )}
             />

@@ -84,7 +84,7 @@ const AppSidebarUser = () => {
             sideOffset={6}
           >
             Rewards
-            <TooltipArrow className="fill-light-3" />
+            <TooltipArrow className="fill-light-5" />
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
