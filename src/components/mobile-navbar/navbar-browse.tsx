@@ -1,4 +1,5 @@
 import { Crisp } from "crisp-sdk-web";
+import { ChevronDown, GiftIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
@@ -19,6 +20,7 @@ import { isBrowser } from "@/utils/is-browser";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { EventCard } from "../navbar/event-card";
+import { RewardsDropDown } from "../rewards-dropdown";
 
 const items = [
   {
@@ -89,6 +91,8 @@ const NavbarBrowse = () => {
       handleCrispToggle();
     }
   };
+  const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
+
   return (
     <div className="flex w-full flex-col items-center gap-6 p-6">
       <div className="flex w-full items-center gap-4 text-white">
@@ -160,6 +164,22 @@ const NavbarBrowse = () => {
           </>
         ) : (
           <>
+            <div className="relative overflow-visible">
+              <Button
+                onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
+                variant="ghost"
+                className="flex w-56 items-center gap-2 rounded-md bg-dark-3 px-5 py-4 text-white"
+              >
+                <GiftIcon className="text-green-2" />
+                <span className="font-semibold text-green-2 group-data-[collapsible=icon]:hidden">
+                  Rewards
+                </span>
+                <span className="flex-1" />
+                <ChevronDown className="" />
+              </Button>
+
+              <RewardsDropDown dropDownOpen={rewardsDropdownOpen} />
+            </div>
             {items.map((game) => (
               <div
                 key={game.name}

@@ -233,7 +233,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
           </div>
         )}
         <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4">
-          <Info className="text-light-4" />
+          <Info className="size-3 text-light-4" />
           <span className="text-sm font-semibold text-light-4">
             Payment methods on NicheClear may carry a processing fee.
           </span>
@@ -255,6 +255,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             <Button
               className="h-12 w-fit px-4 text-sm font-bold"
               onClick={handleBuyCoins}
+              loading={handleNicheclearDeposit.isPending}
             >
               Buy {coinAmount} Coins
             </Button>

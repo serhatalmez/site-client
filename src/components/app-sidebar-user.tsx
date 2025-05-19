@@ -1,24 +1,26 @@
 import { TooltipArrow } from "@radix-ui/react-tooltip";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import { useAppStore } from "@/features/app/store";
+import RewardsIcon from "@/icons/rewards.svg";
+import { XpToLevel } from "@/utils/xp-to-level";
+
+import { LevelArea } from "./level-area";
+import { RewardsDropDown } from "./rewards-dropdown";
+import { Button } from "./ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { useAppStore } from "@/features/app/store";
-import Rewards from "@/icons/rewards.svg";
-import { XpToLevel } from "@/utils/xp-to-level";
-
-import { LevelArea } from "./level-area";
-import { Button } from "./ui/button";
+} from "./ui/tooltip";
 
 const AppSidebarUser = () => {
   const router = useRouter();
-
+  const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
   const { me } = useAppStore(
     useShallow((state) => {
       return {
@@ -63,31 +65,37 @@ const AppSidebarUser = () => {
           </div>
         </div>
       )}
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="secondary"
-              className="h-[42px] w-full gap-1 truncate text-green-2"
-            >
-              <Rewards className="group-data-[collapsible=icon]:ml-1" />
 
-              <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
-                Rewards
-              </span>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent
-            side="right"
-            align="center"
-            className="hidden group-data-[collapsible=icon]:flex"
-            sideOffset={6}
-          >
-            Rewards
-            <TooltipArrow className="fill-light-5" />
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <div className="relative overflow-visible">
+        <TooltipProvider delayDuration={0}>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="secondary"
+                onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
+                className="h-[42px] w-full gap-1 truncate text-green-2"
+              >
+                <RewardsIcon className="group-data-[collapsible=icon]:ml-1" />
+
+                <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
+                  Rewards
+                </span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent
+              side="right"
+              align="center"
+              className="hidden group-data-[collapsible=icon]:flex"
+              sideOffset={6}
+            >
+              Rewards
+              <TooltipArrow className="fill-light-5" />
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+
+        <RewardsDropDown dropDownOpen={rewardsDropdownOpen} />
+      </div>
     </div>
   );
 };

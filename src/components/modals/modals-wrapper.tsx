@@ -15,7 +15,6 @@ import { Visitor } from "@/components/modals/kyc-visitor";
 import { OtherProfile } from "@/components/modals/other-profile";
 import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import RainTip from "@/components/modals/rain-tip";
-import { RedeemAffiliate } from "@/components/modals/redeem-affiliate";
 import { SelfBan } from "@/components/modals/self-ban";
 import { SSOModal } from "@/components/modals/sso-modal";
 import { TipModal } from "@/components/modals/TipModal";
@@ -38,7 +37,6 @@ export default function ModalsWrapper() {
 
   return createPortal(
     <>
-      <RedeemAffiliate />
       <XPBreakdown />
       <SelfBan />
       <KYC />

@@ -6,18 +6,23 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type { IServerInfo } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
-import { numberToColor } from "@/utils/number-to-color";
+import { colorToConfetti, numberToColor } from "@/utils/number-to-color";
 
 import {
   type ERouletteColors,
   ERouletteStates,
   type IRouletteRound,
 } from "../constants/types";
+import Confetti from "./confetti";
 import { HistorySection } from "./header/header";
 import SpinHeaderButtons from "./header/header-buttons";
 import Last100 from "./header/last-100";
 import { getGlowColor } from "./helpers/bet-container-utils";
 import SpinnerTile from "./spinner-tile";
+
+interface ConfettiRef {
+  trigger: (options: { color: string }) => void;
+}
 
 const Game = ({
   round,
@@ -57,6 +62,8 @@ const Game = ({
 
   const [isInitialized, setIsInitialized] = useState(false);
 
+  const confettiRef = useRef<ConfettiRef>(null);
+
   useEffect(() => {
     if (!scope.current || currentRoundState === null) {
       return;
@@ -89,6 +96,12 @@ const Game = ({
       const winningColor = numberToColor(winningIndex);
       const color = winningColor.toUpperCase() as ERouletteColors;
       setGlowColorClass(getGlowColor(color, currentRoundState, isMobile));
+
+      const confettiColor = colorToConfetti(color);
+
+      setTimeout(() => {
+        confettiRef.current?.trigger({ color: confettiColor });
+      }, 200);
     }
   }, [round]);
 
@@ -310,6 +323,10 @@ const Game = ({
           id="csg-spin-spinner-center-marker"
           className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white"
         />
+
+        <div className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white">
+          <Confetti ref={confettiRef} />
+        </div>
       </div>
       <div className="flex w-full flex-col items-center lg:hidden">
         <div className="flex w-full items-center justify-between">

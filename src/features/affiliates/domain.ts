@@ -6,6 +6,8 @@ import type {
 } from "@/features/affiliates/types";
 import type { APIResponse } from "@/types/api";
 
+import type { IMinUser } from "../user/types";
+
 const getMyAffiliate = async () => {
   return (await api.get<APIResponse<IAffiliate>>(`/affiliate/mine`)).data;
 };
@@ -32,9 +34,14 @@ const getUsedAffiliateCode = async () => {
     .data;
 };
 
+const getCodeAffiliateInfo = async (code: string) => {
+  return (await api.get<APIResponse<IMinUser>>(`/affiliate/code/${code}`)).data;
+};
+
 export {
   changeAffiliateCode,
   claimAffiliate,
+  getCodeAffiliateInfo,
   getMyAffiliate,
   getReferrals,
   getUsedAffiliateCode,

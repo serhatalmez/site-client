@@ -15,7 +15,7 @@ interface CaseDisplayProps {
   };
 }
 
-const RAKEBACK_IMAGES = {
+export const RAKEBACK_IMAGES = {
   daily: "/assets/rewards/daily-rake.png",
   weekly: "/assets/rewards/weekly-rake.png",
   monthly: "/assets/rewards/monthly-rake.png",
