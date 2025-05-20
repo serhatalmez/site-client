@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import { LoadingWrapper } from "@/components/loading-wrapper";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
@@ -136,16 +135,11 @@ const CasesClient = () => {
         />
 
         <div className="mt-6 w-full">
-          <LoadingWrapper loading={isLoading}>
-            {filteredAndSortedCases.length > 0 ? (
-              <CasesGrid
-                cases={filteredAndSortedCases}
-                sortOption={sortOption}
-              />
-            ) : (
-              <EmptyState />
-            )}
-          </LoadingWrapper>
+          {filteredAndSortedCases.length > 0 ? (
+            <CasesGrid cases={filteredAndSortedCases} sortOption={sortOption} />
+          ) : (
+            <EmptyState />
+          )}
         </div>
       </div>
     </div>

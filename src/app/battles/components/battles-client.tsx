@@ -4,7 +4,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useCallback, useState } from "react";
 
-import { LoadingWrapper } from "@/components/loading-wrapper";
 import { Button } from "@/components/ui/button";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getActiveBattles, getMeBattles } from "@/features/battles/domain";
@@ -243,11 +242,9 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       </div>
 
       {activeTab === 0 ? (
-        <LoadingWrapper loading={loadingActive}>
-          <BattlesList battles={battles} />
-        </LoadingWrapper>
+        <BattlesList battles={battles} />
       ) : (
-        <LoadingWrapper loading={loadingHistory}>
+        <>
           {historyData?.data && historyData.data?.battles.length > 0 ? (
             <div className="flex flex-col gap-4">
               <BattlesList
@@ -321,7 +318,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               </div>
             </div>
           )}
-        </LoadingWrapper>
+        </>
       )}
     </div>
   );

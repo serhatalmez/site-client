@@ -5,11 +5,11 @@ import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
+import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
 } from "@/app/rewards/api/rewards-api";
-import { CaseSpinner } from "@/components/case-spinner";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";

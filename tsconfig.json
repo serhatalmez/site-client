@@ -28,7 +28,8 @@
     "next.config.js",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "src/components/gayasswrapper.gay"
   ],
   "exclude": ["node_modules"]
 }

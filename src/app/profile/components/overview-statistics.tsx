@@ -1,7 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 
-import { LoadingWrapper } from "@/components/loading-wrapper";
 import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
 import { getStatistics } from "@/features/profile/domain";
 import type { IStatisticsResponse } from "@/features/profile/types";
@@ -55,26 +54,24 @@ const OverviewStatistics = () => {
       </div>
       <div className="h-px w-full bg-gray-b" />
       <div className="flex min-h-44 w-full items-center justify-center">
-        <LoadingWrapper loading={isFetching} className="relative size-full">
-          {statsConfig !== null && (
-            <div className="grid size-full grid-cols-2 gap-4 lg:grid-cols-3">
-              {statsConfig.map((statistic, index) => (
-                <div
-                  key={index}
-                  className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-dark-1 px-6 py-4"
-                >
-                  <span className="text-sm font-light text-white/50">
-                    {statistic.label}
-                  </span>
-                  <span className="flex items-center gap-1 text-lg font-semibold">
-                    <Coin />
-                    {commafy(data?.data[statistic.key])}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </LoadingWrapper>
+        {statsConfig !== null && (
+          <div className="grid size-full grid-cols-2 gap-4 lg:grid-cols-3">
+            {statsConfig.map((statistic, index) => (
+              <div
+                key={index}
+                className="flex w-full flex-col items-center justify-center rounded-md border border-gray-b bg-dark-1 px-6 py-4"
+              >
+                <span className="text-sm font-light text-white/50">
+                  {statistic.label}
+                </span>
+                <span className="flex items-center gap-1 text-lg font-semibold">
+                  <Coin />
+                  {commafy(data?.data[statistic.key])}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
