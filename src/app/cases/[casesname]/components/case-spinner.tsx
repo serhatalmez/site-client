@@ -25,8 +25,8 @@ const CONSTANTS = {
   NUMBER_OF_ITEMS: 50,
   SOUND_THROTTLE: 60,
   INITIAL_VERTICAL_POSITION: 3800,
-  MOBILE_INITIAL_VERTICAL_POSITION: 1479,
-  INITIAL_HORIZONTAL_POSITION: 3800,
+  MOBILE_INITIAL_VERTICAL_POSITION: 900,
+  INITIAL_HORIZONTAL_POSITION: 3476,
   MOBILE_INITIAL_HORIZONTAL_POSITION: 900,
 } as const;
 
@@ -35,28 +35,28 @@ interface SpinnerProps {
   drops: CaseSkinInterface[];
   seat?: number;
   publicSeed?: string;
-  currentRound: number;
   currentCase: CaseWithSkinsInterface | null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   serverInfo: IServerInfo;
   orientation: string;
+  spinnerIndex: number;
 }
 
 // Separate utility functions
 const generateSeed = (
   battleId: string,
   crateId: string,
-  round: number,
+  spinnerIndex: number,
   seat: number,
-) => `${battleId}-${crateId}-${round}-${seat}`;
+) => `${battleId}-${crateId}-${spinnerIndex}-${seat}`;
 
 export default function Spinner({
   seat,
   drops,
-  currentRound,
   currentCase,
   serverInfo,
   orientation,
+  spinnerIndex,
 }: SpinnerProps) {
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
@@ -70,24 +70,24 @@ export default function Spinner({
   const isFastSpinBattleRef = useRef<boolean>(false);
 
   function getNormalItems({
-    currentRound,
+    spinnerIndex,
     currentCase,
     battle,
     seat,
     winningItem,
   }: {
-    currentRound: number;
+    spinnerIndex: number;
     currentCase: CaseWithSkinsInterface;
     battle: CaseBattleInterface | undefined;
     seat: number | undefined;
     winningItem: CaseSkinInterface | null;
   }) {
-    if (!currentCase || currentRound < 0 || !battle) return [];
+    if (!currentCase || !battle) return [];
 
     const seed = generateSeed(
       battle.id || "",
       currentCase?.id.toString(),
-      currentRound,
+      spinnerIndex,
       seat || 0,
     );
 
@@ -102,13 +102,13 @@ export default function Spinner({
   }
 
   function generatedGoldenItems({
-    currentRound,
+    spinnerIndex,
     currentCase,
     battle,
     seat,
     winningItem,
   }: {
-    currentRound: number;
+    spinnerIndex: number;
     currentCase: CaseWithSkinsInterface;
     battle: CaseBattleInterface;
     seat: number;
@@ -116,12 +116,10 @@ export default function Spinner({
   }) {
     if (!currentCase) return [];
 
-    if (currentRound < 0) return [];
-
     const seed = generateSeed(
       battle?.id || "",
       currentCase?.id.toString(),
-      currentRound,
+      spinnerIndex,
       seat || 0,
     );
 
@@ -129,39 +127,35 @@ export default function Spinner({
   }
 
   useEffect(() => {
-    if (!currentCase || currentRound < 0) return;
+    if (!currentCase) return;
 
-    const winningItem = drops[currentRound];
-
+    const winningItem = drops[spinnerIndex];
     const isGold = winningItem && winningItem.price >= currentCase.price * 3;
 
     setIsGoldenSpinRound(isGold);
-  }, [currentRound, currentCase]);
+  }, [currentCase, drops, spinnerIndex]);
 
   useEffect(() => {
     if (
       !serverInfo ||
-      currentRound < 0 ||
       !currentCase ||
       seat === undefined ||
       spinTimeRef.current === null
     )
       return;
-
-    const winningItem = drops[currentRound];
-
+    const winningItem = drops[spinnerIndex];
     if (isGoldenSpinRound) {
       setTimeout(() => {
         soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
         playGoldSpinner(
-          `csg-special-spinner-item-${currentRound}-${seat}-${40}-gold`,
+          `csg-special-spinner-item-${spinnerIndex}-${seat}-${40}-gold`,
         );
         console.log("golden", isGoldenSpinRound, "for", seat);
 
         setTimeout(() => {
           const items = generatedGoldenItems({
-            currentRound,
+            spinnerIndex,
             currentCase,
             battle: {} as CaseBattleInterface,
             seat,
@@ -175,15 +169,14 @@ export default function Spinner({
         }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
       }, spinTimeRef.current + serverInfo.spinnerTimings.CENTER_DELAY);
     }
-  }, [isGoldenSpinRound]);
+  }, [isGoldenSpinRound, drops, spinnerIndex]);
 
   useEffect(() => {
-    if (currentRound < 0 || !currentCase || seat === undefined) return;
-
-    const winningItem = drops[currentRound];
+    if (!currentCase || seat === undefined) return;
+    const winningItem = drops[spinnerIndex];
 
     const items = getNormalItems({
-      currentRound,
+      spinnerIndex,
       currentCase,
       battle: {} as CaseBattleInterface,
       seat,
@@ -195,48 +188,88 @@ export default function Spinner({
       : serverInfo.spinnerTimings.NORMAL_SPIN;
 
     setGeneratedItems(items);
-  }, [currentRound]);
+  }, [drops, spinnerIndex]);
 
   const ITEM_HEIGHT = isMobile ? 56 : 150;
   const ITEM_GAP = 12;
 
   useEffect(() => {
-    window.triggerSpinnerAnimation = triggerSpinnerAnimation;
+    if (!window.triggerSpinnerAnimations) {
+      window.triggerSpinnerAnimations = [];
+    }
+
+    window.triggerSpinnerAnimations[spinnerIndex] = triggerSpinnerAnimation;
 
     return () => {
-      delete window.triggerSpinnerAnimation;
+      if (window.triggerSpinnerAnimations) {
+        window.triggerSpinnerAnimations[spinnerIndex] = undefined;
+      }
     };
-  }, []);
+  }, [spinnerIndex]);
 
   const triggerSpinnerAnimation = () => {
     const activeTileInfo = document.getElementById(
-      `spinner-item-${currentRound}-${seat}-${40}-info`,
+      `spinner-item-${spinnerIndex}-${seat}-${40}-info`,
     );
     const activeTileImg = document.getElementById(
-      `spinner-item-${currentRound}-${seat}-${40}-img`,
+      `spinner-item-${spinnerIndex}-${seat}-${40}-img`,
     );
 
     if (activeTileInfo && activeTileImg) {
       activeTileInfo.style.transition = "all 0ms";
       activeTileInfo.style.opacity = "0";
-      activeTileInfo.style.marginTop = "110px";
+
+      if (orientation === "horizontal") {
+        activeTileInfo.style.marginLeft = "110px";
+      } else {
+        activeTileInfo.style.marginTop = "110px";
+      }
 
       activeTileImg.style.animation = "none";
-      activeTileImg.style.marginTop = "0px";
+
+      if (orientation === "horizontal") {
+        activeTileImg.style.marginLeft = "0px";
+      } else {
+        activeTileImg.style.marginTop = "0px";
+      }
+
       activeTileImg.style.filter = "brightness(1)";
     }
 
     if (spinnerRef.current) {
       spinnerRef.current.style.transition = `transform 0s`;
-      spinnerRef.current.style.transform = `translate3d(0, ${
-        isMobile
-          ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
-          : CONSTANTS.INITIAL_VERTICAL_POSITION
-      }px, 0)`;
+
+      if (orientation === "horizontal") {
+        spinnerRef.current.style.transform = `translate3d(${
+          isMobile
+            ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
+            : CONSTANTS.INITIAL_HORIZONTAL_POSITION
+        }px, 0, 0)`;
+      } else {
+        spinnerRef.current.style.transform = `translate3d(0, ${
+          isMobile
+            ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
+            : CONSTANTS.INITIAL_VERTICAL_POSITION
+        }px, 0)`;
+      }
     }
 
-    const itemOffset = isMobile ? 10.5 : 11;
-    const globalOffset = isMobile ? 1603 : 3800;
+    let itemOffset;
+    if (isMobile) {
+      itemOffset = 8.5;
+    } else if (orientation === "horizontal") {
+      itemOffset = 13;
+    } else {
+      itemOffset = 11;
+    }
+
+    const globalOffset = isMobile
+      ? orientation === "horizontal"
+        ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION
+        : CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION
+      : orientation === "horizontal"
+        ? CONSTANTS.INITIAL_HORIZONTAL_POSITION
+        : CONSTANTS.INITIAL_VERTICAL_POSITION;
 
     const transform =
       (ITEM_HEIGHT + ITEM_GAP) * (CONSTANTS.NUMBER_OF_ITEMS - itemOffset) -
@@ -248,26 +281,44 @@ export default function Spinner({
           Math.random() * (ITEM_HEIGHT - ITEM_HEIGHT / 2 - 10);
 
         spinnerRef.current.style.transition = `transform ${spinTimeRef.current}ms cubic-bezier(0.22, 1, 0.6, 1)`;
-        spinnerRef.current.style.transform = `translate3d(0, -${
-          transform + randomPosition
-        }px, 0)`;
+
+        if (orientation === "horizontal") {
+          spinnerRef.current.style.transform = `translate3d(-${
+            transform + randomPosition
+          }px, 0, 0)`;
+        } else {
+          spinnerRef.current.style.transform = `translate3d(0, -${
+            transform + randomPosition
+          }px, 0)`;
+        }
 
         const correctingTimeoutId = setTimeout(() => {
           const highlightTimeoutId = setTimeout(() => {
             soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
 
             if (spinnerRef.current) {
-              spinnerRef.current.style.transition = `transform .1s linear`;
-              spinnerRef.current.style.transform = `translate3d(0, -${transform}px, 0)`;
+              spinnerRef.current.style.transition = `transform 0.5s linear`;
+
+              if (orientation === "horizontal") {
+                spinnerRef.current.style.transform = `translate3d(-${transform}px, 0, 0)`;
+              } else {
+                spinnerRef.current.style.transform = `translate3d(0, -${transform}px, 0)`;
+              }
 
               if (activeTileInfo && activeTileImg) {
                 activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
                 activeTileInfo.style.opacity = "1";
-                activeTileInfo.style.marginTop = "135px";
+                activeTileInfo.style.marginTop = "100px";
+                if (orientation === "horizontal") {
+                  activeTileInfo.style.marginLeft = "135px";
+                  activeTileImg.style.marginLeft = "-25px";
+                } else {
+                  activeTileInfo.style.marginTop = "135px";
+                  activeTileImg.style.marginTop = "-25px";
+                }
 
                 activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
                 activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
-                activeTileImg.style.marginTop = "-25px";
                 activeTileImg.style.filter = "brightness(1.2)";
               }
             }
@@ -296,7 +347,10 @@ export default function Spinner({
       if (!container || !marker) return;
 
       const markerRect = marker.getBoundingClientRect();
-      const markerCenter = markerRect.top + markerRect.height / 2;
+      const markerCenter =
+        orientation === "horizontal"
+          ? markerRect.left + markerRect.width / 2
+          : markerRect.top + markerRect.height / 2;
 
       let newScaledIndex: number | null = null;
 
@@ -304,10 +358,15 @@ export default function Spinner({
         if (!ref) return;
 
         const rect = ref.getBoundingClientRect();
-        const itemCenter = rect.top + rect.height / 2;
+        const itemCenter =
+          orientation === "horizontal"
+            ? rect.left + rect.width / 2
+            : rect.top + rect.height / 2;
 
         const distance = Math.abs(itemCenter - markerCenter);
-        const shouldScale = distance < ITEM_HEIGHT / 2;
+        const itemSize =
+          orientation === "horizontal" ? rect.width : rect.height;
+        const shouldScale = distance < itemSize / 2;
 
         if (shouldScale) {
           newScaledIndex = index;
@@ -321,17 +380,14 @@ export default function Spinner({
         }
       });
 
-      // Play sound only when the scaled item changes
       if (
         newScaledIndex !== null &&
         newScaledIndex !== lastScaledIndexRef.current
       ) {
         soundManager.play(SOUND_KEYS.BATTLES_CLICK);
-
         lastScaledIndexRef.current = newScaledIndex;
       }
     };
-
     findClosestToCenter();
 
     const intervalId = setInterval(() => {
@@ -346,7 +402,9 @@ export default function Spinner({
   return (
     <div
       className={cn(
-        " flex h-full w-full flex-col items-center justify-center  border border-[#202430]",
+        "flex h-full w-full",
+        orientation === "horizontal" ? "flex-row" : "flex-col",
+        "items-center justify-center border border-[#202430]",
       )}
       ref={spinnerHolderRef}
     >
@@ -357,14 +415,27 @@ export default function Spinner({
       >
         <div
           id="csg-spinner-center-marker"
-          className="absolute top-1/2 h-[2px] w-full bg-red-500"
+          className={cn(
+            "absolute",
+            orientation === "horizontal"
+              ? "left-1/2 w-[2px] h-full"
+              : "top-1/2 h-[2px] w-full",
+          )}
         />
 
         <div
           className={cn(
-            "absolute flex h-full w-full flex-col items-center justify-center gap-3 top-0 translate-y-[3800px]",
+            "absolute flex h-full w-full",
+            orientation === "horizontal" ? "flex-row" : "flex-col",
+            "items-center justify-center gap-3",
           )}
-          style={{ willChange: "transform" }}
+          style={{
+            willChange: "transform",
+            transform:
+              orientation === "horizontal"
+                ? `translate3d(${isMobile ? CONSTANTS.MOBILE_INITIAL_HORIZONTAL_POSITION : CONSTANTS.INITIAL_HORIZONTAL_POSITION}px, 0, 0)`
+                : `translate3d(0, ${isMobile ? CONSTANTS.MOBILE_INITIAL_VERTICAL_POSITION : CONSTANTS.INITIAL_VERTICAL_POSITION}px, 0)`,
+          }}
           ref={spinnerRef}
         >
           {generatedItems.map((item, index) => (
@@ -374,16 +445,14 @@ export default function Spinner({
               ref={(el) => {
                 if (el) itemRefs.current[index] = el;
               }}
-              className={cn(
-                "h-[56px] md:h-[150px]  relative opacity-100 scale-[0.87]",
-              )}
             >
               <SpinItem
                 index={index}
                 item={item}
                 currentCase={currentCase}
                 seat={seat || 0}
-                currentRound={currentRound}
+                currentRound={spinnerIndex}
+                orientation={orientation}
               />
             </div>
           ))}

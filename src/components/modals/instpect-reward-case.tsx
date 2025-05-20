@@ -13,10 +13,7 @@ import {
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
-import type {
-  CaseSkinInterface,
-  CaseWithSkinsInterface,
-} from "@/features/battles/types";
+import type { CaseSkinInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColorKey } from "@/utils/price-to-color";
@@ -112,11 +109,11 @@ const InspectRewardCard = () => {
     if (!data) return [];
 
     const responseData = data?.response?.data;
-
     if (responseData?.items) {
       responseData.items.forEach((item: CaseSkinInterface) => {
         item.color =
-          getPriceColorKey(item.price, responseData.items) || "LIGHT_GRAY";
+          getPriceColorKey(item.price, responseData.caseInfo.price) ||
+          "LIGHT_GRAY";
       });
       const formattedItems = responseData.items.map(formatItem, false);
       return formattedItems;
@@ -126,7 +123,7 @@ const InspectRewardCard = () => {
     if (rakeCase?.items) {
       rakeCase.items.forEach((item: CaseSkinInterface) => {
         item.color =
-          getPriceColorKey(item.price, rakeCase.items) || "LIGHT_GRAY";
+          getPriceColorKey(item.price, rakeCase.price) || "LIGHT_GRAY";
       });
       const formattedItems = rakeCase.items.map(formatItem);
       return formattedItems;
@@ -190,6 +187,14 @@ const InspectRewardCard = () => {
               ) || "LIGHT_GRAY",
           };
           setDrops([formattedWinningItem]);
+          setTimeout(() => {
+            if (
+              window.triggerSpinnerAnimations &&
+              window.triggerSpinnerAnimations[0]
+            ) {
+              window.triggerSpinnerAnimations[0]();
+            }
+          }, 50); // Increased timeout for good measure
         } else {
           setIsRedeeming(false);
         }
@@ -199,11 +204,6 @@ const InspectRewardCard = () => {
     } catch (error) {
       setIsRedeeming(false);
     }
-  };
-
-  const generateSeed = () => {
-    const caseData = formatCaseData();
-    return `case-${caseData?.id}-${Date.now()}`;
   };
 
   const getCaseTitle = () => {
@@ -220,6 +220,7 @@ const InspectRewardCard = () => {
 
     return "Rakeback Case";
   };
+  if (!serverInfo) return null;
 
   return (
     <Modal
@@ -262,15 +263,15 @@ const InspectRewardCard = () => {
         >
           <div className="relative rounded-[calc(0.5rem-1px)] bg-dark-1 p-2">
             <div className="relative rounded-lg bg-dark-2 p-px">
-              <div className=" relative flex h-[230px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
+              <div className=" relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
                 <CaseSpinner
-                  orientation="horizontal"
                   drops={drops}
-                  currentCase={formatCaseData() as CaseWithSkinsInterface}
-                  serverInfo={serverInfo!}
-                  isGoldenSpinEnabled={isGoldenSpinEnabled}
-                  isFastSpinEnabled={isFastSpinEnabled}
-                  seed={generateSeed()}
+                  currentCase={formatCaseData()}
+                  seat={1}
+                  publicSeed=""
+                  serverInfo={serverInfo}
+                  orientation={"horizontal"}
+                  spinnerIndex={0}
                 />
               </div>
             </div>

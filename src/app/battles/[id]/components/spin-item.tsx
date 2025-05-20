@@ -3,11 +3,11 @@ import React, { useRef } from "react";
 
 import { ItemName } from "@/app/battles/components/item-name";
 import AnimatedNumber from "@/components/animated-number";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
 } from "@/features/battles/types";
-// import { getPriceColor } from "@/utils/price-to-color";
 import { cn } from "@/lib/utils";
 
 interface SpinItemProps {
@@ -17,6 +17,7 @@ interface SpinItemProps {
   index: number;
   currentRound: number;
   isSeededRound?: string | null;
+  orientation: string;
 }
 
 const SpinItem = ({
@@ -26,8 +27,10 @@ const SpinItem = ({
   index,
   currentRound,
   isSeededRound,
+  orientation,
 }: SpinItemProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const { isMobile } = useDeviceSize();
 
   if (!currentCase || !item) return null;
 
@@ -49,7 +52,7 @@ const SpinItem = ({
 
   if (!isGold)
     return (
-      <div className="flex items-center justify-center">
+      <div className="flex items-center justify-center ">
         <div
           className="size-[80px] -scale-100  rounded-full md:size-[135px] "
           style={{
@@ -61,18 +64,33 @@ const SpinItem = ({
         />
         <div
           className={cn(
-            "relative flex z-[9999] items-center justify-center md:h-[150px] md:w-[150px] rounded-full",
+            "relative flex z-[9999] items-center justify-center md:h-[150px] md:w-[150px] rounded-full ",
           )}
           style={{ willChange: "transform" }}
         >
           <div
             id={itemInfoDivId}
-            className={` left-0 top-0 z-[999] mt-[110px] flex size-full scale-[0.7] flex-col items-center justify-center opacity-0 md:scale-100`}
+            className={cn(
+              "left-0 top-0 z-[999] flex size-full  flex-col items-center justify-center opacity-0",
+              orientation === "horizontal" ? "mt-[80px]" : "mt-[110px]",
+            )}
           >
-            <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate md:mt-0 ">
+            <div
+              className={cn(
+                "relative z-[999] flex w-auto overflow-hidden truncate",
+                orientation === "horizontal"
+                  ? "mt-24 right-16"
+                  : "mt-[-80px] md:mt-0",
+              )}
+            >
               <ItemName spinItem name={item.name} displayWearContainer={true} />
             </div>
-            <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
+            <div
+              className={cn(
+                "relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1",
+                orientation === "horizontal" ? "mt-1 right-16" : "",
+              )}
+            >
               <AnimatedNumber value={item.price} animate={false} showCoins />
             </div>
           </div>
@@ -81,26 +99,17 @@ const SpinItem = ({
             id={itemImgDivId}
             alt={`${item.name} skin`}
             className={cn(
-              "absolute z-[5] w-[56px] md:w-[130px]",
-              "invert-(0.02) absolute z-10",
-              "drop-shadow-item-shadow",
+              "absolute z-[5] invert-(0.02) absolute z-10 drop-shadow-item-shadow",
+              isMobile ? "w-[56px]" : "w-[130px] ",
             )}
           />
-          {/* <div
-            className="absolute size-[50px] md:size-[125px] rounded-full opacity-80 brightness-100 group-hover:brightness-[1.1] group-hover:scale-110 transition duration-100 linear"
-            style={{
-              backgroundImage,
-              // backgroundSize: "cover",
-              // backgroundPosition: "center",
-            }}
-          /> */}
         </div>
 
         <style jsx>{`
           @keyframes wiggleY {
             0%,
             100% {
-              transform: translateY(0);
+              transform: translateY(0px);
             }
             50% {
               transform: translateY(-4px);
@@ -135,7 +144,7 @@ const SpinItem = ({
       </div>
 
       <div
-        className="mb-[50px] size-[80px] -scale-100 rounded-full md:mb-0 md:size-[125px] "
+        className="mb-[50px] size-[80px]  rounded-full md:mb-0 md:size-[125px] "
         style={{
           position: "absolute",
           backgroundImage: "url(/battles/glows/gold.webp)",
@@ -143,15 +152,6 @@ const SpinItem = ({
           backgroundSize: "cover",
         }}
       />
-
-      {/* <div
-        className="absolute size-[50px] md:size-[125px] rounded-full opacity-80 brightness-100 group-hover:brightness-[1.1] group-hover:scale-110 transition duration-100 linear"
-        style={{
-          backgroundImage,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      /> */}
     </div>
   );
 };

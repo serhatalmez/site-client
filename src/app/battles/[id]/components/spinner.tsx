@@ -407,6 +407,7 @@ export default function Spinner({
                 currentCase={currentCase}
                 seat={seat || 0}
                 currentRound={currentRound}
+                orientation={"vertical"}
               />
             </div>
           ))}

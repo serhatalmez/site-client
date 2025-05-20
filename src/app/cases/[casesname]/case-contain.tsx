@@ -1,5 +1,6 @@
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
 import type { CaseWithSkinsInterface } from "@/features/battles/types";
+import { getPriceColorKey } from "@/utils/price-to-color";
 
 interface CaseContainProps {
   caseData: CaseWithSkinsInterface;
@@ -12,11 +13,14 @@ const CaseContain = ({ caseData }: CaseContainProps) => {
         {caseData?.skins
           .slice()
           .sort((a, b) => b.price - a.price)
-          .map((item) => (
-            <div key={item.id} className="w-full min-w-0">
-              <ItemCard item={item} />
-            </div>
-          ))}
+          .map((item) => {
+            item.color = getPriceColorKey(item.price, caseData.price);
+            return (
+              <div key={item.id} className="w-full min-w-0">
+                <ItemCard item={item} />
+              </div>
+            );
+          })}
       </div>
     </div>
   );

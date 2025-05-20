@@ -117,7 +117,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                       disabled={isLocked}
                       className="flex-1"
                     >
-                      Open Case
+                      Claim
                     </Button>
 
                     <Button

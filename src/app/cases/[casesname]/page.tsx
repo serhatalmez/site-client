@@ -88,7 +88,15 @@ const CasePage = () => {
     });
 
     setIsSpinning(true);
-
+    setTimeout(() => {
+      if (window.triggerSpinnerAnimations) {
+        newDrops.forEach((_, index) => {
+          if (window.triggerSpinnerAnimations[index]) {
+            window.triggerSpinnerAnimations[index]();
+          }
+        });
+      }
+    }, 50);
     setTimeout(() => {
       setIsSpinning(false);
     }, 9000);
@@ -126,7 +134,15 @@ const CasePage = () => {
     setIsSpinning(true);
     setDrops(newDrops);
 
-    window.triggerSpinnerAnimation();
+    setTimeout(() => {
+      if (window.triggerSpinnerAnimations) {
+        newDrops.forEach((_, index) => {
+          if (window.triggerSpinnerAnimations[index]) {
+            window.triggerSpinnerAnimations[index]();
+          }
+        });
+      }
+    }, 50);
     setTimeout(() => {
       setIsSpinning(false);
     }, 11000);
@@ -136,92 +152,89 @@ const CasePage = () => {
     useShallow((serverInfo) => ({ serverInfo: serverInfo.serverInfo })),
   );
 
-  const isVert = caseAmount === 1 ? true : false;
+  const useHorizontalLayout = caseAmount === 1;
 
   const maxSpinnerCount = 4;
 
-  // useEffect(() => {
-  //   setSpinnerCount(caseAmount);
-  // }, [caseAmount]);
-
   if (!caseData || !serverInfo) return null;
   return (
-    <div className="h-min-[400px] z-0 flex w-full items-center justify-center">
-      <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
-        <CaseHeader />
-        <div className="flex size-full items-stretch gap-4">
-          <div className="flex h-full w-[300px] flex-col justify-between gap-4 bg-dark-2 ">
-            <div className="flex size-full items-center justify-center ">
-              <CaseDetail caseData={caseData} />
-            </div>
+    <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
+      <CaseHeader />
+      <div className="flex size-full flex-col items-stretch gap-4 md:flex-row">
+        <div className="relative z-30 order-1 flex h-[300px] w-full rounded border-dark-1 bg-dark-2 md:order-2 md:h-auto md:flex-1">
+          <CaseSpinnerArrows isVert={useHorizontalLayout} />
 
-            <div className="flex size-full flex-row items-center px-4">
-              {Array.from({ length: maxSpinnerCount }, (_, i) => i + 1).map(
-                (amount) => (
-                  <Button
-                    key={amount}
-                    size="sm"
-                    variant={caseAmount === amount ? "default" : "ghost"}
-                    className="w-full"
-                    onClick={() => setCaseAmount(amount)}
-                    disabled={isSpinning}
-                  >
-                    {amount}
-                  </Button>
-                ),
-              )}
-            </div>
-
-            <div className="flex size-full flex-col items-center px-4 pb-4">
-              <Button
-                variant="green"
-                className="w-full"
-                onClick={handleOpenCase}
-                disabled={isSpinning}
-                requiresAuth
-              >
-                <div className="flex items-center gap-2">
-                  <span>Open for</span>
-                  <div className="flex items-center gap-0.5">
-                    <Coin />
-                    <span>{commafy(caseAmount * (caseData?.price ?? 0))}</span>
-                  </div>
-                </div>
-              </Button>
-              <Button
-                variant={"secondary"}
-                className="w-full"
-                onClick={handleOpenDemoCase}
-                requiresAuth
-              >
-                Demo Spin
-              </Button>
-            </div>
-          </div>
-
-          <div className="relative z-30 flex h-[500px] w-full gap-2 rounded border-dark-1 bg-dark-2">
-            <CaseSpinnerArrows isVert={isVert} />
-
-            <div className={cn("flex w-full flex-row min-h-full")}>
-              {Array.from({ length: caseAmount }).map((_, index) => (
-                <CaseSpinner
-                  key={1}
-                  drops={drops}
-                  seat={1}
-                  currentRound={999999}
-                  currentCase={caseData}
-                  // orientation={isVert ? "horizontal" : "vertical"}
-                  serverInfo={serverInfo}
-                  publicSeed={""}
-                  orientation={isVert ? "horizontal" : "vertical"}
-                />
-              ))}
-            </div>
+          <div
+            key={`spinners-container-${caseAmount}`}
+            className={cn("flex w-full flex-row ")}
+          >
+            {Array.from({ length: caseAmount }).map((_, index) => (
+              <CaseSpinner
+                key={`spinner-${caseAmount}-${index}`}
+                drops={drops}
+                seat={1}
+                currentCase={caseData}
+                serverInfo={serverInfo}
+                publicSeed={""}
+                orientation={useHorizontalLayout ? "horizontal" : "vertical"}
+                spinnerIndex={index}
+              />
+            ))}
           </div>
         </div>
 
-        {caseData && <CaseContain caseData={caseData} />}
+        <div className="order-2 flex h-auto w-full flex-col justify-between gap-4 bg-dark-2 md:order-1 md:h-auto md:w-[300px]">
+          <div className="flex flex-1 items-center justify-center">
+            <CaseDetail caseData={caseData} />
+          </div>
+
+          <div className="flex flex-row items-center px-4">
+            {Array.from({ length: maxSpinnerCount }, (_, i) => i + 1).map(
+              (amount) => (
+                <Button
+                  key={amount}
+                  size="sm"
+                  variant={caseAmount === amount ? "default" : "ghost"}
+                  className="w-full"
+                  onClick={() => setCaseAmount(amount)}
+                  disabled={isSpinning}
+                >
+                  {amount}
+                </Button>
+              ),
+            )}
+          </div>
+
+          <div className="flex flex-col items-center px-4 pb-4">
+            <Button
+              variant="green"
+              className="w-full"
+              onClick={handleOpenCase}
+              disabled={isSpinning}
+              requiresAuth
+            >
+              <div className="flex items-center gap-2">
+                <span>Open for</span>
+                <div className="flex items-center gap-0.5">
+                  <Coin />
+                  <span>{commafy(caseAmount * (caseData?.price ?? 0))}</span>
+                </div>
+              </div>
+            </Button>
+            <Button
+              variant={"secondary"}
+              className="w-full"
+              onClick={handleOpenDemoCase}
+              disabled={isSpinning}
+              requiresAuth
+            >
+              Demo Spin
+            </Button>
+          </div>
+        </div>
       </div>
+
+      {caseData && <CaseContain caseData={caseData} />}
     </div>
   );
 };
