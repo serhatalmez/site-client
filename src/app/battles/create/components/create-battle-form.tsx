@@ -1,6 +1,5 @@
 "use client";
 
-import { twMerge } from "tailwind-merge";
 import { useShallow } from "zustand/react/shallow";
 
 import { Label } from "@/components/ui/label";
@@ -26,6 +25,7 @@ import TierLocked from "@/icons/tier_locked.svg";
 import Warning from "@/icons/warning.svg";
 
 import CreateBattleGamemodeItem from "./cb-gamemode-item";
+import CreateBattleFormItem from "./create-battle-form-item";
 
 export function CreateBattleForm() {
   const {
@@ -144,87 +144,41 @@ export function CreateBattleForm() {
         </div>
 
         <div className="grid h-fit w-full grid-cols-1 items-center gap-3 md:grid-cols-2 2xl:grid-cols-4">
-          <div
-            className={twMerge(
-              "flex w-full transition-colors duration-200 ease-out  h-full cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 p-6",
-              isPrivate && "bg-[#29181D] border-[#5D292B]",
-              !isPrivate && "hover:bg-[#202430] hover:border-[#202430]",
-            )}
-            onClick={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
-          >
-            <div className="flex items-center">
-              <TierLocked
-                className={twMerge(
-                  "size-6 transition-colors duration-200 ease-out ",
-                  isPrivate ? "text-[#FF7676]" : "text-[#707689]",
-                )}
-              />
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="font-bold text-white">Private Battle</div>
-              <div
-                className={twMerge(
-                  "text-sm text-[#707689] transition-colors duration-200 ease-out ",
-                  isPrivate ? "text-[#FF7676]" : "text-[#707689]",
-                )}
-              >
-                Only people with the battle will be able to join.
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={twMerge(
-              "flex w-full h-full relative cursor-pointer transition-colors duration-200 ease-out gap-6 rounded border border-dark-1 bg-dark-2 p-6",
-              isCrazy && "bg-[#232034] border-[#473C68]",
-              !isCrazy && "hover:bg-[#202430] hover:border-[#202430]",
-              selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
-            )}
-            onClick={() => {
+          <CreateBattleFormItem
+            title="Private Battle"
+            description="Only people with the battle will be able to join."
+            state={isPrivate}
+            hoverBg="bg-[#29181D]"
+            hoverBorder="border-[#5D292B]"
+            hoverText="text-[#FF7676]"
+            Icon={TierLocked}
+            setState={() => useBattlesStore.setState({ isPrivate: !isPrivate })}
+          />
+          <CreateBattleFormItem
+            title="Cursed Mode"
+            description="The player/team that get the least coins dropped will win the battle."
+            state={isCrazy}
+            hoverBg="bg-[#232034]"
+            hoverBorder="border-[#473C68]"
+            hoverText="text-[#9C7BFF]"
+            Icon={BattleCursed}
+            setState={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({
                   isCrazy: !isCrazy,
                 });
               }
             }}
-          >
-            {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
-                Cursed mode is not available in group battles.
-              </div>
-            )}
-            <div className="flex items-center">
-              <BattleCursed
-                className={twMerge(
-                  "size-6 transition-colors duration-200 ease-out",
-                  isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
-                )}
-              />
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="font-bold text-white">Cursed Mode</div>
-              <div
-                className={twMerge(
-                  "text-sm text-[#707689] transition-colors duration-200 ease-out",
-                  isCrazy ? "text-[#9C7BFF]" : "text-[#707689]",
-                )}
-              >
-                The player/team that get the least coins dropped will win the
-                battle.
-              </div>
-            </div>
-          </div>
-
-          <div
-            className={twMerge(
-              "transition-colors duration-200 ease-out flex w-full relative h-full cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 p-6",
-              selectedMode === EBattleMode.TERMINAL
-                ? "bg-[#292418] border-[#614A11]"
-                : "hover:bg-[#202430] hover:border-[#202430]",
-              selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
-            )}
-            onClick={() => {
-              // Simply toggle between TERMINAL and NORMAL modes
+          />
+          <CreateBattleFormItem
+            title="Terminal Mode"
+            description="Only the last the round matters. Who wins the last round wins the entire battle."
+            state={selectedMode === EBattleMode.TERMINAL}
+            hoverBg="bg-[#292418]"
+            hoverBorder="border-[#614A11]"
+            hoverText="text-[#E4A50C]"
+            Icon={Warning}
+            setState={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({
                   selectedMode:
@@ -234,47 +188,17 @@ export function CreateBattleForm() {
                 });
               }
             }}
-          >
-            {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
-                Terminal mode is not available in group battles.
-              </div>
-            )}
-            <div className={"flex items-center"}>
-              <Warning
-                className={twMerge(
-                  "size-6 transition-colors duration-200 ease-out",
-                  selectedMode === EBattleMode.TERMINAL
-                    ? "text-[#E4A50C]"
-                    : "text-[#707689]",
-                )}
-              />
-            </div>
-            <div className={"flex flex-col gap-3"}>
-              <div className="font-bold text-white">Terminal Mode</div>
-              <div
-                className={twMerge(
-                  "text-sm text-[#707689] transition-colors duration-200 ease-out",
-                  selectedMode === EBattleMode.TERMINAL
-                    ? "text-[#E4A50C]"
-                    : "text-[#707689]",
-                )}
-              >
-                Only the last the round matters. Who wins the last round wins
-                the entire battle.
-              </div>
-            </div>
-          </div>
+          />
 
-          <div
-            className={twMerge(
-              "flex w-full relative h-full cursor-pointer transition-colors duration-200 ease-out  gap-6 rounded border border-dark-1 bg-dark-2 p-6",
-              selectedMode === EBattleMode.JACKPOT
-                ? "bg-[#1E302B] border-[#21482C]"
-                : "hover:bg-[#202430] hover:border-[#202430]",
-              selectedMode === EBattleMode.GROUP && "cursor-not-allowed",
-            )}
-            onClick={() => {
+          <CreateBattleFormItem
+            title="Jackpot Mode"
+            description="Compete for the jackpot prize pool."
+            state={selectedMode === EBattleMode.JACKPOT}
+            hoverBg="bg-[#1E302B]"
+            hoverBorder="border-[#21482C]"
+            hoverText="text-[#58F67B]"
+            Icon={Clover}
+            setState={() => {
               if (selectedMode !== EBattleMode.GROUP) {
                 useBattlesStore.setState({
                   selectedMode:
@@ -284,36 +208,7 @@ export function CreateBattleForm() {
                 });
               }
             }}
-          >
-            {selectedMode === EBattleMode.GROUP && (
-              <div className="absolute left-0 top-0 flex size-full items-center justify-center bg-dark-2/90 p-6 text-center text-sm font-medium text-light-2 backdrop-blur-sm">
-                Jackpot mode is not available in group battles.
-              </div>
-            )}
-            <div className={"flex items-center"}>
-              <Clover
-                className={twMerge(
-                  "size-6 transition-colors duration-200 ease-out ",
-                  selectedMode === EBattleMode.JACKPOT
-                    ? "text-[#58F67B]"
-                    : "text-[#707689]",
-                )}
-              />
-            </div>
-            <div className={"flex flex-col gap-3"}>
-              <div className="font-bold text-white">Jackpot Mode</div>
-              <div
-                className={twMerge(
-                  "text-sm text-[#707689] transition-colors duration-200 ease-out ",
-                  selectedMode === EBattleMode.JACKPOT
-                    ? "text-[#58F67B]"
-                    : "text-[#707689]",
-                )}
-              >
-                Compete for the jackpot prize pool.
-              </div>
-            </div>
-          </div>
+          />
         </div>
       </div>
     </div>
