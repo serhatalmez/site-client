@@ -30,6 +30,8 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
 
   const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
 
+  const changeUsernameModal = useModal(EModalType.CHANGE_USERNAME);
+
   useEffect(() => {
     if (me) {
       setTradeLink(me.tradeUrl);
@@ -162,6 +164,23 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
             />
           </div>
         </div>
+
+        <div className="flex h-8 w-full items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-white/50">Change Username</span>
+          </div>
+          <div className="flex w-1/4 justify-end">
+            <Button
+              variant="secondary"
+              size="lg"
+              className="w-2/4"
+              onClick={changeUsernameModal.openModal}
+            >
+              Change
+            </Button>
+          </div>
+        </div>
+
         <div className="flex h-8 w-full items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="text-white/50">

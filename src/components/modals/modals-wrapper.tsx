@@ -23,6 +23,7 @@ import { VerifyTwoFactor } from "@/components/modals/verify-two-factor";
 import { XPBreakdown } from "@/components/modals/xp-breakdown";
 
 import { Cashier } from "./cashier";
+import ChangeUsernameModal from "./change-username-modal";
 
 export default function ModalsWrapper() {
   const [mounted, setMounted] = useState(false);
@@ -36,6 +37,7 @@ export default function ModalsWrapper() {
 
   return createPortal(
     <>
+      <ChangeUsernameModal />
       <XPBreakdown />
       <SelfBan />
       <KYC />

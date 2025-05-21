@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
@@ -14,24 +13,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
-
-const OtherEntriesWrapper = ({
-  loading,
-  children,
-}: {
-  loading: boolean;
-  children: React.ReactNode;
-}) => {
-  if (!loading) return children;
-
-  return (
-    <div className="relative">
-      {children}
-      <div className="absolute inset-0 bg-dark-2/5 backdrop-blur-[1px]" />
-      <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
-    </div>
-  );
-};
 
 const LeaderboardEntryComponent = ({
   entry,
@@ -68,7 +49,6 @@ const LeaderboardEntryComponent = ({
   const { isMobile } = useDeviceSize();
 
   return (
-    // <OtherEntriesWrapper loading={loading}>
     <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-dark-1 px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
       <div className="text-left text-sm text-light-5 lg:w-6">
         {formatedRank()}
@@ -120,7 +100,6 @@ const LeaderboardEntryComponent = ({
         </div>
       </div>
     </div>
-    // </OtherEntriesWrapper>
   );
 };
 
@@ -165,20 +144,13 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
   return (
     <>
       {filledEntries.map((entry, index) => (
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
-          key={index}
-        >
-          <LeaderboardEntryComponent
-            key={entry.userId}
-            entry={entry}
-            rank={index + 1}
-            isRaffle={false}
-            prize={getPrizeForPosition(leaderboard?.prize ?? 3000, index)}
-          />
-        </motion.div>
+        <LeaderboardEntryComponent
+          key={entry.userId}
+          entry={entry}
+          rank={index + 1}
+          isRaffle={false}
+          prize={getPrizeForPosition(leaderboard?.prize ?? 3000, index)}
+        />
       ))}
     </>
   );
@@ -220,23 +192,16 @@ const OtherEntriesNormal = () => {
   return (
     <>
       {filledEntries.map((entry, index) => (
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
-          key={index}
-        >
-          <LeaderboardEntryComponent
-            key={entry.userId}
-            entry={entry}
-            rank={index + (showingTopThree ? 0 : 3) + 1}
-            isRaffle={false}
-            prize={getPrizeForPosition(
-              leaderboard?.prize ?? 3000,
-              index + (showingTopThree ? 0 : 3),
-            )}
-          />
-        </motion.div>
+        <LeaderboardEntryComponent
+          key={entry.userId}
+          entry={entry}
+          rank={index + (showingTopThree ? 0 : 3) + 1}
+          isRaffle={false}
+          prize={getPrizeForPosition(
+            leaderboard?.prize ?? 3000,
+            index + (showingTopThree ? 0 : 3),
+          )}
+        />
       ))}
     </>
   );

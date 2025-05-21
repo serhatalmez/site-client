@@ -172,7 +172,6 @@ export default function Spinner({
         playGoldSpinner(
           `csg-special-spinner-item-${currentRound}-${seat}-${40}-gold`,
         );
-        console.log("golden", isGoldenSpinRound, "for", seat);
 
         setTimeout(() => {
           const items = generatedGoldenItems({

@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -203,24 +202,19 @@ export function AppChat() {
               ref={chatContainerRef}
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
-              {messages.map((message, i) => {
-                return (
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3 }}
+              {messages.map((message, i) => (
+                <div
+                  key={i}
+                  className="flex w-full translate-x-0 opacity-100 transition-all duration-300 ease-in-out"
+                >
+                  <ChatMessage
                     key={i}
-                    className="flex w-full"
-                  >
-                    <ChatMessage
-                      key={i}
-                      message={message}
-                      currentUserId={me?.id ?? ""}
-                      onMention={() => {}}
-                    />
-                  </motion.div>
-                );
-              })}
+                    message={message}
+                    currentUserId={me?.id ?? ""}
+                    onMention={() => {}}
+                  />
+                </div>
+              ))}
             </div>
             <div className="bottom-2 flex w-full items-center">
               <ChatInput />
