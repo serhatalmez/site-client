@@ -82,17 +82,13 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   if (isUserEmpty) {
     return (
       <div className="flex size-full items-center rounded-md bg-dark-1 px-0 pb-0 pt-2 md:p-2 ">
-        <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md grayscale md:h-8 md:flex-row">
-          <Image
-            src={`https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`}
-            alt="Avatar"
-            className={cn("h-8 w-8 rounded border-[1px] border-light-4  ")}
-            width={32}
-            height={32}
-          />
+        <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md md:h-8 md:flex-row">
+          <div className="flex size-8 items-center justify-center rounded border border-light-5 bg-dark-4 px-3 py-2.5 shadow-[inset_0px_0.8px_4px_rgba(0,0,0,0.15)]">
+            <span className="text-xs font-semibold text-light-5">?</span>
+          </div>
           <div
             className={cn(
-              "justify-center md:justify-start flex text-foreground overflow-hidden text-ellipsis font-small text-sm md:font-medium md:text-md w-full text-center",
+              "justify-center md:justify-start flex text-light-3 overflow-hidden text-ellipsis text-sm md:font-medium md:text-md w-full text-center",
             )}
           >
             Waiting for player...

@@ -77,10 +77,10 @@ function Countdown({
         {count}
       </div>
 
-      <div className="font-md relative  flex w-full flex-row items-center justify-center gap-2 text-xs">
-        <Eos className="size-[18px]" /> Waiting for EOS Block
+      <div className="relative flex w-full flex-row items-center justify-center gap-2 text-xs font-medium">
+        <Eos className="size-[18px] text-light-3" /> Waiting for EOS Block
       </div>
-      <div className="font-md relative  flex w-full flex-col items-center text-xs text-white">
+      <div className="relative flex w-full flex-col items-center text-xs font-bold text-white">
         {"#" + eosBlockId}
       </div>
     </div>

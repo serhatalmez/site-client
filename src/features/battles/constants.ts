@@ -141,6 +141,15 @@ const BattleTeamColors: {
   3: "border-red-2 shadow-red-3",
 };
 
+const BattleTieShadows: {
+  [key: number]: string;
+} = {
+  0: "shadow-[0px_5px_0px_#488B1F]",
+  1: "shadow-[0px_5px_0px_#A85E22]",
+  2: "shadow-[0px_5px_0px_#614AA9]",
+  3: "shadow-[0px_5px_0px_#A94A4B]",
+};
+
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
   LATEST: {
     name: "Latest",
@@ -241,6 +250,7 @@ export {
   BattleSlots,
   BattleStates,
   BattleTeamColors,
+  BattleTieShadows,
   EBattleMode,
   EBattlePlayerMode,
   SORT_OPTIONS,

@@ -84,7 +84,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       <div className="relative flex size-full items-center justify-center">
         {user.username ? (
           <div className="flex flex-col items-center gap-3 md:gap-6">
-            <div className="flex size-12 items-center justify-center  overflow-hidden rounded-lg border border-green-1 shadow-green-glow">
+            <div className="flex size-12 items-center justify-center overflow-hidden rounded-lg border border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)]">
               <Image
                 src={
                   user.avatar
