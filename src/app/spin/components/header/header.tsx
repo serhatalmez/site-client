@@ -16,19 +16,41 @@ const HistorySection = memo(
       : [...history].reverse();
 
     return (
-      <div className="flex w-full items-center justify-center gap-4">
-        <div className="text-sm font-semibold text-light-3">Previous Rolls</div>
-        <div className="flex items-center justify-center gap-1">
-          {shownHistory.map((entry, index) => (
-            <HeaderHistoryTile
-              key={`entry-${index}`}
-              entry={entry}
-              index={index}
-              active={index === shownHistory.length - 1}
-            />
-          ))}
+      <>
+        <div className="flex w-full items-center justify-center gap-4">
+          <div className="text-sm font-semibold text-light-3">
+            Previous Rolls
+          </div>
+          <div className="flex items-center justify-center gap-1">
+            {shownHistory.map((entry, index) => (
+              <div
+                key={`entry-${index}`}
+                className="animate-fadeInScaleSlide flex size-8 items-center justify-center opacity-0"
+                style={{ animationDelay: `${index * 0.05}s` }}
+              >
+                <HeaderHistoryTile entry={entry} />
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+
+        <style jsx>{`
+          @keyframes fadeInScaleSlide {
+            0% {
+              opacity: 0;
+              transform: scale(0.9) translateX(20px);
+            }
+            100% {
+              opacity: 1;
+              transform: scale(1) translateX(0);
+            }
+          }
+
+          .animate-fadeInScaleSlide {
+            animation: fadeInScaleSlide 0.2s ease-out forwards;
+          }
+        `}</style>
+      </>
     );
   },
 );
