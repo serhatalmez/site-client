@@ -297,7 +297,7 @@ export default function Spinner({
             soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
 
             if (spinnerRef.current) {
-              spinnerRef.current.style.transition = `transform 0.5s linear`;
+              spinnerRef.current.style.transition = `transform 0.2s linear`;
 
               if (orientation === "horizontal") {
                 spinnerRef.current.style.transform = `translate3d(-${transform}px, 0, 0)`;

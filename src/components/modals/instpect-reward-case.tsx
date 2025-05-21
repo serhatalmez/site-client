@@ -160,50 +160,49 @@ const InspectRewardCard = () => {
   };
 
   const handleRedeem = async () => {
-    if (isRedeeming) return;
+    if (isRedeeming || timeRemaining > 0 || !data) return;
 
     setIsRedeeming(true);
 
-    try {
-      const response = data.rank
-        ? await redeemRankCaseForUser(data.response.data.caseInfo?.id)
-        : await redeemRakeCaseForUser(data.response.data.poolType);
+    let response;
 
-      if (response?.success && response?.data) {
-        if (response.data.items && response.data.items.length > 0) {
-          const winningItem = response.data.items[0];
-          const formattedWinningItem = {
-            id: winningItem.id,
-            name: winningItem.name,
-            price: winningItem.price,
-            odds: winningItem.odds,
-            imageUrl: winningItem.imageUrl,
-            ticketStart: winningItem.ticketStart,
-            ticketEnd: winningItem.ticketEnd,
-            color:
-              getPriceColorKey(
-                winningItem.price,
-                data.response.data.caseInfo.price,
-              ) || "LIGHT_GRAY",
-          };
-          setDrops([formattedWinningItem]);
-          setTimeout(() => {
-            if (
-              window.triggerSpinnerAnimations &&
-              window.triggerSpinnerAnimations[0]
-            ) {
-              window.triggerSpinnerAnimations[0]();
-            }
-          }, 50); // Increased timeout for good measure
-        } else {
-          setIsRedeeming(false);
-        }
-      } else {
-        setIsRedeeming(false);
+    if (data.rank) {
+      response = await redeemRankCaseForUser(data.response.data.caseInfo?.id);
+
+      if (response?.success && response?.data?.items?.[0]) {
+        const winningItem = response.data.items[0];
+        const formattedWinningItem = {
+          ...winningItem,
+          color:
+            getPriceColorKey(
+              winningItem.price,
+              data.response.data.caseInfo.price,
+            ) || "LIGHT_GRAY",
+        };
+        setDrops([formattedWinningItem]);
       }
-    } catch (error) {
-      setIsRedeeming(false);
+    } else {
+      response = await redeemRakeCaseForUser(data.response.data.poolType);
+
+      if (response?.success && response?.data?.openedRakeCase?.skin) {
+        const winningItem = response.data.openedRakeCase.skin;
+        const formattedWinningItem = {
+          ...winningItem,
+          color:
+            getPriceColorKey(
+              winningItem.price,
+              data.response.data.rakeCase?.price || 0,
+            ) || "LIGHT_GRAY",
+        };
+        setDrops([formattedWinningItem]);
+      }
     }
+
+    setTimeout(() => {
+      if (window.triggerSpinnerAnimations?.[0]) {
+        window.triggerSpinnerAnimations[0]();
+      }
+    }, 50);
   };
 
   const getCaseTitle = () => {
