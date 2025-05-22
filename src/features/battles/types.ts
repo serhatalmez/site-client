@@ -43,6 +43,8 @@ interface CaseSkinInterface {
   ticketStart: number;
   ticketEnd: number;
   color: string;
+  caseName?: string;
+  caseUrl?: string;
 }
 
 interface CaseInterface {
