@@ -57,7 +57,7 @@ const VolumeSlider = ({
         {volumeSliderOpen && (
           <div
             className={cn(
-              "absolute top-12 z-20 flex !w-48 items-center gap-3 p-3 bg-dark-1 rounded shadow-gray",
+              "absolute top-12 z-[999999] flex !w-48 items-center gap-3 p-3 bg-dark-1 rounded shadow-gray",
               sliderClassName,
               left ? "right-0" : "left-0",
             )}

@@ -17,7 +17,6 @@ import type { IServerInfo } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
 
-// Constants moved to top level
 const CONSTANTS = {
   ACTIVE_ITEMS: 10,
   GAP: 24,
@@ -30,7 +29,6 @@ const CONSTANTS = {
   MOBILE_INITIAL_HORIZONTAL_POSITION: 900,
 } as const;
 
-// Separate types into their own interfaces
 interface SpinnerProps {
   drops: CaseSkinInterface[];
   seat?: number;
@@ -40,9 +38,9 @@ interface SpinnerProps {
   serverInfo: IServerInfo;
   orientation: string;
   spinnerIndex: number;
+  goldToggle?: boolean;
 }
 
-// Separate utility functions
 const generateSeed = (
   battleId: string,
   crateId: string,
@@ -57,13 +55,22 @@ export default function Spinner({
   serverInfo,
   orientation,
   spinnerIndex,
+  goldToggle = false,
 }: SpinnerProps) {
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
   const { isMobile } = useDeviceSize();
   const timeoutIdsRef = useRef<NodeJS.Timeout[]>([]);
   const [isGoldenSpinRound, setIsGoldenSpinRound] = useState(false);
+  const [isInGoldenPhase, setIsInGoldenPhase] = useState(false);
   const [generatedItems, setGeneratedItems] = useState<CaseSkinInterface[]>([]);
+  const currentItemsRef = useRef<CaseSkinInterface[]>([]);
+  const capturedValuesRef = useRef<{
+    goldToggle: boolean;
+    winningItem: CaseSkinInterface | undefined;
+    currentCase: CaseWithSkinsInterface | null;
+    isInGoldenPhase: boolean;
+  } | null>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spinTimeRef = useRef<number | null>(null);
 
@@ -91,7 +98,8 @@ export default function Spinner({
       seat || 0,
     );
 
-    const isGoldenSpinEnabled = false;
+    // Enable golden spin dummy item at position 40 if this will be a golden spin
+    const isGoldenSpinEnabled = goldToggle && isGoldenSpinRound;
 
     return generateItems({
       seed,
@@ -107,12 +115,14 @@ export default function Spinner({
     battle,
     seat,
     winningItem,
+    includeDummy = false,
   }: {
     spinnerIndex: number;
     currentCase: CaseWithSkinsInterface;
     battle: CaseBattleInterface;
     seat: number;
     winningItem: CaseSkinInterface;
+    includeDummy?: boolean;
   }) {
     if (!currentCase) return [];
 
@@ -123,52 +133,27 @@ export default function Spinner({
       seat || 0,
     );
 
+    // For re-spin only real golden items
     return generateGoldenItems({ seed, winningItem, currentCase });
   }
 
   useEffect(() => {
+    // This effect should NOT trigger the gold animation
+    // It only sets up the flag for whether this COULD be a golden spin
     if (!currentCase) return;
 
     const winningItem = drops[spinnerIndex];
-    const isGold = winningItem && winningItem.price >= currentCase.price * 3;
+    const isGold =
+      winningItem && winningItem.price >= currentCase.price * 3 && goldToggle;
 
     setIsGoldenSpinRound(isGold);
-  }, [currentCase, drops, spinnerIndex]);
 
-  useEffect(() => {
-    if (
-      !serverInfo ||
-      !currentCase ||
-      seat === undefined ||
-      spinTimeRef.current === null
-    )
-      return;
-    const winningItem = drops[spinnerIndex];
-    if (isGoldenSpinRound) {
-      setTimeout(() => {
-        soundManager.play(SOUND_KEYS.GOLD_SPIN);
+    // Reset golden phase flag when new drops come in (freshy openy openy)
+    setIsInGoldenPhase(false);
 
-        playGoldSpinner(
-          `csg-special-spinner-item-${spinnerIndex}-${seat}-${40}-gold`,
-        );
-
-        setTimeout(() => {
-          const items = generatedGoldenItems({
-            spinnerIndex,
-            currentCase,
-            battle: {} as CaseBattleInterface,
-            seat,
-            winningItem,
-          });
-          spinTimeRef.current = isFastSpinBattleRef.current
-            ? serverInfo.spinnerTimings.FAST_GOLDEN_SPIN
-            : serverInfo.spinnerTimings.GOLDEN_SPIN;
-
-          setGeneratedItems(items);
-        }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
-      }, spinTimeRef.current + serverInfo.spinnerTimings.CENTER_DELAY);
-    }
-  }, [isGoldenSpinRound, drops, spinnerIndex]);
+    // Clear captured values for fresh start
+    capturedValuesRef.current = null;
+  }, [currentCase, drops, goldToggle]);
 
   useEffect(() => {
     if (!currentCase || seat === undefined) return;
@@ -182,12 +167,33 @@ export default function Spinner({
       winningItem,
     });
 
+    // Set the correct spin time from serverInfo
     spinTimeRef.current = isFastSpinBattleRef.current
       ? serverInfo.spinnerTimings.FAST_SPIN
       : serverInfo.spinnerTimings.NORMAL_SPIN;
 
     setGeneratedItems(items);
-  }, [drops, spinnerIndex]);
+    currentItemsRef.current = items;
+
+    // If this is a golden spin and we just generated golden items with dummies
+    if (isGoldenSpinRound && goldToggle && items[40]?.id === -1) {
+      capturedValuesRef.current = {
+        goldToggle,
+        winningItem: drops[spinnerIndex],
+        currentCase,
+        isInGoldenPhase: false, // Always false for a fresh golden spin start
+      };
+
+      setTimeout(() => {
+        if (
+          window.triggerSpinnerAnimations &&
+          window.triggerSpinnerAnimations[spinnerIndex]
+        ) {
+          window.triggerSpinnerAnimations[spinnerIndex]();
+        }
+      }, 50);
+    }
+  }, [drops, spinnerIndex, goldToggle, isGoldenSpinRound]);
 
   const ITEM_HEIGHT = isMobile ? 56 : 150;
   const ITEM_GAP = 12;
@@ -207,6 +213,27 @@ export default function Spinner({
   }, [spinnerIndex]);
 
   const triggerSpinnerAnimation = () => {
+    // Check if this is a golden spin that should wait
+    const currentItems = currentItemsRef.current;
+    const itemAt40 = currentItems[40];
+    const isCurrentlyGoldDummy = itemAt40 && itemAt40.id === -1;
+
+    // THIS SHIT NEEDS TO BE HERE OTHER WISE BOOM
+    const usePreCapturedValues =
+      capturedValuesRef.current && isCurrentlyGoldDummy;
+    const capturedGoldToggle = usePreCapturedValues
+      ? capturedValuesRef.current!.goldToggle
+      : goldToggle;
+    const capturedWinningItem = usePreCapturedValues
+      ? capturedValuesRef.current!.winningItem
+      : drops[spinnerIndex];
+    const capturedCurrentCase = usePreCapturedValues
+      ? capturedValuesRef.current!.currentCase
+      : currentCase;
+    const capturedIsInGoldenPhase = usePreCapturedValues
+      ? capturedValuesRef.current!.isInGoldenPhase
+      : isInGoldenPhase;
+
     const activeTileInfo = document.getElementById(
       `spinner-item-${spinnerIndex}-${seat}-${40}-info`,
     );
@@ -292,38 +319,93 @@ export default function Spinner({
         }
 
         const correctingTimeoutId = setTimeout(() => {
-          const highlightTimeoutId = setTimeout(() => {
-            soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
+          const highlightTimeoutId = setTimeout(
+            () => {
+              soundManager.play(SOUND_KEYS.BATTLE_BAG_DROP);
 
-            if (spinnerRef.current) {
-              spinnerRef.current.style.transition = `transform 0.2s linear`;
+              if (spinnerRef.current) {
+                spinnerRef.current.style.transition = `transform 100ms linear`;
 
-              if (orientation === "horizontal") {
-                spinnerRef.current.style.transform = `translate3d(-${transform}px, 0, 0)`;
-              } else {
-                spinnerRef.current.style.transform = `translate3d(0, -${transform}px, 0)`;
-              }
-
-              if (activeTileInfo && activeTileImg) {
-                activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
-                activeTileInfo.style.opacity = "1";
-                activeTileInfo.style.marginTop = "100px";
                 if (orientation === "horizontal") {
-                  activeTileInfo.style.marginLeft = "135px";
-                  activeTileImg.style.marginLeft = "-25px";
+                  spinnerRef.current.style.transform = `translate3d(-${transform}px, 0, 0)`;
                 } else {
-                  activeTileInfo.style.marginTop = "135px";
-                  activeTileImg.style.marginTop = "-25px";
+                  spinnerRef.current.style.transform = `translate3d(0, -${transform}px, 0)`;
                 }
 
-                activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
-                activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
-                activeTileImg.style.filter = "brightness(1.2)";
-              }
-            }
+                if (activeTileInfo && activeTileImg) {
+                  activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
+                  activeTileInfo.style.opacity = "1";
+                  activeTileInfo.style.marginTop = "100px";
+                  if (orientation === "horizontal") {
+                    activeTileInfo.style.marginLeft = "135px";
+                    activeTileImg.style.marginLeft = "-25px";
+                  } else {
+                    activeTileInfo.style.marginTop = "135px";
+                    activeTileImg.style.marginTop = "-25px";
+                  }
 
-            timeoutIdsRef.current.push(timeoutId);
-          }, 250);
+                  activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
+                  activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
+                  activeTileImg.style.filter = "brightness(1.2)";
+                }
+              }
+
+              setTimeout(() => {
+                const currentItems = currentItemsRef.current;
+                const itemAt40 = currentItems[40];
+                const isGoldDummy = itemAt40 && itemAt40.id === -1;
+
+                if (
+                  isGoldDummy &&
+                  capturedGoldToggle &&
+                  capturedCurrentCase &&
+                  !capturedIsInGoldenPhase &&
+                  capturedWinningItem
+                ) {
+                  // BRO  WAS SPINNING INFINITE BECAUSE SHIT AH
+                  setIsInGoldenPhase(true);
+
+                  setTimeout(() => {
+                    soundManager.play(SOUND_KEYS.GOLD_SPIN);
+
+                    playGoldSpinner(
+                      `csg-special-spinner-item-${spinnerIndex}-${seat}-${40}-gold`,
+                    );
+
+                    setTimeout(() => {
+                      // NO GOLD DUMMIES
+                      const items = generatedGoldenItems({
+                        spinnerIndex,
+                        currentCase: capturedCurrentCase,
+                        battle: {} as CaseBattleInterface,
+                        seat: seat || 0,
+                        winningItem: capturedWinningItem,
+                      });
+
+                      spinTimeRef.current = isFastSpinBattleRef.current
+                        ? serverInfo.spinnerTimings.FAST_GOLDEN_SPIN
+                        : serverInfo.spinnerTimings.GOLDEN_SPIN;
+
+                      setGeneratedItems(items);
+                      currentItemsRef.current = items;
+
+                      setTimeout(() => {
+                        if (
+                          window.triggerSpinnerAnimations &&
+                          window.triggerSpinnerAnimations[spinnerIndex]
+                        ) {
+                          window.triggerSpinnerAnimations[spinnerIndex]();
+                        }
+                      }, 50);
+                    }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
+                  }, serverInfo.spinnerTimings.CENTER_DELAY);
+                }
+              }, 50);
+
+              timeoutIdsRef.current.push(timeoutId);
+            },
+            250, // magic number i got from laith lmao
+          );
 
           timeoutIdsRef.current.push(highlightTimeoutId);
         }, spinTimeRef.current);
