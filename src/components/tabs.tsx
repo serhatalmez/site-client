@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -106,26 +105,7 @@ const Tabs = ({
 
       {showContent && (
         <div className="relative w-full overflow-hidden">
-          {tabs.map(
-            (tab, index) =>
-              index === selectedIndex && (
-                <motion.div
-                  key={"tab.name" + index + selectedIndex}
-                  custom={direction}
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{
-                    opacity: { duration: 0.1 },
-                  }}
-                  className="w-full"
-                  style={{ position: "relative" }}
-                >
-                  {tab.content}
-                </motion.div>
-              ),
-          )}
+          <div className="w-full">{tabs[selectedIndex]?.content}</div>
         </div>
       )}
     </div>

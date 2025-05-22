@@ -2,9 +2,11 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
+import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
+import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import {
@@ -14,14 +16,16 @@ import {
 } from "@/features/battles/domain";
 import type { CaseSkinInterface } from "@/features/battles/types";
 import { GameType } from "@/features/site/types";
+import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
+import { commafy } from "@/utils/commafy";
 import { trackBet } from "@/utils/google";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 import CaseContain from "./case-contain";
 import CaseDetail from "./case-detail";
 import CaseHeader from "./case-header";
-import CaseSpinnerWrapper from "./case-spinner";
+import CaseSpinnerArrows from "./components/arrows";
 
 const CasePage = () => {
   const [caseAmount, setCaseAmount] = useState(1);
@@ -84,7 +88,15 @@ const CasePage = () => {
     });
 
     setIsSpinning(true);
-
+    setTimeout(() => {
+      if (window.triggerSpinnerAnimations) {
+        newDrops.forEach((_, index) => {
+          if (window.triggerSpinnerAnimations[index]) {
+            window.triggerSpinnerAnimations[index]();
+          }
+        });
+      }
+    }, 50);
     setTimeout(() => {
       setIsSpinning(false);
     }, 9000);
@@ -123,90 +135,107 @@ const CasePage = () => {
     setDrops(newDrops);
 
     setTimeout(() => {
+      if (window.triggerSpinnerAnimations) {
+        newDrops.forEach((_, index) => {
+          if (window.triggerSpinnerAnimations[index]) {
+            window.triggerSpinnerAnimations[index]();
+          }
+        });
+      }
+    }, 50);
+    setTimeout(() => {
       setIsSpinning(false);
     }, 11000);
   };
 
-  const Spinners = useMemo(() => {
-    return (
-      <CaseSpinnerWrapper
-        drops={drops}
-        caseData={caseData || undefined}
-        amount={caseAmount}
-      />
-    );
-  }, [caseAmount, caseData, drops]);
+  const { serverInfo } = useAppStore(
+    useShallow((serverInfo) => ({ serverInfo: serverInfo.serverInfo })),
+  );
 
+  const useHorizontalLayout = caseAmount === 1;
+
+  const maxSpinnerCount = 4;
+
+  if (!caseData || !serverInfo) return null;
   return (
-    <>
-      <div className="z-0 flex size-full items-center justify-center">
-        <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
-          <CaseHeader />
-          <div className="flex size-full items-center gap-4">
-            <div className="flex size-full flex-col-reverse justify-between gap-4 md:flex-row">
-              {caseData && (
-                <CaseDetail
-                  caseData={caseData}
-                  isSpinning={isSpinning}
-                  caseAmount={caseAmount}
-                  setCaseAmount={(amount) => {
-                    setDrops([]);
-                    setCaseAmount(amount);
-                  }}
-                  handleOpenCase={handleOpenCase}
-                  handleOpenDemoCase={handleOpenDemoCase}
-                />
-              )}
-              <div className="relative z-10 flex w-full gap-2 rounded border-dark-1 bg-dark-2">
-                {caseAmount > 1 ? (
-                  <div
-                    className={cn(
-                      "absolute flex items-center justify-between overflow-visible size-full md:px-4",
-                    )}
-                  >
-                    <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg max-md:-ml-3.5"
-                      style={{
-                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                        transform: "rotate(90deg)",
-                      }}
-                    ></div>
-                    <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg max-md:-mr-3.5"
-                      style={{
-                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                        transform: "rotate(270deg)",
-                      }}
-                    ></div>
-                  </div>
-                ) : (
-                  <div className="absolute flex size-full flex-col items-center justify-between overflow-visible py-4">
-                    <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
-                      style={{
-                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                        transform: "rotate(180deg)",
-                      }}
-                    ></div>
-                    <div
-                      className="size-4 rounded-md bg-white drop-shadow-lg"
-                      style={{
-                        clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
-                        transform: "rotate(0deg)",
-                      }}
-                    ></div>
-                  </div>
-                )}
+    <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
+      <CaseHeader />
+      <div className="flex size-full flex-col items-stretch gap-4 md:flex-row">
+        <div className="relative z-30 order-1 flex h-[300px] w-full rounded border-dark-1 bg-dark-2 md:order-2 md:h-auto md:flex-1">
+          <CaseSpinnerArrows isVert={useHorizontalLayout} />
 
-                {Spinners}
-              </div>
-            </div>
+          <div
+            key={`spinners-container-${caseAmount}`}
+            className={cn("flex w-full flex-row ")}
+          >
+            {Array.from({ length: caseAmount }).map((_, index) => (
+              <CaseSpinner
+                key={`spinner-${caseAmount}-${index}`}
+                drops={drops}
+                seat={1}
+                currentCase={caseData}
+                serverInfo={serverInfo}
+                publicSeed={""}
+                orientation={useHorizontalLayout ? "horizontal" : "vertical"}
+                spinnerIndex={index}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="order-2 flex h-auto w-full flex-col justify-between gap-4 bg-dark-2 md:order-1 md:h-auto md:w-[300px]">
+          <div className="flex flex-1 items-center justify-center">
+            <CaseDetail caseData={caseData} />
           </div>
 
-          {caseData && <CaseContain caseData={caseData} />}
+          <div className="flex flex-row items-center px-4">
+            {Array.from({ length: maxSpinnerCount }, (_, i) => i + 1).map(
+              (amount) => (
+                <Button
+                  key={amount}
+                  size="sm"
+                  variant={caseAmount === amount ? "default" : "ghost"}
+                  className="w-full"
+                  onClick={() => setCaseAmount(amount)}
+                  disabled={isSpinning}
+                >
+                  {amount}
+                </Button>
+              ),
+            )}
+          </div>
+
+          <div className="flex flex-col items-center px-4 pb-4">
+            <Button
+              variant="green"
+              className="w-full"
+              onClick={handleOpenCase}
+              disabled={isSpinning}
+              requiresAuth
+            >
+              <div className="flex items-center gap-2">
+                <span>Open for</span>
+                <div className="flex items-center gap-0.5">
+                  <Coin />
+                  <span>{commafy(caseAmount * (caseData?.price ?? 0))}</span>
+                </div>
+              </div>
+            </Button>
+            <Button
+              variant={"secondary"}
+              className="w-full"
+              onClick={handleOpenDemoCase}
+              disabled={isSpinning}
+              requiresAuth
+            >
+              Demo Spin
+            </Button>
+          </div>
         </div>
       </div>
-    </>
+
+      {caseData && <CaseContain caseData={caseData} />}
+    </div>
   );
 };
 

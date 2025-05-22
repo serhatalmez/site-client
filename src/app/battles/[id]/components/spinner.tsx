@@ -170,9 +170,8 @@ export default function Spinner({
         soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
         playGoldSpinner(
-          `csg-special-spinner-item-${currentRound}-${seat}-${40}`,
+          `csg-special-spinner-item-${currentRound}-${seat}-${40}-gold`,
         );
-        console.log("golden", isGoldenSpinRound, "for", seat);
 
         setTimeout(() => {
           const items = generatedGoldenItems({
@@ -300,6 +299,7 @@ export default function Spinner({
         timeoutIdsRef.current.push(correctingTimeoutId);
       }
     }, 50);
+    timeoutIdsRef.current.push(timeoutId);
 
     return () => {
       timeoutIdsRef.current.forEach((id) => {
@@ -406,6 +406,7 @@ export default function Spinner({
                 currentCase={currentCase}
                 seat={seat || 0}
                 currentRound={currentRound}
+                orientation={"vertical"}
               />
             </div>
           ))}

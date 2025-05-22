@@ -5,18 +5,15 @@ import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import ItemCard from "@/app/battles/[id]/components/item-cards/item-card";
+import CaseSpinner from "@/app/cases/[casesname]/components/case-spinner";
 import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
 } from "@/app/rewards/api/rewards-api";
-import { CaseSpinner } from "@/components/case-spinner";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
-import type {
-  CaseSkinInterface,
-  CaseWithSkinsInterface,
-} from "@/features/battles/types";
+import type { CaseSkinInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPriceColorKey } from "@/utils/price-to-color";
@@ -112,11 +109,11 @@ const InspectRewardCard = () => {
     if (!data) return [];
 
     const responseData = data?.response?.data;
-
     if (responseData?.items) {
       responseData.items.forEach((item: CaseSkinInterface) => {
         item.color =
-          getPriceColorKey(item.price, responseData.items) || "LIGHT_GRAY";
+          getPriceColorKey(item.price, responseData.caseInfo.price) ||
+          "LIGHT_GRAY";
       });
       const formattedItems = responseData.items.map(formatItem, false);
       return formattedItems;
@@ -126,7 +123,7 @@ const InspectRewardCard = () => {
     if (rakeCase?.items) {
       rakeCase.items.forEach((item: CaseSkinInterface) => {
         item.color =
-          getPriceColorKey(item.price, rakeCase.items) || "LIGHT_GRAY";
+          getPriceColorKey(item.price, rakeCase.price) || "LIGHT_GRAY";
       });
       const formattedItems = rakeCase.items.map(formatItem);
       return formattedItems;
@@ -163,47 +160,49 @@ const InspectRewardCard = () => {
   };
 
   const handleRedeem = async () => {
-    if (isRedeeming) return;
+    if (isRedeeming || timeRemaining > 0 || !data) return;
 
     setIsRedeeming(true);
 
-    try {
-      const response = data.rank
-        ? await redeemRankCaseForUser(data.response.data.caseInfo?.id)
-        : await redeemRakeCaseForUser(data.response.data.poolType);
+    let response;
 
-      if (response?.success && response?.data) {
-        if (response.data.items && response.data.items.length > 0) {
-          const winningItem = response.data.items[0];
-          const formattedWinningItem = {
-            id: winningItem.id,
-            name: winningItem.name,
-            price: winningItem.price,
-            odds: winningItem.odds,
-            imageUrl: winningItem.imageUrl,
-            ticketStart: winningItem.ticketStart,
-            ticketEnd: winningItem.ticketEnd,
-            color:
-              getPriceColorKey(
-                winningItem.price,
-                data.response.data.caseInfo.price,
-              ) || "LIGHT_GRAY",
-          };
-          setDrops([formattedWinningItem]);
-        } else {
-          setIsRedeeming(false);
-        }
-      } else {
-        setIsRedeeming(false);
+    if (data.rank) {
+      response = await redeemRankCaseForUser(data.response.data.caseInfo?.id);
+
+      if (response?.success && response?.data?.items?.[0]) {
+        const winningItem = response.data.items[0];
+        const formattedWinningItem = {
+          ...winningItem,
+          color:
+            getPriceColorKey(
+              winningItem.price,
+              data.response.data.caseInfo.price,
+            ) || "LIGHT_GRAY",
+        };
+        setDrops([formattedWinningItem]);
       }
-    } catch (error) {
-      setIsRedeeming(false);
-    }
-  };
+    } else {
+      response = await redeemRakeCaseForUser(data.response.data.poolType);
 
-  const generateSeed = () => {
-    const caseData = formatCaseData();
-    return `case-${caseData?.id}-${Date.now()}`;
+      if (response?.success && response?.data?.openedRakeCase?.skin) {
+        const winningItem = response.data.openedRakeCase.skin;
+        const formattedWinningItem = {
+          ...winningItem,
+          color:
+            getPriceColorKey(
+              winningItem.price,
+              data.response.data.rakeCase?.price || 0,
+            ) || "LIGHT_GRAY",
+        };
+        setDrops([formattedWinningItem]);
+      }
+    }
+
+    setTimeout(() => {
+      if (window.triggerSpinnerAnimations?.[0]) {
+        window.triggerSpinnerAnimations[0]();
+      }
+    }, 50);
   };
 
   const getCaseTitle = () => {
@@ -220,6 +219,7 @@ const InspectRewardCard = () => {
 
     return "Rakeback Case";
   };
+  if (!serverInfo) return null;
 
   return (
     <Modal
@@ -262,15 +262,15 @@ const InspectRewardCard = () => {
         >
           <div className="relative rounded-[calc(0.5rem-1px)] bg-dark-1 p-2">
             <div className="relative rounded-lg bg-dark-2 p-px">
-              <div className=" relative flex h-[230px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
+              <div className=" relative flex h-[270px] w-full items-center overflow-hidden rounded-[calc(0.5rem-1px)] bg-[#1B1C26] p-2">
                 <CaseSpinner
-                  orientation="horizontal"
                   drops={drops}
-                  currentCase={formatCaseData() as CaseWithSkinsInterface}
-                  serverInfo={serverInfo!}
-                  isGoldenSpinEnabled={isGoldenSpinEnabled}
-                  isFastSpinEnabled={isFastSpinEnabled}
-                  seed={generateSeed()}
+                  currentCase={formatCaseData()}
+                  seat={1}
+                  publicSeed=""
+                  serverInfo={serverInfo}
+                  orientation={"horizontal"}
+                  spinnerIndex={0}
                 />
               </div>
             </div>

@@ -1,4 +1,5 @@
 import type {
+  RakeCaseResponse,
   RankCaseResponse,
   RewardsInfoResponse,
   TPrizePoolType,
@@ -20,7 +21,7 @@ export const fetchRankcaseForUser = async (
 
 export const redeemRakeCaseForUser = async (
   poolType: TPrizePoolType = "daily",
-): Promise<APIResponse<RankCaseResponse>> => {
+): Promise<APIResponse<RakeCaseResponse>> => {
   const rakeType = poolType.toUpperCase() as "DAILY" | "WEEKLY" | "MONTHLY";
 
   const response = await redeemRakeCase(rakeType);

@@ -43,6 +43,8 @@ interface CaseSkinInterface {
   ticketStart: number;
   ticketEnd: number;
   color: string;
+  caseName?: string;
+  caseUrl?: string;
 }
 
 interface CaseInterface {
@@ -110,11 +112,12 @@ interface RankCaseResponse {
 }
 
 interface RakeCaseResponse {
-  redeemedAmount: {
+  openedRakeCase: {
     totalWin: number;
     skin: CaseSkinInterface;
     rakeCase: RakeCaseInterface;
   };
+  period: TPrizePoolPeriod;
   newPrizePoolAmount: number;
 }
 

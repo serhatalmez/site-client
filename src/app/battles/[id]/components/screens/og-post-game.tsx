@@ -72,8 +72,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
       users: users,
     });
 
-    // console.log("users", tiebreakerPlayers, winningUsers, users);
-
     setTieBreakerUsers(tiebreakerPlayers);
   }, [seed, winningUsers, users, tieBreakerUsers]);
 
@@ -102,7 +100,6 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
   };
 
   const runAnimation = () => {
-    // console.log("running animation");
     if (tieRef.current) {
       tieRef.current.style.transition = "transform 0ms";
       tieRef.current.style.transform = `translateX(-${(TILE_WIDTH + TILE_GAP) * 11}px)`;

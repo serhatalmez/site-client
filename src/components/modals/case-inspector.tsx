@@ -23,7 +23,6 @@ const CaseInspector = () => {
           <div className="grid grid-cols-4 gap-6">
             {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
               item.color = getPriceColorKey(item.price, data.content?.price);
-
               return (
                 <ItemCard
                   key={index}

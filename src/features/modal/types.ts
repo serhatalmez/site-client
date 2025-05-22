@@ -7,6 +7,7 @@ import type {
 } from "../battles/types";
 
 enum EModalType {
+  "CHANGE_USERNAME" = "CHANGE_USERNAME",
   "CASE_SELECTOR" = "CASE_SELECTOR",
   "REDEEM_AFFILIATE" = "REDEEM_AFFILIATE",
   "KYC" = "KYC",

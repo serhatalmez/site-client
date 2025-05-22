@@ -6,7 +6,7 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type { IServerInfo } from "@/features/site/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
-import { colorToConfetti, numberToColor } from "@/utils/number-to-color";
+import { numberToColor } from "@/utils/number-to-color";
 
 import {
   type ERouletteColors,
@@ -97,11 +97,11 @@ const Game = ({
       const color = winningColor.toUpperCase() as ERouletteColors;
       setGlowColorClass(getGlowColor(color, currentRoundState, isMobile));
 
-      const confettiColor = colorToConfetti(color);
+      // const confettiColor = colorToConfetti(color);
 
-      setTimeout(() => {
-        confettiRef.current?.trigger({ color: confettiColor });
-      }, 200);
+      // setTimeout(() => {
+      //   confettiRef.current?.trigger({ color: confettiColor });
+      // }, 200);
     }
   }, [round]);
 

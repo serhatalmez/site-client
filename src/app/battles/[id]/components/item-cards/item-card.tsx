@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import Image from "next/image";
 import React, { useState } from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
@@ -104,31 +103,32 @@ interface ItemCardProps {
 
 const ItemCard = ({ item }: ItemCardProps) => {
   const [showDetails, setShowDetails] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+
   function handleCardClick() {
     setShowDetails(!showDetails);
   }
 
   const itemData = item;
-
   const colorSet =
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
     GRADE_TO_COLORS.unknown;
+
+  const color = itemData?.color?.toLowerCase() || "white";
+
+  const backgroundImage = `url(/battles/glows/${color}.webp)`;
+
+  const backgroundColor =
+    colorSet?.background || GRADE_TO_COLORS.unknown.background;
 
   return (
     <div
       className={cn(
         `group relative z-10 flex size-full flex-col items-center justify-center rounded-lg w-full h-[150px]
-     md:h-[202px] transition-all duration-120 linear cursor-pointer overflow-hidden`,
-        !itemData && "cursor-not-allowed",
+     md:h-[202px] hover:brightness-110 transition-all duration-120 linear cursor-pointer overflow-hidden`,
       )}
       style={{
-        backgroundColor:
-          colorSet.oddContainerText +
-          (itemData ? (isHovered ? "1A" : "0A") : "FF"),
+        backgroundColor: backgroundColor,
       }}
-      onMouseEnter={() => setIsHovered(itemData ? true : false)}
-      onMouseLeave={() => setIsHovered(false)}
       onClick={itemData ? handleCardClick : undefined}
     >
       {!itemData ? (
@@ -138,29 +138,16 @@ const ItemCard = ({ item }: ItemCardProps) => {
       ) : (
         <>
           {/* glow */}
-          {/* <div
-            className="mb-[60px] size-[80px] -scale-100  rounded-full group-hover:brightness-[1.12] md:size-[135px] "
+          <div
+            className="mb-[60px] size-full -scale-100  rounded-full blur-[10px] brightness-100 group-hover:brightness-110 md:size-[135px] "
             style={{
               position: "absolute",
               backgroundImage,
               backgroundPosition: "50% 50%",
               backgroundSize: "cover",
             }}
-          /> */}
-          <div
-            className="plus-lighter mb-16 size-16 opacity-75 mix-blend-plus-lighter blur-lg"
-            style={{
-              position: "absolute",
-              backgroundImage: `radial-gradient(circle, ${colorSet.oddContainerText} 0%, transparent 100%)`,
-            }}
           />
-          <div
-            className="plus-lighter mb-16 size-8 opacity-75 mix-blend-plus-lighter blur-md"
-            style={{
-              position: "absolute",
-              backgroundImage: `radial-gradient(circle, ${colorSet.oddContainerText} 0%, transparent 100%)`,
-            }}
-          />
+
           <DetailOverlay itemData={itemData} showDetails={showDetails} />
           <div
             className={cn(
@@ -168,7 +155,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
             )}
           >
             <div
-              className="absolute right-2 top-2 hidden w-auto rounded px-1 py-0.5 text-[10px] group-hover:block md:px-2 md:py-1 md:text-xs "
+              className="absolute right-2 top-2 w-auto rounded px-1 py-0.5 text-[10px] md:px-2 md:py-1 md:text-xs "
               style={{
                 background: colorSet.oddContainerBackground,
                 color: colorSet.oddContainerText,
@@ -178,24 +165,22 @@ const ItemCard = ({ item }: ItemCardProps) => {
             </div>
 
             <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
-              <Image
+              <img
                 src={itemData.imageUrl}
                 alt="item"
-                fill
-                objectFit="contain"
                 className="size-full object-contain drop-shadow-lg"
               />
             </div>
           </div>
 
-          <div className="absolute bottom-3 flex w-full flex-col items-center justify-center gap-3">
+          <div className="absolute bottom-0 flex h-[75px] w-full flex-col items-center justify-center">
             <ItemName
               breakLine
               name={itemData.name}
               className="mb-1 w-full text-center text-white"
             />
 
-            <div className="flex items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
+            <div className=" flex items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
               <AnimatedNumber
                 value={itemData.price}
                 animate={false}

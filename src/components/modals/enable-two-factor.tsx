@@ -13,7 +13,6 @@ import useClipboard from "@/hooks/useClipboard";
 import { useModal } from "@/hooks/useModal";
 import TwoFactor from "@/icons/two_factor.svg";
 
-import { LoadingWrapper } from "../loading-wrapper";
 import { Button } from "../ui/button";
 import { Steps } from "../ui/steps";
 
@@ -71,19 +70,13 @@ const EnableTwoFactor = () => {
         </div>
         <div className="flex w-full items-center justify-center">
           <div className="qr-border flex size-36 items-center justify-center">
-            <LoadingWrapper
-              parentClassName="flex items-center justify-center"
-              className="flex items-center justify-center"
-              loading={isLoading}
-            >
-              <Image
-                alt="qr-code"
-                className="rounded"
-                height={128}
-                src={data?.qrCode || ""}
-                width={128}
-              />
-            </LoadingWrapper>
+            <Image
+              alt="qr-code"
+              className="rounded"
+              height={128}
+              src={data?.qrCode || ""}
+              width={128}
+            />
           </div>
         </div>
         <div className="flex w-full items-center justify-between gap-5">

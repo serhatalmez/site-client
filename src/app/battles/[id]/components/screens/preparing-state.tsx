@@ -84,7 +84,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
       <div className="relative flex size-full items-center justify-center">
         {user.username ? (
           <div className="flex flex-col items-center gap-3 md:gap-6">
-            <div className="flex size-12 items-center justify-center overflow-hidden rounded-lg border border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)]">
+            <div className="flex size-12 items-center justify-center overflow-hidden rounded-lg border border-green-1 shadow-[0px_0px_37px_rgba(88,246,123,0.5)] md:size-[72px]">
               <Image
                 src={
                   user.avatar
@@ -108,7 +108,9 @@ const PreparingState: React.FC<PreparingStateProps> = ({
             {isSelf && user.avatar && (
               <Button
                 variant="ghost"
-                className={cn(`absolute bottom-6 text-[10px]`)}
+                className={cn(
+                  `absolute size-auto p-2 md:px-4 md:py-3 bottom-6 text-[10px] md:text-sm opacity-50 hover:opacity-100 transition-all`,
+                )}
                 disabled={hasPlayers}
                 onClick={handleCancelBattle}
               >
@@ -118,7 +120,7 @@ const PreparingState: React.FC<PreparingStateProps> = ({
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3 md:gap-6">
-            <Loader2 className=" size-12 animate-spin text-yellow-2" />
+            <Loader2 className=" size-12 animate-spin text-yellow-2 md:size-[72px]" />
             <div className="text-xxs text-center text-light-2 md:text-base">
               Awaiting player
             </div>

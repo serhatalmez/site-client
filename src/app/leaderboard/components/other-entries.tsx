@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import React from "react";
 
 import DisplayUser from "@/components/display-user";
@@ -14,24 +13,6 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
-
-const LoadingWrapper = ({
-  loading,
-  children,
-}: {
-  loading: boolean;
-  children: React.ReactNode;
-}) => {
-  if (!loading) return children;
-
-  return (
-    <div className="relative">
-      {children}
-      <div className="absolute inset-0 bg-dark-2/5 backdrop-blur-[1px]" />
-      <div className="absolute inset-0 animate-pulse bg-gray-700/10" />
-    </div>
-  );
-};
 
 const LeaderboardEntryComponent = ({
   entry,
@@ -68,59 +49,57 @@ const LeaderboardEntryComponent = ({
   const { isMobile } = useDeviceSize();
 
   return (
-    <LoadingWrapper loading={loading}>
-      <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-dark-1 px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
-        <div className="text-left text-sm text-light-5 lg:w-6">
-          {formatedRank()}
-        </div>
-        <div className="flex max-w-36 shrink-0 items-center justify-start gap-2 lg:max-w-full lg:gap-6">
-          <DisplayUser
-            user={{
-              avatar,
-              username,
-              currentLevel: isRaffleEntry(entry)
-                ? entry.user.currentLevel
-                : entry.currentLevel,
-            }}
-            levelSize="sm"
-            noLevel={isMobile}
-            avatarSize={32}
-            truncateAt={120}
-            onClick={() => {
-              if (isRaffleEntry(entry) && !entry.user.isAnon) {
-                userProfileModal.openModal({ userId: entry.userId });
-              } else if (!isRaffleEntry(entry) && !entry.isAnon) {
-                userProfileModal.openModal({ userId: entry.userId });
-              }
-            }}
-          />
-        </div>
-        <div className="relative flex h-6 items-center justify-end rounded-lg">
-          <div className="flex justify-end gap-2">
-            <span className="text-right text-sm uppercase leading-tight text-white-dark ">
-              {wagered >= 1_000_000
-                ? (wagered / 1_000_000).toFixed(2) + "M"
-                : wagered >= 1_000
-                  ? (wagered / 1_000).toFixed(2) + "K"
-                  : wagered.toFixed(2)}
-            </span>
-          </div>
-        </div>
-        <div className="flex w-full flex-wrap justify-end gap-3">
-          {/* Prize Section */}
-          <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-white-dark lg:w-32">
-            <Coin className="size-3.5" />
-            <span>
-              {prize >= 1_000_000
-                ? (prize / 1_000_000).toFixed(2) + "M"
-                : prize >= 1_000
-                  ? (prize / 1_000).toFixed(2) + "K"
-                  : prize.toFixed(2)}
-            </span>
-          </div>
+    <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-dark-1 px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
+      <div className="text-left text-sm text-light-5 lg:w-6">
+        {formatedRank()}
+      </div>
+      <div className="flex max-w-36 shrink-0 items-center justify-start gap-2 lg:max-w-full lg:gap-6">
+        <DisplayUser
+          user={{
+            avatar,
+            username,
+            currentLevel: isRaffleEntry(entry)
+              ? entry.user.currentLevel
+              : entry.currentLevel,
+          }}
+          levelSize="sm"
+          noLevel={isMobile}
+          avatarSize={32}
+          truncateAt={120}
+          onClick={() => {
+            if (isRaffleEntry(entry) && !entry.user.isAnon) {
+              userProfileModal.openModal({ userId: entry.userId });
+            } else if (!isRaffleEntry(entry) && !entry.isAnon) {
+              userProfileModal.openModal({ userId: entry.userId });
+            }
+          }}
+        />
+      </div>
+      <div className="relative flex h-6 items-center justify-end rounded-lg">
+        <div className="flex justify-end gap-2">
+          <span className="text-right text-sm uppercase leading-tight text-white-dark ">
+            {wagered >= 1_000_000
+              ? (wagered / 1_000_000).toFixed(2) + "M"
+              : wagered >= 1_000
+                ? (wagered / 1_000).toFixed(2) + "K"
+                : wagered.toFixed(2)}
+          </span>
         </div>
       </div>
-    </LoadingWrapper>
+      <div className="flex w-full flex-wrap justify-end gap-3">
+        {/* Prize Section */}
+        <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-white-dark lg:w-32">
+          <Coin className="size-3.5" />
+          <span>
+            {prize >= 1_000_000
+              ? (prize / 1_000_000).toFixed(2) + "M"
+              : prize >= 1_000
+                ? (prize / 1_000).toFixed(2) + "K"
+                : prize.toFixed(2)}
+          </span>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -165,20 +144,13 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
   return (
     <>
       {filledEntries.map((entry, index) => (
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
-          key={index}
-        >
-          <LeaderboardEntryComponent
-            key={entry.userId}
-            entry={entry}
-            rank={index + 1}
-            isRaffle={false}
-            prize={getPrizeForPosition(leaderboard?.prize ?? 3000, index)}
-          />
-        </motion.div>
+        <LeaderboardEntryComponent
+          key={entry.userId}
+          entry={entry}
+          rank={index + 1}
+          isRaffle={false}
+          prize={getPrizeForPosition(leaderboard?.prize ?? 3000, index)}
+        />
       ))}
     </>
   );
@@ -220,23 +192,16 @@ const OtherEntriesNormal = () => {
   return (
     <>
       {filledEntries.map((entry, index) => (
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
-          key={index}
-        >
-          <LeaderboardEntryComponent
-            key={entry.userId}
-            entry={entry}
-            rank={index + (showingTopThree ? 0 : 3) + 1}
-            isRaffle={false}
-            prize={getPrizeForPosition(
-              leaderboard?.prize ?? 3000,
-              index + (showingTopThree ? 0 : 3),
-            )}
-          />
-        </motion.div>
+        <LeaderboardEntryComponent
+          key={entry.userId}
+          entry={entry}
+          rank={index + (showingTopThree ? 0 : 3) + 1}
+          isRaffle={false}
+          prize={getPrizeForPosition(
+            leaderboard?.prize ?? 3000,
+            index + (showingTopThree ? 0 : 3),
+          )}
+        />
       ))}
     </>
   );

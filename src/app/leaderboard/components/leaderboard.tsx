@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -53,19 +52,12 @@ const RaffleBoard = () => {
 
   return (
     <div className="flex w-full flex-col">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        key={"leaderboard"}
-      >
-        <div className="relative">
-          <div className="flex flex-col gap-5">
-            <OtherEntries isRaffle={true} />
-            <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
-          </div>
+      <div className="relative">
+        <div className="flex flex-col gap-5">
+          <OtherEntries isRaffle={true} />
+          <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };
@@ -91,27 +83,20 @@ const LeaderBoard = () => {
 
   return (
     <div className="flex w-full flex-col">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        key={"leaderboard"}
-      >
-        <div className="relative mt-4">
-          {!isTablet && !isMobile && (
-            <>
-              <div className="h-36" />
-              <TopThree />
-              <div className="h-8" />
-            </>
-          )}
+      <div className="relative mt-4">
+        {!isTablet && !isMobile && (
+          <>
+            <div className="h-36" />
+            <TopThree />
+            <div className="h-8" />
+          </>
+        )}
 
-          <div className="flex flex-col gap-5">
-            <OtherEntries isRaffle={false} />
-            <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
-          </div>
+        <div className="flex flex-col gap-5">
+          <OtherEntries isRaffle={false} />
+          <div className="absolute bottom-0 left-0 h-[160px] w-full bg-fade-to-background" />
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };
@@ -150,78 +135,71 @@ const Tickets = () => {
 
   return (
     <div className="flex w-full flex-col">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        key={"raffle"}
-      >
-        <div className="relative mt-32">
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/artworks/ticket-case-v2.png"
-            alt="BK"
-            width={434}
-            height={534}
-            className="mx-auto"
-          />
+      <div className="relative mt-32">
+        <Image
+          src="https://cdn.csgold.bet/assets/v2/artworks/ticket-case-v2.png"
+          alt="BK"
+          width={434}
+          height={534}
+          className="mx-auto"
+        />
 
-          <div className="flex flex-col items-center gap-4">
-            <div className="relative inline-block">
-              <Button onClick={handleShowTicketInfo} disabled={!me} size={"md"}>
-                Raffle Info
-              </Button>
-              <div className="absolute -right-4 -top-3 z-10"></div>
-            </div>
-            <LeaderboardTimer endDate={raffleEndDate} variant="boxed" />
+        <div className="flex flex-col items-center gap-4">
+          <div className="relative inline-block">
+            <Button onClick={handleShowTicketInfo} disabled={!me} size={"md"}>
+              Raffle Info
+            </Button>
+            <div className="absolute -right-4 -top-3 z-10"></div>
           </div>
-
-          <Modal
-            isOpen={showTicketInfo}
-            onClose={() => setShowTicketInfo(false)}
-            title="Ticket Info"
-            className="border border-dark-1 bg-dark-2"
-          >
-            <div className="space-y-4 p-4">
-              {ticketInfo ? (
-                <>
-                  <div className="border-b border-gray-b pb-4">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm text-white/50">Tickets Claimed</p>
-                      <p className="flex items-center gap-2 font-bold text-white">
-                        {ticketInfo.tickets}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="border-b border-gray-b pb-4">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm text-white/50">Amount Wagered</p>
-                      <div className="flex items-center">
-                        <Coin className="mr-1 size-5" />
-                        <p className="font-bold text-yellow-2">
-                          {ticketInfo.amountWagered}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="pb-4">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm text-white/50">Raffle Position</p>
-                      <p className="font-bold text-white">
-                        #
-                        {ticketInfo.position !== null
-                          ? ticketInfo.position
-                          : "N/A"}
-                      </p>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <p className="text-white/50">Loading ticket information...</p>
-              )}
-            </div>
-          </Modal>
+          <LeaderboardTimer endDate={raffleEndDate} variant="boxed" />
         </div>
-      </motion.div>
+
+        <Modal
+          isOpen={showTicketInfo}
+          onClose={() => setShowTicketInfo(false)}
+          title="Ticket Info"
+          className="border border-dark-1 bg-dark-2"
+        >
+          <div className="space-y-4 p-4">
+            {ticketInfo ? (
+              <>
+                <div className="border-b border-gray-b pb-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm text-white/50">Tickets Claimed</p>
+                    <p className="flex items-center gap-2 font-bold text-white">
+                      {ticketInfo.tickets}
+                    </p>
+                  </div>
+                </div>
+                <div className="border-b border-gray-b pb-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm text-white/50">Amount Wagered</p>
+                    <div className="flex items-center">
+                      <Coin className="mr-1 size-5" />
+                      <p className="font-bold text-yellow-2">
+                        {ticketInfo.amountWagered}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="pb-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm text-white/50">Raffle Position</p>
+                    <p className="font-bold text-white">
+                      #
+                      {ticketInfo.position !== null
+                        ? ticketInfo.position
+                        : "N/A"}
+                    </p>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <p className="text-white/50">Loading ticket information...</p>
+            )}
+          </div>
+        </Modal>
+      </div>
     </div>
   );
 };
