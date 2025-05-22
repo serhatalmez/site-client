@@ -20,7 +20,8 @@ import Link from "@/icons/link.svg";
 import MuteIcon from "@/icons/mute.svg";
 import User from "@/icons/user.svg";
 import Volume from "@/icons/volume.svg";
-import { cn } from "@/lib/utils";
+
+import ProfileButtonItem from "./profile-button-item";
 
 interface OverviewSettingsProps {
   me: IUser;
@@ -30,7 +31,6 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
   const [tradeLink, setTradeLink] = useState("");
   const [usernameToSet, setUsernameToSet] = useState(me.username);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
-  const [avatarToSet, setAvatarToSet] = useState("");
   const enableTwoFactorModal = useModal(EModalType.ENABLE_TWO_FACTOR);
 
   useEffect(() => {
@@ -172,100 +172,64 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-6 rounded-lg bg-dark-1 p-6">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <Volume className="size-5 text-light-2" />
-                <span className="text-sm font-semibold text-light-2">
-                  Overall Volume
+          <ProfileButtonItem
+            title="Overall Volume"
+            description="Adjust the overall volume of the site"
+            icon={<Volume className="size-5 text-light-2" />}
+            content={
+              <>
+                <MuteIcon className="!size-4 text-light-2" />
+                <VolumeSliderSimple className="!h-px" />
+                <span className="text-sm font-semibold tabular-nums text-light-2">
+                  {Math.round(volume * 100)}%
                 </span>
-              </div>
-              <span className="text-[10px] font-semibold text-light-4">
-                Adjust the overall volume of the site
-              </span>
-            </div>
-            <div className="flex w-1/3 items-center gap-3">
-              <MuteIcon className="!size-4 text-light-2" />
-              <VolumeSliderSimple className="!h-px" />
-              <span className="text-sm font-semibold tabular-nums text-light-2">
-                {Math.round(volume * 100)}%
-              </span>
-            </div>
-          </div>
-          <div
-            className={cn(
-              "flex items-center justify-between gap-6 border-2 border-transparent rounded-lg bg-dark-1 p-6",
-              me?.isAnon && "bg-[#342D1B] border-white/10",
-            )}
-          >
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <Anonymous className="size-5 text-light-2" />
-                <span className="text-sm font-semibold text-light-2">
-                  Anonymous Mode
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold text-light-4">
-                Hide your site activity from other users
-              </span>
-            </div>
-            <div className="flex w-1/3 items-center justify-end gap-3">
+              </>
+            }
+            isActive={false}
+          />
+          <ProfileButtonItem
+            title="Anonymous Mode"
+            description="Hide your site activity from other users"
+            icon={<Anonymous className="size-5 text-light-2" />}
+            content={
               <Switch
                 checked={me?.isAnon}
                 size={"sm"}
                 onCheckedChange={() => updateIsAnon(!me?.isAnon)}
               />
-            </div>
-          </div>
-          <div
-            className={cn(
-              "flex items-center justify-between gap-6 border-2 border-transparent rounded-lg bg-dark-1 p-6",
-              me?.isPrivate && "bg-[#342D1B] border-white/10",
-            )}
-          >
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <Hidden className="size-5 text-light-2" />
-                <span className="text-sm font-semibold text-light-2">
-                  Hidden Numbers Mode
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold text-light-4">
-                Hide your site activity from other users
-              </span>
-            </div>
-            <div className="flex w-1/3 items-center justify-end gap-3">
+            }
+            isActive={me?.isAnon}
+          />
+          <ProfileButtonItem
+            title="Hidden Numbers Mode"
+            description="Hide your site activity from other users"
+            icon={<Hidden className="size-5 text-light-2" />}
+            content={
               <Switch
                 checked={me?.isPrivate}
                 size={"sm"}
                 onCheckedChange={() => updateIsPrivate(!me?.isPrivate)}
               />
-            </div>
-          </div>
-          <div className="flex items-center justify-between gap-6 rounded-lg bg-dark-1 p-6">
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2">
-                <FaLock className="size-3.5 text-light-2" />
-                <span className="text-sm font-semibold text-light-2">
-                  Two Factor Authentication
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold text-light-4">
-                Increase your accounts security by enabling 2FA
-              </span>
-            </div>
-            <div className="flex w-1/3 items-center justify-end gap-3">
+            }
+            isActive={me?.isPrivate}
+          />
+          <ProfileButtonItem
+            title="Two Factor Authentication"
+            description="Increase your accounts security by enabling 2FA"
+            icon={<FaLock className="size-5 text-light-2" />}
+            content={
               <Button
                 variant="green"
-                size="lg"
-                className="px-6"
+                size="sm"
+                className="h-full px-6 py-3"
                 onClick={enableTwoFactorModal.openModal}
                 disabled={me?.twoFactorEnabled}
               >
                 {me?.twoFactorEnabled ? "Enabled" : "Enable"}
               </Button>
-            </div>
-          </div>
+            }
+            isActive={false}
+          />
         </div>
       </div>
     </div>

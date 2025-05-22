@@ -11,6 +11,7 @@ import VaultIcon from "@/icons/vault.svg";
 import type {
   CashierTransactionsTabInterface,
   ProfileStatsConfigInterface,
+  TransactionStatus,
 } from "./types";
 
 enum EKYCLevel {
@@ -34,6 +35,14 @@ const PROFILE_QUERY_KEYS = {
   GET_KYC_STATUS: "GET_KYC_STATUS",
   GET_SUMSUB_TOKEN: "GET_SUMSUB_TOKEN",
 };
+
+const PROFILE_WITHDRAW_LOCK_TIMES = [
+  { label: "1d", value: 1 },
+  { label: "3d", value: 3 },
+  { label: "7d", value: 7 },
+  { label: "14d", value: 14 },
+  { label: "30d", value: 30 },
+];
 
 const PROFILE_STATS_CONFIG: ProfileStatsConfigInterface[] = [
   {
@@ -82,10 +91,18 @@ const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
   },
 ];
 
+const STATUS_COLORS: Record<TransactionStatus, string> = {
+  COMPLETED: "text-green-500",
+  PENDING: "text-yellow-500",
+  FAILED: "text-red-500",
+} as const;
+
 export {
   CASHIER_TRANSACTIONS_TABS,
   EKYCLevel,
   EKYCStatus,
   PROFILE_QUERY_KEYS,
   PROFILE_STATS_CONFIG,
+  PROFILE_WITHDRAW_LOCK_TIMES,
+  STATUS_COLORS,
 };

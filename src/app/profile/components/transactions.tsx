@@ -6,13 +6,15 @@ import React from "react";
 
 import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
-import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
+import {
+  CASHIER_TRANSACTIONS_TABS,
+  PROFILE_QUERY_KEYS,
+} from "@/features/profile/constants";
 import { getCashierTransactions } from "@/features/profile/domain";
 import type {
   ICashierTransaction,
   TransactionStatus,
 } from "@/features/profile/types";
-import { CashierTransactions, STATUS_COLORS } from "@/features/profile/types";
 import Coin from "@/icons/coin.svg";
 import {
   formatTransactionTime,
@@ -31,9 +33,7 @@ const TransactionAmount = ({ amount }: { amount: number | null }) => {
 };
 
 const TransactionStatus = ({ status }: { status: TransactionStatus }) => (
-  <span className={`font-medium ${STATUS_COLORS[status]}`}>
-    {stringCleaner(status)}
-  </span>
+  <span className={`font-medium`}>{stringCleaner(status)}</span>
 );
 
 const columns: ColumnDef<ICashierTransaction>[] = [
@@ -120,19 +120,32 @@ const Transactions = () => {
       name: "All",
       value: "all",
       onClick: () => handleTypeChange([]),
-      content: tableComponent,
     },
-    ...CashierTransactions.map(({ type, icon: Icon, trueType }) => ({
+    ...CASHIER_TRANSACTIONS_TABS.map(({ type, icon: Icon, trueType }) => ({
       name: type,
       icon: <Icon />,
       onClick: () => handleTypeChange(trueType),
-      content: tableComponent,
     })),
   ];
 
   return (
-    <div className="size-full">
+    <div className="size-full gap-6 rounded-lg bg-dark-1 p-4 pb-6">
       <Tabs tabs={CashierTabs} />
+      <div className="size-full">
+        <DataTable
+          data={data?.data.transactions ?? []}
+          columns={columns}
+          pageSize={pageSize}
+          isLoading={isFetching}
+          pageSizeOptions={[5, 10, 15, 20]}
+          totalItems={data?.data.total ?? 0}
+          currentPage={page}
+          onCurrentPageChange={setPage}
+          onPageSizeChange={setPageSize}
+          onSortingChange={setSortFields}
+          sortFields={sortFields}
+        />
+      </div>
     </div>
   );
 };

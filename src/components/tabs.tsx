@@ -98,7 +98,7 @@ const Tabs = ({
                 {tab.icon}
               </span>
             )}
-            <span className="w-full">{tab.name}</span>
+            <span>{tab.name}</span>
           </Button>
         ))}
       </div>

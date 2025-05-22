@@ -115,7 +115,7 @@ export function DataTable<TData, TValue>({
 
   return (
     <div className="w-full space-y-4 text-white">
-      <ScrollArea className="h-[calc(80vh-220px)] rounded bg-dark-2 shadow-dark-2-box md:h-[calc(90dvh-240px)]">
+      <ScrollArea className="h-auto min-h-64">
         <Table className="relative">
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -179,36 +179,21 @@ export function DataTable<TData, TValue>({
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
 
-      <div className="flex flex-col items-center justify-end gap-2 space-x-2 rounded bg-dark-2 p-4 shadow-dark-2-box sm:flex-row">
+      <div className="flex flex-col items-center justify-end gap-2 rounded sm:flex-row">
         <div className="flex w-full items-center justify-between">
-          <div className="flex-1 text-sm text-muted-foreground">
-            {totalItems > 0 ? (
-              <>
-                Showing{" "}
-                {paginationState.pageIndex * paginationState.pageSize + 1} to{" "}
-                {Math.min(
-                  (paginationState.pageIndex + 1) * paginationState.pageSize,
-                  totalItems,
-                )}{" "}
-                of {totalItems} entries
-              </>
-            ) : (
-              "No entries found"
-            )}
-          </div>
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6 lg:gap-8">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6 lg:gap-4">
             <div className="flex items-center space-x-2">
-              <p className="whitespace-nowrap text-sm font-medium">
-                Rows per page
-              </p>
               <Select
                 value={`${paginationState.pageSize}`}
                 onValueChange={(value) => {
                   table.setPageSize(Number(value));
                 }}
               >
-                <SelectTrigger className="h-8 w-[70px]">
-                  <SelectValue placeholder={paginationState.pageSize} />
+                <SelectTrigger className="h-8 w-[70px]" variant="battleSortBy">
+                  <SelectValue
+                    placeholder={paginationState.pageSize}
+                    className="text-sm"
+                  />
                 </SelectTrigger>
                 <SelectContent side="top">
                   {pageSizeOptions.map((pageSize) => (
@@ -218,6 +203,21 @@ export function DataTable<TData, TValue>({
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+            <div className="flex-1 text-xs font-semibold text-light-3">
+              {totalItems > 0 ? (
+                <>
+                  Showing{" "}
+                  {paginationState.pageIndex * paginationState.pageSize + 1} to{" "}
+                  {Math.min(
+                    (paginationState.pageIndex + 1) * paginationState.pageSize,
+                    totalItems,
+                  )}{" "}
+                  of {totalItems}
+                </>
+              ) : (
+                "0 of 0"
+              )}
             </div>
           </div>
         </div>
