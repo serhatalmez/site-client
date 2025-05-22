@@ -5,7 +5,6 @@ import React, { useMemo } from "react";
 
 import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { BattleStates } from "@/features/battles/constants";
 import type {
@@ -65,8 +64,6 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
     }
   }, [currentBattleState, lastRoundId]);
 
-  const { isMobile } = useDeviceSize();
-
   const [playerModeToColor, priceColor] = useMemo(() => {
     return [
       getPlayerModeColor(playerMode, seat),
@@ -82,7 +79,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   if (isUserEmpty) {
     return (
       <div className="flex size-full items-center rounded-md bg-dark-1 px-0 pb-0 pt-2 md:p-2 ">
-        <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md grayscale md:h-8 md:flex-row">
+        <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md md:h-8 md:flex-row">
           <Image
             src={`https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`}
             alt="Avatar"
@@ -124,7 +121,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           rank={isBot ? "Gladiator" : user.currentLevel.Tier}
           role={isBot ? "BOT" : user.role}
           useRank
-          // size={isMobile ? "sm" : "md"}
+          size={"sm"}
         />
 
         <div
@@ -137,7 +134,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
         <div
           className={cn(
-            "inline-flex items-center gap-1  h-8 md:h-7 md:rounded-md md:w-auto w-[100%] justify-center rounded-b-md",
+            "inline-flex items-center gap-1  h-8 md:h-6 md:rounded-md md:w-auto w-[100%] justify-center rounded-b-md",
             priceColor,
           )}
         >

@@ -10,6 +10,12 @@ import { cn } from "@/lib/utils";
 import type { PRICE_COLORS } from "@/utils/price-to-color";
 
 const GRADE_TO_COLORS = {
+  WHITE: {
+    background: "#191B23",
+    stroke: "#242733",
+    oddContainerBackground: "#282C35",
+    oddContainerText: "#B0C4D8",
+  },
   LIGHT_GRAY: {
     background: "#191B23",
     stroke: "#242733",
@@ -63,7 +69,7 @@ const GRADE_TO_COLORS = {
     background: "#15171E",
     stroke: "#242733",
     oddContainerBackground: "#282C35",
-    oddContainerText: "#B0C4D8",
+    oddContainerText: "#15171E",
   },
   LIGHT_BLUE: {
     background: "#161826",
@@ -103,11 +109,6 @@ const ItemCard = ({ item }: ItemCardProps) => {
   }
 
   const itemData = item;
-
-  // const mainColor =
-  //   MAIN_COLORS[itemData?.color as keyof typeof MAIN_COLORS] ||
-  //   MAIN_COLORS.unknown;
-
   const colorSet =
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
     GRADE_TO_COLORS.unknown;
@@ -138,7 +139,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
         <>
           {/* glow */}
           <div
-            className="mb-[60px] size-[80px] -scale-100  rounded-full group-hover:brightness-[1.12] md:size-[135px] "
+            className="mb-[60px] size-full -scale-100  rounded-full blur-[10px] brightness-100 group-hover:brightness-110 md:size-[135px] "
             style={{
               position: "absolute",
               backgroundImage,
