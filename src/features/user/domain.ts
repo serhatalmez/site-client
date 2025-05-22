@@ -1,11 +1,6 @@
 import type { IProfileUser } from "@/components/modals/other-profile";
 import { api } from "@/config/api";
-import type {
-  IEnableTwoFactor,
-  ISetSettings,
-  ISetSettingsResponse,
-  IUser,
-} from "@/features/user/types";
+import type { IEnableTwoFactor, IUser } from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
 const getMe = async () => {
@@ -14,15 +9,6 @@ const getMe = async () => {
 
 const logout = async () => {
   return (await api.post<APIResponse<null>>("auth/logout")).data;
-};
-
-const setUserSettings = async (settings: ISetSettings) => {
-  return (
-    await api.patch<APIResponse<ISetSettingsResponse>>(
-      "user/settings",
-      settings,
-    )
-  ).data;
 };
 
 const affiliateUse = async (code: string) => {
@@ -67,7 +53,6 @@ export {
   getMe,
   logout,
   selfBan,
-  setUserSettings,
   toggleBlock,
   verifyTwoFactor,
 };

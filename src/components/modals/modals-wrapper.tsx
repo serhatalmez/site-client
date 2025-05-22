@@ -10,8 +10,6 @@ import { Event } from "@/components/modals/event";
 import InfoCardModal from "@/components/modals/info-card-modal";
 import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
 import { KYC } from "@/components/modals/kyc";
-import { KYCInfo } from "@/components/modals/kyc-info";
-import { Visitor } from "@/components/modals/kyc-visitor";
 import { OtherProfile } from "@/components/modals/other-profile";
 import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import RainTip from "@/components/modals/rain-tip";
@@ -51,8 +49,7 @@ export default function ModalsWrapper() {
       <InfoCardModal />
       <RulesCardModal />
       <Vault />
-      <Visitor />
-      <KYCInfo />
+
       <ChatTipModal />
       <RainTip />
       <ProvablyFairModal />

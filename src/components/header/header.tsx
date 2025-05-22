@@ -30,7 +30,6 @@ const Header = () => {
   useSocketListeners();
   const router = useRouter();
 
-  const kycModal = useModal(EModalType.KYC_INFO);
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
 

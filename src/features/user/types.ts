@@ -2,7 +2,6 @@ import type { LevelInfo } from "@/types/level";
 
 enum EUserRoles {
   USER = "USER",
-  VISITOR = "VISITOR",
   UNVERIFIED = "UNVERIFIED_USER",
   MODERATOR = "MODERATOR",
   ADMINISTRATOR = "ADMINISTRATOR",
@@ -55,16 +54,6 @@ interface IRedeemCodeForm {
   code: string;
 }
 
-interface ISetSettings {
-  tradeUrl?: string;
-  isAnon?: boolean;
-}
-
-interface ISetSettingsResponse {
-  tradeUrl: string;
-  isAnon: boolean;
-}
-
 interface IEnableTwoFactor {
   qrCode: string;
   secret: string;
@@ -102,8 +91,7 @@ export type {
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
+  IRedeemCodeForm,
   ISearchUser,
-  ISetSettings,
-  ISetSettingsResponse,
   IUser,
 };

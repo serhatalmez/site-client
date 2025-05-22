@@ -1,11 +1,7 @@
-import { CreditCard, Gift, HandCoins, Landmark, Users } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";
 
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import type { ISkin } from "@/features/skin/types";
-import CasesIcon from "@/icons/cases.svg";
-import LeaderboardIcon from "@/icons/leaderboard.svg";
-import VaultIcon from "@/icons/vault.svg";
 
 interface IGameTransaction {
   gameId: number;
@@ -54,41 +50,36 @@ interface IStatisticsResponse {
   affiliateClaims: number;
 }
 
-interface CashierTransactionType {
+interface CashierTransactionsTabInterface {
   type: string;
   icon: FunctionComponent<SVGProps<SVGSVGElement>>;
   trueType: string[];
 }
 
-const CashierTransactions: CashierTransactionType[] = [
-  { type: "Cashier", icon: Landmark, trueType: ["CASHIER"] },
-  { type: "Tip", icon: HandCoins, trueType: ["TIP"] },
-  { type: "Vault", icon: VaultIcon, trueType: ["VAULT"] },
-  { type: "Rewards", icon: CasesIcon, trueType: ["RANKCASES", "RAKECASE"] },
-  { type: "Affiliates", icon: Users, trueType: ["AFFILIATE"] },
-  {
-    type: "Leaderboard",
-    icon: LeaderboardIcon,
-    trueType: ["LEADERBOARD", "RAFFLE"],
-  },
-  { type: "Gift Cards", icon: CreditCard, trueType: ["GIFTCARD"] },
-  {
-    type: "Bonus",
-    icon: Gift,
-    trueType: ["BONUS", "RAIN", "STAFF_CREDIT", "PROMOCODE"],
-  },
-];
-
 type TransactionStatus = "COMPLETED" | "PENDING" | "FAILED";
 
-const STATUS_COLORS: Record<TransactionStatus, string> = {
-  COMPLETED: "text-green-500",
-  PENDING: "text-yellow-500",
-  FAILED: "text-red-500",
-} as const;
+interface ProfileStatsConfigInterface {
+  label: string;
+  key: keyof IStatisticsResponse;
+  icon: FunctionComponent<SVGProps<SVGSVGElement>>;
+}
+
+interface SetSettingsPayloadInterface {
+  tradeUrl?: string;
+  isAnon?: boolean;
+  isPrivate?: boolean;
+  language?: string;
+}
+
+interface SetSettingsResponseInterface {
+  tradeUrl: string;
+  isAnon: boolean;
+  isPrivate: boolean;
+  language: string;
+}
 
 export type {
-  CashierTransactionType,
+  CashierTransactionsTabInterface,
   ICashierTransaction,
   ICashierTransactionResponse,
   IGameTransaction,
@@ -96,6 +87,8 @@ export type {
   IKYCStatusResponse,
   IStatisticsResponse,
   ITransactionTableProps,
+  ProfileStatsConfigInterface,
+  SetSettingsPayloadInterface,
+  SetSettingsResponseInterface,
   TransactionStatus,
 };
-export { CashierTransactions, STATUS_COLORS };
