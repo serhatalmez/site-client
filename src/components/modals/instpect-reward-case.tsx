@@ -227,7 +227,7 @@ const InspectRewardCard = () => {
       onClose={closeModal}
       showHeader={true}
       className={
-        "size-full rounded border border-light-4 bg-dark-1 md:max-h-[850px] md:max-w-[1000px]"
+        "size-full rounded border border-light-5 bg-dark-1 md:max-h-[850px] md:max-w-[1000px]"
       }
       title={
         data?.rank ? (

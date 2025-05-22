@@ -181,7 +181,7 @@ const Game = ({
       );
       spin(result, startingAt, round.wobble, scope);
     } else if (currentRoundState === ERouletteStates.PREPARATION) {
-      setGlowColorClass("bg-light-4");
+      setGlowColorClass("bg-light-5");
     }
   }, [currentRoundState, scope]);
 
@@ -267,7 +267,7 @@ const Game = ({
         id="game-glow"
         className={cn(
           "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-400",
-          "bg-light-4",
+          "bg-light-5",
         )}
       />
       <div className="flex w-full flex-col items-center gap-6 lg:hidden">

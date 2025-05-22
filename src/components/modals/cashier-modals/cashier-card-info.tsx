@@ -129,7 +129,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       <div className="flex flex-col gap-6">
         <div className="flex w-full items-center justify-between">
           <span className="text-sm font-semibold text-light-3">Fiat</span>
-          <span className="text-[10px] font-light text-light-4">
+          <span className="text-[10px] font-light text-light-5">
             PROVIDED BY NICHECLEAR
           </span>
         </div>
@@ -159,7 +159,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
           </div>
           <div className="flex w-full items-center justify-between text-xs font-medium text-light-5">
             <span>Min. 5 / Max. 1000</span>
-            <span className="flex items-center gap-1 text-light-4">
+            <span className="flex items-center gap-1 text-light-5">
               $1 = <Coin />
               1.64
             </span>
@@ -233,8 +233,8 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
           </div>
         )}
         <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4">
-          <Info className="size-3 text-light-4" />
-          <span className="text-sm font-semibold text-light-4">
+          <Info className="size-3 text-light-5" />
+          <span className="text-sm font-semibold text-light-5">
             Payment methods on NicheClear may carry a processing fee.
           </span>
         </div>

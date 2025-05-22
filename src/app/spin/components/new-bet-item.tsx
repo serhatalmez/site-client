@@ -33,7 +33,7 @@ const NewBetItem = ({
       className={cn(
         "flex h-12 max-h-12 w-full relative items-center justify-between bg-dark-1 px-4 py-3",
         index === betsWithColor.length - 1 && "rounded-b-lg",
-        isMe && "bg-light-4",
+        isMe && "bg-light-5",
       )}
     >
       {isMe && (

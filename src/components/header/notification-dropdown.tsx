@@ -58,9 +58,9 @@ const NotificationDropDown = ({
             <Notification className="text-light-3" />
             Notifications
           </div>
-          <div className="cursor-pointer text-sm font-semibold text-light-4/30">
+          {/* <div className="cursor-pointer text-sm font-semibold text-light-4">
             Clear All
-          </div>
+          </div> */}
         </div>
         <div
           className={twMerge(

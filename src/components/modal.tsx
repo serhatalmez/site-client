@@ -64,7 +64,7 @@ const Modal = memo(
                 </div>
                 {disableXButton || (
                   <div
-                    className="cursor-pointer text-light-4 transition-colors hover:text-yellow-2"
+                    className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
                     onClick={() => {
                       onClose();
                     }}

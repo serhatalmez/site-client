@@ -83,7 +83,7 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
           <Image
             src={`https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`}
             alt="Avatar"
-            className={cn("h-8 w-8 rounded border-[1px] border-light-4  ")}
+            className={cn("h-8 w-8 rounded border-[1px] border-light-5  ")}
             width={32}
             height={32}
           />

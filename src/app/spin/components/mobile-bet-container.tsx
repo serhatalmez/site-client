@@ -46,7 +46,7 @@ function MobileBetListItem({
           index === 3 && betsWithColor.length === 0 && "rounded-br-lg",
         )}
       >
-        <div className="text-[10px] font-semibold text-light-4">
+        <div className="text-[10px] font-semibold text-light-5">
           {betsWithColor.length} Players
         </div>
         <div className="flex items-center gap-1">

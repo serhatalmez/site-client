@@ -61,7 +61,7 @@ const RewardsBanner = ({
             />
 
             {/* Progress Bar */}
-            <div className="mx-4 flex h-2 w-48 rounded-lg bg-light-4 text-base">
+            <div className="mx-4 flex h-2 w-48 rounded-lg bg-light-5 text-base">
               <div
                 className="h-2 rounded-lg bg-yellow-2 shadow-gold-glow"
                 style={{ width: `${progressPercentage}%` }}

@@ -40,7 +40,7 @@ function DesktopBetListItem({
           betsWithColor.length > 0 && "rounded-b-none",
         )}
       >
-        <div className="text-xs font-semibold text-light-4">
+        <div className="text-xs font-semibold text-light-5">
           {betsWithColor.length} Players
         </div>
         <div className="flex items-center gap-1">

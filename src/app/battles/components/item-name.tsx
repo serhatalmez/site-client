@@ -94,11 +94,11 @@ export const ItemName: React.FC<ItemNameProps> = ({
       {displayWearContainer && (
         <div className="flex max-w-48 flex-row gap-1 truncate text-xs leading-none">
           {components.isStatTrak && (
-            <div className="text-xs text-light-4">{"["}ST™</div>
+            <div className="text-xs text-light-5">{"["}ST™</div>
           )}
 
           {components.wear && (
-            <div className="text-xs text-light-4">
+            <div className="text-xs text-light-5">
               {" "}
               {!components.isStatTrak && "["}
               {components.wear}
@@ -107,10 +107,10 @@ export const ItemName: React.FC<ItemNameProps> = ({
           )}
 
           {components.isKnife && (
-            <div className="text-xs font-semibold text-light-4">★</div>
+            <div className="text-xs font-semibold text-light-5">★</div>
           )}
 
-          <div className={cn("text-xs font-semibold text-light-4")}>
+          <div className={cn("text-xs font-semibold text-light-5")}>
             {components.weaponName}
           </div>
         </div>

@@ -45,7 +45,7 @@ const getGlowColor = (
   isMobile?: boolean,
 ) => {
   if (state !== "FINISHED") {
-    return "bg-light-4";
+    return "bg-light-5";
   }
 
   switch (color) {
@@ -70,7 +70,7 @@ const getGlowColor = (
         return "bg-[#AF792D]";
       }
     default:
-      return "bg-light-4";
+      return "bg-light-5";
   }
 };
 
