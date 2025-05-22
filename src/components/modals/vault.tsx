@@ -146,197 +146,191 @@ const Vault = () => {
   };
 
   return (
-    <div className="fixed">
-      <Modal
-        className="!min-h-0 overflow-hidden md:!w-[25rem]"
-        isOpen={isOpen}
-        onClose={closeModal}
-        title="My Vault"
-        layoutClassName="md:!pt-24 block absolute"
-      >
-        <div className="flex size-full flex-col">
-          <Tabs
-            currentIndex={currentIndex}
-            onTabChange={setCurrentIndex}
-            tabs={[
-              {
-                name: "Deposit",
-                icon: <Deposit />,
-                content: (
-                  <div className="flex w-full flex-col gap-6">
-                    <div className="flex w-full flex-col gap-3">
-                      <div className="flex w-full flex-col gap-1">
-                        <Label>Account balance</Label>
-                        <div className="flex items-center gap-1">
-                          <Coin className="size-6" />
-                          <span className="text-xl font-semibold text-white">
-                            {commafy(balance ?? 0)}
-                          </span>
-                        </div>
+    <Modal
+      className="absolute flex size-full md:top-24 md:!max-w-[25rem]"
+      isOpen={isOpen}
+      onClose={closeModal}
+      title="My Vault"
+      layoutClassName="md:!justify-start"
+    >
+      <div className="flex size-full flex-col">
+        <Tabs
+          currentIndex={currentIndex}
+          onTabChange={setCurrentIndex}
+          tabs={[
+            {
+              name: "Deposit",
+              icon: <Deposit />,
+              content: (
+                <div className="flex w-full flex-col gap-6">
+                  <div className="flex w-full flex-col gap-3">
+                    <div className="flex w-full flex-col gap-1">
+                      <Label>Account balance</Label>
+                      <div className="flex items-center gap-1">
+                        <Coin className="size-6" />
+                        <span className="text-xl font-semibold text-white">
+                          {commafy(balance ?? 0)}
+                        </span>
                       </div>
                     </div>
+                  </div>
 
-                    <div className="flex flex-col gap-3">
-                      <Label>Deposit Amount</Label>
+                  <div className="flex flex-col gap-3">
+                    <Label>Deposit Amount</Label>
 
-                      <div className="flex flex-row gap-3">
-                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
-                          <Coin className="mr-1 size-8 text-yellow-2" />
-                          <Input
-                            value={amount}
-                            onChange={(e) => setAmount(e.target.value)}
-                            variant="transparent"
-                            placeholder="Type amount"
-                            type="number"
-                            min="0"
-                          />
-                          <Button variant="ghost" onClick={handleMaxClick}>
-                            Max
-                          </Button>
-                        </div>
-
-                        <Button
-                          className="w-24"
-                          onClick={handleTransaction}
-                          disabled={
-                            !amount ||
-                            Number(amount) <= 0 ||
-                            Number(amount) > balance
-                          }
-                        >
-                          Deposit
+                    <div className="flex flex-row gap-3">
+                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
+                        <Coin className="mr-1 size-8 text-yellow-2" />
+                        <Input
+                          value={amount}
+                          onChange={(e) => setAmount(e.target.value)}
+                          variant="transparent"
+                          placeholder="Type amount"
+                          type="number"
+                          min="0"
+                        />
+                        <Button variant="ghost" onClick={handleMaxClick}>
+                          Max
                         </Button>
                       </div>
+
+                      <Button
+                        className="w-24"
+                        onClick={handleTransaction}
+                        disabled={
+                          !amount ||
+                          Number(amount) <= 0 ||
+                          Number(amount) > balance
+                        }
+                      >
+                        Deposit
+                      </Button>
                     </div>
+                  </div>
 
-                    <div>
-                      <Label>Lock Vault</Label>
+                  <div>
+                    <Label>Lock Vault</Label>
 
-                      <div className="mt-2 flex flex-row gap-3">
-                        <div className="flex w-full gap-3">
-                          <Select onValueChange={(value) => setDays(value)}>
-                            <SelectTrigger wrapperClassName="w-full">
-                              <SelectValue placeholder="0" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {[0, 1, 7, 14, 21, 30].map((day) => (
-                                <SelectItem key={day} value={day.toString()}>
-                                  {day} {day === 1 ? "Day" : "Days"}
+                    <div className="mt-2 flex flex-row gap-3">
+                      <div className="flex w-full gap-3">
+                        <Select onValueChange={(value) => setDays(value)}>
+                          <SelectTrigger wrapperClassName="w-full">
+                            <SelectValue placeholder="0" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {[0, 1, 7, 14, 21, 30].map((day) => (
+                              <SelectItem key={day} value={day.toString()}>
+                                {day} {day === 1 ? "Day" : "Days"}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <Select onValueChange={(value) => setHours(value)}>
+                          <SelectTrigger wrapperClassName="w-full">
+                            <SelectValue placeholder="0" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {Array.from({ length: 25 }, (_, i) => i).map(
+                              (hour) => (
+                                <SelectItem key={hour} value={hour.toString()}>
+                                  {hour} {hour === 1 ? "Hour" : "Hours"}
                                 </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <Select onValueChange={(value) => setHours(value)}>
-                            <SelectTrigger wrapperClassName="w-full">
-                              <SelectValue placeholder="0" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {Array.from({ length: 25 }, (_, i) => i).map(
-                                (hour) => (
-                                  <SelectItem
-                                    key={hour}
-                                    value={hour.toString()}
-                                  >
-                                    {hour} {hour === 1 ? "Hour" : "Hours"}
-                                  </SelectItem>
-                                ),
-                              )}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <Button
-                          onClick={handleLock}
-                          disabled={
-                            isLocked() ||
-                            (!days && !hours) ||
-                            Number(days) * 24 + Number(hours) > 720
-                          }
-                          className="h-10 min-w-24"
-                        >
-                          <Lock /> Lock
-                        </Button>
+                              ),
+                            )}
+                          </SelectContent>
+                        </Select>
                       </div>
-                      {isLocked() && (
-                        <span className="mt-3 flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
-                          <Lock className="size-3 text-red-500" /> Locked until{" "}
-                          {new Date(lockUntil).toLocaleString()}
+                      <Button
+                        onClick={handleLock}
+                        disabled={
+                          isLocked() ||
+                          (!days && !hours) ||
+                          Number(days) * 24 + Number(hours) > 720
+                        }
+                        className="h-10 min-w-24"
+                      >
+                        <Lock /> Lock
+                      </Button>
+                    </div>
+                    {isLocked() && (
+                      <span className="mt-3 flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
+                        <Lock className="size-3 text-red-500" /> Locked until{" "}
+                        {new Date(lockUntil).toLocaleString()}
+                      </span>
+                    )}
+                    <div className="mt-6 flex flex-col gap-1.5">
+                      <Label>Note</Label>
+                      <p className="text-xs text-foreground">
+                        Your vault will be locked until the selected time period
+                        ends. You won&apos;t be able to withdraw your funds.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ),
+            },
+            {
+              name: "Withdraw",
+              icon: <Withdraw />,
+              content: (
+                <div className="flex w-full flex-col gap-6 pb-1">
+                  <div className="flex w-full flex-col gap-3">
+                    <div className="flex w-full flex-col gap-1">
+                      <Label>Vault balance</Label>
+                      <div className="flex items-center gap-1">
+                        <Coin className="size-6" />
+                        <span className="text-xl font-semibold text-white">
+                          {commafy(Number(vaultBalance) ?? 0)}
                         </span>
-                      )}
-                      <div className="mt-6 flex flex-col gap-1.5">
-                        <Label>Note</Label>
-                        <p className="text-xs text-foreground">
-                          Your vault will be locked until the selected time
-                          period ends. You won&apos;t be able to withdraw your
-                          funds.
-                        </p>
                       </div>
                     </div>
                   </div>
-                ),
-              },
-              {
-                name: "Withdraw",
-                icon: <Withdraw />,
-                content: (
-                  <div className="flex w-full flex-col gap-6 pb-1">
-                    <div className="flex w-full flex-col gap-3">
-                      <div className="flex w-full flex-col gap-1">
-                        <Label>Vault balance</Label>
-                        <div className="flex items-center gap-1">
-                          <Coin className="size-6" />
-                          <span className="text-xl font-semibold text-white">
-                            {commafy(Number(vaultBalance) ?? 0)}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex flex-col gap-3">
-                      <Label>Deposit Amount</Label>
+                  <div className="flex flex-col gap-3">
+                    <Label>Deposit Amount</Label>
 
-                      <div className="flex flex-row gap-3">
-                        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
-                          <Coin className="mr-1 size-8 text-yellow-2" />
-                          <Input
-                            value={amount}
-                            onChange={(e) => setAmount(e.target.value)}
-                            variant="transparent"
-                            placeholder="Type amount"
-                            type="number"
-                            min="0"
-                          />
-                          <Button variant="ghost" onClick={handleMaxClick}>
-                            Max
-                          </Button>
-                        </div>
-
-                        <Button
-                          className="w-32"
-                          onClick={handleTransaction}
-                          disabled={
-                            !amount ||
-                            Number(amount) <= 0 ||
-                            Number(amount) > Number(vaultBalance) ||
-                            isLocked()
-                          }
-                        >
-                          Withdraw
+                    <div className="flex flex-row gap-3">
+                      <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-3 shadow-dark-2-box">
+                        <Coin className="mr-1 size-8 text-yellow-2" />
+                        <Input
+                          value={amount}
+                          onChange={(e) => setAmount(e.target.value)}
+                          variant="transparent"
+                          placeholder="Type amount"
+                          type="number"
+                          min="0"
+                        />
+                        <Button variant="ghost" onClick={handleMaxClick}>
+                          Max
                         </Button>
                       </div>
-                      {isLocked() && (
-                        <span className="flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
-                          <Lock className="size-3 text-red-500" /> Locked until{" "}
-                          {new Date(lockUntil).toLocaleString()}
-                        </span>
-                      )}
+
+                      <Button
+                        className="w-32"
+                        onClick={handleTransaction}
+                        disabled={
+                          !amount ||
+                          Number(amount) <= 0 ||
+                          Number(amount) > Number(vaultBalance) ||
+                          isLocked()
+                        }
+                      >
+                        Withdraw
+                      </Button>
                     </div>
+                    {isLocked() && (
+                      <span className="flex w-full items-center gap-3 rounded bg-red-800/20 p-3 text-sm font-semibold text-red-500/80">
+                        <Lock className="size-3 text-red-500" /> Locked until{" "}
+                        {new Date(lockUntil).toLocaleString()}
+                      </span>
+                    )}
                   </div>
-                ),
-              },
-            ]}
-          />
-        </div>
-      </Modal>
-    </div>
+                </div>
+              ),
+            },
+          ]}
+        />
+      </div>
+    </Modal>
   );
 };
 
