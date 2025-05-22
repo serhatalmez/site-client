@@ -35,7 +35,7 @@ const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
           }}
         />
       </div>
-      <div className="flex items-center gap-3 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4 text-light-4">
+      <div className="flex items-center gap-3 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4 text-light-5">
         <Info className="size-8" />
         <span className="text-sm font-semibold">
           To prevent abuse, you must play your deposit’s value in totality

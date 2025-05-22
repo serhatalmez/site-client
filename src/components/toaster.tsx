@@ -79,8 +79,7 @@ const Toaster = () => {
         return (
           <div
             className={twMerge(
-              "mr-72 flex w-96 flex-col items-end transition-all duration-300",
-              !isChatOpen && "!mr-12",
+              "flex w-96 flex-col items-end transition-all duration-300",
             )}
           >
             <div

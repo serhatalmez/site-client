@@ -33,7 +33,7 @@ const NewMobileBetItem = ({
       className={cn(
         "flex h-fit w-full flex-col gap-2 relative items-center justify-between bg-dark-1 p-3",
         index === betsWithColor.length - 1 && "rounded-b-lg",
-        isMe && "bg-light-4",
+        isMe && "bg-light-5",
       )}
     >
       {isMe && (

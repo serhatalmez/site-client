@@ -711,7 +711,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
               `main-battles-game-view mode-${slots} relative w-full h-[263px] md:h-[343px] flex flex-wrap items-center justify-center md:p-2 md:mb-4 p-1 z-10 mb-2`,
             )}
           >
-            <div className="relative flex h-[263px] w-full items-center justify-center rounded-lg border-[.15rem] border-light-4/50 bg-[linear-gradient(0deg,rgba(25,27,35,1)_0%,rgba(48,48,62,1)_50%,rgba(25,27,35,1)_100%)] md:h-[343px] md:w-full md:flex-row">
+            <div className="relative flex h-[263px] w-full items-center justify-center rounded-lg border-[.15rem] border-light-5/50 bg-[linear-gradient(0deg,rgba(25,27,35,1)_0%,rgba(48,48,62,1)_50%,rgba(25,27,35,1)_100%)] md:h-[343px] md:w-full md:flex-row">
               {/* <div className="pointer-events-none absolute inset-0 z-[9999] rounded-md bg-[linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(255,255,255,0)_50%,rgba(0,0,0,0.2)_100%)]" /> */}
               <div
                 className="pointer-events-none absolute top-[40%] z-10 h-px w-full translate-y-[-50%] md:top-[50%]"

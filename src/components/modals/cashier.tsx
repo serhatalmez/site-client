@@ -243,7 +243,7 @@ const Cashier = () => {
                 <div className="flex flex-col gap-4">
                   <div className="flex items-center justify-between text-sm font-semibold text-light-2">
                     <span>Skins</span>
-                    <span className="text-[10px] uppercase text-light-4">
+                    <span className="text-[10px] uppercase text-light-5">
                       Provided by Skinsback
                     </span>
                   </div>

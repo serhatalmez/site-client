@@ -18,30 +18,31 @@ import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
-const satoshi = localFont({
+
+const euclid = localFont({
   src: [
     {
-      path: "../assets/fonts/Satoshi-Light.woff2",
+      path: "../assets/fonts/Euclid-Circular-A-Light.woff2",
       weight: "300",
     },
     {
-      path: "../assets/fonts/Satoshi-Regular.woff2",
+      path: "../assets/fonts/Euclid-Circular-A-Regular.woff2",
       weight: "400",
     },
     {
-      path: "../assets/fonts/Satoshi-Medium.woff2",
+      path: "../assets/fonts/Euclid-Circular-A-Medium.woff2",
       weight: "500",
     },
     {
-      path: "../assets/fonts/Satoshi-Bold.woff2",
+      path: "../assets/fonts/Euclid-Circular-A-SemiBold.woff2",
       weight: "600",
     },
     {
-      path: "../assets/fonts/Satoshi-Black.woff2",
+      path: "../assets/fonts/Euclid-Circular-A-Bold.woff2",
       weight: "700",
     },
   ],
-  variable: "--font-satoshi",
+  variable: "--font-euclid",
   display: "swap",
 });
 
@@ -115,7 +116,7 @@ export default function RootLayout({
 
         <SkinsbackContextProvider>
           <body
-            className={`${satoshi.className} size-full  overflow-hidden bg-dark-4`}
+            className={`${euclid.className} size-full  overflow-hidden bg-dark-4`}
             data-mode="dark"
           >
             <BlockedPage />

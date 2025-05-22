@@ -118,14 +118,14 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                       })
                     }
                     variant="secondary"
-                    className="w-fit text-light-4 hover:text-light-2"
+                    className="w-fit text-light-5 hover:text-light-2"
                   >
                     <User size={18} />
                   </Button>
                   <Button
                     onClick={handleMessageClick}
                     variant="secondary"
-                    className="w-fit text-light-4 hover:text-light-2"
+                    className="w-fit text-light-5 hover:text-light-2"
                   >
                     <AtSign size={18} />
                   </Button>

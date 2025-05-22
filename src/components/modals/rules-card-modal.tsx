@@ -44,13 +44,13 @@ const RulesCardModal = () => {
               {gameInfo.title}
             </span>
             <div
-              className="cursor-pointer text-light-4 transition-colors hover:text-yellow-2"
+              className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
               onClick={() => {
                 closeModal();
                 setGameInfo(null);
               }}
             >
-              <CloseIcon className="size-3 text-light-4" />
+              <CloseIcon className="size-3 text-light-5" />
             </div>
           </div>
           {gameInfo.rules && (

@@ -99,18 +99,18 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
           </Button>
         </div>
         <div className="flex w-full justify-between">
-          {/* <div className="text-sm font-semibold text-light-4">
+          {/* <div className="text-sm font-semibold text-light-5">
             <p>{inputContent.length}/160</p>
           </div> */}
           <div
-            className="flex cursor-pointer items-center gap-1 text-light-4 hover:text-light-2"
+            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
             onClick={() => tipModal.openModal()}
           >
             <TipRain />
             <div className="text-sm font-semibold">Send Tip</div>
           </div>
           <div
-            className="flex cursor-pointer items-center gap-1 text-light-4 hover:text-light-2"
+            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
             onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
           >
             <ChatRules className="size-4" />

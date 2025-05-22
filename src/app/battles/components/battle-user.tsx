@@ -36,7 +36,7 @@ const BattleUser = memo(
                 `https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg`
               }
               alt="Avatar"
-              className="size-10 rounded-md border border-light-4"
+              className="size-10 rounded-md border border-light-5"
               width={40}
               height={40}
               style={{ objectFit: "cover" }}
@@ -44,7 +44,7 @@ const BattleUser = memo(
           </div>
         ) : (
           <div className="flex size-10 shrink-0 items-center justify-center rounded-md border border-dark-1 bg-dark-4">
-            <span className="text-base font-semibold text-light-4">?</span>
+            <span className="text-base font-semibold text-light-5">?</span>
           </div>
         )}
 
