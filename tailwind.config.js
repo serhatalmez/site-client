@@ -239,6 +239,8 @@ module.exports = {
         "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
         "spin-overlay":
           "linear-gradient(90deg, #13141B 0%, transparent 30%, transparent 70%, #13141B 100%)",
+        "profile-progress":
+          "repeating-linear-gradient(135deg, #ffffff33, #ffffff33 6px, transparent 6px, transparent 12px)",
       },
       animation: {
         hide: "hide 0.5s forwards",

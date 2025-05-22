@@ -11,8 +11,9 @@ import { EModalType } from "@/features/modal/types";
 import { logout } from "@/features/user/domain";
 import type { IUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
+import InfoFilled from "@/icons/info_filled.svg";
 import Logout from "@/icons/logout.svg";
-
+import { commafyNoDecimal } from "@/utils/commafy";
 interface OverviewProfileProps {
   me: IUser;
 }
@@ -28,97 +29,98 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-dark-1 bg-dark-2 p-4">
+    <div className="box-border flex size-full flex-col items-center gap-6 p-4">
       <div className="flex w-full items-center justify-between">
-        <div className="flex items-center justify-center gap-3">
-          <Image
-            width={32}
-            height={32}
-            src={me.avatar}
-            alt="User Avatar"
-            className="rounded-md"
-          />
-          <div className="flex flex-col">
-            <span className="font-medium">{me.username}</span>
-            {/* <div className="flex items-center gap-2">
-              <span
-                className="cursor-pointer text-xs text-white/50 transition-colors hover:text-yellow-2"
-                onClick={() => copy(me.steamId)}
-              >
-                
+        <div className="flex w-full items-center gap-6">
+          <div className="flex items-center gap-4">
+            <div className="flex size-16 min-h-16 min-w-16 items-center justify-center">
+              <div className="relative flex size-16 items-center justify-center">
+                <div className="absolute left-0 top-0 size-16 rounded-full border border-yellow-2 opacity-10"></div>
+                <div className="relative z-50 flex size-14 items-center justify-center rounded-xl border-2 border-yellow-2">
+                  <div className="absolute left-1.5 top-0.5 size-8 rounded-full bg-yellow-2 blur-md"></div>
+                  <Image
+                    width={48}
+                    height={48}
+                    src={me.avatar}
+                    alt="User Avatar"
+                    className="z-50 rounded-lg"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="flex h-14 flex-col justify-between">
+              <span className="text-lg font-semibold text-light-1">
+                {me.username}
               </span>
-              <Copy className="size-3 cursor-pointer text-foreground hover:text-white" />
-            </div> */}
+              {/* Joined {new Date(me.createdAt).toLocaleDateString()} */}
+              <span className="text-xs font-semibold text-light-2">
+                Joined April 17, 2025
+              </span>
+            </div>
+          </div>
+          <div className="flex h-14 flex-col justify-between">
+            <div className="text-xs font-semibold text-light-3">Level</div>
+            <LevelArea
+              level={me.currentLevel.Level}
+              rank={me.currentLevel.Tier}
+              role={me.role}
+              useRank={true}
+            />
+          </div>
+          <div className="flex h-14 flex-col justify-between">
+            <div className="text-xs font-semibold text-light-3">Rank</div>
+            <div className="flex items-center gap-2">
+              <Image
+                src={`https://cdn.csgold.bet/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
+                alt=""
+                width={17}
+                height={21}
+              />
+              <span className="text-sm font-semibold text-light-1">
+                {me.currentLevel.Tier}
+              </span>
+            </div>
+          </div>
+          <div className="flex h-14 flex-col justify-between">
+            <div className="text-xs font-semibold text-light-3">Steam ID</div>
             <CopyableField
-              text={`@${me.steamId}`}
+              text={`${me.steamId}`}
               label="Steam ID"
               iconSize={IconSize.SMALL}
             />
           </div>
         </div>
         <Button
-          variant="secondary"
+          variant="ghost"
           className="flex items-center gap-2 hover:text-red-500"
           onClick={() => logoutMutation.mutate()}
           loading={logoutMutation.isPending}
           size="sm"
         >
-          Log Out <Logout />
+          <Logout />
+          <span className="text-sm font-semibold">Log Out</span>
         </Button>
       </div>
-      <div className="h-px w-full bg-gray-b" />
-      <div className="flex w-full items-center gap-8">
-        <div className="flex h-12 flex-col justify-between gap-1">
-          <div className="text-sm text-white/50">Level</div>
-          <div className="flex h-10 items-center">
-            <LevelArea
-              level={me.currentLevel.Level}
-              rank={me.currentLevel.Tier}
-              role={me.role}
-              useRank={true}
-              size={"sm"}
-              className="h-5 px-4"
-            />
-          </div>
-        </div>
-        <div className="flex h-12 flex-col justify-between gap-1">
-          <div className="text-sm text-white/50">Rank</div>
-          <div className="flex h-10 items-center">
-            <div className="flex items-center gap-1.5">
-              <Image
-                src={`https://cdn.csgold.bet/assets/v2/ICONS/${me.currentLevel.Tier.toLowerCase()}.webp`}
-                alt=""
-                width={12}
-                height={8}
-                className="size-4"
-              />
-              <span className="text-sm text-white">{me.currentLevel.Tier}</span>
-            </div>
-          </div>
-        </div>
-        <div className="ml-2 flex h-12 w-full flex-col gap-1">
-          <div className="flex w-full items-center justify-between text-sm text-white/50">
-            <div className="flex items-center gap-1">
-              <span>Progress</span>
-              <span className="text-xs text-white">
-                ({me.xp}/{me.nextLevel.XP} xp)
-              </span>
-            </div>
-            <span
-              className="cursor-pointer text-xs text-yellow-2"
-              onClick={openModal}
-            >
-              XP Breakdown
+      <div className="flex w-full items-center gap-2.5">
+        <div className="flex items-center gap-1 text-nowrap">
+          <InfoFilled
+            onClick={openModal}
+            className="size-5 cursor-pointer text-light-3"
+          />
+          <div className="flex w-full gap-1 text-sm text-white">
+            <span className="font-semibold text-green-2">
+              {commafyNoDecimal(me.xp)}
+            </span>
+            <span className="font-semibold text-light-2">
+              / {commafyNoDecimal(me.nextLevel.XP)} XP
             </span>
           </div>
-          <div className="flex h-10 items-center">
-            <div className="h-2 w-full rounded-md bg-white/20">
-              <div
-                className="h-full rounded-md bg-yellow-2 transition-all"
-                style={{ width: `${me.levelProgress}%` }}
-              />
-            </div>
-          </div>
+        </div>
+        <div className="h-3 w-full rounded-md bg-white/20">
+          <div
+            className="h-full rounded-md bg-green-2 bg-profile-progress transition-all"
+            style={{ width: `${me.levelProgress}%` }}
+          />
         </div>
       </div>
     </div>
