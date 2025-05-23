@@ -73,7 +73,7 @@ const GradientColorsForBattleMode = {
 const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
   <div
     className={cn(
-      "flex items-center justify-center rounded-lg p-2 w-full",
+      "flex items-center justify-center rounded-lg w-full p-2 md:p-0",
       isWinner
         ? "bg-green-4 border border-green-3"
         : "bg-red-4 border border-red-3",
@@ -147,9 +147,7 @@ const BattleTile = ({
 
   return (
     <div className="flex flex-col gap-2">
-      {/* Main Battle Tile */}
       <div className="flex h-full flex-row gap-2">
-        {/* Win/Loss Indicator - Desktop Only */}
         {isHistory && (
           <div className="hidden md:flex">
             <WinLossIndicator isWinner={isWinner} />
