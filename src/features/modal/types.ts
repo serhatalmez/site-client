@@ -10,7 +10,6 @@ enum EModalType {
   "CHANGE_USERNAME" = "CHANGE_USERNAME",
   "CASE_SELECTOR" = "CASE_SELECTOR",
   "REDEEM_AFFILIATE" = "REDEEM_AFFILIATE",
-  "KYC" = "KYC",
   "PROFILE" = "PROFILE",
   "ENABLE_TWO_FACTOR" = "ENABLE_TWO_FACTOR",
   "VERIFY_TWO_FACTOR" = "VERIFY_TWO_FACTOR",
@@ -52,9 +51,6 @@ type IModalData = {
 } & {
   [EModalType.REDEEM_AFFILIATE]: {
     code: string;
-  };
-  [EModalType.KYC]: {
-    token: string;
   };
   [EModalType.CASHIER]: {
     type: "DEPOSIT" | "WITHDRAW";

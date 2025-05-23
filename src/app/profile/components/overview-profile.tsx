@@ -31,7 +31,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
   });
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-6 p-4">
+    <div className="box-border flex size-full flex-col items-center gap-6 py-4">
       {!isMobile ? (
         <div className="flex w-full items-center justify-between">
           <div className="flex w-full items-center gap-6">
@@ -40,7 +40,7 @@ const OverviewProfile: React.FC<OverviewProfileProps> = ({ me }) => {
                 <div className="relative flex size-16 items-center justify-center">
                   <div className="absolute left-0 top-0 size-16 rounded-full border border-yellow-2 opacity-10"></div>
                   <div className="relative z-50 flex size-14 items-center justify-center rounded-xl border-2 border-yellow-2">
-                    <div className="absolute left-1.5 top-0.5 size-8 rounded-full bg-yellow-2 blur-md"></div>
+                    <div className="absolute left-3.5 top-2.5 size-8 rounded-full bg-yellow-2 blur-md"></div>
                     <Image
                       width={48}
                       height={48}

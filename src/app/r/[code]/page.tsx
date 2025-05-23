@@ -53,8 +53,6 @@ const offers = [
 const AffiliateCodePage = () => {
   const { code } = useParams<{ code: string }>();
   const [affiliateCode, setAffiliateCode] = useState(code || "");
-  const [affiliatorName, setAffiliatorName] = useState(code || "");
-  const [canEdit, setCanEdit] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const router = useRouter();
@@ -75,20 +73,8 @@ const AffiliateCodePage = () => {
   const { data: codeData } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.CODE_AFFILIATE_INFO, affiliateCode],
     queryFn: () => getCodeAffiliateInfo(affiliateCode),
-    enabled: !!affiliateCode,
+    enabled: !!affiliateCode && affiliateCode !== "csgold",
   });
-
-  useEffect(() => {
-    const storedCode = localStorage.getItem("rc");
-
-    if (me && storedCode) {
-      localStorage.removeItem("rc");
-      setAffiliateCode(storedCode);
-    }
-    if (codeData?.data) {
-      setAffiliatorName(codeData.data.username);
-    }
-  }, [me, codeData]);
 
   useEffect(() => {
     if (!status) return;
@@ -121,7 +107,9 @@ const AffiliateCodePage = () => {
     <div className="w-full rounded-lg px-4 sm:px-6 md:px-10 lg:px-14">
       <h1 className="mb-2 text-xl text-white sm:text-2xl">
         <span className="text-light-1">
-          {affiliatorName} invites you to join{" "}
+          {codeData?.data.username
+            ? `${codeData.data.username} invites you to join`
+            : "Welcome to the"}
         </span>
         <span className="font-semibold text-yellow-2">CSGOLD</span>
       </h1>
@@ -132,19 +120,20 @@ const AffiliateCodePage = () => {
 
       <div className="mb-6 flex w-full flex-col items-start gap-2 sm:max-w-md sm:flex-row sm:items-center sm:gap-4">
         <Input
-          className="h-10 w-full border border-dark-1 bg-dark-3 px-4 text-light-1 drop-shadow-lg sm:w-72"
-          placeholder="Enter code here"
+          className="h-10 w-full"
+          variant="secondary"
           value={affiliateCode}
           onChange={(e) => setAffiliateCode(e.target.value)}
-          disabled={!canEdit}
+          disabled={true}
         />
         <Button
           onClick={handleRedeemCode}
-          disabled={!canEdit || !affiliateCode.trim() || isSubmitting}
+          disabled={!affiliateCode.trim() || isSubmitting}
           requiresAuth
+          loading={isSubmitting}
           className="mt-2 w-full sm:mt-0 sm:w-auto"
         >
-          {isSubmitting ? "Redeeming..." : "Redeem"}
+          Redeem
         </Button>
       </div>
 

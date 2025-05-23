@@ -1,5 +1,4 @@
 "use client";
-
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { FaLock } from "react-icons/fa";
@@ -7,15 +6,22 @@ import { FaLock } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { VolumeSliderSimple } from "@/components/volume-slider-simple";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
-import { setSettings } from "@/features/profile/domain";
+import { changeUsername, setSettings } from "@/features/profile/domain";
 import { soundManager } from "@/features/sound/sound-manager";
 import type { IUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import Anonymous from "@/icons/anonymous.svg";
 import Hidden from "@/icons/hidden.svg";
+import InfoFilled from "@/icons/info_filled.svg";
 import Link from "@/icons/link.svg";
 import MuteIcon from "@/icons/mute.svg";
 import User from "@/icons/user.svg";
@@ -55,6 +61,14 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
     },
   });
 
+  const changeUsernameMutation = useMutation({
+    mutationFn: changeUsername,
+    onSuccess: (res) => {
+      if (!me || !res.data) return;
+      useAppStore.setState({ me: { ...me, username: res.data } });
+    },
+  });
+
   const updateTradeUrl = () => {
     setSettingsMutation.mutate({
       tradeUrl: tradeLink,
@@ -73,6 +87,10 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
     });
   };
 
+  const updateUsername = () => {
+    changeUsernameMutation.mutate(usernameToSet);
+  };
+
   const findMyTradeUrl = () => {
     window.open(
       "https://steamcommunity.com/id/me/tradeoffers/privacy#trade_offer_access_url",
@@ -89,9 +107,17 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
             <User className="size-5 text-light-2" />
-            <span className="text-sm font-semibold text-light-2">
-              Edit Profile
-            </span>
+            <span className="text-sm font-semibold text-light-2">Username</span>
+            <TooltipProvider delayDuration={0}>
+              <Tooltip>
+                <TooltipTrigger>
+                  <InfoFilled className="size-5 text-light-4" />
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>You can change your username only once every 14 days.</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
           <div className="flex w-full flex-row items-start gap-4">
             {/* <div className="flex w-fit flex-col gap-4">
@@ -115,20 +141,26 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
               </div>
             </div> */}
             <div className="flex w-full flex-col gap-4">
-              <span className="text-xs font-semibold text-light-3">
+              {/* <span className="text-xs font-semibold text-light-3">
                 Username
-              </span>
-              <div className="flex items-center gap-2.5 max-md:flex-col">
+              </span> */}
+              <div className="flex items-center gap-2.5">
                 <Input
                   className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                   onChange={(e) => setUsernameToSet(e.target.value)}
                   value={usernameToSet}
                   placeholder="Enter your username"
+                  error={
+                    usernameToSet.length < 6 || usernameToSet.length > 20
+                      ? "Username must be between 6 and 20 characters"
+                      : ""
+                  }
                 />
                 <Button
                   variant="green"
                   size="sm"
                   className="h-full px-6 py-3 max-md:w-full"
+                  onClick={updateUsername}
                   // TODO IMPLEMENT CHANGE USERNAME
                 >
                   Change Username
@@ -225,7 +257,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
                 size="sm"
                 className="size-full px-6 py-3"
                 onClick={enableTwoFactorModal.openModal}
-                disabled={me?.twoFactorEnabled}
+                disabled={true}
               >
                 {me?.twoFactorEnabled ? "Enabled" : "Enable"}
               </Button>

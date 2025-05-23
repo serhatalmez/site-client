@@ -9,7 +9,6 @@ import { EnableTwoFactor } from "@/components/modals/enable-two-factor";
 import { Event } from "@/components/modals/event";
 import InfoCardModal from "@/components/modals/info-card-modal";
 import { InspectRewardCard } from "@/components/modals/instpect-reward-case";
-import { KYC } from "@/components/modals/kyc";
 import { OtherProfile } from "@/components/modals/other-profile";
 import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import RainTip from "@/components/modals/rain-tip";
@@ -39,7 +38,6 @@ export default function ModalsWrapper() {
       <ChangeUsernameModal />
       <XPBreakdown />
       <SelfBan />
-      <KYC />
       <BigWin />
       <OtherProfile />
       <TipModal />
@@ -49,7 +47,6 @@ export default function ModalsWrapper() {
       <InfoCardModal />
       <RulesCardModal />
       <Vault />
-
       <ChatTipModal />
       <RainTip />
       <ProvablyFairModal />

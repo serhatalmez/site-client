@@ -188,7 +188,7 @@ const NavbarBrowse = () => {
               <Button
                 onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
                 variant="ghost"
-                className="flex w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"
+                className="flex h-auto w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"
               >
                 <GiftIcon className="text-green-2" />
                 <span className="font-semibold text-green-2 group-data-[collapsible=icon]:hidden">
@@ -200,7 +200,7 @@ const NavbarBrowse = () => {
 
               <RewardsDropDown
                 dropDownOpen={rewardsDropdownOpen}
-                className="absolute top-9"
+                className="absolute top-14"
               />
             </div>
             {items.map((game) => (

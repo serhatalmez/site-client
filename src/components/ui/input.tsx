@@ -36,6 +36,7 @@ export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement>,
     VariantProps<typeof inputVariants> {
   icon?: React.ReactNode;
+  error?: string;
   iconClassName?: string;
 }
 
@@ -68,10 +69,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               hasIcon,
               className,
             }),
+            ...(props.error ? "border-red-2" : ""),
           )}
           ref={ref}
           {...props}
         />
+        {props.error && (
+          <span className="absolute left-0 top-full mt-1 text-xs text-red-2">
+            {props.error}
+          </span>
+        )}
       </div>
     );
   },

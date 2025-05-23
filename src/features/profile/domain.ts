@@ -91,7 +91,16 @@ const setSettings = async (settings: SetSettingsPayloadInterface) => {
   ).data;
 };
 
+const changeUsername = async (username: string) => {
+  return (
+    await api.post<APIResponse<string>>("/user/change-username", {
+      username,
+    })
+  ).data;
+};
+
 export {
+  changeUsername,
   getCashierTransactions,
   getGameTransactions,
   getKYCStatus,

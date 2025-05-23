@@ -33,11 +33,10 @@ const Verification: React.FC = () => {
   const [nextLevel, setNextLevel] = useState(EKYCLevel.LEVEL_1);
   const [level, setLevel] = useState(EKYCLevel.NONE);
   const [isStarted, setIsStarted] = useState(false);
+
   const nextLevelName = useMemo(() => {
     return formatLevel(nextLevel);
   }, [nextLevel]);
-
-  const { openModal } = useModal(EModalType.KYC);
 
   const { data: kycResponse } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_KYC_STATUS],
@@ -187,7 +186,7 @@ const Verification: React.FC = () => {
         </div>
         {isStarted && sumsubToken && (
           <div className="flex w-full items-center rounded-lg bg-dark-1">
-            <div className="relative h-full w-96 max-md:w-full">
+            <div className="relative size-full">
               {sumsubToken.data.data && (
                 <SumsubWebSdk
                   accessToken={sumsubToken?.data.data}

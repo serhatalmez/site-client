@@ -183,7 +183,7 @@ const Cashier = () => {
 
   return (
     <Modal
-      className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-24"
+      className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-16"
       layoutClassName="md:!justfiy-start"
       isOpen={cashierModal.isOpen}
       onClose={() => {

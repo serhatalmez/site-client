@@ -72,7 +72,7 @@ const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
   return (
     <div
       className={cn(
-        "fixed z-[9999] md:w-[300px] w-full mt-2 flex-col rounded bg-dark-2 text-white shadow-lg",
+        "fixed z-[9999] md:w-[300px] w-full mt-2 overflow-hidden flex-col rounded bg-dark-2 text-white shadow-lg",
         className,
       )}
     >
@@ -90,17 +90,16 @@ const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
           return (
             <div
               key={type}
-              className={`flex w-full items-center justify-between bg-dark-2 p-2 ${!isLast ? "border-b border-gray-800" : ""}`}
+              className={`flex w-full items-center justify-between bg-dark-2 p-2 pb-2.5 ${!isLast ? "border-b border-light-5" : ""}`}
             >
               <div className="flex items-center gap-2">
-                <div className="size-8">
-                  <Image
-                    src={RAKEBACK_IMAGES[type]}
-                    alt={`${caseLabel}`}
-                    width={36}
-                    height={24}
-                  />
-                </div>
+                <Image
+                  src={RAKEBACK_IMAGES[type]}
+                  alt={`${caseLabel}`}
+                  width={36}
+                  height={24}
+                />
+
                 <span className="text-sm font-semibold text-light-3">
                   {caseLabel}
                 </span>
@@ -136,7 +135,7 @@ const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
                 ) : (
                   <div className="flex w-24 items-center">
                     <Icons.Clock className="mr-1 size-4" />
-                    <span className="flex-1 text-center text-xs font-semibold tabular-nums">
+                    <span className="flex-1 text-center font-semibold tabular-nums">
                       {formatTimeRemaining(caseInfo.timer)}
                     </span>
                   </div>

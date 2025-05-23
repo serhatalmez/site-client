@@ -97,23 +97,23 @@ const Transactions = () => {
     setPage(1);
   };
 
-  const tableComponent = (
-    <div className="size-full">
-      <DataTable
-        data={data?.data.transactions ?? []}
-        columns={columns}
-        pageSize={pageSize}
-        isLoading={isFetching}
-        pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={data?.data.total ?? 0}
-        currentPage={page}
-        onCurrentPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        onSortingChange={setSortFields}
-        sortFields={sortFields}
-      />
-    </div>
-  );
+  // const tableComponent = (
+  //   <div className="size-full">
+  //     <DataTable
+  //       data={data?.data.transactions ?? []}
+  //       columns={columns}
+  //       pageSize={pageSize}
+  //       isLoading={isFetching}
+  //       pageSizeOptions={[5, 10, 15, 20]}
+  //       totalItems={data?.data.total ?? 0}
+  //       currentPage={page}
+  //       onCurrentPageChange={setPage}
+  //       onPageSizeChange={setPageSize}
+  //       onSortingChange={setSortFields}
+  //       sortFields={sortFields}
+  //     />
+  //   </div>
+  // );
 
   const CashierTabs = [
     {

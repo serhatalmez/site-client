@@ -232,9 +232,9 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             </div>
           </div>
         )}
-        <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4">
-          <Info className="size-3 text-light-5" />
-          <span className="text-sm font-semibold text-light-5">
+        <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-4 bg-dark-1 p-4">
+          <Info className="!size-5 text-light-4" />
+          <span className="text-sm font-semibold text-light-4">
             Payment methods on NicheClear may carry a processing fee.
           </span>
         </div>

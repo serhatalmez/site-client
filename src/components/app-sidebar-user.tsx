@@ -1,11 +1,12 @@
 import { TooltipArrow } from "@radix-ui/react-tooltip";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
-import RewardsIcon from "@/icons/rewards.svg";
+import GiftIcon from "@/icons/gift_filled.svg";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { LevelArea } from "./level-area";
@@ -91,13 +92,17 @@ const AppSidebarUser = () => {
               <Button
                 variant="secondary"
                 onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
-                className="h-[42px] w-full gap-1 truncate text-green-2"
+                className="h-[50px] w-full justify-between truncate p-5"
               >
-                <RewardsIcon className="group-data-[collapsible=icon]:ml-1" />
+                <div className="flex items-center gap-1">
+                  <GiftIcon className="text-green-2" />
 
-                <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
-                  Rewards
-                </span>
+                  <span className="w-[3.8rem] truncate font-semibold  text-green-2 transition-all duration-300 group-data-[collapsible=icon]:w-0">
+                    Rewards
+                  </span>
+                </div>
+
+                <ChevronDown />
               </Button>
             </TooltipTrigger>
             <TooltipContent
