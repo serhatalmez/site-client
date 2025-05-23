@@ -118,7 +118,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
               <span className="text-xs font-semibold text-light-3">
                 Username
               </span>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 max-md:flex-col">
                 <Input
                   className="h-12 w-full font-semibold text-light-3 placeholder:text-light-5"
                   onChange={(e) => setUsernameToSet(e.target.value)}
@@ -128,7 +128,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
                 <Button
                   variant="green"
                   size="sm"
-                  className="h-full px-6 py-3"
+                  className="h-full px-6 py-3 max-md:w-full"
                   // TODO IMPLEMENT CHANGE USERNAME
                 >
                   Change Username
@@ -217,11 +217,13 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
             title="Two Factor Authentication"
             description="Increase your accounts security by enabling 2FA"
             icon={<FaLock className="size-5 text-light-2" />}
+            className="flex-col items-start"
+            contentClassName="w-full"
             content={
               <Button
                 variant="green"
                 size="sm"
-                className="h-full px-6 py-3"
+                className="size-full px-6 py-3"
                 onClick={enableTwoFactorModal.openModal}
                 disabled={me?.twoFactorEnabled}
               >

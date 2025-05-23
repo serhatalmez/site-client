@@ -6,15 +6,15 @@ import { FaLock } from "react-icons/fa";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import { EModalType } from "@/features/modal/types";
 import { PROFILE_WITHDRAW_LOCK_TIMES } from "@/features/profile/constants";
-import { useModal } from "@/hooks/useModal";
 import Time from "@/icons/clock.svg";
 
 import ProfileButtonItem from "./profile-button-item";
 const Safety: React.FC = () => {
-  const selfBanModal = useModal(EModalType.SELFBAN);
+  const { isMobile } = useDeviceSize();
+
   const { selfBan } = useAppStore(
     useShallow((state) => ({
       selfBan: state.selfBan,
@@ -38,31 +38,44 @@ const Safety: React.FC = () => {
           description="Restrict your account temporarily if you feel like you need a
               break"
           icon={<Time className="size-3.5 text-light-2" />}
+          contentClassName="w-full"
+          className="flex-col items-start"
           content={
-            <Button variant="secondary" size="lg" className="px-6">
+            <Button
+              variant="secondary"
+              size="lg"
+              className="px-6 max-md:w-full"
+            >
               Coming soon
             </Button>
           }
           isActive={false}
         />
         <ProfileButtonItem
-          title="Withdraw Lock"
+          title="Cashier Lock"
           description="Lock your deposits and withdraws for a limited time"
           icon={<FaLock className="size-3 text-light-2" />}
+          contentClassName="w-full"
+          className="flex-col items-start"
           content={
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-0.5 rounded-md bg-dark-3 p-0.5">
+            <div className="flex items-center gap-2 max-md:w-full max-md:flex-col">
+              <div className="flex items-center gap-0.5 rounded-md bg-dark-3 p-0.5 max-md:w-full">
                 {PROFILE_WITHDRAW_LOCK_TIMES.map((item) => (
                   <Button
                     variant={selectedTime === item.value ? "default" : "ghost"}
                     key={item.value}
+                    className="!w-full max-md:p-0"
                     onClick={() => setSelectedTime(item.value)}
                   >
                     {item.label}
                   </Button>
                 ))}
               </div>
-              <Button size="lg" className="px-6" onClick={handleConfirm}>
+              <Button
+                size="lg"
+                className="px-6 max-md:w-full"
+                onClick={handleConfirm}
+              >
                 Lock
               </Button>
             </div>

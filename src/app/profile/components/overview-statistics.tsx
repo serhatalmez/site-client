@@ -8,6 +8,7 @@ import {
 } from "@/features/profile/constants";
 import { getStatistics } from "@/features/profile/domain";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 const OverviewStatistics = () => {
@@ -24,7 +25,11 @@ const OverviewStatistics = () => {
           {PROFILE_STATS_CONFIG.map((statistic, index) => (
             <div
               key={index}
-              className="flex w-full flex-col justify-center gap-4 rounded-lg bg-dark-1 p-4"
+              className={cn(
+                "flex w-full flex-col justify-center gap-4 rounded-lg bg-dark-1 p-4",
+                // if its Total Wagered, it should be 2 columns in max-md
+                statistic.key === "totalWagered" && "col-span-2 lg:col-span-1",
+              )}
             >
               <div className="flex items-center gap-3">
                 <statistic.icon className="size-3.5 text-light-4" />

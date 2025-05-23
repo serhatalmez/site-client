@@ -144,7 +144,7 @@ const Verification: React.FC = () => {
           </div>
         </div>
       </div>
-      <div className="flex w-full gap-6">
+      <div className="flex w-full gap-6 max-md:flex-col max-md:gap-2">
         {benefits.map((item) => (
           <div
             key={item.title}
@@ -167,16 +167,16 @@ const Verification: React.FC = () => {
           <Rules className="size-[18px] text-light-2" />
           <span className="text-sm font-semibold text-light-2">KYC</span>
         </div>
-        <div className="flex items-end justify-between">
-          <span className="w-2/3 text-[10px] font-semibold leading-6 text-light-4">
+        <div className="flex items-end justify-between max-md:flex-col max-md:gap-4">
+          <span className="w-2/3 text-[10px] font-semibold leading-6 text-light-4 max-md:w-full">
             All verification checks and documents are stored and analysed by our
             verification partner, Sumsub.com. In some, rare cases of
             troubleshooting, an employee from CSGold will manually check them.
             CSGold or Sumsub.com will never sell your data.
           </span>
           <Button
-            variant="default"
-            className="px-6"
+            variant="green"
+            className="px-6 max-md:w-full"
             onClick={() => {
               handleStart();
             }}
@@ -187,7 +187,7 @@ const Verification: React.FC = () => {
         </div>
         {isStarted && sumsubToken && (
           <div className="flex w-full items-center rounded-lg bg-dark-1">
-            <div className="relative h-full w-96">
+            <div className="relative h-full w-96 max-md:w-full">
               {sumsubToken.data.data && (
                 <SumsubWebSdk
                   accessToken={sumsubToken?.data.data}
