@@ -20,7 +20,7 @@ const CaseInspector = () => {
     <Modal isOpen={isOpen} onClose={closeModal} title={data?.content?.name}>
       {isOpen && data && (
         <div className=" max-h-[520px] ">
-          <div className="grid grid-cols-4 gap-6">
+          <div className="grid grid-cols-3 gap-6 md:grid-cols-4">
             {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
               item.color = getPriceColorKey(item.price, data.content?.price);
               return (

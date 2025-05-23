@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { type INotification } from "@/contexts/NotificationContext/types";
 import { getPaginatedNotifications } from "@/features/notification/domain";
@@ -53,8 +53,26 @@ export default function NotificationContainer() {
     handler: handleNewNotification,
   });
 
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="z-[10000] max-lg:hidden">
+    <div ref={dropdownRef} className="z-[10000] max-lg:hidden">
       <NotificationButton
         setDropdownOpen={setDropdownOpen}
         setNotifications={setNotifications}

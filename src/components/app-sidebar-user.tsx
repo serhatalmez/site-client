@@ -1,7 +1,7 @@
 import { TooltipArrow } from "@radix-ui/react-tooltip";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
@@ -28,6 +28,24 @@ const AppSidebarUser = () => {
       };
     }),
   );
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setRewardsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <div className="flex w-full flex-col gap-6 px-4 pb-6 pt-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
@@ -66,7 +84,7 @@ const AppSidebarUser = () => {
         </div>
       )}
 
-      <div className="relative overflow-visible">
+      <div ref={dropdownRef} className="relative overflow-visible">
         <TooltipProvider delayDuration={0}>
           <Tooltip>
             <TooltipTrigger asChild>

@@ -10,9 +10,10 @@ import Info from "@/icons/info.svg";
 import type { IRouletteRound } from "../../constants/types";
 interface IHeaderButtonsProps {
   round: IRouletteRound;
+  className?: string;
 }
 
-const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
+const SpinHeaderButtons = ({ round, className }: IHeaderButtonsProps) => {
   const { openModal } = useModal(EModalType.INFO_MODAL);
   const [soundOn, setSoundOn] = useState(true);
 
@@ -46,14 +47,15 @@ const SpinHeaderButtons = ({ round }: IHeaderButtonsProps) => {
   };
 
   return (
-    <div className="z-50 flex w-fit items-center justify-between gap-2">
-      <div className="relative flex cursor-pointer items-center gap-2 px-3">
+    // to stop shifting i set the width
+    <div className="z-50 flex w-[265px] items-center justify-between gap-2">
+      <div className="relative flex cursor-pointer items-center gap-2">
         <div className="group relative flex cursor-pointer items-center gap-2 px-3">
           {soundOn ? (
             <>
               <Volume2 className="size-4 text-light-3" onClick={handleMute} />
-              <div className="absolute left-0 top-full mt-1 w-[120px] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                <VolumeSliderSimple className="flex size-5 text-light-3" />
+              <div className="absolute left-0 top-full mt-1  opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                <VolumeSliderSimple className="flex w-[114px] text-light-3" />
               </div>
             </>
           ) : (

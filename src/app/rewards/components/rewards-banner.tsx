@@ -28,7 +28,7 @@ const RewardsBanner = ({
   );
 
   return (
-    <div className="relative mx-auto flex h-[238px] w-full max-w-[1269px] items-center justify-center overflow-hidden bg-rewards-banner py-8">
+    <div className="relative mx-auto -mt-4 flex h-[238px] w-full max-w-[1269px] items-center justify-center overflow-hidden py-8 lg:-mt-8">
       <div className="z-10 flex flex-col items-center">
         <div className="mb-6  flex items-center gap-2">
           <span className=" text-xs text-light-2">Welcome back,</span>

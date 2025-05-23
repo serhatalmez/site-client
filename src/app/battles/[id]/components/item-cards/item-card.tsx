@@ -173,14 +173,14 @@ const ItemCard = ({ item }: ItemCardProps) => {
             </div>
           </div>
 
-          <div className="absolute bottom-0 flex h-[75px] w-full flex-col items-center justify-center">
+          <div className="absolute bottom-1 flex h-[85px] w-full flex-col items-center justify-center">
             <ItemName
               breakLine
               name={itemData.name}
               className="mb-1 w-full text-center text-white"
             />
 
-            <div className=" flex items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
+            <div className=" absolute bottom-0 items-center gap-1 text-xs font-bold text-gold-light-1 md:gap-2">
               <AnimatedNumber
                 value={itemData.price}
                 animate={false}

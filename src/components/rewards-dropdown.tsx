@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { twMerge } from "tailwind-merge";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
@@ -72,12 +71,12 @@ const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
 
   return (
     <div
-      className={twMerge(
-        "fixed z-[9999] flex w-[300px] mt-2 flex-col rounded bg-dark-2 text-white shadow-lg",
+      className={cn(
+        "fixed z-[9999] md:w-[300px] w-full mt-2 flex-col rounded bg-dark-2 text-white shadow-lg",
         className,
       )}
     >
-      <div className="hide-scrollbar flex flex-col">
+      <div className="hide-scrollbar flex w-full flex-col">
         {CASE_TYPES.map((type, index) => {
           if (!rewardsInfo?.rakeCases[type]) return null;
 
@@ -91,7 +90,7 @@ const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
           return (
             <div
               key={type}
-              className={`flex items-center justify-between p-2 ${!isLast ? "border-b border-gray-800" : ""}`}
+              className={`flex w-full items-center justify-between bg-dark-2 p-2 ${!isLast ? "border-b border-gray-800" : ""}`}
             >
               <div className="flex items-center gap-2">
                 <div className="size-8">

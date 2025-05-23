@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { twMerge } from "tailwind-merge";
 
 import { getImagePath } from "@/app/spin/components/helpers/utils";
+import { cn } from "@/lib/utils";
 import { numberToColor } from "@/utils/number-to-color";
 
 const colorToClassName = (color: "red" | "black" | "gold" | "bait") => {
@@ -26,60 +26,49 @@ const SpinGamecard = () => {
   const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing";
 
   return (
-    <>
-      <div className="group relative flex size-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F161F] to-dark-1 max-xl:hidden">
-        <div className="pointer-events-none absolute top-20 size-[450px] rounded-full bg-[#FFD570] opacity-20 blur-3xl" />
-        <div className="pointer-events-none absolute top-40 size-[134px] rounded-full bg-[#FFC170] opacity-100 mix-blend-plus-lighter blur-3xl" />
+    <div className="group relative flex size-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#0F161F] to-dark-1">
+      <div className="pointer-events-none absolute top-20 size-[450px] rounded-full bg-[#FFD570] opacity-20 blur-3xl" />
+      <div className="pointer-events-none absolute top-40 size-[134px] rounded-full bg-[#FFC170] opacity-100 mix-blend-plus-lighter blur-3xl" />
 
-        <div className="absolute top-0 flex size-full items-center justify-center">
-          <div className="absolute flex items-center gap-1 transition-transform duration-1000 ease-in-out">
-            {SetArray.map((value, index) => {
-              const number = parseInt(value, 10);
-              const imagePath = getImagePath(number);
-              const color = numberToColor(number);
-              const bgColor = colorToClassName(color);
+      <div className="absolute top-0 flex size-full items-center justify-center">
+        <div className="absolute flex items-center gap-1 transition-transform duration-1000 ease-in-out">
+          {SetArray.map((value, index) => {
+            const number = parseInt(value, 10);
+            const imagePath = getImagePath(number);
+            const color = numberToColor(number);
 
-              return (
-                <div
-                  key={index}
-                  className={twMerge(
-                    "size-28 rounded-md flex items-center justify-center",
+            return (
+              <div
+                key={index}
+                className={cn(
+                  "size-28 rounded-md flex items-center justify-center",
+                  color === "gold" &&
+                    "group-hover:size-32 transition-all duration-500 ease-in-out",
+                  index === 0 && " opacity-50",
+                  index === 4 && "opacity-60",
+                )}
+              >
+                <Image
+                  width={112}
+                  height={112}
+                  src={imagePath}
+                  alt={`spin-tile`}
+                  className={cn(
+                    "z-10 size-28",
                     color === "gold" &&
                       "group-hover:size-32 transition-all duration-500 ease-in-out",
-                    index === 0 && " opacity-50",
-                    index === 4 && "opacity-60",
                   )}
-                >
-                  <Image
-                    width={112}
-                    height={112}
-                    src={imagePath}
-                    alt={`spin-tile`}
-                    className={twMerge(
-                      "z-10 size-28",
-                      color === "gold" &&
-                        "group-hover:size-32 transition-all duration-500 ease-in-out",
-                    )}
-                    loading="eager"
-                  />
-                </div>
-              );
-            })}
-          </div>
+                  loading="eager"
+                />
+              </div>
+            );
+          })}
         </div>
+      </div>
 
-        <div className="pointer-events-none absolute top-20 size-[500px] rounded-full bg-[#FFC170] opacity-30 blur-3xl" />
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 mx-auto h-full w-[2px] bg-light-1"></div>
-      </div>
-      <div className="h-40 w-full xl:hidden">
-        <Image
-          src={`${CDN_URL}/spin-alternative.png`}
-          alt="Case Bottom"
-          fill
-          className="size-full"
-        />
-      </div>
-    </>
+      <div className="pointer-events-none absolute top-20 size-[500px] rounded-full bg-[#FFC170] opacity-30 blur-3xl" />
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 z-30 mx-auto h-full w-[2px] bg-light-1"></div>
+    </div>
   );
 };
 

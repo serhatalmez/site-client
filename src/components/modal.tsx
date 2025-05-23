@@ -39,7 +39,7 @@ const Modal = memo(
       <Dialog
         as="div"
         className={cn(
-          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  items-center justify-center bg-black/40 text-white max-md:items-end",
+          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  md:items-center pb-16 items-end justify-center bg-black/40 text-white",
           layoutClassName,
         )}
         onClose={onClose}

@@ -158,9 +158,9 @@ const Tickets = () => {
           isOpen={showTicketInfo}
           onClose={() => setShowTicketInfo(false)}
           title="Ticket Info"
-          className="border border-dark-1 bg-dark-2"
+          className="mx-6 w-full border border-dark-1 bg-dark-2"
         >
-          <div className="space-y-4 p-4">
+          <div className="space-y-2 p-4">
             {ticketInfo ? (
               <>
                 <div className="border-b border-gray-b pb-4">

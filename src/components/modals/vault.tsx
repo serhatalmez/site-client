@@ -151,7 +151,7 @@ const Vault = () => {
       isOpen={isOpen}
       onClose={closeModal}
       title="My Vault"
-      layoutClassName="md:!justify-start"
+      layoutClassName="md:!justify-center"
     >
       <div className="flex size-full flex-col">
         <Tabs

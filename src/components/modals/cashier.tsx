@@ -17,7 +17,6 @@ import type {
   WalletMethodType,
 } from "@/features/wallet/types";
 import { useModal } from "@/hooks/useModal";
-import CloseIcon from "@/icons/close.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
@@ -194,25 +193,16 @@ const Cashier = () => {
         cashierModal.closeModal();
       }}
       showHeader={false}
+      disableXButton
     >
       <div
         className={cn(
-          "relative flex flex-row size-full max-md:flex-col h-full",
+          "relative flex size-full h-full",
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-6 p-6">
-          <div className="flex items-center justify-between">
-            <span className="text-lg font-semibold text-white">Wallet</span>
-            <div
-              className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
-              onClick={() => {
-                cashierModal.closeModal();
-              }}
-            >
-              <CloseIcon className="size-[12px]" />
-            </div>
-          </div>
+        <div className="flex w-full flex-col gap-6 p-6 pt-0">
+          <div className="flex items-center justify-between"></div>
           <Tabs
             tabs={[
               {
@@ -318,6 +308,9 @@ const Cashier = () => {
                     })}
                   </div>
                 </div>
+                <div className="flex animate-fade-in flex-col gap-4 pb-5">
+                  <RedeemCode />
+                </div>
               </div>
             )}
 
@@ -346,9 +339,9 @@ const Cashier = () => {
             isPix={currentMethod?.key === "PIX"}
           />
 
-          {cashierModal.data?.type === "DEPOSIT" &&
+          {/* {cashierModal.data?.type === "DEPOSIT" &&
             (currentMethod?.category !== "FIAT" ||
-              currentMethod?.key === "GIFT_CARD") && <RedeemCode />}
+              currentMethod?.key === "GIFT_CARD") && <RedeemCode />} */}
         </div>
 
         {cashierModal.data?.type === "WITHDRAW" &&

@@ -232,7 +232,7 @@ export default function Spinner({
     if (activeTileInfo && activeTileImg) {
       activeTileInfo.style.transition = "all 0ms";
       activeTileInfo.style.opacity = "0";
-      activeTileInfo.style.marginTop = "110px";
+      activeTileInfo.style.marginTop = "95px";
 
       activeTileImg.style.animation = "none";
       activeTileImg.style.marginTop = "0px";
@@ -281,7 +281,7 @@ export default function Spinner({
               if (activeTileInfo && activeTileImg) {
                 activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
                 activeTileInfo.style.opacity = "1";
-                activeTileInfo.style.marginTop = "135px";
+                activeTileInfo.style.marginTop = "115px";
 
                 activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
                 activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;

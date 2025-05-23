@@ -13,7 +13,6 @@ import {
   ERouletteStates,
   type IRouletteRound,
 } from "../constants/types";
-import Confetti from "./confetti";
 import { HistorySection } from "./header/header";
 import SpinHeaderButtons from "./header/header-buttons";
 import Last100 from "./header/last-100";
@@ -262,14 +261,22 @@ const Game = ({
   }
 
   return (
-    <div className="relative flex w-full flex-col items-center gap-6">
+    <div className="relative flex w-full flex-col items-center gap-6 pt-4 lg:pt-8">
       <div
         id="game-glow"
         className={cn(
-          "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-400",
+          "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64  rounded-full transition-all duration-400",
           "bg-light-5",
         )}
       />
+
+      {/* layered left and right side fade */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+
       <div className="flex w-full flex-col items-center gap-6 lg:hidden">
         <SpinHeaderButtons round={round} />
         <Last100 counts={counts} />
@@ -289,13 +296,6 @@ const Game = ({
             {replicators}
           </div>
         </div>
-        {/* layered left fade */}
-        <div className="pointer-events-none absolute left-0 top-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-        <div className="pointer-events-none absolute left-0 top-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-
-        {/* layered right fade */}
-        <div className="pointer-events-none absolute right-0 top-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-        <div className="pointer-events-none absolute right-0 top-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
 
         {/* the timer */}
         <div className="absolute inset-0 z-50 flex items-center justify-center">
@@ -306,7 +306,7 @@ const Game = ({
           >
             <div
               ref={bgElementRef}
-              className="header-timer-faded-bg absolute flex size-full items-center justify-center bg-transparent transition-all"
+              className="absolute flex size-full items-center justify-center bg-transparent transition-all"
             />
 
             <p className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-white/50">
@@ -324,9 +324,9 @@ const Game = ({
           className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white"
         />
 
-        <div className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white">
+        {/* <div className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white">
           <Confetti ref={confettiRef} />
-        </div>
+        </div> */}
       </div>
       <div className="flex w-full flex-col items-center lg:hidden">
         <div className="flex w-full items-center justify-between">

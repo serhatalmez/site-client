@@ -33,10 +33,7 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
     <div className="flex size-full flex-col justify-between gap-6">
       <div className="flex items-center justify-between gap-3">
         <div className="flex h-10 w-full items-center gap-4 rounded bg-dark-4 p-4">
-          <div className="hidden text-xs text-light-3 md:block md:text-sm">
-            Your code
-          </div>
-          <div className="text-xs text-light-3 md:hidden">Code</div>
+          <div className="text-xs text-light-3">Code</div>
           <Divider size="one-md" />
           <Input
             type="text"

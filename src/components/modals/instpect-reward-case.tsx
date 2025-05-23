@@ -21,7 +21,7 @@ import { getPriceColorKey } from "@/utils/price-to-color";
 import { Button } from "../ui/button";
 
 const ASSETS = {
-  RAKEBACK_CASE: "/assets/rewards/rake.webp",
+  RAKEBACK_CASE: "/assets/rewards/t_on_cases.webp",
   getRankCaseImage: (rank: string) =>
     `https://cdn.csgold.bet/assets/v2/rewards/${rank.toLowerCase()}.png`,
 };

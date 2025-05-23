@@ -52,7 +52,7 @@ const BattleUsers = memo(
     return (
       <div className="flex flex-col gap-4 md:gap-6">
         {/* Game mode and tags section */}
-        <div className="flex items-center justify-start md:gap-4">
+        <div className="flex items-center justify-start gap-2 md:gap-4">
           <div className={cn("flex items-center gap-2", colorText)}>
             {/* <Icon
                 className={cn("size-4", isHistory && "text-[#5A6071]")}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -78,25 +79,25 @@ const CasesGrid = ({
       <style>{fadeInUpKeyframes}</style>
 
       <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
-        {cases.map((caseItem, index) => (
-          <div
-            key={`${caseItem.id}-${sortOption}-${index}`}
-            style={{
-              animation: "fadeInUp 0.4s ease-out forwards",
-              animationDelay: `${index * 24}ms`,
-              opacity: 0,
-            }}
-            onClick={(e) => {
-              const safeCaseName = encodeURIComponent(
-                caseItem.name.toLowerCase(),
-              );
-              router.push(`/cases/${safeCaseName}`);
-              e.stopPropagation();
-            }}
-          >
-            <CreationCase content={caseItem} haveAmount={false} />
-          </div>
-        ))}
+        {cases.map((caseItem, index) => {
+          const safeCaseName = encodeURIComponent(caseItem.name.toLowerCase());
+          const href = `/cases/${safeCaseName}`;
+
+          return (
+            <Link
+              href={href}
+              key={`${caseItem.id}-${sortOption}-${index}`}
+              style={{
+                animation: "fadeInUp 0.4s ease-out forwards",
+                animationDelay: `${index * 24}ms`,
+                opacity: 0,
+                display: "block",
+              }}
+            >
+              <CreationCase content={caseItem} haveAmount={false} />
+            </Link>
+          );
+        })}
       </div>
     </>
   );

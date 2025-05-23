@@ -214,7 +214,7 @@ function SpinClient() {
   }
 
   return (
-    <div className="main-padding flex w-full flex-col items-center">
+    <div className="main-padding -mt-4 flex w-full flex-col items-center lg:-mt-8">
       <Game
         round={round}
         startingAt={startingAt}

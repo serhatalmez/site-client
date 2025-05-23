@@ -20,7 +20,7 @@ export function BattleSubHeader({
   if (!flatCases) return null;
 
   return (
-    <div className="flex w-full flex-col items-center justify-between gap-3 md:gap-[24px]">
+    <div className="flex w-full flex-col items-center justify-between gap-0 md:gap-[24px]">
       <div className="relative">
         <CaseCounter
           totalRounds={totalRounds}

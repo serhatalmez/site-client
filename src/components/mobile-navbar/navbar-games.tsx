@@ -20,7 +20,7 @@ const NavbarGames = () => {
             }}
           >
             <game.icon className="size-4 text-light-2" />
-            <div className="text-sm font-semibold text-light-2">
+            <div className="text-sm font-semibold text-light-3">
               {game.name}
             </div>
           </div>

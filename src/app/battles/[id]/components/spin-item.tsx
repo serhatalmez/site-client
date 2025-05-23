@@ -1,5 +1,4 @@
 // import Image from "next/image";
-import Image from "next/image";
 import React, { useRef } from "react";
 
 import { ItemName } from "@/app/battles/components/item-name";
@@ -65,45 +64,29 @@ const SpinItem = ({
         />
         <div
           className={cn(
-            "relative flex z-[9999] items-center justify-center md:h-[150px] md:w-[150px] rounded-full ",
+            "relative flex z-[9999] items-center justify-center md:h-[150px] md:w-[150px] rounded-full",
           )}
           style={{ willChange: "transform" }}
         >
           <div
             id={itemInfoDivId}
-            className={cn(
-              "left-0 top-0 z-[999] flex size-full  flex-col items-center justify-center opacity-0",
-              orientation === "horizontal" ? "mt-[80px]" : "mt-[110px]",
-            )}
+            className={` left-0 top-0 z-[999] mt-[110px] flex size-full scale-[0.7] flex-col items-center justify-center opacity-0 md:scale-100`}
           >
-            <div
-              className={cn(
-                "relative z-[999] flex w-auto overflow-hidden truncate",
-                orientation === "horizontal"
-                  ? "mt-24 right-16"
-                  : "mt-[-80px] md:mt-0",
-              )}
-            >
+            <div className=" relative z-[999] mt-[-100px] flex w-auto overflow-hidden truncate md:mt-0 ">
               <ItemName spinItem name={item.name} displayWearContainer={true} />
             </div>
-            <div
-              className={cn(
-                "relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1",
-                orientation === "horizontal" ? "mt-1 right-16" : "",
-              )}
-            >
+            <div className="relative z-[999] flex items-center justify-center gap-1 text-sm font-bold text-gold-light-1">
               <AnimatedNumber value={item.price} animate={false} showCoins />
             </div>
           </div>
-          <Image
+          <img
             src={item.imageUrl}
-            width={150}
-            height={150}
             id={itemImgDivId}
             alt={`${item.name} skin`}
             className={cn(
-              "absolute z-[5] invert-(0.02) absolute z-10 drop-shadow-item-shadow",
-              isMobile ? "w-[56px]" : "w-[130px] ",
+              "absolute z-[5] w-[56px] md:w-[130px]",
+              "invert-(0.02) absolute z-10",
+              "drop-shadow-item-shadow",
             )}
           />
         </div>

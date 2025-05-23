@@ -84,7 +84,7 @@ function MobileBetListItem({
           />
         )}
         {betsWithColor.map((bet, index) => (
-          <>
+          <React.Fragment key={index}>
             {bet.id !== me?.id && (
               <NewMobileBetItem
                 key={`bet-${bet.id}`}
@@ -95,7 +95,7 @@ function MobileBetListItem({
                 winningColor={winningColor}
               />
             )}
-          </>
+          </React.Fragment>
         ))}
       </div>
     </div>

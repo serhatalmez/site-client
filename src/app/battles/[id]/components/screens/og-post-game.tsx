@@ -214,7 +214,7 @@ export const GameTie: React.FC<PostGameSpinnerProps> = ({
                 height={90}
                 key={`user-${index}-${user.seat}-tiebreaker`}
                 className={cn(
-                  "size-24 rounded-full border transition-all duration-300 shadow-[0_5px_0]",
+                  "size-24 rounded-md border transition-all duration-300 shadow-[0_5px_0]",
                   displayWinner && "opacity-50",
                   displayWinner &&
                     index === LANDING_TILE &&

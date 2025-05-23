@@ -77,7 +77,6 @@ const divided_items = [
     title: "Rewards",
     url: "/rewards",
     icon: RewardsIcon,
-    // green: true,
   },
   {
     title: "Leaderboard",
@@ -298,7 +297,7 @@ export function AppSidebar() {
             </div>
             {activeView === "games" && (
               <>
-                <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+                <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {items.map((item) =>
                     item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
@@ -310,6 +309,7 @@ export function AppSidebar() {
                           asChild
                           tooltip={item.title}
                           size="lg"
+                          className="text-light-4 hover:text-light-2"
                         >
                           <Link
                             href={item.url}
@@ -368,6 +368,7 @@ export function AppSidebar() {
                       asChild
                       tooltip={item.title}
                       size="lg"
+                      className="text-light-4 hover:text-light-2"
                     >
                       <Link
                         href={item.url}
@@ -394,6 +395,7 @@ export function AppSidebar() {
                       vaultModal.openModal({ amount: "20" });
                       if (isMobileMode) setOpen(false);
                     }}
+                    className="text-light-4 hover:text-light-2"
                   >
                     <span>
                       <Vault />
@@ -412,6 +414,7 @@ export function AppSidebar() {
                       redeemAffiliateModal.openModal({ code: "" });
                       if (isMobileMode) setOpen(false);
                     }}
+                    className="text-light-4 hover:text-light-2"
                   >
                     <span>
                       <RedeemCode />
@@ -426,6 +429,7 @@ export function AppSidebar() {
                     size="lg"
                     tooltip={"Support"}
                     onClick={handleCrispToggle}
+                    className="text-light-4 hover:text-light-2"
                   >
                     <span>
                       {crispOpen ? <HeadphoneOff /> : <Support />}

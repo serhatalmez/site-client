@@ -2,7 +2,7 @@ import { Crisp } from "crisp-sdk-web";
 import { ChevronDown, GiftIcon } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { LevelArea } from "@/components/level-area";
@@ -55,9 +55,27 @@ const NavbarBrowse = () => {
   const router = useRouter();
   const { raffleEndDate, leaderboardEndDate } = useLeaderboardStore();
   const [eventsOpen, setEventsOpen] = useState(false);
-  const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
+  const redeemAffiliateModal = useModal(EModalType.CASHIER);
   const vaultModal = useModal(EModalType.VAULT);
   const [crispOpen, setCrispOpen] = useState(false);
+  const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setRewardsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const { me } = useAppStore(
     useShallow((state) => {
@@ -86,15 +104,17 @@ const NavbarBrowse = () => {
     } else if (type === "vault") {
       vaultModal.openModal();
     } else if (type === "redeemCode") {
-      redeemAffiliateModal.openModal();
+      // redeemAffiliateModal.openModal();
+      redeemAffiliateModal.openModal({
+        type: "DEPOSIT",
+      });
     } else if (type === "support") {
       handleCrispToggle();
     }
   };
-  const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
 
   return (
-    <div className="flex w-full flex-col items-center gap-6 p-6">
+    <div className="flex min-h-[500px] w-full flex-col items-center gap-6 p-6">
       <div className="flex w-full items-center gap-4 text-white">
         {me && (
           <div
@@ -140,7 +160,7 @@ const NavbarBrowse = () => {
           Events
         </Button>
       </div>
-      <div className="flex w-full flex-col items-start justify-center gap-1">
+      <div className="flex size-full flex-col items-start justify-center gap-1">
         {eventsOpen ? (
           <>
             <EventCard
@@ -164,21 +184,24 @@ const NavbarBrowse = () => {
           </>
         ) : (
           <>
-            <div className="relative overflow-visible">
+            <div ref={dropdownRef} className="relative w-full overflow-visible">
               <Button
                 onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
                 variant="ghost"
-                className="flex w-56 items-center gap-2 rounded-md bg-dark-3 px-5 py-4 text-white"
+                className="flex w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"
               >
                 <GiftIcon className="text-green-2" />
                 <span className="font-semibold text-green-2 group-data-[collapsible=icon]:hidden">
                   Rewards
                 </span>
                 <span className="flex-1" />
-                <ChevronDown className="" />
+                <ChevronDown />
               </Button>
 
-              <RewardsDropDown dropDownOpen={rewardsDropdownOpen} />
+              <RewardsDropDown
+                dropDownOpen={rewardsDropdownOpen}
+                className="absolute top-9"
+              />
             </div>
             {items.map((game) => (
               <div
@@ -187,7 +210,7 @@ const NavbarBrowse = () => {
                 onClick={() => handleClick(game.href || "", game.type)}
               >
                 <game.icon className="size-4 text-light-2" />
-                <div className="text-sm font-semibold text-light-2">
+                <div className="text-sm font-semibold text-light-3">
                   {game.name}
                 </div>
               </div>

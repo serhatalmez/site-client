@@ -54,70 +54,68 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
   };
 
   return (
-    <>
-      <div className="flex w-full flex-col items-center gap-2">
-        <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-1 pl-4">
-          {/* Input */}
-          <Input
-            placeholder="Type something..."
-            className="flex size-full text-wrap p-0 font-semibold placeholder:text-light-3"
-            value={inputContent}
-            variant={"transparent"}
-            onChange={(e) => handleInputChange(e.target.value)}
-            onKeyDown={handleKeyDown}
-            ref={(el) => {
-              setInputRef(el);
-            }}
-          />
+    <div className="-mt-4 mb-1 flex w-full flex-col  items-center gap-2">
+      <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-1 pl-4">
+        {/* Input */}
+        <Input
+          placeholder="Type something..."
+          className="flex size-full text-wrap p-0 font-semibold placeholder:text-light-3"
+          value={inputContent}
+          variant={"transparent"}
+          onChange={(e) => handleInputChange(e.target.value)}
+          onKeyDown={handleKeyDown}
+          ref={(el) => {
+            setInputRef(el);
+          }}
+        />
 
-          <Popover>
-            <PopoverTrigger className="flex items-center justify-center p-2 text-light-3 hover:text-yellow-2">
-              <Emoji className="size-5" />
-            </PopoverTrigger>
-            <PopoverContent
-              variant="secondary"
-              className="right-2 z-[100] mb-4 mr-5 bg-none"
-            >
-              <ChatEmoji insertEmoji={handleEmojiInsert} />
-            </PopoverContent>
-          </Popover>
-          <Button
-            variant={"secondary"}
-            size={"icon"}
-            className="px-4"
-            onClick={() => {
-              if (inputContent.trim()) {
-                onSendMessage.mutate({
-                  room: EChatRoom.EN,
-                  message: inputContent,
-                });
-                mentionAddedRef.current = false;
-              }
-            }}
+        <Popover>
+          <PopoverTrigger className="flex items-center justify-center p-2 text-light-3 hover:text-yellow-2">
+            <Emoji className="size-5" />
+          </PopoverTrigger>
+          <PopoverContent
+            variant="secondary"
+            className="right-2 z-[100] mb-4 mr-5 bg-none"
           >
-            <SendIcon />
-          </Button>
-        </div>
-        <div className="flex w-full justify-between">
-          {/* <div className="text-sm font-semibold text-light-5">
+            <ChatEmoji insertEmoji={handleEmojiInsert} />
+          </PopoverContent>
+        </Popover>
+        <Button
+          variant={"secondary"}
+          size={"icon"}
+          className="px-4"
+          onClick={() => {
+            if (inputContent.trim()) {
+              onSendMessage.mutate({
+                room: EChatRoom.EN,
+                message: inputContent,
+              });
+              mentionAddedRef.current = false;
+            }
+          }}
+        >
+          <SendIcon />
+        </Button>
+      </div>
+      <div className="flex w-full justify-between px-2 ">
+        {/* <div className="text-sm font-semibold text-light-5">
             <p>{inputContent.length}/160</p>
           </div> */}
-          <div
-            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
-            onClick={() => tipModal.openModal()}
-          >
-            <TipRain />
-            <div className="text-sm font-semibold">Send Tip</div>
-          </div>
-          <div
-            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
-            onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
-          >
-            <ChatRules className="size-4" />
-            <div className="text-sm font-semibold">Chat Rules</div>
-          </div>
+        <div
+          className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
+          onClick={() => tipModal.openModal()}
+        >
+          <TipRain />
+          <div className="text-sm font-semibold">Send Tip</div>
+        </div>
+        <div
+          className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
+          onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
+        >
+          <ChatRules className="size-4" />
+          <div className="text-sm font-semibold">Chat Rules</div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

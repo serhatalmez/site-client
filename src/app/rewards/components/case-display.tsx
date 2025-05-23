@@ -61,7 +61,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   return (
     <>
       <div className="mb-4 flex w-full justify-start">
-        <div className="flex items-center gap-2 text-lg font-bold text-light-2">
+        <div className="flex items-center gap-2 py-2 text-lg font-bold text-light-2">
           <span className="text-light-2">
             <Icons.Cases />
           </span>
@@ -125,6 +125,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                       size="sm"
                       onClick={() => handleInspectRakeCase(type)}
                       className="z-30 flex-1"
+                      disabled={isLocked}
                     >
                       Inspect
                     </Button>

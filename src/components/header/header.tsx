@@ -33,6 +33,8 @@ const Header = () => {
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
 
+  const kycModal = useModal(EModalType.KYC);
+
   const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
