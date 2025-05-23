@@ -1,13 +1,20 @@
 import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
+import type { Dispatch, SetStateAction } from "react";
 
 import { Button } from "@/components/ui/button";
 import { VolumeSlider } from "@/components/volume-slider";
+import { Icons } from "@/constants/icons";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import Info from "@/icons/info.svg";
-const CaseHeader = () => {
+interface CaseHeaderProps {
+  goldToggle: boolean;
+  setGoldToggle: Dispatch<SetStateAction<boolean>>;
+}
+
+const CaseHeader = ({ goldToggle, setGoldToggle }: CaseHeaderProps) => {
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
 
   return (
@@ -25,6 +32,13 @@ const CaseHeader = () => {
       </div>
       <div className="flex gap-2">
         <VolumeSlider className="relative w-max" buttonSize="sm-icon" left />
+        <Button
+          variant={goldToggle ? "default" : "secondary"}
+          size="sm-icon"
+          onClick={() => setGoldToggle((prev) => !prev)}
+        >
+          <Icons.CsgoldVector className="size-5" />
+        </Button>
         <Button
           variant="secondary"
           size="sm-icon"

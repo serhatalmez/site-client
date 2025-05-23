@@ -111,11 +111,10 @@ const generateGoldenItems = ({
   if (goldenItems.length === 0) return [];
 
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
-    // Handle winning tile
+    // Handle winning tile - use the ACTUAL winning item, not a gold dummy
     if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
       if (!winningItem) return goldenItems[0];
-
-      return winningItem;
+      return winningItem; // Return the actual winning item
     }
 
     // Generate deterministic random number
