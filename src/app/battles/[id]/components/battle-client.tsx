@@ -717,12 +717,15 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                 className="pointer-events-none absolute top-[40%] z-10 h-px w-full translate-y-[-50%] md:top-[50%]"
                 id="csg-spinner-center-marker"
               />
-              <div
-                className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
-                id="csg-battles-syncing-text"
-              >
-                syncing with next round...
-              </div>
+              {(currentBattleState === BattleStates.PREPARING ||
+                currentBattleState === BattleStates.PLAYING) && (
+                <div
+                  className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
+                  id="csg-battles-syncing-text"
+                >
+                  syncing with next round...
+                </div>
+              )}
 
               {usersWithSlots.map((user) => (
                 <div

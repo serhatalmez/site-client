@@ -104,7 +104,7 @@ const OtherProfile = () => {
 
   return (
     <Modal
-      className="flex min-h-[270px] !max-w-[570px] flex-col items-center justify-center rounded-xl border border-dark-1 bg-dark-2 !p-0"
+      className="absolute inset-x-0 top-1/2 mx-auto flex max-h-[200px] min-h-[270px] !max-w-[570px] -translate-y-1/2 flex-col items-center justify-center rounded-xl border border-dark-1 bg-dark-2 !p-0"
       isOpen={otherProfileModal.isOpen}
       onClose={otherProfileModal.closeModal}
       showHeader={false}

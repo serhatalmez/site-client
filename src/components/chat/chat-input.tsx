@@ -75,7 +75,7 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
           </PopoverTrigger>
           <PopoverContent
             variant="secondary"
-            className="right-2 z-[100] mb-4 mr-5 bg-none"
+            className="right-2 z-[99999] mb-4 mr-5 bg-none"
           >
             <ChatEmoji insertEmoji={handleEmojiInsert} />
           </PopoverContent>

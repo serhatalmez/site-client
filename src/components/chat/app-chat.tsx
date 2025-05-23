@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -20,6 +20,7 @@ import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 export function AppChat() {
   const [messages, setMessages] = useState<IChatMessage[]>([]);
   const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null);
+
   const { me, onlines } = useAppStore(
     useShallow((state) => ({
       me: state.me,
@@ -33,6 +34,20 @@ export function AppChat() {
   });
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  // we can add this to make a gay ah new message button like to scroll to the bottom
+  const scrollToBottom = useCallback(
+    (behavior: "smooth" | "instant" = "smooth") => {
+      if (chatContainerRef.current) {
+        const container = chatContainerRef.current;
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: behavior,
+        });
+      }
+    },
+    [],
+  );
 
   const handleNewMessage = (message: IChatMessage) => {
     setMessages((prevMessages) => [...prevMessages, message]);
@@ -58,42 +73,12 @@ export function AppChat() {
     })),
   );
 
-  // Scroll to bottom whenever messages change
-  useEffect(() => {
-    const scrollToBottom = () => {
-      if (chatContainerRef.current) {
-        const container = chatContainerRef.current;
-        // Smooth scroll to bottom
-        container.scrollTo({
-          top: container.scrollHeight,
-          behavior: "smooth",
-        });
-      }
-    };
-
-    // Small delay to ensure content is rendered
-    const timeoutId = setTimeout(scrollToBottom, 100);
-    return () => clearTimeout(timeoutId);
-  }, [messages]);
-
   useEffect(() => {
     if (messagesData) {
       setMessages(messagesData.data);
+      scrollToBottom("instant");
     }
-  }, [messagesData]);
-
-  // const handleMention = useCallback((username: string) => {
-  //   // Check if we're already mentioning this user
-  //   if (!inputContent.includes(`@${username}`)) {
-  //     // If input is empty, just add the mention
-  //     if (inputContent.trim() === "") {
-  //       setInputContent(`@${username} `);
-  //     } else {
-  //       // If input has content, add mention at cursor position or end
-  //       setInputContent(`${inputContent} @${username} `);
-  //     }
-  //   }
-  // }, []);
+  }, [messagesData, scrollToBottom]);
 
   const [open, setOpen] = useState(false);
   const [isMobileMode, setIsMobileMode] = useState(false);
@@ -164,14 +149,12 @@ export function AppChat() {
       const mentionText = `@${username} `;
       const cursorPosition = inputRef.selectionStart;
 
-      // Insert the mention at the cursor position
-      const cursorPos = cursorPosition ?? 0; // Default to 0 if null
+      const cursorPos = cursorPosition ?? 0;
       const newValue =
         inputValue.slice(0, cursorPos) +
         mentionText +
         inputValue.slice(cursorPos);
 
-      // Update the input value and set the cursor position
       inputRef.value = newValue;
       const newCursorPos = cursorPos + mentionText.length;
       inputRef.setSelectionRange(newCursorPos, newCursorPos);

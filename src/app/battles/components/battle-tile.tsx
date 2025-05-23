@@ -69,6 +69,28 @@ const GradientColorsForBattleMode = {
   CURSED: ["#261930", "#191B22"],
   TERMINAL: ["#2E1919", "#191B22"],
 };
+
+const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
+  <div
+    className={cn(
+      "flex items-center justify-center rounded-lg p-2 w-full",
+      isWinner
+        ? "bg-green-4 border border-green-3"
+        : "bg-red-4 border border-red-3",
+    )}
+  >
+    <div className="flex w-8 items-center justify-center">
+      {isWinner ? (
+        <WinB className="size-4 text-green-400" />
+      ) : (
+        <Loss className="size-4 text-red-400" />
+      )}
+    </div>
+  </div>
+));
+
+WinLossIndicator.displayName = "WinLossIndicator";
+
 const BattleTile = ({
   battle,
   isHistory,
@@ -124,61 +146,59 @@ const BattleTile = ({
   }, [battle.winners, me]);
 
   return (
-    <div className="flex h-full flex-row gap-2">
-      {isHistory && (
+    <div className="flex flex-col gap-2">
+      {/* Main Battle Tile */}
+      <div className="flex h-full flex-row gap-2">
+        {/* Win/Loss Indicator - Desktop Only */}
+        {isHistory && (
+          <div className="hidden md:flex">
+            <WinLossIndicator isWinner={isWinner} />
+          </div>
+        )}
+
         <div
           className={cn(
-            "flex items-center justify-center rounded-lg",
-            isWinner
-              ? "bg-green-4 border border-green-3"
-              : "bg-red-4 border border-red-3",
+            "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
+            "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
+            isHistory ? "" : "border-l-2",
           )}
+          style={tileStyle}
         >
-          <div className="flex w-8 items-center  justify-center">
-            {isWinner ? (
-              <WinB className="size-4 text-green-400" />
-            ) : (
-              <Loss className="size-4 text-red-400" />
-            )}
-          </div>
-        </div>
-      )}
-
-      <div
-        className={cn(
-          "relative flex flex-col md:flex-row w-full items-start md:items-center justify-between rounded-lg",
-          "md:px-6 px-4 py-4 md:py-0 gap-4 md:gap-8 md:h-32",
-          isHistory ? "" : "border-l-2",
-        )}
-        style={tileStyle}
-      >
-        <div className="w-full shrink-0 md:w-72">
-          <BattleUsers
-            battle={battle}
-            users={users}
-            newSlots={newSlots}
-            isHistory={isHistory}
-          />
-        </div>
-        <div className="relative flex h-[96px] w-full items-center justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
-          <div className="relative flex h-full  w-[600px] items-center">
-            <Cases
-              cases={battle.cases}
-              selector
-              currentRound={currentRound}
+          <div className="w-full shrink-0 md:w-72">
+            <BattleUsers
               battle={battle}
+              users={users}
+              newSlots={newSlots}
               isHistory={isHistory}
-              containerWidth={600}
-              isTile
             />
           </div>
-        </div>
+          <div className="relative flex h-[96px] w-full items-center justify-start overflow-hidden rounded-lg border border-dark-1 bg-dark-4">
+            <div className="relative flex h-full w-[600px] items-center">
+              <Cases
+                cases={battle.cases}
+                selector
+                currentRound={currentRound}
+                battle={battle}
+                isHistory={isHistory}
+                containerWidth={600}
+                isTile
+              />
+            </div>
+          </div>
 
-        <div className="w-full shrink-0 md:w-56">
-          <BattleInfo battle={battle} />
+          <div className="w-full shrink-0 md:w-56">
+            <BattleInfo battle={battle} />
+          </div>
         </div>
       </div>
+
+      {isHistory && (
+        <div className="flex justify-center md:hidden">
+          <WinLossIndicator isWinner={isWinner} />
+        </div>
+      )}
     </div>
   );
 };
+
 export default memo(BattleTile);
