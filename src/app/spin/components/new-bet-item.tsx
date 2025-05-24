@@ -17,8 +17,28 @@ interface INewBetItem {
   round: IRouletteRound;
   betsWithColor: IRouletteBet[];
   winningColor: string;
+  color: string;
   isMe?: boolean;
 }
+
+const colorsToOwnBetColor: Record<string, { pin: string; bg: string }> = {
+  RED: {
+    pin: "text-[#60697E]",
+    bg: "bg-light-5",
+  },
+  BLACK: {
+    pin: "text-[#4A527F]",
+    bg: "bg-[#2B304E]",
+  },
+  GOLD: {
+    pin: "text-[#685A4D]",
+    bg: "bg-[#37302A]",
+  },
+  BAIT: {
+    pin: "text-[#7D4F4F]",
+    bg: "bg-[#452C2C]",
+  },
+};
 
 const NewBetItem = ({
   bet,
@@ -26,6 +46,7 @@ const NewBetItem = ({
   round,
   betsWithColor,
   winningColor,
+  color,
   isMe = false,
 }: INewBetItem) => {
   return (
@@ -33,12 +54,12 @@ const NewBetItem = ({
       className={cn(
         "flex h-12 max-h-12 w-full relative items-center justify-between bg-dark-1 px-4 py-3",
         index === betsWithColor.length - 1 && "rounded-b-lg",
-        isMe && "bg-light-5",
+        isMe && colorsToOwnBetColor[color]?.bg,
       )}
     >
       {isMe && (
         <div className="absolute -left-2 -top-2 z-[100] flex size-4 items-center justify-center">
-          <Pin className="size-4 text-[#60697E]" />
+          <Pin className={cn("size-4", colorsToOwnBetColor[color]?.pin)} />
         </div>
       )}
       <div className="flex items-center gap-2">

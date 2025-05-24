@@ -68,6 +68,7 @@ function DesktopBetListItem({
       <div className="-mt-0.5 flex h-fit w-full flex-col items-start gap-px rounded-b-lg border-dark-1 bg-dark-2 p-0">
         {betsWithColor.some((bet) => bet.id === me?.id) && (
           <NewBetItem
+            color={color}
             key={`bet-${me?.id}`}
             bet={betsWithColor.find((bet) => bet.id === me?.id) as IRouletteBet}
             index={0}
@@ -81,6 +82,7 @@ function DesktopBetListItem({
           <>
             {bet.id !== me?.id && (
               <NewBetItem
+                color={color}
                 key={`bet-${bet.id}`}
                 bet={bet}
                 index={index}
