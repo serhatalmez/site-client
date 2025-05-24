@@ -249,8 +249,8 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
             title="Two Factor Authentication"
             description="Increase your accounts security by enabling 2FA"
             icon={<FaLock className="size-5 text-light-2" />}
-            className="flex-col items-start"
-            contentClassName="w-full"
+            contentClassName="max-md:w-full"
+            className="max-md:flex-col max-md:items-start"
             content={
               <Button
                 variant="green"

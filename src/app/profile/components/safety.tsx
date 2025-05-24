@@ -38,8 +38,8 @@ const Safety: React.FC = () => {
           description="Restrict your account temporarily if you feel like you need a
               break"
           icon={<Time className="size-3.5 text-light-2" />}
-          contentClassName="w-full"
-          className="flex-col items-start"
+          contentClassName="max-md:w-full"
+          className="max-md:flex-col max-md:items-start"
           content={
             <Button
               variant="secondary"
@@ -55,8 +55,8 @@ const Safety: React.FC = () => {
           title="Cashier Lock"
           description="Lock your deposits and withdraws for a limited time"
           icon={<FaLock className="size-3 text-light-2" />}
-          contentClassName="w-full"
-          className="flex-col items-start"
+          contentClassName="max-md:w-full"
+          className="max-md:flex-col max-md:items-start"
           content={
             <div className="flex items-center gap-2 max-md:w-full max-md:flex-col">
               <div className="flex items-center gap-0.5 rounded-md bg-dark-3 p-0.5 max-md:w-full">
