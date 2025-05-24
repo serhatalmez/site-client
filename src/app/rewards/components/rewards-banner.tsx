@@ -2,7 +2,9 @@ import Image from "next/image";
 import React from "react";
 
 import { LevelArea } from "@/components/level-area";
-import { Icons } from "@/constants/icons";
+import Coin from "@/icons/coin.svg";
+import GiftFilled from "@/icons/gift_filled.svg";
+import { cn } from "@/lib/utils";
 import type { LevelInfo } from "@/types/level";
 
 interface RewardsBannerProps {
@@ -28,7 +30,10 @@ const RewardsBanner = ({
   );
 
   return (
-    <div className="relative mx-auto -mt-4 flex h-[238px] w-full max-w-[1269px] items-center justify-center overflow-hidden py-8 lg:-mt-8">
+    <div
+      className={cn(`relative mx-auto -mt-4 flex h-[238px] w-full max-w-[1269px]
+     items-center justify-center  overflow-hidden py-8 lg:-mt-8`)}
+    >
       <div className="z-10 flex flex-col items-center">
         <div className="mb-6  flex items-center gap-2">
           <span className=" text-xs text-light-2">Welcome back,</span>
@@ -45,7 +50,7 @@ const RewardsBanner = ({
         </div>
         <div className="mb-6 flex items-center gap-2">
           <div className="size-6 text-yellow-2">
-            <Icons.GiftFilled className="size-full" />
+            <GiftFilled className="size-full" />
           </div>
           <h1 className="text-3xl font-bold text-white">Rewards</h1>
         </div>
@@ -95,10 +100,10 @@ const RewardsBanner = ({
         </div>
       </div>
 
-      <div className="">
+      <>
         <div className="absolute left-10 top-0">
           <div className="relative">
-            <div className="absolute -top-6 left-20 size-16 bg-purple-1 opacity-30 blur-xl"></div>
+            <div className="absolute -top-6 left-0 size-16 bg-purple-1 opacity-30 blur-xl md:left-[110px]"></div>
             <div className="absolute left-20 top-2">
               <Image
                 src="/assets/rewards/grid.webp"
@@ -108,7 +113,7 @@ const RewardsBanner = ({
                 className="opacity-20"
               />
             </div>
-            <div className="relative left-16">
+            <div className="relative left-[-60px]  md:left-16">
               <Image
                 src="/assets/rewards/glock_fade.webp"
                 alt="Weapon Skin"
@@ -119,53 +124,51 @@ const RewardsBanner = ({
           </div>
         </div>
 
-        <div className="absolute right-10 top-0">
-          <div className="relative">
-            <div className="absolute  left-20 size-20 bg-red-1 opacity-20 blur-xl"></div>
-            <div className="absolute ">
-              <Image
-                src="/assets/rewards/grid.webp"
-                alt="Grid"
-                width={180}
-                height={150}
-                className="opacity-20"
-              />
-            </div>
-            <div className="relative">
-              <Image
-                src="/assets/rewards/karambit.webp"
-                alt="Weapon Skin"
-                width={300}
-                height={400}
-                className="z-10 opacity-70"
-              />
-            </div>
+        <div className="absolute right-0 top-0 w-full">
+          <div className="absolute left-10 size-20 bg-red-1 opacity-20 blur-xl md:left-[100px]"></div>
+          <div className="absolute ">
+            <Image
+              src="/assets/rewards/grid.webp"
+              alt="Grid"
+              width={180}
+              height={150}
+              className="opacity-20"
+            />
+          </div>
+          <div className="fixed right-[-100px] top-[50px] rotate-90 scale-75 sm:right-[9%] sm:top-0 sm:rotate-0 sm:scale-100">
+            <Image
+              src="/assets/rewards/karambit.webp"
+              alt="Weapon Skin"
+              width={300}
+              height={400}
+              className="z-10 opacity-70 "
+            />
           </div>
         </div>
-      </div>
+      </>
 
       <div className="">
         <div className="absolute left-32 top-1/3">
           <div className="size-8 opacity-30">
-            <Icons.Coin className="size-full blur-sm" />
+            <Coin className="size-full blur-sm" />
           </div>
         </div>
 
         <div className="absolute bottom-0 left-48">
           <div className="size-10 opacity-30">
-            <Icons.Coin className="size-full" />
+            <Coin className="size-full blur-sm md:blur-0" />
           </div>
         </div>
 
         <div className="absolute right-96 top-5">
           <div className="size-8 opacity-30">
-            <Icons.Coin className="size-full" />
+            <Coin className="size-full blur-sm md:blur-0" />
           </div>
         </div>
 
-        <div className="absolute  top-1">
+        <div className="absolute right-3 top-1">
           <div className="size-6 opacity-20">
-            <Icons.Coin className="size-full blur-sm" />
+            <Coin className="size-full blur-sm" />
           </div>
         </div>
       </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 import React, {
   useCallback,
   useEffect,
@@ -17,6 +19,8 @@ import type {
 } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
+import Cases from "@/icons/cases.svg";
+import { cn } from "@/lib/utils";
 
 import { fetchInfoUser, fetchRankcaseForUser } from "../api/rewards-api";
 import CaseDisplay from "./case-display";
@@ -25,7 +29,6 @@ import RankCases from "./rank-cases";
 import RewardsBanner from "./rewards-banner";
 
 const Rewards = () => {
-  const [isLoading, setIsLoading] = useState(true);
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
@@ -56,32 +59,33 @@ const Rewards = () => {
 
   const [rakeValue, setRakeValue] = useState(0);
 
-  const fetchUserInfoData = useCallback(async () => {
-    setIsLoading(true);
-    const response = await fetchInfoUser();
-    if (response.success) {
-      setRankCases(response.data.rankCases);
-      setRakeCases(response.data.rakeCases);
-
-      if (response.data.rakeCases.daily?.rakeCase?.price) {
-        setRakeValue(response.data.rakeCases.daily.rakeCase.price);
-      }
-    }
-    setIsLoading(false);
-  }, []);
+  const { data: userInfo, isLoading } = useQuery({
+    queryKey: ["userInfo"],
+    queryFn: fetchInfoUser,
+    refetchOnWindowFocus: false,
+  });
 
   useEffect(() => {
-    fetchUserInfoData();
-  }, [fetchUserInfoData]);
+    if (userInfo?.success) {
+      setRankCases(userInfo.data.rankCases);
+      setRakeCases(userInfo.data.rakeCases);
 
-  useMemo(() => {
-    if (rankCases.length > 0 && me && !rankInitialized.current) {
-      setSelectedRank(
-        me.currentLevel.Tier.toLowerCase() as (typeof levels)[number],
-      );
-      rankInitialized.current = true;
+      if (userInfo.data.rakeCases.daily?.rakeCase?.price) {
+        setRakeValue(userInfo.data.rakeCases.daily.rakeCase.price);
+      }
+
+      if (
+        userInfo.data.rankCases.length > 0 &&
+        me &&
+        !rankInitialized.current
+      ) {
+        setSelectedRank(
+          me.currentLevel.Tier.toLowerCase() as (typeof levels)[number],
+        );
+        rankInitialized.current = true;
+      }
     }
-  }, [rankCases, me]);
+  }, [userInfo, me]);
 
   const getRankKeysMap = useCallback(() => {
     if (rankCases.length > 0) {
@@ -177,40 +181,79 @@ const Rewards = () => {
     });
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center p-12">
-        <div className="text-lg text-gray-400">Loading rewards...</div>
-      </div>
-    );
+  if (!me) {
+    return;
   }
 
   return (
-    <div className="flex w-full items-center justify-center">
-      <div className="main-padding w-full ">
-        {me?.currentLevel && me?.nextLevel && (
-          <RewardsBanner
-            currentLevelInfo={me.currentLevel}
-            nextLevelInfo={me.nextLevel}
-            currentXP={me?.xp ?? 0}
-            targetXP={me?.nextLevel?.XP ?? 0}
-            username={me?.username ?? ""}
-            userAvatarUrl={me?.avatar ?? ""}
-          />
+    <div className="flex w-full flex-col items-center justify-center">
+      <div
+        className={cn(
+          `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
         )}
+      />
 
-        <CaseDisplay
-          handleInspectRakeCase={handleViewRakeCase}
-          handleOpenRakeCase={handleOpenRakeCase}
-          rakeCases={rakeCases}
+      <div className="main-padding w-full bg-transparent ">
+        <RewardsBanner
+          currentLevelInfo={me.currentLevel}
+          nextLevelInfo={me.nextLevel}
+          currentXP={me?.xp ?? 0}
+          targetXP={me?.nextLevel?.XP ?? 0}
+          username={me?.username ?? ""}
+          userAvatarUrl={me?.avatar ?? ""}
         />
 
-        <RankCases
-          handleInspectCase={(rankId: string) => handleViewRankCase(rankId)}
-          handleOpenCase={(rankId: string) => handleOpenRankCase(rankId)}
-          userXP={me?.xp ?? 0}
-          rankKeysData={getRankKeysMap()}
-        />
+        <div className="mb-4 hidden w-full justify-start md:flex">
+          <div className="flex items-center gap-2 py-2 text-lg font-bold text-light-2">
+            <span className="text-light-2">
+              <Cases />
+            </span>
+            Rakeback
+          </div>
+        </div>
+
+        <div className={cn("flex w-full flex-col items-center justify-center")}>
+          <Loader2
+            className={cn(
+              "absolute z-30 text-yellow-2 h-10 w-10 animate-spin hidden",
+              isLoading && "pointer-events-none block",
+            )}
+          />
+          <div
+            className={cn(
+              "flex w-full b flex-col items-center justify-center",
+              isLoading && "pointer-events-none opacity-50 blur-[2px]",
+            )}
+          >
+            <CaseDisplay
+              handleInspectRakeCase={handleViewRakeCase}
+              handleOpenRakeCase={handleOpenRakeCase}
+              rakeCases={rakeCases}
+            />
+          </div>
+        </div>
+
+        <div className={cn("flex w-full flex-col items-center justify-center")}>
+          <Loader2
+            className={cn(
+              "absolute z-30 text-yellow-2 h-10 w-10 animate-spin hidden",
+              isLoading && "pointer-events-none block",
+            )}
+          />
+          <div
+            className={cn(
+              "flex w-full b flex-col items-center justify-center",
+              isLoading && "pointer-events-none opacity-50 blur-[2px]",
+            )}
+          >
+            <RankCases
+              handleInspectCase={(rankId: string) => handleViewRankCase(rankId)}
+              handleOpenCase={(rankId: string) => handleOpenRankCase(rankId)}
+              userXP={me?.xp ?? 0}
+              rankKeysData={getRankKeysMap()}
+            />
+          </div>
+        </div>
         <CreatorProgramBanner />
       </div>
     </div>

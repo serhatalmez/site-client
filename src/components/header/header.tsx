@@ -33,7 +33,7 @@ const Header = () => {
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
 
-  const kycModal = useModal(EModalType.KYC);
+  // const kycModal = useModal(EModalType.KYC);
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -104,7 +104,7 @@ const Header = () => {
     });
 
     if (me && me.role === "UNVERIFIED_USER") {
-      kycModal.openModal();
+      // kycModal.openModal();
     } else {
       cashierModal.openModal({
         type: "DEPOSIT",

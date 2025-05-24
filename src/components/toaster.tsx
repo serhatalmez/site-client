@@ -69,6 +69,9 @@ const Toaster = () => {
   return (
     <ToasterHot
       position="bottom-right"
+      containerStyle={{
+        bottom: "80px",
+      }}
       toastOptions={{
         duration: 5000,
       }}

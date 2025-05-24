@@ -196,10 +196,6 @@ module.exports = {
       },
 
       backgroundImage: {
-        "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
-        "footer-logo": 'url("/assets/icons/footer-logo.svg")',
-        "profile-banner":
-          'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
         "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
         "maintenance-bg":
@@ -220,8 +216,6 @@ module.exports = {
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0) 100%)",
         "qr-secret":
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
-        "rewards-banner":
-          "radial-gradient(50% 100% at 50% 0%, #202430 0%, #111218 100%);",
         "affiliates-banner":
           "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
         "landing-banner":
