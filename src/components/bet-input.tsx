@@ -41,7 +41,7 @@ const BetInput = ({
     const { value } = e.target;
     // maximum 2 decimal places
     const amount = parseFloat(value);
-    if (amount > maxAmount || amount < minAmount) {
+    if (amount > maxAmount) {
       setAmount(maxAmount);
     } else {
       setAmount(amount);
@@ -98,7 +98,7 @@ const BetInput = ({
             )}
             onChange={handleInput}
             placeholder="Enter bet amount"
-            value={betAmount > 0 ? betAmount : ""}
+            value={betAmount >= 0 ? betAmount : ""}
             ref={inputRef}
           />
         </div>
