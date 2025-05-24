@@ -245,19 +245,11 @@ export default function Spinner({
       activeTileInfo.style.transition = "all 0ms";
       activeTileInfo.style.opacity = "0";
 
-      if (orientation === "horizontal") {
-        activeTileInfo.style.marginLeft = "110px";
-      } else {
-        activeTileInfo.style.marginTop = "110px";
-      }
+      activeTileInfo.style.marginTop = "110px";
 
       activeTileImg.style.animation = "none";
 
-      if (orientation === "horizontal") {
-        activeTileImg.style.marginLeft = "0px";
-      } else {
-        activeTileImg.style.marginTop = "0px";
-      }
+      activeTileImg.style.marginTop = "0px";
 
       activeTileImg.style.filter = "brightness(1)";
     }
@@ -336,13 +328,9 @@ export default function Spinner({
                   activeTileInfo.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
                   activeTileInfo.style.opacity = "1";
                   activeTileInfo.style.marginTop = "100px";
-                  if (orientation === "horizontal") {
-                    activeTileInfo.style.marginLeft = "135px";
-                    activeTileImg.style.marginLeft = "-25px";
-                  } else {
-                    activeTileInfo.style.marginTop = "135px";
-                    activeTileImg.style.marginTop = "-25px";
-                  }
+
+                  activeTileInfo.style.marginTop = "135px";
+                  activeTileImg.style.marginTop = "-25px";
 
                   activeTileImg.style.animation = "wiggleY 1.4s ease infinite";
                   activeTileImg.style.transition = `all ${serverInfo.spinnerTimings.CENTER_DELAY}ms`;
