@@ -19,26 +19,29 @@ import { Button } from "./ui/button";
 interface RewardsDropDownProps {
   dropDownOpen: boolean;
   className?: string;
+  closeDropDown?: () => void;
 }
 
 const CASE_TYPES: TPrizePoolType[] = ["daily", "weekly", "monthly"];
 
-const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
+const RewardsDropDown = ({
+  dropDownOpen,
+  closeDropDown,
+  className,
+}: RewardsDropDownProps) => {
   const [rewardsInfo, setRewardsInfo] = useState<RewardsInfoResponse | null>(
     null,
   );
 
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
-  // Only fetch data once when component mounts
-  useEffect(() => {
-    const fetchRewards = async () => {
-      const response = await fetchInfoUser();
-      setRewardsInfo(response.data);
-    };
+  const fetchRewards = async () => {
+    const response = await fetchInfoUser();
+    setRewardsInfo(response.data);
+  };
 
+  useEffect(() => {
     fetchRewards();
-    // Empty dependency array ensures this only runs once on mount
   }, []);
 
   const formatTimeRemaining = (timerValue: string): string => {
@@ -124,6 +127,9 @@ const RewardsDropDown = ({ dropDownOpen, className }: RewardsDropDownProps) => {
                     rank: null,
                     inspecting: false,
                   });
+
+                  fetchRewards();
+                  closeDropDown?.();
                 }}
                 variant={"green"}
                 size={"sm"}

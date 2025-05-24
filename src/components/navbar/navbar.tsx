@@ -337,17 +337,17 @@ export function AppSidebar() {
                       onClick={() =>
                         setRewardsDropdownOpen(!rewardsDropdownOpen)
                       }
-                      className="h-[50px] w-full justify-between truncate p-5"
+                      className="flex justify-between text-light-4 transition-all hover:text-light-2 group-data-[collapsible=icon]:pl-3"
                     >
-                      <div className="flex items-center gap-1">
+                      <div className="left-0 flex items-center gap-1">
                         <GiftIcon className="text-green-2" />
 
-                        <span className="w-[3.8rem] truncate font-semibold  text-green-2 transition-all duration-300 ">
+                        <span className="flex truncate font-semibold text-green-2  transition-all duration-300 group-data-[collapsible=icon]:hidden ">
                           Rewards
                         </span>
                       </div>
 
-                      <ChevronDown />
+                      <ChevronDown className="flex group-data-[collapsible=icon]:hidden" />
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent
@@ -362,7 +362,11 @@ export function AppSidebar() {
                 </Tooltip>
               </TooltipProvider>
 
-              <RewardsDropDown dropDownOpen={rewardsDropdownOpen} />
+              <RewardsDropDown
+                className="mt-[48px]"
+                dropDownOpen={rewardsDropdownOpen}
+                closeDropDown={() => setRewardsDropdownOpen(false)}
+              />
             </div>
 
             {activeView === "games" && (
