@@ -173,7 +173,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
             </div>
           </div>
 
-          <div className="absolute bottom-1 flex h-[85px] w-full flex-col items-center justify-center">
+          <div className="absolute bottom-2 flex h-[85px] w-full flex-col items-center justify-center md:bottom-4">
             <ItemName
               breakLine
               name={itemData.name}

@@ -16,7 +16,6 @@ interface ItemComponents {
   skinName: string;
   isSticker?: boolean;
   tournamentInfo?: string;
-  wear?: string;
 }
 
 const extractComponents = (str: string): ItemComponents => {
@@ -26,7 +25,6 @@ const extractComponents = (str: string): ItemComponents => {
     isSouvenir: false,
     weaponName: "",
     skinName: "",
-    wear: "",
   };
 
   components.isStatTrak = str.includes("StatTrak™");
@@ -58,12 +56,6 @@ const extractComponents = (str: string): ItemComponents => {
     const wearMatch = parts[1].match(/\((.*?)\)/);
     if (wearMatch) {
       components.skinName = parts[1].replace(`(${wearMatch[1]})`, "").trim();
-      components.wear = wearMatch[1];
-      // Convert full wear name to abbreviation (e.g., "Field-Tested" to "FT")
-      components.wear = components.wear
-        .split(/[\s-]+/)
-        .map((word) => word.charAt(0))
-        .join("");
     } else {
       components.skinName = parts[1];
     }
@@ -82,11 +74,12 @@ export const ItemName: React.FC<ItemNameProps> = ({
   breakLine = breakLine || spinItem;
 
   const components = extractComponents(name);
+
   return (
     <div
       className={cn(
         "flex items-center size-auto",
-        breakLine ? "flex-col gap-1" : "flex-row items-center",
+        breakLine ? "flex-col space-y-[2px]" : "flex-row items-center",
         spinItem && "flex-col justify-center",
         className,
       )}
@@ -94,29 +87,20 @@ export const ItemName: React.FC<ItemNameProps> = ({
       {displayWearContainer && (
         <div className="flex max-w-48 flex-row gap-1 truncate text-xs leading-none">
           {components.isStatTrak && (
-            <div className="text-xs text-light-4">{"["}ST™</div>
+            <div className="font-xs font-semibold text-[#CF6A32]">ST</div>
           )}
 
-          {components.wear && (
-            <div className="text-xs text-light-4">
-              {" "}
-              {!components.isStatTrak && "["}
-              {components.wear}
-              {"]"}
-            </div>
+          {components.isSouvenir && (
+            <div className="font-xs font-semibold text-gold-light-1">SV</div>
           )}
 
-          {components.isKnife && (
-            <div className="text-xs font-semibold text-light-4">★</div>
-          )}
-
-          <div className={cn("text-xs font-semibold text-light-4")}>
+          <div className={cn("font-xs text-foreground")}>
             {components.weaponName}
           </div>
         </div>
       )}
 
-      <div className={cn("text-xs font-bold text-center text-light-1 mb-1")}>
+      <div className={cn("text-xs text-center text-white -mt-1")}>
         {components.skinName}
       </div>
     </div>
