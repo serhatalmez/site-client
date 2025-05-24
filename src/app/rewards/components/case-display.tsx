@@ -116,7 +116,6 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                     size="sm"
                     onClick={() => handleInspectRakeCase(type)}
                     className="z-30 flex-1"
-                    disabled={isLocked}
                   >
                     Inspect
                   </Button>
