@@ -521,7 +521,6 @@ export default function Spinner({
                 currentCase={currentCase}
                 seat={seat || 0}
                 currentRound={spinnerIndex}
-                orientation={orientation}
               />
             </div>
           ))}

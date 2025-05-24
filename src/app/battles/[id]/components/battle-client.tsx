@@ -125,7 +125,11 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const battleCreatedAtRef = useRef<string>("");
 
   useEffect(() => {
-    if (!initialData || !initialData.data) {
+    if (
+      !initialData ||
+      !initialData.data ||
+      currentBattleState === BattleStates.FINISHED
+    ) {
       const syncingText = document.getElementById("csg-battles-syncing-text");
 
       if (syncingText) {
@@ -244,6 +248,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       battleServerSeedRef.current = "";
 
       joinedOnRoundRef.current = -1;
+
+      setCurrentBattleState(BattleStates.PREPARING);
 
       setIsInitialized(false);
     };
@@ -717,16 +723,12 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                 className="pointer-events-none absolute top-[40%] z-10 h-px w-full translate-y-[-50%] md:top-[50%]"
                 id="csg-spinner-center-marker"
               />
-              {(currentBattleState === BattleStates.PREPARING ||
-                currentBattleState === BattleStates.PLAYING) && (
-                <div
-                  className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
-                  id="csg-battles-syncing-text"
-                >
-                  syncing with next round...
-                </div>
-              )}
-
+              <div
+                className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
+                id="csg-battles-syncing-text"
+              >
+                syncing with next round...
+              </div>
               {usersWithSlots.map((user) => (
                 <div
                   className="pointer-events-none relative z-20 flex size-full items-center justify-center"

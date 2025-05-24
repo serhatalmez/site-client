@@ -17,7 +17,6 @@ interface SpinItemProps {
   index: number;
   currentRound: number;
   isSeededRound?: string | null;
-  orientation: string;
 }
 
 const SpinItem = ({
@@ -27,7 +26,6 @@ const SpinItem = ({
   index,
   currentRound,
   isSeededRound,
-  orientation,
 }: SpinItemProps) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const { isMobile } = useDeviceSize();

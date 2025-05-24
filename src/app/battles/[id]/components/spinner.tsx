@@ -147,7 +147,12 @@ export default function Spinner({
 
     const isGold = winningItem && winningItem.price >= currentCase.price * 3;
 
-    setIsGoldenSpinRound(isGold);
+    if (isGold) {
+      setIsGoldenSpinRound(true);
+      return;
+    }
+
+    setIsGoldenSpinRound(false);
   }, [currentRound, currentCase]);
 
   useEffect(() => {
@@ -406,7 +411,6 @@ export default function Spinner({
                 currentCase={currentCase}
                 seat={seat || 0}
                 currentRound={currentRound}
-                orientation={"vertical"}
               />
             </div>
           ))}
