@@ -337,7 +337,7 @@ export function AppSidebar() {
                       onClick={() =>
                         setRewardsDropdownOpen(!rewardsDropdownOpen)
                       }
-                      className="flex justify-between text-light-4 transition-all hover:text-light-2 group-data-[collapsible=icon]:pl-3"
+                      className="flex h-[50px] justify-between text-light-4 transition-all hover:text-light-2 group-data-[collapsible=icon]:pl-3"
                     >
                       <div className="left-0 flex items-center gap-1">
                         <GiftIcon className="text-green-2" />
