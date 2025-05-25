@@ -83,14 +83,14 @@ const makeNicheclearDeposit = async ({
   firstName,
   lastName,
   email,
-  cpfNumber,
+  documentNumber,
 }: {
   paymentMethod: string;
   amount: number;
   email: string;
   firstName: string;
   lastName: string;
-  cpfNumber?: string;
+  documentNumber?: string;
 }) => {
   return (
     await api.post<APIResponse<string>>(
@@ -100,7 +100,7 @@ const makeNicheclearDeposit = async ({
         email,
         firstName,
         lastName,
-        cpfNumber,
+        documentNumber,
       },
     )
   ).data;

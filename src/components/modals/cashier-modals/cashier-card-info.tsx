@@ -92,7 +92,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         firstName,
         lastName,
         email,
-        cpfNumber,
+        documentNumber: cpfNumber,
       });
     } else {
       handleNicheclearDeposit.mutate({
