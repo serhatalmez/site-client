@@ -36,7 +36,7 @@ const SSOModal: React.FC = () => {
 
   return (
     <Modal
-      className="!h-[40rem] bg-dark-3 p-0"
+      className="!h-[40rem] border-0 bg-dark-3 p-0"
       isOpen={isOpen}
       onClose={closeModal}
     >
@@ -47,7 +47,7 @@ const SSOModal: React.FC = () => {
           </h1>
 
           {isLogin ? <Login /> : <Register />}
-          <p className="text-xs font-medium text-foreground">
+          <p className="text-xs font-medium text-light-4">
             By accessing the site you confirm that you are at least 18 years old
             and accept the
             <Link href="/tos" className="text-white">
@@ -56,9 +56,11 @@ const SSOModal: React.FC = () => {
             </Link>
             .
           </p>
-          <Button className="w-full">{isLogin ? "Login" : "Register"}</Button>
-          <div className="my-2 flex h-px w-full items-center justify-center bg-foreground/20">
-            <span className="bg-dark-3 px-4 text-xs font-semibold text-foreground">
+          <Button className="w-full" disabled>
+            {isLogin ? "Login" : "Register"}
+          </Button>
+          <div className="my-2 flex h-px w-full items-center justify-center bg-light-5">
+            <span className="bg-dark-3 px-4 text-xs font-semibold text-light-4">
               OR
             </span>
           </div>
@@ -88,7 +90,7 @@ const SSOModal: React.FC = () => {
           </div>
           <div
             onClick={toggleMode}
-            className="mt-2 w-full cursor-pointer text-center text-light-5"
+            className="mt-2 w-full cursor-pointer text-center text-light-4"
           >
             {isLogin ? "Don't have an account?" : "Already have an account?"}
             <span className="font-medium text-white">
@@ -99,7 +101,7 @@ const SSOModal: React.FC = () => {
         </div>
         <div className="col-span-3 overflow-hidden max-md:order-1 max-md:h-56">
           <Image
-            src="/assets/v2/auth_banner.webp"
+            src="/assets/auth.png"
             alt="auth-banner"
             className="size-full object-cover object-top"
             width={372}
@@ -150,7 +152,7 @@ const Register: React.FC = () => {
           },
         ] as const
       ).map((field) => (
-        <div className="flex flex-col gap-2" key={field.name}>
+        <div className="flex flex-col gap-3" key={field.name}>
           <Label> {field.placeholder}</Label>
           <Input
             placeholder={field.placeholder}
@@ -193,7 +195,7 @@ const Login: React.FC = () => {
           },
         ] as const
       ).map((field) => (
-        <div className="flex flex-col gap-2" key={field.name}>
+        <div className="flex flex-col gap-3" key={field.name}>
           <Label> {field.placeholder}</Label>
           <Input
             placeholder={field.placeholder}

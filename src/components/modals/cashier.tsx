@@ -37,7 +37,9 @@ const Cashier = () => {
 
   const router = useRouter();
 
-  const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">();
+  const [cashierType, setCashierType] = useState<"DEPOSIT" | "WITHDRAW">(
+    cashierModal.data?.type || "DEPOSIT",
+  );
   const [currentMethodId, setCurrentMethodId] = useState<string>();
 
   const {
@@ -66,7 +68,7 @@ const Cashier = () => {
   const wagerLockEnabled = useMemo(() => {
     if (wagerLock?.data) {
       return (
-        cashierModal.data?.type === "WITHDRAW" &&
+        cashierType === "WITHDRAW" &&
         wagerLock.data.wagerToWithdraw > wagerLock.data.wagered
       );
     }
@@ -144,30 +146,26 @@ const Cashier = () => {
 
     trackButtonClick({
       button_type:
-        cashierModal.data?.type === "DEPOSIT"
-          ? ButtonTypes.DEPOSIT
-          : ButtonTypes.WITHDRAW,
+        cashierType === "DEPOSIT" ? ButtonTypes.DEPOSIT : ButtonTypes.WITHDRAW,
       button_context: ButtonContexts.MODAL,
       mode: method.key,
     });
 
-    setCashierType(cashierModal.data?.type);
+    setCashierType(cashierType);
     setCurrentMethodId(method.id);
   };
 
   const handleSkinsProvider = async (method: WalletMethodType) => {
     trackButtonClick({
       button_type:
-        cashierModal.data?.type === "DEPOSIT"
-          ? ButtonTypes.DEPOSIT
-          : ButtonTypes.WITHDRAW,
+        cashierType === "DEPOSIT" ? ButtonTypes.DEPOSIT : ButtonTypes.WITHDRAW,
       button_context: ButtonContexts.MODAL,
       mode: method.key,
     });
 
     cashierModal.closeModal();
 
-    if (cashierModal.data?.type === "DEPOSIT") {
+    if (cashierType === "DEPOSIT") {
       handleSkinsbackDeposit.mutate(method.key.toLowerCase() as SkinsbackGame);
     } else {
       setGame(method.key.toLowerCase() as SkinsbackGame);
@@ -216,7 +214,7 @@ const Cashier = () => {
             containerClassName="w-full"
             tabsClassName="w-full"
             showContent={false}
-            currentIndex={cashierModal.data?.type === "DEPOSIT" ? 0 : 1}
+            currentIndex={cashierType === "DEPOSIT" ? 0 : 1}
             onTabChange={(index) => {
               cashierModal.openModal({
                 type: index === 0 ? "DEPOSIT" : "WITHDRAW",
@@ -227,35 +225,41 @@ const Cashier = () => {
             }}
           />
 
-          {(!wagerLockEnabled || cashierModal.data?.type === "DEPOSIT") &&
+          {(!wagerLockEnabled || cashierType === "DEPOSIT") &&
             currentMethod?.category !== "FIAT" && (
               <div className="flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between text-sm font-semibold text-light-2">
-                    <span>Skins</span>
-                    <span className="text-[10px] uppercase text-light-5">
-                      Provided by Skinsback
-                    </span>
+                {!(
+                  currentMethod?.category === "CRYPTO" &&
+                  cashierType === "WITHDRAW"
+                ) && (
+                  <div className="flex flex-col gap-4">
+                    <div className="flex items-center justify-between text-sm font-semibold text-light-2">
+                      <span>Skins</span>
+                      <span className="text-[10px] uppercase text-light-5">
+                        Provided by Skinsback
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
+                      {methods
+                        .filter((method) => method.category === "SKINS")
+                        .map((method) => {
+                          return (
+                            <ProviderCard
+                              key={method.id}
+                              logo={method.metadata?.icon}
+                              name={method.metadata?.name}
+                              disabled={method.disabledCashierMethods.includes(
+                                cashierType,
+                              )}
+                              onClick={() => handleSkinsProvider(method)}
+                            />
+                          );
+                        })}
+                    </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
-                    {methods
-                      .filter((method) => method.category === "SKINS")
-                      .map((method) => {
-                        return (
-                          <ProviderCard
-                            key={method.id}
-                            logo={method.metadata?.icon}
-                            name={method.metadata?.name}
-                            disabled={method.disabledCashierMethods.includes(
-                              cashierModal.data?.type,
-                            )}
-                            onClick={() => handleSkinsProvider(method)}
-                          />
-                        );
-                      })}
-                  </div>
-                </div>
-                {cashierModal.data?.type === "DEPOSIT" && (
+                )}
+
+                {cashierType === "DEPOSIT" && (
                   <div className="flex animate-fade-in flex-col gap-4">
                     <span className="text-sm font-semibold text-light-2">
                       Fiat
@@ -270,7 +274,7 @@ const Cashier = () => {
                               logo={method.metadata?.icon}
                               name={method.metadata.name}
                               disabled={method.disabledCashierMethods.includes(
-                                cashierModal.data?.type,
+                                cashierType,
                               )}
                               onClick={() => {
                                 setCurrentMethodId(method.id);
@@ -294,11 +298,11 @@ const Cashier = () => {
                           name={method.metadata.name}
                           active={currentMethodId === method.id}
                           disabled={method.disabledCashierMethods.includes(
-                            cashierModal.data?.type,
+                            cashierType,
                           )}
                           onClick={() => handleCryptoProvider(method)}
                           className={
-                            cashierModal.data?.type === "DEPOSIT" &&
+                            cashierType === "DEPOSIT" &&
                             currentMethod?.category === "CRYPTO"
                               ? "md:justify-center"
                               : ""
@@ -339,20 +343,18 @@ const Cashier = () => {
             isPix={currentMethod?.key === "PIX"}
           />
 
-          {/* {cashierModal.data?.type === "DEPOSIT" &&
+          {/* {cashierType === "DEPOSIT" &&
             (currentMethod?.category !== "FIAT" ||
               currentMethod?.key === "GIFT_CARD") && <RedeemCode />} */}
         </div>
 
-        {cashierModal.data?.type === "WITHDRAW" &&
-          currentMethod?.category === "CRYPTO" && (
-            <CryptoWithdraw method={currentMethod as WalletCryptoMethodType} />
-          )}
+        {cashierType === "WITHDRAW" && currentMethod?.category === "CRYPTO" && (
+          <CryptoWithdraw method={currentMethod as WalletCryptoMethodType} />
+        )}
 
-        {cashierModal.data?.type === "DEPOSIT" &&
-          currentMethod?.category === "CRYPTO" && (
-            <CryptoDeposit method={currentMethod as WalletCryptoMethodType} />
-          )}
+        {cashierType === "DEPOSIT" && currentMethod?.category === "CRYPTO" && (
+          <CryptoDeposit method={currentMethod as WalletCryptoMethodType} />
+        )}
       </div>
     </Modal>
   );
