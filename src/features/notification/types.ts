@@ -2,7 +2,7 @@ type NotificationAdditionalDataType =
   | { type: "PAYMENT_IN_PROGRESS"; amount: number; provider: string }
   | { type: "PAYMENT_SUCCESSFUL"; amount: number; provider: string }
   | { type: "PAYMENT_FAILED"; amount: number; provider: string }
-  | { type: "WITHDRAWAL_SENT"; amount: number; transactionId: string }
+  | { type: "WITHDRAWAL_IN_PROGRESS"; amount: number; transactionId: string }
   | { type: "LEADERBOARD_REWARD"; amount: number; place: number }
   | { type: "RAFFLE_REWARD"; amount: number }
   | { type: "TRADE_SUCCESSFUL"; amount: number }
