@@ -1,15 +1,23 @@
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import type { INotificationButtonProps } from "@/contexts/NotificationContext/types";
 import { markAsRead } from "@/features/notification/domain";
+import type { NotificationInterface } from "@/features/notification/types";
 import Notification from "@/icons/notification.svg";
+
+interface NotificationButtonProps {
+  setDropdownOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setNotifications: React.Dispatch<
+    React.SetStateAction<NotificationInterface[]>
+  >;
+  readCount: number;
+}
 
 export default function NotificationButton({
   setDropdownOpen,
   setNotifications,
   readCount,
-}: INotificationButtonProps) {
+}: NotificationButtonProps) {
   return (
     <Button
       variant="ghost"

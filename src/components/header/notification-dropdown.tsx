@@ -1,19 +1,28 @@
 "use client";
 
+import type { Dispatch, SetStateAction } from "react";
 import { useEffect, useRef } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { type INotificationDropDownProps } from "@/contexts/NotificationContext/types";
+import type { NotificationInterface } from "@/features/notification/types";
 import Ghost from "@/icons/ghost.svg";
 import Notification from "@/icons/notification.svg";
 
 import { NotificationCard } from "./notification-card";
+
+interface NotificationDropDownProps {
+  notifications: NotificationInterface[];
+  dropDownOpen: boolean;
+  setPage: Dispatch<SetStateAction<number>>;
+  className?: string;
+}
+
 const NotificationDropDown = ({
   notifications,
   dropDownOpen,
   setPage,
   className,
-}: INotificationDropDownProps) => {
+}: NotificationDropDownProps) => {
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -40,7 +49,7 @@ const NotificationDropDown = ({
         observer.unobserve(observerRef.current);
       }
     };
-  }, [notifications]);
+  }, [notifications, setPage]);
 
   if (!dropDownOpen) return null;
   return (

@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
 
-import { type INotification } from "@/contexts/NotificationContext/types";
 import { getPaginatedNotifications } from "@/features/notification/domain";
+import type { NotificationInterface } from "@/features/notification/types";
 import { useSocket } from "@/hooks/useSocket";
 
 import NotificationButton from "./notification-button";
 import { NotificationDropDown } from "./notification-dropdown";
 
 export default function NotificationContainer() {
-  const [notifications, setNotifications] = useState<INotification[]>([]);
+  const [notifications, setNotifications] = useState<NotificationInterface[]>(
+    [],
+  );
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const [hasMoreNotifications, setHasMoreNotifications] = useState(true);
@@ -41,7 +43,7 @@ export default function NotificationContainer() {
     fetchNotifications(pageNum);
   }, [page]);
 
-  const handleNewNotification = (notification: INotification) => {
+  const handleNewNotification = (notification: NotificationInterface) => {
     setNotifications((prevNotifications) => [
       notification,
       ...prevNotifications,

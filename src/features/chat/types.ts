@@ -1,4 +1,3 @@
-import type { NotificationType } from "@/contexts/NotificationContext/types";
 import type { IMinUser } from "@/features/user/types";
 
 enum EChatRoom {
@@ -36,11 +35,6 @@ type IChatMessage = {
 type GameType = "ROULETTE" | "CASE_BATTLES" | "PLINKO" | "CASES";
 
 type MessageAdditionalData =
-  | {
-      type: "SYSTEM";
-      notificationType: NotificationType;
-      message: string;
-    }
   | ({
       type: "RAIN";
       tip: boolean;

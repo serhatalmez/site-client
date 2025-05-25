@@ -1,10 +1,11 @@
 import { api } from "@/config/api";
-import type { INotification } from "@/contexts/NotificationContext/types";
 import type { APIResponse } from "@/types/api";
+
+import type { NotificationInterface } from "./types";
 
 const getPaginatedNotifications = async (page: number) => {
   return (
-    await api.get<APIResponse<INotification[]>>(
+    await api.get<APIResponse<NotificationInterface[]>>(
       `notification/paginated?page=${page}`,
     )
   ).data;

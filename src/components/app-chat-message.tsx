@@ -6,7 +6,6 @@ import { ChatRainMessage } from "@/components/chat/app-chat-rain-message";
 import { ChatRainTipMessage } from "@/components/chat/app-chat-rain-tip";
 import { ChatUserWon } from "@/components/chat/app-chat-user-won";
 import { MessageContent } from "@/components/chat/MessageContent";
-import { SystemMessage } from "@/components/chat/SystemMessage";
 import DisplayUser from "@/components/display-user";
 import { useAppStore } from "@/features/app/store";
 import type { IChatMessage } from "@/features/chat/types";
@@ -134,7 +133,6 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
               </PopoverContent>
             )}
           </Popover>
-          <SystemMessage message={message} />
 
           {message.type === EMessageType.RAIN &&
             message.additionalData.type === "RAIN" &&
