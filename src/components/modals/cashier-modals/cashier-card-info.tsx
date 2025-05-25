@@ -69,7 +69,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       return;
     }
 
-    if (!isPix && (!firstName || !lastName)) {
+    if (!firstName || !lastName) {
       setMessage({
         type: "error",
         message: "First and Last Name are required for Credit Card payments.",
@@ -89,6 +89,8 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       handleNicheclearDeposit.mutate({
         paymentMethod: "PIX",
         amount: coinAmount,
+        firstName,
+        lastName,
         email,
         cpfNumber,
       });
@@ -165,46 +167,44 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             </span>
           </div>
         </div>
-        {(isPix && (
-          <div className="flex w-full gap-2.5">
-            <div className="flex w-full flex-col gap-3">
-              <span className="text-xs font-semibold text-light-3">
-                CPF Number
-              </span>
-              <Input
-                value={cpfNumber}
-                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
-                placeholder="CPF Number"
-                onChange={(e) => setCpfNumber(e.target.value)}
-              />
-            </div>
+        <div className="flex w-full gap-2.5">
+          <div className="flex w-full flex-col gap-3">
+            <span className="text-xs font-semibold text-light-3">
+              CPF Number
+            </span>
+            <Input
+              value={cpfNumber}
+              className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              placeholder="CPF Number"
+              onChange={(e) => setCpfNumber(e.target.value)}
+            />
           </div>
-        )) || (
-          <div className="flex w-full gap-2.5">
-            <div className="flex w-full flex-col gap-3">
-              <span className="text-xs font-semibold text-light-3">
-                First Name
-              </span>
-              <Input
-                value={firstName}
-                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
-                placeholder="John"
-                onChange={(e) => setFirstName(e.target.value)}
-              />
-            </div>
-            <div className="flex w-full flex-col gap-3">
-              <span className="text-xs font-semibold text-light-3">
-                Last Name
-              </span>
-              <Input
-                value={lastName}
-                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
-                placeholder="Doe"
-                onChange={(e) => setLastName(e.target.value)}
-              />
-            </div>
+        </div>
+
+        <div className="flex w-full gap-2.5">
+          <div className="flex w-full flex-col gap-3">
+            <span className="text-xs font-semibold text-light-3">
+              First Name
+            </span>
+            <Input
+              value={firstName}
+              className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              placeholder="John"
+              onChange={(e) => setFirstName(e.target.value)}
+            />
           </div>
-        )}
+          <div className="flex w-full flex-col gap-3">
+            <span className="text-xs font-semibold text-light-3">
+              Last Name
+            </span>
+            <Input
+              value={lastName}
+              className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              placeholder="Doe"
+              onChange={(e) => setLastName(e.target.value)}
+            />
+          </div>
+        </div>
         <div className="flex w-full flex-col gap-3">
           <span className="text-xs font-semibold text-light-3">Email</span>
           <Input

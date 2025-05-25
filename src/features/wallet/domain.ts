@@ -88,8 +88,8 @@ const makeNicheclearDeposit = async ({
   paymentMethod: string;
   amount: number;
   email: string;
-  firstName?: string;
-  lastName?: string;
+  firstName: string;
+  lastName: string;
   cpfNumber?: string;
 }) => {
   return (
