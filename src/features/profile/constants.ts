@@ -28,6 +28,21 @@ enum EKYCStatus {
   REJECTED = "REJECTED",
 }
 
+const CASHIER_TRANSACTIONS_ALL_TABS: string[] = [
+  "CASHIER",
+  "GAMES",
+  "TIP",
+  "AFFILIATE_CLAIM",
+  "STAFF_CREDIT",
+  "VAULT",
+  "RANKCASES",
+  "RAKECASE",
+  "RAIN",
+  "RAFFLE",
+  "LEADERBOARD",
+  "PROMOCODE",
+];
+
 const PROFILE_QUERY_KEYS = {
   GET_STATISTICS: "GET_STATISTICS",
   GET_TRANSACTIONS: "GET_TRANSACTIONS",
@@ -73,11 +88,15 @@ const PROFILE_STATS_CONFIG: ProfileStatsConfigInterface[] = [
 ];
 
 const CASHIER_TRANSACTIONS_TABS: CashierTransactionsTabInterface[] = [
+  {
+    type: "All",
+    trueType: CASHIER_TRANSACTIONS_ALL_TABS,
+  },
   { type: "Cashier", icon: Landmark, trueType: ["CASHIER"] },
   { type: "Tip", icon: HandCoins, trueType: ["TIP"] },
   { type: "Vault", icon: VaultIcon, trueType: ["VAULT"] },
   { type: "Rewards", icon: CasesIcon, trueType: ["RANKCASES", "RAKECASE"] },
-  { type: "Affiliates", icon: Users, trueType: ["AFFILIATE"] },
+  { type: "Affiliates", icon: Users, trueType: ["AFFILIATE_CLAIM"] },
   {
     type: "Leaderboard",
     icon: LeaderboardIcon,
@@ -98,6 +117,7 @@ const STATUS_COLORS: Record<TransactionStatus, string> = {
 } as const;
 
 export {
+  CASHIER_TRANSACTIONS_ALL_TABS,
   CASHIER_TRANSACTIONS_TABS,
   EKYCLevel,
   EKYCStatus,

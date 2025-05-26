@@ -25,7 +25,6 @@ const getGameTransactions = async (
   }
 
   const searchParams = new URLSearchParams({
-    type,
     limit: pageSize.toString(),
     page: (page - 1).toString(),
     ...(sortFields.length > 0 && {
@@ -33,6 +32,10 @@ const getGameTransactions = async (
       sortType: sortFields[0].desc ? "desc" : "asc",
     }),
   });
+
+  if (type) {
+    searchParams.append("type", type === "SPIN" ? "ROULETTE" : type);
+  }
 
   return (
     await api.get<APIResponse<IGameTransactionResponse>>(

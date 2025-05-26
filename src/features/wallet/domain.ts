@@ -45,12 +45,14 @@ const makeCryptoWithdraw = async ({
   feeLevel: WithdrawFeeLevelEnum;
 }) => {
   return (
-    await api.post<APIResponse<null>>(`/fireblocks/withdraw`, {
-      amount,
-      address,
-      method: methodKey,
-      feeLevel,
-    })
+    await api.post<APIResponse<null>>(
+      `/fireblocks/withdraw?method=${methodKey}`,
+      {
+        amount,
+        address,
+        feeLevel,
+      },
+    )
   ).data;
 };
 
