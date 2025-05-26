@@ -41,7 +41,7 @@ const CryptoDeposit: React.FC<CryptoDepositProps> = ({ method }) => {
     queryFn: () => {
       if (!method.key) return null;
       return getCryptoAddressForMethod({
-        key: method.key,
+        key: selectedNetwork.key,
       });
     },
     enabled: !!method.key,
