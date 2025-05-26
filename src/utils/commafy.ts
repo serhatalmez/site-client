@@ -1,5 +1,5 @@
-export const commafy = (value: number | undefined): string => {
-  if (value !== undefined) {
+export const commafy = (value: number | undefined | null): string => {
+  if (value != null && typeof value === "number") {
     const newValue = value
       .toFixed(2)
       .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
@@ -8,7 +8,6 @@ export const commafy = (value: number | undefined): string => {
   }
   return "0,00";
 };
-
 export const commafyNoDecimal = (value: number | undefined): string => {
   if (value !== undefined) {
     const newValue = value
