@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { makeNicheclearDeposit } from "@/features/wallet/domain";
 import Check from "@/icons/check.svg";
@@ -18,7 +18,6 @@ interface ICreditCardProps {
 }
 
 const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
-  const [coinAmount, setCoinAmount] = useState<number>(0);
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -28,9 +27,31 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
     message: string;
   } | null>(null);
 
-  const rate = 1.64; // Placeholder for the rate, replace with actual logic to get the rate
+  const [coinAmount, setCoinAmount] = useState<number | "">(15);
+  const [fiatAmount, setFiatAmount] = useState<number | "">(15 / 1.64);
+  const [lastChanged, setLastChanged] = useState<"coin" | "fiat">("coin");
+  const rate = 1.64;
+  useEffect(() => {
+    if (lastChanged === "coin" && coinAmount !== "") {
+      setFiatAmount(parseFloat((coinAmount / rate).toFixed(2)));
+    }
+  }, [coinAmount]);
+
+  useEffect(() => {
+    if (lastChanged === "fiat" && fiatAmount !== "") {
+      setCoinAmount(parseFloat((fiatAmount * rate).toFixed(2)));
+    }
+  }, [fiatAmount]);
   const onCoinAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setCoinAmount(parseFloat(e.target.value));
+    setLastChanged("coin");
+    const value = e.target.value;
+    setCoinAmount(value === "" ? "" : parseFloat(value));
+  };
+
+  const onFiatAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setLastChanged("fiat");
+    const value = e.target.value;
+    setFiatAmount(value === "" ? "" : parseFloat(value));
   };
 
   const handleNicheclearDeposit = useMutation({
@@ -53,7 +74,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
 
   const handleBuyCoins = () => {
     setMessage(null);
-    if (coinAmount <= 0) {
+    if (typeof coinAmount === "number" && coinAmount <= 0) {
       setMessage({
         type: "error",
         message: "Amount must be greater than 0.",
@@ -85,7 +106,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       return;
     }
 
-    if (isPix) {
+    if (typeof coinAmount === "number" && isPix) {
       handleNicheclearDeposit.mutate({
         paymentMethod: "PIX",
         amount: coinAmount,
@@ -94,7 +115,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         email,
         documentNumber: cpfNumber,
       });
-    } else {
+    } else if (typeof coinAmount === "number") {
       handleNicheclearDeposit.mutate({
         paymentMethod: "BASIC_CARD",
         amount: coinAmount,
@@ -148,8 +169,9 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
 
             <div className="text-sm text-light-2">=</div>
             <Input
-              value={coinAmount > 0 ? (coinAmount / rate).toFixed(2) : 0}
-              readOnly
+              value={fiatAmount}
+              onChange={onFiatAmountChange}
+              type="number"
               className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
               placeholder="0.00"
               icon={
@@ -160,7 +182,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             />
           </div>
           <div className="flex w-full items-center justify-between text-xs font-medium text-light-5">
-            <span>Min. 5 / Max. 1000</span>
+            <span>Min. 15 / Max. 1000</span>
             <span className="flex items-center gap-1 text-light-5">
               $1 = <Coin />
               1.64
@@ -249,7 +271,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
                 <span className="font-bold text-white">{coinAmount}</span>
               </div>
               <span className="text-sm font-semibold text-light-2">
-                $ {(coinAmount / rate).toFixed(2)}
+                $ {coinAmount !== "" && (coinAmount / rate).toFixed(2)}
               </span>
             </div>
             <Button
