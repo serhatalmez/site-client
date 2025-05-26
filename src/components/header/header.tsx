@@ -17,7 +17,7 @@ import { useModal } from "@/hooks/useModal";
 import { useSocketListeners } from "@/hooks/useSocketListeners";
 import Chat from "@/icons/chat.svg";
 import Coin from "@/icons/coin.svg";
-import Deposit from "@/icons/deposit.svg";
+import Plus from "@/icons/plus.svg";
 import SidebarIcon from "@/icons/sidebar.svg";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
@@ -30,9 +30,10 @@ const Header = () => {
   useSocketListeners();
   const router = useRouter();
 
-  const kycModal = useModal(EModalType.KYC_INFO);
   const cashierModal = useModal(EModalType.CASHIER);
   const loginModal = useModal(EModalType.SSO_MODAL);
+
+  // const kycModal = useModal(EModalType.KYC);
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -97,7 +98,7 @@ const Header = () => {
     });
 
     if (me && me.role === "UNVERIFIED_USER") {
-      kycModal.openModal();
+      // kycModal.openModal();
     } else {
       cashierModal.openModal({
         type: "DEPOSIT",
@@ -162,7 +163,7 @@ const Header = () => {
                 className="flex md:hidden"
                 onClick={handleDepositPress}
               >
-                <Deposit />
+                <Plus className="!size-3" />
               </Button>
               <Button
                 variant="green"

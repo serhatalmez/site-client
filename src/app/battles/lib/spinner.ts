@@ -1,6 +1,9 @@
 import seedrandom from "seedrandom";
 
-import type { ICase, ICaseSkin } from "@/features/battles/types";
+import type {
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
 import { PRICE_COLORS } from "@/utils/price-to-color";
 
 const CONSTANTS = {
@@ -10,22 +13,21 @@ const CONSTANTS = {
 
 interface GenerateItemsConfig {
   seed: string;
-  winningItem?: ICaseSkin | null;
-  currentCase: ICase;
+  winningItem?: CaseSkinInterface | null;
+  currentCase: CaseWithSkinsInterface;
   isGoldenSpinEnabled?: boolean;
 }
 
 /**
  * Generates a golden dummy item for special spins
  */
-const GOLD_DUMMY_ITEM: ICaseSkin = {
+const GOLD_DUMMY_ITEM: CaseSkinInterface = {
   odds: 0,
   ticketEnd: 0,
   ticketStart: 0,
   id: -1,
   name: "Gold",
-  imageUrl: "https://cdn.csgold.bet/assets/v2/battle/golden_spin.webp",
-  rarity: "rare",
+  imageUrl: "/assets/logo_sprite_inital.webp",
   price: 0,
   color: PRICE_COLORS.ORANGE,
 };
@@ -34,7 +36,7 @@ const GOLD_DUMMY_ITEM: ICaseSkin = {
  * Determines if an item should be replaced with a golden item
  */
 const shouldUseGoldItem = (
-  item: ICaseSkin,
+  item: CaseSkinInterface,
   cratePrice: number,
   isGoldenSpinEnabled?: boolean,
 ): boolean => {
@@ -50,7 +52,7 @@ const generateItems = ({
   winningItem,
   currentCase,
   isGoldenSpinEnabled = false,
-}: GenerateItemsConfig): ICaseSkin[] => {
+}: GenerateItemsConfig): CaseSkinInterface[] => {
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
     // Handle winning tile separately to ensure consistency
     if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
@@ -98,7 +100,7 @@ const generateGoldenItems = ({
   seed,
   winningItem,
   currentCase,
-}: GenerateItemsConfig): ICaseSkin[] => {
+}: GenerateItemsConfig): CaseSkinInterface[] => {
   if (!currentCase.price) return [];
 
   // Filter items that qualify for golden spin
@@ -109,11 +111,10 @@ const generateGoldenItems = ({
   if (goldenItems.length === 0) return [];
 
   return Array.from({ length: CONSTANTS.NUMBER_OF_ITEMS }, (_, index) => {
-    // Handle winning tile
+    // Handle winning tile - use the ACTUAL winning item, not a gold dummy
     if (index === CONSTANTS.NUMBER_OF_ITEMS - 10) {
       if (!winningItem) return goldenItems[0];
-
-      return winningItem;
+      return winningItem; // Return the actual winning item
     }
 
     // Generate deterministic random number

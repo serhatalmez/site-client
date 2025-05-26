@@ -64,7 +64,20 @@ const ChatTipModal = () => {
 
   const handleSendTip = () => {
     if (!selectedUser || !amount || !confirmed) return;
-    tipUser(Number(amount), selectedUser.userId);
+    tipUser({
+      amount,
+      userId: selectedUser.userId,
+    }).then((res) => {
+      if (res) {
+        if (res.success) {
+          closeModal();
+          setAmount(0);
+          setSelectedUser(null);
+          setSearchQuery("");
+          setIsSearching(true);
+        }
+      }
+    });
   };
 
   const handleClear = () => {
@@ -128,7 +141,7 @@ const ChatTipModal = () => {
                     />
                     <div className="flex items-center gap-1">
                       <span className="text-sm font-normal text-white">
-                        {selectedUser.displayName}
+                        {selectedUser.username}
                       </span>
                       <span className="text-gray-t text-xs font-normal text-foreground">
                         ({selectedUser.steamId})
@@ -173,7 +186,7 @@ const ChatTipModal = () => {
                       />
                       <div className="flex flex-col">
                         <span className="text-sm font-normal text-white">
-                          {user.displayName}
+                          {user.username}
                         </span>
                         <span className="text-gray-t text-xs font-normal">
                           {user.steamId}

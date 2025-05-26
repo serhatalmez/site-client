@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from "react";
 
-import { type INotification } from "@/contexts/NotificationContext/types";
 import { getPaginatedNotifications } from "@/features/notification/domain";
+import type { NotificationInterface } from "@/features/notification/types";
 import { useSocket } from "@/hooks/useSocket";
 
 import { NotificationDropDown } from "../header/notification-dropdown";
 
 const NavbarNotificationCenter = () => {
-  const [notifications, setNotifications] = useState<INotification[]>([]);
+  const [notifications, setNotifications] = useState<NotificationInterface[]>(
+    [],
+  );
 
   const [hasMoreNotifications, setHasMoreNotifications] = useState(true);
   const [emptyRequestsCount, setEmptyRequestsCount] = useState(0);
@@ -38,7 +40,7 @@ const NavbarNotificationCenter = () => {
     fetchNotifications(pageNum);
   }, [page]);
 
-  const handleNewNotification = (notification: INotification) => {
+  const handleNewNotification = (notification: NotificationInterface) => {
     setNotifications((prevNotifications) => [
       notification,
       ...prevNotifications,

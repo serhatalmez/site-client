@@ -38,7 +38,7 @@ const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
           useRank={true}
           // size={"sm"}
         />
-        <div className="text-sm text-foreground">{bet.displayName}</div>
+        <div className="text-sm text-foreground">{bet.username}</div>
       </div>
       <div className="flex items-center gap-1">
         {!finalized ? (

@@ -3,14 +3,12 @@ import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
-import Rewards from "@/icons/rewards.svg";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { LevelArea } from "./level-area";
-import { Button } from "./ui/button";
+
 const AppSidebarUser = () => {
   const router = useRouter();
-
   const { me } = useAppStore(
     useShallow((state) => {
       return {
@@ -20,8 +18,8 @@ const AppSidebarUser = () => {
   );
 
   return (
-    <div className="flex w-full flex-col gap-6 px-4 pb-6 pt-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
-      {me && (
+    me && (
+      <div className="flex w-full flex-col gap-6 px-4 pb-6 pt-2 transition-all duration-200 group-data-[collapsible=icon]:px-0">
         <div
           className="flex w-full cursor-pointer items-center gap-3"
           onClick={() => router.push("/profile")}
@@ -36,7 +34,7 @@ const AppSidebarUser = () => {
           <div className="flex size-full flex-col justify-between">
             <div className="flex items-center gap-2">
               <p className="max-w-[100px] truncate text-sm font-medium leading-5">
-                {me?.displayName}
+                {me?.username}
               </p>
               <LevelArea
                 level={XpToLevel(me.xp)}
@@ -54,19 +52,8 @@ const AppSidebarUser = () => {
             </div>
           </div>
         </div>
-      )}
-      <Button
-        variant="secondary"
-        className="h-[42px] w-full gap-1 truncate text-green-2"
-        onClick={() => router.push("/rewards")}
-      >
-        <Rewards className="mr-0" />
-
-        <span className="w-[3.8rem] truncate transition-all duration-300 group-data-[collapsible=icon]:w-0">
-          Rewards
-        </span>
-      </Button>
-    </div>
+      </div>
+    )
   );
 };
 

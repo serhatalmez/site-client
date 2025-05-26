@@ -13,6 +13,27 @@ enum GameType {
   PLINKO = "PLINKO",
 }
 
+interface RoundTimingsInterface {
+  NORMAL_SPIN: number;
+  NORMAL_DELAY: number;
+
+  GOLDEN_SPIN: number;
+  GOLDEN_DELAY: number;
+
+  FAST_SPIN: number;
+  FAST_DELAY: number;
+
+  FAST_GOLDEN_SPIN: number;
+  FAST_GOLDEN_DELAY: number;
+
+  GOLDEN_ANIMATION: number;
+
+  CENTER_DELAY: number;
+
+  COUNTDOWN: number;
+  POST_GAME_SPIN: number;
+}
+
 interface IServerInfo {
   time: {
     serverTime: number;
@@ -30,7 +51,9 @@ interface IServerInfo {
   maxBet: {
     ROULETTE: {
       GOLD: number;
-      "RED/BLACK": number;
+      RED: number;
+      BLACK: number;
+      BAIT: number;
     };
     BATTLES: {
       USER: number;
@@ -68,12 +91,7 @@ interface IServerInfo {
     };
     PLINKO: number;
   };
-  spinnerTimings: {
-    GOLDEN_SPIN: number;
-    NORMAL_SPIN: number;
-    FAST_GOLDEN_SPIN: number;
-    FAST_SPIN: number;
-  };
+  spinnerTimings: RoundTimingsInterface;
   maintenances: IMaintenance[];
   blockedCountry: string | null;
   houseEdge: Record<GameType, number>;

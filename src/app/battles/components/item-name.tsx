@@ -1,33 +1,10 @@
-import { twMerge } from "tailwind-merge";
-
-// types.ts
-type WearCondition =
-  | "Factory New"
-  | "Minimal Wear"
-  | "Field-Tested"
-  | "Well-Worn"
-  | "Battle-Scarred";
-
-interface WearMapping {
-  full: WearCondition;
-  short: string;
-}
-
-// constants.ts
-const WEAR_CONDITIONS: Record<WearCondition, WearMapping> = {
-  "Factory New": { full: "Factory New", short: "FN" },
-  "Minimal Wear": { full: "Minimal Wear", short: "MW" },
-  "Field-Tested": { full: "Field-Tested", short: "FT" },
-  "Well-Worn": { full: "Well-Worn", short: "WW" },
-  "Battle-Scarred": { full: "Battle-Scarred", short: "BS" },
-} as const;
+import { cn } from "@/lib/utils";
 
 interface ItemNameProps {
   className?: string;
   name: string;
   breakLine?: boolean;
   spinItem?: boolean;
-  color?: string;
   displayWearContainer?: boolean;
 }
 
@@ -37,15 +14,9 @@ interface ItemComponents {
   isSouvenir: boolean;
   weaponName: string;
   skinName: string;
-  wear?: WearCondition;
   isSticker?: boolean;
   tournamentInfo?: string;
 }
-
-const getWearShort = (wear: string): string => {
-  const wearEntry = Object.values(WEAR_CONDITIONS).find((w) => w.full === wear);
-  return wearEntry?.short || wear;
-};
 
 const extractComponents = (str: string): ItemComponents => {
   const components: ItemComponents = {
@@ -84,7 +55,6 @@ const extractComponents = (str: string): ItemComponents => {
 
     const wearMatch = parts[1].match(/\((.*?)\)/);
     if (wearMatch) {
-      components.wear = wearMatch[1] as WearCondition;
       components.skinName = parts[1].replace(`(${wearMatch[1]})`, "").trim();
     } else {
       components.skinName = parts[1];
@@ -96,7 +66,6 @@ const extractComponents = (str: string): ItemComponents => {
 
 export const ItemName: React.FC<ItemNameProps> = ({
   name,
-  color,
   breakLine,
   className,
   spinItem,
@@ -106,48 +75,33 @@ export const ItemName: React.FC<ItemNameProps> = ({
 
   const components = extractComponents(name);
 
-  const displayWear = components.wear
-    ? getWearShort(components.wear)
-    : components.wear;
-
   return (
     <div
-      className={twMerge(
-        "flex space-y-1 items-center",
-        breakLine ? "flex-col" : "flex-row",
+      className={cn(
+        "flex items-center size-auto",
+        breakLine ? "flex-col space-y-[2px]" : "flex-row items-center",
         spinItem && "flex-col justify-center",
         className,
       )}
     >
-      {displayWearContainer && components.wear && (
-        <span className="max-w-48 truncate text-xs leading-none">
-          {components.wear && (
-            <span className={twMerge("font-medium text-white/50")}>
-              {"["}
-              {displayWear}
-              {"]"}{" "}
-            </span>
+      {displayWearContainer && (
+        <div className="flex max-w-48 flex-row gap-1 truncate text-xs leading-none">
+          {components.isStatTrak && (
+            <div className="font-xs font-semibold text-[#CF6A32]">ST</div>
           )}
-          <span className={twMerge("text-foreground")}>
+
+          {components.isSouvenir && (
+            <div className="font-xs font-semibold text-gold-light-1">SV</div>
+          )}
+
+          <div className={cn("font-xs text-foreground")}>
             {components.weaponName}
-          </span>
-        </span>
+          </div>
+        </div>
       )}
 
-      <div
-        className={twMerge(
-          "flex text-sm",
-          breakLine ? "flex-col" : "flex-row gap-3",
-          spinItem && "items-center justify-center",
-        )}
-      >
-        <span
-          className={twMerge(
-            " text-balance max-md:max-w-16 font-bold text-sm text-center text-white max-w-48 max-md:text-xs ",
-          )}
-        >
-          {components.skinName}
-        </span>
+      <div className={cn("text-xs text-center text-white -mt-1")}>
+        {components.skinName}
       </div>
     </div>
   );

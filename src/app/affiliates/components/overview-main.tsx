@@ -1,11 +1,16 @@
+import { useState } from "react";
+import toast from "react-hot-toast";
+
 import { Button } from "@/components/ui/button";
 import type { IAffiliate } from "@/features/affiliates/types";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import type { IUser } from "@/features/user/types";
 import AffiliateBanners from "@/icons/affiliate_banners.svg";
 
 import AffiliateEarnings from "./affiliate-earnings";
 import AffiliateStats from "./affiliate-stats";
 import Avatar from "./avatar";
+import CreateAffiliateBranding from "./create-affiliate-branding";
 import LevelTimeline from "./level-timeline";
 import MyCode from "./my-code";
 export default function OverviewMain({
@@ -15,6 +20,20 @@ export default function OverviewMain({
   me: IUser;
   affiliate: IAffiliate;
 }) {
+  const { isMobile, isTablet } = useDeviceSize();
+
+  const [isCreateBrandingOpen, setIsCreateBrandingOpen] = useState(false);
+
+  function handleCreateBranding() {
+    if (isMobile || isTablet) {
+      toast.error("This feature is not available on mobile.");
+
+      return;
+    }
+
+    setIsCreateBrandingOpen(true);
+  }
+
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="grid w-full gap-4 sm:grid-cols-1 md:grid-cols-3">
@@ -43,11 +62,26 @@ export default function OverviewMain({
               </div>
             </div>
           </div>
-          <div className="flex w-full items-center justify-center md:w-auto">
-            <Button size={"md"} className="h-10 w-full font-semibold md:w-auto">
+          <div className="group relative w-full md:w-auto">
+            <Button
+              disabled={!affiliate.code}
+              size="md"
+              className="h-10 w-full font-semibold md:w-auto"
+              onClick={handleCreateBranding}
+            >
               Create
             </Button>
+            {!affiliate.code && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-full mb-2 w-full rounded bg-gray-700 px-2 py-1 text-center text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
+                Please set affiliate code
+              </div>
+            )}
           </div>
+          <CreateAffiliateBranding
+            isOpen={isCreateBrandingOpen}
+            closeModal={() => setIsCreateBrandingOpen(false)}
+            code={affiliate.code || null}
+          />
         </div>
       </div>
     </div>

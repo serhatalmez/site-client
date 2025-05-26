@@ -1,14 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { type INotification } from "@/contexts/NotificationContext/types";
 import { getPaginatedNotifications } from "@/features/notification/domain";
+import type { NotificationInterface } from "@/features/notification/types";
 import { useSocket } from "@/hooks/useSocket";
 
 import NotificationButton from "./notification-button";
 import { NotificationDropDown } from "./notification-dropdown";
 
 export default function NotificationContainer() {
-  const [notifications, setNotifications] = useState<INotification[]>([]);
+  const [notifications, setNotifications] = useState<NotificationInterface[]>(
+    [],
+  );
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const [hasMoreNotifications, setHasMoreNotifications] = useState(true);
@@ -41,7 +43,7 @@ export default function NotificationContainer() {
     fetchNotifications(pageNum);
   }, [page]);
 
-  const handleNewNotification = (notification: INotification) => {
+  const handleNewNotification = (notification: NotificationInterface) => {
     setNotifications((prevNotifications) => [
       notification,
       ...prevNotifications,
@@ -53,8 +55,26 @@ export default function NotificationContainer() {
     handler: handleNewNotification,
   });
 
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
-    <div className="z-[10000] max-lg:hidden">
+    <div ref={dropdownRef} className="z-[10000] max-lg:hidden">
       <NotificationButton
         setDropdownOpen={setDropdownOpen}
         setNotifications={setNotifications}

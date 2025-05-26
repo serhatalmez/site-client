@@ -5,18 +5,7 @@ import React, { useEffect, useState } from "react";
 import { Slider } from "@/components/ui/slider";
 import { soundManager } from "@/features/sound/sound-manager";
 
-const VolumeSliderSimple = ({
-  className,
-  buttonSize = "icon",
-  sliderClassName,
-  left,
-}: {
-  className?: string;
-  buttonSize?: "icon" | "sm-icon" | "xs-icon";
-  sliderClassName?: string;
-  left?: boolean;
-}) => {
-  const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
+const VolumeSliderSimple = ({ className }: { className?: string }) => {
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
 
   useEffect(() => {
@@ -43,6 +32,7 @@ const VolumeSliderSimple = ({
         min={0}
         step={5}
         onValueChange={handleVolumeChange}
+        className={className}
       />
     </>
   );

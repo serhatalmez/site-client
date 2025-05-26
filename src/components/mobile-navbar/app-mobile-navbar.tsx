@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
@@ -56,38 +56,43 @@ const AppMobileNavbar = () => {
       me: state.me,
     })),
   );
+  const pathname = usePathname();
+  const navbarRef = useRef<HTMLDivElement | null>(null);
 
   const [currentTab, setCurrentTab] = useState<string>("");
+
+  useEffect(() => {
+    setCurrentTab("");
+  }, [pathname]);
+
   const handleClick = (item: TabsItem) => {
     if (item.type === "href" && item.href) {
       router.push(item.href);
-      setCurrentTab("");
     } else if (item.type === "popup") {
-      // "Popup clicked" logic here
-      if (currentTab === item.name) {
-        setCurrentTab("");
-      } else {
-        setCurrentTab(item.name);
-      }
+      setCurrentTab((prev) => (prev === item.name ? "" : item.name));
     }
   };
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (navbarRef.current && !navbarRef.current.contains(e.target as Node)) {
+        setCurrentTab("");
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
-    <>
-      <div className="fixed bottom-0 z-50 flex h-16 w-full items-center justify-center gap-2 bg-dark-1 lg:hidden">
-        {Tabs.map((item, index) => {
-          return (
-            <MobileNavbarItem
-              key={index}
-              item={item}
-              isActive={currentTab === item.name} // Determine if the item is active
-              onClick={() => handleClick(item)}
-              avatar={me ? me.avatar : undefined} // Set avatar if 'me' exists
-            />
-          );
-        })}
-      </div>
-      <div className="fixed bottom-16 left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg border-t-2 border-dark-1 bg-dark-2 lg:hidden">
+    <div
+      id="mobile-navbar"
+      ref={navbarRef}
+      className="fixed -bottom-px z-50 flex w-full flex-col items-center"
+    >
+      <div className="relative left-0 z-40 flex w-full items-center justify-center gap-2 rounded-t-lg border-t-2 border-dark-1 bg-dark-2 lg:hidden">
         {Tabs.map((item, index) => {
           if (item.type === "popup") {
             if (currentTab === item.name) {
@@ -98,10 +103,24 @@ const AppMobileNavbar = () => {
               );
             }
           }
-          return null; // Return null for non-popup items
+          return null;
         })}
       </div>
-    </>
+
+      <div className="relative z-50 flex h-16 w-full items-center justify-center gap-2 bg-dark-1 lg:hidden">
+        {Tabs.map((item, index) => {
+          return (
+            <MobileNavbarItem
+              key={index}
+              item={item}
+              isActive={currentTab === item.name}
+              onClick={() => handleClick(item)}
+              avatar={me ? me.avatar : undefined}
+            />
+          );
+        })}
+      </div>
+    </div>
   );
 };
 

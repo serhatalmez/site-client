@@ -1,110 +1,149 @@
 import React from "react";
 
-import type { ICase, ICaseBattle } from "@/features/battles/types";
+import { BattleStates } from "@/features/battles/constants";
+import type {
+  CaseBattleInterface,
+  CaseWithSkinsInterface,
+} from "@/features/battles/types";
 import Rounds from "@/icons/rounds.svg";
 import { cn } from "@/lib/utils";
 
 import CaseItem from "./case-item";
-const Cases = ({
+export default function Cases({
   cases,
   currentRound,
   selector,
   battle,
   isHistory,
   noBorder,
-}: ICasesProps) => {
-  const flatCases = cases.reduce<ICase[]>((acc, caseItem) => {
-    return acc.concat(Array(caseItem.amount || 1).fill(caseItem));
-  }, []);
+  totalRounds,
+  containerWidth = 430,
+  isTile = false,
+}: {
+  cases: CaseWithSkinsInterface[];
+  currentRound: number;
+  totalRounds?: number | null;
+  selector: boolean;
+  battle?: CaseBattleInterface;
+  isHistory?: boolean;
+  noBorder?: boolean;
+  containerWidth?: number;
+  isTile: boolean;
+}) {
+  const [isBattleFinished, setIsBattleFinished] = React.useState(false);
 
-  const isBattleFinished =
-    battle?.state === "FINISHED" || battle?.state === "PREPARING";
-  if (isBattleFinished) {
-    currentRound = flatCases.length - 1;
+  React.useEffect(() => {
+    if (battle?.state === "FINISHED" || battle?.state === "PREPARING") {
+      setIsBattleFinished(true);
+    }
+  }, [battle]);
+
+  if (isBattleFinished && totalRounds) {
+    currentRound = totalRounds;
   }
+
+  const windowSize = 7;
+  const defaultCaseWidth = 54;
+  const activeCaseWidth = 181;
+  const halfWindow = Math.floor(windowSize / 2);
+
+  let start = Math.max(0, currentRound - halfWindow);
+  let end = start + windowSize;
+
+  if (end > totalRounds!) {
+    end = totalRounds!;
+    start = Math.max(0, end - windowSize);
+  }
+
+  const visibleCases = cases.slice(start, end);
+  const relativeIndex = currentRound - start;
+
+  const centerOffset = containerWidth / 2 - activeCaseWidth / 2;
+  const shift =
+    defaultCaseWidth * relativeIndex + (activeCaseWidth - defaultCaseWidth) / 2;
+
+  const transformX =
+    isHistory || isBattleFinished || isTile
+      ? "none"
+      : `translateX(${centerOffset - shift}px)`;
 
   return (
     <div
-      className={cn(
-        "relative flex h-full w-full gap-0.5 rounded-lg bg-dark-4 md:h-24",
-        !noBorder && "border border-dark-1",
-      )}
+      className={cn("relative flex items-center rounded-lg  h-[60px]")}
+      style={{
+        width: `${containerWidth}px`,
+      }}
     >
-      {selector && <div className="selector" />}
-      {battle && !isHistory && (
-        <RoundsIndicator battle={battle} currentRound={currentRound} />
-      )}
-      <div className="relative flex size-full items-center justify-start overflow-hidden pl-2">
+      <RoundsIndicator
+        battle={battle}
+        currentRound={currentRound}
+        isHistory={isHistory}
+      />
+      <div
+        className={cn(
+          "relative flex size-full items-center  mt-6 justify-start overflow-hidden",
+          isTile && "scale-[1.2] ml-[64px]",
+        )}
+      >
         <div
-          className="absolute flex items-center gap-2 transition-all duration-300"
+          className="absolute flex items-center transition-all duration-300"
           style={{
-            transform:
-              isHistory || isBattleFinished
-                ? "none"
-                : `translateX(-${!isBattleFinished && (currentRound >= 2 ? 88 * (currentRound - 1) : 0)}px)`,
+            transform: transformX,
           }}
         >
-          {flatCases.map((battleCase, index) => (
-            <CaseItem
-              key={index}
-              index={index}
-              battleCase={battleCase}
-              currentRound={isBattleFinished ? -1 : currentRound}
-              details={noBorder}
-            />
-          ))}
+          {visibleCases.map((battleCase, index) => {
+            const realIndex = start + index;
+            return (
+              <CaseItem
+                key={realIndex}
+                index={realIndex}
+                battleCase={battleCase}
+                currentRound={isBattleFinished ? -1 : currentRound}
+                details={noBorder}
+                isTile={isTile}
+              />
+            );
+          })}
         </div>
       </div>
     </div>
   );
-};
-
-interface ICasesProps {
-  cases: ICase[];
-  currentRound: number;
-  selector: boolean;
-  battle?: ICaseBattle;
-  isHistory?: boolean;
-  noBorder?: boolean;
 }
 
 const RoundsIndicator = ({
   battle,
   currentRound,
+  isHistory,
 }: {
-  battle: ICaseBattle;
+  battle: CaseBattleInterface | undefined;
   currentRound: number;
+  isHistory?: boolean;
 }) => {
+  if (!(battle && !isHistory)) return null;
+
   const casesTotal = battle.cases.reduce((acc, caseItem) => {
     return acc + (caseItem.amount || 1);
   }, 0);
 
   return (
-    <div className="absolute left-2 top-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-4 p-2 font-medium">
-      {battle.state === "PREPARING" && (
-        <>
-          <Rounds className="size-3.5 text-yellow-2" />
-          <span className="text-xs text-white">{casesTotal} Rounds</span>
-        </>
+    <div className="absolute -top-2 left-2 z-10 flex h-7 items-center justify-center gap-2 rounded bg-light-5 px-2 font-medium">
+      <Rounds className="size-3.5 text-yellow-2" />
+      {battle.state === BattleStates.PREPARING && (
+        <div className="text-xs text-white">{casesTotal} Rounds</div>
       )}
 
-      {battle.state === "FINISHED" && (
-        <>
-          <Rounds className="size-3.5 text-yellow-2" />
-          <span className="text-xs text-white">Finished</span>
-        </>
+      {battle.state === BattleStates.FINISHED && (
+        <div className="text-xs text-white">Finished</div>
       )}
 
-      {battle.state === "PLAYING" && (
-        <>
-          <Rounds className="size-3.5 text-yellow-2" />
-          <span className="text-xs text-white">
-            {currentRound + 1} / {casesTotal}
-          </span>
-        </>
+      {battle.state === BattleStates.PLAYING && (
+        <div className="text-xs text-white">
+          {currentRound + 1} / {casesTotal}
+        </div>
+      )}
+      {battle.state === BattleStates.COUNTDOWN && (
+        <div className="text-xs text-white">Starting</div>
       )}
     </div>
   );
 };
-
-export { Cases };

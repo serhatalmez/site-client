@@ -1,14 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
-import { LoadingWrapper } from "@/components/loading-wrapper";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getCases } from "@/features/battles/domain";
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 
 import { CreationCase } from "../../battles/create/components/creation-case";
 import { CasesHeader } from "../components/case-header";
@@ -31,7 +30,11 @@ const parsePriceRange = (range: string): [number, number] => {
   return [min || 0, max || Infinity];
 };
 
-const applySortOption = (a: ICase, b: ICase, sortOption: string): number => {
+const applySortOption = (
+  a: CaseWithSkinsInterface,
+  b: CaseWithSkinsInterface,
+  sortOption: string,
+): number => {
   switch (sortOption) {
     case "Price Descending":
       return b.price - a.price;
@@ -49,38 +52,54 @@ const EmptyState = () => (
   </div>
 );
 
+const fadeInUpKeyframes = `
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+`;
+
 const CasesGrid = ({
   cases,
   sortOption,
 }: {
-  cases: ICase[];
+  cases: CaseWithSkinsInterface[];
   sortOption: string;
 }) => {
   const router = useRouter();
 
   return (
-    <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
-      {cases.map((caseItem, index) => (
-        <motion.div
-          key={`${caseItem.id}-${sortOption}-${index}`}
-          initial={ANIMATION_CONFIG.initial}
-          animate={ANIMATION_CONFIG.animate}
-          transition={{
-            duration: ANIMATION_CONFIG.duration,
-            delay: index * ANIMATION_CONFIG.delayPerItem,
-          }}
-          onClick={(e) => {
-            const safeCaseName = encodeURIComponent(
-              caseItem.name.toLowerCase(),
-            );
-            router.push(`/cases/${safeCaseName}`);
-            e.stopPropagation();
-          }}
-        >
-          <CreationCase content={caseItem} haveAmount={false} />
-        </motion.div>
-      ))}
-    </div>
+    <>
+      <style>{fadeInUpKeyframes}</style>
+
+      <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
+        {cases.map((caseItem, index) => {
+          const safeCaseName = encodeURIComponent(caseItem.name.toLowerCase());
+          const href = `/cases/${safeCaseName}`;
+
+          return (
+            <Link
+              href={href}
+              key={`${caseItem.id}-${sortOption}-${index}`}
+              style={{
+                animation: "fadeInUp 0.4s ease-out forwards",
+                animationDelay: `${index * 24}ms`,
+                opacity: 0,
+                display: "block",
+              }}
+            >
+              <CreationCase content={caseItem} haveAmount={false} />
+            </Link>
+          );
+        })}
+      </div>
+    </>
   );
 };
 
@@ -132,16 +151,11 @@ const CasesClient = () => {
         />
 
         <div className="mt-6 w-full">
-          <LoadingWrapper loading={isLoading}>
-            {filteredAndSortedCases.length > 0 ? (
-              <CasesGrid
-                cases={filteredAndSortedCases}
-                sortOption={sortOption}
-              />
-            ) : (
-              <EmptyState />
-            )}
-          </LoadingWrapper>
+          {filteredAndSortedCases.length > 0 ? (
+            <CasesGrid cases={filteredAndSortedCases} sortOption={sortOption} />
+          ) : (
+            <EmptyState />
+          )}
         </div>
       </div>
     </div>

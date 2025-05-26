@@ -1,129 +1,128 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { CASE_TAGS } from "@/components/case-tag-selector";
-import type { LevelTier } from "@/constants/level";
+import type { LevelInfo } from "@/constants/level";
 
-import type { EBattleMode, EBattlePlayerMode } from "./constants";
+import type { EUserRoles } from "../user/types";
+import type { BattleStates, EBattleMode, EBattlePlayerMode } from "./constants";
 
-interface IBaseItem {
-  id: number;
-  name: string;
-  price: number;
-  imageUrl: string;
-  ticketStart: number;
-  ticketEnd: number;
-  color: string;
-}
-
-interface IBaseCase {
-  id: number;
-  name: string;
-  imageUrl: string;
-  price: number;
-  tags: (keyof typeof CASE_TAGS)[];
-  createdAt: string;
-  updatedAt: string;
-}
-
-interface ICaseSkin extends IBaseItem {
-  odds: number;
-  rarity: string;
-  skin?: {
-    id: number;
-    name: string;
-    imageUrl: string;
-  };
-}
-
-interface SoloCase {
-  totalWin: number;
-  items: Array<IBaseItem & { ticketValue: number }>;
-}
-
-interface RakeCase {
+interface RakeCaseInterface {
   id: string;
   price: number;
-  items: IBaseItem[];
+  items: CaseSkinInterface[];
 }
 
-interface ICase extends IBaseCase {
-  skins: ICaseSkin[];
-  amount?: number;
-  rarity?: string;
-}
-
-interface ICreateBattleCase {
+interface CreateBattleCaseInterface {
   id: number;
   amount: number;
 }
 
-interface IBattleUser {
-  seat: number;
+interface BattleUserInterface {
   id: string;
-  displayName: string;
-  avatar: string;
-  drops: number[];
-  xp: number;
-  isBot: boolean;
-  role: string;
   team: number;
-  currentLevel: {
-    Level: number;
-    Tier: LevelTier;
-  };
-  battleId?: string;
+  seat: number;
+  drops: number[];
 }
 
-interface ICaseBattle {
+interface DetailedBattleUserInterface extends BattleUserInterface {
+  username: string;
+  avatar: string;
+  xp: number;
+  role: EUserRoles | "BOT";
+  currentLevel: LevelInfo;
+  isBot: boolean;
+
+  isEmpty: boolean;
+}
+
+interface CaseSkinInterface {
+  id: number;
+  name: string;
+  price: number;
+  odds: number;
+  imageUrl: string;
+  ticketStart: number;
+  ticketEnd: number;
+  color: string;
+  caseName?: string;
+  caseUrl?: string;
+}
+
+interface CaseInterface {
+  id: number;
+  name: string;
+  createdAt: Date;
+  updatedAt: Date;
+  price: number;
+  imageUrl: string;
+  tags: (keyof typeof CASE_TAGS)[];
+  isRankCase: boolean;
+  cooldownPeriod: Date | null;
+}
+
+interface CaseWithSkinsInterface extends CaseInterface {
+  skins: CaseSkinInterface[];
+  amount: number;
+}
+
+interface BattleWinnersInterface {
+  winningTeamUsers: string[];
+  amountPerUser: number;
+}
+
+interface BattleUserRangeInterface {
   id: string;
-  isPostGame?: boolean;
+  start: number;
+  end: number;
+}
+
+interface CaseBattleInterface {
+  winners: BattleWinnersInterface | null;
+  isTie: boolean | null;
+  postGameTeamIndexes: number[] | null;
+  postGameTicketValue: number | null;
+  userRanges: BattleUserRangeInterface[] | null;
+  winningTeam: number | null;
+  activeRound: number | null;
+  serverSeed: string;
+  users: DetailedBattleUserInterface[];
+  cases: CaseWithSkinsInterface[];
+  id: string;
   createdBy: string;
   gameId: number;
-  playerMode: EBattlePlayerMode;
-  mode: EBattleMode;
-  users: IBattleUser[];
-  cases: ICase[];
-  state: "PREPARING" | "PLAYING" | "FINISHED";
+  userMode: EBattlePlayerMode;
+  battleMode: EBattleMode;
+  state: BattleStates;
   joinCost: number;
-  createdAt: string;
-  updatedAt: string;
-  timestampCreatedAt: number;
-  isGoldenSpin: boolean;
-  isFunded: boolean;
-  eosBlockId: number;
-  winners: ICaseBattleWinners;
-  serverSeed: string;
+  eosBlockId: number | null;
   publicSeed: string | null;
-  isPrivate: boolean;
-  isFastSpin: boolean;
-  isTie: boolean;
-  round?: number;
-  tieTeamsIndexes: number[];
-  winningTeam: number;
-  spin: boolean;
-  activeRound?: number;
-  duration?: number;
   isCrazy: boolean;
-}
-
-interface ICaseBattleWinners {
-  amountPerPlayer: number;
-  winningTeamUsers: string[];
+  isGoldenSpin: boolean;
+  isPrivate: boolean;
+  isFunded: boolean;
+  isFastSpin: boolean;
+  createdAt: string;
+  updatedAt: Date;
+  spin?: boolean;
 }
 
 interface RankCaseResponse {
-  success: boolean;
-  data: {
-    caseInfo: IBaseCase & {
-      isRankCase: boolean;
-      cooldownPeriod: number | null;
-    };
-    timer: string;
-    items: Array<IBaseItem & { odds: number }>;
+  caseInfo: CaseInterface;
+  timer: string;
+  items: CaseSkinInterface[];
+}
+
+interface RakeCaseResponse {
+  openedRakeCase: {
+    totalWin: number;
+    skin: CaseSkinInterface;
+    rakeCase: RakeCaseInterface;
   };
+  period: TPrizePoolPeriod;
+  newPrizePoolAmount: number;
 }
 
 interface BattlesStore {
-  selectedCases: ICase[];
+  selectedCases: CaseWithSkinsInterface[];
   selectedVersus: EBattlePlayerMode;
   previousMode: EBattleMode;
   selectedMode: EBattleMode;
@@ -132,32 +131,70 @@ interface BattlesStore {
   isFastSpin: boolean;
   isFunded: boolean;
   isCrazy: boolean;
-  currentRound: number;
-  setCurrentRound: (round: number) => void;
 }
 
 export type SortOption = "LATEST" | "OLDEST" | "PRICE_DESC" | "PRICE_ASC";
 
 export interface SortOptionConfig {
   name: string;
-  sortFunction: (a: ICaseBattle, b: ICaseBattle) => number;
+  sortFunction: (a: CaseBattleInterface, b: CaseBattleInterface) => number;
   icon: React.ElementType;
 }
 
 interface OpenCaseResponse {
-  drops: { items: ICaseSkin[] }[];
+  drops: { items: CaseSkinInterface[] }[];
   transactionId: number;
 }
 
+type TPrizePoolPeriod = "DAILY" | "WEEKLY" | "MONTHLY";
+type TPrizePoolType = "daily" | "weekly" | "monthly";
+
+interface PrizePoolInfo {
+  period: TPrizePoolPeriod;
+  rakeCase: RakeCaseInterface;
+  isDecaying: boolean;
+  timer: string;
+  redeemable: number;
+  amount: number;
+  poolType?: TPrizePoolType;
+}
+
+interface Info {
+  id: number;
+  name: string;
+  imageUrl?: string;
+  keysAmount?: number;
+  timer?: Date | number | string;
+}
+
+interface RewardsInfoResponse {
+  rankCases: Info[];
+  rakeCases: {
+    daily?: PrizePoolInfo;
+    weekly?: PrizePoolInfo;
+    monthly?: PrizePoolInfo;
+  };
+}
+
+type RakeCaseData = {
+  timer?: string;
+  redeemable?: number;
+  rakeCase?: { price?: number };
+};
 export type {
   BattlesStore,
-  IBattleUser,
-  ICase,
-  ICaseBattle,
-  ICaseBattleWinners,
-  ICaseSkin,
-  ICreateBattleCase,
+  BattleWinnersInterface,
+  CaseBattleInterface,
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+  CreateBattleCaseInterface,
+  DetailedBattleUserInterface,
+  Info,
   OpenCaseResponse,
-  RakeCase,
+  PrizePoolInfo,
+  RakeCaseData,
+  RakeCaseResponse,
   RankCaseResponse,
+  RewardsInfoResponse,
+  TPrizePoolType,
 };

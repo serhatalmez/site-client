@@ -1,5 +1,5 @@
 import type { EBattlePlayerMode } from "@/features/battles/constants";
-import type { ICaseSkin } from "@/features/battles/types";
+import type { CaseSkinInterface } from "@/features/battles/types";
 
 interface IProvablyFair {
   id: string;
@@ -9,7 +9,7 @@ interface IProvablyFair {
   createdAt: string;
   total: number;
   nonce?: number;
-  result?: string | Partial<ICaseSkin> | IBattleResult;
+  result?: string | Partial<CaseSkinInterface> | IBattleResult;
   playerMode?: EBattlePlayerMode;
   cases?: ProvFairCase[];
   caseOpened?: string;

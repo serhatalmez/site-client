@@ -16,7 +16,7 @@ interface CopyableFieldProps {
   label: string;
   iconSize?: IconSize;
   color?: string;
-  width?: string;
+  className?: string;
   disabled?: boolean;
 }
 
@@ -25,7 +25,7 @@ const CopyableField = ({
   label,
   iconSize,
   color,
-  width = "max-w-[22rem]",
+  className = "max-w-[22rem]",
   disabled = false,
 }: CopyableFieldProps) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -40,7 +40,11 @@ const CopyableField = ({
   return (
     <div className="group flex w-full items-center justify-between gap-1">
       <p
-        className={cn("truncate text-sm", width, color || "text-foreground")}
+        className={cn(
+          "truncate text-sm font-semibold",
+          className,
+          color || "text-light-5",
+        )}
         title={text || "Not available"}
       >
         {text || "Not available"}

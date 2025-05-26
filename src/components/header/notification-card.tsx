@@ -2,11 +2,12 @@
 
 import { twMerge } from "tailwind-merge";
 
-import type { INotification } from "@/contexts/NotificationContext/types";
+import { type NotificationInterface } from "@/features/notification/types";
 import Notification from "@/icons/notification.svg";
+import parseNotification from "@/lib/parseNotification";
 
 interface NotificationCardProps {
-  notification: INotification;
+  notification: NotificationInterface;
 }
 
 const NotificationCard: React.FC<NotificationCardProps> = ({
@@ -64,7 +65,7 @@ const NotificationCard: React.FC<NotificationCardProps> = ({
         <div className="text-sm font-bold capitalize">
           {notification.type.toLowerCase()}
         </div>
-        <div className="text-sm text-foreground">{notification.content}</div>
+        {parseNotification(notification)}
       </div>
     </div>
   );

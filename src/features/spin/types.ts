@@ -31,7 +31,7 @@ interface IRouletteBet {
   color: ERouletteColors;
   amount: number;
   avatar: string;
-  displayName: string;
+  username: string;
   currentLevel: LevelInfo;
   isAnon: boolean;
   xp: number;

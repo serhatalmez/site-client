@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
-  "flex h-9 w-full rounded px-4 py-3 text-sm font-medium text-light-2 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-light-4 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+  "flex h-9 w-full rounded px-4 py-3 text-sm font-medium text-light-2 transition file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:font-medium placeholder:text-light-5 focus-visible:border-transparent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
@@ -36,6 +36,7 @@ export interface InputProps
   extends React.InputHTMLAttributes<HTMLInputElement>,
     VariantProps<typeof inputVariants> {
   icon?: React.ReactNode;
+  error?: string;
   iconClassName?: string;
 }
 
@@ -52,7 +53,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {icon && (
           <div
             className={cn(
-              "absolute left-3 top-1/2 -translate-y-1/2 text-light-4",
+              "absolute left-3 top-1/2 -translate-y-1/2 text-light-5",
               iconClassName,
             )}
           >
@@ -68,10 +69,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               hasIcon,
               className,
             }),
+            ...(props.error ? "border-red-2" : ""),
           )}
           ref={ref}
           {...props}
         />
+        {props.error && (
+          <span className="absolute left-0 top-full mt-1 text-xs text-red-2">
+            {props.error}
+          </span>
+        )}
       </div>
     );
   },

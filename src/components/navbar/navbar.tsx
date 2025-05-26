@@ -1,11 +1,12 @@
 "use client";
 
+import { TooltipArrow } from "@radix-ui/react-tooltip";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
-import { HeadphoneOff } from "lucide-react";
+import { ChevronDown, HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -16,6 +17,7 @@ import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
+import GiftIcon from "@/icons/gift_filled.svg";
 import LeaderboardIcon from "@/icons/leaderboard.svg";
 import LinkIcon from "@/icons/link.svg";
 import RedeemCode from "@/icons/redeem.svg";
@@ -27,7 +29,14 @@ import { cn } from "@/lib/utils";
 import { isBrowser } from "@/utils/is-browser";
 
 import AppSidebarUser from "../app-sidebar-user";
+import { RewardsDropDown } from "../rewards-dropdown";
 import { Button } from "../ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../ui/tooltip";
 import { EventCard } from "./event-card";
 import {
   Sidebar,
@@ -77,7 +86,6 @@ const divided_items = [
     title: "Rewards",
     url: "/rewards",
     icon: RewardsIcon,
-    // green: true,
   },
   {
     title: "Leaderboard",
@@ -246,6 +254,26 @@ export function AppSidebar() {
     }
   }, [isMobileMode]);
 
+  const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setRewardsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <SidebarProvider>
       <Sidebar
@@ -296,9 +324,54 @@ export function AppSidebar() {
             <div className="w-full">
               <AppSidebarUser />
             </div>
+
+            <div
+              ref={dropdownRef}
+              className="flex w-full flex-col gap-6 px-4 py-2 transition-all duration-200 group-data-[collapsible=icon]:px-0"
+            >
+              <TooltipProvider delayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="secondary"
+                      onClick={() =>
+                        setRewardsDropdownOpen(!rewardsDropdownOpen)
+                      }
+                      className="flex h-[50px] justify-between text-light-4 transition-all hover:text-light-2 group-data-[collapsible=icon]:pl-3"
+                    >
+                      <div className="left-0 flex items-center gap-1">
+                        <GiftIcon className="text-green-2" />
+
+                        <span className="flex truncate font-semibold text-green-2  transition-all duration-300 group-data-[collapsible=icon]:hidden ">
+                          Rewards
+                        </span>
+                      </div>
+
+                      <ChevronDown className="flex group-data-[collapsible=icon]:hidden" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent
+                    side="right"
+                    align="center"
+                    className="hidden group-data-[collapsible=icon]:flex"
+                    sideOffset={6}
+                  >
+                    Rewards
+                    <TooltipArrow className="fill-light-5" />
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+
+              <RewardsDropDown
+                className="mt-[48px]"
+                dropDownOpen={rewardsDropdownOpen}
+                closeDropDown={() => setRewardsDropdownOpen(false)}
+              />
+            </div>
+
             {activeView === "games" && (
               <>
-                <SidebarMenu className="gap-1 px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
+                <SidebarMenu className="gap-1  px-4 transition-all duration-200 group-data-[collapsible=icon]:px-0">
                   {items.map((item) =>
                     item.isGambling && activeURL === "/play" ? null : (
                       <SidebarMenuItem
@@ -308,7 +381,9 @@ export function AppSidebar() {
                         <SidebarMenuButton
                           isActive={activeURL.startsWith(item.url)}
                           asChild
+                          tooltip={item.title}
                           size="lg"
+                          className="text-light-4 hover:text-light-2"
                         >
                           <Link
                             href={item.url}
@@ -365,7 +440,9 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       isActive={item.url === activeURL}
                       asChild
+                      tooltip={item.title}
                       size="lg"
+                      className="text-light-4 hover:text-light-2"
                     >
                       <Link
                         href={item.url}
@@ -386,11 +463,13 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
+                    tooltip={"Vault"}
                     onClick={() => {
                       if (!me) return ssoModal.openModal();
                       vaultModal.openModal({ amount: "20" });
                       if (isMobileMode) setOpen(false);
                     }}
+                    className="text-light-4 hover:text-light-2"
                   >
                     <span>
                       <Vault />
@@ -403,11 +482,13 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
+                    tooltip={"Redeem Code"}
                     onClick={() => {
                       if (!me) return ssoModal.openModal();
                       redeemAffiliateModal.openModal({ code: "" });
                       if (isMobileMode) setOpen(false);
                     }}
+                    className="text-light-4 hover:text-light-2"
                   >
                     <span>
                       <RedeemCode />
@@ -420,7 +501,9 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     size="lg"
+                    tooltip={"Support"}
                     onClick={handleCrispToggle}
+                    className="text-light-4 hover:text-light-2"
                   >
                     <span>
                       {crispOpen ? <HeadphoneOff /> : <Support />}

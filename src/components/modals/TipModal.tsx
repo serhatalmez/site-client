@@ -15,13 +15,11 @@ const TipModal = () => {
   const [userName, setUserName] = useState<string>("");
   const [userId, setUserId] = useState<string>("");
   const onSubmit = (amount: number) => {
-    tipUser(amount, userId).then((res) => {
+    tipUser({ amount, userId }).then((res) => {
       if (res) {
-        if (res.status === 200) {
+        if (res.success) {
           toast.success(`Successfully tipped ${userName}`);
           closeModal();
-        } else {
-          toast.error(res.data.message);
         }
       }
     });

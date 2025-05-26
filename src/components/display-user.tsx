@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { twMerge } from "tailwind-merge";
 
 import type { LevelTier } from "@/constants/level";
@@ -6,7 +7,7 @@ import type { LevelTier } from "@/constants/level";
 import { LevelArea } from "./level-area";
 
 type IShortUser = {
-  displayName?: string;
+  username?: string;
   avatar?: string;
   currentLevel?: {
     Level: number;
@@ -51,13 +52,13 @@ const DisplayUser = ({
         type === "vertical" && "flex-col",
       )}
     >
-      {user.avatar && user.displayName && (
-        <img
+      {user.avatar && user.username && (
+        <Image
           src={
             user.avatar ??
             "https://cdn.csgold.bet/assets/v2/battle/bot-profile.svg"
           }
-          alt={user.displayName}
+          alt={user.username}
           width={avatarSize || 32}
           height={avatarSize || 32}
           className={twMerge(
@@ -73,7 +74,7 @@ const DisplayUser = ({
         <div className="flex min-w-0 flex-col">
           <div
             className={twMerge(
-              "flex items-center min-w-0 gap-2 text-xs",
+              "flex items-center min-w-0 gap-2 text-xs w-fit",
               type === "vertical" && "mt-3",
               usernameType === "col" && "flex-col gap-1 mt-0",
             )}
@@ -82,12 +83,12 @@ const DisplayUser = ({
             <span
               className={twMerge(
                 "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold",
-                "min-w-[50px] max-w-[120px] max-md:max-w-[50px]",
+                "max-w-[120px] max-md:max-w-[50px]",
                 onClick && "cursor-pointer",
               )}
               onClick={onClick}
             >
-              {user.displayName}
+              {user.username}
             </span>
             {!noLevel && user.currentLevel && (
               <LevelArea

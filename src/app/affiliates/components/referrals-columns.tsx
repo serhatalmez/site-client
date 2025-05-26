@@ -11,12 +11,12 @@ export const columns: ColumnDef<IAffiliateReferral>[] = [
       <div className="flex items-center gap-2">
         {/* <Image
           src={row.original.user.avatar}
-          alt={row.original.user.displayName}
+          alt={row.original.user.username}
           width={32}
           height={32}
           className="rounded-full"
         />
-        <span>{row.original.user.displayName}</span> */}
+        <span>{row.original.user.username}</span> */}
         <DisplayUser user={row.original.user} noLevel />
       </div>
     ),

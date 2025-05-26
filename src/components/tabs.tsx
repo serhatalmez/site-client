@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -8,11 +7,13 @@ import { Button } from "./ui/button";
 
 interface TabsProps {
   tabs: {
-    name: string;
+    name: string | React.ReactNode;
     icon?: React.ReactNode;
     content?: React.ReactNode;
+    id?: string;
     onClick?: () => void;
   }[];
+  buttonVariant?: "default" | "ghost" | "green" | "secondary";
   defaultIndex?: number;
   currentIndex?: number;
   containerClassName?: string;
@@ -31,6 +32,7 @@ const Tabs = ({
   containerClassName,
   buttonClassName,
   tabsClassName,
+  buttonVariant = "default",
   showContent = true,
 }: TabsProps) => {
   const [selectedIndex, setSelectedIndex] = useState(
@@ -85,10 +87,10 @@ const Tabs = ({
       >
         {tabs.map((tab, index) => (
           <Button
-            key={tab.name}
+            key={"tab.name" + index}
             className={twMerge("flex-grow", buttonClassName)}
             onClick={() => handleTabChange(index)}
-            variant={index === selectedIndex ? "default" : "ghost"}
+            variant={index === selectedIndex ? buttonVariant : "ghost"}
             size="sm"
           >
             {tab.icon && (
@@ -103,26 +105,7 @@ const Tabs = ({
 
       {showContent && (
         <div className="relative w-full overflow-hidden">
-          {tabs.map(
-            (tab, index) =>
-              index === selectedIndex && (
-                <motion.div
-                  key={tab.name}
-                  custom={direction}
-                  variants={slideVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={{
-                    opacity: { duration: 0.1 },
-                  }}
-                  className="w-full"
-                  style={{ position: "relative" }}
-                >
-                  {tab.content}
-                </motion.div>
-              ),
-          )}
+          <div className="w-full">{tabs[selectedIndex]?.content}</div>
         </div>
       )}
     </div>

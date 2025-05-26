@@ -15,7 +15,7 @@ function Avatar({ me }: { me: IUser }) {
         className="rounded"
       />
       <div className="flex items-center gap-2">
-        <div className="font-semibold text-white">{me?.displayName}</div>
+        <div className="font-semibold text-white">{me?.username}</div>
         {me && (
           <LevelArea
             level={me.currentLevel.Level}

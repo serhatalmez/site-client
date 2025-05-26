@@ -1,8 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -20,6 +19,7 @@ import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 
 export function AppChat() {
   const [messages, setMessages] = useState<IChatMessage[]>([]);
+  const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null);
 
   const { me, onlines } = useAppStore(
     useShallow((state) => ({
@@ -34,6 +34,20 @@ export function AppChat() {
   });
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
+
+  // we can add this to make a gay ah new message button like to scroll to the bottom
+  const scrollToBottom = useCallback(
+    (behavior: "smooth" | "instant" = "smooth") => {
+      if (chatContainerRef.current) {
+        const container = chatContainerRef.current;
+        container.scrollTo({
+          top: container.scrollHeight,
+          behavior: behavior,
+        });
+      }
+    },
+    [],
+  );
 
   const handleNewMessage = (message: IChatMessage) => {
     setMessages((prevMessages) => [...prevMessages, message]);
@@ -59,42 +73,12 @@ export function AppChat() {
     })),
   );
 
-  // Scroll to bottom whenever messages change
-  useEffect(() => {
-    const scrollToBottom = () => {
-      if (chatContainerRef.current) {
-        const container = chatContainerRef.current;
-        // Smooth scroll to bottom
-        container.scrollTo({
-          top: container.scrollHeight,
-          behavior: "smooth",
-        });
-      }
-    };
-
-    // Small delay to ensure content is rendered
-    const timeoutId = setTimeout(scrollToBottom, 100);
-    return () => clearTimeout(timeoutId);
-  }, [messages]);
-
   useEffect(() => {
     if (messagesData) {
       setMessages(messagesData.data);
+      scrollToBottom("instant");
     }
-  }, [messagesData]);
-
-  // const handleMention = useCallback((username: string) => {
-  //   // Check if we're already mentioning this user
-  //   if (!inputContent.includes(`@${username}`)) {
-  //     // If input is empty, just add the mention
-  //     if (inputContent.trim() === "") {
-  //       setInputContent(`@${username} `);
-  //     } else {
-  //       // If input has content, add mention at cursor position or end
-  //       setInputContent(`${inputContent} @${username} `);
-  //     }
-  //   }
-  // }, []);
+  }, [messagesData, scrollToBottom]);
 
   const [open, setOpen] = useState(false);
   const [isMobileMode, setIsMobileMode] = useState(false);
@@ -159,6 +143,24 @@ export function AppChat() {
     }
   }, [isMobileMode]);
 
+  const handleMention = (username: string) => {
+    if (inputRef) {
+      const inputValue = inputRef.value;
+      const mentionText = `@${username} `;
+      const cursorPosition = inputRef.selectionStart;
+
+      const cursorPos = cursorPosition ?? 0;
+      const newValue =
+        inputValue.slice(0, cursorPos) +
+        mentionText +
+        inputValue.slice(cursorPos);
+
+      inputRef.value = newValue;
+      const newCursorPos = cursorPos + mentionText.length;
+      inputRef.setSelectionRange(newCursorPos, newCursorPos);
+    }
+  };
+
   return (
     <div
       style={
@@ -179,7 +181,7 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2 border-b border-dark-1",
+            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
           )}
         >
           <div className="relative flex w-full items-center justify-between text-sm ">
@@ -203,27 +205,22 @@ export function AppChat() {
               ref={chatContainerRef}
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
             >
-              {messages.map((message, i) => {
-                return (
-                  <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3 }}
+              {messages.map((message, i) => (
+                <div
+                  key={i}
+                  className="flex w-full translate-x-0 opacity-100 transition-all duration-300 ease-in-out"
+                >
+                  <ChatMessage
                     key={i}
-                    className="flex w-full"
-                  >
-                    <ChatMessage
-                      key={i}
-                      message={message}
-                      currentUserId={me?.id ?? ""}
-                      onMention={() => {}}
-                    />
-                  </motion.div>
-                );
-              })}
+                    message={message}
+                    currentUserId={me?.id ?? ""}
+                    onMention={handleMention}
+                  />
+                </div>
+              ))}
             </div>
-            <div className="bottom-2 flex w-full items-center">
-              <ChatInput />
+            <div className="bottom-0 flex w-full items-center">
+              <ChatInput setInputRef={setInputRef} />
             </div>
           </div>
         </SidebarContent>

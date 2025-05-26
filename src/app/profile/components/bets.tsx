@@ -1,7 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import { ListChecks } from "lucide-react";
 import React from "react";
 
 import { Tabs } from "@/components/tabs";
@@ -10,12 +9,16 @@ import { DataTable } from "@/components/ui/table/data-table";
 import { games } from "@/constants/games";
 import { getCase } from "@/features/battles/domain";
 import { EModalType } from "@/features/modal/types";
-import { PROFILE_QUERY_KEYS } from "@/features/profile/constants";
+import {
+  PROFILE_QUERY_KEYS,
+  STATUS_COLORS,
+} from "@/features/profile/constants";
 import { getGameTransactions } from "@/features/profile/domain";
-import { type IGameTransaction, STATUS_COLORS } from "@/features/profile/types";
+import { type IGameTransaction } from "@/features/profile/types";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 import { stringCleaner } from "@/utils/string-formatters";
 const getGameIcon = (gameType: string) => {
@@ -71,11 +74,19 @@ const Bets: React.FC = () => {
   const columns: ColumnDef<IGameTransaction>[] = [
     {
       cell: ({ row }) => (
-        <div className="flex items-center gap-1.5">
-          <span className="text-yellow-2">
+        <span className="flex w-full justify-start text-sm font-semibold text-light-2">
+          {row.original.gameId}
+        </span>
+      ),
+      header: "ID",
+    },
+    {
+      cell: ({ row }) => (
+        <div className="flex items-center gap-2">
+          <span className="size-3 text-light-2">
             {getGameIcon(row.original.gameType)}
           </span>
-          <span className=" text-foreground">
+          <span className="text-sm font-semibold text-light-2">
             {stringCleaner(row.original.gameType)}
           </span>
         </div>
@@ -84,33 +95,29 @@ const Bets: React.FC = () => {
     },
     {
       cell: ({ row }) => (
-        <div className="flex items-center gap-1.5">
-          <span className=" text-foreground">
-            <ListChecks className="size-4" />
-          </span>
-          <span className="text-foreground">{row.original.gameId}</span>
-        </div>
-      ),
-      header: "ID",
-    },
-    {
-      cell: ({ row }) => (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <span>
             <Coin />
           </span>
-          <span className="text-foreground">
+          <span className="text-sm font-bold text-light-1">
             {commafy(row.original.betAmount)}
           </span>
         </div>
       ),
-      header: "Play Amount",
+      header: "Amount",
       accessorKey: "betAmount",
       enableSorting: true,
     },
     {
       cell: ({ row }) => (
-        <span className={"text-foreground"}>
+        <span
+          className={cn(
+            "text-light-2 text-sm font-semibold",
+            row.original.profit > 0
+              ? STATUS_COLORS.COMPLETED
+              : STATUS_COLORS.FAILED,
+          )}
+        >
           {row.original.profit > 0
             ? "Won"
             : row.original.profit < 0
@@ -127,26 +134,29 @@ const Bets: React.FC = () => {
             <Coin />
           </span>
           <span
-            className={
-              row.original.profit <= 0 ? "text-white" : STATUS_COLORS.COMPLETED
-            }
+            className={cn(
+              "text-sm font-bold",
+              row.original.profit <= 0
+                ? "text-light-1"
+                : STATUS_COLORS.COMPLETED,
+            )}
           >
-            {row.original.profit >= 0 ? "+" : ""}
+            {row.original.profit > 0 ? "+" : "-"}
             {commafy(row.original.profit)}
           </span>
         </div>
       ),
-      header: "Win",
+      header: "PNL",
       accessorKey: "profit",
       enableSorting: true,
     },
     {
       cell: ({ row }) => (
-        <span className="text-table-gray-dark-text">
+        <span className="text-sm font-semibold text-light-2">
           {formatTransactionTime(row.original.createdAt)}
         </span>
       ),
-      header: "Time",
+      header: () => <span className="flex w-full justify-end">TIME</span>,
       accessorKey: "createdAt",
       enableSorting: true,
     },
@@ -159,7 +169,7 @@ const Bets: React.FC = () => {
             onClick={() => handleClickCase(row.original.caseOpened!)}
             size={"xs-icon"}
             variant={"ghost"}
-            className="text-table-gray-dark-text"
+            className="text-sm font-semibold text-light-2"
           >
             <Cases /> Case
           </Button>
@@ -179,7 +189,7 @@ const Bets: React.FC = () => {
 
         return (
           <div className="w-28">
-            <span className="text-table-gray-dark-text truncate pr-2">
+            <span className="truncate pr-2 text-sm font-semibold text-light-2">
               {row.original.result.name}
             </span>
           </div>
@@ -193,42 +203,43 @@ const Bets: React.FC = () => {
       },
     },
   ];
-  const tableComponent = (
-    <div className="size-full">
-      <DataTable
-        data={data?.data?.transactions || []}
-        columns={columns}
-        pageSize={pageSize}
-        isLoading={loading}
-        pageSizeOptions={[5, 10, 15, 20]}
-        totalItems={data?.data.total || 0}
-        currentPage={page}
-        onCurrentPageChange={setPage}
-        onPageSizeChange={setPageSize}
-        onSortingChange={onSortingChange}
-        sortFields={sortFields}
-      />
-    </div>
-  );
 
   const playsTabs = [
     {
       name: "All",
       onClick: () => handleTypeChange(""),
-      content: tableComponent,
     },
     ...games.map((game) => ({
       name: stringCleaner(game.name),
       value: game.name,
       icon: getGameIcon(game.name),
       onClick: () => handleTypeChange(game.name),
-      content: tableComponent,
     })),
   ];
 
   return (
-    <div className="size-full">
-      <Tabs tabs={playsTabs} />
+    <div className="size-full gap-6 rounded-lg bg-dark-1 p-4 pb-6">
+      <Tabs
+        buttonVariant="secondary"
+        tabsClassName="w-full bg-dark-2 p-1 gap-1"
+        buttonClassName="gap-2"
+        tabs={playsTabs}
+      />
+      <div className="size-full">
+        <DataTable
+          data={data?.data?.transactions || []}
+          columns={columns}
+          pageSize={pageSize}
+          isLoading={loading}
+          pageSizeOptions={[5, 10, 15, 20]}
+          totalItems={data?.data.total || 0}
+          currentPage={page}
+          onCurrentPageChange={setPage}
+          onPageSizeChange={setPageSize}
+          onSortingChange={onSortingChange}
+          sortFields={sortFields}
+        />
+      </div>
     </div>
   );
 };

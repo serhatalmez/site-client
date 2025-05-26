@@ -2,7 +2,6 @@ import type { LevelInfo } from "@/types/level";
 
 enum EUserRoles {
   USER = "USER",
-  VISITOR = "VISITOR",
   UNVERIFIED = "UNVERIFIED_USER",
   MODERATOR = "MODERATOR",
   ADMINISTRATOR = "ADMINISTRATOR",
@@ -17,8 +16,8 @@ interface IRedeemCodeForm {
 interface IUser {
   id: string;
   avatar: string;
+  username: string;
   role: EUserRoles;
-  displayName: string;
   xp: number;
   wallet: {
     id: string;
@@ -55,16 +54,6 @@ interface IRedeemCodeForm {
   code: string;
 }
 
-interface ISetSettings {
-  tradeUrl?: string;
-  isAnon?: boolean;
-}
-
-interface ISetSettingsResponse {
-  tradeUrl: string;
-  isAnon: boolean;
-}
-
 interface IEnableTwoFactor {
   qrCode: string;
   secret: string;
@@ -75,7 +64,7 @@ type IMinUser = Pick<
   | "steamId"
   | "id"
   | "avatar"
-  | "displayName"
+  | "username"
   | "xp"
   | "role"
   | "isAnon"
@@ -83,7 +72,7 @@ type IMinUser = Pick<
 >;
 
 interface ISearchUser {
-  displayName: string;
+  username: string;
   userId: string;
   avatar: string;
   steamId: string;
@@ -102,8 +91,7 @@ export type {
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
+  IRedeemCodeForm,
   ISearchUser,
-  ISetSettings,
-  ISetSettingsResponse,
   IUser,
 };

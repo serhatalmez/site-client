@@ -2,7 +2,7 @@ import Image from "next/image";
 import React from "react";
 import { twMerge } from "tailwind-merge";
 
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
@@ -13,18 +13,22 @@ const CaseItem = ({
   battleCase,
   currentRound,
   details,
+  isTile,
+  isBattleFinished,
 }: {
   index: number;
-  battleCase: ICase;
+  battleCase: CaseWithSkinsInterface;
   currentRound: number;
   details?: boolean;
+  isTile: boolean;
+  isBattleFinished?: boolean;
 }) => {
-  const { openModal } = useModal(EModalType.CASE_INSPECTOR);
+  const caseInspectorModal = useModal(EModalType.CASE_INSPECTOR);
 
   const isActive = index === currentRound;
 
-  const viewCase = (crate: ICase) => {
-    openModal({
+  const handleViewCase = (crate: CaseWithSkinsInterface) => {
+    caseInspectorModal.openModal({
       content: crate,
     });
   };
@@ -32,40 +36,46 @@ const CaseItem = ({
   return (
     <div
       className={twMerge(
-        "flex h-fit w-20 items-center justify-center rounded-md transition",
-        !isActive && "opacity-20",
-        isActive && "scale-[1.15] w-32 mx-4",
+        "flex size-[60px]  items-center justify-start gap-1 rounded-md transition  hover:cursor-pointer px-3 opacity-40",
+        isActive && isTile === false && "z-20  px-2 w-[181px] transition",
+        isActive && "opacity-100",
       )}
-      key={`case-${index.toString()}`}
-      onClick={() => viewCase(battleCase)}
-      role="button"
-      tabIndex={0}
+      key={`case-${index}`}
+      onClick={() => handleViewCase(battleCase)}
     >
-      <Image
-        src={battleCase.imageUrl}
-        className={cn("z-10 mb-3 w-20", isActive && "scale-125")}
-        alt="Cases"
-        width={54}
-        height={130}
-      />
-      {isActive && !details ? (
-        <div className="absolute z-50 flex size-full items-center justify-center">
-          <div className="absolute -top-2 z-50 size-0 rotate-180 border-x-8 border-b-[10px] border-x-transparent border-b-light-4" />
-          <div className="absolute -bottom-2 z-50 size-0 border-x-8 border-b-[10px] border-x-transparent border-b-light-4" />
+      <div
+        className={cn(
+          "flex w-[74px] h-[43px] items-center justify-center rounded-md transition -mx-[22px]",
+          isActive &&
+            isTile === false &&
+            " justify-start w-[118px] h-[60px] mb-2 transition",
+          isActive && isTile !== false && "scale-[1.6] mb-2 px-2",
+        )}
+      >
+        <Image
+          src={battleCase.imageUrl}
+          alt=""
+          className="relative object-contain "
+          width={100}
+          height={100}
+        />
+      </div>
+
+      <div
+        className={cn(
+          "relative left-[-10px] flex-col gap-1 hidden ",
+          isActive && isTile === false && "flex",
+        )}
+      >
+        <div className="mt-1 w-full truncate text-xs text-light-2">
+          {battleCase.name}
         </div>
-      ) : (
-        index === currentRound && (
-          <div className="flex flex-col justify-center gap-1">
-            <span className="max-w-20 truncate text-xs text-light-2">
-              {battleCase.name}
-            </span>
-            <div className="flex items-center gap-1 text-sm font-semibold text-white">
-              <Coin />
-              <span>{battleCase.price}</span>
-            </div>
-          </div>
-        )
-      )}
+        <div className="flex items-center gap-1 text-xs font-semibold text-white">
+          <Coin className="size-3 md:size-3.5" />
+
+          <div>{battleCase.price}</div>
+        </div>
+      </div>
     </div>
   );
 };

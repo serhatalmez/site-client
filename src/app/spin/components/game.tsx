@@ -1,145 +1,197 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { SOUND_KEYS } from "@/constants/sounds";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
+import type { IServerInfo } from "@/features/site/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { cn } from "@/lib/utils";
+import { numberToColor } from "@/utils/number-to-color";
 
-import type { IRouletteRound } from "../constants/types";
+import {
+  type ERouletteColors,
+  ERouletteStates,
+  type IRouletteRound,
+} from "../constants/types";
+import { HistorySection } from "./header/header";
+import SpinHeaderButtons from "./header/header-buttons";
+import Last100 from "./header/last-100";
+import { getGlowColor } from "./helpers/bet-container-utils";
 import SpinnerTile from "./spinner-tile";
+
+interface ConfettiRef {
+  trigger: (options: { color: string }) => void;
+}
 
 const Game = ({
   round,
+  roundId,
+  currentRoundState,
   startingAt,
+  counts,
+  history,
+  serverInfo,
 }: {
   startingAt: number;
   round: IRouletteRound;
+  counts: Record<ERouletteColors, number>;
+  history: number[];
+  roundId: number | null;
+  currentRoundState: ERouletteStates | null;
+  serverInfo: IServerInfo;
 }) => {
   const scope = useRef<HTMLDivElement>(null);
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const roundStateMessage = useRef<HTMLParagraphElement>(null);
   const bgElementRef = useRef<HTMLDivElement>(null);
   const tickerElementRef = useRef<HTMLDivElement>(null);
-
+  const scopeContainerRef = useRef<HTMLDivElement>(null);
   const GOLD_POSITION = 8;
   const DURATION = 8;
-  const REPLICATOR_COUNT = 15;
-  const HIGHLIGHT_DURATION = 1500;
+  const REPLICATOR_COUNT = 6;
   const SPINNER_INDEXES = [
     1, 14, 2, 13, 3, 12, 4, 15, 0, 16, 11, 5, 10, 6, 9, 7, 8,
   ];
 
-  const [TILE_SIZE, setTileSize] = useState<number>(120);
+  const lastRoundIdRef = useRef<number | null>(null);
+
+  const [currentRound, setCurrentRound] = useState<number | null>(null);
+
+  const goldOffsetRef = useRef<number | null>(null);
+
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  const confettiRef = useRef<ConfettiRef>(null);
 
   useEffect(() => {
-    const updateTileSize = () => {
-      setTileSize(window.innerWidth < 768 ? 80 : 120);
-    };
-
-    updateTileSize();
-    window.addEventListener("resize", updateTileSize);
-
-    return () => {
-      window.removeEventListener("resize", updateTileSize);
-    };
-  }, []);
-
-  const getGoldCenterOffset = () => {
-    const k = Math.floor(REPLICATOR_COUNT / 2);
-    const goldIndex = k * SPINNER_INDEXES.length + GOLD_POSITION;
-    return goldIndex * TILE_SIZE + TILE_SIZE / 2;
-  };
-
-  const resetToGold = () => {
-    if (!scope.current) return;
-
-    const transformValue = scope.current.style.transform;
-    const translateXMatch = transformValue.match(/translateX\(([^)]+)\)/);
-
-    if (translateXMatch) {
-      const translateXStr = translateXMatch[1];
-      const translateXValue = parseFloat(translateXStr);
-
-      const current_offset = -translateXValue;
-
-      const winning_index = Math.floor(current_offset / TILE_SIZE);
-
-      const k = Math.round((winning_index - 8) / 17);
-      const clamped_k = Math.max(0, Math.min(k, 14));
-
-      const gold_index = 8 + clamped_k * 17;
-
-      const gold_offset = gold_index * TILE_SIZE + TILE_SIZE / 2;
-
-      scope.current.style.transition = `transform 0.5s cubic-bezier(0.25, 0.5, 0.25, 1)`;
-      scope.current.style.transform = `translateX(-${gold_offset}px)`;
+    if (!scope.current || currentRoundState === null) {
+      return;
     }
+
+    if (isInitialized) return;
+
+    goldOffsetRef.current = getInitialGoldOffset();
+    lastRoundIdRef.current = roundId;
+
+    slowScroll(0);
+
+    setIsInitialized(true);
+  }, [currentRoundState]);
+
+  useEffect(() => {
+    if (lastRoundIdRef.current !== roundId) {
+      setCurrentRound(roundId);
+
+      lastRoundIdRef.current = roundId;
+    }
+  }, [roundId]);
+
+  const tileSizeRef = useRef<number>(100);
+  const { isMobile } = useDeviceSize();
+
+  useEffect(() => {
+    if (currentRoundState === ERouletteStates.FINISHED) {
+      const winningIndex = round.result!;
+      const winningColor = numberToColor(winningIndex);
+      const color = winningColor.toUpperCase() as ERouletteColors;
+      setGlowColorClass(getGlowColor(color, currentRoundState, isMobile));
+
+      // const confettiColor = colorToConfetti(color);
+
+      // setTimeout(() => {
+      //   confettiRef.current?.trigger({ color: confettiColor });
+      // }, 200);
+    }
+  }, [round]);
+
+  const slowScroll = (startFrom: number = 0) => {
+    if (isIdleScrollingRef.current || !scope.current) return;
+    isIdleScrollingRef.current = true;
+
+    const slowScrollDistance = 10000;
+    const slowScrollDuration = 300;
+
+    scope.current.style.transition = "none";
+    scope.current.style.transform = `translateX(${startFrom}px)`;
+    void scope.current.offsetHeight;
+    scope.current.style.transition = `transform ${slowScrollDuration}s linear`;
+    scope.current.style.transform = `translateX(${startFrom - slowScrollDistance}px)`;
   };
 
-  const spin = (roll: number, startingAt: number) => {
-    const resultIndex = SPINNER_INDEXES.indexOf(roll);
-    const elapsedTime = (Date.now() - startingAt) / 1000;
+  const isIdleScrollingRef = useRef(false);
 
-    // console.log(elapsedTime);
+  useEffect(() => {
+    if (!scope.current || !isInitialized) return;
 
-    const cycles = 11;
-    const distance = (17 * cycles + resultIndex) * TILE_SIZE + TILE_SIZE / 2;
-    const goldOffset = getGoldCenterOffset();
-    const progress = Math.min(elapsedTime / DURATION, 1);
-    const initialX = -(distance * progress) - goldOffset;
+    isIdleScrollingRef.current = false;
 
-    const randomOffset = (Math.random() * 0.95 - 0.45) * TILE_SIZE;
-
-    const remainingDuration = Math.max(DURATION - elapsedTime, 0);
-
-    if (!scope.current) return;
-
-    scope.current.style.transition = `transform 1.5s cubic-bezier(0, 0, 0.1, 1)`;
-    scope.current.style.transform = `translateX(${initialX}px)`;
-
-    setTimeout(() => {
+    const spin = (
+      roll: number,
+      startingAt: number,
+      rng: number,
+      scope: React.RefObject<HTMLDivElement>,
+    ) => {
       if (!scope.current) return;
+      isIdleScrollingRef.current = false;
 
-      scope.current.style.transition = `transform ${remainingDuration - 1.5}s cubic-bezier(0, 0, 0.2, 1)`;
-      scope.current.style.transform = `translateX(${-distance + randomOffset}px)`;
-    }, 350);
-  };
+      const resultIndex = SPINNER_INDEXES.indexOf(roll);
+      const elapsedTime = (Date.now() - startingAt) / 1000;
+      const remainingDuration = Math.max(DURATION - elapsedTime, 0);
 
-  useEffect(() => {
-    if (round && round.state === "PREPARATION") {
-      resetToGold();
-    }
-  }, [round]);
+      let cycles = 4;
+      let distance =
+        (17 * cycles + resultIndex) * tileSizeRef.current +
+        tileSizeRef.current / 2;
 
-  useEffect(() => {
-    if (round.state === "SPINNING") return;
-    resetToGold();
-  }, [TILE_SIZE, round]);
+      const realRng = Math.min(Math.max(rng - 0.5, -0.44), 0.44);
+      const offset = realRng * tileSizeRef.current;
 
-  useEffect(() => {
-    if (round && round.state === "FINISHED") {
-      const resetTimer = setTimeout(() => {
-        resetToGold();
-      }, HIGHLIGHT_DURATION);
+      soundManager.play(SOUND_KEYS.BATTLE_SPINNER_START);
 
-      return () => clearTimeout(resetTimer);
-    }
-  }, [round]);
+      scope.current.style.transition = `transform ${remainingDuration}s cubic-bezier(0.2, 1, 0.2, 1)`;
+      scope.current.style.transform = `translateX(${-distance + offset}px)`;
 
-  useEffect(() => {
-    const shouldSpin = round && round.state === "SPINNING";
-    if (shouldSpin) {
+      cycles = 0;
+      distance =
+        (17 * cycles + resultIndex) * tileSizeRef.current +
+        tileSizeRef.current / 2;
+
+      setTimeout(
+        () => {
+          if (!scope.current) return;
+
+          scope.current.style.transition = "transform 1s ease";
+          scope.current.style.transform = `translateX(${-distance + offset}px)`;
+          void scope.current.offsetHeight;
+
+          slowScroll(-distance + offset);
+        },
+        remainingDuration * 1000 + 3000,
+      );
+    };
+
+    if (
+      currentRoundState === ERouletteStates.SPINNING &&
+      round?.result !== undefined
+    ) {
       const result = round.result!;
-      spin(result, startingAt);
+      setGlowColorClass(
+        getGlowColor("BLACK" as ERouletteColors.BLACK, "STOP", isMobile),
+      );
+      spin(result, startingAt, round.wobble, scope);
+    } else if (currentRoundState === ERouletteStates.PREPARATION) {
+      setGlowColorClass("bg-light-5");
     }
-  }, [round, startingAt]);
+  }, [currentRoundState, scope]);
 
   const Replicator = () => {
     const spinnerTiles = useMemo(() => {
-      return SPINNER_INDEXES.map((number) => (
-        <SpinnerTile key={number} number={number} />
+      return [...SPINNER_INDEXES, ...SPINNER_INDEXES].map((number, i) => (
+        <SpinnerTile key={`tile-${i}`} number={number} />
       ));
     }, []);
 
-    return <div className="items-replicator">{spinnerTiles}</div>;
+    return <div>{spinnerTiles}</div>;
   };
 
   const replicators = useMemo(
@@ -149,18 +201,28 @@ const Game = ({
       )),
     [],
   );
-  const initialGoldOffset = useMemo(() => {
+  function getInitialGoldOffset() {
     const k = Math.floor(REPLICATOR_COUNT / 2);
 
     const goldIndex = k * SPINNER_INDEXES.length + GOLD_POSITION;
 
-    const goldOffset = goldIndex * TILE_SIZE + TILE_SIZE / 2;
+    const goldOffset =
+      goldIndex * tileSizeRef.current + tileSizeRef.current / 2;
 
     return -goldOffset;
-  }, []);
+  }
 
   useEffect(() => {
-    const updateCountdown = () => {
+    let lastUpdate = 0;
+
+    const updateCountdown = (now: number) => {
+      if (now - lastUpdate < 1000 / 24) {
+        requestAnimationFrame(updateCountdown);
+        return;
+      }
+
+      lastUpdate = now;
+
       const diff = startingAt - Date.now();
       const diffInSeconds = (diff / 1000).toFixed(2);
 
@@ -169,18 +231,15 @@ const Game = ({
       }
 
       if (roundStateMessage.current) {
-        roundStateMessage.current.textContent = diff > 0 ? "Rolling in" : null;
-      }
-
-      // Select the div and update its boxShadow
-      if (bgElementRef.current) {
-        bgElementRef.current.style.backgroundColor =
-          diff > 0 ? "rgba(0, 0, 0, 0.25)" : "rgba(0, 0, 0, 0)";
+        roundStateMessage.current.textContent = diff > 0 ? "ROLLING IN" : null;
       }
 
       if (tickerElementRef.current) {
-        tickerElementRef.current.style.visibility =
-          diff <= 0 ? "visible" : "hidden";
+        tickerElementRef.current.style.opacity = diff <= 0 ? "1.0" : "0.2";
+      }
+
+      if (scopeContainerRef.current) {
+        scopeContainerRef.current.style.opacity = diff <= 0 ? "1.0" : "0.2";
       }
 
       if (diff > 0) {
@@ -188,49 +247,92 @@ const Game = ({
       }
     };
 
-    updateCountdown();
-  }, [startingAt, round]);
+    requestAnimationFrame(updateCountdown);
+  }, [currentRound]);
+
+  function setGlowColorClass(className: string) {
+    const glowEl = document.getElementById("game-glow");
+    if (glowEl) {
+      glowEl.className = cn(
+        "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64 opacity-50 rounded-full transition-all duration-500",
+        className,
+      );
+    }
+  }
 
   return (
-    <div className="relative mt-4 h-[142px] w-full overflow-hidden whitespace-nowrap max-lg:h-[90px] md:mt-9">
-      <div className="flex h-[142px] items-center justify-center overflow-hidden rounded-md border border-dark-1 bg-dark-4 shadow-inner max-lg:h-[90px]">
-        <div className="absolute left-0 top-0 z-10 h-full bg-roulette-gradient opacity-50" />
-        <div className="absolute left-0 top-0 z-10 h-full rotate-180 bg-roulette-gradient opacity-50" />
+    <div className="relative flex w-full flex-col items-center gap-6 pt-4 lg:pt-8">
+      <div
+        id="game-glow"
+        className={cn(
+          "absolute left-1/2 z-1 h-96 w-[750px] -translate-x-1/2 blur-3xl -top-64  rounded-full transition-all duration-400",
+          "bg-light-5",
+        )}
+      />
 
-        <div
-          className={cn("z-[5] flex w-0 items-center")}
-          style={{ transform: `translateX(${initialGoldOffset}px)` }}
-          ref={scope}
-        >
-          {replicators}
-        </div>
+      {/* layered left and right side fade */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
+
+      <div className="flex w-full flex-col items-center gap-6 lg:hidden">
+        <SpinHeaderButtons round={round} />
+        <Last100 counts={counts} />
       </div>
 
-      {/* the timer */}
-      <div className="absolute left-0 top-0 size-full items-center justify-center">
+      <div className="relative h-[110px] w-full whitespace-nowrap lg:overflow-hidden">
         <div
+          ref={scopeContainerRef}
           className={cn(
-            "relative flex size-full flex-col items-center justify-center gap-2",
+            "flex h-[110px] items-center justify-center lg:overflow-hidden rounded-md z-50",
           )}
         >
           <div
-            ref={bgElementRef}
-            className="header-timer-faded-bg absolute z-[9] flex size-full items-center bg-black/30 transition-all"
-          />
+            className={cn("z-[5] flex min-w-fit items-center mt-1")}
+            ref={scope}
+          >
+            {replicators}
+          </div>
+        </div>
 
-          <p className="text-md z-10 -mt-2 flex items-center tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
-            <span ref={roundStateMessage}></span>
-          </p>
-          <p className="z-10 flex items-center text-2xl font-semibold tabular-nums text-white [text-shadow:0px_0px_5px_rgba(0,0,0,0.8)]">
-            <span ref={timeLeftRef}></span>
-          </p>
+        {/* the timer */}
+        <div className="absolute inset-0 z-50 flex items-center justify-center">
+          <div
+            className={cn(
+              "relative flex size-full flex-col items-center justify-center gap-0",
+            )}
+          >
+            <div
+              ref={bgElementRef}
+              className="absolute flex size-full items-center justify-center bg-transparent transition-all"
+            />
+
+            <p className="z-50 -mt-2 flex items-center justify-center text-xs font-semibold text-white/50">
+              <span ref={roundStateMessage}></span>
+            </p>
+            <p className="z-50 flex items-center justify-center text-2xl font-bold tabular-nums text-white">
+              <span ref={timeLeftRef}></span>
+            </p>
+          </div>
+        </div>
+
+        <div
+          ref={tickerElementRef}
+          id="csg-spin-spinner-center-marker"
+          className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white"
+        />
+
+        {/* <div className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white">
+          <Confetti ref={confettiRef} />
+        </div> */}
+      </div>
+      <div className="flex w-full flex-col items-center lg:hidden">
+        <div className="flex w-full items-center justify-between">
+          <HistorySection history={history} isMobile={isMobile} />
         </div>
       </div>
-
-      <div
-        ref={tickerElementRef}
-        className="absolute left-1/2 top-1/2 z-[9] h-full w-[2px] -translate-x-1/2 -translate-y-1/2 rounded-[1px] bg-white-fade-to-background opacity-100 shadow-[0px_4px_13.6px_rgba(0,0,0,0.25)]"
-      />
     </div>
   );
 };

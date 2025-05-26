@@ -153,8 +153,8 @@ const CaseSelector = () => {
         }
         closeModal();
       }}
-      className="max-h-[720px] max-w-[1000px] border-[#313643] bg-dark-1"
-      title="Select cases"
+      className="min-h-[666px]  max-w-[1000px] border-[#313643] bg-dark-1"
+      // title="Select cases"
       titleIcon={<PlusFilled className="size-5" />}
     >
       <div className="flex w-full flex-col items-center gap-2">
@@ -258,7 +258,7 @@ const CaseSelector = () => {
             </div>
           </div>
 
-          <div className="flex h-12 w-full items-center gap-2 md:w-auto">
+          <div className="flex h-8 w-full items-center gap-2 md:h-12 md:w-auto">
             <Button
               variant="secondary"
               onClick={resetFilters}
@@ -266,7 +266,7 @@ const CaseSelector = () => {
             >
               Clear
             </Button>
-            <Button onClick={closeModal} className="max-md:w-full">
+            <Button onClick={closeModal} className="mt-2 w-full md:mt-0">
               Add Cases
             </Button>
           </div>

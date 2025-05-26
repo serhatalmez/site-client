@@ -16,9 +16,12 @@ import {
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
 import { useAppStore } from "@/features/app/store";
+import BattlesIcon from "@/icons/battles.svg";
+import CasesIcon from "@/icons/cases.svg";
 import CsgoldVector from "@/icons/csgold_vector.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
 import Sparkle from "@/icons/sparkle.svg";
+import RouletteIcon from "@/icons/spin.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +32,7 @@ import CasesGamecard from "./game-cards/cases-card";
 import SpinGamecard from "./game-cards/spin-card";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";
+
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
@@ -58,11 +62,7 @@ const annoucementData = [
   },
 ];
 
-import BattlesIcon from "@/icons/battles.svg";
-import CasesIcon from "@/icons/cases.svg";
-import RouletteIcon from "@/icons/spin.svg";
-
-const gameLinks = [
+const alternativeGameLinks = [
   {
     name: "Spin",
     img: "spin-alternative.png",
@@ -89,27 +89,6 @@ const gameLinks = [
     color: "#FF7676",
     icon: BattlesIcon,
     card: <BattlesGamecard />,
-  },
-];
-
-const alternativeGameLinks = [
-  {
-    name: "Case Battles",
-    img: "battles-alternative.webp",
-    link: "/battles",
-    tag: "House games",
-    color: "#FF7676",
-    icon: BattlesIcon,
-    card: <BattlesGamecard />,
-  },
-  {
-    name: "Cases",
-    img: "cases-alternative.webp",
-    link: "/cases",
-    tag: "House games",
-    color: "#7EAAE5",
-    icon: CasesIcon,
-    card: <CasesGamecard />,
   },
 ];
 
@@ -166,10 +145,23 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
+
+        <div className="mt-4 flex h-2 w-full justify-center gap-2 md:hidden">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <button
+              key={index}
+              className={cn("h-2 w-2 rounded-full bg-gray-500 opacity-50")}
+            />
+          ))}
+        </div>
       </div>
 
       {useAlternative ? (
-        <>{me ? <WelcomeBanner /> : <WelcomeBannerAlternative />}</>
+        me ? (
+          <WelcomeBanner />
+        ) : (
+          <WelcomeBannerAlternative />
+        )
       ) : (
         <WelcomeBanner />
       )}
@@ -179,40 +171,11 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           <CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
-        {useAlternative ? (
-          <div className="overflow-hidden">
-            <div className="flex flex-col gap-4 rounded md:flex-row">
-              {alternativeGameLinks.map((game, index) => (
-                <GameCardAlternative key={index} game={game} />
-              ))}
-              <div className="w-full" />
-              {/* Filler div to make the cards align properly */}
-            </div>
-          </div>
-        ) : (
-          <Carousel
-            opts={{
-              // loop: true,
-              align: "start",
-              containScroll: "trimSnaps",
-              // skipSnaps: true,
-            }}
-            className="h-max"
-          >
-            <CarouselContent>
-              {gameLinks.map((game, index) => (
-                <CarouselItem
-                  key={index}
-                  className="h-max basis-full xs:basis-full sm:basis-full md:basis-1/2 lg:basis-1/3"
-                >
-                  <GameCardAlternative game={game} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-        )}
+        <div className="flex flex-col gap-4 rounded md:flex-row">
+          {alternativeGameLinks.map((game, index) => (
+            <GameCardAlternative key={index} game={game} />
+          ))}
+        </div>
       </div>
       <CreatorLeaderboard />
       {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}

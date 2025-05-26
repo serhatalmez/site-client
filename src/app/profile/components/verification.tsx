@@ -1,4 +1,6 @@
+/* eslint-disable unused-imports/no-unused-imports */
 "use client";
+import SumsubWebSdk from "@sumsub/websdk-react";
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
@@ -13,25 +15,28 @@ import {
 import { getKYCStatus, getSumsubToken } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
 import CoinsDollar from "@/icons/coinsdollar.svg";
+import Rewards from "@/icons/rewards.svg";
+import Rules from "@/icons/rules.svg";
+import Safety from "@/icons/safety.svg";
 import TicketYellow from "@/icons/ticketYellow.svg";
-import Unlocked from "@/icons/unlocked.svg";
+import Warning from "@/icons/warning.svg";
+import { cn } from "@/lib/utils";
+
 const formatLevel = (level: EKYCLevel) => {
   if (level === EKYCLevel.LEVEL_1) return "Level 1";
   if (level === EKYCLevel.LEVEL_2) return "Level 2";
   if (level === EKYCLevel.LEVEL_3) return "Level 3";
-
   return "None";
 };
 
 const Verification: React.FC = () => {
   const [nextLevel, setNextLevel] = useState(EKYCLevel.LEVEL_1);
   const [level, setLevel] = useState(EKYCLevel.NONE);
+  const [isStarted, setIsStarted] = useState(false);
 
   const nextLevelName = useMemo(() => {
     return formatLevel(nextLevel);
   }, [nextLevel]);
-
-  const { openModal } = useModal(EModalType.KYC);
 
   const { data: kycResponse } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_KYC_STATUS],
@@ -52,14 +57,16 @@ const Verification: React.FC = () => {
 
   const isVerified = kycStatus?.status === EKYCStatus.APPROVED;
 
-  useEffect(() => {
+  const handleStart = async () => {
     if (!kycStatus) return;
-    if (!sumsubToken) return;
+    if (!sumsubToken) {
+      await fetchSumsubToken();
+    }
 
-    openModal({
-      token: sumsubToken.data.data,
-    });
-  }, [sumsubToken]);
+    if (kycStatus?.status !== EKYCStatus.APPROVED) {
+      setIsStarted(true);
+    }
+  };
 
   useEffect(() => {
     if (!kycStatus) return;
@@ -89,104 +96,105 @@ const Verification: React.FC = () => {
 
   const benefits = [
     {
-      icon: <Unlocked className="size-8 md:size-10" />,
+      icon: <Rewards className="size-8 text-yellow-2" />,
       title: "Unlock Rain",
       description: "Join the rain and win free coins.",
     },
     {
-      icon: <TicketYellow className="size-8 text-yellow-2 md:size-10" />,
+      icon: <TicketYellow className="size-8 text-yellow-2" />,
       title: "Free raffle tickets",
       description: "Win free raffle tickets. See raffle page for details.",
     },
     {
-      icon: <CoinsDollar className="size-8 md:size-10" />,
+      icon: <CoinsDollar className="size-8 text-yellow-2" />,
       title: "VIP Rewards",
       description: "Tip other users and get tipped.",
     },
   ];
 
   return (
-    <div className="flex flex-col gap-4 pb-20">
-      {/* Hero Section */}
-      <div className="relative flex h-32 w-full overflow-hidden rounded-md border border-dark-1 bg-dark-2 md:h-48">
-        <div className="z-10 flex w-full flex-col justify-center p-4 md:w-1/2 md:px-6">
-          <span className="text-2xl font-bold text-white md:text-4xl">
-            Free Play
-          </span>
-          <span className="text-xl font-bold text-white/50 md:text-4xl">
-            With Verification
-          </span>
-        </div>
-        <div className="absolute right-0 top-0 h-full w-1/2 md:relative md:w-1/2">
-          <Image
-            src="https://cdn.csgold.bet/assets/v2/KYC.webp"
-            alt="Verification"
-            fill
-            className="object-contain object-right"
-          />
+    <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6">
+      <div className="flex w-full justify-between">
+        <span className="text-sm font-semibold text-light-3">Verification</span>
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-semibold text-light-4">Status:</span>
+          <div
+            className={cn(
+              "flex items-center justify-center gap-1 rounded-lg py-2 px-3",
+              isVerified ? "bg-green-4" : "bg-yellow-4",
+            )}
+          >
+            {isVerified ? (
+              <>
+                <Safety className="size-3 text-yellow-3" />
+                <span className="text-sm font-semibold text-yellow-3">
+                  {formatLevel(level)}
+                  Verified
+                </span>
+              </>
+            ) : (
+              <>
+                <Warning className="size-3 text-yellow-3" />
+                <span className="text-sm font-semibold text-yellow-3">
+                  Unverified
+                </span>
+              </>
+            )}
+          </div>
         </div>
       </div>
-
-      {/* Benefits Grid */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {benefits.map((benefit, index) => (
+      <div className="flex w-full gap-6 max-md:flex-col max-md:gap-2">
+        {benefits.map((item) => (
           <div
-            key={index}
-            className="flex items-center gap-8 rounded-md border border-dark-1 bg-dark-2 p-4"
+            key={item.title}
+            className="flex size-full items-center gap-6 rounded-xl border-2 border-dashed border-dark-1 bg-dark-3 p-6"
           >
-            <div className="ml-4 flex items-center justify-center">
-              {benefit.icon}
-            </div>
-            <div className="flex w-2/3 flex-col">
-              <div className="font-medium text-white">{benefit.title}</div>
-              <div className="text-sm text-white/50">{benefit.description}</div>
+            <span className="size-8">{item.icon}</span>
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-semibold text-light-2">
+                {item.title}
+              </span>
+              <span className="text-[10px] font-semibold text-light-4">
+                {item.description}
+              </span>
             </div>
           </div>
         ))}
       </div>
-
-      {/* Verification Section */}
-      <div className="flex flex-col gap-4 rounded-md border border-dark-1 bg-dark-2 p-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="font-medium">KYC Verification</span>
-          </div>
+      <div className="flex flex-col gap-6 rounded-lg bg-dark-1 p-6">
+        <div className="flex items-center gap-2">
+          <Rules className="size-[18px] text-light-2" />
+          <span className="text-sm font-semibold text-light-2">KYC</span>
         </div>
-        <div className="h-px w-full bg-gray-b" />
-        <div className="text-sm text-white/50">
-          All verification checks and documents are stored by our verification
-          partner, Sumsub.com. All verifications and documents are analyzed by
-          Sumsub.com and in some, rare cases, an employee from CSGOLD will
-          manually check them. CSGOLD or Sumsub.com will never sell your data.
-        </div>
-        <div className="flex justify-start">
+        <div className="flex items-end justify-between max-md:flex-col max-md:gap-4">
+          <span className="w-2/3 text-[10px] font-semibold leading-6 text-light-4 max-md:w-full">
+            All verification checks and documents are stored and analysed by our
+            verification partner, Sumsub.com. In some, rare cases of
+            troubleshooting, an employee from CSGold will manually check them.
+            CSGold or Sumsub.com will never sell your data.
+          </span>
           <Button
-            className="w-full font-bold md:w-40"
-            onClick={() => fetchSumsubToken()}
-            disabled={level === EKYCLevel.LEVEL_3}
-            loading={loading}
+            variant="green"
+            className="px-6 max-md:w-full"
+            onClick={() => {
+              handleStart();
+            }}
+            disabled={loading}
           >
-            {level === EKYCLevel.LEVEL_3
-              ? "Fully Verified"
-              : "Start Verification"}
+            Start
           </Button>
         </div>
-      </div>
-      {/* Status Banner */}
-      <div className="flex items-center justify-between rounded-md border border-dark-1 bg-dark-2 p-4">
-        <div className="flex items-center gap-2">
-          <div
-            className={`size-3 rounded-full ${isVerified ? "bg-green-500" : "bg-red-500"}`}
-          />
-          <span className="font-medium">Current Status:</span>
-          <span
-            className={`font-bold ${isVerified ? "text-green-500" : "text-red-500"}`}
-          >
-            {isVerified ? "Verified" : "Not Verified"}
-          </span>
-        </div>
-        {level !== EKYCLevel.NONE && (
-          <div className="text-sm text-white">Next Level: {nextLevelName}</div>
+        {isStarted && sumsubToken && (
+          <div className="flex w-full items-center rounded-lg bg-dark-1">
+            <div className="relative size-full">
+              {sumsubToken.data.data && (
+                <SumsubWebSdk
+                  accessToken={sumsubToken?.data.data}
+                  expirationHandler={() => {}}
+                />
+              )}
+            </div>
+          </div>
         )}
       </div>
     </div>

@@ -14,13 +14,13 @@ const NavbarGames = () => {
         {games.map((game) => (
           <div
             key={game.name}
-            className="flex w-full cursor-pointer items-center gap-2 rounded bg-dark-3 p-5"
+            className="flex w-full cursor-pointer items-center gap-3 rounded bg-dark-3 p-5"
             onClick={() => {
               router.push(game.routes[0]);
             }}
           >
-            <game.icon className="size-5 text-light-2" />
-            <div className="text-sm font-semibold text-light-2">
+            <game.icon className="size-4 text-light-2" />
+            <div className="text-sm font-semibold text-light-3">
               {game.name}
             </div>
           </div>

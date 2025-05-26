@@ -2,7 +2,6 @@ import Image from "next/image";
 import React, { useCallback, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { ChatBattles } from "@/components/chat/app-chat-battles";
 import { emojis } from "@/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
 import { EMessageType } from "@/features/chat/types";
@@ -46,18 +45,14 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
             }
           }
 
-          // Handle battle links
-          if (part.includes("/battles/")) {
-            const battleId = part.split("/battles/")[1];
-            if (battleId) {
-              return <ChatBattles key={index} battleId={battleId} />;
-            }
-          }
-
           // Handle @ mentions
           if (part && readerName) {
             // Look for @username pattern
-            const regex = new RegExp(`(@${readerName})`, "gi");
+            const escapedReaderName = readerName.replace(
+              /[.*+?^${}()|[\]\\]/g,
+              "\\$&",
+            );
+            const regex = new RegExp(`(@${escapedReaderName})`, "gi");
             const textParts = part.split(regex);
 
             return (
@@ -87,7 +82,7 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
     );
 
     const contentClassNames = twMerge(
-      "flex flex-wrap pt-1 text-sm font-semibold text-light-2",
+      "flex flex-wrap pt-1 text-sm font-semibold text-light-3",
       message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
       message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
     );

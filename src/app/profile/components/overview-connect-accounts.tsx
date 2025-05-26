@@ -16,19 +16,11 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
 }) => {
   const accounts = [
     {
-      type: "Steam",
-      icon: SteamIcon,
-      color: "#171a21",
-      secondaryColor: "#ffffff",
-      connected: true,
-      isActive: true,
-      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
-    },
-    {
       type: "Discord",
       icon: DiscordIcon,
-      color: "#7289DA",
-      secondaryColor: "#7289DA",
+      color: "#2B253B",
+      secondaryColor: "#9C7BFF",
+      buttonTextColor: "#000000",
       connected: Boolean(me.discordId),
       isActive: true,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/discord`,
@@ -36,53 +28,55 @@ const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
     {
       type: "Twitter",
       icon: TwitterIcon,
-      color: "#000000",
-      secondaryColor: "#ffffff",
+      color: "#252B3B",
+      secondaryColor: "#47A6FF",
+      buttonTextColor: "#000000",
       connected: Boolean(me.twitterId),
       isActive: false,
       url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/twitter`,
     },
+    {
+      type: "Steam",
+      icon: SteamIcon,
+      color: "#13141B",
+      secondaryColor: "#202430",
+      buttonTextColor: "#FFFFFF",
+      connected: true,
+      isActive: true,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+    },
   ];
 
   return (
-    <div className="box-border flex size-full flex-col items-center gap-4 rounded-md border border-dark-1 bg-dark-4 p-4">
-      <div className="flex w-full items-center justify-between">
-        <div className="flex items-center justify-center gap-3">
-          <span className="font-medium">Connect Accounts</span>
-        </div>
-      </div>
-      <div className="bg-gray-17 h-px w-full" />
+    <div className="flex size-full flex-col gap-6 rounded-lg bg-dark-2 p-6">
+      <span className="text-sm font-semibold text-light-3">
+        Connect Accounts
+      </span>
       <div className="flex w-full flex-col items-center justify-center gap-4">
-        <div className="grid w-full grid-cols-3 gap-4 max-md:grid-cols-1">
+        <div className="grid w-full grid-cols-1 gap-4 max-md:grid-cols-1">
           {accounts.map((account) => (
             <div
               className={twMerge(
-                "flex items-center justify-between rounded-lg p-4 gap-2",
+                "flex items-center justify-between rounded-lg p-4 gap-4 pl-6",
               )}
               key={account.type}
               style={{
-                background: `linear-gradient(to right, ${account.color}30, transparent)`,
-                border: `1px solid ${account.color}40`,
+                background: account.color,
               }}
             >
               <div className="flex items-center gap-3">
-                <account.icon
-                  className="size-5 text-[#1DA1F2]"
-                  style={{ color: account.secondaryColor }}
-                />
-                <span
-                  className="text-sm font-medium"
-                  style={{ color: account.secondaryColor }}
-                >
+                <account.icon className="size-4 text-light-2" />
+                <span className="text-sm font-semibold text-light-2">
                   {account.type}
                 </span>
               </div>
               <Button
                 variant="secondary"
                 size="sm"
-                className="w-36 border border-white/10 text-white/80 hover:scale-105 hover:text-white/100 hover:brightness-125"
+                className="px-4 text-dark-4"
                 style={{
-                  backgroundColor: `${account.color}70`,
+                  backgroundColor: `${account.secondaryColor}`,
+                  color: `${account.buttonTextColor}`,
                 }}
                 onClick={() => {
                   window.open(account.url, "_self")?.focus();

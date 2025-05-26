@@ -21,18 +21,18 @@ const BetInput = ({
       return;
     }
 
-    setMaxBet(serverInfo.maxBet.ROULETTE["RED/BLACK"]);
+    setMaxBet(serverInfo.maxBet.ROULETTE["BLACK"]);
     setMinBet(serverInfo.minBet.ROULETTE);
   }, [serverInfo]);
 
   return (
-    <div className="mt-2 w-full transition-all md:mt-12">
+    <div className="mt-8 w-full transition-all lg:px-32">
       <BetInputInside
         betAmount={localBetAmount}
         onBetAmountChange={setLocalBetAmount}
         onlyClear={false}
         inputClassName="w-full"
-        type="label"
+        type="no-label"
         maxAmount={maxBet}
         minAmount={minBet}
       />

@@ -9,7 +9,7 @@ import { settings } from "@/utils/settings";
 
 export function CreateBattleHeader() {
   return (
-    <div className="flex size-full items-center justify-between rounded">
+    <div className="flex w-full items-center justify-between rounded">
       <div className="relative flex gap-3">
         <Link href="/battles">
           <Button variant="secondary" size="icon">

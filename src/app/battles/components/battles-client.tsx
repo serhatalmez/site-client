@@ -4,13 +4,12 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { useCallback, useState } from "react";
 
-import { LoadingWrapper } from "@/components/loading-wrapper";
 import { Button } from "@/components/ui/button";
 import { BATTLES_QUERY_KEYS } from "@/features/battles/constants";
 import { getActiveBattles, getMeBattles } from "@/features/battles/domain";
 import type {
-  IBattleUser,
-  ICaseBattle,
+  CaseBattleInterface,
+  DetailedBattleUserInterface,
   SortOption,
 } from "@/features/battles/types";
 import { useSocket } from "@/hooks/useSocket";
@@ -21,7 +20,7 @@ import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
 
 interface BattlesClientProps {
-  initialData: APIResponse<ICaseBattle[]>;
+  initialData: APIResponse<CaseBattleInterface[]>;
 }
 
 export function BattlesClient({ initialData }: BattlesClientProps) {
@@ -86,8 +85,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   });
 
   const updateBattle = useCallback(
-    (battle: ICaseBattle) => {
-      queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
+    (battle: CaseBattleInterface) => {
+      queryClient.setQueryData<APIResponse<CaseBattleInterface[]>>(
         [
           BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
           sortParams.sortBy,
@@ -113,8 +112,8 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   );
 
   const addBattle = useCallback(
-    (battle: ICaseBattle) => {
-      queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
+    (battle: CaseBattleInterface) => {
+      queryClient.setQueryData<APIResponse<CaseBattleInterface[]>>(
         [
           BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
           sortParams.sortBy,
@@ -134,7 +133,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
 
   const removeBattle = useCallback(
     (data: { id: string }) => {
-      queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
+      queryClient.setQueryData<APIResponse<CaseBattleInterface[]>>(
         [
           BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
           sortParams.sortBy,
@@ -154,8 +153,14 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
   );
 
   const addUserToBattle = useCallback(
-    (user: IBattleUser) => {
-      queryClient.setQueryData<APIResponse<ICaseBattle[]>>(
+    ({
+      user,
+      battleId,
+    }: {
+      user: DetailedBattleUserInterface;
+      battleId: string;
+    }) => {
+      queryClient.setQueryData<APIResponse<CaseBattleInterface[]>>(
         [
           BATTLES_QUERY_KEYS.GET_ACTIVE_BATTLES,
           sortParams.sortBy,
@@ -167,7 +172,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           return {
             ...data,
             data: data.data.map((b) =>
-              b.id === user.battleId
+              b.id === battleId
                 ? {
                     ...b,
                     users: [...b.users, user],
@@ -237,11 +242,9 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       </div>
 
       {activeTab === 0 ? (
-        <LoadingWrapper loading={loadingActive}>
-          <BattlesList battles={battles} />
-        </LoadingWrapper>
+        <BattlesList battles={battles} />
       ) : (
-        <LoadingWrapper loading={loadingHistory}>
+        <>
           {historyData?.data && historyData.data?.battles.length > 0 ? (
             <div className="flex flex-col gap-4">
               <BattlesList
@@ -315,7 +318,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
               </div>
             </div>
           )}
-        </LoadingWrapper>
+        </>
       )}
     </div>
   );

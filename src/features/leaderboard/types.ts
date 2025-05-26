@@ -20,7 +20,7 @@ interface Leaderboard {
 
 interface LeaderboardEntry {
   userId: string;
-  displayName: string;
+  username: string;
   avatar: string;
   xp: number | null;
   totalWager: number;
@@ -40,7 +40,7 @@ interface LeaderboardRaffleEntry {
   tickets: number;
   totalWageredDuring: number;
   user: {
-    displayName: string;
+    username: string;
     avatar: string;
     xp: number;
     currentLevel: LevelInfo;

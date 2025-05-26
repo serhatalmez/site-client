@@ -1,42 +1,66 @@
 "use client";
 
-import { motion, useSpring, useTransform } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
 
 export default function AnimatedNumber({
   value,
   formatter = commafy,
+  animate = true,
+  showCoins = false,
 }: {
-  value: number;
+  value: number | null;
   formatter?: ((value: number) => string) | false;
+  animate?: boolean;
+  showCoins?: boolean;
 }) {
-  const [displayValue, setDisplayValue] = useState(0);
-
-  const spring = useSpring(displayValue, {
-    mass: 0.8,
-    stiffness: 75,
-    damping: 15,
-  });
-
-  const display = useTransform(spring, (current) =>
-    formatter ? formatter(current) : current.toFixed(0),
-  );
+  const [display, setDisplay] = useState(formatter ? formatter(0) : "0");
+  const raf = useRef(0);
 
   useEffect(() => {
-    spring.set(value);
-  }, [spring, value]);
+    if (value == null) return;
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setDisplayValue(value);
-    }, 50);
+    if (!animate) {
+      setDisplay(formatter ? formatter(value) : value.toString());
+      return;
+    }
 
-    return () => clearInterval(interval);
-  }, [value]);
+    let from = 0;
+    if (formatter) {
+      const parsed = parseFloat(display.replace(/,/g, ""));
+      if (!isNaN(parsed)) from = parsed;
+    } else {
+      from = parseFloat(display);
+    }
+
+    const start = performance.now();
+    const target = value;
+    const duration = Math.max(
+      200,
+      Math.log10(Math.max(Math.abs(target - from), 0.001)) * 300,
+    );
+
+    const step = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / duration, 1);
+      const eased = t * (2 - t);
+
+      const current = from + (target - from) * eased;
+      setDisplay(formatter ? formatter(current) : current.toString());
+
+      if (t < 1) raf.current = requestAnimationFrame(step);
+    };
+
+    raf.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf.current);
+  }, [value, formatter]);
 
   return (
-    <motion.span className="inline-block tabular-nums">{display}</motion.span>
+    <div className="mx-1 inline-flex items-center justify-start gap-0.5 text-xs font-semibold tabular-nums">
+      {showCoins && <Coin className="!size-4" />}
+      {display}
+    </div>
   );
 }

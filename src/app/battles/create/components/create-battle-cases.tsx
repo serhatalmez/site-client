@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useBattlesStore } from "@/features/battles/store";
-import type { ICase } from "@/features/battles/types";
+import type { CaseWithSkinsInterface } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import PlusFilled from "@/icons/plus_filled.svg";
@@ -19,7 +19,9 @@ export function CreateBattleCases() {
 
   const { openModal } = useModal(EModalType.CASE_SELECTOR);
 
-  const [draggedCase, setDraggedCase] = useState<ICase | null>(null);
+  const [draggedCase, setDraggedCase] = useState<CaseWithSkinsInterface | null>(
+    null,
+  );
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   const onDragStart = (e: React.DragEvent<HTMLDivElement>, index: number) => {

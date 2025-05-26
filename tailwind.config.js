@@ -9,7 +9,7 @@ module.exports = {
         yellow: {
           1: "#FDD869",
           2: "#FFC91A",
-          3: "#FFDA63",
+          3: "#E4A50C",
           4: "#4A3D13",
         },
         dark: {
@@ -20,9 +20,10 @@ module.exports = {
         },
         light: {
           1: "#FFFFFF",
-          2: "#707689",
-          3: "#5A6071",
-          4: "#313643",
+          2: "#9DA6C0",
+          3: "#707689",
+          4: "#5A6071",
+          5: "#313643",
         },
         red: {
           1: "#FF7676",
@@ -45,7 +46,6 @@ module.exports = {
         "light-blue": "#51A8FF",
         "gray-light": "#1D1E25",
         "gray-light-1": "#1E222E",
-        "light-5": "#5A6071",
         "white-dark": "#CED1D8",
         foreground: "#838593",
         "gray-dark": "#0F1015",
@@ -196,10 +196,6 @@ module.exports = {
       },
 
       backgroundImage: {
-        "icon-sprite": 'url("/assets/icons/icon-sprite.png")',
-        "footer-logo": 'url("/assets/icons/footer-logo.svg")',
-        "profile-banner":
-          'url("https://cdn.csgold.bet/assets/v2/artworks/profile_banner.webp")',
         "maintenance-artwork":
           'url("https://cdn.csgold.bet/assets/v2/maintenance/maintenance-artwork.png")',
         "maintenance-bg":
@@ -220,8 +216,6 @@ module.exports = {
           "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 50%, rgba(255, 255, 255, 0) 100%)",
         "qr-secret":
           "linear-gradient(180deg, rgba(255, 201, 26, 0.15) 0%, rgba(17, 18, 24, 0.1) 100%)",
-        "rewards-banner":
-          "radial-gradient(49.83% 238.07% at 66.63% 238.07%, #4A526B 0%, #1B1E28 100%)",
         "affiliates-banner":
           "radial-gradient(59.3% 335.79% at 11.78% 357.36%, #4A526B 0%, #1B1E28 100%)",
         "landing-banner":
@@ -237,12 +231,20 @@ module.exports = {
         "spin-card-ct":
           "radial-gradient(192.92% 192.92% at -55.42% -98.33%, #657597 0%, #212631 100%)",
         "rain-popup-gold": "linear-gradient(0deg, #CB8A02 0%, #523C10 100%)",
+        "spin-overlay":
+          "linear-gradient(90deg, #13141B 0%, transparent 30%, transparent 70%, #13141B 100%)",
+        "profile-progress":
+          "repeating-linear-gradient(135deg, #ffffff33, #ffffff33 6px, transparent 6px, transparent 12px)",
       },
       animation: {
         hide: "hide 0.5s forwards",
         "play-sprite": "play-sprite 2s steps(120) infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.3s ease-out",
+        "fade-out": "fade-out 0.3s ease-out",
+        "slide-in-right": "slide-in-right 0.3s ease-out",
+        "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
       },
       keyframes: {
         "play-sprite": {
@@ -267,6 +269,42 @@ module.exports = {
           },
           to: {
             height: "0",
+          },
+        },
+        "fade-in": {
+          "0%": {
+            opacity: "0",
+          },
+          "100%": {
+            opacity: "1",
+          },
+        },
+        "fade-out": {
+          "0%": {
+            opacity: "1",
+          },
+          "100%": {
+            opacity: "0",
+          },
+        },
+        "slide-in-right": {
+          "0%": {
+            transform: "translateX(20%)",
+            opacity: "0",
+          },
+          "100%": {
+            transform: "translateX(0)",
+            opacity: "1",
+          },
+        },
+        "slide-in-bottom": {
+          "0%": {
+            transform: "translateY(20px)",
+            opacity: "0",
+          },
+          "100%": {
+            transform: "translateY(0)",
+            opacity: "1",
           },
         },
       },

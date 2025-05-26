@@ -22,6 +22,7 @@ interface IXPBreakdownItem {
     xp: number;
   }[];
 }
+
 const levelData: LevelInfo[] = [
   { Level: 1, Tier: "Gladiator", XP: 0, Reward: 0 },
   { Level: 2, Tier: "Gladiator", XP: 100, Reward: 1 },

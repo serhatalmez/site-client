@@ -1,4 +1,3 @@
-import type { NotificationType } from "@/contexts/NotificationContext/types";
 import type { IMinUser } from "@/features/user/types";
 
 enum EChatRoom {
@@ -13,7 +12,6 @@ enum EMessageType {
   SYSTEM = "SYSTEM",
   RAIN = "RAIN",
   BIG_WIN = "BIG_WIN",
-  BIG_GAME = "BIG_GAME",
 }
 
 type IChatMessage = {
@@ -29,11 +27,7 @@ type IChatMessage = {
       message: string;
     }
   | {
-      type:
-        | EMessageType.SYSTEM
-        | EMessageType.RAIN
-        | EMessageType.BIG_WIN
-        | EMessageType.BIG_GAME;
+      type: EMessageType.SYSTEM | EMessageType.RAIN | EMessageType.BIG_WIN;
       additionalData: MessageAdditionalData;
     }
 );
@@ -41,11 +35,6 @@ type IChatMessage = {
 type GameType = "ROULETTE" | "CASE_BATTLES" | "PLINKO" | "CASES";
 
 type MessageAdditionalData =
-  | {
-      type: "SYSTEM";
-      notificationType: NotificationType;
-      message: string;
-    }
   | ({
       type: "RAIN";
       tip: boolean;
@@ -70,12 +59,6 @@ type MessageAdditionalData =
       };
       users: IMinUser[];
       prize: number;
-    }
-  | {
-      type: "BIG_GAME";
-      id?: number | string;
-      gameType: GameType;
-      user: IMinUser;
     };
 
 export { EChatRoom, EMessageType };

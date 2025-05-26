@@ -10,7 +10,7 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
-const LoadingWrapper = ({
+const TopThreeWrapper = ({
   loading,
   children,
 }: {
@@ -47,7 +47,7 @@ const TopThreeNormal = () => {
         Tier: "Gladiator",
         XP: 0,
       },
-      displayName: "User",
+      username: "User",
       isAnon: false,
       totalWager: 0,
       userId: Math.random().toString(),
@@ -90,7 +90,7 @@ const TopThreeNormal = () => {
           return (
             <div key={entry.userId} className="relative">
               {/* Stats Section */}
-              <LoadingWrapper loading={loading}>
+              <TopThreeWrapper loading={loading}>
                 <div
                   className={`absolute inset-x-0 ${getPositionStyles(orderIndex)}`}
                 >
@@ -148,10 +148,10 @@ const TopThreeNormal = () => {
                     </div>
                   </div>
                 </div>
-              </LoadingWrapper>
+              </TopThreeWrapper>
 
               {/* Podium Image */}
-              <LoadingWrapper loading={loading}>
+              <TopThreeWrapper loading={loading}>
                 <div className="flex h-[250px] items-end">
                   <Image
                     src={`https://cdn.csgold.bet/assets/v2/lb/${position}.webp`}
@@ -167,7 +167,7 @@ const TopThreeNormal = () => {
                   />
                   <div className="absolute bottom-0 left-0 h-[160px] w-full bg-gradient-to-b from-transparent via-[rgba(10,10,10,0.2)] to-[#13141b]" />
                 </div>
-              </LoadingWrapper>
+              </TopThreeWrapper>
             </div>
           );
         })}
@@ -197,7 +197,7 @@ const TopThreeRaffle = () => {
           Tier: "Gladiator",
           XP: 0,
         },
-        displayName: "User",
+        username: "User",
         isAnon: false,
         xp: 0,
       },
@@ -263,7 +263,7 @@ const TopThreeRaffle = () => {
                       <div className="mb-2">
                         <Image
                           src={entry.user.avatar}
-                          alt={`${entry.user.displayName}'s avatar`}
+                          alt={`${entry.user.username}'s avatar`}
                           className="rounded-full object-cover"
                           width={50}
                           height={50}
@@ -272,7 +272,7 @@ const TopThreeRaffle = () => {
                     </div>
                     <div className="text-center">
                       <div className="mb-2 truncate text-xs text-white">
-                        {entry.user.displayName}
+                        {entry.user.username}
                       </div>
                       <div className="mb-2 flex h-6 w-32 items-center justify-center rounded-lg border border-gray-b bg-dark-1 p-2.5 shadow-sm">
                         <div className="flex items-center gap-1.5">

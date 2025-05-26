@@ -22,14 +22,22 @@ enum EBattlePlayerMode {
   "TWO_V_TWO" = "TWO_V_TWO",
 }
 
+enum BattleStates {
+  PREPARING = "PREPARING",
+  PLAYING = "PLAYING",
+  FINISHED = "FINISHED",
+  CANCELED = "CANCELED",
+  COUNTDOWN = "COUNTDOWN",
+}
+
 enum EBattleMode {
-  "NORMAL" = "NORMAL",
-  "TEAM" = "TEAM",
-  "GROUP" = "GROUP",
-  "TERMINAL" = "TERMINAL",
-  "JACKPOT" = "JACKPOT",
-  "TICKET" = "TICKET",
-  "CURSED" = "CURSED",
+  NORMAL = "NORMAL",
+  GROUP = "GROUP",
+  TERMINAL = "TERMINAL",
+  JACKPOT = "JACKPOT",
+  TICKET = "TICKET",
+  TEAM = "TEAM",
+  CRAZY = "CRAZY",
 }
 
 const BattlePlayerIsOnTop: Record<
@@ -113,7 +121,7 @@ const BattleModeColors = {
   [EBattleMode.GROUP]: "text-[#58F67B]",
   [EBattleMode.TERMINAL]: "text-[#FF7676]",
   [EBattleMode.JACKPOT]: "text-[#58F67B]",
-  [EBattleMode.CURSED]: "text-[#9C7BFF]",
+  CURSED: "text-[#9C7BFF]",
 };
 
 const BattleModeIcons = {
@@ -121,7 +129,7 @@ const BattleModeIcons = {
   [EBattleMode.GROUP]: BattleGroup,
   [EBattleMode.TERMINAL]: Warning,
   [EBattleMode.JACKPOT]: Clover,
-  [EBattleMode.CURSED]: Sparkle,
+  CURSED: Sparkle,
 };
 
 const BattleTeamColors: {
@@ -131,6 +139,15 @@ const BattleTeamColors: {
   1: "border-yellow-2 shadow-[#E4A50C]",
   2: "border-purple-1 shadow-purple-2 ",
   3: "border-red-2 shadow-red-3",
+};
+
+const BattleTieShadows: {
+  [key: number]: string;
+} = {
+  0: "shadow-[0px_5px_0px_#488B1F]",
+  1: "shadow-[0px_5px_0px_#A85E22]",
+  2: "shadow-[0px_5px_0px_#614AA9]",
+  3: "shadow-[0px_5px_0px_#A94A4B]",
 };
 
 const SORT_OPTIONS: Record<SortOption, SortOptionConfig> = {
@@ -231,7 +248,9 @@ export {
   BattlePlayerIsOnTop,
   BattlePlayerModeTexts,
   BattleSlots,
+  BattleStates,
   BattleTeamColors,
+  BattleTieShadows,
   EBattleMode,
   EBattlePlayerMode,
   SORT_OPTIONS,

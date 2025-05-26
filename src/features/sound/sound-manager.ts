@@ -14,7 +14,20 @@ class SoundManager {
         window.webkitAudioContext)();
       this.gainNode = this.audioContext.createGain();
       this.gainNode.connect(this.audioContext.destination);
+
       this.initializeSounds();
+
+      // Add listener to resume AudioContext on first user interaction
+      const resumeAudioContext = () => {
+        if (this.audioContext && this.audioContext.state === "suspended") {
+          this.audioContext.resume();
+        }
+        window.removeEventListener("click", resumeAudioContext);
+        window.removeEventListener("keydown", resumeAudioContext);
+      };
+
+      window.addEventListener("click", resumeAudioContext);
+      window.addEventListener("keydown", resumeAudioContext);
     }
 
     this.loadStoredVolume();
@@ -23,7 +36,6 @@ class SoundManager {
   private async initializeSounds(): Promise<void> {
     if (!this.audioContext) return;
 
-    // console.log("Initializing sounds...");
     for (const key in SOUND_PATHS) {
       await this.loadSoundBuffer(
         key as SoundKey,
@@ -58,11 +70,16 @@ class SoundManager {
   }
 
   play(key: SoundKey): void {
-    if (!this.audioContext) {
-      // console.error("AudioContext is not initialized.");
-      return;
-    }
+    if (!this.audioContext) return;
 
+    if (this.audioContext.state === "suspended") {
+      // console.warn("AudioContext is suspended. Waiting for resume.");
+    } else {
+      this._playSound(key);
+    }
+  }
+
+  private _playSound(key: SoundKey): void {
     const buffer = this.soundBuffers.get(key);
     if (buffer) {
       const source = this.createNewAudioSource(key);
@@ -72,8 +89,6 @@ class SoundManager {
         source.disconnect();
         source.stop();
       };
-    } else {
-      // console.warn(`Sound buffer for "${key}" not found.`);
     }
   }
 
@@ -102,6 +117,15 @@ class SoundManager {
       localStorage.setItem(this.volumeKey, String(volume));
     }
     this.applyVolume();
+  }
+
+  toggleMuteOn(): void {
+    this.globalVolume = 0;
+    this.applyVolume();
+  }
+
+  toggleMuteOff(): void {
+    this.loadStoredVolume();
   }
 
   getGlobalVolume(): number {

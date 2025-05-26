@@ -5,12 +5,13 @@ import type { EKYCLevel } from "@/features/profile/constants";
 import type { APIResponse } from "@/types/api";
 import { isBrowser } from "@/utils/is-browser";
 
-import type { IKYCInfo } from "../user/types";
 import type {
   ICashierTransactionResponse,
   IGameTransactionResponse,
   IKYCStatusResponse,
   IStatisticsResponse,
+  SetSettingsPayloadInterface,
+  SetSettingsResponseInterface,
 } from "./types";
 
 const getGameTransactions = async (
@@ -81,20 +82,29 @@ const getKYCStatus = async () => {
   return api.get<APIResponse<IKYCStatusResponse>>("/user/kyc-status");
 };
 
-const setKycInfo = async (data: IKYCInfo) => {
-  return api.post<APIResponse<boolean>>("/user/kyc/set-kyc-info", data);
+const setSettings = async (settings: SetSettingsPayloadInterface) => {
+  return (
+    await api.patch<APIResponse<SetSettingsResponseInterface>>(
+      "user/settings",
+      settings,
+    )
+  ).data;
 };
 
-const acceptTerms = async () => {
-  return api.post<APIResponse<boolean>>("/user/accept-terms");
+const changeUsername = async (username: string) => {
+  return (
+    await api.post<APIResponse<string>>("/user/change-username", {
+      username,
+    })
+  ).data;
 };
 
 export {
-  acceptTerms,
+  changeUsername,
   getCashierTransactions,
   getGameTransactions,
   getKYCStatus,
   getStatistics,
   getSumsubToken,
-  setKycInfo,
+  setSettings,
 };

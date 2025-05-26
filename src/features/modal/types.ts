@@ -1,22 +1,21 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { ReactElement } from "react";
 
-import type { IWalletMethods } from "@/contexts/WalletContext/types";
-import type { ICase, ICaseSkin } from "@/features/battles/types";
-import type { IMinUser } from "@/features/user/types";
+import type {
+  CaseSkinInterface,
+  CaseWithSkinsInterface,
+} from "../battles/types";
 
 enum EModalType {
+  "CHANGE_USERNAME" = "CHANGE_USERNAME",
   "CASE_SELECTOR" = "CASE_SELECTOR",
   "REDEEM_AFFILIATE" = "REDEEM_AFFILIATE",
-  "KYC" = "KYC",
   "PROFILE" = "PROFILE",
   "ENABLE_TWO_FACTOR" = "ENABLE_TWO_FACTOR",
   "VERIFY_TWO_FACTOR" = "VERIFY_TWO_FACTOR",
   "OPEN_REWARD_CASE" = "OPEN_REWARD_CASE",
   "TIP_USER" = "TIP_USER",
-  "BLOCK_USER" = "BLOCK_USER",
   "CASHIER" = "CASHIER",
-  "CRYPTO" = "CRYPTO",
   "SELFBAN" = "SELFBAN",
   "MOBILECART" = "MOBILECART",
   "CASE_INSPECTOR" = "CASE_INSPECTOR",
@@ -36,15 +35,13 @@ enum EModalType {
   "TIP" = "TIP",
   "LEADERBOARD_RULES" = "LEADERBOARD_RULES",
   "RAFFLE_RULES" = "RAFFLE_RULES",
-  "KYC_INFO" = "KYC_INFO",
-  "VISITOR" = "VISITOR",
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
   "BIG_WIN" = "BIG_WIN",
   "OTHER_PROFILE" = "OTHER_PROFILE",
   "PROVABLY_FAIR" = "PROVABLY_FAIR",
-  "MUTE_USER" = "MUTE_USER",
   "CASE_INFO" = "CASE_INFO",
   "INFO_MODAL" = "INFO_MODAL",
+  "RULES_MODAL" = "RULES_MODAL",
   "RAIN_TIP" = "RAIN_TIP",
   "SSO_MODAL" = "SSO_MODAL",
 }
@@ -55,22 +52,11 @@ type IModalData = {
   [EModalType.REDEEM_AFFILIATE]: {
     code: string;
   };
-  [EModalType.KYC]: {
-    token: string;
-  };
   [EModalType.CASHIER]: {
     type: "DEPOSIT" | "WITHDRAW";
   };
-  [EModalType.CRYPTO]: {
-    type: "DEPOSIT" | "WITHDRAW";
-    method: IWalletMethods | null;
-    cryptoAddress?: {
-      address: string;
-      qrCode: string;
-    } | null;
-  };
   [EModalType.CASE_INSPECTOR]: {
-    _case: ICase;
+    _case: CaseWithSkinsInterface;
     previous: "CREATE" | "BATTLE" | null;
   };
   [EModalType.OPEN_REWARD_CASE]: {
@@ -94,15 +80,6 @@ type IModalData = {
     publicSeed: string | null;
     eosBlockId: number | null;
   };
-  [EModalType.BLOCK_USER]: {
-    user?: IMinUser;
-  };
-  [EModalType.MUTE_USER]: {
-    user?: IMinUser;
-  };
-  [EModalType.TIP_USER]: {
-    user?: IMinUser;
-  };
   [EModalType.MANUAL_WITHDRAW]: {
     title: string;
     type: "REQUESTED" | "CONFIRMED" | "REJECTED";
@@ -111,7 +88,7 @@ type IModalData = {
   [EModalType.INSPECT_REWARD_CASE]: {
     response: {
       data: {
-        items: ICaseSkin[];
+        items: CaseSkinInterface[];
         rakeCase?: {
           price: number;
         };
@@ -130,6 +107,9 @@ type IModalData = {
   [EModalType.INFO_MODAL]: {
     type: string;
     data?: ProvablyFairData;
+  };
+  [EModalType.RULES_MODAL]: {
+    type: string;
   };
 };
 

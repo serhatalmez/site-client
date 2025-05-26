@@ -23,7 +23,7 @@ const WelcomeBanner = () => {
         <>
           <Image
             src={me.avatar}
-            alt={me.displayName}
+            alt={me.username}
             width={48}
             height={48}
             unoptimized
@@ -32,7 +32,7 @@ const WelcomeBanner = () => {
           <div className="flex flex-col gap-1">
             <span className="text-sm text-yellow-2">Welcome back,</span>
             <div className="flex items-center gap-2 text-balance font-bold text-white">
-              <span>{me.displayName}</span>
+              <span>{me.username}</span>
               <LevelArea
                 level={me.currentLevel.Level}
                 rank={me.currentLevel.Tier}
