@@ -7,6 +7,7 @@ import React from "react";
 import { Tabs } from "@/components/tabs";
 import { DataTable } from "@/components/ui/table/data-table";
 import {
+  CASHIER_TRANSACTIONS_ALL_TABS,
   CASHIER_TRANSACTIONS_TABS,
   PROFILE_QUERY_KEYS,
 } from "@/features/profile/constants";
@@ -79,7 +80,9 @@ const Transactions = () => {
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(20);
   const [sortFields, setSortFields] = React.useState<SortingState>([]);
-  const [trueType, setTrueType] = React.useState<string[]>([]);
+  const [trueType, setTrueType] = React.useState<string[]>(
+    CASHIER_TRANSACTIONS_ALL_TABS,
+  );
 
   const { data, isFetching } = useQuery({
     queryKey: [
@@ -97,33 +100,10 @@ const Transactions = () => {
     setPage(1);
   };
 
-  // const tableComponent = (
-  //   <div className="size-full">
-  //     <DataTable
-  //       data={data?.data.transactions ?? []}
-  //       columns={columns}
-  //       pageSize={pageSize}
-  //       isLoading={isFetching}
-  //       pageSizeOptions={[5, 10, 15, 20]}
-  //       totalItems={data?.data.total ?? 0}
-  //       currentPage={page}
-  //       onCurrentPageChange={setPage}
-  //       onPageSizeChange={setPageSize}
-  //       onSortingChange={setSortFields}
-  //       sortFields={sortFields}
-  //     />
-  //   </div>
-  // );
-
   const CashierTabs = [
-    {
-      name: "All",
-      value: "all",
-      onClick: () => handleTypeChange([]),
-    },
     ...CASHIER_TRANSACTIONS_TABS.map(({ type, icon: Icon, trueType }) => ({
       name: type,
-      icon: <Icon />,
+      icon: Icon ? <Icon /> : null,
       onClick: () => handleTypeChange(trueType),
     })),
   ];

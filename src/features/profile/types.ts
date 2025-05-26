@@ -52,7 +52,7 @@ interface IStatisticsResponse {
 
 interface CashierTransactionsTabInterface {
   type: string;
-  icon: FunctionComponent<SVGProps<SVGSVGElement>>;
+  icon?: FunctionComponent<SVGProps<SVGSVGElement>>;
   trueType: string[];
 }
 
