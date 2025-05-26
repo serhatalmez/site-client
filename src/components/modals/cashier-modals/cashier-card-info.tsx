@@ -189,19 +189,21 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             </span>
           </div>
         </div>
-        <div className="flex w-full gap-2.5">
-          <div className="flex w-full flex-col gap-3">
-            <span className="text-xs font-semibold text-light-3">
-              CPF Number
-            </span>
-            <Input
-              value={cpfNumber}
-              className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
-              placeholder="CPF Number"
-              onChange={(e) => setCpfNumber(e.target.value)}
-            />
+        {isPix && (
+          <div className="flex w-full gap-2.5">
+            <div className="flex w-full flex-col gap-3">
+              <span className="text-xs font-semibold text-light-3">
+                CPF Number
+              </span>
+              <Input
+                value={cpfNumber}
+                className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+                placeholder="CPF Number"
+                onChange={(e) => setCpfNumber(e.target.value)}
+              />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="flex w-full gap-2.5">
           <div className="flex w-full flex-col gap-3">
