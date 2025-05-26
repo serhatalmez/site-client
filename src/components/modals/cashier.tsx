@@ -312,9 +312,11 @@ const Cashier = () => {
                     })}
                   </div>
                 </div>
-                <div className="flex animate-fade-in flex-col gap-4 pb-5">
-                  <RedeemCode />
-                </div>
+                {cashierType === "DEPOSIT" && (
+                  <div className="flex animate-fade-in flex-col gap-4 pb-5">
+                    <RedeemCode />
+                  </div>
+                )}
               </div>
             )}
 
