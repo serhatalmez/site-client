@@ -18,17 +18,15 @@ import User from "@/icons/user.svg";
 import { Button } from "../ui/button";
 
 const RainPopup = () => {
-  const { me, getServerTime } = useAppStore(
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      getServerTime: state.getServerTime,
     })),
   );
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
   const rainTipModal = useModal(EModalType.RAIN_TIP);
-  const rainInfoModal = useModal(EModalType.INFO_MODAL);
   const { rain, setRain } = useRainStore();
 
   const handleNewRain = (rainUpdate: IRain) => {
@@ -66,7 +64,7 @@ const RainPopup = () => {
   useEffect(() => {
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
-      const difference = endDate.getTime() - getServerTime();
+      const difference = endDate.getTime() - new Date().getTime();
 
       if (difference > 0) {
         const hours = Math.floor(difference / 1000 / 60 / 60);
@@ -110,7 +108,7 @@ const RainPopup = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [getServerTime, rain]);
+  }, [rain]);
 
   return (
     <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
@@ -169,7 +167,7 @@ const RainPopup = () => {
             Tip Rain
           </Button>
           <Button className="w-full font-semibold" onClick={handleJoinRain}>
-            Join
+            {playerJoined ? "Joined" : "Join"}
           </Button>
         </div>
       </div>
