@@ -15,7 +15,11 @@ const getSkinsbackWithdraw = async (
   maxPrice: number | null,
   search: string | null,
 ) => {
-  const params = new URLSearchParams({ game, page: page.toString(), sort });
+  const params = new URLSearchParams({
+    method: game.toUpperCase(),
+    page: page.toString(),
+    sort,
+  });
 
   if (minPrice !== null) params.append("minPrice", minPrice.toString());
   if (maxPrice !== null) params.append("maxPrice", maxPrice.toString());
@@ -46,8 +50,7 @@ const makeSkinsbackWithdraw = async (
 const makeSkinsbackDeposit = async (game: SkinsbackGame) => {
   return (
     await api.post<APIResponse<SkinsbackMakeDepositResponse>>(
-      `/skinsback/deposit`,
-      { game },
+      `/skinsback/deposit?method=${game.toUpperCase()}`,
     )
   ).data;
 };
