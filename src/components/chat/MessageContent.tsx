@@ -48,7 +48,11 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
           // Handle @ mentions
           if (part && readerName) {
             // Look for @username pattern
-            const regex = new RegExp(`(@${readerName})`, "gi");
+            const escapedReaderName = readerName.replace(
+              /[.*+?^${}()|[\]\\]/g,
+              "\\$&",
+            );
+            const regex = new RegExp(`(@${escapedReaderName})`, "gi");
             const textParts = part.split(regex);
 
             return (
