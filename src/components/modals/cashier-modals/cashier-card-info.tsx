@@ -27,8 +27,8 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
     message: string;
   } | null>(null);
 
-  const [coinAmount, setCoinAmount] = useState<number | "">(15);
-  const [fiatAmount, setFiatAmount] = useState<number | "">(15 / 1.64);
+  const [coinAmount, setCoinAmount] = useState<number | "">(20);
+  const [fiatAmount, setFiatAmount] = useState<number | "">(20 / 1.64);
   const [lastChanged, setLastChanged] = useState<"coin" | "fiat">("coin");
   const rate = 1.64;
   useEffect(() => {
@@ -74,10 +74,10 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
 
   const handleBuyCoins = () => {
     setMessage(null);
-    if (typeof coinAmount === "number" && coinAmount <= 0) {
+    if (typeof coinAmount === "number" && coinAmount < 20) {
       setMessage({
         type: "error",
-        message: "Amount must be greater than 0.",
+        message: "Amount must be greater than 20.",
       });
       return;
     }
@@ -182,7 +182,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             />
           </div>
           <div className="flex w-full items-center justify-between text-xs font-medium text-light-5">
-            <span>Min. 15 / Max. 1000</span>
+            <span>Min. 20 / Max. 1000</span>
             <span className="flex items-center gap-1 text-light-5">
               $1 = <Coin />
               1.64
