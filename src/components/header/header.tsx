@@ -28,6 +28,8 @@ import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
 
 const Header = () => {
+  const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
+
   useSocketListeners();
   const router = useRouter();
 
@@ -132,15 +134,16 @@ const Header = () => {
   };
 
   function toggleBalanceUpdate(difference: string | null) {
-    const el = document.getElementById("csgold-balance-update-text");
+    const el = balanceUpdateRef.current;
+
     if (!el || difference === null) return;
 
-    el.textContent = `+${difference}`;
-    el.style.color = "#71e42a";
-    el.style.opacity = "1";
-    el.style.animation = "none";
-    void el.offsetHeight;
-    el.style.animation = "slide-up 2s linear forwards";
+    // Set the text content to the difference
+    el.querySelector("span")!.textContent = `+ ${difference.replace("-", "")}`;
+
+    el.classList.remove("animate-balance-update");
+    void el.offsetWidth; // Trigger reflow to restart the animation
+    el.classList.add("animate-balance-update");
   }
 
   const [userBalance, setUserBalance] = useState<number | null>(null);
@@ -164,10 +167,10 @@ const Header = () => {
 
     lastBalanceRef.current = currentBalance;
     setUserBalance(currentBalance);
-  }, [me]);
+  }, [me, userBalance]);
 
   return (
-    <div className="bg-0 relative top-0  mb-0 flex w-full  justify-center">
+    <div className="bg-0 relative top-0  mb-0 flex w-full justify-center">
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
         <div className="flex items-center gap-3">
@@ -187,8 +190,7 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 flex-col items-center  gap-1 rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
-                {/*  */}
+              <div className="flex h-10 flex-col items-center gap-1 rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
                 <div className="flex w-full items-center gap-1 text-[14px] font-bold text-white">
                   <Coin className="!size-4" />
                   <AnimatedNumber
@@ -202,17 +204,15 @@ const Header = () => {
                 </div>
 
                 <div
-                  id="csgold-balance-update-text"
-                  className="translateY(10px) z-[-1] flex scale-110 items-center justify-between gap-1 opacity-0"
+                  ref={balanceUpdateRef}
+                  className="absolute z-[-1] flex animate-balance-update items-center justify-between gap-1 rounded bg-green-4 px-2 py-1 ease-in-out"
                   style={{
-                    textShadow: "0px 0px 7px rgba(255, 255, 255, 1)",
+                    transitionDuration: "2.5s !important",
+                    transform: "translateY(0px)",
                   }}
                 >
-                  {/* <Coin className="!size-4" /> */}
-                  <div
-                    id="csgold-balance-update-text"
-                    className="text-[14px] font-semibold text-green-2"
-                  />
+                  {/* <Coin className="!size-3" /> */}
+                  <span className="text-xs font-medium text-green-2" />
                 </div>
               </div>
 
@@ -293,29 +293,6 @@ const Header = () => {
           )}
         </div>
       </div>
-      <style>
-        {`
-    @keyframes slide-up {
-      0% {
-        opacity: 0;
-        scale: 1.1;
-        transform: translateY(10px);
-      }
-      20% {
-        opacity: 1;
-        transform: translateY(10px);
-      }
-      80% {
-        opacity: 0;
-      }
-      100% {
-        scale: 1;
-        opacity: 0;
-        transform: translateY(-20px);
-      }
-    }
-  `}
-      </style>
     </div>
   );
 };

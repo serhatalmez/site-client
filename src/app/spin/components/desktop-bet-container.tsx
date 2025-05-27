@@ -79,15 +79,19 @@ function DesktopBetListItem({
           />
         )}
         {betsWithColor.map((bet, index) => (
-          <NewBetItem
-            color={color}
-            key={`bet-${bet?.id}`}
-            bet={bet}
-            index={index}
-            round={round}
-            betsWithColor={betsWithColor}
-            winningColor={winningColor}
-          />
+          <>
+            {bet.id !== me?.id && (
+              <NewBetItem
+                color={color}
+                key={`bet-${bet.id}`}
+                bet={bet}
+                index={index}
+                round={round}
+                betsWithColor={betsWithColor}
+                winningColor={winningColor}
+              />
+            )}
+          </>
         ))}
       </div>
     </div>
