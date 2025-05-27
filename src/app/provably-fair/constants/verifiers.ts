@@ -26,8 +26,13 @@ When a new round starts, our server creates a random seed. We immediately create
 Next, we wait for the next block on the EOS blockchain. The hash of this block becomes our public seed. We combine our secret server seed with this public blockchain data to generate the final random number for the roulette spin.<br /><br />
 In our spin game:<br />
 • Number 0 is gold <br />
-• Numbers 1 to 7 are white<br />
-• Numbers 8 to 14 are black<br />`,
+• Numbers 1 to 7 are T<br />
+• Numbers 8 to 14 are CT<br />
+• Number 15 is BAIT and T<br />
+• Number 16 is BAIT and CT<br />
+
+Note: The BAIT dual classification system (T or CT) takes effect after May 27, 2025.`,
+
     iframe:
       '<iframe  scrolling="no" title="Untitled" src="https://codepen.io/zntj/embed/RwXKVNZ?default-tab=js%2Cresult&theme-id=dark" loading="lazy">\
 </iframe>',
