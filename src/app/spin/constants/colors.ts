@@ -17,14 +17,14 @@ const rouletteColors = {
   },
   [ERouletteColors.GOLD]: {
     name: "GOLD",
-    multiplier: 14,
+    multiplier: 15,
     counterClassName: "bg-yellow-2",
     counterTextClassName: "text-black",
     tileImage: "/assets/spin_tiles/Gold.webp",
   },
   [ERouletteColors.BAIT]: {
     name: "BAIT",
-    multiplier: 7,
+    multiplier: 7.5,
     counterClassName: "bg-bait-card",
     counterTextClassName: "text-white",
     tileImage: "/assets/spin_tiles/Red.webp",

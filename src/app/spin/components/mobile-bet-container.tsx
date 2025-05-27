@@ -18,11 +18,13 @@ function MobileBetListItem({
   color,
   round,
   winningColor,
+  additionalWinningColor,
   index,
 }: {
   color: ERouletteColors;
   round: IRouletteRound;
   winningColor: string;
+  additionalWinningColor?: string;
   index: number;
 }) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
@@ -33,6 +35,8 @@ function MobileBetListItem({
   React.useEffect(() => {
     setBetsWithColor(getBetsWithColor(color, round));
   }, [color, round]);
+  const isWinningColor =
+    winningColor === color || additionalWinningColor === color;
 
   return (
     <div className="flex h-fit w-1/4 flex-col items-start rounded-lg p-0">
@@ -55,11 +59,11 @@ function MobileBetListItem({
             className={cn(
               "text-xs font-semibold text-light-1",
               round.state === ERouletteStates.FINISHED &&
-                winningColor === color &&
+                isWinningColor &&
                 "text-green-1",
 
               round.state === ERouletteStates.FINISHED &&
-                winningColor !== color &&
+                !isWinningColor &&
                 "opacity-30",
             )}
           >
