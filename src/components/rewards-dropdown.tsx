@@ -20,6 +20,7 @@ interface RewardsDropDownProps {
   dropDownOpen: boolean;
   className?: string;
   closeDropDown?: () => void;
+  onMouseLeave?: () => void;
 }
 
 const CASE_TYPES: TPrizePoolType[] = ["daily", "weekly", "monthly"];
@@ -28,6 +29,7 @@ const RewardsDropDown = ({
   dropDownOpen,
   closeDropDown,
   className,
+  onMouseLeave,
 }: RewardsDropDownProps) => {
   const [rewardsInfo, setRewardsInfo] = useState<RewardsInfoResponse | null>(
     null,
@@ -36,13 +38,20 @@ const RewardsDropDown = ({
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
   const fetchRewards = async () => {
+    // console.log("Fetching rewards info...");
     const response = await fetchInfoUser();
     setRewardsInfo(response.data);
   };
 
   useEffect(() => {
-    fetchRewards();
-  }, []);
+    try {
+      if (dropDownOpen) {
+        fetchRewards();
+      }
+    } catch (error) {
+      // console.error("Failed to fetch rewards info:", error);
+    }
+  }, [dropDownOpen]);
 
   const formatTimeRemaining = (timerValue: string): string => {
     const timestamp = new Date(timerValue).getTime();
@@ -70,13 +79,13 @@ const RewardsDropDown = ({
     }
   };
 
-  if (!dropDownOpen) return null;
-
   return (
     <div
       className={cn(
-        "fixed z-[9999] md:w-[300px] w-full mt-2 overflow-hidden flex-col rounded bg-dark-2 text-white shadow-lg",
+        "fixed z-[9999] md:w-[300px] w-full mt-2 overflow-hidden transition-all duration-300 flex-col border-light-5 rounded bg-dark-2 text-white shadow-lg",
         className,
+        onMouseLeave ? onMouseLeave : undefined,
+        dropDownOpen ? "h-[150px] border " : "h-0",
       )}
     >
       <div className="hide-scrollbar flex w-full flex-col">

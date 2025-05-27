@@ -9,6 +9,9 @@ const CasesGamecard = () => {
           alt="Cases Background"
           fill
           className="object-cover"
+          draggable={false}
+          unoptimized
+          priority
         />
       </div>
       <div className="absolute top-[32px] z-30 flex w-full scale-100 flex-col items-center justify-center transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
@@ -18,6 +21,9 @@ const CasesGamecard = () => {
           width={281}
           height={117}
           className="object-contain"
+          draggable={false}
+          unoptimized
+          priority
         />
       </div>
 
@@ -31,6 +37,9 @@ const CasesGamecard = () => {
               width={319}
               height={239}
               className="object-contain"
+              draggable={false}
+              unoptimized
+              priority
             />
           </div>
           <div className="absolute bottom-[10px] right-[-130px] z-30 rotate-90 scale-[.55] transition-transform duration-300 group-hover:-translate-y-2 group-hover:translate-x-6 group-hover:rotate-[100deg] group-hover:scale-[0.72]">
@@ -40,6 +49,9 @@ const CasesGamecard = () => {
               width={319}
               height={239}
               className="object-contain"
+              draggable={false}
+              unoptimized
+              priority
             />
           </div>
         </div>
@@ -52,6 +64,9 @@ const CasesGamecard = () => {
           width={319}
           height={239}
           className="object-contain"
+          draggable={false}
+          unoptimized
+          priority
         />
       </div>
       <div className="absolute left-1/2 top-[32px] z-50 flex w-full -translate-x-1/2 scale-100 flex-col items-center justify-center transition-transform duration-300 group-hover:scale-110">
@@ -61,6 +76,9 @@ const CasesGamecard = () => {
           width={281}
           height={94}
           className="object-contain"
+          draggable={false}
+          unoptimized
+          priority
         />
       </div>
     </div>

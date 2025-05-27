@@ -14,6 +14,9 @@ const BattlesGamecard = () => {
             alt="Cases Background"
             width={330}
             height={222}
+            draggable={false}
+            unoptimized
+            priority
           />
         </div>
         <div className="absolute -right-36 -top-10 transition-all duration-300 ease-in-out group-hover:-translate-y-4 group-hover:rotate-6 group-hover:scale-110">
@@ -22,6 +25,9 @@ const BattlesGamecard = () => {
             alt="Cases Background"
             width={481}
             height={271}
+            draggable={false}
+            unoptimized
+            priority
           />
         </div>
       </div>
@@ -31,6 +37,9 @@ const BattlesGamecard = () => {
           alt="Case Bottom"
           fill
           className="size-full"
+          draggable={false}
+          unoptimized
+          priority
         />
       </div>
     </>

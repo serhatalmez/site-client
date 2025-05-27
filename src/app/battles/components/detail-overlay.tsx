@@ -48,6 +48,9 @@ function DetailOverlay({
           fill
           sizes="100%"
           className="size-3 object-contain object-center opacity-0 md:opacity-100"
+          unoptimized
+          priority
+          draggable={false}
         />
       )}
 

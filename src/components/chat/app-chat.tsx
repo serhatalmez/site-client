@@ -219,7 +219,10 @@ export function AppChat() {
                 </div>
               ))}
             </div>
-            <div className="bottom-0 flex w-full items-center">
+            <div
+              className="bottom-0 flex w-full items-center"
+              onClick={() => scrollToBottom("smooth")}
+            >
               <ChatInput setInputRef={setInputRef} />
             </div>
           </div>

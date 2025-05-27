@@ -27,6 +27,9 @@ const ColorCounter = memo(({ color, count }: ColorCounterProps) => {
           height={16}
           src={imagePath}
           alt={"counter"}
+          draggable={false}
+          unoptimized
+          priority
         />
         <span className={"text-center text-sm font-semibold text-white"}>
           {count}

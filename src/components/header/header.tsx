@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
+import AnimatedNumber from "../animated-number";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
 
@@ -130,6 +131,41 @@ const Header = () => {
     window.toggleAppChatState?.();
   };
 
+  function toggleBalanceUpdate(difference: string | null) {
+    const el = document.getElementById("csgold-balance-update-text");
+    if (!el || difference === null) return;
+
+    el.textContent = `+${difference}`;
+    el.style.color = "#71e42a";
+    el.style.opacity = "1";
+    el.style.animation = "none";
+    void el.offsetHeight;
+    el.style.animation = "slide-up 2s linear forwards";
+  }
+
+  const [userBalance, setUserBalance] = useState<number | null>(null);
+  const lastBalanceRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!me?.wallet?.balance) return;
+
+    const currentBalance = me.wallet.balance;
+    const previousBalance = lastBalanceRef.current;
+
+    if (
+      previousBalance !== null &&
+      userBalance !== null &&
+      currentBalance !== previousBalance
+    ) {
+      const diff = currentBalance - userBalance;
+
+      if (diff > 0) toggleBalanceUpdate(diff.toFixed(2));
+    }
+
+    lastBalanceRef.current = currentBalance;
+    setUserBalance(currentBalance);
+  }, [me]);
+
   return (
     <div className="bg-0 relative top-0  mb-0 flex w-full  justify-center">
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
@@ -151,12 +187,35 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 items-center gap-2 rounded border border-dark-1 bg-dark-2 px-4 py-3">
-                <Coin className="!size-4" />
-                <span className="text-sm font-bold text-white">
-                  {commafy(me?.wallet?.balance)}
-                </span>
+              <div className="flex h-10 flex-col items-center  gap-1 rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
+                {/*  */}
+                <div className="flex w-full items-center gap-1 text-[14px] font-bold text-white">
+                  <Coin className="!size-4" />
+                  <AnimatedNumber
+                    value={userBalance}
+                    className="text-[14px] font-bold text-white"
+                    formatter={commafy}
+                    animate={true}
+                    staticOnInitial={true}
+                    animateOnIncrease={true}
+                  />
+                </div>
+
+                <div
+                  id="csgold-balance-update-text"
+                  className="translateY(10px) z-[-1] flex scale-110 items-center justify-between gap-1 opacity-0"
+                  style={{
+                    textShadow: "0px 0px 7px rgba(255, 255, 255, 1)",
+                  }}
+                >
+                  {/* <Coin className="!size-4" /> */}
+                  <div
+                    id="csgold-balance-update-text"
+                    className="text-[14px] font-semibold text-green-2"
+                  />
+                </div>
               </div>
+
               <Button
                 variant="green"
                 size="sm-icon"
@@ -234,6 +293,29 @@ const Header = () => {
           )}
         </div>
       </div>
+      <style>
+        {`
+    @keyframes slide-up {
+      0% {
+        opacity: 0;
+        scale: 1.1;
+        transform: translateY(10px);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(10px);
+      }
+      80% {
+        opacity: 0;
+      }
+      100% {
+        scale: 1;
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+    }
+  `}
+      </style>
     </div>
   );
 };

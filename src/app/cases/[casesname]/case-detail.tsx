@@ -19,6 +19,9 @@ const CaseDetail = ({ caseData }: CaseDetailProps) => {
             alt={caseData.name}
             fill
             className="object-contain object-top pb-6"
+            draggable={false}
+            unoptimized
+            priority
           />
         )}
       </div>

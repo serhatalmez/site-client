@@ -108,6 +108,14 @@ const ItemCard = ({ item }: ItemCardProps) => {
     setShowDetails(!showDetails);
   }
 
+  function formatOdds(odds: number) {
+    const percent = odds * 100;
+
+    if (percent >= 0.01) return `${percent.toFixed(2)}%`;
+    if (percent >= 0.001) return `${percent.toFixed(4)}%`;
+    return `< 0.001%`;
+  }
+
   const itemData = item;
   const colorSet =
     GRADE_TO_COLORS[itemData?.color as keyof typeof PRICE_COLORS] ||
@@ -161,7 +169,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
                 color: colorSet.oddContainerText,
               }}
             >
-              {(itemData.odds * 100).toFixed(2)}%
+              {formatOdds(itemData.odds)}
             </div>
 
             <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
@@ -169,6 +177,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
                 src={itemData.imageUrl}
                 alt="item"
                 className="size-full object-contain drop-shadow-lg"
+                draggable={false}
               />
             </div>
           </div>

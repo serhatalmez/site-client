@@ -96,6 +96,7 @@ const WelcomeBanner = () => {
               width={30}
               height={35}
               unoptimized
+              draggable={false}
               className="h-9 w-8 place-self-center"
             />
             <div className="flex h-2 w-full place-self-center rounded-full bg-gray-dark-1">
@@ -110,6 +111,7 @@ const WelcomeBanner = () => {
               width={30}
               height={35}
               unoptimized
+              draggable={false}
               className="h-9 w-8 place-self-center"
             />
           </div>
@@ -136,6 +138,7 @@ const WelcomeBanner = () => {
             height={36}
             unoptimized
             className="absolute bottom-0 left-0 h-36 w-44 max-md:hidden "
+            draggable={false}
             style={{
               maskImage: "linear-gradient(to bottom, black 90%, transparent)",
             }}

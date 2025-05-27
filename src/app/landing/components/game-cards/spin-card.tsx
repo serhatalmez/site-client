@@ -59,6 +59,9 @@ const SpinGamecard = () => {
                       "group-hover:size-32 transition-all duration-500 ease-in-out",
                   )}
                   loading="eager"
+                  draggable={false}
+                  unoptimized
+                  priority
                 />
               </div>
             );
