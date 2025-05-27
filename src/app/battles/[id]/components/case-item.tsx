@@ -58,6 +58,9 @@ const CaseItem = ({
           className="relative object-contain "
           width={100}
           height={100}
+          unoptimized
+          priority
+          draggable={false}
         />
       </div>
 

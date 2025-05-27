@@ -245,6 +245,7 @@ module.exports = {
         "fade-out": "fade-out 0.3s ease-out",
         "slide-in-right": "slide-in-right 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
+        "balance-update": "balance-update 2.5s ease-in-out",
       },
       keyframes: {
         "play-sprite": {
@@ -305,6 +306,33 @@ module.exports = {
           "100%": {
             transform: "translateY(0)",
             opacity: "1",
+          },
+        },
+        "balance-update": {
+          "0%": {
+            opacity: "0",
+            scale: "0.5",
+            transform: "translateY(-10px)",
+          },
+          "30%": {
+            opacity: "1",
+            scale: "1.05",
+            transform: "translateY(32px)",
+          },
+          "50%": {
+            opacity: "1",
+            scale: "1.05",
+            transform: "translateY(32px)",
+          },
+          "80%": {
+            opacity: "1",
+            scale: "1.05",
+            transform: "translateY(32px)",
+          },
+          "100%": {
+            opacity: "0",
+            scale: "0.5",
+            transform: "translateY(-10px)",
           },
         },
       },

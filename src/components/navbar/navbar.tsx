@@ -1,9 +1,8 @@
 "use client";
 
-import { TooltipArrow } from "@radix-ui/react-tooltip";
 import { useMutation } from "@tanstack/react-query";
 import { Crisp } from "crisp-sdk-web";
-import { ChevronDown, HeadphoneOff } from "lucide-react";
+import { ChevronDown, ChevronUp, HeadphoneOff } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -31,12 +30,6 @@ import { isBrowser } from "@/utils/is-browser";
 import AppSidebarUser from "../app-sidebar-user";
 import { RewardsDropDown } from "../rewards-dropdown";
 import { Button } from "../ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../ui/tooltip";
 import { EventCard } from "./event-card";
 import {
   Sidebar,
@@ -327,45 +320,35 @@ export function AppSidebar() {
 
             <div
               ref={dropdownRef}
-              className="flex w-full flex-col gap-6 px-4 py-2 transition-all duration-200 group-data-[collapsible=icon]:px-0"
+              className="flex w-full flex-col justify-between gap-6 px-4 py-2 transition-all duration-200 group-data-[collapsible=icon]:px-0"
             >
-              <TooltipProvider delayDuration={0}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="secondary"
-                      onClick={() =>
-                        setRewardsDropdownOpen(!rewardsDropdownOpen)
-                      }
-                      className="flex h-[50px] justify-between text-light-4 transition-all hover:text-light-2 group-data-[collapsible=icon]:pl-3"
-                    >
-                      <div className="left-0 flex items-center gap-1">
-                        <GiftIcon className="text-green-2" />
+              <SidebarMenuButton
+                asChild
+                tooltip={"Rewards"}
+                size="lg"
+                className="flex h-[50px] w-full justify-between bg-dark-1 text-light-4 transition-all
+                           hover:cursor-pointer hover:bg-light-4 hover:text-light-2 group-data-[collapsible=icon]:pl-3 "
+                onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
+              >
+                <div className="left-0 flex w-full items-center justify-start gap-3">
+                  <GiftIcon className="flex text-green-2 " />
 
-                        <span className="flex truncate font-semibold text-green-2  transition-all duration-300 group-data-[collapsible=icon]:hidden ">
-                          Rewards
-                        </span>
-                      </div>
-
-                      <ChevronDown className="flex group-data-[collapsible=icon]:hidden" />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent
-                    side="right"
-                    align="center"
-                    className="hidden group-data-[collapsible=icon]:flex"
-                    sideOffset={6}
-                  >
-                    Rewards
-                    <TooltipArrow className="fill-light-5" />
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex text-green-2">Rewards</span>
+                  </div>
+                  <div className="ml-auto flex items-center justify-end">
+                    {rewardsDropdownOpen ? (
+                      <ChevronUp className="flex size-5" />
+                    ) : (
+                      <ChevronDown className="flex size-5" />
+                    )}
+                  </div>
+                </div>
+              </SidebarMenuButton>
 
               <RewardsDropDown
-                className="mt-[48px]"
+                className="mt-[52px] group-data-[collapsible=icon]:ml-[50px] group-data-[collapsible=icon]:mt-0"
                 dropDownOpen={rewardsDropdownOpen}
-                closeDropDown={() => setRewardsDropdownOpen(false)}
               />
             </div>
 

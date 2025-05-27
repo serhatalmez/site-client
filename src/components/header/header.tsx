@@ -3,7 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
@@ -23,10 +23,13 @@ import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { commafy } from "@/utils/commafy";
 import { trackButtonClick } from "@/utils/google";
 
+import AnimatedNumber from "../animated-number";
 import HeaderLogo from "./header-logo";
 import NotificationsContainer from "./notification-container";
 
 const Header = () => {
+  const balanceUpdateRef = useRef<HTMLDivElement | null>(null);
+
   useSocketListeners();
   const router = useRouter();
 
@@ -130,8 +133,44 @@ const Header = () => {
     window.toggleAppChatState?.();
   };
 
+  function toggleBalanceUpdate(difference: string | null) {
+    const el = balanceUpdateRef.current;
+
+    if (!el || difference === null) return;
+
+    // Set the text content to the difference
+    el.querySelector("span")!.textContent = `+ ${difference.replace("-", "")}`;
+
+    el.classList.remove("animate-balance-update");
+    void el.offsetWidth; // Trigger reflow to restart the animation
+    el.classList.add("animate-balance-update");
+  }
+
+  const [userBalance, setUserBalance] = useState<number | null>(null);
+  const lastBalanceRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!me?.wallet?.balance) return;
+
+    const currentBalance = me.wallet.balance;
+    const previousBalance = lastBalanceRef.current;
+
+    if (
+      previousBalance !== null &&
+      userBalance !== null &&
+      currentBalance !== previousBalance
+    ) {
+      const diff = currentBalance - userBalance;
+
+      if (diff > 0) toggleBalanceUpdate(diff.toFixed(2));
+    }
+
+    lastBalanceRef.current = currentBalance;
+    setUserBalance(currentBalance);
+  }, [me, userBalance]);
+
   return (
-    <div className="bg-0 relative top-0  mb-0 flex w-full  justify-center">
+    <div className="bg-0 relative top-0  mb-0 flex w-full justify-center">
       <div className="main-padding flex h-[59px] w-full flex-row items-center justify-between">
         {/* Left Content */}
         <div className="flex items-center gap-3">
@@ -151,12 +190,32 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 items-center gap-2 rounded border border-dark-1 bg-dark-2 px-4 py-3">
-                <Coin className="!size-4" />
-                <span className="text-sm font-bold text-white">
-                  {commafy(me?.wallet?.balance)}
-                </span>
+              <div className="flex h-10 flex-col items-center gap-1 rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
+                <div className="flex w-full items-center gap-1 text-[14px] font-bold text-white">
+                  <Coin className="!size-4" />
+                  <AnimatedNumber
+                    value={userBalance}
+                    className="text-[14px] font-bold text-white"
+                    formatter={commafy}
+                    animate={true}
+                    staticOnInitial={true}
+                    animateOnIncrease={true}
+                  />
+                </div>
+
+                <div
+                  ref={balanceUpdateRef}
+                  className="absolute z-[-1] flex animate-balance-update items-center justify-between gap-1 rounded bg-green-4 px-2 py-1 ease-in-out"
+                  style={{
+                    transitionDuration: "2.5s !important",
+                    transform: "translateY(0px)",
+                  }}
+                >
+                  {/* <Coin className="!size-3" /> */}
+                  <span className="text-xs font-medium text-green-2" />
+                </div>
               </div>
+
               <Button
                 variant="green"
                 size="sm-icon"

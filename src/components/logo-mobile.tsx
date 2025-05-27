@@ -23,7 +23,8 @@ export default function LogoAreaMobile() {
         alt="CSGOLD.bet"
         width={32}
         height={32}
-        unoptimized
+        draggable={false}
+        priority
       />
     </Link>
   );

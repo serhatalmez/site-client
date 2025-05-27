@@ -119,6 +119,7 @@ const RainPopup = () => {
             alt=""
             fill
             className="object-cover"
+            draggable={false}
           />
         </div>
         <div className="absolute bottom-2 left-1 size-full">
@@ -128,6 +129,7 @@ const RainPopup = () => {
             width={134}
             height={63}
             className="object-cover [filter:drop-shadow(0px_0px_10px_rgba(255,210,30,0.4))]"
+            draggable={false}
           />
         </div>
         <div className="flex size-full items-center justify-end gap-1 p-3 pl-2">

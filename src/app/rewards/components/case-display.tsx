@@ -85,6 +85,8 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                 height={95}
                 className="object-contain"
                 priority
+                draggable={false}
+                unoptimized
               />
             </div>
 

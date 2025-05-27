@@ -86,6 +86,7 @@ const SpinItem = ({
               "invert-(0.02) absolute z-10",
               "drop-shadow-item-shadow",
             )}
+            draggable={false}
           />
         </div>
 
@@ -118,12 +119,17 @@ const SpinItem = ({
           preload="auto"
           playsInline
           muted
+          draggable={false}
           className={cn(
             "absolute md:mt-0 mt-[-50px] z-[5] w-[66px] md:w-[130px]",
             "invert-(0.02) absolute z-10",
             "drop-shadow-item-shadow",
           )}
           onLoadedMetadata={(e) => (e.currentTarget.currentTime = 0)}
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 0;
+            e.currentTarget.pause();
+          }}
         />
       </div>
 

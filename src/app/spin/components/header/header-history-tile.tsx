@@ -25,6 +25,8 @@ export default function HeaderHistoryTile({ entry }: { entry: number }) {
       className="size-[32px]"
       src={imagePath}
       alt={`${rollToColor(entry)} circle`}
+      draggable={false}
+      unoptimized
     />
   );
 }

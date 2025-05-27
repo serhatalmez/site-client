@@ -84,6 +84,7 @@ const CreationCase = ({
           className="absolute right-2 top-2 z-10 cursor-pointer"
           onClick={(e) => {
             e.stopPropagation();
+            e.preventDefault();
             openModal({
               content: content,
               previous: "CREATE",
