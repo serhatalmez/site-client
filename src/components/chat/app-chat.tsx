@@ -76,9 +76,14 @@ export function AppChat() {
   useEffect(() => {
     if (messagesData) {
       setMessages(messagesData.data);
+    }
+  }, [messagesData]);
+
+  useEffect(() => {
+    if (messages.length > 0) {
       scrollToBottom("instant");
     }
-  }, [messagesData, scrollToBottom]);
+  }, [messages, scrollToBottom]);
 
   const [open, setOpen] = useState(false);
   const [isMobileMode, setIsMobileMode] = useState(false);

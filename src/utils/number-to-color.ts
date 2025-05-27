@@ -6,7 +6,11 @@ const numberToColor = (num: number): "red" | "black" | "gold" | "bait" => {
   if (num == 15 || num == 16) return "bait";
   return "gold";
 };
-
+export const getBaitAdditionalColor = (rollIndex: number): string | null => {
+  if (rollIndex === 15) return "RED";
+  if (rollIndex === 16) return "BLACK";
+  return null;
+};
 const colorToNumber = (color: ERouletteColors) => {
   if (color === ERouletteColors.GOLD) return 0;
   if (color === ERouletteColors.RED) return 1;
