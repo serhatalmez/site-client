@@ -18,9 +18,14 @@ const tipUser = async ({
   return api.post("wallet/tip", { amount, userId });
 };
 
-const getMethods = async () => {
-  return (await api.get<APIResponse<WalletMethodType[]>>("wallet/methods"))
-    .data;
+const getMethods = async (region: string) => {
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+
+  return (
+    await api.get<APIResponse<WalletMethodType[]>>(
+      `wallet/methods?region=${region}`,
+    )
+  ).data;
 };
 
 const getCryptoAddressForMethod = async ({ key }: { key: string }) => {
@@ -81,6 +86,7 @@ const redeemPromoCode = async ({ code }: { code: string }) => {
 
 const makeNicheclearDeposit = async ({
   paymentMethod,
+  region,
   amount,
   firstName,
   lastName,
@@ -88,6 +94,7 @@ const makeNicheclearDeposit = async ({
   documentNumber,
 }: {
   paymentMethod: string;
+  region?: string;
   amount: number;
   email: string;
   firstName: string;
@@ -103,6 +110,7 @@ const makeNicheclearDeposit = async ({
         firstName,
         lastName,
         documentNumber,
+        region: region,
       },
     )
   ).data;

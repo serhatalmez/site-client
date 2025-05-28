@@ -1,14 +1,20 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import type { ComponentType } from "react";
 import { useEffect, useMemo, useState } from "react";
+import type { FixedSizeListProps } from "react-window";
+// eslint-disable-next-line import/no-extraneous-dependencies
+import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import { COUNTRIES } from "@/features/site/constants";
 import { makeSkinsbackDeposit } from "@/features/skinsback/domains";
 import type { SkinsbackGame } from "@/features/skinsback/types";
 import { getMethods, getRequiredWager } from "@/features/wallet/domain";
@@ -17,11 +23,19 @@ import type {
   WalletMethodType,
 } from "@/features/wallet/types";
 import { useModal } from "@/hooks/useModal";
+import CloseIcon from "@/icons/close.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
 import { Tabs } from "../tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
@@ -30,10 +44,18 @@ import ProviderCard from "./cashier-modals/cashier-provider-card";
 import RedeemCode from "./cashier-modals/cashier-redeem-code";
 import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
 
+const FixedSizeList =
+  _FixedSizeList as unknown as ComponentType<FixedSizeListProps>;
+
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
 
   const [methods, setMethods] = useState<WalletMethodType[]>([]);
+  const [region, setRegion] = useState<string>("US");
+
+  const currentRegion = useMemo(() => {
+    return COUNTRIES.find((country) => country.code === region);
+  }, [region]);
 
   const router = useRouter();
 
@@ -54,9 +76,13 @@ const Cashier = () => {
 
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const { data: walletMethods } = useQuery({
+  const {
+    data: walletMethods,
+    isFetching: methodsLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["GET_METHODS"],
-    queryFn: getMethods,
+    queryFn: () => getMethods(region),
   });
 
   const { data: wagerLock } = useQuery({
@@ -138,6 +164,10 @@ const Cashier = () => {
     }
   }, [walletMethods]);
 
+  useEffect(() => {
+    refetch();
+  }, [region, refetch]);
+
   const handleCryptoProvider = async (method: WalletMethodType) => {
     if (currentMethod?.id === method.id) {
       setCurrentMethodId("");
@@ -199,8 +229,58 @@ const Cashier = () => {
           cashierType === "WITHDRAW" && "flex-col",
         )}
       >
-        <div className="flex w-full flex-col gap-6 p-6 pt-0">
-          <div className="flex items-center justify-between"></div>
+        <div className="flex w-full flex-col gap-6 p-6">
+          <div className="flex items-center justify-between">
+            <span className="text-lg font-semibold leading-none text-white">
+              Wallet
+            </span>
+
+            <div className="flex items-center gap-3">
+              <Select
+                value={region}
+                onValueChange={(value) => {
+                  setRegion(value);
+                }}
+              >
+                <SelectTrigger className="h-8 basis-auto">
+                  <SelectValue asChild>
+                    <span className="text-sm font-semibold">
+                      <span className="mr-2">{currentRegion?.emoji}</span>
+                      {currentRegion?.name}
+                    </span>
+                  </SelectValue>
+                </SelectTrigger>
+
+                <SelectContent className="!w-[300px]">
+                  <FixedSizeList
+                    width={"100%"}
+                    height={400}
+                    itemCount={COUNTRIES.length}
+                    itemSize={40}
+                  >
+                    {({ index, style }) => (
+                      <SelectItem
+                        key={COUNTRIES[index].code}
+                        value={COUNTRIES[index].code}
+                        icon={<span>{COUNTRIES[index].emoji}</span>}
+                        style={{
+                          ...style,
+                        }}
+                      >
+                        {COUNTRIES[index].name}
+                      </SelectItem>
+                    )}
+                  </FixedSizeList>
+                </SelectContent>
+              </Select>
+              <div
+                className="cursor-pointer text-light-5 transition-colors hover:text-light-4"
+                onClick={() => {}}
+              >
+                <CloseIcon className="size-3" />
+              </div>
+            </div>
+          </div>
           <Tabs
             tabs={[
               {
@@ -227,13 +307,18 @@ const Cashier = () => {
 
           {(!wagerLockEnabled || cashierType === "DEPOSIT") &&
             currentMethod?.category !== "FIAT" && (
-              <div className="flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
+              <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
+                {methodsLoading && (
+                  <div className="absolute left-0 top-0 z-10 flex size-full items-center justify-center bg-dark-2">
+                    <Loader2 className="size-12 animate-spin text-light-5" />
+                  </div>
+                )}
                 {!(
                   currentMethod?.category === "CRYPTO" &&
                   cashierType === "WITHDRAW"
                 ) && (
                   <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between text-sm font-semibold text-light-2">
+                    <div className="flex items-center justify-between text-sm font-semibold text-light-3">
                       <span>Skins</span>
                       <span className="text-[10px] uppercase text-light-5">
                         Provided by Skinsback
@@ -261,10 +346,10 @@ const Cashier = () => {
 
                 {cashierType === "DEPOSIT" && (
                   <div className="flex animate-fade-in flex-col gap-4">
-                    <span className="text-sm font-semibold text-light-2">
+                    <span className="text-sm font-semibold text-light-3">
                       Fiat
                     </span>
-                    <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
+                    <div className="flex flex-row gap-3">
                       {methods
                         .filter((method) => method.category === "FIAT")
                         .map((method) => {
@@ -286,10 +371,10 @@ const Cashier = () => {
                   </div>
                 )}
                 <div className="flex animate-fade-in flex-col gap-4">
-                  <span className="text-sm font-semibold text-light-2">
+                  <span className="text-sm font-semibold text-light-3">
                     Crypto
                   </span>
-                  <div className="grid grid-cols-5 gap-3 max-md:grid-cols-2 max-md:[&>div:last-child]:col-span-2">
+                  <div className="flex flex-row gap-3 max-md:flex-col">
                     {cryptoMethods.map((method, index) => {
                       return (
                         <ProviderCard
@@ -343,6 +428,7 @@ const Cashier = () => {
               setCurrentMethodId("");
             }}
             isPix={currentMethod?.key === "PIX"}
+            region={region}
           />
 
           {/* {cashierType === "DEPOSIT" &&

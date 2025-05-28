@@ -32,7 +32,6 @@ const Modal = memo(
     titleIcon,
     showHeader = true,
     loading = false,
-    titleClassName,
     layoutClassName,
   }: ModalProps) => {
     return (

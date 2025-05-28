@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { makeNicheclearDeposit } from "@/features/wallet/domain";
 import Check from "@/icons/check.svg";
@@ -15,9 +15,15 @@ interface ICreditCardProps {
   toggled: boolean;
   onBack: () => void;
   isPix?: boolean;
+  region?: string;
 }
 
-const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
+const CashierCardInfo = ({
+  toggled,
+  onBack,
+  isPix,
+  region,
+}: ICreditCardProps) => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -72,7 +78,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
     },
   });
 
-  const handleBuyCoins = () => {
+  const handleBuyCoins = useCallback(() => {
     setMessage(null);
     if (typeof coinAmount === "number" && coinAmount < 20) {
       setMessage({
@@ -114,6 +120,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         lastName,
         email,
         documentNumber: cpfNumber,
+        region: region,
       });
     } else if (typeof coinAmount === "number") {
       handleNicheclearDeposit.mutate({
@@ -122,9 +129,19 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
         firstName,
         lastName,
         email,
+        region: region,
       });
     }
-  };
+  }, [
+    coinAmount,
+    cpfNumber,
+    firstName,
+    lastName,
+    email,
+    isPix,
+    region,
+    handleNicheclearDeposit,
+  ]);
 
   const clearOnBack = () => {
     setCoinAmount(0);
@@ -152,7 +169,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
       <div className="flex flex-col gap-6">
         <div className="flex w-full items-center justify-between">
           <span className="text-sm font-semibold text-light-3">Fiat</span>
-          <span className="text-[10px] font-light text-light-5">
+          <span className="text-[10px] font-light text-light-3">
             PROVIDED BY NICHECLEAR
           </span>
         </div>
@@ -181,9 +198,9 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
               }
             />
           </div>
-          <div className="flex w-full items-center justify-between text-xs font-medium text-light-5">
+          <div className="flex w-full items-center justify-between text-xs font-medium text-light-4">
             <span>Min. 20 / Max. 1000</span>
-            <span className="flex items-center gap-1 text-light-5">
+            <span className="flex items-center gap-1 text-light-4">
               $1 = <Coin />
               1.64
             </span>
@@ -212,7 +229,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             </span>
             <Input
               value={firstName}
-              className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              className="h-12"
               placeholder="John"
               onChange={(e) => setFirstName(e.target.value)}
             />
@@ -223,7 +240,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             </span>
             <Input
               value={lastName}
-              className="] h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+              className="h-12"
               placeholder="Doe"
               onChange={(e) => setLastName(e.target.value)}
             />
@@ -233,7 +250,7 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
           <span className="text-xs font-semibold text-light-3">Email</span>
           <Input
             value={email}
-            className="h-12 w-full font-semibold text-light-2 placeholder:font-semibold placeholder:text-light-5"
+            className="h-12"
             placeholder="email@example.com"
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -256,24 +273,24 @@ const CashierCardInfo = ({ toggled, onBack, isPix }: ICreditCardProps) => {
             </div>
           </div>
         )}
-        <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-4 bg-dark-1 p-4">
+        <div className="flex h-fit w-full items-center gap-2 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4">
           <Info className="!size-5 text-light-4" />
-          <span className="text-sm font-semibold text-light-4">
+          <span className="text-sm font-medium text-light-4">
             Payment methods on NicheClear may carry a processing fee.
           </span>
         </div>
         <div className="flex w-full flex-col gap-3">
-          <span className="text-xs font-semibold text-light-2">
-            You receive
-          </span>
+          <span className="text-xs font-medium text-light-3">You receive</span>
           <div className="flex h-fit w-full items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1">
-                <Coin className="size-5" />
-                <span className="font-bold text-white">{coinAmount}</span>
+              <div className="flex items-center gap-1.5">
+                <Coin className="size-3.5" />
+                <span className="font-bold leading-6 text-white">
+                  {coinAmount}
+                </span>
               </div>
-              <span className="text-sm font-semibold text-light-2">
-                $ {coinAmount !== "" && (coinAmount / rate).toFixed(2)}
+              <span className="text-sm font-medium leading-none text-light-2">
+                ${coinAmount !== "" && (coinAmount / rate).toFixed(2)}
               </span>
             </div>
             <Button

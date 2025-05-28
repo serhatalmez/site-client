@@ -190,12 +190,12 @@ const Header = () => {
         <div className="absolute left-1/2 -translate-x-1/2">
           {me && (
             <div className="flex items-center gap-2">
-              <div className="flex h-10 flex-col items-center gap-1 rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
+              <div className="flex h-10 flex-col items-center rounded border border-dark-1 bg-dark-2 px-4 py-2.5">
                 <div className="flex w-full items-center gap-1 text-[14px] font-bold text-white">
                   <Coin className="!size-4" />
                   <AnimatedNumber
                     value={userBalance}
-                    className="text-[14px] font-bold text-white"
+                    className="text-[14px] font-bold leading-5 text-white"
                     formatter={commafy}
                     animate={true}
                     staticOnInitial={true}
@@ -205,11 +205,7 @@ const Header = () => {
 
                 <div
                   ref={balanceUpdateRef}
-                  className="absolute z-[-1] flex animate-balance-update items-center justify-between gap-1 rounded bg-green-4 px-2 py-1 ease-in-out"
-                  style={{
-                    transitionDuration: "2.5s !important",
-                    transform: "translateY(0px)",
-                  }}
+                  className="absolute z-[-1] flex items-center justify-between gap-1 rounded bg-green-4 px-2 py-1 ease-in-out"
                 >
                   {/* <Coin className="!size-3" /> */}
                   <span className="text-xs font-medium text-green-2" />
