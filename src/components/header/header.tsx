@@ -167,7 +167,7 @@ const Header = () => {
 
     lastBalanceRef.current = currentBalance;
     setUserBalance(currentBalance);
-  }, [me, userBalance]);
+  }, [me]);
 
   return (
     <div className="bg-0 relative top-0  mb-0 flex w-full justify-center">
@@ -205,14 +205,14 @@ const Header = () => {
 
                 <div
                   ref={balanceUpdateRef}
-                  className="absolute z-[-1] flex animate-balance-update items-center justify-between gap-1 rounded bg-green-4 px-2 py-1 ease-in-out"
+                  className="absolute z-[-1] flex  items-center justify-between  ease-in-out"
                   style={{
                     transitionDuration: "2.5s !important",
                     transform: "translateY(0px)",
                   }}
                 >
                   {/* <Coin className="!size-3" /> */}
-                  <span className="text-xs font-medium text-green-2" />
+                  <span className="gap-1 rounded bg-green-4 px-2 py-1 text-xs  font-medium text-green-2" />
                 </div>
               </div>
 

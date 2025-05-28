@@ -5,6 +5,7 @@ import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
 } from "../battles/types";
+import type { IUser } from "../user/types";
 
 enum EModalType {
   "CHANGE_USERNAME" = "CHANGE_USERNAME",
@@ -100,6 +101,7 @@ type IModalData = {
   [EModalType.EVENT]?: EventData;
   [EModalType.OTHER_PROFILE]: {
     userId: string;
+    userData?: IUser;
   };
   [EModalType.PROVABLY_FAIR]: {
     data: ProvablyFairData;

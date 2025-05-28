@@ -1,6 +1,6 @@
 import { PopoverTrigger } from "@radix-ui/react-popover";
 import { useMutation } from "@tanstack/react-query";
-import { useCallback, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom } from "@/features/chat/types";
@@ -9,7 +9,6 @@ import { useModal } from "@/hooks/useModal";
 import Emoji from "@/icons/emoji.svg";
 import ChatRules from "@/icons/rules.svg";
 import SendIcon from "@/icons/send.svg";
-import TipRain from "@/icons/tip-rain.svg";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "../app-chat-emoji";
@@ -27,6 +26,8 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
   const chatRulesModal = useModal(EModalType.RULES_MODAL);
   const [inputContent, setInputContent] = useState("");
 
+  const max_chars = 160;
+
   const onSendMessage = useMutation({
     mutationFn: sendChatMessage,
     onSuccess: () => {
@@ -34,13 +35,20 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
     },
   });
 
-  const handleInputChange = useCallback((newContent: string) => {
+  const handleInputChange = (newContent: string) => {
+    if (
+      newContent.length > max_chars &&
+      newContent.length > inputContent.length
+    )
+      return;
     setInputContent(newContent);
-  }, []);
+  };
 
-  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+  const handleEmojiInsert = (emoji: IEmoji) => {
+    if (inputContent.length + 1 > max_chars) return;
+
     setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
-  }, []);
+  };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && inputContent.trim()) {
@@ -98,15 +106,10 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
         </Button>
       </div>
       <div className="flex w-full justify-between px-2 ">
-        {/* <div className="text-sm font-semibold text-light-5">
-            <p>{inputContent.length}/160</p>
-          </div> */}
-        <div
-          className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
-          onClick={() => tipModal.openModal()}
-        >
-          <TipRain />
-          <div className="text-sm font-semibold">Send Tip</div>
+        <div className="text-sm font-semibold text-light-5">
+          <p>
+            {inputContent.length}/{max_chars}
+          </p>
         </div>
         <div
           className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
