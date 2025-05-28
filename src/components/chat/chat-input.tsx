@@ -54,7 +54,7 @@ export default function ChatInput({ setInputRef }: IChatInputProps) {
   };
 
   return (
-    <div className="-mt-4 mb-1 flex w-full flex-col  items-center gap-2">
+    <div className="-mt-4 mb-1 flex w-full flex-col items-center gap-2">
       <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-1 pl-4">
         {/* Input */}
         <Input
