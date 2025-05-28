@@ -4,7 +4,6 @@ import { createPortal } from "react-dom";
 
 import { BigWin } from "@/components/modals/big-win";
 import { CaseInspector } from "@/components/modals/case-inspector";
-import { ChatTipModal } from "@/components/modals/chat-tip";
 import { EnableTwoFactor } from "@/components/modals/enable-two-factor";
 import { Event } from "@/components/modals/event";
 import InfoCardModal from "@/components/modals/info-card-modal";
@@ -47,7 +46,6 @@ export default function ModalsWrapper() {
       <InfoCardModal />
       <RulesCardModal />
       <Vault />
-      <ChatTipModal />
       <RainTip />
       <ProvablyFairModal />
       <Cashier />
