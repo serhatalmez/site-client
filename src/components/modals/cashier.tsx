@@ -1,10 +1,12 @@
 "use client";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ComponentType } from "react";
 import { useEffect, useMemo, useState } from "react";
 import type { FixedSizeListProps } from "react-window";
+// eslint-disable-next-line import/no-extraneous-dependencies
 import { FixedSizeList as _FixedSizeList } from "react-window";
 import { useShallow } from "zustand/react/shallow";
 
@@ -74,9 +76,13 @@ const Cashier = () => {
 
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const { data: walletMethods } = useQuery({
+  const {
+    data: walletMethods,
+    isFetching: methodsLoading,
+    refetch,
+  } = useQuery({
     queryKey: ["GET_METHODS"],
-    queryFn: getMethods,
+    queryFn: () => getMethods(region),
   });
 
   const { data: wagerLock } = useQuery({
@@ -157,6 +163,10 @@ const Cashier = () => {
       setMethods(walletMethods.data);
     }
   }, [walletMethods]);
+
+  useEffect(() => {
+    refetch();
+  }, [region, refetch]);
 
   const handleCryptoProvider = async (method: WalletMethodType) => {
     if (currentMethod?.id === method.id) {
@@ -297,7 +307,12 @@ const Cashier = () => {
 
           {(!wagerLockEnabled || cashierType === "DEPOSIT") &&
             currentMethod?.category !== "FIAT" && (
-              <div className="flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
+              <div className="relative flex size-full flex-col gap-6 transition-all duration-300 ease-in-out">
+                {methodsLoading && (
+                  <div className="absolute left-0 top-0 z-10 flex size-full items-center justify-center bg-dark-2">
+                    <Loader2 className="size-12 animate-spin text-light-5" />
+                  </div>
+                )}
                 {!(
                   currentMethod?.category === "CRYPTO" &&
                   cashierType === "WITHDRAW"
@@ -334,7 +349,7 @@ const Cashier = () => {
                     <span className="text-sm font-semibold text-light-3">
                       Fiat
                     </span>
-                    <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
+                    <div className="flex flex-row gap-3">
                       {methods
                         .filter((method) => method.category === "FIAT")
                         .map((method) => {
@@ -359,7 +374,7 @@ const Cashier = () => {
                   <span className="text-sm font-semibold text-light-3">
                     Crypto
                   </span>
-                  <div className="grid grid-cols-5 gap-3 max-md:grid-cols-2 max-md:[&>div:last-child]:col-span-2">
+                  <div className="flex flex-row gap-3 max-md:flex-col">
                     {cryptoMethods.map((method, index) => {
                       return (
                         <ProviderCard
@@ -413,6 +428,7 @@ const Cashier = () => {
               setCurrentMethodId("");
             }}
             isPix={currentMethod?.key === "PIX"}
+            region={region}
           />
 
           {/* {cashierType === "DEPOSIT" &&
