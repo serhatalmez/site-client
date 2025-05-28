@@ -50,18 +50,8 @@ const FixedSizeList =
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
 
-  const { region: _region } = useAppStore(
-    useShallow((state) => ({
-      region: state.region,
-    })),
-  );
-
   const [methods, setMethods] = useState<WalletMethodType[]>([]);
-  const [region, setRegion] = useState<string>(_region);
-
-  useEffect(() => {
-    setRegion(_region);
-  }, [_region]);
+  const [region, setRegion] = useState<string>("US");
 
   const currentRegion = useMemo(() => {
     return COUNTRIES.find((country) => country.code === region);

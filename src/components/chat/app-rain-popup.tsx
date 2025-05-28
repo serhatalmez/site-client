@@ -135,25 +135,24 @@ const RainPopup = () => {
         <div className="flex size-full items-center justify-end gap-1 p-3 pl-2">
           <div className="flex items-center justify-start gap-1 rounded bg-white/30 px-3 py-2 font-semibold text-light-1 backdrop-blur-sm">
             <Coin />
-            <BetAnimatedNumber
-              value={rain.updatedPrize}
-              className="!mx-0 !text-sm"
-            />
+            <BetAnimatedNumber value={rain.updatedPrize} />
           </div>
         </div>
       </div>
       <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5">
         <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-1 font-medium text-light-3">
+          <div className="flex items-center gap-1 font-medium text-light-2">
             <Clock className="size-4" />
             <span className="text-xs font-semibold" ref={timeLeftRef}></span>
           </div>
-          <div className="flex items-center gap-1 font-medium text-light-3">
+          <div className="flex items-center gap-1 font-medium text-light-2">
             <User className="size-4" />
             {rain.entries && rain.entries.length > 0 ? (
-              <span className="text-xs font-medium">{rain.entries.length}</span>
+              <span className="text-xs font-semibold">
+                {rain.entries.length}
+              </span>
             ) : (
-              <span className="text-xs font-medium">0</span>
+              <span className="text-xs font-semibold">0</span>
             )}
           </div>
         </div>

@@ -41,7 +41,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         serverTime: 0,
         lastServerTimeRequest: 0,
       },
-      region: "",
       getServerTime: (): number => {
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;

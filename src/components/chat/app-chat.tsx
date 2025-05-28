@@ -177,7 +177,7 @@ export function AppChat() {
       className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b py-6 pt-0"
+        className="overflow-hidden !border-gray-b px-1 py-6 pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -186,7 +186,7 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            "z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
+            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
           )}
         >
           <div className="relative flex w-full items-center justify-between text-sm ">
@@ -205,7 +205,7 @@ export function AppChat() {
           </div>
         </SidebarHeader>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden">
-          <div className="relative flex w-full flex-col items-center gap-6 px-0">
+          <div className="relative flex w-full flex-col items-center gap-6 px-0 xl:px-4">
             <div
               ref={chatContainerRef}
               className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
