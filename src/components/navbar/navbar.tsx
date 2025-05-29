@@ -239,8 +239,7 @@ export function AppSidebar() {
       setOpen(!isMobileMode);
       setOpen(true);
     }
-  }, [isMobileMode]);
-  useEffect(() => {
+
     if (isMobileMode) {
       setOpen(false);
       handleActiveView("games");

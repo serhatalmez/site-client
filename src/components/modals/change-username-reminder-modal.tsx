@@ -11,17 +11,19 @@ import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { changeUsername } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
-import { cn } from "@/lib/utils";
+import User from "@/icons/user.svg";
+import { isBrowser } from "@/utils/is-browser";
 
-export default function ChangeUsernameModal() {
-  const { isOpen, closeModal } = useModal(EModalType.CHANGE_USERNAME);
-  const { me, askedForUsernameChange, setAskedForUsernameChange } = useAppStore(
+export default function ChangeUsernameReminderModal() {
+  const { isOpen, closeModal } = useModal(EModalType.CHANGE_USERNAME_REMINDER);
+  const [usernameInput, setUsernameInput] = useState("");
+
+  const { me } = useAppStore(
     useShallow((state) => ({
       me: state.me,
-      askedForUsernameChange: state.askedForUsernameChange,
-      setAskedForUsernameChange: state.setAskedForUsernameChange,
     })),
   );
+
   const changeUsernameMutation = useMutation({
     mutationFn: changeUsername,
     onSuccess: (res) => {
@@ -30,16 +32,17 @@ export default function ChangeUsernameModal() {
     },
   });
 
-  const [usernameInput, setUsernameInput] = useState("");
-  const [canChangeUsername, setCanChangeUsername] = useState(true);
-
   if (!me) return null;
 
   async function handleUsernameChange() {
-    if (canChangeUsername && me) {
+    if (me) {
       const response = await changeUsernameMutation.mutateAsync(usernameInput);
+
       if (response.success) {
-        setAskedForUsernameChange(true);
+        if (isBrowser()) {
+          localStorage.setItem("ask_for_username_change", "false");
+        }
+
         closeModal();
       }
     }
@@ -47,35 +50,40 @@ export default function ChangeUsernameModal() {
 
   return (
     <Modal
-      className="!max-h-80 !w-[30rem] overflow-hidden"
+      className="!max-h-80 !w-[30rem] overflow-hidden bg-dark-2"
       isOpen={isOpen}
-      onClose={closeModal}
+      onClose={() => {
+        closeModal();
+        if (isBrowser()) {
+          localStorage.setItem("ask_for_username_change", "false");
+        }
+      }}
       title={"Change Username"}
     >
-      <div className="mb-6 flex flex-col gap-1.5">
-        <p className={"text-xs text-foreground"}>
-          Your account is eligible for a username change. Please enter your new
-          username. You will be able to change your username after 14 days.
-        </p>
-      </div>
-      <div className="flex flex-col gap-2">
-        <span className="text-sm text-foreground">Username</span>
+      <p className={"mb-6 break-words text-xs font-medium text-light-3"}>
+        Your account is eligible for a username change. Please enter your new
+        username. You will be able to change your username after 14 days.
+      </p>
 
-        <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <User className="size-5 text-light-3" />
+          <span className="text-sm font-semibold text-light-3">Username</span>
+        </div>
+
+        <div className="flex flex-row gap-3">
           <Input
             value={usernameInput}
             onChange={(e) => setUsernameInput(e.target.value)}
-            variant="secondary"
+            variant="default"
+            className="h-12"
             placeholder={me ? me.username : ""}
             type="string"
-            disabled={!canChangeUsername}
           />
 
           <Button
-            className={cn(
-              "w-full",
-              !canChangeUsername && "cursor-not-allowed opacity-50",
-            )}
+            variant={"secondary"}
+            className="h-12"
             onClick={handleUsernameChange}
           >
             Change

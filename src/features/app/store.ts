@@ -8,7 +8,6 @@ import {
   selfBan,
   verifyTwoFactor as verify2FA,
 } from "@/features/user/domain";
-import { isBrowser } from "@/utils/is-browser";
 
 import type { AppStore } from "./types";
 
@@ -42,7 +41,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         serverTime: 0,
         lastServerTimeRequest: 0,
       },
-      askedForUsernameChange: false,
       getServerTime: (): number => {
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
@@ -72,18 +70,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       setServerInfo(serverInfo) {
         set({ serverInfo });
       },
-      setAskedForUsernameChange: (asked: boolean) => {
-        set({ askedForUsernameChange: asked });
-        if (isBrowser()) {
-          localStorage.setItem("askedForUsernameChange", asked.toString());
-        }
-      },
-      resetUsernameChangeFlag: () => {
-        set({ askedForUsernameChange: false });
-        if (isBrowser()) {
-          localStorage.removeItem("askedForUsernameChange");
-        }
-      },
     }),
     {
       name: "app-store",
@@ -91,7 +77,6 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       partialize: (state) => ({
         tabsState: state.tabsState,
         isTwoFactorEnabled: state.isTwoFactorEnabled,
-        askedForUsernameChange: state.askedForUsernameChange,
       }),
     },
   ),

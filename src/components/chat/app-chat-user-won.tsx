@@ -109,7 +109,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
             <Image
               className="rounded"
               src={user.avatar}
-              alt={user.username}
+              alt={user?.username ?? "User Avatar"}
               width={14}
               height={14}
             />
