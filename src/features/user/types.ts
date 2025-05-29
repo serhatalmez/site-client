@@ -48,6 +48,7 @@ interface IUser {
   twitterId: string | null;
   totalDeposit: number;
   totalWager: number;
+  lastUsernameChange: string | null;
 }
 
 interface IRedeemCodeForm {

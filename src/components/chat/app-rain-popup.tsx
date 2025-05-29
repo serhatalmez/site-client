@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
+import { TurnstileComponent } from "@/components/turnstile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { joinRain } from "@/features/rain/domain";
@@ -11,6 +12,7 @@ import { useRainStore } from "@/features/rain/store";
 import type { IRain } from "@/features/rain/types";
 import { useModal } from "@/hooks/useModal";
 import { useSocket } from "@/hooks/useSocket";
+import { useTurnstile } from "@/hooks/useTurnstile";
 import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
@@ -18,16 +20,19 @@ import User from "@/icons/user.svg";
 import { Button } from "../ui/button";
 
 const RainPopup = () => {
-  const { me } = useAppStore(
+  const { me, getServerTime } = useAppStore(
     useShallow((state) => ({
       me: state.me,
+      getServerTime: state.getServerTime,
     })),
   );
   const timeLeftRef = useRef<HTMLParagraphElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [playerJoined, setPlayerJoined] = useState<boolean>(false);
+  const [showCaptcha, setShowCaptcha] = useState<boolean>(false);
   const rainTipModal = useModal(EModalType.RAIN_TIP);
   const { rain, setRain } = useRainStore();
+  const { token, isLoading, error, reset, setToken, setError } = useTurnstile();
 
   const handleNewRain = (rainUpdate: IRain) => {
     setRain(rainUpdate);
@@ -36,10 +41,29 @@ const RainPopup = () => {
   const onJoinRain = useMutation({
     mutationFn: joinRain,
     mutationKey: ["JOIN_RAIN"],
+    onSuccess: () => {
+      setShowCaptcha(false);
+      reset();
+    },
+    onError: () => {
+      setShowCaptcha(false);
+      reset();
+    },
   });
 
   const handleJoinRain = () => {
-    onJoinRain.mutate();
+    if (!me) return;
+    if (playerJoined) return;
+
+    setShowCaptcha(true);
+    reset();
+  };
+
+  const handleCaptchaSuccess: (captchaToken: string) => void = (
+    captchaToken: string,
+  ) => {
+    setToken(captchaToken);
+    onJoinRain.mutate(captchaToken);
   };
 
   useSocket({
@@ -64,7 +88,11 @@ const RainPopup = () => {
   useEffect(() => {
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
-      const difference = endDate.getTime() - new Date().getTime();
+      // Use server time sync if available, fallback to client time
+      const currentTime = getServerTime
+        ? getServerTime()
+        : new Date().getTime();
+      const difference = endDate.getTime() - currentTime;
 
       if (difference > 0) {
         const hours = Math.floor(difference / 1000 / 60 / 60);
@@ -108,7 +136,7 @@ const RainPopup = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [rain]);
+  }, [rain, getServerTime]);
 
   return (
     <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
@@ -157,23 +185,49 @@ const RainPopup = () => {
             )}
           </div>
         </div>
-        <div className="flex w-full gap-3">
-          <Button
-            variant="secondary"
-            className="w-full"
-            onClick={() => {
-              if (rainTipModal) {
-                rainTipModal.openModal();
-              }
-            }}
-          >
-            Tip Rain
-          </Button>
-          <Button className="w-full font-semibold" onClick={handleJoinRain}>
-            {playerJoined ? "Joined" : "Join"}
-          </Button>
-        </div>
+        {showCaptcha ? (
+          <div className="flex w-full flex-col items-center justify-center">
+            <div className="origin-center scale-[0.77]">
+              <TurnstileComponent
+                onSuccess={handleCaptchaSuccess}
+                onError={() => {
+                  setShowCaptcha(false);
+                  reset();
+                }}
+                theme="dark"
+                size="flexible"
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="flex w-full gap-3">
+            <Button
+              variant="secondary"
+              className="w-full"
+              onClick={() => {
+                if (rainTipModal) {
+                  rainTipModal.openModal();
+                }
+              }}
+              {...(!me && { disabled: true })}
+            >
+              Tip Rain
+            </Button>
+            <Button
+              className="w-full font-semibold"
+              onClick={handleJoinRain}
+              {...(!me && { disabled: true })}
+              disabled={!me || playerJoined}
+            >
+              {playerJoined ? "Joined" : "Join"}
+            </Button>
+          </div>
+        )}
       </div>
+      <span
+        className="absolute bottom-0 h-[2px] w-full bg-primary"
+        ref={progressBarRef}
+      ></span>
     </div>
   );
 };
