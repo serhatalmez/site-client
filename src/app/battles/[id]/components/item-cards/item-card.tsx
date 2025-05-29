@@ -1,5 +1,4 @@
 /* eslint-disable @next/next/no-img-element */
-import Image from "next/image";
 import React, { useState } from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
@@ -129,10 +128,6 @@ const ItemCard = ({ item }: ItemCardProps) => {
   const backgroundColor =
     colorSet?.background || GRADE_TO_COLORS.unknown.background;
 
-  if (!itemData) {
-    return null;
-  }
-
   return (
     <div
       className={cn(
@@ -180,13 +175,12 @@ const ItemCard = ({ item }: ItemCardProps) => {
             </div>
 
             <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
-              <Image
+              <link rel="preload" as="image" href={itemData.imageUrl} />
+
+              <img
                 src={itemData.imageUrl}
                 alt="item"
                 className="size-full object-contain drop-shadow-lg"
-                priority
-                fill
-                unoptimized
               />
             </div>
           </div>
