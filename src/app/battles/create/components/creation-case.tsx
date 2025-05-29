@@ -110,6 +110,7 @@ const CreationCase = ({
             height={170}
             draggable={false}
             unoptimized
+            loading="eager"
           />
         </div>
         <div

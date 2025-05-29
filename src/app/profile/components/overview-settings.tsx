@@ -16,8 +16,8 @@ import { VolumeSliderSimple } from "@/components/volume-slider-simple";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { changeUsername, setSettings } from "@/features/profile/domain";
+import type { OverviewItemProps } from "@/features/profile/types";
 import { soundManager } from "@/features/sound/sound-manager";
-import type { IUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import Anonymous from "@/icons/anonymous.svg";
 import Hidden from "@/icons/hidden.svg";
@@ -29,11 +29,7 @@ import Volume from "@/icons/volume.svg";
 
 import ProfileButtonItem from "./profile-button-item";
 
-interface OverviewSettingsProps {
-  me: IUser;
-}
-
-const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
+const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   const [tradeLink, setTradeLink] = useState("");
   const [usernameToSet, setUsernameToSet] = useState(me.username);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
@@ -48,7 +44,7 @@ const OverviewSettings: React.FC<OverviewSettingsProps> = ({ me }) => {
   }, []);
 
   useEffect(() => {
-    if (me) {
+    if (me && me.tradeUrl && me.tradeUrl.length > 0) {
       setTradeLink(me.tradeUrl);
     }
   }, [me]);

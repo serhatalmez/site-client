@@ -9,29 +9,6 @@ import Safety from "./components/safety";
 import Transactions from "./components/transactions";
 import Verification from "./components/verification";
 
-const ProfileTabs = [
-  {
-    name: "Overview",
-    content: <Overview />,
-  },
-  {
-    name: "Transactions",
-    content: <Transactions />,
-  },
-  {
-    name: "Plays",
-    content: <Bets />,
-  },
-  {
-    name: "User Safety",
-    content: <Safety />,
-  },
-  {
-    name: "Verification",
-    content: <Verification />,
-  },
-];
-
 export const metadata: Metadata = {
   title: "My Profile | CSGOLD Dashboard",
   description:
@@ -65,18 +42,42 @@ export const metadata: Metadata = {
     canonical: "https://csgold.gg/profile",
   },
 };
-const ProfilePage = () => {
+
+export default async function ProfilePage({
+  searchParams,
+}: {
+  searchParams: { tip?: string };
+}) {
+  const ProfileTabs = [
+    { name: "Overview" },
+    { name: "Transactions" },
+    { name: "Plays" },
+    { name: "User Safety" },
+    { name: "Verification" },
+  ];
+
+  const tabContents = [
+    <Overview key="overview" />,
+    <Transactions key="transactions" />,
+    <Bets key="bets" />,
+    <Safety key="safety" />,
+    <Verification key="verification" />,
+  ];
+
+  const tip = await searchParams.tip;
+
   return (
     <div className="relative flex size-full items-center justify-center">
       <div className="main-padding size-full h-full text-white">
         <Tabs
           tabs={ProfileTabs}
+          showContent={false}
           tabsClassName="w-full"
           buttonClassName="text-sm"
+          defaultIndex={0}
         />
+        <div className="mt-4">{tabContents[0]}</div>
       </div>
     </div>
   );
-};
-
-export default ProfilePage;
+}

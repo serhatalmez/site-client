@@ -17,6 +17,7 @@ interface INewBetItem {
   round: IRouletteRound;
   betsWithColor: IRouletteBet[];
   winningColor: string;
+  additionalWinningColor?: string;
   color: string;
   isMe?: boolean;
 }
@@ -46,9 +47,13 @@ const NewBetItem = ({
   round,
   betsWithColor,
   winningColor,
+  additionalWinningColor,
   color,
   isMe = false,
 }: INewBetItem) => {
+  const isBetWinning =
+    bet.color === winningColor || bet.color === additionalWinningColor;
+
   return (
     <div
       className={cn(
@@ -88,7 +93,7 @@ const NewBetItem = ({
       </div>
       <div className="flex items-center gap-1">
         {round.state === ERouletteStates.FINISHED ? (
-          bet.color === winningColor ? (
+          isBetWinning ? (
             <>
               <span className="text-sm font-semibold text-green-1">+</span>
               <span className="text-sm font-semibold text-green-1">

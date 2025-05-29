@@ -19,7 +19,7 @@ const CaseInspector = () => {
   return (
     <Modal isOpen={isOpen} onClose={closeModal} title={data?.content?.name}>
       {isOpen && data && (
-        <div className="flex  h-[600px] w-fit items-center justify-center rounded sm:w-[600px]">
+        <div className="flex h-[600px] w-fit flex-col items-center justify-center rounded sm:w-[600px] md:w-[800px]">
           <div className="grid size-full grid-cols-3 gap-6 md:grid-cols-4">
             {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
               item.color = getPriceColorKey(item.price, data.content?.price);

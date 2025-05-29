@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
+import { isBrowser } from "@/utils/is-browser";
+
 export function useDeviceSize() {
   const [isMobile, setIsMobile] = useState(false);
   const [isTablet, setIsTablet] = useState(false);
@@ -7,7 +9,7 @@ export function useDeviceSize() {
   const prevWidth = useRef(0);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (isBrowser()) {
       const check = () => {
         const width = window.innerWidth;
         if (width !== prevWidth.current) {

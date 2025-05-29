@@ -156,8 +156,6 @@ const ItemCard = ({ item }: ItemCardProps) => {
             }}
           />
 
-          <link rel="preload" as="image" href={itemData.imageUrl} />
-
           <DetailOverlay itemData={itemData} showDetails={showDetails} />
           <div
             className={cn(

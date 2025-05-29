@@ -1,6 +1,7 @@
 "use client";
 import type { SoundKey } from "@/constants/sounds";
 import { SOUND_PATHS } from "@/constants/sounds";
+import { isBrowser } from "@/utils/is-browser";
 class SoundManager {
   private audioContext: AudioContext | null = null;
   private soundBuffers: Map<string, AudioBuffer> = new Map();
@@ -9,7 +10,7 @@ class SoundManager {
   private readonly volumeKey = "globalVolume";
 
   constructor() {
-    if (typeof window !== "undefined" && window.AudioContext) {
+    if (isBrowser() && window.AudioContext) {
       this.audioContext = new (window.AudioContext ||
         window.webkitAudioContext)();
       this.gainNode = this.audioContext.createGain();
@@ -97,7 +98,7 @@ class SoundManager {
   }
 
   private loadStoredVolume() {
-    if (typeof window !== "undefined") {
+    if (isBrowser()) {
       const storedVolume = localStorage.getItem(this.volumeKey);
       if (storedVolume !== null) {
         this.globalVolume = parseFloat(storedVolume);
@@ -113,7 +114,7 @@ class SoundManager {
 
   setGlobalVolume(volume: number): void {
     this.globalVolume = volume;
-    if (typeof window !== "undefined") {
+    if (isBrowser()) {
       localStorage.setItem(this.volumeKey, String(volume));
     }
     this.applyVolume();

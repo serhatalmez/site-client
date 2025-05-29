@@ -77,18 +77,18 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
   if (!gameMode) return null;
   return (
     <div className="relative flex w-full flex-col gap-4 rounded border border-light-5 bg-gradient-to-r from-dark-1 to-[#292F40] p-4">
-      <div className="absolute left-0 top-0 size-full overflow-hidden opacity-30 bg-blend-color-dodge">
+      <div className="absolute left-0 top-0 size-full overflow-hidden">
         <Image
           src="https://cdn.csgold.bet/assets/v2/chat/polkadot.png"
           alt=""
           fill
-          className="object-cover"
+          className="object-cover opacity-30 bg-blend-color-dodge"
         />
       </div>
       <div className="z-10 flex items-center gap-1">
         {gameMode && (
           <>
-            <gameMode.icon className="text-yellow-2" />
+            <gameMode.icon className="size-3.5 text-yellow-2" />
             <span className="text-xs font-semibold text-light-1">
               {gameMode.displayName}
             </span>
@@ -109,7 +109,7 @@ const ChatUserWon = ({ game, users, prize }: IChatUserWon) => {
             <Image
               className="rounded"
               src={user.avatar}
-              alt={user.username}
+              alt={user?.username ?? "User Avatar"}
               width={14}
               height={14}
             />

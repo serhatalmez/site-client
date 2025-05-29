@@ -1,6 +1,5 @@
 import Image from "next/image";
 import React, { useCallback, useMemo } from "react";
-import { twMerge } from "tailwind-merge";
 
 import { emojis } from "@/constants/emojis";
 import type { IChatMessage } from "@/features/chat/types";
@@ -81,15 +80,9 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
       [message, parseMessageWithEmojisAndMentions, readerName],
     );
 
-    const contentClassNames = twMerge(
-      "flex flex-wrap pt-1 text-sm font-semibold text-light-3",
-      message.type === EMessageType.RAIN && "!p-0 !w-full !max-w-full",
-      message.type === EMessageType.BIG_WIN && "!p-0 !w-full !max-w-full",
-    );
-
     return (
-      <div className={contentClassNames}>
-        <div className="w-full break-words text-left">{messageContent}</div>
+      <div className="w-full text-left text-sm font-medium leading-6 text-light-3">
+        {messageContent}
       </div>
     );
   },

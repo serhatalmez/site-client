@@ -18,10 +18,12 @@ function DesktopBetListItem({
   color,
   round,
   winningColor,
+  additionalWinningColor,
 }: {
   color: ERouletteColors;
   round: IRouletteRound;
   winningColor: string;
+  additionalWinningColor?: string;
 }) {
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const [betsWithColor, setBetsWithColor] = React.useState(
@@ -31,6 +33,9 @@ function DesktopBetListItem({
   React.useEffect(() => {
     setBetsWithColor(getBetsWithColor(color, round));
   }, [color, round]);
+
+  const isWinningColor =
+    winningColor === color || additionalWinningColor === color;
 
   return (
     <div className="flex h-fit w-full flex-col items-start rounded-lg p-0">
@@ -49,11 +54,10 @@ function DesktopBetListItem({
             className={cn(
               "text-sm font-semibold text-light-1",
               round.state === ERouletteStates.FINISHED &&
-                winningColor === color &&
+                isWinningColor &&
                 "text-green-1",
-
               round.state === ERouletteStates.FINISHED &&
-                winningColor !== color &&
+                !isWinningColor &&
                 "opacity-30",
             )}
           >
@@ -75,6 +79,7 @@ function DesktopBetListItem({
             round={round}
             betsWithColor={betsWithColor}
             winningColor={winningColor}
+            additionalWinningColor={additionalWinningColor}
             isMe={true}
           />
         )}
@@ -88,6 +93,7 @@ function DesktopBetListItem({
                 index={index}
                 round={round}
                 betsWithColor={betsWithColor}
+                additionalWinningColor={additionalWinningColor}
                 winningColor={winningColor}
               />
             )}

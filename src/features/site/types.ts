@@ -94,7 +94,9 @@ interface IServerInfo {
   spinnerTimings: RoundTimingsInterface;
   maintenances: IMaintenance[];
   blockedCountry: string | null;
+  region: string;
   houseEdge: Record<GameType, number>;
+  cloudflare_siteKey: string;
 }
 
 export type { IMaintenance, IServerInfo };

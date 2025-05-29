@@ -10,6 +10,7 @@ import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
+import { isBrowser } from "@/utils/is-browser";
 
 import { ChatMessage } from "../app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
@@ -18,8 +19,8 @@ import ChatInput from "./chat-input";
 import { Sidebar, SidebarContent, SidebarHeader } from "./chat-wrapper";
 
 export function AppChat() {
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const [messages, setMessages] = useState<IChatMessage[]>([]);
-  const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null);
 
   const { me, onlines } = useAppStore(
     useShallow((state) => ({
@@ -76,9 +77,14 @@ export function AppChat() {
   useEffect(() => {
     if (messagesData) {
       setMessages(messagesData.data);
+    }
+  }, [messagesData]);
+
+  useEffect(() => {
+    if (messages.length > 0) {
       scrollToBottom("instant");
     }
-  }, [messagesData, scrollToBottom]);
+  }, [messages, scrollToBottom]);
 
   const [open, setOpen] = useState(false);
   const [isMobileMode, setIsMobileMode] = useState(false);
@@ -100,7 +106,7 @@ export function AppChat() {
   }, []);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (isBrowser()) {
       const savedState = sessionStorage.getItem("chatOpen");
       if (savedState !== null) {
         setOpen(savedState === "true");
@@ -110,7 +116,7 @@ export function AppChat() {
     }
 
     return () => {
-      if (typeof window !== "undefined") {
+      if (isBrowser()) {
         window.toggleAppChatState = null;
       }
     };
@@ -144,10 +150,10 @@ export function AppChat() {
   }, [isMobileMode]);
 
   const handleMention = (username: string) => {
-    if (inputRef) {
-      const inputValue = inputRef.value;
+    if (inputRef.current) {
+      const inputValue = inputRef.current.value || "";
       const mentionText = `@${username} `;
-      const cursorPosition = inputRef.selectionStart;
+      const cursorPosition = inputRef.current.selectionStart;
 
       const cursorPos = cursorPosition ?? 0;
       const newValue =
@@ -155,9 +161,9 @@ export function AppChat() {
         mentionText +
         inputValue.slice(cursorPos);
 
-      inputRef.value = newValue;
+      inputRef.current.value = newValue;
       const newCursorPos = cursorPos + mentionText.length;
-      inputRef.setSelectionRange(newCursorPos, newCursorPos);
+      inputRef.current.setSelectionRange(newCursorPos, newCursorPos);
     }
   };
 
@@ -172,7 +178,7 @@ export function AppChat() {
       className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b px-1 py-6 pt-0"
+        className="overflow-hidden !border-gray-b px-4 py-6 pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}
@@ -181,10 +187,10 @@ export function AppChat() {
       >
         <SidebarHeader
           className={cn(
-            " z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
+            "z-20 flex h-[60px] relative flex-row items-center justify-between gap-2",
           )}
         >
-          <div className="relative flex w-full items-center justify-between text-sm ">
+          <div className="relative flex w-full items-center justify-between text-sm">
             <ChatOverlay />
             <RainPopup />
             <span className="text-base font-semibold text-white">Chat</span>
@@ -192,18 +198,18 @@ export function AppChat() {
               <div className="relative flex size-1.5 items-center justify-center rounded-full">
                 <div className="absolute size-full rounded-full bg-green-1"></div>
               </div>
-              <span className="flex items-center gap-2 text-center text-sm font-medium text-light-2">
-                Players:
+              <span className="flex items-center gap-2 text-center text-sm font-medium text-light-3">
+                Online:
                 <span className="font-semibold text-white">{onlines.chat}</span>
               </span>
             </span>
           </div>
         </SidebarHeader>
         <SidebarContent className="relative flex size-full flex-col-reverse overflow-hidden">
-          <div className="relative flex w-full flex-col items-center gap-6 px-0 xl:px-4">
+          <div className="relative flex w-full flex-col items-center px-0">
             <div
               ref={chatContainerRef}
-              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-3 overflow-y-auto overflow-x-hidden"
+              className="hide-scrollbar relative mx-auto flex h-[calc(100vh-120px)] w-full flex-col gap-4 overflow-y-auto overflow-x-hidden pb-8"
             >
               {messages.map((message, i) => (
                 <div
@@ -220,10 +226,10 @@ export function AppChat() {
               ))}
             </div>
             <div
-              className="bottom-0 flex w-full items-center"
+              className="bottom-0 flex w-full"
               onClick={() => scrollToBottom("smooth")}
             >
-              <ChatInput setInputRef={setInputRef} />
+              <ChatInput ref={inputRef} />
             </div>
           </div>
         </SidebarContent>

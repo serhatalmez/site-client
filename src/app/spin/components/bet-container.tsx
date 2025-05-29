@@ -21,6 +21,7 @@ import {
   colorToClassName,
   colorToNumber,
   colorToPlayedClassName,
+  getBaitAdditionalColor,
   numberToColor,
 } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
@@ -53,11 +54,14 @@ const BetContainer = ({
   );
 
   const [winningColor, setWinningColor] = useState<string>("");
+  const [additionalWinningColor, setAdditionalWinningColor] =
+    useState<string>("");
 
   useEffect(() => {
     if (!round.result) return;
 
     setWinningColor(numberToColor(round.result).toUpperCase());
+    setAdditionalWinningColor(getBaitAdditionalColor(round.result) || "");
   }, [round]);
 
   const handlePlaceBet = (amount: number, color: ERouletteColors) => {
@@ -199,6 +203,7 @@ const BetContainer = ({
                   color={color}
                   round={round}
                   winningColor={winningColor}
+                  additionalWinningColor={additionalWinningColor}
                 />
               </div>
             </div>
@@ -214,6 +219,7 @@ const BetContainer = ({
               color={color}
               round={round}
               winningColor={winningColor}
+              additionalWinningColor={additionalWinningColor}
               index={index}
             />
           );

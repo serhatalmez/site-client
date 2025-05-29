@@ -1,7 +1,9 @@
 import { api } from "@/config/api";
 
-const joinRain = async () => {
-  return api.post("/rain/join");
+const joinRain = async (captchaToken: string) => {
+  return api.post(
+    `/rain/join?captchaToken=${encodeURIComponent(captchaToken)}`,
+  );
 };
 
 const tipRain = async (amount: number) => {

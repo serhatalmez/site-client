@@ -3,7 +3,7 @@
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
+import React from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import {
@@ -16,9 +16,6 @@ import {
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
 import { useAppStore } from "@/features/app/store";
-import { EModalType } from "@/features/modal/types";
-import type { IUser } from "@/features/user/types";
-import { useModal } from "@/hooks/useModal";
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
 import CsgoldVector from "@/icons/csgold_vector.svg";
@@ -97,23 +94,11 @@ const alternativeGameLinks = [
 
 interface LandingProps {
   useAlternative?: boolean;
-  playerData?: IUser | null;
 }
 
-const Landing = ({
-  useAlternative = false,
-  playerData = null,
-}: LandingProps) => {
+const Landing = ({ useAlternative = false }: LandingProps) => {
   const router = useRouter();
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
-
-  const userProfileModal = useModal(EModalType.OTHER_PROFILE);
-
-  useEffect(() => {
-    if (playerData) {
-      userProfileModal.openModal({ userData: playerData });
-    }
-  }, [playerData]);
 
   return (
     <div className="main-padding mt-[-16px] flex w-full flex-col gap-8">

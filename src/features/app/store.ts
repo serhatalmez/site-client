@@ -41,6 +41,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         serverTime: 0,
         lastServerTimeRequest: 0,
       },
+      region: "",
       getServerTime: (): number => {
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
@@ -73,7 +74,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
     }),
     {
       name: "app-store",
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createJSONStorage(() => localStorage), // Changed to localStorage for consistency
       partialize: (state) => ({
         tabsState: state.tabsState,
         isTwoFactorEnabled: state.isTwoFactorEnabled,
