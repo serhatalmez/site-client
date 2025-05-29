@@ -74,7 +74,7 @@ export default function NotificationContainer() {
   }, []);
 
   return (
-    <div ref={dropdownRef} className="z-[10000] max-lg:hidden">
+    <div ref={dropdownRef} className="relative z-[10000] max-lg:hidden">
       <NotificationButton
         setDropdownOpen={setDropdownOpen}
         setNotifications={setNotifications}
