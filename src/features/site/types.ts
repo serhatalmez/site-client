@@ -95,6 +95,7 @@ interface IServerInfo {
   maintenances: IMaintenance[];
   blockedCountry: string | null;
   houseEdge: Record<GameType, number>;
+  cloudflare_siteKey: string;
 }
 
 export type { IMaintenance, IServerInfo };
