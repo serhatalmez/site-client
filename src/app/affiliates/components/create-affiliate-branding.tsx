@@ -115,7 +115,7 @@ export default function CreateAffiliateBranding({
             <div
               style={{
                 top: "78.8%",
-                left: "30%",
+                left: "10%",
                 position: "absolute",
                 color: "white",
                 fontSize: "1.5rem",
@@ -160,7 +160,7 @@ export default function CreateAffiliateBranding({
               className="absolute text-xl font-bold text-white"
               style={{
                 top: "67.5%",
-                left: "26%",
+                left: "14%",
                 position: "absolute",
                 color: "white",
                 fontSize: "1.5rem",

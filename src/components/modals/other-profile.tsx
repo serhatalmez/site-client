@@ -9,6 +9,7 @@ import Image from "next/image";
 import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -56,7 +57,7 @@ const OtherProfile = () => {
   const [tipOpen, setTipOpen] = useState(false);
   const [isBlocked, setIsBlocked] = useState(false);
 
-  const { me } = useAppStore();
+  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const userId = otherProfileModal.data?.userId;
   const userDataFromModal = otherProfileModal.data?.userData;
@@ -93,13 +94,16 @@ const OtherProfile = () => {
   useEffect(() => {
     if (otherProfileModal.isOpen && otherProfileModal.data?.userData) {
       if (otherProfileModal.data.userData.success) {
-        setTipOpen(true);
+        const isTipOpen = me
+          ? otherProfileModal.data.userData.data.id === me.id
+          : false;
+        setTipOpen(!isTipOpen);
       } else {
         otherProfileModal.closeModal();
         toast.error(otherProfileModal.data.userData.error);
       }
     }
-  }, [otherProfileModal]);
+  }, [otherProfileModal, me]);
 
   useEffect(() => {
     if (userData) {
@@ -118,7 +122,7 @@ const OtherProfile = () => {
 
   return (
     <Modal
-      className="w-[574px]"
+      className="w-[574px] bg-dark-2"
       isOpen={otherProfileModal.isOpen}
       onClose={() => {
         setTipOpen(false);
@@ -129,7 +133,7 @@ const OtherProfile = () => {
       loading={getProfileQuery.isLoading}
     >
       {userData && (
-        <div className="flex size-full flex-col gap-6 p-6">
+        <div className="flex size-full flex-col gap-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex w-full items-center gap-4">
               <div className="flex size-14 items-center justify-center">
@@ -157,7 +161,7 @@ const OtherProfile = () => {
             </div>
             <div className="flex items-center gap-1">
               {me && userData.data.id !== me?.id && (
-                <div className="-ml-16  flex items-center gap-1 pt-9 sm:mr-0 sm:pt-0">
+                <div className="-ml-[180px] flex  items-center gap-1 pt-9 sm:mx-0 sm:pt-0">
                   <Button
                     variant={isBlocked ? "secondary" : "ghost"}
                     className="w-20"
@@ -185,7 +189,7 @@ const OtherProfile = () => {
             <Button
               variant={"ghost"}
               size={"sm-icon"}
-              className="-ml-16 size-12 pb-6 pl-5 sm:ml-0 sm:size-9 sm:pb-0 sm:pl-0"
+              className="-ml-16 size-8 sm:ml-0 sm:w-10 sm:pb-0 sm:pl-0"
               onClick={() => {
                 otherProfileModal.closeModal();
               }}

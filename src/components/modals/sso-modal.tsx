@@ -36,7 +36,7 @@ const SSOModal: React.FC = () => {
 
   return (
     <Modal
-      className="!h-[40rem] border-0 bg-dark-3 p-0"
+      className="h-[640px] w-[800px] border-0 bg-dark-3 p-0 "
       isOpen={isOpen}
       onClose={closeModal}
     >
@@ -99,7 +99,7 @@ const SSOModal: React.FC = () => {
             </span>
           </div>
         </div>
-        <div className="col-span-3 overflow-hidden max-md:order-1 max-md:h-56">
+        <div className="col-span-3 h-56 overflow-hidden rounded-t-md max-md:order-1 md:h-full md:rounded-br-md md:rounded-tl-none">
           <Image
             src="/assets/auth.png"
             alt="auth-banner"
