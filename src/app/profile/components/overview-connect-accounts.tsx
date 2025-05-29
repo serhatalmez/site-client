@@ -3,17 +3,12 @@
 import { twMerge } from "tailwind-merge";
 
 import { Button } from "@/components/ui/button";
-import type { IUser } from "@/features/user/types";
+import type { OverviewItemProps } from "@/features/profile/types";
 import DiscordIcon from "@/icons/discord.svg";
 import SteamIcon from "@/icons/steam.svg";
 import TwitterIcon from "@/icons/twitter.svg";
-interface OverviewConnectAccountsProps {
-  me: IUser;
-}
 
-const OverviewConnectAccounts: React.FC<OverviewConnectAccountsProps> = ({
-  me,
-}) => {
+const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
   const accounts = [
     {
       type: "Discord",

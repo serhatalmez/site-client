@@ -3,6 +3,8 @@ import type { FunctionComponent, SVGProps } from "react";
 import type { EKYCLevel, EKYCStatus } from "@/features/profile/constants";
 import type { ISkin } from "@/features/skin/types";
 
+import type { IUser } from "../user/types";
+
 interface IGameTransaction {
   gameId: number;
   gameType: string;
@@ -78,6 +80,19 @@ interface SetSettingsResponseInterface {
   language: string;
 }
 
+interface OverviewItemProps {
+  me: IUser;
+}
+
+interface ProfileButtonItemProps {
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  content: React.ReactNode;
+  isActive: boolean;
+  className?: string;
+  contentClassName?: string;
+}
 export type {
   CashierTransactionsTabInterface,
   ICashierTransaction,
@@ -87,6 +102,8 @@ export type {
   IKYCStatusResponse,
   IStatisticsResponse,
   ITransactionTableProps,
+  OverviewItemProps,
+  ProfileButtonItemProps,
   ProfileStatsConfigInterface,
   SetSettingsPayloadInterface,
   SetSettingsResponseInterface,

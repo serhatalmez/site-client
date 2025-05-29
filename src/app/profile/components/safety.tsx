@@ -6,15 +6,12 @@ import { FaLock } from "react-icons/fa";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
-import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import { PROFILE_WITHDRAW_LOCK_TIMES } from "@/features/profile/constants";
 import Time from "@/icons/clock.svg";
 
 import ProfileButtonItem from "./profile-button-item";
 const Safety: React.FC = () => {
-  const { isMobile } = useDeviceSize();
-
   const { selfBan } = useAppStore(
     useShallow((state) => ({
       selfBan: state.selfBan,

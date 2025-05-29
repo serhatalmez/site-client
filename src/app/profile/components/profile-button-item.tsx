@@ -1,14 +1,5 @@
+import type { ProfileButtonItemProps } from "@/features/profile/types";
 import { cn } from "@/lib/utils";
-
-interface ProfileButtonItemProps {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  content: React.ReactNode;
-  isActive: boolean;
-  className?: string;
-  contentClassName?: string;
-}
 
 const ProfileButtonItem: React.FC<ProfileButtonItemProps> = ({
   title,

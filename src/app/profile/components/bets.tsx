@@ -52,6 +52,7 @@ const Bets: React.FC = () => {
   const { openModal: openCaseInspectorModal } = useModal(
     EModalType.CASE_INSPECTOR,
   );
+
   const { data, isFetching: loading } = useQuery({
     queryKey: [PROFILE_QUERY_KEYS.GET_BETS, page, pageSize, sortFields, type],
     queryFn: () =>

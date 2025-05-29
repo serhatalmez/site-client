@@ -114,22 +114,23 @@ const Verification: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-6 rounded-lg bg-dark-2 p-6">
-      <div className="flex w-full justify-between">
+      <div className="flex w-full items-center justify-between">
         <span className="text-sm font-semibold text-light-3">Verification</span>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-light-4">Status:</span>
+          <span className="text-[10px] font-semibold text-light-4 lg:text-xs">
+            Status:
+          </span>
           <div
             className={cn(
-              "flex items-center justify-center gap-1 rounded-lg py-2 px-3",
+              "flex items-center justify-center gap-1 rounded-lg px-2 py-1 lg:py-2 lg:px-3",
               isVerified ? "bg-green-4" : "bg-yellow-4",
             )}
           >
             {isVerified ? (
               <>
-                <Safety className="size-3 text-yellow-3" />
-                <span className="text-sm font-semibold text-yellow-3">
-                  {formatLevel(level)}
-                  Verified
+                <Safety className="size-3 text-green-1" />
+                <span className="text-sm font-semibold text-green-1">
+                  {formatLevel(level)} Verified
                 </span>
               </>
             ) : (
