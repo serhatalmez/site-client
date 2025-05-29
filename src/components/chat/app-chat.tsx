@@ -10,6 +10,7 @@ import { getChatMessages } from "@/features/chat/domain";
 import { EChatRoom, type IChatMessage } from "@/features/chat/types";
 import { useSocket } from "@/hooks/useSocket";
 import { cn } from "@/lib/utils";
+import { isBrowser } from "@/utils/is-browser";
 
 import { ChatMessage } from "../app-chat-message";
 import { ChatOverlay } from "./app-chat-overlay";
@@ -105,7 +106,7 @@ export function AppChat() {
   }, []);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (isBrowser()) {
       const savedState = sessionStorage.getItem("chatOpen");
       if (savedState !== null) {
         setOpen(savedState === "true");
@@ -115,7 +116,7 @@ export function AppChat() {
     }
 
     return () => {
-      if (typeof window !== "undefined") {
+      if (isBrowser()) {
         window.toggleAppChatState = null;
       }
     };

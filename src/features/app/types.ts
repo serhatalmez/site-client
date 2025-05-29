@@ -44,6 +44,7 @@ interface AppStore {
   setOnlines: (onlines: AppStore["onlines"]) => void;
   setServerInfo: (serverInfo: IServerInfo) => void;
   setAskedForUsernameChange: (asked: boolean) => void;
+  resetUsernameChangeFlag: () => void;
 }
 
 export type { AppStore, INewBalance, INewXp, ServerTime };

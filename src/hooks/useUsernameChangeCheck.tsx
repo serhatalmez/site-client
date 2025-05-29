@@ -1,17 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import { isBrowser } from "@/utils/is-browser";
 
 import { useModal } from "./useModal";
 
-/**
- * Hook to automatically show username change modal if user hasn't changed username yet
- * and hasn't been asked before
- */
 export function useUsernameChangeCheck() {
   const { me, askedForUsernameChange, setAskedForUsernameChange } = useAppStore(
     useShallow((state) => ({
@@ -22,23 +19,26 @@ export function useUsernameChangeCheck() {
   );
 
   const { openModal } = useModal(EModalType.CHANGE_USERNAME);
+  const hasRunCheck = useRef(false);
 
   useEffect(() => {
-    if (me && me.lastUsernameChange === null && !askedForUsernameChange) {
-      const localStorageAsked =
-        typeof window !== "undefined"
+    if (me && !hasRunCheck.current) {
+      hasRunCheck.current = true;
+
+      if (me.lastUsernameChange === null && !askedForUsernameChange) {
+        const localStorageAsked = isBrowser()
           ? localStorage.getItem("askedForUsernameChange") === "true"
           : false;
 
-      if (!localStorageAsked) {
-        const timer = setTimeout(() => {
-          openModal();
-          setAskedForUsernameChange(true);
-        }, 500);
+        if (!localStorageAsked) {
+          const timer = setTimeout(() => {
+            openModal();
+          }, 500);
 
-        return () => clearTimeout(timer);
-      } else {
-        setAskedForUsernameChange(true);
+          return () => clearTimeout(timer);
+        } else {
+          setAskedForUsernameChange(true);
+        }
       }
     }
   }, [me, askedForUsernameChange, openModal, setAskedForUsernameChange]);

@@ -198,7 +198,7 @@ export function AppSidebar() {
   }
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (isBrowser()) {
       const savedState = sessionStorage.getItem("navbarOpen");
       if (savedState !== null) {
         setOpen(savedState === "true");
@@ -208,7 +208,7 @@ export function AppSidebar() {
     }
 
     return () => {
-      if (typeof window !== "undefined") {
+      if (isBrowser()) {
         window.toggleAppNavbarState = null;
       }
     };

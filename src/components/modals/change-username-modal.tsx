@@ -13,8 +13,6 @@ import { changeUsername } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
-import { Label } from "../ui/label";
-
 export default function ChangeUsernameModal() {
   const { isOpen, closeModal } = useModal(EModalType.CHANGE_USERNAME);
   const { me, askedForUsernameChange, setAskedForUsernameChange } = useAppStore(
@@ -34,113 +32,56 @@ export default function ChangeUsernameModal() {
 
   const [usernameInput, setUsernameInput] = useState("");
   const [canChangeUsername, setCanChangeUsername] = useState(true);
-  const [flash, setFlash] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(
-    "You can only change your username once every 14 days.",
-  );
-
-  const isMandatoryChange =
-    me?.lastUsernameChange === null && !askedForUsernameChange;
 
   if (!me) return null;
 
-  function triggerErrorFlash(message: string) {
-    setFlash(false);
-    setErrorMessage("You can only change your username once every 14 days.");
-    requestAnimationFrame(() => {
-      setErrorMessage(message);
-      setFlash(true);
-    });
-  }
-
   async function handleUsernameChange() {
     if (canChangeUsername && me) {
-      if (usernameInput === me.username) {
-        triggerErrorFlash(
-          "New username must be different from current username.",
-        );
-        return;
+      const response = await changeUsernameMutation.mutateAsync(usernameInput);
+      if (response.success) {
+        setAskedForUsernameChange(true);
+        closeModal();
       }
-
-      try {
-        const response =
-          await changeUsernameMutation.mutateAsync(usernameInput);
-        if (response.success) {
-          setAskedForUsernameChange(true);
-          closeModal();
-        } else {
-          triggerErrorFlash(response.data || "Failed to change username");
-        }
-      } catch (error) {
-        triggerErrorFlash("An error occurred while changing username");
-      }
-      setAskedForUsernameChange(true);
-      closeModal();
-    } else {
-      triggerErrorFlash(
-        "You can only change your username once every 14 days.",
-      );
     }
   }
 
   return (
     <Modal
-      className="!max-h-80 !w-[25rem] overflow-hidden"
+      className="!max-h-80 !w-[30rem] overflow-hidden"
       isOpen={isOpen}
-      onClose={isMandatoryChange ? () => {} : closeModal}
-      title={isMandatoryChange ? "Choose Your Username" : "Change Username"}
-      disableXButton={isMandatoryChange}
+      onClose={closeModal}
+      title={"Change Username"}
     >
-      <div className="flex flex-row gap-3">
-        <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-0 shadow-dark-2-box">
+      <div className="mb-6 flex flex-col gap-1.5">
+        <p className={"text-xs text-foreground"}>
+          Your account is eligible for a username change. Please enter your new
+          username. You will be able to change your username after 14 days.
+        </p>
+      </div>
+      <div className="flex flex-col gap-2">
+        <span className="text-sm text-foreground">Username</span>
+
+        <div className="flex flex-col gap-3">
           <Input
             value={usernameInput}
             onChange={(e) => setUsernameInput(e.target.value)}
-            variant="transparent"
+            variant="secondary"
             placeholder={me ? me.username : ""}
             type="string"
             disabled={!canChangeUsername}
           />
+
+          <Button
+            className={cn(
+              "w-full",
+              !canChangeUsername && "cursor-not-allowed opacity-50",
+            )}
+            onClick={handleUsernameChange}
+          >
+            Change
+          </Button>
         </div>
-
-        <Button
-          className={cn(
-            "w-24",
-            !canChangeUsername && "cursor-not-allowed opacity-50",
-          )}
-          onClick={handleUsernameChange}
-        >
-          Change
-        </Button>
       </div>
-      <div className="mt-6 flex flex-col gap-1.5">
-        <Label>Note</Label>
-        <p className={cn("text-xs text-foreground", flash && "flash-text")}>
-          {isMandatoryChange
-            ? "Please choose a username. You can change it again later (once every 14 days)."
-            : errorMessage}
-        </p>
-      </div>
-      <style jsx>{`
-        @keyframes doubleFlash {
-          0% {
-            color: #ef4444; /* red-500 */
-          }
-          25% {
-            color: inherit;
-          }
-          50% {
-            color: #ef4444;
-          }
-          100% {
-            color: inherit;
-          }
-        }
-
-        .flash-text {
-          animation: doubleFlash 0.6s ease;
-        }
-      `}</style>{" "}
     </Modal>
   );
 }

@@ -8,6 +8,7 @@ import {
   selfBan,
   verifyTwoFactor as verify2FA,
 } from "@/features/user/domain";
+import { isBrowser } from "@/utils/is-browser";
 
 import type { AppStore } from "./types";
 
@@ -73,14 +74,20 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       },
       setAskedForUsernameChange: (asked: boolean) => {
         set({ askedForUsernameChange: asked });
-        if (typeof window !== "undefined") {
+        if (isBrowser()) {
           localStorage.setItem("askedForUsernameChange", asked.toString());
+        }
+      },
+      resetUsernameChangeFlag: () => {
+        set({ askedForUsernameChange: false });
+        if (isBrowser()) {
+          localStorage.removeItem("askedForUsernameChange");
         }
       },
     }),
     {
       name: "app-store",
-      storage: createJSONStorage(() => sessionStorage),
+      storage: createJSONStorage(() => localStorage), // Changed to localStorage for consistency
       partialize: (state) => ({
         tabsState: state.tabsState,
         isTwoFactorEnabled: state.isTwoFactorEnabled,
