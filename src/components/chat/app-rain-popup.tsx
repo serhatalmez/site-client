@@ -88,11 +88,7 @@ const RainPopup = () => {
   useEffect(() => {
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
-      // Use server time sync if available, fallback to client time
-      const currentTime = getServerTime
-        ? getServerTime()
-        : new Date().getTime();
-      const difference = endDate.getTime() - currentTime;
+      const difference = endDate.getTime() - new Date().getTime();
 
       if (difference > 0) {
         const hours = Math.floor(difference / 1000 / 60 / 60);
@@ -136,7 +132,7 @@ const RainPopup = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [rain, getServerTime]);
+  }, [rain]);
 
   return (
     <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">

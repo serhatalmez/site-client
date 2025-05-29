@@ -11,12 +11,13 @@ import { ERouletteColors } from "@/app/spin/constants/types";
 import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { Button } from "@/components/ui/button";
 import { useAppStore } from "@/features/app/store";
+import { GameType } from "@/features/site/types";
 import { placeBet as placeRouletteBet } from "@/features/spin/domains";
 import { ERouletteStates } from "@/features/spin/types";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
-import { trackButtonClick } from "@/utils/google";
+import { trackBet, trackButtonClick } from "@/utils/google";
 import {
   colorToClassName,
   colorToNumber,
@@ -43,11 +44,23 @@ const BetContainer = ({
   localBetAmount: number;
   round: IRouletteRound;
 }) => {
+  const { me, houseEdge } = useAppStore(
+    useShallow((state) => ({ me: state.me, houseEdge: state.houseEdge })),
+  );
+
   const { mutate: placeBet } = useMutation({
     mutationFn: placeRouletteBet,
+    onSuccess: (res) => {
+      if (res.success) {
+        trackBet(
+          res.data.transactionId,
+          houseEdge.ROULETTE,
+          GameType.ROULETTE,
+          res.data.totalCost,
+        );
+      }
+    },
   });
-
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
   const [colorsThatPlayed, setColorsThatPlayed] = useState<IColorsThatPlayed[]>(
     [],
