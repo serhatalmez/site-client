@@ -78,6 +78,7 @@ const Header = () => {
           lastServerTimeRequest: Date.now(),
         },
         serverInfo: response.data,
+        region: response.data.region,
         onlines: {
           chat: response.data.onlines.chat,
         },
