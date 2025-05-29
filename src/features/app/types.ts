@@ -35,6 +35,7 @@ interface AppStore {
   houseEdge: Record<GameType, number>;
   getServerTime: () => number;
   isTwoFactorEnabled: boolean;
+  askedForUsernameChange: boolean;
   enableTwoFactor: () => Promise<IEnableTwoFactor | null>;
   verifyTwoFactor: (code: string) => Promise<boolean>;
   useAffiliate: (code: string) => Promise<APIResponse<boolean>>;
@@ -42,6 +43,7 @@ interface AppStore {
   serverInfo: IServerInfo | null;
   setOnlines: (onlines: AppStore["onlines"]) => void;
   setServerInfo: (serverInfo: IServerInfo) => void;
+  setAskedForUsernameChange: (asked: boolean) => void;
 }
 
 export type { AppStore, INewBalance, INewXp, ServerTime };

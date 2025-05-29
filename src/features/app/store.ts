@@ -41,6 +41,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
         serverTime: 0,
         lastServerTimeRequest: 0,
       },
+      askedForUsernameChange: false,
       getServerTime: (): number => {
         return (get().serverTime.serverTime +
           (Date.now() - get().serverTime.lastServerTimeRequest)) as number;
@@ -70,6 +71,12 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       setServerInfo(serverInfo) {
         set({ serverInfo });
       },
+      setAskedForUsernameChange: (asked: boolean) => {
+        set({ askedForUsernameChange: asked });
+        if (typeof window !== "undefined") {
+          localStorage.setItem("askedForUsernameChange", asked.toString());
+        }
+      },
     }),
     {
       name: "app-store",
@@ -77,6 +84,7 @@ const useAppStore = create<AppStore, [["zustand/persist", unknown]]>(
       partialize: (state) => ({
         tabsState: state.tabsState,
         isTwoFactorEnabled: state.isTwoFactorEnabled,
+        askedForUsernameChange: state.askedForUsernameChange,
       }),
     },
   ),

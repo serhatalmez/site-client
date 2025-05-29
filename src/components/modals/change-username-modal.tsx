@@ -1,5 +1,6 @@
 "use client";
 
+import { useMutation } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
+import { changeUsername } from "@/features/profile/domain";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
@@ -15,7 +17,20 @@ import { Label } from "../ui/label";
 
 export default function ChangeUsernameModal() {
   const { isOpen, closeModal } = useModal(EModalType.CHANGE_USERNAME);
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { me, askedForUsernameChange, setAskedForUsernameChange } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      askedForUsernameChange: state.askedForUsernameChange,
+      setAskedForUsernameChange: state.setAskedForUsernameChange,
+    })),
+  );
+  const changeUsernameMutation = useMutation({
+    mutationFn: changeUsername,
+    onSuccess: (res) => {
+      if (!me || !res.data) return;
+      useAppStore.setState({ me: { ...me, username: res.data } });
+    },
+  });
 
   const [usernameInput, setUsernameInput] = useState("");
   const [canChangeUsername, setCanChangeUsername] = useState(true);
@@ -23,6 +38,9 @@ export default function ChangeUsernameModal() {
   const [errorMessage, setErrorMessage] = useState(
     "You can only change your username once every 14 days.",
   );
+
+  const isMandatoryChange =
+    me?.lastUsernameChange === null && !askedForUsernameChange;
 
   if (!me) return null;
 
@@ -35,7 +53,7 @@ export default function ChangeUsernameModal() {
     });
   }
 
-  function handleUsernameChange() {
+  async function handleUsernameChange() {
     if (canChangeUsername && me) {
       if (usernameInput === me.username) {
         triggerErrorFlash(
@@ -44,7 +62,20 @@ export default function ChangeUsernameModal() {
         return;
       }
 
-      // logic here
+      try {
+        const response =
+          await changeUsernameMutation.mutateAsync(usernameInput);
+        if (response.success) {
+          setAskedForUsernameChange(true);
+          closeModal();
+        } else {
+          triggerErrorFlash(response.data || "Failed to change username");
+        }
+      } catch (error) {
+        triggerErrorFlash("An error occurred while changing username");
+      }
+      setAskedForUsernameChange(true);
+      closeModal();
     } else {
       triggerErrorFlash(
         "You can only change your username once every 14 days.",
@@ -56,9 +87,9 @@ export default function ChangeUsernameModal() {
     <Modal
       className="!max-h-80 !w-[25rem] overflow-hidden"
       isOpen={isOpen}
-      onClose={closeModal}
-      title="Change Username"
-      disableXButton
+      onClose={isMandatoryChange ? () => {} : closeModal}
+      title={isMandatoryChange ? "Choose Your Username" : "Change Username"}
+      disableXButton={isMandatoryChange}
     >
       <div className="flex flex-row gap-3">
         <div className="flex !max-h-10 flex-1 items-center rounded bg-dark-2 p-0 shadow-dark-2-box">
@@ -85,7 +116,9 @@ export default function ChangeUsernameModal() {
       <div className="mt-6 flex flex-col gap-1.5">
         <Label>Note</Label>
         <p className={cn("text-xs text-foreground", flash && "flash-text")}>
-          {errorMessage}
+          {isMandatoryChange
+            ? "Please choose a username. You can change it again later (once every 14 days)."
+            : errorMessage}
         </p>
       </div>
       <style jsx>{`

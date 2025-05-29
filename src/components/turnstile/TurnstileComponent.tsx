@@ -1,8 +1,6 @@
 import { Turnstile } from "@marsidev/react-turnstile";
 import React from "react";
 
-import { useAppStore } from "@/features/app/store";
-
 interface TurnstileComponentProps {
   onSuccess: (token: string) => void;
   onError?: (error: string) => void;
@@ -20,16 +18,16 @@ export const TurnstileComponent: React.FC<TurnstileComponentProps> = ({
   theme = "dark",
   size = "normal",
 }) => {
-  const { serverInfo } = useAppStore();
+  const siteKey = process.env.NEXT_PUBLIC_CLOUDFLARE_SITE_KEY;
 
-  if (!serverInfo?.cloudflare_siteKey) {
+  if (!siteKey) {
     return;
   }
 
   return (
     <div className={className}>
       <Turnstile
-        siteKey={serverInfo.cloudflare_siteKey}
+        siteKey={siteKey}
         onSuccess={onSuccess}
         onLoad={onLoad}
         options={{
