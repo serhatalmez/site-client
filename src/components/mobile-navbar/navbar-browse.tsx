@@ -200,6 +200,7 @@ const NavbarBrowse = () => {
 
               <RewardsDropDown
                 dropDownOpen={rewardsDropdownOpen}
+                closeDropDown={() => setRewardsDropdownOpen(false)}
                 className="absolute top-14"
               />
             </div>

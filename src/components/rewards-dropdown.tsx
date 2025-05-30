@@ -38,24 +38,18 @@ const RewardsDropDown = ({
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
   const fetchRewards = async () => {
-    // console.log("Fetching rewards info...");
     const response = await fetchInfoUser();
     setRewardsInfo(response.data);
   };
 
   useEffect(() => {
-    try {
-      if (dropDownOpen) {
-        fetchRewards();
-      }
-    } catch (error) {
-      // console.error("Failed to fetch rewards info:", error);
+    if (dropDownOpen) {
+      fetchRewards();
     }
   }, [dropDownOpen]);
 
   const formatTimeRemaining = (timerValue: string): string => {
     const timestamp = new Date(timerValue).getTime();
-
     const now = Date.now();
     const timeRemaining = timestamp - now;
 
@@ -79,20 +73,82 @@ const RewardsDropDown = ({
     }
   };
 
+  const depositCasesWithKeys =
+    rewardsInfo?.depositCases?.filter(
+      (depositCase) => (depositCase.keysAmount ?? 0) > 0,
+    ) || [];
+
+  const rakeCases = CASE_TYPES.filter((type) => rewardsInfo?.rakeCases[type]);
+
   return (
     <div
       className={cn(
         "fixed z-[9999] md:w-[300px] w-full mt-2 overflow-hidden transition-all duration-300 flex-col border-light-5 rounded bg-dark-2 text-white shadow-lg",
         className,
         onMouseLeave ? onMouseLeave : undefined,
-        dropDownOpen ? "h-[150px] border " : "h-0",
+        dropDownOpen ? `border` : "h-0",
       )}
     >
-      <div className="hide-scrollbar flex w-full flex-col">
-        {CASE_TYPES.map((type, index) => {
+      <div className="hide-scrollbar flex w-full flex-col ">
+        {depositCasesWithKeys.map((case_, _index) => {
+          return (
+            <div
+              key={`deposit-${case_.id}`}
+              className={`flex w-full items-center justify-between border-b border-light-5 bg-dark-2 p-2 pb-2.5`}
+            >
+              <div className="flex items-center gap-2">
+                <Image
+                  src={case_.imageUrl || "/placeholder-image.png"}
+                  alt={case_.name}
+                  width={36}
+                  height={26}
+                  className=" scale-[1.55]"
+                />
+                <span className="text-sm font-semibold text-light-3">
+                  {case_.name}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Button
+                  onClick={() => {
+                    if (!rewardsInfo) return;
+                    closeDropDown?.();
+                    inspectRewardCaseModal.openModal({
+                      response: {
+                        success: true,
+                        data: {
+                          skins: case_.skins || case_.items || [],
+                          caseInfo: {
+                            id: case_.id,
+                            name: case_.name,
+                            imageUrl: case_.imageUrl,
+                            price: 0.2,
+                          },
+                        },
+                      },
+                      inspecting: false,
+                      keys: case_.keysAmount || 0,
+                      isDepositCase: true,
+                      depositCaseName: case_.name,
+                      depositCaseImage: case_.imageUrl,
+                    });
+                  }}
+                  variant={"green"}
+                  size={"sm"}
+                  disabled={!case_.keysAmount || case_.keysAmount === 0}
+                >
+                  Claim
+                </Button>
+              </div>
+            </div>
+          );
+        })}
+
+        {rakeCases.map((type, index) => {
           if (!rewardsInfo?.rakeCases[type]) return null;
 
-          const isLast = index === CASE_TYPES.length - 1;
+          const isLast = index === rakeCases.length - 1;
           const caseInfo = rewardsInfo.rakeCases[type];
           const isClaimable =
             caseInfo.timer && new Date(caseInfo.timer).getTime() <= Date.now();
@@ -101,7 +157,7 @@ const RewardsDropDown = ({
 
           return (
             <div
-              key={type}
+              key={`rake-${type}`}
               className={`flex w-full items-center justify-between bg-dark-2 p-2 pb-2.5 ${!isLast ? "border-b border-light-5" : ""}`}
             >
               <div className="flex items-center gap-2">
@@ -120,7 +176,7 @@ const RewardsDropDown = ({
               <Button
                 onClick={() => {
                   if (!rewardsInfo) return;
-
+                  closeDropDown?.();
                   const poolInfo = rewardsInfo.rakeCases[type];
                   if (!poolInfo || !poolInfo.rakeCase) return;
 
@@ -138,7 +194,6 @@ const RewardsDropDown = ({
                   });
 
                   fetchRewards();
-                  closeDropDown?.();
                 }}
                 variant={"green"}
                 size={"sm"}

@@ -165,9 +165,12 @@ interface Info {
   imageUrl?: string;
   keysAmount?: number;
   timer?: Date | number | string;
+  items?: CaseSkinInterface[];
+  skins?: CaseSkinInterface[];
 }
 
 interface RewardsInfoResponse {
+  depositCases: Info[];
   rankCases: Info[];
   rakeCases: {
     daily?: PrizePoolInfo;
