@@ -423,7 +423,7 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            toggled={currentMethod?.key === "GIFT_CARD"}
+            toggled={currentMethod?.key === "GIFTCARD"}
             onBack={() => {
               setCurrentMethodId("");
             }}
