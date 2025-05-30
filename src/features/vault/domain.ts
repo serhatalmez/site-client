@@ -23,10 +23,17 @@ const withdrawVault = async (amount: string): Promise<Vault> => {
   ).data.data;
 };
 
-const lockVault = async (lockUntil: string): Promise<Vault> => {
+const lockVault = async ({
+  days,
+  hours,
+}: {
+  days: number;
+  hours: number;
+}): Promise<Vault> => {
   return (
     await api.post<APIResponse<Vault>>("user/vault/lock", {
-      lockUntil,
+      days,
+      hours,
     })
   ).data.data;
 };
