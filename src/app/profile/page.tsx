@@ -43,11 +43,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ProfilePage({
-  searchParams,
-}: {
-  searchParams: { tip?: string };
-}) {
+export default function ProfilePage() {
   const ProfileTabs = [
     { name: "Overview" },
     { name: "Transactions" },
@@ -63,8 +59,6 @@ export default async function ProfilePage({
     <Safety key="safety" />,
     <Verification key="verification" />,
   ];
-
-  const tip = await searchParams.tip;
 
   return (
     <div className="relative flex size-full items-center justify-center">

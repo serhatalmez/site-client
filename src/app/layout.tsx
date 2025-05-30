@@ -17,7 +17,6 @@ import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import { UsernameChangeChecker } from "@/components/username-change-checker";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 
 const euclid = localFont({
@@ -123,7 +122,6 @@ export default function RootLayout({
               <AppSidebar />
               <CrispWithNoSSR />
               <ModalsWrapper />
-              <UsernameChangeChecker />
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
                 <Suspense
                   fallback={

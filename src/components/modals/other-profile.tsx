@@ -59,18 +59,18 @@ const OtherProfile = () => {
 
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
 
-  const userId = otherProfileModal.data?.userId;
-  const userDataFromModal = otherProfileModal.data?.userData;
-
   const getProfileQuery = useQuery({
-    queryKey: ["GET_PROFILE", userId],
-    queryFn: () => fetchUserByUserId(userId),
-    enabled: !!userId && !userDataFromModal?.success,
+    queryKey: ["GET_PROFILE", otherProfileModal.data?.userId],
+    queryFn: () => fetchUserByUserId(otherProfileModal.data?.userId),
+    enabled: !!otherProfileModal.data?.userId,
   });
 
-  const userData = userDataFromModal?.success
-    ? userDataFromModal
-    : getProfileQuery.data;
+  // useEffect(() => {
+  //   if (otherProfileModal.data?.userId) {
+  //     console.log("Fetching user data...");
+  //   }
+  // },[otherProfileModal.data?.userId]
+  // )
 
   const blockUserMutation = useMutation({
     mutationFn: toggleBlock,
@@ -92,31 +92,17 @@ const OtherProfile = () => {
   });
 
   useEffect(() => {
-    if (otherProfileModal.isOpen && otherProfileModal.data?.userData) {
-      if (otherProfileModal.data.userData.success) {
-        const isTipOpen = me
-          ? otherProfileModal.data.userData.data.id === me.id
-          : false;
-        setTipOpen(!isTipOpen);
-      } else {
-        otherProfileModal.closeModal();
-        toast.error(otherProfileModal.data.userData.error);
-      }
+    if (getProfileQuery.data) {
+      setIsBlocked(getProfileQuery.data.isBlocked);
     }
-  }, [otherProfileModal, me]);
-
-  useEffect(() => {
-    if (userData) {
-      setIsBlocked(userData.isBlocked);
-    }
-  }, [userData]);
+  }, [getProfileQuery.data]);
 
   const handleTip = () => {
     if (!me) return;
     setTipOpen(!tipOpen);
   };
 
-  if (!userData) {
+  if (!getProfileQuery.data) {
     return null;
   }
 
@@ -132,13 +118,13 @@ const OtherProfile = () => {
       showHeader={false}
       loading={getProfileQuery.isLoading}
     >
-      {userData && (
+      {getProfileQuery.data && (
         <div className="flex size-full flex-col gap-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex w-full items-center gap-4">
               <div className="flex size-14 items-center justify-center">
                 <Image
-                  src={userData.data.avatar || ""}
+                  src={getProfileQuery.data.data.avatar || ""}
                   alt="avatar"
                   width={56}
                   height={56}
@@ -147,27 +133,27 @@ const OtherProfile = () => {
               </div>
               <div className="flex flex-col justify-between gap-3">
                 <div className="text-lg font-semibold text-white">
-                  {userData.data.username}
+                  {getProfileQuery.data.data.username}
                 </div>
                 <div className="flex w-full items-center">
                   <LevelArea
-                    level={userData.data.currentLevel?.Level || 0}
-                    rank={userData.data.currentLevel?.Tier}
-                    role={userData.data.role}
+                    level={getProfileQuery.data.data.currentLevel?.Level || 0}
+                    rank={getProfileQuery.data.data.currentLevel?.Tier}
+                    role={getProfileQuery.data.data.role}
                     useRank
                   />
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-1">
-              {me && userData.data.id !== me?.id && (
+              {me && getProfileQuery.data.data.id !== me?.id && (
                 <div className="-ml-[180px] flex  items-center gap-1 pt-9 sm:mx-0 sm:pt-0">
                   <Button
                     variant={isBlocked ? "secondary" : "ghost"}
                     className="w-20"
                     disabled={!me || blockUserMutation.isPending}
                     onClick={() => {
-                      blockUserMutation.mutate(userData.data.id);
+                      blockUserMutation.mutate(getProfileQuery.data.data.id);
                     }}
                     size={"sm"}
                   >
@@ -242,7 +228,7 @@ const OtherProfile = () => {
                     onClick={() => {
                       tipUserMutation.mutate({
                         amount: tipAmount,
-                        userId: userData.data.id,
+                        userId: getProfileQuery.data.data.id,
                       });
                     }}
                     disabled={!tipCheckboxChecked || tipUserMutation.isPending}
@@ -258,7 +244,10 @@ const OtherProfile = () => {
               <div className="flex flex-col gap-2">
                 <div className="text-xs font-medium text-light-4">Joined</div>
                 <div className="text-sm font-semibold text-light-3">
-                  {format(new Date(userData.data.createdAt), "do MMMM yyyy")}
+                  {format(
+                    new Date(getProfileQuery.data.data.createdAt),
+                    "do MMMM yyyy",
+                  )}
                 </div>
               </div>
               <div className="flex flex-col items-end gap-2">
@@ -267,7 +256,7 @@ const OtherProfile = () => {
                 </div>
                 {}
                 <div className="flex items-center gap-1.5">
-                  {userData.data.isPrivate ? (
+                  {getProfileQuery.data.data.isPrivate ? (
                     <>
                       <Hidden className="size-5 text-light-2" />
                       <div className="text-lg font-semibold text-light-2">
@@ -278,7 +267,7 @@ const OtherProfile = () => {
                     <>
                       <Coin className="size-3.5" />
                       <div className="font-bold  text-light-1">
-                        {commafy(userData.data.totalWager)}
+                        {commafy(getProfileQuery.data.data.totalWager)}
                       </div>
                     </>
                   )}
@@ -288,18 +277,18 @@ const OtherProfile = () => {
             <div className="flex w-full gap-2">
               <OtherProfileStat
                 title="Total Plays"
-                isHidden={userData.data.isPrivate}
-                value={userData.data.stats.totalCount}
+                isHidden={getProfileQuery.data.data.isPrivate}
+                value={getProfileQuery.data.data.stats.totalCount}
               />
               <OtherProfileStat
                 title="Wins"
-                isHidden={userData.data.isPrivate}
-                value={userData.data.stats.wonCount}
+                isHidden={getProfileQuery.data.data.isPrivate}
+                value={getProfileQuery.data.data.stats.wonCount}
               />
               <OtherProfileStat
                 title="Losses"
-                isHidden={userData.data.isPrivate}
-                value={userData.data.stats.lossCount}
+                isHidden={getProfileQuery.data.data.isPrivate}
+                value={getProfileQuery.data.data.stats.lossCount}
               />
             </div>
           </div>
