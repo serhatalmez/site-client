@@ -173,11 +173,12 @@ const ItemCard = ({ item }: ItemCardProps) => {
             </div>
 
             <div className="relative top-[-24px] z-[100] aspect-[106/97] h-[100px] w-3/4 max-w-[107px] md:top-[-36px]">
+              <link rel="preload" as="image" href={itemData.imageUrl} />
+
               <img
                 src={itemData.imageUrl}
                 alt="item"
                 className="size-full object-contain drop-shadow-lg"
-                draggable={false}
               />
             </div>
           </div>

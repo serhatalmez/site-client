@@ -156,7 +156,7 @@ export function CreateBattleForm() {
           />
           <CreateBattleFormItem
             title="Cursed Mode"
-            description="The player/team that get the least coins dropped will win the battle."
+            description="Whoever has the least coins dropped will win the battle."
             state={isCrazy}
             hoverBg="bg-[#232034]"
             hoverBorder="border-[#473C68]"
@@ -172,7 +172,7 @@ export function CreateBattleForm() {
           />
           <CreateBattleFormItem
             title="Terminal Mode"
-            description="Only the last the round matters. Who wins the last round wins the entire battle."
+            description="Whoever wins the last round wins the entire battle."
             state={selectedMode === EBattleMode.TERMINAL}
             hoverBg="bg-[#292418]"
             hoverBorder="border-[#614A11]"

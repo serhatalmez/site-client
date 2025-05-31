@@ -69,7 +69,8 @@ const CreationCase = ({
         }
       }}
       className={cn(
-        "z-5 relative flex h-[250px] pb-3 w-full flex-col items-center cursor-pointer border border-[#202430] justify-between gap-2 rounded",
+        `z-5 relative flex w-full sm:w-full h-[219px] md:w-full gap-2 flex-col 
+        items-center cursor-pointer border border-[#202430] justify-center rounded`,
         draggable && "cursor-move",
       )}
       style={{
@@ -94,26 +95,33 @@ const CreationCase = ({
           <InfoFilled className="size-5 text-light-5" />
         </div>
 
-        <div className="relative flex size-full items-center justify-center">
+        <div
+          onContextMenu={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+          className="relative flex size-full items-center justify-center pt-4"
+        >
           <Image
             className="z-1 absolute"
             src={content.imageUrl}
             alt={content.name}
-            width={200}
-            height={100}
+            width={302}
+            height={170}
             draggable={false}
             unoptimized
+            loading="eager"
           />
         </div>
         <div
           className={twMerge(
-            "flex flex-col w-full items-center justify-center text-sm px-3",
+            "flex flex-col w-full items-center justify-center text-sm px-3 mt-4",
           )}
         >
           <span className="text-balance text-center text-sm font-bold text-white">
             {content.name}
           </span>
-          <span className="flex h-10 items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
+          <span className="flex h-[34px] items-center justify-center gap-2 text-sm font-semibold leading-none text-white">
             <Coin className="size-4" />
             {commafy(content.price)}
           </span>
@@ -121,11 +129,11 @@ const CreationCase = ({
       </div>
 
       {haveAmount && (
-        <div className="relative bottom-0 flex h-12 w-full items-center justify-center px-3">
+        <div className="relative  mb-2 flex h-[34px] w-full items-center justify-center px-2">
           {amount === undefined || amount <= 0 ? (
             <Button
               variant="green"
-              className="w-full text-sm font-semibold"
+              className="h-[34px] w-full text-sm font-semibold"
               onClick={() => {
                 updateAmount(amount + 1);
               }}
@@ -135,7 +143,7 @@ const CreationCase = ({
           ) : (
             <div
               className={twMerge(
-                "flex bg-dark-1 w-full items-center h-10 justify-between rounded-md border shadow-gray border-gray-b/50",
+                "flex bg-dark-1 w-full items-center h-[34px] justify-between rounded-md border shadow-gray border-gray-b/50",
                 lightBg && "border-dark-2 bg-dark-4/40",
               )}
             >
@@ -152,6 +160,9 @@ const CreationCase = ({
                 type="number"
                 value={amount}
                 className="w-12 text-center font-bold text-white"
+                // className="w-12 text-center font-bold text-white border border-light-5/30 rounded-xl
+                // bg-[linear-gradient(90deg,rgba(49,54,67,0.3)_0%,rgba(255,255,255,0)_50%,rgba(49,54,67,0.3)_100%)]"
+
                 onChange={(e) => {
                   const newAmount = parseInt(e.target.value, 10);
 

@@ -78,7 +78,7 @@ const CasesGrid = ({
     <>
       <style>{fadeInUpKeyframes}</style>
 
-      <div className="grid w-full grid-cols-cases-page gap-4 max-md:grid-cols-2">
+      <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-cases-page">
         {cases.map((caseItem, index) => {
           const safeCaseName = encodeURIComponent(caseItem.name.toLowerCase());
           const href = `/cases/${safeCaseName}`;

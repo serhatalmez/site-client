@@ -38,7 +38,7 @@ const Modal = memo(
       <Dialog
         as="div"
         className={cn(
-          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  md:items-center pb-16 items-end justify-center bg-black/40 text-white",
+          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  sm:items-center pb-16 items-end justify-center bg-black/40 text-white",
           layoutClassName,
         )}
         onClose={onClose}
@@ -46,7 +46,9 @@ const Modal = memo(
       >
         <DialogPanel
           className={twMerge(
-            "!max-w-screen p-6 relative overflow-hidden border border-dark-1 bg-dark-4 transition-all duration-300 ease-in-out md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5 animate-slide-in-bottom",
+            `relative  border border-dark-1 bg-dark-4 transition-all duration-300 
+            ease-in-out  sm:h-auto flex items-center justify-center  sm:rounded-md 
+            h-4/5 animate-slide-in-bottom p-6`,
             className,
           )}
         >

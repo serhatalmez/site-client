@@ -60,34 +60,33 @@ export function CreateBattleCases() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="font-medium text-light-2">Cases</div>
-      <div className="flex w-full flex-row justify-between">
-        <CaseSelector />
-        <div className="grid size-full grid-cols-battle-cases items-center gap-3 transition-all max-md:grid-cols-2 max-md:gap-2">
-          <div
-            className="relative z-10 flex h-[250px] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded border border-transparent transition-all duration-300 hover:border-[#313643]"
-            onClick={() => openModal("open")}
-            style={{
-              background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,
-            }}
-          >
-            <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-light-5">
-              <PlusFilled className="size-8" />
-              <div className="text-sm font-medium text-light-2">Add Cases</div>
-            </div>
+      <CaseSelector />
+      <div className="grid grid-cols-[repeat(auto-fill,_minmax(163px,_1fr))] gap-[10px] sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]">
+        <div
+          className="relative z-10 flex h-[219px] w-full cursor-pointer flex-col items-center justify-center rounded border border-transparent transition-all duration-300 hover:border-[#313643] sm:w-[150px] md:w-full"
+          onClick={() => openModal("open")}
+          style={{
+            background: `radial-gradient(73% 54.75% at 4.67% 0%, #1E212C 0%, #181A22 100%)`,
+          }}
+        >
+          <div className="flex cursor-pointer flex-col items-center justify-center gap-2 text-light-5">
+            <PlusFilled className="size-8" />
+            <div className="text-sm font-medium text-light-2">Add Cases</div>
           </div>
-          {selectedCases.map((battleCase, index) => (
-            <div
-              key={`cases-${index}`}
-              draggable
-              onDragStart={(e) => onDragStart(e, index)}
-              onDragOver={(e) => onDragOver(e, index)}
-              onDragEnter={onDragEnter}
-              onDragEnd={onDragEnd}
-            >
-              <CreationCase content={battleCase} draggable={true} />
-            </div>
-          ))}
         </div>
+
+        {selectedCases.map((battleCase, index) => (
+          <div
+            key={`cases-${index}`}
+            draggable
+            onDragStart={(e) => onDragStart(e, index)}
+            onDragOver={(e) => onDragOver(e, index)}
+            onDragEnter={onDragEnter}
+            onDragEnd={onDragEnd}
+          >
+            <CreationCase content={battleCase} draggable={true} />
+          </div>
+        ))}
       </div>
     </div>
   );

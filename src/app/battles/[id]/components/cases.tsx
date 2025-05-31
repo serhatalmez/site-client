@@ -86,7 +86,7 @@ export default function Cases({
         )}
       >
         <div
-          className="absolute flex items-center transition-all duration-300"
+          className="absolute flex items-center transition-all duration-300 hover:brightness-110"
           style={{
             transform: transformX,
           }}
