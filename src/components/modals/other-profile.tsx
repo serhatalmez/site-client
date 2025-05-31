@@ -65,13 +65,6 @@ const OtherProfile = () => {
     enabled: !!otherProfileModal.data?.userId,
   });
 
-  // useEffect(() => {
-  //   if (otherProfileModal.data?.userId) {
-  //     console.log("Fetching user data...");
-  //   }
-  // },[otherProfileModal.data?.userId]
-  // )
-
   const blockUserMutation = useMutation({
     mutationFn: toggleBlock,
     onSuccess: () => {
@@ -93,7 +86,7 @@ const OtherProfile = () => {
 
   useEffect(() => {
     if (getProfileQuery.data) {
-      setIsBlocked(getProfileQuery.data.isBlocked);
+      setIsBlocked(getProfileQuery.data.data.isBlocked);
     }
   }, [getProfileQuery.data]);
 

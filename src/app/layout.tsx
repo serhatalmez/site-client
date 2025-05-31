@@ -121,7 +121,9 @@ export default function RootLayout({
             <div className="max-w-screen flex">
               <AppSidebar />
               <CrispWithNoSSR />
-              <ModalsWrapper />
+              <Suspense fallback={null}>
+                <ModalsWrapper />
+              </Suspense>
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
                 <Suspense
                   fallback={

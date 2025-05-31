@@ -1,5 +1,5 @@
 "use client";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useShallow } from "zustand/react/shallow";
@@ -39,6 +39,8 @@ export default function ModalsWrapper() {
       me: state.me,
     })),
   );
+  const router = useRouter();
+
   const [mounted, setMounted] = useState(false);
 
   const [opened, setOpened] = useState(false);
@@ -89,6 +91,15 @@ export default function ModalsWrapper() {
         if (modalOpenFn) {
           modalOpenFn(data);
           setOpened(true);
+
+          // remove param without reload
+          const newParams = new URLSearchParams(searchParams.toString());
+          newParams.delete("tip");
+          const newUrl =
+            window.location.pathname +
+            (newParams.toString() ? `?${newParams.toString()}` : "");
+          router.replace(newUrl, { scroll: false });
+
           break;
         }
       }

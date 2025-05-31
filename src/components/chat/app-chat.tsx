@@ -229,7 +229,7 @@ export function AppChat() {
               className="bottom-0 flex w-full"
               onClick={() => scrollToBottom("smooth")}
             >
-              <ChatInput ref={inputRef} />
+              <ChatInput ref={inputRef} me={me} />
             </div>
           </div>
         </SidebarContent>
