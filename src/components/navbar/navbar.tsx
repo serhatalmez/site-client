@@ -15,6 +15,7 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import BattlesIcon from "@/icons/battles.svg";
+import MinesIcon from "@/icons/mines.svg";
 import CasesIcon from "@/icons/cases.svg";
 import GiftIcon from "@/icons/gift_filled.svg";
 import LeaderboardIcon from "@/icons/leaderboard.svg";
@@ -66,6 +67,11 @@ const items = [
     title: "Battles",
     url: "/battles",
     icon: BattlesIcon,
+  },
+  {
+    title: "Mines",
+    url: "/mines",
+    icon: MinesIcon,
   },
 ];
 

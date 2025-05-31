@@ -24,6 +24,8 @@ const SOUND_KEYS = {
   SPIN_SUBTLE: "SPIN_SUBTLE",
 
   SMALL_BASS_BOOM: "SMALL_BASS_BOOM",
+
+  MINES_TILE_HOVER: "MINES_TILE_HOVER",
 } as const;
 
 const SOUND_PATHS = {
@@ -52,6 +54,8 @@ const SOUND_PATHS = {
   [SOUND_KEYS.SPIN_SUBTLE]: "/sound/battle/spin-subtle.ogg",
 
   [SOUND_KEYS.BATTLE_BAG_DROP]: "/sound/battle/bag-drop.ogg",
+
+  [SOUND_KEYS.MINES_TILE_HOVER]: "/sound/mines/mines-tile-hover.ogg",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;

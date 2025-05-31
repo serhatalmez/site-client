@@ -14,7 +14,6 @@ const BetInput = ({
   type,
   maxAmount = 1000,
   minAmount = 0.01,
-  onlyClear = false,
   betAmount,
   onBetAmountChange,
   inputClassName = "",
@@ -54,7 +53,7 @@ const BetInput = ({
   return (
     <div
       className={cn(
-        "flex justify-between rounded-xl p-2 bg-dark-1 border border-dark-1",
+        "flex justify-between rounded-xl p-2 gap-2 bg-dark-1 border border-dark-1",
         inputClassName,
       )}
     >
@@ -63,7 +62,7 @@ const BetInput = ({
         <Input
           type="number"
           className={cn(
-            "font-semibold text-white placeholder:font-semibold placeholder:text-foreground pl-0 bg-transparent",
+            " text-white  placeholder:text-light-4 pl-0 bg-transparent",
             inputClassName,
           )}
           onChange={handleInput}
@@ -74,27 +73,31 @@ const BetInput = ({
       </div>
 
       <div className="flex items-center gap-2 max-md:pr-px">
-        <div className="flex gap-2 max-md:hidden">
-          <Button variant="secondary" className="h-9 px-2" onClick={clear}>
-            <span>CLEAR</span>
-          </Button>
 
-          {[0.1, 0.5, 1, 5, 10].map((amount) => (
-            <Button
-              className="h-9 w-12"
-              key={amount.toString()}
-              variant="secondary"
-              onClick={() => {
-                setAmount(
-                  (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
-                    100,
-                );
-              }}
-            >
-              <span>+{amount}</span>
-            </Button>
-          ))}
-        </div>
+        {type && type !== 'mines' && (
+                  <div className="flex gap-2 max-md:hidden">
+                  <Button variant="secondary" className="h-9 px-2" onClick={clear}>
+                    <span>CLEAR</span>
+                  </Button>
+        
+                  {[0.1, 0.5, 1, 5, 10].map((amount) => (
+                    <Button
+                      className="h-9 w-12"
+                      key={amount.toString()}
+                      variant="secondary"
+                      onClick={() => {
+                        setAmount(
+                          (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
+                            100,
+                        );
+                      }}
+                    >
+                      <span>+{amount}</span>
+                    </Button>
+                  ))}
+                </div>
+        
+        )}
 
         <Button
           variant="secondary"
