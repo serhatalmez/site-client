@@ -70,10 +70,11 @@ const CashierCardInfo = ({
         message: "Deposit link created successfully, redirecting...",
       });
     },
-    onError: () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (error: any) => {
       setMessage({
         type: "error",
-        message: "An error occurred.",
+        message: error?.response?.data?.error.message || "An error occurred.",
       });
     },
   });
@@ -109,6 +110,15 @@ const CashierCardInfo = ({
         type: "error",
         message: "Email is required.",
       });
+      return;
+    }
+
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setMessage({
+        type: "error",
+        message: "Please enter a valid email address.",
+      });
+
       return;
     }
 
