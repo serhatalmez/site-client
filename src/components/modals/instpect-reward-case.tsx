@@ -10,6 +10,7 @@ import {
   redeemRakeCaseForUser,
   redeemRankCaseForUser,
 } from "@/app/rewards/api/rewards-api";
+import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import { Modal } from "@/components/modal";
 import { Icons } from "@/constants/icons";
 import { useAppStore } from "@/features/app/store";
@@ -21,7 +22,6 @@ import { getPriceColorKey } from "@/utils/price-to-color";
 import { Button } from "../ui/button";
 
 const ASSETS = {
-  RAKEBACK_CASE: "/assets/rewards/t_on_cases.webp",
   getRankCaseImage: (rank: string) =>
     `https://cdn.csgold.bet/assets/v2/rewards/${rank.toLowerCase()}.png`,
 };
@@ -102,31 +102,76 @@ const InspectRewardCard = () => {
 
   const getCaseImage = () => {
     const rankData = data?.rank;
-    return rankData ? ASSETS.getRankCaseImage(rankData) : ASSETS.RAKEBACK_CASE;
+
+    if (data?.isDepositCase && data?.depositCaseImage) {
+      return data.depositCaseImage;
+    }
+
+    if (data?.response?.data?.caseInfo?.imageUrl) {
+      return data.response.data.caseInfo.imageUrl;
+    }
+
+    if (rankData) {
+      return ASSETS.getRankCaseImage(rankData);
+    }
+
+    const poolType = data?.response?.data?.poolType || "daily";
+    const lowerPoolType =
+      poolType.toLowerCase() as keyof typeof RAKEBACK_IMAGES;
+    return RAKEBACK_IMAGES[lowerPoolType] || RAKEBACK_IMAGES.daily;
   };
 
   const getItems = () => {
     if (!data) return [];
 
     const responseData = data?.response?.data;
-    if (responseData?.items) {
-      responseData.items.forEach((item: CaseSkinInterface) => {
-        item.color =
-          getPriceColorKey(item.price, responseData.caseInfo.price) ||
-          "LIGHT_GRAY";
+
+    if (data.isDepositCase) {
+      const items = responseData?.skins || responseData?.items || [];
+      const casePrice = responseData?.caseInfo?.price || 2.5;
+
+      return items.map((item: CaseSkinInterface) => {
+        const formattedItem = formatItem({
+          ...item,
+          color: getPriceColorKey(item.price, casePrice) || "LIGHT_GRAY",
+        });
+        return formattedItem;
       });
-      const formattedItems = responseData.items.map(formatItem, false);
-      return formattedItems;
     }
 
+    // Handle regular reward cases
+    if (responseData?.skins) {
+      const casePrice = responseData.caseInfo?.price || 2.5;
+      return responseData.skins.map((item: CaseSkinInterface) => {
+        const formattedItem = formatItem({
+          ...item,
+          color: getPriceColorKey(item.price, casePrice) || "LIGHT_GRAY",
+        });
+        return formattedItem;
+      });
+    }
+
+    if (responseData?.items) {
+      const casePrice = responseData.caseInfo?.price || 2.5;
+      return responseData.items.map((item: CaseSkinInterface) => {
+        const formattedItem = formatItem({
+          ...item,
+          color: getPriceColorKey(item.price, casePrice) || "LIGHT_GRAY",
+        });
+        return formattedItem;
+      });
+    }
+
+    // Handle rake cases
     const rakeCase = responseData?.rakeCase;
     if (rakeCase?.items) {
-      rakeCase.items.forEach((item: CaseSkinInterface) => {
-        item.color =
-          getPriceColorKey(item.price, rakeCase.price) || "LIGHT_GRAY";
+      return rakeCase.items.map((item: CaseSkinInterface) => {
+        const formattedItem = formatItem({
+          ...item,
+          color: getPriceColorKey(item.price, rakeCase.price) || "LIGHT_GRAY",
+        });
+        return formattedItem;
       });
-      const formattedItems = rakeCase.items.map(formatItem);
-      return formattedItems;
     }
 
     return [];
@@ -138,50 +183,87 @@ const InspectRewardCard = () => {
     const items = getItems();
     const responseData = data.response.data;
 
-    const caseInfo = responseData.caseInfo;
+    if (data.isDepositCase) {
+      return {
+        id: responseData.caseInfo?.id || Math.random(),
+        name: data.depositCaseName || "Deposit Case",
+        price: responseData.caseInfo?.price || 2.5,
+        skins: items,
+        imageUrl: getCaseImage(),
+        tags: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+        amount: 1,
+        isRankCase: false,
+        cooldownPeriod: new Date(),
+      };
+    }
 
+    const caseInfo = responseData.caseInfo;
     const rakeCase = responseData.rakeCase;
 
+    let caseName = "Rakeback Case";
+    if (data.rank) {
+      caseName = `${data.rank.charAt(0).toUpperCase()}${data.rank.slice(1)} Case`;
+    } else if (caseInfo?.name) {
+      caseName = caseInfo.name;
+    }
+
     return {
-      id: caseInfo?.id || rakeCase?.id || responseData.id || 0,
-      name: data.rank
-        ? `${data.rank.charAt(0).toUpperCase()}${data.rank.slice(1)} Case`
-        : "Rakeback Case",
-      price: caseInfo?.price || rakeCase?.price || data.price || 0,
+      id: caseInfo?.id || rakeCase?.id || responseData.id || Math.random(),
+      name: caseName,
+      price: caseInfo?.price || rakeCase?.price || data.price || 2.5,
       skins: items,
       imageUrl: getCaseImage(),
       tags: caseInfo?.tags || [],
-      createdAt: caseInfo?.createdAt || new Date().toISOString(),
-      updatedAt: caseInfo?.updatedAt || new Date().toISOString(),
+      createdAt: caseInfo?.createdAt
+        ? new Date(caseInfo.createdAt)
+        : new Date(),
+      updatedAt: caseInfo?.updatedAt
+        ? new Date(caseInfo.updatedAt)
+        : new Date(),
       amount: 1,
       isRankCase: !!data.rank,
-      cooldownPeriod: responseData.nextRedeemTime || 0,
+      cooldownPeriod: responseData.nextRedeemTime
+        ? new Date(responseData.nextRedeemTime)
+        : new Date(),
     };
   };
 
+  // FIXED: Handle all case types including deposit cases
   const handleRedeem = async () => {
     if (isRedeeming || timeRemaining > 0 || !data) return;
+
+    // Check if user has keys for deposit cases
+    if (data.isDepositCase && (!data.keys || data.keys === 0)) {
+      return;
+    }
 
     setIsRedeeming(true);
 
     let response;
 
-    if (data.rank) {
-      response = await redeemRankCaseForUser(data.response.data.caseInfo?.id);
+    // FIXED: Deposit cases use the same endpoint as rank cases
+    if (data.isDepositCase || data.rank) {
+      const caseId = data.response.data.caseInfo?.id;
+      if (!caseId) {
+        setIsRedeeming(false);
+        return;
+      }
+
+      response = await redeemRankCaseForUser(caseId);
 
       if (response?.success && response?.data?.items?.[0]) {
         const winningItem = response.data.items[0];
+        const casePrice = data.response.data.caseInfo?.price || 2.5;
         const formattedWinningItem = {
           ...winningItem,
-          color:
-            getPriceColorKey(
-              winningItem.price,
-              data.response.data.caseInfo.price,
-            ) || "LIGHT_GRAY",
+          color: getPriceColorKey(winningItem.price, casePrice) || "LIGHT_GRAY",
         };
         setDrops([formattedWinningItem]);
       }
     } else {
+      // Handle rake cases
       response = await redeemRakeCaseForUser(data.response.data.poolType);
 
       if (response?.success && response?.data?.openedRakeCase?.skin) {
@@ -203,11 +285,23 @@ const InspectRewardCard = () => {
         window.triggerSpinnerAnimations[0]();
       }
     }, 50);
+
+    setIsRedeeming(false);
   };
 
   const getCaseTitle = () => {
     if (data?.rank) {
       return data.rank.charAt(0).toUpperCase() + data.rank.slice(1) + " Case";
+    }
+
+    // FIXED: Better title handling for deposit cases
+    if (data?.isDepositCase && data?.depositCaseName) {
+      return data.depositCaseName;
+    }
+
+    // Check if there's a case name in the response data
+    if (data?.response?.data?.caseInfo?.name) {
+      return data.response.data.caseInfo.name;
     }
 
     if (data?.response?.data?.poolType) {
@@ -219,6 +313,7 @@ const InspectRewardCard = () => {
 
     return "Rakeback Case";
   };
+
   if (!serverInfo) return null;
 
   return (
@@ -241,7 +336,7 @@ const InspectRewardCard = () => {
         ) : (
           <div className="flex items-center gap-2">
             <Image
-              src={ASSETS.RAKEBACK_CASE}
+              src={getCaseImage()}
               alt="case"
               width={100}
               height={78}
@@ -283,7 +378,12 @@ const InspectRewardCard = () => {
               <Button
                 onClick={handleRedeem}
                 className="w-full sm:w-auto"
-                disabled={isRedeeming || timeRemaining > 0 || data?.keys === 0}
+                disabled={
+                  isRedeeming ||
+                  timeRemaining > 0 ||
+                  (data?.isDepositCase && (!data?.keys || data?.keys === 0)) ||
+                  (!data?.isDepositCase && !data?.rank && data?.keys === 0)
+                }
               >
                 Open Case
               </Button>
@@ -291,7 +391,7 @@ const InspectRewardCard = () => {
 
             <div className="mt-2 flex w-full items-center justify-between sm:mt-0">
               <div className="z-10 flex items-center gap-4">
-                {data?.rank && (
+                {(data?.rank || data?.isDepositCase) && (
                   <div className="flex items-center gap-3 rounded bg-dark-3 px-4 py-2 text-sm font-medium text-light-3">
                     <span>Keys</span>
                     <span className="flex items-center gap-1 text-yellow-1">
@@ -326,7 +426,7 @@ const InspectRewardCard = () => {
         </span>
         <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto pb-4 sm:grid-cols-3">
           {getItems()?.map((item: CaseSkinInterface, index: number) => (
-            <ItemCard key={index} item={item} />
+            <ItemCard key={`${item.id}-${index}`} item={item} />
           ))}
         </div>
       </div>
