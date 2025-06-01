@@ -50,13 +50,13 @@ const BetContainer = ({
 
   const { mutate: placeBet } = useMutation({
     mutationFn: placeRouletteBet,
-    onSuccess: (res) => {
+    onSuccess: (res, req) => {
       if (res.success) {
         trackBet(
           res.data.transactionId,
           houseEdge.ROULETTE,
           GameType.ROULETTE,
-          res.data.totalCost,
+          req.amount,
         );
       }
     },
