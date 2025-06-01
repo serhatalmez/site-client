@@ -18,18 +18,19 @@ export function trackBet(
 
   sendGTMEvent({
     event: "purchase",
-    value: amount,
-    currency: "USD",
-    revenue: amount * (1 - houseEdge),
-    transaction_id: txId,
-    items: [
-      {
-        id: `OG-${gameType}`,
-        name: gameType,
-        category: "House Game",
-        quantity: 1,
-        price: amount,
-      },
-    ],
+    ecommerce: {
+      value: amount * (1 - houseEdge),
+      currency: "USD",
+      transaction_id: txId,
+      items: [
+        {
+          id: `OG-${gameType}`,
+          name: gameType,
+          category: "House Game",
+          quantity: 1,
+          price: amount,
+        },
+      ],
+    },
   });
 }
