@@ -49,7 +49,7 @@ const Tabs = ({
   }, [currentIndex]);
 
   const handleTabChange = (index: number) => {
-    setDirection(index > index ? 1 : -1);
+    setDirection(index > selectedIndex ? 1 : -1);
 
     if (tabs[index].onClick) {
       tabs[index].onClick();
