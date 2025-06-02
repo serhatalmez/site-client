@@ -1,13 +1,12 @@
 import { Checkbox } from "@headlessui/react";
 import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 
 import type { IProfileUser } from "@/features/user/types";
 import CheckIcon from "@/icons/check.svg";
 import CoinIcon from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
-import type { LevelInfo } from "@/types/level";
 import { XpToLevel } from "@/utils/xp-to-level";
 
 import { LevelArea } from "../level-area";
@@ -15,49 +14,47 @@ import { Button } from "../ui/button";
 import DashedWarningBox from "../ui/dashed-warning-box";
 
 interface TipModalConfirmProps {
-  tipeeProfile?: IProfileUser;
+  receiverProfile?: IProfileUser;
   onConfirm: () => void;
   onBack: () => void;
-  currentLevel?: LevelInfo;
-  tipCheckboxChecked: boolean;
   amount: string;
-  setTipCheckboxChecked: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 function TipModalConfirm({
-  tipeeProfile,
+  receiverProfile,
   amount,
   onConfirm,
   onBack,
-  tipCheckboxChecked,
-  setTipCheckboxChecked,
 }: TipModalConfirmProps) {
-  if (!tipeeProfile) return null;
+  const [tipCheckboxChecked, setTipCheckboxChecked] = useState<boolean>(false);
+
+  if (!receiverProfile) return null;
+
   return (
     <div className="flex flex-col  gap-8">
       <div className="flex flex-col  gap-4">
         <span className="text-sm font-medium text-light-3">User</span>
         <div className="flex h-6 w-full items-center gap-2">
-          {tipeeProfile.avatar ? (
+          {receiverProfile.avatar ? (
             <Image
               width={24}
               height={24}
-              src={tipeeProfile.avatar}
+              src={receiverProfile.avatar}
               alt="User Avatar"
               className="size-6 rounded-md"
             />
           ) : (
             <div className="relative flex size-10 items-center justify-center rounded-xl border-2 border-yellow-2 bg-dark-3 text-sm font-bold uppercase text-yellow-2">
-              {tipeeProfile.username?.charAt(0) ?? "?"}
+              {receiverProfile.username?.charAt(0) ?? "?"}
             </div>
           )}
           <span className="font-medium text-light-1">
-            {tipeeProfile.username ?? "Unknown"}
+            {receiverProfile.username ?? "Unknown"}
           </span>
           <LevelArea
-            level={XpToLevel(tipeeProfile.currentLevel?.XP || 0)}
-            rank={tipeeProfile.currentLevel?.Tier}
-            role={tipeeProfile.role}
+            level={XpToLevel(receiverProfile.currentLevel?.XP || 0)}
+            rank={receiverProfile.currentLevel?.Tier}
+            role={receiverProfile.role}
             useRank
             size={"sm"}
           />

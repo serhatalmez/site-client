@@ -10,12 +10,12 @@ import type { APIResponse } from "@/types/api";
 
 const tipUser = async ({
   amount,
-  userIdentifier,
+  userId,
 }: {
   amount: number;
-  userIdentifier: string;
+  userId: string;
 }): Promise<APIResponse<null>> => {
-  return api.post("wallet/tip", { amount, userIdentifier });
+  return api.post("wallet/tip", { amount, userId });
 };
 
 const getMethods = async (region: string) => {

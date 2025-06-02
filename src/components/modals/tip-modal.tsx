@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
@@ -19,35 +19,12 @@ import TipModalInput from "./tip-modal-input";
 
 export default function TipModal() {
   const tipUserModal = useModal(EModalType.TIP_USER);
+
   const [tipAmount, setTipAmount] = useState("");
-  const [playerIdOrUid, setPlayerIdOrUid] = useState("");
-
-  const [tipCheckboxChecked, setTipCheckboxChecked] = useState(false);
-
-  const [tipeeProfile, setTipeeProfile] = useState<IProfileUser | undefined>(
-    undefined,
-  );
-
+  const [receiverProfile, setReceiverProfile] = useState<
+    IProfileUser | undefined
+  >(undefined);
   const [openConfirmation, setOpenConfirmation] = useState(false);
-
-  useEffect(() => {
-    if (
-      tipUserModal?.isOpen &&
-      tipUserModal.data &&
-      tipUserModal.data.userIdentifier &&
-      me
-    ) {
-      if (
-        tipUserModal.data.userIdentifier === me.id ||
-        tipUserModal.data.userIdentifier === me.steamId ||
-        tipUserModal.data.userIdentifier === me.username
-      ) {
-        toast.error("You can't tip yourself");
-        tipUserModal.closeModal();
-      }
-      setPlayerIdOrUid(tipUserModal.data.userIdentifier);
-    }
-  }, [tipUserModal, playerIdOrUid]);
 
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -56,47 +33,67 @@ export default function TipModal() {
   );
 
   const tipUserMutation = useMutation({
-    mutationFn: async () => {
-      return tipUser({
-        userIdentifier: playerIdOrUid,
-        amount: parseFloat(tipAmount),
-      });
-    },
+    mutationFn: tipUser,
     onSuccess: () => {
       setTipAmount("");
       tipUserModal.closeModal();
     },
   });
 
-  const { data: userProfile, refetch: fetchUserProfile } = useQuery({
-    queryKey: ["GET_PROFILE", playerIdOrUid],
-    queryFn: () => fetchUserByUserId(playerIdOrUid),
-    enabled: false,
-  });
+  const { mutate: fetchUserMutation, isPending: fetchUserLoading } =
+    useMutation({
+      mutationFn: fetchUserByUserId,
+      onSuccess: (data) => {
+        setReceiverProfile(data.data);
+      },
+    });
 
-  async function handleTipClick() {
-    const { data } = await fetchUserProfile();
+  function handleTipUser(userIdentifier: string) {
+    if (!me) return;
 
-    if (data?.data) {
-      setTipeeProfile(data.data);
-      setOpenConfirmation(true);
-    } else {
-      toast.error("User not found");
+    if (
+      userIdentifier === me.id ||
+      userIdentifier === me.steamId ||
+      userIdentifier === me.username
+    ) {
+      toast.error("You can't tip yourself");
+      tipUserModal.closeModal();
     }
+
+    if (
+      !tipAmount ||
+      isNaN(parseFloat(tipAmount)) ||
+      parseFloat(tipAmount) <= 0
+    ) {
+      toast.error("Please enter a valid tip amount");
+      return;
+    }
+
+    if (parseFloat(tipAmount) > me.wallet?.balance) {
+      toast.error("You don't have enough balance to tip this amount");
+      return;
+    }
+
+    fetchUserMutation(userIdentifier);
+    setOpenConfirmation(true);
+
+    return;
   }
 
   function handleConfirmTip() {
-    if (tipCheckboxChecked === false) return;
-    tipUserMutation.mutate();
+    if (!receiverProfile) return;
+
+    tipUserMutation.mutate({
+      amount: parseFloat(tipAmount),
+      userId: receiverProfile.id,
+    });
   }
 
   useEffect(() => {
     if (!tipUserModal.isOpen) {
       setTipAmount("");
-      setPlayerIdOrUid("");
-      setTipeeProfile(undefined);
+      setReceiverProfile(undefined);
       setOpenConfirmation(false);
-      setTipCheckboxChecked(false);
     }
   }, [tipUserModal.isOpen]);
 
@@ -112,20 +109,17 @@ export default function TipModal() {
     >
       {!openConfirmation ? (
         <TipModalInput
-          handleTip={handleTipClick}
-          playerIdOrUid={playerIdOrUid}
-          setPlayerIdOrUid={setPlayerIdOrUid}
+          handleTip={handleTipUser}
           tipAmount={tipAmount}
           setTipAmount={setTipAmount}
+          loading={fetchUserLoading}
         />
       ) : (
         <TipModalConfirm
-          tipeeProfile={tipeeProfile}
+          receiverProfile={receiverProfile}
           amount={tipAmount}
           onBack={() => setOpenConfirmation(false)}
           onConfirm={handleConfirmTip}
-          tipCheckboxChecked={tipCheckboxChecked}
-          setTipCheckboxChecked={setTipCheckboxChecked}
         />
       )}
     </Modal>
