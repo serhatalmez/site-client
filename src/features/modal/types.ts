@@ -102,6 +102,9 @@ type IModalData = {
     userId: string;
     userData?: IUser;
   };
+  [EModalType.TIP_USER]: {
+    userIdentifier: string;
+  };
   [EModalType.PROVABLY_FAIR]: {
     data: ProvablyFairData;
   };

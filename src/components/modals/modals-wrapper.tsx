@@ -26,11 +26,12 @@ import { isBrowser } from "@/utils/is-browser";
 import { Cashier } from "./cashier";
 import ChangeUsernameReminderModal from "./change-username-reminder-modal";
 import RulesCardModal from "./rules-card-modal";
+import TipModal from "./tip-modal";
 
 // the order matters for modal priority
 const modalPriority = [
   EModalType.CHANGE_USERNAME_REMINDER,
-  EModalType.OTHER_PROFILE,
+  EModalType.TIP_USER,
 ];
 
 export default function ModalsWrapper() {
@@ -47,14 +48,14 @@ export default function ModalsWrapper() {
   const searchParams = useSearchParams();
 
   const changeUsernameModal = useModal(EModalType.CHANGE_USERNAME_REMINDER);
-  const otherProfileModal = useModal(EModalType.OTHER_PROFILE);
+  const tipUserModal = useModal(EModalType.TIP_USER);
 
   const modalOpenFns = useMemo(
     () => ({
       [EModalType.CHANGE_USERNAME_REMINDER]: changeUsernameModal.openModal,
-      [EModalType.OTHER_PROFILE]: otherProfileModal.openModal,
+      [EModalType.TIP_USER]: tipUserModal.openModal,
     }),
-    [changeUsernameModal, otherProfileModal],
+    [changeUsernameModal, tipUserModal],
   );
 
   useEffect(() => {
@@ -69,10 +70,10 @@ export default function ModalsWrapper() {
       let data: any = undefined;
 
       switch (type) {
-        case EModalType.OTHER_PROFILE: {
+        case EModalType.TIP_USER: {
           if (tipParam) {
             shouldOpen = true;
-            data = { userId: tipParam };
+            data = { userIdentifier: tipParam };
           }
           break;
         }
@@ -120,7 +121,7 @@ export default function ModalsWrapper() {
       <SelfBan />
       <BigWin />
       <OtherProfile />
-
+      <TipModal />
       <CaseInspector />
       <EnableTwoFactor />
       <VerifyTwoFactor />

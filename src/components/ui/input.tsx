@@ -53,7 +53,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {icon && (
           <div
             className={cn(
-              "absolute left-3 top-1/2 -translate-y-1/2 text-light-5",
+              "absolute left-4 top-1/2 -translate-y-1/2 text-light-5",
               iconClassName,
             )}
           >

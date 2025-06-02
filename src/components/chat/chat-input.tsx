@@ -8,7 +8,6 @@ import {
   useState,
 } from "react";
 
-import CopyableField, { IconSize } from "@/components/copyable-field";
 import { sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
@@ -34,6 +33,7 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
     const mentionAddedRef = useRef(false);
 
     const chatRulesModal = useModal(EModalType.RULES_MODAL);
+    const tipModal = useModal(EModalType.TIP_USER);
 
     const [inputLength, setInputLength] = useState(0);
 
@@ -141,16 +141,12 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             <SendIcon className="size-[18px]" />
           </Button>
         </div>
-        <div className="flex w-full justify-between">
-          <div className="text-sm font-medium text-light-5">
-            {props.me && (
-              <CopyableField
-                customString={`${process.env.NEXT_PUBLIC_APP_URL}/?tip=${props.me.username || props.me.id}`}
-                label="Steam ID"
-                iconSize={IconSize.SMALL}
-                text={`Profile URL`}
-              />
-            )}
+        <div className="flex w-full justify-between px-0.5">
+          <div
+            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
+            onClick={() => tipModal.openModal()}
+          >
+            <div className="text-sm font-semibold">Send Tip</div>
           </div>
 
           <div

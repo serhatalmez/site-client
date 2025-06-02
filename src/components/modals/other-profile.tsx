@@ -13,7 +13,6 @@ import { useShallow } from "zustand/react/shallow";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
-import type { LevelTier } from "@/constants/level";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
 import { fetchUserByUserId, toggleBlock } from "@/features/user/domain";
@@ -29,26 +28,6 @@ import { commafy } from "@/utils/commafy";
 import { LevelArea } from "../level-area";
 import { Input } from "../ui/input";
 import OtherProfileStat from "./other-profile-stat";
-
-export interface IProfileUser {
-  avatar: string;
-  username: string;
-  currentLevel: {
-    Level: number;
-    Tier: LevelTier;
-  };
-  id: string;
-  isPrivate: boolean;
-  isBlocked: boolean;
-  role: string;
-  stats: {
-    totalCount: number;
-    wonCount: number;
-    lossCount: number;
-  };
-  totalWager?: number;
-  createdAt: string;
-}
 
 const OtherProfile = () => {
   const otherProfileModal = useModal(EModalType.OTHER_PROFILE);
@@ -221,7 +200,7 @@ const OtherProfile = () => {
                     onClick={() => {
                       tipUserMutation.mutate({
                         amount: tipAmount,
-                        userId: getProfileQuery.data.data.id,
+                        userIdentifier: getProfileQuery.data.data.id,
                       });
                     }}
                     disabled={!tipCheckboxChecked || tipUserMutation.isPending}

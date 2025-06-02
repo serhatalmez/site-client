@@ -1,3 +1,4 @@
+import type { LevelTier } from "@/constants/level";
 import type { LevelInfo } from "@/types/level";
 
 enum EUserRoles {
@@ -54,7 +55,26 @@ interface IUser {
 interface IRedeemCodeForm {
   code: string;
 }
-
+interface IProfileUser {
+  avatar: string;
+  username: string;
+  currentLevel: {
+    Level: number;
+    Tier: LevelTier;
+    XP: number;
+  };
+  id: string;
+  isPrivate: boolean;
+  isBlocked: boolean;
+  role: string;
+  stats: {
+    totalCount: number;
+    wonCount: number;
+    lossCount: number;
+  };
+  totalWager?: number;
+  createdAt: string;
+}
 interface IEnableTwoFactor {
   qrCode: string;
   secret: string;
@@ -92,6 +112,7 @@ export type {
   IEnableTwoFactor,
   IKYCInfo,
   IMinUser,
+  IProfileUser,
   IRedeemCodeForm,
   ISearchUser,
   IUser,

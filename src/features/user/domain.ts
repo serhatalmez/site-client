@@ -1,6 +1,9 @@
-import type { IProfileUser } from "@/components/modals/other-profile";
 import { api } from "@/config/api";
-import type { IEnableTwoFactor, IUser } from "@/features/user/types";
+import type {
+  IEnableTwoFactor,
+  IProfileUser,
+  IUser,
+} from "@/features/user/types";
 import type { APIResponse } from "@/types/api";
 
 const getMe = async () => {
