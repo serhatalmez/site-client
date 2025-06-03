@@ -5,11 +5,11 @@ import Hidden from "@/icons/hidden.svg";
 function OtherProfileStat({
   title,
   isHidden,
-  value,
+  value = -1,
 }: {
   title: string;
   isHidden: boolean;
-  value: number;
+  value?: number;
 }) {
   return (
     <div className="flex w-full justify-between gap-3 rounded bg-dark-1 px-4 py-3">
