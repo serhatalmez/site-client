@@ -67,10 +67,10 @@ interface IProfileUser {
   isPrivate: boolean;
   isBlocked: boolean;
   role: string;
-  stats: {
-    totalCount: number;
-    wonCount: number;
-    lossCount: number;
+  stats?: {
+    totalCount?: number;
+    wonCount?: number;
+    lossCount?: number;
   };
   totalWager?: number;
   createdAt: string;
