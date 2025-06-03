@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 
-import { Tabs } from "@/components/tabs";
-
-import Bets from "./components/bets";
-import Overview from "./components/overview";
-import Safety from "./components/safety";
-import Transactions from "./components/transactions";
-import Verification from "./components/verification";
+import ProfileTabs from "./components/tabs";
 
 export const metadata: Metadata = {
   title: "My Profile | CSGOLD Dashboard",
@@ -43,34 +37,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ProfilePage() {
-  const ProfileTabs = [
-    { name: "Overview" },
-    { name: "Transactions" },
-    { name: "Plays" },
-    { name: "User Safety" },
-    { name: "Verification" },
-  ];
-
-  const tabContents = [
-    <Overview key="overview" />,
-    <Transactions key="transactions" />,
-    <Bets key="bets" />,
-    <Safety key="safety" />,
-    <Verification key="verification" />,
-  ];
-
+export default async function ProfilePage() {
   return (
     <div className="relative flex size-full items-center justify-center">
       <div className="main-padding size-full h-full text-white">
-        <Tabs
-          tabs={ProfileTabs}
-          showContent={false}
-          tabsClassName="w-full"
-          buttonClassName="text-sm"
-          defaultIndex={0}
-        />
-        <div className="mt-4">{tabContents[0]}</div>
+        <ProfileTabs />
       </div>
     </div>
   );

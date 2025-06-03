@@ -23,6 +23,7 @@ interface TabsProps {
   onTabChange?: (index: number) => void;
   showContent?: boolean;
   onClick?: () => void;
+  renderContent?: (index: number) => React.ReactNode;
 }
 
 const Tabs = ({
@@ -33,6 +34,7 @@ const Tabs = ({
   containerClassName,
   buttonClassName,
   tabsClassName,
+  renderContent,
   buttonVariant = "default",
   showContent = true,
 }: TabsProps) => {
@@ -107,6 +109,8 @@ const Tabs = ({
           <div className="w-full">{tabs[selectedIndex]?.content}</div>
         </div>
       )}
+
+      {renderContent && renderContent(selectedIndex)}
     </div>
   );
 };

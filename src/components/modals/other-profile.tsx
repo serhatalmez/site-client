@@ -200,7 +200,7 @@ const OtherProfile = () => {
                     onClick={() => {
                       tipUserMutation.mutate({
                         amount: tipAmount,
-                        userIdentifier: getProfileQuery.data.data.id,
+                        userId: getProfileQuery.data.data.id,
                       });
                     }}
                     disabled={!tipCheckboxChecked || tipUserMutation.isPending}
