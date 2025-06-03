@@ -434,7 +434,7 @@ const Cashier = () => {
             onBack={() => {
               setCurrentMethodId("");
             }}
-            isPix={currentMethod?.key === "PIX"}
+            method={currentMethod?.key}
             region={region}
           />
 
