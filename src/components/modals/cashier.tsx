@@ -430,10 +430,7 @@ const Cashier = () => {
           />
 
           <CashierCardInfo
-            toggled={
-              currentMethod?.key === "BASIC_CARD" ||
-              currentMethod?.key === "PIX"
-            }
+            toggled={currentMethod?.provider === "NICHECLEAR"}
             onBack={() => {
               setCurrentMethodId("");
             }}
