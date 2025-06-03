@@ -59,7 +59,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
   };
 
   return (
-    <div className="mx-auto mb-8 flex w-full flex-col items-center justify-center gap-4 md:flex-row md:flex-wrap">
+    <div className="mx-auto mb-8 flex w-full flex-col items-center justify-center gap-4 tablet:scale-[0.8] tablet:flex-row tablet:gap-2 desktop:scale-100 desktop:gap-4">
       {(["daily", "weekly", "monthly"] as TPrizePoolType[]).map((type) => {
         const rakeCase = rakeCases?.[type];
 
@@ -76,7 +76,6 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
             key={type}
             className="relative flex h-auto min-h-40 w-full max-w-[400px] flex-row items-center rounded-lg border border-dark-1 bg-dark-2 p-4 shadow-dark-2-box"
           >
-            {/* Image section - always on left */}
             <div className="mr-6 flex h-24 w-32 flex-none items-center justify-center">
               <Image
                 src={RAKEBACK_IMAGES[type]}
@@ -90,9 +89,7 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
               />
             </div>
 
-            {/* Content section - right side column */}
             <div className="flex flex-1 flex-col gap-4">
-              {/* Title row */}
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-semibold text-white">
                   {titles[type]}
@@ -100,14 +97,12 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                 <Icons.InfoFilled className="size-4 text-light-2/60" />
               </div>
 
-              {/* Content wrapper with controlled width */}
               <div className="flex w-full max-w-[240px] flex-col gap-2">
-                {/* Buttons row */}
                 <div className="flex w-full flex-row gap-2">
                   <Button
                     size="sm"
                     onClick={() => handleOpenRakeCase(type)}
-                    disabled={isLocked}
+                    disabled={isLocked || rakeCase?.redeemable === 0}
                     className="flex-1"
                   >
                     Claim
@@ -123,10 +118,9 @@ const CaseDisplay: React.FC<CaseDisplayProps> = ({
                   </Button>
                 </div>
 
-                {/* Value display row */}
                 <div className="flex h-9 w-full items-center justify-center gap-2 rounded bg-[#13141B] px-4">
-                  <span className="text-xs font-semibold text-light-3">
-                    Next claim value
+                  <span className="hidden text-xs font-semibold text-light-3 sm:inline">
+                    Claim value
                   </span>
                   <span className="text-xs font-semibold text-light-2">|</span>
                   <Icons.Coin className="size-4 text-yellow-500" />

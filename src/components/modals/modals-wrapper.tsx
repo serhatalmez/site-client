@@ -21,6 +21,7 @@ import { XPBreakdown } from "@/components/modals/xp-breakdown";
 
 import { Cashier } from "./cashier";
 import ChangeUsernameReminderModal from "./change-username-reminder-modal";
+import RedeemCodeModal from "./redeem-code";
 import RulesCardModal from "./rules-card-modal";
 
 export default function ModalsWrapper() {
@@ -54,6 +55,7 @@ export default function ModalsWrapper() {
       <SSOModal />
       <Event />
       <InspectRewardCard />
+      <RedeemCodeModal />
     </>,
     document.body,
   );

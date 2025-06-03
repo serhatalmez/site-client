@@ -23,7 +23,7 @@ import { Button } from "../ui/button";
 
 const ASSETS = {
   getRankCaseImage: (rank: string) =>
-    `https://cdn.csgold.bet/assets/v2/rewards/${rank.toLowerCase()}.png`,
+    `https://cdn.csgold.bet/assets/v2/rewards/${rank.toLowerCase()}.webp`,
 };
 
 const formatItem = (item: CaseSkinInterface): CaseSkinInterface => {
@@ -425,9 +425,13 @@ const InspectRewardCard = () => {
           Items in this case
         </span>
         <div className="hide-scrollbar z-10 grid h-72 grid-cols-2 gap-2 overflow-auto pb-4 sm:grid-cols-3">
-          {getItems()?.map((item: CaseSkinInterface, index: number) => (
-            <ItemCard key={`${item.id}-${index}`} item={item} />
-          ))}
+          {getItems()
+            ?.sort(
+              (a: { price: number }, b: { price: number }) => b.price - a.price,
+            )
+            .map((item: CaseSkinInterface, index: number) => (
+              <ItemCard key={`${item.id}-${index}`} item={item} />
+            ))}
         </div>
       </div>
     </Modal>
