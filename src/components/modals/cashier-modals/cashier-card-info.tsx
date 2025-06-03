@@ -22,7 +22,7 @@ const CashierCardInfo = ({
   toggled,
   onBack,
   region,
-  method
+  method,
 }: ICreditCardProps) => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
@@ -35,8 +35,7 @@ const CashierCardInfo = ({
 
   const isPix = useMemo(() => {
     return method === "PIX";
-  }
-, [method]);
+  }, [method]);
 
   const [coinAmount, setCoinAmount] = useState<number | "">(20);
   const [fiatAmount, setFiatAmount] = useState<number | "">(20 / 1.64);
