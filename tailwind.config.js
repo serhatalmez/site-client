@@ -350,6 +350,8 @@ module.exports = {
       },
       screens: {
         xs: "430px",
+        tablet: "768px",
+        desktop: "1100px",
       },
       transitionTimingFunction: {
         "ultra-ease-in": "cubic-bezier(0,0,0.5,.5)",
