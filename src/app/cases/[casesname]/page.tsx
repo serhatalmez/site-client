@@ -32,6 +32,7 @@ const CasePage = () => {
   const [drops, setDrops] = useState<CaseSkinInterface[]>([]);
   const [isSpinning, setIsSpinning] = useState(false);
   const [goldToggle, setGoldToggle] = useState(false);
+  const [fastToggle, setFastToggle] = useState(false);
   const params = useParams();
   const caseName = decodeURIComponent(params.casesname as string).replace(
     /-/g,
@@ -56,7 +57,12 @@ const CasePage = () => {
   const handleOpenCase = async () => {
     if (!caseData?.id) return;
 
-    const res = await openSoloCaseDomain(caseData.id, caseAmount, goldToggle);
+    const res = await openSoloCaseDomain(
+      caseData.id,
+      caseAmount,
+      goldToggle,
+      fastToggle,
+    );
 
     trackBet(
       res.data.transactionId,
@@ -97,9 +103,12 @@ const CasePage = () => {
         });
       }
     }, 50);
-    setTimeout(() => {
-      setIsSpinning(false);
-    }, 9000);
+    setTimeout(
+      () => {
+        setIsSpinning(false);
+      },
+      fastToggle ? 5000 : 7000,
+    );
 
     setDrops(newDrops);
   };
@@ -159,7 +168,12 @@ const CasePage = () => {
   if (!caseData || !serverInfo) return null;
   return (
     <div className="main-padding flex size-full flex-col items-center gap-4 text-white">
-      <CaseHeader goldToggle={goldToggle} setGoldToggle={setGoldToggle} />
+      <CaseHeader
+        goldToggle={goldToggle}
+        setGoldToggle={setGoldToggle}
+        fastToggle={fastToggle}
+        setFastToggle={setFastToggle}
+      />
       <div className="flex size-full flex-col items-stretch gap-4 md:flex-row">
         <div className="relative z-30 order-1 flex h-[300px] w-full rounded border-dark-1 bg-dark-2 md:order-2 md:h-auto md:flex-1">
           <CaseSpinnerArrows isVert={useHorizontalLayout} />
@@ -179,6 +193,7 @@ const CasePage = () => {
                 orientation={useHorizontalLayout ? "horizontal" : "vertical"}
                 spinnerIndex={index}
                 goldToggle={goldToggle}
+                fastSpin={fastToggle}
               />
             ))}
           </div>
