@@ -1,22 +1,16 @@
 "use client";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Volume2, VolumeOff } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { VolumeSlider } from "@/components/volume-slider";
-import { EBattleMode } from "@/features/battles/constants";
 import { EModalType } from "@/features/modal/types";
+import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
 import LinkIcon from "@/icons/link.svg";
 import Safety from "@/icons/safety.svg";
-import { useRouter } from "next/navigation";
-import { VolumeSliderSimple } from "@/components/volume-slider-simple";
-import { Volume2, VolumeOff } from "lucide-react";
-import { soundManager } from "@/features/sound/sound-manager";
 
-interface MinesHeaderProps {}
-
-export default function BattleHeader({}: MinesHeaderProps) {
+export default function BattleHeader() {
   const [showTooltip, setShowTooltip] = useState(false);
   const { openModal } = useModal(EModalType.PROVABLY_FAIR);
   const router = useRouter();
@@ -45,11 +39,11 @@ export default function BattleHeader({}: MinesHeaderProps) {
   return (
     <div className="relative flex w-full flex-col justify-between gap-0 rounded-md">
       <div className=" flex w-full items-center justify-between ">
-        <div className="relative gap-3 z-10 flex items-center justify-between">
+        <div className="relative z-10 flex items-center justify-between gap-3">
           <Button
             onClick={() => router.back()}
             variant="ghost"
-            className="relative font-semibold transition-all duration-300 ease-in-out size-8"
+            className="relative size-8 font-semibold transition-all duration-300 ease-in-out"
           >
             <ChevronLeft className="size-5 text-light-2" />
           </Button>
@@ -72,7 +66,6 @@ export default function BattleHeader({}: MinesHeaderProps) {
             variant="ghost"
             size="icon"
             className="relative  px-3 duration-300 ease-in-out"
-            onClick={() => console.log("DO ME !")}
           >
             {soundOn ? (
               <Volume2 className="size-4 text-light-2" onClick={handleMute} />
@@ -88,7 +81,6 @@ export default function BattleHeader({}: MinesHeaderProps) {
             variant="ghost"
             size="icon"
             className="relative  px-3 duration-300 ease-in-out"
-            onClick={() => console.log("DO ME !")}
           >
             <Safety className="text-light-2" />
           </Button>

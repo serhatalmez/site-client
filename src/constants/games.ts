@@ -1,7 +1,7 @@
 import BattlesIcon from "@/icons/battles.svg";
 import CasesIcon from "@/icons/cases.svg";
-import RouletteIcon from "@/icons/spin.svg";
 import MinesIcon from "@/icons/mines.svg";
+import RouletteIcon from "@/icons/spin.svg";
 import type { IGame } from "@/types/games";
 
 const games: IGame[] = [

@@ -4,11 +4,24 @@ import { useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
 import { Button } from "@/components/ui/button";
+import { SOUND_KEYS } from "@/constants/sounds";
 import { useAppStore } from "@/features/app/store";
+import { soundManager } from "@/features/sound/sound-manager";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
 
 import { Input } from "./ui/input";
+
+interface BetInputProps {
+  type: string;
+  onlyClear?: boolean;
+  maxAmount?: number;
+  minAmount?: number;
+  betAmount: number;
+  onBetAmountChange: (amount: number) => void;
+  inputClassName?: string;
+  buttonPressSound?: boolean;
+}
 
 const BetInput = ({
   type,
@@ -17,6 +30,7 @@ const BetInput = ({
   betAmount,
   onBetAmountChange,
   inputClassName = "",
+  buttonPressSound = false,
 }: BetInputProps) => {
   const [ticker, setTicker] = useState<number>(0.0);
 
@@ -50,6 +64,11 @@ const BetInput = ({
     setAmount(0);
   };
 
+  function handleButtonPressSound() {
+    if (!buttonPressSound) return;
+    soundManager.play(SOUND_KEYS.MINES_TILE_HOVER);
+  }
+
   return (
     <div
       className={cn(
@@ -73,36 +92,36 @@ const BetInput = ({
       </div>
 
       <div className="flex items-center gap-2 max-md:pr-px">
+        {type && type !== "mines" && (
+          <div className="flex gap-2 max-md:hidden">
+            <Button variant="secondary" className="h-9 px-2" onClick={clear}>
+              <span>CLEAR</span>
+            </Button>
 
-        {type && type !== 'mines' && (
-                  <div className="flex gap-2 max-md:hidden">
-                  <Button variant="secondary" className="h-9 px-2" onClick={clear}>
-                    <span>CLEAR</span>
-                  </Button>
-        
-                  {[0.1, 0.5, 1, 5, 10].map((amount) => (
-                    <Button
-                      className="h-9 w-12"
-                      key={amount.toString()}
-                      variant="secondary"
-                      onClick={() => {
-                        setAmount(
-                          (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
-                            100,
-                        );
-                      }}
-                    >
-                      <span>+{amount}</span>
-                    </Button>
-                  ))}
-                </div>
-        
+            {[0.1, 0.5, 1, 5, 10].map((amount) => (
+              <Button
+                className="h-9 w-12"
+                key={amount.toString()}
+                variant="secondary"
+                onClick={() => {
+                  handleButtonPressSound();
+                  setAmount(
+                    (parseFloat((betAmount * 100).toFixed(2)) + amount * 100) /
+                      100,
+                  );
+                }}
+              >
+                <span>+{amount}</span>
+              </Button>
+            ))}
+          </div>
         )}
 
         <Button
           variant="secondary"
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
+            handleButtonPressSound();
             setAmount(betAmount / 2);
           }}
         >
@@ -112,6 +131,7 @@ const BetInput = ({
           variant="secondary"
           className="h-9 w-12 max-md:w-10 max-md:px-0"
           onClick={() => {
+            handleButtonPressSound();
             setAmount(betAmount * 2);
           }}
         >
@@ -121,6 +141,7 @@ const BetInput = ({
           variant="secondary"
           className="h-9 w-12 max-md:w-12 max-md:px-0"
           onClick={() => {
+            handleButtonPressSound();
             setAmount(Math.min(balance, maxAmount));
             setTicker(ticker + 1);
           }}
@@ -131,15 +152,5 @@ const BetInput = ({
     </div>
   );
 };
-
-interface BetInputProps {
-  type: string;
-  onlyClear?: boolean;
-  maxAmount?: number;
-  minAmount?: number;
-  betAmount: number;
-  onBetAmountChange: (amount: number) => void;
-  inputClassName?: string;
-}
 
 export { BetInput };
