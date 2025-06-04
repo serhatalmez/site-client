@@ -55,7 +55,7 @@ const NavbarBrowse = () => {
   const router = useRouter();
   const { raffleEndDate, leaderboardEndDate } = useLeaderboardStore();
   const [eventsOpen, setEventsOpen] = useState(false);
-  const redeemAffiliateModal = useModal(EModalType.CASHIER);
+  const redeemAffiliateModal = useModal(EModalType.REDEEM_AFFILIATE);
   const vaultModal = useModal(EModalType.VAULT);
   const [crispOpen, setCrispOpen] = useState(false);
   const [rewardsDropdownOpen, setRewardsDropdownOpen] = useState(false);
