@@ -154,12 +154,11 @@ const Market = () => {
         <div className="flex w-full flex-col">
           <Input
             type="text"
-            // variant={"secondary"}
-            // className="rounded-md size-full"
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
             onBlur={(e) => setSearch(e.target.value)}
+            variant="secondary"
           />
         </div>
 
@@ -213,7 +212,7 @@ const Market = () => {
 
       {skins.length > 0 ? (
         <>
-          <div className="mt-7 grid grid-cols-4 justify-center gap-5 overflow-hidden max-[1915px]:grid-cols-3 max-md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-4 justify-center gap-5  max-[1915px]:grid-cols-3 max-md:grid-cols-2">
             {skins.map((skin) => (
               <SkinCard
                 key={`${skin.id}${skin.price}${skin.name}`}
