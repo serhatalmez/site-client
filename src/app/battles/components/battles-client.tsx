@@ -18,6 +18,7 @@ import { getPaginationRange } from "@/utils/pagination";
 
 import BattlesHeader from "./battles-header";
 import { BattlesList } from "./battles-list";
+import { BattlesSkeleton } from "./battles-skeleton";
 
 interface BattlesClientProps {
   initialData: APIResponse<CaseBattleInterface[]>;
@@ -242,10 +243,16 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       </div>
 
       {activeTab === 0 ? (
-        <BattlesList battles={battles} />
+        isLoading ? (
+          <BattlesSkeleton count={5} isHistory={false} />
+        ) : (
+          <BattlesList battles={battles} />
+        )
       ) : (
         <>
-          {historyData?.data && historyData.data?.battles.length > 0 ? (
+          {isLoading ? (
+            <BattlesSkeleton count={5} isHistory={true} />
+          ) : historyData?.data && historyData.data?.battles.length > 0 ? (
             <div className="flex flex-col gap-4">
               <BattlesList
                 battles={historyData?.data.battles}

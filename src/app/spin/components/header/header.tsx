@@ -7,10 +7,23 @@ import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 import SpinHeaderButtons from "./header-buttons";
 import HeaderHistoryTile from "./header-history-tile";
+import { HistorySectionSkeleton } from "./history-section-skeleton";
 import Last100 from "./last-100";
 
 const HistorySection = memo(
-  ({ history, isMobile }: { history: number[]; isMobile: boolean }) => {
+  ({
+    history,
+    isMobile,
+    isLoading = false,
+  }: {
+    history: number[];
+    isMobile: boolean;
+    isLoading?: boolean;
+  }) => {
+    if (isLoading) {
+      return <HistorySectionSkeleton isMobile={isMobile} />;
+    }
+
     const shownHistory = isMobile
       ? [...history].reverse().slice(-7)
       : [...history].reverse();
@@ -57,15 +70,24 @@ const HistorySection = memo(
 
 HistorySection.displayName = "HistorySection";
 
-const Header = ({ history, counts, round }: IRouletteHeaderProps) => {
+const Header = ({
+  history,
+  counts,
+  round,
+  isLoading = false,
+}: IRouletteHeaderProps & { isLoading?: boolean }) => {
   const { isMobile } = useDeviceSize();
 
   return (
     <div className="mt-8 flex w-full items-center justify-center gap-12 max-lg:hidden">
-      <Last100 counts={counts} />
+      <Last100 counts={counts} isLoading={isLoading} />
 
       <div className="flex w-fit items-center justify-center">
-        <HistorySection history={history} isMobile={isMobile} />
+        <HistorySection
+          history={history}
+          isMobile={isMobile}
+          isLoading={isLoading}
+        />
       </div>
 
       <SpinHeaderButtons round={round} />
