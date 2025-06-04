@@ -12,9 +12,16 @@ import Info from "@/icons/info.svg";
 interface CaseHeaderProps {
   goldToggle: boolean;
   setGoldToggle: Dispatch<SetStateAction<boolean>>;
+  fastToggle: boolean;
+  setFastToggle: Dispatch<SetStateAction<boolean>>;
 }
 
-const CaseHeader = ({ goldToggle, setGoldToggle }: CaseHeaderProps) => {
+const CaseHeader = ({
+  goldToggle,
+  setGoldToggle,
+  fastToggle,
+  setFastToggle,
+}: CaseHeaderProps) => {
   const { openModal: openInfoModal } = useModal(EModalType.INFO_MODAL);
 
   return (
@@ -37,7 +44,14 @@ const CaseHeader = ({ goldToggle, setGoldToggle }: CaseHeaderProps) => {
           size="sm-icon"
           onClick={() => setGoldToggle((prev) => !prev)}
         >
-          <Icons.CsgoldVector className="size-5" />
+          <Icons.CsgoldVector />
+        </Button>
+        <Button
+          variant={fastToggle ? "default" : "secondary"}
+          size="sm-icon"
+          onClick={() => setFastToggle((prev) => !prev)}
+        >
+          <Icons.Bolt />
         </Button>
         <Button
           variant="secondary"
