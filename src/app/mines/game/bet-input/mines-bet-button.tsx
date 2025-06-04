@@ -1,7 +1,7 @@
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-import CoinIcon from "@/icons/coin.svg";
+
 interface MinesBetButtonProps {
   handleClick: (isCashout: boolean) => void;
   isActiveGame: boolean;
@@ -25,21 +25,6 @@ export default function MinesBetButton({
       >
         {isActiveGame ? "Cashout" : "Place Bet"}
       </Button>
-
-      {isActiveGame && (
-        <div className="mt-2 flex w-full items-center justify-center gap-2.5">
-          <p className="text-[1rem] font-bold text-green-1">
-            {currentCashoutMultiplier.toFixed(2)} x
-          </p>
-
-          <span className="flex items-center">
-            <CoinIcon className="mx-1 size-4" />
-            <p className="text-[1rem] font-bold text-white">
-              {currentCashoutAmount.toFixed(2)}
-            </p>
-          </span>
-        </div>
-      )}
     </div>
   );
 }

@@ -12,6 +12,8 @@ interface MinesInterface {
   minesCount: number;
   mines: number[];
   rounds: MinesRoundInterface[];
+  currentMultiplier: number | null;
+  nextMultiplier: number;
 }
 
 interface MinesRoundInterface {

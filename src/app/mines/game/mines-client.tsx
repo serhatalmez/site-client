@@ -39,6 +39,10 @@ function MinesClient() {
   const prevGameStateRef = useRef<MinesGameStates>(MinesGameStates.PREGAME);
   const [isBusted, setIsBusted] = useState(false);
 
+  const currentGameCoinAmountRef = useRef<number>(0);
+  const currentGameMultiplierRef = useRef<number>(0);
+  const currentGameNextMultiplierRef = useRef<number>(0);
+
   useEffect(() => {
     if (isPostGame || isPregame) {
       setIsActiveGame(false);
@@ -50,6 +54,8 @@ function MinesClient() {
         setIsOfflineMode(true);
         setIsActiveGame(false);
         return;
+      } else {
+        setIsOfflineMode(false);
       }
 
       if (isActiveGame) return;
@@ -78,7 +84,12 @@ function MinesClient() {
       setIsActiveGame(false);
       return;
     }
-    const { state, rounds, mines } = gameInfo;
+    const { state, rounds, mines, currentMultiplier, nextMultiplier, amount } =
+      gameInfo;
+
+    currentGameCoinAmountRef.current = amount;
+    currentGameMultiplierRef.current = currentMultiplier || 0;
+    currentGameNextMultiplierRef.current = nextMultiplier;
 
     setTotalTilesRevealed(rounds.length);
     setRevealedTiles(
@@ -141,8 +152,8 @@ function MinesClient() {
         <MinesBetContainer
           isOfflineMode={isOfflineMode}
           isActiveGame={isActiveGame}
-          currentCashoutMultiplier={0}
-          currentCashoutAmount={0}
+          currentCashoutMultiplier={currentGameMultiplierRef.current}
+          currentCashoutAmount={currentGameCoinAmountRef.current}
           cashoutHandler={cashOutBet}
         />
         <MinesGameContainer
@@ -153,6 +164,8 @@ function MinesClient() {
           mineLocations={mineIdx}
           revealedTiles={revealedTiles}
           isBust={isBusted}
+          currentCashoutMultiplier={currentGameNextMultiplierRef.current}
+          currentCashoutAmount={currentGameCoinAmountRef.current}
         />
       </div>
     </div>

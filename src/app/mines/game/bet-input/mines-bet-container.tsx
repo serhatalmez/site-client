@@ -13,6 +13,7 @@ import { useModal } from "@/hooks/useModal";
 
 import MinesAmountInput from "./mines-amount-input";
 import MinesBetButton from "./mines-bet-button";
+import MinesCashoutDisplay from "./mines-cashout-display";
 
 interface MinesBetContainerProps {
   isOfflineMode: boolean;
@@ -93,6 +94,12 @@ function MinesBetContainer({
 
       <MinesBetButton
         handleClick={handleClick}
+        isActiveGame={isActiveGame}
+        currentCashoutMultiplier={currentCashoutMultiplier}
+        currentCashoutAmount={currentCashoutAmount}
+      />
+
+      <MinesCashoutDisplay
         isActiveGame={isActiveGame}
         currentCashoutMultiplier={currentCashoutMultiplier}
         currentCashoutAmount={currentCashoutAmount}
