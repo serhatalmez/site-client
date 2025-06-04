@@ -37,9 +37,8 @@ const CSGoldDesc = () => {
               <div>
                 <p className="text-sm font-bold text-foreground">Spin</p>
                 <p className="text-sm text-foreground">
-                  A luck-based game similar to roulette or slots. Bet on
-                  outcomes like Black, Gold, White, Inferno and spin to see if
-                  fortune favors you.
+                  A luck-based game. Play on outcomes like Black, Gold, 
+                  White, and Inferno! Come see if fortune favors you.
                 </p>
               </div>
 
