@@ -8,8 +8,8 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
-import { changeAffiliateCode } from "@/features/affiliates/domain";
 import { EModalType } from "@/features/modal/types";
+import { affiliateUse } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 
 const RedeemCodeModal = () => {
@@ -17,7 +17,7 @@ const RedeemCodeModal = () => {
   const redeemModal = useModal(EModalType.REDEEM_AFFILIATE);
 
   const RedeemCodeMutation = useMutation({
-    mutationFn: changeAffiliateCode,
+    mutationFn: affiliateUse,
   });
 
   return (
