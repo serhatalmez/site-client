@@ -74,6 +74,10 @@ const Cashier = () => {
   );
   const [currentMethodId, setCurrentMethodId] = useState<string>();
 
+  const [currentMethodProvider, setCurrentMethodProvider] = useState<
+    string | undefined
+  >(undefined);
+
   const {
     setGame,
     setPage,
@@ -363,16 +367,25 @@ const Cashier = () => {
                       {methods
                         .filter((method) => method.category === "FIAT")
                         .map((method) => {
+                          const isGiftCard =
+                            method.subCategory === "GIFTCARD" ? true : false;
                           return (
                             <ProviderCard
                               key={method.id}
-                              logo={method.metadata?.icon}
-                              name={method.metadata.name}
-                              disabled={method.disabledCashierMethods.includes(
+                              logo={method?.metadata?.icon}
+                              name={
+                                isGiftCard
+                                  ? method?.provider
+                                  : method?.metadata?.name
+                              }
+                              disabled={method?.disabledCashierMethods.includes(
                                 cashierType,
                               )}
                               onClick={() => {
-                                setCurrentMethodId(method.id);
+                                setCurrentMethodId(method?.id);
+                                if (isGiftCard) {
+                                  setCurrentMethodProvider(method?.provider);
+                                }
                               }}
                             />
                           );
@@ -423,10 +436,12 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            toggled={currentMethod?.key === "GIFTCARD"}
+            toggled={currentMethodProvider !== undefined}
             onBack={() => {
               setCurrentMethodId("");
+              setCurrentMethodProvider(undefined);
             }}
+            type={currentMethod?.provider}
           />
 
           <CashierCardInfo

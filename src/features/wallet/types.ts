@@ -29,6 +29,7 @@ interface WalletMethodType {
   key: string;
   provider: string;
   category: string;
+  subCategory: string;
   disabledCashierMethods: string[];
   metadata: TransactionMetadataInterface;
   multipliers: {
