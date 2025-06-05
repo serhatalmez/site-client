@@ -36,12 +36,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import AffiliateCode from "./cashier-modals/cashier-affilaite-code";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
 import PlayRequired from "./cashier-modals/cashier-play-required";
 import ProviderCard from "./cashier-modals/cashier-provider-card";
-import RedeemCode from "./cashier-modals/cashier-redeem-code";
 import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
 
 const FixedSizeList =
@@ -398,8 +398,8 @@ const Cashier = () => {
                   </div>
                 </div>
                 {cashierType === "DEPOSIT" && (
-                  <div className="flex animate-fade-in flex-col gap-4 pb-5">
-                    <RedeemCode />
+                  <div className="flex animate-fade-in flex-col gap-4">
+                    <AffiliateCode />
                   </div>
                 )}
               </div>
