@@ -52,7 +52,7 @@ const VolumeSlider = ({
           size={buttonSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
-          <Volume />
+          <Volume className />
         </Button>
         {volumeSliderOpen && (
           <div
@@ -67,7 +67,7 @@ const VolumeSlider = ({
               onClick={() => handleVolumeChange([volume === 0 ? 50 : 0])}
             >
               {(volume === 0 && <Mute className="text-foreground" />) || (
-                <Volume />
+                <Volume className />
               )}
             </div>
             <Slider

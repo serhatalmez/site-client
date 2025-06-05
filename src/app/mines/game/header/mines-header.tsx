@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { VolumeSlider } from "@/components/volume-slider";
 import { EModalType } from "@/features/modal/types";
 import { soundManager } from "@/features/sound/sound-manager";
 import { useModal } from "@/hooks/useModal";
@@ -37,54 +38,59 @@ export default function BattleHeader() {
   }
 
   return (
-    <div className="relative flex w-full flex-col justify-between gap-0 rounded-md">
-      <div className=" flex w-full items-center justify-between ">
-        <div className="relative z-10 flex items-center justify-between gap-3">
-          <Button
-            onClick={() => router.back()}
-            variant="ghost"
-            className="relative size-8 font-semibold transition-all duration-300 ease-in-out"
-          >
-            <ChevronLeft className="size-5 text-light-2" />
-          </Button>
+    <div className=" flex w-full items-center justify-between ">
+      <div className="relative  z-10 flex items-center  gap-3">
+        <Button
+          onClick={() => router.back()}
+          variant="ghost"
+          className="relative size-8 font-semibold transition-all duration-300 ease-in-out"
+        >
+          <ChevronLeft className="size-4 text-light-2" />
+        </Button>
 
-          <p className="font-bold text-white">Mines</p>
-        </div>
+        <p className="font-bold text-white">Mines</p>
+      </div>
 
-        <div className="rihgt-0 flex w-full items-center    justify-end  gap-1">
-          <div className="relative">
-            <Button variant="ghost" size="icon" onClick={handleCopyLink}>
-              <LinkIcon className="size-5 text-light-2" />
+      <div className=" relative flex w-full items-center">
+        <div className="relative flex cursor-pointer items-center gap-0">
+          <div className="group relative flex cursor-pointer items-center gap-0 px-3">
+            <div className="relative">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() =>
+                  navigator.clipboard.writeText(window.location.href)
+                }
+              >
+                <LinkIcon className="size-4 text-light-2" />
+              </Button>
+            </div>
+            <Button variant="ghost" size="icon">
+              {soundOn ? (
+                <>
+                  <Volume2 className="size-4 text-light-2" />
+                  {/* <div className="absolute left-8 top-full mt-1  opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <VolumeSliderSimple className="flex w-[80px] text-light-2" />
+                  </div> */}
+                </>
+              ) : (
+                <VolumeOff
+                  className="size-4 text-light-2"
+                  onClick={handleUnmute}
+                />
+              )}
             </Button>
-            {showTooltip && (
-              <div className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-gray-b px-3 py-1.5 text-sm font-medium text-white shadow-lg backdrop-blur-sm after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-gray-b">
-                Link copied
-              </div>
-            )}
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="relative  px-3 duration-300 ease-in-out"
-          >
-            {soundOn ? (
-              <Volume2 className="size-4 text-light-2" onClick={handleMute} />
-            ) : (
-              <VolumeOff
-                className="size-4 text-light-2"
-                onClick={handleUnmute}
-              />
-            )}
-          </Button>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="relative  px-3 duration-300 ease-in-out"
-          >
-            <Safety className="text-light-2" />
-          </Button>
+          <VolumeSlider
+            className="!relative !w-auto !text-light-2"
+            sliderClassName="right-0"
+            left
+          />
         </div>
+        <Button variant="ghost" size="icon">
+          <Safety className="size-4 text-light-2" />
+        </Button>
       </div>
     </div>
   );
