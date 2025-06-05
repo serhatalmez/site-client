@@ -362,7 +362,8 @@ export default function Spinner({
                   setTimeout(() => {
                     soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
-                    playGoldSpinner(
+                    void playGoldSpinner(
+                      document,
                       `csg-special-spinner-item-${spinnerIndex}-${seat}-${40}-gold`,
                     );
 

@@ -6,6 +6,7 @@ import { colorToNumber } from "@/utils/number-to-color";
 import { settings } from "@/utils/settings";
 
 import { getImagePath } from "../helpers/utils";
+import { Last100Skeleton } from "./last-100-skeleton";
 
 interface ColorCounterProps {
   color: ERouletteColors;
@@ -43,9 +44,14 @@ ColorCounter.displayName = "ColorCounter";
 
 interface Last100Props {
   counts: Record<ERouletteColors, number>;
+  isLoading?: boolean;
 }
 
-const Last100 = ({ counts }: Last100Props) => {
+const Last100 = ({ counts, isLoading = false }: Last100Props) => {
+  if (isLoading) {
+    return <Last100Skeleton />;
+  }
+
   return (
     <div className="z-50 flex items-center gap-4 rounded-md">
       <div className="text-sm font-semibold text-light-3">Last 100</div>

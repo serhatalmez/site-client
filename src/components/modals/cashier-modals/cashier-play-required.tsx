@@ -1,5 +1,5 @@
+import DashedWarningBox from "@/components/ui/dashed-warning-box";
 import Coin from "@/icons/coin.svg";
-import Info from "@/icons/info_filled.svg";
 import { commafy } from "@/utils/commafy";
 interface PlayRequiredProps {
   wagered: number;
@@ -7,6 +7,11 @@ interface PlayRequiredProps {
 }
 
 const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
+  const safetyMessage = `To prevent abuse, you must play your deposit’s value 
+  in totality before you are able to withdraw. For example if you deposit 50 
+  coins you must play through with 50 coins before withdraws are available. 
+  For any questions contact support.`;
+
   return (
     <div className="flex flex-col gap-6">
       <div className="text-sm font-semibold text-light-3">Play Required</div>
@@ -35,15 +40,7 @@ const PlayRequired = ({ wagered, wagerToWithdraw }: PlayRequiredProps) => {
           }}
         />
       </div>
-      <div className="flex items-center gap-3 rounded-lg border-2 border-dashed border-light-5 bg-dark-1 p-4 text-light-5">
-        <Info className="size-8" />
-        <span className="text-sm font-semibold">
-          To prevent abuse, you must play your deposit’s value in totality
-          before you are able to withdraw. For example if you deposit 50 coins
-          you must play through with 50 coins before withdraws are available.
-          For any questions contact support.
-        </span>
-      </div>
+      <DashedWarningBox message={safetyMessage} />
     </div>
   );
 };

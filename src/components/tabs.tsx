@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { twMerge } from "tailwind-merge";
+
+import { cn } from "@/lib/utils";
 
 import { Button } from "./ui/button";
 
@@ -22,6 +23,7 @@ interface TabsProps {
   onTabChange?: (index: number) => void;
   showContent?: boolean;
   onClick?: () => void;
+  renderContent?: (index: number) => React.ReactNode;
 }
 
 const Tabs = ({
@@ -32,6 +34,7 @@ const Tabs = ({
   containerClassName,
   buttonClassName,
   tabsClassName,
+  renderContent,
   buttonVariant = "default",
   showContent = true,
 }: TabsProps) => {
@@ -75,12 +78,10 @@ const Tabs = ({
   };
 
   return (
-    <div
-      className={twMerge("flex flex-col items-start gap-4", containerClassName)}
-    >
+    <div className={cn("flex flex-col items-start gap-4", containerClassName)}>
       <div
         ref={containerRef}
-        className={twMerge(
+        className={cn(
           "relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-1 p-1 pb-1.5",
           tabsClassName,
         )}
@@ -88,7 +89,7 @@ const Tabs = ({
         {tabs.map((tab, index) => (
           <Button
             key={"tab.name" + index}
-            className={twMerge("flex-grow", buttonClassName)}
+            className={cn("flex-grow", buttonClassName)}
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? buttonVariant : "ghost"}
             size="sm"
@@ -108,6 +109,8 @@ const Tabs = ({
           <div className="w-full">{tabs[selectedIndex]?.content}</div>
         </div>
       )}
+
+      {renderContent && renderContent(selectedIndex)}
     </div>
   );
 };

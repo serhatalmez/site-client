@@ -5,6 +5,7 @@ import type {
   CaseSkinInterface,
   CaseWithSkinsInterface,
 } from "../battles/types";
+import type { IUser } from "../user/types";
 
 enum EModalType {
   "CHANGE_USERNAME_REMINDER" = "CHANGE_USERNAME_REMINDER",
@@ -32,7 +33,6 @@ enum EModalType {
   "COINFLIP_INFO" = "COINFLIP_INFO",
   "PLINKO_INFO" = "PLINKO_INFO",
   "CHAT_RULES_INFO" = "CHAT_RULES_INFO",
-  "TIP" = "TIP",
   "LEADERBOARD_RULES" = "LEADERBOARD_RULES",
   "RAFFLE_RULES" = "RAFFLE_RULES",
   "XP_BREAKDOWN" = "XP_BREAKDOWN",
@@ -100,6 +100,10 @@ type IModalData = {
   [EModalType.EVENT]?: EventData;
   [EModalType.OTHER_PROFILE]: {
     userId: string;
+    userData?: IUser;
+  };
+  [EModalType.TIP_USER]: {
+    userIdentifier: string;
   };
   [EModalType.PROVABLY_FAIR]: {
     data: ProvablyFairData;

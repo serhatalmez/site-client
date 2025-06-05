@@ -1,4 +1,4 @@
-export function playGoldSpinner(id: string) {
+export function playGoldSpinner(document: Document, id: string) {
   const video = document.getElementById(id) as HTMLVideoElement | null;
   if (!video) return;
 

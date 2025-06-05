@@ -29,6 +29,7 @@ const DisplayUser = ({
   borderColor,
   extra,
   truncateAt,
+  usernameClassName,
 }: {
   user: IShortUser;
   avatarOnly?: boolean;
@@ -42,6 +43,7 @@ const DisplayUser = ({
   extra?: React.ReactNode;
   borderColor?: "yellow-2" | "gray-800";
   truncateAt?: number;
+  usernameClassName?: string;
 }) => {
   if (!user) return null;
 
@@ -85,6 +87,7 @@ const DisplayUser = ({
                 "flex-1 truncate text-sm text-white overflow-hidden text-ellipsis whitespace-nowrap font-semibold",
                 "max-w-[120px] max-md:max-w-[50px]",
                 onClick && "cursor-pointer",
+                usernameClassName,
               )}
               onClick={onClick}
             >

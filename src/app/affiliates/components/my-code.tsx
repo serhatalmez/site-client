@@ -38,7 +38,7 @@ function MyCode({ affiliate }: { affiliate: IAffiliate }) {
           <Input
             type="text"
             className={
-              "ml-[-11px] w-28 max-w-28 text-xs font-semibold text-white md:text-sm"
+              "ml-[-11px] w-full text-xs font-semibold text-white md:text-sm"
             }
             value={affiliateCode}
             onChange={(e) => setAffiliateCode(e.target.value)}

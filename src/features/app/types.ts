@@ -32,6 +32,7 @@ interface AppStore {
   onlines: {
     chat: number;
   };
+  region: string;
   houseEdge: Record<GameType, number>;
   getServerTime: () => number;
   isTwoFactorEnabled: boolean;

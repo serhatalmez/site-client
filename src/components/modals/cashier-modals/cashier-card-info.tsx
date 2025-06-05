@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { makeNicheclearDeposit } from "@/features/wallet/domain";
 import Check from "@/icons/check.svg";
@@ -14,15 +14,15 @@ import { Input } from "../../ui/input";
 interface ICreditCardProps {
   toggled: boolean;
   onBack: () => void;
-  isPix?: boolean;
   region?: string;
+  method?: string;
 }
 
 const CashierCardInfo = ({
   toggled,
   onBack,
-  isPix,
   region,
+  method,
 }: ICreditCardProps) => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
@@ -32,6 +32,10 @@ const CashierCardInfo = ({
     type: "error" | "success";
     message: string;
   } | null>(null);
+
+  const isPix = useMemo(() => {
+    return method === "PIX";
+  }, [method]);
 
   const [coinAmount, setCoinAmount] = useState<number | "">(20);
   const [fiatAmount, setFiatAmount] = useState<number | "">(20 / 1.64);
@@ -70,10 +74,11 @@ const CashierCardInfo = ({
         message: "Deposit link created successfully, redirecting...",
       });
     },
-    onError: () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (error: any) => {
       setMessage({
         type: "error",
-        message: "An error occurred.",
+        message: error?.response?.data?.error.message || "An error occurred.",
       });
     },
   });
@@ -112,6 +117,15 @@ const CashierCardInfo = ({
       return;
     }
 
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setMessage({
+        type: "error",
+        message: "Please enter a valid email address.",
+      });
+
+      return;
+    }
+
     if (typeof coinAmount === "number" && isPix) {
       handleNicheclearDeposit.mutate({
         paymentMethod: "PIX",
@@ -124,7 +138,7 @@ const CashierCardInfo = ({
       });
     } else if (typeof coinAmount === "number") {
       handleNicheclearDeposit.mutate({
-        paymentMethod: "BASIC_CARD",
+        paymentMethod: method || "BASIC_CARD",
         amount: coinAmount,
         firstName,
         lastName,

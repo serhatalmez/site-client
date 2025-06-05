@@ -132,7 +132,7 @@ const Vault = () => {
     const lockDate = new Date();
     lockDate.setHours(lockDate.getHours() + totalHours);
 
-    await lockVault.mutate(lockDate.toISOString());
+    lockVault.mutate({ days: Number(days), hours: Number(hours) });
     setDays("");
     setHours("");
   };

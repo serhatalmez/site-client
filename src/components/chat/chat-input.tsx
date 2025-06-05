@@ -1,121 +1,166 @@
-import { PopoverTrigger } from "@radix-ui/react-popover";
 import { useMutation } from "@tanstack/react-query";
-import { useCallback, useRef, useState } from "react";
+import type { RefObject } from "react";
+import {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 import { sendChatMessage } from "@/features/chat/domain";
 import { EChatRoom } from "@/features/chat/types";
 import { EModalType } from "@/features/modal/types";
+import type { IUser } from "@/features/user/types";
 import { useModal } from "@/hooks/useModal";
 import Emoji from "@/icons/emoji.svg";
 import ChatRules from "@/icons/rules.svg";
 import SendIcon from "@/icons/send.svg";
-import TipRain from "@/icons/tip-rain.svg";
 import type { IEmoji } from "@/types/emoji";
 
 import { ChatEmoji } from "../app-chat-emoji";
 import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { Popover, PopoverContent } from "../ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 
-interface IChatInputProps {
-  setInputRef: React.Dispatch<React.SetStateAction<HTMLInputElement | null>>;
+interface ChatInputProps {
+  ref: RefObject<HTMLTextAreaElement>;
+  me: IUser | null;
 }
 
-export default function ChatInput({ setInputRef }: IChatInputProps) {
-  const mentionAddedRef = useRef(false);
-  const tipModal = useModal(EModalType.TIP);
-  const chatRulesModal = useModal(EModalType.RULES_MODAL);
-  const [inputContent, setInputContent] = useState("");
+const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
+  (props, ref) => {
+    const inputRef = useRef<HTMLTextAreaElement>(null);
+    const mentionAddedRef = useRef(false);
 
-  const onSendMessage = useMutation({
-    mutationFn: sendChatMessage,
-    onSuccess: () => {
-      setInputContent("");
-    },
-  });
+    const chatRulesModal = useModal(EModalType.RULES_MODAL);
+    const tipModal = useModal(EModalType.TIP_USER);
 
-  const handleInputChange = useCallback((newContent: string) => {
-    setInputContent(newContent);
-  }, []);
+    const [inputLength, setInputLength] = useState(0);
 
-  const handleEmojiInsert = useCallback((emoji: IEmoji) => {
-    setInputContent((prevContent) => `${prevContent} :${emoji.key}: `);
-  }, []);
+    useImperativeHandle(ref, () => inputRef.current as HTMLTextAreaElement, [
+      inputRef,
+    ]);
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter" && inputContent.trim()) {
-      event.preventDefault();
-      onSendMessage.mutate({
-        room: EChatRoom.EN,
-        message: inputContent,
-      });
-      mentionAddedRef.current = false;
-    }
-  };
+    const onSendMessage = useMutation({
+      mutationFn: sendChatMessage,
+      onSuccess: () => {
+        if (inputRef.current) {
+          mentionAddedRef.current = false; // Reset mention added state
+          inputRef.current.value = "";
+          inputRef.current.style.height = "auto"; // Reset height after sending
+          setInputLength(0);
+        }
+      },
+    });
 
-  return (
-    <div className="-mt-4 mb-1 flex w-full flex-col  items-center gap-2">
-      <div className="relative flex w-full items-center gap-1 rounded-lg border border-dark-1 bg-dark-4 p-1 pl-4">
-        {/* Input */}
-        <Input
-          placeholder="Type something..."
-          className="flex size-full text-wrap p-0 font-semibold placeholder:text-light-3"
-          value={inputContent}
-          variant={"transparent"}
-          onChange={(e) => handleInputChange(e.target.value)}
-          onKeyDown={handleKeyDown}
+    const handleInputChange = useCallback(
+      (newContent: string) => {
+        if (inputRef.current) {
+          setInputLength(newContent.length);
+
+          if (newContent.length > 160) {
+            newContent = newContent.slice(0, 160);
+          }
+
+          inputRef.current.value = newContent;
+          inputRef.current.style.height = "auto";
+          inputRef.current.style.height = `${inputRef.current.scrollHeight}px`;
+          setInputLength(newContent.length);
+        }
+      },
+      [inputRef],
+    );
+
+    const handleEmojiInsert = useCallback((emoji: IEmoji) => {
+      if (inputRef.current) {
+        const currentContent = inputRef.current.value;
+        const newContent = `${currentContent} :${emoji.key}: `;
+
+        inputRef.current.value = newContent;
+        inputRef.current.style.height = "auto";
+        inputRef.current.style.height = `${inputRef.current.scrollHeight}px`;
+        setInputLength(newContent.length);
+      }
+    }, []);
+
+    const handleSendMessage = useCallback(() => {
+      if (inputRef.current && inputRef.current.value.trim() !== "") {
+        onSendMessage.mutate({
+          room: EChatRoom.EN,
+          message: inputRef.current.value.trim(),
+        });
+      }
+    }, [inputRef, onSendMessage]);
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (event.key === "Enter" && inputRef.current) {
+        event.preventDefault();
+        handleSendMessage();
+      }
+    };
+
+    return (
+      <div className="-mt-4 flex w-full flex-col gap-2">
+        <div className="relative flex h-auto w-full items-center gap-1 rounded border border-dark-1 bg-dark-4 p-1 pl-4">
+          {/* Input */}
+          {/* <Input
+          placeholder="Type message"
+          className="flex sizso it's justyDown}
           ref={(el) => {
             setInputRef(el);
           }}
-        />
+        /> */}
 
-        <Popover>
-          <PopoverTrigger className="flex items-center justify-center p-2 text-light-3 hover:text-yellow-2">
-            <Emoji className="size-5" />
-          </PopoverTrigger>
-          <PopoverContent
-            variant="secondary"
-            className="right-2 z-[99999] mb-4 mr-5 bg-none"
+          <textarea
+            placeholder="Type message"
+            className="relative flex size-full resize-none text-wrap bg-transparent p-0 text-sm font-medium outline-none placeholder:text-light-3"
+            onChange={(e) => handleInputChange(e.target.value)}
+            onKeyDown={handleKeyDown}
+            ref={inputRef}
+            rows={1}
+            maxLength={160}
+            style={{ height: "auto", overflow: "auto" }}
+          />
+
+          <Popover>
+            <PopoverTrigger className="flex !h-full items-center justify-center p-2 text-light-3 hover:text-yellow-2">
+              <Emoji className="size-[18px]" />
+            </PopoverTrigger>
+            <PopoverContent
+              variant="secondary"
+              className="right-2 z-[99999] mb-4 mr-5 bg-none"
+            >
+              <ChatEmoji insertEmoji={handleEmojiInsert} />
+            </PopoverContent>
+          </Popover>
+          <Button
+            variant={"secondary"}
+            className="!h-full min-w-[34px] p-2"
+            onClick={handleSendMessage}
           >
-            <ChatEmoji insertEmoji={handleEmojiInsert} />
-          </PopoverContent>
-        </Popover>
-        <Button
-          variant={"secondary"}
-          size={"icon"}
-          className="px-4"
-          onClick={() => {
-            if (inputContent.trim()) {
-              onSendMessage.mutate({
-                room: EChatRoom.EN,
-                message: inputContent,
-              });
-              mentionAddedRef.current = false;
-            }
-          }}
-        >
-          <SendIcon />
-        </Button>
-      </div>
-      <div className="flex w-full justify-between px-2 ">
-        {/* <div className="text-sm font-semibold text-light-5">
-            <p>{inputContent.length}/160</p>
-          </div> */}
-        <div
-          className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
-          onClick={() => tipModal.openModal()}
-        >
-          <TipRain />
-          <div className="text-sm font-semibold">Send Tip</div>
+            <SendIcon className="size-[18px]" />
+          </Button>
         </div>
-        <div
-          className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
-          onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
-        >
-          <ChatRules className="size-4" />
-          <div className="text-sm font-semibold">Chat Rules</div>
+        <div className="flex w-full justify-between px-0.5">
+          <div
+            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
+            onClick={() => tipModal.openModal()}
+          >
+            <div className="text-sm font-semibold">Send Tip</div>
+          </div>
+
+          <div
+            className="flex cursor-pointer items-center gap-1 text-light-5 hover:text-light-2"
+            onClick={() => chatRulesModal.openModal({ type: "CHAT" })}
+          >
+            <ChatRules className="size-4" />
+            <div className="text-sm font-medium">Chat Rules</div>
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
+    );
+  },
+);
+
+ChatInput.displayName = "ChatInput";
+export default ChatInput;

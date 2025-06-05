@@ -3,7 +3,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { TurnstileComponent } from "@/components/turnstile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
@@ -17,6 +16,7 @@ import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
 
+import AnimatedNumber from "../animated-number";
 import { Button } from "../ui/button";
 
 const RainPopup = () => {
@@ -88,11 +88,7 @@ const RainPopup = () => {
   useEffect(() => {
     const calculateTimeLeft = () => {
       const endDate = new Date(rain.updatedTimer);
-      // Use server time sync if available, fallback to client time
-      const currentTime = getServerTime
-        ? getServerTime()
-        : new Date().getTime();
-      const difference = endDate.getTime() - currentTime;
+      const difference = endDate.getTime() - new Date().getTime();
 
       if (difference > 0) {
         const hours = Math.floor(difference / 1000 / 60 / 60);
@@ -136,7 +132,7 @@ const RainPopup = () => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [rain, getServerTime]);
+  }, [rain]);
 
   return (
     <div className="absolute top-14 z-20 flex w-full flex-col items-start rounded-lg bg-dark-2">
@@ -163,24 +159,25 @@ const RainPopup = () => {
         <div className="flex size-full items-center justify-end gap-1 p-3 pl-2">
           <div className="flex items-center justify-start gap-1 rounded bg-white/30 px-3 py-2 font-semibold text-light-1 backdrop-blur-sm">
             <Coin />
-            <BetAnimatedNumber value={rain.updatedPrize} />
+            <AnimatedNumber
+              value={rain.updatedPrize}
+              className="!mx-0 !text-sm"
+            />
           </div>
         </div>
       </div>
       <div className="flex w-full flex-col items-center justify-center gap-3 p-3 pb-3.5">
         <div className="flex w-full items-center justify-between">
-          <div className="flex items-center gap-1 font-medium text-light-2">
+          <div className="flex items-center gap-1 font-medium text-light-3">
             <Clock className="size-4" />
             <span className="text-xs font-semibold" ref={timeLeftRef}></span>
           </div>
-          <div className="flex items-center gap-1 font-medium text-light-2">
+          <div className="flex items-center gap-1 font-medium text-light-3">
             <User className="size-4" />
             {rain.entries && rain.entries.length > 0 ? (
-              <span className="text-xs font-semibold">
-                {rain.entries.length}
-              </span>
+              <span className="text-xs font-medium">{rain.entries.length}</span>
             ) : (
-              <span className="text-xs font-semibold">0</span>
+              <span className="text-xs font-medium">0</span>
             )}
           </div>
         </div>

@@ -44,7 +44,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
   }, []);
 
   useEffect(() => {
-    if (me) {
+    if (me && me.tradeUrl && me.tradeUrl.length > 0) {
       setTradeLink(me.tradeUrl);
     }
   }, [me]);
