@@ -91,5 +91,4 @@ const CopyableField = ({
 };
 
 export default CopyableField;
-
 export { IconSize };
