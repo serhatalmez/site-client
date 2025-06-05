@@ -5,6 +5,7 @@ import { trackButtonClick } from "@/utils/google";
 
 import { Button } from "../../ui/button";
 import ProviderCard from "./cashier-provider-card";
+import RedeemCode from "./cashier-redeem-code";
 
 interface IGiftCardsProps {
   toggled: boolean;
@@ -84,6 +85,9 @@ const GiftCards = ({ toggled, onBack }: IGiftCardsProps) => {
               }}
             />
           ))}
+        </div>
+        <div className="flex animate-fade-in flex-col gap-4 pb-5">
+          <RedeemCode />
         </div>
       </div>
     </div>

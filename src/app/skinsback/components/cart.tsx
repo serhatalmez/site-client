@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { FaCartArrowDown, FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
+import { SkinCardSkeleton } from "@/app/skinsback/components/skin-card-skeleton";
 import { Button } from "@/components/ui/button";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext/SkinsbackContext";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -68,29 +69,32 @@ const Cart = () => {
             className="mb-[10px] w-[90%]"
             onClick={removeAllFromCart}
           >
-            DESELECT ALL ITEMS
+            Clear Cart
           </Button>
 
           <div className="scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-600 max-h-[80%] w-[90%] overflow-y-auto">
-            {" "}
-            {cart.skins.map((skin) => (
-              <div key={skin.id}>
-                <SkinCard
-                  addToCart={addToCart}
-                  inCart
-                  skin={skin}
-                  removeFromCart={removeFromCart}
-                  key={`${skin.id}${skin.name}${skin.price}`}
-                />
-              </div>
-            ))}
+            {isLoading && cart.skins.length === 0 ? (
+              <SkinCardSkeleton count={3} inCart={true} layout="list" />
+            ) : (
+              cart.skins.map((skin) => (
+                <div key={skin.id} className="mb-2">
+                  <SkinCard
+                    addToCart={addToCart}
+                    inCart
+                    skin={skin}
+                    removeFromCart={removeFromCart}
+                    key={`${skin.id}${skin.name}${skin.price}`}
+                  />
+                </div>
+              ))
+            )}
           </div>
 
           <Button
             className="mb-[10px] w-[90%]" // Debug border
             onClick={makeWithdraw}
           >
-            WITHDRAW SELECTED SKINS
+            Withdraw Skins
           </Button>
         </>
       )}

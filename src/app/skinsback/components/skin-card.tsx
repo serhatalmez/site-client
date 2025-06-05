@@ -31,67 +31,74 @@ const SkinCard = ({
     game === "cs2" ? 730 : game === "dota2" ? 570 : 252490
   }/${skin.classid}/200x200`;
 
+  const rarityColor = rarityToColor(
+    skin.extra.rarity ?? "",
+    skin.extra.quality ?? "",
+    skin.price,
+  );
+
   if (inCart) {
     return (
-      <div className="relative mb-2 flex h-[75px] items-center justify-between overflow-hidden rounded border border-[#202430] bg-dark-2 p-3">
-        <div className="flex w-[100px] items-center justify-center">
-          <Image
-            height={
-              (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 80
-            }
-            width={
-              (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 80
-            }
-            src={imageUrl}
-            alt={skin.name}
-            style={{
-              filter: "drop-shadow(10px 10px 5px #080808)",
-            }}
-            className="absolute z-10 object-scale-down"
-          />
-          <Image
-            height={35}
-            width={35}
-            src="/web-app-manifest-192x192.png"
-            alt="logo"
-            className="absolute"
-            style={{
-              opacity: "0.075",
-              filter: `drop-shadow(0px 1000px 0 ${rarityToColor(
-                skin.extra.rarity ?? "",
-                skin.extra.quality ?? "",
-                skin.price,
-              )})`,
-            }}
-          />
-          <span
-            className="absolute size-8 opacity-50 blur-lg"
-            style={{
-              backgroundColor: rarityToColor(
-                skin.extra.rarity ?? "",
-                skin.extra.quality ?? "",
-                skin.price,
-              ),
-            }}
-          ></span>
+      <div className="flex h-[75px] items-center overflow-hidden rounded border border-[#202430] bg-dark-2 p-3 ">
+        <div className="relative flex h-full w-[100px] shrink-0 items-center justify-center">
+          <div className="relative">
+            <Image
+              height={
+                (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 80
+              }
+              width={
+                (skin.extra.type ?? "").toLowerCase() === "gloves" ? 87.5 : 80
+              }
+              src={imageUrl}
+              alt={skin.name}
+              style={{
+                filter: "drop-shadow(10px 10px 5px #080808)",
+              }}
+              className="relative z-10 object-scale-down"
+            />
+
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{ "--rarity-color": rarityColor } as React.CSSProperties}
+            >
+              <Image
+                height={35}
+                width={35}
+                src="/web-app-manifest-192x192.png"
+                alt="logo"
+                className="opacity-[0.075]"
+                style={{
+                  filter: `drop-shadow(0px 1000px 0 var(--rarity-color))`,
+                }}
+              />
+              <span
+                className="absolute size-8 opacity-50 blur-lg"
+                style={{ backgroundColor: rarityColor }}
+              />
+            </div>
+          </div>
         </div>
-        <div className="mr-3 flex items-center font-bold text-light-1">
+
+        <div className="flex flex-1 items-center gap-2 font-bold text-light-1">
           <Image
             src="/assets/img/app/chips.svg"
             alt="Chips"
             width={16}
             height={16}
-            className="mr-2"
           />
-          {Number(skin.price).toLocaleString("en-US", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })}{" "}
+          <span>
+            {Number(skin.price).toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}
+          </span>
         </div>
+
         <Button
           variant="secondary"
           size="sm"
           onClick={() => removeFromCart(skin)}
+          className="shrink-0"
         >
           X
         </Button>
@@ -101,75 +108,72 @@ const SkinCard = ({
 
   return (
     <div
-      className="duration-[400s] group relative  flex h-[280px] cursor-pointer flex-col overflow-hidden rounded border border-[#202430] bg-dark-4 p-4 drop-shadow-sm transition-all hover:translate-y-[-10px] hover:border-primary hover:shadow-lg"
+      className="duration-[400ms] group relative grid  cursor-pointer grid-rows-[1fr_auto_auto_auto] gap-4 overflow-hidden rounded border border-[#202430] bg-dark-4 p-4 drop-shadow-sm transition-all hover:translate-y-[-10px] hover:border-primary hover:shadow-lg"
       onClick={() => addToCart(skin)}
-      style={{
-        background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
-      }}
+      style={
+        {
+          background: `radial-gradient(73% 54.75% at 4.67% 0%, #2B2F3E 0%, #191B22 100%)`,
+          "--rarity-color": rarityColor,
+        } as React.CSSProperties
+      }
     >
-      <div className="my-4 flex h-[120px] w-full items-center">
-        <div className="relative flex flex-1 items-center justify-center">
+      <div className="flex items-center justify-center">
+        <div className="flex items-center gap-4">
           <div className="relative flex items-center justify-center">
-            <Image
-              height={
-                (skin.extra.type ?? "").toLowerCase() === "gloves" ? 155 : 175
-              }
-              width={
-                (skin.extra.type ?? "").toLowerCase() === "gloves" ? 155 : 175
-              }
-              src={imageUrl}
-              alt={skin.name}
-              style={{
-                filter: "drop-shadow(10px 10px 5px #080808)",
-              }}
-              className="z-10 object-scale-down transition-transform group-hover:rotate-6 group-hover:scale-110"
-            />
-            <Image
-              height={75}
-              width={75}
-              src="/web-app-manifest-192x192.png"
-              alt="logo"
-              className="absolute"
-              style={{
-                opacity: "0.075",
-                filter: `drop-shadow(0 1000px 0 ${rarityToColor(
-                  skin.extra.rarity ?? "",
-                  skin.extra.quality ?? "",
-                  skin.price,
-                )})`,
-              }}
-            />
-            <span
-              className="absolute size-12 opacity-35 blur-lg"
-              style={{
-                backgroundColor: rarityToColor(
-                  skin.extra.rarity ?? "",
-                  skin.extra.quality ?? "",
-                  skin.price,
-                ),
-              }}
-            ></span>
-          </div>
-        </div>
-
-        {skin.stickers && skin.stickers.length > 0 && (
-          <div className="flex flex-col items-center justify-center gap-1 pl-2">
-            {skin.stickers.map((sticker, index) => (
+            <div className="relative">
               <Image
-                key={index}
-                height={30}
-                width={30}
-                src={sticker.img}
-                alt={sticker.name}
-                className="object-cover"
+                height={
+                  (skin.extra.type ?? "").toLowerCase() === "gloves" ? 155 : 175
+                }
+                width={
+                  (skin.extra.type ?? "").toLowerCase() === "gloves" ? 155 : 175
+                }
+                src={imageUrl}
+                alt={skin.name}
+                style={{
+                  filter: "drop-shadow(10px 10px 5px #080808)",
+                }}
+                className="relative z-10 object-scale-down transition-transform group-hover:rotate-6 group-hover:scale-110"
               />
-            ))}
+
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Image
+                  height={75}
+                  width={75}
+                  src="/web-app-manifest-192x192.png"
+                  alt="logo"
+                  className="opacity-[0.075]"
+                  style={{
+                    filter: `drop-shadow(0 1000px 0 var(--rarity-color))`,
+                  }}
+                />
+                <span
+                  className="absolute size-12 opacity-35 blur-lg"
+                  style={{ backgroundColor: rarityColor }}
+                />
+              </div>
+            </div>
           </div>
-        )}
+
+          {skin.stickers && skin.stickers.length > 0 && (
+            <div className="flex flex-col gap-2">
+              {skin.stickers.map((sticker, index) => (
+                <Image
+                  key={index}
+                  height={30}
+                  width={30}
+                  src={sticker.img}
+                  alt={sticker.name}
+                  className="object-cover"
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
-      <div className="mb-3 w-full text-left">
-        <h3 className=" text-xs text-light-3">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-xs text-light-3">
           {weaponName.includes(" | ")
             ? weaponName.split(" | ")[0].replace("★ ", "")
             : weaponName.startsWith("Sticker")
@@ -185,25 +189,23 @@ const SkinCard = ({
         </h3>
       </div>
 
-      <div className="flex w-full justify-start">
-        <div className="flex items-center gap-2">
-          <Image
-            src="/assets/img/app/chips.svg"
-            alt="Chips"
-            width={16}
-            height={16}
-          />
-          <span className="text-lg font-bold text-light-1">
-            {Number(skin.price).toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2,
-            })}
-          </span>
-        </div>
+      <div className="flex items-center gap-2">
+        <Image
+          src="/assets/img/app/chips.svg"
+          alt="Chips"
+          width={16}
+          height={16}
+        />
+        <span className="text-lg font-bold text-light-1">
+          {Number(skin.price).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })}
+        </span>
       </div>
 
       {skin.float && (
-        <div className="flex w-full items-center justify-between text-sm text-light-2">
+        <div className="flex items-center justify-between text-sm text-light-2">
           <span>{wear}</span>
           <div className="flex items-center gap-2">
             <span>{parseFloat(skin.float).toFixed(3)}</span>
