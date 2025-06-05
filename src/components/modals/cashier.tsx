@@ -36,7 +36,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import AffiliateCode from "./cashier-modals/cashier-affilaite-code";
+import AffiliateCode from "./cashier-modals/cashier-affiliate-code";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
