@@ -76,8 +76,9 @@ export default function AnimatedNumber({
   return (
     <div
       className={cn(
-        "mx-1 inline-flex items-center justify-start gap-0.5 text-xs font-semibold tabular-nums",
+        " inline-flex items-center justify-start gap-0.5 text-xs font-semibold tabular-nums",
         className,
+        showCoins && "mx-1",
       )}
     >
       {showCoins && <Coin className="!size-4" />}

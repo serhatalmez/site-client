@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { BetAnimatedNumber } from "@/components/bet-animated-number";
+import AnimatedNumber from "@/components/animated-number";
 import { LevelArea } from "@/components/level-area";
 import Pin from "@/icons/pin.svg";
 import { cn } from "@/lib/utils";
@@ -72,17 +72,17 @@ const NewMobileBetItem = ({
             <>
               <span className="text-sm font-semibold text-green-1">+</span>
               <span className="text-sm font-semibold text-green-1">
-                <BetAnimatedNumber value={bet.amount} />
+                <AnimatedNumber value={bet.amount} />
               </span>
             </>
           ) : (
             <span className="text-sm font-semibold text-light-1 opacity-30">
-              <BetAnimatedNumber value={bet.amount} />
+              <AnimatedNumber value={bet.amount} />
             </span>
           )
         ) : (
           <span className="text-sm font-semibold text-light-1">
-            <BetAnimatedNumber value={bet.amount} />
+            <AnimatedNumber value={bet.amount} />
           </span>
         )}
       </div>
