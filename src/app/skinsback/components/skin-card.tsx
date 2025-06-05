@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import React from "react";
-import { FaEye } from "react-icons/fa";
 
 import { Button } from "@/components/ui/button";
 import { useSkinsbackContext } from "@/contexts/SkinsbackContext";
@@ -209,13 +208,6 @@ const SkinCard = ({
           <span>{wear}</span>
           <div className="flex items-center gap-2">
             <span>{parseFloat(skin.float).toFixed(3)}</span>
-            <FaEye
-              className="cursor-pointer text-light-2 transition-colors hover:text-yellow-2"
-              onClick={(e) => {
-                e.stopPropagation();
-                window.open(skin.link, "_blank");
-              }}
-            />
           </div>
         </div>
       )}

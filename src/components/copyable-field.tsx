@@ -30,11 +30,43 @@ const CopyableField = ({
 }: CopyableFieldProps) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
+  const fallbackCopy = (text: string): boolean => {
+    try {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      textArea.style.top = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      const successful = document.execCommand("copy");
+      document.body.removeChild(textArea);
+      return successful;
+    } catch {
+      return false;
+    }
+  };
+
   const handleCopy = async (text: string, field: string) => {
     if (!text) return;
-    await navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 1000);
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        if (!fallbackCopy(text)) return;
+      }
+
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 1000);
+    } catch {
+      if (fallbackCopy(text)) {
+        setCopiedField(field);
+        setTimeout(() => setCopiedField(null), 1000);
+      }
+    }
   };
 
   return (
@@ -66,5 +98,4 @@ const CopyableField = ({
 };
 
 export default CopyableField;
-
 export { IconSize };
