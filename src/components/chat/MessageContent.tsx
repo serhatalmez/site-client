@@ -75,13 +75,31 @@ const MessageContent: React.FC<MessageContentProps> = React.memo(
       [],
     );
 
+    // Check if message contains a mention of the reader
+    const containsMention = useMemo(() => {
+      if (!readerName || message.type !== EMessageType.USER) return false;
+      const content = message.message || "";
+      const escapedReaderName = readerName.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&",
+      );
+      const regex = new RegExp(`@${escapedReaderName}`, "gi");
+      return regex.test(content);
+    }, [message, readerName]);
+
     const messageContent = useMemo(
       () => parseMessageWithEmojisAndMentions(message, readerName),
       [message, parseMessageWithEmojisAndMentions, readerName],
     );
 
     return (
-      <div className="w-full text-left text-sm font-medium leading-6 text-light-3">
+      <div
+        className={`w-full text-left text-sm font-medium leading-6 text-light-3  ${
+          containsMention
+            ? "bg-gradient-to-r from-yellow-2/10 to-yellow-2/0"
+            : ""
+        }`}
+      >
         {messageContent}
       </div>
     );

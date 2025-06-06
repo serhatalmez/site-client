@@ -3,7 +3,6 @@ import { AtSign } from "lucide-react";
 import React, { useCallback, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
-import { ChatRainMessage } from "@/components/chat/app-chat-rain-message";
 import { ChatRainTipMessage } from "@/components/chat/app-chat-rain-tip";
 import { ChatUserWon } from "@/components/chat/app-chat-user-won";
 import { MessageContent } from "@/components/chat/MessageContent";
@@ -129,17 +128,12 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
 
             {message.type === EMessageType.RAIN &&
               message.additionalData.type === "RAIN" &&
-              (message.additionalData.tip ? (
+              message.additionalData.tip && (
                 <ChatRainTipMessage
                   user={message.additionalData.user}
                   prize={message.additionalData.amount}
                 />
-              ) : (
-                <ChatRainMessage
-                  participants={message.additionalData.participants}
-                  prize={message.additionalData.prize}
-                />
-              ))}
+              )}
 
             {message.type === EMessageType.BIG_WIN &&
               message.additionalData.type === "BIG_WIN" && (
