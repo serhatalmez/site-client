@@ -13,6 +13,7 @@ interface IProviderCardProps {
   giftcard?: boolean;
   active?: boolean;
   className?: string;
+  provider: string;
   acceptedPaymentMethods?: {
     name: string;
     icon: string;
@@ -30,7 +31,7 @@ const capitalizeWords = (str: string) => {
 };
 
 // Constants for colors
-const cryptoColros = {
+const cryptoColors = {
   USDC: "border-2 border-[#2775CA50] bg-[#2775CA25]",
   USDT: "border-2 border-[#50AF9550] bg-[#243430]",
   ETH: "border-2 border-[#1E90FF50] bg-[#1E90FF25]",
@@ -43,9 +44,9 @@ const ProviderCard = ({
   name,
   disabled,
   onClick,
-  giftcard,
   className,
   active,
+  provider,
   acceptedPaymentMethods,
 }: IProviderCardProps) => {
   const hasPaymentMethods = acceptedPaymentMethods
@@ -58,7 +59,7 @@ const ProviderCard = ({
         `relative flex h-14  w-full items-center justify-start  overflow-hidden rounded-lg border
          border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300`,
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-        active && cryptoColros[name as keyof typeof cryptoColros],
+        active && cryptoColors[name as keyof typeof cryptoColors],
         className,
         "group hover:bg-light-5",
         hasPaymentMethods && "pt-1.5 px-2 gap-3",
@@ -87,7 +88,7 @@ const ProviderCard = ({
         </div>
       </div>
 
-      {acceptedPaymentMethods && acceptedPaymentMethods?.length > 0 && (
+      {/* {acceptedPaymentMethods && acceptedPaymentMethods?.length > 0 && (
         <div
           className={cn(
             `absolute  bottom-1  h-4 right-2 flex gap-1 opacity-75 
@@ -106,7 +107,10 @@ const ProviderCard = ({
             />
           ))}
         </div>
-      )}
+      )} */}
+      <div className="absolute bottom-1 right-2 text-sm text-white/50">
+        {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
+      </div>
     </div>
   );
 };

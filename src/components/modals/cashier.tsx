@@ -334,9 +334,6 @@ const Cashier = () => {
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between text-sm font-semibold text-light-3">
                       <span>Skins</span>
-                      <span className="text-[10px] uppercase text-light-5">
-                        Provided by Skinsback
-                      </span>
                     </div>
                     <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
                       {methods
@@ -347,6 +344,7 @@ const Cashier = () => {
                               key={method.id}
                               logo={method.metadata?.icon}
                               name={method.metadata?.name}
+                              provider={method.provider}
                               disabled={method.disabledCashierMethods.includes(
                                 cashierType,
                               )}
@@ -366,32 +364,46 @@ const Cashier = () => {
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:flex md:grid-cols-4">
                       {methods
                         .filter((method) => method.category === "FIAT")
-                        .map((method) => {
-                          const isGiftCard =
-                            method.subCategory === "GIFTCARD" ? true : false;
-                          return (
+                        .flatMap((method) => {
+                          const isGiftCard = method.subCategory === "GIFTCARD";
+
+                          if (isGiftCard) {
+                            return (
+                              method.metadata?.acceptedPaymentMethods ?? []
+                            ).map((paymentMethod, index) => (
+                              <ProviderCard
+                                key={`${method.id}-${index}`}
+                                logo={paymentMethod.icon}
+                                provider={method.provider}
+                                name={paymentMethod.name}
+                                disabled={method.disabledCashierMethods.includes(
+                                  cashierType,
+                                )}
+                                onClick={() => {
+                                  setCurrentMethodId(method.id);
+                                  setCurrentMethodProvider(method.provider);
+                                }}
+                              />
+                            ));
+                          }
+
+                          return [
                             <ProviderCard
                               key={method.id}
-                              logo={method?.metadata?.icon}
-                              name={
-                                isGiftCard
-                                  ? method?.provider
-                                  : method?.metadata?.name
-                              }
-                              disabled={method?.disabledCashierMethods.includes(
+                              logo={method.metadata?.icon}
+                              provider={method.provider}
+                              name={method.metadata?.name}
+                              disabled={method.disabledCashierMethods.includes(
                                 cashierType,
                               )}
                               acceptedPaymentMethods={
-                                method?.metadata?.acceptedPaymentMethods
+                                method.metadata?.acceptedPaymentMethods
                               }
                               onClick={() => {
-                                setCurrentMethodId(method?.id);
-                                if (isGiftCard) {
-                                  setCurrentMethodProvider(method?.provider);
-                                }
+                                setCurrentMethodId(method.id);
                               }}
-                            />
-                          );
+                            />,
+                          ];
                         })}
                     </div>
                   </div>
@@ -407,6 +419,7 @@ const Cashier = () => {
                           key={index}
                           logo={method.metadata?.icon}
                           name={method.metadata.name}
+                          provider={method.provider}
                           active={currentMethodId === method.id}
                           disabled={method.disabledCashierMethods.includes(
                             cashierType,
