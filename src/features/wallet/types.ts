@@ -6,6 +6,10 @@ interface TransactionMetadataInterface {
   network: string;
   networkIcon: string;
   defaultCurrency: string;
+  acceptedPaymentMethods?: {
+    name: string;
+    icon: string;
+  }[];
 }
 
 enum WithdrawFeeLevelEnum {

@@ -363,7 +363,7 @@ const Cashier = () => {
                     <span className="text-sm font-semibold text-light-3">
                       Fiat
                     </span>
-                    <div className="flex flex-row gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:flex md:grid-cols-4">
                       {methods
                         .filter((method) => method.category === "FIAT")
                         .map((method) => {
@@ -381,6 +381,9 @@ const Cashier = () => {
                               disabled={method?.disabledCashierMethods.includes(
                                 cashierType,
                               )}
+                              acceptedPaymentMethods={
+                                method?.metadata?.acceptedPaymentMethods
+                              }
                               onClick={() => {
                                 setCurrentMethodId(method?.id);
                                 if (isGiftCard) {
@@ -451,6 +454,7 @@ const Cashier = () => {
             }}
             method={currentMethod?.key}
             region={region}
+            closeModal={cashierModal.closeModal}
           />
 
           {/* {cashierType === "DEPOSIT" &&

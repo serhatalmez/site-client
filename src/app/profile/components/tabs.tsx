@@ -1,5 +1,8 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
+
 import { Tabs } from "@/components/tabs";
 
 import Bets from "./bets";
@@ -9,6 +12,9 @@ import Transactions from "./transactions";
 import Verification from "./verification";
 
 const ProfileTabs = () => {
+  const searchParams = useSearchParams();
+  const tabParam = searchParams.get("tab")?.toLowerCase();
+
   const tabs = [
     { name: "Overview" },
     { name: "Transactions" },
@@ -24,6 +30,13 @@ const ProfileTabs = () => {
     <Safety key="safety" />,
     <Verification key="verification" />,
   ];
+
+  useEffect(() => {
+    if (!tabParam) return;
+    const foundIndex = tabs.findIndex(
+      (t) => t.name.toLowerCase().replace(/\s+/g, "-") === tabParam,
+    );
+  }, [tabParam]);
 
   const renderTabContent = (index: number) => {
     return <div className="mt-4 w-full">{tabContents[index]}</div>;
