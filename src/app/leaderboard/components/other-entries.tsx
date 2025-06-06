@@ -12,6 +12,7 @@ import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
+import PointsIcon from "@/icons/points.svg";
 import { getPrizeForPosition } from "@/utils/get-prize-for-position";
 
 const LeaderboardEntryComponent = ({
@@ -49,11 +50,8 @@ const LeaderboardEntryComponent = ({
   const { isMobile } = useDeviceSize();
 
   return (
-    <div className="grid h-12 w-full grid-cols-leaderboard-grid rounded-md bg-dark-1 px-4 shadow-lb-entries transition-transform duration-200 ease-out  hover:scale-[1.02] [&_div]:self-center">
-      <div className="text-left text-sm text-light-5 lg:w-6">
-        {formatedRank()}
-      </div>
-      <div className="flex max-w-36 shrink-0 items-center justify-start gap-2 lg:max-w-full lg:gap-6">
+    <div className="flex w-full justify-between gap-3 rounded-md bg-dark-1 p-6 shadow-lb-entries transition-transform duration-200 ease-out hover:scale-[1.02] [&_div]:self-center">
+      <div className="flex max-w-36 shrink-0 items-center justify-start lg:max-w-full">
         <DisplayUser
           user={{
             avatar,
@@ -62,9 +60,10 @@ const LeaderboardEntryComponent = ({
               ? entry.user.currentLevel
               : entry.currentLevel,
           }}
-          levelSize="sm"
+          // levelSize="sm"
           noLevel={isMobile}
-          avatarSize={32}
+          avatarSize={24}
+          usernameClassName="font-semibold text-light-1 text-base"
           truncateAt={120}
           onClick={() => {
             if (isRaffleEntry(entry) && !entry.user.isAnon) {
@@ -73,30 +72,41 @@ const LeaderboardEntryComponent = ({
               userProfileModal.openModal({ userId: entry.userId });
             }
           }}
+          className="gap-3"
+          nameRankClassName="gap-3"
         />
       </div>
-      <div className="relative flex h-6 items-center justify-end rounded-lg">
-        <div className="flex justify-end gap-2">
-          <span className="text-right text-sm uppercase leading-tight text-white-dark ">
-            {wagered >= 1_000_000
-              ? (wagered / 1_000_000).toFixed(2) + "M"
-              : wagered >= 1_000
-                ? (wagered / 1_000).toFixed(2) + "K"
-                : wagered.toFixed(2)}
-          </span>
+      <div className="relative flex items-center gap-3">
+        <div className="relative flex items-center justify-end rounded-lg">
+          <div className="flex items-center gap-2">
+            <PointsIcon className="size-4 text-light-3" />
+            <div className="flex items-center justify-end gap-1">
+              <span className="text-sm font-medium uppercase leading-tight text-light-3">
+                {wagered >= 1_000_000
+                  ? (wagered / 1_000_000).toFixed(2) + "M"
+                  : wagered >= 1_000
+                    ? (wagered / 1_000).toFixed(2) + "K"
+                    : wagered.toFixed(2)}
+              </span>
+              <span className="text-sm font-medium text-light-3">Points</span>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="flex w-full flex-wrap justify-end gap-3">
-        {/* Prize Section */}
-        <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-white-dark lg:w-32">
-          <Coin className="size-3.5" />
-          <span>
-            {prize >= 1_000_000
-              ? (prize / 1_000_000).toFixed(2) + "M"
-              : prize >= 1_000
-                ? (prize / 1_000).toFixed(2) + "K"
-                : prize.toFixed(2)}
-          </span>
+        <div className="flex w-full flex-wrap justify-end gap-6">
+          {/* Prize Section */}
+          <div className="text-bold flex items-center justify-end gap-2 px-2 py-1 text-right text-sm font-semibold text-yellow-2">
+            <Coin className="size-3.5" />
+            <span>
+              {prize >= 1_000_000
+                ? (prize / 1_000_000).toFixed(2) + "M"
+                : prize >= 1_000
+                  ? (prize / 1_000).toFixed(2) + "K"
+                  : prize.toFixed(2)}
+            </span>
+          </div>
+        </div>
+        <div className="text-right text-sm font-semibold text-light-1">
+          {formatedRank()}
         </div>
       </div>
     </div>
@@ -158,10 +168,7 @@ const LeaderboardEntriesNormal = ({ size = 20 }: { size?: number }) => {
 
 const OtherEntriesNormal = () => {
   const { leaderboard } = useLeaderboardStore();
-
-  const { isTablet, isMobile } = useDeviceSize();
-
-  const showingTopThree = isTablet || isMobile;
+  const showingTopThree = false;
 
   const entries: LeaderboardEntry[] = (
     leaderboard && leaderboard.entries.length > 0

@@ -221,13 +221,20 @@ const LeaderBoardWrapper = () => {
   const rulesModal = useModal(EModalType.INFO_MODAL);
 
   return (
-    <div className="flex w-full justify-center">
+    <div className="relative flex w-full justify-center">
+      <Image
+        src={"/assets/v2/lb/lb_header_image.webp"}
+        alt="Leaderboard Header"
+        fill
+        className="absolute !-top-40 !h-[50vh] w-full"
+      />
       <div className="main-padding flex w-full flex-col items-center max-md:gap-4">
         <div className="flex w-full justify-between max-md:flex-col">
           <div className="w-full md:w-[30rem]">
             <Tabs
               onTabChange={(index) => setActiveTab(index)}
               currentIndex={activeTab}
+              buttonClassName="p-6"
               tabs={[
                 {
                   name: "Weekly",
