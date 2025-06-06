@@ -4,7 +4,7 @@ import type { APIResponse } from "@/types/api";
 
 const getVault = async (): Promise<Vault> => {
   const response = await api.get<APIResponse<Vault>>("user/vault");
-  return response.data.data;
+  return response.data.data as Vault;
 };
 
 const depositVault = async (amount: string): Promise<Vault> => {
@@ -12,7 +12,7 @@ const depositVault = async (amount: string): Promise<Vault> => {
     await api.post<APIResponse<Vault>>("user/vault/deposit", {
       amount: parseFloat(amount),
     })
-  ).data.data;
+  ).data.data as Vault;
 };
 
 const withdrawVault = async (amount: string): Promise<Vault> => {
@@ -20,7 +20,7 @@ const withdrawVault = async (amount: string): Promise<Vault> => {
     await api.post<APIResponse<Vault>>("user/vault/withdraw", {
       amount: parseFloat(amount),
     })
-  ).data.data;
+  ).data.data as Vault;
 };
 
 const lockVault = async ({
@@ -35,7 +35,7 @@ const lockVault = async ({
       days,
       hours,
     })
-  ).data.data;
+  ).data.data as Vault;
 };
 
 export { depositVault, getVault, lockVault, withdrawVault };

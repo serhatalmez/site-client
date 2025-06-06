@@ -20,7 +20,7 @@ const AffiliatesClient: React.FC = () => {
 
   if (!me) return <SignedoutWelcome />;
 
-  if (me && affiliate && !isLoading)
+  if (me && affiliate && affiliate.data && !isLoading)
     return <Overview me={me} affiliate={affiliate.data} />;
 };
 

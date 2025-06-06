@@ -40,7 +40,7 @@ const RaffleBoard = () => {
   });
 
   useEffect(() => {
-    if (initialRaffleData) {
+    if (initialRaffleData && initialTicketInfo?.data) {
       useLeaderboardStore.setState({
         raffleEndDate: initialTicketInfo?.data.endDate,
         leaderboard: initialRaffleData.data,
@@ -69,7 +69,7 @@ const LeaderBoard = () => {
   });
 
   useEffect(() => {
-    if (initialData) {
+    if (initialData && initialData.data) {
       useLeaderboardStore.setState({
         leaderboard: initialData.data,
         leaderboardEndDate: initialData.data.endDate,
@@ -119,7 +119,7 @@ const Tickets = () => {
   });
 
   useEffect(() => {
-    if (initialData && !ticketInfo) {
+    if (initialData && initialData.data && !ticketInfo) {
       useLeaderboardStore.setState({
         raffleEndDate: initialData.data.endDate,
         ticketInfo: initialData.data,

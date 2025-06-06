@@ -140,7 +140,7 @@ const AffiliateCodePage = () => {
       </div>
 
       <h2 className="mb-3 text-base font-medium text-light-1 sm:mb-4 sm:text-lg">
-        Your benefits when applying {codeData?.data.username}&apos;s code
+        Your benefits when applying {codeData?.data?.username}&apos;s code
       </h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">

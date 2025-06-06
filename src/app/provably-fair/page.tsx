@@ -282,11 +282,11 @@ const ProbablyFair: React.FC = () => {
   });
 
   const memoizedColumns = React.useMemo(() => {
-    if (data?.data.rounds) {
+    if (data?.data?.rounds) {
       return getVisibleColumns(data.data.rounds);
     }
     return [];
-  }, [data?.data.rounds]);
+  }, [data?.data?.rounds]);
 
   React.useEffect(() => {
     setColumns(memoizedColumns);
@@ -322,12 +322,12 @@ const ProbablyFair: React.FC = () => {
       />
 
       <TableSection
-        data={data?.data.rounds ?? []}
+        data={data?.data?.rounds ?? []}
         columns={columns}
         pageSize={pageSize}
         isLoading={isLoading}
         pageSizeOptions={[5, 10, 20]}
-        totalItems={data?.data.total ?? 0}
+        totalItems={data?.data?.total ?? 0}
         currentPage={page}
         onCurrentPageChange={setPage}
         onPageSizeChange={setPageSize}

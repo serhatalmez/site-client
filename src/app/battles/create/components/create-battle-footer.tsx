@@ -82,7 +82,7 @@ export function CreateBattleFooter() {
   const { mutate, isPending: loading } = useMutation({
     mutationFn: createBattle,
     onSuccess: (res) => {
-      if (res && res.data.id) {
+      if (res && res.data && res.data.id) {
         useBattlesStore.setState({
           selectedCases: [],
           selectedVersus: EBattlePlayerMode.ONE_V_ONE,
