@@ -13,7 +13,7 @@ interface IProviderCardProps {
   giftcard?: boolean;
   active?: boolean;
   className?: string;
-  provider: string;
+  provider?: string;
   acceptedPaymentMethods?: {
     name: string;
     icon: string;
@@ -108,9 +108,11 @@ const ProviderCard = ({
           ))}
         </div>
       )} */}
-      <div className="absolute bottom-1 right-2 text-sm text-white/50">
-        {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
-      </div>
+      {provider && (
+        <div className="absolute bottom-1 right-2 text-sm text-white/50">
+          {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
+        </div>
+      )}
     </div>
   );
 };
