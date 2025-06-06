@@ -38,7 +38,7 @@ const Modal = memo(
       <Dialog
         as="div"
         className={cn(
-          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  md:items-center pb-16 items-end justify-center bg-black/40 text-white",
+          "fixed inset-0 z-[101] flex h-screen w-screen animate-fade-in  sm:items-center pb-16 items-end justify-center bg-black/40 text-white",
           layoutClassName,
         )}
         onClose={onClose}
@@ -46,16 +46,18 @@ const Modal = memo(
       >
         <DialogPanel
           className={twMerge(
-            "!max-w-screen p-6 relative overflow-hidden border border-dark-1 bg-dark-4 transition-all duration-300 ease-in-out md:h-auto flex items-center justify-center md:w-full md:max-w-[800px] md:rounded-md max-md:h-4/5 animate-slide-in-bottom",
+            `relative  border border-dark-1 bg-dark-4 transition-all duration-300 
+            ease-in-out  sm:h-auto flex items-center justify-center  sm:rounded-lg 
+            h-4/5 animate-slide-in-bottom p-6`,
             className,
           )}
         >
-          <div className="flex size-full flex-col">
+          <div className="flex size-full flex-col ">
             {showHeader && title && (
               <div className="mb-4 flex items-center justify-between">
-                <div className="flex items-center gap-3">
+                <div className="mb-2 flex items-center gap-2">
                   {titleIcon && (
-                    <span className=" [&>*]:text-yellow-2">{titleIcon}</span>
+                    <span className=" size-5 text-light-3">{titleIcon}</span>
                   )}
                   <span className="text-lg font-semibold leading-none text-white">
                     {title}
@@ -63,7 +65,7 @@ const Modal = memo(
                 </div>
                 {disableXButton || (
                   <div
-                    className="cursor-pointer text-light-5 transition-colors hover:text-yellow-2"
+                    className="cursor-pointer text-light-4 transition-colors hover:text-light-3"
                     onClick={() => {
                       onClose();
                     }}

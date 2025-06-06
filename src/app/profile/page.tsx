@@ -1,36 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 
-import { Tabs } from "@/components/tabs";
-
-import Bets from "./components/bets";
-import Overview from "./components/overview";
-import Safety from "./components/safety";
-import Transactions from "./components/transactions";
-import Verification from "./components/verification";
-
-const ProfileTabs = [
-  {
-    name: "Overview",
-    content: <Overview />,
-  },
-  {
-    name: "Transactions",
-    content: <Transactions />,
-  },
-  {
-    name: "Plays",
-    content: <Bets />,
-  },
-  {
-    name: "User Safety",
-    content: <Safety />,
-  },
-  {
-    name: "Verification",
-    content: <Verification />,
-  },
-];
+import ProfileTabs from "./components/tabs";
 
 export const metadata: Metadata = {
   title: "My Profile | CSGOLD Dashboard",
@@ -65,18 +36,13 @@ export const metadata: Metadata = {
     canonical: "https://csgold.gg/profile",
   },
 };
-const ProfilePage = () => {
+
+export default async function ProfilePage() {
   return (
     <div className="relative flex size-full items-center justify-center">
       <div className="main-padding size-full h-full text-white">
-        <Tabs
-          tabs={ProfileTabs}
-          tabsClassName="w-full"
-          buttonClassName="text-sm"
-        />
+        <ProfileTabs />
       </div>
     </div>
   );
-};
-
-export default ProfilePage;
+}

@@ -36,12 +36,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import AffiliateCode from "./cashier-modals/cashier-affiliate-code";
 import CashierCardInfo from "./cashier-modals/cashier-card-info";
 import CryptoDeposit from "./cashier-modals/cashier-deposit-crypto";
 import GiftCards from "./cashier-modals/cashier-giftcards";
 import PlayRequired from "./cashier-modals/cashier-play-required";
 import ProviderCard from "./cashier-modals/cashier-provider-card";
-import RedeemCode from "./cashier-modals/cashier-redeem-code";
 import CryptoWithdraw from "./cashier-modals/cashier-withdraw-crypto";
 
 const FixedSizeList =
@@ -50,8 +50,18 @@ const FixedSizeList =
 const Cashier = () => {
   const cashierModal = useModal(EModalType.CASHIER);
 
+  const { region: _region } = useAppStore(
+    useShallow((state) => ({
+      region: state.region,
+    })),
+  );
+
   const [methods, setMethods] = useState<WalletMethodType[]>([]);
-  const [region, setRegion] = useState<string>("US");
+  const [region, setRegion] = useState<string>(_region);
+
+  useEffect(() => {
+    setRegion(_region);
+  }, [_region]);
 
   const currentRegion = useMemo(() => {
     return COUNTRIES.find((country) => country.code === region);
@@ -63,6 +73,10 @@ const Cashier = () => {
     cashierModal.data?.type || "DEPOSIT",
   );
   const [currentMethodId, setCurrentMethodId] = useState<string>();
+
+  const [currentMethodProvider, setCurrentMethodProvider] = useState<
+    string | undefined
+  >(undefined);
 
   const {
     setGame,
@@ -320,9 +334,6 @@ const Cashier = () => {
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between text-sm font-semibold text-light-3">
                       <span>Skins</span>
-                      <span className="text-[10px] uppercase text-light-5">
-                        Provided by Skinsback
-                      </span>
                     </div>
                     <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
                       {methods
@@ -333,6 +344,7 @@ const Cashier = () => {
                               key={method.id}
                               logo={method.metadata?.icon}
                               name={method.metadata?.name}
+                              provider={method.provider}
                               disabled={method.disabledCashierMethods.includes(
                                 cashierType,
                               )}
@@ -349,23 +361,49 @@ const Cashier = () => {
                     <span className="text-sm font-semibold text-light-3">
                       Fiat
                     </span>
-                    <div className="flex flex-row gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:flex md:grid-cols-4">
                       {methods
                         .filter((method) => method.category === "FIAT")
-                        .map((method) => {
-                          return (
+                        .flatMap((method) => {
+                          const isGiftCard = method.subCategory === "GIFTCARD";
+
+                          if (isGiftCard) {
+                            return (
+                              method.metadata?.acceptedPaymentMethods ?? []
+                            ).map((paymentMethod, index) => (
+                              <ProviderCard
+                                key={`${method.id}-${index}`}
+                                logo={paymentMethod.icon}
+                                provider={method.provider}
+                                name={paymentMethod.name}
+                                disabled={method.disabledCashierMethods.includes(
+                                  cashierType,
+                                )}
+                                onClick={() => {
+                                  setCurrentMethodId(method.id);
+                                  setCurrentMethodProvider(method.provider);
+                                }}
+                              />
+                            ));
+                          }
+
+                          return [
                             <ProviderCard
                               key={method.id}
                               logo={method.metadata?.icon}
-                              name={method.metadata.name}
+                              provider={method.provider}
+                              name={method.metadata?.name}
                               disabled={method.disabledCashierMethods.includes(
                                 cashierType,
                               )}
+                              acceptedPaymentMethods={
+                                method.metadata?.acceptedPaymentMethods
+                              }
                               onClick={() => {
                                 setCurrentMethodId(method.id);
                               }}
-                            />
-                          );
+                            />,
+                          ];
                         })}
                     </div>
                   </div>
@@ -381,6 +419,7 @@ const Cashier = () => {
                           key={index}
                           logo={method.metadata?.icon}
                           name={method.metadata.name}
+                          provider={method.provider}
                           active={currentMethodId === method.id}
                           disabled={method.disabledCashierMethods.includes(
                             cashierType,
@@ -398,8 +437,8 @@ const Cashier = () => {
                   </div>
                 </div>
                 {cashierType === "DEPOSIT" && (
-                  <div className="flex animate-fade-in flex-col gap-4 pb-5">
-                    <RedeemCode />
+                  <div className="flex animate-fade-in flex-col gap-4">
+                    <AffiliateCode />
                   </div>
                 )}
               </div>
@@ -413,22 +452,22 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            toggled={currentMethod?.key === "GIFT_CARD"}
+            toggled={currentMethodProvider !== undefined}
             onBack={() => {
               setCurrentMethodId("");
+              setCurrentMethodProvider(undefined);
             }}
+            type={currentMethod?.provider}
           />
 
           <CashierCardInfo
-            toggled={
-              currentMethod?.key === "BASIC_CARD" ||
-              currentMethod?.key === "PIX"
-            }
+            toggled={currentMethod?.provider === "NICHECLEAR"}
             onBack={() => {
               setCurrentMethodId("");
             }}
-            isPix={currentMethod?.key === "PIX"}
+            method={currentMethod?.key}
             region={region}
+            closeModal={cashierModal.closeModal}
           />
 
           {/* {cashierType === "DEPOSIT" &&

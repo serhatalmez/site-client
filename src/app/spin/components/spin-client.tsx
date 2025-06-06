@@ -213,6 +213,10 @@ function SpinClient() {
     return null;
   }
 
+  const isHistoryLoading = history.length === 0;
+  const isCountsLoading = Object.values(counts).every((count) => count === 0);
+  const isLoading = isHistoryLoading || isCountsLoading;
+
   return (
     <div className="main-padding -mt-4 flex w-full flex-col items-center lg:-mt-8">
       <Game
@@ -224,7 +228,12 @@ function SpinClient() {
         currentRoundState={round.state}
         serverInfo={serverInfo}
       />
-      <Header history={history} counts={counts} round={round} />
+      <Header
+        history={history}
+        counts={counts}
+        round={round}
+        isLoading={isLoading}
+      />
 
       <BetComponent round={round} />
     </div>

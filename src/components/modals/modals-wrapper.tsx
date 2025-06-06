@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
+import { useShallow } from "zustand/react/shallow";
 
 import { BigWin } from "@/components/modals/big-win";
 import { CaseInspector } from "@/components/modals/case-inspector";
-import { ChatTipModal } from "@/components/modals/chat-tip";
 import { EnableTwoFactor } from "@/components/modals/enable-two-factor";
 import { Event } from "@/components/modals/event";
 import InfoCardModal from "@/components/modals/info-card-modal";
@@ -14,18 +15,98 @@ import { ProvablyFairModal } from "@/components/modals/provably-fair-modal";
 import RainTip from "@/components/modals/rain-tip";
 import { SelfBan } from "@/components/modals/self-ban";
 import { SSOModal } from "@/components/modals/sso-modal";
-import { TipModal } from "@/components/modals/TipModal";
 import { Vault } from "@/components/modals/vault";
 import { VerifyTwoFactor } from "@/components/modals/verify-two-factor";
 import { XPBreakdown } from "@/components/modals/xp-breakdown";
+import { useAppStore } from "@/features/app/store";
+import { EModalType } from "@/features/modal/types";
+import { useModal } from "@/hooks/useModal";
+import { isBrowser } from "@/utils/is-browser";
 
 import { Cashier } from "./cashier";
 import ChangeUsernameReminderModal from "./change-username-reminder-modal";
 import RedeemCodeModal from "./redeem-code";
 import RulesCardModal from "./rules-card-modal";
+import TipModal from "./tip-modal";
+
+// the order matters for modal priority
+const modalPriority = [
+  EModalType.CHANGE_USERNAME_REMINDER,
+  EModalType.TIP_USER,
+];
 
 export default function ModalsWrapper() {
+  const { me } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+    })),
+  );
+  const router = useRouter();
+
   const [mounted, setMounted] = useState(false);
+
+  const [opened, setOpened] = useState(false);
+  const searchParams = useSearchParams();
+
+  const changeUsernameModal = useModal(EModalType.CHANGE_USERNAME_REMINDER);
+  const tipUserModal = useModal(EModalType.TIP_USER);
+
+  const modalOpenFns = useMemo(
+    () => ({
+      [EModalType.CHANGE_USERNAME_REMINDER]: changeUsernameModal.openModal,
+      [EModalType.TIP_USER]: tipUserModal.openModal,
+    }),
+    [changeUsernameModal, tipUserModal],
+  );
+
+  useEffect(() => {
+    if (opened || !me || !isBrowser()) return;
+
+    const tipParam = searchParams.get("tip");
+
+    for (let i = 0; i < modalPriority.length; i++) {
+      const type = modalPriority[i];
+      let shouldOpen = false;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      let data: any = undefined;
+
+      switch (type) {
+        case EModalType.TIP_USER: {
+          if (tipParam) {
+            shouldOpen = true;
+            data = { userIdentifier: tipParam };
+          }
+          break;
+        }
+        case EModalType.CHANGE_USERNAME_REMINDER: {
+          const item = localStorage.getItem("ask_for_username_change");
+          if (item === undefined || item === null) {
+            localStorage.setItem("ask_for_username_change", "true");
+          }
+          shouldOpen = me.lastUsernameChange === null && item !== "false";
+          break;
+        }
+      }
+
+      if (shouldOpen && type in modalOpenFns) {
+        const modalOpenFn = modalOpenFns[type as keyof typeof modalOpenFns];
+        if (modalOpenFn) {
+          modalOpenFn(data);
+          setOpened(true);
+
+          // remove param without reload
+          const newParams = new URLSearchParams(searchParams.toString());
+          newParams.delete("tip");
+          const newUrl =
+            window.location.pathname +
+            (newParams.toString() ? `?${newParams.toString()}` : "");
+          router.replace(newUrl, { scroll: false });
+
+          break;
+        }
+      }
+    }
+  }, [me, opened, modalOpenFns, searchParams]);
 
   useEffect(() => {
     setMounted(true);
@@ -48,7 +129,6 @@ export default function ModalsWrapper() {
       <InfoCardModal />
       <RulesCardModal />
       <Vault />
-      <ChatTipModal />
       <RainTip />
       <ProvablyFairModal />
       <Cashier />

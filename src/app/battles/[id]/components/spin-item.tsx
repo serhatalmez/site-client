@@ -112,17 +112,17 @@ const SpinItem = ({
         )}
       >
         <video
-          style={{ willChange: "transform" }}
+          style={{ willChange: "transform", background: "transparent" }}
           ref={videoRef}
           id={goldItemDivId}
-          src="/battles/200x200.webm"
+          src="/battles/gold.webm"
           preload="auto"
           playsInline
           muted
           draggable={false}
           className={cn(
             "absolute md:mt-0 mt-[-50px] z-[5] w-[66px] md:w-[130px]",
-            "invert-(0.02) absolute z-10",
+            "invert-(0.02) absolute z-10 !bg-transparent",
             "drop-shadow-item-shadow",
           )}
           onLoadedMetadata={(e) => (e.currentTarget.currentTime = 0)}

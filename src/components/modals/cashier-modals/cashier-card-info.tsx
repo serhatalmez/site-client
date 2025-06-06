@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { makeNicheclearDeposit } from "@/features/wallet/domain";
 import Check from "@/icons/check.svg";
@@ -14,15 +15,17 @@ import { Input } from "../../ui/input";
 interface ICreditCardProps {
   toggled: boolean;
   onBack: () => void;
-  isPix?: boolean;
   region?: string;
+  method?: string;
+  closeModal: () => void;
 }
 
 const CashierCardInfo = ({
   toggled,
   onBack,
-  isPix,
   region,
+  method,
+  closeModal,
 }: ICreditCardProps) => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
@@ -32,6 +35,10 @@ const CashierCardInfo = ({
     type: "error" | "success";
     message: string;
   } | null>(null);
+
+  const isPix = useMemo(() => {
+    return method === "PIX";
+  }, [method]);
 
   const [coinAmount, setCoinAmount] = useState<number | "">(20);
   const [fiatAmount, setFiatAmount] = useState<number | "">(20 / 1.64);
@@ -70,10 +77,11 @@ const CashierCardInfo = ({
         message: "Deposit link created successfully, redirecting...",
       });
     },
-    onError: () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    onError: (error: any) => {
       setMessage({
         type: "error",
-        message: "An error occurred.",
+        message: error?.response?.data?.error.message || "An error occurred.",
       });
     },
   });
@@ -112,6 +120,15 @@ const CashierCardInfo = ({
       return;
     }
 
+    if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+      setMessage({
+        type: "error",
+        message: "Please enter a valid email address.",
+      });
+
+      return;
+    }
+
     if (typeof coinAmount === "number" && isPix) {
       handleNicheclearDeposit.mutate({
         paymentMethod: "PIX",
@@ -124,7 +141,7 @@ const CashierCardInfo = ({
       });
     } else if (typeof coinAmount === "number") {
       handleNicheclearDeposit.mutate({
-        paymentMethod: "BASIC_CARD",
+        paymentMethod: method || "BASIC_CARD",
         amount: coinAmount,
         firstName,
         lastName,
@@ -265,10 +282,19 @@ const CashierCardInfo = ({
                 : "bg-gradient-to-r from-[#132618] to-[#202430] text-green-1",
             )}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center gap-2">
               <Check />
               {message?.message && (
-                <span className="text-sm font-semibold">{message.message}</span>
+                <div className="flex w-full flex-row items-center gap-1 text-sm font-semibold">
+                  <span>{message.message}</span>
+                  {message.message.includes("KYC") && (
+                    <Link href="/profile?tab=kyc" onClick={closeModal} passHref>
+                      <span className="cursor-pointer text-[.75rem] text-yellow-3 underline">
+                        Click here to get verified.
+                      </span>
+                    </Link>
+                  )}
+                </div>
               )}
             </div>
           </div>

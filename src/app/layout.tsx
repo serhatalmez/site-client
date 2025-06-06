@@ -17,7 +17,6 @@ import { PageWrapper } from "@/components/page-wrapper";
 import Providers from "@/components/providers";
 import { SiteLoader } from "@/components/site-loader";
 import { Toaster } from "@/components/toaster";
-import { UsernameChangeChecker } from "@/components/username-change-checker";
 import { SkinsbackContextProvider } from "@/contexts/SkinsbackContext";
 
 const euclid = localFont({
@@ -108,12 +107,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <Providers>
-        <GoogleTagManager
-          gtmId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || ""}
-        />
-        <GoogleTagManager
-          gtmId={process.env.NEXT_PUBLIC_ADS_MEASUREMENT_ID || ""}
-        />
+        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID || ""} />
 
         <SkinsbackContextProvider>
           <body
@@ -127,8 +121,9 @@ export default function RootLayout({
             <div className="max-w-screen flex">
               <AppSidebar />
               <CrispWithNoSSR />
-              <ModalsWrapper />
-              <UsernameChangeChecker />
+              <Suspense fallback={null}>
+                <ModalsWrapper />
+              </Suspense>
               <main className="relative flex size-full h-screen flex-col overflow-hidden will-change-transform">
                 <Suspense
                   fallback={

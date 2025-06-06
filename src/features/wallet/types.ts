@@ -6,6 +6,10 @@ interface TransactionMetadataInterface {
   network: string;
   networkIcon: string;
   defaultCurrency: string;
+  acceptedPaymentMethods?: {
+    name: string;
+    icon: string;
+  }[];
 }
 
 enum WithdrawFeeLevelEnum {
@@ -29,6 +33,7 @@ interface WalletMethodType {
   key: string;
   provider: string;
   category: string;
+  subCategory: string;
   disabledCashierMethods: string[];
   metadata: TransactionMetadataInterface;
   multipliers: {

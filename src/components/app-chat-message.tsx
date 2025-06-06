@@ -1,3 +1,4 @@
+import { PopoverTrigger } from "@radix-ui/react-popover";
 import { AtSign } from "lucide-react";
 import React, { useCallback, useMemo, useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -15,12 +16,7 @@ import { useModal } from "@/hooks/useModal";
 import User from "@/icons/user.svg";
 
 import { Button } from "./ui/button";
-import {
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTrigger,
-} from "./ui/popover";
+import { Popover, PopoverClose, PopoverContent } from "./ui/popover";
 
 interface ChatMessageProps {
   message: IChatMessage;
@@ -72,45 +68,41 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
     }, [message.type]);
 
     return (
-      <div className={messageClassNames} onClick={handleUserClick}>
-        <div className="relative grow">
-          {isMessageUserOrSystem && (
-            <div className="flex items-center gap-2 text-xs">
-              {message.type !== EMessageType.USER && (
-                <span className="text-4xl text-red-500">
-                  <i className="fas fa-exclamation-circle" />
-                </span>
-              )}
+      <Popover>
+        <PopoverTrigger className={messageClassNames}>
+          <div className="w-fulll relative h-full grow">
+            {isMessageUserOrSystem && (
+              <div className="float-left mr-2 flex items-center gap-2 text-xs">
+                {message.type !== EMessageType.USER && (
+                  <span className="text-4xl text-red-500">
+                    <i className="fas fa-exclamation-circle" />
+                  </span>
+                )}
 
-              {message.type === EMessageType.USER && (
-                <DisplayUser
-                  user={message.user}
-                  avatarSize={24}
-                  truncateAt={176}
-                  levelSize="sm"
-                  onClick={() =>
-                    userProfileModal.openModal({ userId: message.user.id })
-                  }
-                />
-              )}
-            </div>
-          )}
-          <Popover>
+                {message.type === EMessageType.USER && (
+                  <DisplayUser
+                    user={message.user}
+                    avatarSize={24}
+                    truncateAt={176}
+                    levelSize="sm"
+                    usernameClassName="text-xs"
+                  />
+                )}
+              </div>
+            )}
             {message && message.user?.username && (
-              <PopoverTrigger>
-                <MessageContent
-                  message={message}
-                  readerName={me?.username || ""}
-                />
-              </PopoverTrigger>
+              <MessageContent
+                message={message}
+                readerName={me?.username || ""}
+              />
             )}
 
             {!isCurrentUser && message.type === EMessageType.USER && (
               <PopoverContent
-                className="flex w-fit flex-col gap-1 rounded border border-light-5 bg-dark-1 p-1"
+                className="flex w-fit rounded border border-light-5 bg-dark-1 p-1"
                 variant="ghost"
               >
-                <PopoverClose>
+                <PopoverClose className="flex items-center gap-1">
                   <Button
                     onClick={() =>
                       userProfileModal.openModal({
@@ -118,46 +110,48 @@ const ChatMessage: React.FC<ChatMessageProps> = React.memo(
                       })
                     }
                     variant="secondary"
-                    className="w-fit text-light-5 hover:text-light-2"
+                    size={"icon"}
+                    className="text-light-3 hover:text-light-2"
                   >
                     <User size={18} />
                   </Button>
                   <Button
                     onClick={handleMessageClick}
                     variant="secondary"
-                    className="w-fit text-light-5 hover:text-light-2"
+                    className="text-light-3 hover:text-light-2"
+                    size={"icon"}
                   >
                     <AtSign size={18} />
                   </Button>
                 </PopoverClose>
               </PopoverContent>
             )}
-          </Popover>
 
-          {message.type === EMessageType.RAIN &&
-            message.additionalData.type === "RAIN" &&
-            (message.additionalData.tip ? (
-              <ChatRainTipMessage
-                user={message.additionalData.user}
-                prize={message.additionalData.amount}
-              />
-            ) : (
-              <ChatRainMessage
-                participants={message.additionalData.participants}
-                prize={message.additionalData.prize}
-              />
-            ))}
+            {message.type === EMessageType.RAIN &&
+              message.additionalData.type === "RAIN" &&
+              (message.additionalData.tip ? (
+                <ChatRainTipMessage
+                  user={message.additionalData.user}
+                  prize={message.additionalData.amount}
+                />
+              ) : (
+                <ChatRainMessage
+                  participants={message.additionalData.participants}
+                  prize={message.additionalData.prize}
+                />
+              ))}
 
-          {message.type === EMessageType.BIG_WIN &&
-            message.additionalData.type === "BIG_WIN" && (
-              <ChatUserWon
-                users={message.additionalData.users}
-                game={message.additionalData.game.type}
-                prize={message.additionalData.prize}
-              />
-            )}
-        </div>
-      </div>
+            {message.type === EMessageType.BIG_WIN &&
+              message.additionalData.type === "BIG_WIN" && (
+                <ChatUserWon
+                  users={message.additionalData.users}
+                  game={message.additionalData.game.type}
+                  prize={message.additionalData.prize}
+                />
+              )}
+          </div>
+        </PopoverTrigger>
+      </Popover>
     );
   },
 );

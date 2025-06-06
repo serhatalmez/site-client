@@ -39,6 +39,7 @@ const CaseItem = ({
         "flex size-[60px]  items-center justify-start gap-1 rounded-md transition  hover:cursor-pointer px-3 opacity-40",
         isActive && isTile === false && "z-20  px-2 w-[181px] transition",
         isActive && "opacity-100",
+        "hover:brightness-[1.3]",
       )}
       key={`case-${index}`}
       onClick={() => handleViewCase(battleCase)}

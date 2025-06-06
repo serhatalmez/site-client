@@ -153,11 +153,10 @@ const CaseSelector = () => {
         }
         closeModal();
       }}
-      className="min-h-[666px]  max-w-[1000px] border-[#313643] bg-dark-1"
-      // title="Select cases"
+      className="flex w-full items-center gap-6 rounded border-[#313643] bg-dark-1 p-6 sm:w-fit"
       titleIcon={<PlusFilled className="size-5" />}
     >
-      <div className="flex w-full flex-col items-center gap-2">
+      <div className="flex size-full flex-col items-center gap-2">
         <div className="flex w-full flex-col gap-4">
           <div className="flex w-full flex-col gap-4">
             <div className="flex w-full flex-col gap-2 md:w-full">
@@ -234,16 +233,20 @@ const CaseSelector = () => {
             </div>
           </div>
         </div>
-        <div className="w-full rounded bg-dark-2 p-2">
-          <div className="grid max-h-[420px] w-full grid-cols-battle-cases justify-center gap-2 overflow-hidden overflow-y-scroll max-md:max-h-96 max-md:grid-cols-2 max-md:gap-2">
+        <div className="w-full flex-1 overflow-y-scroll rounded bg-dark-2 p-2">
+          <div
+            className="grid grid-cols-2 gap-[10px] overflow-hidden  overflow-y-scroll sm:h-[424px] 
+           sm:w-[641px] 
+          sm:grid-cols-[repeat(auto-fill,_minmax(150px,_1fr))] md:grid-cols-[repeat(auto-fill,_minmax(141px,_1fr))]"
+          >
             {filteredCases.map((battleCase) => (
               <CreationCase key={battleCase.id} content={battleCase} />
             ))}
           </div>
         </div>
-        <div className="z-30 flex size-full flex-col gap-3 md:flex-row md:justify-between">
-          <div className="flex w-full justify-between gap-8 md:justify-normal">
-            <div className="flex w-full gap-4 max-md:justify-between xl:gap-8">
+        <div className="bg-0 z-30 flex w-full flex-col gap-0 sm:flex-row md:justify-between">
+          <div className="mb-2 flex  w-full justify-start gap-8">
+            <div className="flex w-full gap-4  xl:gap-8">
               <div className="flex items-center gap-2.5">
                 <span className="text-sm text-[#707689]">Rounds</span>
                 <span className="font-bold text-white">{totalRounds}</span>
@@ -258,15 +261,15 @@ const CaseSelector = () => {
             </div>
           </div>
 
-          <div className="flex h-8 w-full items-center gap-2 md:h-12 md:w-auto">
+          <div className="mt-2 flex h-12 w-auto items-center gap-2 sm:h-12">
             <Button
               variant="secondary"
               onClick={resetFilters}
-              className="max-md:hidden"
+              className="hidden sm:block"
             >
               Clear
             </Button>
-            <Button onClick={closeModal} className="mt-2 w-full md:mt-0">
+            <Button onClick={closeModal} className=" f h-10 w-full ">
               Add Cases
             </Button>
           </div>

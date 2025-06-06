@@ -8,7 +8,7 @@ import type {
   IRouletteRound,
 } from "@/app/spin/constants/types";
 import { ERouletteStates } from "@/app/spin/constants/types";
-import { BetAnimatedNumber } from "@/components/bet-animated-number";
+import AnimatedNumber from "@/components/animated-number";
 import { useAppStore } from "@/features/app/store";
 import Coin from "@/icons/coin.svg";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ function DesktopBetListItem({
                 "opacity-30",
             )}
           >
-            <BetAnimatedNumber
+            <AnimatedNumber
               value={
                 betsWithColor.reduce((acc, bet) => acc + bet.amount, 0) || 0
               }

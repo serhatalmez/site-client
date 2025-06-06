@@ -312,7 +312,7 @@ module.exports = {
           "0%": {
             opacity: "0",
             scale: "0.5",
-            transform: "translateY(-10px)",
+            transform: "translateY(-14px)",
           },
           "30%": {
             opacity: "1",
@@ -332,7 +332,7 @@ module.exports = {
           "100%": {
             opacity: "0",
             scale: "0.5",
-            transform: "translateY(-10px)",
+            transform: "translateY(-14px)",
           },
         },
       },

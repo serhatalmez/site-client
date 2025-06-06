@@ -56,7 +56,7 @@ const NotificationDropDown = ({
     <>
       <div
         className={twMerge(
-          "absolute right-5 top-[64px] z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 border border-dark-1 bg-dark-2 p-6 text-white max-[1200px]:w-[90%]",
+          "lg:-left-[390px] absolute lg:w-[420px] top-12 mt-1 z-[1000] flex max-h-[21rem] w-full max-w-[420px] flex-col rounded gap-6 border border-dark-1 bg-dark-2 p-6 text-white max-[1200px]:w-[90%]",
           className &&
             className === "popup-notification-center" &&
             "!w-full right-0 !max-w-full top-0 p-6 max-h-80",
