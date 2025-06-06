@@ -164,7 +164,7 @@ function MinesClient() {
           mineLocations={mineIdx}
           revealedTiles={revealedTiles}
           isBust={isBusted}
-          currentCashoutMultiplier={currentGameNextMultiplierRef.current}
+          currentCashoutMultiplier={currentGameMultiplierRef.current}
           currentCashoutAmount={currentGameCoinAmountRef.current}
         />
       </div>
