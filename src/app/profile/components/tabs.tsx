@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useMemo } from "react";
 
 import { Tabs } from "@/components/tabs";
 
@@ -20,7 +20,7 @@ const ProfileTabs = () => {
     { name: "Transactions" },
     { name: "Plays" },
     { name: "User Safety" },
-    { name: "Verification" },
+    { name: "verification" },
   ];
 
   const tabContents = [
@@ -31,11 +31,13 @@ const ProfileTabs = () => {
     <Verification key="verification" />,
   ];
 
-  useEffect(() => {
-    if (!tabParam) return;
+  const defaultIndex = useMemo(() => {
+    if (!tabParam) return 0;
+    const normalized = tabParam === "kyc" ? "verification" : tabParam;
     const foundIndex = tabs.findIndex(
-      (t) => t.name.toLowerCase().replace(/\s+/g, "-") === tabParam,
+      (t) => t.name.toLowerCase().replace(/\s+/g, "-") === normalized,
     );
+    return foundIndex !== -1 ? foundIndex : 0;
   }, [tabParam]);
 
   const renderTabContent = (index: number) => {
@@ -48,7 +50,7 @@ const ProfileTabs = () => {
       showContent={false}
       tabsClassName="w-full"
       buttonClassName="text-sm"
-      defaultIndex={0}
+      defaultIndex={defaultIndex}
       renderContent={renderTabContent}
     />
   );
