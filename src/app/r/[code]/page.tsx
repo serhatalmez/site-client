@@ -107,11 +107,13 @@ const AffiliateCodePage = () => {
     <div className="w-full rounded-lg px-4 sm:px-6 md:px-10 lg:px-14">
       <h1 className="mb-2 text-xl text-white sm:text-2xl">
         <span className="text-light-1">
-          {codeData?.data.username
-            ? `${codeData.data.username} invites you to join`
-            : "Welcome to the"}
+          {affiliateCode.toLowerCase() === "csgold"
+            ? "You've been invited to join"
+            : codeData?.data?.username
+              ? `${codeData.data.username} invites you to join`
+              : "You've been invited to join"}
         </span>
-        <span className="font-semibold text-yellow-2">CSGOLD</span>
+        <span className="font-semibold text-yellow-2"> CSGOLD</span>
       </h1>
 
       <p className="mb-4 text-xs text-light-2 sm:mb-6 sm:text-sm">

@@ -108,7 +108,7 @@ const RankCases: React.FC<RankCasesProps> = ({
       if (!containerRef.current) return;
 
       const containerWidth = containerRef.current.clientWidth;
-      const estimatedCaseWidth = 220;
+      const estimatedCaseWidth = 239;
 
       const fullCasesCount = Math.floor(containerWidth / estimatedCaseWidth);
 
@@ -178,7 +178,7 @@ const RankCases: React.FC<RankCasesProps> = ({
 
       <div ref={containerRef} className="relative overflow-hidden">
         <div
-          className="flex gap-3  transition-all duration-300 ease-in-out"
+          className="flex gap-3 transition-all duration-300 ease-in-out"
           style={{
             transform: `translateX(0px)`,
           }}
@@ -186,7 +186,7 @@ const RankCases: React.FC<RankCasesProps> = ({
           {visibleRanks.map((rank, index) => (
             <div key={rank.id} className="flex flex-col items-center ">
               <div className="mb-2 flex w-full flex-row items-center gap-3 self-stretch">
-                <div className="relative size-8 flex-none">
+                <div className="relative size-6 flex-none">
                   <Image
                     src={rank.iconUrl}
                     alt={rank.name}

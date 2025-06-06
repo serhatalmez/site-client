@@ -312,7 +312,7 @@ module.exports = {
           "0%": {
             opacity: "0",
             scale: "0.5",
-            transform: "translateY(-10px)",
+            transform: "translateY(-14px)",
           },
           "30%": {
             opacity: "1",
@@ -332,7 +332,7 @@ module.exports = {
           "100%": {
             opacity: "0",
             scale: "0.5",
-            transform: "translateY(-10px)",
+            transform: "translateY(-14px)",
           },
         },
       },
@@ -350,6 +350,8 @@ module.exports = {
       },
       screens: {
         xs: "430px",
+        tablet: "768px",
+        desktop: "1100px",
       },
       transitionTimingFunction: {
         "ultra-ease-in": "cubic-bezier(0,0,0.5,.5)",

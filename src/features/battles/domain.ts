@@ -73,13 +73,15 @@ const getBattleWithId = async (id: string) => {
 const openSoloCase = async (
   caseId: number,
   amount: number,
-  goldToggle: boolean,
+  isGolden: boolean,
+  isFastSpin: boolean,
 ) => {
   return (
     await api.post<APIResponse<OpenCaseResponse>>(`/cases/open`, {
       caseId,
       amount,
-      isGolden: goldToggle,
+      isGolden,
+      isFastSpin,
     })
   ).data;
 };

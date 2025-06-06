@@ -62,7 +62,7 @@ const annoucementData = [
   },
 ];
 
-const alternativeGameLinks = [
+const gameLinks = [
   {
     name: "Spin",
     img: "spin-alternative.png",
@@ -72,6 +72,27 @@ const alternativeGameLinks = [
     icon: RouletteIcon,
     card: <SpinGamecard />,
   },
+  {
+    name: "Cases",
+    img: "cases-alternative.webp",
+    link: "/cases",
+    tag: "House games",
+    color: "#7EAAE5",
+    icon: CasesIcon,
+    card: <CasesGamecard />,
+  },
+  {
+    name: "Battles",
+    img: "battles-alternative.webp",
+    link: "/battles",
+    tag: "House games",
+    color: "#FF7676",
+    icon: BattlesIcon,
+    card: <BattlesGamecard />,
+  },
+];
+
+const alternativeGameLinks = [
   {
     name: "Cases",
     img: "cases-alternative.webp",
@@ -172,9 +193,13 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           <span>House Games</span>
         </div>
         <div className="flex flex-col gap-4 rounded md:flex-row">
-          {alternativeGameLinks.map((game, index) => (
-            <GameCardAlternative key={index} game={game} />
-          ))}
+          {useAlternative
+            ? alternativeGameLinks.map((game, index) => (
+                <GameCardAlternative key={index} game={game} />
+              ))
+            : gameLinks.map((game, index) => (
+                <GameCardAlternative key={index} game={game} />
+              ))}
         </div>
       </div>
       <CreatorLeaderboard />

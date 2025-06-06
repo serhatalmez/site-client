@@ -40,16 +40,17 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
   playerMode,
 }) => {
   const totalWinningsRef = React.useRef(0);
+  const [totalWinnings, setTotalWinnings] = React.useState(0);
 
   React.useEffect(() => {
     if (!user || !drops) {
-      totalWinningsRef.current = 0;
+      setTotalWinnings(0);
       return;
     }
 
     if (isPostGame || currentBattleState === BattleStates.FINISHED) {
       const amount = amountWon();
-      totalWinningsRef.current = amount;
+      setTotalWinnings(amount);
       return;
     }
 
@@ -57,12 +58,12 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
       const winnings = drops
         .slice(0, lastRoundId)
         .reduce((total, drop) => total + drop?.price, 0);
-      totalWinningsRef.current = winnings;
+      setTotalWinnings(winnings);
     } else {
       const winnings = drops.reduce((total, drop) => total + drop?.price, 0);
-      totalWinningsRef.current = winnings;
+      setTotalWinnings(winnings);
     }
-  }, [currentBattleState, lastRoundId]);
+  }, [currentBattleState, lastRoundId, isPostGame]);
 
   const [playerModeToColor, priceColor] = useMemo(() => {
     return [
@@ -99,6 +100,8 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
     );
   }
 
+  const shouldShowCoin = isPostGame ? false : true;
+
   return (
     <div className="flex size-full items-center rounded-md bg-dark-1 px-0 pb-0 pt-2 md:p-2 ">
       <div className="flex h-32 w-full flex-col items-center justify-start gap-2 rounded-md md:h-8 md:flex-row">
@@ -134,11 +137,12 @@ const PlayerStats: React.FC<PlayerStatsProps> = ({
 
         <div
           className={cn(
-            "inline-flex items-center gap-1  h-8 md:h-6 md:rounded-md md:w-auto w-[100%] justify-center rounded-b-md",
+            "inline-flex items-center gap-1 px-1 h-8 md:h-6 md:rounded-md md:w-auto w-[100%] justify-center rounded-b-md",
             priceColor,
           )}
         >
-          <AnimatedNumber value={totalWinningsRef.current} showCoins />
+          <AnimatedNumber value={totalWinnings} showCoins={shouldShowCoin} />
+          {!shouldShowCoin && <p className="text-xs ">%</p>}
         </div>
       </div>
     </div>

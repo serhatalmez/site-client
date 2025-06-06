@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
+import { SkinCardSkeleton } from "@/app/skinsback/components/skin-card-skeleton";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -46,6 +47,7 @@ const Market = () => {
     setSort,
     setGame,
     game,
+    isLoading,
   } = useSkinsbackContext();
   const { isTablet } = useDeviceSize();
   const [nameFilter, setNameFilter] = useState("");
@@ -119,8 +121,8 @@ const Market = () => {
       },
       {
         root: null,
-        rootMargin: "200px", // Load more when 200px away from the bottom
-        threshold: 0.1, // 10% of the target element is visible
+        rootMargin: "200px", 
+        threshold: 0.1, 
       },
     );
 
@@ -131,7 +133,7 @@ const Market = () => {
     return () => {
       if (observerRef.current) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        observer.unobserve(observerRef.current); // Cleanup observer
+        observer.unobserve(observerRef.current);
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -154,12 +156,11 @@ const Market = () => {
         <div className="flex w-full flex-col">
           <Input
             type="text"
-            // variant={"secondary"}
-            // className="rounded-md size-full"
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
             onBlur={(e) => setSearch(e.target.value)}
+            variant="secondary"
           />
         </div>
 
@@ -211,9 +212,11 @@ const Market = () => {
         </div>
       </div>
 
-      {skins.length > 0 ? (
+      {isLoading && skins.length === 0 ? (
+        <SkinCardSkeleton count={12} layout="grid" />
+      ) : skins.length > 0 ? (
         <>
-          <div className="mt-7 grid grid-cols-4 justify-center gap-5 overflow-hidden max-[1915px]:grid-cols-3 max-md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-4 justify-center gap-5  max-[1915px]:grid-cols-3 max-md:grid-cols-2">
             {skins.map((skin) => (
               <SkinCard
                 key={`${skin.id}${skin.price}${skin.name}`}

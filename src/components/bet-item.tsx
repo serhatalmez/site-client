@@ -3,12 +3,13 @@ import React from "react";
 import { twMerge } from "tailwind-merge";
 
 import type { IRouletteBet } from "@/app/spin/constants/types";
-import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { LevelArea } from "@/components/level-area";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
 import Coin from "@/icons/coin.svg";
 import { commafy } from "@/utils/commafy";
+
+import AnimatedNumber from "./animated-number";
 
 const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
   const otherProfile = useModal(EModalType.OTHER_PROFILE);
@@ -48,7 +49,7 @@ const BetItem = ({ bet, finalized, won, blink, multiplier }: BetItemProps) => {
               finalized && won ? "text-green-500" : "",
             )}
           >
-            <BetAnimatedNumber value={bet.amount} />
+            <AnimatedNumber value={bet.amount} />
           </span>
         ) : (
           <span

@@ -5,11 +5,16 @@ import { Market } from "@/app/skinsback/components/market";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 
 const Skinsback = () => {
-  const { isTablet } = useDeviceSize();
+  const { isMobile } = useDeviceSize();
   return (
-    <div className="main-padding flex">
+    <div className="main-padding flex flex-col md:flex-row">
+      {isMobile && (
+        <div className="mb-4 w-full">
+          <Cart />
+        </div>
+      )}
       <Market />
-      {!isTablet && <Cart />}
+      {!isMobile && <Cart />}
     </div>
   );
 };

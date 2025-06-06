@@ -23,7 +23,7 @@ const CreateBattleFormItem = ({
   return (
     <div
       className={cn(
-        "flex w-full transition-colors duration-200 ease-out  h-full cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 p-6",
+        "flex w-full transition-colors duration-200 ease-out md:h-[130px] h-[114px] cursor-pointer gap-6 rounded border border-dark-1 bg-dark-2 py-4 px-6",
         state && `${hoverBg} ${hoverBorder}`,
         !state && "hover:bg-[#202430] hover:border-[#202430]",
       )}

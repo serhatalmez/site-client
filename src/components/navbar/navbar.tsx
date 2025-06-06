@@ -354,6 +354,7 @@ export function AppSidebar() {
               <RewardsDropDown
                 className="mt-[52px] group-data-[collapsible=icon]:ml-[50px] group-data-[collapsible=icon]:mt-0"
                 dropDownOpen={rewardsDropdownOpen}
+                closeDropDown={() => setRewardsDropdownOpen(false)}
               />
             </div>
 

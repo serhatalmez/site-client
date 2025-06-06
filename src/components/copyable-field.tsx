@@ -18,6 +18,7 @@ interface CopyableFieldProps {
   color?: string;
   className?: string;
   disabled?: boolean;
+  customString?: string;
 }
 
 const CopyableField = ({
@@ -27,14 +28,38 @@ const CopyableField = ({
   color,
   className = "max-w-[22rem]",
   disabled = false,
+  customString,
 }: CopyableFieldProps) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
+  const legacyCopy = (text: string) => {
+    const textarea = document.createElement("textarea");
+    textarea.value = customString || text;
+    textarea.style.position = "fixed";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+
+    try {
+      document.execCommand("copy");
+    } catch (err) {}
+
+    document.body.removeChild(textarea);
+  };
+
   const handleCopy = async (text: string, field: string) => {
-    if (!text) return;
-    await navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 1000);
+    if (!customString || !text) return;
+
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(customString || text);
+      } else {
+        legacyCopy(customString || text);
+      }
+
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(null), 1000);
+    } catch (err) {}
   };
 
   return (
@@ -66,5 +91,4 @@ const CopyableField = ({
 };
 
 export default CopyableField;
-
 export { IconSize };

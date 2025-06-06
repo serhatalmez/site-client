@@ -20,7 +20,7 @@ const levelAreaVariants = cva(
         senator:
           "border-l-2 border-[#1C4BCE] bg-[linear-gradient(90deg,_#1B2950_0%,_#141d39_100%)] text-[#1C4BCE]",
         amethyst:
-          "border-l-2 border-[#F43138] bg-[linear-gradient(90deg,_#63181B_0%,_#411617_100%)] text-white",
+          "border-l-2 border-[#F43138] bg-[linear-gradient(90deg,_#63181B_0%,_#411617_100%)] text-[#D33F44]",
         emperor:
           "border-l-2 border-[#BBBBBB] bg-[linear-gradient(90deg,_#5B585B_0%,_#363536_100%)] text-[#BBBBBB]",
         moderator:

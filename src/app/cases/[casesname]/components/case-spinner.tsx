@@ -39,6 +39,7 @@ interface SpinnerProps {
   orientation: string;
   spinnerIndex: number;
   goldToggle?: boolean;
+  fastSpin?: boolean;
 }
 
 const generateSeed = (
@@ -56,6 +57,7 @@ export default function Spinner({
   orientation,
   spinnerIndex,
   goldToggle = false,
+  fastSpin = false,
 }: SpinnerProps) {
   const spinnerRef = useRef<HTMLDivElement>(null);
   const spinnerHolderRef = useRef<HTMLDivElement>(null);
@@ -74,7 +76,11 @@ export default function Spinner({
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const spinTimeRef = useRef<number | null>(null);
 
-  const isFastSpinBattleRef = useRef<boolean>(false);
+  const isFastSpinBattleRef = useRef<boolean>(fastSpin);
+
+  useEffect(() => {
+    isFastSpinBattleRef.current = fastSpin;
+  }, [fastSpin]);
 
   function getNormalItems({
     spinnerIndex,
@@ -356,7 +362,8 @@ export default function Spinner({
                   setTimeout(() => {
                     soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
-                    playGoldSpinner(
+                    void playGoldSpinner(
+                      document,
                       `csg-special-spinner-item-${spinnerIndex}-${seat}-${40}-gold`,
                     );
 
@@ -387,6 +394,8 @@ export default function Spinner({
                       }, 50);
                     }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
                   }, serverInfo.spinnerTimings.CENTER_DELAY);
+                } else {
+                  setIsInGoldenPhase(false);
                 }
               }, 50);
 

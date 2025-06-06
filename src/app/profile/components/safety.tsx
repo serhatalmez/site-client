@@ -11,6 +11,7 @@ import { PROFILE_WITHDRAW_LOCK_TIMES } from "@/features/profile/constants";
 import Time from "@/icons/clock.svg";
 
 import ProfileButtonItem from "./profile-button-item";
+
 const Safety: React.FC = () => {
   const { selfBan } = useAppStore(
     useShallow((state) => ({

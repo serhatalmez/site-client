@@ -3,7 +3,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
-import { BetAnimatedNumber } from "@/components/bet-animated-number";
 import { TurnstileComponent } from "@/components/turnstile";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
@@ -17,6 +16,7 @@ import Clock from "@/icons/clock.svg";
 import Coin from "@/icons/coin.svg";
 import User from "@/icons/user.svg";
 
+import AnimatedNumber from "../animated-number";
 import { Button } from "../ui/button";
 
 const RainPopup = () => {
@@ -159,7 +159,7 @@ const RainPopup = () => {
         <div className="flex size-full items-center justify-end gap-1 p-3 pl-2">
           <div className="flex items-center justify-start gap-1 rounded bg-white/30 px-3 py-2 font-semibold text-light-1 backdrop-blur-sm">
             <Coin />
-            <BetAnimatedNumber
+            <AnimatedNumber
               value={rain.updatedPrize}
               className="!mx-0 !text-sm"
             />
