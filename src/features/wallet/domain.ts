@@ -28,6 +28,10 @@ const getMethods = async (region: string) => {
   ).data;
 };
 
+const getDailyBonusCap = async () => {
+  return (await api.get<APIResponse<number>>("wallet/daily-bonus-cap")).data;
+};
+
 const getCryptoAddressForMethod = async ({ key }: { key: string }) => {
   await new Promise((resolve) => setTimeout(resolve, 1000));
 
@@ -118,6 +122,7 @@ const makeNicheclearDeposit = async ({
 
 export {
   getCryptoAddressForMethod,
+  getDailyBonusCap,
   getEstimatedFee,
   getMethods,
   getRequiredWager,
