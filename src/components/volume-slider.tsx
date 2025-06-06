@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -14,14 +14,17 @@ const VolumeSlider = ({
   buttonSize = "icon",
   sliderClassName,
   left,
+  iconColor,
 }: {
   className?: string;
   buttonSize?: "icon" | "sm-icon" | "xs-icon";
   sliderClassName?: string;
   left?: boolean;
+  iconColor?: string;
 }) => {
   const [volumeSliderOpen, setVolumeSliderOpen] = useState<boolean>(false);
   const [volume, setVolume] = useState<number>(soundManager.getGlobalVolume());
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateVolume = () => setVolume(soundManager.getGlobalVolume());
@@ -38,6 +41,21 @@ const VolumeSlider = ({
 
     window.dispatchEvent(new Event("volumeChange"));
   };
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setVolumeSliderOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <>
@@ -46,13 +64,14 @@ const VolumeSlider = ({
           "absolute left-0 top-0 flex w-1/6 flex-col gap-3",
           className,
         )}
+        ref={dropdownRef}
       >
         <Button
           variant="ghost"
           size={buttonSize}
           onClick={() => setVolumeSliderOpen(!volumeSliderOpen)}
         >
-          <Volume className />
+          <Volume className={iconColor || "text-inherit"} />
         </Button>
         {volumeSliderOpen && (
           <div
@@ -66,9 +85,9 @@ const VolumeSlider = ({
               className="cursor-pointer text-foreground transition-colors hover:text-yellow-2"
               onClick={() => handleVolumeChange([volume === 0 ? 50 : 0])}
             >
-              {(volume === 0 && <Mute className="text-foreground" />) || (
-                <Volume className />
-              )}
+              {(volume === 0 && (
+                <Mute className={iconColor || "text-inherit"} />
+              )) || <Volume className={iconColor || "text-inherit"} />}
             </div>
             <Slider
               value={[volume * 100]}

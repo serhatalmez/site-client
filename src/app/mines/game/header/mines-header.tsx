@@ -1,5 +1,5 @@
 "use client";
-import { ChevronLeft, Volume2, VolumeOff } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -38,8 +38,9 @@ export default function BattleHeader() {
   }
 
   return (
-    <div className=" flex w-full items-center justify-between ">
-      <div className="relative  z-10 flex items-center  gap-3">
+    <div className="flex w-full items-center justify-between px-2">
+      {/* Left side: back button + title */}
+      <div className="flex items-center gap-3">
         <Button
           onClick={() => router.back()}
           variant="ghost"
@@ -51,44 +52,15 @@ export default function BattleHeader() {
         <p className="font-bold text-white">Mines</p>
       </div>
 
-      <div className=" relative flex w-full items-center">
-        <div className="relative flex cursor-pointer items-center gap-0">
-          <div className="group relative flex cursor-pointer items-center gap-0 px-3">
-            <div className="relative">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() =>
-                  navigator.clipboard.writeText(window.location.href)
-                }
-              >
-                <LinkIcon className="size-4 text-light-2" />
-              </Button>
-            </div>
-            <Button variant="ghost" size="icon">
-              {soundOn ? (
-                <>
-                  <Volume2 className="size-4 text-light-2" />
-                  {/* <div className="absolute left-8 top-full mt-1  opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    <VolumeSliderSimple className="flex w-[80px] text-light-2" />
-                  </div> */}
-                </>
-              ) : (
-                <VolumeOff
-                  className="size-4 text-light-2"
-                  onClick={handleUnmute}
-                />
-              )}
-            </Button>
-          </div>
+      {/* Right side: icons */}
+      <div className="flex items-center gap-1">
+        <Button variant="ghost" size="icon" onClick={handleCopyLink}>
+          <LinkIcon className="size-4 text-light-2" />
+        </Button>
 
-          <VolumeSlider
-            className="!relative !w-auto !text-light-2"
-            sliderClassName="right-0"
-            left
-          />
-        </div>
-        <Button variant="ghost" size="icon">
+        <VolumeSlider className="relative w-max " iconColor="text-light-2" />
+
+        <Button variant="ghost" size="icon" onClick={openModal}>
           <Safety className="size-4 text-light-2" />
         </Button>
       </div>
