@@ -82,14 +82,14 @@ const Tabs = ({
       <div
         ref={containerRef}
         className={cn(
-          "relative flex flex-wrap gap-2 overflow-hidden rounded-md bg-dark-1 p-1 pb-1.5",
+          "relative flex flex-wrap md:flex-nowrap gap-2 w-full overflow-hidden rounded-md bg-dark-1 p-1 pb-1.5",
           tabsClassName,
         )}
       >
         {tabs.map((tab, index) => (
           <Button
             key={"tab.name" + index}
-            className={cn("flex-grow", buttonClassName)}
+            className={buttonClassName + " flex-grow"}
             onClick={() => handleTabChange(index)}
             variant={index === selectedIndex ? buttonVariant : "ghost"}
             size="sm"

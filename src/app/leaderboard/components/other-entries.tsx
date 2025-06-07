@@ -63,7 +63,7 @@ const LeaderboardEntryComponent = ({
           // levelSize="sm"
           noLevel={isMobile}
           avatarSize={24}
-          usernameClassName="font-semibold text-light-1 text-base"
+          usernameClassName="font-semibold text-light-1 text-base w-full"
           truncateAt={120}
           onClick={() => {
             if (isRaffleEntry(entry) && !entry.user.isAnon) {

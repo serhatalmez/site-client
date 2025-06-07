@@ -1,16 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 import { OtherEntries } from "@/app/leaderboard/components/other-entries";
 import { TopThree } from "@/app/leaderboard/components/top-three";
-import { Modal } from "@/components/modal";
 import { Tabs } from "@/components/tabs";
-import { Button } from "@/components/ui/button";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
-import { useAppStore } from "@/features/app/store";
 import {
   getLastRaffleBoard,
   getLeaderboard,
@@ -19,15 +14,13 @@ import {
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Coin from "@/icons/coin.svg";
-import Info from "@/icons/info.svg";
 import Leaderboard from "@/icons/leaderboard.svg";
 import TicketYellow from "@/icons/ticketYellow.svg";
+import { cn } from "@/lib/utils";
 
-import LeaderboardTimer from "./leaderboard-timer";
+import LeaderBoardNewRaffle from "./raffle/new-raffle";
 
 const RaffleBoard = () => {
-  const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
   const { data: initialRaffleData } = useQuery({
     queryKey: ["GET_LAST_RAFFLE_BOARD"],
     queryFn: getLastRaffleBoard,
@@ -36,7 +29,6 @@ const RaffleBoard = () => {
   const { data: initialTicketInfo } = useQuery({
     queryKey: ["GET_TICKET_INFO"],
     queryFn: getTicketInfo,
-    enabled: !!me,
   });
 
   useEffect(() => {
@@ -104,18 +96,11 @@ const LeaderBoard = () => {
 const Tickets = () => {
   const { raffleEndDate, ticketInfo } = useLeaderboardStore();
 
-  const { me } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-    })),
-  );
-
   const [showTicketInfo, setShowTicketInfo] = useState(false);
 
   const { data: initialData } = useQuery({
     queryKey: ["GET_TICKET_INFO"],
     queryFn: getTicketInfo,
-    enabled: !ticketInfo && !!me,
   });
 
   useEffect(() => {
@@ -133,75 +118,7 @@ const Tickets = () => {
     setShowTicketInfo(true);
   };
 
-  return (
-    <div className="flex w-full flex-col">
-      <div className="relative mt-32">
-        <Image
-          src="https://cdn.csgold.bet/assets/v2/artworks/ticket-case-v2.png"
-          alt="BK"
-          width={434}
-          height={534}
-          className="mx-auto"
-        />
-
-        <div className="flex flex-col items-center gap-4">
-          <div className="relative inline-block">
-            <Button onClick={handleShowTicketInfo} disabled={!me} size={"md"}>
-              Raffle Info
-            </Button>
-            <div className="absolute -right-4 -top-3 z-10"></div>
-          </div>
-          <LeaderboardTimer endDate={raffleEndDate} variant="boxed" />
-        </div>
-
-        <Modal
-          isOpen={showTicketInfo}
-          onClose={() => setShowTicketInfo(false)}
-          title="Ticket Info"
-          className="mx-6 w-full border border-dark-1 bg-dark-2"
-        >
-          <div className="space-y-2 p-4">
-            {ticketInfo ? (
-              <>
-                <div className="border-b border-gray-b pb-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm text-white/50">Tickets Claimed</p>
-                    <p className="flex items-center gap-2 font-bold text-white">
-                      {ticketInfo.tickets}
-                    </p>
-                  </div>
-                </div>
-                <div className="border-b border-gray-b pb-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm text-white/50">Amount Wagered</p>
-                    <div className="flex items-center">
-                      <Coin className="mr-1 size-5" />
-                      <p className="font-bold text-yellow-2">
-                        {ticketInfo.amountWagered}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="pb-4">
-                  <div className="flex items-center justify-between">
-                    <p className="text-sm text-white/50">Raffle Position</p>
-                    <p className="font-bold text-white">
-                      #
-                      {ticketInfo.position !== null
-                        ? ticketInfo.position
-                        : "N/A"}
-                    </p>
-                  </div>
-                </div>
-              </>
-            ) : (
-              <p className="text-white/50">Loading ticket information...</p>
-            )}
-          </div>
-        </Modal>
-      </div>
-    </div>
-  );
+  return <LeaderBoardNewRaffle endDate={raffleEndDate} />;
 };
 
 const LeaderBoardWrapper = () => {
@@ -222,38 +139,39 @@ const LeaderBoardWrapper = () => {
 
   return (
     <div className="relative flex w-full justify-center">
-      <Image
-        src={"/assets/v2/lb/lb_header_image.webp"}
-        alt="Leaderboard Header"
-        fill
-        className="absolute !-top-40 !h-[50vh] w-full"
+      <div
+        className={cn(
+          `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
+        )}
       />
-      <div className="main-padding flex w-full flex-col items-center max-md:gap-4">
-        <div className="flex w-full justify-between max-md:flex-col">
-          <div className="w-full md:w-[30rem]">
-            <Tabs
-              onTabChange={(index) => setActiveTab(index)}
-              currentIndex={activeTab}
-              buttonClassName="p-6"
-              tabs={[
-                {
-                  name: "Weekly",
-                  icon: <Leaderboard />,
-                  content: <></>,
-                },
-                {
-                  name: "Raffle",
-                  icon: <Leaderboard />,
-                  content: <></>,
-                },
-                {
-                  name: "Tickets",
-                  icon: <TicketYellow />,
-                  content: <></>,
-                },
-              ]}
-            />
-          </div>
+
+      <div className="main-padding flex w-full flex-col items-center gap-12">
+        <div className="flex w-full   justify-between max-md:flex-col">
+          <Tabs
+            onTabChange={(index) => setActiveTab(index)}
+            currentIndex={activeTab}
+            buttonClassName="  px-6 py-3  h-[42px] "
+            tabs={[
+              {
+                name: "Weekly",
+                icon: <Leaderboard />,
+                content: <></>,
+              },
+              {
+                name: "Raffle",
+                icon: <Leaderboard />,
+                content: <></>,
+              },
+              {
+                name: "Tickets",
+                icon: <TicketYellow />,
+                content: <></>,
+              },
+            ]}
+          />
+        </div>
+
+        {/* <div className="flex w-full   justify-between max-md:flex-col">
           <div className="flex h-10 items-center gap-2">
             <LeaderboardTimer
               endDate={activeTab === 0 ? leaderboardEndDate : raffleEndDate}
@@ -272,7 +190,7 @@ const LeaderBoardWrapper = () => {
               <Info className="size-4 text-light-3" />
             </Button>
           </div>
-        </div>
+        </div> */}
 
         {activeTab === 0 && <LeaderBoard />}
         {activeTab === 1 && <RaffleBoard />}
