@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { OtherEntries } from "@/app/leaderboard/components/other-entries";
 import { TopThree } from "@/app/leaderboard/components/top-three";
 import { Tabs } from "@/components/tabs";
+import { Button } from "@/components/ui/button";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import {
   getLastRaffleBoard,
@@ -14,8 +15,7 @@ import {
 import { useLeaderboardStore } from "@/features/leaderboard/store";
 import { EModalType } from "@/features/modal/types";
 import { useModal } from "@/hooks/useModal";
-import Leaderboard from "@/icons/leaderboard.svg";
-import TicketYellow from "@/icons/ticketYellow.svg";
+import Info from "@/icons/info_filled.svg";
 import { cn } from "@/lib/utils";
 
 import LeaderBoardNewRaffle from "./raffle/new-raffle";
@@ -145,30 +145,41 @@ const LeaderBoardWrapper = () => {
         )}
       />
 
-      <div className="main-padding flex w-full flex-col items-center gap-12">
-        <div className="flex w-full   justify-between max-md:flex-col">
+      <div className="main-padding relative flex w-full flex-col items-center gap-12">
+        <div className="flex size-full items-center justify-between max-md:flex-col">
           <Tabs
             onTabChange={(index) => setActiveTab(index)}
             currentIndex={activeTab}
-            buttonClassName="  px-6 py-3  h-[42px] "
+            buttonClassName="px-6 py-3 h-full"
+            containerClassName="h-full"
+            tabsClassName="h-full"
+            showContent={false}
             tabs={[
               {
                 name: "Weekly",
-                icon: <Leaderboard />,
                 content: <></>,
               },
               {
                 name: "Raffle",
-                icon: <Leaderboard />,
-                content: <></>,
-              },
-              {
-                name: "Tickets",
-                icon: <TicketYellow />,
                 content: <></>,
               },
             ]}
           />
+          <div className="text-2xl font-bold text-white max-md:mt-2 max-md:text-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+            {activeTab === 0 ? "Leaderboard" : "Raffle"}
+          </div>
+          <Button
+            onClick={() =>
+              activeTab === 0
+                ? rulesModal.openModal({ type: "LEADERBOARD" })
+                : rulesModal.openModal({ type: "RAFFLE" })
+            }
+            disabled={false}
+            variant={"ghost"}
+            size={"icon"}
+          >
+            <Info className="size-4 text-light-3" />
+          </Button>
         </div>
 
         {/* <div className="flex w-full   justify-between max-md:flex-col">
@@ -176,25 +187,12 @@ const LeaderBoardWrapper = () => {
             <LeaderboardTimer
               endDate={activeTab === 0 ? leaderboardEndDate : raffleEndDate}
             />
-            <Button
-              onClick={() =>
-                activeTab === 0
-                  ? rulesModal.openModal({ type: "LEADERBOARD" })
-                  : rulesModal.openModal({ type: "RAFFLE" })
-              }
-              className="h-full"
-              disabled={false}
-              variant={"secondary"}
-              size={"icon"}
-            >
-              <Info className="size-4 text-light-3" />
-            </Button>
+
           </div>
         </div> */}
 
         {activeTab === 0 && <LeaderBoard />}
-        {activeTab === 1 && <RaffleBoard />}
-        {activeTab === 2 && <Tickets />}
+        {activeTab === 1 && <Tickets />}
       </div>
     </div>
   );
