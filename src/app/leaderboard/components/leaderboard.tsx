@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
@@ -71,18 +72,12 @@ const LeaderBoard = () => {
     }
   }, [initialData]);
 
-  const { isTablet, isMobile } = useDeviceSize();
-
   return (
     <div className="flex w-full flex-col">
       <div className="relative mt-4">
-        {!isTablet && !isMobile && (
-          <>
-            <div className="h-36" />
-            <TopThree />
-            <div className="h-8" />
-          </>
-        )}
+        <>
+          <TopThree />
+        </>
 
         <div className="flex flex-col gap-5">
           <OtherEntries isRaffle={false} />
@@ -125,7 +120,7 @@ const LeaderBoardWrapper = () => {
   const { raffleEndDate } = useLeaderboardStore();
   const { leaderboardEndDate } = useLeaderboardStore();
   const [activeTab, setActiveTab] = useState(0);
-
+  const { isMobile } = useDeviceSize();
   const searchParams = useSearchParams();
   const tab = searchParams.get("tab");
 
@@ -136,7 +131,6 @@ const LeaderBoardWrapper = () => {
   }, [tab]);
 
   const rulesModal = useModal(EModalType.INFO_MODAL);
-
   return (
     <div className="relative flex w-full justify-center">
       <div
@@ -144,7 +138,16 @@ const LeaderBoardWrapper = () => {
           `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
         )}
       />
-
+      <Image
+        src={
+          !isMobile
+            ? "/assets/v2/lb/lb_header_image.webp"
+            : "/assets/v2/lb/lb_header_image_mobile.png"
+        }
+        alt="Leaderboard Header"
+        fill
+        className="absolute !-top-40 !h-[53vh] w-full max-md:!top-0 max-md:!h-[57vh]"
+      />
       <div className="main-padding relative flex w-full flex-col items-center gap-12">
         <div className="flex size-full items-center justify-between max-md:flex-col">
           <Tabs

@@ -64,7 +64,7 @@ const TopThreeNormal = () => {
     // Base styles for vertical positioning
     const baseStyles =
       {
-        0: "translate-y-[42px]", // First place (taller)
+        0: "translate-y-[42px] max-md:translate-y-0", // First place (taller)
         1: "translate-y-[75px]", // Second place
         2: "translate-y-[80px]", // Third place
       }[orderIndex] || "";
@@ -93,7 +93,7 @@ const TopThreeNormal = () => {
   };
 
   return (
-    <div className="relative">
+    <div className="relative mt-24 max-md:mt-0">
       <div className="flex justify-center gap-16">
         {displayOrder.map((orderIndex) => {
           const entry = filledEntries[orderIndex];
@@ -111,7 +111,7 @@ const TopThreeNormal = () => {
                     <div className="relative">
                       <div
                         className={cn(
-                          "mb-3 px-5 py-4 gap-3 rounded-lg min-w-48 flex items-center justify-center",
+                          "mb-3 max-md:px-2 max-md:py-2 px-5 py-4 gap-3 rounded-lg lg:min-w-48 flex items-center justify-center",
                           getPositionColor(orderIndex),
                         )}
                       >
@@ -163,7 +163,7 @@ const TopThreeNormal = () => {
               <TopThreeWrapper loading={loading}>
                 <div
                   className={cn(
-                    "flex h-[256px] w-full items-end z-0 translate-y-[30px]",
+                    "flex h-[256px] max-md:h-fit w-full items-end z-0 translate-y-[30px] max-md:translate-y-[-50px]",
                     orderIndex === 1 && "translate-y-[56px]",
                     orderIndex === 2 && "translate-y-[70px]",
                   )}
