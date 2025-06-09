@@ -2,8 +2,8 @@ import { Montserrat } from "next/font/google";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import { affiliateUse } from "@/features/affiliates/domain";
 import {
-  affiliateUse,
   enableTwoFactor as enable2FA,
   selfBan,
   verifyTwoFactor as verify2FA,

@@ -10,7 +10,7 @@ const fetchRankcase = async (caseId: number) => {
   return api.get(`/rewards/rank-case/case-info/${caseId}`);
 };
 
-const redeemRakeCase = async ({ rakeType }: { rakeType: RakeCaseTypes }) => {
+const redeemRakeCase = async (rakeType: RakeCaseTypes) => {
   return api.post("/rewards/rake-case/redeem", { rakeType });
 };
 
