@@ -63,7 +63,9 @@ const makeCryptoWithdraw = async ({
 
 const getRequiredWager = async () => {
   return (
-    await api.get<APIResponse<RequiredWagerResponseType>>("user/required-wager")
+    await api.get<APIResponse<RequiredWagerResponseType>>(
+      "wallet/required-wager",
+    )
   ).data;
 };
 

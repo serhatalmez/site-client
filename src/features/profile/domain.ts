@@ -82,7 +82,7 @@ const getSumsubToken = async ({ level }: { level: EKYCLevel }) => {
 };
 
 const getKYCStatus = async () => {
-  return api.get<APIResponse<IKYCStatusResponse>>("/user/kyc-status");
+  return api.get<APIResponse<IKYCStatusResponse>>("/kyc/status");
 };
 
 const setSettings = async (settings: SetSettingsPayloadInterface) => {
