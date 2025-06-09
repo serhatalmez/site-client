@@ -16,7 +16,6 @@ import RainTip from "@/components/modals/rain-tip";
 import { SelfBan } from "@/components/modals/self-ban";
 import { SSOModal } from "@/components/modals/sso-modal";
 import { Vault } from "@/components/modals/vault";
-import { VerifyTwoFactor } from "@/components/modals/verify-two-factor";
 import { XPBreakdown } from "@/components/modals/xp-breakdown";
 import { useAppStore } from "@/features/app/store";
 import { EModalType } from "@/features/modal/types";
@@ -125,7 +124,6 @@ export default function ModalsWrapper() {
       <TipModal />
       <CaseInspector />
       <EnableTwoFactor />
-      <VerifyTwoFactor />
       <InfoCardModal />
       <RulesCardModal />
       <Vault />

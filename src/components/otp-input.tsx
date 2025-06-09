@@ -7,12 +7,15 @@ const OTPInput = ({ value, onChange }: OTPInputProps) => {
     <OtpInput
       value={value}
       onChange={onChange}
-      containerStyle="flex justify-center items-center w-full gap-2"
+      containerStyle="flex justify-center items-center w-full gap-1"
       numInputs={6}
       inputType="number"
       renderInput={(inputProps) => (
-        <div className="flex h-10 w-full items-center justify-center rounded border border-dark-1 bg-dark-4">
-          <input {...inputProps} className="w-full" />
+        <div className="flex h-12 w-full items-center justify-center rounded-lg bg-dark-1">
+          <input
+            {...inputProps}
+            className="w-full font-semibold text-light-2"
+          />
         </div>
       )}
     />

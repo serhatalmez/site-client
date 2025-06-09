@@ -253,7 +253,7 @@ const OverviewSettings: React.FC<OverviewItemProps> = ({ me }) => {
                 size="sm"
                 className="size-full px-6 py-3"
                 onClick={enableTwoFactorModal.openModal}
-                disabled={true}
+                disabled={me?.twoFactorEnabled}
               >
                 {me?.twoFactorEnabled ? "Enabled" : "Enable"}
               </Button>
