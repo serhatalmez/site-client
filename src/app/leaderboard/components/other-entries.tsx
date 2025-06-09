@@ -50,7 +50,7 @@ const LeaderboardEntryComponent = ({
   const { isMobile } = useDeviceSize();
 
   return (
-    <div className="z-10 flex w-full justify-between gap-3 rounded-md border border-white/5 bg-dark-1 p-6 transition-transform duration-200 ease-out hover:scale-[1.02] [&_div]:self-center">
+    <div className="z-10 flex w-full justify-between gap-3 rounded-md border border-white/5 bg-dark-1 p-6 transition-transform duration-200 ease-out hover:scale-[1.02] max-md:flex-col lg:[&_div]:self-center">
       <div className="flex max-w-36 shrink-0 items-center justify-start lg:max-w-full">
         <DisplayUser
           user={{
@@ -61,7 +61,6 @@ const LeaderboardEntryComponent = ({
               : entry.currentLevel,
           }}
           // levelSize="sm"
-          noLevel={isMobile}
           avatarSize={24}
           usernameClassName="font-semibold text-light-1 text-base w-full"
           truncateAt={120}

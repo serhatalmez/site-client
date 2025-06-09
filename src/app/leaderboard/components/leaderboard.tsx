@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 import { OtherEntries } from "@/app/leaderboard/components/other-entries";
-import { TopThree } from "@/app/leaderboard/components/top-three";
+import { TopThreeNormal } from "@/app/leaderboard/components/top-three";
 import { Tabs } from "@/components/tabs";
 import { Button } from "@/components/ui/button";
 import { useDeviceSize } from "@/features/app/hooks/useMobile";
@@ -75,9 +75,7 @@ const LeaderBoard = () => {
   return (
     <div className="flex w-full flex-col">
       <div className="relative mt-4">
-        <>
-          <TopThree />
-        </>
+        <TopThreeNormal />
 
         <div className="flex flex-col gap-5">
           <OtherEntries isRaffle={false} />
@@ -135,7 +133,7 @@ const LeaderBoardWrapper = () => {
     <div className="relative flex w-full justify-center">
       <div
         className={cn(
-          `fixed top-0 z-[-1] h-full w-full overflow-hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
+          `fixed top-0 z-[-1] h-full w-full overflow-hidden max-md:hidden [background-image:radial-gradient(50%_100%_at_50%_0%,_#202430_0%,_#111218_75%)]`,
         )}
       />
       <Image
