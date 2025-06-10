@@ -326,8 +326,14 @@ export function AppSidebar() {
                 tooltip={"Rewards"}
                 size="lg"
                 className="flex h-[50px] w-full justify-between bg-dark-1 text-light-4 transition-all
-                           hover:cursor-pointer hover:bg-light-4 hover:text-light-2 group-data-[collapsible=icon]:pl-3 "
-                onClick={() => setRewardsDropdownOpen(!rewardsDropdownOpen)}
+                       hover:cursor-pointer hover:bg-light-4 hover:text-light-2 group-data-[collapsible=icon]:pl-3 "
+                onClick={() => {
+                  if (me) {
+                    setRewardsDropdownOpen(!rewardsDropdownOpen);
+                  } else {
+                    window.location.href = "/rewards";
+                  }
+                }}
               >
                 <div className="left-0 flex w-full items-center justify-start gap-3">
                   <GiftIcon className="flex text-green-2 " />
