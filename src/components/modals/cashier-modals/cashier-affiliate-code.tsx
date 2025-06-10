@@ -1,7 +1,15 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Icons } from "@/constants/icons";
 import { affiliateUse } from "@/features/affiliates/domain";
+import { getDailyBonusCap } from "@/features/wallet/domain";
 
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";
@@ -12,6 +20,13 @@ const AffiliateCode = () => {
   const RedeemCodeMutation = useMutation({
     mutationFn: affiliateUse,
   });
+
+  const { data: dailyBonusCap, isFetching: dailyBonusCapLoading } = useQuery({
+    queryKey: ["GET_DAILY_BONUS_CAP"],
+    queryFn: () => getDailyBonusCap(),
+  });
+
+  const coinsEarned = dailyBonusCap?.data ? 100 - dailyBonusCap.data : 100;
 
   return (
     <div className="flex w-full animate-fade-in flex-col gap-2">
@@ -29,14 +44,67 @@ const AffiliateCode = () => {
           variant="secondary"
           size={"lg"}
           onClick={() => RedeemCodeMutation.mutate(code)}
+          disabled={RedeemCodeMutation.isPending}
         >
-          Claim
+          {RedeemCodeMutation.isPending ? "Claiming..." : "Claim"}
         </Button>
       </div>
-      <p className="text-sm text-light-3">
-        Don&apos;t have a code? Use code
-        <span className="font-bold text-yellow-2"> CSGOLD </span>
-      </p>
+
+      <div className="flex items-center gap-1 text-sm font-medium text-light-2">
+        <span>
+          Don&apos;t have a code? Use code
+          <span className=" text-green-1"> CSGOLD </span>
+        </span>
+
+        <TooltipProvider delayDuration={300}>
+          <Tooltip>
+            <TooltipTrigger className="cursor-pointer">
+              <Icons.InfoFilled className="size-4 text-light-4" />
+            </TooltipTrigger>
+            <TooltipContent
+              side="top"
+              align="center"
+              className="max-w-72 border border-light-5 bg-dark-1 shadow-lg"
+            >
+              <div className="flex flex-col gap-3 p-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Icons.Coin className="size-5 text-yellow-2" />
+                    <span className="font-semibold text-white">
+                      5% Deposit Bonus
+                    </span>
+                  </div>
+                  <span className={`text-sm font-medium  text-light-2`}>
+                    {dailyBonusCapLoading ? (
+                      <span className="animate-pulse">--</span>
+                    ) : (
+                      `${coinsEarned}/100`
+                    )}
+                  </span>
+                </div>
+
+                {/* Progress bar */}
+                <div className="w-full">
+                  <div className="h-2 w-full rounded-full bg-gray-700">
+                    <div
+                      className={`h-2 rounded-full bg-green-1 transition-all duration-300`}
+                      style={{
+                        width: `${Math.min((coinsEarned / 100) * 100, 100)}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <p className="text-sm text-light-3">
+                  Get up to{" "}
+                  <span className="font-medium text-white">100 coins</span>{" "}
+                  extra every 24 hours by depositing using affiliate codes.
+                </p>
+              </div>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      </div>
     </div>
   );
 };
