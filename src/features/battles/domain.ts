@@ -11,7 +11,7 @@ import type {
 import type { APIResponse } from "@/types/api";
 
 const getCases = async () => {
-  return (await api.get<APIResponse<CaseWithSkinsInterface[]>>("/cases")).data;
+  return (await api.get<APIResponse<CaseWithSkinsInterface[]>>("/case")).data;
 };
 
 const getActiveBattles = async (sortBy?: string, sortType?: "asc" | "desc") => {
@@ -175,7 +175,7 @@ const callBot = async ({ id, seat }: { id: string; seat: number }) => {
 
 const getCase = async (caseId: string) => {
   return (
-    await api.get<APIResponse<CaseWithSkinsInterface>>(`/cases`, {
+    await api.get<APIResponse<CaseWithSkinsInterface>>(`/case`, {
       params: { caseId },
     })
   ).data;
