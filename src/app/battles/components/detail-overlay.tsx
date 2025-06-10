@@ -3,16 +3,17 @@ import Image from "next/image";
 
 import type { CaseSkinInterface } from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
+import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
 function DetailOverlay({
   itemData,
-  showDetails,
+  className = " ",
 }: {
   itemData: CaseSkinInterface;
-  showDetails: boolean;
+  className: string;
 }) {
-  if (!showDetails || !itemData) {
+  if (!itemData) {
     return null;
   }
 
@@ -21,7 +22,13 @@ function DetailOverlay({
   const grade = nameMatch?.[2] ?? null;
 
   return (
-    <div className="absolute z-[101] flex size-full flex-col justify-between gap-1 overflow-hidden rounded-lg bg-black/50 px-1.5 pb-0.5 pt-1.5 text-xs font-medium text-white backdrop-blur-sm">
+    <div
+      className={cn(
+        `absolute z-[101] flex size-full flex-col justify-between gap-1 overflow-hidden rounded-lg
+       bg-black/50 px-1.5 pb-0.5 pt-1.5 text-xs font-medium text-white backdrop-blur-sm opacity-0 transition-all duration-120 ease`,
+        className,
+      )}
+    >
       <div className="flex flex-col text-xs font-semibold">
         <div className="left-0 flex items-center gap-1 md:right-0 md:justify-end ">
           <Coin className="size-3" />
@@ -34,10 +41,14 @@ function DetailOverlay({
           {itemData.caseName}
         </div>
         <div className="opacity-80 ">
-          {grade && (
-            <div className="mb-[-2px] mt-0.5 text-[8px]">{grade.trim()}</div>
-          )}
-          <div className="text-xxs md:text-xs">{mainName}</div>
+          <div className="mb-[-2px] mt-0.5 text-[8px]">{grade?.trim()}</div>
+          <div
+            className={cn(
+              !grade && " max-w-[90px] truncate text-xxs md:text-xs", // optional tweak when grade is missing
+            )}
+          >
+            {mainName}
+          </div>
         </div>
       </div>
 

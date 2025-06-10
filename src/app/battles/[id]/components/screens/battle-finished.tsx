@@ -61,6 +61,9 @@ function BattleFinished({
     };
   }, [currentBattleState]);
 
+  const amountWonPerUser = battle.winners?.amountPerUser || 0;
+  const amountOfUsers = battle.winners?.winningTeamUsers?.length || 1;
+
   if (currentBattleState !== BattleStates.FINISHED || !isInitialized)
     return null;
 
@@ -78,7 +81,7 @@ function BattleFinished({
       <div className=" mb-1 flex items-center gap-2 text-5xl font-bold text-green-1">
         {/* <img src="/icons/coin.webp" alt="coin" className="z-[999] size-9" /> */}
         <Coin className="z-[999] size-9" />
-        {commafy(battle.winners?.amountPerUser)}
+        {commafy(amountWonPerUser * amountOfUsers)}
       </div>
       <Button onClick={createSameBattle}>
         <Cases />
