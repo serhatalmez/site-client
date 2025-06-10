@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import React from "react";
-import { twMerge } from "tailwind-merge";
+
+import { cn } from "@/lib/utils";
 
 interface IProviderCardProps {
   logo: string;
@@ -12,6 +13,12 @@ interface IProviderCardProps {
   giftcard?: boolean;
   active?: boolean;
   className?: string;
+  provider?: string;
+  acceptedPaymentMethods?: {
+    name: string;
+    icon: string;
+  }[];
+  showProvider?: boolean;
 }
 
 const capitalizeWords = (str: string) => {
@@ -24,13 +31,8 @@ const capitalizeWords = (str: string) => {
   return str;
 };
 
-const NameToWidth: { [name: string]: number } = {
-  "Credit Card": 40,
-  "Gift Cards": 40,
-};
-
 // Constants for colors
-const cryptoColros = {
+const cryptoColors = {
   USDC: "border-2 border-[#2775CA50] bg-[#2775CA25]",
   USDT: "border-2 border-[#50AF9550] bg-[#243430]",
   ETH: "border-2 border-[#1E90FF50] bg-[#1E90FF25]",
@@ -43,35 +45,55 @@ const ProviderCard = ({
   name,
   disabled,
   onClick,
-  giftcard,
   className,
   active,
+  provider,
+  showProvider = false,
+  acceptedPaymentMethods,
 }: IProviderCardProps) => {
+  const hasPaymentMethods = acceptedPaymentMethods
+    ? acceptedPaymentMethods?.length > 0
+    : false;
+
   return (
     <div
-      className={twMerge(
-        "flex h-14 max-h-14 min-h-14 w-full items-center justify-start overflow-hidden rounded-lg border border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300 ",
+      className={cn(
+        `relative flex h-14  w-full items-center justify-start  overflow-hidden rounded-lg border
+         border-[#1F222D] bg-dark-1 py-3 px-4 gap-3 transition-colors duration-300`,
         disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-        active && cryptoColros[name as keyof typeof cryptoColros],
-        giftcard && "flex-col max-h-full h-fit items-start p-3",
+        active && cryptoColors[name as keyof typeof cryptoColors],
         className,
+        "group hover:bg-light-5",
+        hasPaymentMethods && "pt-1.5 px-2 gap-3",
       )}
       onClick={() => !disabled && onClick && onClick()}
     >
-      <Image
-        src={logo}
-        alt="provider-logo"
-        width={NameToWidth[name] || 32}
-        height={0}
-        className={twMerge(giftcard && "size-full rounded")}
-      />
-      <div className="items-center justify-center ">
-        <div className="whitespace-nowrap text-sm font-semibold text-white">
+      <div
+        className={cn(
+          "flex gap-3 items-center justify-center",
+          hasPaymentMethods && "gap-1.5  sm:mt-1 -mt-5 ",
+          "",
+        )}
+      >
+        <Image
+          src={logo}
+          alt="provider-logo"
+          width={32}
+          height={32}
+          className="size-4 object-contain md:size-8"
+          draggable={false}
+        />
+        <div className="w-full truncate text-[clamp(0.875rem,1vw,1rem)] font-semibold text-white md:text-sm">
           {capitalizeWords(name)}
         </div>
       </div>
+
+      {showProvider && provider && (
+        <div className="absolute bottom-0 right-2 text-sm text-white/50 md:bottom-1">
+          {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
+        </div>
+      )}
     </div>
   );
 };
-
 export default ProviderCard;

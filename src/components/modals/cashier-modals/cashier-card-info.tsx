@@ -1,5 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { makeNicheclearDeposit } from "@/features/wallet/domain";
@@ -16,6 +17,7 @@ interface ICreditCardProps {
   onBack: () => void;
   region?: string;
   method?: string;
+  closeModal: () => void;
 }
 
 const CashierCardInfo = ({
@@ -23,6 +25,7 @@ const CashierCardInfo = ({
   onBack,
   region,
   method,
+  closeModal,
 }: ICreditCardProps) => {
   const [firstName, setFirstName] = useState<string>("");
   const [lastName, setLastName] = useState<string>("");
@@ -279,10 +282,19 @@ const CashierCardInfo = ({
                 : "bg-gradient-to-r from-[#132618] to-[#202430] text-green-1",
             )}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center gap-2">
               <Check />
               {message?.message && (
-                <span className="text-sm font-semibold">{message.message}</span>
+                <div className="flex w-full flex-row items-center gap-1 text-sm font-semibold">
+                  <span>{message.message}</span>
+                  {message.message.includes("KYC") && (
+                    <Link href="/profile?tab=kyc" onClick={closeModal} passHref>
+                      <span className="cursor-pointer text-[.75rem] text-yellow-3 underline">
+                        Click here to get verified.
+                      </span>
+                    </Link>
+                  )}
+                </div>
               )}
             </div>
           </div>
