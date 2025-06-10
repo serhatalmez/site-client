@@ -63,9 +63,9 @@ const TopThreeNormal = () => {
     // Base styles for vertical positioning
     const baseStyles =
       {
-        0: "translate-y-[42px] max-md:top-0 max-md:-translate-x-[65px]", // First place (taller)
-        1: "translate-y-[75px] max-md:top-12 max-md:-translate-x-[12px]", // Second place
-        2: "translate-y-[80px] max-md:top-12 max-md:-translate-x-[20px]", // Third place
+        0: "translate-y-[42px] -translate-x-[2px] max-md:top-0 max-md:-translate-x-[70px]", // First place (taller)
+        1: "translate-y-[75px] -translate-x-[24px] max-md:top-12 max-md:-translate-x-[12px]", // Second place
+        2: "translate-y-[80px] -translate-x-[28px] max-md:top-12 max-md:-translate-x-[16px]", // Third place
       }[orderIndex] || "";
 
     // Calculate width adjustments based on podium sizes
@@ -177,6 +177,7 @@ const TopThreeNormal = () => {
                     width={orderIndex === 0 ? 223 : 156}
                     height={orderIndex === 0 ? 411 : 200}
                     className={cn("object-contain")}
+                    draggable={false}
                     priority
                   />
                 </div>
