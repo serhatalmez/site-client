@@ -232,6 +232,7 @@ const Cashier = () => {
         if (document.activeElement?.role === "combobox") {
           return;
         }
+        setCurrentMethodId("");
         cashierModal.closeModal();
       }}
       showHeader={false}
@@ -289,7 +290,7 @@ const Cashier = () => {
               </Select>
               <div
                 className="cursor-pointer text-light-5 transition-colors hover:text-light-4"
-                onClick={() => {}}
+                onClick={cashierModal.closeModal}
               >
                 <CloseIcon className="size-3" />
               </div>
@@ -402,6 +403,7 @@ const Cashier = () => {
                               }
                               onClick={() => {
                                 setCurrentMethodId(method.id);
+                                setCurrentMethodProvider(method.provider);
                               }}
                             />,
                           ];
@@ -453,10 +455,9 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            toggled={currentMethodProvider !== undefined}
+            toggled={currentMethod?.subCategory === "GIFTCARD"}
             onBack={() => {
               setCurrentMethodId("");
-              setCurrentMethodProvider(undefined);
             }}
             type={currentMethod?.provider}
           />

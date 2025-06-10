@@ -36,6 +36,7 @@ interface WalletMethodType {
   subCategory: string;
   disabledCashierMethods: string[];
   metadata: TransactionMetadataInterface;
+  subCatagory: string;
   multipliers: {
     onDeposit: number;
     onWithdraw: number;
