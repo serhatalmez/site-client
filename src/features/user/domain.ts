@@ -36,7 +36,7 @@ const toggleBlock = async (userId: string) => {
 };
 
 const selfBan = async (duration: number) => {
-  return api.post<APIResponse<boolean>>("restrictions/self-ban", {
+  return api.post<APIResponse<boolean>>("restriction/self-ban", {
     banDuration: duration,
   });
 };

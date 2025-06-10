@@ -1,4 +1,3 @@
-import type { GameHistory } from "@/app/provably-fair/page";
 import { api } from "@/config/api";
 import type { EBattlePlayerMode } from "@/features/battles/constants";
 import { EBattleMode } from "@/features/battles/constants";
@@ -18,7 +17,7 @@ const getCases = async () => {
 const getActiveBattles = async (sortBy?: string, sortType?: "asc" | "desc") => {
   try {
     return (
-      await api.get<APIResponse<CaseBattleInterface[]>>("/cases/battles", {
+      await api.get<APIResponse<CaseBattleInterface[]>>("/case/battles", {
         params: { sortBy, sortType },
       })
     ).data;
@@ -42,7 +41,7 @@ const getMeBattles = async (
           battles: CaseBattleInterface[];
           total: number;
         }>
-      >("/cases/battles/me", {
+      >("/case/battles/me", {
         params: { page, limit, sortBy, sortType },
       })
     ).data;
@@ -60,7 +59,7 @@ const getMeBattles = async (
 const getBattleWithId = async (id: string) => {
   try {
     return (
-      await api.get<APIResponse<CaseBattleInterface>>(`/cases/battle/${id}`)
+      await api.get<APIResponse<CaseBattleInterface>>(`/case/battle/${id}`)
     ).data;
   } catch {
     return {
@@ -77,7 +76,7 @@ const openSoloCase = async (
   isFastSpin: boolean,
 ) => {
   return (
-    await api.post<APIResponse<OpenCaseResponse>>(`/cases/open`, {
+    await api.post<APIResponse<OpenCaseResponse>>(`/case/open`, {
       caseId,
       amount,
       isGolden,
@@ -88,7 +87,7 @@ const openSoloCase = async (
 
 const openDemoCase = async (caseId: number, amount: number) => {
   return (
-    await api.post<APIResponse<CaseSkinInterface[]>>(`/cases/open-demo`, {
+    await api.post<APIResponse<CaseSkinInterface[]>>(`/case/open-demo`, {
       caseId,
       amount,
     })
@@ -125,7 +124,7 @@ const createBattle = async ({
           transactionId: number;
           totalCost: number;
         }>
-      >(`/cases/battle/create-funded`, {
+      >(`/case/battle/create-funded`, {
         cases,
         playerMode,
         mode,
@@ -143,7 +142,7 @@ const createBattle = async ({
           transactionId: number;
           totalCost: number;
         }>
-      >("/cases/battle/create", {
+      >("/case/battle/create", {
         cases,
         playerMode,
         mode,
@@ -158,7 +157,7 @@ const createBattle = async ({
 
 const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
   return (
-    await api.post<APIResponse<CaseBattleInterface>>(`/cases/battle/join`, {
+    await api.post<APIResponse<CaseBattleInterface>>(`/case/battle/join`, {
       seat,
       id,
     })
@@ -167,25 +166,9 @@ const joinBattle = async ({ id, seat }: { id: string; seat: number }) => {
 
 const callBot = async ({ id, seat }: { id: string; seat: number }) => {
   return (
-    await api.post<APIResponse<CaseBattleInterface>>(`/cases/battle/call-bot`, {
+    await api.post<APIResponse<CaseBattleInterface>>(`/case/battle/call-bot`, {
       seatIndex: seat,
       id,
-    })
-  ).data;
-};
-
-const getBattleHistory = async (page: number, limit: number) => {
-  return (
-    await api.get<APIResponse<GameHistory>>("/cases/battle/history", {
-      params: { page, limit },
-    })
-  ).data;
-};
-
-const getCaseHistory = async (page: number, limit: number) => {
-  return (
-    await api.get<APIResponse<GameHistory>>("/cases/history", {
-      params: { page, limit },
     })
   ).data;
 };
@@ -200,7 +183,7 @@ const getCase = async (caseId: string) => {
 
 const cancelBattle = async (id: string) => {
   try {
-    return (await api.delete<APIResponse<null>>(`/cases/battle/${id}`)).data;
+    return (await api.delete<APIResponse<null>>(`/case/battle/${id}`)).data;
   } catch {
     return {
       success: false,
@@ -214,10 +197,8 @@ export {
   cancelBattle,
   createBattle,
   getActiveBattles,
-  getBattleHistory,
   getBattleWithId,
   getCase,
-  getCaseHistory,
   getCases,
   getMeBattles,
   joinBattle,

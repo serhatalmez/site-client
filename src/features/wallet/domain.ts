@@ -1,3 +1,5 @@
+import type { SortingState } from "@tanstack/react-table";
+
 import { api } from "@/config/api";
 import type { ISearchUser } from "@/features/user/types";
 import type {
@@ -7,6 +9,12 @@ import type {
   WithdrawFeeLevelEnum,
 } from "@/features/wallet/types";
 import type { APIResponse } from "@/types/api";
+import { isBrowser } from "@/utils/is-browser";
+
+import type {
+  ICashierTransactionResponse,
+  IGameTransactionResponse,
+} from "../profile/types";
 
 const tipUser = async ({
   amount,
@@ -118,9 +126,69 @@ const makeNicheclearDeposit = async ({
   ).data;
 };
 
+const getGameTransactions = async (
+  page: number,
+  pageSize: number,
+  sortFields: SortingState,
+  type: string,
+) => {
+  if (!isBrowser()) {
+    return;
+  }
+
+  const searchParams = new URLSearchParams({
+    limit: pageSize.toString(),
+    page: (page - 1).toString(),
+    ...(sortFields.length > 0 && {
+      sortBy: sortFields[0].id,
+      sortType: sortFields[0].desc ? "desc" : "asc",
+    }),
+  });
+
+  if (type) {
+    searchParams.append("type", type === "SPIN" ? "ROULETTE" : type);
+  }
+
+  return (
+    await api.get<APIResponse<IGameTransactionResponse>>(
+      `/wallet/transactions/games?${searchParams}`,
+    )
+  ).data;
+};
+
+const getCashierTransactions = async (
+  page: number,
+  pageSize: number,
+  sortFields: SortingState,
+  types: string[],
+) => {
+  if (!isBrowser()) {
+    return;
+  }
+
+  const searchParams = new URLSearchParams({
+    limit: pageSize.toString(),
+    page: (page - 1).toString(),
+    ...(sortFields.length > 0 && {
+      sortBy: sortFields[0].id,
+      sortType: sortFields[0].desc ? "desc" : "asc",
+    }),
+  });
+
+  types.forEach((type) => searchParams.append("type", type));
+
+  return (
+    await api.get<APIResponse<ICashierTransactionResponse>>(
+      `/wallet/transactions/cashier?${searchParams}`,
+    )
+  ).data;
+};
+
 export {
+  getCashierTransactions,
   getCryptoAddressForMethod,
   getEstimatedFee,
+  getGameTransactions,
   getMethods,
   getRequiredWager,
   makeCryptoWithdraw,
