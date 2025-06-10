@@ -1,13 +1,15 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
+import { getUsedAffiliateCode } from "@/features/affiliates/domain";
 import { EModalType } from "@/features/modal/types";
 import { affiliateUse } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
@@ -15,6 +17,19 @@ import { useModal } from "@/hooks/useModal";
 const RedeemCodeModal = () => {
   const [code, setCode] = useState<string>("CSGOLD");
   const redeemModal = useModal(EModalType.REDEEM_AFFILIATE);
+
+  const { data: affiliateData, status } = useQuery({
+    queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
+    queryFn: () => getUsedAffiliateCode(),
+  });
+
+  useEffect(() => {
+    if (!status) return;
+
+    if (affiliateData?.data) {
+      setCode(affiliateData.data.code);
+    }
+  }, [affiliateData, status]);
 
   const RedeemCodeMutation = useMutation({
     mutationFn: affiliateUse,
@@ -34,7 +49,7 @@ const RedeemCodeModal = () => {
       <div className="mt-2 flex w-full flex-col gap-6 overflow-hidden">
         <div className="flex flex-col">
           <p className="text-sm text-light-3">
-            You were referred to by <span className="font-bold">CSGOLD</span>{" "}
+            You were referred to by <span className="font-bold">{code} </span>{" "}
             click the button below to claim the rewards.
           </p>
         </div>
@@ -48,7 +63,7 @@ const RedeemCodeModal = () => {
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="CSGOLD"
+              placeholder={code}
               inputSize={"lg"}
               variant="secondary"
             />
