@@ -11,11 +11,11 @@ import {
   CASHIER_TRANSACTIONS_TABS,
   PROFILE_QUERY_KEYS,
 } from "@/features/profile/constants";
-import { getCashierTransactions } from "@/features/profile/domain";
 import type {
   ICashierTransaction,
   TransactionStatus,
 } from "@/features/profile/types";
+import { getCashierTransactions } from "@/features/wallet/domain";
 import Coin from "@/icons/coin.svg";
 import {
   formatTransactionTime,

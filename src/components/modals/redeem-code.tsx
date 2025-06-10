@@ -8,8 +8,8 @@ import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Icons } from "@/constants/icons";
+import { affiliateUse } from "@/features/affiliates/domain";
 import { EModalType } from "@/features/modal/types";
-import { affiliateUse } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 
 const RedeemCodeModal = () => {

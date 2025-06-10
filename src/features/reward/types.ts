@@ -22,4 +22,12 @@ interface IRakeCaseSkin {
   ticketValue?: number;
 }
 
+enum RakeCaseTypes {
+  "DAILY" = "DAILY",
+  "WEEKLY" = "WEEKLY",
+  "MONTHLY" = "MONTHLY",
+}
+
 export type { IRakeCaseInfo, IRedeemRakeCase };
+
+export { RakeCaseTypes };

@@ -13,8 +13,8 @@ import {
   PROFILE_QUERY_KEYS,
   STATUS_COLORS,
 } from "@/features/profile/constants";
-import { getGameTransactions } from "@/features/profile/domain";
 import { type IGameTransaction } from "@/features/profile/types";
+import { getGameTransactions } from "@/features/wallet/domain";
 import { useModal } from "@/hooks/useModal";
 import Cases from "@/icons/cases.svg";
 import Coin from "@/icons/coin.svg";

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useState } from "react";
+import React from "react";
 
 import DetailOverlay from "@/app/battles/components/detail-overlay";
 import { ItemName } from "@/app/battles/components/item-name";
@@ -102,12 +102,6 @@ interface ItemCardProps {
 }
 
 const ItemCard = ({ item }: ItemCardProps) => {
-  const [showDetails, setShowDetails] = useState(false);
-
-  function handleCardClick() {
-    setShowDetails(!showDetails);
-  }
-
   function formatOdds(odds: number) {
     const percent = odds * 100;
 
@@ -137,7 +131,6 @@ const ItemCard = ({ item }: ItemCardProps) => {
       style={{
         backgroundColor: backgroundColor,
       }}
-      onClick={itemData ? handleCardClick : undefined}
     >
       {!itemData ? (
         <div className="flex flex-col items-center">
@@ -156,7 +149,10 @@ const ItemCard = ({ item }: ItemCardProps) => {
             }}
           />
 
-          <DetailOverlay itemData={itemData} showDetails={showDetails} />
+          <DetailOverlay
+            itemData={itemData}
+            className="group-hover:opacity-100"
+          />
           <div
             className={cn(
               "w-full flex items-center justify-center cursor-pointer",

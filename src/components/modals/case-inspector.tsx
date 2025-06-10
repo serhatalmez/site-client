@@ -23,6 +23,9 @@ const CaseInspector = () => {
           <div className="grid size-full grid-cols-3 gap-6 md:grid-cols-4">
             {sortedSkins?.map((item: CaseSkinInterface, index: number) => {
               item.color = getPriceColorKey(item.price, data.content?.price);
+              // i remove caseUrl here so we dont leak the round result in battles.
+              // it doesnt effect anything else
+              item.caseUrl = undefined;
               return (
                 <ItemCard
                   key={index}

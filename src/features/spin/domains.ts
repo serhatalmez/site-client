@@ -1,4 +1,3 @@
-import type { GameHistory } from "@/app/provably-fair/page";
 import type { ERouletteColors } from "@/app/spin/constants/types";
 import { api } from "@/config/api";
 import type { IBet } from "@/features/spin/types";
@@ -16,12 +15,4 @@ const placeBet = async ({
   ).data;
 };
 
-const getRouletteHistory = async (page: number, limit: number) => {
-  return (
-    await api.get<APIResponse<GameHistory>>("roulette/history", {
-      params: { page, limit },
-    })
-  ).data;
-};
-
-export { getRouletteHistory, placeBet };
+export { placeBet };

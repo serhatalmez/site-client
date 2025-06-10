@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
-import { affiliateUse } from "@/features/user/domain";
+import { affiliateUse } from "@/features/affiliates/domain";
 
 import { Button } from "../../ui/button";
 import { Input } from "../../ui/input";

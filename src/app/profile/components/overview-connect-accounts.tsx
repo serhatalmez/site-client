@@ -18,7 +18,7 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       buttonTextColor: "#000000",
       connected: Boolean(me.discordId),
       isActive: true,
-      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/discord`,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=DISCORD`,
     },
     {
       type: "Twitter",
@@ -38,7 +38,7 @@ const OverviewConnectAccounts: React.FC<OverviewItemProps> = ({ me }) => {
       buttonTextColor: "#FFFFFF",
       connected: true,
       isActive: true,
-      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
+      url: `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
     },
   ];
 

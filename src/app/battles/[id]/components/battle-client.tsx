@@ -125,38 +125,34 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const battleCreatedAtRef = useRef<string>("");
 
   useEffect(() => {
+    const syncingText = document.getElementById("csg-battles-syncing-text");
+
+    // If no data or battle is finished, hide the syncing text and exit early
     if (
       !initialData ||
       !initialData.data ||
       currentBattleState === BattleStates.FINISHED
     ) {
-      const syncingText = document.getElementById("csg-battles-syncing-text");
-
       if (syncingText) {
         syncingText.style.visibility = "hidden";
       }
       return;
     }
 
-    const syncingText = document.getElementById("csg-battles-syncing-text");
-
-    if (syncingText) {
-      syncingText.style.visibility = "visible";
-    }
-
+    // At this point, we are in a valid syncing state
     const initData = initialData.data.activeRound || -1;
     const isMidGame = initData > 0;
 
     needsSyncRef.current = isMidGame;
 
     if (syncingText) {
-      syncingText.style.visibility = "hidden";
+      syncingText.style.visibility = isMidGame ? "visible" : "hidden";
     }
 
     if (isMidGame) {
       joinedOnRoundRef.current = initData;
     }
-  }, [initialData]);
+  }, [initialData, currentBattleState]);
 
   useEffect(() => {
     if (needsSyncRef.current && roundEndedId >= joinedOnRoundRef.current) {
@@ -717,18 +713,19 @@ export default function BattleClient({ id, initialData }: BattleProps) {
               `main-battles-game-view mode-${slots} relative w-full h-[263px] md:h-[343px] flex flex-wrap items-center justify-center md:p-2 md:mb-4 p-1 z-10 mb-2`,
             )}
           >
+            <div
+              className="pointer-events-none absolute top-[40%] z-10 h-px w-full translate-y-[-50%] md:top-[50%]"
+              id="csg-spinner-center-marker"
+            />
+            <div
+              className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
+              id="csg-battles-syncing-text"
+            >
+              syncing with next round...
+            </div>
             <div className="relative flex h-[263px] w-full items-center justify-center rounded-lg border-[.15rem] border-light-5/50 bg-[linear-gradient(0deg,rgba(25,27,35,1)_0%,rgba(48,48,62,1)_50%,rgba(25,27,35,1)_100%)] md:h-[343px] md:w-full md:flex-row">
               {/* <div className="pointer-events-none absolute inset-0 z-[9999] rounded-md bg-[linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(255,255,255,0)_50%,rgba(0,0,0,0.2)_100%)]" /> */}
-              <div
-                className="pointer-events-none absolute top-[40%] z-10 h-px w-full translate-y-[-50%] md:top-[50%]"
-                id="csg-spinner-center-marker"
-              />
-              <div
-                className="animate-flicker absolute bottom-0 z-10 flex w-full items-center justify-center pb-4 text-[8px] text-white md:text-sm"
-                id="csg-battles-syncing-text"
-              >
-                syncing with next round...
-              </div>
+
               {usersWithSlots.map((user) => (
                 <div
                   className="pointer-events-none relative z-20 flex size-full items-center justify-center"

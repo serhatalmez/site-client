@@ -34,11 +34,20 @@ const getUsedAffiliateCode = async () => {
     .data;
 };
 
+const affiliateUse = async (code: string) => {
+  return (
+    await api.post<APIResponse<boolean>>("/affiliate/use", {
+      code,
+    })
+  ).data;
+};
+
 const getCodeAffiliateInfo = async (code: string) => {
   return (await api.get<APIResponse<IMinUser>>(`/affiliate/code/${code}`)).data;
 };
 
 export {
+  affiliateUse,
   changeAffiliateCode,
   claimAffiliate,
   getCodeAffiliateInfo,
