@@ -48,7 +48,7 @@ const CopyableField = ({
   };
 
   const handleCopy = async (text: string, field: string) => {
-    if (!customString || !text) return;
+    if (!text) return;
 
     try {
       if (navigator?.clipboard?.writeText) {
