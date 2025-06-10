@@ -1,6 +1,6 @@
 /* eslint-disable tailwindcss/classnames-order */
 /* eslint-disable prettier/prettier */
-import { useEffect, useRef, useState } from "react";
+import { useCallback,useEffect, useRef, useState } from "react";
 import { FaCartArrowDown } from "react-icons/fa";
 
 import { SkinCard } from "@/app/skinsback/components/skin-card";
@@ -52,10 +52,14 @@ const Market = () => {
   const { isTablet } = useDeviceSize();
   const [nameFilter, setNameFilter] = useState("");
   const debouncedSearchTerm = useDebounce(nameFilter, 300);
-
+  
   const [priceRange, setPriceRange] = useState<string>("All");
   const mobileCartModal = useModal(EModalType.MOBILECART);
   const observerRef = useRef<HTMLDivElement | null>(null);
+  
+  const loadMore = useCallback(() => {
+    setPage((prev) => prev + 1);
+  }, [setPage]);
 
   const handlePriceRange = (range: string) => {
     setPriceRange(range);
@@ -99,48 +103,41 @@ const Market = () => {
     if (skins.length === 0 && !game) {
       setGame("cs2");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skins, game]);
-
-  const loadMore = () => {
-    setPage((prev) => prev + 1);
-  };
+  }, [skins, game, setGame]);
 
   useEffect(() => {
-    if (debouncedSearchTerm) {
-      setSearch(debouncedSearchTerm);
-    }
+    setSearch(debouncedSearchTerm);
   }, [debouncedSearchTerm, setSearch]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && skins.length > 0) {
+        if (entries[0].isIntersecting && skins.length > 0 && !isLoading) {
           loadMore();
         }
       },
       {
         root: null,
-        rootMargin: "200px", 
-        threshold: 0.1, 
+        rootMargin: "100px", // Reduced from 200px to prevent premature loading
+        threshold: 0.1,
       },
     );
 
-    if (observerRef.current) {
-      observer.observe(observerRef.current);
+    const currentObserverRef = observerRef.current;
+    if (currentObserverRef) {
+      observer.observe(currentObserverRef);
     }
 
     return () => {
-      if (observerRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        observer.unobserve(observerRef.current);
+      if (currentObserverRef) {
+        observer.unobserve(currentObserverRef);
       }
+      observer.disconnect();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [skins]);
+  }, [loadMore, skins.length, isLoading]); // Fixed dependencies
 
   return (
-    <div className="relative box-border flex  w-full flex-col">
+    <div className="relative box-border flex w-full flex-col">
       {isTablet && (
         <div className="block">
           <div
@@ -159,7 +156,6 @@ const Market = () => {
             placeholder="Search for items..."
             value={nameFilter}
             onChange={(e) => setNameFilter(e.target.value)}
-            onBlur={(e) => setSearch(e.target.value)}
             variant="secondary"
           />
         </div>
