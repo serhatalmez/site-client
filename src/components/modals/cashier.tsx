@@ -223,6 +223,18 @@ const Cashier = () => {
     }
   };
 
+  const handleFiatProvider = async (method: WalletMethodType) => {
+    trackButtonClick({
+      button_type:
+        cashierType === "DEPOSIT" ? ButtonTypes.DEPOSIT : ButtonTypes.WITHDRAW,
+      button_context: ButtonContexts.MODAL,
+      mode: method.key,
+    });
+
+    setCashierType(cashierType);
+    setCurrentMethodId(method.id);
+  };
+
   return (
     <Modal
       className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-16"
@@ -236,7 +248,7 @@ const Cashier = () => {
         cashierModal.closeModal();
       }}
       showHeader={false}
-      disableXButton
+      // disableXButton
     >
       <div
         className={cn(
@@ -401,10 +413,7 @@ const Cashier = () => {
                               acceptedPaymentMethods={
                                 method.metadata?.acceptedPaymentMethods
                               }
-                              onClick={() => {
-                                setCurrentMethodId(method.id);
-                                setCurrentMethodProvider(method.provider);
-                              }}
+                              onClick={() => handleFiatProvider(method)}
                             />,
                           ];
                         })}
