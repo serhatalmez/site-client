@@ -18,6 +18,7 @@ interface IProviderCardProps {
     name: string;
     icon: string;
   }[];
+  showProvider?: boolean;
 }
 
 const capitalizeWords = (str: string) => {
@@ -47,6 +48,7 @@ const ProviderCard = ({
   className,
   active,
   provider,
+  showProvider = false,
   acceptedPaymentMethods,
 }: IProviderCardProps) => {
   const hasPaymentMethods = acceptedPaymentMethods
@@ -81,35 +83,13 @@ const ProviderCard = ({
           className="size-4 object-contain md:size-8"
           draggable={false}
         />
-        <div className={cn(hasPaymentMethods && "items-center justify-center")}>
-          <div className="whitespace-nowrap text-sm font-semibold text-white">
-            {capitalizeWords(name)}
-          </div>
+        <div className="w-full truncate text-[clamp(0.875rem,1vw,1rem)] font-semibold text-white md:text-sm">
+          {capitalizeWords(name)}
         </div>
       </div>
 
-      {/* {acceptedPaymentMethods && acceptedPaymentMethods?.length > 0 && (
-        <div
-          className={cn(
-            `absolute  bottom-1  h-4 right-2 flex gap-1 opacity-75 
-        group-hover:opacity-100 transition-all duration-200 
-        group-hover:-translate-x-0.5 `,
-          )}
-        >
-          {acceptedPaymentMethods.map((method, idx) => (
-            <Image
-              key={idx}
-              src={method.icon}
-              alt={method.name}
-              height={32}
-              width={0}
-              className="ml-1  h-4 w-auto object-contain hover:scale-110"
-            />
-          ))}
-        </div>
-      )} */}
-      {provider && (
-        <div className="absolute bottom-1 right-2 text-sm text-white/50">
+      {showProvider && provider && (
+        <div className="absolute bottom-0 right-2 text-sm text-white/50 md:bottom-1">
           {provider.charAt(0).toUpperCase() + provider.slice(1).toLowerCase()}
         </div>
       )}

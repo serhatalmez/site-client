@@ -6,7 +6,6 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 import { XIcon } from "lucide-react";
 import Image from "next/image";
-import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useShallow } from "zustand/react/shallow";
@@ -89,7 +88,7 @@ const OtherProfile = () => {
       onClose={() => {
         setTipOpen(false);
         otherProfileModal.closeModal();
-        redirect("/");
+        // redirect("/");
       }}
       showHeader={false}
       loading={getProfileQuery.isLoading}

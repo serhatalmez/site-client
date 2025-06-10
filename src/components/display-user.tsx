@@ -30,6 +30,8 @@ const DisplayUser = ({
   extra,
   truncateAt,
   usernameClassName,
+  className,
+  nameRankClassName,
 }: {
   user: IShortUser;
   avatarOnly?: boolean;
@@ -44,6 +46,8 @@ const DisplayUser = ({
   borderColor?: "yellow-2" | "gray-800";
   truncateAt?: number;
   usernameClassName?: string;
+  className?: string;
+  nameRankClassName?: string;
 }) => {
   if (!user) return null;
 
@@ -52,6 +56,7 @@ const DisplayUser = ({
       className={twMerge(
         "flex items-center gap-2",
         type === "vertical" && "flex-col",
+        className,
       )}
     >
       {user.avatar && user.username && (
@@ -79,6 +84,7 @@ const DisplayUser = ({
               "flex items-center min-w-0 gap-2 text-xs w-fit",
               type === "vertical" && "mt-3",
               usernameType === "col" && "flex-col gap-1 mt-0",
+              nameRankClassName,
             )}
             style={{ maxWidth: truncateAt }}
           >

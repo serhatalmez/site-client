@@ -43,15 +43,6 @@ const CSGoldDesc = () => {
               </div>
 
               <div>
-                <p className="text-sm font-bold text-foreground">Plinko</p>
-                <p className="text-sm text-foreground">
-                  Drop a ball from the top and watch it bounce through a series
-                  of pins to land in a slot, determining your winnings.
-                  It&apos;s a classic game of chance with exciting rewards.
-                </p>
-              </div>
-
-              <div>
                 <p className="text-sm font-bold text-foreground">Cases</p>
                 <p className="text-sm text-foreground">
                   Open virtual cases to receive exclusive CS:GO skins. Each case
@@ -76,7 +67,8 @@ const CSGoldDesc = () => {
                 <p className="text-sm text-foreground">
                   Want to earn while you play? Our affiliate program lets you do
                   just that! By referring friends to CSGold, you can earn
-                  commissions based on their activity.
+                  commissions based on their activity. They will also receive
+                  three cases for free after their first deposit,
                 </p>
                 <p className="mt-3 text-sm text-foreground">
                   Sign up at csgold.bet to create your unique referral code and
