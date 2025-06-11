@@ -63,9 +63,9 @@ const TopThreeNormal = () => {
     // Base styles for vertical positioning
     const baseStyles =
       {
-        0: "translate-y-[42px] -translate-x-[2px] max-md:top-0 max-md:-translate-x-[70px]", // First place (taller)
-        1: "translate-y-[75px] -translate-x-[24px] max-md:top-12 max-md:-translate-x-[12px]", // Second place
-        2: "translate-y-[80px] -translate-x-[28px] max-md:top-12 max-md:-translate-x-[16px]", // Third place
+        0: "translate-y-[25px] -translate-x-[2px] max-md:-top-16 max-md:-translate-x-[70px]", // First place (taller)
+        1: "translate-y-[75px] -translate-x-[24px] max-md:top-10 max-md:translate-x-[4px]", // Second place
+        2: "translate-y-[80px] -translate-x-[28px] max-md:top-12 max-md:-translate-x-[36px]", // Third place
       }[orderIndex] || "";
 
     // Calculate width adjustments based on podium sizes
@@ -92,7 +92,7 @@ const TopThreeNormal = () => {
   };
 
   return (
-    <div className="relative mt-24 max-md:mt-0">
+    <div className="relative mt-24 max-md:mt-24">
       <div className="flex justify-center gap-16">
         {displayOrder.map((orderIndex) => {
           const entry = filledEntries[orderIndex];
@@ -162,13 +162,13 @@ const TopThreeNormal = () => {
               <TopThreeWrapper loading={loading}>
                 <div
                   className={cn(
-                    "flex h-[256px] max-md:h-fit w-full items-end z-0 translate-y-[30px] ",
+                    "flex h-[256px] max-md:h-fit w-full items-end z-0",
                     orderIndex === 0 &&
-                      "max-md:translate-y-[-50px] max-md:w-[123px] max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2",
+                      "max-md:translate-y-[-150px] max-md:w-[145px] max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2",
                     orderIndex === 1 &&
-                      "translate-y-[56px] max-md:translate-y-[10px] max-md:scale-[0.80]",
+                      "translate-y-[56px] max-md:translate-y-[20px] max-md:translate-x-[16px] max-md:scale-[0.80]",
                     orderIndex === 2 &&
-                      "translate-y-[70px] max-md:translate-y-[25px] max-md:scale-[0.70]",
+                      "translate-y-[70px] max-md:translate-y-[25px] max-md:-translate-x-[16px] max-md:scale-[0.70]",
                   )}
                 >
                   <Image

@@ -106,6 +106,7 @@ import ticketYellow from "../../public/icons/ticketYellow.svg";
 import tier_locked from "../../public/icons/tier_locked.svg";
 import tier_unlocked from "../../public/icons/tier_unlocked.svg";
 import tipRain from "../../public/icons/tip-rain.svg";
+import trophy from "../../public/icons/trophy.svg";
 import twitter from "../../public/icons/twitter.svg";
 import two_factor from "../../public/icons/two_factor.svg";
 import unlocked from "../../public/icons/unlocked.svg";
@@ -122,7 +123,6 @@ import volume from "../../public/icons/volume.svg";
 import wagered from "../../public/icons/wagered.svg";
 import warning from "../../public/icons/warning.svg";
 import win from "../../public/icons/win.svg";
-import winB from "../../public/icons/win_b.svg";
 import withdraw from "../../public/icons/withdraw.svg";
 const Icons = {
   Chat: chat,
@@ -130,7 +130,7 @@ const Icons = {
   NavbarGames: navbar_games,
   NavbarGift: navbar_gift,
   NavbarNotification: navbar_notification,
-  WinB: winB,
+  Trophy: trophy,
   Loss: loss,
   Clover: clover,
   Rounds: rounds,
