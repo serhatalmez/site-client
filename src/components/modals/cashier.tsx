@@ -74,6 +74,10 @@ const Cashier = () => {
   );
   const [currentMethodId, setCurrentMethodId] = useState<string>();
 
+  const [currentMethodProvider, setCurrentMethodProvider] = useState<
+    string | undefined
+  >(undefined);
+
   const {
     setGame,
     setPage,
@@ -219,6 +223,18 @@ const Cashier = () => {
     }
   };
 
+  const handleFiatProvider = async (method: WalletMethodType) => {
+    trackButtonClick({
+      button_type:
+        cashierType === "DEPOSIT" ? ButtonTypes.DEPOSIT : ButtonTypes.WITHDRAW,
+      button_context: ButtonContexts.MODAL,
+      mode: method.key,
+    });
+
+    setCashierType(cashierType);
+    setCurrentMethodId(method.id);
+  };
+
   return (
     <Modal
       className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-16"
@@ -228,10 +244,11 @@ const Cashier = () => {
         if (document.activeElement?.role === "combobox") {
           return;
         }
+        setCurrentMethodId("");
         cashierModal.closeModal();
       }}
       showHeader={false}
-      disableXButton
+      // disableXButton
     >
       <div
         className={cn(
@@ -285,7 +302,7 @@ const Cashier = () => {
               </Select>
               <div
                 className="cursor-pointer text-light-5 transition-colors hover:text-light-4"
-                onClick={() => {}}
+                onClick={cashierModal.closeModal}
               >
                 <CloseIcon className="size-3" />
               </div>
@@ -330,9 +347,6 @@ const Cashier = () => {
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center justify-between text-sm font-semibold text-light-3">
                       <span>Skins</span>
-                      <span className="text-[10px] uppercase text-light-5">
-                        Provided by Skinsback
-                      </span>
                     </div>
                     <div className="grid grid-cols-3 gap-3 max-md:grid-cols-1">
                       {methods
@@ -343,6 +357,7 @@ const Cashier = () => {
                               key={method.id}
                               logo={method.metadata?.icon}
                               name={method.metadata?.name}
+                              provider={method.provider}
                               disabled={method.disabledCashierMethods.includes(
                                 cashierType,
                               )}
@@ -359,23 +374,48 @@ const Cashier = () => {
                     <span className="text-sm font-semibold text-light-3">
                       Fiat
                     </span>
-                    <div className="flex flex-row gap-3">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                       {methods
                         .filter((method) => method.category === "FIAT")
-                        .map((method) => {
-                          return (
+                        .flatMap((method) => {
+                          const isGiftCard = method.subCategory === "GIFTCARD";
+
+                          if (isGiftCard) {
+                            return (
+                              method.metadata?.acceptedPaymentMethods ?? []
+                            ).map((paymentMethod, index) => (
+                              <ProviderCard
+                                key={`${method.id}-${index}`}
+                                logo={paymentMethod.icon}
+                                provider={method.provider}
+                                name={paymentMethod.name}
+                                disabled={method.disabledCashierMethods.includes(
+                                  cashierType,
+                                )}
+                                showProvider={true}
+                                onClick={() => {
+                                  setCurrentMethodId(method.id);
+                                  setCurrentMethodProvider(method.provider);
+                                }}
+                              />
+                            ));
+                          }
+
+                          return [
                             <ProviderCard
                               key={method.id}
                               logo={method.metadata?.icon}
-                              name={method.metadata.name}
+                              provider={method.provider}
+                              name={method.metadata?.name}
                               disabled={method.disabledCashierMethods.includes(
                                 cashierType,
                               )}
-                              onClick={() => {
-                                setCurrentMethodId(method.id);
-                              }}
-                            />
-                          );
+                              acceptedPaymentMethods={
+                                method.metadata?.acceptedPaymentMethods
+                              }
+                              onClick={() => handleFiatProvider(method)}
+                            />,
+                          ];
                         })}
                     </div>
                   </div>
@@ -391,6 +431,7 @@ const Cashier = () => {
                           key={index}
                           logo={method.metadata?.icon}
                           name={method.metadata.name}
+                          provider={method.provider}
                           active={currentMethodId === method.id}
                           disabled={method.disabledCashierMethods.includes(
                             cashierType,
@@ -423,10 +464,11 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            toggled={currentMethod?.key === "GIFTCARD"}
+            toggled={currentMethod?.subCategory === "GIFTCARD"}
             onBack={() => {
               setCurrentMethodId("");
             }}
+            type={currentMethod?.provider}
           />
 
           <CashierCardInfo
@@ -436,6 +478,7 @@ const Cashier = () => {
             }}
             method={currentMethod?.key}
             region={region}
+            closeModal={cashierModal.closeModal}
           />
 
           {/* {cashierType === "DEPOSIT" &&

@@ -1,5 +1,6 @@
 import { ChevronLeft } from "lucide-react";
 
+import PulseIframe from "@/components/pulse-iframe";
 import { ButtonContexts, ButtonTypes } from "@/types/google";
 import { trackButtonClick } from "@/utils/google";
 
@@ -10,9 +11,10 @@ import RedeemCode from "./cashier-redeem-code";
 interface IGiftCardsProps {
   toggled: boolean;
   onBack: () => void;
+  type: string | undefined;
 }
 
-const GiftCards = ({ toggled, onBack }: IGiftCardsProps) => {
+const GiftCards = ({ toggled, onBack, type = "KINGUIN" }: IGiftCardsProps) => {
   const giftcardVariants = [
     {
       logo: "/assets/v2/cashier/providers-v.2.3/giftcards/code-5.webp",
@@ -51,7 +53,7 @@ const GiftCards = ({ toggled, onBack }: IGiftCardsProps) => {
     },
   ];
 
-  if (!toggled) return null;
+  if (!toggled || !type) return null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -63,32 +65,41 @@ const GiftCards = ({ toggled, onBack }: IGiftCardsProps) => {
         <ChevronLeft className="-ml-1" />
         Back
       </Button>
-      <div className="flex w-full flex-col gap-4">
-        <div className="flex w-full items-center justify-between">
-          <span className="text-sm font-semibold text-light-2">Giftcards</span>
-          <span className="text-[10px] text-light-3">PROVIDED BY KINGUIN</span>
+      {type === "KINGUIN" ? (
+        <div className="flex w-full flex-col gap-4">
+          <div className="flex w-full items-center justify-between">
+            <span className="text-sm font-semibold text-light-2">
+              Giftcards
+            </span>
+            <span className="text-[10px] text-light-3">
+              PROVIDED BY KINGUIN
+            </span>
+          </div>
+          <div className="grid grid-cols-4 gap-4">
+            {giftcardVariants.map((variant) => (
+              <ProviderCard
+                key={variant.name}
+                logo={variant.logo}
+                name={variant.name}
+                giftcard
+                onClick={() => {
+                  trackButtonClick({
+                    button_type: ButtonTypes.DEPOSIT,
+                    button_context: ButtonContexts.MODAL,
+                    mode: variant.name,
+                  });
+                  window.open(variant.link, "_blank");
+                }}
+              />
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-4 gap-4">
-          {giftcardVariants.map((variant) => (
-            <ProviderCard
-              key={variant.name}
-              logo={variant.logo}
-              name={variant.name}
-              giftcard
-              onClick={() => {
-                trackButtonClick({
-                  button_type: ButtonTypes.DEPOSIT,
-                  button_context: ButtonContexts.MODAL,
-                  mode: variant.name,
-                });
-                window.open(variant.link, "_blank");
-              }}
-            />
-          ))}
-        </div>
-        <div className="flex animate-fade-in flex-col gap-4 pb-5">
-          <RedeemCode />
-        </div>
+      ) : (
+        <PulseIframe />
+      )}
+
+      <div className="flex animate-fade-in flex-col gap-4 pb-5">
+        <RedeemCode />
       </div>
     </div>
   );

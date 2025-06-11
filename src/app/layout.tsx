@@ -47,6 +47,7 @@ const euclid = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://csgold.gg"),
   title: "CSGOLD - Premium Unboxing & Trading Platform",
   description:
     "Experience the future of CS unboxing at CSGOLD. Enjoy provably fair games, instant withdrawals, and the most rewarding bonuses. Join thousands of players in our trusted community.",
@@ -55,10 +56,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://csgold.gg",
+    url: "/",
     images: [
       {
-        url: "https://csgold.gg/assets/images/og-image.png",
+        url: "/opengraph/csg-opengraph.png",
         width: 1200,
         height: 630,
         alt: "CSGOLD - Premium Unboxing & Trading Platform",
@@ -77,9 +78,9 @@ export const metadata: Metadata = {
     creator: "@CSGOLD",
     images: [
       {
-        url: "https://csgold.gg/assets/images/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/opengraph/csg-opengraph.png",
+        width: 1500,
+        height: 500,
         alt: "CSGOLD - Premium Unboxing & Trading Platform",
       },
     ],
