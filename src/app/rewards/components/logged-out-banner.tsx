@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 function LoggedOutBanner() {
   return (
-    <div className="relative flex size-full flex-col gap-6 rounded border border-white/5 bg-rewards-banner p-8 md:h-[275px] md:overflow-hidden">
+    <div className="bg-rewards-banner relative flex size-full flex-col gap-6 rounded border border-white/5 p-8 md:h-[275px] md:overflow-hidden">
       <div className="h-[100px] scale-[2.2]  bg-[url(/assets/rewards/rewards-artwork-mobile.webp)] bg-contain bg-center bg-no-repeat md:hidden"></div>
       <div className="z-50 text-2xl font-semibold">
         Enjoy Premier Rewards at CSGOLD!
