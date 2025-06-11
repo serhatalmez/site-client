@@ -2,7 +2,6 @@
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 import { Modal } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -15,65 +14,56 @@ import { affiliateUse } from "@/features/user/domain";
 import { useModal } from "@/hooks/useModal";
 
 const RedeemCodeModal = () => {
-  const [code, setCode] = useState<string>("CSGOLD");
   const redeemModal = useModal(EModalType.REDEEM_AFFILIATE);
 
   const { data: affiliateData, status } = useQuery({
     queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
     queryFn: () => getUsedAffiliateCode(),
+    enabled: redeemModal.isOpen,
   });
 
-  useEffect(() => {
-    if (!status) return;
-
-    if (affiliateData?.data) {
-      setCode(affiliateData.data.code);
-    }
-  }, [affiliateData, status]);
-
-  const RedeemCodeMutation = useMutation({
+  const redeemCodeMutation = useMutation({
     mutationFn: affiliateUse,
   });
+
+  const displayCode = affiliateData?.data?.code || "CSGOLD";
 
   return (
     <Modal
       isOpen={redeemModal.isOpen}
-      onClose={() => {
-        setCode("");
-        redeemModal.closeModal();
-      }}
-      title="Redeem Code "
+      onClose={redeemModal.closeModal}
+      title="Redeem Code"
       titleIcon={<Icons.GiftFilled className="size-6 !text-light-2" />}
       className="!max-h-[410px] !max-w-[345px] !overflow-hidden border-light-5 bg-dark-1 pb-0"
     >
       <div className="mt-2 flex w-full flex-col gap-6 overflow-hidden">
         <div className="flex flex-col">
           <p className="text-sm text-light-3">
-            You were referred to by <span className="font-bold">{code} </span>{" "}
-            click the button below to claim the rewards.
+            You were referred to by{" "}
+            <span className="font-bold">{displayCode}</span> click the button
+            below to claim the rewards.
           </p>
         </div>
         <div className="flex flex-col gap-4">
-          {" "}
           <div className="flex w-full items-center">
             <span className="text-sm text-light-3">Code</span>
           </div>
-          <div className=" flex w-full items-center gap-2">
+          <div className="flex w-full items-center gap-2">
             <Input
               type="text"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              placeholder={code}
-              inputSize={"lg"}
+              value={displayCode}
+              readOnly
+              placeholder={displayCode}
+              inputSize="lg"
               variant="secondary"
             />
-
             <Button
               variant="green"
-              onClick={() => RedeemCodeMutation.mutate(code)}
-              size={"md"}
+              onClick={() => redeemCodeMutation.mutate(displayCode)}
+              size="md"
+              disabled={status === "pending" || !displayCode}
             >
-              Claim
+              {status === "pending" ? "Loading..." : "Claim"}
             </Button>
           </div>
         </div>
