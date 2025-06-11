@@ -1,19 +1,18 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 import { fetchInfoUser } from "@/app/rewards/api/rewards-api";
 import { RAKEBACK_IMAGES } from "@/app/rewards/components/case-display";
 import { Icons } from "@/constants/icons";
-import type {
-  RewardsInfoResponse,
-  TPrizePoolType,
-} from "@/features/battles/types";
+import type { TPrizePoolType } from "@/features/battles/types";
 import { EModalType } from "@/features/modal/types";
+import { REWARDS_QUERY_KEYS } from "@/features/reward/constants";
 import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/utils";
 
+import { RewardsDropdownSkeleton } from "./rewards-dropdown-skeleton";
 import { Button } from "./ui/button";
 
 interface RewardsDropDownProps {
@@ -31,22 +30,17 @@ const RewardsDropDown = ({
   className,
   onMouseLeave,
 }: RewardsDropDownProps) => {
-  const [rewardsInfo, setRewardsInfo] = useState<RewardsInfoResponse | null>(
-    null,
-  );
-
   const inspectRewardCaseModal = useModal(EModalType.INSPECT_REWARD_CASE);
 
-  const fetchRewards = async () => {
-    const response = await fetchInfoUser();
-    setRewardsInfo(response.data);
-  };
+  const { data: rewardsResponse, isLoading } = useQuery({
+    queryKey: [REWARDS_QUERY_KEYS.REWARDS_INFO],
+    queryFn: fetchInfoUser,
+    enabled: dropDownOpen,
+    staleTime: 1000 * 60 * 2,
+    refetchOnWindowFocus: false,
+  });
 
-  useEffect(() => {
-    if (dropDownOpen) {
-      fetchRewards();
-    }
-  }, [dropDownOpen]);
+  const rewardsInfo = rewardsResponse?.data || null;
 
   const formatTimeRemaining = (timerValue: string): string => {
     const timestamp = new Date(timerValue).getTime();
@@ -79,6 +73,19 @@ const RewardsDropDown = ({
     ) || [];
 
   const rakeCases = CASE_TYPES.filter((type) => rewardsInfo?.rakeCases[type]);
+
+  // Show skeleton loader when loading
+  if (isLoading || !rewardsInfo) {
+    return (
+      <RewardsDropdownSkeleton
+        dropDownOpen={dropDownOpen}
+        className={className}
+        onMouseLeave={onMouseLeave}
+        depositCasesCount={2}
+        rakeCasesCount={3}
+      />
+    );
+  }
 
   return (
     <div
@@ -192,8 +199,6 @@ const RewardsDropDown = ({
                     rank: null,
                     inspecting: false,
                   });
-
-                  fetchRewards();
                 }}
                 variant={"green"}
                 size={"sm"}
