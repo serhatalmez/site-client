@@ -59,34 +59,9 @@ interface IGameInfo {
 }
 
 export default function BattleClient({ id, initialData }: BattleProps) {
-  const { me, serverInfo } = useAppStore(
-    useShallow((state) => ({
-      me: state.me,
-      serverInfo: state.serverInfo,
-    })),
-  );
-
-  useEffect(() => {
-    socket.emit("join_room", {
-      roomType: ERoomType.BATTLE,
-      value: id,
-    });
-
-    return () => {
-      socket.emit("leave_room", {
-        roomType: ERoomType.BATTLE,
-        value: id,
-      });
-    };
-  }, [id]);
-
   const [battle, setBattle] = useState<CaseBattleInterface>(initialData.data);
-
   const [roundEndedId, setRoundEndedId] = useState<number>(0);
   const [isPostGame, setIsPostGame] = useState<boolean>(false);
-
-  // const [isCursedMode, setIsCursedMode] = useState<boolean>(false);
-
   const [isTie, setIsTie] = useState<boolean>(false);
 
   const playerModeRef = useRef<EBattlePlayerMode>(EBattlePlayerMode.ONE_V_ONE);
@@ -124,6 +99,27 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
   const battleCreatedAtRef = useRef<string>("");
 
+  const { me, serverInfo } = useAppStore(
+    useShallow((state) => ({
+      me: state.me,
+      serverInfo: state.serverInfo,
+    })),
+  );
+
+  useEffect(() => {
+    socket.emit("join_room", {
+      roomType: ERoomType.BATTLE,
+      value: id,
+    });
+
+    return () => {
+      socket.emit("leave_room", {
+        roomType: ERoomType.BATTLE,
+        value: id,
+      });
+    };
+  }, [id]);
+
   useEffect(() => {
     const syncingText = document.getElementById("csg-battles-syncing-text");
 
@@ -150,7 +146,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     if (isMidGame) {
       joinedOnRoundRef.current = initData;
     }
-  }, [initialData, currentBattleState]);
+  }, [initialData, currentBattleState, id]);
 
   useEffect(() => {
     if (needsSyncRef.current && roundEndedId >= joinedOnRoundRef.current) {
@@ -171,7 +167,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useEffect(() => {
     if (!initialData || !initialData.data) return;
 
-    if (isInitialized) return;
+    if (isInitialized || battle !== undefined) return;
 
     setBattle(initialData.data);
   }, [initialData]);
