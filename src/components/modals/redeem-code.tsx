@@ -28,7 +28,7 @@ const RedeemCodeModal = () => {
     mutationFn: affiliateUse,
   });
   let currentCode = affiliateData?.data?.code || "CSGOLD";
-  const activatedAt = affiliateData?.data?.activatedAt || Date.now();
+  const activatedAt = affiliateData?.data?.activatedAt;
 
   const canChangeDate = activatedAt
     ? new Date(
@@ -54,16 +54,27 @@ const RedeemCodeModal = () => {
       <div className=" flex w-full flex-col gap-6 overflow-hidden">
         <div className="flex flex-col">
           <p className="text-sm text-light-3">
-            You were referred to by{" "}
-            <span className="font-bold">{currentCode}</span> click the button
-            below to claim the rewards.
+            {affiliateData?.data?.code ? (
+              <>
+                You are currently using code{" "}
+                <span className="font-bold">{currentCode}</span>
+                {isInCooldown ? (
+                  <p>
+                    . You can change your affiliate code on{" "}
+                    <span className="text-yellow-3">{canChangeDate}</span>
+                  </p>
+                ) : (
+                  <p>Click the button below to change your affiliate code.</p>
+                )}
+              </>
+            ) : (
+              <>
+                You were referred to by{" "}
+                <span className="font-bold">{currentCode}</span>. Click the
+                button below to claim the rewards.
+              </>
+            )}
           </p>
-          {isInCooldown && (
-            <p className="text-xs text-light-3">
-              You can change your affiliate code on{" "}
-              <span className="text-yellow-3">{canChangeDate}</span>
-            </p>
-          )}
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex w-full items-center">
@@ -72,7 +83,6 @@ const RedeemCodeModal = () => {
           <div className=" flex w-full items-center gap-2">
             <Input
               type="text"
-              value={currentCode}
               onChange={(e) => (currentCode = e.target.value)}
               placeholder={currentCode}
               inputSize={"lg"}
