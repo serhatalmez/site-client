@@ -48,6 +48,7 @@ function MinesClient() {
       setIsActiveGame(false);
     }
   }, [isPostGame, isPregame]);
+
   useEffect(() => {
     const fetchSession = async () => {
       if (!me) {
@@ -146,7 +147,11 @@ function MinesClient() {
   });
 
   return (
-    <div className="relative flex size-full flex-col gap-3 px-0 transition-all md:gap-6 xl:px-24">
+    <div className="relative flex size-full flex-col gap-3 px-0 transition-all md:gap-6 lg:px-0 xl:px-24">
+      <link rel="preload" href="/mines/images/fish.webp" as="image" />
+      <link rel="preload" href="/mines/images/crab.webp" as="image" />
+      <link rel="preload" href="/icons/logo-simple.svg" as="image" />
+
       <MinesHeader />
       <div className="flex flex-1 flex-col items-center justify-center  gap-0 transition-all md:flex-row md:items-start  md:gap-4">
         <MinesBetContainer

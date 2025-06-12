@@ -3,6 +3,7 @@ import React from "react";
 
 import { Button } from "@/components/ui/button";
 import MinesIcon from "@/icons/mines.svg";
+import { cn } from "@/lib/utils";
 
 function MinesAmountInput({
   amount,
@@ -11,6 +12,8 @@ function MinesAmountInput({
   amount: number;
   updateAmount: (amount: number) => void;
 }) {
+  const betOptions = [1, 3, 5, 10, 16, 24];
+
   return (
     <div className="mt-3 flex w-full flex-col gap-3">
       <p className="relative ml-1 flex w-full justify-start text-sm text-light-2 ">
@@ -62,15 +65,18 @@ function MinesAmountInput({
       </div>
 
       <div className="-mt-2 grid h-[34px] w-full grid-cols-6 gap-2">
-        {[1, 3, 5, 10, 16, 24].map((amount) => (
+        {[1, 3, 5, 10, 16, 24].map((betAmount, index) => (
           <Button
-            key={amount}
+            key={index}
             variant="secondary"
             size="sm-icon"
-            className="w-full rounded-lg bg-dark-2 text-light-4"
-            onClick={() => updateAmount(amount)}
+            className={cn(
+              "w-full rounded-lg bg-dark-2 text-light-4",
+              amount === betAmount && "bg-dark-1",
+            )}
+            onClick={() => updateAmount(betAmount)}
           >
-            {amount}
+            {betAmount}
           </Button>
         ))}
       </div>

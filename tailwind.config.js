@@ -237,7 +237,7 @@ module.exports = {
           "repeating-linear-gradient(135deg, #ffffff33, #ffffff33 6px, transparent 6px, transparent 12px)",
       },
       animation: {
-        hide: "hide 0.5s forwards",
+        "hide": "hide 0.5s forwards",
         "play-sprite": "play-sprite 2s steps(120) infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
@@ -246,8 +246,28 @@ module.exports = {
         "slide-in-right": "slide-in-right 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
         "balance-update": "balance-update 2.5s ease-in-out",
+        "reveal": "pulse 1s linear",
+        "pulse": "reveal 0.1s ease-out",
+        "reveal-tile-icon": "reveal-tile-icon .2s linear",
+
+        "mines-tile-pending": "tile-pending 4s ease-in-out"
       },
       keyframes: {
+        "tile-pending": {
+          "0%": { filter: "brightness(1)" },
+          "10%": { filter: "brightness(1.2)" },
+          "50%": { filter: "brightness(2)", opacity: "0" },
+        },
+        "reveal": {
+          "0%": { transform: "scale(1.15) rotate(0deg)", brightness: 1 },
+          "20%": { transform: "scale(1.15) rotate(0deg)", brightness: 1 },
+          "90%": { transform: "scale(1)", brightness: 1.3 },
+          "100%": { transform: "scale(1)", brightness: 1.2 },
+        },
+        "reveal-tile-icon": {
+          "0%": { transform: "rotate(-40deg)", brightness: 1 },
+          "100%": { transform: "rotate(360deg)", brightness: 1.2 },
+        },
         "play-sprite": {
           "0%": {
             backgroundPosition: "0 0",

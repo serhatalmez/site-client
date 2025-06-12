@@ -25,6 +25,7 @@ type TileData = {
   id: number;
   isMine: boolean;
   isRevealed: boolean;
+  isPending: boolean;
 };
 
 const TILE_COUNT = 25;
@@ -54,9 +55,18 @@ export default function MinesGameContainer({
         gameState === MinesGameStates.PREGAME
           ? false
           : revealedTiles.includes(i),
+      isPending: false,
     }));
     setTiles(newTiles);
   }, [mineLocations, revealedTiles]);
+
+  function markTilePending(index: number) {
+    setTiles((prev) =>
+      prev.map((tile) =>
+        tile.id === index ? { ...tile, isPending: true } : tile,
+      ),
+    );
+  }
 
   const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const wrapper = document.getElementById("csg-mines-ripple-wrapper");
@@ -78,7 +88,7 @@ export default function MinesGameContainer({
   return (
     <div
       className={cn(
-        "relative flex lg:w-[560px] max-size-[560px] bg-dark-2 border-dark-1",
+        "relative flex lg:w-[630px] max-size-[630px] bg-dark-2 border-dark-1",
         "border-2 rounded-[24px] text-center items-center justify-center",
         "md:p-6 p-3 overflow-hidden",
       )}
@@ -97,13 +107,19 @@ export default function MinesGameContainer({
         className="z-1 pointer-events-none absolute inset-0 overflow-hidden"
       />
 
-      <div className="grid grid-cols-5 gap-[10px]">
+      <div className="grid size-full grid-cols-5 gap-[10px]">
         {tiles.map((tile, i) => (
           <MinesTile
             key={i}
             isMine={tile.isMine}
             isRevealed={tile.isRevealed}
-            onClick={() => tileClickHandler(i)}
+            isPending={tile.isPending}
+            onClick={() => {
+              if (!tile.isRevealed && !tile.isPending) {
+                markTilePending(i);
+                tileClickHandler(i);
+              }
+            }}
           />
         ))}
       </div>

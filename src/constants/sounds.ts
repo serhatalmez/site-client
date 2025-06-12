@@ -28,6 +28,8 @@ const SOUND_KEYS = {
   MINES_TILE_HOVER: "MINES_TILE_HOVER",
   MINES_TILE_CLICK: "MINES_TILE_CLICK",
   MINES_POSTGAME_WIN: "MINES_POSTGAME_WIN",
+
+  MINES_TILE_REVEAL: "MINES_TILE_REVEAL",
 } as const;
 
 const SOUND_PATHS = {
@@ -61,6 +63,8 @@ const SOUND_PATHS = {
 
   [SOUND_KEYS.MINES_TILE_CLICK]: "/sound/mines/mines-tile-click.ogg",
   [SOUND_KEYS.MINES_POSTGAME_WIN]: "/sound/mines/mines-postgame-win.ogg",
+
+  [SOUND_KEYS.MINES_TILE_REVEAL]: "/sound/mines/mines-tile-reveal.ogg",
 } as const;
 
 export type SoundKey = keyof typeof SOUND_KEYS;
