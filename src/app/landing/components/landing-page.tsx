@@ -16,20 +16,14 @@ import {
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
 import { useAppStore } from "@/features/app/store";
-import BattlesIcon from "@/icons/battles.svg";
-import CasesIcon from "@/icons/cases.svg";
 import CsgoldVector from "@/icons/csgold_vector.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
 import Sparkle from "@/icons/sparkle.svg";
-import RouletteIcon from "@/icons/spin.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./creator-leaderboard";
-import GameCardAlternative from "./game-card-alternative";
-import BattlesGamecard from "./game-cards/battles-card";
-import CasesGamecard from "./game-cards/cases-card";
-import SpinGamecard from "./game-cards/spin-card";
+import GameCard from "./gamecard";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";
 
@@ -65,51 +59,39 @@ const annoucementData = [
 const gameLinks = [
   {
     name: "Spin",
-    img: "spin-alternative.png",
-    link: "/spin",
-    tag: "House games",
-    color: "#FDD869",
-    icon: RouletteIcon,
-    card: <SpinGamecard />,
+    imagePath: "/assets/house_games/spin.webp",
+    path: "/spin",
   },
   {
     name: "Cases",
-    img: "cases-alternative.webp",
-    link: "/cases",
-    tag: "House games",
-    color: "#7EAAE5",
-    icon: CasesIcon,
-    card: <CasesGamecard />,
+    imagePath: "/assets/house_games/cases.webp",
+    path: "/cases",
   },
   {
     name: "Battles",
-    img: "battles-alternative.webp",
-    link: "/battles",
-    tag: "House games",
-    color: "#FF7676",
-    icon: BattlesIcon,
-    card: <BattlesGamecard />,
+    imagePath: "/assets/house_games/battles.webp",
+    path: "/battles",
+  },
+  {
+    name: "Mines",
+    imagePath: "/assets/house_games/mines.webp",
+    path: "/mines",
+    isComingSoon: true,
   },
 ];
 
 const alternativeGameLinks = [
   {
     name: "Cases",
-    img: "cases-alternative.webp",
-    link: "/cases",
-    tag: "House games",
-    color: "#7EAAE5",
-    icon: CasesIcon,
-    card: <CasesGamecard />,
+    imagePath: "/assets/house_games/cases.webp",
+    path: "/cases",
+    isComingSoon: false,
   },
   {
     name: "Battles",
-    img: "battles-alternative.webp",
-    link: "/battles",
-    tag: "House games",
-    color: "#FF7676",
-    icon: BattlesIcon,
-    card: <BattlesGamecard />,
+    imagePath: "/assets/house_games/.webp",
+    path: "/battles",
+    isComingSoon: false,
   },
 ];
 
@@ -187,7 +169,7 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <WelcomeBanner />
       )}
 
-      <div className="flex h-max flex-col gap-3 overflow-x-hidden ">
+      <div className="flex h-max flex-col gap-3 ">
         <div className="flex items-center gap-1.5 text-lg font-medium text-white">
           <CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
@@ -195,10 +177,20 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <div className="flex flex-col gap-4 rounded md:flex-row">
           {useAlternative
             ? alternativeGameLinks.map((game, index) => (
-                <GameCardAlternative key={index} game={game} />
+                <GameCard
+                  key={index}
+                  path={game.path}
+                  imagePath={game.imagePath}
+                  isComingSoon={game.isComingSoon}
+                />
               ))
             : gameLinks.map((game, index) => (
-                <GameCardAlternative key={index} game={game} />
+                <GameCard
+                  key={index}
+                  path={game.path}
+                  imagePath={game.imagePath}
+                  isComingSoon={game.isComingSoon}
+                />
               ))}
         </div>
       </div>
