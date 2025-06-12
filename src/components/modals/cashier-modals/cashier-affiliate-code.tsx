@@ -8,7 +8,11 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { Icons } from "@/constants/icons";
-import { affiliateUse } from "@/features/affiliates/domain";
+import { AFFILIATE_QUERY_KEYS } from "@/features/affiliates/constants";
+import {
+  affiliateUse,
+  getUsedAffiliateCode,
+} from "@/features/affiliates/domain";
 import { getDailyBonusCap } from "@/features/wallet/domain";
 
 import { Button } from "../../ui/button";
@@ -21,10 +25,29 @@ const AffiliateCode = () => {
     mutationFn: affiliateUse,
   });
 
+  const { data: affiliateData } = useQuery({
+    queryKey: [AFFILIATE_QUERY_KEYS.USED_AFFILIATE],
+    queryFn: () => getUsedAffiliateCode(),
+  });
+
   const { data: dailyBonusCap, isFetching: dailyBonusCapLoading } = useQuery({
     queryKey: ["GET_DAILY_BONUS_CAP"],
     queryFn: () => getDailyBonusCap(),
   });
+
+  const displayCode = affiliateData?.data?.code || "Enter referral code";
+  const activatedAt = affiliateData?.data?.activatedAt;
+
+  const canChangeDate = activatedAt
+    ? new Date(
+        new Date(activatedAt).getTime() + 14 * 24 * 60 * 60 * 1000,
+      ).toLocaleDateString()
+    : null;
+
+  const isInCooldown =
+    activatedAt &&
+    new Date() <
+      new Date(new Date(activatedAt).getTime() + 14 * 24 * 60 * 60 * 1000);
 
   const coinsEarned = dailyBonusCap?.data ? 100 - dailyBonusCap.data : 100;
 
@@ -36,19 +59,46 @@ const AffiliateCode = () => {
           type="text"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="Enter referral code"
+          placeholder={displayCode}
           inputSize={"lg"}
+          disabled={
+            RedeemCodeMutation.isSuccess ||
+            RedeemCodeMutation.isPending ||
+            !!isInCooldown
+          }
         />
 
         <Button
           variant="secondary"
           size={"lg"}
           onClick={() => RedeemCodeMutation.mutate(code)}
-          disabled={RedeemCodeMutation.isPending}
+          disabled={
+            RedeemCodeMutation.isPending ||
+            RedeemCodeMutation.isSuccess ||
+            !!isInCooldown
+          }
         >
-          {RedeemCodeMutation.isPending ? "Claiming..." : "Claim"}
+          {RedeemCodeMutation.isSuccess ? (
+            <div className="flex items-center gap-2">
+              <Icons.Check className="size-4" />
+              Claimed
+            </div>
+          ) : RedeemCodeMutation.isPending ? (
+            "Claiming..."
+          ) : isInCooldown ? (
+            "Cooldown"
+          ) : (
+            "Claim"
+          )}{" "}
         </Button>
       </div>
+
+      {isInCooldown && (
+        <p className="text-xs text-light-3">
+          You can change your affiliate code on{" "}
+          <span className="text-yellow-3">{canChangeDate}</span>
+        </p>
+      )}
 
       <div className="flex items-center gap-1 text-sm font-medium text-light-2">
         <span>
