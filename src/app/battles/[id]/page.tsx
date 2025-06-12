@@ -17,7 +17,7 @@ export default async function BattlePage({
 
   return (
     <div className="main-padding relative w-full">
-      <BattleClient initialData={initialData} id={battleId} />
+      <BattleClient initialData={initialData.data} id={battleId} />
     </div>
   );
 }

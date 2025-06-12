@@ -23,7 +23,7 @@ export default function NotificationContainer() {
 
     const { success, data } = await getPaginatedNotifications(pageNum);
 
-    if (success) {
+    if (success && data) {
       if (data.length > 0) {
         setNotifications((prev) => (pageNum === 0 ? data : [...data, ...prev]));
         setEmptyRequestsCount(0);

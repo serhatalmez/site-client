@@ -35,7 +35,6 @@ import BattleDividerMobile from "@/icons/battle_divider_mobile.svg";
 import Versus from "@/icons/versus.svg";
 import VersusMobile from "@/icons/versus-mobile.svg";
 import { cn } from "@/lib/utils";
-import type { APIResponse } from "@/types/api";
 import { getPriceColorKey } from "@/utils/price-to-color";
 
 import { BattleHeader } from "./battle-header";
@@ -50,7 +49,7 @@ import Spinner from "./spinner";
 
 interface BattleProps {
   id: string;
-  initialData: APIResponse<CaseBattleInterface>;
+  initialData: CaseBattleInterface;
 }
 
 interface IGameInfo {
@@ -80,7 +79,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     };
   }, [id]);
 
-  const [battle, setBattle] = useState<CaseBattleInterface>(initialData.data);
+  const [battle, setBattle] = useState<CaseBattleInterface>(initialData);
 
   const [roundEndedId, setRoundEndedId] = useState<number>(0);
   const [isPostGame, setIsPostGame] = useState<boolean>(false);
@@ -125,11 +124,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const battleCreatedAtRef = useRef<string>("");
 
   useEffect(() => {
-    if (
-      !initialData ||
-      !initialData.data ||
-      currentBattleState === BattleStates.FINISHED
-    ) {
+    if (!initialData || currentBattleState === BattleStates.FINISHED) {
       const syncingText = document.getElementById("csg-battles-syncing-text");
 
       if (syncingText) {
@@ -144,7 +139,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       syncingText.style.visibility = "visible";
     }
 
-    const initData = initialData.data.activeRound || -1;
+    const initData = initialData.activeRound || -1;
     const isMidGame = initData > 0;
 
     needsSyncRef.current = isMidGame;
@@ -175,11 +170,11 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   }, [me]);
 
   useEffect(() => {
-    if (!initialData || !initialData.data) return;
+    if (!initialData) return;
 
     if (isInitialized) return;
 
-    setBattle(initialData.data);
+    setBattle(initialData);
   }, [initialData]);
 
   useEffect(() => {
@@ -198,22 +193,22 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
     if (isInitialized) return;
 
-    const gameId = initialData.data.gameId;
-    const gameStringId = initialData.data.id;
+    const gameId = initialData.gameId;
+    const gameStringId = initialData.id;
 
-    const battleMode = initialData.data.battleMode || EBattleMode.NORMAL;
+    const battleMode = initialData.battleMode || EBattleMode.NORMAL;
 
-    const isCrazyBattle = initialData.data.isCrazy;
-    const isFastSpinBattle = initialData.data.isFastSpin;
-    const isGoldenSpinBattle = initialData.data.isGoldenSpin;
-    const isPrivateBattle = initialData.data.isPrivate;
-    const joinCost = initialData.data.joinCost;
-    const serverSeed = initialData.data.serverSeed;
-    const createdAtTimestamp = initialData.data.createdAt;
+    const isCrazyBattle = initialData.isCrazy;
+    const isFastSpinBattle = initialData.isFastSpin;
+    const isGoldenSpinBattle = initialData.isGoldenSpin;
+    const isPrivateBattle = initialData.isPrivate;
+    const joinCost = initialData.joinCost;
+    const serverSeed = initialData.serverSeed;
+    const createdAtTimestamp = initialData.createdAt;
 
     const playerMode =
       playerModeRef.current ||
-      initialData.data.userMode ||
+      initialData.userMode ||
       EBattlePlayerMode.ONE_V_ONE;
 
     gameInfoRef.current = {
@@ -280,7 +275,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   }, [battle, isPostGame]);
 
   const totalRoundsRef = useRef<number>(
-    initialData.data.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0),
+    initialData.cases.reduce((acc, curr) => acc + (curr.amount || 0), 0),
   );
 
   const [currentRound, setCurrentRound] = useState<number>(0);
@@ -628,18 +623,18 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     };
 
     gridColumnsStyleRef.current =
-      columns[initialData.data.userMode || EBattlePlayerMode.ONE_V_ONE];
+      columns[initialData.userMode || EBattlePlayerMode.ONE_V_ONE];
   }, []);
 
   const spinnerSeparatorRef = useRef<boolean>(false);
 
   useEffect(() => {
-    const is2v2 = initialData.data.userMode === EBattlePlayerMode.TWO_V_TWO;
+    const is2v2 = initialData.userMode === EBattlePlayerMode.TWO_V_TWO;
 
     spinnerSeparatorRef.current = is2v2 ? true : false;
   }, [usersWithSlots]);
 
-  const isSelf = initialData.data.createdBy === localClientId;
+  const isSelf = initialData.createdBy === localClientId;
 
   function getPlayerAmountWon(playerId: string): number {
     let won = 0;
@@ -783,9 +778,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
                 const isEven = index % 2 === 0;
                 const isTeamMode =
                   (isEven &&
-                    initialData.data.userMode ===
-                      EBattlePlayerMode.TWO_V_TWO) ||
-                  initialData.data.battleMode === EBattleMode.GROUP;
+                    initialData.userMode === EBattlePlayerMode.TWO_V_TWO) ||
+                  initialData.battleMode === EBattleMode.GROUP;
 
                 const DesktopIcon = isTeamMode ? BattleDivider : Versus;
                 const MobileIcon = isTeamMode

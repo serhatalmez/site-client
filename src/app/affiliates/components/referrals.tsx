@@ -22,8 +22,11 @@ const Referrals = () => {
   useEffect(() => {
     setLoading(true);
 
-    setData(referralsData?.data.users || []);
-    setTotalItems(referralsData?.data.total || 0);
+    if (referralsData?.data) {
+      setData(referralsData?.data.users || []);
+      setTotalItems(referralsData?.data.total || 0);
+    }
+
     setLoading(isLoading);
   }, [referralsData]);
 

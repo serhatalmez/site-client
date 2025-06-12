@@ -129,6 +129,7 @@ export function AppSidebar() {
     mutationFn: getLeaderboard,
     mutationKey: ["GET_LEADERBOARD"],
     onSuccess: (data) => {
+      if (!data.data) return;
       useLeaderboardStore.setState({
         leaderboardEndDate: data.data.endDate,
       });
@@ -139,6 +140,7 @@ export function AppSidebar() {
     mutationFn: getTicketInfo,
     mutationKey: ["GET_TICKET_INFO"],
     onSuccess: (data) => {
+      if (!data.data) return;
       useLeaderboardStore.setState({
         raffleEndDate: data.data.endDate,
       });
