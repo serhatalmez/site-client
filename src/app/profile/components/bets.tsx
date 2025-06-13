@@ -142,7 +142,6 @@ const Bets: React.FC = () => {
                 : STATUS_COLORS.COMPLETED,
             )}
           >
-            {row.original.profit > 0 ? "+" : "-"}
             {commafy(row.original.profit)}
           </span>
         </div>

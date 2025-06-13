@@ -83,9 +83,6 @@ export default function BattleClient({ id, initialData }: BattleProps) {
 
   const [roundEndedId, setRoundEndedId] = useState<number>(0);
   const [isPostGame, setIsPostGame] = useState<boolean>(false);
-
-  // const [isCursedMode, setIsCursedMode] = useState<boolean>(false);
-
   const [isTie, setIsTie] = useState<boolean>(false);
 
   const playerModeRef = useRef<EBattlePlayerMode>(EBattlePlayerMode.ONE_V_ONE);
@@ -124,6 +121,20 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   const battleCreatedAtRef = useRef<string>("");
 
   useEffect(() => {
+    socket.emit("join_room", {
+      roomType: ERoomType.BATTLE,
+      value: id,
+    });
+
+    return () => {
+      socket.emit("leave_room", {
+        roomType: ERoomType.BATTLE,
+        value: id,
+      });
+    };
+  }, [id]);
+
+  useEffect(() => {
     if (!initialData || currentBattleState === BattleStates.FINISHED) {
       const syncingText = document.getElementById("csg-battles-syncing-text");
 
@@ -151,7 +162,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
     if (isMidGame) {
       joinedOnRoundRef.current = initData;
     }
-  }, [initialData, currentBattleState]);
+  }, [initialData, currentBattleState, id]);
 
   useEffect(() => {
     if (needsSyncRef.current && roundEndedId >= joinedOnRoundRef.current) {
@@ -172,7 +183,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useEffect(() => {
     if (!initialData) return;
 
-    if (isInitialized) return;
+    if (isInitialized || battle !== undefined) return;
 
     setBattle(initialData);
   }, [initialData]);

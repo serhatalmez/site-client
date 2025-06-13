@@ -20,7 +20,7 @@ const ProfileTabs = () => {
     { name: "Transactions" },
     { name: "Plays" },
     { name: "User Safety" },
-    { name: "verification" },
+    { name: "Verification" },
   ];
 
   const tabContents = [
