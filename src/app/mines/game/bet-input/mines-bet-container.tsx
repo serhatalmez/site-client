@@ -72,7 +72,7 @@ function MinesBetContainer({
   }
 
   return (
-    <div className="relative flex h-[340px] flex-col items-start justify-start  gap-3 bg-transparent md:w-[472px]">
+    <div className="relative flex h-[340px] flex-col items-start justify-start  gap-3 bg-transparent md:w-[360px]">
       <p className="relative ml-1 flex w-full justify-start text-sm text-light-2 ">
         Bet Amout
       </p>

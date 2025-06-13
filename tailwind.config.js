@@ -237,7 +237,7 @@ module.exports = {
           "repeating-linear-gradient(135deg, #ffffff33, #ffffff33 6px, transparent 6px, transparent 12px)",
       },
       animation: {
-        hide: "hide 0.5s forwards",
+        "hide": "hide 0.5s forwards",
         "play-sprite": "play-sprite 2s steps(120) infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
@@ -246,8 +246,44 @@ module.exports = {
         "slide-in-right": "slide-in-right 0.3s ease-out",
         "slide-in-bottom": "slide-in-bottom 0.3s ease-out",
         "balance-update": "balance-update 2.5s ease-in-out",
+        "reveal": "pulse 1s linear",
+        "mines-pulse": "pulse 3s ease-out",
+        "mines-reveal-tile-icon": "reveal-tile-icon .16s linear",
+        "mines-tile-icon-pending": "tile-pending reveal-tile-icon .2s linear",
+        "mines-icon-transition": "icon-transition 0.2s linear",
+        "mines-icon-exit": "mines-icon-exit .125s ease-out forwards",
+        "mines-tile-click": "tile-click .66s linear forwards",
       },
       keyframes: {
+        "icon-transition": {
+          "0%": { transform: "scale(.1)" },
+          "100%": { transform: "scale(.9)" },
+        },
+        "mines-icon-exit": {
+          "0%": { transform: "scale(.9)" },
+          "70%": { transform: "scale(0.01)", filter: "opacity(0.05)" },
+          "100%": { transform: "scale(0)", filter: "opacity(0.2) mix-blend-multiply" },
+        },
+
+        "tile-click": {
+          "0%": { transform: "scale(1)", filter: "opacity(1)" },
+          "10%": { transform: "scale(1.11)", filter: "opacity(1)" },
+          "60%": { transform: "scale(1.09)", filter: "opacity(.8)" },
+          "70%": { transform: "scale(1.05)", filter: "opacity(1)" },
+          "85%": { transform: "scale(.9)", filter: "opacity(.2)" },
+          "100%": { transform: "scale(.9)", filter: "opacity(1)" },
+        },
+        "reveal": {
+          "0%": { transform: "scale(1.15)", brightness: 1 },
+          "20%": { transform: "scale(1.15)", brightness: 1 },
+          "90%": { transform: "scale(1)", brightness: 1.3 },
+          "100%": { transform: "scale(1)", brightness: 1.2 },
+        },
+        "reveal-tile-icon": {
+          "0%": { transform: "scale(0)", brightness: 1 },
+          "80%": { transform: "scale(1)", brightness: 1 },
+          "100%": { transform: "scale(1)", brightness: 1.2 },
+        },
         "play-sprite": {
           "0%": {
             backgroundPosition: "0 0",

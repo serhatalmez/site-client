@@ -22,8 +22,8 @@ export default function MinesPostgameScreen({
     hasSoundPlayedRef.current = true;
 
     if (isBust) {
-      soundManager.play(SOUND_KEYS.BATTLE_POSTGAME_WIN);
-      soundManager.play(SOUND_KEYS.SMALL_BASS_BOOM);
+      soundManager.play(SOUND_KEYS.MINES_POSTGAME_BUST);
+      // soundManager.play(SOUND_KEYS.SMALL_BASS_BOOM);
     } else {
       soundManager.play(SOUND_KEYS.MINES_POSTGAME_WIN);
     }
@@ -50,7 +50,7 @@ export default function MinesPostgameScreen({
         className="blur-pulse pointer-events-auto absolute inset-0 z-10 flex flex-col items-center justify-center bg-dark-3/40 backdrop-blur-[3px]"
         onClick={handleClick}
       >
-        <div className="absolute  z-30 h-16 w-40 rounded-full bg-red-2 opacity-60 blur-2xl" />
+        <div className="absolute  z-30 h-[30%] w-2/5 rounded-full bg-red-2 opacity-30 blur-2xl" />
 
         <div className="relative z-30 text-5xl font-bold text-red-2">
           0.00 x
@@ -66,7 +66,7 @@ export default function MinesPostgameScreen({
   return (
     <div className="pointer-events-auto absolute inset-0 z-10 flex flex-col items-center justify-center bg-dark-3/25 backdrop-blur-[1px]">
       {" "}
-      <div className="absolute z-10 h-16 w-40 rounded-full bg-green-2 opacity-60 blur-2xl" />
+      <div className="absolute z-10 h-[30%] w-2/5 rounded-full bg-green-2 opacity-30 blur-2xl" />
       <div className="relative z-10 text-5xl font-bold text-green-2">
         {realMultiplier.toFixed(2)} x
       </div>

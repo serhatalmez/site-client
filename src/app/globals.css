@@ -35,6 +35,42 @@ body {
   user-select: none;
 }
 
+@keyframes blurPulse {
+  0% {
+    backdrop-filter: blur(2px);
+  }
+  30% {
+    backdrop-filter: blur(4px);
+  }
+  100% {
+    backdrop-filter: blur(3px);
+  }
+}
+
+.blur-pulse {
+  animation: blurPulse 50ms linear;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  animation: ripple 700ms linear;
+  pointer-events: none;
+  transform: scale(0);
+  position: absolute;
+  border-radius: 9999px;
+  background-color: rgba(99, 99, 99, 0.1);
+}
+
 @layer base {
   :root {
     --background: 240 10% 3.9%;
