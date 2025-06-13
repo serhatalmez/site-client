@@ -24,7 +24,9 @@ const GameCard: React.FC<GameCardProps> = ({
   return (
     <div
       className={`relative h-[255px] w-[170px] flex-none overflow-hidden rounded-lg transition-transform duration-200 ease-in-out ${
-        isComingSoon ? "cursor-default" : "cursor-pointer hover:scale-105"
+        isComingSoon
+          ? "cursor-default"
+          : "cursor-pointer hover:translate-y-[-5px]"
       }`}
       onClick={handleClick}
     >

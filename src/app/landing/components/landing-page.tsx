@@ -15,6 +15,7 @@ import {
 } from "@/components/carousel";
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
 import CsgoldVector from "@/icons/csgold_vector.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
@@ -76,6 +77,11 @@ const gameLinks = [
     name: "Mines",
     imagePath: "/assets/house_games/mines.webp",
     path: "/mines",
+  },
+  {
+    name: "Coming Soon",
+    imagePath: "/assets/house_games/coming-soon.webp",
+    path: "#",
     isComingSoon: true,
   },
 ];
@@ -102,6 +108,7 @@ interface LandingProps {
 const Landing = ({ useAlternative = false }: LandingProps) => {
   const router = useRouter();
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { isMobile } = useDeviceSize();
 
   return (
     <div className="main-padding mt-[-16px] flex w-full flex-col gap-8">
@@ -174,25 +181,44 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
           <CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
-        <div className="flex flex-col gap-4 rounded md:flex-row">
-          {useAlternative
-            ? alternativeGameLinks.map((game, index) => (
+        {isMobile ? (
+          <Carousel
+            opts={{
+              align: "start",
+              containScroll: "trimSnaps",
+              skipSnaps: true,
+            }}
+          >
+            <CarouselContent>
+              {(useAlternative ? alternativeGameLinks : gameLinks).map(
+                (game, index) => (
+                  <CarouselItem key={index} className="basis-6/6 sm:basis-1/3">
+                    <GameCard
+                      path={game.path}
+                      imagePath={game.imagePath}
+                      isComingSoon={game.isComingSoon}
+                    />
+                  </CarouselItem>
+                ),
+              )}
+            </CarouselContent>
+            <CarouselPrevious className="left-0" />
+            <CarouselNext className="right-0" />
+          </Carousel>
+        ) : (
+          <div className="flex flex-col gap-4 rounded md:flex-row">
+            {(useAlternative ? alternativeGameLinks : gameLinks).map(
+              (game, index) => (
                 <GameCard
                   key={index}
                   path={game.path}
                   imagePath={game.imagePath}
                   isComingSoon={game.isComingSoon}
                 />
-              ))
-            : gameLinks.map((game, index) => (
-                <GameCard
-                  key={index}
-                  path={game.path}
-                  imagePath={game.imagePath}
-                  isComingSoon={game.isComingSoon}
-                />
-              ))}
-        </div>
+              ),
+            )}
+          </div>
+        )}
       </div>
       <CreatorLeaderboard />
       {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}
