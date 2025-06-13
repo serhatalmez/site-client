@@ -15,35 +15,22 @@ import {
 } from "@/components/carousel";
 import CSGoldDesc from "@/components/info-more";
 import CSGoldDescAlt from "@/components/info-more-alternative";
+import { useDeviceSize } from "@/features/app/hooks/useMobile";
 import { useAppStore } from "@/features/app/store";
-import BattlesIcon from "@/icons/battles.svg";
-import CasesIcon from "@/icons/cases.svg";
 import CsgoldVector from "@/icons/csgold_vector.svg";
 import GiftFilled from "@/icons/gift_filled.svg";
 import Sparkle from "@/icons/sparkle.svg";
-import RouletteIcon from "@/icons/spin.svg";
 import StarFolder from "@/icons/star_folder.svg";
 import { cn } from "@/lib/utils";
 
 import { CreatorLeaderboard } from "./creator-leaderboard";
-import GameCardAlternative from "./game-card-alternative";
-import BattlesGamecard from "./game-cards/battles-card";
-import CasesGamecard from "./game-cards/cases-card";
-import SpinGamecard from "./game-cards/spin-card";
+import GameCard from "./gamecard";
 import WelcomeBanner from "./welcome-banner";
 import WelcomeBannerAlternative from "./welcome-banner-alternative";
 
 const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
-  {
-    name: "Case Drop",
-    icon: <Sparkle />,
-    image: "case-drop.webp",
-    label: "New",
-    colors: "bg-white/20 text-white",
-    link: "/cases",
-  },
   {
     name: "VIP Rewards",
     icon: <StarFolder />,
@@ -60,56 +47,57 @@ const annoucementData = [
     colors: "bg-light-blue/20 text-light-blue",
     link: "/leaderboard",
   },
+  {
+    name: "Mines",
+    icon: <Sparkle />,
+    image: "mines.webp",
+    label: "New",
+    colors: "bg-light-green/20 text-light-green",
+    link: "/cases",
+  },
 ];
 
 const gameLinks = [
   {
     name: "Spin",
-    img: "spin-alternative.png",
-    link: "/spin",
-    tag: "House games",
-    color: "#FDD869",
-    icon: RouletteIcon,
-    card: <SpinGamecard />,
+    imagePath: "/assets/house_games/spin.webp",
+    path: "/spin",
   },
   {
     name: "Cases",
-    img: "cases-alternative.webp",
-    link: "/cases",
-    tag: "House games",
-    color: "#7EAAE5",
-    icon: CasesIcon,
-    card: <CasesGamecard />,
+    imagePath: "/assets/house_games/cases.webp",
+    path: "/cases",
   },
   {
     name: "Battles",
-    img: "battles-alternative.webp",
-    link: "/battles",
-    tag: "House games",
-    color: "#FF7676",
-    icon: BattlesIcon,
-    card: <BattlesGamecard />,
+    imagePath: "/assets/house_games/battles.webp",
+    path: "/battles",
+  },
+  {
+    name: "Mines",
+    imagePath: "/assets/house_games/mines.webp",
+    path: "/mines",
+  },
+  {
+    name: "Coming Soon",
+    imagePath: "/assets/house_games/coming-soon.webp",
+    path: "#",
+    isComingSoon: true,
   },
 ];
 
 const alternativeGameLinks = [
   {
     name: "Cases",
-    img: "cases-alternative.webp",
-    link: "/cases",
-    tag: "House games",
-    color: "#7EAAE5",
-    icon: CasesIcon,
-    card: <CasesGamecard />,
+    imagePath: "/assets/house_games/cases.webp",
+    path: "/cases",
+    isComingSoon: false,
   },
   {
     name: "Battles",
-    img: "battles-alternative.webp",
-    link: "/battles",
-    tag: "House games",
-    color: "#FF7676",
-    icon: BattlesIcon,
-    card: <BattlesGamecard />,
+    imagePath: "/assets/house_games/.webp",
+    path: "/battles",
+    isComingSoon: false,
   },
 ];
 
@@ -120,9 +108,29 @@ interface LandingProps {
 const Landing = ({ useAlternative = false }: LandingProps) => {
   const router = useRouter();
   const { me } = useAppStore(useShallow((state) => ({ me: state.me })));
+  const { isMobile } = useDeviceSize();
 
   return (
-    <div className="main-padding mt-[-16px] flex w-full flex-col gap-8">
+    <div className="main-padding relative mt-[-16px] flex w-full flex-col gap-8">
+      <div className="pointer-events-none absolute -left-10 top-0 z-0 hidden -rotate-6 md:block">
+        <Image
+          src="/assets/summer/palm-tree.webp"
+          alt="Palm tree decoration"
+          width={94}
+          height={140}
+        />
+      </div>
+
+      <div className="pointer-events-none absolute right-52 top-1/4 z-0 hidden -translate-y-1/2 md:block">
+        <Image
+          src="/assets/summer/palm-tree.webp"
+          alt="Palm tree decoration"
+          width={203}
+          height={302}
+          className=""
+          style={{ transform: "rotate(28deg)" }}
+        />
+      </div>
       <div className="overflow-x-hidden pt-4">
         <Carousel
           opts={{
@@ -187,20 +195,59 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <WelcomeBanner />
       )}
 
-      <div className="flex h-max flex-col gap-3 overflow-x-hidden ">
-        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
+      <div className="relative flex h-max flex-col gap-3">
+        <div className="pointer-events-none absolute left-48 z-0 hidden md:block">
+          <Image
+            src="/assets/summer/Floater.webp"
+            alt="Floater decoration"
+            width={96}
+            height={76}
+            className=""
+          />
+        </div>
+
+        <div className="relative z-10 flex items-center gap-1.5 text-lg font-medium text-white">
           <CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
-        <div className="flex flex-col gap-4 rounded md:flex-row">
-          {useAlternative
-            ? alternativeGameLinks.map((game, index) => (
-                <GameCardAlternative key={index} game={game} />
-              ))
-            : gameLinks.map((game, index) => (
-                <GameCardAlternative key={index} game={game} />
-              ))}
-        </div>
+        {isMobile ? (
+          <Carousel
+            opts={{
+              align: "start",
+              containScroll: "trimSnaps",
+              skipSnaps: true,
+            }}
+          >
+            <CarouselContent>
+              {(useAlternative ? alternativeGameLinks : gameLinks).map(
+                (game, index) => (
+                  <CarouselItem key={index} className="basis-6/6 sm:basis-1/3">
+                    <GameCard
+                      path={game.path}
+                      imagePath={game.imagePath}
+                      isComingSoon={game.isComingSoon}
+                    />
+                  </CarouselItem>
+                ),
+              )}
+            </CarouselContent>
+            <CarouselPrevious className="left-0" />
+            <CarouselNext className="right-0" />
+          </Carousel>
+        ) : (
+          <div className="flex flex-col gap-4 rounded md:flex-row">
+            {(useAlternative ? alternativeGameLinks : gameLinks).map(
+              (game, index) => (
+                <GameCard
+                  key={index}
+                  path={game.path}
+                  imagePath={game.imagePath}
+                  isComingSoon={game.isComingSoon}
+                />
+              ),
+            )}
+          </div>
+        )}
       </div>
       <CreatorLeaderboard />
       {useAlternative ? <CSGoldDescAlt /> : <CSGoldDesc />}

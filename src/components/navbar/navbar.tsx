@@ -19,6 +19,7 @@ import CasesIcon from "@/icons/cases.svg";
 import GiftIcon from "@/icons/gift_filled.svg";
 import LeaderboardIcon from "@/icons/leaderboard.svg";
 import LinkIcon from "@/icons/link.svg";
+import MinesIcon from "@/icons/mines.svg";
 import RedeemCode from "@/icons/redeem.svg";
 import RewardsIcon from "@/icons/rewards.svg";
 import RouletteIcon from "@/icons/spin.svg";
@@ -66,6 +67,11 @@ const items = [
     title: "Battles",
     url: "/battles",
     icon: BattlesIcon,
+  },
+  {
+    title: "Mines",
+    url: "/mines",
+    icon: MinesIcon,
   },
 ];
 

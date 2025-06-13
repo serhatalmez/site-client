@@ -49,6 +49,7 @@ interface IServerInfo {
     PLINKO: number;
   };
   maxBet: {
+    MINES: number;
     ROULETTE: {
       GOLD: number;
       RED: number;

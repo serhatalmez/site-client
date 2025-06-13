@@ -11,7 +11,7 @@ import { BattleStates, EBattlePlayerMode } from "@/features/battles/constants";
 import type { CaseBattleInterface } from "@/features/battles/types";
 import Coin from "@/icons/coin.svg";
 import Loss from "@/icons/loss.svg";
-import WinB from "@/icons/win_b.svg";
+import Trophy from "@/icons/trophy.svg";
 import { cn } from "@/lib/utils";
 import { commafy } from "@/utils/commafy";
 
@@ -81,7 +81,7 @@ const WinLossIndicator = memo(({ isWinner }: { isWinner: boolean }) => (
   >
     <div className="flex w-8 items-center justify-center">
       {isWinner ? (
-        <WinB className="size-4 text-green-400" />
+        <Trophy className="size-4 text-green-400" />
       ) : (
         <Loss className="size-4 text-red-400" />
       )}

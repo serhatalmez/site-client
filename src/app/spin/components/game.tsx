@@ -270,24 +270,22 @@ const Game = ({
         )}
       />
 
-      {/* layered left and right side fade */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-r from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-[9998] -mx-[28px] h-full w-[180px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-[9998] -mx-[28px] h-full w-[50px] bg-gradient-to-l from-[#13141b]/100 to-transparent opacity-0 transition-opacity duration-300 md:opacity-75 lg:-mx-0 lg:opacity-100" />
-
       <div className="flex w-full flex-col items-center gap-6 lg:hidden">
         <SpinHeaderButtons round={round} />
         <Last100 counts={counts} />
       </div>
 
-      <div className="relative h-[110px] w-full whitespace-nowrap lg:overflow-hidden">
+      <div className="relative h-[110px] w-full whitespace-nowrap  lg:overflow-hidden">
         <div
           ref={scopeContainerRef}
           className={cn(
-            "flex h-[110px] items-center justify-center lg:overflow-hidden rounded-md z-50",
+            "flex h-[110px] items-center justify-center lg:overflow-hidden rounded-md z-50 relative",
           )}
+          style={{
+            WebkitMask:
+              "linear-gradient(to right, transparent 0%, black 100px, black calc(100% - 100px), transparent 100%)",
+            mask: "linear-gradient(to right, transparent 0%, black 100px, black calc(100% - 100px), transparent 100%)",
+          }}
         >
           <div
             className={cn("z-[5] flex min-w-fit items-center mt-1")}

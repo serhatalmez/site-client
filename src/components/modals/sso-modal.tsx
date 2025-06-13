@@ -80,7 +80,7 @@ const SSOModal: React.FC = () => {
               variant="secondary"
               onClick={() =>
                 navigateTo(
-                  `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth?provider=STEAM`,
+                  `${process.env.NEXT_PUBLIC_API_BASE_URL}/auth/steam`,
                   false,
                 )
               }
