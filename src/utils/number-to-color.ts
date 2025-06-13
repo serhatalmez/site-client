@@ -30,13 +30,13 @@ const colorToClassName = (
   tile?: boolean,
 ) => {
   if (color === "red")
-    return `bg-[#4F4E5A]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#4F4E5A]/70`;
+    return `bg-[#313341] border-2 border-transparent hover:border-white/5 hover:bg-[#4F4E5A]/70`;
   if (color === "black")
-    return `bg-[#2A325F]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#2A325F]/70`;
+    return `bg-[#222539] border-2 border-transparent hover:border-white/5 hover:bg-[#2A325F]/70`;
   if (color === "gold")
-    return `bg-[#57452F]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#57452F]/70`;
+    return `bg-[#393025] border-2 border-transparent hover:border-white/5 hover:bg-[#57452F]/70`;
   if (color === "bait")
-    return `bg-[#673131]/50 border-2 border-transparent hover:border-white/5 hover:bg-[#673131]/70`;
+    return `bg-[#382323] border-2 border-transparent hover:border-white/5 hover:bg-[#673131]/70`;
   return "";
 };
 
