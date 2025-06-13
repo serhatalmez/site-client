@@ -43,7 +43,7 @@ const OverviewStatistics = () => {
                 ) : (
                   <>
                     {" "}
-                    <Coin /> {commafy(data?.data[statistic.key])}
+                    <Coin /> {commafy(data?.data?.[statistic.key] ?? 0)}
                   </>
                 )}
               </span>

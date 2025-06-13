@@ -66,7 +66,7 @@ const Rewards = () => {
   });
 
   useEffect(() => {
-    if (userInfo?.success) {
+    if (userInfo?.success && userInfo.data) {
       setRankCases(userInfo.data.rankCases);
       setRakeCases(userInfo.data.rakeCases);
 

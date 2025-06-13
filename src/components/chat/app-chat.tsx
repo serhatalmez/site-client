@@ -75,7 +75,7 @@ export function AppChat() {
   );
 
   useEffect(() => {
-    if (messagesData) {
+    if (messagesData && messagesData.data) {
       setMessages(messagesData.data);
     }
   }, [messagesData]);

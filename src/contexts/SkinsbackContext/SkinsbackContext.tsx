@@ -82,7 +82,7 @@ const SkinsbackContextProvider = ({
       search,
     );
 
-    if (success) {
+    if (success && data) {
       if (data.items.length > 0) {
         setSkins((prev) =>
           page === 1 ? data.items : [...prev, ...data.items],
@@ -141,7 +141,7 @@ const SkinsbackContextProvider = ({
         cart.skins.map((skin) => Number(skin.id)),
       );
 
-      if (success) {
+      if (success && data) {
         if (data.skins.length === cart.skins.length) {
           toast.success("All items have been sent!");
         } else if (data.skins.length > 0) {

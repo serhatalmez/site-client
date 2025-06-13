@@ -44,6 +44,7 @@ export default function TipModal() {
     useMutation({
       mutationFn: fetchUserByUserId,
       onSuccess: (data) => {
+        if (!data.data) return;
         setReceiverProfile(data.data);
       },
     });

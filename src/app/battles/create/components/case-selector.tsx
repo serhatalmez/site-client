@@ -104,7 +104,7 @@ const CaseSelector = () => {
   const filteredCases = useMemo(
     () =>
       filterCases(
-        cases,
+        cases ?? [],
         filters.nameFilter,
         filters.tagFilter,
         filters.priceRange,

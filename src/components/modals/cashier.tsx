@@ -168,12 +168,13 @@ const Cashier = () => {
     mutationFn: makeSkinsbackDeposit,
     mutationKey: ["MAKE_SKINSBACK_DEPOSIT"],
     onSuccess: (data) => {
+      if (!data.data) return;
       window.open(data.data.url, "_blank");
     },
   });
 
   useEffect(() => {
-    if (walletMethods) {
+    if (walletMethods && walletMethods.data) {
       setMethods(walletMethods.data);
     }
   }, [walletMethods]);

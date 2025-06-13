@@ -64,6 +64,8 @@ const CasePage = () => {
       fastToggle,
     );
 
+    if (!res.data) return;
+
     trackBet(
       res.data.transactionId,
       houseEdge.CASES,
