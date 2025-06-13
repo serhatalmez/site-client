@@ -8,14 +8,14 @@ const iconMap: { [key: string]: React.ReactElement } = {
   ),
   fish: (
     <img
-      src="/mines/images/fish.webp"
+      src="/assets/mines/images/fish.webp"
       className="size-full object-contain"
       draggable={false}
     />
   ),
   crab: (
     <img
-      src="/mines/images/crab.webp"
+      src="/assets/mines/images/crab.webp"
       className="size-full object-contain"
       draggable={false}
     />
