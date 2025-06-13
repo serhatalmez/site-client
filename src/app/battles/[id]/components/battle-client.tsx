@@ -640,7 +640,9 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   function getPlayerAmountWon(playerId: string): number {
     let won = 0;
 
-    switch (isJackPotPostBattle) {
+    const isJackPotBattle = battleModeRef.current === EBattleMode.JACKPOT;
+
+    switch (isJackPotBattle) {
       case true:
         won = calculateWinningPercentage(playerId);
         break;
@@ -844,7 +846,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
               playerMode={playerModeRef.current}
               drops={filledDrops[user.seat]}
               lastRoundId={roundEndedId}
-              isPostGame={isJackPotPostBattle}
+              isPostGame={battleModeRef.current === EBattleMode.JACKPOT}
               seat={user.seat}
               amountWon={() => getPlayerAmountWon(user.id)}
             />
