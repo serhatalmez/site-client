@@ -24,7 +24,7 @@ const RedeemCodeModal = () => {
     enabled: redeemModal.isOpen,
   });
 
-  const RedeemCodeMutation = useMutation({
+  const redeemCodeMutation = useMutation({
     mutationFn: affiliateUse,
   });
   let currentCode = affiliateData?.data?.code || "CSGOLD";
@@ -41,13 +41,13 @@ const RedeemCodeModal = () => {
     new Date() <
       new Date(new Date(activatedAt).getTime() + 14 * 24 * 60 * 60 * 1000);
 
+  const displayCode = affiliateData?.data?.code || "CSGOLD";
+
   return (
     <Modal
       isOpen={redeemModal.isOpen}
-      onClose={() => {
-        redeemModal.closeModal();
-      }}
-      title="Redeem Code "
+      onClose={redeemModal.closeModal}
+      title="Redeem Code"
       titleIcon={<Icons.GiftFilled className="size-6 !text-light-2" />}
       className="!max-h-[410px] !max-w-[345px] !overflow-hidden border-light-5 bg-dark-1 pb-0"
     >
@@ -80,37 +80,36 @@ const RedeemCodeModal = () => {
           <div className="flex w-full items-center">
             <span className="text-sm text-light-3">Code</span>
           </div>
-          <div className=" flex w-full items-center gap-2">
+          <div className="flex w-full items-center gap-2">
             <Input
               type="text"
               onChange={(e) => (currentCode = e.target.value)}
-              placeholder={currentCode}
+              value={currentCode}
               inputSize={"lg"}
               variant="secondary"
               disabled={
-                RedeemCodeMutation.isSuccess ||
-                RedeemCodeMutation.isPending ||
+                redeemCodeMutation.isSuccess ||
+                redeemCodeMutation.isPending ||
                 status === "pending" ||
                 !!isInCooldown
               }
             />
-
             <Button
               variant="green"
-              onClick={() => RedeemCodeMutation.mutate(currentCode)}
+              onClick={() => redeemCodeMutation.mutate(currentCode)}
               size={"md"}
               disabled={
-                RedeemCodeMutation.isSuccess ||
-                RedeemCodeMutation.isPending ||
+                redeemCodeMutation.isSuccess ||
+                redeemCodeMutation.isPending ||
                 !!isInCooldown
               }
             >
-              {RedeemCodeMutation.isSuccess ? (
+              {redeemCodeMutation.isSuccess ? (
                 <div className="flex items-center gap-2">
                   <Icons.Check className="size-4" />
                   Claimed
                 </div>
-              ) : RedeemCodeMutation.isPending ? (
+              ) : redeemCodeMutation.isPending ? (
                 "Claiming..."
               ) : isInCooldown ? (
                 "Cooldown"

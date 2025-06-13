@@ -168,12 +168,13 @@ const Cashier = () => {
     mutationFn: makeSkinsbackDeposit,
     mutationKey: ["MAKE_SKINSBACK_DEPOSIT"],
     onSuccess: (data) => {
+      if (!data.data) return;
       window.open(data.data.url, "_blank");
     },
   });
 
   useEffect(() => {
-    if (walletMethods) {
+    if (walletMethods && walletMethods.data) {
       setMethods(walletMethods.data);
     }
   }, [walletMethods]);
@@ -223,6 +224,18 @@ const Cashier = () => {
     }
   };
 
+  const handleFiatProvider = async (method: WalletMethodType) => {
+    trackButtonClick({
+      button_type:
+        cashierType === "DEPOSIT" ? ButtonTypes.DEPOSIT : ButtonTypes.WITHDRAW,
+      button_context: ButtonContexts.MODAL,
+      mode: method.key,
+    });
+
+    setCashierType(cashierType);
+    setCurrentMethodId(method.id);
+  };
+
   return (
     <Modal
       className="absolute flex size-full !max-w-[1000px] bg-dark-2 p-0 md:top-16"
@@ -232,10 +245,11 @@ const Cashier = () => {
         if (document.activeElement?.role === "combobox") {
           return;
         }
+        setCurrentMethodId("");
         cashierModal.closeModal();
       }}
       showHeader={false}
-      disableXButton
+      // disableXButton
     >
       <div
         className={cn(
@@ -289,7 +303,7 @@ const Cashier = () => {
               </Select>
               <div
                 className="cursor-pointer text-light-5 transition-colors hover:text-light-4"
-                onClick={() => {}}
+                onClick={cashierModal.closeModal}
               >
                 <CloseIcon className="size-3" />
               </div>
@@ -400,9 +414,7 @@ const Cashier = () => {
                               acceptedPaymentMethods={
                                 method.metadata?.acceptedPaymentMethods
                               }
-                              onClick={() => {
-                                setCurrentMethodId(method.id);
-                              }}
+                              onClick={() => handleFiatProvider(method)}
                             />,
                           ];
                         })}
@@ -453,10 +465,9 @@ const Cashier = () => {
           )}
 
           <GiftCards
-            toggled={currentMethodProvider !== undefined}
+            toggled={currentMethod?.subCategory === "GIFTCARD"}
             onBack={() => {
               setCurrentMethodId("");
-              setCurrentMethodProvider(undefined);
             }}
             type={currentMethod?.provider}
           />

@@ -36,6 +36,37 @@ interface IColorsThatPlayed {
   amount: number;
 }
 
+const decorationConfig = {
+  [ERouletteColors.BLACK]: {
+    image: "/assets/summer/fish.webp",
+    alt: "Summer fish icon",
+    position: "-left-3 -top-3",
+    width: 32,
+    height: 24,
+  },
+  [ERouletteColors.BAIT]: {
+    image: "/assets/summer/beach-umbrella.webp",
+    alt: "Beach umbrella icon",
+    position: "right-1 -top-6",
+    width: 32,
+    height: 24,
+  },
+  [ERouletteColors.GOLD]: {
+    image: "/assets/summer/ice-cream.webp",
+    alt: "Ice cream icon",
+    position: "right-1 -top-5",
+    width: 32,
+    height: 24,
+  },
+  [ERouletteColors.RED]: {
+    image: "/assets/summer/shell.webp",
+    alt: "shell icon",
+    position: "-right-4 top-10",
+    width: 32,
+    height: 24,
+  },
+};
+
 const BetContainer = ({
   localBetAmount,
   round,
@@ -50,7 +81,7 @@ const BetContainer = ({
   const { mutate: placeBet } = useMutation({
     mutationFn: placeRouletteBet,
     onSuccess: (res, req) => {
-      if (res.success) {
+      if (res.success && res.data) {
         trackBet(
           res.data.transactionId,
           houseEdge.ROULETTE,
@@ -122,17 +153,27 @@ const BetContainer = ({
 
   return (
     <div className="mt-3 flex w-full flex-col gap-3 lg:mt-8">
-      <div className="grid grid-cols-4 justify-between gap-2 lg:justify-normal lg:gap-8">
+      <div className="grid grid-cols-4 justify-normal gap-2 lg:gap-3">
         {Object.values(ERouletteColors).map((color) => {
+          const decoration = decorationConfig[color];
+
           return (
             <div
               key={`bet-container-${color}`}
-              className="flex flex-col items-center"
+              className="relative flex flex-col items-center"
             >
+              <Image
+                width={decoration.width}
+                height={decoration.height}
+                src={decoration.image}
+                alt={decoration.alt}
+                className={cn("absolute z-0 opacity-60", decoration.position)}
+              />
+
               <Button
                 onClick={() => handlePlaceBet(localBetAmount, color)}
                 className={cn(
-                  `relative !shadow-none overflow-hidden z-0 flex  w-full transition-all duration-200
+                  `relative !shadow-none overflow-hidden z-10 flex  w-full transition-all duration-200
                   items-center justify-between rounded-lg px-4 sm:h-[160px] h-[160px] md:h-[96px] lg:h-[60px] md:flex-row flex-col  md:py-0 py-4 md:w-full `,
                   colorToClassName(
                     color.toLowerCase() as "red" | "black" | "gold" | "bait",
@@ -157,7 +198,6 @@ const BetContainer = ({
                       }
                       alt={`${color} icon`}
                       style={{ width: 32, height: 32 }}
-                      // className="z-10 max-md:mb-1"
                     />
                     <span className="truncate text-sm text-white/60">
                       {colorsThatPlayed.some((bet) => bet.color === color) ? (

@@ -75,7 +75,7 @@ export function AppChat() {
   );
 
   useEffect(() => {
-    if (messagesData) {
+    if (messagesData && messagesData.data) {
       setMessages(messagesData.data);
     }
   }, [messagesData]);
@@ -178,7 +178,7 @@ export function AppChat() {
       className={cn("group/sidebar-wrapper flex min-h-svh")}
     >
       <Sidebar
-        className="overflow-hidden !border-gray-b px-4 py-6 pt-0"
+        className="overflow-hidden !border-gray-b bg-dark-4 px-4 py-6 pt-0"
         collapsible="offcanvas"
         side="right"
         open={open}

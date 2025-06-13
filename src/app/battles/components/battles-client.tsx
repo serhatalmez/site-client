@@ -94,7 +94,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           sortParams.sortType,
         ],
         (data) => {
-          if (!data) return data;
+          if (!data || !data.data) return data;
           return {
             ...data,
             data: data.data.map((b) =>
@@ -121,7 +121,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           sortParams.sortType,
         ],
         (data) => {
-          if (!data) return data;
+          if (!data || !data.data) return data;
           return {
             ...data,
             data: [battle, ...data.data],
@@ -141,7 +141,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           sortParams.sortType,
         ],
         (prevData) => {
-          if (!prevData) return prevData;
+          if (!prevData || !prevData.data) return prevData;
 
           return {
             ...prevData,
@@ -168,7 +168,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
           sortParams.sortType,
         ],
         (data) => {
-          if (!data) return data;
+          if (!data || !data.data) return data;
 
           return {
             ...data,
@@ -243,7 +243,7 @@ export function BattlesClient({ initialData }: BattlesClientProps) {
       </div>
 
       {activeTab === 0 ? (
-        isLoading ? (
+        isLoading || battles === null ? (
           <BattlesSkeleton count={5} isHistory={false} />
         ) : (
           <BattlesList battles={battles} />

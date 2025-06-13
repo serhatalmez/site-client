@@ -53,7 +53,7 @@ export const CreatorLeaderboard = () => {
   });
 
   useEffect(() => {
-    if (initialData) {
+    if (initialData && initialData.data) {
       useLeaderboardStore.setState({
         leaderboard: initialData.data,
         leaderboardEndDate: initialData.data.endDate,

@@ -71,6 +71,7 @@ const CashierCardInfo = ({
     mutationFn: makeNicheclearDeposit,
     mutationKey: ["MAKE_NICHECLEAR_DEPOSIT"],
     onSuccess: (data) => {
+      if (!data.data) return;
       window.open(data.data, "_blank");
       setMessage({
         type: "success",

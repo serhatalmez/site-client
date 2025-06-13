@@ -64,7 +64,7 @@ const OtherProfile = () => {
   });
 
   useEffect(() => {
-    if (getProfileQuery.data) {
+    if (getProfileQuery.data && getProfileQuery.data.data) {
       setIsPrivateStats(getProfileQuery.data.data.isPrivate);
       setIsBlocked(getProfileQuery.data.data.isBlocked);
     }
@@ -93,7 +93,7 @@ const OtherProfile = () => {
       showHeader={false}
       loading={getProfileQuery.isLoading}
     >
-      {getProfileQuery.data && (
+      {getProfileQuery.data && profileData && (
         <div className="flex size-full flex-col gap-6">
           <div className="flex items-start justify-between gap-2">
             <div className="flex w-full items-center gap-4">
