@@ -111,14 +111,14 @@ export default function RootLayout({
 
         <SkinsbackContextProvider>
           <body
-            className={`${euclid.className} size-full  overflow-hidden bg-dark-4`}
+            className={`${euclid.className} relative size-full overflow-hidden bg-dark-4`}
             data-mode="dark"
           >
             <BlockedPage />
             <SiteLoader />
             <MaintenancePage />
 
-            <div className="max-w-screen flex">
+            <div className="max-w-screen relative z-10 flex">
               <AppSidebar />
               <CrispWithNoSSR />
               <Suspense fallback={null}>

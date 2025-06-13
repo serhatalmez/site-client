@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import Footer from "./footer";
 import { Header } from "./header/header";
+import { SummerBackground } from "./summer-background";
 
 const PageWrapper = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
@@ -31,6 +32,7 @@ const PageWrapper = ({ children }: { children: ReactNode }) => {
       ref={containerRef}
       className="hide-scrollbar relative flex size-full flex-col overflow-x-hidden"
     >
+      <SummerBackground />
       <div className="sticky top-0 z-[99] flex w-full justify-center border-b border-dark-1 bg-dark-4">
         <Header />
       </div>

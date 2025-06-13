@@ -32,14 +32,6 @@ const CDN_URL = "https://cdn.csgold.bet/assets/v2/landing/";
 
 const annoucementData = [
   {
-    name: "Case Drop",
-    icon: <Sparkle />,
-    image: "case-drop.webp",
-    label: "New",
-    colors: "bg-white/20 text-white",
-    link: "/cases",
-  },
-  {
     name: "VIP Rewards",
     icon: <StarFolder />,
     image: "vip-rewards.webp",
@@ -54,6 +46,14 @@ const annoucementData = [
     image: "leaderboard.webp",
     colors: "bg-light-blue/20 text-light-blue",
     link: "/leaderboard",
+  },
+  {
+    name: "Mines",
+    icon: <Sparkle />,
+    image: "mines.webp",
+    label: "New",
+    colors: "bg-light-green/20 text-light-green",
+    link: "/cases",
   },
 ];
 
@@ -111,7 +111,26 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
   const { isMobile } = useDeviceSize();
 
   return (
-    <div className="main-padding mt-[-16px] flex w-full flex-col gap-8">
+    <div className="main-padding relative mt-[-16px] flex w-full flex-col gap-8">
+      <div className="pointer-events-none absolute -left-10 top-0 z-0 hidden -rotate-6 md:block">
+        <Image
+          src="/assets/summer/palm-tree.webp"
+          alt="Palm tree decoration"
+          width={94}
+          height={140}
+        />
+      </div>
+
+      <div className="pointer-events-none absolute right-52 top-1/4 z-0 hidden -translate-y-1/2 md:block">
+        <Image
+          src="/assets/summer/palm-tree.webp"
+          alt="Palm tree decoration"
+          width={203}
+          height={302}
+          className=""
+          style={{ transform: "rotate(28deg)" }}
+        />
+      </div>
       <div className="overflow-x-hidden pt-4">
         <Carousel
           opts={{
@@ -176,8 +195,18 @@ const Landing = ({ useAlternative = false }: LandingProps) => {
         <WelcomeBanner />
       )}
 
-      <div className="flex h-max flex-col gap-3 ">
-        <div className="flex items-center gap-1.5 text-lg font-medium text-white">
+      <div className="relative flex h-max flex-col gap-3">
+        <div className="pointer-events-none absolute left-48 z-0 hidden md:block">
+          <Image
+            src="/assets/summer/Floater.webp"
+            alt="Floater decoration"
+            width={96}
+            height={76}
+            className=""
+          />
+        </div>
+
+        <div className="relative z-10 flex items-center gap-1.5 text-lg font-medium text-white">
           <CsgoldVector className="size-5 text-yellow-2" />
           <span>House Games</span>
         </div>
