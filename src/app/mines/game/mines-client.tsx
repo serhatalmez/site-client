@@ -118,7 +118,6 @@ function MinesClient() {
   }
 
   async function handleMineClick(index: number) {
-    soundManager.play(SOUND_KEYS.MINES_TILE_CLICK);
     if (isOfflineMode) {
       loginModal.openModal();
       return;
@@ -130,6 +129,8 @@ function MinesClient() {
       const result = await selectMinesTile({ field: index });
       if (result && result.success && result.data) {
         const gameState: MinesInterface | null = result.data;
+
+        soundManager.play(SOUND_KEYS.MINES_TILE_REVEAL);
 
         updateGameStateFromSession(gameState, prevGameStateRef);
       } else {

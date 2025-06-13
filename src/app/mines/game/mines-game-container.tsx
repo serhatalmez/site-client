@@ -90,7 +90,7 @@ export default function MinesGameContainer({
       className={cn(
         "relative flex lg:w-[630px] max-size-[630px] bg-dark-2 border-dark-1",
         "border-2 rounded-[24px] text-center items-center justify-center",
-        "md:p-6 p-3 overflow-hidden",
+        "md:p-4 p-3 overflow-hidden",
       )}
       onClick={handleClick}
     >
@@ -107,7 +107,7 @@ export default function MinesGameContainer({
         className="z-1 pointer-events-none absolute inset-0 overflow-hidden"
       />
 
-      <div className="grid size-full grid-cols-5 gap-[10px]">
+      <div className="grid size-full grid-cols-5 gap-x-[8px] gap-y-[10px]">
         {tiles.map((tile, i) => (
           <MinesTile
             key={i}
@@ -115,6 +115,9 @@ export default function MinesGameContainer({
             isRevealed={tile.isRevealed}
             isPending={tile.isPending}
             onClick={() => {
+              if (isOfflineMode || gameState !== MinesGameStates.PLAYING)
+                return;
+
               if (!tile.isRevealed && !tile.isPending) {
                 markTilePending(i);
                 tileClickHandler(i);
