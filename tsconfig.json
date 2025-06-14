@@ -31,5 +31,5 @@
     ".next/types/**/*.ts",
     "src/components/gayasswrapper.gay"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "sst.config.ts"]
 }

@@ -4,13 +4,13 @@
   "private": true,
   "main": "",
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
+    "dev": "next dev",
     "format": "next lint --fix && prettier '**/*.{json,yaml}' --write --ignore-path .gitignore",
     "knip": "knip",
-    "prepare": "husky install"
+    "lint": "next lint",
+    "prepare": "husky install",
+    "start": "next start"
   },
   "dependencies": {
     "@headlessui/react": "^2.1.2",
@@ -51,6 +51,7 @@
     "react-window": "^1.8.11",
     "seedrandom": "^3.0.5",
     "socket.io-client": "^4.7.5",
+    "sst": "3.17.5",
     "tailwind-merge": "^2.5.4",
     "tailwindcss-animate": "^1.0.7",
     "tailwindcss-mixins": "^0.0.11",
