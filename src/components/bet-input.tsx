@@ -88,6 +88,7 @@ const BetInput = ({
           placeholder="Enter bet amount"
           value={betAmount > 0 ? betAmount : ""}
           ref={inputRef}
+          variant={type === "mines" ? "transparent" : "default"}
         />
       </div>
 
