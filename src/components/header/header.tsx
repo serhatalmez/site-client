@@ -221,6 +221,14 @@ const Header = () => {
               >
                 <Plus className="!size-3" />
               </Button>
+              <div className="pointer-events-none absolute left-52 top-6 z-[999] hidden -rotate-12 md:block">
+                <Image
+                  src="/assets/summer/crab.webp"
+                  alt="Palm tree decoration"
+                  width={24}
+                  height={24}
+                />
+              </div>
               <Button
                 variant="green"
                 className="hidden px-6 md:flex"

@@ -20,7 +20,7 @@ const LogoArea = () => {
       className="flex cursor-pointer flex-row items-center justify-center transition-all duration-200 ease-in-out hover:scale-[1.02] active:scale-[0.98]"
     >
       <Image
-        src={"/shared/logo.svg"}
+        src={"/shared/logo-summer.webp"}
         alt="CSGOLD.bet"
         width={166}
         height={42}
