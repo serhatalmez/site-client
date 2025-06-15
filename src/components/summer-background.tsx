@@ -1,7 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { usePathname } from "next/navigation";
+
+import { cn } from "@/lib/utils";
 
 export const SummerBackground = () => {
   const pathname = usePathname();
@@ -11,29 +12,14 @@ export const SummerBackground = () => {
 
   return (
     <div
-      className={`
-        pointer-events-none 
-        absolute 
-        inset-x-0 
-        -top-32 
-        z-0 
-        h-screen 
-        ${isLandingPage ? "opacity-55" : "opacity-20"}
-        ${hide ? "hidden" : ""}
-      `}
-    >
-      <img
-        src="/assets/summer/summer-bg.webp"
-        alt="Summer background"
-        className="size-full object-fill object-top drop-shadow-md"
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-        }}
-      />
-    </div>
+      className={cn(
+        `bg-start absolute inset-0 mt-[-260px] 
+        bg-[url('/assets/mines/mines-summer-background-1x.webp')] 
+       [mask-image:linear-gradient(to_bottom,black_60%,transparent)] 
+       md:bg-center bg-cover bg-fixed `,
+        isLandingPage ? "opacity-55" : "opacity-20",
+        hide ? "hidden" : "",
+      )}
+    />
   );
 };
