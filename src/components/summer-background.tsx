@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 export const SummerBackground = () => {
   const pathname = usePathname();
   const isLandingPage = pathname === "/" || pathname === "/landing";
+  const hide =
+    pathname.startsWith("/leaderboard") || pathname.startsWith("/rewards");
 
   return (
     <div
@@ -15,15 +18,22 @@ export const SummerBackground = () => {
         -top-32 
         z-0 
         h-screen 
-        bg-top 
-        bg-no-repeat 
-        drop-shadow-md
         ${isLandingPage ? "opacity-55" : "opacity-20"}
+        ${hide ? "hidden" : ""}
       `}
-      style={{
-        backgroundImage: 'url("/assets/summer/summer-bg.webp")',
-        backgroundSize: "100% 100%",
-      }}
-    />
+    >
+      <Image
+        src="/assets/summer/summer-bg.webp"
+        alt="Summer background"
+        fill
+        className="drop-shadow-md"
+        priority
+        sizes="100vw"
+        style={{
+          objectFit: "fill",
+          objectPosition: "top",
+        }}
+      />
+    </div>
   );
 };

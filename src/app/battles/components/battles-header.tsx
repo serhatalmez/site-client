@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
@@ -16,7 +17,6 @@ import {
 import { useAppStore } from "@/features/app/store";
 import { SORT_OPTIONS } from "@/features/battles/constants";
 import type { SortOption } from "@/features/battles/types";
-
 enum BattleTab {
   ACTIVE = 0,
   HISTORY = 1,
@@ -110,6 +110,16 @@ const BattlesHeader = ({
               ))}
             </SelectContent>
           </Select>
+          <div className="pointer-events-none absolute -top-3 right-12 z-0 hidden -rotate-12 md:block">
+            <Image
+              src="/assets/summer/Floater.webp"
+              alt="Floater decoration"
+              width={42}
+              height={33}
+              className=""
+            />
+          </div>
+
           <Button
             variant={"default"}
             size={"sm"}

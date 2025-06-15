@@ -1,5 +1,6 @@
 "use client";
 import { useMutation } from "@tanstack/react-query";
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 
@@ -19,7 +20,6 @@ import { useModal } from "@/hooks/useModal";
 import MinesBetContainer from "./bet-input/mines-bet-container";
 import MinesHeader from "./header/mines-header";
 import MinesGameContainer from "./mines-game-container";
-
 function MinesClient() {
   const { me } = useAppStore(
     useShallow((state) => ({
@@ -155,24 +155,44 @@ function MinesClient() {
 
       <MinesHeader />
       <div className="flex flex-1 flex-col items-center justify-center  gap-0 transition-all md:flex-row md:items-start  md:gap-4">
-        <MinesBetContainer
-          isOfflineMode={isOfflineMode}
-          isActiveGame={isActiveGame}
-          currentCashoutMultiplier={currentGameMultiplierRef.current}
-          currentCashoutAmount={currentGameCoinAmountRef.current}
-          cashoutHandler={cashOutBet}
-        />
-        <MinesGameContainer
-          isOfflineMode={isOfflineMode}
-          tileClickHandler={handleMineClick}
-          isPostGame={isPostGame}
-          gameState={prevGameStateRef.current}
-          mineLocations={mineIdx}
-          revealedTiles={revealedTiles}
-          isBust={isBusted}
-          currentCashoutMultiplier={currentGameMultiplierRef.current}
-          currentCashoutAmount={currentGameCoinAmountRef.current}
-        />
+        <div className="z-10">
+          <MinesBetContainer
+            isOfflineMode={isOfflineMode}
+            isActiveGame={isActiveGame}
+            currentCashoutMultiplier={currentGameMultiplierRef.current}
+            currentCashoutAmount={currentGameCoinAmountRef.current}
+            cashoutHandler={cashOutBet}
+          />
+        </div>
+        <div className="pointer-events-none absolute left-[28rem] top-32 z-0 hidden -rotate-12 md:block">
+          <Image
+            src="/assets/summer/palm-tree.webp"
+            alt="Palm tree decoration"
+            width={80}
+            height={120}
+          />
+        </div>
+        <div className="pointer-events-none absolute right-20 top-12 z-0 hidden md:block">
+          <Image
+            src="/assets/summer/water.webp"
+            alt="water decoration"
+            width={90}
+            height={130}
+          />
+        </div>
+        <div className="z-10">
+          <MinesGameContainer
+            isOfflineMode={isOfflineMode}
+            tileClickHandler={handleMineClick}
+            isPostGame={isPostGame}
+            gameState={prevGameStateRef.current}
+            mineLocations={mineIdx}
+            revealedTiles={revealedTiles}
+            isBust={isBusted}
+            currentCashoutMultiplier={currentGameMultiplierRef.current}
+            currentCashoutAmount={currentGameCoinAmountRef.current}
+          />
+        </div>
       </div>
     </div>
   );
