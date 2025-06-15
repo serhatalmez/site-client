@@ -117,7 +117,7 @@ const ItemCard = ({ item }: ItemCardProps) => {
 
   const color = itemData?.color?.toLowerCase() || "white";
 
-  const backgroundImage = `url(/battles/glows/${color}.webp)`;
+  const backgroundImage = `url(/assets/battles/glows/${color}.webp)`;
 
   const backgroundColor =
     colorSet?.background || GRADE_TO_COLORS.unknown.background;

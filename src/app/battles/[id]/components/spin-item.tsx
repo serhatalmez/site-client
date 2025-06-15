@@ -33,8 +33,8 @@ const SpinItem = ({
   if (!currentCase || !item) return null;
 
   const backgroundImage = item?.color
-    ? `url(/battles/glows/${item.color.toLowerCase()}.webp)`
-    : `url(/battles/glows/white.webp)`;
+    ? `url(/assets/battles/glows/${item.color.toLowerCase()}.webp)`
+    : `url(/assets/battles/glows/white.webp)`;
 
   const isGold = item.id === -1;
 
@@ -115,7 +115,7 @@ const SpinItem = ({
           style={{ willChange: "transform", background: "transparent" }}
           ref={videoRef}
           id={goldItemDivId}
-          src="/battles/gold.webm"
+          src="/assets/battles/gold.webm"
           preload="auto"
           playsInline
           muted
@@ -137,7 +137,7 @@ const SpinItem = ({
         className="mb-[50px] size-[80px]  rounded-full md:mb-0 md:size-[125px] "
         style={{
           position: "absolute",
-          backgroundImage: "url(/battles/glows/gold.webp)",
+          backgroundImage: "url(/assets/battles/glows/gold.webp)",
           backgroundPosition: "50% 50%",
           backgroundSize: "cover",
         }}
