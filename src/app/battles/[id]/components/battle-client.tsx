@@ -450,7 +450,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       }[];
       duration: number;
     }) => {
-      if (!battle) return;
+      if (roundData.id !== id) return;
 
       const newRound = roundData.activeRound;
 
@@ -483,6 +483,8 @@ export default function BattleClient({ id, initialData }: BattleProps) {
   useSocket({
     event: "game:battles:round:end",
     handler: (roundData: { activeRound: number; id: string }) => {
+      if (roundData.id !== id) return;
+
       setRoundEndedId(roundData.activeRound);
     },
   });
@@ -513,9 +515,7 @@ export default function BattleClient({ id, initialData }: BattleProps) {
       user: DetailedBattleUserInterface;
       battleId: string;
     }) => {
-      if (!battle) return;
-
-      if (battleId !== id) return;
+      if (!battle || battleId !== id) return;
 
       soundManager.play(SOUND_KEYS.PLAYER_JOIN);
 

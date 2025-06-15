@@ -171,7 +171,7 @@ export default function Spinner({
     const winningItem = drops[currentRound];
 
     if (isGoldenSpinRound) {
-      setTimeout(() => {
+      const goldAnimationTimeout = setTimeout(() => {
         soundManager.play(SOUND_KEYS.GOLD_SPIN);
 
         void playGoldSpinner(
@@ -179,7 +179,7 @@ export default function Spinner({
           `csg-special-spinner-item-${currentRound}-${seat}-${40}-gold`,
         );
 
-        setTimeout(() => {
+        const goldTimeout = setTimeout(() => {
           const items = generatedGoldenItems({
             currentRound,
             currentCase,
@@ -193,9 +193,17 @@ export default function Spinner({
 
           setGeneratedItems(items);
         }, serverInfo.spinnerTimings.GOLDEN_ANIMATION);
+
+        timeoutIdsRef.current.push(goldTimeout);
       }, spinTimeRef.current + serverInfo.spinnerTimings.CENTER_DELAY);
+
+      timeoutIdsRef.current.push(goldAnimationTimeout);
     }
-  }, [isGoldenSpinRound]);
+
+    return () => {
+      timeoutIdsRef.current.forEach((timeout) => clearTimeout(timeout));
+    };
+  }, [isGoldenSpinRound, currentRound]);
 
   useEffect(() => {
     if (
