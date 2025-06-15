@@ -23,7 +23,7 @@ export const SummerBackground = () => {
       `}
     >
       <Image
-        src="/assets/summer/summer-bg.webp"
+        src="summer-bg.webp"
         alt="Summer background"
         fill
         className="drop-shadow-md"
