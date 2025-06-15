@@ -1,6 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 export const SummerBackground = () => {
@@ -22,16 +22,16 @@ export const SummerBackground = () => {
         ${hide ? "hidden" : ""}
       `}
     >
-      <Image
-        src="summer-bg.webp"
+      <img
+        src="/assets/summer/summer-bg.webp"
         alt="Summer background"
-        fill
-        className="drop-shadow-md"
-        priority
-        sizes="100vw"
+        className="size-full object-fill object-top drop-shadow-md"
         style={{
-          objectFit: "fill",
-          objectPosition: "top",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
         }}
       />
     </div>
