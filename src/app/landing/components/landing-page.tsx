@@ -53,7 +53,7 @@ const annoucementData = [
     image: "mines.webp",
     label: "New",
     colors: "bg-light-green/20 text-light-green",
-    link: "/cases",
+    link: "/mines",
   },
 ];
 
