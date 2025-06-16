@@ -20,6 +20,17 @@ const SiteLoader = () => {
       )}
     >
       <SpriteSheetAnimation
+        frameDuration={1000 / 60}
+        height={350}
+        location={"/assets/summer/spritesheet.webp"}
+        startFrame={0}
+        totalFrames={156}
+        isLooping={true}
+        width={350}
+        rows={12}
+        columns={13}
+      />
+      {/* <SpriteSheetAnimation
         frameDuration={14}
         height={360}
         location={"/assets/logo_sprite.webp"}
@@ -29,7 +40,7 @@ const SiteLoader = () => {
         width={360}
         rows={14}
         columns={11}
-      />
+      /> */}
     </div>
   );
 };
