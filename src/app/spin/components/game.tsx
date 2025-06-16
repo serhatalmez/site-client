@@ -319,7 +319,7 @@ const Game = ({
         <div
           ref={tickerElementRef}
           id="csg-spin-spinner-center-marker"
-          className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white"
+          className="absolute left-1/2 top-1/2 z-50 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white "
         />
 
         {/* <div className="absolute left-1/2 top-1/2 z-20 mb-2 h-full w-[2px] -translate-x-1/2 -translate-y-1/2 bg-white">
