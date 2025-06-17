@@ -18,6 +18,7 @@ import { useModal } from "@/hooks/useModal";
 import Emoji from "@/icons/emoji.svg";
 import ChatRules from "@/icons/rules.svg";
 import SendIcon from "@/icons/send.svg";
+import Tip from "@/icons/tip-rain.svg";
 import { cn } from "@/lib/utils";
 import type { IEmoji } from "@/types/emoji";
 
@@ -152,7 +153,8 @@ const ChatInput = forwardRef<HTMLTextAreaElement, ChatInputProps>(
             )}
             onClick={handleSendTipButtonClick}
           >
-            <div className="text-sm font-semibold">Send Tip</div>
+            <Tip className="size-4" />
+            <div className="text-sm font-medium">Send Tip</div>
           </div>
 
           <div
