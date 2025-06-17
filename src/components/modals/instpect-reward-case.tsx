@@ -413,11 +413,6 @@ const InspectRewardCard = () => {
                   </span>
                 )}
               </div>
-
-              <div className="z-10 flex items-center gap-1 text-sm text-light-3">
-                <Icons.Safety className="size-4" />
-                <span className="font-semibold">Fairness</span>
-              </div>
             </div>
           </div>
         )}
